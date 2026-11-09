@@ -297,7 +297,14 @@
     "reset_btn": "Reset",
     "save_btn": "Simpan Estimasi",
     "my_estimations": "Riwayat Estimasi Saya",
-    "result_title": "Hasil Perhitungan Estimasi"
+    "result_title": "Hasil Perhitungan Estimasi",
+    "disclaimer_badge": "Pemberitahuan Penting",
+    "disclaimer_title": "Pernyataan Penggunaan Hasil Estimasi",
+    "disclaimer_body": "Hasil kalkulasi ini merupakan estimasi awal dan wajib dikonfirmasi kepada pihak KENCANA sebelum digunakan sebagai acuan. Segala risiko kegagalan bangunan akibat penggunaan estimasi tanpa konfirmasi lebih lanjut bukan menjadi tanggung jawab KENCANA.",
+    "disclaimer_checkbox": "Saya memahami dan menyetujui bahwa hasil estimasi ini bersifat awal dan memerlukan konfirmasi resmi dari KENCANA.",
+    "disclaimer_cancel": "Batal",
+    "disclaimer_agree_btn": "Setuju & Lanjutkan Hitung",
+    "disclaimer_consult_note": "Untuk analisis teknis struktur kuda-kuda bersertifikat dan konsultasi gambar kerja MaxiCAD resmi tanpa biaya, hubungi tim teknis KENCANA."
   },
   "catalog": {
     "official_title": "Katalog Resmi KENCANA",

@@ -38,7 +38,7 @@ defineProps<{
             <img
               :src="item.image"
               :alt="item.name"
-              class="w-full h-full max-h-full max-w-full object-contain filter drop-shadow-xs transition-transform duration-300 group-hover:scale-105"
+              class="w-full h-full max-h-full max-w-full object-contain filter drop-shadow-xs transition-transform duration-300 group-hover:scale-105 origin-center select-none"
               loading="lazy"
             />
           </div>

@@ -62,7 +62,7 @@ export const usePintuProduct = () => {
   // Navigation Sections
   const navSections = computed<NavSectionItem[]>(() => [
     { id: 'overview', label: isEn.value ? 'About Product' : 'Tentang Produk' },
-    { id: 'pintu-ruangan', label: isEn.value ? 'Room Doors' : 'Pintu Ruangan' },
+    { id: 'pintu-ruangan', label: isEn.value ? 'Interior Doors' : 'Pintu Ruangan' },
     { id: 'pintu-kamar-mandi', label: isEn.value ? 'Bathroom Doors' : 'Pintu Kamar Mandi' },
     { id: 'virtual-tour', label: isEn.value ? 'Virtual Room Tour' : 'Virtual Room Tour' },
     { id: 'keunggulan', label: isEn.value ? 'Steel Advantages' : 'Keunggulan Baja' },
@@ -75,7 +75,7 @@ export const usePintuProduct = () => {
   // Core Engineering Metrics
   const keyMetrics = computed<PintuMetric[]>(() => [
     {
-      label: isEn.value ? 'Room Door Dimensions' : 'Pintu Ruangan Dimensi',
+      label: isEn.value ? 'Interior Door Dimensions' : 'Pintu Ruangan Dimensi',
       value: isEn.value ? '90 x 210 cm (Thk: 0.55 mm)' : '90 x 210 cm (Tebal: 0.55 mm)',
       description: isEn.value ? 'Modular standard for residential & executive spaces' : 'Standar modular residensial & ruang eksekutif'
     },
@@ -563,7 +563,7 @@ export const usePintuProduct = () => {
         { label: isEn.value ? 'Cylinder Core' : 'Inti Silinder', value: 'Solid Brass Core' },
         { label: isEn.value ? 'Key Type' : 'Tipe Kunci', value: 'Computer Key Precision System' },
         { label: isEn.value ? 'Features' : 'Fitur', value: 'Anti-Pick & Smooth Operation' },
-        { label: isEn.value ? 'Application' : 'Aplikasi', value: isEn.value ? 'Room & Bedroom Doors' : 'Pintu Ruangan & Kamar Tidur' }
+        { label: isEn.value ? 'Application' : 'Aplikasi', value: isEn.value ? 'Interior & Bedroom Doors' : 'Pintu Ruangan & Kamar Tidur' }
       ]
     },
     {

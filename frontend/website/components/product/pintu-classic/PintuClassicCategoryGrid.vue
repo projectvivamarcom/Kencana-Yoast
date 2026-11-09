@@ -10,7 +10,7 @@ const isEn = computed(() => locale.value === 'en')
 const categories = computed(() => [
   {
     id: 'ruangan',
-    title: isEn.value ? 'Room Doors' : 'Pintu Ruangan',
+    title: isEn.value ? 'Interior Doors' : 'Pintu Ruangan',
     description: isEn.value
       ? 'Aesthetics and durability for every living space in your home.'
       : 'Estetika dan durabilitas untuk setiap ruang di hunian Anda.',

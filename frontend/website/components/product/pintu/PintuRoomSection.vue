@@ -32,16 +32,16 @@ const emit = defineEmits<{
       <div data-reveal="fade-up" class="max-w-3xl mb-12 sm:mb-16">
         <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold tracking-wider text-slate-900 bg-white border border-slate-200 mb-3 shadow-2xs">
           <DoorClosed :size="14" class="text-red-600" />
-          {{ isEn ? 'Official Room Door Catalog' : 'Katalog Resmi Pintu Ruangan' }}
+          {{ isEn ? 'Official Interior Door Catalog' : 'Katalog Resmi Pintu Ruangan' }}
         </div>
 
         <h2 class="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-extrabold text-slate-900 tracking-tight leading-tight mb-4">
-          {{ isEn ? 'KENCANA Room Doors: Minimalist Aesthetics & Lightweight Steel Durability' : 'Pintu Ruangan KENCANA: Estetika Minimalis & Durabilitas Baja Ringan' }}
+          {{ isEn ? 'KENCANA Interior Doors: Minimalist Aesthetics & Lightweight Steel Durability' : 'Pintu Ruangan KENCANA: Estetika Minimalis & Durabilitas Baja Ringan' }}
         </h2>
 
         <p class="text-sm sm:text-base md:text-lg text-slate-600 leading-relaxed">
           {{ isEn
-            ? 'KENCANA Room Doors provide innovative lightweight steel solutions, strong and suitable for various architectural designs. Delivering a minimalist and stylish aesthetic for all types of residences and modern offices.'
+            ? 'KENCANA Interior Doors provide innovative lightweight steel solutions, strong and suitable for various architectural designs. Delivering a minimalist and stylish aesthetic for all types of residences and modern offices.'
             : 'Pintu Ruangan KENCANA hadir sebagai solusi inovatif berbahan baja ringan yang kuat dan cocok untuk berbagai desain bangunan. Memberikan tampilan yang minimalis dan stylish untuk berbagai jenis ruangan hunian maupun perkantoran modern.'
           }}
         </p>
@@ -51,7 +51,7 @@ const emit = defineEmits<{
       <div class="mb-10">
         <div class="flex items-center justify-between mb-3">
           <span class="text-xs font-bold tracking-wider text-slate-500">
-            {{ isEn ? 'Select Room Door Model:' : 'Pilih Model Pintu Ruangan:' }}
+            {{ isEn ? 'Select Interior Door Model:' : 'Pilih Model Pintu Ruangan:' }}
           </span>
           <span class="text-xs font-semibold text-slate-500">
             {{ isEn ? '6 Architectural Design Options' : '6 Pilihan Desain Arsitektural' }}
@@ -176,7 +176,7 @@ const emit = defineEmits<{
               </div>
 
               <h3 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight">
-                {{ isEn ? 'Room Door Type' : 'Pintu Ruangan Tipe' }} {{ activeModel.name }}
+                {{ isEn ? 'Interior Door Type' : 'Pintu Ruangan Tipe' }} {{ activeModel.name }}
               </h3>
 
               <p class="text-xs sm:text-sm md:text-base text-slate-600 leading-relaxed font-normal">

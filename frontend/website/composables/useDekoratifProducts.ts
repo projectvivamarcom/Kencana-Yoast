@@ -61,7 +61,7 @@ export const useDekoratifProducts = () => {
         image: '/images/produk-dekoratif/card-pintu.png',
         alt: isEn ? 'Kencana Decorative Door Products' : 'Produk Pintu Dekoratif Kencana',
         description: isEn
-          ? 'Innovative lightweight steel room & bathroom doors, termite-proof, and moisture-resistant.'
+          ? 'Innovative lightweight steel interior & bathroom doors, termite-proof, and moisture-resistant.'
           : 'Pintu ruangan & kamar mandi baja ringan inovatif, anti rayap, dan tahan kelembapan.'
       },
       {
@@ -126,9 +126,9 @@ export const useDekoratifProducts = () => {
       },
       {
         id: 'pintu-ruangan',
-        title: isEn ? 'Room Door' : 'Pintu Ruangan',
+        title: isEn ? 'Interior Door' : 'Pintu Ruangan',
         description: isEn
-          ? 'KENCANA Room Door: Indonesian aesthetics and durability. Learn more about this project.'
+          ? 'KENCANA Interior Door: Indonesian aesthetics and durability. Learn more about this project.'
           : 'Pintu Ruangan KENCANA: Estetika dan Durabilitas Karya Anak Bangsa Lihat selengkapnya tentang proyek ini.',
         href: '/pintu-ruangan-kencana-baja-ringan',
         image: '/images/produk-dekoratif/proyek-pintu-ruangan.jpg',
@@ -154,7 +154,7 @@ export const useDekoratifProducts = () => {
         ? 'Decorative Products - Kencana Lightweight Steel Expert'
         : 'Produk Dekoratif - Kencana Ahlinya Baja Ringan',
       description: isEn
-        ? 'Products / Decorative Project References: Ceiling Minimalist Interior, Louvre, Bathroom Doors, Room Doors, and Kencana Para-Para.'
+        ? 'Products / Decorative Project References: Ceiling Minimalist Interior, Louvre, Bathroom Doors, Interior Doors, and Kencana Para-Para.'
         : 'Produk / Dekoratif Referensi Proyek Ceiling Ciptakan Interior Rumah Minimalis dengan KENCANA Ceiling. Louvre, Pintu Kamar Mandi, Pintu Ruangan, dan Para-Para Kencana.',
       ogImage: '/images/produk-dekoratif/mask-group-referensi.png',
     }

@@ -97,20 +97,21 @@ export const useLouvreProduct = () => {
     {
       id: 'air-circulation',
       title: isEn.value ? 'Optimal Air Circulation' : 'Sirkulasi udara lebih optimal',
-      image: '/images/products/louvre/louvre-feature-panel-clean.png',
+      image: '/images/products/louvre/louvre-showcase-card1-panel.webp',
       imageAlt: isEn.value ? 'Optimal Air Circulation Louvre KENCANA' : 'Sirkulasi udara lebih optimal Louvre KENCANA'
     },
     {
-      id: 'rain-protection',
-      title: isEn.value ? 'Save Electricity & Energy' : 'Hemat listrik & energi',
-      image: '/images/products/louvre/louvre-feature-multi-clean.png',
-      imageAlt: isEn.value ? 'Save Electricity & Energy Louvre KENCANA' : 'Hemat listrik & energi Louvre KENCANA'
+      id: 'custom-dimension',
+      title: isEn.value ? 'Custom Sizes to Fit Needs' : 'Custom ukuran sesuai kebutuhan',
+      image: '/images/products/louvre/louvre-showcase-card2-multi.webp',
+      imageAlt: isEn.value ? 'Custom Sizes to Fit Needs Louvre KENCANA' : 'Custom ukuran sesuai kebutuhan Louvre KENCANA'
     },
     {
-      id: 'custom-dimension',
-      title: isEn.value ? 'Minimal Maintenance' : 'Minim perawatan',
-      image: '/images/products/louvre/louvre-feature-closeup-clean.png',
-      imageAlt: isEn.value ? 'Minimal Maintenance Louvre KENCANA' : 'Minim perawatan Louvre KENCANA'
+      id: 'rain-protection',
+      title: isEn.value ? 'Minimizes Rain Splash' : 'Meminimalkan tampias air hujan',
+      image: '/images/products/louvre/louvre-showcase-card3-closeup.webp',
+      imageAlt: isEn.value ? 'Minimizes Rain Splash Louvre KENCANA' : 'Meminimalkan tampias air hujan Louvre KENCANA',
+      fit: 'cover'
     }
   ])
 

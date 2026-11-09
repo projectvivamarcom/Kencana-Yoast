@@ -23,7 +23,7 @@ useHead({
     {
       name: 'description',
       content: () => (isEn.value
-        ? 'Products / Decorative / Doors. KENCANA Room Doors and Bathroom Doors proudly crafted with high aesthetics and durability.'
+        ? 'Products / Decorative / Doors. KENCANA Interior Doors and Bathroom Doors proudly crafted with high aesthetics and durability.'
         : 'Produk / Dekoratif / Pintu. Pintu Ruangan dan Pintu Kamar Mandi KENCANA karya anak bangsa dengan estetika dan durabilitas tinggi.')
     },
     {
@@ -33,7 +33,7 @@ useHead({
     {
       property: 'og:description',
       content: () => (isEn.value
-        ? 'KENCANA Room Doors and Bathroom Doors proudly crafted with high aesthetics and durability.'
+        ? 'KENCANA Interior Doors and Bathroom Doors proudly crafted with high aesthetics and durability.'
         : 'Pintu Ruangan dan Pintu Kamar Mandi KENCANA karya anak bangsa dengan estetika dan durabilitas tinggi.')
     },
     { property: 'og:image', content: '/assets/pintu/classic/card-pintu-ruangan-clean.png' },

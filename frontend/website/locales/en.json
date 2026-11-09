@@ -297,7 +297,14 @@
     "reset_btn": "Reset",
     "save_btn": "Save Estimate",
     "my_estimations": "My Estimation History",
-    "result_title": "Material Calculation Results"
+    "result_title": "Material Calculation Results",
+    "disclaimer_badge": "Important Notice",
+    "disclaimer_title": "Estimation Results Disclaimer",
+    "disclaimer_body": "This calculation is an initial estimate and must be confirmed with KENCANA before being used as a reference. Any risk of building failure resulting from using this estimate without further confirmation is not the responsibility of KENCANA.",
+    "disclaimer_checkbox": "I understand and agree that this calculation is an initial estimate and requires verification by KENCANA.",
+    "disclaimer_cancel": "Cancel",
+    "disclaimer_agree_btn": "Agree & Calculate",
+    "disclaimer_consult_note": "For certified structural engineering calculations and free MaxiCAD technical design consultation, our engineering team is ready to assist."
   },
   "catalog": {
     "official_title": "Official KENCANA Catalog",

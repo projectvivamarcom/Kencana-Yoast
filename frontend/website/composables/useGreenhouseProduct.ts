@@ -43,6 +43,8 @@ export interface GreenhouseShowcaseItem {
   description: string
   image: string
   imageAlt: string
+  fit?: string
+  scale?: string
 }
 
 export interface GreenhouseAccessoryItem {

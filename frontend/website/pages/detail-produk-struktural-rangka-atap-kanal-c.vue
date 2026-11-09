@@ -66,7 +66,7 @@ useHead({
         : (productData.introDescription || '')
       )
     },
-    { property: 'og:image', content: '/assets/img/herokanalc.jpeg' },
+    { property: 'og:image', content: '/assets/img/herokanalcc.jpg' },
     { property: 'og:type', content: 'product' },
     { property: 'og:site_name', content: 'Kencana Ahlinya Baja Ringan' }
   ],

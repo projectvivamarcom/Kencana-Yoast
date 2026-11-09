@@ -27,7 +27,8 @@ import {
   Grid,
   Layers,
   Maximize2,
-  X
+  X,
+  AlertTriangle
 } from 'lucide-vue-next'
 import { useMemberAuth } from '~/composables/useMemberAuth'
 import { useI18n } from '~/composables/useI18n'
@@ -2287,6 +2288,21 @@ Terima kasih.`
             </div>
           </div>
 
+          <!-- ========== DISCLAIMER PERNYATAAN PENGGUNAAN HASIL ESTIMASI ========== -->
+          <div class="bg-amber-50/90 border border-amber-200/90 rounded-2xl p-4 sm:p-5 flex items-start gap-3.5 text-slate-800 shadow-2xs">
+            <AlertTriangle class="w-5 h-5 text-amber-600 shrink-0 mt-0.5" />
+            <div class="text-xs sm:text-sm leading-relaxed space-y-1">
+              <h5 class="font-bold text-slate-900">
+                {{ t('calculator.disclaimer_title', {}, locale === 'en' ? 'Estimation Results Disclaimer' : 'Pernyataan Penggunaan Hasil Estimasi') }}
+              </h5>
+              <p class="text-slate-700">
+                {{ t('calculator.disclaimer_body', {}, locale === 'en'
+                  ? 'This calculation is an initial estimate and must be confirmed with KENCANA before being used as a reference. Any risk of building failure resulting from using this estimate without further confirmation is not the responsibility of KENCANA.'
+                  : 'Hasil kalkulasi ini merupakan estimasi awal dan wajib dikonfirmasi kepada pihak KENCANA sebelum digunakan sebagai acuan. Segala risiko kegagalan bangunan akibat penggunaan estimasi tanpa konfirmasi lebih lanjut bukan menjadi tanggung jawab KENCANA.') }}
+              </p>
+            </div>
+          </div>
+
           <!-- ========== CONSULTATION VIA WHATSAPP (DIRECT TO HALO KENCANA) ========== -->
           <div class="bg-gradient-to-br from-kencana-red via-kencana-redDark to-[#7C0000] text-white rounded-2xl p-6 sm:p-8 shadow-xl relative overflow-hidden space-y-6">
             <div class="relative z-10 max-w-2xl space-y-2">
@@ -2454,6 +2470,7 @@ Terima kasih.`
       </div>
     </div>
   </Teleport>
+
 </template>
 
 <style scoped>

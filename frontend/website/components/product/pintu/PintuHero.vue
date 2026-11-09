@@ -123,11 +123,11 @@ const scrollTo = (id: string) => {
               <div class="relative w-36 sm:w-44 h-[92%] overflow-hidden rounded-t-lg transition-transform duration-500 group-hover:-translate-y-2">
                 <img
                   src="/assets/pintu/R-Celeste.webp"
-                  :alt="isEn ? 'KENCANA Room Door Celeste' : 'Pintu Ruangan KENCANA Celeste'"
+                  :alt="isEn ? 'KENCANA Interior Door Celeste' : 'Pintu Ruangan KENCANA Celeste'"
                   class="w-full h-[110%] object-cover object-top drop-shadow-[0_16px_32px_rgba(0,0,0,0.6)]"
                 />
                 <span class="absolute bottom-2 left-2 text-[10px] font-bold px-2 py-0.5 rounded bg-black/80 text-white border border-white/20">
-                  {{ isEn ? 'Room' : 'Ruangan' }}
+                  {{ isEn ? 'Interior' : 'Ruangan' }}
                 </span>
               </div>
 

@@ -125,11 +125,11 @@ export const useProducts = () => {
       {
         id: 6,
         slug: 'pintu-ruangan-kencana',
-        name: isEn ? 'Kencana Lightweight Steel Room Door' : 'Pintu Ruangan Baja Ringan Kencana',
+        name: isEn ? 'Kencana Lightweight Steel Interior Door' : 'Pintu Ruangan Baja Ringan Kencana',
         category: 'Dekoratif',
         tagline: isEn ? 'Modern Steel Door: Weather Resistant, Termite Proof & Sound Insulated' : 'Pintu Baja Modern Tahan Cuaca, Anti Rayap, dan Kedap Suara',
         description: isEn
-          ? 'Kencana room doors are crafted with modern minimalist aesthetics, sturdy rust-resistant steel, and high-precision lock systems for maximum living comfort.'
+          ? 'Kencana interior doors are crafted with modern minimalist aesthetics, sturdy rust-resistant steel, and high-precision lock systems for maximum living comfort.'
           : 'Pintu ruangan Kencana dirancang dengan estetika minimalis modern, material baja kuat anti karat, dan sistem kunci presisi tinggi untuk kenyamanan hunian.',
         image: '/assets/img/Detail-Produk-Pintu-Ruangan.webp',
         specifications: {

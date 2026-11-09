@@ -86,11 +86,11 @@ const emit = defineEmits<{
           class="relative bg-white rounded-xl sm:rounded-2xl lg:rounded-[22px] p-3 sm:p-5 lg:p-5 border border-slate-200/70 shadow-[0_2px_12px_rgba(0,0,0,0.03)] hover:shadow-md hover:border-slate-300 transition-all flex flex-col justify-between cursor-pointer group"
         >
           <!-- Product Cutout Image (Statik & Bersih) -->
-          <div class="w-full h-24 sm:h-36 lg:h-40 flex items-center justify-center p-1.5 sm:p-2 overflow-hidden bg-slate-50/50 rounded-lg sm:rounded-xl mb-2 sm:mb-3 border border-slate-100/70 group-hover:bg-slate-100/60 transition-colors">
+          <div class="w-full h-28 sm:h-36 lg:h-44 flex items-center justify-center p-1.5 sm:p-2 overflow-hidden bg-slate-50/50 rounded-lg sm:rounded-xl mb-2 sm:mb-3 border border-slate-100/70 group-hover:bg-slate-100/60 transition-colors">
             <img
               :src="card.image"
               :alt="card.name"
-              class="max-h-20 sm:max-h-28 lg:max-h-32 max-w-[85%] object-contain drop-shadow-[0_4px_12px_rgba(0,0,0,0.06)] group-hover:scale-105 transition-transform duration-300"
+              class="max-h-full max-w-full w-auto h-auto object-contain drop-shadow-[0_4px_12px_rgba(0,0,0,0.06)] transition-transform duration-300 group-hover:scale-105 origin-center"
               :style="card.imageStyle || ''"
               loading="lazy"
             />

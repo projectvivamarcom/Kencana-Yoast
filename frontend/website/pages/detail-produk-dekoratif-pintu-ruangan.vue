@@ -46,25 +46,25 @@ const handleSelectModelFromTypes = (modelId: string) => {
 
 useHead({
   title: () => isEn.value
-    ? 'Decorative Products / Room Doors - Kencana Lightweight Steel Expert'
+    ? 'Decorative Products / Interior Doors - Kencana Lightweight Steel Expert'
     : 'Detail Produk Dekoratif / Pintu Ruangan - Kencana Ahlinya Baja Ringan',
   meta: [
     {
       name: 'description',
       content: () => isEn.value
-        ? 'KENCANA Room Doors provide innovative lightweight steel Zinium solutions, sturdy, aesthetic, and termite-proof for bedrooms and all types of spaces.'
+        ? 'KENCANA Interior Doors provide innovative lightweight steel Zinium solutions, sturdy, aesthetic, and termite-proof for bedrooms and all types of spaces.'
         : 'Pintu Ruangan KENCANA hadir sebagai solusi inovatif berbahan baja ringan Zinium yang kuat, estetis, dan bebas rayap seumur hidup untuk kamar tidur dan berbagai jenis ruangan.'
     },
     {
       property: 'og:title',
       content: () => isEn.value
-        ? 'Decorative Products / Room Doors - Kencana Lightweight Steel Expert'
+        ? 'Decorative Products / Interior Doors - Kencana Lightweight Steel Expert'
         : 'Detail Produk Dekoratif / Pintu Ruangan - Kencana Ahlinya Baja Ringan'
     },
     {
       property: 'og:description',
       content: () => isEn.value
-        ? 'KENCANA Room Doors provide innovative lightweight steel Zinium solutions, sturdy, aesthetic, and termite-proof for various building designs.'
+        ? 'KENCANA Interior Doors provide innovative lightweight steel Zinium solutions, sturdy, aesthetic, and termite-proof for various building designs.'
         : 'Pintu Ruangan KENCANA hadir sebagai solusi inovatif berbahan baja ringan Zinium, kuat, estetis, dan bebas rayap untuk berbagai desain bangunan.'
     },
     {
@@ -92,10 +92,10 @@ useHead({
     <!-- 2. Tagline, Description, Standing Sample & 2-Column Detail Cards matching Ceiling & Louvre -->
     <PintuIntroSection
       :standing-image="productData.illustrationImage"
-      :standing-image-alt="isEn ? 'KENCANA Room Door Leaf Sample' : 'Sampel Daun Pintu Ruangan KENCANA'"
+      :standing-image-alt="isEn ? 'KENCANA Interior Door Leaf Sample' : 'Sampel Daun Pintu Ruangan KENCANA'"
       :tagline="productData.secondaryTagline"
       :description="productData.tagline"
-      :section-title="isEn ? 'Structural Excellence of KENCANA Room Doors' : 'Keunggulan Struktur Pintu Ruangan KENCANA'"
+      :section-title="isEn ? 'Structural Excellence of KENCANA Interior Doors' : 'Keunggulan Struktur Pintu Ruangan KENCANA'"
       :cards="introCards"
     />
 

@@ -194,7 +194,7 @@ export const useKanalCProduct = () => {
     parentCategoryUrl: '/produk-struktural-2',
     subCategory: 'Rangka Baja Ringan',
     subCategoryUrl: '/produk-struktural-rangkaatap',
-    heroBgImage: '/assets/img/herokanalc.jpeg',
+    heroBgImage: '/assets/img/herokanalcc.jpg',
     horizontalProductImage: '/assets/struktural/prod-kanal-c-clean.png',
     introBadge: 'KENCANA Structural Series — SNI 4096:2019 & SNI 8399:2017',
     introHeading: 'Kanal C (Truss) KENCANA',

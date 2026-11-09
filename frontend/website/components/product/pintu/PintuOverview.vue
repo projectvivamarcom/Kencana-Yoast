@@ -57,7 +57,7 @@ const scrollTo = (id: string) => {
 
             <div class="space-y-3">
               <h3 class="text-xl sm:text-2xl lg:text-3xl font-extrabold text-slate-900 tracking-tight leading-snug">
-                {{ isEn ? 'KENCANA Room Doors' : 'Pintu Ruangan KENCANA' }}
+                {{ isEn ? 'KENCANA Interior Doors' : 'Pintu Ruangan KENCANA' }}
               </h3>
               <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
                 {{ isEn

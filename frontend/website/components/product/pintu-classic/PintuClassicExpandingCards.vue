@@ -26,9 +26,9 @@ const items = computed<AccordionItem[]>(() => [
   },
   {
     id: 2,
-    title: isEn.value ? 'Room Doors' : 'Pintu Ruangan',
+    title: isEn.value ? 'Interior Doors' : 'Pintu Ruangan',
     subtitle: isEn.value
-      ? 'KENCANA Room Doors: Aesthetics and durability crafted with pride. Learn more about this project.'
+      ? 'KENCANA Interior Doors: Aesthetics and durability crafted with pride. Learn more about this project.'
       : 'Pintu Ruangan KENCANA: Estetika dan Durabilitas Karya Anak Bangsa. Lihat selengkapnya tentang proyek ini.',
     image: '/assets/pintu/classic/accordion-ruangan-2.webp',
     link: '/berita/pintu-ruangan-kencana-baja-ringan'

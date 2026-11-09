@@ -66,7 +66,7 @@ useHead({
         : (productData.value.introDescription || '')
       )
     },
-    { property: 'og:image', content: '/assets/img/herokanalc.jpeg' },
+    { property: 'og:image', content: '/assets/img/herokanalcc.jpg' },
     { property: 'og:type', content: 'product' },
     { property: 'og:site_name', content: computed(() => locale.value === 'en' ? 'Kencana Lightweight Steel Expert' : 'Kencana Ahlinya Baja Ringan') }
   ],

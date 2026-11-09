@@ -680,15 +680,17 @@ export const useGlobalSearch = () => {
     {
       id: 'prod-pintu-ruangan',
       title: 'Pintu Ruangan KENCANA',
+      titleEn: 'KENCANA Interior Doors',
       category: 'product',
       categoryLabel: 'Pintu Dekoratif',
       categoryLabelEn: 'Decorative Doors',
       description: 'Pintu interior kamar tidur dan ruang utama berdesain minimalis mewah anti rayap.',
-      descriptionEn: 'Minimalist luxury room interior doors engineered with termite-proof steel cores.',
+      descriptionEn: 'Minimalist luxury interior doors engineered with termite-proof steel cores.',
       link: '/detail-produk-dekoratif-pintu-ruangan',
       image: '/assets/img/produk/app-pintu.png',
       badge: 'Pintu Ruangan',
-      keywords: ['pintu ruangan', 'pintu kamar', 'pintu minimalis', 'pintu interior']
+      badgeEn: 'Interior Doors',
+      keywords: ['pintu ruangan', 'pintu kamar', 'pintu minimalis', 'pintu interior', 'interior door', 'interior doors']
     },
     {
       id: 'prod-para-para',

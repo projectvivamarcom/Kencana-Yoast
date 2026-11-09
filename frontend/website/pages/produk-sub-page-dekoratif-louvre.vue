@@ -1,150 +1,150 @@
-<script setup lang="ts">
-import { computed } from 'vue'
-import { useLouvreProduct } from '~/composables/useLouvreProduct'
-import ProductHeroBanner from '~/components/product/ProductHeroBanner.vue'
-import LouvreIntroSection from '~/components/product/LouvreIntroSection.vue'
-import LouvreTechnicalBanner from '~/components/product/LouvreTechnicalBanner.vue'
-import LouvreStickyNav from '~/components/product/LouvreStickyNav.vue'
-import LouvreSpecifications from '~/components/product/LouvreSpecifications.vue'
-import LouvreFeatures from '~/components/product/LouvreFeatures.vue'
-import LouvreInstallationVideo from '~/components/product/LouvreInstallationVideo.vue'
-import TechnicalDrawingModal from '~/components/product/TechnicalDrawingModal.vue'
-import { useI18n } from '~/composables/useI18n'
-
-definePageMeta({
-  alias: ['/products/dekoratif-louvre', '/detail-produk-dekoratif-louvre']
-})
-
-const { locale } = useI18n()
-const isEn = computed(() => locale.value === 'en')
-
-const {
-  productData,
-  navSections,
-  keyMetrics,
-  materialSpecs,
-  colorSwatches,
-  features,
-  showcaseItems,
-  isTechnicalDrawingOpen,
-  activeNavSection,
-  openTechnicalDrawing,
-  closeTechnicalDrawing
-} = useLouvreProduct()
-
-useHead({
-  title: () => (isEn.value
-    ? 'Decorative Product Details / Louvre - Kencana Lightweight Steel Expert'
-    : 'Detail Produk Dekoratif / Louvre - Kencana Ahlinya Baja Ringan'),
-  meta: [
-    {
-      name: 'description',
-      content: () => (isEn.value
-        ? 'Products / Decorative / Louvre. KENCANA Louvre is presented as lightweight steel grilles designed to optimize air circulation and temperature.'
-        : 'Produk / Dekoratif / Louvre. Louvre KENCANA hadir sebagai kisi-kisi berbahan baja ringan yang dirancang untuk mengatur sirkulasi udara dan suhu menjadi optimal.')
-    },
-    {
-      property: 'og:title',
-      content: () => (isEn.value
-        ? 'Decorative Product Details / Louvre - Kencana Lightweight Steel Expert'
-        : 'Detail Produk Dekoratif / Louvre - Kencana Ahlinya Baja Ringan')
-    },
-    {
-      property: 'og:description',
-      content: () => (isEn.value
-        ? 'KENCANA Louvre is presented as lightweight steel grilles designed to optimize air circulation and temperature.'
-        : 'Louvre KENCANA hadir sebagai kisi-kisi berbahan baja ringan yang dirancang untuk mengatur sirkulasi udara dan suhu menjadi optimal.')
-    },
-    {
-      property: 'og:image',
-      content: '/images/products/louvre/detil-produk-louvre-1.webp'
-    },
-    {
-      property: 'og:type',
-      content: 'product'
-    }
-  ],
-  script: [
-    {
-      type: 'module',
-      src: 'https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js'
-    }
-  ]
-})
-</script>
-
-<template>
-  <div class="min-h-screen bg-white text-slate-800 font-sans antialiased selection:bg-red-600 selection:text-white">
-    <!-- 1. Hero Banner with Breadcrumbs & Title -->
-    <ProductHeroBanner
-      :title="productData.title"
-      :category="productData.category"
-      :parent-category="productData.parentCategory"
-      :bg-image="productData.heroBgImage"
-    />
-
-    <!-- 2. Intro Section: Heading, Description, Standing Sample & Clean HTML Feature Showcase -->
-    <LouvreIntroSection
-      :heading="productData.introHeading"
-      :description="productData.introDescription"
-      :side-image="productData.sideImage"
-      :showcase-items="showcaseItems"
-    />
-
-    <!-- 3. Technical Banner: Tagline & Gambar Teknis Modal Button -->
-    <LouvreTechnicalBanner
-      :banner-bg="productData.technicalBannerBg"
-      :banner-text="productData.technicalBannerText"
-      :highlight-text="productData.technicalBannerHighlight"
-      bg-position="center right"
-      text-max-width-class="max-w-[320px] sm:max-w-[340px]"
-      @open-technical-drawing="openTechnicalDrawing"
-    />
-
-    <!-- 4. Sticky Red Navigation Pill Bar -->
-    <LouvreStickyNav
-      :sections="navSections"
-      v-model:active-section="activeNavSection"
-    />
-
-    <!-- 5. Main Product Content Sections Container -->
-    <main class="max-w-[1140px] mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-10 sm:space-y-12">
-      <!-- Unified Specifications & Features Card Box matching live site (radial-gradient) -->
-      <div
-        class="w-full rounded-2xl sm:rounded-3xl border border-slate-200/80 p-5 sm:p-7 lg:p-9 shadow-xs transition-all"
-        style="background: radial-gradient(ellipse at center, #FFFFFF 40%, #F0F0F0 100%);"
-      >
-        <!-- Spesifikasi: 4-Column Metric Bar (HTML) + 3D Interactive Model + Zinium G550 Specs (HTML) + Integrated Color Swatches -->
-        <LouvreSpecifications
-          :metrics="keyMetrics"
-          :material-specs="materialSpecs"
-          :model-3d-url="productData.model3dUrl"
-          :swatches="colorSwatches"
-        />
-
-        <!-- Fitur & Keunggulan: 4 Cards in Pure HTML with Modern Icons -->
-        <LouvreFeatures
-          :features="features"
-        />
-      </div>
-    </main>
-
-    <!-- 6. Prefooter Banner: Membangun Negeri Bersama KENCANA (Full-Width Edge-to-Edge) -->
-    <section class="w-full bg-[#C90000] overflow-hidden leading-none block">
-      <img
-        src="/assets/img/prefoot.webp"
-        :alt="isEn ? 'Building the Nation with KENCANA' : 'Membangun Negeri Bersama KENCANA'"
-        class="w-full h-auto object-cover block"
-        loading="lazy"
-      />
-    </section>
-
-    <!-- 7. Lightbox Modal: Gambar Teknis Spek Louvre Blueprint -->
-    <TechnicalDrawingModal
-      :is-open="isTechnicalDrawingOpen"
-      :image-url="productData.technicalDrawingImage"
-      :title="isEn ? 'Louvre Technical Drawing Blueprint — KENCANA' : 'Gambar Teknis Spek Louvre — KENCANA'"
-      @close="closeTechnicalDrawing"
-    />
-  </div>
-</template>
+<script setup lang="ts">
+import { computed } from 'vue'
+import { useLouvreProduct } from '~/composables/useLouvreProduct'
+import ProductHeroBanner from '~/components/product/ProductHeroBanner.vue'
+import LouvreIntroSection from '~/components/product/LouvreIntroSection.vue'
+import LouvreTechnicalBanner from '~/components/product/LouvreTechnicalBanner.vue'
+import LouvreStickyNav from '~/components/product/LouvreStickyNav.vue'
+import LouvreSpecifications from '~/components/product/LouvreSpecifications.vue'
+import LouvreFeatures from '~/components/product/LouvreFeatures.vue'
+import LouvreInstallationVideo from '~/components/product/LouvreInstallationVideo.vue'
+import TechnicalDrawingModal from '~/components/product/TechnicalDrawingModal.vue'
+import { useI18n } from '~/composables/useI18n'
+
+definePageMeta({
+  alias: ['/products/dekoratif-louvre', '/detail-produk-dekoratif-louvre']
+})
+
+const { locale } = useI18n()
+const isEn = computed(() => locale.value === 'en')
+
+const {
+  productData,
+  navSections,
+  keyMetrics,
+  materialSpecs,
+  colorSwatches,
+  features,
+  showcaseItems,
+  isTechnicalDrawingOpen,
+  activeNavSection,
+  openTechnicalDrawing,
+  closeTechnicalDrawing
+} = useLouvreProduct()
+
+useHead({
+  title: () => (isEn.value
+    ? 'Decorative Product Details / Louvre - Kencana Lightweight Steel Expert'
+    : 'Detail Produk Dekoratif / Louvre - Kencana Ahlinya Baja Ringan'),
+  meta: [
+    {
+      name: 'description',
+      content: () => (isEn.value
+        ? 'Products / Decorative / Louvre. KENCANA Louvre is presented as lightweight steel grilles designed to optimize air circulation and temperature.'
+        : 'Produk / Dekoratif / Louvre. Louvre KENCANA hadir sebagai kisi-kisi berbahan baja ringan yang dirancang untuk mengatur sirkulasi udara dan suhu menjadi optimal.')
+    },
+    {
+      property: 'og:title',
+      content: () => (isEn.value
+        ? 'Decorative Product Details / Louvre - Kencana Lightweight Steel Expert'
+        : 'Detail Produk Dekoratif / Louvre - Kencana Ahlinya Baja Ringan')
+    },
+    {
+      property: 'og:description',
+      content: () => (isEn.value
+        ? 'KENCANA Louvre is presented as lightweight steel grilles designed to optimize air circulation and temperature.'
+        : 'Louvre KENCANA hadir sebagai kisi-kisi berbahan baja ringan yang dirancang untuk mengatur sirkulasi udara dan suhu menjadi optimal.')
+    },
+    {
+      property: 'og:image',
+      content: '/images/products/louvre/detil-produk-louvre-1.webp'
+    },
+    {
+      property: 'og:type',
+      content: 'product'
+    }
+  ],
+  script: [
+    {
+      type: 'module',
+      src: 'https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js'
+    }
+  ]
+})
+</script>
+
+<template>
+  <div class="min-h-screen bg-white text-slate-800 font-sans antialiased selection:bg-red-600 selection:text-white">
+    <!-- 1. Hero Banner with Breadcrumbs & Title -->
+    <ProductHeroBanner
+      :title="productData.title"
+      :category="productData.category"
+      :parent-category="productData.parentCategory"
+      :bg-image="productData.heroBgImage"
+    />
+
+    <!-- 2. Intro Section: Heading, Description, Standing Sample & Clean HTML Feature Showcase -->
+    <LouvreIntroSection
+      :heading="productData.introHeading"
+      :description="productData.introDescription"
+      :side-image="productData.sideImage"
+      :showcase-items="showcaseItems"
+    />
+
+    <!-- 3. Technical Banner: Tagline & Gambar Teknis Modal Button -->
+    <LouvreTechnicalBanner
+      :banner-bg="productData.technicalBannerBg"
+      :banner-text="productData.technicalBannerText"
+      :highlight-text="productData.technicalBannerHighlight"
+      bg-position="center right"
+      text-max-width-class="max-w-[320px] sm:max-w-[340px]"
+      @open-technical-drawing="openTechnicalDrawing"
+    />
+
+    <!-- 4. Sticky Red Navigation Pill Bar -->
+    <LouvreStickyNav
+      :sections="navSections"
+      v-model:active-section="activeNavSection"
+    />
+
+    <!-- 5. Main Product Content Sections Container -->
+    <main class="max-w-[1140px] mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-10 sm:space-y-12">
+      <!-- Unified Specifications & Features Card Box matching live site (radial-gradient) -->
+      <div
+        class="w-full rounded-2xl sm:rounded-3xl border border-slate-200/80 p-5 sm:p-7 lg:p-9 shadow-xs transition-all"
+        style="background: radial-gradient(ellipse at center, #FFFFFF 40%, #F0F0F0 100%);"
+      >
+        <!-- Spesifikasi: 4-Column Metric Bar (HTML) + 3D Interactive Model + Zinium G550 Specs (HTML) + Integrated Color Swatches -->
+        <LouvreSpecifications
+          :metrics="keyMetrics"
+          :material-specs="materialSpecs"
+          :model-3d-url="productData.model3dUrl"
+          :swatches="colorSwatches"
+        />
+
+        <!-- Fitur & Keunggulan: 4 Cards in Pure HTML with Modern Icons -->
+        <LouvreFeatures
+          :features="features"
+        />
+      </div>
+    </main>
+
+    <!-- 6. Prefooter Banner: Membangun Negeri Bersama KENCANA (Full-Width Edge-to-Edge) -->
+    <section class="w-full bg-[#C90000] overflow-hidden leading-none block">
+      <img
+        src="/assets/img/prefoot.webp"
+        :alt="isEn ? 'Building the Nation with KENCANA' : 'Membangun Negeri Bersama KENCANA'"
+        class="w-full h-auto object-cover block"
+        loading="lazy"
+      />
+    </section>
+
+    <!-- 7. Lightbox Modal: Gambar Teknis Spek Louvre Blueprint -->
+    <TechnicalDrawingModal
+      :is-open="isTechnicalDrawingOpen"
+      :image-url="productData.technicalDrawingImage"
+      :title="isEn ? 'Louvre Technical Drawing Blueprint â€” KENCANA' : 'Gambar Teknis Spek Louvre â€” KENCANA'"
+      @close="closeTechnicalDrawing"
+    />
+  </div>
+</template>

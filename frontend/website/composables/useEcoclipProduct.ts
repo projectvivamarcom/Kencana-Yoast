@@ -47,6 +47,8 @@ export interface EcoclipShowcaseItem {
   description?: string
   image: string
   imageAlt: string
+  fit?: string
+  scale?: string
 }
 
 export const useEcoclipProduct = () => {

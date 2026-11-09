@@ -49,7 +49,7 @@ export function usePintuRuanganProduct() {
   ])
 
   const productData = computed(() => ({
-    title: isEn.value ? 'Room Door' : 'Pintu Ruangan',
+    title: isEn.value ? 'Interior Door' : 'Pintu Ruangan',
     parentCategory: isEn.value ? 'Doors' : 'Pintu',
     category: isEn.value ? 'Decorative' : 'Dekoratif',
     tagline: isEn.value
@@ -163,24 +163,28 @@ export function usePintuRuanganProduct() {
       title: isEn.value
         ? 'Durable & Long-Lasting'
         : 'Tahan lama',
-      image: '/assets/pintu/ruangan-classic/intro-door-tall.webp',
-      imageAlt: isEn.value ? 'Durable Room Door' : 'Tahan lama Pintu Ruangan KENCANA'
+      image: '/assets/pintu/ruangan-classic/celeste-showcase-tahan-lama.webp',
+      imageAlt: isEn.value ? 'Durable Interior Door' : 'Tahan lama Pintu Ruangan KENCANA',
+      fit: 'cover'
     },
     {
       id: 'anti-rayap',
       title: isEn.value
         ? 'Termite Resistant'
         : 'Anti rayap',
-      image: '/assets/pintu/ruangan-classic/intro-door-top.webp',
-      imageAlt: isEn.value ? 'Termite Resistant Room Door' : 'Anti rayap Pintu Ruangan KENCANA'
+      image: '/assets/pintu/ruangan-classic/celeste-showcase-anti-rayap.webp',
+      imageAlt: isEn.value ? 'Termite Resistant Interior Door' : 'Anti rayap Pintu Ruangan KENCANA',
+      fit: 'cover',
+      position: 'object-top'
     },
     {
       id: 'desain-modern',
       title: isEn.value
         ? 'Modern Design'
         : 'Desain modern',
-      image: '/assets/pintu/ruangan-classic/intro-door-handle.webp',
-      imageAlt: isEn.value ? 'Modern Design Room Door' : 'Desain modern Pintu Ruangan KENCANA'
+      image: '/assets/pintu/ruangan-classic/celeste-showcase-desain-modern.webp',
+      imageAlt: isEn.value ? 'Modern Design Interior Door' : 'Desain modern Pintu Ruangan KENCANA',
+      fit: 'cover'
     }
   ])
   const introShowcaseItems = introCards

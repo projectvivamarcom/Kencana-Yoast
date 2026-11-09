@@ -210,7 +210,7 @@ export const useRengProduct = () => {
     parentCategoryUrl: '/produk-struktural-2',
     subCategory: isEn.value ? 'Lightweight Steel Framing' : 'Rangka Baja Ringan',
     subCategoryUrl: '/produk-struktural-rangkaatap',
-    heroBgImage: '/assets/img/herokanalc.jpeg',
+    heroBgImage: '/assets/img/herokanalcc.jpg',
     introBadge: isEn.value
       ? 'Asymmetrical Angle Innovation Precision Lock & SNI 8399:2017'
       : 'Inovasi Sudut Asimetris Kunci Presisi & SNI 8399:2017',
