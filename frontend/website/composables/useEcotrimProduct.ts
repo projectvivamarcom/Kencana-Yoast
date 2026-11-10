@@ -90,21 +90,24 @@ export const useEcotrimProduct = () => {
   const showcaseItems: RoofingShowcaseItem[] = [
     {
       id: 'showcase-1',
-      title: 'Tampungan area atap luas',
-      image: '/assets/roofing-walling/atap/ecotrim-card-tampungan-clean.png',
-      imageAlt: 'Tampungan area atap lebih luas - Ecotrim 1060'
+      title: 'Tampungan area atap lebih luas',
+      image: '/assets/roofing-walling/atap/ecotrim-showcase-card1.webp',
+      imageAlt: 'Tampungan area atap lebih luas - Ecotrim 1060',
+      fit: 'cover'
     },
     {
       id: 'showcase-2',
       title: 'Sambungan rapat antibocor',
-      image: '/assets/roofing-walling/atap/ecotrim-card-sambungan-clean.png',
-      imageAlt: 'Sambungan rapat antibocor - Ecotrim 1060'
+      image: '/assets/roofing-walling/atap/ecotrim-showcase-card2.webp',
+      imageAlt: 'Sambungan rapat antibocor - Ecotrim 1060',
+      fit: 'cover'
     },
     {
       id: 'showcase-3',
       title: 'Daya alir optimal',
-      image: '/assets/roofing-walling/atap/ecotrim-card-dayaalir-clean.png',
-      imageAlt: 'Daya Alir Optimal - Ecotrim 1060'
+      image: '/assets/roofing-walling/atap/ecotrim-showcase-card3.webp',
+      imageAlt: 'Daya Alir Optimal - Ecotrim 1060',
+      fit: 'cover'
     }
   ]
 

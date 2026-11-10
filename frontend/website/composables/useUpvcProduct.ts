@@ -76,20 +76,23 @@ export const useUpvcProduct = () => {
     {
       id: 'showcase-1',
       title: 'Meredam panas dan suara',
-      image: '/assets/roofing-walling/atap/upvc-card-tampungan-clean.png',
-      imageAlt: 'Atap uPVC Kencana'
+      image: '/assets/roofing-walling/atap/upvc-showcase-card1.webp',
+      imageAlt: 'Atap uPVC Kencana',
+      fit: 'cover'
     },
     {
       id: 'showcase-2',
-      title: 'Menciptakan ruangan lebih sejuk',
-      image: '/assets/roofing-walling/atap/upvc-card-sambungan-clean.png',
-      imageAlt: 'Sambungan Kedap uPVC Kencana'
+      title: 'Ruangan lebih sejuk',
+      image: '/assets/roofing-walling/atap/upvc-showcase-card2.webp',
+      imageAlt: 'Sambungan Kedap uPVC Kencana',
+      fit: 'cover'
     },
     {
       id: 'showcase-3',
-      title: 'Melindungi dari sinar UV',
-      image: '/assets/roofing-walling/atap/upvc-card-dayaalir-clean.png',
-      imageAlt: 'Daya Alir uPVC Kencana'
+      title: 'Perlindungan sinar UV',
+      image: '/assets/roofing-walling/atap/upvc-showcase-card3.webp',
+      imageAlt: 'Perlindungan Sinar UV uPVC Kencana',
+      fit: 'cover'
     }
   ]
 

@@ -69,20 +69,23 @@ export const useEconineProduct = () => {
     {
       id: 'showcase-1',
       title: 'Tampungan area atap efisien',
-      image: '/assets/roofing-walling/atap/econine-card-tampungan-clean.png',
-      imageAlt: 'Atap 9 Gelombang Rapat Econine Kencana'
+      image: '/assets/roofing-walling/atap/econine-showcase-card1.webp',
+      imageAlt: 'Atap 9 Gelombang Rapat Econine Kencana',
+      fit: 'cover'
     },
     {
       id: 'showcase-2',
       title: 'Sambungan rapat antibocor',
-      image: '/assets/roofing-walling/atap/econine-card-sambungan-clean.png',
-      imageAlt: 'Sambungan Overlap Rapat Econine Kencana'
+      image: '/assets/roofing-walling/atap/econine-showcase-card2.webp',
+      imageAlt: 'Sambungan Overlap Rapat Econine Kencana',
+      fit: 'cover'
     },
     {
       id: 'showcase-3',
       title: 'Daya alir optimal',
-      image: '/assets/roofing-walling/atap/econine-card-dayaalir-clean.png',
-      imageAlt: 'Daya Alir Optimal Econine Kencana'
+      image: '/assets/roofing-walling/atap/econine-showcase-card3.webp',
+      imageAlt: 'Daya Alir Optimal Econine Kencana',
+      fit: 'cover'
     }
   ]
 

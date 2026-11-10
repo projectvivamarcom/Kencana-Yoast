@@ -30,7 +30,7 @@ $files = @(
     'C:\Users\KENCANA\.gemini\antigravity\brain\24b7c81a-897d-4057-a5cb-bc309d149bb8\comp_card3.png'
 )
 
-$target = 'C:\Users\KENCANA\.gemini\antigravity\brain\24b7c81a-897d-4057-a5cb-bc309d149bb8\figma_atap_landingpage.png'
-Ocr-File-Lines $target
+$target = 'frontend\website\public\assets\img\detil-produk-ecospan.webp'
+Ocr-File-Lines (Resolve-Path $target).Path
 
 

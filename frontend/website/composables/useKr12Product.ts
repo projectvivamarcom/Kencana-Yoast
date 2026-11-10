@@ -68,21 +68,24 @@ export const useKr12Product = () => {
   const showcaseItems: RoofingShowcaseItem[] = [
     {
       id: 'showcase-1',
-      title: 'Tampungan area atap luas',
-      image: '/assets/roofing-walling/atap/kr12-card-tampungan-clean.png',
-      imageAlt: 'Atap KR12 930 Kencana'
+      title: 'Tampungan area atap lebih luas',
+      image: '/assets/roofing-walling/atap/kr12-showcase-card1.webp',
+      imageAlt: 'Atap KR12 930 Kencana',
+      fit: 'cover'
     },
     {
       id: 'showcase-2',
       title: 'Sambungan rapat antibocor',
-      image: '/assets/roofing-walling/atap/kr12-card-sambungan-clean.png',
-      imageAlt: 'Sambungan Overlap KR12 930 Kencana'
+      image: '/assets/roofing-walling/atap/kr12-showcase-card2.webp',
+      imageAlt: 'Sambungan Overlap KR12 930 Kencana',
+      fit: 'cover'
     },
     {
       id: 'showcase-3',
       title: 'Daya alir optimal',
-      image: '/assets/roofing-walling/atap/kr12-card-dayaalir-clean.png',
-      imageAlt: 'Daya Alir KR12 930 Kencana'
+      image: '/assets/roofing-walling/atap/kr12-showcase-card3.webp',
+      imageAlt: 'Daya Alir KR12 930 Kencana',
+      fit: 'cover'
     }
   ]
 

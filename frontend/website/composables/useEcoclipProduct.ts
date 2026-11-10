@@ -133,21 +133,24 @@ export const useEcoclipProduct = () => {
   const showcaseItems: EcoclipShowcaseItem[] = [
     {
       id: 'tampungan-luas',
-      title: 'Tampungan area atap lebih luas',
-      image: '/assets/roofing-walling/atap/ecoclip-showcase-tampungan-luas.png',
-      imageAlt: 'Tampungan area atap lebih luas Ecoclip'
+      title: 'Tampungan area atap efisien',
+      image: '/assets/roofing-walling/atap/ecoclip-showcase-card1.webp',
+      imageAlt: 'Tampungan area atap efisien Ecoclip',
+      fit: 'cover'
     },
     {
       id: 'sambungan-rapat',
       title: 'Sambungan rapat antibocor',
-      image: '/assets/roofing-walling/atap/ecoclip-showcase-sambungan-rapat.png',
-      imageAlt: 'Sambungan rapat antibocor Ecoclip'
+      image: '/assets/roofing-walling/atap/ecoclip-showcase-card2.webp',
+      imageAlt: 'Sambungan rapat antibocor Ecoclip',
+      fit: 'cover'
     },
     {
       id: 'cengkraman-kuat',
-      title: 'Cengkraman kuat ',
-      image: '/assets/roofing-walling/atap/ecoclip-showcase-pengikat-kuat.png',
-      imageAlt: 'Cengkraman kuat dan ketahanan tinggi Ecoclip'
+      title: 'Pengikat kuat dan ketahanan tinggi',
+      image: '/assets/roofing-walling/atap/ecoclip-showcase-card3.webp',
+      imageAlt: 'Pengikat kuat dan ketahanan tinggi Ecoclip',
+      fit: 'cover'
     }
   ]
 

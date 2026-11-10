@@ -69,20 +69,23 @@ export const useEcosnapProduct = () => {
     {
       id: 'showcase-1',
       title: 'Tampungan area atap efisien',
-      image: '/assets/roofing-walling/atap/ecosnap-showcase-tampungan-efisien.png',
-      imageAlt: 'Tampungan area atap efisien Ecosnap 445 mm Kencana'
+      image: '/assets/roofing-walling/atap/ecosnap-showcase-card1.webp',
+      imageAlt: 'Tampungan area atap efisien Ecosnap 445 mm Kencana',
+      fit: 'cover'
     },
     {
       id: 'showcase-2',
       title: 'Sambungan rapat antibocor',
-      image: '/assets/roofing-walling/atap/ecosnap-showcase-sambungan-rapat.png',
-      imageAlt: 'Detail Sambungan Rapat Interlocking Ecosnap Kencana'
+      image: '/assets/roofing-walling/atap/ecosnap-showcase-card2.webp',
+      imageAlt: 'Detail Sambungan Rapat Interlocking Ecosnap Kencana',
+      fit: 'cover'
     },
     {
       id: 'showcase-3',
-      title: 'Pengikat kuat & ketahanan tinggi',
-      image: '/assets/roofing-walling/atap/ecosnap-showcase-pengikat-kuat.png',
-      imageAlt: 'Klip Pengikat Fixing Snap Ecosnap Kencana'
+      title: 'Pengikat kuat dan ketahanan tinggi',
+      image: '/assets/roofing-walling/atap/ecosnap-showcase-card3.webp',
+      imageAlt: 'Klip Pengikat Fixing Snap Ecosnap Kencana',
+      fit: 'cover'
     }
   ]
 

@@ -70,20 +70,23 @@ export const useKr3Product = () => {
     {
       id: 'showcase-1',
       title: 'Tampungan area atap efisien',
-      image: '/assets/roofing-walling/atap/kr3.png',
-      imageAlt: 'Atap KR3 760 Kencana'
+      image: '/assets/roofing-walling/atap/kr3-showcase-card1-tampungan.webp',
+      imageAlt: 'Atap KR3 760 Kencana',
+      fit: 'cover'
     },
     {
       id: 'showcase-2',
       title: 'Sambungan rapat antibocor',
-      image: '/assets/roofing-walling/atap/kr3-card-sambungan-clean.png',
-      imageAlt: 'Sistem Overlap KR3 760 Kencana'
+      image: '/assets/roofing-walling/atap/kr3-showcase-card2-sambungan.webp',
+      imageAlt: 'Sistem Overlap KR3 760 Kencana',
+      fit: 'cover'
     },
     {
       id: 'showcase-3',
       title: 'Daya alir optimal',
-      image: '/assets/roofing-walling/atap/kr3-card-dayaalir-clean.png',
-      imageAlt: 'Kekakuan Struktur KR3 760 Kencana'
+      image: '/assets/roofing-walling/atap/kr3-showcase-card3-dayaalir.webp',
+      imageAlt: 'Kekakuan Struktur KR3 760 Kencana',
+      fit: 'cover'
     }
   ]
 

@@ -55,6 +55,7 @@ export interface RoofingShowcaseItem {
   align?: 'left' | 'center' | 'right'
   layout?: 'image-left' | 'image-right' | 'image-top' | 'default'
   fit?: 'cover' | 'contain' | string
+  position?: string
   scale?: string
 }
 

@@ -68,21 +68,24 @@ export const useTrimlockProduct = () => {
   const showcaseItems: RoofingShowcaseItem[] = [
     {
       id: 'showcase-1',
-      title: 'Tampungan area atap luas',
-      image: '/assets/roofing-walling/atap/trimlock-card-tampungan-clean.png',
-      imageAlt: 'Atap Trimlock Kencana'
+      title: 'Tampungan area atap lebih luas',
+      image: '/assets/roofing-walling/atap/trimlock-showcase-card1.webp',
+      imageAlt: 'Atap Trimlock Kencana',
+      fit: 'cover'
     },
     {
       id: 'showcase-2',
-      title: 'Sambungan rapat antibocor',
-      image: '/assets/roofing-walling/atap/trimlock-card-sambungan-clean.png',
-      imageAlt: 'Sambungan Interlocking Trimlock Kencana'
+      title: 'Pengikat kuat dan ketahanan tinggi',
+      image: '/assets/roofing-walling/atap/trimlock-showcase-card2.webp',
+      imageAlt: 'Pengikat kuat dan ketahanan tinggi Trimlock Kencana',
+      fit: 'cover'
     },
     {
       id: 'showcase-3',
       title: 'Daya alir optimal',
-      image: '/assets/roofing-walling/atap/trimlock-card-dayaalir-clean.png',
-      imageAlt: 'Daya Alir Trimlock Kencana'
+      image: '/assets/roofing-walling/atap/trimlock-showcase-card3.webp',
+      imageAlt: 'Daya Alir Trimlock Kencana',
+      fit: 'cover'
     }
   ]
 

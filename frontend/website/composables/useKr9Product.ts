@@ -70,20 +70,23 @@ export const useKr9Product = () => {
     {
       id: 'showcase-1',
       title: 'Tampungan area atap rapat',
-      image: '/assets/roofing-walling/atap/kr9-card-tampungan-clean.png',
-      imageAlt: 'Atap KR9 680 Kencana'
+      image: '/assets/roofing-walling/atap/kr9-showcase-card1.webp',
+      imageAlt: 'Atap KR9 680 Kencana',
+      fit: 'cover'
     },
     {
       id: 'showcase-2',
       title: 'Sambungan rapat antibocor',
-      image: '/assets/roofing-walling/atap/kr9-card-sambungan-clean.png',
-      imageAlt: 'Sambungan Overlapping KR9 680 Kencana'
+      image: '/assets/roofing-walling/atap/kr9-showcase-card2.webp',
+      imageAlt: 'Sambungan Overlapping KR9 680 Kencana',
+      fit: 'cover'
     },
     {
       id: 'showcase-3',
       title: 'Daya alir optimal',
-      image: '/assets/roofing-walling/atap/kr9-card-dayaalir-clean.png',
-      imageAlt: 'Aplikasi KR9 680 Kencana'
+      image: '/assets/roofing-walling/atap/kr9-showcase-card3.webp',
+      imageAlt: 'Aplikasi KR9 680 Kencana',
+      fit: 'cover'
     }
   ]
 
