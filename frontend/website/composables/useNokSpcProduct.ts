@@ -74,7 +74,8 @@ export const useNokSpcProduct = () => {
       description:
         'Profil tekukan SPC (Special Profile Cap) memberikan momen inersia yang tinggi sehingga lembaran nok tidak mudah melengkung atau bergetar saat diterpa angin kencang.',
       image: '/assets/roofing-walling/aksesoris/nok-spc-showcase-card1.webp',
-      imageAlt: 'Nok SPC Kencana Profil Trapesium 3D'
+      imageAlt: 'Nok SPC Kencana Profil Trapesium 3D',
+      fit: 'cover'
     },
     {
       id: 'showcase-2',
@@ -83,7 +84,8 @@ export const useNokSpcProduct = () => {
       description:
         'Menutup celah di puncak atap secara rapat dan kuat, menjaga area bawah atap tetap kering, bersih, dan bebas bocor.',
       image: '/assets/roofing-walling/aksesoris/nok-spc-showcase-card2.webp',
-      imageAlt: 'Perspektif Penutup Puncak Nok SPC Kencana'
+      imageAlt: 'Perspektif Penutup Puncak Nok SPC Kencana',
+      fit: 'cover'
     },
     {
       id: 'showcase-3',
@@ -92,7 +94,8 @@ export const useNokSpcProduct = () => {
       description:
         'Profil tekukan khusus SPC meningkatkan daya tahan terhadap benturan dan getaran angin tanpa risiko berkarat.',
       image: '/assets/roofing-walling/aksesoris/nok-spc-showcase-card3.webp',
-      imageAlt: 'Tampak Muka Bubungan Nok SPC Kencana'
+      imageAlt: 'Tampak Muka Bubungan Nok SPC Kencana',
+      fit: 'cover'
     }
   ]
 

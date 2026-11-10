@@ -74,7 +74,8 @@ export const useNokAtapStandartProduct = () => {
       description:
         'Dengan bentang sayap 350 mm dan tinggi puncak 120 mm, Nok Standar KENCANA dapat menyesuaikan berbagai sudut kemiringan atap (15° hingga 45°), memberikan penutupan bubungan yang kedap dan serbaguna.',
       image: '/assets/roofing-walling/aksesoris/nok-standart-showcase-card1.webp',
-      imageAlt: 'Nok Standar Segitiga Kencana Sudut 3D'
+      imageAlt: 'Nok Standar Segitiga Kencana Sudut 3D',
+      fit: 'cover'
     },
     {
       id: 'showcase-2',
@@ -83,7 +84,8 @@ export const useNokAtapStandartProduct = () => {
       description:
         'Melindungi loteng dan plafon bangunan dari rembesan air hujan lebat disertai angin, sekaligus mencegah serangga dan hewan kecil bersarang di puncak atap.',
       image: '/assets/roofing-walling/aksesoris/nok-standart-showcase-card2.webp',
-      imageAlt: 'Profil Kemiringan Puncak Nok Standar Kencana'
+      imageAlt: 'Profil Kemiringan Puncak Nok Standar Kencana',
+      fit: 'cover'
     },
     {
       id: 'showcase-3',
@@ -92,7 +94,8 @@ export const useNokAtapStandartProduct = () => {
       description:
         'Lapisan Zinium memberikan perlindungan jangka panjang terhadap karat dan korosi asam hujan di wilayah tropis Indonesia.',
       image: '/assets/roofing-walling/aksesoris/nok-standart-showcase-card3.webp',
-      imageAlt: 'Tekstur Permukaan Zinium Nok Standar Kencana'
+      imageAlt: 'Tekstur Permukaan Zinium Nok Standar Kencana',
+      fit: 'cover'
     }
   ]
 

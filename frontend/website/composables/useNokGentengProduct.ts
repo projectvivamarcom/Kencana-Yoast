@@ -74,7 +74,8 @@ export const useNokGentengProduct = () => {
       description:
         'Bentuk sudut dan sayap nok yang disesuaikan secara akurat dengan kemiringan atap genteng metal, memberikan kerapatan sempurna pada pertemuan puncak serta jurai luar bangunan hunian.',
       image: '/assets/roofing-walling/aksesoris/nok-genteng-showcase-card1.webp',
-      imageAlt: 'Nok Genteng Kencana Profil Memanjang 3D'
+      imageAlt: 'Nok Genteng Kencana Profil Memanjang 3D',
+      fit: 'cover'
     },
     {
       id: 'showcase-2',
@@ -83,7 +84,8 @@ export const useNokGentengProduct = () => {
       description:
         'Mencegah air hujan angin menerobos ke bagian bawah rangka atap sekaligus mempercantik garis estetika arsitektur mahkota atap bangunan Anda.',
       image: '/assets/roofing-walling/aksesoris/nok-genteng-showcase-card2.webp',
-      imageAlt: 'Elevasi Puncak Nok Genteng Kencana'
+      imageAlt: 'Elevasi Puncak Nok Genteng Kencana',
+      fit: 'cover'
     },
     {
       id: 'showcase-3',
@@ -92,7 +94,8 @@ export const useNokGentengProduct = () => {
       description:
         'Menyatu rapi dengan garis lekuk genteng metal menghadirkan mahkota atap hunian yang kokoh, elegan, dan tahan bocor seumur bangunan.',
       image: '/assets/roofing-walling/aksesoris/nok-genteng-showcase-card3.webp',
-      imageAlt: 'Detail Flange Lekukan Nok Genteng Kencana'
+      imageAlt: 'Detail Flange Lekukan Nok Genteng Kencana',
+      fit: 'cover'
     }
   ]
 

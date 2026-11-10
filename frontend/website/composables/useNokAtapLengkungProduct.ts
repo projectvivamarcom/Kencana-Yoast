@@ -74,7 +74,8 @@ export const useNokAtapLengkungProduct = () => {
       description:
         'Dibuat dengan teknologi crimping presisi tinggi, Nok Atap Lengkung dirancang khusus untuk mengikuti lekukan bidang atap busur tanpa perlu dipaksa atau ditekuk manual di lapangan, menjamin hasil rapi dan kedap air.',
       image: '/assets/roofing-walling/aksesoris/atap-lengkung-showcase-card1.webp',
-      imageAlt: 'Nok Atap Lengkung Kencana Profil Busur Lengkung'
+      imageAlt: 'Nok Atap Lengkung Kencana Profil Busur Lengkung',
+      fit: 'cover'
     },
     {
       id: 'showcase-2',
@@ -83,7 +84,8 @@ export const useNokAtapLengkungProduct = () => {
       description:
         'Memberikan perlindungan optimal pada puncak kubah dan kanopi lengkung dari terpaan angin badai dan tempias air hujan deras.',
       image: '/assets/roofing-walling/aksesoris/atap-lengkung-showcase-card2.webp',
-      imageAlt: 'Perspektif 3D Lembaran Lengkung Kencana'
+      imageAlt: 'Perspektif 3D Lembaran Lengkung Kencana',
+      fit: 'cover'
     },
     {
       id: 'showcase-3',
@@ -92,7 +94,8 @@ export const useNokAtapLengkungProduct = () => {
       description:
         'Terpasang sempurna mengikuti lengkungan atap kanopi dan gedung tanpa celah, memberikan perlindungan cuaca maksimal serta estetika modern.',
       image: '/assets/roofing-walling/aksesoris/atap-lengkung-showcase-card3.webp',
-      imageAlt: 'Detail Gelombang Crimping Nok Atap Lengkung Kencana'
+      imageAlt: 'Detail Gelombang Crimping Nok Atap Lengkung Kencana',
+      fit: 'cover'
     }
   ]
 

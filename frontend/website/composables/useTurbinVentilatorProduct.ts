@@ -94,7 +94,8 @@ export const useTurbinVentilatorProduct = () => {
       description:
         'Bekerja secara otomatis memanfaatkan perbedaan tekanan termal (thermosiphon) dan hembusan angin luar untuk memutar sirip turbin, mengeluarkan hawa panas dan polutan udara secara terus menerus.',
       image: '/assets/roofing-walling/aksesoris/turbin-ventilator-showcase-card1.webp',
-      imageAlt: 'Turbin Ventilator Kencana Unit Lengkap'
+      imageAlt: 'Turbin Ventilator Kencana Unit Lengkap',
+      fit: 'cover'
     },
     {
       id: 'showcase-2',
@@ -103,7 +104,8 @@ export const useTurbinVentilatorProduct = () => {
       description:
         'Membantu meningkatkan produktivitas kerja dengan menciptakan lingkungan kerja pabrik atau gudang yang sejuk, kering, dan bebas dari pengap.',
       image: '/assets/roofing-walling/aksesoris/turbin-ventilator-showcase-card2.webp',
-      imageAlt: 'Sirip Lengkung Kincir Turbin Ventilator Kencana'
+      imageAlt: 'Sirip Lengkung Kincir Turbin Ventilator Kencana',
+      fit: 'cover'
     },
     {
       id: 'showcase-3',
@@ -112,7 +114,8 @@ export const useTurbinVentilatorProduct = () => {
       description:
         'Material aluminium tahan cuaca dengan sistem putaran bearing kedap debu dan air, berputar hening tanpa suara bising.',
       image: '/assets/roofing-walling/aksesoris/turbin-ventilator-showcase-card3.webp',
-      imageAlt: 'Turbin Ventilator Aluminium Kencana 3D'
+      imageAlt: 'Turbin Ventilator Aluminium Kencana 3D',
+      fit: 'cover'
     }
   ]
 

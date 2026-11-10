@@ -74,7 +74,8 @@ export const useNokBulatProduct = () => {
       description:
         'Bentuk setengah lingkaran yang halus tidak hanya menambah keindahan atap tetapi juga meminimalkan hambatan angin badai, menjadikannya pilihan sangat aman bagi wilayah pesisir dan dataran tinggi.',
       image: '/assets/roofing-walling/aksesoris/nok-bulat-showcase-card1.webp',
-      imageAlt: 'Nok Bulat Kencana Tampak Lengkung Busur'
+      imageAlt: 'Nok Bulat Kencana Tampak Lengkung Busur',
+      fit: 'cover'
     },
     {
       id: 'showcase-2',
@@ -83,7 +84,8 @@ export const useNokBulatProduct = () => {
       description:
         'Sistem tumpangan presisi antar-lembaran nok bulat memastikan tidak ada celah air merembes masuk ke bagian loteng atau plafon bangunan.',
       image: '/assets/roofing-walling/aksesoris/nok-bulat-showcase-card2.webp',
-      imageAlt: 'Profil Memanjang Bertingkat Nok Bulat Kencana'
+      imageAlt: 'Profil Memanjang Bertingkat Nok Bulat Kencana',
+      fit: 'cover'
     },
     {
       id: 'showcase-3',
@@ -92,7 +94,8 @@ export const useNokBulatProduct = () => {
       description:
         'Memberikan sentuhan arsitektur mewah pada puncak atap dengan ketahanan anti korosi unggul dari baja Zinium.',
       image: '/assets/roofing-walling/aksesoris/nok-bulat-showcase-card3.webp',
-      imageAlt: 'Nok Bulat Kencana Sudut Perspektif 3D'
+      imageAlt: 'Nok Bulat Kencana Sudut Perspektif 3D',
+      fit: 'cover'
     }
   ]
 

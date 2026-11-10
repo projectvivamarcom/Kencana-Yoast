@@ -74,7 +74,8 @@ export const useNokCroppingProduct = () => {
       description:
         'Didesain presisi dengan lekukan cropping yang mengikuti kontur puncak lembaran atap, menutup sempurna ruang celah dari terpaan angin badai dan tempias air hujan deras.',
       image: '/assets/roofing-walling/aksesoris/nok-cropping-showcase-card1.webp',
-      imageAlt: 'Nok Cropping Kencana Profil Presisi 3D'
+      imageAlt: 'Nok Cropping Kencana Profil Presisi 3D',
+      fit: 'cover'
     },
     {
       id: 'showcase-2',
@@ -83,7 +84,8 @@ export const useNokCroppingProduct = () => {
       description:
         'Terbuat dari material baja paduan seng-aluminium Zinium berkualitas tinggi yang tahan terhadap paparan cuaca tropis ekstrem, panas matahari, dan asam air hujan.',
       image: '/assets/roofing-walling/aksesoris/nok-cropping-showcase-card2.webp',
-      imageAlt: 'Detail Sudut Puncak Nok Cropping Kencana'
+      imageAlt: 'Detail Sudut Puncak Nok Cropping Kencana',
+      fit: 'cover'
     },
     {
       id: 'showcase-3',
@@ -92,7 +94,8 @@ export const useNokCroppingProduct = () => {
       description:
         'Menutup sempurna celah gelombang atap seng/baja ringan sehingga bebas dari tempias angin kencang dan rembesan air.',
       image: '/assets/roofing-walling/aksesoris/nok-cropping-showcase-card3.webp',
-      imageAlt: 'Lekukan Cropping Puncak Nok Cropping Kencana'
+      imageAlt: 'Lekukan Cropping Puncak Nok Cropping Kencana',
+      fit: 'cover'
     }
   ]
 
