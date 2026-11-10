@@ -81,8 +81,9 @@ export const useGentengRockyProduct = () => {
       title: 'Meredam suara dan panas',
       description:
         'Lapisan butiran batu alam alami yang terikat kuat pada permukaan baja Zinium secara efektif mereduksi kebisingan rintik hujan lebat tropis serta menahan radiasi panas matahari, membuat ruangan di bawahnya jauh lebih sejuk dan hening.',
-      image: '/assets/roofing-walling/genteng/genteng-rocky-card-tampungan-clean.png',
-      imageAlt: 'Genteng Metal Pasir Rocky Kencana'
+      image: '/assets/roofing-walling/genteng/genteng-rocky-showcase-card1.webp',
+      imageAlt: 'Genteng Metal Pasir Rocky Kencana',
+      fit: 'cover'
     },
     {
       id: 'showcase-2',
@@ -90,8 +91,9 @@ export const useGentengRockyProduct = () => {
       title: 'Tampungan air lebih luas',
       description:
         'Kombinasi lekukan gelombang yang mampu menampung debit air hujan berkapasitas tinggi serta sistem overlap dengan alur kapiler ganda menjamin atap bebas rembesan dan tidak bocor dalam kondisi cuaca paling ekstrem sekalipun.',
-      image: '/assets/roofing-walling/genteng/genteng-rocky-card-sambungan-clean.png',
-      imageAlt: 'Sambungan Kedap Air Genteng Rocky Kencana'
+      image: '/assets/roofing-walling/genteng/genteng-rocky-showcase-card2.webp',
+      imageAlt: 'Sambungan Kedap Air Genteng Rocky Kencana',
+      fit: 'cover'
     },
     {
       id: 'showcase-3',
@@ -99,8 +101,9 @@ export const useGentengRockyProduct = () => {
       title: 'Kokoh menahan beban air',
       description:
         'Struktur profil berkarakter kuat memberikan ketahanan terhadap beban lentur dan benturan, dilapisi Zinium berkualitas tinggi yang anti karat.',
-      image: '/assets/roofing-walling/genteng/genteng-rocky-card-dayaalir-clean.png',
-      imageAlt: 'Daya Alir dan Bentuk Gelombang Genteng Rocky Kencana'
+      image: '/assets/roofing-walling/genteng/genteng-rocky-showcase-card3.webp',
+      imageAlt: 'Daya Alir dan Bentuk Gelombang Genteng Rocky Kencana',
+      fit: 'cover'
     }
   ]
 

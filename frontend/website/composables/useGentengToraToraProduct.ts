@@ -81,8 +81,9 @@ export const useGentengToraToraProduct = () => {
       title: 'Tampungan area atap lebih luas',
       description:
         'Memiliki profil lengkung gelombang dengan kedalaman 25 mm, Genteng Tora-Tora KENCANA memberikan kapasitas tampung dan laju alir air hujan terbesar untuk mencegah luapan air pada bidang atap luas di musim hujan tropis.',
-      image: '/assets/roofing-walling/genteng/genteng-toratora-card-tampungan-clean.png',
-      imageAlt: 'Detail Profil Gelombang Genteng Tora-Tora Kencana'
+      image: '/assets/roofing-walling/genteng/genteng-toratora-showcase-card1.webp',
+      imageAlt: 'Detail Profil Gelombang Genteng Tora-Tora Kencana',
+      fit: 'cover'
     },
     {
       id: 'showcase-2',
@@ -90,8 +91,9 @@ export const useGentengToraToraProduct = () => {
       title: 'Memiliki profil yang ringan',
       description:
         'Desain alur kapiler interlocking presisi tinggi pada sambungan samping menahan tekanan angin kencang sekaligus menghentikan penetrasi air kapiler, menjadikan atap hunian terlindungi sempurna.',
-      image: '/assets/roofing-walling/genteng/genteng-toratora-card-sambungan-clean.png',
-      imageAlt: 'Sambungan Overlap Genteng Tora-Tora Kencana'
+      image: '/assets/roofing-walling/genteng/genteng-toratora-showcase-card2.webp',
+      imageAlt: 'Sambungan Overlap Genteng Tora-Tora Kencana',
+      fit: 'cover'
     },
     {
       id: 'showcase-3',
@@ -99,8 +101,9 @@ export const useGentengToraToraProduct = () => {
       title: 'Daya alir optimal',
       description:
         'Kombinasi lekuk gelombang dalam yang kokoh dengan baja paduan Zinium memberikan kekuatan mekanis tinggi sekaligus perlindungan terhadap karat.',
-      image: '/assets/roofing-walling/genteng/genteng-toratora-card-dayaalir-clean.png',
-      imageAlt: 'Daya Alir Genteng Tora-Tora Kencana'
+      image: '/assets/roofing-walling/genteng/genteng-toratora-showcase-card3.webp',
+      imageAlt: 'Daya Alir Genteng Tora-Tora Kencana',
+      fit: 'cover'
     }
   ]
 

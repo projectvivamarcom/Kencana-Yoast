@@ -81,8 +81,9 @@ export const useGentengKlasikProduct = () => {
       title: 'Meredam suara dan panas',
       description:
         'Dengan berat hanya 1/10 dari genteng beton atau keramik konvensional, Genteng Klasik KENCANA meringankan beban konstruksi bangunan secara signifikan, menjadikannya sangat aman untuk struktur di zona rawan gempa maupun tanah gambut.',
-      image: '/assets/roofing-walling/genteng/genteng-klasik-card-tampungan-clean.png',
-      imageAlt: 'Detail Profil Gelombang Genteng Klasik Kencana'
+      image: '/assets/roofing-walling/genteng/genteng-klasik-showcase-card1.webp',
+      imageAlt: 'Detail Profil Gelombang Genteng Klasik Kencana',
+      fit: 'cover'
     },
     {
       id: 'showcase-2',
@@ -90,8 +91,9 @@ export const useGentengKlasikProduct = () => {
       title: 'Tampungan air lebih luas',
       description:
         'Menggabungkan keindahan lekuk atap tradisional Nusantara dengan keandalan teknologi pelipatan baja modern dan alur kapiler samping yang memutus rembesan air hujan akibat daya hisap kapilaritas.',
-      image: '/assets/roofing-walling/genteng/genteng-klasik-card-sambungan-clean.png',
-      imageAlt: 'Sambungan Interlocking Genteng Klasik Kencana'
+      image: '/assets/roofing-walling/genteng/genteng-klasik-showcase-card2.webp',
+      imageAlt: 'Sambungan Interlocking Genteng Klasik Kencana',
+      fit: 'cover'
     },
     {
       id: 'showcase-3',
@@ -99,8 +101,9 @@ export const useGentengKlasikProduct = () => {
       title: 'Kokoh menahan beban air',
       description:
         'Hadir dengan lekukan khas genteng tradisional nusantara berpadu baja lapis seng-aluminium kualitas prima yang anti bocor dan tahan korosi puluhan tahun.',
-      image: '/assets/roofing-walling/genteng/genteng-klasik-card-dayaalir-clean.png',
-      imageAlt: 'Daya Alir Genteng Klasik Kencana'
+      image: '/assets/roofing-walling/genteng/genteng-klasik-showcase-card3.webp',
+      imageAlt: 'Daya Alir Genteng Klasik Kencana',
+      fit: 'cover'
     }
   ]
 

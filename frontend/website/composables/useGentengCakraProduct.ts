@@ -78,20 +78,22 @@ export const useGentengCakraProduct = () => {
     {
       id: 'showcase-1',
       badge: 'Multi-Wave Capacity',
-      title: 'Tampungan area atap lebih luas',
+      title: 'Profil gelombang ekstra kuat',
       description:
         'Memiliki banyak gelombang simetris yang memperkuat kekakuan lembaran genteng dalam menampung debit curah hujan deras tropis dan mencegah terjadinya luapan air.',
-      image: '/assets/roofing-walling/genteng/genteng-cakra-card-tampungan-clean.png',
-      imageAlt: 'Detail Profil Gelombang Genteng Cakra Kencana'
+      image: '/assets/roofing-walling/genteng/genteng-cakra-showcase-card1.webp',
+      imageAlt: 'Detail Profil Gelombang Genteng Cakra Kencana',
+      fit: 'cover'
     },
     {
       id: 'showcase-2',
       badge: 'Alur Kapiler Ganda',
-      title: 'Profil gelombang ekstra kuat',
+      title: 'Sambungan rapat antibocor',
       description:
         'Dilengkapi alur kapiler interlocking presisi tinggi pada bagian sambungan samping, memastikan tidak ada celah air merembes bahkan saat diterpa angin kencang.',
-      image: '/assets/roofing-walling/genteng/genteng-cakra-card-sambungan-clean.png',
-      imageAlt: 'Sambungan Overlap Genteng Cakra Kencana'
+      image: '/assets/roofing-walling/genteng/genteng-cakra-showcase-card2.webp',
+      imageAlt: 'Sambungan Overlap Genteng Cakra Kencana',
+      fit: 'cover'
     },
     {
       id: 'showcase-3',
@@ -99,8 +101,9 @@ export const useGentengCakraProduct = () => {
       title: 'Daya alir optimal',
       description:
         'Dibuat dengan bahan dasar baja lapis Zinium berkekuatan tinggi yang tahan terhadap cuaca ekstrem serta tidak membebani struktur konstruksi atap bangunan.',
-      image: '/assets/roofing-walling/genteng/genteng-cakra-card-dayaalir-clean.png',
-      imageAlt: 'Daya Alir Genteng Cakra Kencana'
+      image: '/assets/roofing-walling/genteng/genteng-cakra-showcase-card3.webp',
+      imageAlt: 'Daya Alir Genteng Cakra Kencana',
+      fit: 'cover'
     }
   ]
 
