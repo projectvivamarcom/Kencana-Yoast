@@ -1,9 +1,7 @@
 <script setup lang="ts">
-import { ref, computed } from 'vue'
-import { ZoomIn } from 'lucide-vue-next'
+import { computed } from 'vue'
 import { useI18n } from '~/composables/useI18n'
 import { translateProductText } from '~/utils/productTranslations'
-import ShowcaseZoomModal from '~/components/product/ShowcaseZoomModal.vue'
 
 const { t, locale } = useI18n()
 
@@ -81,16 +79,7 @@ const resolvedShowcase = computed(() => {
   return defaultShowcaseItems.value
 })
 
-// Modal Lightbox state for deep inspection of product details
-const activeModalItem = ref<ShowcaseItem | null>(null)
 
-const openModal = (item: ShowcaseItem) => {
-  activeModalItem.value = item
-}
-
-const closeModal = () => {
-  activeModalItem.value = null
-}
 </script>
 
 <template>
@@ -130,21 +119,12 @@ const closeModal = () => {
         <div v-if="resolvedShowcase.length >= 3" class="grid grid-cols-1 lg:grid-cols-12 gap-3 sm:gap-4 lg:gap-5 items-stretch">
           <!-- Featured Card (Left: 7 cols) -->
           <div
-            class="lg:col-span-7 bg-white rounded-2xl sm:rounded-3xl border border-slate-200/90 shadow-xs hover:shadow-md transition-all flex flex-col h-[280px] sm:h-[340px] lg:h-[400px] group overflow-hidden cursor-pointer"
-            @click="openModal(resolvedShowcase[0])"
+            class="lg:col-span-7 bg-white rounded-2xl sm:rounded-3xl border border-slate-200/90 shadow-xs hover:shadow-md transition-all flex flex-col h-[280px] sm:h-[340px] lg:h-[400px] group overflow-hidden"
           >
             <div
               class="relative w-full flex-1 min-h-0 flex items-center justify-center overflow-hidden bg-slate-50/50"
               :class="resolvedShowcase[0].fit === 'cover' ? '' : 'p-4 sm:p-6 lg:p-7'"
             >
-              <!-- Hover Zoom Indicator Badge -->
-              <div class="absolute top-3 right-3 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none z-10">
-                <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white/95 backdrop-blur-xs text-slate-700 text-[11px] font-medium shadow-xs border border-slate-200/80">
-                  <ZoomIn class="w-3 h-3 text-red-600" />
-                  <span>{{ locale === 'en' ? 'Zoom Detail' : 'Perbesar Detail' }}</span>
-                </span>
-              </div>
-
               <!-- Product Image with Natural Proportions -->
               <img
                 :src="resolvedShowcase[0].image"
@@ -163,9 +143,6 @@ const closeModal = () => {
               <h4 class="text-xs sm:text-[13px] lg:text-sm font-medium text-slate-800 leading-snug truncate">
                 {{ translateProductText(resolvedShowcase[0].title, locale) }}
               </h4>
-              <span class="text-xs text-slate-400 group-hover:text-red-600 transition-colors inline-flex items-center gap-1 shrink-0 ml-2">
-                <ZoomIn class="w-3.5 h-3.5" />
-              </span>
             </div>
           </div>
 
@@ -174,21 +151,12 @@ const closeModal = () => {
             <div
               v-for="(item, idx) in resolvedShowcase.slice(1, 3)"
               :key="idx"
-              class="bg-white rounded-xl sm:rounded-2xl border border-slate-200/90 shadow-xs hover:shadow-md transition-all flex flex-col flex-1 h-[180px] sm:h-[210px] lg:h-auto min-h-0 group overflow-hidden cursor-pointer"
-              @click="openModal(item)"
+              class="bg-white rounded-xl sm:rounded-2xl border border-slate-200/90 shadow-xs hover:shadow-md transition-all flex flex-col flex-1 h-[180px] sm:h-[210px] lg:h-auto min-h-0 group overflow-hidden"
             >
               <div
                 class="relative w-full flex-1 min-h-0 flex items-center justify-center overflow-hidden bg-slate-50/50"
                 :class="item.fit === 'cover' ? '' : 'p-3 sm:p-4'"
               >
-                <!-- Hover Zoom Indicator Badge -->
-                <div class="absolute top-2 right-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none z-10">
-                  <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-white/95 backdrop-blur-xs text-slate-700 text-[10px] font-medium shadow-xs border border-slate-200/80">
-                    <ZoomIn class="w-2.5 h-2.5 text-red-600" />
-                    <span>{{ locale === 'en' ? 'Zoom' : 'Perbesar' }}</span>
-                  </span>
-                </div>
-
                 <img
                   :src="item.image"
                   :alt="item.imageAlt || item.title"
@@ -206,9 +174,6 @@ const closeModal = () => {
                 <h4 class="text-xs sm:text-[13px] lg:text-sm font-medium text-slate-800 leading-snug line-clamp-2 text-center sm:text-left">
                   {{ translateProductText(item.title, locale) }}
                 </h4>
-                <span class="text-xs text-slate-400 group-hover:text-red-600 transition-colors inline-flex items-center gap-1 shrink-0 ml-2">
-                  <ZoomIn class="w-3.5 h-3.5" />
-                </span>
               </div>
             </div>
           </div>
@@ -219,21 +184,12 @@ const closeModal = () => {
           <div
             v-for="(item, idx) in resolvedShowcase"
             :key="idx"
-            class="bg-white rounded-xl sm:rounded-2xl lg:rounded-3xl border border-slate-200/90 shadow-xs hover:shadow-md transition-all flex flex-col justify-between group overflow-hidden cursor-pointer"
-            @click="openModal(item)"
+            class="bg-white rounded-xl sm:rounded-2xl lg:rounded-3xl border border-slate-200/90 shadow-xs hover:shadow-md transition-all flex flex-col justify-between group overflow-hidden"
           >
             <div
               class="relative w-full h-[180px] sm:h-[240px] lg:h-[300px] flex items-center justify-center overflow-hidden bg-slate-50/50"
               :class="item.fit === 'cover' ? '' : 'p-3 sm:p-5'"
             >
-              <!-- Hover Zoom Indicator Badge -->
-              <div class="absolute top-2.5 right-2.5 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none z-10">
-                <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-white/95 backdrop-blur-xs text-slate-700 text-[10px] font-medium shadow-xs border border-slate-200/80">
-                  <ZoomIn class="w-2.5 h-2.5 text-red-600" />
-                  <span>{{ locale === 'en' ? 'Zoom' : 'Perbesar' }}</span>
-                </span>
-              </div>
-
               <img
                 :src="item.image"
                 :alt="item.imageAlt || item.title"
@@ -251,16 +207,10 @@ const closeModal = () => {
               <h4 class="text-xs sm:text-base lg:text-lg font-normal text-slate-800 leading-snug text-center line-clamp-2">
                 {{ translateProductText(item.title, locale) }}
               </h4>
-              <span class="text-xs text-slate-400 group-hover:text-red-600 transition-colors inline-flex items-center gap-1 shrink-0 ml-2">
-                <ZoomIn class="w-3.5 h-3.5" />
-              </span>
             </div>
           </div>
         </div>
       </div>
     </div>
-
-    <!-- 3. Interactive Detail Product Zoom Lightbox Modal -->
-    <ShowcaseZoomModal :item="activeModalItem" @close="closeModal" />
   </section>
 </template>
