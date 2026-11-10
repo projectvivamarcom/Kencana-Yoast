@@ -74,19 +74,22 @@ export const useRengProduct = () => {
       id: 'showcase-1',
       title: isEn.value ? 'Prevents tile slippage with sturdy seating' : 'Dudukan genteng lebih stabil',
       image: '/assets/struktural/showcase-reng-tak-merosot.webp',
-      imageAlt: isEn.value ? 'Prevents roof tiles from slipping KENCANA Batten' : 'Membuat genteng tidak mudah merosot'
+      imageAlt: isEn.value ? 'Prevents roof tiles from slipping KENCANA Batten' : 'Membuat genteng tidak mudah merosot',
+      fit: 'cover'
     },
     {
       id: 'showcase-2',
-      title: isEn.value ? 'Aluminium-Zinc (AZ) 100 Coated' : 'Profil asiemtris presisi',
+      title: isEn.value ? 'Aluminium-Zinc (AZ) 100 Coated' : 'Profil asimetris presisi',
       image: '/assets/struktural/showcase-reng-az100.webp',
-      imageAlt: isEn.value ? 'Aluminium-Zinc (AZ) 100 Coated' : 'Berlapis Aluminium-Zinc (AZ) 100'
+      imageAlt: isEn.value ? 'Aluminium-Zinc (AZ) 100 Coated' : 'Berlapis Aluminium-Zinc (AZ) 100',
+      fit: 'cover'
     },
     {
       id: 'showcase-3',
       title: isEn.value ? 'Rust Resistant' : 'Struktur reng kokoh',
       image: '/assets/struktural/showcase-reng-tahan-karat.webp',
-      imageAlt: isEn.value ? 'Rust Resistant Zinium Steel' : 'Tahan karat'
+      imageAlt: isEn.value ? 'Rust Resistant Zinium Steel' : 'Tahan karat',
+      fit: 'cover'
     }
   ])
 

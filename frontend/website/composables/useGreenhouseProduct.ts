@@ -152,7 +152,8 @@ export function useGreenhouseProduct() {
           ? 'The zig-zag spring wire locking system grips UV plastic and shading nets uniformly, evenly, and slip-free without puncturing the plastic sheet.'
           : 'Sistem kuncian kawat spring wire zig-zag mencengkeram lembaran plastik UV dan paranet secara seragam, merata, dan bebas selip tanpa melubangi lembaran plastik.',
         image: '/assets/greenhouse/spring-clip-detail-cengkraman.webp',
-        imageAlt: isEn ? 'Stronger Grip Spring Clip' : 'Cengkraman Lebih Kuat Spring Clip'
+        imageAlt: isEn ? 'Stronger Grip Spring Clip' : 'Cengkraman Lebih Kuat Spring Clip',
+        fit: 'cover'
       },
       {
         id: 'pemasangan-efisien',
@@ -162,7 +163,8 @@ export function useGreenhouseProduct() {
           ? 'U-channel profile with precision lock ridges makes it easy to install on greenhouse post frames or curved purlins with drilling screws.'
           : 'Profil kanal U dengan lekukan kuncian presisi memudahkan pemasangan ke rangka tiang maupun gording lengkung greenhouse dengan drilling screw.',
         image: '/assets/greenhouse/spring-clip-detail-pemasangan.webp',
-        imageAlt: isEn ? 'Efficient Installation Spring Clip' : 'Pemasangan Efisien Spring Clip'
+        imageAlt: isEn ? 'Efficient Installation Spring Clip' : 'Pemasangan Efisien Spring Clip',
+        fit: 'cover'
       },
       {
         id: 'tahan-karat',
@@ -172,7 +174,8 @@ export function useGreenhouseProduct() {
           ? 'Zinium Zinc-Aluminium coated steel material withstands high humidity, greenhouse condensation mist, and agricultural chemical fertilizer sprays.'
           : 'Bahan baja lapis Zinc-Aluminium Zinium tahan terhadap kelembapan tinggi, kabut embun greenhouse, dan semprotan pupuk kimia pertanian.',
         image: '/assets/greenhouse/spring-clip-detail-tahan-karat.webp',
-        imageAlt: isEn ? 'Rust Resistant Spring Clip' : 'Tahan Karat Spring Clip'
+        imageAlt: isEn ? 'Rust Resistant Spring Clip' : 'Tahan Karat Spring Clip',
+        fit: 'cover'
       }
     ]
   })

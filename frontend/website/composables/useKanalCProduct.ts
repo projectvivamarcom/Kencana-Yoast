@@ -35,26 +35,28 @@ export const useKanalCProduct = () => {
 
   const colorSwatches: ColorSwatchItem[] = getNeutralColorSwatches()
 
-  // Showcase items (replacing anatomy image with text - 3 HTML cards)
   // Showcase items matching Excel (3 HTML cards)
   const showcaseItems = [
     {
       id: 'showcase-1',
       title: 'Profil C presisi',
       image: '/assets/struktural/showcase-kanal-c-kokoh.webp',
-      imageAlt: 'Struktur lebih kokoh Kanal C KENCANA'
+      imageAlt: 'Struktur lebih kokoh Kanal C KENCANA',
+      fit: 'cover'
     },
     {
       id: 'showcase-2',
       title: 'Lapisan pelindung optimal',
       image: '/assets/struktural/showcase-kanal-c-az100.webp',
-      imageAlt: 'Berlapis Aluminium-Zinc (AZ) 100'
+      imageAlt: 'Berlapis Aluminium-Zinc (AZ) 100',
+      fit: 'cover'
     },
     {
       id: 'showcase-3',
       title: 'Struktur rangka kokoh',
       image: '/assets/struktural/showcase-kanal-c-tahan-karat.webp',
-      imageAlt: 'Tahan karat'
+      imageAlt: 'Tahan karat',
+      fit: 'cover'
     }
   ]
 
