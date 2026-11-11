@@ -180,21 +180,21 @@ const currentArticle = computed(() => {
   if (found) {
     if (dynamicArticleDetail.value) {
       const d = dynamicArticleDetail.value
-      const enContent = isEn ? ((articlesContentEn as Record<string, string>)[slug] || dynamicEnglishContent.value) : null
+      const enContent = isEn ? (d.content_en || (articlesContentEn as Record<string, string>)[slug] || dynamicEnglishContent.value) : null
       return {
         ...found,
-        title: isEn ? found.title : (d.title || found.title),
-        content: enContent || (isEn ? found.content : (d.content || found.content)),
+        title: isEn ? (d.title_en || found.title) : (d.title || found.title),
+        content: enContent || (isEn ? (d.content_en || found.content) : (d.content || found.content)),
         author: isEn ? (found.author || 'Kencana Editorial Team') : (d.author || found.author),
         readTime: isEn ? (found.readTime || '3 min read') : (d.read_time || found.readTime),
         image: d.image || d.og_image || found.image,
-        excerpt: isEn ? found.excerpt : (d.excerpt || found.excerpt),
+        excerpt: isEn ? (d.excerpt_en || found.excerpt) : (d.excerpt || found.excerpt),
         seo: {
           ...found.seo,
-          title: isEn ? found.seo?.title : (d.seo_title || d.title || found.seo?.title),
-          description: isEn ? found.seo?.description : (d.meta_description || d.excerpt || found.seo?.description),
-          og_title: isEn ? found.seo?.og_title : (d.og_title || d.title || found.seo?.og_title),
-          og_description: isEn ? found.seo?.og_description : (d.og_description || d.excerpt || found.seo?.og_description),
+          title: isEn ? (d.seo_title_en || found.seo?.title) : (d.seo_title || d.title || found.seo?.title),
+          description: isEn ? (d.meta_description_en || found.seo?.description) : (d.meta_description || d.excerpt || found.seo?.description),
+          og_title: isEn ? (d.og_title_en || d.title_en || found.seo?.og_title) : (d.og_title || d.title || found.seo?.og_title),
+          og_description: isEn ? (d.og_description_en || d.excerpt_en || found.seo?.og_description) : (d.og_description || d.excerpt || found.seo?.og_description),
           og_image: d.og_image || d.image || found.seo?.og_image
         }
       }
@@ -205,9 +205,9 @@ const currentArticle = computed(() => {
   // 2b. Jika tidak ditemukan di getArticleBySlug tapi ada di dynamicArticleDetail (artikel baru / slug hasil edit)
   if (dynamicArticleDetail.value) {
     const d = dynamicArticleDetail.value
-    const enContent = isEn ? ((articlesContentEn as Record<string, string>)[slug] || dynamicEnglishContent.value) : null
-    const articleTitle = d.title || (isEn ? 'News & Articles' : 'Berita & Artikel')
-    const articleExcerpt = d.excerpt || ''
+    const enContent = isEn ? (d.content_en || (articlesContentEn as Record<string, string>)[slug] || dynamicEnglishContent.value) : null
+    const articleTitle = isEn ? (d.title_en || d.title || 'News & Articles') : (d.title || 'Berita & Artikel')
+    const articleExcerpt = isEn ? (d.excerpt_en || d.excerpt || '') : (d.excerpt || '')
     return {
       id: d.id || 0,
       slug: d.slug || slug,
@@ -221,18 +221,18 @@ const currentArticle = computed(() => {
       readTime: isEn ? '3 min read' : (d.read_time || '3 menit'),
       image: d.image || d.og_image || '',
       seo: {
-        title: d.seo_title || articleTitle,
-        description: d.meta_description || articleExcerpt,
-        focus_keyword: d.focus_keyword || '',
+        title: isEn ? (d.seo_title_en || `${articleTitle} | KENCANA Indonesia`) : (d.seo_title || articleTitle),
+        description: isEn ? (d.meta_description_en || articleExcerpt) : (d.meta_description || articleExcerpt),
+        focus_keyword: isEn ? (d.focus_keyword_en || d.focus_keyword || '') : (d.focus_keyword || ''),
         robots_index: d.robots_index || 'index',
         robots_follow: d.robots_follow || 'follow',
         schema_article_type: d.schema_article_type || 'Article',
         schema_page_type: d.schema_page_type || 'WebPage',
-        og_title: d.og_title || articleTitle,
-        og_description: d.og_description || articleExcerpt,
+        og_title: isEn ? (d.og_title_en || articleTitle) : (d.og_title || articleTitle),
+        og_description: isEn ? (d.og_description_en || articleExcerpt) : (d.og_description || articleExcerpt),
         og_image: d.og_image || d.image || '',
-        twitter_title: d.twitter_title || articleTitle,
-        twitter_description: d.twitter_description || articleExcerpt,
+        twitter_title: isEn ? (d.twitter_title_en || articleTitle) : (d.twitter_title || articleTitle),
+        twitter_description: isEn ? (d.twitter_description_en || articleExcerpt) : (d.twitter_description || articleExcerpt),
         twitter_image: d.twitter_image || d.image || '',
         canonical: d.canonical_url || `/berita/${d.slug || slug}`
       }
@@ -352,7 +352,7 @@ const formattedContent = computed(() => {
   let raw = ''
   if (locale.value === 'en') {
     const slug = (route.params.slug as string) || ''
-    raw = (articlesContentEn as Record<string, string>)[slug] || dynamicEnglishContent.value || currentArticle.value?.content || dynamicArticleDetail.value?.content || ''
+    raw = dynamicArticleDetail.value?.content_en || (articlesContentEn as Record<string, string>)[slug] || dynamicEnglishContent.value || currentArticle.value?.content || dynamicArticleDetail.value?.content || ''
   } else {
     raw = dynamicArticleDetail.value?.content || currentArticle.value?.content || ''
   }

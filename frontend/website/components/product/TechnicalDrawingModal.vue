@@ -2,6 +2,7 @@
 import { ref, watch, onMounted, onUnmounted } from 'vue'
 import { X, ZoomIn, ZoomOut, Maximize2, Minimize2 } from 'lucide-vue-next'
 import { useI18n } from '~/composables/useI18n'
+import { translateProductText } from '~/utils/productTranslations'
 
 const { locale } = useI18n()
 
@@ -129,7 +130,7 @@ onUnmounted(() => {
         <img
           v-if="imageUrl"
           :src="imageUrl"
-          :alt="title || (locale === 'en' ? 'Technical Drawing Specification' : 'Gambar Teknis Spesifikasi')"
+          :alt="(title ? translateProductText(title, locale) : '') || (locale === 'en' ? 'Technical Drawing Specification' : 'Gambar Teknis Spesifikasi')"
           class="transition-all duration-300 select-none drop-shadow-2xl animate-in fade-in zoom-in-95 pointer-events-auto"
           :class="isZoomed
             ? 'max-w-none max-h-none w-auto sm:min-w-[1100px] cursor-zoom-out my-auto'

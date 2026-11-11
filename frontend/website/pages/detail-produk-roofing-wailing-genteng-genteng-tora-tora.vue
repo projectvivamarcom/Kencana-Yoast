@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { computed, unref } from 'vue'
+import { useI18n } from '~/composables/useI18n'
 import { useGentengToraToraProduct } from '~/composables/useGentengToraToraProduct'
 import { translateProductText } from '~/utils/productTranslations'
 import ProductHeroBanner from '~/components/product/ProductHeroBanner.vue'
@@ -38,37 +40,41 @@ const {
 } = useGentengToraToraProduct()
 
 const { locale } = useI18n()
+const prod = computed(() => unref(productData))
 
 useHead({
   title: computed(() => locale.value === 'en'
-    ? `Product Detail ${translateProductText(productData.title, locale.value)} - Kencana Lightweight Steel Expert`
-    : `Detail Produk ${productData.title} - Kencana Ahlinya Baja Ringan`
+    ? `Product Detail ${translateProductText(prod.value.title, locale.value)} - Kencana Lightweight Steel Expert`
+    : `Detail Produk ${prod.value.title} - Kencana Ahlinya Baja Ringan`
   ),
   meta: [
     {
       name: 'description',
       content: computed(() => locale.value === 'en'
-        ? `${translateProductText(productData.title, locale.value)} official product specification, modern aesthetics, and structural advantages by KENCANA Indonesia.`
-        : `${productData.introDescription || (productData.title + ' solusi baja ringan berkualitas berstandar SNI dari KENCANA.')}`
+        ? `${translateProductText(prod.value.title, locale.value)} official product specification, modern aesthetics, and structural advantages by KENCANA Indonesia.`
+        : `${prod.value.introDescription || (prod.value.title + ' solusi baja ringan berkualitas berstandar SNI dari KENCANA.')}`
       )
     },
     {
       property: 'og:title',
       content: computed(() => locale.value === 'en'
-        ? `Product Detail ${translateProductText(productData.title, locale.value)} - Kencana Lightweight Steel Expert`
-        : `Detail Produk ${productData.title} - Kencana Ahlinya Baja Ringan`
+        ? `Product Detail ${translateProductText(prod.value.title, locale.value)} - Kencana Lightweight Steel Expert`
+        : `Detail Produk ${prod.value.title} - Kencana Ahlinya Baja Ringan`
       )
     },
     {
       property: 'og:description',
       content: computed(() => locale.value === 'en'
-        ? `${translateProductText(productData.title, locale.value)} official product specification and structural advantages by KENCANA Indonesia.`
-        : (productData.introDescription || '')
+        ? `${translateProductText(prod.value.title, locale.value)} official product specification and structural advantages by KENCANA Indonesia.`
+        : (prod.value.introDescription || '')
       )
     },
     { property: 'og:image', content: '/assets/roofing-walling/genteng/genteng-toratora.png' },
     { property: 'og:type', content: 'product' },
-    { property: 'og:site_name', content: 'Kencana Ahlinya Baja Ringan' }
+    {
+      property: 'og:site_name',
+      content: computed(() => locale.value === 'en' ? 'Kencana Lightweight Steel Expert' : 'Kencana Ahlinya Baja Ringan')
+    }
   ],
   script: [
     {
@@ -133,7 +139,7 @@ useHead({
         <!-- Keunggulan: Clean HTML Typography with Standardized Asset Icons -->
         <RoofingFeatures
           :features="features"
-          title="Keunggulan"
+          :title="locale === 'en' ? 'Features & Advantages' : 'Keunggulan'"
         />
       </div>
 

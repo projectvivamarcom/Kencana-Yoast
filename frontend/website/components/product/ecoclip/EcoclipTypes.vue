@@ -49,7 +49,7 @@ const getRoute = (item: any) => {
             >
               <img
                 :src="getTechImage(item)"
-                :alt="`Gambar Teknis ${item.name}`"
+                :alt="locale === 'en' ? `Technical Drawing ${item.name}` : `Gambar Teknis ${item.name}`"
                 class="max-h-full max-w-full object-contain transition-transform duration-300 group-hover/img:scale-105"
                 loading="lazy"
               />
@@ -57,7 +57,7 @@ const getRoute = (item: any) => {
 
             <NuxtLink :to="getRoute(item)" class="block group/title">
               <h3 class="text-xs sm:text-xl lg:text-2xl font-normal text-slate-900 group-hover/title:text-[#E31E24] transition-colors mb-2 sm:mb-4 leading-snug line-clamp-2">
-                {{ item.name }}
+                {{ translateProductText(item.name, locale) }}
               </h3>
             </NuxtLink>
 
@@ -65,17 +65,17 @@ const getRoute = (item: any) => {
             <div class="space-y-1.5 sm:space-y-2.5 my-2.5 sm:my-4 bg-slate-50 p-2.5 sm:p-4 rounded-lg sm:rounded-xl border border-slate-200/80">
               <div class="flex items-center justify-between text-[10px] sm:text-xs lg:text-sm gap-1">
                 <span class="text-slate-500 flex items-center gap-1 sm:gap-1.5 font-normal truncate">
-                  <img src="/assets/img/icon/measure 1 [Vectorized].png" alt="Lebar" class="w-3 h-3 sm:w-4 sm:h-4 object-contain shrink-0" />
+                  <img src="/assets/img/icon/measure 1 [Vectorized].png" :alt="locale === 'en' ? 'Width' : 'Lebar'" class="w-3 h-3 sm:w-4 sm:h-4 object-contain shrink-0" />
                   <span class="truncate">{{ locale === 'en' ? 'Effective Width:' : 'Lebar Efektif:' }}</span>
                 </span>
-                <span class="font-normal text-slate-900 shrink-0">{{ item.lebarEfektif || (item as any).lebar_efektif || '-' }}</span>
+                <span class="font-normal text-slate-900 shrink-0">{{ translateProductText(item.lebarEfektif || (item as any).lebar_efektif || '-', locale) }}</span>
               </div>
               <div class="flex items-center justify-between text-[10px] sm:text-xs lg:text-sm pt-1.5 sm:pt-2 border-t border-slate-200/60 gap-1">
                 <span class="text-slate-500 flex items-center gap-1 sm:gap-1.5 font-normal truncate">
-                  <img src="/assets/img/icon/thickness 1 [Vectorized].png" alt="Tinggi Gelombang" class="w-3 h-3 sm:w-4 sm:h-4 object-contain shrink-0" />
+                  <img src="/assets/img/icon/thickness 1 [Vectorized].png" :alt="locale === 'en' ? 'Rib Height' : 'Tinggi Gelombang'" class="w-3 h-3 sm:w-4 sm:h-4 object-contain shrink-0" />
                   <span class="truncate">{{ locale === 'en' ? 'Rib Height:' : 'Tinggi Gelombang:' }}</span>
                 </span>
-                <span class="font-normal text-slate-900 shrink-0">{{ item.tinggiGelombang || (item as any).tinggi_gelombang || '-' }}</span>
+                <span class="font-normal text-slate-900 shrink-0">{{ translateProductText(item.tinggiGelombang || (item as any).tinggi_gelombang || '-', locale) }}</span>
               </div>
             </div>
 

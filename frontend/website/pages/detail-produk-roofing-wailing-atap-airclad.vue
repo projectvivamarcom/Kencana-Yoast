@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { unref, computed } from 'vue'
+import { useI18n } from '~/composables/useI18n'
 import { useAircladProduct } from '~/composables/useAircladProduct'
 import ProductHeroBanner from '~/components/product/ProductHeroBanner.vue'
 import RoofingIntroSection from '~/components/product/roofing/RoofingIntroSection.vue'
@@ -40,34 +42,40 @@ const { locale } = useI18n()
 
 useHead({
   title: computed(() => locale.value === 'en'
-    ? `Product Detail ${productData.title} - Kencana Lightweight Steel Expert`
-    : `Detail Produk ${productData.title} - Kencana Ahlinya Baja Ringan`
+    ? `Product Detail ${unref(productData).title} - Kencana Lightweight Steel Expert`
+    : `Detail Produk ${unref(productData).title} - Kencana Ahlinya Baja Ringan`
   ),
   meta: [
     {
       name: 'description',
       content: computed(() => locale.value === 'en'
-        ? `${productData.title} official product specification, modern aesthetics, and structural advantages by KENCANA Indonesia.`
-        : `${productData.introDescription || (productData.title + ' solusi baja ringan berkualitas berstandar SNI dari KENCANA.')}`
+        ? `${unref(productData).title} official product specification, modern aesthetics, and structural advantages by KENCANA Indonesia.`
+        : `${unref(productData).introDescription || (unref(productData).title + ' solusi baja ringan berkualitas berstandar SNI dari KENCANA.')}`
       )
     },
     {
       property: 'og:title',
       content: computed(() => locale.value === 'en'
-        ? `Product Detail ${productData.title} - Kencana Lightweight Steel Expert`
-        : `Detail Produk ${productData.title} - Kencana Ahlinya Baja Ringan`
+        ? `Product Detail ${unref(productData).title} - Kencana Lightweight Steel Expert`
+        : `Detail Produk ${unref(productData).title} - Kencana Ahlinya Baja Ringan`
       )
     },
     {
       property: 'og:description',
       content: computed(() => locale.value === 'en'
-        ? `${productData.title} official product specification and structural advantages by KENCANA Indonesia.`
-        : (productData.introDescription || '')
+        ? `${unref(productData).title} official product specification and structural advantages by KENCANA Indonesia.`
+        : (unref(productData).introDescription || '')
       )
     },
     { property: 'og:image', content: '/assets/roofing-walling/atap/airclad.png' },
     { property: 'og:type', content: 'product' },
-    { property: 'og:site_name', content: 'Kencana Ahlinya Baja Ringan' }
+    {
+      property: 'og:site_name',
+      content: computed(() => locale.value === 'en'
+        ? 'Kencana Lightweight Steel Expert'
+        : 'Kencana Ahlinya Baja Ringan'
+      )
+    }
   ],
   script: [
     {
@@ -147,7 +155,7 @@ useHead({
     <section class="w-full bg-[#C90000] overflow-hidden leading-none block">
       <img
         src="/assets/img/prefoot.webp"
-        alt="Membangun Negeri Bersama KENCANA"
+        :alt="locale === 'en' ? 'Building the Nation Together with KENCANA' : 'Membangun Negeri Bersama KENCANA'"
         class="w-full h-auto object-cover block"
         loading="lazy"
       />
@@ -157,7 +165,7 @@ useHead({
     <TechnicalDrawingModal
       :is-open="isTechnicalDrawingOpen"
       :image-url="productData.technicalDrawingImage"
-      title="Gambar Teknis Spek Airclad — KENCANA"
+      :title="locale === 'en' ? 'Airclad Technical Drawing Specifications — KENCANA' : 'Gambar Teknis Spek Airclad — KENCANA'"
       @close="closeTechnicalDrawing"
     />
   </div>

@@ -98,6 +98,10 @@ class VerificationController extends Controller
             $data['og_image'] = $data['image'];
         }
 
+        if (!empty($data['title_en']) && empty($data['translated_at'])) {
+            $data['translated_at'] = now();
+        }
+
         $article = \App\Models\Article::create($data);
 
         return response()->json([

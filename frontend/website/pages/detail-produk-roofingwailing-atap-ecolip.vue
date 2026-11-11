@@ -67,7 +67,10 @@ useHead({
     },
     { property: 'og:image', content: '/assets/roofing-walling/atap/ecoclip.png' },
     { property: 'og:type', content: 'product' },
-    { property: 'og:site_name', content: 'Kencana Ahlinya Baja Ringan' }
+    {
+      property: 'og:site_name',
+      content: computed(() => locale.value === 'en' ? 'Kencana Lightweight Steel Expert' : 'Kencana Ahlinya Baja Ringan')
+    }
   ],
   script: [
     {
@@ -159,7 +162,7 @@ useHead({
     <section class="w-full bg-[#C90000] overflow-hidden leading-none block">
       <img
         src="/assets/img/prefoot.webp"
-        alt="Membangun Negeri Bersama KENCANA"
+        :alt="locale === 'en' ? 'Building the Nation Together with KENCANA' : 'Membangun Negeri Bersama KENCANA'"
         class="w-full h-auto object-cover block"
         loading="lazy"
       />
@@ -169,7 +172,7 @@ useHead({
     <TechnicalDrawingModal
       :is-open="isTechnicalDrawingOpen"
       :image-url="productData.technicalDrawingImage"
-      title="Gambar Teknis Spek Ecoclip (690 &amp; 1000) — KENCANA"
+      :title="locale === 'en' ? 'Ecoclip (690 & 1000) Technical Drawing Specs — KENCANA' : 'Gambar Teknis Spek Ecoclip (690 & 1000) — KENCANA'"
       @close="closeTechnicalDrawing"
     />
   </div>

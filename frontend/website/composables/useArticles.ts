@@ -91,8 +91,14 @@ export const useArticles = async () => {
   const mapArticle = (a: any, enMode: boolean = false): Article & { seo?: any; rawDate?: string } => {
     const aliasKey = SLUG_ALIASES[a.slug]
     const en = (articlesEn as Record<string, any>)[a.slug] || (aliasKey ? (articlesEn as Record<string, any>)[aliasKey] : null)
-    const title = enMode && en?.title ? en.title : (a.title || '').replace(/KENCANA®|Kencana®/gi, 'KENCANA')
-    const excerpt = enMode && en?.excerpt ? en.excerpt : getExcerpt(a).replace(/KENCANA®|Kencana®/gi, 'KENCANA')
+    
+    // Prioritize database English fields (from Laravel API), then JSON static fallback, then Indonesian original
+    const enTitle = a.title_en || en?.title
+    const title = enMode && enTitle ? enTitle : (a.title || '').replace(/KENCANA®|Kencana®/gi, 'KENCANA')
+
+    const enExcerpt = a.excerpt_en || en?.excerpt
+    const excerpt = enMode && enExcerpt ? enExcerpt : getExcerpt(a).replace(/KENCANA®|Kencana®/gi, 'KENCANA')
+
     const category = formatCategory(enMode && en?.category ? en.category : a.category, enMode)
     const author = enMode ? 'Kencana Editorial Team' : (a.author || 'Redaksi Kencana')
     const readTime = enMode
@@ -100,8 +106,9 @@ export const useArticles = async () => {
       : (a.read_time || a.readTime || '3 menit')
     const date = formatArticleDate(a.published_at || a.raw_date || a.date, a.date_published || a.date, enMode)
 
-    const content = enMode && ((articlesContentEn as Record<string, string>)[a.slug] || (aliasKey ? (articlesContentEn as Record<string, string>)[aliasKey] : null))
-      ? ((articlesContentEn as Record<string, string>)[a.slug] || (aliasKey ? (articlesContentEn as Record<string, string>)[aliasKey] : ''))
+    const staticEnContent = (articlesContentEn as Record<string, string>)[a.slug] || (aliasKey ? (articlesContentEn as Record<string, string>)[aliasKey] : null)
+    const content = enMode && (a.content_en || staticEnContent)
+      ? (a.content_en || staticEnContent || '')
       : (a.content || '')
 
     return {
@@ -117,18 +124,18 @@ export const useArticles = async () => {
       readTime,
       image: a.image || a.og_image || '',
       seo: a.seo || {
-        title: enMode ? `${title} | KENCANA Indonesia` : (a.seo_title || title),
-        description: a.meta_description || excerpt,
-        focus_keyword: a.focus_keyword,
+        title: enMode ? (a.seo_title_en || `${title} | KENCANA Indonesia`) : (a.seo_title || title),
+        description: enMode ? (a.meta_description_en || excerpt) : (a.meta_description || excerpt),
+        focus_keyword: enMode ? (a.focus_keyword_en || a.focus_keyword) : a.focus_keyword,
         robots_index: a.robots_index || 'index',
         robots_follow: a.robots_follow || 'follow',
         schema_article_type: a.schema_article_type || 'Article',
         schema_page_type: a.schema_page_type || 'WebPage',
-        og_title: a.og_title || title,
-        og_description: a.og_description || excerpt,
+        og_title: enMode ? (a.og_title_en || a.title_en || title) : (a.og_title || title),
+        og_description: enMode ? (a.og_description_en || a.meta_description_en || excerpt) : (a.og_description || excerpt),
         og_image: a.og_image || a.image || '',
-        twitter_title: a.twitter_title || title,
-        twitter_description: a.twitter_description || excerpt,
+        twitter_title: enMode ? (a.twitter_title_en || a.title_en || title) : (a.twitter_title || title),
+        twitter_description: enMode ? (a.twitter_description_en || a.meta_description_en || excerpt) : (a.twitter_description || excerpt),
         twitter_image: a.twitter_image || a.image || '',
       }
     }

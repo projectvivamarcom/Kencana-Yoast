@@ -5,8 +5,20 @@ import type { EcoclipMetric, EcoclipSpecDetail } from '~/composables/useEcoclipP
 import type { ColorSwatchItem } from '~/types/product'
 import { getZiniumColorSwatches } from '~/composables/useRoofingColors'
 import { useI18n } from '~/composables/useI18n'
+import { translateProductText, formatSpecValue } from '~/utils/productTranslations'
 
 const { t, locale } = useI18n()
+
+const translateLabel = (text?: string): string => {
+  if (!text || locale.value !== 'en') return text || ''
+  return translateProductText(text, locale.value)
+}
+
+const translateValue = (text?: string, label?: string): string => {
+  if (!text) return ''
+  const translated = translateProductText(text, locale.value)
+  return formatSpecValue(translated, label)
+}
 
 const formatMetricValue = (val?: string) => {
   if (!val) return ''
@@ -14,7 +26,7 @@ const formatMetricValue = (val?: string) => {
   if (/sesuai\s+pesanan.*ros/i.test(trimmed)) {
     return 'Custom'
   }
-  return trimmed
+  return translateValue(trimmed)
 }
 
 const props = withDefaults(
@@ -347,7 +359,7 @@ const resetCamera = () => {
           />
 
           <span class="text-xs sm:text-sm font-normal sm:font-medium text-slate-700 mb-1.5 min-h-[18px] sm:min-h-[20px] flex items-center justify-center text-center">
-            {{ metric.label }}
+            {{ translateLabel(metric.label) }}
           </span>
           <span class="text-base sm:text-lg lg:text-xl xl:text-2xl font-bold text-[#b91c1c] tracking-tight leading-tight">
             {{ formatMetricValue(metric.value) }}
@@ -389,8 +401,8 @@ const resetCamera = () => {
               type="button"
               @click="resetCamera"
               class="w-8 h-8 sm:w-9 sm:h-9 rounded-lg bg-white/95 hover:bg-white text-slate-700 hover:text-red-600 shadow-sm hover:shadow border border-slate-200/90 flex items-center justify-center transition-all cursor-pointer focus:outline-none"
-              title="Reset Tampilan 3D"
-              aria-label="Reset Camera Position"
+              :title="t('roofing_shared.reset_3d')"
+              :aria-label="t('roofing_shared.reset_3d')"
             >
               <RotateCcw :size="15" />
             </button>
@@ -398,8 +410,8 @@ const resetCamera = () => {
               type="button"
               @click="toggleFullscreen"
               class="w-8 h-8 sm:w-9 sm:h-9 rounded-lg bg-white/95 hover:bg-white text-slate-700 hover:text-red-600 shadow-sm hover:shadow border border-slate-200/90 flex items-center justify-center transition-all cursor-pointer focus:outline-none"
-              title="Layar Penuh"
-              aria-label="Toggle Fullscreen"
+              :title="t('roofing_shared.fullscreen')"
+              :aria-label="t('roofing_shared.fullscreen')"
             >
               <Maximize2 :size="16" />
             </button>
@@ -408,7 +420,7 @@ const resetCamera = () => {
         <img
           v-else-if="productImage"
           :src="productImage"
-          alt="Visual Produk"
+          :alt="locale === 'en' ? 'Product Visual' : 'Visual Produk'"
           class="max-w-[85%] max-h-[85%] object-contain drop-shadow-md"
           loading="lazy"
         />
@@ -426,10 +438,10 @@ const resetCamera = () => {
             :key="idx"
           >
             <div v-if="item.label" class="text-xs sm:text-sm font-normal text-slate-500 mb-0.5">
-              {{ item.label }}
+              {{ translateLabel(item.label) }}
             </div>
             <div v-if="item.value" class="text-lg sm:text-xl font-bold text-slate-900 tracking-tight leading-snug">
-              {{ item.value }}
+              {{ translateValue(item.value, item.label) }}
             </div>
 
           </div>
@@ -438,11 +450,11 @@ const resetCamera = () => {
         <!-- 4. Interactive Color Swatches Row -->
         <div v-if="normalizedSwatches && normalizedSwatches.length > 0" class="pt-1">
           <div v-if="activeSwatch" class="text-lg sm:text-xl font-bold text-slate-900 tracking-tight leading-snug mb-2">
-            {{ activeSwatch.name }}
+            {{ translateProductText(activeSwatch.name, locale) }}
           </div>
           <div class="flex items-center gap-2.5 sm:gap-3 flex-wrap">
             <span class="text-xs font-bold text-slate-700 shrink-0">
-              Warna
+              {{ t('roofing_shared.color') }}
             </span>
 
             <!-- Rounded Pill Capsule holding the circular swatches -->
@@ -464,12 +476,12 @@ const resetCamera = () => {
                       ? 'ring-2 ring-red-600 ring-offset-1 scale-110 shadow-sm border border-transparent'
                       : 'hover:scale-110 hover:shadow-xs border border-black/10'
                   ]"
-                  :aria-label="`Pilih warna ${swatch.name}`"
+                  :aria-label="locale === 'en' ? `Select color ${translateProductText(swatch.name, locale)}` : `Pilih warna ${swatch.name}`"
                 >
                   <img
                     v-if="swatch.bgPattern"
                     :src="swatch.bgPattern"
-                    :alt="swatch.name"
+                    :alt="translateProductText(swatch.name, locale)"
                     class="w-full h-full object-cover block"
                     @error="($event.target as HTMLElement).style.display = 'none'"
                   />
@@ -484,7 +496,7 @@ const resetCamera = () => {
                     <img
                       v-if="swatch.maskImage"
                       :src="swatch.maskImage"
-                      :alt="swatch.name"
+                      :alt="translateProductText(swatch.name, locale)"
                       class="w-full h-auto object-contain drop-shadow-2xs"
                       @error="($event.target as HTMLElement).style.display = 'none'"
                     />
@@ -506,7 +518,7 @@ const resetCamera = () => {
           <!-- Color Footnote -->
           <div class="mt-2">
             <span class="text-[11px] text-slate-400 italic font-medium block">
-              *Warna sesuai pemesanan
+              {{ t('roofing_shared.colors_on_order') }}
             </span>
           </div>
         </div>

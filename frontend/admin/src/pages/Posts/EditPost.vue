@@ -30,6 +30,21 @@ const {
   selectedCategories,
   selectedTags,
   featuredImage,
+  // English (Bilingual)
+  activeLocaleTab,
+  isTranslating,
+  titleEn,
+  contentEn,
+  excerptEn,
+  focusKeyphraseEn,
+  seoTitleEn,
+  metaDescriptionEn,
+  ogTitleEn,
+  ogDescriptionEn,
+  twitterTitleEn,
+  twitterDescriptionEn,
+  translatedAt,
+  handleTranslateToEnglish,
   // Yoast fields
   isCornerstone,
   robotsIndex,
@@ -91,6 +106,12 @@ onMounted(() => {
           v-model:title="title"
           v-model:slug="slug"
           v-model:content="content"
+          v-model:title-en="titleEn"
+          v-model:content-en="contentEn"
+          v-model:active-locale-tab="activeLocaleTab"
+          :is-translating="isTranslating"
+          :translated-at="translatedAt"
+          @translate-to-english="handleTranslateToEnglish"
         />
 
         <!-- Modern Kencana SEO Panel with Accurate Scores & AI Assistant -->

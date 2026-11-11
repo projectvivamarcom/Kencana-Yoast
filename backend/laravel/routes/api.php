@@ -31,9 +31,9 @@ Route::prefix('v1')->group(function () {
     Route::get('/public/articles', function () {
         $articles = \App\Models\Article::whereIn('status', ['published', 'Published'])
             ->select([
-                'id', 'slug', 'title', 'excerpt', 'category', 'author',
+                'id', 'slug', 'title', 'title_en', 'excerpt', 'excerpt_en', 'category', 'author',
                 'image', 'read_time', 'published_at', 'created_at',
-                'seo_title', 'meta_description', 'og_image'
+                'seo_title', 'seo_title_en', 'meta_description', 'meta_description_en', 'og_image'
             ])
             ->orderByRaw('COALESCE(published_at, created_at) DESC')
             ->orderBy('id', 'DESC')
@@ -260,6 +260,37 @@ Route::prefix('v1')->group(function () {
                 'data' => $article
             ]);
         })->middleware('permission:articles.view');
+
+        Route::post('/articles/translate-en', function (Request $request, \App\Services\ArticleTranslationService $translator) {
+            $title = trim($request->input('title', ''));
+            if (empty($title)) {
+                return response()->json([
+                    'status' => 'error',
+                    'message' => 'Judul artikel wajib diisi terlebih dahulu sebelum melakukan generate ke Bahasa Inggris.'
+                ], 422);
+            }
+
+            $payload = [
+                'title' => $title,
+                'content' => $request->input('content', ''),
+                'excerpt' => $request->input('excerpt', ''),
+                'focus_keyword' => $request->input('focus_keyword', ''),
+                'seo_title' => $request->input('seo_title', ''),
+                'meta_description' => $request->input('meta_description', ''),
+                'og_title' => $request->input('og_title', ''),
+                'og_description' => $request->input('og_description', ''),
+                'twitter_title' => $request->input('twitter_title', ''),
+                'twitter_description' => $request->input('twitter_description', ''),
+            ];
+
+            $translated = $translator->translateToEnglish($payload);
+
+            return response()->json([
+                'status' => 'success',
+                'message' => 'Berhasil men-generate versi Bahasa Inggris menggunakan AI Kencana!',
+                'data' => $translated
+            ]);
+        })->middleware('permission:articles.create');
 
         Route::post('/articles', [VerificationController::class, 'createArticle'])
             ->middleware('permission:articles.create');

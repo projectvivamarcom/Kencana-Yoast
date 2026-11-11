@@ -54,7 +54,7 @@ export const FEATURE_TITLES_EN: ProductTextMap = {
   'baut struktural torsi pengencangan tinggi': 'High-Torque Structural Fastening Bolts',
   'pelindung oksidasi mild steel hitam': 'Black Mild Steel Oxidation Barrier',
   'ceiling': 'Ceiling',
-  'louvre': 'Louver',
+  'louvre': 'Louvre',
   'pintu kamar mandi': 'Bathroom Door',
   'pintu ruangan': 'Interior Door',
   'pintu interior': 'Interior Door',
@@ -225,8 +225,11 @@ export const FEATURE_TITLES_EN: ProductTextMap = {
   'airclad': 'Airclad',
   'atap lengkung': 'Curved Roof',
   'tampungan area atap efisien': 'Efficient Roof Drainage Area',
+  'tampungan area atap efisien ecoclip': 'Efficient Ecoclip Roof Drainage Area',
   'sambungan rapat antibocor': 'Watertight Leak-Proof Seam',
+  'sambungan rapat antibocor ecoclip': 'Watertight Leak-Proof Ecoclip Seam',
   'pengikat kuat dan ketahanan tinggi': 'Heavy Duty Fastening & High Strength',
+  'pengikat kuat dan ketahanan tinggi ecoclip': 'Heavy-Duty Fastening & High Strength Ecoclip',
   'tidak mengalami pelubangan( boltless )': 'Concealed Boltless Fixing Without Piercing',
   'tidak mengalami pelubangan ( boltless )': 'Concealed Boltless Fixing Without Piercing',
   'profil pengunci': 'Precision Locking Profile',
@@ -1097,7 +1100,7 @@ export const SPEC_LABELS_EN: ProductTextMap = {
   'kelebihan': 'Advantages',
   '*tebal > 0.35 mm': '*thickness > 0.35 mm',
   '*produk ini dapat dipesan dengan laminasi (alumunium foil) / dengan lapisan pasir': '*Available with aluminium foil lamination or natural stone granule coating',
-  'ujung': 'End',
+  'ujung': 'Tip',
   'kepala': 'Head',
   'aplikasi': 'Application',
   'single layer tebal': 'Single Layer Thickness',
@@ -1215,6 +1218,7 @@ export const SPEC_VALUES_EN: ProductTextMap = {
   'sesuai pesanan (cut-to-length)': 'Made to order (Cut-to-Length)',
   'custom (cut-to-length)': 'Custom (Cut-to-Length)',
   'custom': 'Custom',
+  '1000 mm (1 meter)': '1000 mm (1 Meter)',
   'sesuai kebutuhan': 'As required',
   'tergantung pesanan': 'Made to order',
   'tegangan leleh minimum 5500 kg/cm2': 'Minimum yield strength 5,500 kg/cm² (G550)',
@@ -1287,6 +1291,7 @@ export const SPEC_VALUES_EN: ProductTextMap = {
   'nok rocky berpasir / color': 'Stone-Coated / Color Coated Rocky Ridge Cap',
   'matching warna pasir': 'Matching Stone Color',
   'nok tora-tora berpasir / color': 'Stone-Coated / Color Coated Tora-Tora Ridge Cap',
+  '1.000 mm (1 meter)': '1,000 mm (1 Meter)',
   '6 m, dan bisa custom': '6 m, and custom lengths available',
   'custom sesuai kebutuhan': 'Custom Made to Order',
   '12 meter': '12 Meters',
@@ -1732,6 +1737,8 @@ export const INTRO_DESCRIPTIONS_EN: ProductTextMap = {
     'KENCANA Curved Roof is a modern architectural solution for structures requiring seamless arched roof profiles. Fabricated with high-precision factory crimping technology, it follows curved design contours perfectly while maintaining high wind-load resistance and leak-proof performance. Ideal for canopies, sports arenas, and hangars.',
   'ecosnap hadir sebagai atap snap-lock modern dengan sistem pengikatan tersembunyi yang mengunci kuat tanpa menggunakan sekrup luar. desain standing seam yang ramping dan minimalis memberikan sentuhan visual arsitektur kontemporer yang elegan, cocok untuk hunian premium, villa, dan bangunan komersial yang mengutamakan kerapian fasad dan atap bebas bocor.':
     'Ecosnap is a modern snap-lock standing seam roof with concealed fastening that locks securely without external piercing screws. Its sleek minimalist standing seam profile provides elegant contemporary aesthetics, ideal for premium residences, villas, and commercial buildings demanding clean facades and zero leaks.',
+  'dirancang dengan sistem pengikat tersembunyi tanpa baut dan lebar kurang dari 50 cm untuk pemasangan yang lebih praktis, tampilan atap yang rapi, serta membantu mengurangi risiko kebocoran.':
+    'Designed with a concealed boltless fastening system and a width under 50 cm for more practical installation, a neat roof appearance, and reduced risk of leakage.',
   'kr 10760 merupakan atap baja ringan berprofil 10 gelombang simetris yang dirancang khusus untuk bangunan industri dan komersial dengan bentangan lebar serta sudut kemiringan landai. dilengkapi alur pengaman anti kebocoran pada overlapping yang menjamin perlindungan optimal dari tampias hujan deras dan angin kencang.':
     'KR10 760 is a 10-wave symmetrical lightweight steel roof profile specifically engineered for commercial and industrial structures with wide spans and gentle slopes. Equipped with capillary anti-leak grooves at overlaps ensuring maximum protection against driving rain and heavy winds.',
   'kr 12930 menghadirkan efisiensi pemasangan terbaik dengan lebar efektif ekstra lebar 930 mm dan 12 gelombang kokoh. mengurangi jumlah sambungan lateral lembaran atap pada bangunan bentang luas, mempercepat waktu pengerjaan proyek, dan menghemat total biaya konstruksi atap pabrik, gudang, dan ruko.':
@@ -1748,6 +1755,8 @@ export const INTRO_DESCRIPTIONS_EN: ProductTextMap = {
     'Econine is a KENCANA lightweight steel roof featuring 9 dense waves. Manufactured from high-tensile steel with anti-corrosion Zinium protective coating, Econine ensures structures remain safe, cool, and durable under extreme tropical weather.',
   'ecospan hadir sebagai solusi atap baja ringan untuk bangunan dengan bidang luas dan kemiringan landai. profilnya dilengkapi alur pengaman untuk meningkatkan ketahanan terhadap kebocoran serta dapat dibentuk melengkung sesuai kebutuhan desain.':
     'Ecospan serves as a lightweight steel roof solution for large-area buildings with low roof pitches. Features anti-leak safety grooves and can be crimp-curved to suit unique architectural design requirements.',
+  'menghadirkan fleksibilitas desain atap baja ringan untuk bangunan berbentang luas dan kemiringan landai. dilengkapi alur pengaman yang membantu meningkatkan perlindungan terhadap kebocoran serta dapat dibentuk melengkung sesuai kebutuhan desain.':
+    'Delivers lightweight steel roof design flexibility for wide-span buildings and low-slope pitches. Equipped with safety capillary grooves that enhance leak protection and can be curved to match architectural design requirements.',
   'atap dengan 5 gelombang ini tidak hanya dilengkapi dengan overlapping yang saling mengunci dan alur pengaman, sehingga aman dari kebocoran. inovasi profil pada ecotrim pun membuat produk ini tidak mudah penyok. dilengkapi pula dengan berbagai pilihan warna, menjadikan ecotrim siap untuk mempercantik tampilan bangunan.':
     'This 5-wave roof features interlocking overlaps and anti-capillary grooves for total leak prevention. Profile innovations also make Ecotrim dent-resistant, while diverse color choices elevate building exterior aesthetics.',
   'gelombang atap dengan bentuk bulat memiliki desain yang terkesan luwes dan tidak kaku seperti profil trapesium biasa, sangat ideal untuk desain bangunan yang mengutamakan nilai estetika. desain kurva sinusoidal memiliki ketahanan lentur prima dan kemampuan penyaluran air hujan yang sangat efisien.':
@@ -1816,7 +1825,13 @@ export const SHOWCASE_ITEMS_EN: ProductTextMap = {
   'overlap sempurna anti merembes': 'Capillary Barrier Overlap',
   'meredam panas': 'Heat Dampening',
   'ruangan lebih sejuk': 'Cooler Room',
-  'anti rayap': '100% Termite Proof'
+  'anti rayap': '100% Termite Proof',
+  'tampungan area atap efisien ecospan': 'Ecospan Efficient Roof Drainage Area',
+  'sambungan rapat antibocor ecospan': 'Ecospan Watertight Leak-Proof Seam',
+  'pengikat kuat dan ketahanan tinggi ecospan': 'Ecospan Heavy Duty Fastening & High Strength',
+  'tampungan area atap efisien ecosnap 445 mm kencana': 'Efficient Roof Drainage Area Ecosnap 445 mm Kencana',
+  'detail sambungan rapat interlocking ecosnap kencana': 'Interlocking Watertight Seam Detail Ecosnap Kencana',
+  'klip pengikat fixing snap ecosnap kencana': 'Ecosnap Fixing Snap Clip Kencana'
 }
 
 // 8. Type Application Descriptions
@@ -1962,9 +1977,12 @@ export const ACCESSORY_NAMES_EN: ProductTextMap = {
   'netral': 'Natural Zinium',
   'drilling screw': 'Drilling Screw',
   'fastener resmi': 'Official Fastener',
+  'komponen orisinal': 'Original Component',
+  'fixing snap ecosnap zinium': 'Ecosnap Zinium Fixing Snap',
 
   'self drilling screw (sds)': 'Self Drilling Screw (SDS)',
   'self drilling screw (sds) kencana': 'Self Drilling Screw (SDS)',
+  'fixing strap': 'Fixing Strap',
   'baut pengikat ber-ring epdm': 'Fastener Screw with EPDM Washer Ring',
   'insulasi peredam panas & suara': 'Thermal & Acoustic Shield Insulation',
   'nok c-ridge zinium': 'Zinium C-Ridge Cap',
@@ -1995,6 +2013,10 @@ export const ACCESSORY_DESCS_EN: ProductTextMap = {
   'warna netral alami zinium kencana': 'Natural Zinium Unpainted Spangle Steel Finish',
   'self drilling screw (sds),juga disebut sekrup tek, mirip dengan sekrup lembaran logam, tetapi dengan ujung ‘model mata bor’ yang mengebor sendiri lubang pilotnya.':
     'Self-drilling screw (SDS), also known as TEK screw, featuring a drill-point tip that creates its own pilot hole in steel framing.',
+  'self drilling screw (sds), juga disebut sekrup tek, mirip dengan sekrup lembaran logam, tetapi dengan ujung "model mata bor" yang mengebor sendiri lubang pilotnya.':
+    'Self-drilling screw (SDS), also known as TEK screw, featuring a drill-point tip that creates its own pilot hole in steel framing.',
+  'sistem penjepitan dari bahan baja "high tensile" (fixing strap) memberikan ketahanan tinggi terhadap kebocoran dan beban angin yang kuat.':
+    'High-tensile steel clamping system (Fixing Strap) provides superior resistance against leakage and strong wind loads.',
 
   'baut sds berderat tajam dengan washer epdm untuk mengikat kencang pada reng gording tanpa risiko kebocoran.':
     'Sharp-threaded SDS screw with EPDM washer for secure fastening to purlins without leak risks.',
@@ -2083,7 +2105,23 @@ export const INSTALLATION_STEPS_EN: ProductTextMap = {
   'pasang reng dengan jarak bentang yang sesuai spesifikasi teknis jenis atap atau genteng yang digunakan.':
     'Install battens at spacing intervals matching the technical specifications of the roof sheet or tile.',
   'pastikan kelurusan dan kerataan rangka sebelum memasang sekrup pengikat.':
-    'Verify framing alignment and squareness before fastening screws.'
+    'Verify framing alignment and squareness before fastening screws.',
+  'ukur dan tandai jarak penempatan klip fixing strap pada gording sesuai modul 690 mm atau 1000 mm.':
+    'Measure and mark fixing strap clip spacing on purlins according to the 690 mm or 1000 mm module.',
+  'kencangkan fixing strap ke rangka gording menggunakan drilling screw sds.':
+    'Fasten the fixing strap securely to the purlin frame using SDS self-drilling screws.',
+  'kaitkan rusuk pertama lembaran ecoclip pada klip hingga terdengar bunyi klik interlocking rapat dan kencang.':
+    'Engage the first rib of the Ecoclip sheet onto the clip until a tight, firm interlocking click is heard.',
+  'gunakan alat penekan (crimping tool) pada sambungan overlap untuk memastikan penguncian sempurna di sepanjang bentang atap.':
+    'Use a crimping tool along the overlap seam to ensure complete locking across the entire roof span.',
+  'pasang modul fixing snap pertama pada gording dengan perataan jarak presisi sesuai modul 445 mm menggunakan baut sds.':
+    'Mount the first fixing snap module onto the purlin with precision 445 mm module spacing using SDS screws.',
+  'posisikan lembaran ecosnap pertama dan tekan sayap gelombang atap ke klip fixing snap hingga terdengar bunyi klik rapat.':
+    'Position the first Ecosnap sheet and press the roof rib flange onto the fixing snap clip until it clicks tightly into place.',
+  'kaitkan sayap lembaran kedua di atas rusuk sayap pertama hingga sistem snap-lock terkunci seragam dari ujung bubungan ke talang.':
+    'Interlock the flange of the second sheet over the rib of the first sheet so the snap-lock system fastens uniformly from ridge to gutter.',
+  'periksa kelurusan dan kerapatan sambungan sepanjang garis lembaran untuk menjamin kekedapan air 100% dan estetika optimal.':
+    'Inspect seam straightness and tightness along the sheet line to ensure 100% watertightness and optimal aesthetics.'
 }
 
 /**

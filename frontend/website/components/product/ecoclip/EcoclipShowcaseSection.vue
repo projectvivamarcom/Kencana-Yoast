@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import type { EcoclipShowcaseItem } from '~/composables/useEcoclipProduct'
 import { useI18n } from '~/composables/useI18n'
+import { translateProductText } from '~/utils/productTranslations'
 
 const { locale } = useI18n()
 
@@ -35,7 +36,7 @@ withDefaults(
             <img
               v-if="showcaseItems[0]?.image"
               :src="showcaseItems[0].image"
-              :alt="showcaseItems[0].imageAlt || showcaseItems[0].title || 'Showcase Produk'"
+              :alt="translateProductText(showcaseItems[0].imageAlt || showcaseItems[0].title || 'Showcase Produk', locale)"
               :class="showcaseItems[0]?.fit === 'cover' ? 'w-full h-full object-cover group-hover:scale-105' : 'max-w-full max-h-full w-auto h-auto object-contain transition-transform duration-300 group-hover:scale-105'"
               class="filter drop-shadow-[0_4px_12px_rgba(0,0,0,0.05)] origin-center select-none"
               loading="lazy"
@@ -44,7 +45,7 @@ withDefaults(
           </div>
           <div class="shrink-0 p-4 sm:p-4.5 lg:p-5 flex items-center justify-between border-t border-slate-100 bg-white">
             <h4 class="text-xs sm:text-[13px] lg:text-sm font-medium text-slate-800 leading-snug truncate">
-              {{ showcaseItems[0]?.title }}
+              {{ translateProductText(showcaseItems[0]?.title, locale) }}
             </h4>
           </div>
         </div>
@@ -62,7 +63,7 @@ withDefaults(
               <img
                 v-if="showcaseItems[1]?.image"
                 :src="showcaseItems[1].image"
-                :alt="showcaseItems[1].imageAlt || showcaseItems[1].title || 'Showcase Produk'"
+                :alt="translateProductText(showcaseItems[1].imageAlt || showcaseItems[1].title || 'Showcase Produk', locale)"
                 :class="showcaseItems[1]?.fit === 'cover' ? 'w-full h-full object-cover group-hover:scale-105' : 'max-w-full max-h-full w-auto h-auto object-contain transition-transform duration-300 group-hover:scale-105'"
                 class="filter drop-shadow-[0_4px_12px_rgba(0,0,0,0.05)] origin-center select-none"
                 loading="lazy"
@@ -71,7 +72,7 @@ withDefaults(
             </div>
             <div class="shrink-0 p-3 sm:p-3.5 lg:p-4 flex items-center justify-between border-t border-slate-100 bg-white">
               <h4 class="text-xs sm:text-[13px] lg:text-sm font-medium text-slate-800 leading-snug line-clamp-2 text-center sm:text-left">
-                {{ showcaseItems[1]?.title }}
+                {{ translateProductText(showcaseItems[1]?.title, locale) }}
               </h4>
             </div>
           </div>
@@ -87,7 +88,7 @@ withDefaults(
               <img
                 v-if="showcaseItems[2]?.image"
                 :src="showcaseItems[2].image"
-                :alt="showcaseItems[2].imageAlt || showcaseItems[2].title || 'Showcase Produk'"
+                :alt="translateProductText(showcaseItems[2].imageAlt || showcaseItems[2].title || 'Showcase Produk', locale)"
                 :class="showcaseItems[2]?.fit === 'cover' ? 'w-full h-full object-cover group-hover:scale-105' : 'max-w-full max-h-full w-auto h-auto object-contain transition-transform duration-300 group-hover:scale-105'"
                 class="filter drop-shadow-[0_4px_12px_rgba(0,0,0,0.05)] origin-center select-none"
                 loading="lazy"
@@ -96,7 +97,7 @@ withDefaults(
             </div>
             <div class="shrink-0 p-3 sm:p-3.5 lg:p-4 flex items-center justify-between border-t border-slate-100 bg-white">
               <h4 class="text-xs sm:text-[13px] lg:text-sm font-medium text-slate-800 leading-snug line-clamp-2 text-center sm:text-left">
-                {{ showcaseItems[2]?.title }}
+                {{ translateProductText(showcaseItems[2]?.title, locale) }}
               </h4>
             </div>
           </div>

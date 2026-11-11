@@ -33,6 +33,9 @@ export interface RoofingTypeItem {
   lebarEfektif: string
   tinggiGelombang: string
   aplikasi: string
+  technicalImage?: string
+  route?: string
+  href?: string
 }
 
 export interface RoofingAccessoryItem {

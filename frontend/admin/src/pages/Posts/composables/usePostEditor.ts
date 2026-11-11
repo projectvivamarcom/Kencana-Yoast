@@ -25,6 +25,21 @@ export function usePostEditor(initialPostId?: number) {
   const selectedTags = ref<string[]>([])
   const featuredImage = ref('')
 
+  // English (Bilingual) Fields
+  const activeLocaleTab = ref<'id' | 'en'>('id')
+  const isTranslating = ref(false)
+  const titleEn = ref('')
+  const contentEn = ref('')
+  const excerptEn = ref('')
+  const focusKeyphraseEn = ref('')
+  const seoTitleEn = ref('')
+  const metaDescriptionEn = ref('')
+  const ogTitleEn = ref('')
+  const ogDescriptionEn = ref('')
+  const twitterTitleEn = ref('')
+  const twitterDescriptionEn = ref('')
+  const translatedAt = ref<string | null>(null)
+
   // Yoast SEO Specific Fields
   const isCornerstone = ref(false)
   const robotsIndex = ref<'index' | 'noindex'>('index')
@@ -143,6 +158,19 @@ export function usePostEditor(initialPostId?: number) {
     twitterDescription.value = post.twitterDescription || ''
     twitterImage.value = post.twitterImage || ''
 
+    // English fields
+    titleEn.value = post.titleEn || ''
+    contentEn.value = post.contentEn || ''
+    excerptEn.value = post.excerptEn || ''
+    focusKeyphraseEn.value = post.focusKeywordEn || ''
+    seoTitleEn.value = post.seoTitleEn || ''
+    metaDescriptionEn.value = post.metaDescriptionEn || ''
+    ogTitleEn.value = post.ogTitleEn || ''
+    ogDescriptionEn.value = post.ogDescriptionEn || ''
+    twitterTitleEn.value = post.twitterTitleEn || ''
+    twitterDescriptionEn.value = post.twitterDescriptionEn || ''
+    translatedAt.value = post.translatedAt || null
+
     // Exact database scores
     seoScore.value = post.seoScore !== null && post.seoScore !== undefined ? post.seoScore : null
     readabilityScore.value = post.readabilityScore !== null && post.readabilityScore !== undefined ? post.readabilityScore : null
@@ -162,6 +190,7 @@ export function usePostEditor(initialPostId?: number) {
 
     const postPayload = {
       title: title.value,
+      titleEn: titleEn.value,
       slug: slug.value || generateSlug(title.value),
       author: 'Redaksi Kencana',
       categories: [...selectedCategories.value],
@@ -169,13 +198,18 @@ export function usePostEditor(initialPostId?: number) {
       seoScore: seoScore.value,
       readabilityScore: readabilityScore.value,
       seoTitle: seoTitle.value || title.value,
+      seoTitleEn: seoTitleEn.value,
       metaDescription: metaDescription.value,
+      metaDescriptionEn: metaDescriptionEn.value,
       focusKeyword: focusKeyphrase.value,
+      focusKeywordEn: focusKeyphraseEn.value,
       canonicalUrl: canonicalUrl.value,
       robotsMeta: (robotsIndex.value === 'noindex' ? 'noindex, follow' : 'index, follow') as Post['robotsMeta'],
       indexStatus: (robotsIndex.value === 'noindex' ? 'Noindex' : 'Indexed') as Post['indexStatus'],
       status: 'Published' as const,
       content: content.value,
+      contentEn: contentEn.value,
+      excerptEn: excerptEn.value,
       featuredImage: featuredImage.value,
       isCornerstone: isCornerstone.value,
       robotsIndex: robotsIndex.value,
@@ -183,11 +217,16 @@ export function usePostEditor(initialPostId?: number) {
       schemaPageType: schemaPageType.value,
       schemaArticleType: schemaArticleType.value,
       ogTitle: ogTitle.value,
+      ogTitleEn: ogTitleEn.value,
       ogDescription: ogDescription.value,
+      ogDescriptionEn: ogDescriptionEn.value,
       ogImage: ogImage.value,
       twitterTitle: twitterTitle.value,
+      twitterTitleEn: twitterTitleEn.value,
       twitterDescription: twitterDescription.value,
-      twitterImage: twitterImage.value
+      twitterDescriptionEn: twitterDescriptionEn.value,
+      twitterImage: twitterImage.value,
+      translatedAt: translatedAt.value
     }
 
     const created = postStore.addPost(postPayload)
@@ -196,11 +235,17 @@ export function usePostEditor(initialPostId?: number) {
     try {
       await laravelClient.post('/articles', {
         title: title.value,
+        title_en: titleEn.value,
         slug: slug.value,
         content: content.value,
+        content_en: contentEn.value,
+        excerpt_en: excerptEn.value,
         focus_keyword: focusKeyphrase.value,
+        focus_keyword_en: focusKeyphraseEn.value,
         seo_title: seoTitle.value,
+        seo_title_en: seoTitleEn.value,
         meta_description: metaDescription.value,
+        meta_description_en: metaDescriptionEn.value,
         canonical_url: canonicalUrl.value,
         status: 'published',
         category: selectedCategories.value[0] || 'Branding',
@@ -213,11 +258,16 @@ export function usePostEditor(initialPostId?: number) {
         schema_page_type: schemaPageType.value,
         schema_article_type: schemaArticleType.value,
         og_title: ogTitle.value,
+        og_title_en: ogTitleEn.value,
         og_description: ogDescription.value,
+        og_description_en: ogDescriptionEn.value,
         og_image: ogImage.value,
         twitter_title: twitterTitle.value,
+        twitter_title_en: twitterTitleEn.value,
         twitter_description: twitterDescription.value,
-        twitter_image: twitterImage.value
+        twitter_description_en: twitterDescriptionEn.value,
+        twitter_image: twitterImage.value,
+        translated_at: translatedAt.value
       })
     } catch (e) {
       console.warn('Could not sync new article to backend:', e)
@@ -240,6 +290,7 @@ export function usePostEditor(initialPostId?: number) {
 
     const postPayload = {
       title: title.value || 'Draft Post Tanpa Judul',
+      titleEn: titleEn.value,
       slug: slug.value || 'draft-post',
       author: 'Redaksi Kencana',
       categories: [...selectedCategories.value],
@@ -247,13 +298,18 @@ export function usePostEditor(initialPostId?: number) {
       seoScore: seoScore.value,
       readabilityScore: readabilityScore.value,
       seoTitle: seoTitle.value,
+      seoTitleEn: seoTitleEn.value,
       metaDescription: metaDescription.value,
+      metaDescriptionEn: metaDescriptionEn.value,
       focusKeyword: focusKeyphrase.value,
+      focusKeywordEn: focusKeyphraseEn.value,
       canonicalUrl: canonicalUrl.value,
       robotsMeta: 'noindex, nofollow' as const,
       indexStatus: 'Excluded' as const,
       status: 'Draft' as const,
       content: content.value,
+      contentEn: contentEn.value,
+      excerptEn: excerptEn.value,
       featuredImage: featuredImage.value,
       isCornerstone: isCornerstone.value,
       robotsIndex: 'noindex' as const,
@@ -261,20 +317,56 @@ export function usePostEditor(initialPostId?: number) {
       schemaPageType: schemaPageType.value,
       schemaArticleType: schemaArticleType.value,
       ogTitle: ogTitle.value,
+      ogTitleEn: ogTitleEn.value,
       ogDescription: ogDescription.value,
+      ogDescriptionEn: ogDescriptionEn.value,
       ogImage: ogImage.value,
       twitterTitle: twitterTitle.value,
+      twitterTitleEn: twitterTitleEn.value,
       twitterDescription: twitterDescription.value,
-      twitterImage: twitterImage.value
+      twitterDescriptionEn: twitterDescriptionEn.value,
+      twitterImage: twitterImage.value,
+      translatedAt: translatedAt.value
     }
 
     postStore.addPost(postPayload)
 
     try {
       await laravelClient.post('/articles', {
-        ...postPayload,
+        title: title.value || 'Draft Post Tanpa Judul',
+        title_en: titleEn.value,
+        slug: slug.value || 'draft-post',
+        content: content.value,
+        content_en: contentEn.value,
+        excerpt_en: excerptEn.value,
+        focus_keyword: focusKeyphrase.value,
+        focus_keyword_en: focusKeyphraseEn.value,
+        seo_title: seoTitle.value,
+        seo_title_en: seoTitleEn.value,
+        meta_description: metaDescription.value,
+        meta_description_en: metaDescriptionEn.value,
+        canonical_url: canonicalUrl.value,
         status: 'draft',
-        category: selectedCategories.value[0] || 'Branding'
+        category: selectedCategories.value[0] || 'Branding',
+        image: featuredImage.value,
+        seo_score: seoScore.value,
+        readability_score: readabilityScore.value,
+        is_cornerstone: isCornerstone.value,
+        robots_index: 'noindex',
+        robots_follow: 'nofollow',
+        schema_page_type: schemaPageType.value,
+        schema_article_type: schemaArticleType.value,
+        og_title: ogTitle.value,
+        og_title_en: ogTitleEn.value,
+        og_description: ogDescription.value,
+        og_description_en: ogDescriptionEn.value,
+        og_image: ogImage.value,
+        twitter_title: twitterTitle.value,
+        twitter_title_en: twitterTitleEn.value,
+        twitter_description: twitterDescription.value,
+        twitter_description_en: twitterDescriptionEn.value,
+        twitter_image: twitterImage.value,
+        translated_at: translatedAt.value
       })
     } catch (e) {
       console.warn('Could not sync draft to backend:', e)
@@ -296,11 +388,17 @@ export function usePostEditor(initialPostId?: number) {
     // 1. Update Pinia Store state
     postStore.updatePost(id, {
       title: title.value,
+      titleEn: titleEn.value,
       slug: slug.value,
       content: content.value,
+      contentEn: contentEn.value,
+      excerptEn: excerptEn.value,
       focusKeyword: focusKeyphrase.value,
+      focusKeywordEn: focusKeyphraseEn.value,
       seoTitle: seoTitle.value,
+      seoTitleEn: seoTitleEn.value,
       metaDescription: metaDescription.value,
+      metaDescriptionEn: metaDescriptionEn.value,
       canonicalUrl: canonicalUrl.value,
       robotsMeta: (robotsIndex.value === 'noindex' ? 'noindex, follow' : 'index, follow') as Post['robotsMeta'],
       status: status.value,
@@ -315,22 +413,33 @@ export function usePostEditor(initialPostId?: number) {
       schemaPageType: schemaPageType.value,
       schemaArticleType: schemaArticleType.value,
       ogTitle: ogTitle.value,
+      ogTitleEn: ogTitleEn.value,
       ogDescription: ogDescription.value,
+      ogDescriptionEn: ogDescriptionEn.value,
       ogImage: ogImage.value,
       twitterTitle: twitterTitle.value,
+      twitterTitleEn: twitterTitleEn.value,
       twitterDescription: twitterDescription.value,
-      twitterImage: twitterImage.value
+      twitterDescriptionEn: twitterDescriptionEn.value,
+      twitterImage: twitterImage.value,
+      translatedAt: translatedAt.value
     })
 
     // 2. Synchronize to Laravel MySQL database
     try {
       await laravelClient.put(`/articles/${id}`, {
         title: title.value,
+        title_en: titleEn.value,
         slug: slug.value,
         content: content.value,
+        content_en: contentEn.value,
+        excerpt_en: excerptEn.value,
         focus_keyword: focusKeyphrase.value,
+        focus_keyword_en: focusKeyphraseEn.value,
         seo_title: seoTitle.value,
+        seo_title_en: seoTitleEn.value,
         meta_description: metaDescription.value,
+        meta_description_en: metaDescriptionEn.value,
         canonical_url: canonicalUrl.value,
         status: status.value.toLowerCase(),
         category: selectedCategories.value[0] || 'Branding',
@@ -343,11 +452,16 @@ export function usePostEditor(initialPostId?: number) {
         schema_page_type: schemaPageType.value,
         schema_article_type: schemaArticleType.value,
         og_title: ogTitle.value,
+        og_title_en: ogTitleEn.value,
         og_description: ogDescription.value,
+        og_description_en: ogDescriptionEn.value,
         og_image: ogImage.value,
         twitter_title: twitterTitle.value,
+        twitter_title_en: twitterTitleEn.value,
         twitter_description: twitterDescription.value,
-        twitter_image: twitterImage.value
+        twitter_description_en: twitterDescriptionEn.value,
+        twitter_image: twitterImage.value,
+        translated_at: translatedAt.value
       })
     } catch (e) {
       console.warn('Could not sync update to backend:', e)
@@ -355,6 +469,53 @@ export function usePostEditor(initialPostId?: number) {
 
     isSaving.value = false
     showNotification('success', 'Postingan dan Yoast SEO berhasil diperbarui & disinkronkan ke database!', 3000)
+  }
+
+  // Translate to English with AI
+  const handleTranslateToEnglish = async () => {
+    if (!title.value.trim()) {
+      showNotification('error', 'Silakan isi judul artikel Bahasa Indonesia terlebih dahulu sebelum generate ke Inggris.')
+      return
+    }
+
+    isTranslating.value = true
+    try {
+      const res = await laravelClient.post('/articles/translate-en', {
+        title: title.value,
+        content: content.value,
+        excerpt: metaDescription.value,
+        focus_keyword: focusKeyphrase.value,
+        seo_title: seoTitle.value,
+        meta_description: metaDescription.value,
+        og_title: ogTitle.value,
+        og_description: ogDescription.value,
+        twitter_title: twitterTitle.value,
+        twitter_description: twitterDescription.value
+      })
+
+      if (res.data?.data) {
+        const d = res.data.data
+        titleEn.value = d.title_en || ''
+        contentEn.value = d.content_en || ''
+        excerptEn.value = d.excerpt_en || ''
+        focusKeyphraseEn.value = d.focus_keyword_en || ''
+        seoTitleEn.value = d.seo_title_en || ''
+        metaDescriptionEn.value = d.meta_description_en || ''
+        ogTitleEn.value = d.og_title_en || ''
+        ogDescriptionEn.value = d.og_description_en || ''
+        twitterTitleEn.value = d.twitter_title_en || ''
+        twitterDescriptionEn.value = d.twitter_description_en || ''
+        translatedAt.value = d.translated_at || new Date().toISOString()
+
+        activeLocaleTab.value = 'en'
+        showNotification('success', '✨ Berhasil men-generate versi Bahasa Inggris! Anda dapat mereview dan mengeditnya di tab English.')
+      }
+    } catch (err: any) {
+      console.error('Translation error:', err)
+      showNotification('error', err?.response?.data?.message || 'Gagal men-generate terjemahan. Silakan coba lagi.')
+    } finally {
+      isTranslating.value = false
+    }
   }
 
   // Delete Post
@@ -381,6 +542,21 @@ export function usePostEditor(initialPostId?: number) {
     selectedCategories,
     selectedTags,
     featuredImage,
+    // English (Bilingual)
+    activeLocaleTab,
+    isTranslating,
+    titleEn,
+    contentEn,
+    excerptEn,
+    focusKeyphraseEn,
+    seoTitleEn,
+    metaDescriptionEn,
+    ogTitleEn,
+    ogDescriptionEn,
+    twitterTitleEn,
+    twitterDescriptionEn,
+    translatedAt,
+    handleTranslateToEnglish,
     // Yoast fields
     isCornerstone,
     robotsIndex,

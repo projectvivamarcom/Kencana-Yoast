@@ -33,7 +33,9 @@ import {
   Undo2,
   Redo2,
   HelpCircle,
-  ClipboardPaste
+  ClipboardPaste,
+  RotateCw,
+  Globe
 } from 'lucide-vue-next'
 import { generateSlug } from '../../../utils/slug'
 import { usePostStore } from '../../../stores/postStore'
@@ -44,18 +46,44 @@ interface Props {
   title: string
   slug: string
   content: string
+  titleEn?: string
+  contentEn?: string
+  activeLocaleTab?: 'id' | 'en'
+  isTranslating?: boolean
+  translatedAt?: string | null
 }
 
 interface Emits {
   (e: 'update:title', val: string): void
   (e: 'update:slug', val: string): void
   (e: 'update:content', val: string): void
+  (e: 'update:titleEn', val: string): void
+  (e: 'update:contentEn', val: string): void
+  (e: 'update:activeLocaleTab', val: 'id' | 'en'): void
+  (e: 'translateToEnglish'): void
 }
 
 const props = defineProps<Props>()
 const emit = defineEmits<Emits>()
 
 const postStore = usePostStore()
+
+// Bilingual tab state
+const currentLocaleTab = ref<'id' | 'en'>(props.activeLocaleTab || 'id')
+
+watch(() => props.activeLocaleTab, (newTab) => {
+  if (newTab && newTab !== currentLocaleTab.value) {
+    currentLocaleTab.value = newTab
+  }
+})
+
+const emitContentUpdate = (val: string) => {
+  if (currentLocaleTab.value === 'en') {
+    emit('update:contentEn', val)
+  } else {
+    emit('update:content', val)
+  }
+}
 
 // Visual vs Code mode
 const mode = ref<'visual' | 'code'>('visual')
@@ -110,14 +138,18 @@ const cancelEditSlug = () => {
 }
 
 // Word & Character count computation
+const activeContent = computed(() => {
+  return currentLocaleTab.value === 'en' ? (props.contentEn || '') : (props.content || '')
+})
+
 const wordCount = computed(() => {
-  const text = (props.content || '').replace(/<[^>]*>/g, ' ').trim()
+  const text = (activeContent.value || '').replace(/<[^>]*>/g, ' ').trim()
   if (!text) return 0
   return text.split(/\s+/).filter(Boolean).length
 })
 
 const charCount = computed(() => {
-  return (props.content || '').length
+  return (activeContent.value || '').length
 })
 
 const readingTime = computed(() => {
@@ -198,7 +230,7 @@ const applyImageWidthPreset = (percent: number) => {
   nextTick(() => {
     updateOverlayPosition()
     if (visualEditorRef.value) {
-      emit('update:content', visualEditorRef.value.innerHTML)
+      emitContentUpdate(visualEditorRef.value.innerHTML)
     }
   })
 }
@@ -216,7 +248,7 @@ const applyImageWidthPx = (px: number) => {
   nextTick(() => {
     updateOverlayPosition()
     if (visualEditorRef.value) {
-      emit('update:content', visualEditorRef.value.innerHTML)
+      emitContentUpdate(visualEditorRef.value.innerHTML)
     }
   })
 }
@@ -242,7 +274,7 @@ const applyImageAlign = (align: 'left' | 'center' | 'right') => {
   nextTick(() => {
     updateOverlayPosition()
     if (visualEditorRef.value) {
-      emit('update:content', visualEditorRef.value.innerHTML)
+      emitContentUpdate(visualEditorRef.value.innerHTML)
     }
   })
 }
@@ -253,7 +285,7 @@ const deleteSelectedImage = () => {
   selectedImage.value.remove()
   deselectImage()
   if (visualEditorRef.value) {
-    emit('update:content', visualEditorRef.value.innerHTML)
+    emitContentUpdate(visualEditorRef.value.innerHTML)
   }
 }
 
@@ -303,7 +335,7 @@ const startResize = (e: MouseEvent, handle: string) => {
       window.removeEventListener('mousemove', onMouseMove)
       window.removeEventListener('mouseup', onMouseUp)
       if (visualEditorRef.value) {
-        emit('update:content', visualEditorRef.value.innerHTML)
+        emitContentUpdate(visualEditorRef.value.innerHTML)
       }
     }
   }
@@ -668,7 +700,7 @@ const emitCleanContent = () => {
     html = html.replace(/<span class="wp-link-temp-highlight">([\s\S]*?)<\/span>/gi, '$1')
   }
   html = html.replace(/\s*wp-active-link-editing\s*/gi, '')
-  emit('update:content', html)
+  emitContentUpdate(html)
 }
 
 // Apply Link from inline input bar
@@ -909,8 +941,9 @@ const formatContentForVisual = (raw: string): string => {
 }
 const syncVisualEditorFromProps = () => {
   if (visualEditorRef.value && !isVisualFocused.value) {
-    if (visualEditorRef.value.innerHTML !== (props.content || '')) {
-      visualEditorRef.value.innerHTML = formatContentForVisual(props.content || '')
+    const target = currentLocaleTab.value === 'en' ? (props.contentEn || '') : (props.content || '')
+    if (visualEditorRef.value.innerHTML !== target) {
+      visualEditorRef.value.innerHTML = formatContentForVisual(target)
     }
   }
 }
@@ -918,7 +951,7 @@ const syncVisualEditorFromProps = () => {
 watch(
   () => props.content,
   (newContent) => {
-    if (!isVisualFocused.value && visualEditorRef.value) {
+    if (currentLocaleTab.value === 'id' && !isVisualFocused.value && visualEditorRef.value) {
       if (visualEditorRef.value.innerHTML !== (newContent || '')) {
         visualEditorRef.value.innerHTML = formatContentForVisual(newContent || '')
       }
@@ -926,6 +959,28 @@ watch(
     nextTick(() => updateOverlayPosition())
   }
 )
+
+watch(
+  () => props.contentEn,
+  (newContentEn) => {
+    if (currentLocaleTab.value === 'en' && !isVisualFocused.value && visualEditorRef.value) {
+      if (visualEditorRef.value.innerHTML !== (newContentEn || '')) {
+        visualEditorRef.value.innerHTML = formatContentForVisual(newContentEn || '')
+      }
+    }
+    nextTick(() => updateOverlayPosition())
+  }
+)
+
+watch(currentLocaleTab, (newTab) => {
+  deselectImage()
+  closeInlineLink()
+  const target = newTab === 'en' ? (props.contentEn || '') : (props.content || '')
+  if (visualEditorRef.value) {
+    visualEditorRef.value.innerHTML = formatContentForVisual(target)
+  }
+  emit('update:activeLocaleTab', newTab)
+})
 
 watch(showLinkModal, (isOpen) => {
   if (!isOpen) {
@@ -981,7 +1036,7 @@ const onVisualKeydown = (e: KeyboardEvent) => {
 
 const onCodeInput = (e: Event) => {
   const target = e.target as HTMLTextAreaElement
-  emit('update:content', target.value)
+  emitContentUpdate(target.value)
 }
 
 const setMode = (newMode: 'visual' | 'code') => {
@@ -992,7 +1047,8 @@ const setMode = (newMode: 'visual' | 'code') => {
   if (newMode === 'visual') {
     nextTick(() => {
       if (visualEditorRef.value) {
-        visualEditorRef.value.innerHTML = formatContentForVisual(props.content || '')
+        const target = currentLocaleTab.value === 'en' ? (props.contentEn || '') : (props.content || '')
+        visualEditorRef.value.innerHTML = formatContentForVisual(target)
       }
     })
   }
@@ -1003,7 +1059,7 @@ const formatVisual = (command: string, value: string | undefined = undefined) =>
   if (visualEditorRef.value) {
     visualEditorRef.value.focus()
     document.execCommand(command, false, value)
-    emit('update:content', visualEditorRef.value.innerHTML)
+    emitContentUpdate(visualEditorRef.value.innerHTML)
   }
 }
 
@@ -1014,7 +1070,7 @@ const insertTextInCode = (before: string, after: string = '', defaultText: strin
 
   const start = textarea.selectionStart
   const end = textarea.selectionEnd
-  const currentVal = props.content || ''
+  const currentVal = currentLocaleTab.value === 'en' ? (props.contentEn || '') : (props.content || '')
   const selected = currentVal.substring(start, end) || defaultText
 
   const newContent =
@@ -1024,7 +1080,7 @@ const insertTextInCode = (before: string, after: string = '', defaultText: strin
     after +
     currentVal.substring(end)
 
-  emit('update:content', newContent)
+  emitContentUpdate(newContent)
 
   setTimeout(() => {
     textarea.focus()
@@ -1275,7 +1331,7 @@ const addFlipbookModal = () => {
     if (visualEditorRef.value) {
       visualEditorRef.value.focus()
       document.execCommand('insertText', false, fbText)
-      emit('update:content', visualEditorRef.value.innerHTML)
+      emitContentUpdate(visualEditorRef.value.innerHTML)
     }
   } else {
     insertTextInCode(fbText, '', '')
@@ -1288,7 +1344,7 @@ const addFormModal = () => {
     if (visualEditorRef.value) {
       visualEditorRef.value.focus()
       document.execCommand('insertText', false, formText)
-      emit('update:content', visualEditorRef.value.innerHTML)
+      emitContentUpdate(visualEditorRef.value.innerHTML)
     }
   } else {
     insertTextInCode(formText, '', '')
@@ -1297,12 +1353,13 @@ const addFormModal = () => {
 
 // Clean HTML Formatting
 const cleanHtmlFormatting = () => {
-  let cleaned = formatContentForVisual(props.content || '')
+  const currentVal = currentLocaleTab.value === 'en' ? (props.contentEn || '') : (props.content || '')
+  let cleaned = formatContentForVisual(currentVal)
   cleaned = cleaned.replace(/<span[^>]*style=["'][^"']*font-weight:\s*400;?[^"']*["'][^>]*>(.*?)<\/span>/gis, '$1')
   cleaned = cleaned.replace(/<span\s*>\s*<\/span>/gi, '')
   cleaned = cleaned.replace(/<p>\s*(&nbsp;)?\s*<\/p>/gi, '')
 
-  emit('update:content', cleaned)
+  emitContentUpdate(cleaned)
   if (visualEditorRef.value) {
     visualEditorRef.value.innerHTML = cleaned
   }
@@ -1311,13 +1368,96 @@ const cleanHtmlFormatting = () => {
 
 <template>
   <div class="space-y-4">
+    <!-- Bilingual Language Switcher & AI Generator Bar -->
+    <div class="bg-white dark:bg-slate-900 border border-gray-200 dark:border-slate-800 rounded-xl p-3 shadow-xs flex flex-wrap items-center justify-between gap-3">
+      <!-- Tabs -->
+      <div class="flex items-center space-x-1.5 bg-gray-100 dark:bg-slate-800 p-1 rounded-lg">
+        <button
+          type="button"
+          @click="currentLocaleTab = 'id'"
+          class="flex items-center space-x-2 px-3 py-1.5 rounded-md text-xs font-medium transition-all cursor-pointer"
+          :class="currentLocaleTab === 'id' 
+            ? 'bg-white dark:bg-slate-900 text-slate-900 dark:text-white font-semibold shadow-xs' 
+            : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'"
+        >
+          <span class="text-sm">🇮🇩</span>
+          <span>Bahasa Indonesia</span>
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-500" title="Bahasa Utama"></span>
+        </button>
+
+        <button
+          type="button"
+          @click="currentLocaleTab = 'en'"
+          class="flex items-center space-x-2 px-3 py-1.5 rounded-md text-xs font-medium transition-all cursor-pointer relative"
+          :class="currentLocaleTab === 'en' 
+            ? 'bg-white dark:bg-slate-900 text-slate-900 dark:text-white font-semibold shadow-xs' 
+            : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'"
+        >
+          <span class="text-sm">🇬🇧</span>
+          <span>English (Global)</span>
+          <span 
+            v-if="props.titleEn || props.contentEn" 
+            class="w-1.5 h-1.5 rounded-full bg-emerald-500" 
+            title="Sudah Diterjemahkan"
+          ></span>
+          <span 
+            v-else 
+            class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse" 
+            title="Belum Diterjemahkan"
+          ></span>
+        </button>
+      </div>
+
+      <!-- Action Button: AI Translation -->
+      <div class="flex items-center space-x-2.5">
+        <span v-if="props.translatedAt" class="text-[11px] text-gray-500 dark:text-slate-400 hidden md:inline">
+          Terakhir di-generate: {{ new Date(props.translatedAt).toLocaleDateString('id-ID', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' }) }}
+        </span>
+
+        <button
+          type="button"
+          @click="emit('translateToEnglish')"
+          :disabled="props.isTranslating"
+          class="px-3.5 py-1.5 rounded-lg text-xs font-semibold flex items-center space-x-1.5 transition-all shadow-xs cursor-pointer border"
+          :class="props.isTranslating 
+            ? 'bg-gray-100 dark:bg-slate-800 text-gray-400 border-gray-200 dark:border-slate-700 cursor-not-allowed' 
+            : 'bg-gradient-to-r from-red-600 to-rose-600 hover:from-red-700 hover:to-rose-700 text-white border-transparent'"
+          title="Otomatis terjemahkan judul, artikel, dan SEO metadata ke Bahasa Inggris dengan AI Kencana"
+        >
+          <Sparkles v-if="!props.isTranslating" class="w-3.5 h-3.5" />
+          <RotateCw v-else class="w-3.5 h-3.5 animate-spin" />
+          <span>{{ props.isTranslating ? 'Menerjemahkan AI...' : (props.titleEn ? '✨ Re-translate ke Inggris (AI)' : '✨ Generate ke Inggris (AI)') }}</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Active English Mode Notice Banner -->
+    <div 
+      v-if="currentLocaleTab === 'en'" 
+      class="flex items-center justify-between text-xs px-3.5 py-2.5 rounded-xl bg-blue-50 dark:bg-blue-950/40 border border-blue-200 dark:border-blue-800/60 text-blue-800 dark:text-blue-300 shadow-xs"
+    >
+      <div class="flex items-center space-x-2">
+        <Globe class="w-4 h-4 text-blue-600 dark:text-blue-400 shrink-0" />
+        <span>
+          Anda sedang mengedit <strong>Versi Bahasa Inggris</strong>. Hasil terjemahan AI dapat Anda sesuaikan secara manual di sini.
+        </span>
+      </div>
+      <button 
+        type="button" 
+        @click="currentLocaleTab = 'id'" 
+        class="text-blue-600 dark:text-blue-400 hover:underline font-semibold text-[11px] shrink-0 ml-2 cursor-pointer"
+      >
+        Kembali ke ID &rarr;
+      </button>
+    </div>
+
     <!-- Title Input -->
     <div>
       <input
         type="text"
-        :value="title"
-        @input="emit('update:title', ($event.target as HTMLInputElement).value)"
-                placeholder="Add title"
+        :value="currentLocaleTab === 'en' ? (titleEn || '') : title"
+        @input="currentLocaleTab === 'en' ? emit('update:titleEn', ($event.target as HTMLInputElement).value) : emit('update:title', ($event.target as HTMLInputElement).value)"
+        :placeholder="currentLocaleTab === 'en' ? 'Add English title (e.g. Advantages of Kencana Lightweight Steel for Roof Framing)' : 'Add title'"
         class="w-full text-xl sm:text-2xl font-bold sm:font-extrabold font-sans tracking-normal px-3 py-2 bg-white dark:bg-slate-900 border border-wp-border dark:border-slate-800 rounded shadow-xs focus:outline-none focus:border-wp-blue focus:ring-1 focus:ring-wp-blue placeholder-gray-400 dark:placeholder-slate-500 text-slate-900 dark:text-slate-100"
       />
     </div>
@@ -1989,7 +2129,7 @@ const cleanHtmlFormatting = () => {
         <textarea
           v-show="mode === 'code'"
           ref="textareaRef"
-          :value="content"
+          :value="currentLocaleTab === 'en' ? (contentEn || '') : content"
           @input="onCodeInput"
           rows="16"
           placeholder="Tulis kode HTML artikel di sini..."

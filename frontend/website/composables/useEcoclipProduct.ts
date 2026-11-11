@@ -27,6 +27,7 @@ export interface EcoclipTypeItem {
   code: string
   lebarEfektif: string
   tinggiGelombang: string
+  ketebalan?: string
   aplikasi: string
   technicalImage?: string
 }

@@ -40,7 +40,7 @@ defineProps<{
           <div class="w-full h-36 sm:h-48 md:h-52 bg-slate-50/70 flex items-center justify-center border-b border-slate-100 p-3 sm:p-5 relative overflow-hidden">
             <img
               :src="item.image"
-              :alt="item.name"
+              :alt="translateProductText(item.name, locale)"
               class="w-full h-full max-h-full max-w-full object-contain filter drop-shadow-xs transition-transform duration-300 group-hover:scale-105 origin-center select-none"
               loading="lazy"
             />

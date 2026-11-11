@@ -41,7 +41,7 @@ const getRoute = (item: RoofingTypeItem) => {
       <!-- Section Header -->
       <div data-reveal="fade-up" class="text-center max-w-xl mx-auto space-y-2">
         <h2 class="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">
-          {{ locale === 'en' ? `${productTitle} Type Options` : `Pilihan Tipe ${productTitle}` }}
+          {{ locale === 'en' ? `${translateProductText(productTitle, 'en')} Type Options` : `Pilihan Tipe ${productTitle}` }}
         </h2>
       </div>
 
@@ -62,11 +62,11 @@ const getRoute = (item: RoofingTypeItem) => {
             <NuxtLink
               :to="getRoute(item)"
               class="block mb-3.5 sm:mb-5 bg-slate-50/80 hover:bg-slate-100 rounded-lg sm:rounded-xl p-3 sm:p-4 border border-slate-200/80 transition-all duration-300 group/img flex items-center justify-center overflow-hidden aspect-16/9 sm:aspect-2/1"
-              :title="locale === 'en' ? `View ${item.name} details` : `Lihat detail ${item.name}`"
+              :title="locale === 'en' ? `View ${translateProductText(item.name, 'en')} details` : `Lihat detail ${item.name}`"
             >
               <img
                 :src="getTechImage(item)"
-                :alt="`Gambar Teknis ${item.name}`"
+                :alt="locale === 'en' ? `Technical Drawing ${translateProductText(item.name, 'en')}` : `Gambar Teknis ${item.name}`"
                 class="max-h-full max-w-full object-contain transition-transform duration-300 group-hover/img:scale-105"
                 loading="lazy"
               />
@@ -82,14 +82,14 @@ const getRoute = (item: RoofingTypeItem) => {
             <div class="space-y-1.5 sm:space-y-2.5 my-2.5 sm:my-4 bg-slate-50 p-2.5 sm:p-4 rounded-lg sm:rounded-xl border border-slate-200/80">
               <div class="flex items-center justify-between text-[10px] sm:text-xs lg:text-sm gap-1">
                 <span class="text-slate-500 flex items-center gap-1 sm:gap-1.5 font-normal truncate">
-                  <img src="/assets/img/icon/measure 1 [Vectorized].png" alt="Lebar" class="w-3 h-3 sm:w-4 sm:h-4 object-contain shrink-0" />
+                  <img src="/assets/img/icon/measure 1 [Vectorized].png" :alt="locale === 'en' ? 'Width' : 'Lebar'" class="w-3 h-3 sm:w-4 sm:h-4 object-contain shrink-0" />
                   <span class="truncate">{{ t('roofing_shared.effective_width') }}:</span>
                 </span>
                 <span class="font-normal text-slate-900 shrink-0">{{ translateProductText(item.lebarEfektif, locale) }}</span>
               </div>
               <div class="flex items-center justify-between text-[10px] sm:text-xs lg:text-sm pt-1.5 sm:pt-2 border-t border-slate-200/60 gap-1">
                 <span class="text-slate-500 flex items-center gap-1 sm:gap-1.5 font-normal truncate">
-                  <img src="/assets/img/icon/thickness 1 [Vectorized].png" alt="Tinggi Gelombang" class="w-3 h-3 sm:w-4 sm:h-4 object-contain shrink-0" />
+                  <img src="/assets/img/icon/thickness 1 [Vectorized].png" :alt="locale === 'en' ? 'Wave Height' : 'Tinggi Gelombang'" class="w-3 h-3 sm:w-4 sm:h-4 object-contain shrink-0" />
                   <span class="truncate">{{ heightLabel || t('roofing_shared.wave_height') }}:</span>
                 </span>
                 <span class="font-normal text-slate-900 shrink-0">{{ translateProductText(item.tinggiGelombang, locale) }}</span>

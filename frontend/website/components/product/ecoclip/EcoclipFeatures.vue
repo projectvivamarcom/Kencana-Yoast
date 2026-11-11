@@ -32,7 +32,7 @@ defineProps<{
           <div class="text-slate-700 mb-1 group-hover:scale-105 transition-transform duration-200">
             <img
               :src="getFeatureIconUrl(item, idx)"
-              :alt="item.title"
+              :alt="translateProductText(item.title, locale)"
               class="w-9 h-9 max-w-9 max-h-9 object-contain"
               loading="lazy"
             />

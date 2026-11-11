@@ -753,11 +753,11 @@ watch(activeModelIndex, () => {
                       ? 'ring-2 ring-slate-700 ring-offset-2 ring-offset-slate-100 scale-105 shadow-sm border border-transparent'
                       : 'hover:scale-105 hover:shadow-xs border border-black/10'
                   ]"
-                  :aria-label="locale === 'en' ? `Select color ${swatch.name}` : `Pilih warna ${swatch.name}`"
+                  :aria-label="locale === 'en' ? `Select color ${translateProductText(swatch.name, 'en')}` : `Pilih warna ${swatch.name}`"
                 >
                   <img
                     :src="swatch.bgPattern"
-                    :alt="swatch.name"
+                    :alt="translateProductText(swatch.name, locale)"
                     class="w-full h-full object-cover block"
                   />
                 </button>
@@ -770,7 +770,7 @@ watch(activeModelIndex, () => {
                   <div class="w-full rounded-lg overflow-hidden bg-slate-50/80 flex items-center justify-center p-0.5">
                     <img
                       :src="swatch.maskImage"
-                      :alt="swatch.name"
+                      :alt="translateProductText(swatch.name, locale)"
                       class="w-full h-auto object-contain drop-shadow-2xs"
                     />
                   </div>
