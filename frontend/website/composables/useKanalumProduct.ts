@@ -81,13 +81,22 @@ export const useKanalumProduct = () => {
       id: 'showcase-1',
       title: isEn.value ? 'Sturdier Structural Frame' : 'Struktur lebih kokoh',
       image: '/assets/struktural/showcase-kanalum-kokoh.webp',
-      imageAlt: isEn.value ? 'Sturdier Structural Frame Kanalum KENCANA' : 'Struktur lebih kokoh Kanalum KENCANA'
+      imageAlt: isEn.value ? 'Sturdier Structural Frame Kanalum KENCANA' : 'Struktur lebih kokoh Kanalum KENCANA',
+      fit: 'cover'
     },
     {
       id: 'showcase-2',
-      title: isEn.value ? 'Precision Profile' : 'Porfil yang presisi',
+      title: isEn.value ? 'Precision Profile' : 'Profil yang presisi',
       image: '/assets/struktural/showcase-kanalum-az100.webp',
-      imageAlt: isEn.value ? 'Precision Profile Kanalum KENCANA' : 'Profil yang presisi Kanalum KENCANA'
+      imageAlt: isEn.value ? 'Precision Profile Kanalum KENCANA' : 'Profil yang presisi Kanalum KENCANA',
+      fit: 'cover'
+    },
+    {
+      id: 'showcase-3',
+      title: isEn.value ? 'Rust Resistant Without Paint' : 'Tahan karat tanpa cat',
+      image: '/assets/struktural/showcase-kanalum-tahan-karat.webp',
+      imageAlt: isEn.value ? 'Rust Resistant Without Paint Kanalum KENCANA' : 'Tahan karat tanpa cat Kanalum KENCANA',
+      fit: 'cover'
     }
   ])
 

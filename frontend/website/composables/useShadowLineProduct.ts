@@ -75,8 +75,9 @@ export const useShadowLineProduct = () => {
       description: isEn.value
         ? 'Creates a uniform 1 cm aesthetic reveal gap around the room, delivering a modern and minimalist floating ceiling appearance.'
         : 'Menghasilkan celah estetis 1 cm seragam di sekeliling ruangan, menciptakan kesan plafon melayang yang modern dan minimalis.',
-      image: '/assets/struktural/part-shadow-line-efek.png',
-      imageAlt: isEn.value ? 'Shadow Line Kencana Shadow Gap Reveal' : 'Shadow Line Kencana Celah Tali Air'
+      image: '/assets/struktural/part-shadow-line-efek.webp',
+      imageAlt: isEn.value ? 'Shadow Line Kencana Shadow Gap Reveal' : 'Shadow Line Kencana Celah Tali Air',
+      fit: 'cover'
     },
     {
       id: 'showcase-2',
@@ -85,8 +86,9 @@ export const useShadowLineProduct = () => {
       description: isEn.value
         ? 'Eliminates direct contact between gypsum boards and plastered masonry walls, preventing hairline cracks at perimeter joints caused by vibration or structural movement.'
         : 'Mengeliminir pertemuan langsung antara papan gypsum dengan dinding acian, mencegah retak rambut pada sambungan perimeter akibat getaran atau pergerakan struktur.',
-      image: '/assets/struktural/part-shadow-line-anti-retak.png',
-      imageAlt: isEn.value ? 'Shadow Line Anti Corner Cracks' : 'Shadow Line Anti Retak Sudut'
+      image: '/assets/struktural/part-shadow-line-anti-retak.webp',
+      imageAlt: isEn.value ? 'Shadow Line Anti Corner Cracks' : 'Shadow Line Anti Retak Sudut',
+      fit: 'cover'
     },
     {
       id: 'showcase-3',
@@ -95,8 +97,9 @@ export const useShadowLineProduct = () => {
       description: isEn.value
         ? 'Manufactured from high-durability aluminum-zinc coated steel that does not expand, rot-proof, and corrosion-resistant in high humidity.'
         : 'Terbuat dari baja lapis aluminium-zinc berdaya tahan tinggi yang tidak memuai, anti lapuk, dan tahan korosi dalam kelembaban tinggi.',
-      image: '/assets/struktural/part-shadow-line-zinium.png',
-      imageAlt: isEn.value ? 'Shadow Line Rust Resistant' : 'Shadow Line Tahan Karat'
+      image: '/assets/struktural/part-shadow-line-zinium.webp',
+      imageAlt: isEn.value ? 'Shadow Line Rust Resistant' : 'Shadow Line Tahan Karat',
+      fit: 'cover'
     }
   ])
 

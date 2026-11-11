@@ -66,8 +66,9 @@ export const useWireMeshProduct = () => {
       title: 'Menggunakan kekuatan baja tinggi',
       description:
         'Dibuat dari kawat baja berkekuatan tarik tinggi mutu U-50 (tegangan leleh minimum 5000 kg/cm²), menjamin ketahanan lentur dan kapasitas beban pelat lantai beton.',
-      image: '/assets/struktural/wiremesh-3d.png',
-      imageAlt: 'Wire Mesh Kencana Mutu U-50'
+      image: '/assets/struktural/wiremesh-3d.webp',
+      imageAlt: 'Wire Mesh Kencana Mutu U-50',
+      fit: 'cover'
     },
     {
       id: 'showcase-2',
@@ -75,8 +76,9 @@ export const useWireMeshProduct = () => {
       title: 'Jarak anyaman seragam',
       description:
         'Proses pengelasan listrik otomatis di setiap titik silang menghasilkan ikatan geser las kuat sesuai standar SNI dan jarak antar kawat seragam.',
-      image: '/assets/struktural/wiremesh-detail-las-presisi.png',
-      imageAlt: 'Detail Sambungan Las Elektrik Presisi Wire Mesh Kencana'
+      image: '/assets/struktural/wiremesh-detail-las-presisi.webp',
+      imageAlt: 'Detail Sambungan Las Elektrik Presisi Wire Mesh Kencana',
+      fit: 'cover'
     },
     {
       id: 'showcase-3',
@@ -84,8 +86,9 @@ export const useWireMeshProduct = () => {
       title: 'Pemasangan lebih cepat',
       description:
         'Format lembaran siap pasang langsung digelar di atas floordeck tanpa perlu menganyam dan mengikat kawat bendrat satu per satu secara manual.',
-      image: '/assets/struktural/wiremesh-lembaran-siap-pasang.png',
-      imageAlt: 'Format Lembaran Wire Mesh Siap Pasang Kencana'
+      image: '/assets/struktural/wiremesh-lembaran-siap-pasang.webp',
+      imageAlt: 'Format Lembaran Wire Mesh Siap Pasang Kencana',
+      fit: 'cover'
     }
   ]
 

@@ -62,30 +62,33 @@ export const useURunnerProduct = () => {
   const showcaseItems = [
     {
       id: 'showcase-1',
-      badge: 'Proteksi Maksimal',
-      title: 'Ringan dan praktis',
+      badge: 'Dudukan Kokoh',
+      title: 'Dudukan tiang kokoh',
       description:
-        'Material baja ringan non-combustible tidak menyebarkan kobaran api dan 100% bebas dari risiko rayap serta keropos, memberikan keamanan struktural sekat ruangan seumur hidup.',
-      image: '/assets/struktural/part-u-runner-tahanapi.png',
-      imageAlt: 'U Runner Tahan Api'
+        'Flange kanal U dirancang presisi memeluk tiang Metal Stud Kencana dengan pas, menstabilkan posisi vertikal tiang partisi agar dinding sekat kokoh dan tidak bergetar.',
+      image: '/assets/struktural/part-u-runner-dudukan.webp',
+      imageAlt: 'U Runner Dudukan Kokoh Tiang Partisi KENCANA',
+      fit: 'cover'
     },
     {
       id: 'showcase-2',
       badge: 'Presisi Struktur',
-      title: 'Profil yang presisi',
+      title: 'Profil U presisi',
       description:
         'Profil berbobot enteng dengan akurasi tekukan milimeter memudahkan pemotongan serta perakitan lurus pada garis acuan lantai dan langit-langit tanpa defleksi bengkok.',
-      image: '/assets/struktural/part-u-runner-ringan.png',
-      imageAlt: 'U Runner Ringan & Praktis'
+      image: '/assets/struktural/part-u-runner-tahanapi.webp',
+      imageAlt: 'U Runner Profil Presisi KENCANA',
+      fit: 'cover'
     },
     {
       id: 'showcase-3',
-      badge: 'Dudukan Kokoh',
-      title: 'Embos profil tebal',
+      badge: 'Proteksi Maksimal',
+      title: 'Ringan dan praktis',
       description:
-        'Flange kanal U dirancang presisi memeluk tiang Metal Stud Kencana dengan pas, menstabilkan posisi vertikal tiang partisi agar dinding sekat kokoh dan tidak bergetar.',
-      image: '/assets/struktural/part-u-runner-dudukan.png',
-      imageAlt: 'U Runner Dudukan Kokoh Tiang Partisi'
+        'Material baja ringan non-combustible tidak menyebarkan kobaran api dan 100% bebas dari risiko rayap serta keropos, memberikan keamanan struktural sekat ruangan seumur hidup.',
+      image: '/assets/struktural/part-u-runner-ringan.webp',
+      imageAlt: 'U Runner Ringan & Praktis KENCANA',
+      fit: 'cover'
     }
   ]
 

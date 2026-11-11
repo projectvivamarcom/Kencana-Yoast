@@ -68,7 +68,8 @@ export const useKf620Product = () => {
       description:
         'Motif sirip timbul di sepanjang rusuk gelombang KF 620 memberikan daya gigit mekanis kuat antara plat baja dan beton padat, mencegah slip dan lendutan getaran.',
       image: '/assets/struktural/showcase-kf620-sirip-pengaku.webp',
-      imageAlt: 'KF 620 Kencana Sirip Pengaku'
+      imageAlt: 'KF 620 Kencana Sirip Pengaku',
+      fit: 'cover'
     },
     {
       id: 'showcase-2',
@@ -77,7 +78,8 @@ export const useKf620Product = () => {
       description:
         'Desain profil gelombang yang presisi mereduksi kubikasi semen cor tanpa mengurangi kapasitas daya dukung beban pelat lantai.',
       image: '/assets/struktural/showcase-kf620-hemat-beton.webp',
-      imageAlt: 'KF 620 Hemat Cor Beton'
+      imageAlt: 'KF 620 Hemat Cor Beton',
+      fit: 'cover'
     },
     {
       id: 'showcase-3',
@@ -86,7 +88,8 @@ export const useKf620Product = () => {
       description:
         'Sistem kuncian overlap antar lembaran KF 620 saling mengunci rapat dan presisi, berfungsi ganda sebagai bekisting permanen sekaligus tulangan positif yang menghemat perancah proyek.',
       image: '/assets/struktural/showcase-kf620-sambungan-overlap.webp',
-      imageAlt: 'KF 620 Sambungan Overlap Interlocking Tanpa Perancah'
+      imageAlt: 'KF 620 Sambungan Overlap Interlocking Tanpa Perancah',
+      fit: 'cover'
     }
   ]
 

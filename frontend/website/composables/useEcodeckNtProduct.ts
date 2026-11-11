@@ -66,8 +66,9 @@ export const useEcodeckNtProduct = () => {
       description: isEn.value
         ? 'Ecodeck NT is engineered with an innovative, more rigid profile corrugation, capable of supporting wet mortar loads and worker traffic during pouring without dense timber scaffolding.'
         : 'Ecodeck NT dirancang dengan geometri profil gelombang baru yang lebih kaku (rigid), mampu menahan beban adukan semen basah dan aktivitas pekerja saat pengecoran tanpa memerlukan tiang penopang scaffolding kayu yang rapat.',
-      image: '/assets/struktural/showcase-ecodeck-nt-rigid.png',
-      imageAlt: isEn.value ? 'Rigid Technology Ecodeck NT Kencana' : 'Teknologi Rigid Ecodeck NT Kencana'
+      image: '/assets/struktural/showcase-ecodeck-nt-rigid.webp',
+      imageAlt: isEn.value ? 'Rigid Technology Ecodeck NT Kencana' : 'Teknologi Rigid Ecodeck NT Kencana',
+      fit: 'cover'
     },
     {
       id: 'showcase-2',
@@ -78,8 +79,9 @@ export const useEcodeckNtProduct = () => {
       description: isEn.value
         ? 'Tight interlocking joint seams lock sheets together, preventing cement slurry leakage (bleeding) and producing a neat, smooth, and solid floor slab bottom surface.'
         : 'Sistem interlocking antar sambungan lembaran saling mengunci rapat, mencegah kebocoran air semen (bleeding) dan menghasilkan permukaan bawah plat dak lantai beton yang rapi, mulus, dan kokoh.',
-      image: '/assets/struktural/showcase-ecodeck-nt-praktis.png',
-      imageAlt: isEn.value ? 'Fast Installation Ecodeck NT Floordeck Kencana' : 'Pemasangan Praktis Ecodeck NT Floordeck Kencana'
+      image: '/assets/struktural/showcase-ecodeck-nt-praktis.webp',
+      imageAlt: isEn.value ? 'Fast Installation Ecodeck NT Floordeck Kencana' : 'Pemasangan Praktis Ecodeck NT Floordeck Kencana',
+      fit: 'cover'
     },
     {
       id: 'showcase-3',
@@ -90,8 +92,9 @@ export const useEcodeckNtProduct = () => {
       description: isEn.value
         ? 'Precision geometry ensures gap-free sheet interlocks so wet concrete slurry does not seep or drip downwards during pouring.'
         : 'Profil geometri presisi memastikan penguncian antar lembaran tanpa celah sehingga adukan beton tidak merembes ke bawah.',
-      image: '/assets/struktural/showcase-ecodeck-nt-sambungan-overlap.png',
-      imageAlt: isEn.value ? 'Overlap Joint Ecodeck NT Kencana' : 'Sambungan Overlap Ecodeck NT Kencana'
+      image: '/assets/struktural/showcase-ecodeck-nt-sambungan-overlap.webp',
+      imageAlt: isEn.value ? 'Overlap Joint Ecodeck NT Kencana' : 'Sambungan Overlap Ecodeck NT Kencana',
+      fit: 'cover'
     }
   ])
 

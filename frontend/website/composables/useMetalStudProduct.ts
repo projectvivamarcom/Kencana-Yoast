@@ -67,26 +67,29 @@ export const useMetalStudProduct = () => {
       title: 'Profil presisi',
       description:
         'Material baja ringan non-combustible tidak merambatkan api dan 100% kebal serangan rayap, menjamin keamanan jangka panjang gedung bertingkat dan residensial.',
-      image: '/assets/struktural/part-metal-stud-tahanapi.png',
-      imageAlt: 'Metal Stud Tahan Api'
+      image: '/assets/struktural/part-metal-stud-tahanapi.webp',
+      imageAlt: 'Metal Stud Profil Presisi KENCANA',
+      fit: 'cover'
     },
     {
       id: 'showcase-2',
-      badge: 'Efisiensi Instalasi',
-      title: 'Dilengkapi jalur kabel',
+      badge: 'Fitur Utilitas',
+      title: 'Dilengkapi jalur utilitas',
       description:
-        'Bobot ringan mengurangi beban mati struktur bangunan secara signifikan, mempermudah mobilisasi vertikal di lokasi proyek, serta mempercepat durasi konstruksi.',
-      image: '/assets/struktural/part-metal-stud-ringan.png',
-      imageAlt: 'Metal Stud Ringan & Praktis'
+        'Dilengkapi punch hole utilitas terintegrasi untuk instalasi jalur kabel listrik dan pipa air tanpa perlu melubangi profil manual di lapangan. Rusuk knurling mencegah sekrup meleset.',
+      image: '/assets/struktural/part-metal-stud-jalurkabel.webp',
+      imageAlt: 'Metal Stud Dilengkapi Jalur Utilitas KENCANA',
+      fit: 'cover'
     },
     {
       id: 'showcase-3',
-      badge: 'Fitur Utilitas',
-      title: 'Ukuran Presisi',
+      badge: 'Efisiensi Instalasi',
+      title: 'Ringan dan kokoh',
       description:
-        'Dilengkapi punch hole utilitas terintegrasi untuk instalasi jalur kabel listrik dan pipa air tanpa perlu melubangi profil manual di lapangan. Rusuk knurling mencegah sekrup meleset.',
-      image: '/assets/struktural/part-metal-stud-jalurkabel.png',
-      imageAlt: 'Metal Stud Lubang Utilitas Terintegrasi'
+        'Bobot ringan mengurangi beban mati struktur bangunan secara signifikan, mempermudah mobilisasi vertikal di lokasi proyek, serta mempercepat durasi konstruksi.',
+      image: '/assets/struktural/part-metal-stud-ringan.webp',
+      imageAlt: 'Metal Stud Ringan & Kokoh KENCANA',
+      fit: 'cover'
     }
   ]
 

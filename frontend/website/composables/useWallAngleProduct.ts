@@ -71,13 +71,13 @@ export const useWallAngleProduct = () => {
     {
       id: 'showcase-1',
       badge: isEn.value ? 'Angle Precision' : 'Presisi Sudut',
-      title: isEn.value ? '90° Precision L-Angle' : 'Siku L presisi 90*',
+      title: isEn.value ? '90° Precision L-Angle' : 'Siku L presisi 90°',
       description: isEn.value
         ? 'Roll-formed with modern machinery to produce consistent 90° angles that support ceiling perimeter framing evenly without waves.'
         : 'Ditekuk dengan mesin roll-forming modern menghasilkan sudut siku 90° konsisten yang menopang rangka keliling plafon secara rata tanpa gelombang.',
-      image: '/assets/struktural/showcase-wall-angle-presisi.png',
+      image: '/assets/struktural/showcase-wall-angle-presisi.webp',
       imageAlt: isEn.value ? 'Wall Angle Precision L-Angle' : 'Wall Angle Siku L Presisi',
-      align: 'left'
+      fit: 'cover'
     },
     {
       id: 'showcase-2',
@@ -86,19 +86,20 @@ export const useWallAngleProduct = () => {
       description: isEn.value
         ? 'Zinium Galvalume coating protects the steel from wall water seepage and wet mortar, keeping ceiling perimeters rust-stain free.'
         : 'Lapisan Zinium Galvalum melindungi baja dari rembesan air dinding dan semen basah, menjaga perimeter plafon bebas bercak karat.',
-      image: '/assets/struktural/showcase-wall-angle-tahan-korosi.png',
+      image: '/assets/struktural/showcase-wall-angle-tahan-korosi.webp',
       imageAlt: isEn.value ? 'Wall Angle Corrosion & Moisture Resistant' : 'Wall Angle Tahan Korosi & Lembab',
-      layout: 'image-left'
+      fit: 'cover'
     },
     {
       id: 'showcase-3',
       badge: isEn.value ? 'Neat Finishing' : 'Finishing Rapi',
-      title: isEn.value ? 'Neat Wall Junction' : 'Sudut dindin lebih rapi',
+      title: isEn.value ? 'Neat Wall Junction' : 'Sudut dinding lebih rapi',
       description: isEn.value
         ? 'Provides straight and level ceiling perimeter boundary lines, simplifying edge trim installation and gypsum compound finishing.'
         : 'Memberikan garis batas perimeter plafon yang lurus dan rata, mempermudah pemasangan lis tepi maupun perapian compound gypsum.',
-      image: '/assets/struktural/showcase-wall-angle-rapi.png',
-      imageAlt: isEn.value ? 'Wall Angle Neat Wall Junction' : 'Wall Angle Pertemuan Dinding Rapi'
+      image: '/assets/struktural/showcase-wall-angle-rapi.webp',
+      imageAlt: isEn.value ? 'Wall Angle Neat Wall Junction' : 'Wall Angle Pertemuan Dinding Rapi',
+      fit: 'cover'
     }
   ])
 

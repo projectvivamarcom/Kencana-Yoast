@@ -78,7 +78,8 @@ export const useCnpBajaHitamProduct = () => {
       description:
         'CNP Baja Hitam KENCANA diproduksi dengan opsi lubang trekstang bawaan pabrik, meniadakan pekerjaan bor manual di ketinggian yang berisiko dan memakan waktu lama.',
       image: '/assets/struktural/showcase-cnp-baja-lubang-trekstang.webp',
-      imageAlt: 'Dilengkapi Lubang Trekstang Pabrikasi Presisi CNP Baja Hitam KENCANA'
+      imageAlt: 'Dilengkapi Lubang Trekstang Pabrikasi Presisi CNP Baja Hitam KENCANA',
+      fit: 'cover'
     },
     {
       id: 'showcase-2',
@@ -87,7 +88,8 @@ export const useCnpBajaHitamProduct = () => {
       description:
         'Kekakuan penampang dan ketebalan baja mild steel hingga 3.20 mm memastikan keamanan gording atap dalam menahan beban atap industri, angin badai, serta beban instalasi mekanikal.',
       image: '/assets/struktural/showcase-cnp-baja-beban-berat.webp',
-      imageAlt: 'Daya Dukung Beban Berat Konstruksi Pergudangan CNP Baja Hitam KENCANA'
+      imageAlt: 'Daya Dukung Beban Berat Konstruksi Pergudangan CNP Baja Hitam KENCANA',
+      fit: 'cover'
     },
     {
       id: 'showcase-3',
@@ -96,7 +98,8 @@ export const useCnpBajaHitamProduct = () => {
       description:
         'Baja profil C cold-formed berkualitas tinggi untuk aplikasi gording atap dan balok dinding pergudangan.',
       image: '/assets/struktural/showcase-cnp-baja-profil-c.webp',
-      imageAlt: 'Profil Gording C-Channel Kokoh & Tahan Tekan CNP Baja Hitam KENCANA'
+      imageAlt: 'Profil Gording C-Channel Kokoh & Tahan Tekan CNP Baja Hitam KENCANA',
+      fit: 'cover'
     }
   ]
 

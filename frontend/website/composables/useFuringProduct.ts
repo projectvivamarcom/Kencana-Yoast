@@ -71,9 +71,9 @@ export const useFuringProduct = () => {
       title: 'Hanger pengikat kuat',
       description:
         'Sistem furing dikunci dengan hanger plafon dan batang T-Rod berulir, mempermudah leveling kerataan bidang plafon gantung secara akurat.',
-      image: '/assets/struktural/showcase-furing-suspensi-klip.png',
+      image: '/assets/struktural/showcase-furing-suspensi-klip.webp',
       imageAlt: 'Furing System Kencana Modular Klip',
-      align: 'left'
+      fit: 'cover'
     },
     {
       id: 'showcase-2',
@@ -81,9 +81,9 @@ export const useFuringProduct = () => {
       title: 'Furing presisi',
       description:
         'Dibuat dari baja mutu tinggi G550 yang ringan namun memiliki ketahanan lendut luar biasa, tidak rapuh dan tahan beban gantung plafon.',
-      image: '/assets/struktural/showcase-furing-profil.png',
+      image: '/assets/struktural/showcase-furing-profil.webp',
       imageAlt: 'Furing System Zinium G550 Profil Embos',
-      layout: 'image-left'
+      fit: 'cover'
     },
     {
       id: 'showcase-3',
@@ -91,8 +91,9 @@ export const useFuringProduct = () => {
       title: 'Braket L yang kokoh',
       description:
         'Lapisan pelindung Zinium menjamin rangka bebas karat dan 100% bebas dari risiko keropos akibat serangan rayap tanah seumur bangunan.',
-      image: '/assets/struktural/showcase-furing-bracket.png',
-      imageAlt: 'Furing Bracket Penggantung Zinium'
+      image: '/assets/struktural/showcase-furing-bracket.webp',
+      imageAlt: 'Furing Bracket Penggantung Zinium',
+      fit: 'cover'
     }
   ]
 

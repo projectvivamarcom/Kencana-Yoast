@@ -66,8 +66,9 @@ export const useEcodeckProduct = () => {
       description: isEn.value
         ? 'Raised rib emboss patterns along Ecodeck corrugations provide extraordinary mechanical grip between the steel plate and concrete slab, preventing slippage or deflection from dynamic loads.'
         : 'Motif sirip timbul di sepanjang rusuk gelombang Ecodeck memberikan daya lekat (grip) mekanis yang luar biasa kuat antara plat baja dan beton padat, mencegah terjadinya slip atau lendutan akibat getaran dinamis.',
-      image: '/assets/struktural/showcase-ecodeck-sirip-pengaku.png',
-      imageAlt: isEn.value ? 'Embossed Stiffener Ribs Ecodeck 1000 Kencana' : 'Emboss Sirip Pengaku Ecodeck 1000 Kencana'
+      image: '/assets/struktural/showcase-ecodeck-sirip-pengaku.webp',
+      imageAlt: isEn.value ? 'Embossed Stiffener Ribs Ecodeck 1000 Kencana' : 'Emboss Sirip Pengaku Ecodeck 1000 Kencana',
+      fit: 'cover'
     },
     {
       id: 'showcase-2',
@@ -78,8 +79,9 @@ export const useEcodeckProduct = () => {
       description: isEn.value
         ? 'Ecodeck valley geometry is engineered to reduce wasted wet concrete volume without compromising structural load capacity. Laying directly on beams eliminates dense timber propping.'
         : 'Bentuk lembah gelombang Ecodeck dirancang khusus untuk mengurangi volume semen cor yang terbuang tanpa mengurangi kekuatan kapasitas beban lantai. Pemasangan langsung di atas balok meniadakan kebutuhan tiang bekisting kayu yang banyak.',
-      image: '/assets/struktural/showcase-ecodeck-plat-zinium.png',
-      imageAlt: isEn.value ? 'Ecodeck 1000 Kencana Profile Sheet' : 'Profil Lembar Ecodeck 1000 Kencana'
+      image: '/assets/struktural/showcase-ecodeck-plat-zinium.webp',
+      imageAlt: isEn.value ? 'Ecodeck 1000 Kencana Profile Sheet' : 'Profil Lembar Ecodeck 1000 Kencana',
+      fit: 'cover'
     },
     {
       id: 'showcase-3',
@@ -90,8 +92,9 @@ export const useEcodeckProduct = () => {
       description: isEn.value
         ? 'Precision geometry ensures gap-free sheet interlocks so wet concrete slurry does not seep or drip downwards during pouring.'
         : 'Profil geometri presisi memastikan penguncian antar lembaran tanpa celah sehingga adukan beton tidak merembes ke bawah.',
-      image: '/assets/struktural/showcase-ecodeck-sambungan-overlap.png',
-      imageAlt: isEn.value ? 'Interlocking Overlap Joint Ecodeck 1000 Kencana' : 'Sambungan Overlap Interlocking Ecodeck 1000 Kencana'
+      image: '/assets/struktural/showcase-ecodeck-sambungan-overlap.webp',
+      imageAlt: isEn.value ? 'Interlocking Overlap Joint Ecodeck 1000 Kencana' : 'Sambungan Overlap Interlocking Ecodeck 1000 Kencana',
+      fit: 'cover'
     }
   ])
 

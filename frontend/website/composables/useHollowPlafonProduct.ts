@@ -72,30 +72,31 @@ export const useHollowPlafonProduct = () => {
       description: isEn.value
         ? 'Equipped with patented longitudinal wave stiffener embossing that increases flexural load bearing capacity up to 30% compared to plain hollow.'
         : 'Dilengkapi motif emboss rusuk gelombang longitudinal paten Kencana yang meningkatkan daya dukung beban lentur plafon hingga 30% dibanding hollow polos.',
-      image: '/assets/struktural/showcase-hollow-menopang-beban.png',
+      image: '/assets/struktural/showcase-hollow-menopang-beban.webp',
       imageAlt: isEn.value ? 'Stable Load Bearing' : 'Menopang Beban dengan Stabil',
-      align: 'left'
+      fit: 'cover'
     },
     {
       id: 'showcase-2',
       badge: isEn.value ? 'Corrosion Resistance' : 'Ketahanan Korosi',
-      title: isEn.value ? 'Precision Profile' : 'Profil presisi',
+      title: isEn.value ? 'Aluminium-Zinc Coated' : 'Lapisan pelindung optimal',
       description: isEn.value
         ? 'Zinium Galvalume coating protects steel from rust caused by roof humidity and moisture, and 100% immune to termite attacks.'
         : 'Lapisan Zinium Galvalum melindungi baja dari karat akibat kelembaban atap dan semen bocor, serta 100% kebal dari serangan rayap seumur bangunan.',
-      image: '/assets/struktural/showcase-hollow-az100.png',
+      image: '/assets/struktural/showcase-hollow-az100.webp',
       imageAlt: isEn.value ? 'Aluminum-Zinc (AZ) 100 Coated' : 'Berlapis Aluminium-Zinc (AZ) 100',
-      layout: 'image-left'
+      fit: 'cover'
     },
     {
       id: 'showcase-3',
       badge: isEn.value ? 'Structural Precision' : 'Presisi Struktur',
-      title: isEn.value ? 'Rust Resistant' : 'Tahan Karat',
+      title: isEn.value ? 'Precision Profile & Rust Resistant' : 'Profil presisi tahan karat',
       description: isEn.value
         ? 'Produced with high-accuracy cold-forming machines producing 90° square profiles that are straight, ensuring ripple-free ceiling planes.'
         : 'Diproduksi dengan mesin cold-forming berakurasi tinggi menghasilkan profil kotak siku 90° yang lurus sempurna, menjamin bidang plafon tidak bergelombang.',
-      image: '/assets/struktural/showcase-hollow-tahan-karat.png',
-      imageAlt: isEn.value ? 'Rust Resistant' : 'Tahan Karat'
+      image: '/assets/struktural/showcase-hollow-tahan-karat.webp',
+      imageAlt: isEn.value ? 'Rust Resistant' : 'Tahan Karat',
+      fit: 'cover'
     }
   ])
 

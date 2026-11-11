@@ -66,8 +66,9 @@ export const useEndStopProduct = () => {
       title: 'Ikatan Beton Lebih Kuat',
       description:
         'Menutup rapat celah ujung gelombang floordeck pada perbatasan balok, mencegah cairan semen beton basah merembes atau tumpah ke lantai bawah.',
-      image: '/assets/struktural/showcase-endstop-mencegah-luberan.png',
-      imageAlt: 'End Stop Kencana Penutup Ujung'
+      image: '/assets/struktural/showcase-endstop-mencegah-luberan.webp',
+      imageAlt: 'End Stop Kencana Penutup Ujung',
+      fit: 'cover'
     },
     {
       id: 'showcase-2',
@@ -75,8 +76,9 @@ export const useEndStopProduct = () => {
       title: 'Pemasangan Lebih Praktis',
       description:
         'Memberikan batas tepi cor beton yang rata, lurus, dan padat sempurna tanpa perlu pembongkaran bekisting papan kayu tepi yang rumit.',
-      image: '/assets/struktural/showcase-endstop-hasil-pengecoran.png',
-      imageAlt: 'Instalasi End Stop Kencana Penahan Tepi Pengecoran'
+      image: '/assets/struktural/showcase-endstop-hasil-pengecoran.webp',
+      imageAlt: 'Instalasi End Stop Kencana Penahan Tepi Pengecoran',
+      fit: 'cover'
     },
     {
       id: 'showcase-3',
@@ -84,8 +86,9 @@ export const useEndStopProduct = () => {
       title: 'Tahan Karat',
       description:
         'Dibuat dari baja lapis seng-aluminium mutu tinggi yang tahan korosi dan memiliki kekakuan prima menahan tekanan beton basah.',
-      image: '/assets/struktural/showcase-endstop-material-zinium.png',
-      imageAlt: 'Profil End Stop Baja Zinium G550 Kencana'
+      image: '/assets/struktural/showcase-endstop-material-zinium.webp',
+      imageAlt: 'Profil End Stop Baja Zinium G550 Kencana',
+      fit: 'cover'
     }
   ]
 
