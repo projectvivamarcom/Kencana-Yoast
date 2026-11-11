@@ -21,6 +21,7 @@ import Branches from '../pages/Branches/Branches.vue'
 import ResetPassword from '../pages/Auth/ResetPassword.vue'
 import Users from '../pages/Users/Users.vue'
 import Subscribers from '../pages/Subscribers/Subscribers.vue'
+import MicanChats from '../pages/MicanChats/MicanChats.vue'
 
 const routes = [
   {
@@ -110,6 +111,13 @@ const routes = [
     name: 'Subscribers',
     component: Subscribers,
     meta: { requiresAuth: true, permission: 'subscribers.view', title: 'Pelanggan Newsletter - Kencana Admin' }
+  },
+  {
+    path: '/mican-chats',
+    alias: ['/mican', '/percakapan-mican'],
+    name: 'MicanChats',
+    component: MicanChats,
+    meta: { requiresAuth: true, title: 'Percakapan MiCan AI ‹ Kencana Admin' }
   },
   {
     path: '/categories',

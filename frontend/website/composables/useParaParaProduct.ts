@@ -294,21 +294,21 @@ export const useParaParaProduct = () => {
       id: 'profil-bilah',
       title: isEn.value ? 'Modern & Aesthetic Design' : 'Desain panel modern',
       image: '/images/products/para-para/para-para-showcase-card1-bilah.webp',
-      fit: 'contain',
+      fit: 'cover',
       imageAlt: isEn.value ? 'Modern & Aesthetic Design Para-Para KENCANA' : 'Desain modern & estetik Para-Para KENCANA'
     },
     {
       id: 'hanger-interlocking',
       title: isEn.value ? 'Strong & Secure Hanger' : 'Cengkraman kuat',
       image: '/images/products/para-para/para-para-showcase-card2-hanger.webp',
-      fit: 'contain',
+      fit: 'cover',
       imageAlt: isEn.value ? 'Strong & Secure Hanger Para-Para KENCANA' : 'Cengkraman kuat Para-Para KENCANA'
     },
     {
       id: 'flashing-trod',
       title: isEn.value ? 'Precise L-Bracket' : 'Braket L presisi',
       image: '/images/products/para-para/para-para-showcase-card3-bracket.webp',
-      fit: 'contain',
+      fit: 'cover',
       imageAlt: isEn.value ? 'Precise L-Bracket Para-Para KENCANA' : 'Braket L presisi Para-Para KENCANA'
     }
   ])

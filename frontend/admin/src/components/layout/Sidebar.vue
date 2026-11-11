@@ -20,7 +20,8 @@ import {
   Feather,
   Users,
   Sparkles,
-  Mail
+  Mail,
+  Bot
 } from 'lucide-vue-next'
 import { usePostStore } from '../../stores/postStore'
 import { useAuthStore } from '../../stores/authStore'
@@ -340,6 +341,28 @@ const roleBadgeColor = computed(() => {
               <span>Pelanggan Newsletter</span>
               <span
                 v-if="route.path === '/subscribers'"
+                class="absolute right-2 w-1.5 h-1.5 rounded-full bg-[#E30613]"
+              ></span>
+            </router-link>
+          </li>
+
+          <!-- Percakapan MiCan AI (Operasional) -->
+          <li v-if="authStore.hasPermission('users.view') || authStore.hasRole(['super_admin', 'admin', 'telemarketing'])">
+            <router-link
+              to="/mican-chats"
+              @click="emit('close')"
+              class="flex items-center space-x-2.5 px-3 py-2 rounded-xl text-xs font-medium transition-all group relative"
+              :class="route.path.startsWith('/mican') 
+                ? 'bg-red-50 dark:bg-red-950/40 text-[#E30613] dark:text-red-400 font-semibold' 
+                : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-800/70'"
+            >
+              <Bot 
+                class="w-4 h-4 transition-colors" 
+                :class="route.path.startsWith('/mican') ? 'text-[#E30613] dark:text-red-400' : 'text-slate-400 dark:text-slate-500 group-hover:text-slate-600 dark:group-hover:text-slate-300'"
+              />
+              <span>Percakapan MiCan AI</span>
+              <span
+                v-if="route.path.startsWith('/mican')"
                 class="absolute right-2 w-1.5 h-1.5 rounded-full bg-[#E30613]"
               ></span>
             </router-link>
