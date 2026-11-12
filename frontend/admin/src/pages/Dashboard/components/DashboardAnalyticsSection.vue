@@ -34,6 +34,23 @@ const deviceCanvas = ref<HTMLCanvasElement | null>(null)
 
 const pageSearchQuery = ref('')
 
+const publicWebsiteUrl = computed(() => {
+  if (typeof window !== 'undefined') {
+    if (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') {
+      return `${window.location.protocol}//${window.location.hostname}:3000`
+    }
+    return window.location.origin
+  }
+  return 'https://kencanaindonesia.co.id'
+})
+
+const getPublicPageUrl = (path?: string) => {
+  if (!path) return publicWebsiteUrl.value
+  if (path.startsWith('http://') || path.startsWith('https://')) return path
+  const normalizedPath = path.startsWith('/') ? path : `/${path}`
+  return `${publicWebsiteUrl.value}${normalizedPath}`
+}
+
 const filteredPages = computed(() => {
   const list = analyticsData.value?.top_pages || []
   if (!pageSearchQuery.value.trim()) return list
@@ -553,7 +570,7 @@ onBeforeUnmount(() => {
                       <div class="flex items-center space-x-1.5 mt-0.5">
                         <span class="text-[10px] text-slate-400 font-mono truncate max-w-[200px]">{{ page.path }}</span>
                         <a 
-                          :href="`http://localhost:3000${page.path}`" 
+                          :href="getPublicPageUrl(page.path)" 
                           target="_blank" 
                           rel="noopener noreferrer"
                           class="text-slate-400 hover:text-[#E30613] transition-colors"

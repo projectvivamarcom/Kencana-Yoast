@@ -47,8 +47,7 @@ const talangCards: TalangCard[] = [
     nameEn: 'Elbow',
     description: 'Menggunakan elbow berbentuk L akan membuat fluida mengalir dengan lancar dan sesuai keinginan.',
     descriptionEn: 'L-shaped elbow fitting directs fluid flow smoothly toward drainage outlets.',
-    image: '/assets/talang/talang_elbow.png',
-    imageStyle: 'transform: scaleX(-1) rotate(-35deg) scale(1.05);'
+    image: '/assets/talang/talang_elbow.png'
   },
   {
     id: 'hanger',
