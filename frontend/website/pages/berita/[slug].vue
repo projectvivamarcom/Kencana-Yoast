@@ -730,15 +730,10 @@ useHead({
         <!-- LEFT COLUMN: MAIN ARTICLE -->
         <article class="lg:col-span-8 bg-white p-8 sm:p-10 rounded-2xl shadow-sm border border-gray-200/80">
           <!-- Section Label -->
-          <div class="flex items-center gap-2 text-xs font-bold text-[#E3000F] tracking-wider mb-2">
+          <div class="flex items-center gap-2 text-xs font-bold text-[#E3000F] tracking-wider mb-6">
             <span class="w-2 h-2 rounded-full bg-[#E3000F]"></span>
             {{ currentArticle.category }}
           </div>
-
-          <!-- Article Headline (H2) -->
-          <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-gray-900 tracking-normal leading-[1.35] mb-6 font-sans">
-            {{ currentArticle.title }}
-          </h2>
 
           <!-- Article Body Content (WordPress Rich HTML) -->
           <div 

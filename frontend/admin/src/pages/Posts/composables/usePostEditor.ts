@@ -480,18 +480,22 @@ export function usePostEditor(initialPostId?: number) {
 
     isTranslating.value = true
     try {
-      const res = await laravelClient.post('/articles/translate-en', {
-        title: title.value,
-        content: content.value,
-        excerpt: metaDescription.value,
-        focus_keyword: focusKeyphrase.value,
-        seo_title: seoTitle.value,
-        meta_description: metaDescription.value,
-        og_title: ogTitle.value,
-        og_description: ogDescription.value,
-        twitter_title: twitterTitle.value,
-        twitter_description: twitterDescription.value
-      })
+      const res = await laravelClient.post(
+        '/articles/translate-en',
+        {
+          title: title.value,
+          content: content.value,
+          excerpt: metaDescription.value,
+          focus_keyword: focusKeyphrase.value,
+          seo_title: seoTitle.value,
+          meta_description: metaDescription.value,
+          og_title: ogTitle.value,
+          og_description: ogDescription.value,
+          twitter_title: twitterTitle.value,
+          twitter_description: twitterDescription.value
+        },
+        { timeout: 120000 }
+      )
 
       if (res.data?.data) {
         const d = res.data.data

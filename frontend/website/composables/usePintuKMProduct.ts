@@ -231,7 +231,7 @@ export function usePintuKMProduct() {
       title: isEn.value
         ? 'Resistant to Humidity'
         : 'Tahan terhadap kelembapan',
-      image: '/assets/pintu/km-classic/km-showcase-card1-kelembapan.webp',
+      image: '/assets/pintu/km-classic/km-showcase-detail-kaca.webp',
       imageAlt: isEn.value ? 'Resistant to Humidity Bathroom Door' : 'Tahan terhadap kelembapan Pintu Kamar Mandi KENCANA',
       fit: 'cover'
     },
@@ -240,17 +240,16 @@ export function usePintuKMProduct() {
       title: isEn.value
         ? 'Precise Door Sills'
         : 'Siku pintu presisi',
-      image: '/assets/pintu/km-classic/km-showcase-card2-siku.webp',
+      image: '/assets/pintu/km-classic/km-showcase-detail-siku.webp',
       imageAlt: isEn.value ? 'Precise Door Sills Bathroom Door' : 'Siku pintu presisi Pintu Kamar Mandi KENCANA',
-      fit: 'cover',
-      position: 'object-top'
+      fit: 'cover'
     },
     {
       id: 'handle-pintu-stylish',
       title: isEn.value
         ? 'Stylish Door Handles'
         : 'Handle pintu stylish',
-      image: '/assets/pintu/km-classic/km-showcase-card3-handle.webp',
+      image: '/assets/pintu/km-classic/km-showcase-detail-handle.webp',
       imageAlt: isEn.value ? 'Stylish Door Handles Bathroom Door' : 'Handle pintu stylish Pintu Kamar Mandi KENCANA',
       fit: 'cover'
     }

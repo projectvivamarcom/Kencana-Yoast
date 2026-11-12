@@ -25,13 +25,15 @@ withDefaults(
     description: string
     sectionTitle?: string
     cards: PintuShowcaseItem[]
+    layout?: 'grid' | 'split'
   }>(),
   {
     standingImageAlt: 'Sampel Pintu KENCANA',
     badgeText: 'KENCANA Architectural Door Series',
     tagline: 'Inovasi Pintu Baja Ringan Kuat, Presisi & Bernuansa Alami',
     sectionTitle: 'Keunggulan Struktur & Detail Pintu KENCANA',
-    cards: () => []
+    cards: () => [],
+    layout: 'grid'
   }
 )
 
@@ -70,8 +72,47 @@ withDefaults(
     >
       <div class="max-w-[1140px] w-full mx-auto px-4 sm:px-6 lg:px-8">
 
+        <!-- 3-Column Square Grid: 3 Kotak Square Berjejer (Detail Kaca, Detail Siku 90°, Detail Handle) -->
+        <div
+          v-if="layout === 'grid'"
+          class="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-5 lg:gap-6 items-stretch"
+        >
+          <div
+            v-for="(card, index) in cards.slice(0, 3)"
+            :key="card.id || index"
+            data-reveal="fade-up"
+            :data-reveal-delay="100 + index * 60"
+            class="bg-white rounded-2xl sm:rounded-3xl border border-slate-200/90 shadow-xs hover:shadow-md transition-all flex flex-col group overflow-hidden"
+          >
+            <!-- Square Aspect Ratio Visual Container -->
+            <div
+              class="relative w-full aspect-square flex items-center justify-center overflow-hidden bg-slate-50/50"
+              :class="card.fit === 'cover' ? '' : 'p-4 sm:p-6 lg:p-7'"
+            >
+              <img
+                :src="card.image"
+                :alt="card.imageAlt || card.title"
+                :class="[
+                  card.fit === 'cover'
+                    ? 'w-full h-full object-cover transition-transform duration-500 group-hover:scale-105'
+                    : 'max-w-full max-h-full w-auto h-auto object-contain transition-transform duration-300 group-hover:scale-105',
+                  card.position || 'object-center'
+                ]"
+                class="origin-center select-none"
+                loading="lazy"
+              />
+            </div>
+            <!-- Card Bottom Bar / Title -->
+            <div class="shrink-0 p-4 sm:p-4.5 lg:p-5 flex items-center justify-between border-t border-slate-100 bg-white">
+              <h4 class="text-xs sm:text-[13px] lg:text-sm font-medium text-slate-800 leading-snug truncate">
+                {{ card.title }}
+              </h4>
+            </div>
+          </div>
+        </div>
+
         <!-- 2-Column Grid: Featured Large Card (Left: 7 cols) + 2 Stacked Cards (Right: 5 cols / 2 cols on mobile) -->
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 sm:gap-4 lg:gap-5 items-stretch">
+        <div v-else class="grid grid-cols-1 lg:grid-cols-12 gap-3 sm:gap-4 lg:gap-5 items-stretch">
           <!-- Featured Card: Detail Pintu Utuh (Left: 7 cols) -->
           <div
             data-reveal="fade-up"

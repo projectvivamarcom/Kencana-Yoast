@@ -163,7 +163,7 @@ export function usePintuRuanganProduct() {
       title: isEn.value
         ? 'Durable & Long-Lasting'
         : 'Tahan lama',
-      image: '/assets/pintu/ruangan-classic/celeste-showcase-tahan-lama.webp',
+      image: '/assets/pintu/ruangan-classic/celeste-showcase-detail-kaca.webp',
       imageAlt: isEn.value ? 'Durable Interior Door' : 'Tahan lama Pintu Ruangan KENCANA',
       fit: 'cover'
     },
@@ -172,17 +172,16 @@ export function usePintuRuanganProduct() {
       title: isEn.value
         ? 'Termite Resistant'
         : 'Anti rayap',
-      image: '/assets/pintu/ruangan-classic/celeste-showcase-anti-rayap.webp',
+      image: '/assets/pintu/ruangan-classic/celeste-showcase-detail-siku.webp',
       imageAlt: isEn.value ? 'Termite Resistant Interior Door' : 'Anti rayap Pintu Ruangan KENCANA',
-      fit: 'cover',
-      position: 'object-top'
+      fit: 'cover'
     },
     {
       id: 'desain-modern',
       title: isEn.value
         ? 'Modern Design'
         : 'Desain modern',
-      image: '/assets/pintu/ruangan-classic/celeste-showcase-desain-modern.webp',
+      image: '/assets/pintu/ruangan-classic/celeste-showcase-detail-handle.webp',
       imageAlt: isEn.value ? 'Modern Design Interior Door' : 'Desain modern Pintu Ruangan KENCANA',
       fit: 'cover'
     }

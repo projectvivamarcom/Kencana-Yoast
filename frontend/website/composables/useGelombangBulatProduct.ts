@@ -73,20 +73,23 @@ export const useGelombangBulatProduct = () => {
     {
       id: 'showcase-1',
       title: isEn.value ? 'Efficient Roof Drainage Area' : 'Tampungan Area Atap Efisien',
-      image: '/assets/roofing-walling/atap/gelombang-bulat-card-tampungan-clean.png',
-      imageAlt: isEn.value ? 'Sinusoidal Corrugated Roofing Kencana' : 'Atap Gelombang Bulat Kencana'
+      image: '/assets/roofing-walling/atap/gelombang-bulat-showcase-card1.webp',
+      imageAlt: isEn.value ? 'Sinusoidal Corrugated Roofing Kencana' : 'Atap Gelombang Bulat Kencana',
+      fit: 'cover'
     },
     {
       id: 'showcase-2',
       title: isEn.value ? 'More Stable & Stiff Corrugated Profile' : 'Profil gelombang lebih stabil dan kokoh',
-      image: '/assets/roofing-walling/atap/gelombang-bulat-card-sambungan-clean.png',
-      imageAlt: isEn.value ? 'Corrugated Overlap System Kencana' : 'Sistem Tumpangan Gelombang Bulat Kencana'
+      image: '/assets/roofing-walling/atap/gelombang-bulat-showcase-card2.webp',
+      imageAlt: isEn.value ? 'Corrugated Overlap System Kencana' : 'Sistem Tumpangan Gelombang Bulat Kencana',
+      fit: 'cover'
     },
     {
       id: 'showcase-3',
       title: isEn.value ? 'Optimal Flow Rate' : 'Daya Alir Optimal',
-      image: '/assets/roofing-walling/atap/gelombang-bulat-card-dayaalir-clean.png',
-      imageAlt: isEn.value ? 'Rainwater Drainage Gelombang Bulat Kencana' : 'Pembuangan Air Gelombang Bulat Kencana'
+      image: '/assets/roofing-walling/atap/gelombang-bulat-showcase-card3.webp',
+      imageAlt: isEn.value ? 'Rainwater Drainage Gelombang Bulat Kencana' : 'Pembuangan Air Gelombang Bulat Kencana',
+      fit: 'cover'
     }
   ])
 

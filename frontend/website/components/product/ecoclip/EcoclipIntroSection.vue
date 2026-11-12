@@ -71,7 +71,7 @@ withDefaults(
             class="lg:col-span-7 bg-white rounded-2xl sm:rounded-3xl border border-slate-200/90 shadow-xs hover:shadow-md transition-all flex flex-col h-[280px] sm:h-[340px] lg:h-[400px] group overflow-hidden"
           >
             <div
-              class="relative w-full flex-1 min-h-0 flex items-center justify-center overflow-hidden bg-slate-50/50"
+              class="relative w-full flex-1 min-h-0 flex items-center justify-center overflow-hidden bg-white"
               :class="showcaseItems[0].fit === 'cover' ? '' : 'p-4 sm:p-6 lg:p-7'"
             >
               <img
@@ -97,7 +97,7 @@ withDefaults(
               class="bg-white rounded-xl sm:rounded-2xl border border-slate-200/90 shadow-xs hover:shadow-md transition-all flex flex-col flex-1 h-[180px] sm:h-[210px] lg:h-auto min-h-0 group overflow-hidden"
             >
               <div
-                class="relative w-full flex-1 min-h-0 flex items-center justify-center overflow-hidden bg-slate-50/50"
+                class="relative w-full flex-1 min-h-0 flex items-center justify-center overflow-hidden bg-white"
                 :class="showcaseItems[1].fit === 'cover' ? '' : 'p-3 sm:p-4'"
               >
                 <img
@@ -121,7 +121,7 @@ withDefaults(
               class="bg-white rounded-xl sm:rounded-2xl border border-slate-200/90 shadow-xs hover:shadow-md transition-all flex flex-col flex-1 h-[180px] sm:h-[210px] lg:h-auto min-h-0 group overflow-hidden"
             >
               <div
-                class="relative w-full flex-1 min-h-0 flex items-center justify-center overflow-hidden bg-slate-50/50"
+                class="relative w-full flex-1 min-h-0 flex items-center justify-center overflow-hidden bg-white"
                 :class="showcaseItems[2].fit === 'cover' ? '' : 'p-3 sm:p-4'"
               >
                 <img

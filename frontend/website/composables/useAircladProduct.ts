@@ -73,20 +73,23 @@ export const useAircladProduct = () => {
     {
       id: 'showcase-1',
       title: isEn.value ? 'Modern Panel Design' : 'Desain panel modern',
-      image: '/assets/roofing-walling/atap/airclad.png',
-      imageAlt: isEn.value ? 'Airclad Ventilated Metal Wall Kencana' : 'Dinding Metal Ventilasi Airclad Kencana'
+      image: '/assets/roofing-walling/atap/airclad-showcase-card1.webp',
+      imageAlt: isEn.value ? 'Airclad Ventilated Metal Wall Kencana' : 'Dinding Metal Ventilasi Airclad Kencana',
+      fit: 'cover'
     },
     {
       id: 'showcase-2',
       title: isEn.value ? 'Creates a Cooler Indoor Environment' : 'Menciptakan ruangan lebih sejuk',
-      image: '/assets/roofing-walling/atap/airclad-card-ventilasi-clean.png',
-      imageAlt: isEn.value ? 'Airclad Directed Air Ventilation Kencana' : 'Ventilasi Udara Terarah Airclad Kencana'
+      image: '/assets/roofing-walling/atap/airclad-showcase-card2.webp',
+      imageAlt: isEn.value ? 'Airclad Directed Air Ventilation Kencana' : 'Ventilasi Udara Terarah Airclad Kencana',
+      fit: 'cover'
     },
     {
       id: 'showcase-3',
       title: isEn.value ? 'Minimal Maintenance' : 'Minim perawatan',
-      image: '/assets/roofing-walling/atap/airclad-card-cladding-clean.png',
-      imageAlt: isEn.value ? 'Airclad Wall Cladding Profile Kencana' : 'Profil Dinding Cladding Airclad Kencana'
+      image: '/assets/roofing-walling/atap/airclad-showcase-card3.webp',
+      imageAlt: isEn.value ? 'Airclad Wall Cladding Profile Kencana' : 'Profil Dinding Cladding Airclad Kencana',
+      fit: 'cover'
     }
   ])
 

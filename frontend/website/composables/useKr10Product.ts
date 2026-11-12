@@ -74,20 +74,23 @@ export const useKr10Product = () => {
     {
       id: 'showcase-1',
       title: isEn.value ? 'Wider Roof Drainage Area' : 'Tampungan area atap lebih luas',
-      image: '/assets/roofing-walling/atap/kr10-card-tampungan-clean.png',
-      imageAlt: isEn.value ? 'KR10 760 10-Rib Roof Kencana' : 'Atap 10 Gelombang KR10 760 Kencana'
+      image: '/assets/roofing-walling/atap/kr10-showcase-card1.webp',
+      imageAlt: isEn.value ? 'KR10 760 10-Rib Roof Kencana' : 'Atap 10 Gelombang KR10 760 Kencana',
+      fit: 'cover'
     },
     {
       id: 'showcase-2',
       title: isEn.value ? 'Watertight Leak-Proof Seam' : 'Sambungan rapat antibocor',
-      image: '/assets/roofing-walling/atap/kr10-card-sambungan-clean.png',
-      imageAlt: isEn.value ? 'KR10 760 Overlapping Seam Kencana' : 'Sambungan Overlapping KR10 760 Kencana'
+      image: '/assets/roofing-walling/atap/kr10-showcase-card2.webp',
+      imageAlt: isEn.value ? 'KR10 760 Overlapping Seam Kencana' : 'Sambungan Overlapping KR10 760 Kencana',
+      fit: 'cover'
     },
     {
       id: 'showcase-3',
       title: isEn.value ? 'Optimal Flow Rate' : 'Daya alir optimal',
-      image: '/assets/roofing-walling/atap/kr10-card-dayaalir-clean.png',
-      imageAlt: isEn.value ? 'KR10 760 Wall & Roof Application Kencana' : 'Aplikasi Dinding & Atap KR10 760 Kencana'
+      image: '/assets/roofing-walling/atap/kr10-showcase-card3.webp',
+      imageAlt: isEn.value ? 'KR10 760 Wall & Roof Application Kencana' : 'Aplikasi Dinding & Atap KR10 760 Kencana',
+      fit: 'cover'
     }
   ])
 

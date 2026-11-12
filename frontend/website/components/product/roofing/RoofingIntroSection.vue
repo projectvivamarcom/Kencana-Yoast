@@ -27,7 +27,7 @@ withDefaults(
     showcaseItems: () => [],
     showcaseHeading: '',
     showcaseBgClass: '',
-    imageFit: 'contain'
+    imageFit: 'cover'
   }
 )
 </script>
@@ -74,7 +74,7 @@ withDefaults(
             class="lg:col-span-7 bg-white rounded-2xl sm:rounded-3xl border border-slate-200/90 shadow-xs hover:shadow-md transition-all duration-300 flex flex-col h-[280px] sm:h-[340px] lg:h-[400px] overflow-hidden"
           >
             <div
-              class="relative w-full flex-1 min-h-0 flex items-center justify-center overflow-hidden bg-slate-50/50"
+              class="relative w-full flex-1 min-h-0 flex items-center justify-center overflow-hidden bg-white"
               :class="(showcaseItems[0].fit || imageFit) === 'cover' ? '' : 'p-4 sm:p-6 lg:p-7'"
             >
               <img
@@ -106,7 +106,7 @@ withDefaults(
               class="bg-white rounded-xl sm:rounded-2xl border border-slate-200/90 shadow-xs hover:shadow-md transition-all duration-300 flex flex-col flex-1 h-[180px] sm:h-[210px] lg:h-auto min-h-0 overflow-hidden"
             >
               <div
-                class="relative w-full flex-1 min-h-0 flex items-center justify-center overflow-hidden bg-slate-50/50"
+                class="relative w-full flex-1 min-h-0 flex items-center justify-center overflow-hidden bg-white"
                 :class="(showcaseItems[1].fit || imageFit) === 'cover' ? '' : 'p-3 sm:p-4'"
               >
                 <img
@@ -133,7 +133,7 @@ withDefaults(
               class="bg-white rounded-xl sm:rounded-2xl border border-slate-200/90 shadow-xs hover:shadow-md transition-all duration-300 flex flex-col flex-1 h-[180px] sm:h-[210px] lg:h-auto min-h-0 overflow-hidden"
             >
               <div
-                class="relative w-full flex-1 min-h-0 flex items-center justify-center overflow-hidden bg-slate-50/50"
+                class="relative w-full flex-1 min-h-0 flex items-center justify-center overflow-hidden bg-white"
                 :class="(showcaseItems[2].fit || imageFit) === 'cover' ? '' : 'p-3 sm:p-4'"
               >
                 <img
@@ -165,7 +165,7 @@ withDefaults(
             class="bg-white rounded-xl sm:rounded-2xl border border-slate-200/90 shadow-xs hover:shadow-md transition-all duration-300 flex flex-col justify-between overflow-hidden"
           >
             <div
-              class="relative w-full h-[180px] sm:h-[220px] lg:h-[260px] flex items-center justify-center overflow-hidden bg-slate-50/50"
+              class="relative w-full h-[180px] sm:h-[220px] lg:h-[260px] flex items-center justify-center overflow-hidden bg-white"
               :class="(item.fit || imageFit) === 'cover' ? '' : 'p-2 sm:p-3'"
             >
               <img

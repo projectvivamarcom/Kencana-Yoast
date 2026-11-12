@@ -89,7 +89,7 @@ useHead({
       :bg-image="productData.heroBgImage"
     />
 
-    <!-- 2. Tagline, Description, Standing Sample & 2-Column Detail Cards matching Ceiling & Louvre -->
+    <!-- 2. Tagline, Description, Standing Sample & 3-Column Square Detail Cards -->
     <PintuIntroSection
       :standing-image="productData.illustrationImage"
       :standing-image-alt="isEn ? 'KENCANA Bathroom Door Leaf Sample' : 'Sampel Daun Pintu Kamar Mandi KENCANA'"
@@ -97,6 +97,7 @@ useHead({
       :description="productData.tagline"
       :section-title="isEn ? 'Structural Excellence of KENCANA Bathroom Doors' : 'Keunggulan Struktur Pintu Kamar Mandi KENCANA'"
       :cards="introCards"
+      layout="grid"
     />
 
     <!-- 3. Technical Banner: Tagline (Tombol Gambar Teknis dinonaktifkan karena belum tersedia gambar) -->

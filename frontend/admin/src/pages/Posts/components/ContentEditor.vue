@@ -400,6 +400,7 @@ const closeInlineLink = () => {
     activeLinkElement.value = null
   }
   removeTempHighlight()
+  savedSelectionRange.value = null
   inlineLinkMode.value = null
   inlineLinkPos.value = null
 }
@@ -475,20 +476,22 @@ const getWordRangeAtCursor = (): Range | null => {
 
   // If node is an element node (e.g. contenteditable container or paragraph)
   if (node.nodeType !== Node.TEXT_NODE) {
-    if (node.childNodes && node.childNodes.length > 0) {
-      const child = node.childNodes[Math.min(offset, node.childNodes.length - 1)]
+    if (node.childNodes && offset < node.childNodes.length) {
+      const child = node.childNodes[offset]
       if (child.nodeType === Node.TEXT_NODE) {
         node = child
         offset = 0
-      } else {
+      } else if (child instanceof Element && child.tagName !== 'A' && !child.closest('a')) {
         const walker = document.createTreeWalker(child, NodeFilter.SHOW_TEXT)
         const textChild = walker.nextNode()
-        if (textChild) {
+        if (textChild && !textChild.parentElement?.closest('a')) {
           node = textChild
           offset = 0
         } else {
           return null
         }
+      } else {
+        return null
       }
     } else {
       return null
@@ -505,7 +508,7 @@ const getWordRangeAtCursor = (): Range | null => {
 
   // Word delimiter test: whitespace or punctuation
   const isWordChar = (char: string | undefined) => {
-    return !!char && !/[\s\u00A0,.;:!?()[\]{}'"`<>\/\\+=*&^%$#@~|]/.test(char)
+    return !!char && !/[\s\u00A0\u200B,.;:!?()[\]{}'"`<>\/\\+=*&^%$#@~|]/.test(char)
   }
 
   let start = Math.min(offset, len)
@@ -596,9 +599,19 @@ const openInlineLink = () => {
   }
 
   if (sel && sel.rangeCount > 0) {
-    const anchorEl = (sel.anchorNode?.parentElement?.closest('a') || sel.focusNode?.parentElement?.closest('a')) as HTMLAnchorElement | null
-    if (anchorEl && visualEditorRef.value?.contains(anchorEl)) {
-      selectLinkElement(anchorEl)
+    const getClosestAnchor = (n: Node | null): HTMLAnchorElement | null => {
+      const el = n?.nodeType === Node.ELEMENT_NODE ? (n as HTMLElement) : n?.parentElement
+      return (el?.closest('a') as HTMLAnchorElement | null) || null
+    }
+    const anchorStart = getClosestAnchor(sel.anchorNode)
+    const anchorFocus = getClosestAnchor(sel.focusNode)
+    if (sel.isCollapsed) {
+      if (anchorStart && visualEditorRef.value?.contains(anchorStart)) {
+        selectLinkElement(anchorStart)
+        return
+      }
+    } else if (anchorStart && anchorStart === anchorFocus && visualEditorRef.value?.contains(anchorStart)) {
+      selectLinkElement(anchorStart)
       return
     }
   }
@@ -675,6 +688,22 @@ const openInlineLink = () => {
   }
 
   // 4. Fallback if cursor is on blank line or empty space:
+  let fallbackRange: Range | null = null
+  if (sel && sel.rangeCount > 0) {
+    const r = sel.getRangeAt(0)
+    if (visualEditorRef.value?.contains(r.commonAncestorContainer)) {
+      fallbackRange = r.cloneRange()
+    }
+  }
+  if (
+    !fallbackRange &&
+    lastEditorSelectionRange.value &&
+    visualEditorRef.value?.contains(lastEditorSelectionRange.value.commonAncestorContainer)
+  ) {
+    fallbackRange = lastEditorSelectionRange.value.cloneRange()
+  }
+  savedSelectionRange.value = fallbackRange
+
   linkModalData.value = {
     url: '',
     text: '',
@@ -692,14 +721,53 @@ const startEditingInlineLink = () => {
   })
 }
 
+// Remove nested <a> elements inside temporary highlight before wrapping with a new <a>
+const unwrapNestedAnchors = (container: HTMLElement) => {
+  container.querySelectorAll('a').forEach((innerA) => {
+    innerA.replaceWith(...Array.from(innerA.childNodes))
+  })
+}
+
+// Place caret cleanly outside the <a> element so subsequent typing or links never merge into it
+const placeCaretAfterLink = (a: HTMLAnchorElement) => {
+  if (!visualEditorRef.value || !a.isConnected) return
+  const next = a.nextSibling
+  let targetNode: Node
+  let targetOffset: number
+
+  if (next && next.nodeType === Node.TEXT_NODE && (next.textContent || '').startsWith('\u200B')) {
+    targetNode = next
+    targetOffset = 1
+  } else {
+    const zwsp = document.createTextNode('\u200B')
+    a.after(zwsp)
+    targetNode = zwsp
+    targetOffset = 1
+  }
+
+  visualEditorRef.value.focus({ preventScroll: true })
+  const sel = window.getSelection()
+  const newRange = document.createRange()
+  newRange.setStart(targetNode, targetOffset)
+  newRange.collapse(true)
+  if (sel) {
+    sel.removeAllRanges()
+    sel.addRange(newRange)
+  }
+  lastEditorSelectionRange.value = newRange.cloneRange()
+}
+
 // Clean HTML helper before emitting
 const emitCleanContent = () => {
   if (!visualEditorRef.value) return
   let html = visualEditorRef.value.innerHTML
   if (tempHighlightEl.value) {
-    html = html.replace(/<span class="wp-link-temp-highlight">([\s\S]*?)<\/span>/gi, '$1')
+    html = html.replace(/<span[^>]*class="[^"]*wp-link-temp-highlight[^"]*"[^>]*>([\s\S]*?)<\/span>/gi, '$1')
   }
-  html = html.replace(/\s*wp-active-link-editing\s*/gi, '')
+  html = html
+    .replace(/\u200B/g, '')
+    .replace(/\s*\bwp-active-link-editing\b/gi, '')
+    .replace(/\sclass=""/gi, '')
   emitContentUpdate(html)
 }
 
@@ -714,11 +782,15 @@ const applyInlineLink = () => {
     url = 'https://' + url
   }
 
+  let appliedLink: HTMLAnchorElement | null = null
+
   if (activeLinkElement.value) {
     activeLinkElement.value.setAttribute('href', url)
     activeLinkElement.value.classList.remove('wp-active-link-editing')
+    appliedLink = activeLinkElement.value
     activeLinkElement.value = null
-  } else if (tempHighlightEl.value) {
+  } else if (tempHighlightEl.value && tempHighlightEl.value.isConnected) {
+    unwrapNestedAnchors(tempHighlightEl.value)
     const a = document.createElement('a')
     a.href = url
     while (tempHighlightEl.value.firstChild) {
@@ -726,22 +798,11 @@ const applyInlineLink = () => {
     }
     tempHighlightEl.value.replaceWith(a)
     tempHighlightEl.value = null
-
-    const sel = window.getSelection()
-    if (sel) {
-      const newRange = document.createRange()
-      newRange.setStartAfter(a)
-      newRange.collapse(true)
-      sel.removeAllRanges()
-      sel.addRange(newRange)
-    }
-  } else if (savedSelectionRange.value) {
-    const sel = window.getSelection()
-    if (sel) {
-      sel.removeAllRanges()
-      sel.addRange(savedSelectionRange.value)
-    }
-
+    appliedLink = a
+  } else if (
+    savedSelectionRange.value &&
+    visualEditorRef.value?.contains(savedSelectionRange.value.commonAncestorContainer)
+  ) {
     const linkText = selectedText.value.trim() || savedSelectionRange.value.toString() || url
 
     const a = document.createElement('a')
@@ -750,17 +811,14 @@ const applyInlineLink = () => {
 
     savedSelectionRange.value.deleteContents()
     savedSelectionRange.value.insertNode(a)
-
-    const newRange = document.createRange()
-    newRange.setStartAfter(a)
-    newRange.collapse(true)
-    if (sel) {
-      sel.removeAllRanges()
-      sel.addRange(newRange)
-    }
+    savedSelectionRange.value = null
+    appliedLink = a
   }
 
   closeInlineLink()
+  if (appliedLink) {
+    placeCaretAfterLink(appliedLink)
+  }
   emitCleanContent()
 }
 
@@ -814,6 +872,8 @@ const applyModalLink = () => {
     return
   }
 
+  let appliedLink: HTMLAnchorElement | null = null
+
   if (activeLinkElement.value) {
     activeLinkElement.value.setAttribute('href', url)
     activeLinkElement.value.textContent = text
@@ -825,24 +885,33 @@ const applyModalLink = () => {
       activeLinkElement.value.removeAttribute('rel')
     }
     activeLinkElement.value.classList.remove('wp-active-link-editing')
+    appliedLink = activeLinkElement.value
     activeLinkElement.value = null
-  } else if (tempHighlightEl.value) {
+  } else if (tempHighlightEl.value && tempHighlightEl.value.isConnected) {
+    unwrapNestedAnchors(tempHighlightEl.value)
     const a = document.createElement('a')
     a.href = url
-    a.textContent = text
+    const existingText = (tempHighlightEl.value.textContent || '').trim()
+    if (linkModalData.value.text.trim() && text !== existingText) {
+      a.textContent = text
+    } else if (tempHighlightEl.value.childNodes.length > 0) {
+      while (tempHighlightEl.value.firstChild) {
+        a.appendChild(tempHighlightEl.value.firstChild)
+      }
+    } else {
+      a.textContent = text
+    }
     if (openInNewTab) {
       a.target = '_blank'
       a.rel = 'noopener noreferrer'
     }
     tempHighlightEl.value.replaceWith(a)
     tempHighlightEl.value = null
-  } else if (savedSelectionRange.value) {
-    const sel = window.getSelection()
-    if (sel) {
-      sel.removeAllRanges()
-      sel.addRange(savedSelectionRange.value)
-    }
-
+    appliedLink = a
+  } else if (
+    savedSelectionRange.value &&
+    visualEditorRef.value?.contains(savedSelectionRange.value.commonAncestorContainer)
+  ) {
     const a = document.createElement('a')
     a.href = url
     a.textContent = text
@@ -852,6 +921,8 @@ const applyModalLink = () => {
     }
     savedSelectionRange.value.deleteContents()
     savedSelectionRange.value.insertNode(a)
+    savedSelectionRange.value = null
+    appliedLink = a
   } else if (visualEditorRef.value) {
     const a = document.createElement('a')
     a.href = url
@@ -861,10 +932,14 @@ const applyModalLink = () => {
       a.rel = 'noopener noreferrer'
     }
     visualEditorRef.value.appendChild(a)
+    appliedLink = a
   }
 
   showLinkModal.value = false
   closeInlineLink()
+  if (appliedLink) {
+    placeCaretAfterLink(appliedLink)
+  }
   emitCleanContent()
 }
 
@@ -889,6 +964,7 @@ const onVisualClick = (e: MouseEvent) => {
 }
 
 const handleGlobalClick = (e: MouseEvent) => {
+  if (showLinkModal.value) return
   const target = e.target as HTMLElement
   if (!target) return
   if (
@@ -939,8 +1015,10 @@ const formatContentForVisual = (raw: string): string => {
 
   return html
 }
+const isEditingLink = () => inlineLinkMode.value !== null || showLinkModal.value
+
 const syncVisualEditorFromProps = () => {
-  if (visualEditorRef.value && !isVisualFocused.value) {
+  if (visualEditorRef.value && !isVisualFocused.value && !isEditingLink()) {
     const target = currentLocaleTab.value === 'en' ? (props.contentEn || '') : (props.content || '')
     if (visualEditorRef.value.innerHTML !== target) {
       visualEditorRef.value.innerHTML = formatContentForVisual(target)
@@ -951,7 +1029,7 @@ const syncVisualEditorFromProps = () => {
 watch(
   () => props.content,
   (newContent) => {
-    if (currentLocaleTab.value === 'id' && !isVisualFocused.value && visualEditorRef.value) {
+    if (currentLocaleTab.value === 'id' && !isVisualFocused.value && !isEditingLink() && visualEditorRef.value) {
       if (visualEditorRef.value.innerHTML !== (newContent || '')) {
         visualEditorRef.value.innerHTML = formatContentForVisual(newContent || '')
       }
@@ -963,7 +1041,7 @@ watch(
 watch(
   () => props.contentEn,
   (newContentEn) => {
-    if (currentLocaleTab.value === 'en' && !isVisualFocused.value && visualEditorRef.value) {
+    if (currentLocaleTab.value === 'en' && !isVisualFocused.value && !isEditingLink() && visualEditorRef.value) {
       if (visualEditorRef.value.innerHTML !== (newContentEn || '')) {
         visualEditorRef.value.innerHTML = formatContentForVisual(newContentEn || '')
       }
@@ -982,9 +1060,32 @@ watch(currentLocaleTab, (newTab) => {
   emit('update:activeLocaleTab', newTab)
 })
 
+const triggerTranslateToEnglish = () => {
+  deselectImage()
+  closeInlineLink()
+  isVisualFocused.value = false
+  if (currentLocaleTab.value === 'id' && mode.value === 'visual') {
+    emitCleanContent()
+  }
+  nextTick(() => {
+    emit('translateToEnglish')
+  })
+}
+
+watch(
+  () => props.isTranslating,
+  (translating, wasTranslating) => {
+    if (wasTranslating && !translating && currentLocaleTab.value === 'en' && visualEditorRef.value) {
+      visualEditorRef.value.innerHTML = formatContentForVisual(props.contentEn || '')
+      nextTick(() => updateOverlayPosition())
+    }
+  }
+)
+
 watch(showLinkModal, (isOpen) => {
   if (!isOpen) {
     removeTempHighlight()
+    savedSelectionRange.value = null
     if (activeLinkElement.value) {
       activeLinkElement.value.classList.remove('wp-active-link-editing')
       activeLinkElement.value = null
@@ -1003,7 +1104,23 @@ onUnmounted(() => {
   document.removeEventListener('click', handleGlobalClick)
 })
 
-const onVisualInput = (e: Event) => {
+const onVisualInput = (_e: Event) => {
+  const sel = window.getSelection()
+  if (sel && sel.rangeCount > 0 && sel.isCollapsed) {
+    const node = sel.anchorNode
+    if (node && node.nodeType === Node.TEXT_NODE && node.nodeValue && node.nodeValue.includes('\u200B') && node.nodeValue.length > 1) {
+      const offset = sel.anchorOffset
+      const before = node.nodeValue.slice(0, offset)
+      const removedBefore = (before.match(/\u200B/g) || []).length
+      node.nodeValue = node.nodeValue.replace(/\u200B/g, '')
+      const newOffset = Math.max(0, Math.min(node.nodeValue.length, offset - removedBefore))
+      const r = document.createRange()
+      r.setStart(node, newOffset)
+      r.collapse(true)
+      sel.removeAllRanges()
+      sel.addRange(r)
+    }
+  }
   emitCleanContent()
 }
 
@@ -1013,6 +1130,25 @@ const onVisualFocus = () => {
 
 const onVisualBlur = () => {
   isVisualFocused.value = false
+  if (!isEditingLink() && visualEditorRef.value) {
+    const walker = document.createTreeWalker(visualEditorRef.value, NodeFilter.SHOW_TEXT)
+    const toClean: Text[] = []
+    let current = walker.nextNode() as Text | null
+    while (current) {
+      if (current.nodeValue && current.nodeValue.includes('\u200B')) {
+        toClean.push(current)
+      }
+      current = walker.nextNode() as Text | null
+    }
+    toClean.forEach((txt) => {
+      const cleaned = (txt.nodeValue || '').replace(/\u200B/g, '')
+      if (cleaned) {
+        txt.nodeValue = cleaned
+      } else {
+        txt.remove()
+      }
+    })
+  }
   emitCleanContent()
 }
 
@@ -1416,7 +1552,7 @@ const cleanHtmlFormatting = () => {
 
         <button
           type="button"
-          @click="emit('translateToEnglish')"
+          @click="triggerTranslateToEnglish"
           :disabled="props.isTranslating"
           class="px-3.5 py-1.5 rounded-lg text-xs font-semibold flex items-center space-x-1.5 transition-all shadow-xs cursor-pointer border"
           :class="props.isTranslating 
@@ -2157,7 +2293,7 @@ const cleanHtmlFormatting = () => {
       class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-xs select-none"
       @click.self="showLinkModal = false"
     >
-      <div class="bg-white dark:bg-slate-900 rounded-xl shadow-2xl max-w-lg w-full overflow-hidden border border-gray-300 dark:border-slate-800 animate-in fade-in zoom-in-95 duration-150">
+      <div class="link-modal-dialog bg-white dark:bg-slate-900 rounded-xl shadow-2xl max-w-lg w-full overflow-hidden border border-gray-300 dark:border-slate-800 animate-in fade-in zoom-in-95 duration-150">
         <div class="bg-gray-100/80 dark:bg-slate-800/80 px-4 py-2.5 border-b border-gray-200 dark:border-slate-800 flex items-center justify-between">
           <h3 class="font-bold text-gray-800 dark:text-slate-100 text-sm">Insert/edit link</h3>
           <button 

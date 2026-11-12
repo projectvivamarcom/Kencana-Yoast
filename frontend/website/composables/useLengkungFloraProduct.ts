@@ -74,20 +74,23 @@ export const useLengkungFloraProduct = () => {
     {
       id: 'showcase-1',
       title: isEn.value ? 'Optimal Water Flow' : 'Aliran air optimal',
-      image: '/assets/roofing-walling/atap/lengkung-flora-card-tampungan-clean.png',
-      imageAlt: isEn.value ? 'Lengkung Flora Canopy Roofing Kencana' : 'Atap Lengkung Flora Kencana'
+      image: '/assets/roofing-walling/atap/lengkung-flora-showcase-card1.webp',
+      imageAlt: isEn.value ? 'Lengkung Flora Canopy Roofing Kencana' : 'Atap Lengkung Flora Kencana',
+      fit: 'cover'
     },
     {
       id: 'showcase-2',
       title: isEn.value ? 'More Dynamic Appearance' : 'Tampilan lebih dinamis',
-      image: '/assets/roofing-walling/atap/lengkung-flora-card-sambungan-clean.png',
-      imageAlt: isEn.value ? 'Lengkung Flora Overlap Seam Kencana' : 'Sambungan Overlap Lengkung Flora Kencana'
+      image: '/assets/roofing-walling/atap/lengkung-flora-showcase-card2.webp',
+      imageAlt: isEn.value ? 'Lengkung Flora Overlap Seam Kencana' : 'Sambungan Overlap Lengkung Flora Kencana',
+      fit: 'cover'
     },
     {
       id: 'showcase-3',
       title: isEn.value ? 'Iconic Flora Detail' : 'Detail flora yang ikonik',
-      image: '/assets/roofing-walling/atap/lengkung-flora-card-dayaalir-clean.png',
-      imageAlt: isEn.value ? 'Lengkung Flora Water Flow Kencana' : 'Daya Alir Lengkung Flora Kencana'
+      image: '/assets/roofing-walling/atap/lengkung-flora-showcase-card3.webp',
+      imageAlt: isEn.value ? 'Lengkung Flora Water Flow Kencana' : 'Daya Alir Lengkung Flora Kencana',
+      fit: 'cover'
     }
   ])
 

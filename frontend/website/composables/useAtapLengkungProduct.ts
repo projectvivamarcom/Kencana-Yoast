@@ -70,14 +70,16 @@ export const useAtapLengkungProduct = () => {
     {
       id: 'showcase-1',
       title: isEn.value ? 'More Flexible Design' : 'Desain lebih fleksibel',
-      image: '/assets/roofing-walling/atap/atap-lengkung-showcase-card1.png',
-      imageAlt: isEn.value ? 'More Flexible Design Curved Roof Kencana' : 'Desain lebih fleksibel Atap Lengkung Kencana'
+      image: '/assets/roofing-walling/atap/atap-lengkung-showcase-card1.webp',
+      imageAlt: isEn.value ? 'More Flexible Design Curved Roof Kencana' : 'Desain lebih fleksibel Atap Lengkung Kencana',
+      fit: 'cover'
     },
     {
       id: 'showcase-2',
       title: isEn.value ? 'Protection from Rain Splashes' : 'Perlindungan dari tampias hujan',
-      image: '/assets/roofing-walling/atap/atap-lengkung-showcase-card2.png',
-      imageAlt: isEn.value ? 'Protection from Rain Splashes Curved Roof Kencana' : 'Perlindungan dari tampias hujan Atap Lengkung Kencana'
+      image: '/assets/roofing-walling/atap/atap-lengkung-showcase-card2.webp',
+      imageAlt: isEn.value ? 'Protection from Rain Splashes Curved Roof Kencana' : 'Perlindungan dari tampias hujan Atap Lengkung Kencana',
+      fit: 'cover'
     }
   ])
 
