@@ -21,6 +21,7 @@ class User extends Authenticatable
         'password',
         'username',
         'phone',
+        'branch_id',
         'wp_id',
         'avatar',
     ];
@@ -43,6 +44,22 @@ class User extends Authenticatable
     public function roles(): BelongsToMany
     {
         return $this->belongsToMany(Role::class, 'user_roles');
+    }
+
+    /**
+     * The branch associated with this user (for PIC Cabang).
+     */
+    public function branch(): \Illuminate\Database\Eloquent\Relations\BelongsTo
+    {
+        return $this->belongsTo(Branch::class, 'branch_id');
+    }
+
+    /**
+     * Events submitted by this PIC user.
+     */
+    public function events(): \Illuminate\Database\Eloquent\Relations\HasMany
+    {
+        return $this->hasMany(Event::class, 'pic_user_id');
     }
 
     /**

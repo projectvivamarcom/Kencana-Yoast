@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { ref, computed } from 'vue'
+import { ref, computed, onMounted } from 'vue'
+import { useRouter } from 'vue-router'
 import { 
   Shield, 
   RefreshCw, 
@@ -20,7 +21,8 @@ import {
   MessageSquare,
   FileSpreadsheet,
   Download,
-  CheckCircle2
+  CheckCircle2,
+  Award
 } from 'lucide-vue-next'
 import { useDashboard } from './composables/useDashboard'
 import { dashboardExportService } from './services/dashboardExportService'
@@ -58,6 +60,18 @@ const {
   recentEstimations,
   micanStats
 } = useDashboard()
+
+const router = useRouter()
+
+onMounted(() => {
+  if (authStore.isEventOnlyUser) {
+    if (authStore.isEventPic) {
+      router.replace('/events')
+    } else {
+      router.replace('/events/dashboard')
+    }
+  }
+})
 
 const isExporting = ref(false)
 const showExportModal = ref(false)
@@ -474,6 +488,17 @@ const availableTabs = computed(() => {
             <BarChart2 class="w-3.5 h-3.5" />
           </div>
           <span class="truncate">Audit SEO</span>
+        </router-link>
+
+        <router-link
+          v-if="authStore.hasPermission('events.view') || authStore.hasRole(['super_admin', 'admin', 'event_pic', 'event_marketing', 'event_direksi'])"
+          to="/events/dashboard"
+          class="flex items-center space-x-2 p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 hover:border-red-300 dark:hover:border-red-900/60 hover:bg-red-50/50 dark:hover:bg-red-950/30 text-slate-700 dark:text-slate-200 hover:text-[#E30613] dark:hover:text-red-400 transition-all text-xs font-semibold group"
+        >
+          <div class="w-6 h-6 rounded-lg bg-red-100/60 dark:bg-red-950/50 text-[#E30613] dark:text-red-400 flex items-center justify-center shrink-0">
+            <Award class="w-3.5 h-3.5" />
+          </div>
+          <span class="truncate">Event Marketing</span>
         </router-link>
       </div>
     </div>

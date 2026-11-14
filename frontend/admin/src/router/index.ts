@@ -22,6 +22,10 @@ import ResetPassword from '../pages/Auth/ResetPassword.vue'
 import Users from '../pages/Users/Users.vue'
 import Subscribers from '../pages/Subscribers/Subscribers.vue'
 import MicanChats from '../pages/MicanChats/MicanChats.vue'
+import EventsDashboard from '../pages/Events/EventsDashboard.vue'
+import EventsList from '../pages/Events/EventsList.vue'
+import EventMarketingLinks from '../pages/Events/EventMarketingLinks.vue'
+import EventPrint from '../pages/Events/EventPrint.vue'
 
 const routes = [
   {
@@ -44,7 +48,12 @@ const routes = [
   },
   {
     path: '/',
-    redirect: '/dashboard'
+    redirect: () => {
+      const authStore = useAuthStore()
+      if (authStore.isEventPic) return '/events'
+      if (authStore.isEventStaff || authStore.isEventDireksi || authStore.isEventOnlyUser) return '/events/dashboard'
+      return '/dashboard'
+    }
   },
   {
     path: '/dashboard',
@@ -120,6 +129,30 @@ const routes = [
     meta: { requiresAuth: true, title: 'Percakapan MiCan AI ‹ Kencana Admin' }
   },
   {
+    path: '/events/dashboard',
+    name: 'EventsDashboard',
+    component: EventsDashboard,
+    meta: { requiresAuth: true, permission: 'events.view', title: 'Dashboard Evaluasi Event ‹ Kencana Admin' }
+  },
+  {
+    path: '/events',
+    name: 'EventsList',
+    component: EventsList,
+    meta: { requiresAuth: true, permission: 'events.view', title: 'Master Event Kencana ‹ Kencana Admin' }
+  },
+  {
+    path: '/events/links',
+    name: 'EventMarketingLinks',
+    component: EventMarketingLinks,
+    meta: { requiresAuth: true, permission: 'events.view', title: 'Tautan & QR Survei Event ‹ Kencana Admin' }
+  },
+  {
+    path: '/events/print/:id',
+    name: 'EventPrint',
+    component: EventPrint,
+    meta: { requiresAuth: true, permission: 'events.view', title: 'Cetak Lembar Evaluasi Event ‹ Kencana Admin' }
+  },
+  {
     path: '/categories',
     alias: '/posts/categories',
     name: 'Categories',
@@ -192,9 +225,16 @@ export const router = createRouter({
 router.beforeEach(async (to, from, next) => {
   const authStore = useAuthStore()
 
-  // 1. Guest-only routes (e.g. /login) -> redirect to /dashboard if already logged in
+  // Helper for role-aware home path
+  const getHomePath = () => {
+    if (authStore.isEventPic) return '/events'
+    if (authStore.isEventStaff || authStore.isEventDireksi || authStore.isEventOnlyUser) return '/events/dashboard'
+    return '/dashboard'
+  }
+
+  // 1. Guest-only routes (e.g. /login) -> redirect to home if already logged in
   if (to.meta.guestOnly && authStore.isAuthenticated) {
-    return next('/dashboard')
+    return next(getHomePath())
   }
 
   // 2. Protected routes -> redirect to /login if not authenticated
@@ -202,9 +242,19 @@ router.beforeEach(async (to, from, next) => {
     return next({ path: '/login', query: { redirect: to.fullPath } })
   }
 
-  // 3. Permission checks -> redirect to /unauthorized (403 Forbidden page) if unauthorized
+  // 3. Intercept general /dashboard for Event-only roles (Direksi, Marketing, PIC Cabang)
+  if (to.path === '/dashboard' || to.path === '/') {
+    if (authStore.isEventOnlyUser || (!authStore.hasPermission('dashboard.view') && authStore.hasPermission('events.view'))) {
+      return next(getHomePath())
+    }
+  }
+
+  // 4. Permission checks -> redirect to /unauthorized (403 Forbidden page) if unauthorized
   if (to.meta.permission && typeof to.meta.permission === 'string') {
     if (!authStore.hasPermission(to.meta.permission)) {
+      if (to.meta.permission === 'dashboard.view' && authStore.hasPermission('events.view')) {
+        return next(getHomePath())
+      }
       return next({
         path: '/unauthorized',
         query: {

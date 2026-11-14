@@ -65,8 +65,17 @@ const roleBadgeClass = computed(() => {
     case 'admin': return 'bg-blue-50 dark:bg-blue-950/40 text-blue-700 dark:text-blue-300 border-blue-200 dark:border-blue-800/60'
     case 'content_writer': return 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800/60'
     case 'hr': return 'bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-300 border-amber-200 dark:border-amber-800/60'
+    case 'event_pic': return 'bg-orange-50 dark:bg-orange-950/40 text-orange-700 dark:text-orange-300 border-orange-200 dark:border-orange-800/60'
+    case 'event_marketing': return 'bg-indigo-50 dark:bg-indigo-950/40 text-indigo-700 dark:text-indigo-300 border-indigo-200 dark:border-indigo-800/60'
+    case 'event_direksi': return 'bg-red-50 dark:bg-red-950/40 text-[#E30613] dark:text-red-400 border-red-200 dark:border-red-800/60'
     default: return 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700'
   }
+})
+
+const brandHomeLink = computed(() => {
+  if (authStore.isEventPic) return '/events'
+  if (authStore.isEventStaff || authStore.isEventDireksi) return '/events/dashboard'
+  return '/dashboard'
 })
 
 async function handleLogout() {
@@ -141,7 +150,7 @@ function triggerQuickAction(action: 'article' | 'product' | 'career' | 'branch' 
         </button>
 
         <!-- Brand / Logo -->
-        <router-link to="/dashboard" class="flex items-center space-x-2.5 sm:space-x-3 group py-1">
+        <router-link :to="brandHomeLink" class="flex items-center space-x-2.5 sm:space-x-3 group py-1">
           <!-- Official Kencana Logo (Light & Dark Mode) -->
           <div class="h-8 sm:h-9 flex items-center">
             <img 

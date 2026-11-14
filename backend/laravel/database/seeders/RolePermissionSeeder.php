@@ -92,6 +92,15 @@ class RolePermissionSeeder extends Seeder
             // Users & Roles Management
             ['name' => 'users.view', 'group' => 'users', 'description' => 'Melihat daftar pengguna dan hak akses peran'],
             ['name' => 'users.manage', 'group' => 'users', 'description' => 'Membuat, mengedit, dan menghapus pengguna serta peran'],
+
+            // Event Marketing Management & Evaluation
+            ['name' => 'events.view', 'group' => 'events', 'description' => 'Melihat data dan dashboard evaluasi event'],
+            ['name' => 'events.create', 'group' => 'events', 'description' => 'Mengajukan proposal event baru'],
+            ['name' => 'events.report', 'group' => 'events', 'description' => 'Mengisi laporan realisasi pasca-event'],
+            ['name' => 'events.sales_update', 'group' => 'events', 'description' => 'Mengisi pembaruan omzet H+90'],
+            ['name' => 'events.verify', 'group' => 'events', 'description' => 'Memverifikasi kelayakan data event (Marketing)'],
+            ['name' => 'events.decision', 'group' => 'events', 'description' => 'Mengambil dan mencatat keputusan akhir Direksi'],
+            ['name' => 'events.manage', 'group' => 'events', 'description' => 'Mengelola seluruh siklus event, export & QR survei'],
         ];
 
         // Create or update permissions
@@ -106,7 +115,7 @@ class RolePermissionSeeder extends Seeder
         // 2. Create Roles
         $superAdminRole = Role::updateOrCreate(
             ['name' => 'super_admin'],
-            ['label' => 'Super Admin', 'description' => 'Akses penuh ke seluruh Admin Website Kencana']
+            ['label' => 'Super Admin', 'description' => 'Akses penuh ke seluruh Admin Website Kencana dan Event Marketing']
         );
 
         $adminRole = Role::updateOrCreate(
@@ -132,6 +141,21 @@ class RolePermissionSeeder extends Seeder
         $telemarketingRole = Role::updateOrCreate(
             ['name' => 'telemarketing'],
             ['label' => 'Telemarketing', 'description' => 'Hanya mengelola Leads Estimasi (Kalkulator) dan melihat Dashboard']
+        );
+
+        $eventPicRole = Role::updateOrCreate(
+            ['name' => 'event_pic'],
+            ['label' => 'PIC / Kepala Cabang', 'description' => 'Mengajukan event, melapor realisasi, dan update omzet cabang']
+        );
+
+        $eventMarketingRole = Role::updateOrCreate(
+            ['name' => 'event_marketing'],
+            ['label' => 'Staf Event Marketing', 'description' => 'Khusus mengelola seluruh operasional event, verifikasi kelayakan, dan QR survei peserta']
+        );
+
+        $eventDireksiRole = Role::updateOrCreate(
+            ['name' => 'event_direksi'],
+            ['label' => 'Direksi', 'description' => 'Meninjau dashboard evaluasi dan memberikan keputusan akhir event']
         );
 
         // 3. Assign Permissions to Roles
@@ -190,6 +214,44 @@ class RolePermissionSeeder extends Seeder
             ->toArray();
         $telemarketingRole->permissions()->sync($telemarketingPermissions);
 
+        // Event PIC gets events.view, events.create, events.report, events.sales_update
+        $eventPicPermissions = collect($createdPermissions)
+            ->filter(fn($perm, $name) => in_array($name, [
+                'events.view',
+                'events.create',
+                'events.report',
+                'events.sales_update',
+            ]))
+            ->pluck('id')
+            ->toArray();
+        $eventPicRole->permissions()->sync($eventPicPermissions);
+
+        // Staf Event Marketing gets events.* and media upload for documents
+        $eventMarketingPermissions = collect($createdPermissions)
+            ->filter(fn($perm, $name) => in_array($name, [
+                'events.view',
+                'events.create',
+                'events.report',
+                'events.sales_update',
+                'events.verify',
+                'events.manage',
+                'media.view',
+                'media.create',
+            ]))
+            ->pluck('id')
+            ->toArray();
+        $eventMarketingRole->permissions()->sync($eventMarketingPermissions);
+
+        // Event Direksi gets events.view, events.decision
+        $eventDireksiPermissions = collect($createdPermissions)
+            ->filter(fn($perm, $name) => in_array($name, [
+                'events.view',
+                'events.decision',
+            ]))
+            ->pluck('id')
+            ->toArray();
+        $eventDireksiRole->permissions()->sync($eventDireksiPermissions);
+
         // 4. Assign Production Roles to Official Users
         $adminKmb = User::where('email', 'vivakencana.marcom@gmail.com')->first();
         if ($adminKmb) {
@@ -234,5 +296,60 @@ class RolePermissionSeeder extends Seeder
             }
         }
         $writerUser->roles()->syncWithoutDetaching([$contentWriterRole->id]);
+
+        // 7. Ensure Event Users exist (Direksi, Marketing, PIC Cabang)
+        $direksiUser = User::firstOrCreate(
+            ['email' => 'direksi@kencana.id'],
+            [
+                'name' => 'Direksi Kencana',
+                'username' => 'direksi',
+                'password' => Hash::make('password123'),
+                'email_verified_at' => now(),
+            ]
+        );
+        $direksiUser->roles()->syncWithoutDetaching([$eventDireksiRole->id]);
+
+        $marketingEventUser = User::firstOrCreate(
+            ['email' => 'marketing@kencana.id'],
+            [
+                'name' => 'Marketing Kencana',
+                'username' => 'marketing',
+                'password' => Hash::make('password123'),
+                'email_verified_at' => now(),
+            ]
+        );
+        // Akun Marketing Pusat terafiliasi dengan Super Admin
+        $marketingEventUser->roles()->sync([$superAdminRole->id]);
+
+        // Staf Khusus Operasional Event Marketing (seperti telemarketing & content writer)
+        $staffEventUser = User::firstOrCreate(
+            ['email' => 'staff.event@kencana.id'],
+            [
+                'name' => 'Staf Event Marketing',
+                'username' => 'staff.event',
+                'password' => Hash::make('password123'),
+                'email_verified_at' => now(),
+            ]
+        );
+        $staffEventUser->roles()->sync([$eventMarketingRole->id]);
+
+        $surabayaBranch = \App\Models\Branch::where('city', 'like', '%Surabaya%')
+            ->orWhere('name', 'like', '%Surabaya%')
+            ->first();
+
+        $picSurabaya = User::firstOrCreate(
+            ['email' => 'pic.surabaya@kencana.id'],
+            [
+                'name' => 'PIC Surabaya',
+                'username' => 'pic.surabaya',
+                'password' => Hash::make('password123'),
+                'branch_id' => $surabayaBranch?->id,
+                'email_verified_at' => now(),
+            ]
+        );
+        $picSurabaya->roles()->syncWithoutDetaching([$eventPicRole->id]);
+        if ($surabayaBranch && empty($picSurabaya->branch_id)) {
+            $picSurabaya->update(['branch_id' => $surabayaBranch->id]);
+        }
     }
 }

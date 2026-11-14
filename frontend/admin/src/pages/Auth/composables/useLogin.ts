@@ -29,7 +29,16 @@ export function useLogin() {
         password: password.value,
       })
 
-      const redirectPath = (route.query.redirect as string) || '/dashboard'
+      let redirectPath = (route.query.redirect as string)
+      if (!redirectPath || redirectPath === '/dashboard') {
+        if (authStore.isEventPic) {
+          redirectPath = '/events'
+        } else if (authStore.isEventStaff || authStore.isEventDireksi || authStore.isEventOnlyUser) {
+          redirectPath = '/events/dashboard'
+        } else {
+          redirectPath = '/dashboard'
+        }
+      }
       router.push(redirectPath)
     } catch (err: any) {
       errorMessage.value = err.message || 'Username/email atau password salah.'

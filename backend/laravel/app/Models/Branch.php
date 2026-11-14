@@ -130,5 +130,21 @@ class Branch extends Model
               ->orWhere('pic_name', 'like', $term);
         });
     }
+
+    /**
+     * Events associated with this branch.
+     */
+    public function events(): \Illuminate\Database\Eloquent\Relations\HasMany
+    {
+        return $this->hasMany(Event::class);
+    }
+
+    /**
+     * Users assigned to this branch as PIC.
+     */
+    public function picUsers(): \Illuminate\Database\Eloquent\Relations\HasMany
+    {
+        return $this->hasMany(User::class, 'branch_id');
+    }
 }
 

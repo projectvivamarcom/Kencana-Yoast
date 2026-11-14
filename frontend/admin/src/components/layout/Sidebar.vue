@@ -21,7 +21,10 @@ import {
   Users,
   Sparkles,
   Mail,
-  Bot
+  Bot,
+  CalendarCheck,
+  QrCode,
+  Award
 } from 'lucide-vue-next'
 import { usePostStore } from '../../stores/postStore'
 import { useAuthStore } from '../../stores/authStore'
@@ -53,6 +56,9 @@ const roleBadgeColor = computed(() => {
     case 'content_writer': return 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800/60'
     case 'hr': return 'bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-300 border-amber-200 dark:border-amber-800/60'
     case 'telemarketing': return 'bg-cyan-50 dark:bg-cyan-950/40 text-cyan-700 dark:text-cyan-300 border-cyan-200 dark:border-cyan-800/60'
+    case 'event_pic': return 'bg-orange-50 dark:bg-orange-950/40 text-orange-700 dark:text-orange-300 border-orange-200 dark:border-orange-800/60'
+    case 'event_marketing': return 'bg-indigo-50 dark:bg-indigo-950/40 text-indigo-700 dark:text-indigo-300 border-indigo-200 dark:border-indigo-800/60'
+    case 'event_direksi': return 'bg-red-50 dark:bg-red-950/40 text-[#E30613] dark:text-red-400 border-red-200 dark:border-red-800/60'
     default: return 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700'
   }
 })
@@ -65,8 +71,8 @@ const roleBadgeColor = computed(() => {
   >
     <!-- Navigation List -->
     <nav class="p-3 overflow-y-auto flex-1 space-y-4">
-      <!-- Section: Utama -->
-      <div>
+      <!-- Section: Utama (Website Admin Dashboard - disembunyikan untuk role Event) -->
+      <div v-if="authStore.hasPermission('dashboard.view') && !authStore.isEventOnlyUser">
         <p class="text-[10px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 px-3 mb-1">
           Menu Utama
         </p>
@@ -363,6 +369,81 @@ const roleBadgeColor = computed(() => {
               <span>Percakapan MiCan AI</span>
               <span
                 v-if="route.path.startsWith('/mican')"
+                class="absolute right-2 w-1.5 h-1.5 rounded-full bg-[#E30613]"
+              ></span>
+            </router-link>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Section: Event Marketing Kencana -->
+      <div v-if="authStore.hasPermission('events.view') || authStore.hasRole(['super_admin', 'admin', 'event_pic', 'event_marketing', 'event_direksi'])">
+        <p class="text-[10px] font-bold uppercase tracking-wider text-[#E30613] dark:text-red-400 px-3 mb-1 flex items-center justify-between">
+          <span>Event Marketing</span>
+          <span class="text-[9px] px-1.5 py-0.2 rounded font-mono bg-red-100 dark:bg-red-950/60 text-[#E30613]">Event</span>
+        </p>
+        <ul class="space-y-1">
+          <!-- 1. Dashboard Evaluasi (Sheet 04) -->
+          <li>
+            <router-link
+              to="/events/dashboard"
+              @click="emit('close')"
+              class="flex items-center space-x-2.5 px-3 py-2 rounded-xl text-xs font-medium transition-all group relative"
+              :class="route.path === '/events/dashboard' 
+                ? 'bg-red-50 dark:bg-red-950/40 text-[#E30613] dark:text-red-400 font-semibold' 
+                : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-800/70'"
+            >
+              <Award 
+                class="w-4 h-4 transition-colors" 
+                :class="route.path === '/events/dashboard' ? 'text-[#E30613] dark:text-red-400' : 'text-slate-400 dark:text-slate-500 group-hover:text-slate-600 dark:group-hover:text-slate-300'"
+              />
+              <span>Dashboard Evaluasi</span>
+              <span
+                v-if="route.path === '/events/dashboard'"
+                class="absolute right-2 w-1.5 h-1.5 rounded-full bg-[#E30613]"
+              ></span>
+            </router-link>
+          </li>
+
+          <!-- 2. Master Daftar Event -->
+          <li>
+            <router-link
+              to="/events"
+              @click="emit('close')"
+              class="flex items-center space-x-2.5 px-3 py-2 rounded-xl text-xs font-medium transition-all group relative"
+              :class="route.path === '/events' 
+                ? 'bg-red-50 dark:bg-red-950/40 text-[#E30613] dark:text-red-400 font-semibold' 
+                : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-800/70'"
+            >
+              <CalendarCheck 
+                class="w-4 h-4 transition-colors" 
+                :class="route.path === '/events' ? 'text-[#E30613] dark:text-red-400' : 'text-slate-400 dark:text-slate-500 group-hover:text-slate-600 dark:group-hover:text-slate-300'"
+              />
+              <span>Master Event</span>
+              <span
+                v-if="route.path === '/events'"
+                class="absolute right-2 w-1.5 h-1.5 rounded-full bg-[#E30613]"
+              ></span>
+            </router-link>
+          </li>
+
+          <!-- 3. Tautan & QR Survei (Sheet 08) -->
+          <li v-if="authStore.hasPermission('events.manage') || authStore.hasRole(['super_admin', 'admin', 'event_marketing'])">
+            <router-link
+              to="/events/links"
+              @click="emit('close')"
+              class="flex items-center space-x-2.5 px-3 py-2 rounded-xl text-xs font-medium transition-all group relative"
+              :class="route.path === '/events/links' 
+                ? 'bg-red-50 dark:bg-red-950/40 text-[#E30613] dark:text-red-400 font-semibold' 
+                : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-800/70'"
+            >
+              <QrCode 
+                class="w-4 h-4 transition-colors" 
+                :class="route.path === '/events/links' ? 'text-[#E30613] dark:text-red-400' : 'text-slate-400 dark:text-slate-500 group-hover:text-slate-600 dark:group-hover:text-slate-300'"
+              />
+              <span>Tautan &amp; QR Survei</span>
+              <span
+                v-if="route.path === '/events/links'"
                 class="absolute right-2 w-1.5 h-1.5 rounded-full bg-[#E30613]"
               ></span>
             </router-link>

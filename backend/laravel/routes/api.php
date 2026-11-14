@@ -668,6 +668,45 @@ Route::prefix('v1')->group(function () {
     Route::get('/public/product-categories', [\App\Http\Controllers\Api\AdminProductController::class, 'publicCategories']);
     Route::get('/public/products', [\App\Http\Controllers\Api\AdminProductController::class, 'publicIndex']);
     Route::get('/public/products/{slug}', [\App\Http\Controllers\Api\AdminProductController::class, 'publicShow']);
+
+    // ==========================================
+    // Event Marketing Management & Evaluation
+    // ==========================================
+    Route::middleware('auth:sanctum')->prefix('admin/events')->group(function () {
+        // Dashboard
+        Route::get('/dashboard', [\App\Http\Controllers\Api\EventDashboardController::class, 'index']);
+
+        // Master Events
+        Route::get('/branches', [\App\Http\Controllers\Api\EventController::class, 'branches']);
+        Route::get('/export', [\App\Http\Controllers\Api\EventController::class, 'export']);
+        Route::get('/', [\App\Http\Controllers\Api\EventController::class, 'index']);
+        Route::post('/', [\App\Http\Controllers\Api\EventController::class, 'store']);
+        Route::get('/{id}', [\App\Http\Controllers\Api\EventController::class, 'show']);
+        Route::post('/{id}', [\App\Http\Controllers\Api\EventController::class, 'update']);
+        Route::delete('/{id}', [\App\Http\Controllers\Api\EventController::class, 'destroy']);
+
+        // Stage 2: Post-event Report
+        Route::post('/{id}/report', [\App\Http\Controllers\Api\EventReportController::class, 'storeOrUpdate']);
+
+        // Stage 3: H+90 Sales Update
+        Route::post('/{id}/sales', [\App\Http\Controllers\Api\EventSalesUpdateController::class, 'storeOrUpdate']);
+
+        // Marketing Verification
+        Route::post('/{id}/verify', [\App\Http\Controllers\Api\EventVerificationController::class, 'verify']);
+
+        // Director Decision
+        Route::post('/{id}/decision', [\App\Http\Controllers\Api\EventDirectorDecisionController::class, 'decision']);
+
+        // Marketing Links & Survey Responses Export
+        Route::get('/marketing/links', [\App\Http\Controllers\Api\EventMarketingLinkController::class, 'index']);
+        Route::get('/marketing/{id}/responses/export', [\App\Http\Controllers\Api\EventMarketingLinkController::class, 'exportSurveyResponses']);
+    });
+
+    // Public Survey Endpoints (Website Nuxt / QR Code)
+    Route::prefix('public/events/survei')->group(function () {
+        Route::get('/{token}', [\App\Http\Controllers\Api\PublicEventSurveyController::class, 'show']);
+        Route::post('/{token}', [\App\Http\Controllers\Api\PublicEventSurveyController::class, 'store'])->middleware('throttle:30,1');
+    });
 });
 
 
