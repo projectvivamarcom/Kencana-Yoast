@@ -1,0 +1,600 @@
+DOKUMEN ALUR SISTEM
+Dashboard Content Planning & Analytics Sosial Media
+Divisi Marketing • Instagram, TikTok, YouTube
+Dokumen ini berisi alur sistem untuk content planning Organik dan Paid (endorsement), flowchart, spesifikasi modul, usulan pengembangan, draft rancangan data, dan tahapan pengerjaan sebagai acuan developer.
+Item
+Keterangan
+Versi
+Draft 2.1 (14 November 2026): modul Paid (endorsement) dan penyesuaian alur organik dengan file Excel KENCANA
+Pemilik alur
+Social Media Analyst & Content Creator
+Pengguna
+Social Media Analyst (sekaligus pengelola sistem) dan Tim Produksi
+Platform
+Instagram, TikTok, YouTube
+Keterangan label
+Fitur bertanda "Sesuai permintaan" berasal dari brief awal. Fitur bertanda "Usulan" adalah saran tambahan dan perlu dikonfirmasi.
+1. Gambaran Umum
+Sistem ini adalah dashboard web untuk divisi marketing yang menyatukan tiga hal dalam satu tempat:
+Content planning: analyst membuat rencana & request konten per platform dan kategori (content pillar).
+Manajemen produksi: tim produksi melihat request dan mengubah status pengerjaan sampai siap diposting.
+Analisis performa: insight tiap konten dihitung otomatis selama 7 hari sejak waktu posting, ditambah insight dan perbandingan akun.
+Dua tipe content planning: Organik (dibuat dan diproduksi sendiri) dan Paid (endorsement KOL/selebgram, lengkap dengan screening KOL, SOW & MOU, pembayaran, insight, dan evaluasi impact). Tipe dipilih di awal form.
+1.1 Peran Pengguna
+Hanya ada dua peran. Social media analyst juga bertindak sebagai pengelola sistem dan pemantau laporan, jadi tidak ada role terpisah untuk admin maupun marketing lead.
+Peran
+Hak akses utama
+Label
+Social Media Analyst
+Membuat & mengedit content plan, mengubah status Revisi / Ready to Post, menandai konten sudah diposting, melihat semua dashboard insight. Merangkap pengelola sistem: mengelola user, akun sosmed yang terhubung, dan master data (content pillar, format). Juga mengelola seluruh modul Paid.
+Sesuai permintaan
+Tim Produksi (Visualitator)
+Melihat daftar request, mengubah status (Proses, Selesai, Revisi, Ready to Post), melampirkan hasil produksi.
+Sesuai permintaan
+2. Flowchart Utama: Content Planning Organik
+Pada form awal analyst memilih tipe content planning. Alur di bawah adalah tipe Organik (alur Paid ada di Bagian 4). Alur dibagi dua bagian: (1) perencanaan sampai konten siap diposting, dan (2) posting sampai insight. Warna menunjukkan pelaku tiap langkah.
+Gambar 1. Alur perencanaan konten sampai Ready to Post
+Gambar 2. Alur posting, tracking insight 7 hari, dan dashboard
+3. Spesifikasi Modul
+3.1 Content Planning (Form Request Konten)
+Analyst membuat request melalui form dua tahap sesuai alur: pilih platform dan kategori, lalu isi brief.
+Field
+Tipe
+Wajib
+Catatan
+Tipe Content Planning
+Dropdown
+Ya
+Organik atau Paid. Pilihan Paid membuka form endorsement (Bagian 4). Sesuai permintaan.
+Platform
+Dropdown
+Ya
+Instagram / TikTok / YouTube. Satu request organik = satu platform. Sesuai permintaan.
+Kategori (Content Pillar)
+Dropdown
+Ya
+Sesuai Excel: Interaksi, Edukasi, Informasi, Promosi, Inspirasi. Daftar dikelola analyst. Sesuai permintaan.
+Brief konten
+Teks panjang
+Ya
+Sesuai permintaan.
+Link referensi
+Multi URL
+Tidak
+Bisa lebih dari satu, divalidasi format URL. Sesuai permintaan.
+Deadline
+Tanggal & jam
+Ya
+Tidak boleh di masa lalu saat dibuat. Sesuai permintaan.
+Judul konten
+Teks pendek
+Ya
+Memudahkan pencarian di daftar. Usulan.
+Format konten
+Dropdown
+Ya
+Mengikuti kolom Type di Excel: Instagram Reels, Motion, Feed (design/carousel), Stories; TikTok Video; YouTube Video, Shorts. Variasi mirror (mis. Reels ke Shorts ke LinkedIn) dibuat lewat tombol Duplikasi. Daftar dikelola analyst.
+Prioritas
+Dropdown
+Tidak
+Rendah / Normal / Tinggi / Urgent. Usulan.
+Rencana tanggal posting
+Tanggal & jam
+Tidak
+Untuk kalender konten. Usulan.
+Caption & hashtag
+Teks panjang
+Tidak
+Kolom Caption & Hashtag di Excel. Usulan.
+Target produk
+Dropdown / teks
+Tidak
+Mis. Struktur baja ringan, Dekoratif, Project, Service/Web (kolom Target produk di Excel). Usulan.
+Objective konten
+Teks
+Ya
+Kolom Objective Konten / Catatan di Excel. Usulan.
+PIC produksi
+Dropdown user
+Tidak
+Kolom To di Excel (siapa yang mengerjakan). Usulan.
+File hasil
+Upload / link
+Tidak
+Kolom File di Excel; dipakai juga untuk review hasil. Usulan.
+Catatan dari Excel: Excel mencatat satu konten yang tayang mirror ke beberapa platform (mis. Reels mirror ke Shorts dan LinkedIn). Agar tetap satu request = satu platform, usulannya tombol "Duplikasi ke platform lain" yang menyalin brief, lalu tiap platform dilacak sendiri. Panduan Excel juga menetapkan kuota per pillar (Interaksi 3, Edukasi 5, Informasi 2, Promosi 3, Inspirasi 3 konten). Usulan: fitur target vs realisasi kuota per periode, serta kalender seasonal dari sheet Hari Penting.
+3.2 Daftar Request & Status Produksi
+Setelah disimpan, request otomatis tampil di daftar konten yang dilihat tim produksi. Daftar dilengkapi filter (platform, pillar, status, deadline, PIC) dan pencarian.
+Gambar 3. Diagram status request konten
+Status
+Arti
+Diubah oleh
+Label
+Request Baru
+Request baru masuk, belum diambil.
+Otomatis saat submit
+Usulan (status awal)
+Proses
+Sedang dikerjakan tim produksi.
+Tim Produksi
+Sesuai permintaan
+Selesai
+Hasil produksi sudah jadi, menunggu pengecekan.
+Tim Produksi
+Sesuai permintaan
+Revisi
+Hasil perlu diperbaiki, wajib disertai catatan revisi.
+Tim Produksi atau Analyst
+Sesuai permintaan
+Ready to Post
+Hasil final, siap diposting.
+Tim Produksi atau Analyst
+Sesuai permintaan
+Dijadwalkan (opsional)
+Sudah di-schedule upload di platform, belum tayang (sesuai alur di Panduan Excel).
+Analyst
+Usulan
+Sudah Diposting
+Sudah tayang, link post tersimpan.
+Analyst
+Sesuai permintaan
+Tracking 7 Hari / Tracking Selesai
+Status otomatis dari sistem selama dan sesudah masa tracking.
+Sistem
+Usulan
+Dibatalkan
+Request dibatalkan, tidak dilanjutkan.
+Analyst
+Usulan
+Pemetaan status Excel ke sistem: 
+Status di Excel
+Status di sistem
+Catatan
+Ready to Upload
+Ready to Post (atau Dijadwalkan)
+Dijadwalkan bila konten sudah di-schedule upload.
+Published
+Sudah Diposting
+Memicu tracking insight 7 hari.
+(belum ada di sheet bulanan)
+Request Baru, Proses, Selesai, Revisi
+Tahap produksi yang kini tercatat di sistem beserta log perubahannya.
+Aturan: 
+Setiap perubahan status dicatat di log (status lama, status baru, siapa, kapan, catatan).
+Status Revisi wajib mengisi catatan. Setelah revisi, status kembali ke Proses.
+Request yang melewati deadline dan belum Ready to Post ditandai merah di daftar.
+Status Revisi dan Ready to Post dapat diubah oleh tim produksi maupun analyst; log mencatat siapa yang mengubah. Status Sudah Diposting hanya oleh analyst. Status mundur ke belakang hanya lewat Revisi.
+3.3 Menandai Konten Sudah Diposting
+Hanya request berstatus Ready to Post yang bisa ditandai. Analyst mengisi akun tujuan, URL post, dan waktu posting (default: waktu saat ini, bisa diubah). Setelah disimpan, sistem otomatis memulai tracking insight.
+3.4 Tracking Insight Post 7 Hari
+Gambar 4. Logika tracking insight 7 hari
+Aturan waktu (sesuai permintaan):
+tracking_start = waktu posting. tracking_end = waktu posting + 7 hari, dengan jam dan menit yang sama.
+Contoh: posting 13 November 2026 pukul 14.00 WIB, maka tracking berhenti 20 November 2026 pukul 14.00 WIB.
+Semua waktu disimpan dalam UTC dan ditampilkan sesuai zona waktu pengguna (WIB), agar perhitungan 7 hari tidak meleset.
+Selain pengambilan berkala, buat satu job terjadwal tepat pada tracking_end untuk mengambil snapshot final. Scheduler berkala saja tidak cukup presisi untuk jam posting yang tidak bulat.
+Setelah snapshot final, tracking berhenti, data dikunci, dan tidak ada pengambilan lagi. Seluruh proses otomatis: tidak ada koreksi atau input manual untuk angka insight.
+Frekuensi pengambilan (usulan): 
+24 jam pertama: tiap 1 jam, karena lonjakan awal paling penting untuk dianalisis.
+Hari ke-2 sampai ke-7: tiap 6 jam. Sesuaikan dengan batas kuota API.
+Metrik yang dikumpulkan (ketersediaan tiap metrik bergantung API dan jenis akun, cek dokumentasi resmi sebelum finalisasi):
+Platform
+Metrik
+Catatan
+Instagram (Feed/Reels)
+Views (followers vs non-followers), reach, skip rate, rata-rata watch time, like, save, komentar, share, interaksi followers vs non-followers, demografi usia
+Akun bisnis, sudah terdaftar di Meta. Daftar metrik mengikuti sheet Insight Content di Excel
+Instagram Story
+Views saja (opsional: reshare)
+Lihat catatan Story di bawah
+TikTok
+Views, likes, komentar, share, save/favorit
+Perlu akses API TikTok
+YouTube
+Views, watch time, rata-rata durasi tonton, likes, komentar, subscriber baru
+YouTube Data & Analytics API
+Catatan Story: Story hanya tayang 24 jam, sehingga aturan 7 hari tetap dicatat, tetapi developer perlu memastikan berapa lama API Instagram masih mengembalikan views Story. Jika lebih singkat, snapshot final Story diambil sebelum data tidak tersedia lagi.
+Metrik turunan: Engagement Rate = (likes + komentar + share + save) ÷ views × 100%. Views, engagement rate, dan followers semuanya ditampilkan (sesuai permintaan). Tetapkan satu rumus saja dan tampilkan rumusnya di dashboard agar konsisten.
+Tampilan Dashboard Insight Post: 
+Kartu ringkasan (views, ER, likes, komentar, share, save) dan status tracking (sisa waktu atau selesai).
+Grafik pertumbuhan kumulatif per jam/hari selama 7 hari.
+Perbandingan dengan rata-rata post lain di platform dan pillar yang sama, serta daftar top & bottom performer.
+3.5 Insight Akun & Perbandingan
+Gambar 5. Alur insight akun harian
+Snapshot harian per akun: followers/subscribers, total post, dan total views jika tersedia.
+Perbandingan: hari ini vs kemarin, minggu ini vs minggu lalu, bulan ini vs bulan lalu, termasuk followers bertambah atau berkurang.
+Perbandingan antar platform dan performa rata-rata per content pillar untuk menjawab pillar mana yang paling efektif.
+Penanda post yang tayang pada periode lonjakan atau penurunan followers (usulan).
+Tabel mingguan seperti sheet Profesional Dashboard di Excel (followers, views, interaksi, viewers, profile visit, top content, growth content) dihasilkan otomatis, dengan indikator Naik/Turun untuk account engaged, reach, dan profile visit.
+Kolom Evaluasi dan Action Plan per minggu serta ringkasan bulanan (seperti sheet Summary) tetap diisi analyst. Sistem hanya menyiapkan angka dan perbandingannya.
+3.6 Bank Ide, Brief Cover, dan Catatan Bulanan
+Tiga hal ini ada di Excel dan mendukung pembuatan request organik.
+Fitur
+Isi (dari Excel)
+Perilaku di sistem
+Bank ide konten
+Sheet Judul Tips & Trik: judul konten, ide, link referensi (mis. video TikTok), dan produk afiliasi yang digabung.
+Daftar ide dengan kolom judul, ide, referensi, dan target produk. Tombol "Jadikan request" menyalin ke form request.
+Brief cover
+Sheet Redesign Cover: link reels, brief cover (headline dan subheadline), dan referensi cover.
+Field opsional di request berformat Reels: link reels, headline, subheadline, dan link referensi cover.
+Catatan bulanan
+Bagian atas sheet bulanan: Timetable, Time table Collab Content, dan To-do.
+Halaman catatan per bulan berisi to-do berstatus centang dan jadwal kolaborasi konten, yang juga tampil di kalender.
+4. Content Planning Paid (Endorsement KOL)
+Content planning Paid dipakai untuk konten yang dikerjakan KOL/selebgram dengan biaya. Alurnya mengikuti kebutuhan: cek insight KOL dulu apakah layak, lalu SOW & MOU, pembayaran, dan setelah tayang dicatat insight serta dampaknya bagi perusahaan. Struktur field mengikuti sheet Plan Endorse 2026 dan sheet Endorsement di Excel.
+4.1 Alur Paid
+Gambar 6. Alur Paid: rencana, screening KOL, SOW & MOU, ACC, pembayaran
+Gambar 7. Alur Paid: produksi KOL, posting, insight, dan evaluasi impact
+4.2 Form Rencana Endorsement
+Field
+Tipe
+Keterangan / sumber
+Bulan & minggu (timeline)
+Dropdown
+Week 1 sampai 4 per bulan, seperti sheet Plan Endorse. Total budget bulanan dihitung otomatis.
+Kategori boost up produk
+Dropdown
+Mis. Baja Ringan, End User, Arsitektural (kolom di Excel). Daftar dikelola analyst.
+Kategori KOL
+Dropdown / teks
+Mis. interest arsitektur, home & living, DIY, tutorial umum.
+Objective kerja sama
+Teks
+Mis. soft-sell Para-Para/Ceiling, problem-solved bapak rumah tangga.
+Akun KOL
+Pilih dari database KOL
+Username, platform utama, link profil. Jika baru, buat data KOL baru.
+Deliverables (benefit)
+Daftar baris
+Tiap baris: platform, format, jumlah, harga. Contoh dari Excel: 1x IG Reels, 1x TikTok mirroring, 1x IG collab post. Satu endorsement boleh punya beberapa platform; tiap posting dilacak sendiri.
+Jenis kompensasi
+Dropdown
+Uang / Barter produk / Campuran (Excel mencatat ada kerja sama barter). Usulan.
+Status Pph
+Dropdown
+Include pajak atau Exclude pajak.
+Rate, Pph 2,5%, DPP, Diterima KOL
+Angka (otomatis)
+Rate = jumlah harga deliverables (boleh diubah saat negosiasi). Pph, DPP, dan Diterima KOL dihitung otomatis. Rumus perlu dikonfirmasi (lihat 4.5).
+Brief
+Teks + link
+Brief konten untuk KOL.
+ER
+Angka (otomatis)
+Diisi dari hasil screening (4.3).
+4.3 Screening KOL: Apakah Worth It Diendorse?
+Gambar 8. Logika screening KOL dan rekomendasi
+Data yang diinput analyst: 
+Followers/subscribers, rata-rata views (usulan: median 10 posting terakhir), rata-rata like, komentar, share, dan save.
+Demografi audiens (usia, lokasi, gender), persentase followers vs non-followers jika tersedia.
+Rate card KOL, frekuensi posting, riwayat kerja sama dengan brand lain (termasuk kompetitor), dan checklist red flag (komentar tidak natural, lonjakan followers tidak wajar).
+Lampiran bukti: media kit atau screenshot insight, plus tanggal dan sumber data.
+Catatan penting: insight akun orang lain umumnya tidak bisa ditarik penuh lewat API, karena views, reach, dan demografi hanya terlihat oleh pemilik akun. Jadi data screening sebagian besar diinput analyst dari media kit atau screenshot. Beberapa metrik publik (followers, like, komentar) mungkin bisa ditarik otomatis lewat API platform. Developer perlu mengecek ini. Ketentuan "insight otomatis" berlaku untuk akun milik perusahaan.
+Rumus (usulan): 
+Engagement Rate (ER) = (like + komentar + share + save) ÷ views × 100%.
+Estimasi engagement = rata-rata views × ER. Estimasi CPE = rate ÷ estimasi engagement.
+CPE aktual (sama seperti di Excel) = rate ÷ total engagement. Benchmark internal diambil dari endorsement sebelumnya.
+Contoh benchmark dari Excel: pada sheet Endorsement, rata-rata CPE sekitar Rp 3.200 per engagement. Terendah sekitar Rp 272 (Irianto, Surabaya) dan tertinggi sekitar Rp 7.400 (collab Mitrabangun, barter produk). Angka ini bisa jadi acuan awal ambang batas.
+Komponen skor (usulan)
+Bobot
+Cara menilai
+Estimasi CPE vs benchmark
+40%
+Makin murah dibanding rata-rata historis, makin tinggi.
+Engagement rate
+20%
+Dibandingkan rata-rata ER KOL yang pernah dipakai.
+Kecocokan audiens
+20%
+Usia, lokasi, dan minat sesuai target produk.
+Riwayat kerja sama
+10%
+Hasil endorsement sebelumnya dengan KOL yang sama.
+Relevansi niche & kualitas konten
+10%
+Penilaian analyst (skala 1 sampai 5).
+Rekomendasi default: skor 70 ke atas = Layak, 50 sampai 69 = Pertimbangkan, di bawah 50 = Tidak layak. Bobot dan ambang batas dapat diatur. Keputusan akhir tetap di analyst. Jika berbeda dari rekomendasi, alasan wajib diisi. Hasil screening tersimpan di riwayat KOL agar pertimbangan serupa di masa depan tidak mulai dari nol.
+4.4 SOW & MOU
+Setelah KOL dinyatakan layak dan negosiasi selesai, analyst membuka layar penyusunan dokumen. MOU memuat kesepakatan umum (para pihak, hak dan kewajiban, pembayaran, sanksi). SOW memuat rincian pekerjaan (deliverables, jadwal, spesifikasi).
+Gambar 9. Alur penyusunan, cetak, dan penyimpanan SOW & MOU
+Bagian dokumen
+Isi dan perilaku sistem
+Nomor dokumen
+Otomatis dan berurutan (mis. 001/MOU/XI/2026). Format dikonfirmasi dengan pihak administrasi.
+Para pihak
+Pihak 1: data perusahaan dan penandatangan (master). Pihak 2: nama KOL, nama akun, alamat, kontak, rekening pembayaran.
+Ruang lingkup (SOW)
+Terisi dari deliverables: platform, format, jumlah, jadwal posting, jumlah revisi, kewajiban tag/mention/hashtag, dan label sponsor.
+Nilai & pembayaran
+Rate, status pajak, kompensasi (uang/barter), dan termin jika ada. Terisi dari rencana endorsement.
+Klausul tambahan
+Hak penggunaan konten (repost, iklan), eksklusivitas, keterlambatan dan pembatalan, force majeure, penyelesaian sengketa. Ditulis analyst atau dari template.
+Cetak & simpan
+Hasil cetak PDF (dan Word untuk diedit). Data tiap field serta file PDF disimpan di database agar bisa dicari dan dilihat lagi.
+Versi & status
+Draft → Menunggu tanda tangan → Ditandatangani (dikunci). Perubahan setelah itu lewat addendum atau versi baru. Dokumen bertanda tangan diupload sebagai scan.
+Catatan: isi template SOW dan MOU sebaiknya direview pihak legal perusahaan. Sistem hanya mengisi data dan mencetak. Data pribadi KOL (NIK, NPWP, rekening) perlu dibatasi, disimpan terenkripsi, dan hanya diminta jika benar-benar dibutuhkan.
+4.5 Pembayaran & Pajak
+Status pembayaran: Belum dibayar → Dibayar (atau per termin) → Lunas. Catat tanggal, nominal, dan bukti bayar (upload).
+Sesuai alur kamu, brief dikirim dan KOL mulai bekerja setelah status ACC dan Dibayar.
+Pph 2,5%, DPP, dan Diterima KOL dihitung otomatis menurut status Include/Exclude pajak. Pada Excel, kolom Pph dan DPP masih kosong dan nilai Budget tidak selalu sama dengan Diterima KOL (mis. Asa Living: 18,4 juta vs 10,55 juta). Total budget bulanan di Excel memakai kolom Diterima KOL. Rumus final perlu dikonfirmasi dengan bagian keuangan.
+4.6 Insight Posting Paid & Evaluasi Impact
+Setelah KOL tayang, analyst memasukkan insight posting. Field mengikuti sheet Endorsement di Excel:
+Field
+Tipe
+Keterangan
+Link post, platform, tanggal posting
+Input
+Satu baris per posting (satu endorsement bisa punya beberapa posting).
+Total tayangan, % followers, % non-followers
+Angka
+Views total dan komposisi audiens.
+Like, komentar, share, repost, saved
+Angka
+Lima komponen engagement, seperti di Excel.
+Total engagement
+Otomatis
+Jumlah kelima komponen di atas.
+Reach
+Angka
+Jika tersedia.
+Rate & CPE
+Otomatis
+Rate dari kontrak. CPE = Rate ÷ Total engagement.
+Catatan & bukti
+Teks + upload
+Mis. IG mirror TikTok, barter produk, incl. pph. Screenshot insight dari KOL.
+Input manual karena posting ada di akun KOL. Jika posting berupa collab post di akun perusahaan, insight dapat ditarik otomatis oleh tracker 7 hari (Bagian 3.4). Usulan: batas input H+7 setelah tayang dan pengingat in-app, sama seperti konten organik.
+Evaluasi impact bagi perusahaan (diisi setelah insight dimasukkan):
+Indikator
+Sumber
+Keterangan
+Followers sebelum & sesudah, selisih
+Otomatis
+Dari snapshot akun harian pada periode posting (mis. H-1 sampai H+7).
+Profile visit & reach akun
+Otomatis
+Dibandingkan rata-rata mingguan akun sebelum posting (baseline).
+Lead / chat / order / kode promo
+Input analyst
+Opsional, bila ada data dari tim penjualan atau admin.
+Catatan kualitatif
+Input analyst
+Komentar relevan, user generated content, tagging, pertanyaan produk.
+Tingkat impact
+Input analyst
+Tinggi / Sedang / Rendah / Tidak ada.
+Rekomendasi
+Input analyst
+Kolaborasi lagi / Evaluasi ulang / Stop. Tersimpan di riwayat KOL.
+Dashboard menampilkan perbandingan terhadap baseline dan terhadap KOL lain. Angka ini menunjukkan korelasi waktu, bukan bukti sebab-akibat. Lonjakan followers pada minggu yang sama bisa juga dipengaruhi event atau konten organik, jadi kolom catatan penting untuk konteks.
+4.7 Dashboard Paid
+Budget bulanan vs realisasi (contoh di Excel: total Oktober Rp 30,95 juta, November Rp 92,05 juta, Desember Rp 33,45 juta) dan sisa budget.
+Funnel status: rencana → screening → layak → SOW/MOU → ACC → dibayar → tayang → dievaluasi.
+Perbandingan KOL: CPE, ER, total engagement, persentase non-followers, dan tingkat impact. Ranking KOL paling efisien.
+Riwayat per KOL: semua screening, kontrak, pembayaran, hasil, dan rekomendasi. KOL yang sama muncul berulang tiap bulan di Excel, jadi riwayat ini mempermudah keputusan lanjut atau stop.
+Rekap per kategori produk (Baja Ringan, End User, Arsitektural) dan per platform.
+5. Saran Pengembangan
+5.1 Fitur Tambahan
+No
+Fitur
+Manfaat
+Prioritas
+1
+Kalender konten (bulanan/mingguan)
+Melihat jadwal deadline dan posting sekaligus, mencegah bentrok dan hari kosong.
+Tinggi (MVP)
+2
+Notifikasi in-app
+Request baru, perubahan status, deadline H-1, tracking selesai atau gagal. Hanya in-app, sesuai keputusan.
+Tinggi (MVP)
+3
+Komentar & riwayat revisi per request
+Diskusi analyst dan produksi tetap di satu tempat, revisi terdokumentasi.
+Tinggi (MVP)
+4
+Lampiran hasil produksi (upload / link Drive)
+Hasil produksi bisa direview langsung dari dashboard.
+Tinggi (MVP)
+5
+Hak akses berbasis role
+Tiap peran hanya melihat dan mengubah yang relevan.
+Tinggi (MVP)
+6
+Target KPI per konten
+Analyst menetapkan target views/ER, dashboard menunjukkan tercapai atau tidak.
+Menengah
+7
+Analisis per pillar, format, dan jam posting
+Menjawab jenis konten dan waktu posting terbaik berdasarkan data.
+Menengah
+8
+Tag campaign
+Mengelompokkan konten per campaign untuk laporan.
+Menengah
+9
+Export laporan PDF/Excel (mingguan/bulanan)
+Laporan ke atasan tanpa kerja manual.
+Menengah
+10
+Template brief per pillar
+Brief lebih konsisten dan lebih cepat dibuat.
+Menengah
+11
+Kuota pillar vs realisasi + kalender Hari Penting
+Target jumlah konten per pillar (dari Panduan Excel) dan pengingat momen seasonal.
+Menengah
+12
+Modul lanjutan dari Excel: Ads (CPR/CPI), TikTok Live, YouTube mingguan, kuis/giveaway
+Menggantikan sheet-sheet yang masih manual. Perlu dikonfirmasi cakupannya.
+Fase lanjut
+13
+Alert performa (viral / jauh di bawah rata-rata)
+Analyst langsung tahu konten yang perlu ditindaklanjuti.
+Menengah
+14
+Ringkasan insight otomatis (AI), benchmark kompetitor, bank ide konten
+Mempercepat analisis dan perencanaan.
+Fase lanjut
+5.2 Risiko & Catatan Teknis
+Akses API adalah risiko terbesar. Akun bisnis sudah terdaftar di Meta, jadi risiko Instagram lebih kecil. Yang masih perlu dipastikan: izin API Meta yang dibutuhkan untuk insight, akses API TikTok (akun developer dan persetujuan), serta OAuth dan kuota harian YouTube. Karena seluruh insight otomatis tanpa input manual, kegagalan API harus ditangani lewat retry, log error, dan notifikasi in-app.
+Gunakan adapter per platform. Pisahkan kode pengambilan data tiap platform di balik satu antarmuka yang sama agar mudah diganti, diuji, atau dialihkan ke input manual.
+Token akses punya masa berlaku. Simpan terenkripsi, lakukan refresh otomatis, dan beri notifikasi ke analyst jika koneksi akun terputus.
+Post dihapus atau tidak ditemukan. Tandai "post tidak ditemukan", hentikan tracking, dan beri tahu analyst.
+Angka platform bisa tertunda atau dikoreksi. Simpan setiap snapshot apa adanya dan jangan menimpa data lama.
+Job harus idempotent. Pastikan satu post tidak dilacak ganda dan job final tidak berjalan dua kali.
+Data KOL tidak otomatis. Insight KOL untuk screening sebagian besar diinput manual dari media kit atau screenshot. Siapkan field bukti (upload) dan tanggal data agar bisa ditelusuri.
+Data pribadi KOL dan dokumen kontrak. NIK, NPWP, dan rekening bersifat sensitif: simpan seperlunya, terenkripsi, dan batasi akses. Template SOW/MOU perlu direview pihak legal.
+Instagram Story ikut dilacak dengan metrik views saja. Pastikan ketersediaan data views Story lewat API (lihat catatan di 3.4).
+6. Draft Rancangan Data
+Draft entitas utama. Nama dan tipe kolom dapat disesuaikan oleh developer.
+Tabel
+Kolom utama
+users
+id, name, email, password, role (analyst / produksi)
+platform_accounts
+id, platform, account_name, external_id, access_token (terenkripsi), token_expires_at, is_active
+content_pillars
+id, name, description, is_active
+content_requests
+id, content_type (organik / paid), title, platform, pillar_id, target_product, objective, format, brief, deadline_at, planned_post_at, priority, status, created_by, assigned_to, result_link, caption
+content_references
+id, request_id, url, note
+content_status_logs
+id, request_id, from_status, to_status, changed_by, note, changed_at
+content_posts
+id, request_id, account_id, post_url, external_post_id, posted_at, tracking_start_at, tracking_end_at, tracking_status (active / completed / failed / not_found)
+post_insight_snapshots
+id, post_id, captured_at, views, reach, likes, comments, shares, saves, watch_time, extra_json, is_final
+account_snapshots
+id, account_id, snapshot_date, followers, total_posts, total_views, extra_json
+content_ideas
+id, title, idea, reference_urls, target_product, status (baru / dipakai), created_by
+monthly_notes
+id, month, type (to-do / timetable / collab), title, due_date, is_done, notes
+kol_profiles
+id, name, username, platform, profile_url, category, contact, payment_account (terenkripsi), notes
+endorsement_plans
+id, request_id, kol_id, product_category, kol_category, objective, month, week, compensation_type, tax_status, rate, pph_amount, dpp, net_to_kol, status
+endorsement_deliverables
+id, endorsement_id, platform, format, qty, unit_price
+kol_screenings
+id, endorsement_id, kol_id, followers, avg_views, avg_likes, avg_comments, avg_shares, avg_saves, er, audience_json, est_cpe, benchmark_cpe, score, recommendation, decision, decision_note, evidence_files, data_date
+contract_templates
+id, doc_type (MOU / SOW), name, body_template, is_active
+contracts
+id, endorsement_id, doc_type, doc_number, version, body_json, status (draft / menunggu ttd / ditandatangani / dibatalkan), pdf_path, signed_file_path, created_by, signed_at
+payments
+id, endorsement_id, amount, paid_at, proof_path, note
+paid_post_insights
+id, endorsement_id, platform, post_url, posted_at, views, followers_pct, non_followers_pct, likes, comments, shares, reposts, saves, total_engagement, reach, cpe, notes, evidence_files
+impact_evaluations
+id, endorsement_id, followers_before, followers_after, profile_visit_delta, other_impact_json, impact_level, notes, recommendation
+Relasi: content_requests 1—N content_references dan content_status_logs. content_requests 1—1 content_posts (satu request hanya untuk satu platform). content_posts 1—N post_insight_snapshots. platform_accounts 1—N account_snapshots. endorsement_plans 1—N endorsement_deliverables, kol_screenings, contracts, payments, paid_post_insights, dan 1—1 impact_evaluations. kol_profiles 1—N endorsement_plans.
+7. Usulan Teknologi
+Usulan berikut dapat disesuaikan dengan stack yang dikuasai tim.
+Komponen
+Usulan
+Backend
+Laravel (REST API, queue, dan scheduler bawaan cocok untuk job tracking 7 hari dengan delayed job)
+Database
+MySQL atau PostgreSQL
+Queue
+Redis atau database queue untuk job pengambilan insight
+Frontend
+Vue/Nuxt atau Blade + Livewire, dengan Chart.js atau ApexCharts untuk grafik
+Notifikasi
+In-app (notifikasi di database, tampil sebagai ikon lonceng, polling atau WebSocket)
+Dokumen SOW/MOU
+Template HTML atau Word dengan placeholder, dicetak jadi PDF di server. File disimpan di storage dan path-nya di database
+Keamanan
+Role-based access, token API terenkripsi, data pribadi KOL terenkripsi, audit log status
+8. Tahapan Pengerjaan
+Fase
+Cakupan
+Hasil
+Fase 1 (MVP Organik)
+Login & role, master pillar & akun, form content planning (pilih tipe), daftar request, status & log, komentar, tandai diposting
+Alur organik planning sampai posting berjalan penuh (tanpa insight otomatis)
+Fase 2
+Integrasi API (mulai Instagram), tracking 7 hari, snapshot final, dashboard insight post
+Insight post otomatis dan berhenti tepat 7×24 jam
+Fase 3 (Paid: rencana & screening)
+Database KOL, form rencana endorsement, screening KOL, skor, rekomendasi, riwayat KOL
+Keputusan layak/tidak layak berbasis data
+Fase 4 (Paid: SOW & MOU)
+Template, penyusunan, nomor otomatis, cetak PDF, simpan database, upload dokumen ttd, status ACC, pembayaran & pajak
+Dokumen kerja sama dan pembayaran tercatat rapi
+Fase 5 (Paid: insight & impact)
+Input insight posting paid, CPE, evaluasi impact, dashboard Paid (budget vs realisasi)
+Efektivitas endorsement terukur
+Fase 6
+Insight akun harian & perbandingan, notifikasi in-app, kalender, kuota pillar, bank ide, catatan bulanan, export laporan, KPI
+Dashboard akun dan laporan otomatis
+Modul Paid (Fase 3 sampai 5) tidak bergantung pada API sehingga bisa dikerjakan paralel dengan Fase 2 jika ada developer tambahan. Saran: karena insight akun milik perusahaan sepenuhnya otomatis, pastikan izin API Meta, TikTok, dan YouTube sudah siap bersamaan dengan Fase 1. Instagram bisa dikerjakan lebih dulu di Fase 2 karena akun bisnisnya sudah terdaftar di Meta.
+9. Keputusan yang Sudah Disepakati
+Jawaban atas pertanyaan terbuka pada Draft 1.0 dan dampaknya pada sistem.
+Pertanyaan
+Keputusan
+Dampak pada sistem
+Siapa yang boleh mengubah status Revisi dan Ready to Post?
+Tim produksi dan social media analyst
+Dua role punya izin yang sama untuk dua status ini. Log mencatat pengubahnya.
+Cross-post?
+Tidak. Satu request untuk satu platform
+Relasi request organik ke post 1—1. Ide yang sama untuk platform lain dibuat sebagai request baru. Untuk Paid, satu endorsement boleh punya beberapa deliverable (lihat 4.2, perlu konfirmasi).
+Jenis akun & koneksi
+Akun bisnis, sudah terdaftar di Meta
+Koneksi lewat OAuth. Izin API TikTok dan YouTube masih perlu dicek.
+Instagram Story
+Dilacak, views saja
+Metrik Story hanya views. Cek ketersediaan data lewat API.
+Prioritas metrik
+Semua (views, engagement rate, followers)
+Ketiganya tampil di dashboard post dan akun.
+Notifikasi
+In-app
+Tidak perlu integrasi email atau WhatsApp.
+Jumlah user & akun
+Belum diketahui
+Rancang agar mudah menambah user dan akun. Tidak ada batasan di database.
+Koreksi angka final
+Tidak ada, semua otomatis
+Data final dikunci. Tidak ada input atau edit manual insight.
+10. Pertanyaan Baru yang Perlu Dikonfirmasi
+Paid: satu endorsement punya beberapa deliverable lintas platform (Excel: 1x YouTube, 1x TikTok, 1x Instagram collab). Apakah boleh disimpan sebagai satu rencana endorsement dengan beberapa deliverable? Ini berbeda dari aturan 1 request = 1 platform untuk organik.
+Organik: Excel mencatat satu konten tayang mirror ke beberapa platform. Apakah cukup tombol "Duplikasi ke platform lain"? Dan apakah Facebook dan LinkedIn (muncul di Excel) masuk daftar platform?
+Ambang "worth it": memakai target CPE atau ER minimum tertentu, atau benchmark rata-rata endorsement sebelumnya (sekitar Rp 3.200 dari Excel)?
+Siapa yang memberi ACC dan perlu dicatat di sistem (nama, tanggal, bukti)? Apakah pembayaran memakai termin (DP dan pelunasan)?
+Rumus pajak: Pph 2,5%, DPP, dan Diterima KOL untuk Include vs Exclude pajak. Kolom Budget dan Diterima KOL di Excel kadang berbeda, mana yang dipakai di total?
+Apakah sudah ada template SOW dan MOU? Mohon kirim contohnya. Data KOL apa saja yang perlu disimpan (NIK, NPWP, rekening)?
+Indikator impact apa yang dipakai: followers, profile visit, traffic website, chat/lead, penjualan, kode promo? Apakah ada data penjualan yang bisa dihubungkan?
+Apakah konten Paid melibatkan tim produksi, atau sepenuhnya dibuat KOL dan hanya direview analyst?
+Kuota pillar di Panduan Excel (Interaksi 3, Edukasi 5, Informasi 2, Promosi 3, Inspirasi 3) berlaku per bulan, per minggu, atau per kuartal?
+Sheet lain di Excel (Ads, TikTok Live, Kuis/giveaway, YouTube mingguan, Plan Foto & Video, Progres Web, Program Cabang) masuk cakupan sekarang atau nanti?
+11. Lampiran: Pemetaan Excel ke Sistem
+Sheet Excel
+Menjadi modul / fitur
+Content Planning: Panduan
+Pengaturan: kuota pillar, alur kerja (planning mingguan, produksi, approve, jadwal upload, insight H+7).
+Content Planning: Okt26, Nov26, dst.
+Daftar request organik. Kolom Content pillar, Target produk, Objective, Type, Brief, Caption & Hashtag, To (PIC), Status, Post date, File menjadi field form.
+Content Planning: Plan Endorse 2026
+Modul Paid: rencana endorsement per bulan dan minggu, budget, status pajak.
+Content Planning: Hari Penting
+Kalender seasonal dan pengingat momen.
+Content Planning: Judul Tips & Trik, Redesign Cover
+Bank ide konten dan brief cover (Bagian 3.6).
+Content Planning: bagian atas sheet bulanan (Timetable, To-do)
+Catatan bulanan dan jadwal kolaborasi konten (Bagian 3.6).
+Socmed Analysis: Profesional Dashboard
+Insight akun mingguan, top content, growth content, indikator Naik/Turun, evaluasi dan action plan.
+Socmed Analysis: Insight Content
+Insight per post (views followers vs non-followers, skip rate, watch time, interaksi).
+Socmed Analysis: Endorsement
+Insight posting Paid: total engagement, rate, CPE, dan benchmark untuk screening KOL.
+Socmed Analysis: Summary Smt 1
+Ringkasan bulanan (engagement, reach, profile visit) dan analisis.
+Socmed Analysis: Youtube, Ads, Kuis, LIVE
+Modul lanjutan (perlu konfirmasi cakupan).

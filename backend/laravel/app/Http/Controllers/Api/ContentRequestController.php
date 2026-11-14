@@ -1,0 +1,451 @@
+<?php
+
+namespace App\Http\Controllers\Api;
+
+use App\Http\Controllers\Controller;
+use App\Models\ContentReference;
+use App\Models\ContentRequest;
+use App\Models\ContentStatusLog;
+use App\Models\SocmedNotification;
+use App\Models\User;
+use Carbon\Carbon;
+use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Storage;
+use Illuminate\Validation\Rule;
+
+class ContentRequestController extends Controller
+{
+    /**
+     * List Content Requests with filters & pagination
+     */
+    public function index(Request $request): JsonResponse
+    {
+        $query = ContentRequest::with(['pillar', 'creator', 'assignee', 'references', 'post.latestSnapshot']);
+
+        // Filter: Tipe (organik / paid)
+        if ($request->filled('content_type') && $request->content_type !== 'all') {
+            $query->where('content_type', $request->content_type);
+        }
+
+        // Filter: Platform
+        if ($request->filled('platform') && $request->platform !== 'all') {
+            $query->where('platform', strtolower($request->platform));
+        }
+
+        // Filter: Pillar
+        if ($request->filled('pillar_id') && $request->pillar_id !== 'all') {
+            $query->where('pillar_id', $request->pillar_id);
+        }
+
+        // Filter: Status
+        if ($request->filled('status') && $request->status !== 'all') {
+            $query->where('status', $request->status);
+        }
+
+        // Filter: Priority
+        if ($request->filled('priority') && $request->priority !== 'all') {
+            $query->where('priority', $request->priority);
+        }
+
+        // Filter: PIC (assigned_to)
+        if ($request->filled('assigned_to') && $request->assigned_to !== 'all') {
+            $query->where('assigned_to', $request->assigned_to);
+        }
+
+        // Filter: Overdue
+        if ($request->boolean('overdue_only')) {
+            $query->whereNotIn('status', ['ready_to_post', 'sudah_diposting', 'tracking_selesai', 'dibatalkan'])
+                  ->where('deadline_at', '<', now());
+        }
+
+        // Search: Title, brief, caption, target_product
+        if ($request->filled('search')) {
+            $s = trim($request->search);
+            $query->where(function ($q) use ($s) {
+                $q->where('title', 'like', "%{$s}%")
+                  ->orWhere('brief', 'like', "%{$s}%")
+                  ->orWhere('caption', 'like', "%{$s}%")
+                  ->orWhere('target_product', 'like', "%{$s}%");
+            });
+        }
+
+        // Sorting
+        $sortBy = $request->input('sort_by', 'created_at');
+        $sortOrder = $request->input('sort_order', 'desc');
+        $query->orderBy($sortBy, $sortOrder);
+
+        $perPage = min((int)$request->input('per_page', 15), 100);
+        $requests = $query->paginate($perPage);
+
+        return response()->json([
+            'status' => 'success',
+            'data' => $requests,
+        ]);
+    }
+
+    /**
+     * Store Content Request (Form 2-Tahap Organik)
+     */
+    public function store(Request $request): JsonResponse
+    {
+        $validated = $request->validate([
+            // Tahap 1
+            'content_type' => ['required', Rule::in(['organik', 'paid'])],
+            'platform' => ['required', Rule::in(['instagram', 'tiktok', 'youtube'])],
+            'pillar_id' => ['nullable', 'exists:content_pillars,id'],
+
+            // Tahap 2 (Organik)
+            'title' => ['required', 'string', 'max:255'],
+            'brief' => ['required', 'string'],
+            'objective' => ['required', 'string'],
+            'format' => ['required', 'string', 'max:100'],
+            'references' => ['nullable', 'array'],
+            'references.*' => ['nullable', 'url'],
+            'deadline_at' => ['required', 'date', 'after_or_equal:today'],
+            'planned_post_at' => ['nullable', 'date'],
+            'priority' => ['nullable', Rule::in(['low', 'normal', 'high', 'urgent'])],
+            'caption' => ['nullable', 'string'],
+            'target_product' => ['nullable', 'string', 'max:255'],
+            'assigned_to' => ['nullable', 'exists:users,id'],
+            'result_link' => ['nullable', 'string'],
+            'headline' => ['nullable', 'string', 'max:255'],
+            'subheadline' => ['nullable', 'string', 'max:255'],
+            'cover_ref_url' => ['nullable', 'string'],
+        ]);
+
+        $user = $request->user();
+
+        DB::beginTransaction();
+        try {
+            $contentRequest = ContentRequest::create([
+                'content_type' => $validated['content_type'],
+                'platform' => $validated['platform'],
+                'pillar_id' => $validated['pillar_id'] ?? null,
+                'title' => $validated['title'],
+                'brief' => $validated['brief'],
+                'objective' => $validated['objective'],
+                'format' => $validated['format'],
+                'deadline_at' => Carbon::parse($validated['deadline_at']),
+                'planned_post_at' => !empty($validated['planned_post_at']) ? Carbon::parse($validated['planned_post_at']) : null,
+                'priority' => $validated['priority'] ?? 'normal',
+                'status' => 'request_baru',
+                'created_by' => $user?->id,
+                'assigned_to' => $validated['assigned_to'] ?? null,
+                'caption' => $validated['caption'] ?? null,
+                'target_product' => $validated['target_product'] ?? null,
+                'result_link' => $validated['result_link'] ?? null,
+                'headline' => $validated['headline'] ?? null,
+                'subheadline' => $validated['subheadline'] ?? null,
+                'cover_ref_url' => $validated['cover_ref_url'] ?? null,
+            ]);
+
+            // Save multiple reference links
+            if (!empty($validated['references'])) {
+                foreach ($validated['references'] as $url) {
+                    if (!empty($url)) {
+                        ContentReference::create([
+                            'request_id' => $contentRequest->id,
+                            'url' => trim($url),
+                        ]);
+                    }
+                }
+            }
+
+            // Log initial status
+            ContentStatusLog::create([
+                'request_id' => $contentRequest->id,
+                'from_status' => 'none',
+                'to_status' => 'request_baru',
+                'changed_by' => $user?->id,
+                'note' => 'Request konten baru berhasil diajukan',
+                'changed_at' => now(),
+            ]);
+
+            // In-app Notification to PIC if assigned
+            if (!empty($validated['assigned_to'])) {
+                SocmedNotification::create([
+                    'user_id' => $validated['assigned_to'],
+                    'title' => 'Request Konten Baru Ditugaskan',
+                    'message' => "Anda ditugaskan mengerjakan konten: {$contentRequest->title} (Deadline: {$contentRequest->deadline_at->format('d M Y')})",
+                    'type' => 'info',
+                    'link' => "/socmed/requests/{$contentRequest->id}",
+                ]);
+            }
+
+            DB::commit();
+
+            return response()->json([
+                'status' => 'success',
+                'message' => 'Request konten berhasil dibuat.',
+                'data' => $contentRequest->load(['pillar', 'references', 'statusLogs', 'creator', 'assignee']),
+            ], 201);
+        } catch (\Throwable $e) {
+            DB::rollBack();
+            return response()->json([
+                'status' => 'error',
+                'message' => 'Gagal membuat request konten: ' . $e->getMessage(),
+            ], 500);
+        }
+    }
+
+    /**
+     * Show single request detail with all history & logs
+     */
+    public function show($id): JsonResponse
+    {
+        $contentRequest = ContentRequest::with([
+            'pillar',
+            'creator',
+            'assignee',
+            'references',
+            'statusLogs.user',
+            'post.latestSnapshot',
+            'post.snapshots',
+            'endorsementPlan.kol',
+        ])->findOrFail($id);
+
+        return response()->json([
+            'status' => 'success',
+            'data' => $contentRequest,
+        ]);
+    }
+
+    /**
+     * Update Content Request
+     */
+    public function update(Request $request, $id): JsonResponse
+    {
+        $contentRequest = ContentRequest::findOrFail($id);
+
+        $validated = $request->validate([
+            'title' => ['sometimes', 'string', 'max:255'],
+            'brief' => ['sometimes', 'string'],
+            'objective' => ['sometimes', 'string'],
+            'format' => ['sometimes', 'string', 'max:100'],
+            'pillar_id' => ['nullable', 'exists:content_pillars,id'],
+            'priority' => ['sometimes', Rule::in(['low', 'normal', 'high', 'urgent'])],
+            'deadline_at' => ['sometimes', 'date'],
+            'planned_post_at' => ['nullable', 'date'],
+            'caption' => ['nullable', 'string'],
+            'target_product' => ['nullable', 'string', 'max:255'],
+            'assigned_to' => ['nullable', 'exists:users,id'],
+            'result_link' => ['nullable', 'string'],
+            'headline' => ['nullable', 'string', 'max:255'],
+            'subheadline' => ['nullable', 'string', 'max:255'],
+            'cover_ref_url' => ['nullable', 'string'],
+            'references' => ['nullable', 'array'],
+        ]);
+
+        DB::beginTransaction();
+        try {
+            $contentRequest->update($validated);
+
+            if ($request->has('references')) {
+                $contentRequest->references()->delete();
+                foreach ($request->input('references', []) as $url) {
+                    if (!empty($url)) {
+                        ContentReference::create([
+                            'request_id' => $contentRequest->id,
+                            'url' => trim($url),
+                        ]);
+                    }
+                }
+            }
+
+            DB::commit();
+
+            return response()->json([
+                'status' => 'success',
+                'message' => 'Data konten berhasil diperbarui.',
+                'data' => $contentRequest->fresh(['pillar', 'references', 'assignee']),
+            ]);
+        } catch (\Throwable $e) {
+            DB::rollBack();
+            return response()->json([
+                'status' => 'error',
+                'message' => 'Gagal memperbarui request konten: ' . $e->getMessage(),
+            ], 500);
+        }
+    }
+
+    /**
+     * Workflow Status Transition
+     * Allowed: request_baru -> proses -> selesai -> revisi -> ready_to_post -> dibatalkan
+     */
+    public function updateStatus(Request $request, $id): JsonResponse
+    {
+        $contentRequest = ContentRequest::findOrFail($id);
+        $user = $request->user();
+
+        $validated = $request->validate([
+            'status' => [
+                'required',
+                Rule::in(['request_baru', 'proses', 'selesai', 'revisi', 'ready_to_post', 'dibatalkan'])
+            ],
+            'note' => ['nullable', 'string'],
+        ]);
+
+        $newStatus = $validated['status'];
+        $fromStatus = $contentRequest->status;
+
+        // Aturan: Status Revisi WAJIB menyertakan catatan
+        if ($newStatus === 'revisi' && empty(trim($validated['note'] ?? ''))) {
+            return response()->json([
+                'status' => 'error',
+                'message' => 'Catatan revisi wajib diisi agar tim produksi mengetahui bagian yang perlu diperbaiki.',
+            ], 422);
+        }
+
+        // Catat activity log
+        $contentRequest->update(['status' => $newStatus]);
+
+        ContentStatusLog::create([
+            'request_id' => $contentRequest->id,
+            'from_status' => $fromStatus,
+            'to_status' => $newStatus,
+            'changed_by' => $user?->id,
+            'note' => $validated['note'] ?? null,
+            'changed_at' => now(),
+        ]);
+
+        // Kirim in-app notifikasi jika ada perubahan penting
+        $recipientId = ($user?->id === $contentRequest->created_by) 
+            ? $contentRequest->assigned_to 
+            : $contentRequest->created_by;
+
+        if ($recipientId) {
+            $statusLabels = [
+                'proses' => 'Sedang Diproses',
+                'selesai' => 'Selesai Diproduksi',
+                'revisi' => 'Perlu Revisi',
+                'ready_to_post' => 'Ready to Post',
+                'dibatalkan' => 'Dibatalkan',
+            ];
+            $label = $statusLabels[$newStatus] ?? $newStatus;
+
+            SocmedNotification::create([
+                'user_id' => $recipientId,
+                'title' => "Status Konten Diubah: {$label}",
+                'message' => "Konten '{$contentRequest->title}' diubah statusnya menjadi {$label} oleh {$user->name}." . ($validated['note'] ? " Catatan: {$validated['note']}" : ""),
+                'type' => $newStatus === 'revisi' ? 'warning' : 'info',
+                'link' => "/socmed/requests/{$contentRequest->id}",
+            ]);
+        }
+
+        return response()->json([
+            'status' => 'success',
+            'message' => "Status berhasil diubah menjadi {$newStatus}.",
+            'data' => $contentRequest->fresh(['statusLogs.user']),
+        ]);
+    }
+
+    /**
+     * Upload File Hasil Produksi / Simpan Link
+     */
+    public function uploadResult(Request $request, $id): JsonResponse
+    {
+        $contentRequest = ContentRequest::findOrFail($id);
+
+        $request->validate([
+            'result_link' => ['nullable', 'url'],
+            'result_file' => ['nullable', 'file', 'mimes:mp4,mov,avi,png,jpg,jpeg,pdf,zip', 'max:51200'], // max 50MB
+        ]);
+
+        if ($request->hasFile('result_file')) {
+            $path = $request->file('result_file')->store('socmed_results', 'public');
+            $contentRequest->result_file_path = '/storage/' . $path;
+        }
+
+        if ($request->filled('result_link')) {
+            $contentRequest->result_link = $request->result_link;
+        }
+
+        $contentRequest->save();
+
+        return response()->json([
+            'status' => 'success',
+            'message' => 'Hasil produksi berhasil diunggah.',
+            'data' => $contentRequest,
+        ]);
+    }
+
+    /**
+     * Duplikasi Request ke Platform Lain
+     * Fitur usulan dokumen: memudahkan mirroring konten antar platform
+     */
+    public function duplicate(Request $request, $id): JsonResponse
+    {
+        $origin = ContentRequest::with('references')->findOrFail($id);
+
+        $validated = $request->validate([
+            'target_platform' => ['required', Rule::in(['instagram', 'tiktok', 'youtube'])],
+            'new_format' => ['required', 'string'],
+        ]);
+
+        DB::beginTransaction();
+        try {
+            $copy = $origin->replicate([
+                'status',
+                'result_link',
+                'result_file_path',
+                'created_at',
+                'updated_at',
+            ]);
+
+            $copy->platform = $validated['target_platform'];
+            $copy->format = $validated['new_format'];
+            $copy->title = "[Mirror {$validated['target_platform']}] " . $origin->title;
+            $copy->status = 'request_baru';
+            $copy->created_by = $request->user()?->id;
+            $copy->save();
+
+            // Salin references
+            foreach ($origin->references as $ref) {
+                ContentReference::create([
+                    'request_id' => $copy->id,
+                    'url' => $ref->url,
+                    'note' => $ref->note,
+                ]);
+            }
+
+            ContentStatusLog::create([
+                'request_id' => $copy->id,
+                'from_status' => 'none',
+                'to_status' => 'request_baru',
+                'changed_by' => $request->user()?->id,
+                'note' => "Diduplikasi dari request ID #{$origin->id} ({$origin->platform})",
+                'changed_at' => now(),
+            ]);
+
+            DB::commit();
+
+            return response()->json([
+                'status' => 'success',
+                'message' => "Berhasil menduplikasi request ke platform {$validated['target_platform']}.",
+                'data' => $copy->load(['pillar', 'references']),
+            ], 201);
+        } catch (\Throwable $e) {
+            DB::rollBack();
+            return response()->json([
+                'status' => 'error',
+                'message' => 'Gagal menduplikasi request: ' . $e->getMessage(),
+            ], 500);
+        }
+    }
+
+    /**
+     * Delete Request
+     */
+    public function destroy($id): JsonResponse
+    {
+        $contentRequest = ContentRequest::findOrFail($id);
+        $contentRequest->delete();
+
+        return response()->json([
+            'status' => 'success',
+            'message' => 'Request konten berhasil dihapus.',
+        ]);
+    }
+}

@@ -24,7 +24,21 @@ import {
   Bot,
   CalendarCheck,
   QrCode,
-  Award
+  Award,
+  Share2,
+  Calendar,
+  Layers,
+  Lightbulb,
+  FileText,
+  TrendingUp,
+  FileCheck2,
+  Flame,
+  Radio,
+  Wallet,
+  CircleDollarSign,
+  Receipt,
+  FileSpreadsheet,
+  CreditCard
 } from 'lucide-vue-next'
 import { usePostStore } from '../../stores/postStore'
 import { useAuthStore } from '../../stores/authStore'
@@ -44,9 +58,19 @@ const authStore = useAuthStore()
 // State for expandable submenus
 const postsSubmenuOpen = ref(true)
 const productsOpen = ref(true)
+const socmedOpen = ref(true)
+const budgetOpen = ref(true)
 
 const isPostsActive = computed(() => {
   return route.path.startsWith('/posts') || route.path === '/categories' || route.path === '/tags'
+})
+
+const isSocmedActive = computed(() => {
+  return route.path.startsWith('/socmed')
+})
+
+const isBudgetActive = computed(() => {
+  return route.path.startsWith('/budget')
 })
 
 const roleBadgeColor = computed(() => {
@@ -59,6 +83,10 @@ const roleBadgeColor = computed(() => {
     case 'event_pic': return 'bg-orange-50 dark:bg-orange-950/40 text-orange-700 dark:text-orange-300 border-orange-200 dark:border-orange-800/60'
     case 'event_marketing': return 'bg-indigo-50 dark:bg-indigo-950/40 text-indigo-700 dark:text-indigo-300 border-indigo-200 dark:border-indigo-800/60'
     case 'event_direksi': return 'bg-red-50 dark:bg-red-950/40 text-[#E30613] dark:text-red-400 border-red-200 dark:border-red-800/60'
+    case 'social_media_analyst': return 'bg-rose-50 dark:bg-rose-950/40 text-rose-700 dark:text-rose-300 border-rose-200 dark:border-rose-800/60'
+    case 'production_team': return 'bg-sky-50 dark:bg-sky-950/40 text-sky-700 dark:text-sky-300 border-sky-200 dark:border-sky-800/60'
+    case 'budget_admin': return 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800/60'
+    case 'branding': return 'bg-violet-50 dark:bg-violet-950/40 text-violet-700 dark:text-violet-300 border-violet-200 dark:border-violet-800/60'
     default: return 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700'
   }
 })
@@ -71,8 +99,8 @@ const roleBadgeColor = computed(() => {
   >
     <!-- Navigation List -->
     <nav class="p-3 overflow-y-auto flex-1 space-y-4">
-      <!-- Section: Utama (Website Admin Dashboard - disembunyikan untuk role Event) -->
-      <div v-if="authStore.hasPermission('dashboard.view') && !authStore.isEventOnlyUser">
+      <!-- Section: Utama (Website Admin Dashboard - disembunyikan untuk role Event dan Sosmed) -->
+      <div v-if="authStore.hasPermission('dashboard.view') && !authStore.isEventOnlyUser && !authStore.isSocmedOnlyUser">
         <p class="text-[10px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 px-3 mb-1">
           Menu Utama
         </p>
@@ -102,7 +130,7 @@ const roleBadgeColor = computed(() => {
       </div>
 
       <!-- Section: Konten & Katalog -->
-      <div v-if="authStore.hasPermission('articles.view') || authStore.hasPermission('products.view') || authStore.hasPermission('media.view')">
+      <div v-if="!authStore.isSocmedOnlyUser && (authStore.hasPermission('articles.view') || authStore.hasPermission('products.view') || authStore.hasPermission('media.view'))">
         <p class="text-[10px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 px-3 mb-1">
           Konten &amp; Katalog
         </p>
@@ -259,7 +287,7 @@ const roleBadgeColor = computed(() => {
       </div>
 
       <!-- Section: Operasional -->
-      <div v-if="authStore.hasPermission('careers.view') || authStore.hasPermission('branches.view') || authStore.hasPermission('estimations.view') || authStore.hasPermission('subscribers.view') || authStore.hasRole(['super_admin', 'admin'])">
+      <div v-if="!authStore.isSocmedOnlyUser && (authStore.hasPermission('careers.view') || authStore.hasPermission('branches.view') || authStore.hasPermission('estimations.view') || authStore.hasPermission('subscribers.view') || authStore.hasRole(['super_admin', 'admin']))">
         <p class="text-[10px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 px-3 mb-1">
           Operasional
         </p>
@@ -376,8 +404,333 @@ const roleBadgeColor = computed(() => {
         </ul>
       </div>
 
+      <!-- Section: Sosial Media PT Kencana -->
+      <div v-if="authStore.hasPermission('socmed.view') || authStore.isSuperAdmin || authStore.isSocialMediaAnalyst || authStore.isProductionTeam">
+        <p class="text-[10px] font-bold uppercase tracking-wider text-rose-600 dark:text-rose-400 px-3 mb-1 flex items-center justify-between">
+          <span class="flex items-center space-x-1.5">
+            <Share2 class="w-3.5 h-3.5" />
+            <span>Sosial Media Marketing</span>
+          </span>
+          <span class="text-[9px] px-1.5 py-0.2 rounded font-mono bg-rose-100 dark:bg-rose-950/60 text-rose-600 dark:text-rose-400">Sosmed</span>
+        </p>
+        <ul class="space-y-1">
+          <!-- 1. Overview -->
+          <li v-if="authStore.hasPermission('socmed.analytics') || authStore.isSuperAdmin || authStore.isSocialMediaAnalyst">
+            <router-link
+              to="/socmed/overview"
+              @click="emit('close')"
+              class="flex items-center space-x-2.5 px-3 py-2 rounded-xl text-xs font-medium transition-all group relative"
+              :class="route.path === '/socmed/overview' 
+                ? 'bg-rose-50 dark:bg-rose-950/40 text-rose-600 dark:text-rose-400 font-semibold' 
+                : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-800/70'"
+            >
+              <LayoutDashboard class="w-4 h-4 transition-colors" :class="route.path === '/socmed/overview' ? 'text-rose-600 dark:text-rose-400' : 'text-slate-400 group-hover:text-slate-600'" />
+              <span>1. Overview</span>
+              <span v-if="route.path === '/socmed/overview'" class="absolute right-2 w-1.5 h-1.5 rounded-full bg-rose-600"></span>
+            </router-link>
+          </li>
+
+          <!-- 2. Content Planning -->
+          <li v-if="authStore.hasPermission('socmed.manage') || authStore.isSuperAdmin || authStore.isSocialMediaAnalyst">
+            <router-link
+              to="/socmed/planning"
+              @click="emit('close')"
+              class="flex items-center space-x-2.5 px-3 py-2 rounded-xl text-xs font-medium transition-all group relative"
+              :class="route.path === '/socmed/planning' 
+                ? 'bg-rose-50 dark:bg-rose-950/40 text-rose-600 dark:text-rose-400 font-semibold' 
+                : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-800/70'"
+            >
+              <FileText class="w-4 h-4 transition-colors" :class="route.path === '/socmed/planning' ? 'text-rose-600 dark:text-rose-400' : 'text-slate-400 group-hover:text-slate-600'" />
+              <span>2. Content Planning</span>
+              <span v-if="route.path === '/socmed/planning'" class="absolute right-2 w-1.5 h-1.5 rounded-full bg-rose-600"></span>
+            </router-link>
+          </li>
+
+          <!-- 3. Request Produksi -->
+          <li>
+            <router-link
+              to="/socmed/requests"
+              @click="emit('close')"
+              class="flex items-center space-x-2.5 px-3 py-2 rounded-xl text-xs font-medium transition-all group relative"
+              :class="route.path === '/socmed/requests' 
+                ? 'bg-rose-50 dark:bg-rose-950/40 text-rose-600 dark:text-rose-400 font-semibold' 
+                : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-800/70'"
+            >
+              <Layers class="w-4 h-4 transition-colors" :class="route.path === '/socmed/requests' ? 'text-rose-600 dark:text-rose-400' : 'text-slate-400 group-hover:text-slate-600'" />
+              <span>3. Request Produksi</span>
+              <span v-if="route.path === '/socmed/requests'" class="absolute right-2 w-1.5 h-1.5 rounded-full bg-rose-600"></span>
+            </router-link>
+          </li>
+
+          <!-- 4. Kalender Konten -->
+          <li>
+            <router-link
+              to="/socmed/calendar"
+              @click="emit('close')"
+              class="flex items-center space-x-2.5 px-3 py-2 rounded-xl text-xs font-medium transition-all group relative"
+              :class="route.path === '/socmed/calendar' 
+                ? 'bg-rose-50 dark:bg-rose-950/40 text-rose-600 dark:text-rose-400 font-semibold' 
+                : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-800/70'"
+            >
+              <Calendar class="w-4 h-4 transition-colors" :class="route.path === '/socmed/calendar' ? 'text-rose-600 dark:text-rose-400' : 'text-slate-400 group-hover:text-slate-600'" />
+              <span>4. Kalender Konten</span>
+              <span v-if="route.path === '/socmed/calendar'" class="absolute right-2 w-1.5 h-1.5 rounded-full bg-rose-600"></span>
+            </router-link>
+          </li>
+
+          <!-- 5. Insight Konten -->
+          <li v-if="authStore.hasPermission('socmed.analytics') || authStore.isSuperAdmin || authStore.isSocialMediaAnalyst">
+            <router-link
+              to="/socmed/insights"
+              @click="emit('close')"
+              class="flex items-center space-x-2.5 px-3 py-2 rounded-xl text-xs font-medium transition-all group relative"
+              :class="route.path.startsWith('/socmed/insights') 
+                ? 'bg-rose-50 dark:bg-rose-950/40 text-rose-600 dark:text-rose-400 font-semibold' 
+                : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-800/70'"
+            >
+              <TrendingUp class="w-4 h-4 transition-colors" :class="route.path.startsWith('/socmed/insights') ? 'text-rose-600 dark:text-rose-400' : 'text-slate-400 group-hover:text-slate-600'" />
+              <span>5. Insight Konten</span>
+              <span v-if="route.path.startsWith('/socmed/insights')" class="absolute right-2 w-1.5 h-1.5 rounded-full bg-rose-600"></span>
+            </router-link>
+          </li>
+
+          <!-- 6. Analytics Akun -->
+          <li v-if="authStore.hasPermission('socmed.analytics') || authStore.isSuperAdmin || authStore.isSocialMediaAnalyst">
+            <router-link
+              to="/socmed/analytics"
+              @click="emit('close')"
+              class="flex items-center space-x-2.5 px-3 py-2 rounded-xl text-xs font-medium transition-all group relative"
+              :class="route.path === '/socmed/analytics' 
+                ? 'bg-rose-50 dark:bg-rose-950/40 text-rose-600 dark:text-rose-400 font-semibold' 
+                : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-800/70'"
+            >
+              <BarChart2 class="w-4 h-4 transition-colors" :class="route.path === '/socmed/analytics' ? 'text-rose-600 dark:text-rose-400' : 'text-slate-400 group-hover:text-slate-600'" />
+              <span>6. Analytics Akun</span>
+              <span v-if="route.path === '/socmed/analytics'" class="absolute right-2 w-1.5 h-1.5 rounded-full bg-rose-600"></span>
+            </router-link>
+          </li>
+
+          <!-- 7. Bank Ide -->
+          <li>
+            <router-link
+              to="/socmed/ideas"
+              @click="emit('close')"
+              class="flex items-center space-x-2.5 px-3 py-2 rounded-xl text-xs font-medium transition-all group relative"
+              :class="route.path === '/socmed/ideas' 
+                ? 'bg-rose-50 dark:bg-rose-950/40 text-rose-600 dark:text-rose-400 font-semibold' 
+                : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-800/70'"
+            >
+              <Lightbulb class="w-4 h-4 transition-colors" :class="route.path === '/socmed/ideas' ? 'text-rose-600 dark:text-rose-400' : 'text-slate-400 group-hover:text-slate-600'" />
+              <span>7. Bank Ide</span>
+              <span v-if="route.path === '/socmed/ideas'" class="absolute right-2 w-1.5 h-1.5 rounded-full bg-rose-600"></span>
+            </router-link>
+          </li>
+
+          <!-- 8. Endorsement -->
+          <li v-if="authStore.hasPermission('socmed.endorsement') || authStore.isSuperAdmin || authStore.isSocialMediaAnalyst">
+            <router-link
+              to="/socmed/endorsements"
+              @click="emit('close')"
+              class="flex items-center space-x-2.5 px-3 py-2 rounded-xl text-xs font-medium transition-all group relative"
+              :class="route.path.startsWith('/socmed/endorsements') 
+                ? 'bg-rose-50 dark:bg-rose-950/40 text-rose-600 dark:text-rose-400 font-semibold' 
+                : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-800/70'"
+            >
+              <Flame class="w-4 h-4 transition-colors" :class="route.path.startsWith('/socmed/endorsements') ? 'text-rose-600 dark:text-rose-400' : 'text-slate-400 group-hover:text-slate-600'" />
+              <span>8. Endorsement</span>
+              <span v-if="route.path.startsWith('/socmed/endorsements')" class="absolute right-2 w-1.5 h-1.5 rounded-full bg-rose-600"></span>
+            </router-link>
+          </li>
+
+          <!-- 9. Database KOL -->
+          <li v-if="authStore.hasPermission('socmed.endorsement') || authStore.isSuperAdmin || authStore.isSocialMediaAnalyst">
+            <router-link
+              to="/socmed/kols"
+              @click="emit('close')"
+              class="flex items-center space-x-2.5 px-3 py-2 rounded-xl text-xs font-medium transition-all group relative"
+              :class="route.path === '/socmed/kols' 
+                ? 'bg-rose-50 dark:bg-rose-950/40 text-rose-600 dark:text-rose-400 font-semibold' 
+                : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-800/70'"
+            >
+              <Users class="w-4 h-4 transition-colors" :class="route.path === '/socmed/kols' ? 'text-rose-600 dark:text-rose-400' : 'text-slate-400 group-hover:text-slate-600'" />
+              <span>9. Database KOL</span>
+              <span v-if="route.path === '/socmed/kols'" class="absolute right-2 w-1.5 h-1.5 rounded-full bg-rose-600"></span>
+            </router-link>
+          </li>
+
+          <!-- 10. Laporan -->
+          <li v-if="authStore.hasPermission('socmed.analytics') || authStore.isSuperAdmin || authStore.isSocialMediaAnalyst">
+            <router-link
+              to="/socmed/reports"
+              @click="emit('close')"
+              class="flex items-center space-x-2.5 px-3 py-2 rounded-xl text-xs font-medium transition-all group relative"
+              :class="route.path === '/socmed/reports' 
+                ? 'bg-rose-50 dark:bg-rose-950/40 text-rose-600 dark:text-rose-400 font-semibold' 
+                : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-800/70'"
+            >
+              <FileCheck2 class="w-4 h-4 transition-colors" :class="route.path === '/socmed/reports' ? 'text-rose-600 dark:text-rose-400' : 'text-slate-400 group-hover:text-slate-600'" />
+              <span>10. Laporan</span>
+              <span v-if="route.path === '/socmed/reports'" class="absolute right-2 w-1.5 h-1.5 rounded-full bg-rose-600"></span>
+            </router-link>
+          </li>
+
+          <!-- 11. Master Data -->
+          <li v-if="authStore.hasPermission('socmed.manage') || authStore.isSuperAdmin || authStore.isSocialMediaAnalyst">
+            <router-link
+              to="/socmed/master"
+              @click="emit('close')"
+              class="flex items-center space-x-2.5 px-3 py-2 rounded-xl text-xs font-medium transition-all group relative"
+              :class="route.path === '/socmed/master' 
+                ? 'bg-rose-50 dark:bg-rose-950/40 text-rose-600 dark:text-rose-400 font-semibold' 
+                : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-800/70'"
+            >
+              <FolderTree class="w-4 h-4 transition-colors" :class="route.path === '/socmed/master' ? 'text-rose-600 dark:text-rose-400' : 'text-slate-400 group-hover:text-slate-600'" />
+              <span>11. Master Data</span>
+              <span v-if="route.path === '/socmed/master'" class="absolute right-2 w-1.5 h-1.5 rounded-full bg-rose-600"></span>
+            </router-link>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Section: Budget Marketing Kencana -->
+      <div v-if="!authStore.isSocmedOnlyUser && !authStore.isEventOnlyUser && (authStore.hasPermission('budget.view') || authStore.isSuperAdmin || authStore.isBudgetAdmin || authStore.isBranding)">
+        <p class="text-[10px] font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400 px-3 mb-1 flex items-center justify-between">
+          <span>Budget Marketing</span>
+          <span class="text-[9px] px-1.5 py-0.2 rounded font-mono bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300">Budget</span>
+        </p>
+        <ul class="space-y-1">
+          <!-- 1. Dashboard Budget -->
+          <li>
+            <router-link
+              to="/budget/dashboard"
+              @click="emit('close')"
+              class="flex items-center space-x-2.5 px-3 py-2 rounded-xl text-xs font-medium transition-all group relative"
+              :class="route.path === '/budget/dashboard' 
+                ? 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 font-semibold' 
+                : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-800/70'"
+            >
+              <LayoutDashboard class="w-4 h-4 transition-colors" :class="route.path === '/budget/dashboard' ? 'text-emerald-600 dark:text-emerald-400' : 'text-slate-400 group-hover:text-slate-600'" />
+              <span>1. Dashboard Budget</span>
+              <span v-if="route.path === '/budget/dashboard'" class="absolute right-2 w-1.5 h-1.5 rounded-full bg-emerald-600"></span>
+            </router-link>
+          </li>
+
+          <!-- 2. Master Data (Divisi, Sub Divisi, Program) -->
+          <li v-if="authStore.hasPermission('budget.master') || authStore.isSuperAdmin || authStore.isBudgetAdmin">
+            <router-link
+              to="/budget/master"
+              @click="emit('close')"
+              class="flex items-center space-x-2.5 px-3 py-2 rounded-xl text-xs font-medium transition-all group relative"
+              :class="route.path === '/budget/master' 
+                ? 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 font-semibold' 
+                : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-800/70'"
+            >
+              <FolderTree class="w-4 h-4 transition-colors" :class="route.path === '/budget/master' ? 'text-emerald-600 dark:text-emerald-400' : 'text-slate-400 group-hover:text-slate-600'" />
+              <span>2. Master Data</span>
+              <span v-if="route.path === '/budget/master'" class="absolute right-2 w-1.5 h-1.5 rounded-full bg-emerald-600"></span>
+            </router-link>
+          </li>
+
+          <!-- 3. Rumus Pajak -->
+          <li v-if="authStore.hasPermission('budget.master') || authStore.isSuperAdmin || authStore.isBudgetAdmin">
+            <router-link
+              to="/budget/tax-rules"
+              @click="emit('close')"
+              class="flex items-center space-x-2.5 px-3 py-2 rounded-xl text-xs font-medium transition-all group relative"
+              :class="route.path === '/budget/tax-rules' 
+                ? 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 font-semibold' 
+                : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-800/70'"
+            >
+              <Calculator class="w-4 h-4 transition-colors" :class="route.path === '/budget/tax-rules' ? 'text-emerald-600 dark:text-emerald-400' : 'text-slate-400 group-hover:text-slate-600'" />
+              <span>3. Rumus Pajak</span>
+              <span v-if="route.path === '/budget/tax-rules'" class="absolute right-2 w-1.5 h-1.5 rounded-full bg-emerald-600"></span>
+            </router-link>
+          </li>
+
+          <!-- 4. Budget Tahunan -->
+          <li v-if="authStore.hasPermission('budget.plan') || authStore.isSuperAdmin || authStore.isBudgetAdmin">
+            <router-link
+              to="/budget/annual"
+              @click="emit('close')"
+              class="flex items-center space-x-2.5 px-3 py-2 rounded-xl text-xs font-medium transition-all group relative"
+              :class="route.path === '/budget/annual' 
+                ? 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 font-semibold' 
+                : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-800/70'"
+            >
+              <Layers class="w-4 h-4 transition-colors" :class="route.path === '/budget/annual' ? 'text-emerald-600 dark:text-emerald-400' : 'text-slate-400 group-hover:text-slate-600'" />
+              <span>4. Budget Tahunan</span>
+              <span v-if="route.path === '/budget/annual'" class="absolute right-2 w-1.5 h-1.5 rounded-full bg-emerald-600"></span>
+            </router-link>
+          </li>
+
+          <!-- 5. Pengajuan Kegiatan -->
+          <li>
+            <router-link
+              to="/budget/requests"
+              @click="emit('close')"
+              class="flex items-center space-x-2.5 px-3 py-2 rounded-xl text-xs font-medium transition-all group relative"
+              :class="route.path === '/budget/requests' 
+                ? 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 font-semibold' 
+                : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-800/70'"
+            >
+              <FileCheck2 class="w-4 h-4 transition-colors" :class="route.path === '/budget/requests' ? 'text-emerald-600 dark:text-emerald-400' : 'text-slate-400 group-hover:text-slate-600'" />
+              <span>5. Pengajuan Kegiatan</span>
+              <span v-if="route.path === '/budget/requests'" class="absolute right-2 w-1.5 h-1.5 rounded-full bg-emerald-600"></span>
+            </router-link>
+          </li>
+
+          <!-- 6. Invoice -->
+          <li>
+            <router-link
+              to="/budget/invoices"
+              @click="emit('close')"
+              class="flex items-center space-x-2.5 px-3 py-2 rounded-xl text-xs font-medium transition-all group relative"
+              :class="route.path === '/budget/invoices' 
+                ? 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 font-semibold' 
+                : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-800/70'"
+            >
+              <Receipt class="w-4 h-4 transition-colors" :class="route.path === '/budget/invoices' ? 'text-emerald-600 dark:text-emerald-400' : 'text-slate-400 group-hover:text-slate-600'" />
+              <span>6. Invoice Vendor</span>
+              <span v-if="route.path === '/budget/invoices'" class="absolute right-2 w-1.5 h-1.5 rounded-full bg-emerald-600"></span>
+            </router-link>
+          </li>
+
+          <!-- 7. Pembayaran -->
+          <li v-if="authStore.hasPermission('budget.payment') || authStore.isSuperAdmin || authStore.isBudgetAdmin">
+            <router-link
+              to="/budget/payments"
+              @click="emit('close')"
+              class="flex items-center space-x-2.5 px-3 py-2 rounded-xl text-xs font-medium transition-all group relative"
+              :class="route.path === '/budget/payments' 
+                ? 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 font-semibold' 
+                : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-800/70'"
+            >
+              <CreditCard class="w-4 h-4 transition-colors" :class="route.path === '/budget/payments' ? 'text-emerald-600 dark:text-emerald-400' : 'text-slate-400 group-hover:text-slate-600'" />
+              <span>7. Pembayaran</span>
+              <span v-if="route.path === '/budget/payments'" class="absolute right-2 w-1.5 h-1.5 rounded-full bg-emerald-600"></span>
+            </router-link>
+          </li>
+
+          <!-- 8. Laporan & Export -->
+          <li v-if="authStore.hasPermission('budget.export') || authStore.isSuperAdmin || authStore.isBudgetAdmin">
+            <router-link
+              to="/budget/reports"
+              @click="emit('close')"
+              class="flex items-center space-x-2.5 px-3 py-2 rounded-xl text-xs font-medium transition-all group relative"
+              :class="route.path === '/budget/reports' 
+                ? 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 font-semibold' 
+                : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-800/70'"
+            >
+              <FileSpreadsheet class="w-4 h-4 transition-colors" :class="route.path === '/budget/reports' ? 'text-emerald-600 dark:text-emerald-400' : 'text-slate-400 group-hover:text-slate-600'" />
+              <span>8. Laporan &amp; Export</span>
+              <span v-if="route.path === '/budget/reports'" class="absolute right-2 w-1.5 h-1.5 rounded-full bg-emerald-600"></span>
+            </router-link>
+          </li>
+        </ul>
+      </div>
+
       <!-- Section: Event Marketing Kencana -->
-      <div v-if="authStore.hasPermission('events.view') || authStore.hasRole(['super_admin', 'admin', 'event_pic', 'event_marketing', 'event_direksi'])">
+      <div v-if="!authStore.isSocmedOnlyUser && (authStore.hasPermission('events.view') || authStore.hasRole(['super_admin', 'admin', 'event_pic', 'event_marketing', 'event_direksi']))">
         <p class="text-[10px] font-bold uppercase tracking-wider text-[#E30613] dark:text-red-400 px-3 mb-1 flex items-center justify-between">
           <span>Event Marketing</span>
           <span class="text-[9px] px-1.5 py-0.2 rounded font-mono bg-red-100 dark:bg-red-950/60 text-[#E30613]">Event</span>

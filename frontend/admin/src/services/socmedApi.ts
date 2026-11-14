@@ -1,0 +1,291 @@
+import { laravelClient } from './http/laravelClient'
+
+export const socmedApi = {
+  // 1. Overview & Quota
+  async getOverview(month?: string) {
+    const res = await laravelClient.get('/admin/socmed/overview', { params: { month } })
+    return res.data.data
+  },
+
+  // 2. Content Requests (Organik & Paid)
+  async getRequests(params: any = {}) {
+    const res = await laravelClient.get('/admin/socmed/requests', { params })
+    return res.data.data
+  },
+
+  async getRequest(id: number | string) {
+    const res = await laravelClient.get(`/admin/socmed/requests/${id}`)
+    return res.data.data
+  },
+
+  async createRequest(payload: any) {
+    const res = await laravelClient.post('/admin/socmed/requests', payload)
+    return res.data
+  },
+
+  async updateRequest(id: number | string, payload: any) {
+    const res = await laravelClient.put(`/admin/socmed/requests/${id}`, payload)
+    return res.data
+  },
+
+  async updateRequestStatus(id: number | string, status: string, note?: string) {
+    const res = await laravelClient.post(`/admin/socmed/requests/${id}/status`, { status, note })
+    return res.data
+  },
+
+  async uploadResult(id: number | string, formData: FormData) {
+    const res = await laravelClient.post(`/admin/socmed/requests/${id}/upload-result`, formData, {
+      headers: { 'Content-Type': 'multipart/form-data' }
+    })
+    return res.data
+  },
+
+  async duplicateRequest(id: number | string, target_platform: string, new_format: string) {
+    const res = await laravelClient.post(`/admin/socmed/requests/${id}/duplicate`, { target_platform, new_format })
+    return res.data
+  },
+
+  async deleteRequest(id: number | string) {
+    const res = await laravelClient.delete(`/admin/socmed/requests/${id}`)
+    return res.data
+  },
+
+  // 3. Posts & 7-Day Tracking
+  async getPosts(params: any = {}) {
+    const res = await laravelClient.get('/admin/socmed/posts', { params })
+    return res.data.data
+  },
+
+  async markAsPosted(requestId: number | string, payload: { account_id: number; post_url: string; posted_at: string; external_post_id?: string }) {
+    const res = await laravelClient.post(`/admin/socmed/posts/${requestId}/mark-as-posted`, payload)
+    return res.data
+  },
+
+  async getPostInsight(id: number | string) {
+    const res = await laravelClient.get(`/admin/socmed/posts/${id}/insight`)
+    return res.data.data
+  },
+
+  async triggerSnapshot(id: number | string) {
+    const res = await laravelClient.post(`/admin/socmed/posts/${id}/snapshot`)
+    return res.data
+  },
+
+  // 4. Account Analytics
+  async getAccountAnalytics(platform: string = 'instagram') {
+    const res = await laravelClient.get('/admin/socmed/analytics/account', { params: { platform } })
+    return res.data.data
+  },
+
+  async saveAccountEvaluation(payload: { account_id: number; evaluation: string; action_plan: string }) {
+    const res = await laravelClient.post('/admin/socmed/analytics/evaluation', payload)
+    return res.data
+  },
+
+  // 5. KOLs & Endorsement (Paid Module)
+  async getKols(params: any = {}) {
+    const res = await laravelClient.get('/admin/socmed/kols', { params })
+    return res.data.data
+  },
+
+  async getKol(id: number | string) {
+    const res = await laravelClient.get(`/admin/socmed/kols/${id}`)
+    return res.data.data
+  },
+
+  async createKol(payload: any) {
+    const res = await laravelClient.post('/admin/socmed/kols', payload)
+    return res.data
+  },
+
+  async updateKol(id: number | string, payload: any) {
+    const res = await laravelClient.put(`/admin/socmed/kols/${id}`, payload)
+    return res.data
+  },
+
+  async getEndorsements(params: any = {}) {
+    const res = await laravelClient.get('/admin/socmed/endorsements', { params })
+    return res.data.data
+  },
+
+  async getEndorsement(id: number | string) {
+    const res = await laravelClient.get(`/admin/socmed/endorsements/${id}`)
+    return res.data.data
+  },
+
+  async createEndorsement(payload: any) {
+    const res = await laravelClient.post('/admin/socmed/endorsements', payload)
+    return res.data
+  },
+
+  async updateEndorsementStatus(id: number | string, status: string) {
+    const res = await laravelClient.post(`/admin/socmed/endorsements/${id}/status`, { status })
+    return res.data
+  },
+
+  async screenKol(id: number | string, payload: any) {
+    const res = await laravelClient.post(`/admin/socmed/endorsements/${id}/screen`, payload)
+    return res.data
+  },
+
+  async generateContract(id: number | string, doc_type: 'MOU' | 'SOW') {
+    const res = await laravelClient.post(`/admin/socmed/endorsements/${id}/contract`, { doc_type })
+    return res.data
+  },
+
+  async getContracts(params: any = {}) {
+    const res = await laravelClient.get('/admin/socmed/contracts', { params })
+    return res.data.data
+  },
+
+  async getContract(id: number | string) {
+    const res = await laravelClient.get(`/admin/socmed/contracts/${id}`)
+    return res.data.data
+  },
+
+  async createCustomContract(payload: any) {
+    const res = await laravelClient.post('/admin/socmed/contracts', payload)
+    return res.data
+  },
+
+  async updateContract(id: number | string, payload: any) {
+    const res = await laravelClient.put(`/admin/socmed/contracts/${id}`, payload)
+    return res.data
+  },
+
+  async deleteContract(id: number | string) {
+    const res = await laravelClient.delete(`/admin/socmed/contracts/${id}`)
+    return res.data
+  },
+
+  async uploadSignedContract(contractId: number | string, formData: FormData) {
+    const res = await laravelClient.post(`/admin/socmed/contracts/${contractId}/signed`, formData, {
+      headers: { 'Content-Type': 'multipart/form-data' }
+    })
+    return res.data
+  },
+
+  // Meeting Scheduler Selebgram / KOL
+  async getMeetings(params: any = {}) {
+    const res = await laravelClient.get('/admin/socmed/kol-meetings', { params })
+    return res.data.data
+  },
+
+  async getMeeting(id: number | string) {
+    const res = await laravelClient.get(`/admin/socmed/kol-meetings/${id}`)
+    return res.data.data
+  },
+
+  async createMeeting(payload: any) {
+    const res = await laravelClient.post('/admin/socmed/kol-meetings', payload)
+    return res.data
+  },
+
+  async updateMeeting(id: number | string, payload: any) {
+    const res = await laravelClient.put(`/admin/socmed/kol-meetings/${id}`, payload)
+    return res.data
+  },
+
+  async deleteMeeting(id: number | string) {
+    const res = await laravelClient.delete(`/admin/socmed/kol-meetings/${id}`)
+    return res.data
+  },
+
+  async recordPayment(id: number | string, formData: FormData) {
+    const res = await laravelClient.post(`/admin/socmed/endorsements/${id}/payment`, formData, {
+      headers: { 'Content-Type': 'multipart/form-data' }
+    })
+    return res.data
+  },
+
+  async storePaidPostInsight(id: number | string, payload: any) {
+    const res = await laravelClient.post(`/admin/socmed/endorsements/${id}/post-insight`, payload)
+    return res.data
+  },
+
+  async storeImpactEvaluation(id: number | string, payload: any) {
+    const res = await laravelClient.post(`/admin/socmed/endorsements/${id}/impact-evaluation`, payload)
+    return res.data
+  },
+
+  // 6. Bank Ide Konten
+  async getIdeas(params: any = {}) {
+    const res = await laravelClient.get('/admin/socmed/ideas', { params })
+    return res.data.data
+  },
+
+  async createIdea(payload: any) {
+    const res = await laravelClient.post('/admin/socmed/ideas', payload)
+    return res.data
+  },
+
+  async updateIdea(id: number | string, payload: any) {
+    const res = await laravelClient.put(`/admin/socmed/ideas/${id}`, payload)
+    return res.data
+  },
+
+  async convertIdeaToRequest(id: number | string, payload: any) {
+    const res = await laravelClient.post(`/admin/socmed/ideas/${id}/convert-to-request`, payload)
+    return res.data
+  },
+
+  async deleteIdea(id: number | string) {
+    const res = await laravelClient.delete(`/admin/socmed/ideas/${id}`)
+    return res.data
+  },
+
+  // 7. Catatan Bulanan & Kalender
+  async getMonthlyNotes(month?: string) {
+    const res = await laravelClient.get('/admin/socmed/monthly-notes', { params: { month } })
+    return res.data.data
+  },
+
+  async createMonthlyNote(payload: any) {
+    const res = await laravelClient.post('/admin/socmed/monthly-notes', payload)
+    return res.data
+  },
+
+  async toggleMonthlyNote(id: number | string) {
+    const res = await laravelClient.patch(`/admin/socmed/monthly-notes/${id}/toggle`)
+    return res.data.data
+  },
+
+  async deleteMonthlyNote(id: number | string) {
+    const res = await laravelClient.delete(`/admin/socmed/monthly-notes/${id}`)
+    return res.data
+  },
+
+  async getCalendarEvents(start?: string, end?: string) {
+    const res = await laravelClient.get('/admin/socmed/calendar', { params: { start, end } })
+    return res.data.data
+  },
+
+  // 8. Master Data: Pillars & Accounts
+  async getPillars() {
+    const res = await laravelClient.get('/admin/socmed/pillars')
+    return res.data.data
+  },
+
+  async getAccounts() {
+    const res = await laravelClient.get('/admin/socmed/accounts')
+    return res.data.data
+  },
+
+  // 9. In-App Notifications
+  async getNotifications() {
+    const res = await laravelClient.get('/admin/socmed/notifications')
+    return res.data.data
+  },
+
+  async markNotificationRead(id: number | string) {
+    const res = await laravelClient.post(`/admin/socmed/notifications/${id}/read`)
+    return res.data
+  },
+
+  async markAllNotificationsRead() {
+    const res = await laravelClient.post('/admin/socmed/notifications/read-all')
+    return res.data
+  }
+}
+
+export default socmedApi

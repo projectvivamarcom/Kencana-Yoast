@@ -707,6 +707,147 @@ Route::prefix('v1')->group(function () {
         Route::get('/{token}', [\App\Http\Controllers\Api\PublicEventSurveyController::class, 'show']);
         Route::post('/{token}', [\App\Http\Controllers\Api\PublicEventSurveyController::class, 'store'])->middleware('throttle:30,1');
     });
+
+    // ==========================================
+    // Social Media Marketing & Analytics
+    // ==========================================
+    Route::middleware('auth:sanctum')->prefix('admin/socmed')->group(function () {
+        // Overview & Quota
+        Route::get('/overview', [\App\Http\Controllers\Api\SocmedOverviewController::class, 'stats']);
+
+        // Content Requests (Planning & Workflow)
+        Route::get('/requests', [\App\Http\Controllers\Api\ContentRequestController::class, 'index']);
+        Route::post('/requests', [\App\Http\Controllers\Api\ContentRequestController::class, 'store']);
+        Route::get('/requests/{id}', [\App\Http\Controllers\Api\ContentRequestController::class, 'show']);
+        Route::put('/requests/{id}', [\App\Http\Controllers\Api\ContentRequestController::class, 'update']);
+        Route::post('/requests/{id}/status', [\App\Http\Controllers\Api\ContentRequestController::class, 'updateStatus']);
+        Route::post('/requests/{id}/upload-result', [\App\Http\Controllers\Api\ContentRequestController::class, 'uploadResult']);
+        Route::post('/requests/{id}/duplicate', [\App\Http\Controllers\Api\ContentRequestController::class, 'duplicate']);
+        Route::delete('/requests/{id}', [\App\Http\Controllers\Api\ContentRequestController::class, 'destroy']);
+
+        // Content Posts & 7-Day Tracking
+        Route::get('/posts', [\App\Http\Controllers\Api\ContentPostController::class, 'index']);
+        Route::post('/posts/{requestId}/mark-as-posted', [\App\Http\Controllers\Api\ContentPostController::class, 'markAsPosted']);
+        Route::get('/posts/{id}/insight', [\App\Http\Controllers\Api\ContentPostController::class, 'getInsight']);
+        Route::post('/posts/{id}/snapshot', [\App\Http\Controllers\Api\ContentPostController::class, 'triggerSnapshot']);
+
+        // Account Analytics
+        Route::get('/analytics/account', [\App\Http\Controllers\Api\SocmedAccountAnalyticsController::class, 'index']);
+        Route::post('/analytics/evaluation', [\App\Http\Controllers\Api\SocmedAccountAnalyticsController::class, 'saveEvaluation']);
+
+        // Endorsement & KOL (Modul Paid)
+        Route::get('/kols', [\App\Http\Controllers\Api\SocmedEndorsementController::class, 'listKols']);
+        Route::post('/kols', [\App\Http\Controllers\Api\SocmedEndorsementController::class, 'storeKol']);
+        Route::get('/kols/{id}', [\App\Http\Controllers\Api\SocmedEndorsementController::class, 'showKol']);
+        Route::put('/kols/{id}', [\App\Http\Controllers\Api\SocmedEndorsementController::class, 'updateKol']);
+
+        Route::get('/endorsements', [\App\Http\Controllers\Api\SocmedEndorsementController::class, 'listPlans']);
+        Route::post('/endorsements', [\App\Http\Controllers\Api\SocmedEndorsementController::class, 'storePlan']);
+        Route::get('/endorsements/{id}', [\App\Http\Controllers\Api\SocmedEndorsementController::class, 'showPlan']);
+        Route::post('/endorsements/{id}/status', [\App\Http\Controllers\Api\SocmedEndorsementController::class, 'updatePlanStatus']);
+        Route::post('/endorsements/{id}/screen', [\App\Http\Controllers\Api\SocmedEndorsementController::class, 'screenKol']);
+        Route::post('/endorsements/{id}/contract', [\App\Http\Controllers\Api\SocmedEndorsementController::class, 'generateContract']);
+        Route::get('/contracts', [\App\Http\Controllers\Api\SocmedEndorsementController::class, 'listContracts']);
+        Route::post('/contracts', [\App\Http\Controllers\Api\SocmedEndorsementController::class, 'storeCustomContract']);
+        Route::get('/contracts/{id}', [\App\Http\Controllers\Api\SocmedEndorsementController::class, 'showContract']);
+        Route::put('/contracts/{id}', [\App\Http\Controllers\Api\SocmedEndorsementController::class, 'updateContract']);
+        Route::delete('/contracts/{id}', [\App\Http\Controllers\Api\SocmedEndorsementController::class, 'deleteContract']);
+        Route::post('/contracts/{contractId}/signed', [\App\Http\Controllers\Api\SocmedEndorsementController::class, 'uploadSignedContract']);
+
+        // KOL Meeting Scheduler
+        Route::get('/kol-meetings', [\App\Http\Controllers\Api\SocmedEndorsementController::class, 'listMeetings']);
+        Route::post('/kol-meetings', [\App\Http\Controllers\Api\SocmedEndorsementController::class, 'storeMeeting']);
+        Route::get('/kol-meetings/{id}', [\App\Http\Controllers\Api\SocmedEndorsementController::class, 'showMeeting']);
+        Route::put('/kol-meetings/{id}', [\App\Http\Controllers\Api\SocmedEndorsementController::class, 'updateMeeting']);
+        Route::delete('/kol-meetings/{id}', [\App\Http\Controllers\Api\SocmedEndorsementController::class, 'deleteMeeting']);
+
+        Route::post('/endorsements/{id}/payment', [\App\Http\Controllers\Api\SocmedEndorsementController::class, 'recordPayment']);
+        Route::post('/endorsements/{id}/post-insight', [\App\Http\Controllers\Api\SocmedEndorsementController::class, 'storePostInsight']);
+        Route::post('/endorsements/{id}/impact-evaluation', [\App\Http\Controllers\Api\SocmedEndorsementController::class, 'storeImpactEvaluation']);
+
+        // Support Features
+        Route::get('/ideas', [\App\Http\Controllers\Api\SocmedSupportController::class, 'listIdeas']);
+        Route::post('/ideas', [\App\Http\Controllers\Api\SocmedSupportController::class, 'storeIdea']);
+        Route::put('/ideas/{id}', [\App\Http\Controllers\Api\SocmedSupportController::class, 'updateIdea']);
+        Route::post('/ideas/{id}/convert-to-request', [\App\Http\Controllers\Api\SocmedSupportController::class, 'convertIdeaToRequest']);
+        Route::delete('/ideas/{id}', [\App\Http\Controllers\Api\SocmedSupportController::class, 'destroyIdea']);
+
+        Route::get('/monthly-notes', [\App\Http\Controllers\Api\SocmedSupportController::class, 'listMonthlyNotes']);
+        Route::post('/monthly-notes', [\App\Http\Controllers\Api\SocmedSupportController::class, 'storeMonthlyNote']);
+        Route::patch('/monthly-notes/{id}/toggle', [\App\Http\Controllers\Api\SocmedSupportController::class, 'toggleNoteDone']);
+        Route::delete('/monthly-notes/{id}', [\App\Http\Controllers\Api\SocmedSupportController::class, 'destroyMonthlyNote']);
+
+        Route::get('/pillars', [\App\Http\Controllers\Api\SocmedSupportController::class, 'listPillars']);
+        Route::get('/accounts', [\App\Http\Controllers\Api\SocmedSupportController::class, 'listAccounts']);
+        Route::get('/calendar', [\App\Http\Controllers\Api\SocmedSupportController::class, 'getCalendarEvents']);
+
+        // Notifications
+        Route::get('/notifications', [\App\Http\Controllers\Api\SocmedSupportController::class, 'listNotifications']);
+        Route::post('/notifications/{id}/read', [\App\Http\Controllers\Api\SocmedSupportController::class, 'markNotificationRead']);
+        Route::post('/notifications/read-all', [\App\Http\Controllers\Api\SocmedSupportController::class, 'markAllNotificationsRead']);
+    });
+
+    // ================================================================
+    // BUDGET MARKETING MANAGEMENT ROUTES
+    // ================================================================
+    Route::prefix('admin/budget')->middleware(['auth:sanctum'])->group(function () {
+        // 1. Dashboard Monitoring
+        Route::get('/dashboard', [\App\Http\Controllers\Api\BudgetMarketingController::class, 'dashboard']);
+
+        // 2. Master Categories (Divisi & Sub Divisi)
+        Route::get('/categories', [\App\Http\Controllers\Api\BudgetMarketingController::class, 'listCategories']);
+        Route::post('/categories', [\App\Http\Controllers\Api\BudgetMarketingController::class, 'storeCategory']);
+        Route::put('/categories/{id}', [\App\Http\Controllers\Api\BudgetMarketingController::class, 'updateCategory']);
+        Route::delete('/categories/{id}', [\App\Http\Controllers\Api\BudgetMarketingController::class, 'deleteCategory']);
+        Route::patch('/categories/{id}/toggle', [\App\Http\Controllers\Api\BudgetMarketingController::class, 'toggleCategoryStatus']);
+
+        // 3. Master Programs
+        Route::get('/programs', [\App\Http\Controllers\Api\BudgetMarketingController::class, 'listPrograms']);
+        Route::post('/programs', [\App\Http\Controllers\Api\BudgetMarketingController::class, 'storeProgram']);
+        Route::put('/programs/{id}', [\App\Http\Controllers\Api\BudgetMarketingController::class, 'updateProgram']);
+        Route::delete('/programs/{id}', [\App\Http\Controllers\Api\BudgetMarketingController::class, 'deleteProgram']);
+        Route::patch('/programs/{id}/toggle', [\App\Http\Controllers\Api\BudgetMarketingController::class, 'toggleProgramStatus']);
+
+        // 4. Tax Rules
+        Route::get('/tax-rules', [\App\Http\Controllers\Api\BudgetMarketingController::class, 'listTaxRules']);
+        Route::post('/tax-rules', [\App\Http\Controllers\Api\BudgetMarketingController::class, 'storeTaxRule']);
+        Route::put('/tax-rules/{id}', [\App\Http\Controllers\Api\BudgetMarketingController::class, 'updateTaxRule']);
+        Route::delete('/tax-rules/{id}', [\App\Http\Controllers\Api\BudgetMarketingController::class, 'deleteTaxRule']);
+        Route::patch('/tax-rules/{id}/toggle', [\App\Http\Controllers\Api\BudgetMarketingController::class, 'toggleTaxRuleStatus']);
+        Route::post('/tax-rules/simulate', [\App\Http\Controllers\Api\BudgetMarketingController::class, 'simulateTax']);
+
+        // 5. Annual Budgets
+        Route::get('/annual-budgets', [\App\Http\Controllers\Api\BudgetMarketingController::class, 'listAnnualBudgets']);
+        Route::post('/annual-budgets', [\App\Http\Controllers\Api\BudgetMarketingController::class, 'storeAnnualBudget']);
+        Route::get('/annual-budgets/{id}', [\App\Http\Controllers\Api\BudgetMarketingController::class, 'showAnnualBudget']);
+        Route::put('/annual-budgets/{id}', [\App\Http\Controllers\Api\BudgetMarketingController::class, 'updateAnnualBudget']);
+        Route::delete('/annual-budgets/{id}', [\App\Http\Controllers\Api\BudgetMarketingController::class, 'deleteAnnualBudget']);
+
+        // 6. Requests (Pengajuan Kegiatan)
+        Route::get('/requests', [\App\Http\Controllers\Api\BudgetMarketingController::class, 'listRequests']);
+        Route::post('/requests', [\App\Http\Controllers\Api\BudgetMarketingController::class, 'storeRequest']);
+        Route::get('/requests/{id}', [\App\Http\Controllers\Api\BudgetMarketingController::class, 'showRequest']);
+        Route::put('/requests/{id}', [\App\Http\Controllers\Api\BudgetMarketingController::class, 'updateRequest']);
+        Route::delete('/requests/{id}', [\App\Http\Controllers\Api\BudgetMarketingController::class, 'deleteRequest']);
+        Route::post('/requests/{id}/status', [\App\Http\Controllers\Api\BudgetMarketingController::class, 'updateRequestStatus']);
+
+        // 7. Invoices
+        Route::get('/invoices', [\App\Http\Controllers\Api\BudgetMarketingController::class, 'listInvoices']);
+        Route::post('/invoices', [\App\Http\Controllers\Api\BudgetMarketingController::class, 'storeInvoice']);
+        Route::get('/invoices/{id}', [\App\Http\Controllers\Api\BudgetMarketingController::class, 'showInvoice']);
+        Route::put('/invoices/{id}', [\App\Http\Controllers\Api\BudgetMarketingController::class, 'updateInvoice']);
+        Route::delete('/invoices/{id}', [\App\Http\Controllers\Api\BudgetMarketingController::class, 'deleteInvoice']);
+
+        // 8. Payments
+        Route::get('/payments', [\App\Http\Controllers\Api\BudgetMarketingController::class, 'listPayments']);
+        Route::post('/payments', [\App\Http\Controllers\Api\BudgetMarketingController::class, 'storePayment']);
+        Route::get('/payments/{id}', [\App\Http\Controllers\Api\BudgetMarketingController::class, 'showPayment']);
+        Route::put('/payments/{id}', [\App\Http\Controllers\Api\BudgetMarketingController::class, 'updatePayment']);
+        Route::delete('/payments/{id}', [\App\Http\Controllers\Api\BudgetMarketingController::class, 'deletePayment']);
+
+        // 9. Reports & Summary
+        Route::get('/reports/summary', [\App\Http\Controllers\Api\BudgetMarketingController::class, 'getReportSummary']);
+    });
 });
 
 

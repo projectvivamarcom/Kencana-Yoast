@@ -16,10 +16,13 @@ import {
   FileText,
   Image as ImageIcon,
   MapPin,
-  Settings as SettingsIcon
+  Settings as SettingsIcon,
+  Bell,
+  CheckCheck
 } from 'lucide-vue-next'
 import { usePostStore } from '../../stores/postStore'
 import { useAuthStore } from '../../stores/authStore'
+import { socmedApi } from '../../services/socmedApi'
 import ThemeToggle from '../common/ThemeToggle.vue'
 
 defineProps<{
@@ -48,6 +51,43 @@ function handleLogoError(e: Event, isDark: boolean) {
 
 const showUserDropdown = ref(false)
 const showNewDropdown = ref(false)
+const showNotificationsDropdown = ref(false)
+const notifications = ref<any[]>([])
+const loadingNotifications = ref(false)
+
+const unreadCount = computed(() => notifications.value.filter(n => !n.is_read).length)
+
+async function fetchNotifications() {
+  if (!authStore.isAuthenticated) return
+  try {
+    const data = await socmedApi.getNotifications()
+    notifications.value = data || []
+  } catch (e) {
+    // Silently continue if not socmed enabled
+  }
+}
+
+async function markAllNotifications() {
+  try {
+    await socmedApi.markAllNotificationsRead()
+    notifications.value.forEach(n => n.is_read = true)
+  } catch (e) {
+    console.error(e)
+  }
+}
+
+async function handleNotificationClick(n: any) {
+  if (!n.is_read) {
+    try {
+      await socmedApi.markNotificationRead(n.id)
+      n.is_read = true
+    } catch (e) {}
+  }
+  showNotificationsDropdown.value = false
+  if (n.action_url) {
+    router.push(n.action_url)
+  }
+}
 
 const publicWebsiteUrl = computed(() => {
   if (typeof window !== 'undefined') {
@@ -91,10 +131,14 @@ function handleGlobalClick(e: MouseEvent) {
   if (!target.closest('[data-dropdown="user-menu"]')) {
     showUserDropdown.value = false
   }
+  if (!target.closest('[data-dropdown="notifications"]')) {
+    showNotificationsDropdown.value = false
+  }
 }
 
 onMounted(() => {
   window.addEventListener('click', handleGlobalClick)
+  fetchNotifications()
 })
 
 onUnmounted(() => {
@@ -300,6 +344,68 @@ function triggerQuickAction(action: 'article' | 'product' | 'career' | 'branch' 
 
       <!-- Right Section: Theme Toggle, Role Tag & User Menu -->
       <div class="flex items-center space-x-2 sm:space-x-3">
+        <!-- In-App Notification Bell -->
+        <div class="relative" data-dropdown="notifications">
+          <button
+            type="button"
+            @click.stop="showNotificationsDropdown = !showNotificationsDropdown"
+            class="relative p-2 rounded-xl text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
+            title="Notifikasi Sistem"
+          >
+            <Bell class="w-4 h-4" />
+            <span
+              v-if="unreadCount > 0"
+              class="absolute top-1 right-1 w-4 h-4 rounded-full bg-[#E30613] text-white text-[9px] font-bold flex items-center justify-center animate-pulse"
+            >
+              {{ unreadCount > 9 ? '9+' : unreadCount }}
+            </span>
+          </button>
+
+          <!-- Notifications Dropdown Menu -->
+          <div
+            v-if="showNotificationsDropdown"
+            class="absolute top-full right-0 mt-2 w-80 sm:w-96 bg-white dark:bg-slate-900 rounded-2xl shadow-xl border border-slate-100 dark:border-slate-800 py-2 text-xs z-50 divide-y divide-slate-100 dark:divide-slate-800 animate-in fade-in slide-in-from-top-1 duration-150"
+          >
+            <div class="px-4 py-2.5 flex items-center justify-between">
+              <div class="flex items-center space-x-1.5">
+                <span class="font-bold text-slate-900 dark:text-white text-xs">Pemberitahuan</span>
+                <span v-if="unreadCount > 0" class="px-1.5 py-0.2 bg-red-100 text-[#E30613] dark:bg-red-950/40 dark:text-red-400 rounded-full text-[10px] font-bold">
+                  {{ unreadCount }} baru
+                </span>
+              </div>
+              <button
+                v-if="unreadCount > 0"
+                @click="markAllNotifications"
+                class="text-[10px] text-blue-600 dark:text-blue-400 font-semibold hover:underline flex items-center space-x-1 cursor-pointer"
+              >
+                <CheckCheck class="w-3 h-3" />
+                <span>Tandai dibaca</span>
+              </button>
+            </div>
+
+            <div class="max-h-80 overflow-y-auto divide-y divide-slate-50 dark:divide-slate-800/60">
+              <div v-if="notifications.length === 0" class="p-8 text-center text-slate-400 text-xs">
+                Tidak ada notifikasi saat ini.
+              </div>
+              <div
+                v-for="n in notifications"
+                :key="n.id"
+                @click="handleNotificationClick(n)"
+                :class="[
+                  'p-3.5 hover:bg-slate-50 dark:hover:bg-slate-800/60 transition-colors cursor-pointer space-y-1',
+                  !n.is_read ? 'bg-amber-50/40 dark:bg-amber-950/20' : ''
+                ]"
+              >
+                <div class="flex items-center justify-between">
+                  <span class="font-bold text-slate-800 dark:text-slate-200 text-xs">{{ n.title }}</span>
+                  <span class="text-[10px] text-slate-400">{{ new Date(n.created_at).toLocaleDateString('id-ID', { hour: '2-digit', minute: '2-digit' }) }}</span>
+                </div>
+                <p class="text-[11px] text-slate-500 dark:text-slate-400 leading-snug">{{ n.message }}</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
         <!-- Theme Toggle (Dark/Light Mode) -->
         <ThemeToggle />
 

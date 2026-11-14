@@ -1,0 +1,843 @@
+<script setup lang="ts">
+import { ref, onMounted, computed, watch } from 'vue'
+import { useRouter } from 'vue-router'
+import {
+  Receipt,
+  Plus,
+  Search,
+  Edit2,
+  Trash2,
+  CheckCircle2,
+  AlertCircle,
+  RefreshCw,
+  Calendar,
+  Filter,
+  Eye,
+  CreditCard,
+  X,
+  FileText,
+  UploadCloud,
+  ExternalLink,
+  Clock,
+  ArrowRight
+} from 'lucide-vue-next'
+import { budgetApi } from '../../services/budgetApi'
+import type { BudgetInvoice, BudgetAnnualBudget, BudgetTaxRule, BudgetRequest } from '../../types/budget'
+
+const router = useRouter()
+
+const currentYear = new Date().getFullYear()
+const selectedYear = ref<number>(currentYear)
+const yearOptions = [currentYear - 2, currentYear - 1, currentYear, currentYear + 1, currentYear + 2]
+const selectedStatus = ref<string>('')
+const searchQuery = ref<string>('')
+
+const loading = ref(false)
+const actionLoading = ref(false)
+const successMessage = ref('')
+const errorMessage = ref('')
+
+const invoices = ref<BudgetInvoice[]>([])
+const annualBudgets = ref<BudgetAnnualBudget[]>([])
+const taxRules = ref<BudgetTaxRule[]>([])
+const approvedRequests = ref<BudgetRequest[]>([])
+
+// Create / Edit modal state
+const showModal = ref(false)
+const editingInvoice = ref<BudgetInvoice | null>(null)
+const invoiceFile = ref<File | null>(null)
+
+const form = ref({
+  budget_id: 0,
+  request_id: null as number | null,
+  tax_rule_id: null as number | null,
+  vendor_name: '',
+  invoice_number: '',
+  invoice_date: new Date().toISOString().substring(0, 10),
+  due_date: new Date(Date.now() + 14 * 24 * 60 * 60 * 1000).toISOString().substring(0, 10),
+  initial_amount: 0,
+  faktur_number: '',
+  activity_name: '',
+  period: '',
+  branch: '',
+  execution_location: '',
+  benefit_notes: '',
+  documentation_link: ''
+})
+
+// Calculated tax preview in form
+const calculatedTax = computed(() => {
+  const nominal = Number(form.value.initial_amount) || 0
+  const rule = taxRules.value.find(r => r.id === form.value.tax_rule_id)
+  if (!rule || nominal <= 0) {
+    return { dpp: nominal, ppn: 0, pph: 0, bill_amount: nominal }
+  }
+
+  const isPpnIncluded = Boolean(rule.is_ppn_included)
+  const dppFactor = Number(rule.dpp_factor)
+  const ppnRate = Number(rule.ppn_rate)
+  const pphRate = Number(rule.pph_rate)
+
+  let base = 0
+  let dpp = 0
+  let ppn = 0
+  let pph = 0
+  let bill = 0
+
+  if (isPpnIncluded) {
+    base = nominal / (1 + (ppnRate * dppFactor))
+    dpp = base * dppFactor
+    ppn = dpp * ppnRate
+    pph = base * pphRate
+    bill = nominal - pph
+  } else {
+    base = nominal
+    dpp = base * dppFactor
+    ppn = dpp * ppnRate
+    pph = base * pphRate
+    bill = (dpp + ppn) - pph
+  }
+
+  return {
+    base: Math.round(base),
+    dpp: Math.round(dpp),
+    ppn: Math.round(ppn),
+    pph: Math.round(pph),
+    bill_amount: Math.round(bill)
+  }
+})
+
+// Auto fill form when Request ID is selected
+function onRequestSelect() {
+  if (!form.value.request_id) return
+  const req = approvedRequests.value.find(r => r.id === form.value.request_id)
+  if (req) {
+    form.value.budget_id = req.budget_id
+    form.value.vendor_name = req.vendor_plan || form.value.vendor_name
+    form.value.activity_name = req.activity_name || form.value.activity_name
+    form.value.initial_amount = req.approved_amount || req.submission_amount || form.value.initial_amount
+    form.value.documentation_link = req.document_link || form.value.documentation_link
+  }
+}
+
+// Detail modal state
+const showDetailModal = ref(false)
+const detailInvoice = ref<BudgetInvoice | null>(null)
+
+// Delete modal state
+const showDeleteModal = ref(false)
+const invoiceToDelete = ref<BudgetInvoice | null>(null)
+
+async function loadData() {
+  loading.value = true
+  errorMessage.value = ''
+  try {
+    const [invRes, budRes, taxRes, reqRes] = await Promise.all([
+      budgetApi.getInvoices({
+        year: selectedYear.value,
+        status: selectedStatus.value || undefined
+      }),
+      budgetApi.getAnnualBudgets({ year: selectedYear.value }),
+      budgetApi.getTaxRules({ status: 'Aktif' }),
+      budgetApi.getRequests({ year: selectedYear.value, status: 'Disetujui' })
+    ])
+    invoices.value = invRes
+    annualBudgets.value = budRes
+    taxRules.value = taxRes
+    approvedRequests.value = reqRes
+  } catch (err: any) {
+    errorMessage.value = err?.response?.data?.message || 'Gagal memuat data invoice'
+  } finally {
+    loading.value = false
+  }
+}
+
+watch([selectedYear, selectedStatus], () => {
+  loadData()
+})
+
+onMounted(() => {
+  loadData()
+})
+
+function formatCurrency(val: number | null | undefined): string {
+  if (val === null || val === undefined) return 'Rp 0'
+  return new Intl.NumberFormat('id-ID', {
+    style: 'currency',
+    currency: 'IDR',
+    maximumFractionDigits: 0
+  }).format(val)
+}
+
+function formatDate(dateStr: string | null | undefined): string {
+  if (!dateStr) return '-'
+  const d = new Date(dateStr)
+  return d.toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' })
+}
+
+function isOverdue(dueDateStr: string, status: string): boolean {
+  if (status === 'Paid') return false
+  const due = new Date(dueDateStr).getTime()
+  const today = new Date().setHours(0, 0, 0, 0)
+  return due < today
+}
+
+function getStatusBadge(status: string) {
+  switch (status) {
+    case 'Unpaid':
+      return { text: 'Belum Dibayar', class: 'bg-rose-100 text-rose-800 dark:bg-rose-950/50 dark:text-rose-300' }
+    case 'Partially Paid':
+      return { text: 'Dibayar Sebagian', class: 'bg-amber-100 text-amber-800 dark:bg-amber-950/50 dark:text-amber-300' }
+    case 'Paid':
+      return { text: 'Lunas', class: 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/50 dark:text-emerald-300' }
+    default:
+      return { text: status, class: 'bg-slate-100 text-slate-700' }
+  }
+}
+
+function handleFileChange(event: Event) {
+  const target = event.target as HTMLInputElement
+  if (target.files && target.files[0]) {
+    const file = target.files[0]
+    if (file.size > 8 * 1024 * 1024) {
+      errorMessage.value = 'Ukuran file tidak boleh melebihi 8MB'
+      target.value = ''
+      invoiceFile.value = null
+      return
+    }
+    invoiceFile.value = file
+  }
+}
+
+function openModal(inv?: BudgetInvoice) {
+  invoiceFile.value = null
+  if (inv) {
+    editingInvoice.value = inv
+    form.value = {
+      budget_id: inv.budget_id,
+      request_id: inv.request_id,
+      tax_rule_id: inv.tax_rule_id,
+      vendor_name: inv.vendor_name,
+      invoice_number: inv.invoice_number,
+      invoice_date: inv.invoice_date,
+      due_date: inv.due_date,
+      initial_amount: inv.initial_amount,
+      faktur_number: inv.faktur_number || '',
+      activity_name: inv.activity_name || '',
+      period: inv.period || '',
+      branch: inv.branch || '',
+      execution_location: inv.execution_location || '',
+      benefit_notes: inv.benefit_notes || '',
+      documentation_link: inv.documentation_link || ''
+    }
+  } else {
+    editingInvoice.value = null
+    const firstBud = annualBudgets.value[0]?.id || 0
+    const firstTax = taxRules.value[0]?.id || null
+    form.value = {
+      budget_id: firstBud,
+      request_id: null,
+      tax_rule_id: firstTax,
+      vendor_name: '',
+      invoice_number: '',
+      invoice_date: new Date().toISOString().substring(0, 10),
+      due_date: new Date(Date.now() + 14 * 24 * 60 * 60 * 1000).toISOString().substring(0, 10),
+      initial_amount: 0,
+      faktur_number: '',
+      activity_name: '',
+      period: '',
+      branch: '',
+      execution_location: '',
+      benefit_notes: '',
+      documentation_link: ''
+    }
+  }
+  showModal.value = true
+}
+
+async function saveInvoice() {
+  if (!form.value.budget_id) {
+    errorMessage.value = 'Program Budget wajib dipilih'
+    return
+  }
+  if (!form.value.vendor_name.trim() || !form.value.invoice_number.trim()) {
+    errorMessage.value = 'Nama vendor dan nomor invoice wajib diisi'
+    return
+  }
+  if (form.value.initial_amount <= 0) {
+    errorMessage.value = 'Nominal awal invoice harus lebih besar dari 0'
+    return
+  }
+
+  actionLoading.value = true
+  errorMessage.value = ''
+  try {
+    const formData = new FormData()
+    formData.append('budget_id', String(form.value.budget_id))
+    if (form.value.request_id) formData.append('request_id', String(form.value.request_id))
+    if (form.value.tax_rule_id) formData.append('tax_rule_id', String(form.value.tax_rule_id))
+    formData.append('vendor_name', form.value.vendor_name)
+    formData.append('invoice_number', form.value.invoice_number)
+    formData.append('invoice_date', form.value.invoice_date)
+    formData.append('due_date', form.value.due_date)
+    formData.append('initial_amount', String(form.value.initial_amount))
+    if (form.value.faktur_number) formData.append('faktur_number', form.value.faktur_number)
+    if (form.value.activity_name) formData.append('activity_name', form.value.activity_name)
+    if (form.value.period) formData.append('period', form.value.period)
+    if (form.value.branch) formData.append('branch', form.value.branch)
+    if (form.value.execution_location) formData.append('execution_location', form.value.execution_location)
+    if (form.value.benefit_notes) formData.append('benefit_notes', form.value.benefit_notes)
+    if (form.value.documentation_link) formData.append('documentation_link', form.value.documentation_link)
+
+    if (invoiceFile.value) {
+      formData.append('document_file', invoiceFile.value)
+    }
+
+    if (editingInvoice.value) {
+      await budgetApi.updateInvoice(editingInvoice.value.id, formData)
+      successMessage.value = 'Invoice vendor berhasil diperbarui'
+    } else {
+      await budgetApi.createInvoice(formData)
+      successMessage.value = 'Invoice vendor berhasil ditambahkan'
+    }
+    showModal.value = false
+    await loadData()
+    setTimeout(() => { successMessage.value = '' }, 3000)
+  } catch (err: any) {
+    errorMessage.value = err?.response?.data?.message || 'Gagal menyimpan invoice vendor'
+  } finally {
+    actionLoading.value = false
+  }
+}
+
+function viewDetail(inv: BudgetInvoice) {
+  detailInvoice.value = inv
+  showDetailModal.value = true
+}
+
+function confirmDelete(inv: BudgetInvoice) {
+  invoiceToDelete.value = inv
+  showDeleteModal.value = true
+}
+
+async function executeDelete() {
+  if (!invoiceToDelete.value) return
+  actionLoading.value = true
+  try {
+    await budgetApi.deleteInvoice(invoiceToDelete.value.id)
+    successMessage.value = `Invoice ${invoiceToDelete.value.invoice_id} berhasil dihapus`
+    showDeleteModal.value = false
+    invoiceToDelete.value = null
+    await loadData()
+    setTimeout(() => { successMessage.value = '' }, 3000)
+  } catch (err: any) {
+    errorMessage.value = err?.response?.data?.message || 'Gagal menghapus invoice'
+  } finally {
+    actionLoading.value = false
+  }
+}
+
+function goToPayments(inv: BudgetInvoice) {
+  router.push({ path: '/budget/payments', query: { invoice_id: inv.id } })
+}
+
+// Filtered invoices
+const filteredInvoices = computed(() => {
+  const q = searchQuery.value.toLowerCase().trim()
+  return invoices.value.filter(inv => {
+    const matchSearch =
+      inv.invoice_id.toLowerCase().includes(q) ||
+      inv.invoice_number.toLowerCase().includes(q) ||
+      inv.vendor_name.toLowerCase().includes(q) ||
+      (inv.activity_name && inv.activity_name.toLowerCase().includes(q)) ||
+      (inv.budget?.program?.name && inv.budget.program.name.toLowerCase().includes(q))
+    return matchSearch
+  })
+})
+</script>
+
+<template>
+  <div class="space-y-6 pb-12">
+    <!-- Header -->
+    <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-sm">
+      <div class="flex items-center gap-3">
+        <div class="p-2.5 bg-red-600/10 dark:bg-red-500/20 text-red-600 dark:text-red-400 rounded-xl">
+          <Receipt class="w-6 h-6" />
+        </div>
+        <div>
+          <h1 class="text-2xl font-bold tracking-tight text-slate-900 dark:text-white">Invoice Vendor Marketing</h1>
+          <p class="text-sm text-slate-500 dark:text-slate-400">Pencatatan tagihan vendor, perhitungan pajak otomatis, dan pemantauan jatuh tempo</p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2.5">
+        <!-- Year filter -->
+        <div class="relative">
+          <select
+            v-model="selectedYear"
+            class="appearance-none pl-3 pr-8 py-2 text-sm font-semibold rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-red-500"
+          >
+            <option v-for="y in yearOptions" :key="y" :value="y">Tahun {{ y }}</option>
+          </select>
+          <Calendar class="w-4 h-4 text-slate-400 absolute right-2.5 top-2.5 pointer-events-none" />
+        </div>
+
+        <!-- Status filter -->
+        <select
+          v-model="selectedStatus"
+          class="py-2 px-3 text-sm font-medium rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-red-500"
+        >
+          <option value="">Semua Status Bayar</option>
+          <option value="Unpaid">Belum Dibayar (Unpaid)</option>
+          <option value="Partially Paid">Dibayar Sebagian</option>
+          <option value="Paid">Lunas (Paid)</option>
+        </select>
+
+        <button
+          @click="loadData"
+          :disabled="loading"
+          class="p-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-50 transition-colors"
+          title="Segarkan"
+        >
+          <RefreshCw :class="['w-4 h-4', { 'animate-spin': loading }]" />
+        </button>
+
+        <button
+          @click="openModal()"
+          class="inline-flex items-center gap-1.5 px-3.5 py-2 text-sm font-semibold rounded-xl bg-red-600 hover:bg-red-700 text-white transition-colors shadow-sm"
+        >
+          <Plus class="w-4 h-4" />
+          <span>Tambah Invoice</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Alert Messages -->
+    <div v-if="successMessage" class="p-4 bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 rounded-xl text-emerald-800 dark:text-emerald-300 text-sm flex items-center gap-2">
+      <CheckCircle2 class="w-4 h-4 shrink-0" />
+      <span>{{ successMessage }}</span>
+    </div>
+    <div v-if="errorMessage" class="p-4 bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800 rounded-xl text-rose-800 dark:text-rose-300 text-sm flex items-center gap-2">
+      <AlertCircle class="w-4 h-4 shrink-0" />
+      <span>{{ errorMessage }}</span>
+    </div>
+
+    <!-- Invoices Table -->
+    <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-sm overflow-hidden">
+      <!-- Search bar -->
+      <div class="p-4 border-b border-slate-200 dark:border-slate-800 flex items-center gap-3">
+        <div class="relative flex-1 sm:w-80">
+          <Search class="w-4 h-4 text-slate-400 absolute left-3 top-2.5" />
+          <input
+            v-model="searchQuery"
+            type="text"
+            placeholder="Cari ID, No. Invoice, vendor, kegiatan..."
+            class="w-full pl-9 pr-3 py-1.5 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-red-500"
+          />
+        </div>
+      </div>
+
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse text-sm">
+          <thead>
+            <tr class="bg-slate-50 dark:bg-slate-800/60 text-slate-600 dark:text-slate-400 text-xs uppercase font-semibold border-b border-slate-200 dark:border-slate-800">
+              <th class="py-3 px-4">Invoice ID</th>
+              <th class="py-3 px-4">No. Invoice & Vendor</th>
+              <th class="py-3 px-4">Program / Kegiatan</th>
+              <th class="py-3 px-4">Jatuh Tempo</th>
+              <th class="py-3 px-4 text-right">DPP</th>
+              <th class="py-3 px-4 text-right">Tagihan Bersih</th>
+              <th class="py-3 px-4 text-right">Sisa Tagihan</th>
+              <th class="py-3 px-4 text-center">Status</th>
+              <th class="py-3 px-4 text-right">Aksi</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+            <tr
+              v-for="inv in filteredInvoices"
+              :key="inv.id"
+              class="hover:bg-slate-50 dark:hover:bg-slate-800/40 transition-colors"
+            >
+              <td class="py-3 px-4 font-mono font-bold text-xs text-red-600 dark:text-red-400">
+                {{ inv.invoice_id }}
+              </td>
+              <td class="py-3 px-4">
+                <div class="font-semibold text-slate-900 dark:text-white">{{ inv.invoice_number }}</div>
+                <div class="text-xs text-slate-500">{{ inv.vendor_name }}</div>
+              </td>
+              <td class="py-3 px-4">
+                <div class="text-xs font-semibold text-slate-800 dark:text-slate-200">{{ inv.budget?.program?.name }}</div>
+                <div v-if="inv.activity_name" class="text-xs text-slate-400 truncate max-w-xs">{{ inv.activity_name }}</div>
+              </td>
+              <td class="py-3 px-4 text-xs">
+                <div :class="isOverdue(inv.due_date, inv.status) ? 'text-rose-600 font-bold' : 'text-slate-600 dark:text-slate-400'">
+                  {{ formatDate(inv.due_date) }}
+                </div>
+                <span v-if="isOverdue(inv.due_date, inv.status)" class="text-[10px] text-rose-500 font-semibold">
+                  (Lewat tempo!)
+                </span>
+              </td>
+              <td class="py-3 px-4 text-right text-xs font-medium text-slate-700 dark:text-slate-300">
+                {{ formatCurrency(inv.dpp) }}
+              </td>
+              <td class="py-3 px-4 text-right font-bold text-slate-900 dark:text-white">
+                {{ formatCurrency(inv.bill_amount) }}
+              </td>
+              <td class="py-3 px-4 text-right font-semibold" :class="(inv.remaining_due ?? 0) > 0 ? 'text-rose-600' : 'text-emerald-600'">
+                {{ formatCurrency(inv.remaining_due ?? (inv.bill_amount - inv.paid_amount)) }}
+              </td>
+              <td class="py-3 px-4 text-center">
+                <span :class="['text-xs font-semibold px-2.5 py-0.5 rounded-full', getStatusBadge(inv.status).class]">
+                  {{ getStatusBadge(inv.status).text }}
+                </span>
+              </td>
+              <td class="py-3 px-4 text-right">
+                <div class="inline-flex items-center gap-1">
+                  <!-- Quick Pay button if not fully paid -->
+                  <button
+                    v-if="inv.status !== 'Paid'"
+                    @click="goToPayments(inv)"
+                    class="p-1.5 text-emerald-600 hover:text-emerald-700 rounded-lg hover:bg-emerald-50 dark:hover:bg-emerald-950/40 transition-colors"
+                    title="Catat Pembayaran"
+                  >
+                    <CreditCard class="w-4 h-4" />
+                  </button>
+
+                  <button
+                    @click="viewDetail(inv)"
+                    class="p-1.5 text-slate-500 hover:text-slate-900 dark:hover:text-white rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+                    title="Detail Invoice & Pajak"
+                  >
+                    <Eye class="w-4 h-4" />
+                  </button>
+
+                  <button
+                    @click="openModal(inv)"
+                    class="p-1.5 text-slate-500 hover:text-slate-900 dark:hover:text-white rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+                    title="Edit Invoice"
+                  >
+                    <Edit2 class="w-4 h-4" />
+                  </button>
+
+                  <button
+                    @click="confirmDelete(inv)"
+                    class="p-1.5 text-rose-500 hover:text-rose-700 rounded-lg hover:bg-rose-50 dark:hover:bg-rose-950/40 transition-colors"
+                    title="Hapus Invoice"
+                  >
+                    <Trash2 class="w-4 h-4" />
+                  </button>
+                </div>
+              </td>
+            </tr>
+            <tr v-if="!filteredInvoices.length">
+              <td colspan="9" class="py-8 text-center text-slate-400 text-sm">
+                Tidak ada data invoice vendor yang sesuai.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ================= MODAL: CREATE / EDIT INVOICE ================= -->
+    <div v-if="showModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm overflow-y-auto">
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xl max-w-2xl w-full p-6 space-y-4 my-8 max-h-[90vh] overflow-y-auto">
+        <div class="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-slate-800">
+          <h3 class="text-lg font-bold text-slate-900 dark:text-white">
+            {{ editingInvoice ? 'Edit Invoice Vendor' : 'Tambah Invoice Vendor Baru' }}
+          </h3>
+          <button @click="showModal = false" class="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">
+            <X class="w-5 h-5" />
+          </button>
+        </div>
+
+        <form @submit.prevent="saveInvoice" class="space-y-4">
+          <!-- Optional link to approved request -->
+          <div v-if="!editingInvoice">
+            <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
+              Referensi Pengajuan Kegiatan Disetujui (Opsional)
+            </label>
+            <select
+              v-model="form.request_id"
+              @change="onRequestSelect"
+              class="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-2 focus:ring-red-500"
+            >
+              <option :value="null">-- Tidak Menggunakan Referensi Pengajuan --</option>
+              <option v-for="req in approvedRequests" :key="req.id" :value="req.id">
+                [{{ req.request_id }}] {{ req.activity_name }} - {{ req.vendor_plan || 'Vendor' }} ({{ formatCurrency(req.approved_amount) }})
+              </option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Program Budget *</label>
+            <select
+              v-model.number="form.budget_id"
+              required
+              class="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-2 focus:ring-red-500"
+            >
+              <option value="0" disabled>Pilih Budget Program</option>
+              <option v-for="b in annualBudgets" :key="b.id" :value="b.id">
+                [{{ b.budget_id }}] {{ b.program?.name }}
+              </option>
+            </select>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Nama Vendor *</label>
+              <input
+                v-model="form.vendor_name"
+                type="text"
+                required
+                placeholder="PT / CV Vendor"
+                class="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-2 focus:ring-red-500"
+              />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Nomor Invoice Vendor *</label>
+              <input
+                v-model="form.invoice_number"
+                type="text"
+                required
+                placeholder="INV-2026/01/..."
+                class="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-2 focus:ring-red-500"
+              />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Tanggal Invoice *</label>
+              <input
+                v-model="form.invoice_date"
+                type="date"
+                required
+                class="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-2 focus:ring-red-500"
+              />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Jatuh Tempo (Due Date) *</label>
+              <input
+                v-model="form.due_date"
+                type="date"
+                required
+                class="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-2 focus:ring-red-500"
+              />
+            </div>
+          </div>
+
+          <!-- Tax Calculation Section -->
+          <div class="p-4 bg-slate-50 dark:bg-slate-800/60 rounded-xl border border-slate-200 dark:border-slate-700 space-y-3">
+            <span class="text-xs font-bold text-slate-900 dark:text-white block">Perhitungan Pajak & Tagihan</span>
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Nominal Awal Invoice Rp *</label>
+                <input
+                  v-model.number="form.initial_amount"
+                  type="number"
+                  step="100000"
+                  required
+                  class="w-full px-3 py-2 text-sm font-bold rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-2 focus:ring-red-500"
+                />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Pilih Rumus Pajak</label>
+                <select
+                  v-model.number="form.tax_rule_id"
+                  class="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-2 focus:ring-red-500"
+                >
+                  <option :value="null">Tanpa Pajak (Normal)</option>
+                  <option v-for="r in taxRules" :key="r.id" :value="r.id">
+                    [{{ r.rule_id }}] {{ r.name }}
+                  </option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Real-time calculation preview -->
+            <div class="grid grid-cols-4 gap-2 pt-2 border-t border-slate-200 dark:border-slate-700 text-xs">
+              <div class="p-2 bg-white dark:bg-slate-900 rounded-lg">
+                <span class="text-slate-500 block text-[10px]">DPP</span>
+                <span class="font-bold text-slate-900 dark:text-white">{{ formatCurrency(calculatedTax.dpp) }}</span>
+              </div>
+              <div class="p-2 bg-white dark:bg-slate-900 rounded-lg">
+                <span class="text-emerald-600 block text-[10px]">(+) PPN</span>
+                <span class="font-bold text-emerald-600">+ {{ formatCurrency(calculatedTax.ppn) }}</span>
+              </div>
+              <div class="p-2 bg-white dark:bg-slate-900 rounded-lg">
+                <span class="text-amber-600 block text-[10px]">(-) PPh</span>
+                <span class="font-bold text-amber-600">- {{ formatCurrency(calculatedTax.pph) }}</span>
+              </div>
+              <div class="p-2 bg-red-50 dark:bg-red-950/40 rounded-lg">
+                <span class="text-red-600 block text-[10px] font-bold">Tagihan Bersih</span>
+                <span class="font-bold text-red-600">{{ formatCurrency(calculatedTax.bill_amount) }}</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Nomor Faktur Pajak</label>
+              <input
+                v-model="form.faktur_number"
+                type="text"
+                placeholder="010.000-24.12345678"
+                class="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-2 focus:ring-red-500"
+              />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Nama Kegiatan</label>
+              <input
+                v-model="form.activity_name"
+                type="text"
+                placeholder="Rincian kegiatan..."
+                class="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-2 focus:ring-red-500"
+              />
+            </div>
+          </div>
+
+          <!-- Document Upload -->
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Upload File Dokumen Invoice (PDF / Gambar, maks 8MB)</label>
+            <input
+              type="file"
+              accept=".pdf,.jpg,.jpeg,.png"
+              @change="handleFileChange"
+              class="w-full px-3 py-2 text-xs rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white file:mr-3 file:py-1 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-red-50 file:text-red-700 dark:file:bg-red-950/40 dark:file:text-red-400"
+            />
+          </div>
+
+          <div class="flex items-center justify-end gap-2 pt-3 border-t border-slate-200 dark:border-slate-800">
+            <button
+              type="button"
+              @click="showModal = false"
+              class="px-4 py-2 text-sm font-medium rounded-xl border border-slate-200 dark:border-slate-700 text-slate-600 hover:bg-slate-50 transition-colors"
+            >
+              Batal
+            </button>
+            <button
+              type="submit"
+              :disabled="actionLoading"
+              class="px-4 py-2 text-sm font-semibold rounded-xl bg-red-600 hover:bg-red-700 text-white transition-colors disabled:opacity-50"
+            >
+              {{ actionLoading ? 'Menyimpan...' : 'Simpan Invoice' }}
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- ================= MODAL: DETAIL INVOICE & TAX ================= -->
+    <div v-if="showDetailModal && detailInvoice" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm">
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xl max-w-lg w-full p-6 space-y-4 max-h-[90vh] overflow-y-auto">
+        <div class="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-slate-800">
+          <div>
+            <h3 class="text-base font-bold text-slate-900 dark:text-white">Detail Invoice Vendor</h3>
+            <p class="text-xs text-slate-500 font-mono">{{ detailInvoice.invoice_id }} - {{ detailInvoice.invoice_number }}</p>
+          </div>
+          <button @click="showDetailModal = false" class="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">
+            <X class="w-5 h-5" />
+          </button>
+        </div>
+
+        <div class="space-y-3 text-xs">
+          <div class="grid grid-cols-2 gap-3 p-3 bg-slate-50 dark:bg-slate-800/60 rounded-xl">
+            <div><span class="text-slate-500">Vendor:</span> <strong class="text-slate-900 dark:text-white">{{ detailInvoice.vendor_name }}</strong></div>
+            <div>
+              <span class="text-slate-500">Status: </span>
+              <span :class="['px-2 py-0.5 rounded-full text-[11px] font-semibold', getStatusBadge(detailInvoice.status).class]">
+                {{ getStatusBadge(detailInvoice.status).text }}
+              </span>
+            </div>
+            <div><span class="text-slate-500">Tgl Invoice:</span> <strong class="text-slate-900 dark:text-white">{{ formatDate(detailInvoice.invoice_date) }}</strong></div>
+            <div><span class="text-slate-500">Jatuh Tempo:</span> <strong :class="isOverdue(detailInvoice.due_date, detailInvoice.status) ? 'text-rose-600 font-bold' : 'text-slate-900 dark:text-white'">{{ formatDate(detailInvoice.due_date) }}</strong></div>
+          </div>
+
+          <!-- Rincian Pajak -->
+          <div class="p-3.5 bg-slate-50 dark:bg-slate-800/40 rounded-xl border border-slate-200 dark:border-slate-700 space-y-1.5">
+            <div class="font-bold text-slate-900 dark:text-white text-xs mb-2">Rincian Perhitungan Pajak</div>
+            <div class="flex justify-between text-slate-600 dark:text-slate-400">
+              <span>Nominal Awal:</span>
+              <span class="font-medium text-slate-900 dark:text-white">{{ formatCurrency(detailInvoice.initial_amount) }}</span>
+            </div>
+            <div class="flex justify-between text-slate-600 dark:text-slate-400">
+              <span>DPP (Dasar Pengenaan Pajak):</span>
+              <span class="font-bold text-slate-900 dark:text-white">{{ formatCurrency(detailInvoice.dpp) }}</span>
+            </div>
+            <div class="flex justify-between text-emerald-600 dark:text-emerald-400">
+              <span>(+) PPN:</span>
+              <span class="font-bold">+ {{ formatCurrency(detailInvoice.ppn) }}</span>
+            </div>
+            <div class="flex justify-between text-amber-600 dark:text-amber-400">
+              <span>(-) PPh:</span>
+              <span class="font-bold">- {{ formatCurrency(detailInvoice.pph) }}</span>
+            </div>
+            <div class="pt-2 border-t border-slate-200 dark:border-slate-700 flex justify-between font-bold text-sm">
+              <span class="text-slate-900 dark:text-white">Nominal Tagihan Bersih:</span>
+              <span class="text-red-600 dark:text-red-400">{{ formatCurrency(detailInvoice.bill_amount) }}</span>
+            </div>
+            <div class="flex justify-between text-xs pt-1">
+              <span class="text-slate-500">Sudah Dibayar:</span>
+              <span class="font-bold text-emerald-600">{{ formatCurrency(detailInvoice.paid_amount) }}</span>
+            </div>
+            <div class="flex justify-between text-xs">
+              <span class="text-slate-500">Sisa Tagihan:</span>
+              <span class="font-bold text-rose-600">{{ formatCurrency(detailInvoice.remaining_due ?? (detailInvoice.bill_amount - detailInvoice.paid_amount)) }}</span>
+            </div>
+          </div>
+
+          <div v-if="detailInvoice.document_path">
+            <span class="text-slate-500 block mb-0.5">Dokumen Invoice:</span>
+            <a :href="detailInvoice.document_path" target="_blank" class="inline-flex items-center gap-1 text-red-600 dark:text-red-400 hover:underline">
+              <FileText class="w-3.5 h-3.5" />
+              <span>Unduh / Buka Dokumen Invoice</span>
+              <ExternalLink class="w-3 h-3" />
+            </a>
+          </div>
+        </div>
+
+        <div class="flex justify-end pt-3 border-t border-slate-200 dark:border-slate-800">
+          <button
+            @click="showDetailModal = false"
+            class="px-4 py-2 text-sm font-medium rounded-xl border border-slate-200 dark:border-slate-700 text-slate-600 hover:bg-slate-50 transition-colors"
+          >
+            Tutup
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= MODAL: DELETE CONFIRMATION ================= -->
+    <div v-if="showDeleteModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm">
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xl max-w-sm w-full p-6 text-center space-y-4">
+        <div class="w-12 h-12 bg-rose-100 text-rose-600 rounded-2xl flex items-center justify-center mx-auto">
+          <Trash2 class="w-6 h-6" />
+        </div>
+        <div>
+          <h3 class="text-base font-bold text-slate-900 dark:text-white">Hapus Invoice Ini?</h3>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">
+            Invoice <strong>{{ invoiceToDelete?.invoice_id }} - {{ invoiceToDelete?.invoice_number }}</strong> akan dihapus permanen jika belum ada riwayat pembayaran.
+          </p>
+        </div>
+        <div class="flex items-center justify-center gap-2 pt-2">
+          <button
+            type="button"
+            @click="showDeleteModal = false"
+            class="px-4 py-2 text-sm font-medium rounded-xl border border-slate-200 dark:border-slate-700 text-slate-600 hover:bg-slate-50 transition-colors"
+          >
+            Batal
+          </button>
+          <button
+            type="button"
+            @click="executeDelete"
+            :disabled="actionLoading"
+            class="px-4 py-2 text-sm font-semibold rounded-xl bg-rose-600 hover:bg-rose-700 text-white transition-colors disabled:opacity-50"
+          >
+            {{ actionLoading ? 'Menghapus...' : 'Ya, Hapus' }}
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</template>

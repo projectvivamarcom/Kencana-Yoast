@@ -1,0 +1,312 @@
+Flow Sistem Dashboard Admin Budget Marketing
+Dokumen acuan pembangunan website dashboard admin, lengkap dengan flowchart
+Berdasarkan analisis Excel BUDGET_TRACKING, Code.gs, dan Index.html  |  14 November 2026
+1. Tujuan dan ruang lingkup
+Sistem mencatat dan memantau budget marketing per tahun: dari struktur divisi, program, budget, invoice vendor, sampai pembayaran, lalu menampilkannya sebagai dashboard eksekutif (publik) dan halaman kelola data (admin).
+Tiga area utama:
+Dashboard eksekutif: hanya angka agregat, tanpa data vendor atau dokumen, tanpa login.
+Panel admin: input dan edit data, butuh login.
+Laporan: export seluruh data ke Excel.
+2. Peran pengguna
+Peran
+Akses
+Catatan
+Publik / eksekutif
+Dashboard (baca saja)
+Tanpa login
+ADMIN
+Semua halaman admin, export
+Sesuai sheet MASTER_USER
+BRANDING
+Perlu ditentukan (usulan: baca dan input invoice saja)
+Belum diimplementasikan di kode lama
+Usulan: login per user (bukan satu password bersama), dengan tabel user berisi email, role, dan status aktif. Batasi percobaan login gagal per user atau per IP, bukan global.
+3. Peta halaman (sitemap)
+No
+Halaman
+Akses
+Fungsi
+1
+Dashboard
+Publik
+KPI, grafik, tabel per divisi
+2
+Login
+Publik
+Masuk admin
+3
+Master data
+Admin
+Sub divisi dan program kerja
+4
+Rumus pajak
+Admin
+Aturan DPP, PPN, PPH
+5
+Budget
+Admin
+Budget tahunan per program
+6
+Pengajuan kegiatan
+Admin
+Belum ada di kode lama, perlu dibangun
+7
+Invoice
+Admin
+Input invoice vendor dan unggah dokumen
+8
+Pembayaran
+Admin
+Catat pembayaran dan bukti
+9
+Laporan dan export
+Admin
+Unduh Excel
+4. Arsitektur sistem
+Dua jalur pengguna (publik dan admin) melewati lapisan backend yang sama menuju penyimpanan data dan file. Jalur publik hanya membaca agregat, jalur admin wajib lolos autentikasi.
+Gambar 1. Arsitektur sistem: frontend, backend/API, dan penyimpanan
+5. Alur utama (end to end)
+Admin login, sistem memberi token sesi.
+Admin menyiapkan master: sub divisi, lalu program kerja.
+Admin membuat rumus pajak.
+Admin mengisi budget tahunan per program (distribusi merata atau manual per bulan).
+(Baru) Unit mengajukan kegiatan, admin menyetujui, dan pengajuan terhubung ke Budget ID.
+Vendor mengirim invoice, admin mengisi invoice dan mengunggah file. Pajak terhitung otomatis dari rumus.
+Admin mencatat pembayaran dan mengunggah bukti bayar serta bukti potong.
+Sistem memperbarui status invoice dan total terbayar secara otomatis.
+Dashboard menghitung ulang semua angka dari data terbaru.
+Admin mengekspor laporan bila diperlukan.
+Gambar 2. Flowchart alur utama dari login sampai export laporan
+Relasi data
+Alur data: Sub divisi, Program, Budget (per tahun), Pengajuan (baru), Invoice, Pembayaran, lalu Dashboard. Rumus pajak dipakai oleh invoice. Garis putus-putus menandai bagian baru atau opsional.
+Gambar 3. Relasi antar data
+6. Flow per halaman
+6.1 Dashboard (publik)
+Saat halaman dibuka: panggil API dashboard dengan tahun terpilih. Jika tahun tidak valid, pakai tahun berjalan, atau tahun terakhir yang punya data.
+Pilihan di header: tahun, dasar realisasi (Invoice atau Pembayaran), filter divisi, tombol muat ulang.
+Isi: 6 KPI, ringkasan untuk manajemen, grafik alokasi, rencana vs realisasi bulanan, kumulatif, per kuartal, per sub divisi, dan tabel per divisi yang bisa dibuka sampai level program.
+Kondisi kosong: tampilkan pesan "Belum ada data budget untuk tahun X".
+Gambar 4. Flowchart pemuatan dan perhitungan dashboard
+6.2 Login
+Input kredensial, kirim ke API login.
+Jika benar: simpan token (usulan: cookie HttpOnly, bukan sessionStorage), arahkan ke halaman admin.
+Jika salah: tampilkan pesan, hitung percobaan gagal.
+Jika sesi habis: arahkan kembali ke login dengan pesan "Sesi berakhir".
+Gambar 5. Flowchart login admin dan pengecekan sesi
+6.3 Master data
+Tambah sub divisi: pilih divisi yang ada atau buat divisi baru (kode dan nama). Kode sub divisi harus unik dan hanya huruf, angka, tanda - dan _ (2 sampai 24 karakter).
+Tambah program: Program ID unik, nama, sub divisi aktif, PIC, keterangan.
+Aktif/nonaktif: tombol toggle. Data nonaktif tidak muncul di dropdown, tetapi riwayatnya tetap ada.
+6.4 Rumus pajak
+Field: Rumus ID unik, nama, apakah nominal sudah termasuk PPN, faktor DPP, tarif PPN (%), tarif PPH (%), status aktif. Perhitungan:
+Nilai sebelum PPN = Nominal Awal dibagi (1 + tarif PPN x faktor DPP) jika sudah termasuk PPN, selain itu = Nominal Awal
+DPP = nilai sebelum PPN x faktor DPP
+PPN = DPP x tarif PPN
+PPH = nilai sebelum PPN x tarif PPH
+Rumus ID tidak boleh diubah setelah dibuat dan tidak boleh ganda.
+6.5 Budget
+Input: tahun, program aktif, budget plan, budget approved, distribusi (merata atau manual 12 bulan).
+Validasi: jika manual, total 12 bulan harus sama dengan approved (toleransi Rp 1).
+Budget ID dibuat otomatis dan unik (mis. BDG- + kode acak). Jangan memakai kode sub divisi sebagai ID.
+Satu program hanya boleh punya satu budget per tahun (usulan aturan baru, mencegah angka ganda).
+Tambahan yang perlu dibangun: edit budget dan riwayat perubahan.
+6.6 Pengajuan kegiatan (baru)
+Field sesuai sheet: Request ID, tanggal pengajuan, Budget ID, nama kegiatan, vendor rencana, nilai pengajuan, nilai disetujui, status pengajuan, tanggal persetujuan, keterangan, tujuan kegiatan, benefit, target KPI, link dokumen.
+Usulan status: Draft, Diajukan, lalu Disetujui atau Ditolak. Invoice boleh dikaitkan ke Request ID, dan Budget ID diturunkan dari pengajuan.
+6.7 Invoice
+Pilih Budget/program, isi vendor, nomor invoice, tanggal, jatuh tempo, Nominal Awal.
+Pilih rumus pajak, lalu DPP, PPN, PPH terisi otomatis (tetap bisa diubah manual).
+Unggah dokumen (PDF, gambar, Word, Excel, maksimal 8 MB). File disimpan di folder per Invoice ID.
+Simpan. Validasi: field wajib terisi, Budget ID ada, nominal angka >= 0.
+Saat edit: total pembayaran yang sudah tercatat tidak boleh melebihi nominal yang harus dibayar yang baru.
+Field tambahan dari Excel yang perlu dimasukkan ke form: Kegiatan, Periode, Cabang, Lokasi Pelaksanaan, Keterangan Benefit, No. Faktur, Nominal Tagihan, Link Dokumentasi.
+Tabel invoice menampilkan: ID, nomor, vendor, program, nominal awal, DPP, PPN, PPH, terbayar, sisa, status, file, dan tombol Edit / Bayar (Bayar hanya jika masih ada sisa).
+Gambar 6. Flowchart input dan validasi invoice
+6.8 Pembayaran
+Pilih invoice yang masih ada sisa. Nilai pembayaran terisi otomatis sebesar sisa.
+Isi tanggal bayar, jenis (DP, Termin, Pelunasan, Full Payment, Pembayaran), nomor bukti, unggah bukti bayar dan bukti potong, nomor bukti potong, keterangan.
+Validasi: total pembayaran tidak boleh melebihi nominal yang harus dibayar.
+Setelah simpan, status dan total terbayar invoice diperbarui otomatis. Jika pembayaran dipindah ke invoice lain, kedua invoice diperbarui.
+Gambar 7. Flowchart input pembayaran dan pembaruan status invoice
+6.9 Laporan dan export
+Tombol export membuat file Excel berisi semua master, budget, invoice, pembayaran, ditambah laporan per invoice: nominal awal, DPP, PPN, PPH, nominal harus dibayar, terbayar, sisa, status, dan link invoice.
+7. Aturan perhitungan dan status
+Status invoice
+Kondisi
+Status
+Total bayar >= nominal yang harus dibayar
+Paid
+Total bayar > 0 tetapi belum lunas
+Partially Paid
+Belum ada pembayaran
+Unpaid
+Gambar 8. Perpindahan status invoice
+Nominal yang harus dibayar (perlu keputusan)
+Aturan lama (di kode): Nominal Awal dikurangi PPH.
+Aturan di kolom Excel baru: DPP + PPN dikurangi PPH.
+Pada data contoh selisihnya sekitar Rp 2,7 miliar. Tentukan satu aturan, lalu simpan sebagai pengaturan sistem.
+KPI dashboard
+KPI
+Rumus
+Budget tahunan
+Jumlah rencana 12 bulan semua program (atau approved dibagi 12 jika distribusi kosong)
+Realisasi s/d bulan terakhir
+Jumlah realisasi sampai bulan terakhir yang punya data
+Serapan budget
+Realisasi dibagi budget tahunan
+Sisa budget
+Budget tahunan dikurangi realisasi
+Selisih vs rencana
+Realisasi dikurangi rencana sampai bulan terakhir
+Outstanding invoice
+Total invoice dikurangi PPH (jika PPH dipotong) dikurangi total pembayaran
+Dasar realisasi:
+Basis Invoice: dihitung per bulan dari tanggal invoice, memakai Nominal Awal.
+Basis Pembayaran: dihitung per bulan dari tanggal bayar, memakai nilai pembayaran.
+Kedua basis akan berbeda (minimal sebesar PPH). Tentukan basis default untuk perbandingan dengan budget.
+8. Struktur data (usulan untuk database website)
+Tabel
+Kolom utama
+Relasi
+users
+email, role, status
+-
+categories (sub divisi)
+category_id, nama divisi, subcategory_id, nama sub, status
+-
+programs
+program_id, nama, subcategory_id, pic, status, keterangan
+N:1 ke sub divisi
+budgets
+budget_id, tahun, program_id, plan, approved, plan Jan sampai Des
+N:1 ke program, unik per (tahun, program)
+requests
+request_id, budget_id, nama kegiatan, nilai pengajuan, nilai disetujui, status, tujuan, benefit, target KPI
+N:1 ke budget
+tax_rules
+rumus_id, nama, termasuk PPN, faktor DPP, tarif PPN, tarif PPH, status
+-
+invoices
+invoice_id, request_id (opsional), budget_id, vendor, nomor, tanggal, jatuh tempo, nominal awal, DPP, PPN, PPH, rumus_id, status, terbayar, link dokumen, kegiatan, periode, cabang, lokasi, benefit, no. faktur, link dokumentasi
+N:1 ke budget dan rumus
+payments
+payment_id, invoice_id, tanggal, jenis, nilai, nomor bukti, link bukti, nomor bukti potong, link bukti potong
+N:1 ke invoice
+audit_log (baru)
+waktu, user, aksi, tabel, id data
+-
+Sheet DATA_BULANAN tidak perlu dipertahankan karena realisasi bulanan dihitung dari invoice dan pembayaran. Bila nanti dibutuhkan untuk kecepatan, jadikan cache atau snapshot, bukan sumber data.
+9. Peta API
+Endpoint (usulan)
+Fungsi lama di Apps Script
+Akses
+Tabel
+GET /dashboard?year=
+getDashboard
+Publik
+Baca: kategori, program, budget, invoice, pembayaran
+POST /login
+adminLogin
+Publik
+Cek user
+POST /logout
+adminLogout
+Admin
+Sesi
+GET /admin/data
+adminGetData
+Admin
+Baca semua master dan transaksi
+POST /subdivisi
+saveRecord type subdivisi
+Admin
+categories
+POST /program
+saveRecord type program
+Admin
+programs
+POST /budget (dan PUT)
+saveRecord type budget
+Admin
+budgets
+POST /rumus (dan PUT)
+saveRecord type rumus
+Admin
+tax_rules
+POST /invoice (dan PUT)
+saveRecord type invoice
+Admin
+invoices + file
+POST /payment (dan PUT)
+saveRecord type payment
+Admin
+payments + invoices + file
+POST /toggle
+saveRecord type toggle
+Admin
+status aktif
+POST /request (baru)
+belum ada
+Admin
+requests
+GET /export
+exportAllToExcel
+Admin
+Baca semua, hasilkan .xlsx
+Aturan umum API:
+Semua endpoint admin wajib cek sesi dan role.
+Operasi tulis memakai kunci agar dua admin tidak menulis bersamaan.
+Pesan error berbahasa Indonesia yang jelas (wajib diisi, tidak ditemukan, melebihi nominal).
+10. Pembersihan data sebelum build
+No
+Tindakan
+Alasan
+1
+Hapus data contoh ganda (invoice 260 baris menjadi 130, pembayaran 234 menjadi 117, budget dan program contoh dobel), atau kosongkan semua data contoh
+Angka dashboard akan dua kali lipat
+2
+MASTER_PROGRAM: jadikan kolom D = PIC dan kolom E = Status Aktif untuk 63 program asli
+Status terbaca salah, program tidak muncul di dropdown
+3
+Beri Budget ID unik untuk 63 baris template budget
+ID saat ini memakai kode sub divisi dan berulang
+4
+Tambah sub divisi BTL-03 jika dipakai, atau hapus program contoh yang memakainya
+Program contoh menjadi "Tanpa divisi"
+5
+MASTER_RUMUS: bedakan ID dua baris (sekarang keduanya RMS-DEMO) dan isi rumus pajak sebenarnya
+ID ganda dan masih rumus contoh
+6
+Samakan header: "Nilai Invoice" dengan "Nominal Awal", dan "Keterangan" ganda di MASTER_PROGRAM
+Kolom ambigu
+7
+Isi plan dan approved budget asli untuk 63 program
+Saat ini kosong
+11. Keputusan yang masih terbuka
+Nominal tagihan vendor dibayar dengan PPN atau tanpa PPN.
+Basis realisasi default: Invoice atau Pembayaran.
+Hak akses role BRANDING.
+Apakah modul Pengajuan Kegiatan dibangun di fase pertama atau kedua.
+Pilihan teknis: iframe Apps Script, website dengan Apps Script sebagai API, atau backend sendiri dengan database.
+12. Tahapan pengerjaan
+Fase
+Isi
+Hasil
+1
+Bersihkan data, putuskan aturan angka (bagian 10 dan 11)
+Template Excel bersih
+2
+Bangun login, master, rumus, budget
+Data dasar bisa dikelola
+3
+Bangun invoice dan pembayaran beserta unggah file dan status otomatis
+Siklus transaksi lengkap
+4
+Bangun dashboard dan export
+Laporan untuk manajemen
+5
+Modul pengajuan kegiatan, login per role, audit log
+Kontrol dan jejak audit
+6
+Uji dengan data nyata satu bulan, lalu rilis
+Siap dipakai

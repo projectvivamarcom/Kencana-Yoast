@@ -49,6 +49,18 @@ export const useAuthStore = defineStore('auth', () => {
     return (isEventPic.value || isEventStaff.value || isEventDireksi.value) && !isSuperAdmin.value && !isAdmin.value
   })
 
+  const isSocialMediaAnalyst = computed<boolean>(() => role.value === 'social_media_analyst')
+  const isProductionTeam = computed<boolean>(() => role.value === 'production_team')
+  const isSocmedOnlyUser = computed<boolean>(() => {
+    return (isSocialMediaAnalyst.value || isProductionTeam.value) && !isSuperAdmin.value && !isAdmin.value
+  })
+
+  const isBudgetAdmin = computed<boolean>(() => role.value === 'budget_admin')
+  const isBranding = computed<boolean>(() => role.value === 'branding')
+  const isBudgetOnlyUser = computed<boolean>(() => {
+    return (isBudgetAdmin.value || isBranding.value) && !isSuperAdmin.value && !isAdmin.value
+  })
+
   /**
    * Check if the authenticated user has a specific role or any of the given roles
    */
@@ -153,6 +165,12 @@ export const useAuthStore = defineStore('auth', () => {
     isEventMarketing,
     isEventDireksi,
     isEventOnlyUser,
+    isSocialMediaAnalyst,
+    isProductionTeam,
+    isSocmedOnlyUser,
+    isBudgetAdmin,
+    isBranding,
+    isBudgetOnlyUser,
 
     // Methods
     hasRole,

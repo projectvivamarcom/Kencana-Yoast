@@ -26,6 +26,25 @@ import EventsDashboard from '../pages/Events/EventsDashboard.vue'
 import EventsList from '../pages/Events/EventsList.vue'
 import EventMarketingLinks from '../pages/Events/EventMarketingLinks.vue'
 import EventPrint from '../pages/Events/EventPrint.vue'
+import SocmedOverview from '../pages/Socmed/SocmedOverview.vue'
+import SocmedPlanning from '../pages/Socmed/SocmedPlanning.vue'
+import SocmedRequests from '../pages/Socmed/SocmedRequests.vue'
+import SocmedCalendar from '../pages/Socmed/SocmedCalendar.vue'
+import SocmedInsights from '../pages/Socmed/SocmedInsights.vue'
+import SocmedAccountAnalytics from '../pages/Socmed/SocmedAccountAnalytics.vue'
+import SocmedIdeas from '../pages/Socmed/SocmedIdeas.vue'
+import SocmedEndorsements from '../pages/Socmed/SocmedEndorsements.vue'
+import SocmedKols from '../pages/Socmed/SocmedKols.vue'
+import SocmedReports from '../pages/Socmed/SocmedReports.vue'
+import SocmedMaster from '../pages/Socmed/SocmedMaster.vue'
+import BudgetDashboard from '../pages/Budget/BudgetDashboard.vue'
+import BudgetMaster from '../pages/Budget/BudgetMaster.vue'
+import BudgetTaxRules from '../pages/Budget/BudgetTaxRules.vue'
+import BudgetAnnual from '../pages/Budget/BudgetAnnual.vue'
+import BudgetRequests from '../pages/Budget/BudgetRequests.vue'
+import BudgetInvoices from '../pages/Budget/BudgetInvoices.vue'
+import BudgetPayments from '../pages/Budget/BudgetPayments.vue'
+import BudgetReports from '../pages/Budget/BudgetReports.vue'
 
 const routes = [
   {
@@ -50,6 +69,9 @@ const routes = [
     path: '/',
     redirect: () => {
       const authStore = useAuthStore()
+      if (authStore.isBudgetAdmin || authStore.isBranding || authStore.isBudgetOnlyUser) return '/budget/dashboard'
+      if (authStore.isProductionTeam) return '/socmed/requests'
+      if (authStore.isSocialMediaAnalyst) return '/socmed/overview'
       if (authStore.isEventPic) return '/events'
       if (authStore.isEventStaff || authStore.isEventDireksi || authStore.isEventOnlyUser) return '/events/dashboard'
       return '/dashboard'
@@ -190,6 +212,127 @@ const routes = [
     component: Settings,
     meta: { requiresAuth: true, permission: 'settings.view', title: 'Pengaturan Sistem ‹ Kencana Admin' }
   },
+  // ==========================================
+  // Social Media Marketing & Analytics Routes
+  // ==========================================
+  {
+    path: '/socmed/overview',
+    name: 'SocmedOverview',
+    component: SocmedOverview,
+    meta: { requiresAuth: true, title: 'Overview Sosial Media ‹ Kencana Admin' }
+  },
+  {
+    path: '/socmed/planning',
+    name: 'SocmedPlanning',
+    component: SocmedPlanning,
+    meta: { requiresAuth: true, title: 'Content Planning ‹ Kencana Admin' }
+  },
+  {
+    path: '/socmed/requests',
+    name: 'SocmedRequests',
+    component: SocmedRequests,
+    meta: { requiresAuth: true, title: 'Request Produksi Konten ‹ Kencana Admin' }
+  },
+  {
+    path: '/socmed/calendar',
+    name: 'SocmedCalendar',
+    component: SocmedCalendar,
+    meta: { requiresAuth: true, title: 'Kalender Konten ‹ Kencana Admin' }
+  },
+  {
+    path: '/socmed/insights',
+    name: 'SocmedInsights',
+    component: SocmedInsights,
+    meta: { requiresAuth: true, title: 'Insight Konten 7 Hari ‹ Kencana Admin' }
+  },
+  {
+    path: '/socmed/analytics',
+    name: 'SocmedAccountAnalytics',
+    component: SocmedAccountAnalytics,
+    meta: { requiresAuth: true, title: 'Analytics Akun Sosial Media ‹ Kencana Admin' }
+  },
+  {
+    path: '/socmed/ideas',
+    name: 'SocmedIdeas',
+    component: SocmedIdeas,
+    meta: { requiresAuth: true, title: 'Bank Ide Konten ‹ Kencana Admin' }
+  },
+  {
+    path: '/socmed/endorsements',
+    name: 'SocmedEndorsements',
+    component: SocmedEndorsements,
+    meta: { requiresAuth: true, title: 'Modul Endorsement KOL ‹ Kencana Admin' }
+  },
+  {
+    path: '/socmed/kols',
+    name: 'SocmedKols',
+    component: SocmedKols,
+    meta: { requiresAuth: true, title: 'Database KOL ‹ Kencana Admin' }
+  },
+  {
+    path: '/socmed/reports',
+    name: 'SocmedReports',
+    component: SocmedReports,
+    meta: { requiresAuth: true, title: 'Laporan Sosial Media ‹ Kencana Admin' }
+  },
+  {
+    path: '/socmed/master',
+    name: 'SocmedMaster',
+    component: SocmedMaster,
+    meta: { requiresAuth: true, title: 'Master Data Sosial Media ‹ Kencana Admin' }
+  },
+  {
+    path: '/budget',
+    redirect: '/budget/dashboard'
+  },
+  {
+    path: '/budget/dashboard',
+    name: 'BudgetDashboard',
+    component: BudgetDashboard,
+    meta: { requiresAuth: true, title: 'Dashboard Budget Marketing ‹ Kencana Admin' }
+  },
+  {
+    path: '/budget/master',
+    name: 'BudgetMaster',
+    component: BudgetMaster,
+    meta: { requiresAuth: true, title: 'Master Data Budget ‹ Kencana Admin' }
+  },
+  {
+    path: '/budget/tax-rules',
+    name: 'BudgetTaxRules',
+    component: BudgetTaxRules,
+    meta: { requiresAuth: true, title: 'Rumus Pajak Budget ‹ Kencana Admin' }
+  },
+  {
+    path: '/budget/annual',
+    name: 'BudgetAnnual',
+    component: BudgetAnnual,
+    meta: { requiresAuth: true, title: 'Budget Tahunan Marketing ‹ Kencana Admin' }
+  },
+  {
+    path: '/budget/requests',
+    name: 'BudgetRequests',
+    component: BudgetRequests,
+    meta: { requiresAuth: true, title: 'Pengajuan Kegiatan Marketing ‹ Kencana Admin' }
+  },
+  {
+    path: '/budget/invoices',
+    name: 'BudgetInvoices',
+    component: BudgetInvoices,
+    meta: { requiresAuth: true, title: 'Invoice Vendor Marketing ‹ Kencana Admin' }
+  },
+  {
+    path: '/budget/payments',
+    name: 'BudgetPayments',
+    component: BudgetPayments,
+    meta: { requiresAuth: true, title: 'Pembayaran Vendor Marketing ‹ Kencana Admin' }
+  },
+  {
+    path: '/budget/reports',
+    name: 'BudgetReports',
+    component: BudgetReports,
+    meta: { requiresAuth: true, title: 'Laporan & Rekapitulasi Budget ‹ Kencana Admin' }
+  },
   {
     path: '/:pathMatch(.*)*',
     redirect: '/dashboard'
@@ -227,6 +370,9 @@ router.beforeEach(async (to, from, next) => {
 
   // Helper for role-aware home path
   const getHomePath = () => {
+    if (authStore.isBudgetAdmin || authStore.isBranding || authStore.isBudgetOnlyUser) return '/budget/dashboard'
+    if (authStore.isProductionTeam) return '/socmed/requests'
+    if (authStore.isSocialMediaAnalyst) return '/socmed/overview'
     if (authStore.isEventPic) return '/events'
     if (authStore.isEventStaff || authStore.isEventDireksi || authStore.isEventOnlyUser) return '/events/dashboard'
     return '/dashboard'
@@ -242,9 +388,12 @@ router.beforeEach(async (to, from, next) => {
     return next({ path: '/login', query: { redirect: to.fullPath } })
   }
 
-  // 3. Intercept general /dashboard for Event-only roles (Direksi, Marketing, PIC Cabang)
+  // 3. Intercept general /dashboard for Event-only, Socmed-only, and Budget-only roles
   if (to.path === '/dashboard' || to.path === '/') {
-    if (authStore.isEventOnlyUser || (!authStore.hasPermission('dashboard.view') && authStore.hasPermission('events.view'))) {
+    if (authStore.isBudgetOnlyUser) {
+      return next('/budget/dashboard')
+    }
+    if (authStore.isSocmedOnlyUser || authStore.isEventOnlyUser || (!authStore.hasPermission('dashboard.view') && (authStore.hasPermission('events.view') || authStore.hasPermission('socmed.view')))) {
       return next(getHomePath())
     }
   }
