@@ -14,3 +14,9 @@ Schedule::command('subscribers:process-campaigns')
     ->withoutOverlapping(10)
     ->runInBackground();
 
+// Schedule 7x24h automated social media post insights tracking & final snapshot locking
+Schedule::command('socmed:track-insights')
+    ->everyFifteenMinutes()
+    ->withoutOverlapping(10)
+    ->runInBackground();
+

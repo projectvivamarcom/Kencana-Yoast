@@ -19,6 +19,8 @@ class DatabaseSeeder extends Seeder
             WordpressCareersSeeder::class,
             BranchSeeder::class,
             ProductSeeder::class,
+            SocmedSeeder::class,
+            BudgetMarketingSeeder::class,
         ]);
     }
 }
