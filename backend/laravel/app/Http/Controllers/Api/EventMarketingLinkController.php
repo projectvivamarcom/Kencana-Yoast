@@ -60,6 +60,64 @@ class EventMarketingLinkController extends Controller
     }
 
     /**
+     * Get survey responses list as JSON for Excel export & analysis.
+     */
+    public function getSurveyResponses($id): JsonResponse
+    {
+        $event = Event::with('branch')->findOrFail($id);
+        $responses = $event->surveyResponses()->latest()->get();
+
+        $data = $responses->map(function ($resp) {
+            $ans = $resp->answers ?? [];
+            $before = isset($ans['awareness_before']) ? (int) $ans['awareness_before'] : null;
+            $after = isset($ans['awareness_after']) ? (int) $ans['awareness_after'] : null;
+            $uplift = ($before !== null && $after !== null) ? ($after - $before) : null;
+
+            return [
+                'id' => $resp->id,
+                'submitted_at' => $resp->created_at ? $resp->created_at->format('d/m/Y H:i:s') : '-',
+                'counted' => (bool) $resp->counted,
+                'status_validasi' => $resp->counted ? 'Valid (Dihitung)' : 'Duplikat / Tidak Dihitung',
+                'unaided_brand_recall' => $ans['unaided_brand_recall'] ?? '-',
+                'brand_recalled_kencana' => !empty($ans['brand_recalled_kencana']) ? 'Ya' : 'Tidak',
+                'audience_relevance' => isset($ans['audience_relevance']) ? ($ans['audience_relevance'] ? 'Sesuai' : 'Tidak Sesuai') : '-',
+                'is_customer_or_partner' => isset($ans['is_customer_or_partner']) ? ($ans['is_customer_or_partner'] ? 'Ya (Pelanggan/Mitra)' : 'Bukan') : '-',
+                'relationship_score' => $ans['relationship_score'] ?? '-',
+                'awareness_before' => $before ?? '-',
+                'awareness_after' => $after ?? '-',
+                'awareness_uplift' => $uplift !== null ? ($uplift >= 0 ? "+{$uplift}" : "{$uplift}") : '-',
+                'anomaly_note' => !empty($resp->anomaly_flags['note']) ? $resp->anomaly_flags['note'] : '-',
+            ];
+        });
+
+        $totalResponses = $responses->count();
+        $validResponses = $responses->where('counted', true)->count();
+        $targetAudienceCount = $responses->where('counted', true)->filter(function ($r) {
+            return !empty($r->answers['audience_relevance']);
+        })->count();
+        $relevancePct = $validResponses > 0 ? round(($targetAudienceCount / $validResponses) * 100, 1) : 0;
+
+        return response()->json([
+            'status' => 'success',
+            'data' => [
+                'event' => [
+                    'id' => $event->id,
+                    'code' => $event->code,
+                    'name' => $event->name,
+                    'branch' => $event->branch?->name ?? '-',
+                    'event_date' => $event->event_date ? $event->event_date->format('d/m/Y') : '-',
+                    'goal' => $event->goal?->label() ?? '-',
+                    'total_responses' => $totalResponses,
+                    'valid_responses' => $validResponses,
+                    'duplicate_responses' => $totalResponses - $validResponses,
+                    'relevance_pct' => $relevancePct,
+                ],
+                'responses' => $data,
+            ],
+        ]);
+    }
+
+    /**
      * Export raw survey responses for market research to CSV with UTF-8 BOM.
      */
     public function exportSurveyResponses($id): StreamedResponse

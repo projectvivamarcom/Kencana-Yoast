@@ -113,15 +113,24 @@ async function handleDelete(evt: EventListItem) {
   }
 }
 
-function handleExport() {
-  const url = eventService.getExportEventsUrl({
-    search: search.value || undefined,
-    branch_id: selectedBranch.value || undefined,
-    goal: selectedGoal.value || undefined,
-    verification_status: selectedVerification.value || undefined,
-    portfolio: selectedPortfolio.value || undefined,
-  })
-  window.open(url, '_blank')
+const isExporting = ref(false)
+
+async function handleExport() {
+  isExporting.value = true
+  try {
+    await eventService.exportEventsCsv({
+      search: search.value || undefined,
+      branch_id: selectedBranch.value || undefined,
+      goal: selectedGoal.value || undefined,
+      verification_status: selectedVerification.value || undefined,
+      portfolio: selectedPortfolio.value || undefined,
+    })
+  } catch (err: any) {
+    console.error('Failed to export events:', err)
+    alert(err?.response?.data?.message || 'Gagal mengekspor data master event.')
+  } finally {
+    isExporting.value = false
+  }
 }
 
 const formatRupiah = (val: number | null | undefined) => {
@@ -151,10 +160,12 @@ onMounted(() => {
       <div class="flex flex-wrap items-center gap-2">
         <button
           @click="handleExport"
-          class="inline-flex items-center px-3 py-2 rounded-xl text-xs font-semibold bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:bg-slate-50 shadow-sm transition"
+          :disabled="isExporting"
+          class="inline-flex items-center px-3 py-2 rounded-xl text-xs font-semibold bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:bg-slate-50 shadow-sm transition disabled:opacity-50"
         >
-          <Download class="w-4 h-4 mr-1.5 text-slate-500" />
-          Ekspor CSV (Excel)
+          <RefreshCw v-if="isExporting" class="w-4 h-4 mr-1.5 animate-spin text-slate-500" />
+          <Download v-else class="w-4 h-4 mr-1.5 text-slate-500" />
+          {{ isExporting ? 'Mengekspor...' : 'Ekspor CSV (Excel)' }}
         </button>
 
         <button

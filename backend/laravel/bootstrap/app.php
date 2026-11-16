@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Middleware\AttachBearerFromQuery;
 use App\Http\Middleware\CheckPermission;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
@@ -22,6 +23,8 @@ return Application::configure(basePath: dirname(__DIR__))
             'api/*',
             'api/v1/*',
         ]);
+        // Support token in query parameter for direct browser downloads
+        $middleware->prependToGroup('api', AttachBearerFromQuery::class);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->shouldRenderJsonWhen(

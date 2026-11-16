@@ -1,4 +1,5 @@
 import { laravelClient } from './http/laravelClient'
+import * as XLSX from 'xlsx'
 
 export interface EventListItem {
   id: number
@@ -213,13 +214,160 @@ export const eventService = {
     return res.data.data
   },
 
+  async getSurveyResponses(id: number): Promise<{
+    event: {
+      id: number
+      code: string
+      name: string
+      branch: string
+      event_date: string
+      goal: string
+      total_responses: number
+      valid_responses: number
+      duplicate_responses: number
+      relevance_pct: number
+    }
+    responses: Array<{
+      id: number
+      submitted_at: string
+      counted: boolean
+      status_validasi: string
+      unaided_brand_recall: string
+      brand_recalled_kencana: string
+      audience_relevance: string
+      is_customer_or_partner: string
+      relationship_score: number | string
+      awareness_before: number | string
+      awareness_after: number | string
+      awareness_uplift: string
+      anomaly_note: string
+    }>
+  }> {
+    const res = await laravelClient.get(`/admin/events/marketing/${id}/responses`)
+    return res.data.data
+  },
+
+  async exportSurveyToExcel(id: number, eventCode?: string, eventName?: string): Promise<boolean> {
+    const { event, responses } = await this.getSurveyResponses(id)
+
+    const wb = XLSX.utils.book_new()
+
+    // Sheet 1: Ringkasan Event & Metrik
+    const summaryRows = [
+      ['RINGKASAN EVALUASI SURVEI PESERTA EVENT KENCANA'],
+      [],
+      ['Kode Event', event.code],
+      ['Nama Event', event.name],
+      ['Cabang', event.branch],
+      ['Tanggal Pelaksanaan', event.event_date],
+      ['Tujuan Event', event.goal],
+      [],
+      ['METRIK SURVEI PESERTA'],
+      ['Total Responden Masuk', event.total_responses],
+      ['Respon Valid (Dihitung)', event.valid_responses],
+      ['Respon Duplikat / Tidak Dihitung', event.duplicate_responses],
+      ['Persentase Relevansi Audiens Aktual', `${event.relevance_pct}%`],
+      [],
+      ['Waktu Unduh / Ekspor', new Date().toLocaleString('id-ID')],
+      ['Format Dokumen', 'Microsoft Excel Spreadsheet (.xlsx)']
+    ]
+    const wsSummary = XLSX.utils.aoa_to_sheet(summaryRows)
+    wsSummary['!cols'] = [{ wch: 35 }, { wch: 45 }]
+    XLSX.utils.book_append_sheet(wb, wsSummary, 'Ringkasan Event')
+
+    // Sheet 2: Data Respon Survei
+    const responseRows = responses.map((r, idx) => ({
+      'No': idx + 1,
+      'Waktu Submit': r.submitted_at,
+      'Status Validasi': r.status_validasi,
+      'Spontaneous Brand Recall (Unaided)': r.unaided_brand_recall,
+      'Sebut Brand Kencana?': r.brand_recalled_kencana,
+      'Relevansi Audiens (Targeted)': r.audience_relevance,
+      'Status Kemitraan': r.is_customer_or_partner,
+      'Skor Hubungan Mitra (1-5)': r.relationship_score,
+      'Pemahaman Sebelum (1-5)': r.awareness_before,
+      'Pemahaman Sesudah (1-5)': r.awareness_after,
+      'Uplift Pemahaman': r.awareness_uplift,
+      'Catatan Anomali': r.anomaly_note,
+    }))
+
+    const wsResponses = responseRows.length > 0
+      ? XLSX.utils.json_to_sheet(responseRows)
+      : XLSX.utils.aoa_to_sheet([
+          ['No', 'Waktu Submit', 'Status Validasi', 'Spontaneous Brand Recall (Unaided)', 'Sebut Brand Kencana?', 'Relevansi Audiens (Targeted)', 'Status Kemitraan', 'Skor Hubungan Mitra (1-5)', 'Pemahaman Sebelum (1-5)', 'Pemahaman Sesudah (1-5)', 'Uplift Pemahaman', 'Catatan Anomali'],
+          ['Belum ada data respon survei yang tercatat untuk event ini.']
+        ])
+
+    wsResponses['!cols'] = [
+      { wch: 6 },
+      { wch: 20 },
+      { wch: 24 },
+      { wch: 36 },
+      { wch: 22 },
+      { wch: 26 },
+      { wch: 24 },
+      { wch: 24 },
+      { wch: 24 },
+      { wch: 24 },
+      { wch: 18 },
+      { wch: 32 },
+    ]
+
+    XLSX.utils.book_append_sheet(wb, wsResponses, 'Data Respon Survei')
+
+    const dateStr = new Date().toISOString().slice(0, 10)
+    const codeTag = (eventCode || event.code).replace(/[^a-zA-Z0-9_-]/g, '_')
+    const fileName = `Respon_Survei_${codeTag}_${dateStr}.xlsx`
+    XLSX.writeFile(wb, fileName)
+    return true
+  },
+
+  async exportSurveyToCsv(id: number, eventCode?: string): Promise<void> {
+    const res = await laravelClient.get(`/admin/events/marketing/${id}/responses/export`, {
+      responseType: 'blob',
+    })
+    const blob = new Blob([res.data], { type: 'text/csv;charset=utf-8;' })
+    const url = window.URL.createObjectURL(blob)
+    const link = document.createElement('a')
+    link.href = url
+    const dateStr = new Date().toISOString().slice(0, 10)
+    const codeTag = (eventCode || `event_${id}`).replace(/[^a-zA-Z0-9_-]/g, '_')
+    link.download = `Respon_Survei_${codeTag}_${dateStr}.csv`
+    document.body.appendChild(link)
+    link.click()
+    document.body.removeChild(link)
+    window.URL.revokeObjectURL(url)
+  },
+
+  async exportEventsCsv(params: any = {}): Promise<void> {
+    const res = await laravelClient.get('/admin/events/export', {
+      params,
+      responseType: 'blob',
+    })
+    const blob = new Blob([res.data], { type: 'text/csv;charset=utf-8;' })
+    const url = window.URL.createObjectURL(blob)
+    const link = document.createElement('a')
+    link.href = url
+    const dateStr = new Date().toISOString().slice(0, 10)
+    link.download = `kencana_evaluasi_event_${dateStr}.csv`
+    document.body.appendChild(link)
+    link.click()
+    document.body.removeChild(link)
+    window.URL.revokeObjectURL(url)
+  },
+
   getExportEventsUrl(params?: any): string {
-    const query = new URLSearchParams(params).toString()
+    const token = localStorage.getItem('kencana_auth_token')
+    const queryObj: Record<string, any> = { ...params }
+    if (token) queryObj.token = token
+    const query = new URLSearchParams(queryObj).toString()
     return `/api/v1/admin/events/export${query ? '?' + query : ''}`
   },
 
   getExportResponsesUrl(id: number): string {
-    return `/api/v1/admin/events/marketing/${id}/responses/export`
+    const token = localStorage.getItem('kencana_auth_token')
+    const query = token ? `?token=${encodeURIComponent(token)}` : ''
+    return `/api/v1/admin/events/marketing/${id}/responses/export${query}`
   },
 }
 

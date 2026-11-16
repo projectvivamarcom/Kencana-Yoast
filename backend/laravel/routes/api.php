@@ -699,6 +699,7 @@ Route::prefix('v1')->group(function () {
 
         // Marketing Links & Survey Responses Export
         Route::get('/marketing/links', [\App\Http\Controllers\Api\EventMarketingLinkController::class, 'index']);
+        Route::get('/marketing/{id}/responses', [\App\Http\Controllers\Api\EventMarketingLinkController::class, 'getSurveyResponses']);
         Route::get('/marketing/{id}/responses/export', [\App\Http\Controllers\Api\EventMarketingLinkController::class, 'exportSurveyResponses']);
     });
 

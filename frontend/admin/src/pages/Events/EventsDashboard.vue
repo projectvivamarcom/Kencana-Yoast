@@ -21,7 +21,9 @@ import {
   ExternalLink,
   RefreshCw,
   Sparkles,
-  HelpCircle
+  HelpCircle,
+  FileSpreadsheet,
+  Download
 } from 'lucide-vue-next'
 import { useAuthStore } from '../../stores/authStore'
 import { eventService, type DashboardData, type EventDetail, type EventEvaluation } from '../../services/eventService'
@@ -46,6 +48,19 @@ const directorDecision = ref('')
 const directorNote = ref('')
 const verificationStatus = ref('belum_diperiksa')
 const verificationNote = ref('')
+const isExportingSurvey = ref(false)
+
+async function handleExportSurveyExcel(eventId?: number, eventCode?: string) {
+  if (!eventId) return
+  isExportingSurvey.value = true
+  try {
+    await eventService.exportSurveyToExcel(eventId, eventCode)
+  } catch (err: any) {
+    alert(err?.response?.data?.message || 'Gagal mengekspor data survei ke Excel.')
+  } finally {
+    isExportingSurvey.value = false
+  }
+}
 
 const canDecide = computed(() => {
   return authStore.hasPermission('events.decision') || authStore.role === 'super_admin' || authStore.role === 'event_direksi'
@@ -180,6 +195,18 @@ onMounted(() => {
         >
           <Printer class="w-4 h-4 mr-1.5 text-slate-500" />
           Cetak A4 Sheet 04
+        </button>
+
+        <button
+          v-if="selectedEventId"
+          @click="handleExportSurveyExcel(dashboardData?.selected_event?.id, dashboardData?.selected_event?.code)"
+          :disabled="isExportingSurvey"
+          class="inline-flex items-center px-3 py-2 rounded-xl text-xs font-semibold bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 border border-emerald-200 hover:bg-emerald-100 shadow-sm transition disabled:opacity-50"
+          title="Unduh seluruh data respon survei ke Microsoft Excel (.xlsx)"
+        >
+          <RefreshCw v-if="isExportingSurvey" class="w-4 h-4 mr-1.5 animate-spin" />
+          <FileSpreadsheet v-else class="w-4 h-4 mr-1.5 text-emerald-600" />
+          {{ isExportingSurvey ? 'Mengunduh...' : 'Ekspor Excel Survei' }}
         </button>
 
         <button
@@ -599,6 +626,21 @@ onMounted(() => {
                 <span class="font-semibold text-slate-800 dark:text-slate-200">
                   {{ dashboardData.evaluation.survey.relevance_pct !== null ? `${dashboardData.evaluation.survey.relevance_pct}%` : 'Data Belum Cukup' }}
                 </span>
+              </div>
+
+              <!-- Tombol Ekspor Excel Respon Survei -->
+              <div class="pt-2 flex items-center justify-between border-t border-slate-100 dark:border-slate-800/60">
+                <span class="text-slate-500 font-medium">Lembar Survei:</span>
+                <button
+                  @click="handleExportSurveyExcel(dashboardData?.selected_event?.id, dashboardData?.selected_event?.code)"
+                  :disabled="isExportingSurvey || !dashboardData?.selected_event"
+                  class="inline-flex items-center px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 border border-emerald-200 hover:bg-emerald-100 transition shadow-xs disabled:opacity-50"
+                  title="Unduh seluruh data respon survei ke Microsoft Excel (.xlsx)"
+                >
+                  <RefreshCw v-if="isExportingSurvey" class="w-3.5 h-3.5 mr-1.5 animate-spin" />
+                  <FileSpreadsheet v-else class="w-3.5 h-3.5 mr-1.5 text-emerald-600" />
+                  <span>{{ isExportingSurvey ? 'Mengunduh...' : 'Unduh Excel Survei' }}</span>
+                </button>
               </div>
             </div>
           </div>
