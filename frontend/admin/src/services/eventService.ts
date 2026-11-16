@@ -32,6 +32,8 @@ export interface EventListItem {
   has_report: boolean
   has_sales_update: boolean
   survey_token: string
+  slug?: string
+  survey_url?: string
 }
 
 export interface EventDetail extends EventListItem {
@@ -176,6 +178,19 @@ export const eventService = {
   async getBranches(): Promise<Array<{ id: number; name: string; code: string; city: string }>> {
     const res = await laravelClient.get('/admin/events/branches')
     return res.data.data
+  },
+
+  async checkSlug(slug: string, excludeId?: number): Promise<{
+    status: string
+    available: boolean
+    slug: string
+    preview_url: string
+    message: string
+  }> {
+    const res = await laravelClient.get('/admin/events/check-slug', {
+      params: { slug, exclude_id: excludeId }
+    })
+    return res.data
   },
 
   async createEvent(formData: FormData): Promise<any> {

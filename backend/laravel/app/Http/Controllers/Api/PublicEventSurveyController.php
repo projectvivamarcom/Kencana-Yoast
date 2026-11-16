@@ -16,7 +16,7 @@ class PublicEventSurveyController extends Controller
      */
     public function show(string $token): JsonResponse
     {
-        $event = Event::where('survey_token', $token)->first();
+        $event = Event::where('slug', $token)->orWhere('survey_token', $token)->first();
 
         if (!$event) {
             return response()->json([
@@ -29,6 +29,9 @@ class PublicEventSurveyController extends Controller
             'status' => 'success',
             'data' => [
                 'token' => $token,
+                'slug' => $event->slug,
+                'survey_token' => $event->survey_token,
+                'survey_url' => $event->survey_url,
                 'code' => $event->code,
                 'name' => $event->name,
                 'type_label' => $event->type->label(),
@@ -43,7 +46,7 @@ class PublicEventSurveyController extends Controller
      */
     public function store(Request $request, string $token): JsonResponse
     {
-        $event = Event::where('survey_token', $token)->first();
+        $event = Event::where('slug', $token)->orWhere('survey_token', $token)->first();
 
         if (!$event) {
             return response()->json([

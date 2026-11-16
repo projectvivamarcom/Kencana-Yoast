@@ -249,7 +249,9 @@ class EventDashboardController extends Controller
                     'director_decision' => $selectedEvent->director_decision,
                     'director_note' => $selectedEvent->director_note,
                     'decision_stale_flag' => (bool) $selectedEvent->decision_stale_flag,
+                    'slug' => $selectedEvent->slug,
                     'survey_token' => $selectedEvent->survey_token,
+                    'survey_url' => $selectedEvent->survey_url,
                     'report' => $selectedEvent->report ? [
                         'actual_participants' => $selectedEvent->report->actual_participants,
                         'valid_leads' => $selectedEvent->report->valid_leads,

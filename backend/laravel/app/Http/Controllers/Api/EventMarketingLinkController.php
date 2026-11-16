@@ -36,12 +36,14 @@ class EventMarketingLinkController extends Controller
             ->paginate($perPage)
             ->through(function (Event $event) {
                 $frontendWebsiteUrl = config('app.frontend_url', 'http://localhost:3000');
-                $surveyUrl = rtrim($frontendWebsiteUrl, '/') . "/event/survei/{$event->survey_token}";
+                $identifier = !empty($event->slug) ? $event->slug : $event->survey_token;
+                $surveyUrl = rtrim($frontendWebsiteUrl, '/') . "/event/survei/{$identifier}";
 
                 return [
                     'id' => $event->id,
                     'code' => $event->code,
                     'name' => $event->name,
+                    'slug' => $event->slug,
                     'branch_name' => $event->branch?->name ?? '-',
                     'event_date_formatted' => $event->event_date->format('d/m/Y'),
                     'goal' => $event->goal->value,

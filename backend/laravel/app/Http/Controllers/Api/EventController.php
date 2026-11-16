@@ -14,6 +14,7 @@ use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
+use Illuminate\Validation\Rule;
 use Symfony\Component\HttpFoundation\StreamedResponse;
 
 class EventController extends Controller
@@ -112,7 +113,9 @@ class EventController extends Controller
                     'portfolio' => $event->portfolio->value,
                     'has_report' => $event->report !== null,
                     'has_sales_update' => $event->salesUpdate !== null,
+                    'slug' => $event->slug,
                     'survey_token' => $event->survey_token,
+                    'survey_url' => $event->survey_url,
                 ];
             });
 
@@ -177,7 +180,9 @@ class EventController extends Controller
                 'color' => $goalColor,
                 'has_report' => $event->report !== null,
                 'has_sales_update' => $event->salesUpdate !== null,
+                'slug' => $event->slug,
                 'survey_token' => $event->survey_token,
+                'survey_url' => $event->survey_url,
             ];
         });
 
@@ -231,7 +236,9 @@ class EventController extends Controller
                     'director_decision' => $event->director_decision,
                     'director_note' => $event->director_note,
                     'decision_stale_flag' => (bool) $event->decision_stale_flag,
+                    'slug' => $event->slug,
                     'survey_token' => $event->survey_token,
+                    'survey_url' => $event->survey_url,
                     'report' => $event->report ? [
                         'actual_participants' => $event->report->actual_participants,
                         'valid_leads' => $event->report->valid_leads,
@@ -261,6 +268,7 @@ class EventController extends Controller
         $validated = $request->validate([
             'code' => ['required', 'string', 'max:50', 'unique:events,code'],
             'name' => ['required', 'string', 'max:255'],
+            'slug' => ['nullable', 'string', 'max:191', 'unique:events,slug'],
             'type' => ['required', 'string', 'in:gathering_internal,join_external'],
             'event_date' => ['required', 'date'],
             'branch_id' => ['required', 'exists:branches,id'],
@@ -287,9 +295,14 @@ class EventController extends Controller
             $proposalDocPath = $request->file('proposal_doc')->store('events/proposals', 'public');
         }
 
+        $slug = !empty($validated['slug'])
+            ? Str::slug($validated['slug'])
+            : Event::generateUniqueSlug($validated['name']);
+
         $event = Event::create([
             'code' => strtoupper(trim($validated['code'])),
             'name' => $validated['name'],
+            'slug' => $slug,
             'type' => $validated['type'],
             'event_date' => $validated['event_date'],
             'branch_id' => $validated['branch_id'],
@@ -326,6 +339,7 @@ class EventController extends Controller
 
         $validated = $request->validate([
             'name' => ['required', 'string', 'max:255'],
+            'slug' => ['nullable', 'string', 'max:191', Rule::unique('events', 'slug')->ignore($event->id)],
             'type' => ['required', 'string', 'in:gathering_internal,join_external'],
             'event_date' => ['required', 'date'],
             'branch_id' => ['required', 'exists:branches,id'],
@@ -349,6 +363,12 @@ class EventController extends Controller
             $validated['proposal_doc_path'] = $request->file('proposal_doc')->store('events/proposals', 'public');
         }
 
+        if (array_key_exists('slug', $validated)) {
+            $validated['slug'] = !empty($validated['slug'])
+                ? Str::slug($validated['slug'])
+                : Event::generateUniqueSlug($validated['name'] ?? $event->name, $event->id);
+        }
+
         $event->update($validated);
         $event->resetVerificationIfModifiedAfterVerification();
 
@@ -356,6 +376,36 @@ class EventController extends Controller
             'status' => 'success',
             'message' => "Data event [{$event->code}] berhasil diperbarui.",
             'data' => $event,
+        ]);
+    }
+
+    /**
+     * Check if slug is available for custom URL.
+     */
+    public function checkSlug(Request $request): JsonResponse
+    {
+        $request->validate([
+            'slug' => ['required', 'string', 'max:191'],
+            'exclude_id' => ['nullable', 'integer'],
+        ]);
+
+        $rawSlug = $request->input('slug');
+        $cleanSlug = Str::slug($rawSlug);
+        $excludeId = $request->input('exclude_id');
+
+        $exists = Event::where('slug', $cleanSlug)
+            ->when($excludeId, fn ($q) => $q->where('id', '!=', $excludeId))
+            ->exists();
+
+        $frontendWebsiteUrl = config('app.frontend_url', 'http://localhost:3000');
+        $previewUrl = rtrim($frontendWebsiteUrl, '/') . "/event/survei/{$cleanSlug}";
+
+        return response()->json([
+            'status' => 'success',
+            'available' => !$exists,
+            'slug' => $cleanSlug,
+            'preview_url' => $previewUrl,
+            'message' => $exists ? 'Slug ini sudah digunakan oleh event lain.' : 'Slug tersedia.',
         ]);
     }
 

@@ -1,24 +1,51 @@
 <script setup lang="ts">
-import { ref, onMounted } from 'vue'
-import { X, Upload, Calendar, DollarSign, Target, Building2, User } from 'lucide-vue-next'
+import { ref, computed, watch, onMounted } from 'vue'
+import {
+  X,
+  Upload,
+  Calendar,
+  DollarSign,
+  Target,
+  Building2,
+  User,
+  RefreshCw,
+  CheckCircle2,
+  AlertCircle,
+  Globe,
+  Link as LinkIcon
+} from 'lucide-vue-next'
 import { eventService } from '../../../services/eventService'
 
-defineProps<{
-  isOpen: boolean
-}>()
+const props = withDefaults(
+  defineProps<{
+    isOpen: boolean
+    event?: any | null
+  }>(),
+  {
+    event: null,
+  }
+)
 
 const emit = defineEmits<{
   (e: 'close'): void
   (e: 'created'): void
+  (e: 'updated'): void
 }>()
 
+const isEditMode = computed(() => !!props.event)
 const branches = ref<Array<{ id: number; name: string; code: string; city: string }>>([])
 const submitting = ref(false)
 const errorMessage = ref('')
 
+const slugManuallyEdited = ref(false)
+const slugStatus = ref<'idle' | 'checking' | 'available' | 'unavailable'>('idle')
+const slugMessage = ref('')
+let checkSlugTimeout: any = null
+
 const form = ref({
   code: '',
   name: '',
+  slug: '',
   type: 'gathering_internal',
   event_date: '',
   branch_id: '',
@@ -43,6 +70,59 @@ function handleFileChange(event: any) {
   }
 }
 
+function slugify(text: string): string {
+  return text
+    .toString()
+    .toLowerCase()
+    .trim()
+    .replace(/[^a-z0-9\s-]/g, '')
+    .replace(/\s+/g, '-')
+    .replace(/-+/g, '-')
+    .replace(/^-+|-+$/g, '')
+}
+
+function handleNameInput() {
+  if (!slugManuallyEdited.value) {
+    form.value.slug = slugify(form.value.name)
+    checkSlugDebounced()
+  }
+}
+
+function handleSlugInput(event: Event) {
+  slugManuallyEdited.value = true
+  const target = event.target as HTMLInputElement
+  const formatted = target.value.toLowerCase().replace(/[^a-z0-9-]/g, '-')
+  form.value.slug = formatted
+  checkSlugDebounced()
+}
+
+function checkSlugDebounced() {
+  if (checkSlugTimeout) clearTimeout(checkSlugTimeout)
+  const currentSlug = form.value.slug?.trim()
+  if (!currentSlug) {
+    slugStatus.value = 'idle'
+    slugMessage.value = ''
+    return
+  }
+
+  slugStatus.value = 'checking'
+  checkSlugTimeout = setTimeout(async () => {
+    try {
+      const res = await eventService.checkSlug(currentSlug, props.event?.id)
+      if (res.available) {
+        slugStatus.value = 'available'
+        slugMessage.value = 'Slug tersedia'
+      } else {
+        slugStatus.value = 'unavailable'
+        slugMessage.value = res.message || 'Slug sudah digunakan oleh event lain'
+      }
+    } catch (err: any) {
+      slugStatus.value = 'idle'
+      slugMessage.value = ''
+    }
+  }, 350)
+}
+
 async function loadBranches() {
   try {
     branches.value = await eventService.getBranches()
@@ -54,7 +134,67 @@ async function loadBranches() {
   }
 }
 
+watch(
+  () => props.event,
+  (evt) => {
+    if (evt) {
+      form.value = {
+        code: evt.code || '',
+        name: evt.name || '',
+        slug: evt.slug || '',
+        type: evt.type || 'gathering_internal',
+        event_date: evt.event_date ? evt.event_date.substring(0, 10) : '',
+        branch_id: String(evt.branch?.id || evt.branch_id || ''),
+        location: evt.location || '',
+        pic_name: evt.pic_name || '',
+        goal: evt.goal || 'sales',
+        theme_product: evt.theme_product || '',
+        target_participants: evt.target_participants ?? 50,
+        target_leads: evt.target_leads ?? 15,
+        estimated_relevance_pct: evt.estimated_relevance_pct ?? 80,
+        estimated_relevance_basis: evt.estimated_relevance_basis || '',
+        proposal_cost: evt.proposal_cost !== undefined && evt.proposal_cost !== null ? String(evt.proposal_cost) : '',
+        team_budget: evt.team_budget !== undefined && evt.team_budget !== null ? String(evt.team_budget) : '',
+      }
+      slugManuallyEdited.value = !!evt.slug
+      if (evt.slug) {
+        checkSlugDebounced()
+      } else {
+        slugStatus.value = 'idle'
+      }
+    } else {
+      form.value = {
+        code: '',
+        name: '',
+        slug: '',
+        type: 'gathering_internal',
+        event_date: '',
+        branch_id: branches.value.length > 0 ? String(branches.value[0].id) : '',
+        location: '',
+        pic_name: '',
+        goal: 'sales',
+        theme_product: '',
+        target_participants: 50,
+        target_leads: 15,
+        estimated_relevance_pct: 80,
+        estimated_relevance_basis: '',
+        proposal_cost: '',
+        team_budget: '',
+      }
+      slugManuallyEdited.value = false
+      slugStatus.value = 'idle'
+      slugMessage.value = ''
+    }
+  },
+  { immediate: true }
+)
+
 async function handleSubmit() {
+  if (slugStatus.value === 'unavailable') {
+    errorMessage.value = 'Slug URL survei sudah digunakan oleh event lain. Silakan ubah Custom URL / Slug.'
+    return
+  }
+
   submitting.value = true
   errorMessage.value = ''
 
@@ -62,6 +202,9 @@ async function handleSubmit() {
     const formData = new FormData()
     formData.append('code', form.value.code.toUpperCase().trim())
     formData.append('name', form.value.name)
+    if (form.value.slug?.trim()) {
+      formData.append('slug', form.value.slug.trim())
+    }
     formData.append('type', form.value.type)
     formData.append('event_date', form.value.event_date)
     formData.append('branch_id', String(form.value.branch_id))
@@ -80,11 +223,16 @@ async function handleSubmit() {
       formData.append('proposal_doc', proposalFile.value)
     }
 
-    await eventService.createEvent(formData)
-    emit('created')
+    if (isEditMode.value) {
+      await eventService.updateEvent(props.event.id, formData)
+      emit('updated')
+    } else {
+      await eventService.createEvent(formData)
+      emit('created')
+    }
     emit('close')
   } catch (err: any) {
-    errorMessage.value = err?.response?.data?.message || 'Gagal menyimpan pengajuan event baru.'
+    errorMessage.value = err?.response?.data?.message || (isEditMode.value ? 'Gagal memperbarui event.' : 'Gagal menyimpan pengajuan event baru.')
   } finally {
     submitting.value = false
   }
@@ -102,10 +250,10 @@ onMounted(() => {
       <div class="flex items-center justify-between pb-4 border-b border-slate-100 dark:border-slate-800 mb-5">
         <div>
           <span class="text-[11px] font-bold uppercase tracking-wider text-[#E30613]">
-            Tahap 1: Sebelum Event
+            {{ isEditMode ? 'Manajemen Event' : 'Tahap 1: Sebelum Event' }}
           </span>
           <h2 class="text-lg font-bold text-slate-900 dark:text-slate-100">
-            Form Pengajuan Event Baru
+            {{ isEditMode ? 'Edit Event & Custom URL Survei' : 'Form Pengajuan Event Baru' }}
           </h2>
         </div>
         <button
@@ -142,12 +290,74 @@ onMounted(() => {
             </label>
             <input
               v-model="form.name"
+              @input="handleNameInput"
               type="text"
               required
               placeholder="Gathering Toko Rekanan Kencana Surabaya"
               class="w-full px-3 py-2 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl"
             />
           </div>
+        </div>
+
+        <!-- Custom URL / Slug Input & Live URL Preview -->
+        <div class="p-3 bg-slate-50 dark:bg-slate-800/60 rounded-xl border border-slate-200/80 dark:border-slate-700/60 space-y-2">
+          <div class="flex items-center justify-between">
+            <label class="block font-semibold text-slate-700 dark:text-slate-300">
+              Custom URL / Slug Survei
+            </label>
+            <span class="text-[10px] text-slate-400">
+              Otomatis dari nama event, dapat diubah manual
+            </span>
+          </div>
+
+          <div class="relative">
+            <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400 font-mono text-xs">
+              /event/survei/
+            </div>
+            <input
+              :value="form.slug"
+              @input="handleSlugInput"
+              type="text"
+              placeholder="bootcamp-kencana-surabaya-2026"
+              class="w-full pl-28 pr-10 py-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl font-mono text-xs focus:ring-1 focus:ring-[#E30613]"
+              :class="{
+                'border-rose-400 focus:border-rose-500': slugStatus === 'unavailable',
+                'border-emerald-400 focus:border-emerald-500': slugStatus === 'available',
+              }"
+            />
+            <div class="absolute inset-y-0 right-0 pr-3 flex items-center">
+              <RefreshCw v-if="slugStatus === 'checking'" class="w-3.5 h-3.5 animate-spin text-slate-400" />
+              <CheckCircle2 v-else-if="slugStatus === 'available'" class="w-3.5 h-3.5 text-emerald-600" />
+              <AlertCircle v-else-if="slugStatus === 'unavailable'" class="w-3.5 h-3.5 text-rose-500" />
+            </div>
+          </div>
+
+          <!-- Preview URL Lengkap Secara Langsung -->
+          <div class="flex items-center justify-between px-3 py-2 bg-white dark:bg-slate-900 rounded-lg border border-slate-200/70 dark:border-slate-800 text-[11px]">
+            <div class="flex items-center space-x-1.5 min-w-0">
+              <span class="text-slate-400 shrink-0 font-medium">Preview URL:</span>
+              <span class="font-mono text-slate-700 dark:text-slate-300 truncate">
+                https://kencanaindonesia.co.id/event/survei/<strong>{{ form.slug || '[slug-event]' }}</strong>
+              </span>
+            </div>
+            <span
+              v-if="slugStatus === 'available'"
+              class="text-[10px] font-semibold text-emerald-600 shrink-0 ml-2"
+            >
+              ✓ Tersedia
+            </span>
+            <span
+              v-else-if="slugStatus === 'unavailable'"
+              class="text-[10px] font-semibold text-rose-600 shrink-0 ml-2"
+            >
+              ✗ Sudah digunakan
+            </span>
+          </div>
+
+          <!-- Notifikasi jika slug sudah digunakan -->
+          <p v-if="slugStatus === 'unavailable'" class="text-[11px] text-rose-600 dark:text-rose-400 font-medium">
+            {{ slugMessage }}
+          </p>
         </div>
 
         <!-- Row 2: Jenis & Tanggal -->
@@ -357,10 +567,10 @@ onMounted(() => {
           </button>
           <button
             type="submit"
-            :disabled="submitting"
+            :disabled="submitting || slugStatus === 'unavailable'"
             class="px-5 py-2 rounded-xl text-xs font-semibold bg-[#E30613] hover:bg-red-700 text-white shadow-sm transition disabled:opacity-50"
           >
-            {{ submitting ? 'Mengirim...' : 'Submit Pengajuan Event' }}
+            {{ submitting ? 'Menyimpan...' : (isEditMode ? 'Simpan Perubahan' : 'Submit Pengajuan Event') }}
           </button>
         </div>
       </form>

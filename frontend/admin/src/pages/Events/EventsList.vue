@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { ref, onMounted } from 'vue'
 import { useRouter } from 'vue-router'
+import QRCode from 'qrcode'
 import {
   Plus,
   Search,
@@ -20,7 +21,12 @@ import {
   ChevronLeft,
   ChevronRight,
   ShieldCheck,
-  RefreshCw
+  RefreshCw,
+  QrCode,
+  Edit,
+  Copy,
+  Check,
+  X
 } from 'lucide-vue-next'
 import { useAuthStore } from '../../stores/authStore'
 import { eventService, type EventListItem } from '../../services/eventService'
@@ -50,9 +56,17 @@ const selectedPortfolio = ref('')
 
 // Modals
 const showCreateModal = ref(false)
+const showEditModal = ref(false)
 const showReportModal = ref(false)
 const showSalesModal = ref(false)
+const showDetailModal = ref(false)
+
 const activeEvent = ref<EventListItem | null>(null)
+const selectedEventToEdit = ref<EventListItem | null>(null)
+const selectedEventForDetail = ref<EventListItem | null>(null)
+const detailQrCanvas = ref<HTMLCanvasElement | null>(null)
+const copiedDetailLink = ref(false)
+const copiedDetailCode = ref(false)
 
 const canCreate = authStore.hasPermission('events.create') || authStore.role === 'super_admin' || authStore.role === 'event_pic'
 const canReport = authStore.hasPermission('events.report') || authStore.role === 'super_admin' || authStore.role === 'event_pic'
@@ -93,6 +107,16 @@ async function loadBranches() {
   }
 }
 
+function openCreate() {
+  selectedEventToEdit.value = null
+  showCreateModal.value = true
+}
+
+function openEdit(evt: EventListItem) {
+  selectedEventToEdit.value = evt
+  showEditModal.value = true
+}
+
 function openReport(evt: EventListItem) {
   activeEvent.value = evt
   showReportModal.value = true
@@ -101,6 +125,71 @@ function openReport(evt: EventListItem) {
 function openSales(evt: EventListItem) {
   activeEvent.value = evt
   showSalesModal.value = true
+}
+
+function getSurveyUrl(evt: EventListItem): string {
+  if (evt.survey_url) return evt.survey_url
+  const identifier = evt.slug || evt.survey_token
+  return `https://kencanaindonesia.co.id/event/survei/${identifier}`
+}
+
+async function openDetail(evt: EventListItem) {
+  selectedEventForDetail.value = evt
+  showDetailModal.value = true
+  copiedDetailLink.value = false
+  copiedDetailCode.value = false
+
+  setTimeout(async () => {
+    if (detailQrCanvas.value) {
+      const url = getSurveyUrl(evt)
+      await QRCode.toCanvas(detailQrCanvas.value, url, {
+        width: 240,
+        margin: 2,
+        color: {
+          dark: '#0f172a',
+          light: '#ffffff',
+        },
+      })
+    }
+  }, 100)
+}
+
+function copyDetailLink(url: string) {
+  navigator.clipboard.writeText(url)
+  copiedDetailLink.value = true
+  setTimeout(() => {
+    copiedDetailLink.value = false
+  }, 2000)
+}
+
+function copyDetailCode(code: string) {
+  navigator.clipboard.writeText(code)
+  copiedDetailCode.value = true
+  setTimeout(() => {
+    copiedDetailCode.value = false
+  }, 2000)
+}
+
+async function downloadQrFromDetail(evt: EventListItem) {
+  try {
+    const url = getSurveyUrl(evt)
+    const dataUrl = await QRCode.toDataURL(url, {
+      width: 800,
+      margin: 2,
+      color: {
+        dark: '#0f172a',
+        light: '#ffffff',
+      },
+    })
+    const link = document.createElement('a')
+    link.download = `QR_SURVEI_${evt.code}.png`
+    link.href = dataUrl
+    document.body.appendChild(link)
+    link.click()
+    document.body.removeChild(link)
+  } catch (err) {
+    console.error('Failed to download QR code:', err)
+  }
 }
 
 async function handleDelete(evt: EventListItem) {
@@ -179,7 +268,7 @@ onMounted(() => {
 
         <button
           v-if="canCreate"
-          @click="showCreateModal = true"
+          @click="openCreate"
           class="inline-flex items-center px-3.5 py-2 rounded-xl text-xs font-semibold bg-[#E30613] hover:bg-red-700 text-white shadow-sm transition"
         >
           <Plus class="w-4 h-4 mr-1.5" />
@@ -225,7 +314,7 @@ onMounted(() => {
             class="w-full px-3 py-2 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl"
           >
             <option value="">Semua Tujuan</option>
-            <option value="sales">Sales</option>
+            <option value="sales">Sales (H+90)</option>
             <option value="awareness">Awareness</option>
             <option value="relationship">Relationship</option>
           </select>
@@ -290,6 +379,9 @@ onMounted(() => {
                 <div class="font-medium text-slate-700 dark:text-slate-300 truncate max-w-xs mt-0.5">
                   {{ evt.name }}
                 </div>
+                <div v-if="evt.slug" class="text-[10px] font-mono text-slate-400 truncate max-w-xs">
+                  /{{ evt.slug }}
+                </div>
               </td>
 
               <td class="p-3">
@@ -327,6 +419,25 @@ onMounted(() => {
 
               <td class="p-3">
                 <div class="flex items-center space-x-1.5">
+                  <!-- Detail Link & QR Survei Button -->
+                  <button
+                    @click="openDetail(evt)"
+                    class="p-1.5 rounded-lg text-indigo-600 dark:text-indigo-400 hover:bg-indigo-50 dark:hover:bg-indigo-950/40 transition"
+                    title="Detail Link & QR Survei"
+                  >
+                    <QrCode class="w-4 h-4" />
+                  </button>
+
+                  <!-- Edit Event & Slug Button -->
+                  <button
+                    v-if="canCreate"
+                    @click="openEdit(evt)"
+                    class="p-1.5 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 transition"
+                    title="Edit Event & Custom Slug"
+                  >
+                    <Edit class="w-3.5 h-3.5" />
+                  </button>
+
                   <!-- Evaluasi Button -->
                   <button
                     @click="router.push(`/events/dashboard?event_id=${evt.id}`)"
@@ -397,6 +508,7 @@ onMounted(() => {
     </div>
 
     <!-- Modals -->
+    <!-- Create Modal -->
     <EventCreateModal
       v-if="showCreateModal"
       :is-open="showCreateModal"
@@ -404,6 +516,16 @@ onMounted(() => {
       @created="loadData(1)"
     />
 
+    <!-- Edit Modal -->
+    <EventCreateModal
+      v-if="showEditModal"
+      :is-open="showEditModal"
+      :event="selectedEventToEdit"
+      @close="showEditModal = false"
+      @updated="loadData(currentPage)"
+    />
+
+    <!-- Report Modal -->
     <EventReportModal
       v-if="showReportModal"
       :is-open="showReportModal"
@@ -412,6 +534,7 @@ onMounted(() => {
       @saved="loadData(currentPage)"
     />
 
+    <!-- Sales Modal -->
     <EventSalesModal
       v-if="showSalesModal"
       :is-open="showSalesModal"
@@ -419,5 +542,111 @@ onMounted(() => {
       @close="showSalesModal = false"
       @saved="loadData(currentPage)"
     />
+
+    <!-- Detail Link & QR Survei Modal -->
+    <div
+      v-if="showDetailModal && selectedEventForDetail"
+      class="fixed inset-0 z-50 overflow-y-auto flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs"
+    >
+      <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl w-full max-w-lg shadow-2xl p-6">
+        <!-- Header -->
+        <div class="flex items-center justify-between pb-4 border-b border-slate-100 dark:border-slate-800 mb-5">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-[#E30613]">
+              Informasi Link & QR Survei
+            </span>
+            <h2 class="text-base font-bold text-slate-900 dark:text-slate-100">
+              Detail Survei Peserta Event
+            </h2>
+          </div>
+          <button
+            @click="showDetailModal = false"
+            class="p-1 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition"
+          >
+            <X class="w-5 h-5" />
+          </button>
+        </div>
+
+        <div class="space-y-4 text-xs">
+          <!-- Event Name & Code -->
+          <div class="p-3 bg-slate-50 dark:bg-slate-800/60 rounded-xl space-y-1.5 border border-slate-100 dark:border-slate-800">
+            <div class="flex items-center justify-between">
+              <span class="text-slate-500 font-medium">Nama Event:</span>
+              <span class="font-bold text-slate-900 dark:text-slate-100 text-right">{{ selectedEventForDetail.name }}</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="text-slate-500 font-medium">Kode Event:</span>
+              <div class="flex items-center space-x-1.5">
+                <span class="font-mono font-bold text-[#E30613] bg-red-50 dark:bg-red-950/40 px-2 py-0.5 rounded">
+                  {{ selectedEventForDetail.code }}
+                </span>
+                <button
+                  @click="copyDetailCode(selectedEventForDetail.code)"
+                  class="p-1 hover:bg-slate-200 dark:hover:bg-slate-700 rounded text-slate-500"
+                  title="Salin Kode"
+                >
+                  <Check v-if="copiedDetailCode" class="w-3.5 h-3.5 text-emerald-600" />
+                  <Copy v-else class="w-3.5 h-3.5" />
+                </button>
+              </div>
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="text-slate-500 font-medium">Cabang & Tanggal:</span>
+              <span class="text-slate-700 dark:text-slate-300">
+                {{ selectedEventForDetail.branch?.name }} • {{ selectedEventForDetail.event_date_formatted }}
+              </span>
+            </div>
+          </div>
+
+          <!-- Custom URL / Slug & Copy Link -->
+          <div class="space-y-1.5">
+            <label class="block font-semibold text-slate-700 dark:text-slate-300">
+              Custom URL Survei:
+            </label>
+            <div class="flex items-center space-x-2">
+              <div class="flex-1 px-3 py-2 bg-slate-50 dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 font-mono text-[11px] truncate text-slate-700 dark:text-slate-300">
+                {{ getSurveyUrl(selectedEventForDetail) }}
+              </div>
+              <button
+                @click="copyDetailLink(getSurveyUrl(selectedEventForDetail))"
+                class="px-3 py-2 rounded-xl text-xs font-semibold flex items-center space-x-1 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition shrink-0"
+              >
+                <Check v-if="copiedDetailLink" class="w-3.5 h-3.5 text-emerald-600" />
+                <Copy v-else class="w-3.5 h-3.5" />
+                <span>{{ copiedDetailLink ? 'Tersalin!' : 'Copy Link' }}</span>
+              </button>
+              <a
+                :href="getSurveyUrl(selectedEventForDetail)"
+                target="_blank"
+                class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 transition shrink-0"
+                title="Buka Survei di Tab Baru"
+              >
+                <ExternalLink class="w-4 h-4" />
+              </a>
+            </div>
+          </div>
+
+          <!-- Preview QR Code & Download -->
+          <div class="p-4 bg-slate-50 dark:bg-slate-800/40 rounded-xl border border-slate-200/80 dark:border-slate-700/60 flex flex-col items-center justify-center space-y-3">
+            <span class="text-[11px] font-semibold text-slate-500 uppercase tracking-wider">
+              Preview QR Code Meja Registrasi
+            </span>
+            <div class="bg-white p-3 rounded-2xl shadow-sm border border-slate-200">
+              <canvas ref="detailQrCanvas" class="w-52 h-52 block mx-auto"></canvas>
+            </div>
+            <p class="text-[10px] text-slate-400 text-center max-w-xs">
+              QR Code otomatis mengarah ke link survei resmi dengan slug event terbaru.
+            </p>
+            <button
+              @click="downloadQrFromDetail(selectedEventForDetail)"
+              class="w-full sm:w-auto px-5 py-2.5 rounded-xl text-xs font-semibold bg-[#E30613] hover:bg-red-700 text-white flex items-center justify-center space-x-2 shadow-sm transition"
+            >
+              <Download class="w-4 h-4" />
+              <span>Unduh QR Code (PNG)</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
   </div>
 </template>

@@ -21,6 +21,7 @@ class Event extends Model
     protected $fillable = [
         'code',
         'name',
+        'slug',
         'type',
         'event_date',
         'branch_id',
@@ -43,6 +44,10 @@ class Event extends Model
         'decision_stale_flag',
         'survey_token',
         'submitter_email',
+    ];
+
+    protected $appends = [
+        'survey_url',
     ];
 
     protected function casts(): array
@@ -70,13 +75,54 @@ class Event extends Model
             if (!empty($event->code)) {
                 $event->code = strtoupper(trim($event->code));
             }
+            if (empty($event->slug) && !empty($event->name)) {
+                $event->slug = static::generateUniqueSlug($event->name);
+            } elseif (!empty($event->slug)) {
+                $event->slug = Str::slug($event->slug);
+            }
         });
 
         static::updating(function (Event $event) {
             if (!empty($event->code)) {
                 $event->code = strtoupper(trim($event->code));
             }
+            if (!empty($event->slug)) {
+                $event->slug = Str::slug($event->slug);
+            } elseif (empty($event->slug) && !empty($event->name)) {
+                $event->slug = static::generateUniqueSlug($event->name, $event->id);
+            }
         });
+    }
+
+    /**
+     * Generate unique slug from event name.
+     */
+    public static function generateUniqueSlug(string $name, ?int $ignoreId = null): string
+    {
+        $base = Str::slug($name);
+        if (empty($base)) {
+            $base = 'event-' . Str::lower(Str::random(6));
+        }
+        $slug = $base;
+        $counter = 1;
+
+        while (static::where('slug', $slug)->when($ignoreId, fn ($q) => $q->where('id', '!=', $ignoreId))->exists()) {
+            $slug = "{$base}-{$counter}";
+            $counter++;
+        }
+
+        return $slug;
+    }
+
+    public function surveyUrl(): Attribute
+    {
+        return Attribute::make(
+            get: function () {
+                $frontendWebsiteUrl = config('app.frontend_url', 'http://localhost:3000');
+                $identifier = !empty($this->slug) ? $this->slug : $this->survey_token;
+                return rtrim($frontendWebsiteUrl, '/') . "/event/survei/{$identifier}";
+            }
+        );
     }
 
     public function portfolio(): Attribute

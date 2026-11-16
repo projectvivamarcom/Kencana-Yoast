@@ -23,8 +23,13 @@ import {
   Sparkles,
   HelpCircle,
   FileSpreadsheet,
-  Download
+  Download,
+  QrCode,
+  Copy,
+  Check,
+  X
 } from 'lucide-vue-next'
+import QRCode from 'qrcode'
 import { useAuthStore } from '../../stores/authStore'
 import { eventService, type DashboardData, type EventDetail, type EventEvaluation } from '../../services/eventService'
 import EventCreateModal from './components/EventCreateModal.vue'
@@ -59,6 +64,55 @@ async function handleExportSurveyExcel(eventId?: number, eventCode?: string) {
     alert(err?.response?.data?.message || 'Gagal mengekspor data survei ke Excel.')
   } finally {
     isExportingSurvey.value = false
+  }
+}
+
+const showQrPreviewModal = ref(false)
+const qrModalCanvas = ref<HTMLCanvasElement | null>(null)
+const copiedLink = ref(false)
+
+function copySurveyUrl(url: string) {
+  navigator.clipboard.writeText(url)
+  copiedLink.value = true
+  setTimeout(() => {
+    copiedLink.value = false
+  }, 2000)
+}
+
+function showQrModal(url: string) {
+  showQrPreviewModal.value = true
+  setTimeout(async () => {
+    if (qrModalCanvas.value) {
+      await QRCode.toCanvas(qrModalCanvas.value, url, {
+        width: 250,
+        margin: 2,
+        color: {
+          dark: '#0f172a',
+          light: '#ffffff',
+        },
+      })
+    }
+  }, 100)
+}
+
+async function downloadQrCode(url: string, code: string) {
+  try {
+    const dataUrl = await QRCode.toDataURL(url, {
+      width: 800,
+      margin: 2,
+      color: {
+        dark: '#0f172a',
+        light: '#ffffff',
+      },
+    })
+    const link = document.createElement('a')
+    link.download = `QR_SURVEI_${code}.png`
+    link.href = dataUrl
+    document.body.appendChild(link)
+    link.click()
+    document.body.removeChild(link)
+  } catch (err) {
+    console.error('Failed to download QR code:', err)
   }
 }
 
@@ -436,6 +490,62 @@ onMounted(() => {
             <span class="px-2.5 py-1 rounded-lg bg-white/80 dark:bg-slate-900/80 shadow-xs">
               Verifikasi Marketing: <strong>{{ dashboardData.selected_event.verification_status_label }}</strong>
             </span>
+          </div>
+        </div>
+
+        <!-- Card Custom URL & QR Survei Peserta Event -->
+        <div class="bg-white dark:bg-slate-800/90 rounded-2xl p-4 border border-slate-200/80 dark:border-slate-800 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div class="space-y-1 min-w-0">
+            <div class="flex items-center space-x-2">
+              <span class="text-[10px] font-bold uppercase tracking-wider text-[#E30613] bg-red-50 dark:bg-red-950/40 px-2 py-0.5 rounded">
+                Custom URL Survei
+              </span>
+              <span class="font-mono font-bold text-xs text-slate-800 dark:text-slate-200">
+                {{ dashboardData.selected_event.code }}
+              </span>
+            </div>
+            <div class="flex items-center space-x-2 pt-0.5">
+              <span class="text-xs font-mono text-slate-600 dark:text-slate-300 truncate max-w-lg">
+                {{ dashboardData.selected_event.survey_url || `https://kencanaindonesia.co.id/event/survei/${dashboardData.selected_event.slug || dashboardData.selected_event.survey_token}` }}
+              </span>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2 shrink-0">
+            <button
+              @click="copySurveyUrl(dashboardData.selected_event.survey_url || `https://kencanaindonesia.co.id/event/survei/${dashboardData.selected_event.slug || dashboardData.selected_event.survey_token}`)"
+              class="inline-flex items-center px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-700/80 hover:bg-slate-200 text-slate-700 dark:text-slate-200 transition"
+            >
+              <Check v-if="copiedLink" class="w-3.5 h-3.5 mr-1.5 text-emerald-600" />
+              <Copy v-else class="w-3.5 h-3.5 mr-1.5 text-slate-500" />
+              <span>{{ copiedLink ? 'Tersalin!' : 'Copy Link' }}</span>
+            </button>
+
+            <a
+              :href="dashboardData.selected_event.survey_url || `https://kencanaindonesia.co.id/event/survei/${dashboardData.selected_event.slug || dashboardData.selected_event.survey_token}`"
+              target="_blank"
+              class="inline-flex items-center px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-700/80 hover:bg-slate-200 text-slate-700 dark:text-slate-200 transition"
+              title="Buka Survei di Tab Baru"
+            >
+              <ExternalLink class="w-3.5 h-3.5 mr-1.5 text-slate-500" />
+              <span>Buka Link</span>
+            </a>
+
+            <button
+              @click="showQrModal(dashboardData.selected_event.survey_url || `https://kencanaindonesia.co.id/event/survei/${dashboardData.selected_event.slug || dashboardData.selected_event.survey_token}`)"
+              class="inline-flex items-center px-3 py-1.5 rounded-xl text-xs font-semibold bg-indigo-50 dark:bg-indigo-950/40 text-indigo-700 dark:text-indigo-300 border border-indigo-200 hover:bg-indigo-100 transition"
+            >
+              <QrCode class="w-3.5 h-3.5 mr-1.5" />
+              <span>Preview QR</span>
+            </button>
+
+            <button
+              @click="downloadQrCode(dashboardData.selected_event.survey_url || `https://kencanaindonesia.co.id/event/survei/${dashboardData.selected_event.slug || dashboardData.selected_event.survey_token}`, dashboardData.selected_event.code)"
+              class="inline-flex items-center px-3 py-1.5 rounded-xl text-xs font-semibold bg-[#E30613] hover:bg-red-700 text-white shadow-xs transition"
+            >
+              <Download class="w-3.5 h-3.5 mr-1.5" />
+              <span>Download QR</span>
+            </button>
           </div>
         </div>
 
@@ -895,5 +1005,57 @@ onMounted(() => {
       @close="showCreateModal = false"
       @created="fetchDashboard"
     />
+
+    <!-- Preview QR Code Modal -->
+    <div
+      v-if="showQrPreviewModal && dashboardData?.selected_event"
+      class="fixed inset-0 z-50 overflow-y-auto flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs"
+    >
+      <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl w-full max-w-sm shadow-2xl p-6 text-center space-y-4">
+        <div class="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800">
+          <div class="text-left">
+            <span class="text-[10px] font-bold uppercase tracking-wider text-[#E30613]">QR Code Survei</span>
+            <h3 class="text-sm font-bold text-slate-900 dark:text-slate-100 truncate max-w-[220px]">
+              {{ dashboardData.selected_event.name }}
+            </h3>
+          </div>
+          <button
+            @click="showQrPreviewModal = false"
+            class="p-1 rounded-lg text-slate-400 hover:text-slate-600 dark:hover:text-slate-200"
+          >
+            <X class="w-5 h-5" />
+          </button>
+        </div>
+
+        <div class="bg-white p-3 rounded-2xl shadow-sm border border-slate-200 inline-block">
+          <canvas ref="qrModalCanvas" class="w-52 h-52 block mx-auto"></canvas>
+        </div>
+
+        <div class="space-y-1">
+          <p class="font-mono text-xs font-bold text-slate-800 dark:text-slate-200">
+            {{ dashboardData.selected_event.code }}
+          </p>
+          <p class="text-[11px] font-mono text-slate-500 break-all px-2">
+            {{ dashboardData.selected_event.survey_url || `https://kencanaindonesia.co.id/event/survei/${dashboardData.selected_event.slug || dashboardData.selected_event.survey_token}` }}
+          </p>
+        </div>
+
+        <div class="pt-2 flex items-center justify-center space-x-2">
+          <button
+            @click="downloadQrCode(dashboardData.selected_event.survey_url || `https://kencanaindonesia.co.id/event/survei/${dashboardData.selected_event.slug || dashboardData.selected_event.survey_token}`, dashboardData.selected_event.code)"
+            class="px-4 py-2 rounded-xl text-xs font-semibold bg-[#E30613] hover:bg-red-700 text-white flex items-center space-x-1.5 shadow-sm transition"
+          >
+            <Download class="w-4 h-4" />
+            <span>Download PNG</span>
+          </button>
+          <button
+            @click="showQrPreviewModal = false"
+            class="px-4 py-2 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 text-slate-700 dark:text-slate-300 transition"
+          >
+            Tutup
+          </button>
+        </div>
+      </div>
+    </div>
   </div>
 </template>

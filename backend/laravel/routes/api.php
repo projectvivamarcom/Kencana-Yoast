@@ -679,6 +679,7 @@ Route::prefix('v1')->group(function () {
         // Master Events
         Route::get('/branches', [\App\Http\Controllers\Api\EventController::class, 'branches']);
         Route::get('/calendar', [\App\Http\Controllers\Api\EventController::class, 'calendar']);
+        Route::get('/check-slug', [\App\Http\Controllers\Api\EventController::class, 'checkSlug']);
         Route::get('/export', [\App\Http\Controllers\Api\EventController::class, 'export']);
         Route::get('/', [\App\Http\Controllers\Api\EventController::class, 'index']);
         Route::post('/', [\App\Http\Controllers\Api\EventController::class, 'store']);
