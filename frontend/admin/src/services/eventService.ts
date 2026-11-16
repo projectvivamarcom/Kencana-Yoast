@@ -288,25 +288,32 @@ export const eventService = {
     XLSX.utils.book_append_sheet(wb, wsSummary, 'Ringkasan Event')
 
     // Sheet 2: Data Respon Survei
-    const responseRows = responses.map((r, idx) => ({
+    const responseRows = responses.map((r: any, idx: number) => ({
       'No': idx + 1,
       'Waktu Submit': r.submitted_at,
       'Status Validasi': r.status_validasi,
-      'Spontaneous Brand Recall (Unaided)': r.unaided_brand_recall,
+      'Nama Responden': r.respondent_name || '-',
+      'Instansi / Perusahaan': r.respondent_organization || '-',
+      'No. Telepon / WhatsApp': r.respondent_phone || '-',
+      'Merek Paling Diingat (Unaided Recall)': r.unaided_brand_recall,
       'Sebut Brand Kencana?': r.brand_recalled_kencana,
+      'Hubungan dengan Kencana': r.relationship_status || '-',
+      'Status Kemitraan (Partner)': r.is_customer_or_partner,
+      'Kategori Pekerjaan / Instansi': r.occupation_category || '-',
       'Relevansi Audiens (Targeted)': r.audience_relevance,
-      'Status Kemitraan': r.is_customer_or_partner,
-      'Skor Hubungan Mitra (1-5)': r.relationship_score,
       'Pemahaman Sebelum (1-5)': r.awareness_before,
       'Pemahaman Sesudah (1-5)': r.awareness_after,
       'Uplift Pemahaman': r.awareness_uplift,
+      'Produk Paling Menarik': r.most_interesting_product || '-',
+      'Skor Hubungan Mitra (1-5)': r.relationship_score,
+      'Hal yang Sudah Baik / Perlu Diperbaiki': r.feedback || '-',
       'Catatan Anomali': r.anomaly_note,
     }))
 
     const wsResponses = responseRows.length > 0
       ? XLSX.utils.json_to_sheet(responseRows)
       : XLSX.utils.aoa_to_sheet([
-          ['No', 'Waktu Submit', 'Status Validasi', 'Spontaneous Brand Recall (Unaided)', 'Sebut Brand Kencana?', 'Relevansi Audiens (Targeted)', 'Status Kemitraan', 'Skor Hubungan Mitra (1-5)', 'Pemahaman Sebelum (1-5)', 'Pemahaman Sesudah (1-5)', 'Uplift Pemahaman', 'Catatan Anomali'],
+          ['No', 'Waktu Submit', 'Status Validasi', 'Nama Responden', 'Instansi / Perusahaan', 'No. Telepon / WhatsApp', 'Merek Paling Diingat (Unaided Recall)', 'Sebut Brand Kencana?', 'Hubungan dengan Kencana', 'Status Kemitraan (Partner)', 'Kategori Pekerjaan / Instansi', 'Relevansi Audiens (Targeted)', 'Pemahaman Sebelum (1-5)', 'Pemahaman Sesudah (1-5)', 'Uplift Pemahaman', 'Produk Paling Menarik', 'Skor Hubungan Mitra (1-5)', 'Hal yang Sudah Baik / Perlu Diperbaiki', 'Catatan Anomali'],
           ['Belum ada data respon survei yang tercatat untuk event ini.']
         ])
 
@@ -314,14 +321,21 @@ export const eventService = {
       { wch: 6 },
       { wch: 20 },
       { wch: 24 },
+      { wch: 24 },
+      { wch: 28 },
+      { wch: 22 },
       { wch: 36 },
       { wch: 22 },
       { wch: 26 },
       { wch: 24 },
-      { wch: 24 },
+      { wch: 28 },
+      { wch: 26 },
       { wch: 24 },
       { wch: 24 },
       { wch: 18 },
+      { wch: 28 },
+      { wch: 24 },
+      { wch: 36 },
       { wch: 32 },
     ]
 

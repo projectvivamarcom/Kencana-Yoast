@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref, onMounted } from 'vue'
 import { useRoute } from 'vue-router'
-import { CheckCircle2, AlertCircle, Building2, Calendar, MapPin, Sparkles, Send } from 'lucide-vue-next'
+import { CheckCircle2, AlertCircle, Calendar, MapPin, Sparkles, Send, ShieldCheck } from 'lucide-vue-next'
 
 const route = useRoute()
 const token = String(route.params.token || '')
@@ -16,21 +16,23 @@ const errorMessage = ref('')
 
 const form = ref({
   email: '',
+  unaided_brand_recall: '',
+  relationship_status: 'Customer/partner saat ini',
+  occupation_category: 'Distributor/toko',
+  awareness_before: 3,
+  awareness_after: 5,
+  most_interesting_product: '',
+  relationship_score: 5,
+  feedback: '',
   name: '',
   organization: 'Pribadi/Umum',
   phone: '',
-  unaided_brand_recall: '',
-  audience_relevance: true,
-  is_customer_or_partner: false,
-  relationship_score: 5,
-  awareness_before: 3,
-  awareness_after: 5,
 })
 
 useHead({
-  title: 'Survei Evaluasi Peserta Event ‹ PT Kencana Maju Bersama',
+  title: 'Survei Peserta Event ‹ PT Kencana Maju Bersama',
   meta: [
-    { name: 'description', content: 'Formulir kuesioner evaluasi dan kepuasan peserta event PT Kencana Maju Bersama.' },
+    { name: 'description', content: 'Formulir survei peserta evaluasi event PT Kencana Maju Bersama.' },
     { name: 'robots', content: 'noindex, nofollow' }
   ]
 })
@@ -62,15 +64,17 @@ async function submitSurvey() {
       method: 'POST',
       body: {
         email: form.value.email,
-        name: form.value.name,
-        organization: form.value.organization,
-        phone: form.value.phone,
         unaided_brand_recall: form.value.unaided_brand_recall,
-        audience_relevance: Boolean(form.value.audience_relevance),
-        is_customer_or_partner: Boolean(form.value.is_customer_or_partner),
-        relationship_score: Number(form.value.relationship_score),
+        relationship_status: form.value.relationship_status,
+        occupation_category: form.value.occupation_category,
         awareness_before: Number(form.value.awareness_before),
         awareness_after: Number(form.value.awareness_after),
+        most_interesting_product: form.value.most_interesting_product,
+        relationship_score: Number(form.value.relationship_score),
+        feedback: form.value.feedback,
+        name: form.value.name,
+        organization: form.value.organization || 'Pribadi/Umum',
+        phone: form.value.phone,
       }
     })
 
@@ -79,7 +83,7 @@ async function submitSurvey() {
       window.scrollTo({ top: 0, behavior: 'smooth' })
     }
   } catch (err: any) {
-    errorMessage.value = err?.data?.message || err?.message || 'Gagal mengirim survei. Pastikan email Anda valid dan coba lagi.'
+    errorMessage.value = err?.data?.message || err?.message || 'Gagal mengirim survei. Pastikan semua isian wajib telah lengkap.'
   } finally {
     submitting.value = false
   }
@@ -91,25 +95,13 @@ onMounted(() => {
 </script>
 
 <template>
-  <div class="min-h-screen bg-slate-50 text-slate-800 font-sans py-8 px-4 sm:px-6 lg:px-8">
-    <div class="max-w-xl mx-auto">
-      <!-- Brand Header -->
-      <div class="text-center mb-6">
-        <div class="inline-flex items-center space-x-2 px-3 py-1 bg-red-100 text-[#E30613] rounded-full text-xs font-bold tracking-wide uppercase mb-2">
-          PT Kencana Maju Bersama
-        </div>
-        <h1 class="text-2xl font-black text-slate-900 tracking-tight">
-          Kuesioner Evaluasi Event
-        </h1>
-        <p class="text-xs text-slate-500 mt-1 max-w-md mx-auto">
-          Terima kasih telah hadir! Mohon luangkan waktu 1–2 menit untuk mengisi survei singkat di bawah ini.
-        </p>
-      </div>
+  <div class="min-h-screen bg-slate-100 text-slate-800 font-sans py-8 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-2xl mx-auto space-y-4">
 
       <!-- Loading State -->
-      <div v-if="loading" class="bg-white rounded-2xl p-8 border border-slate-200 text-center text-slate-400 shadow-sm">
+      <div v-if="loading" class="bg-white rounded-2xl p-10 border border-slate-200 text-center text-slate-500 shadow-sm">
         <div class="w-8 h-8 border-3 border-[#E30613] border-t-transparent rounded-full animate-spin mx-auto mb-3"></div>
-        <p class="text-xs">Menyiapkan formulir event...</p>
+        <p class="text-xs">Menyiapkan formulir survei event...</p>
       </div>
 
       <!-- Not Found State -->
@@ -119,246 +111,328 @@ onMounted(() => {
         </div>
         <h2 class="text-base font-bold text-slate-900">Tautan Survei Tidak Ditemukan</h2>
         <p class="text-xs text-slate-500 max-w-sm mx-auto">
-          Tautan survei ini tidak valid atau telah kedaluwarsa. Silakan tanyakan kepada panitia event Marketing Kencana.
+          Tautan survei ini tidak valid atau event tidak ditemukan. Silakan hubungi panitia registrasi event Marketing Kencana.
         </p>
       </div>
 
       <!-- Success State -->
-      <div v-else-if="submitted" class="bg-white rounded-2xl p-8 border border-slate-200 text-center shadow-sm space-y-4">
+      <div v-else-if="submitted" class="bg-white rounded-2xl p-8 sm:p-10 border border-slate-200 text-center shadow-sm space-y-4">
         <div class="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto shadow-sm">
           <CheckCircle2 class="w-8 h-8" />
         </div>
         <h2 class="text-xl font-bold text-slate-900">Terima Kasih Banyak!</h2>
         <p class="text-xs text-slate-600 max-w-md mx-auto leading-relaxed">
-          Tanggapan Anda untuk event <strong class="text-slate-900">{{ eventData?.name }}</strong> telah berhasil kami catat. Masukan Anda sangat berharga bagi peningkatan layanan dan inovasi Kencana ke depan.
+          Tanggapan Anda untuk event <strong class="text-slate-900">{{ eventData?.name }}</strong> (Kode: {{ eventData?.code }}) telah berhasil kami catat. Masukan Anda sangat berharga bagi evaluasi dan peningkatan layanan Kencana.
         </p>
-        <div class="pt-4 border-t border-slate-100 text-[11px] text-slate-400">
-          PT Kencana Maju Bersama · Ahlinya Baja Ringan
+        <div class="pt-6 border-t border-slate-100 text-[11px] text-slate-400">
+          PT Kencana Maju Bersama · Ahlinya Rangka Atap &amp; Baja Ringan
         </div>
       </div>
 
-      <!-- Form Content -->
-      <div v-else class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
-        <!-- Event Summary Badge -->
-        <div class="bg-gradient-to-r from-slate-900 to-slate-800 text-white p-5">
-          <div class="flex items-center space-x-2 text-[10px] font-bold uppercase tracking-wider text-red-400 mb-1">
-            <Sparkles class="w-3.5 h-3.5" />
-            <span>{{ eventData?.type_label }}</span>
+      <!-- Survey Form -->
+      <form v-else @submit.prevent="submitSurvey" class="space-y-4">
+
+        <!-- Header Card -->
+        <div class="bg-white rounded-2xl border-t-8 border-t-[#E30613] border border-slate-200 shadow-sm p-6 sm:p-7 space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="inline-flex items-center px-2.5 py-1 bg-red-50 text-[#E30613] rounded-full text-[11px] font-bold tracking-wide uppercase">
+              PT Kencana Maju Bersama
+            </span>
+            <span class="text-[11px] font-mono font-bold text-slate-500 bg-slate-100 px-2 py-0.5 rounded">
+              {{ eventData?.code }}
+            </span>
           </div>
-          <h2 class="text-base font-bold text-white">{{ eventData?.name }}</h2>
-          <div class="flex flex-wrap items-center gap-3 text-xs text-slate-300 mt-2">
+
+          <h1 class="text-2xl font-black text-slate-900 tracking-tight">
+            Survei Peserta Event
+          </h1>
+
+          <p class="text-xs text-slate-600 leading-relaxed">
+            Gunakan Kode Event yang diberikan panitia. Email akun direkam untuk mencegah respons ganda. Nama, instansi, dan kontak disimpan pada workbook respons; dashboard menerima analitik tanpa identitas.
+          </p>
+
+          <!-- Event metadata pill -->
+          <div class="flex flex-wrap items-center gap-3 text-[11px] text-slate-500 pt-2 border-t border-slate-100">
+            <span class="font-semibold text-slate-800">{{ eventData?.name }}</span>
             <span class="flex items-center"><Calendar class="w-3.5 h-3.5 mr-1 text-slate-400" /> {{ eventData?.event_date_formatted }}</span>
             <span class="flex items-center"><MapPin class="w-3.5 h-3.5 mr-1 text-slate-400" /> {{ eventData?.location }}</span>
           </div>
+
+          <div class="text-[11px] text-rose-600 font-medium pt-1">
+            * Menunjukkan pertanyaan yang wajib diisi
+          </div>
         </div>
 
-        <form @submit.prevent="submitSurvey" class="p-6 space-y-6 text-xs">
-          <!-- Error Alert -->
-          <div v-if="errorMessage" class="p-3 bg-rose-50 text-rose-700 rounded-xl border border-rose-200 text-xs font-medium">
-            {{ errorMessage }}
+        <!-- Error Alert -->
+        <div v-if="errorMessage" class="p-4 bg-rose-50 text-rose-700 rounded-2xl border border-rose-200 text-xs font-medium flex items-start space-x-2">
+          <AlertCircle class="w-4 h-4 shrink-0 mt-0.5" />
+          <span>{{ errorMessage }}</span>
+        </div>
+
+        <!-- Q1: Email -->
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 space-y-2">
+          <label class="block font-bold text-slate-900 text-xs">
+            Email <span class="text-rose-500">*</span>
+          </label>
+          <p class="text-[11px] text-slate-500">
+            Email dicatat untuk verifikasi respons yang valid dan mencegah pengisian ganda.
+          </p>
+          <input
+            v-model="form.email"
+            type="email"
+            required
+            placeholder="nama@email.com"
+            class="w-full sm:max-w-md px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-[#E30613]/20 focus:border-[#E30613] outline-none text-xs"
+          />
+        </div>
+
+        <!-- Q2: Unaided Brand Recall -->
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 space-y-2">
+          <label class="block font-bold text-slate-900 text-xs leading-snug">
+            Tuliskan satu nama merek yang paling Anda ingat dari event ini. <span class="text-rose-500">*</span>
+          </label>
+          <p class="text-[11px] text-slate-500">
+            Tulis tanpa melihat materi event. Jika tidak ingat, tulis <em>Tidak ingat</em>.
+          </p>
+          <input
+            v-model="form.unaided_brand_recall"
+            type="text"
+            required
+            placeholder="Jawaban Anda"
+            class="w-full sm:max-w-md px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-[#E30613]/20 focus:border-[#E30613] outline-none text-xs"
+          />
+        </div>
+
+        <!-- Q3: Kode Event -->
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 space-y-2">
+          <label class="block font-bold text-slate-900 text-xs leading-snug">
+            Kode Event <span class="text-rose-500">*</span>
+          </label>
+          <p class="text-[11px] text-slate-500">
+            Terisi otomatis dari QR. Mohon jangan diubah.
+          </p>
+          <div class="inline-flex items-center px-4 py-2 bg-slate-100 border border-slate-200 rounded-xl font-mono font-bold text-slate-800 text-xs">
+            <ShieldCheck class="w-4 h-4 mr-1.5 text-emerald-600" />
+            <span>{{ eventData?.code }}</span>
           </div>
+        </div>
 
-          <!-- Section 1: Profil Peserta -->
-          <div class="space-y-3">
-            <h3 class="font-bold text-slate-900 text-sm pb-1.5 border-b border-slate-100">
-              1. Identitas Responden
-            </h3>
-
-            <div>
-              <label class="block font-semibold text-slate-700 mb-1">
-                Alamat Email <span class="text-rose-500">*</span>
-              </label>
-              <input
-                v-model="form.email"
-                type="email"
-                required
-                placeholder="nama@email.com"
-                class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-[#E30613]/20 focus:border-[#E30613] outline-none"
-              />
-              <span class="text-[10px] text-slate-400 mt-0.5 block">
-                Digunakan untuk verifikasi validitas kuota survei peserta.
-              </span>
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <div>
-                <label class="block font-semibold text-slate-700 mb-1">
-                  Nama Lengkap
-                </label>
-                <input
-                  v-model="form.name"
-                  type="text"
-                  placeholder="Nama Anda"
-                  class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-[#E30613]/20 focus:border-[#E30613] outline-none"
-                />
-              </div>
-
-              <div>
-                <label class="block font-semibold text-slate-700 mb-1">
-                  Nomor HP / WhatsApp
-                </label>
-                <input
-                  v-model="form.phone"
-                  type="tel"
-                  placeholder="0812xxxxxxx"
-                  class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-[#E30613]/20 focus:border-[#E30613] outline-none"
-                />
-              </div>
-            </div>
-
-            <div>
-              <label class="block font-semibold text-slate-700 mb-1">
-                Instansi / Nama Toko / Usaha <span class="text-rose-500">*</span>
-              </label>
-              <input
-                v-model="form.organization"
-                type="text"
-                required
-                placeholder="Contoh: Toko Besi Jaya / PT Cahaya Abadi / Pribadi"
-                class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-[#E30613]/20 focus:border-[#E30613] outline-none"
-              />
-            </div>
-          </div>
-
-          <!-- Section 2: Pertanyaan Recall Merek (Unaided / Tanpa Bantuan) -->
-          <div class="space-y-3 pt-2">
-            <h3 class="font-bold text-slate-900 text-sm pb-1.5 border-b border-slate-100">
-              2. Mengingat Merek (Brand Recall)
-            </h3>
-
-            <div>
-              <label class="block font-semibold text-slate-700 mb-1 leading-snug">
-                Saat mendengar tentang produk rangka atap / baja ringan / genteng metal di Indonesia, merek apa yang paling pertama kali terlintas di ingatan Anda?
-              </label>
-              <input
-                v-model="form.unaided_brand_recall"
-                type="text"
-                placeholder="Tuliskan nama merek yang pertama Anda ingat..."
-                class="w-full px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-[#E30613]/20 focus:border-[#E30613] outline-none text-xs"
-              />
-              <span class="text-[10px] text-slate-400 mt-1 block">
-                Mohon sebutkan nama merek secara spontan sesuai ingatan Anda.
-              </span>
-            </div>
-          </div>
-
-          <!-- Section 3: Relevansi & Kemitraan -->
-          <div class="space-y-4 pt-2">
-            <h3 class="font-bold text-slate-900 text-sm pb-1.5 border-b border-slate-100">
-              3. Profil Kemitraan & Relevansi
-            </h3>
-
-            <div>
-              <label class="block font-semibold text-slate-700 mb-2 leading-snug">
-                Apakah bidang pekerjaan atau usaha Anda berkaitan dengan konstruksi, toko bangunan, aplikator/tukang baja ringan, arsitek/konsultan, atau proyek bangunan?
-              </label>
-              <div class="flex items-center space-x-4">
-                <label class="flex items-center space-x-2 cursor-pointer">
-                  <input type="radio" :value="true" v-model="form.audience_relevance" class="text-[#E30613] focus:ring-[#E30613]" />
-                  <span>Ya, berkaitan langsung</span>
-                </label>
-                <label class="flex items-center space-x-2 cursor-pointer">
-                  <input type="radio" :value="false" v-model="form.audience_relevance" class="text-[#E30613] focus:ring-[#E30613]" />
-                  <span>Tidak / Umum</span>
-                </label>
-              </div>
-            </div>
-
-            <div>
-              <label class="block font-semibold text-slate-700 mb-2 leading-snug">
-                Apakah Anda saat ini sudah menjadi pelanggan, mitra toko, atau pengguna produk Kencana?
-              </label>
-              <div class="flex items-center space-x-4">
-                <label class="flex items-center space-x-2 cursor-pointer">
-                  <input type="radio" :value="true" v-model="form.is_customer_or_partner" class="text-[#E30613] focus:ring-[#E30613]" />
-                  <span>Ya, sudah menjadi pelanggan / mitra</span>
-                </label>
-                <label class="flex items-center space-x-2 cursor-pointer">
-                  <input type="radio" :value="false" v-model="form.is_customer_or_partner" class="text-[#E30613] focus:ring-[#E30613]" />
-                  <span>Belum / Baru mengenal</span>
-                </label>
-              </div>
-            </div>
-          </div>
-
-          <!-- Section 4: Evaluasi & Uplift Persepsi -->
-          <div class="space-y-4 pt-2">
-            <h3 class="font-bold text-slate-900 text-sm pb-1.5 border-b border-slate-100">
-              4. Penilaian Kualitas & Kepuasan
-            </h3>
-
-            <div>
-              <label class="block font-semibold text-slate-700 mb-1 leading-snug">
-                Bagaimana penilaian Anda terhadap kualitas kerjasama dan layanan produk Kencana? (Skala 1 s/d 5):
-              </label>
-              <div class="flex items-center justify-between gap-1 p-2 bg-slate-50 rounded-xl">
-                <label v-for="num in [1, 2, 3, 4, 5]" :key="num" class="flex-1 text-center cursor-pointer">
-                  <input
-                    type="radio"
-                    :value="num"
-                    v-model.number="form.relationship_score"
-                    class="sr-only peer"
-                  />
-                  <div class="py-2 rounded-lg peer-checked:bg-[#E30613] peer-checked:text-white font-bold text-xs hover:bg-slate-200 transition">
-                    ★ {{ num }}
-                  </div>
-                </label>
-              </div>
-              <div class="flex justify-between text-[10px] text-slate-400 px-1 mt-1">
-                <span>1: Sangat Kurang</span>
-                <span>5: Sangat Memuaskan</span>
-              </div>
-            </div>
-
-            <!-- Uplift Pertanyaan Sebelum vs Sesudah -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 p-3 bg-slate-50 rounded-xl border border-slate-100">
-              <div>
-                <label class="block font-semibold text-slate-700 mb-1 text-[11px]">
-                  Tingkat pemahaman produk Kencana <strong>SEBELUM</strong> acara:
-                </label>
-                <select
-                  v-model.number="form.awareness_before"
-                  class="w-full px-2.5 py-1.5 bg-white border border-slate-200 rounded-lg text-xs"
-                >
-                  <option :value="1">1 - Kurang Tahu</option>
-                  <option :value="2">2 - Cukup Tahu</option>
-                  <option :value="3">3 - Mengetahui Sedang</option>
-                  <option :value="4">4 - Mengerti Baik</option>
-                  <option :value="5">5 - Sangat Paham</option>
-                </select>
-              </div>
-
-              <div>
-                <label class="block font-semibold text-slate-700 mb-1 text-[11px]">
-                  Tingkat pemahaman produk Kencana <strong>SESUDAH</strong> acara:
-                </label>
-                <select
-                  v-model.number="form.awareness_after"
-                  class="w-full px-2.5 py-1.5 bg-white border border-slate-200 rounded-lg text-xs font-bold text-[#E30613]"
-                >
-                  <option :value="1">1 - Kurang Tahu</option>
-                  <option :value="2">2 - Cukup Tahu</option>
-                  <option :value="3">3 - Mengetahui Sedang</option>
-                  <option :value="4">4 - Mengerti Baik</option>
-                  <option :value="5">5 - Sangat Paham</option>
-                </select>
-              </div>
-            </div>
-          </div>
-
-          <!-- Submit Button -->
-          <div class="pt-4 border-t border-slate-100">
-            <button
-              type="submit"
-              :disabled="submitting"
-              class="w-full flex items-center justify-center space-x-2 py-3 px-4 bg-[#E30613] hover:bg-red-700 text-white rounded-xl text-xs font-bold tracking-wide uppercase shadow-md transition disabled:opacity-50"
+        <!-- Q4: Hubungan dengan Kencana -->
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 space-y-3">
+          <label class="block font-bold text-slate-900 text-xs leading-snug">
+            Apa hubungan Anda dengan Kencana? <span class="text-rose-500">*</span>
+          </label>
+          <div class="space-y-2.5 pt-1">
+            <label
+              v-for="opt in [
+                'Customer/partner saat ini',
+                'Calon customer',
+                'Belum memiliki hubungan'
+              ]"
+              :key="opt"
+              class="flex items-center space-x-3 p-2.5 rounded-xl hover:bg-slate-50 border border-transparent hover:border-slate-200 cursor-pointer transition text-xs"
+              :class="form.relationship_status === opt ? 'bg-red-50/60 border-red-200 text-slate-900 font-semibold' : 'text-slate-700'"
             >
-              <Send class="w-4 h-4" />
-              <span>{{ submitting ? 'Mengirim Jawaban...' : 'Kirim Jawaban Survei' }}</span>
-            </button>
+              <input
+                type="radio"
+                name="relationship_status"
+                :value="opt"
+                v-model="form.relationship_status"
+                class="w-4 h-4 text-[#E30613] focus:ring-[#E30613]"
+              />
+              <span>{{ opt }}</span>
+            </label>
           </div>
-        </form>
-      </div>
+        </div>
+
+        <!-- Q5: Kategori Pekerjaan / Instansi -->
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 space-y-3">
+          <label class="block font-bold text-slate-900 text-xs leading-snug">
+            Kategori pekerjaan atau instansi Anda? <span class="text-rose-500">*</span>
+          </label>
+          <div class="space-y-2.5 pt-1">
+            <label
+              v-for="cat in [
+                'Distributor/toko',
+                'Kontraktor/aplikator',
+                'Konsultan/arsitek',
+                'Developer/pemilik proyek',
+                'Asosiasi/partner strategis',
+                'Umum/lainnya'
+              ]"
+              :key="cat"
+              class="flex items-center space-x-3 p-2.5 rounded-xl hover:bg-slate-50 border border-transparent hover:border-slate-200 cursor-pointer transition text-xs"
+              :class="form.occupation_category === cat ? 'bg-red-50/60 border-red-200 text-slate-900 font-semibold' : 'text-slate-700'"
+            >
+              <input
+                type="radio"
+                name="occupation_category"
+                :value="cat"
+                v-model="form.occupation_category"
+                class="w-4 h-4 text-[#E30613] focus:ring-[#E30613]"
+              />
+              <span>{{ cat }}</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Q6: Pemahaman SEBELUM Event -->
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 space-y-4">
+          <label class="block font-bold text-slate-900 text-xs leading-snug">
+            Sebelum event ini, seberapa mengenal Anda terhadap Kencana? <span class="text-rose-500">*</span>
+          </label>
+
+          <div class="flex items-center justify-between gap-1 sm:gap-2 pt-2">
+            <span class="text-[11px] text-slate-500 w-24 text-left">Belum mengenal</span>
+            <div class="flex items-center justify-center gap-2 sm:gap-4 flex-1">
+              <label v-for="num in [1, 2, 3, 4, 5]" :key="'before-' + num" class="text-center cursor-pointer">
+                <div class="text-[11px] font-bold text-slate-500 mb-1">{{ num }}</div>
+                <input
+                  type="radio"
+                  name="awareness_before"
+                  :value="num"
+                  v-model.number="form.awareness_before"
+                  class="w-4 h-4 text-[#E30613] focus:ring-[#E30613]"
+                />
+              </label>
+            </div>
+            <span class="text-[11px] text-slate-500 w-24 text-right">Sangat mengenal</span>
+          </div>
+        </div>
+
+        <!-- Q7: Pemahaman SESUDAH Event -->
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 space-y-4">
+          <label class="block font-bold text-slate-900 text-xs leading-snug">
+            Setelah event ini, seberapa mengenal Anda terhadap Kencana dan produknya? <span class="text-rose-500">*</span>
+          </label>
+
+          <div class="flex items-center justify-between gap-1 sm:gap-2 pt-2">
+            <span class="text-[11px] text-slate-500 w-24 text-left">Belum mengenal</span>
+            <div class="flex items-center justify-center gap-2 sm:gap-4 flex-1">
+              <label v-for="num in [1, 2, 3, 4, 5]" :key="'after-' + num" class="text-center cursor-pointer">
+                <div class="text-[11px] font-bold text-slate-500 mb-1">{{ num }}</div>
+                <input
+                  type="radio"
+                  name="awareness_after"
+                  :value="num"
+                  v-model.number="form.awareness_after"
+                  class="w-4 h-4 text-[#E30613] focus:ring-[#E30613]"
+                />
+              </label>
+            </div>
+            <span class="text-[11px] text-slate-500 w-24 text-right">Sangat mengenal</span>
+          </div>
+        </div>
+
+        <!-- Q8: Produk Paling Menarik -->
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 space-y-2">
+          <label class="block font-bold text-slate-900 text-xs leading-snug">
+            Tuliskan satu produk yang paling menarik dari event ini menurut anda?
+          </label>
+          <input
+            v-model="form.most_interesting_product"
+            type="text"
+            placeholder="Jawaban Anda"
+            class="w-full sm:max-w-md px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-[#E30613]/20 focus:border-[#E30613] outline-none text-xs"
+          />
+        </div>
+
+        <!-- Q9: Hubungan Kemitraan Kencana -->
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 space-y-4">
+          <label class="block font-bold text-slate-900 text-xs leading-snug">
+            Event ini membantu menjaga atau meningkatkan hubungan saya dengan Kencana.
+          </label>
+
+          <div class="flex items-center justify-between gap-1 sm:gap-2 pt-2">
+            <span class="text-[11px] text-slate-500 w-24 text-left">Sangat tidak setuju</span>
+            <div class="flex items-center justify-center gap-2 sm:gap-4 flex-1">
+              <label v-for="num in [1, 2, 3, 4, 5]" :key="'rel-' + num" class="text-center cursor-pointer">
+                <div class="text-[11px] font-bold text-slate-500 mb-1">{{ num }}</div>
+                <input
+                  type="radio"
+                  name="relationship_score"
+                  :value="num"
+                  v-model.number="form.relationship_score"
+                  class="w-4 h-4 text-[#E30613] focus:ring-[#E30613]"
+                />
+              </label>
+            </div>
+            <span class="text-[11px] text-slate-500 w-24 text-right">Sangat setuju</span>
+          </div>
+        </div>
+
+        <!-- Q10: Hal Baik / Perlu Diperbaiki -->
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 space-y-2">
+          <label class="block font-bold text-slate-900 text-xs leading-snug">
+            Apa satu hal yang sudah baik atau perlu kami perbaiki? <span class="text-rose-500">*</span>
+          </label>
+          <textarea
+            v-model="form.feedback"
+            required
+            rows="3"
+            placeholder="Jawaban Anda..."
+            class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-[#E30613]/20 focus:border-[#E30613] outline-none text-xs"
+          ></textarea>
+        </div>
+
+        <!-- Q11: Nama -->
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 space-y-2">
+          <label class="block font-bold text-slate-900 text-xs">
+            Nama <span class="text-rose-500">*</span>
+          </label>
+          <input
+            v-model="form.name"
+            type="text"
+            required
+            placeholder="Jawaban Anda"
+            class="w-full sm:max-w-md px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-[#E30613]/20 focus:border-[#E30613] outline-none text-xs"
+          />
+        </div>
+
+        <!-- Q12: Instansi / Perusahaan / Komunitas -->
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 space-y-2">
+          <label class="block font-bold text-slate-900 text-xs leading-snug">
+            Nama Instansi/Perusahaan/Komunitas <span class="text-rose-500">*</span>
+          </label>
+          <p class="text-[11px] text-slate-500">
+            Jika tidak mewakili organisasi, isi <em>Pribadi/Umum</em>.
+          </p>
+          <input
+            v-model="form.organization"
+            type="text"
+            required
+            placeholder="Pribadi/Umum"
+            class="w-full sm:max-w-md px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-[#E30613]/20 focus:border-[#E30613] outline-none text-xs"
+          />
+        </div>
+
+        <!-- Q13: Nomor WhatsApp -->
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 space-y-2">
+          <label class="block font-bold text-slate-900 text-xs">
+            Nomor Telepon/WhatsApp <span class="text-rose-500">*</span>
+          </label>
+          <input
+            v-model="form.phone"
+            type="tel"
+            required
+            placeholder="0812xxxxxxx"
+            class="w-full sm:max-w-md px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-[#E30613]/20 focus:border-[#E30613] outline-none text-xs"
+          />
+        </div>
+
+        <!-- Submit Button -->
+        <div class="pt-2">
+          <button
+            type="submit"
+            :disabled="submitting"
+            class="w-full sm:w-auto inline-flex items-center justify-center space-x-2 py-3 px-8 bg-[#E30613] hover:bg-red-700 text-white rounded-xl text-xs font-bold tracking-wide uppercase shadow-md transition disabled:opacity-50 cursor-pointer"
+          >
+            <Send class="w-4 h-4" />
+            <span>{{ submitting ? 'Mengirim Jawaban...' : 'Kirim' }}</span>
+          </button>
+        </div>
+
+      </form>
     </div>
   </div>
 </template>

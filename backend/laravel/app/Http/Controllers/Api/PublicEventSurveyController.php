@@ -55,24 +55,29 @@ class PublicEventSurveyController extends Controller
         $validated = $request->validate([
             'email' => ['required', 'email', 'max:255'],
             'name' => ['nullable', 'string', 'max:255'],
-            'organization' => ['required', 'string', 'max:255'],
+            'organization' => ['nullable', 'string', 'max:255'],
             'phone' => ['nullable', 'string', 'max:50'],
             'unaided_brand_recall' => ['nullable', 'string', 'max:255'],
-            'audience_relevance' => ['required', 'boolean'],
-            'is_customer_or_partner' => ['required', 'boolean'],
+            'relationship_status' => ['nullable', 'string', 'max:255'],
+            'occupation_category' => ['nullable', 'string', 'max:255'],
+            'audience_relevance' => ['nullable', 'boolean'],
+            'is_customer_or_partner' => ['nullable', 'boolean'],
             'relationship_score' => ['required', 'integer', 'between:1,5'],
             'awareness_before' => ['required', 'integer', 'between:1,5'],
             'awareness_after' => ['required', 'integer', 'between:1,5'],
+            'most_interesting_product' => ['nullable', 'string', 'max:255'],
+            'feedback' => ['nullable', 'string', 'max:1000'],
         ]);
 
         $email = strtolower(trim($validated['email']));
+        $org = !empty($validated['organization']) ? trim($validated['organization']) : 'Pribadi/Umum';
 
         // 1. Save or update respondent identity in isolated table
         Respondent::updateOrCreate(
             ['email' => $email],
             [
                 'name' => $validated['name'] ?? null,
-                'organization' => $validated['organization'],
+                'organization' => $org,
                 'phone' => $validated['phone'] ?? null,
             ]
         );
@@ -102,10 +107,26 @@ class PublicEventSurveyController extends Controller
         }
 
         // Check brand recall text (INSTRUMEN RECALL_V2)
-        $recallText = $validated['unaided_brand_recall'] ?? '';
+        $recallText = trim($validated['unaided_brand_recall'] ?? '');
         $isKencana = (bool) preg_match('/\b(kencana|kencana\s*truss|pt\s*kencana)\b/i', $recallText);
 
-        // 4. Save response (anonymized answers)
+        // Map Hubungan Kencana (Customer/partner vs Calon vs Belum)
+        $relStatus = $validated['relationship_status'] ?? null;
+        if ($relStatus !== null) {
+            $isCustomerOrPartner = ($relStatus === 'Customer/partner saat ini');
+        } else {
+            $isCustomerOrPartner = (bool) ($validated['is_customer_or_partner'] ?? false);
+        }
+
+        // Map Kategori Pekerjaan / Instansi (Audience relevance)
+        $occCategory = $validated['occupation_category'] ?? null;
+        if ($occCategory !== null) {
+            $audienceRelevance = ($occCategory !== 'Umum/lainnya');
+        } else {
+            $audienceRelevance = (bool) ($validated['audience_relevance'] ?? true);
+        }
+
+        // 4. Save response (anonymized answers + analytical tags)
         $surveyResponse = SurveyResponse::create([
             'event_id' => $event->id,
             'email_hash' => $emailHash,
@@ -113,12 +134,19 @@ class PublicEventSurveyController extends Controller
             'answers' => [
                 'unaided_brand_recall' => $recallText,
                 'brand_recalled_kencana' => $isKencana,
-                'audience_relevance' => (bool) $validated['audience_relevance'],
-                'is_customer_or_partner' => (bool) $validated['is_customer_or_partner'],
-                'relationship_score' => (int) $validated['relationship_score'],
+                'relationship_status' => $relStatus,
+                'is_customer_or_partner' => $isCustomerOrPartner,
+                'occupation_category' => $occCategory,
+                'audience_relevance' => $audienceRelevance,
                 'awareness_before' => (int) $validated['awareness_before'],
                 'awareness_after' => (int) $validated['awareness_after'],
                 'awareness_uplift' => (int) $validated['awareness_after'] - (int) $validated['awareness_before'],
+                'most_interesting_product' => trim($validated['most_interesting_product'] ?? ''),
+                'relationship_score' => (int) $validated['relationship_score'],
+                'feedback' => trim($validated['feedback'] ?? ''),
+                'respondent_name' => $validated['name'] ?? null,
+                'respondent_organization' => $org,
+                'respondent_phone' => $validated['phone'] ?? null,
             ],
             'anomaly_flags' => $anomalyFlags,
             'submitted_at' => now(),
