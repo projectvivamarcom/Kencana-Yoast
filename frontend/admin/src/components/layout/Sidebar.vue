@@ -595,7 +595,10 @@ const roleBadgeColor = computed(() => {
       <!-- Section: Budget Marketing Kencana -->
       <div v-if="!authStore.isSocmedOnlyUser && !authStore.isEventOnlyUser && (authStore.hasPermission('budget.view') || authStore.isSuperAdmin || authStore.isBudgetAdmin || authStore.isBranding)">
         <p class="text-[10px] font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400 px-3 mb-1 flex items-center justify-between">
-          <span>Budget Marketing</span>
+          <span class="flex items-center space-x-1.5">
+            <Wallet class="w-3.5 h-3.5" />
+            <span>Budget Marketing</span>
+          </span>
           <span class="text-[9px] px-1.5 py-0.2 rounded font-mono bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300">Budget</span>
         </p>
         <ul class="space-y-1">
@@ -732,8 +735,11 @@ const roleBadgeColor = computed(() => {
       <!-- Section: Event Marketing Kencana -->
       <div v-if="!authStore.isSocmedOnlyUser && (authStore.hasPermission('events.view') || authStore.hasRole(['super_admin', 'admin', 'event_pic', 'event_marketing', 'event_direksi']))">
         <p class="text-[10px] font-bold uppercase tracking-wider text-[#E30613] dark:text-red-400 px-3 mb-1 flex items-center justify-between">
-          <span>Event Marketing</span>
-          <span class="text-[9px] px-1.5 py-0.2 rounded font-mono bg-red-100 dark:bg-red-950/60 text-[#E30613]">Event</span>
+          <span class="flex items-center space-x-1.5">
+            <CalendarCheck class="w-3.5 h-3.5" />
+            <span>Event Marketing</span>
+          </span>
+          <span class="text-[9px] px-1.5 py-0.2 rounded font-mono bg-red-100 dark:bg-red-950/60 text-[#E30613] dark:text-red-400">Event</span>
         </p>
         <ul class="space-y-1">
           <!-- 1. Dashboard Evaluasi (Sheet 04) -->
@@ -750,7 +756,7 @@ const roleBadgeColor = computed(() => {
                 class="w-4 h-4 transition-colors" 
                 :class="route.path === '/events/dashboard' ? 'text-[#E30613] dark:text-red-400' : 'text-slate-400 dark:text-slate-500 group-hover:text-slate-600 dark:group-hover:text-slate-300'"
               />
-              <span>Dashboard Evaluasi</span>
+              <span>1. Dashboard Evaluasi</span>
               <span
                 v-if="route.path === '/events/dashboard'"
                 class="absolute right-2 w-1.5 h-1.5 rounded-full bg-[#E30613]"
@@ -772,7 +778,7 @@ const roleBadgeColor = computed(() => {
                 class="w-4 h-4 transition-colors" 
                 :class="route.path === '/events' ? 'text-[#E30613] dark:text-red-400' : 'text-slate-400 dark:text-slate-500 group-hover:text-slate-600 dark:group-hover:text-slate-300'"
               />
-              <span>Master Event</span>
+              <span>2. Master Event</span>
               <span
                 v-if="route.path === '/events'"
                 class="absolute right-2 w-1.5 h-1.5 rounded-full bg-[#E30613]"
@@ -794,7 +800,7 @@ const roleBadgeColor = computed(() => {
                 class="w-4 h-4 transition-colors" 
                 :class="route.path === '/events/links' ? 'text-[#E30613] dark:text-red-400' : 'text-slate-400 dark:text-slate-500 group-hover:text-slate-600 dark:group-hover:text-slate-300'"
               />
-              <span>Tautan &amp; QR Survei</span>
+              <span>3. Tautan &amp; QR Survei</span>
               <span
                 v-if="route.path === '/events/links'"
                 class="absolute right-2 w-1.5 h-1.5 rounded-full bg-[#E30613]"
