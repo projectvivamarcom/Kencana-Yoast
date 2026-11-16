@@ -24,6 +24,7 @@ import Subscribers from '../pages/Subscribers/Subscribers.vue'
 import MicanChats from '../pages/MicanChats/MicanChats.vue'
 import EventsDashboard from '../pages/Events/EventsDashboard.vue'
 import EventsList from '../pages/Events/EventsList.vue'
+import EventsCalendar from '../pages/Events/EventsCalendar.vue'
 import EventMarketingLinks from '../pages/Events/EventMarketingLinks.vue'
 import EventPrint from '../pages/Events/EventPrint.vue'
 import SocmedOverview from '../pages/Socmed/SocmedOverview.vue'
@@ -161,6 +162,12 @@ const routes = [
     name: 'EventsList',
     component: EventsList,
     meta: { requiresAuth: true, permission: 'events.view', title: 'Master Event Kencana ‹ Kencana Admin' }
+  },
+  {
+    path: '/events/calendar',
+    name: 'EventsCalendar',
+    component: EventsCalendar,
+    meta: { requiresAuth: true, permission: 'events.view', title: 'Kalender Event Kencana ‹ Kencana Admin' }
   },
   {
     path: '/events/links',

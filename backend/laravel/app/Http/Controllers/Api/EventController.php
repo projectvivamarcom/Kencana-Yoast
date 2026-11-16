@@ -123,6 +123,71 @@ class EventController extends Controller
     }
 
     /**
+     * Get events for calendar view.
+     */
+    public function calendar(Request $request): JsonResponse
+    {
+        $query = $this->buildQuery($request);
+
+        if ($request->filled('start') && $request->filled('end')) {
+            $query->whereBetween('event_date', [
+                $request->input('start'),
+                $request->input('end'),
+            ]);
+        }
+
+        $events = $query->orderBy('event_date')->get()->map(function (Event $event) {
+            $eval = EventEvaluator::evaluate($event);
+
+            $goalColor = match ($event->goal->value) {
+                'sales' => '#2563eb', // Blue
+                'awareness' => '#7c3aed', // Purple
+                'relationship' => '#059669', // Emerald
+                default => '#dc2626', // Red
+            };
+
+            return [
+                'id' => $event->id,
+                'code' => $event->code,
+                'name' => $event->name,
+                'date' => $event->event_date->format('Y-m-d'),
+                'event_date_formatted' => $event->event_date->format('d/m/Y'),
+                'branch' => [
+                    'id' => $event->branch?->id,
+                    'name' => $event->branch?->name ?? '-',
+                    'city' => $event->branch?->city ?? '-',
+                ],
+                'location' => $event->location,
+                'pic_name' => $event->pic_name,
+                'type' => $event->type->value,
+                'type_label' => $event->type->label(),
+                'goal' => $event->goal->value,
+                'goal_label' => $event->goal->label(),
+                'theme_product' => $event->theme_product,
+                'proposal_cost' => (float) $event->proposal_cost,
+                'team_budget' => (float) $event->team_budget,
+                'verification_status' => $event->verification_status->value,
+                'verification_status_label' => $event->verification_status->label(),
+                'director_decision' => $event->director_decision,
+                'data_status' => $eval['data_status'] ?? 'belum_lengkap',
+                'data_status_label' => $eval['data_status_label'] ?? 'Belum Lengkap',
+                'recommendation' => $eval['recommendation'] ?? 'belum_final',
+                'recommendation_label' => $eval['recommendation_label'] ?? 'Belum Final',
+                'portfolio' => $event->portfolio->value,
+                'color' => $goalColor,
+                'has_report' => $event->report !== null,
+                'has_sales_update' => $event->salesUpdate !== null,
+                'survey_token' => $event->survey_token,
+            ];
+        });
+
+        return response()->json([
+            'status' => 'success',
+            'data' => $events,
+        ]);
+    }
+
+    /**
      * Show single event details with full evaluation.
      */
     public function show($id): JsonResponse

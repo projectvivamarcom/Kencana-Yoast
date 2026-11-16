@@ -786,7 +786,29 @@ const roleBadgeColor = computed(() => {
             </router-link>
           </li>
 
-          <!-- 3. Tautan & QR Survei (Sheet 08) -->
+          <!-- 3. Kalender Event -->
+          <li>
+            <router-link
+              to="/events/calendar"
+              @click="emit('close')"
+              class="flex items-center space-x-2.5 px-3 py-2 rounded-xl text-xs font-medium transition-all group relative"
+              :class="route.path === '/events/calendar' 
+                ? 'bg-red-50 dark:bg-red-950/40 text-[#E30613] dark:text-red-400 font-semibold' 
+                : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-800/70'"
+            >
+              <Calendar 
+                class="w-4 h-4 transition-colors" 
+                :class="route.path === '/events/calendar' ? 'text-[#E30613] dark:text-red-400' : 'text-slate-400 dark:text-slate-500 group-hover:text-slate-600 dark:group-hover:text-slate-300'"
+              />
+              <span>3. Kalender Event</span>
+              <span
+                v-if="route.path === '/events/calendar'"
+                class="absolute right-2 w-1.5 h-1.5 rounded-full bg-[#E30613]"
+              ></span>
+            </router-link>
+          </li>
+
+          <!-- 4. Tautan & QR Survei (Sheet 08) -->
           <li v-if="authStore.hasPermission('events.manage') || authStore.hasRole(['super_admin', 'admin', 'event_marketing'])">
             <router-link
               to="/events/links"
@@ -800,7 +822,7 @@ const roleBadgeColor = computed(() => {
                 class="w-4 h-4 transition-colors" 
                 :class="route.path === '/events/links' ? 'text-[#E30613] dark:text-red-400' : 'text-slate-400 dark:text-slate-500 group-hover:text-slate-600 dark:group-hover:text-slate-300'"
               />
-              <span>3. Tautan &amp; QR Survei</span>
+              <span>4. Tautan &amp; QR Survei</span>
               <span
                 v-if="route.path === '/events/links'"
                 class="absolute right-2 w-1.5 h-1.5 rounded-full bg-[#E30613]"

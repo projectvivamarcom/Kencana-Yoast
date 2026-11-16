@@ -156,6 +156,18 @@ export const eventService = {
     return res.data.data
   },
 
+  async getCalendarEvents(params?: {
+    start?: string
+    end?: string
+    branch_id?: string | number
+    portfolio?: string
+    goal?: string
+    search?: string
+  }): Promise<any[]> {
+    const res = await laravelClient.get('/admin/events/calendar', { params })
+    return res.data.data
+  },
+
   async getEvent(id: number): Promise<{ event: EventDetail; evaluation: EventEvaluation }> {
     const res = await laravelClient.get(`/admin/events/${id}`)
     return res.data.data
