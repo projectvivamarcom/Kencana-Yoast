@@ -623,6 +623,10 @@ Route::prefix('v1')->group(function () {
         Route::post('/roles', [\App\Http\Controllers\Api\AdminUserController::class, 'storeRole']);
         Route::put('/roles/{id}', [\App\Http\Controllers\Api\AdminUserController::class, 'updateRole']);
         Route::delete('/roles/{id}', [\App\Http\Controllers\Api\AdminUserController::class, 'destroyRole']);
+        // PIC management (must be before wildcard /{id})
+        Route::get('/pic', [\App\Http\Controllers\Api\AdminUserController::class, 'listPic']);
+        Route::post('/pic/bulk-import', [\App\Http\Controllers\Api\AdminUserController::class, 'bulkImportPic']);
+        Route::delete('/pic/{id}', [\App\Http\Controllers\Api\AdminUserController::class, 'deletePic']);
         Route::get('/', [\App\Http\Controllers\Api\AdminUserController::class, 'index']);
         Route::post('/', [\App\Http\Controllers\Api\AdminUserController::class, 'store']);
         Route::get('/{id}', [\App\Http\Controllers\Api\AdminUserController::class, 'show']);

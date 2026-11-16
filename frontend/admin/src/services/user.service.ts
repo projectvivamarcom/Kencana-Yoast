@@ -92,6 +92,18 @@ export interface UserListResponse {
   }
 }
 
+export interface PicItem {
+  id: number
+  name: string
+  email: string
+  branch_id?: number | null
+  branch?: {
+    id: number
+    name: string
+  } | null
+  created_at: string
+}
+
 export const userService = {
   async getStats(): Promise<UserStats> {
     const res = await laravelClient.get<{ status: string; data: UserStats }>('/admin/users/stats')
@@ -211,6 +223,38 @@ export const userService = {
   async deleteMicanChat(id: number): Promise<{ status: string; message: string }> {
     const res = await laravelClient.delete<{ status: string; message: string }>(`/admin/mican-chats/${id}`)
     return res.data
+  },
+
+  // =====================
+  // PIC Cabang
+  // =====================
+
+  async getPicList(params?: { search?: string; branch_id?: number; page?: number }): Promise<{
+    status: string
+    data: PicItem[]
+    meta: { current_page: number; last_page: number; per_page: number; total: number }
+  }> {
+    const res = await laravelClient.get<{
+      status: string
+      data: PicItem[]
+      meta: { current_page: number; last_page: number; per_page: number; total: number }
+    }>('/admin/users/pic', { params })
+    return res.data
+  },
+
+  async bulkImportPic(file: File): Promise<{ success: any[]; skipped: any[]; errors: any[] }> {
+    const formData = new FormData()
+    formData.append('file', file)
+    const res = await laravelClient.post<{ status: string; data: { success: any[]; skipped: any[]; errors: any[] } }>(
+      '/admin/users/pic/bulk-import',
+      formData,
+      { headers: { 'Content-Type': 'multipart/form-data' } }
+    )
+    return res.data.data
+  },
+
+  async deletePic(id: number): Promise<void> {
+    await laravelClient.delete(`/admin/users/pic/${id}`)
   }
 }
 

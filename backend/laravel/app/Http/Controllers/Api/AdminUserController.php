@@ -3,6 +3,8 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
+use App\Mail\PicCredentialsMail;
+use App\Models\Branch;
 use App\Models\Permission;
 use App\Models\Role;
 use App\Models\User;
@@ -10,6 +12,7 @@ use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Str;
 
@@ -523,6 +526,289 @@ class AdminUserController extends Controller
             'status' => 'success',
             'message' => "Peran '{$role->label}' berhasil diperbarui.",
             'data' => $role,
+        ]);
+    }
+
+    // ==========================================
+    // PIC (Person In Charge) Management
+    // ==========================================
+
+    /**
+     * List all users with role event_pic, with search & branch_id filter.
+     * GET /v1/admin/users/pic
+     */
+    public function listPic(Request $request): JsonResponse
+    {
+        $search   = $request->query('search');
+        $branchId = $request->query('branch_id');
+
+        $query = User::with(['roles', 'branch'])
+            ->whereHas('roles', fn($q) => $q->where('name', 'event_pic'));
+
+        if ($search) {
+            $query->where(function ($q) use ($search) {
+                $q->where('name', 'like', "%{$search}%")
+                  ->orWhere('email', 'like', "%{$search}%");
+            });
+        }
+
+        if ($branchId) {
+            $query->where('branch_id', (int) $branchId);
+        }
+
+        $users = $query->orderBy('name')->paginate(50);
+
+        return response()->json([
+            'status' => 'success',
+            'data'   => $users->items(),
+            'meta'   => [
+                'current_page' => $users->currentPage(),
+                'last_page'    => $users->lastPage(),
+                'per_page'     => $users->perPage(),
+                'total'        => $users->total(),
+            ],
+        ]);
+    }
+
+    /**
+     * Bulk import PIC accounts from a CSV file.
+     * POST /v1/admin/users/pic/bulk-import
+     */
+    public function bulkImportPic(Request $request): JsonResponse
+    {
+        $validator = Validator::make($request->all(), [
+            'file' => ['required', 'file', 'mimes:csv,txt', 'max:2048'],
+        ], [
+            'file.required' => 'File CSV wajib diunggah.',
+            'file.mimes'    => 'File harus berformat CSV.',
+            'file.max'      => 'Ukuran file maksimal 2MB.',
+        ]);
+
+        if ($validator->fails()) {
+            return response()->json([
+                'status'  => 'error',
+                'message' => $validator->errors()->first(),
+                'errors'  => $validator->errors(),
+            ], 422);
+        }
+
+        $picRole = Role::where('name', 'event_pic')->first();
+        if (!$picRole) {
+            return response()->json([
+                'status'  => 'error',
+                'message' => 'Role event_pic tidak ditemukan di sistem.',
+            ], 500);
+        }
+
+        $file    = $request->file('file');
+        $handle  = fopen($file->getRealPath(), 'r');
+
+        $success  = [];
+        $skipped  = [];
+        $errors   = [];
+        $rowIndex = 0;
+
+        while (($row = fgetcsv($handle)) !== false) {
+            $rowIndex++;
+
+            // Skip header row
+            if ($rowIndex === 1) {
+                continue;
+            }
+
+            // Trim all columns
+            $row = array_map('trim', $row);
+
+            // Map columns flexible:
+            // Format 1 (Standard): [nama, email, password, branch_id/branch_name]
+            // Format 2 (Template with prefilled branch): [branch_id, nama_cabang, nama, email, password]
+            $name = '';
+            $email = '';
+            $password = '';
+            $branchIdentifier = '';
+
+            // Check if column 0 looks like branch ID (numeric or 'KMB-...')
+            if (isset($row[0]) && is_numeric($row[0]) && isset($row[2]) && isset($row[3])) {
+                // Format: branch_id, nama_cabang, nama_pic, email_pic, password
+                $branchIdentifier = $row[0];
+                $name             = $row[2] ?? '';
+                $email            = strtolower($row[3] ?? '');
+                $password         = $row[4] ?? '';
+            } else {
+                // Format: nama_pic, email_pic, password, branch_id_or_name
+                $name             = $row[0] ?? '';
+                $email            = strtolower($row[1] ?? '');
+                $password         = $row[2] ?? '';
+                $branchIdentifier = $row[3] ?? ($row[4] ?? '');
+            }
+
+            // Skip empty rows (e.g. if user downloaded 65 branches template but only filled a few)
+            if (empty($name) && empty($email) && empty($password)) {
+                continue;
+            }
+
+            // --- Basic validation ---
+            if (empty($name) || empty($email) || empty($password)) {
+                $errors[] = [
+                    'row'     => $rowIndex,
+                    'email'   => $email ?: '(kosong)',
+                    'message' => 'Kolom nama, email, dan password wajib diisi.',
+                ];
+                continue;
+            }
+
+            if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+                $errors[] = [
+                    'row'     => $rowIndex,
+                    'email'   => $email,
+                    'message' => 'Format email tidak valid.',
+                ];
+                continue;
+            }
+
+            // --- Resolve branch (support ID, Code like KMB-001, Branch Name, or City Name) ---
+            $branch = null;
+            if (is_numeric($branchIdentifier)) {
+                $branch = Branch::find((int) $branchIdentifier);
+            }
+            
+            if (!$branch && !empty($branchIdentifier)) {
+                $searchStr = trim($branchIdentifier);
+                $branch = Branch::where('code', $searchStr)
+                    ->orWhere('name', 'like', "%{$searchStr}%")
+                    ->orWhere('city', 'like', "%{$searchStr}%")
+                    ->first();
+            }
+
+            if (!$branch) {
+                $errors[] = [
+                    'row'     => $rowIndex,
+                    'email'   => $email,
+                    'message' => "Cabang tidak ditemukan ('{$branchIdentifier}').",
+                ];
+                continue;
+            }
+
+            // --- Check if email already exists ---
+            if (User::where('email', $email)->exists()) {
+                $skipped[] = [
+                    'row'     => $rowIndex,
+                    'email'   => $email,
+                    'message' => 'Email sudah terdaftar, dilewati.',
+                ];
+                continue;
+            }
+
+            // --- Auto-generate unique username ---
+            $baseUsername = explode('@', $email)[0] . '_' . rand(100, 999);
+            $username     = $baseUsername;
+            $counter      = 1;
+            while (User::where('username', $username)->exists()) {
+                $username = $baseUsername . '_' . $counter++;
+            }
+
+            // --- Create user ---
+            try {
+                $user = User::create([
+                    'name'      => $name,
+                    'email'     => $email,
+                    'username'  => $username,
+                    'password'  => Hash::make($password),
+                    'branch_id' => $branch->id,
+                ]);
+
+                // Assign role
+                $user->roles()->syncWithoutDetaching([$picRole->id]);
+
+                // Send credentials email
+                try {
+                    Mail::to($email)->send(new PicCredentialsMail($name, $email, $password, $branch->name));
+                } catch (\Throwable $mailEx) {
+                    // Email failure should not block import; note it in success entry
+                    $success[] = [
+                        'row'    => $rowIndex,
+                        'email'  => $email,
+                        'name'   => $name,
+                        'branch' => $branch->name,
+                        'note'   => 'Akun dibuat, namun email gagal dikirim: ' . $mailEx->getMessage(),
+                    ];
+                    continue;
+                }
+
+                $success[] = [
+                    'row'    => $rowIndex,
+                    'email'  => $email,
+                    'name'   => $name,
+                    'branch' => $branch->name,
+                ];
+            } catch (\Throwable $e) {
+                $errors[] = [
+                    'row'     => $rowIndex,
+                    'email'   => $email,
+                    'message' => 'Gagal membuat akun: ' . $e->getMessage(),
+                ];
+            }
+        }
+
+        fclose($handle);
+
+        return response()->json([
+            'status'  => 'success',
+            'message' => sprintf(
+                'Import selesai: %d berhasil, %d dilewati, %d error.',
+                count($success),
+                count($skipped),
+                count($errors)
+            ),
+            'data' => [
+                'success' => $success,
+                'skipped' => $skipped,
+                'errors'  => $errors,
+            ],
+        ]);
+    }
+
+    /**
+     * Delete / detach a PIC user.
+     * DELETE /v1/admin/users/pic/{id}
+     */
+    public function deletePic(Request $request, $id): JsonResponse
+    {
+        $user = User::with('roles')->find($id);
+
+        if (!$user) {
+            return response()->json([
+                'status'  => 'error',
+                'message' => 'Pengguna tidak ditemukan.',
+            ], 404);
+        }
+
+        $picRole = Role::where('name', 'event_pic')->first();
+        if ($picRole) {
+            $user->roles()->detach($picRole->id);
+        }
+
+        // Reload roles after detach
+        $user->load('roles');
+
+        // If no remaining roles, fully delete the user
+        if ($user->roles->isEmpty()) {
+            $name = $user->name;
+            $user->branch_id = null;
+            $user->save();
+            $user->tokens()->delete();
+            $user->delete();
+
+            return response()->json([
+                'status'  => 'success',
+                'message' => "PIC {$name} telah dihapus dari sistem karena tidak memiliki peran lain.",
+            ]);
+        }
+
+        return response()->json([
+            'status'  => 'success',
+            'message' => "Role event_pic berhasil dilepas dari pengguna {$user->name}. Akun dipertahankan karena masih memiliki peran lain.",
+            'data'    => $user,
         ]);
     }
 

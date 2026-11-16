@@ -214,6 +214,12 @@ const routes = [
     meta: { requiresAuth: true, permission: 'users.view', title: 'Manajemen Pengguna & Role ‹ Kencana Admin' }
   },
   {
+    path: '/users/pic',
+    name: 'PicManagement',
+    component: () => import('../pages/Users/PicManagement.vue'),
+    meta: { requiresAuth: true, permission: 'users.view', title: 'Kelola PIC Cabang ‹ Kencana Admin' }
+  },
+  {
     path: '/settings',
     name: 'Settings',
     component: Settings,

@@ -882,6 +882,28 @@ const roleBadgeColor = computed(() => {
             </router-link>
           </li>
 
+          <!-- 10b. PIC Cabang -->
+          <li v-if="authStore.hasPermission('users.view') || authStore.hasRole(['super_admin', 'admin'])">
+            <router-link
+              to="/users/pic"
+              @click="emit('close')"
+              class="flex items-center space-x-2.5 px-3 py-2 rounded-xl text-xs font-medium transition-all group relative"
+              :class="route.path === '/users/pic' 
+                ? 'bg-blue-50 dark:bg-blue-950/40 text-blue-600 dark:text-blue-400 font-semibold' 
+                : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-800/70'"
+            >
+              <UserCheck 
+                class="w-4 h-4 transition-colors" 
+                :class="route.path === '/users/pic' ? 'text-blue-600 dark:text-blue-400' : 'text-slate-400 dark:text-slate-500 group-hover:text-slate-600 dark:group-hover:text-slate-300'"
+              />
+              <span>PIC Cabang</span>
+              <span
+                v-if="route.path === '/users/pic'"
+                class="absolute right-2 w-1.5 h-1.5 rounded-full bg-blue-600"
+              ></span>
+            </router-link>
+          </li>
+
           <!-- 11. Settings (Admin & Super Admin) -->
           <li v-if="authStore.hasPermission('settings.view')">
             <router-link
