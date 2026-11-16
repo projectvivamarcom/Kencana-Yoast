@@ -17,15 +17,15 @@ const errorMessage = ref('')
 const form = ref({
   email: '',
   unaided_brand_recall: '',
-  relationship_status: 'Customer/partner saat ini',
-  occupation_category: 'Distributor/toko',
-  awareness_before: 3,
-  awareness_after: 5,
+  relationship_status: '',
+  occupation_category: '',
+  awareness_before: null as number | null,
+  awareness_after: null as number | null,
   most_interesting_product: '',
-  relationship_score: 5,
+  relationship_score: null as number | null,
   feedback: '',
   name: '',
-  organization: 'Pribadi/Umum',
+  organization: '',
   phone: '',
 })
 
@@ -56,6 +56,23 @@ async function fetchEventInfo() {
 }
 
 async function submitSurvey() {
+  if (!form.value.relationship_status) {
+    errorMessage.value = 'Mohon pilih jawaban pada pertanyaan: "Apa hubungan Anda dengan Kencana?".'
+    return
+  }
+  if (!form.value.occupation_category) {
+    errorMessage.value = 'Mohon pilih jawaban pada pertanyaan: "Kategori pekerjaan atau instansi Anda?".'
+    return
+  }
+  if (form.value.awareness_before === null) {
+    errorMessage.value = 'Mohon pilih skala pada pertanyaan: "Sebelum event ini, seberapa mengenal Anda terhadap Kencana?".'
+    return
+  }
+  if (form.value.awareness_after === null) {
+    errorMessage.value = 'Mohon pilih skala pada pertanyaan: "Setelah event ini, seberapa mengenal Anda terhadap Kencana dan produknya?".'
+    return
+  }
+
   submitting.value = true
   errorMessage.value = ''
 
@@ -70,7 +87,7 @@ async function submitSurvey() {
         awareness_before: Number(form.value.awareness_before),
         awareness_after: Number(form.value.awareness_after),
         most_interesting_product: form.value.most_interesting_product,
-        relationship_score: Number(form.value.relationship_score),
+        relationship_score: form.value.relationship_score !== null ? Number(form.value.relationship_score) : null,
         feedback: form.value.feedback,
         name: form.value.name,
         organization: form.value.organization || 'Pribadi/Umum',
@@ -238,6 +255,7 @@ onMounted(() => {
                 name="relationship_status"
                 :value="opt"
                 v-model="form.relationship_status"
+                required
                 class="w-4 h-4 text-[#E30613] focus:ring-[#E30613]"
               />
               <span>{{ opt }}</span>
@@ -269,6 +287,7 @@ onMounted(() => {
                 name="occupation_category"
                 :value="cat"
                 v-model="form.occupation_category"
+                required
                 class="w-4 h-4 text-[#E30613] focus:ring-[#E30613]"
               />
               <span>{{ cat }}</span>
@@ -292,6 +311,7 @@ onMounted(() => {
                   name="awareness_before"
                   :value="num"
                   v-model.number="form.awareness_before"
+                  required
                   class="w-4 h-4 text-[#E30613] focus:ring-[#E30613]"
                 />
               </label>
@@ -316,6 +336,7 @@ onMounted(() => {
                   name="awareness_after"
                   :value="num"
                   v-model.number="form.awareness_after"
+                  required
                   class="w-4 h-4 text-[#E30613] focus:ring-[#E30613]"
                 />
               </label>
