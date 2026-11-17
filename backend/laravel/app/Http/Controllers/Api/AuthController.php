@@ -16,12 +16,46 @@ use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
+use OpenApi\Attributes as OA;
 
 class AuthController extends Controller
 {
     /**
      * Authenticate user and issue Sanctum token with role and permissions.
      */
+    #[OA\Post(
+        path: "/v1/auth/login",
+        summary: "Login staff & administrator",
+        description: "Mengautentikasi akun admin/staff dan mengembalikan personal access token Sanctum.",
+        tags: ["Authentication"],
+        requestBody: new OA\RequestBody(
+            required: true,
+            content: new OA\JsonContent(
+                required: ["email", "password"],
+                properties: [
+                    new OA\Property(property: "email", type: "string", example: "admin.kmb", description: "Email atau Username terdaftar"),
+                    new OA\Property(property: "password", type: "string", format: "password", example: "password123")
+                ]
+            )
+        ),
+        responses: [
+            new OA\Response(
+                response: 200,
+                description: "Login berhasil",
+                content: new OA\JsonContent(
+                    properties: [
+                        new OA\Property(property: "token", type: "string", example: "1|abcdef123456..."),
+                        new OA\Property(property: "token_type", type: "string", example: "Bearer"),
+                        new OA\Property(property: "user", type: "object"),
+                        new OA\Property(property: "message", type: "string", example: "Login berhasil. Selamat datang di Kencana Admin CMS.")
+                    ]
+                )
+            ),
+            new OA\Response(response: 401, description: "Username/Email atau password salah"),
+            new OA\Response(response: 403, description: "Akun tidak memiliki hak akses administrator"),
+            new OA\Response(response: 422, description: "Validasi input gagal")
+        ]
+    )]
     public function login(Request $request): JsonResponse
     {
         $validated = $request->validate([
@@ -115,6 +149,30 @@ class AuthController extends Controller
     /**
      * Get authenticated user profile and permissions.
      */
+    #[OA\Get(
+        path: "/v1/auth/me",
+        summary: "Profil user saat ini",
+        description: "Mengambil profil pengguna yang terautentikasi dan daftar permissions.",
+        tags: ["Authentication"],
+        security: [["bearerAuth" => []]],
+        responses: [
+            new OA\Response(
+                response: 200,
+                description: "Profil user berhasil diambil",
+                content: new OA\JsonContent(
+                    properties: [
+                        new OA\Property(property: "id", type: "integer", example: 1),
+                        new OA\Property(property: "name", type: "string", example: "Administrator"),
+                        new OA\Property(property: "email", type: "string", example: "admin@kencanaindonesia.co.id"),
+                        new OA\Property(property: "role", type: "string", example: "super-admin"),
+                        new OA\Property(property: "role_label", type: "string", example: "Super Administrator"),
+                        new OA\Property(property: "permissions", type: "array", items: new OA\Items(type: "string"))
+                    ]
+                )
+            ),
+            new OA\Response(response: 401, description: "Unauthenticated (token invalid atau tidak disertakan)")
+        ]
+    )]
     public function me(Request $request): JsonResponse
     {
         $user = $request->user();
@@ -134,6 +192,25 @@ class AuthController extends Controller
     /**
      * Revoke current user's token (Logout).
      */
+    #[OA\Post(
+        path: "/v1/auth/logout",
+        summary: "Logout user",
+        description: "Mencabut/menghapus token akses Sanctum saat ini.",
+        tags: ["Authentication"],
+        security: [["bearerAuth" => []]],
+        responses: [
+            new OA\Response(
+                response: 200,
+                description: "Logout berhasil",
+                content: new OA\JsonContent(
+                    properties: [
+                        new OA\Property(property: "message", type: "string", example: "Logout berhasil. Sesi autentikasi telah diakhiri.")
+                    ]
+                )
+            ),
+            new OA\Response(response: 401, description: "Unauthenticated")
+        ]
+    )]
     public function logout(Request $request): JsonResponse
     {
         $request->user()->currentAccessToken()->delete();
@@ -146,6 +223,26 @@ class AuthController extends Controller
     /**
      * Send password reset link to admin user's registered email.
      */
+    #[OA\Post(
+        path: "/v1/auth/forgot-password",
+        summary: "Kirim email reset password",
+        description: "Mengirim tautan token reset password ke email terdaftar.",
+        tags: ["Authentication"],
+        requestBody: new OA\RequestBody(
+            required: true,
+            content: new OA\JsonContent(
+                required: ["email"],
+                properties: [
+                    new OA\Property(property: "email", type: "string", format: "email", example: "admin@kencanaindonesia.co.id")
+                ]
+            )
+        ),
+        responses: [
+            new OA\Response(response: 200, description: "Tautan reset kata sandi berhasil dikirim"),
+            new OA\Response(response: 404, description: "Alamat email tidak terdaftar"),
+            new OA\Response(response: 422, description: "Format email tidak valid")
+        ]
+    )]
     public function forgotPassword(Request $request): JsonResponse
     {
         $validator = Validator::make($request->all(), [
@@ -220,6 +317,30 @@ class AuthController extends Controller
     /**
      * Reset admin password using token from email.
      */
+    #[OA\Post(
+        path: "/v1/auth/reset-password",
+        summary: "Reset kata sandi dengan token",
+        description: "Memperbarui password akun admin dengan menyertakan token reset yang valid.",
+        tags: ["Authentication"],
+        requestBody: new OA\RequestBody(
+            required: true,
+            content: new OA\JsonContent(
+                required: ["email", "token", "password", "password_confirmation"],
+                properties: [
+                    new OA\Property(property: "email", type: "string", format: "email", example: "admin@kencanaindonesia.co.id"),
+                    new OA\Property(property: "token", type: "string", example: "45a8e2..."),
+                    new OA\Property(property: "password", type: "string", format: "password", example: "PasswordBaru123!"),
+                    new OA\Property(property: "password_confirmation", type: "string", format: "password", example: "PasswordBaru123!")
+                ]
+            )
+        ),
+        responses: [
+            new OA\Response(response: 200, description: "Kata sandi berhasil diperbarui"),
+            new OA\Response(response: 400, description: "Token tidak valid atau kadaluarsa"),
+            new OA\Response(response: 404, description: "Pengguna tidak ditemukan"),
+            new OA\Response(response: 422, description: "Validasi form gagal")
+        ]
+    )]
     public function resetPassword(Request $request): JsonResponse
     {
         $validator = Validator::make($request->all(), [

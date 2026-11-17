@@ -17,12 +17,24 @@ use App\Services\VisitorTrackerService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
+use OpenApi\Attributes as OA;
 
 class DashboardController extends Controller
 {
     /**
      * Get role-tailored dashboard stats and widget data with real live database metrics.
      */
+    #[OA\Get(
+        path: "/v1/dashboard/stats",
+        summary: "Statistik Dashboard Admin",
+        description: "Mengambil metrik statistik sistem secara live (artikel, produk, karir, estimasi, dsb.) sesuai role user.",
+        tags: ["Dashboard"],
+        security: [["bearerAuth" => []]],
+        responses: [
+            new OA\Response(response: 200, description: "Data statistik berhasil diambil"),
+            new OA\Response(response: 401, description: "Unauthenticated")
+        ]
+    )]
     public function stats(Request $request): JsonResponse
     {
         $user = $request->user();
@@ -294,6 +306,26 @@ class DashboardController extends Controller
     /**
      * Save a quick draft article directly to database.
      */
+    #[OA\Post(
+        path: "/v1/dashboard/quick-draft",
+        summary: "Simpan draft cepat artikel",
+        tags: ["Dashboard"],
+        security: [["bearerAuth" => []]],
+        requestBody: new OA\RequestBody(
+            required: true,
+            content: new OA\JsonContent(
+                required: ["title"],
+                properties: [
+                    new OA\Property(property: "title", type: "string", example: "Tips Memilih Baja Ringan Standar SNI"),
+                    new OA\Property(property: "content", type: "string", example: "Isi draft artikel singkat...")
+                ]
+            )
+        ),
+        responses: [
+            new OA\Response(response: 200, description: "Draft berhasil disimpan"),
+            new OA\Response(response: 422, description: "Validasi gagal")
+        ]
+    )]
     public function quickDraft(Request $request): JsonResponse
     {
         $request->validate([
@@ -335,6 +367,25 @@ class DashboardController extends Controller
     /**
      * Get website traffic analytics report (Internal Tracker or GA4).
      */
+    #[OA\Get(
+        path: "/v1/dashboard/analytics",
+        summary: "Data Analitik Trafik Website",
+        tags: ["Dashboard"],
+        security: [["bearerAuth" => []]],
+        parameters: [
+            new OA\Parameter(
+                name: "period",
+                in: "query",
+                description: "Rentang waktu analitik (1d, 7d, 14d, 30d, 1y)",
+                required: false,
+                schema: new OA\Schema(type: "string", default: "30d")
+            )
+        ],
+        responses: [
+            new OA\Response(response: 200, description: "Data analitik trafik berhasil diambil"),
+            new OA\Response(response: 401, description: "Unauthenticated")
+        ]
+    )]
     public function analytics(
         Request $request, 
         GoogleAnalyticsService $gaService,

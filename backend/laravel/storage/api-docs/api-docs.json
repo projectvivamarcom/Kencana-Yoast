@@ -1,0 +1,414 @@
+{
+    "openapi": "3.0.0",
+    "info": {
+        "title": "Kencana API Ecosystem Documentation",
+        "description": "Dokumentasi resmi API Kencana Website & Admin Ecosystem (Laravel 11 & Sanctum)",
+        "contact": {
+            "name": "Kencana Dev Team",
+            "email": "admin@kencanaindonesia.co.id"
+        },
+        "version": "1.0.0"
+    },
+    "servers": [
+        {
+            "url": "/api",
+            "description": "API Base URL (/api)"
+        }
+    ],
+    "paths": {
+        "/v1/auth/login": {
+            "post": {
+                "tags": [
+                    "Authentication"
+                ],
+                "summary": "Login staff & administrator",
+                "description": "Mengautentikasi akun admin/staff dan mengembalikan personal access token Sanctum.",
+                "operationId": "da7de2dd1215d891341d8a66e79d5e55",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "email",
+                                    "password"
+                                ],
+                                "properties": {
+                                    "email": {
+                                        "description": "Email atau Username terdaftar",
+                                        "type": "string",
+                                        "example": "admin.kmb"
+                                    },
+                                    "password": {
+                                        "type": "string",
+                                        "format": "password",
+                                        "example": "password123"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Login berhasil",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "token": {
+                                            "type": "string",
+                                            "example": "1|abcdef123456..."
+                                        },
+                                        "token_type": {
+                                            "type": "string",
+                                            "example": "Bearer"
+                                        },
+                                        "user": {
+                                            "type": "object"
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Login berhasil. Selamat datang di Kencana Admin CMS."
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "Username/Email atau password salah"
+                    },
+                    "403": {
+                        "description": "Akun tidak memiliki hak akses administrator"
+                    },
+                    "422": {
+                        "description": "Validasi input gagal"
+                    }
+                }
+            }
+        },
+        "/v1/auth/me": {
+            "get": {
+                "tags": [
+                    "Authentication"
+                ],
+                "summary": "Profil user saat ini",
+                "description": "Mengambil profil pengguna yang terautentikasi dan daftar permissions.",
+                "operationId": "941668a6340f490e3a4b13121de6fb2b",
+                "responses": {
+                    "200": {
+                        "description": "Profil user berhasil diambil",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "id": {
+                                            "type": "integer",
+                                            "example": 1
+                                        },
+                                        "name": {
+                                            "type": "string",
+                                            "example": "Administrator"
+                                        },
+                                        "email": {
+                                            "type": "string",
+                                            "example": "admin@kencanaindonesia.co.id"
+                                        },
+                                        "role": {
+                                            "type": "string",
+                                            "example": "super-admin"
+                                        },
+                                        "role_label": {
+                                            "type": "string",
+                                            "example": "Super Administrator"
+                                        },
+                                        "permissions": {
+                                            "type": "array",
+                                            "items": {
+                                                "type": "string"
+                                            }
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "Unauthenticated (token invalid atau tidak disertakan)"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/v1/auth/logout": {
+            "post": {
+                "tags": [
+                    "Authentication"
+                ],
+                "summary": "Logout user",
+                "description": "Mencabut/menghapus token akses Sanctum saat ini.",
+                "operationId": "fcb876bd799cd2c35228d4846ad93679",
+                "responses": {
+                    "200": {
+                        "description": "Logout berhasil",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Logout berhasil. Sesi autentikasi telah diakhiri."
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "Unauthenticated"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/v1/auth/forgot-password": {
+            "post": {
+                "tags": [
+                    "Authentication"
+                ],
+                "summary": "Kirim email reset password",
+                "description": "Mengirim tautan token reset password ke email terdaftar.",
+                "operationId": "051e5103bb176d437d394311b09553d7",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "email"
+                                ],
+                                "properties": {
+                                    "email": {
+                                        "type": "string",
+                                        "format": "email",
+                                        "example": "admin@kencanaindonesia.co.id"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Tautan reset kata sandi berhasil dikirim"
+                    },
+                    "404": {
+                        "description": "Alamat email tidak terdaftar"
+                    },
+                    "422": {
+                        "description": "Format email tidak valid"
+                    }
+                }
+            }
+        },
+        "/v1/auth/reset-password": {
+            "post": {
+                "tags": [
+                    "Authentication"
+                ],
+                "summary": "Reset kata sandi dengan token",
+                "description": "Memperbarui password akun admin dengan menyertakan token reset yang valid.",
+                "operationId": "f17008cd25d991f547ff5a0fd0215d9d",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "email",
+                                    "token",
+                                    "password",
+                                    "password_confirmation"
+                                ],
+                                "properties": {
+                                    "email": {
+                                        "type": "string",
+                                        "format": "email",
+                                        "example": "admin@kencanaindonesia.co.id"
+                                    },
+                                    "token": {
+                                        "type": "string",
+                                        "example": "45a8e2..."
+                                    },
+                                    "password": {
+                                        "type": "string",
+                                        "format": "password",
+                                        "example": "PasswordBaru123!"
+                                    },
+                                    "password_confirmation": {
+                                        "type": "string",
+                                        "format": "password",
+                                        "example": "PasswordBaru123!"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Kata sandi berhasil diperbarui"
+                    },
+                    "400": {
+                        "description": "Token tidak valid atau kadaluarsa"
+                    },
+                    "404": {
+                        "description": "Pengguna tidak ditemukan"
+                    },
+                    "422": {
+                        "description": "Validasi form gagal"
+                    }
+                }
+            }
+        },
+        "/v1/dashboard/stats": {
+            "get": {
+                "tags": [
+                    "Dashboard"
+                ],
+                "summary": "Statistik Dashboard Admin",
+                "description": "Mengambil metrik statistik sistem secara live (artikel, produk, karir, estimasi, dsb.) sesuai role user.",
+                "operationId": "244581d197556bf9918a9e2487ad302e",
+                "responses": {
+                    "200": {
+                        "description": "Data statistik berhasil diambil"
+                    },
+                    "401": {
+                        "description": "Unauthenticated"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/v1/dashboard/quick-draft": {
+            "post": {
+                "tags": [
+                    "Dashboard"
+                ],
+                "summary": "Simpan draft cepat artikel",
+                "description": "Save a quick draft article directly to database.",
+                "operationId": "5c1b6b565164f354a86cd2f22d08b308",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "title"
+                                ],
+                                "properties": {
+                                    "title": {
+                                        "type": "string",
+                                        "example": "Tips Memilih Baja Ringan Standar SNI"
+                                    },
+                                    "content": {
+                                        "type": "string",
+                                        "example": "Isi draft artikel singkat..."
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Draft berhasil disimpan"
+                    },
+                    "422": {
+                        "description": "Validasi gagal"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/v1/dashboard/analytics": {
+            "get": {
+                "tags": [
+                    "Dashboard"
+                ],
+                "summary": "Data Analitik Trafik Website",
+                "description": "Get website traffic analytics report (Internal Tracker or GA4).",
+                "operationId": "a76ae5486b53a3123c4678680786e14b",
+                "parameters": [
+                    {
+                        "name": "period",
+                        "in": "query",
+                        "description": "Rentang waktu analitik (1d, 7d, 14d, 30d, 1y)",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "default": "30d"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Data analitik trafik berhasil diambil"
+                    },
+                    "401": {
+                        "description": "Unauthenticated"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        }
+    },
+    "components": {
+        "securitySchemes": {
+            "bearerAuth": {
+                "type": "http",
+                "description": "Masukkan Sanctum token dari login: Bearer {token}",
+                "bearerFormat": "Sanctum",
+                "scheme": "bearer"
+            }
+        }
+    },
+    "tags": [
+        {
+            "name": "Authentication",
+            "description": "Endpoint autentikasi admin & staff"
+        },
+        {
+            "name": "Dashboard",
+            "description": "Endpoint statistik & analitik dashboard admin"
+        }
+    ]
+}
