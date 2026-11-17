@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref, watch } from 'vue'
-import { X, TrendingUp, Upload } from 'lucide-vue-next'
+import { X, TrendingUp, Upload, AlertCircle, RefreshCw } from 'lucide-vue-next'
 import { eventService, type EventListItem, type EventDetail } from '../../../services/eventService'
 
 const props = defineProps<{
@@ -41,6 +41,12 @@ function handleInvoiceChange(e: any) {
 
 async function handleSubmit() {
   if (!props.event) return
+
+  if (form.value.revenue === '') {
+    errorMessage.value = 'Omzet Aktual H+90 wajib diisi.'
+    return
+  }
+
   submitting.value = true
   errorMessage.value = ''
 
@@ -66,18 +72,24 @@ async function handleSubmit() {
 
 <template>
   <div v-if="isOpen && event" class="fixed inset-0 z-50 overflow-y-auto flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs">
-    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl w-full max-w-lg max-h-[90vh] overflow-y-auto shadow-2xl p-6">
-      <div class="flex items-center justify-between pb-4 border-b border-slate-100 dark:border-slate-800 mb-4">
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl w-full max-w-lg max-h-[92vh] overflow-y-auto shadow-2xl p-6">
+      <!-- Modal Header -->
+      <div class="flex items-start justify-between pb-4 border-b border-slate-100 dark:border-slate-800 mb-4">
         <div>
           <span class="text-[11px] font-bold uppercase tracking-wider text-purple-600 dark:text-purple-400">
             Tahap 3: Khusus Sales (H+90)
           </span>
           <h2 class="text-lg font-bold text-slate-900 dark:text-slate-100">
-            Pembaruan Realisasi Omzet H+90
+            Pembaruan Omzet H+90
           </h2>
-          <p class="text-xs text-slate-500 font-mono mt-0.5">
-            {{ event.code }} — {{ event.name }}
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+            Diisi setelah 90 hari sejak tanggal event. Marketing akan memverifikasi angka final.
           </p>
+          <div class="mt-2 inline-flex items-center space-x-1.5 px-2.5 py-1 bg-slate-100 dark:bg-slate-800 rounded-lg text-xs font-mono text-slate-700 dark:text-slate-300">
+            <span class="font-bold text-[#E30613]">{{ event.code }}</span>
+            <span>•</span>
+            <span class="truncate max-w-xs">{{ event.name }}</span>
+          </div>
         </div>
         <button
           @click="emit('close')"
@@ -87,72 +99,88 @@ async function handleSubmit() {
         </button>
       </div>
 
-      <div v-if="errorMessage" class="mb-4 p-3 rounded-xl bg-rose-50 dark:bg-rose-950/40 text-rose-700 text-xs font-medium border border-rose-200">
-        {{ errorMessage }}
+      <!-- Error Alert -->
+      <div v-if="errorMessage" class="mb-4 p-3 rounded-xl bg-rose-50 dark:bg-rose-950/40 text-rose-700 dark:text-rose-300 text-xs font-medium border border-rose-200 flex items-center space-x-2">
+        <AlertCircle class="w-4 h-4 shrink-0 text-rose-600" />
+        <span>{{ errorMessage }}</span>
       </div>
 
       <div class="p-3 bg-purple-50 dark:bg-purple-950/30 border border-purple-200 dark:border-purple-800 rounded-xl mb-4 text-xs text-purple-900 dark:text-purple-200">
         <p class="font-semibold mb-1">Standar Evaluasi Event Sales:</p>
-        <p>Ambang batas layak: Rasio Omzet terhadap Biaya Proposal minimal <strong>10.0x</strong>. Wajib dilampiri bukti invoice resmi yang sah.</p>
+        <p>Ambang batas layak: Rasio Omzet terhadap Biaya Proposal minimal <strong>10.0x</strong>. Angka akan diverifikasi tim Marketing.</p>
       </div>
 
       <form @submit.prevent="handleSubmit" class="space-y-4 text-xs">
+        <!-- 1. Omzet Aktual H+90 -->
         <div>
           <label class="block font-semibold text-slate-700 dark:text-slate-300 mb-1">
-            Realisasi Omzet Penjualan H+90 (Rp) <span class="text-rose-500">*</span>
+            Omzet Aktual H+90 <span class="text-rose-500">*</span>
           </label>
           <input
             v-model="form.revenue"
             type="number"
             required
             min="0"
-            placeholder="Misal: 150000000"
-            class="w-full px-3 py-2 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl font-bold text-sm"
+            placeholder="Masukkan nilai invoice yang tercatat sampai H+90 dan tidak dibatalkan. Gunakan angka tanpa Rp dan tanpa pemisah ribuan."
+            class="w-full px-3.5 py-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl font-bold text-sm focus:ring-1 focus:ring-purple-500"
           />
-          <span class="text-[10px] text-slate-400">
-            Biaya proposal: {{ new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR' }).format(event.proposal_cost) }}
-            (Target omzet min: {{ new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR' }).format(event.proposal_cost * 10) }})
+          <span class="text-[10px] text-slate-400 mt-1 block leading-relaxed">
+            Masukkan nilai invoice yang tercatat sampai H+90 dan tidak dibatalkan. Gunakan angka tanpa Rp dan tanpa pemisah ribuan.
+          </span>
+          <span v-if="event.proposal_cost" class="text-[10px] text-purple-600 dark:text-purple-400 mt-0.5 block font-medium">
+            Biaya proposal: {{ new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', maximumFractionDigits: 0 }).format(event.proposal_cost) }}
+            (Target omzet min 10x: {{ new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', maximumFractionDigits: 0 }).format(event.proposal_cost * 10) }})
           </span>
         </div>
 
+        <!-- 2. Catatan Omzet H+90 (Opsional) -->
         <div>
           <label class="block font-semibold text-slate-700 dark:text-slate-300 mb-1">
-            Unggah Bukti Faktur / Invoice Penjualan <span class="text-rose-500">*</span>
-          </label>
-          <input
-            type="file"
-            accept=".pdf,.jpg,.png,.webp,.xlsx,.zip"
-            @change="handleInvoiceChange"
-            class="w-full text-xs text-slate-500 file:mr-2 file:py-1.5 file:px-2.5 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-slate-100 dark:file:bg-slate-800 file:text-slate-700 dark:file:text-slate-300 hover:file:bg-slate-200"
-          />
-        </div>
-
-        <div>
-          <label class="block font-semibold text-slate-700 dark:text-slate-300 mb-1">
-            Catatan Rekonsiliasi & Transaksi
+            Catatan Omzet H+90 (Opsional)
           </label>
           <textarea
             v-model="form.notes"
             rows="3"
-            placeholder="Rincian transaksi closing rekanan toko atau invoice terkait..."
-            class="w-full px-3 py-2 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl"
+            placeholder="Rincian nomor invoice, nota transaksi, atau catatan rekonsiliasi omzet..."
+            class="w-full px-3.5 py-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl focus:ring-1 focus:ring-purple-500 text-xs"
           ></textarea>
         </div>
 
+        <!-- Lampiran Dokumen Invoice (Opsional) -->
+        <details class="p-3 bg-slate-50/60 dark:bg-slate-800/30 rounded-xl border border-slate-200/60 dark:border-slate-800 group">
+          <summary class="font-semibold text-slate-600 dark:text-slate-400 cursor-pointer list-none flex items-center justify-between text-[11px]">
+            <span>Lampiran Bukti Faktur / Invoice Penjualan (Opsional)</span>
+            <span class="text-slate-400 text-xs transition group-open:rotate-180">▼</span>
+          </summary>
+          <div class="mt-3 pt-3 border-t border-slate-200/60 dark:border-slate-800">
+            <input
+              type="file"
+              accept=".pdf,.jpg,.png,.webp,.xlsx,.zip"
+              @change="handleInvoiceChange"
+              class="w-full text-xs text-slate-500 file:mr-2 file:py-1.5 file:px-2.5 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-slate-200 dark:file:bg-slate-700 file:text-slate-700 dark:file:text-slate-300 hover:file:bg-slate-300"
+            />
+            <span class="text-[10px] text-slate-400 mt-1 block">
+              Dapat dilampirkan berkas bukti invoice penjualan resmi untuk memudahkan verifikasi oleh tim Marketing.
+            </span>
+          </div>
+        </details>
+
+        <!-- Buttons -->
         <div class="flex items-center justify-end space-x-2 pt-3 border-t border-slate-100 dark:border-slate-800">
           <button
             type="button"
             @click="emit('close')"
-            class="px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:bg-slate-100 transition"
+            class="px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition"
           >
             Batal
           </button>
           <button
             type="submit"
             :disabled="submitting"
-            class="px-5 py-2 rounded-xl text-xs font-semibold bg-purple-600 hover:bg-purple-700 text-white shadow-sm transition disabled:opacity-50"
+            class="px-5 py-2.5 rounded-xl text-xs font-semibold bg-purple-600 hover:bg-purple-700 text-white shadow-sm transition disabled:opacity-50 flex items-center space-x-1.5"
           >
-            {{ submitting ? 'Menyimpan...' : 'Submit Omzet H+90' }}
+            <RefreshCw v-if="submitting" class="w-3.5 h-3.5 animate-spin" />
+            <span>{{ submitting ? 'Menyimpan...' : 'Simpan Pembaruan Omzet H+90' }}</span>
           </button>
         </div>
       </form>

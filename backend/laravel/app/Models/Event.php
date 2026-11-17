@@ -29,6 +29,8 @@ class Event extends Model
         'pic_name',
         'pic_user_id',
         'goal',
+        'theme_industry_fit',
+        'can_introduce_product',
         'theme_product',
         'target_participants',
         'target_leads',
@@ -192,5 +194,23 @@ class Event extends Model
             }
             $this->save();
         }
+    }
+
+    public function getThemeIndustryFitLabelAttribute(): string
+    {
+        return match ($this->theme_industry_fit) {
+            'ya' => 'Ya',
+            'tidak' => 'Tidak',
+            default => 'Belum Diketahui',
+        };
+    }
+
+    public function getCanIntroduceProductLabelAttribute(): string
+    {
+        return match ($this->can_introduce_product) {
+            'ya' => 'Ya',
+            'tidak' => 'Tidak',
+            default => 'Belum Diketahui',
+        };
     }
 }

@@ -100,6 +100,10 @@ class EventController extends Controller
                     'pic_name' => $event->pic_name,
                     'goal' => $event->goal->value,
                     'goal_label' => $event->goal->label(),
+                    'theme_industry_fit' => $event->theme_industry_fit ?? 'belum_diketahui',
+                    'theme_industry_fit_label' => $event->theme_industry_fit_label,
+                    'can_introduce_product' => $event->can_introduce_product ?? 'belum_diketahui',
+                    'can_introduce_product_label' => $event->can_introduce_product_label,
                     'theme_product' => $event->theme_product,
                     'proposal_cost' => (float) $event->proposal_cost,
                     'team_budget' => (float) $event->team_budget,
@@ -166,6 +170,10 @@ class EventController extends Controller
                 'type_label' => $event->type->label(),
                 'goal' => $event->goal->value,
                 'goal_label' => $event->goal->label(),
+                'theme_industry_fit' => $event->theme_industry_fit ?? 'belum_diketahui',
+                'theme_industry_fit_label' => $event->theme_industry_fit_label,
+                'can_introduce_product' => $event->can_introduce_product ?? 'belum_diketahui',
+                'can_introduce_product_label' => $event->can_introduce_product_label,
                 'theme_product' => $event->theme_product,
                 'proposal_cost' => (float) $event->proposal_cost,
                 'team_budget' => (float) $event->team_budget,
@@ -222,6 +230,10 @@ class EventController extends Controller
                     'pic_name' => $event->pic_name,
                     'goal' => $event->goal->value,
                     'goal_label' => $event->goal->label(),
+                    'theme_industry_fit' => $event->theme_industry_fit ?? 'belum_diketahui',
+                    'theme_industry_fit_label' => $event->theme_industry_fit_label,
+                    'can_introduce_product' => $event->can_introduce_product ?? 'belum_diketahui',
+                    'can_introduce_product_label' => $event->can_introduce_product_label,
                     'theme_product' => $event->theme_product,
                     'target_participants' => $event->target_participants,
                     'target_leads' => $event->target_leads,
@@ -266,7 +278,7 @@ class EventController extends Controller
         $user = $request->user();
 
         $validated = $request->validate([
-            'code' => ['required', 'string', 'max:50', 'unique:events,code'],
+            'code' => ['nullable', 'string', 'max:50', 'unique:events,code'],
             'name' => ['required', 'string', 'max:255'],
             'slug' => ['nullable', 'string', 'max:191', 'unique:events,slug'],
             'type' => ['required', 'string', 'in:gathering_internal,join_external'],
@@ -274,12 +286,14 @@ class EventController extends Controller
             'branch_id' => ['required', 'exists:branches,id'],
             'location' => ['required', 'string', 'max:255'],
             'pic_name' => ['required', 'string', 'max:100'],
-            'goal' => ['required', 'string', 'in:sales,awareness,relationship'],
-            'theme_product' => ['required', 'string', 'max:255'],
+            'goal' => ['required', 'string', 'in:sales,awareness,relationship,Sales,Awareness,Relationship'],
+            'theme_industry_fit' => ['required', 'string', 'in:ya,tidak,belum_diketahui,Ya,Tidak,Belum Diketahui'],
+            'can_introduce_product' => ['required', 'string', 'in:ya,tidak,belum_diketahui,Ya,Tidak,Belum Diketahui'],
+            'theme_product' => ['nullable', 'string', 'max:255'],
             'target_participants' => ['required', 'integer', 'min:0'],
             'target_leads' => ['required', 'integer', 'min:0'],
             'estimated_relevance_pct' => ['required', 'numeric', 'between:0,100'],
-            'estimated_relevance_basis' => ['nullable', 'string'],
+            'estimated_relevance_basis' => ['required', 'string'],
             'proposal_cost' => ['required', 'numeric', 'min:0'],
             'team_budget' => ['required', 'numeric', 'min:0'],
             'proposal_doc' => ['nullable', 'file', 'mimes:pdf,doc,docx,jpg,png,webp', 'max:10240'],
@@ -299,8 +313,23 @@ class EventController extends Controller
             ? Str::slug($validated['slug'])
             : Event::generateUniqueSlug($validated['name']);
 
+        $code = !empty($validated['code']) ? strtoupper(trim($validated['code'])) : null;
+        if (empty($code)) {
+            $branch = Branch::find($validated['branch_id']);
+            $branchCode = $branch ? strtoupper($branch->code ?: substr($branch->city ?? 'KCN', 0, 3)) : 'KCN';
+            $typePrefix = $validated['type'] === 'gathering_internal' ? 'GATH' : 'JOIN';
+            $datePart = date('ymd', strtotime($validated['event_date']));
+            $count = Event::where('branch_id', $validated['branch_id'])->count() + 1;
+            $code = sprintf('%s-%s-%s-%02d', $branchCode, $typePrefix, $datePart, $count);
+        }
+
+        $goal = strtolower($validated['goal']);
+        $themeIndustryFit = strtolower(str_replace(' ', '_', $validated['theme_industry_fit'] ?? 'belum_diketahui'));
+        $canIntroduceProduct = strtolower(str_replace(' ', '_', $validated['can_introduce_product'] ?? 'belum_diketahui'));
+        $themeProduct = !empty($validated['theme_product']) ? $validated['theme_product'] : $validated['name'];
+
         $event = Event::create([
-            'code' => strtoupper(trim($validated['code'])),
+            'code' => $code,
             'name' => $validated['name'],
             'slug' => $slug,
             'type' => $validated['type'],
@@ -309,12 +338,14 @@ class EventController extends Controller
             'location' => $validated['location'],
             'pic_name' => $validated['pic_name'],
             'pic_user_id' => $user?->id ?? 1,
-            'goal' => $validated['goal'],
-            'theme_product' => $validated['theme_product'],
+            'goal' => $goal,
+            'theme_industry_fit' => $themeIndustryFit,
+            'can_introduce_product' => $canIntroduceProduct,
+            'theme_product' => $themeProduct,
             'target_participants' => $validated['target_participants'],
             'target_leads' => $validated['target_leads'],
             'estimated_relevance_pct' => $validated['estimated_relevance_pct'],
-            'estimated_relevance_basis' => $validated['estimated_relevance_basis'] ?? null,
+            'estimated_relevance_basis' => $validated['estimated_relevance_basis'],
             'proposal_cost' => $validated['proposal_cost'],
             'team_budget' => $validated['team_budget'],
             'proposal_doc_path' => $proposalDocPath,
@@ -338,6 +369,7 @@ class EventController extends Controller
         $event = Event::findOrFail($id);
 
         $validated = $request->validate([
+            'code' => ['nullable', 'string', 'max:50', Rule::unique('events', 'code')->ignore($event->id)],
             'name' => ['required', 'string', 'max:255'],
             'slug' => ['nullable', 'string', 'max:191', Rule::unique('events', 'slug')->ignore($event->id)],
             'type' => ['required', 'string', 'in:gathering_internal,join_external'],
@@ -345,12 +377,14 @@ class EventController extends Controller
             'branch_id' => ['required', 'exists:branches,id'],
             'location' => ['required', 'string', 'max:255'],
             'pic_name' => ['required', 'string', 'max:100'],
-            'goal' => ['required', 'string', 'in:sales,awareness,relationship'],
-            'theme_product' => ['required', 'string', 'max:255'],
+            'goal' => ['required', 'string', 'in:sales,awareness,relationship,Sales,Awareness,Relationship'],
+            'theme_industry_fit' => ['required', 'string', 'in:ya,tidak,belum_diketahui,Ya,Tidak,Belum Diketahui'],
+            'can_introduce_product' => ['required', 'string', 'in:ya,tidak,belum_diketahui,Ya,Tidak,Belum Diketahui'],
+            'theme_product' => ['nullable', 'string', 'max:255'],
             'target_participants' => ['required', 'integer', 'min:0'],
             'target_leads' => ['required', 'integer', 'min:0'],
             'estimated_relevance_pct' => ['required', 'numeric', 'between:0,100'],
-            'estimated_relevance_basis' => ['nullable', 'string'],
+            'estimated_relevance_basis' => ['required', 'string'],
             'proposal_cost' => ['required', 'numeric', 'min:0'],
             'team_budget' => ['required', 'numeric', 'min:0'],
             'proposal_doc' => ['nullable', 'file', 'mimes:pdf,doc,docx,jpg,png,webp', 'max:10240'],
@@ -367,6 +401,22 @@ class EventController extends Controller
             $validated['slug'] = !empty($validated['slug'])
                 ? Str::slug($validated['slug'])
                 : Event::generateUniqueSlug($validated['name'] ?? $event->name, $event->id);
+        }
+
+        if (!empty($validated['code'])) {
+            $validated['code'] = strtoupper(trim($validated['code']));
+        }
+
+        if (!empty($validated['goal'])) {
+            $validated['goal'] = strtolower($validated['goal']);
+        }
+
+        if (!empty($validated['theme_industry_fit'])) {
+            $validated['theme_industry_fit'] = strtolower(str_replace(' ', '_', $validated['theme_industry_fit']));
+        }
+
+        if (!empty($validated['can_introduce_product'])) {
+            $validated['can_introduce_product'] = strtolower(str_replace(' ', '_', $validated['can_introduce_product']));
         }
 
         $event->update($validated);

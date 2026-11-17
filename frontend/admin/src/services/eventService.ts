@@ -18,7 +18,11 @@ export interface EventListItem {
   pic_name: string
   goal: 'sales' | 'awareness' | 'relationship'
   goal_label: string
-  theme_product: string
+  theme_industry_fit?: 'ya' | 'tidak' | 'belum_diketahui'
+  theme_industry_fit_label?: string
+  can_introduce_product?: 'ya' | 'tidak' | 'belum_diketahui'
+  can_introduce_product_label?: string
+  theme_product?: string
   proposal_cost: number
   team_budget: number
   verification_status: string
