@@ -223,7 +223,7 @@ export const useRengProduct = () => {
       : 'Dirancang sebagai komponen pendukung rangka atap dengan bentuk asimetris yang memberikan tumpuan lebih stabil untuk pemasangan genteng. Desain presisinya membantu menjaga posisi genteng tetap rapi dan memperkuat struktur atap.',
     sideImage: '/assets/struktural/prod-reng-asimetris-clean.png',
     horizontalProductImage: '/assets/struktural/prod-reng-asimetris-clean.png',
-    technicalBannerBg: '/assets/struktural/hero-reng-asimetris.webp',
+    technicalBannerBg: '/assets/img/bannerasimetris.png',
     technicalBannerText: isEn.value
       ? 'Equipped with stiffening ribs that provide superior rigidity and structural strength.'
       : 'Profil memiliki rusuk pengaku, sehingga kekuatan produk lebih kuat dan kokoh',

@@ -221,7 +221,7 @@ export const useKanalCProduct = () => {
       ? 'Engineered as the primary component for lightweight steel framing with precise thickness and verified quality to deliver strong and stable structures. Ideal for roof framing and trusses requiring precision, durability, and long-term performance.'
       : 'Dirancang sebagai komponen utama rangka baja ringan dengan ketebalan pasti dan kualitas terukur untuk memberikan struktur yang kuat dan stabil. Cocok digunakan pada rangka atap dan kuda-kuda baja ringan yang membutuhkan presisi, ketahanan, dan performa jangka panjang.',
     sideImage: '/assets/struktural/prod-kanal-c-clean.png',
-    technicalBannerBg: '/assets/struktural/hero-kanal-c-render.webp',
+    technicalBannerBg: '/assets/img/bannerkanalc.png',
     technicalBannerText: isEn.value
       ? 'Profiles feature stiffening ribs, making the product stronger and more robust'
       : 'Profil memiliki rusuk pengaku, sehingga kekuatan produk lebih kuat dan kokoh',
