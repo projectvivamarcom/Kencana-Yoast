@@ -144,6 +144,20 @@ const { data: dynamicArticleDetail } = await useAsyncData(
   { watch: [() => route.params.slug] }
 )
 
+// Validasi keberadaan artikel: jika slug tidak ditemukan sama sekali, tampilkan 404 (bukan fake fallback)
+if (
+  slugParam &&
+  !featuredArticles[slugParam] &&
+  !getArticleBySlug(slugParam, locale.value === 'en') &&
+  !dynamicArticleDetail.value
+) {
+  throw createError({
+    statusCode: 404,
+    statusMessage: locale.value === 'en' ? 'Article Not Found' : 'Artikel Tidak Ditemukan',
+    fatal: true
+  })
+}
+
 const isFeaturedSlug = computed(() => {
   const slug = (route.params.slug as string) || ''
   return Boolean(featuredArticles[slug])
@@ -239,22 +253,30 @@ const currentArticle = computed(() => {
     }
   }
 
-  // 3. Fallback ke Archifest 2023 jika tidak ditemukan sama sekali
-  const fallback = featuredArticles['archifest-2023'][isEn ? 'en' : 'id']
+  // 3. Jika tidak ditemukan sama sekali, jangan tampilkan artikel lain secara diam-diam
   return {
     id: 0,
-    slug: 'archifest-2023',
-    ...fallback,
-    readTime: isEn ? '3 min read' : '3 menit',
+    slug,
+    title: isEn ? 'Article Not Found' : 'Artikel Tidak Ditemukan',
+    category: isEn ? 'Not Found' : 'Tidak Ditemukan',
+    excerpt: isEn ? 'The article you are looking for is not available or has been moved.' : 'Maaf, artikel yang Anda cari tidak tersedia atau tautan telah dipindahkan.',
+    content: isEn
+      ? '<p>The article you are looking for is not available. Please return to the <a href="/berita" class="text-red-600 font-semibold underline">news list</a>.</p>'
+      : '<p>Maaf, artikel yang Anda cari tidak tersedia. Silakan kembali ke <a href="/berita" class="text-red-600 font-semibold underline">halaman berita Kencana</a> untuk melihat artikel lainnya.</p>',
+    author: 'Kencana',
+    date: '',
+    rawDate: '',
+    readTime: '',
+    image: '',
     seo: {
-      title: isEn ? `${fallback.title} | KENCANA Indonesia` : `${fallback.title} | KENCANA Indonesia`,
-      description: fallback.excerpt,
-      og_title: fallback.title,
-      og_description: fallback.excerpt,
-      og_image: fallback.image,
-      twitter_title: fallback.title,
-      twitter_description: fallback.excerpt,
-      twitter_image: fallback.image
+      title: isEn ? 'Article Not Found | KENCANA Indonesia' : 'Artikel Tidak Ditemukan | KENCANA Indonesia',
+      description: isEn ? 'The article you are looking for is not available.' : 'Artikel yang Anda cari tidak tersedia.',
+      og_title: isEn ? 'Article Not Found' : 'Artikel Tidak Ditemukan',
+      og_description: isEn ? 'The article you are looking for is not available.' : 'Artikel yang Anda cari tidak tersedia.',
+      og_image: '',
+      twitter_title: isEn ? 'Article Not Found' : 'Artikel Tidak Ditemukan',
+      twitter_description: isEn ? 'The article you are looking for is not available.' : 'Artikel yang Anda cari tidak tersedia.',
+      twitter_image: ''
     }
   }
 })

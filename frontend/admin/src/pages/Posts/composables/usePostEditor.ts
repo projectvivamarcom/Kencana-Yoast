@@ -80,14 +80,14 @@ export function usePostEditor(initialPostId?: number) {
         seoTitle.value = newTitle ? `${newTitle} | Kencana` : ''
       }
       if (!canonicalUrl.value) {
-        canonicalUrl.value = `https://kencanaindonesia.co.id/${slug.value || 'sample-post'}/`
+        canonicalUrl.value = `https://kencanaindonesia.co.id/berita/${slug.value || 'sample-post'}`
       }
     }
   })
 
   watch(slug, (newSlug) => {
     if (!initialPostId && !canonicalUrl.value) {
-      canonicalUrl.value = `https://kencanaindonesia.co.id/${newSlug || 'sample-post'}/`
+      canonicalUrl.value = `https://kencanaindonesia.co.id/berita/${newSlug || 'sample-post'}`
     }
   })
 
@@ -139,7 +139,7 @@ export function usePostEditor(initialPostId?: number) {
     focusKeyphrase.value = post.focusKeyword || ''
     seoTitle.value = post.seoTitle || post.title
     metaDescription.value = post.metaDescription || ''
-    canonicalUrl.value = post.canonicalUrl || `https://kencanaindonesia.co.id/${post.slug}/`
+    canonicalUrl.value = post.canonicalUrl || `https://kencanaindonesia.co.id/berita/${post.slug}`
     robotsMeta.value = post.robotsMeta || 'index, follow'
     status.value = post.status
     publishDate.value = post.date

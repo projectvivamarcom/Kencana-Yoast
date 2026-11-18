@@ -286,7 +286,7 @@ const activeFiltersCount = computed(() => {
                       Edit SEO
                     </button>
                     <a
-                      :href="`https://kencanaindonesia.co.id/${article.slug}/`"
+                      :href="`https://kencanaindonesia.co.id/berita/${article.slug}`"
                       target="_blank"
                       class="inline-flex items-center p-1.5 rounded-lg text-gray-400 hover:text-[#2271b1] hover:bg-blue-50 cursor-pointer transition-colors"
                       title="Lihat di website"
