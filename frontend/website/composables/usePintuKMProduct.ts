@@ -227,21 +227,21 @@ export function usePintuKMProduct() {
 
   const introCards = computed(() => [
     {
-      id: 'tahan-kelembapan',
+      id: 'kombinasi-desain-elegan',
       title: isEn.value
-        ? 'Resistant to Humidity'
-        : 'Tahan terhadap kelembapan',
+        ? 'Moisture Resistant'
+        : 'Kombinasi Desain Elegan',
       image: '/assets/pintu/km-classic/km-showcase-detail-kaca.webp',
-      imageAlt: isEn.value ? 'Resistant to Humidity Bathroom Door' : 'Tahan terhadap kelembapan Pintu Kamar Mandi KENCANA',
+      imageAlt: isEn.value ? 'Moisture-Resistant KENCANA Bathroom Door' : 'Tahan terhadap kelembapan Pintu Kamar Mandi KENCANA',
       fit: 'cover'
     },
     {
-      id: 'siku-pintu-presisi',
+      id: 'siku-presisi-90',
       title: isEn.value
-        ? 'Precise Door Sills'
-        : 'Siku pintu presisi',
+        ? 'Precision 90° Corner'
+        : 'Siku presisi 90°',
       image: '/assets/pintu/km-classic/km-showcase-detail-siku.webp',
-      imageAlt: isEn.value ? 'Precise Door Sills Bathroom Door' : 'Siku pintu presisi Pintu Kamar Mandi KENCANA',
+      imageAlt: isEn.value ? 'Precision 90° Corner of KENCANA Bathroom Door' : 'Siku pintu presisi Pintu Kamar Mandi KENCANA',
       fit: 'cover'
     },
     {

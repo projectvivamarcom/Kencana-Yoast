@@ -45,7 +45,7 @@ export function usePintuRuanganProduct() {
       { label: isEn.value ? 'Width' : 'Lebar', value: '90 cm' },
       { label: isEn.value ? 'Height' : 'Tinggi', value: '210 cm' },
       { label: isEn.value ? 'Dimensions' : 'Dimensi', value: 'Custom' },
-      { label: isEn.value ? 'Thickness' : 'Ketebalan', value: '0.55 mm' },
+      { label: isEn.value ? 'Thickness' : 'Ketebalan', value: '0.55' },
     ])
 
   const productData = computed(() => ({
@@ -159,28 +159,28 @@ export function usePintuRuanganProduct() {
 
   const introCards = computed(() => [
     {
-      id: 'tahan-lama',
+      id: 'kombinasi-desain-elegan',
       title: isEn.value
-        ? 'Durable & Long-Lasting'
-        : 'Tahan lama',
+        ? 'Elegant Design Combination'
+        : 'Kombinasi Desain Elegan',
       image: '/assets/pintu/ruangan-classic/celeste-showcase-detail-kaca.webp',
       imageAlt: isEn.value ? 'Durable Interior Door' : 'Tahan lama Pintu Ruangan KENCANA',
       fit: 'cover'
     },
     {
-      id: 'anti-rayap',
+      id: 'siku-presisi-90',
       title: isEn.value
-        ? 'Termite Resistant'
-        : 'Anti rayap',
+        ? 'Precision 90° Corner'
+        : 'Siku presisi 90°',
       image: '/assets/pintu/ruangan-classic/celeste-showcase-detail-siku.webp',
       imageAlt: isEn.value ? 'Termite Resistant Interior Door' : 'Anti rayap Pintu Ruangan KENCANA',
       fit: 'cover'
     },
     {
-      id: 'desain-modern',
+      id: 'handle-pintu-stylish',
       title: isEn.value
-        ? 'Modern Design'
-        : 'Desain modern',
+        ? 'Stylish Door Handles'
+        : 'Handle pintu stylish',
       image: '/assets/pintu/ruangan-classic/celeste-showcase-detail-handle.webp',
       imageAlt: isEn.value ? 'Modern Design Interior Door' : 'Desain modern Pintu Ruangan KENCANA',
       fit: 'cover'
