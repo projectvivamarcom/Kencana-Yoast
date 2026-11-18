@@ -141,6 +141,7 @@ jobs:
                       /home/${{ secrets.SSH_USERNAME }}/public_html/fonts \
                       /home/${{ secrets.SSH_USERNAME }}/public_html/models \
                       /home/${{ secrets.SSH_USERNAME }}/public_html/docs \
+                      /home/${{ secrets.SSH_USERNAME }}/laravel/storage/api-docs \
                       /home/${{ secrets.SSH_USERNAME }}/laravel/public/uploads"
 
       - name: 🚀 Upload Nuxt Server ke folder staging (tidak ganggu pengunjung)
@@ -221,6 +222,12 @@ jobs:
             ./backend/laravel/composer.json \
             ./backend/laravel/composer.lock \
             ${{ secrets.SSH_USERNAME }}@${{ secrets.SSH_HOST }}:/home/${{ secrets.SSH_USERNAME }}/laravel/
+
+          # Upload generated OpenAPI / Swagger specs
+          rsync -avz \
+            -e "ssh -o StrictHostKeyChecking=no -p ${{ secrets.SSH_PORT }} -c aes256-gcm@openssh.com" \
+            ./backend/laravel/storage/api-docs/ \
+            ${{ secrets.SSH_USERNAME }}@${{ secrets.SSH_HOST }}:/home/${{ secrets.SSH_USERNAME }}/laravel/storage/api-docs/
 
       - name: 📦 Install/Update Composer Dependencies di Server
         run: |
