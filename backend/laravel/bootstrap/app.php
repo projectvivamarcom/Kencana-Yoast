@@ -2,6 +2,7 @@
 
 use App\Http\Middleware\AttachBearerFromQuery;
 use App\Http\Middleware\CheckPermission;
+use App\Http\Middleware\SwaggerAccess;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
@@ -16,7 +17,8 @@ return Application::configure(basePath: dirname(__DIR__))
     )
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->alias([
-            'permission' => CheckPermission::class,
+            'permission'    => CheckPermission::class,
+            'swagger.access' => SwaggerAccess::class,
         ]);
         // Exempt all API routes from CSRF checks (Stateless Token-based Sanctum API)
         $middleware->validateCsrfTokens(except: [

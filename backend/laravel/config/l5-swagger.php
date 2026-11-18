@@ -70,9 +70,11 @@ return [
              *   'api' => ['auth:sanctum'],
              */
             'middleware' => [
-                'api' => [],
-                'asset' => [],
-                'docs' => [],
+                // Swagger UI hanya bisa diakses oleh admin yang sudah login (Sanctum token)
+                // Di local/development env: bypass otomatis (bebas akses)
+                'api'            => ['swagger.access'],
+                'asset'          => [],
+                'docs'           => ['swagger.access'],
                 'oauth2_callback' => [],
             ],
 
