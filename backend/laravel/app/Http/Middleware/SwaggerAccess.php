@@ -34,7 +34,7 @@ class SwaggerAccess
         }
 
         // Hanya role admin ke atas yang boleh
-        $allowedRoles = ['super-admin', 'admin', 'dev'];
+        $allowedRoles = ['super_admin', 'admin', 'dev'];
         if (! in_array($user->role, $allowedRoles, true)) {
             return response()->json([
                 'status'  => 'error',
