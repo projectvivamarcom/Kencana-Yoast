@@ -43,10 +43,10 @@ export function usePintuKMProduct() {
   ])
 
   const keyMetrics = computed(() => [
-    { label: isEn.value ? 'Width' : 'Lebar', value: '700 mm' },
-    { label: isEn.value ? 'Length' : 'Panjang', value: '2000 mm' },
+    { label: isEn.value ? 'Width' : 'Lebar', value: '70 cm' },
+    { label: isEn.value ? 'Height' : 'Tinggi', value: '200 cm' },
+    { label: isEn.value ? 'Dimensions' : 'Dimensi', value: 'Custom' },
     { label: isEn.value ? 'Thickness' : 'Ketebalan', value: '0.35 mm' },
-    { label: isEn.value ? 'Size' : 'Ukuran', value: 'Custom' },
   ])
 
   const productData = computed(() => ({
