@@ -51,6 +51,11 @@ Route::prefix('v1')->group(function () {
         $targetSlug = $aliases[$slug] ?? $slug;
         $article = \App\Models\Article::where('slug', $targetSlug)
             ->orWhere('slug', $slug)
+            ->orWhere('canonical_url', $slug)
+            ->orWhere('canonical_url', '/' . $slug)
+            ->orWhere('canonical_url', '/articles/' . $slug)
+            ->orWhere('canonical_url', '/berita/' . $slug)
+            ->orWhere('canonical_url', 'LIKE', '%' . $slug)
             ->firstOrFail();
         $article->makeHidden(['views']);
         return response()->json([

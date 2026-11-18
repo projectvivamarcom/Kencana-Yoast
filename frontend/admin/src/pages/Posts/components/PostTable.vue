@@ -84,6 +84,13 @@ const handleDelete = (post: Post) => {
   }
 }
 
+const getPostViewUrl = (post: Post) => {
+  const base = typeof window !== 'undefined'
+    ? (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1' ? 'http://localhost:3000' : window.location.origin)
+    : 'https://kencanaindonesia.co.id'
+  return `${base}/berita/${post.slug}`
+}
+
 // Helpers
 const formatViews = (views?: number) => {
   const n = views || 0
@@ -356,7 +363,7 @@ const formatDate = (dateStr?: string) => {
                       </button>
                       <span>|</span>
                       <a 
-                        :href="post.canonicalUrl?.startsWith('/') ? post.canonicalUrl : `/articles/${post.slug}`" 
+                        :href="getPostViewUrl(post)" 
                         target="_blank" 
                         rel="noopener"
                         class="text-slate-500 hover:text-slate-800 hover:underline flex items-center gap-0.5"
