@@ -28,7 +28,11 @@ import {
   Check,
   Sparkles,
   Eye,
-  ArrowRight
+  ArrowRight,
+  Download,
+  FileDown,
+  Save,
+  RotateCcw
 } from 'lucide-vue-next'
 import { socmedApi } from '../../services/socmedApi'
 
@@ -208,9 +212,51 @@ const contractForm = reactive({
   pic_internal: 'Citra Lestari (Social Media Analyst)',
 })
 
-// Formal Document Preview Modal
+// Formal Document Preview & In-Place Editor Modal
 const showContractPreviewModal = ref(false)
 const previewContract = ref<any>(null)
+const previewViewMode = ref<'preview' | 'edit'>('preview')
+const isSavingPreviewContract = ref(false)
+const previewSaveSuccess = ref(false)
+const previewEditState = reactive<any>({
+  title: '',
+  doc_number: '',
+  doc_type: 'MOU',
+  // SOW specific
+  pic_name: 'Adam',
+  pic_phone: '+62 838 5452 6739',
+  project_name: '',
+  contract_date_text: '',
+  objective: 'Edukasi produk',
+  items: [] as any[],
+  catatan_khusus: [] as string[],
+  // MOU specific
+  hari_perjanjian: 'Kamis',
+  tanggal_teks: '',
+  pihak_pertama: { nama: 'Lely Damayanti Setiawan', instansi: 'PT. Kencana Maju Bersama', jabatan: 'Direktur Utama', alamat: 'Jl. Bubutan No. 127-135' },
+  pihak_kedua: { nama: '', instansi: '-', jabatan: 'Influencer', nik: '', alamat: '', kontak: '', username: '' },
+  pasal_1_maksud: '',
+  pasal_2_hak_kewajiban_p1: [] as string[],
+  pasal_2_hak_kewajiban_p2: [] as string[],
+  pasal_2_deliverables: [] as any[],
+  pasal_2_lainnya: [] as string[],
+  pasal_3_proses: '',
+  pasal_3_lokasi: '',
+  pasal_4_durasi: '',
+  pasal_4_perpanjangan: '',
+  pasal_4_pengakhiran: '',
+  pasal_4_pemberhentian: [] as string[],
+  pasal_5: [] as string[],
+  pasal_6: [] as string[],
+  pasal_7_deskripsi: '',
+  pasal_7_termin: [] as any[],
+  pasal_8: [] as string[],
+  // shared
+  nilai_kontrak: 0,
+  tax_status: 'include',
+  diterima_kol: 0,
+  kampanye: '',
+})
 
 // Upload Signed Document Modal
 const showUploadSignedModal = ref(false)
@@ -512,79 +558,378 @@ const filteredMeetings = computed(() => {
 })
 
 // ==========================================
-// 3. SOW & MOU CONTRACT BUILDER ACTIONS
+// 3. SOW & MOU CONTRACT BUILDER & TEMPLATE ACTIONS
 // ==========================================
-function getMOUDefaultClauses() {
-  return [
-    {
-      judul: 'Pasal 1 - Maksud dan Tujuan Kerja Sama',
-      poin: [
-        'Pihak Pertama menunjuk Pihak Kedua sebagai Key Opinion Leader (KOL) / Content Creator untuk mempromosikan produk baja ringan dan genteng metal bermerek resmi KENCANA.',
-        'Pihak Kedua menyetujui penunjukan ini dan bersedia memproduksi serta mempublikasikan materi promosi digital sesuai ketentuan yang disepakati bersama.',
-      ]
+function getSOWDefaultTemplate(kolName = 'KOL', kolUsername = 'sarn_nab') {
+  return {
+    title: 'Scope of Work',
+    doc_type: 'SOW',
+    pic_name: 'Adam',
+    pic_phone: '+62 838 5452 6739',
+    project_name: `Endorsement @${kolUsername || 'sarn_nab'}`,
+    contract_date_text: 'Oktober 2026',
+    objective: 'Edukasi produk',
+    items: [
+      {
+        item_request: 'Instagram mirror TikTok',
+        qty: '1x',
+        approach: 'transformasi before–after plus edukasi singkat (“kenapa material penting di ruang kecil”).',
+        storyline_title: 'Storyline video utama (Reels mirror TikTok, 30–60 detik):',
+        storyline: [
+          'Hook (0–3 dtk): kondisi tiny house polos dengan teks “Tiny house kok terlihat biasa saja?”',
+          'Masalah: plafon/dinding polos membuat ruang terasa datar dan sempit.',
+          'Solusi: proses pemasangan 3D ceiling dan para-para (time-lapse).',
+          'Reveal: hasil akhir, dengan close-up tekstur, permainan cahaya, dan sudut lebar.',
+          'Testimoni: pendapat jujur KOL tentang kualitas, bobot, dan kemudahan pasang mengenai ceiling 3D / Para Para.',
+          'Detail produk: Ceiling 3D & Para-para'
+        ],
+        talking_points_title: 'Talking Points Wajib',
+        talking_points: [
+          'Ruang kecil membutuhkan material berkualitas karena semuanya terlihat jelas.',
+          'Pola Ceiling 3D dan garis Para-para menciptakan kedalaman dan ilusi ruang.',
+          'Ceiling 3D bisa digunakan untuk ceiling dan cladding',
+          'Para-para bisa digunakan untuk partisi dan ceiling di area teras/halaman/carport',
+          'Bobot ringan, cocok untuk struktur tiny house.',
+          'Finishing premium dan tahan lama ([sesuai spesifikasi]).',
+          'Pemasangan praktis, hasil tetap rapi.',
+          'Nama brand: KENCANA, Tagline: Ahlinya Baja Ringan #TidakTIPUTIPU (dari segi: Ketebalan PASTI, Berat PASTI, Sertifikasi SNI dan TKDN)'
+        ]
+      },
+      {
+        item_request: 'Live Instagram',
+        qty: '1x',
+        approach: 'Live interaktif Q&A pengenalan material bangunan ramah ruang bersama followers.',
+        storyline_title: '',
+        storyline: [],
+        talking_points_title: 'Talking Points Utama',
+        talking_points: [
+          'Edukasi keunggulan genteng metal pasir dan rangka baja ringan Kencana.',
+          'Informasi ketebalan pasti, berat pasti, dan sertifikasi resmi SNI & TKDN.'
+        ]
+      }
+    ],
+    catatan_khusus: [
+      'Menggunakan pakaian sopan dan rapi',
+      'Tag @kencana.bajaringan, caption dan hashtag #ahlinyabajaringan',
+      'Isi atau atribut dalam video tidak boleh memuat senjata tajam, perkataan kotor, pembahasan politik dan unsur-unsur negatif lainnya untuk menjaga brand awareness yang beredar di masyarakat',
+      'Keterlambatan edit dan upload konten dapat didiskusikan antara kedua belah pihak, maksimal 3 hari setelah take konten berlangsung'
+    ],
+    kantor_penjualan: {
+      nama: 'KANTOR PUSAT PENJUALAN',
+      gedung: 'Kencana Building Lt. 2',
+      alamat: 'Jl. Bubutan 127-135 Surabaya',
+      telp: 'Telp. 031 - 33601144',
+      halo: 'Halo Kencana 0811-3115-8000'
     },
-    {
-      judul: 'Pasal 2 - Ruang Lingkup dan Kewajiban Pihak Kedua',
-      poin: [
-        'Pihak Kedua wajib menayangkan konten kreatif pada akun media sosial resminya sesuai format, durasi, dan jadwal yang tertera pada lampiran SOW.',
-        'Wajib menyertakan hashtag resmi kampanye: #KencanaBajaRingan #SNIPastiAman #SolusiAtapKencana serta menandai akun @kencana.id.',
-        'Dilarang keras mempromosikan atau menampilkan produk baja ringan/genteng dari merek kompetitor sejenis dalam kurun waktu 30 hari kalender sebelum dan sesudah penayangan.',
-        'Konten tidak boleh bermuatan SARA, pornografi, ujaran kebencian, atau hal-hal yang mencemarkan reputasi korporasi Pihak Pertama.',
-      ]
+    kantor_administrasi: {
+      nama: 'KANTOR PUSAT ADMINISTRASI',
+      alamat: 'Jl. Raya By Pass Km 54, RT 003 RW 001 Jampirogo, Sooko, Mojokerto',
+      telp: 'Telp. 0811 3113 9000'
     },
-    {
-      judul: 'Pasal 3 - Hak Cipta, Penggunaan Materi, dan Batas Revisi',
-      poin: [
-        'Pihak Kedua memberikan hak revisi minor maksimal 2 (dua) kali sebelum materi final ditayangkan.',
-        'Pihak Pertama berhak menggunakan potongan video, foto, dan konten Pihak Kedua untuk kebutuhan promosi digital, ads, dan website internal PT Kencana Maju Bersama selama 1 (satu) tahun.',
-        'Pihak Kedua dilarang menghapus atau mengarsipkan (archive) konten endorsement minimal selama 6 (enam) bulan terhitung sejak tanggal publikasi.',
-      ]
-    },
-    {
-      judul: 'Pasal 4 - Nilai Perjanjian dan Tata Cara Pembayaran',
-      poin: [
-        'Total kompensasi kerja sama telah disepakati dan dibayarkan melalui transfer ke rekening resmi Pihak Kedua.',
-        'Pajak Penghasilan (PPh) ditanggung sesuai kesepakatan status perpajakan (Include / Exclude) dengan bukti potong resmi.',
-        'Pembayaran dilakukan secara bertahap (Termin DP dan Pelunasan) sesuai bukti tayang dan penyerahan insight performa konten.',
-      ]
-    },
-    {
-      judul: 'Pasal 5 - Kerahasiaan (Non-Disclosure) dan Pembatalan',
-      poin: [
-        'Kedua belah pihak wajib menjaga kerahasiaan seluruh informasi bisnis, brief kreatif internal, dan nilai kontrak ini kepada pihak ketiga.',
-        'Apabila Pihak Kedua membatalkan sepihak kerja sama setelah menerima uang muka (DP), maka Pihak Kedua wajib mengembalikan 100% uang muka yang telah diterima maksimal dalam 3 hari kerja.',
-      ]
-    }
-  ]
+    website: 'www.kencanaindonesia.co.id',
+    nilai_kontrak: 7500000,
+    status_pajak: 'include',
+    diterima_kol: 7312500,
+    kampanye: 'Scope of Work (SOW) Teknis Kampanye Q4 Kencana'
+  }
 }
 
-function getSOWDefaultClauses() {
-  return [
-    {
-      judul: 'Pasal 1 - Spesifikasi Teknis Deliverables',
-      poin: [
-        'Resolusi video wajib minimal 1080p 60fps dengan pencahayaan terang dan audio jernih.',
-        'Key visual logo KENCANA dan sertifikasi SNI harus terlihat jelas tanpa tertutup grafis teks platform.',
-        'Menyertakan Call to Action (CTA) ajakan mengunjungi website www.kencana.org atau menghubungi kontak resmi Kencana.',
-      ]
+function getMOUDefaultTemplate(kolName = 'Agus Wahyuono', kolUsername = 'aguswahyuono', kolNik = '3603181608790012', kolContact = '0878-8385-0022', kolAlamat = 'Jl. Selaras 7 blok HV9, Cluster Harmony, Perumahan Talaga Bestari, Desa. Wanakerta, Kec. Sindang Jaya, Kab. Tangerang, Banten') {
+  return {
+    title: `PERJANJIAN KERJASAMA ENDORSEMENT ANTARA PT. KENCANA MAJU BERSAMA DAN ${(kolName || 'AGUS WAHYUONO').toUpperCase()}`,
+    doc_type: 'MOU',
+    hari_perjanjian: 'Kamis',
+    tanggal_teks: '1 Oktober 2026',
+    pihak_pertama: {
+      nama: 'Lely Damayanti Setiawan',
+      instansi: 'PT. Kencana Maju Bersama',
+      jabatan: 'Direktur Utama',
+      alamat: 'Jl. Bubutan No. 127-135'
     },
-    {
-      judul: 'Pasal 2 - Alur Produksi, Review Script, dan Batas Waktu',
-      poin: [
-        'Draft Script & Konsep Video wajib dikirimkan oleh Pihak Kedua maksimal H+3 setelah penandatanganan SOW.',
-        'Draft Video Kasar (Rough Cut) diserahkan maksimal H+5 untuk review oleh Tim Marketing Kencana.',
-        'Feedback revisi dari Tim Marketing Kencana diberikan maksimal dalam waktu 1x24 jam kerja.',
-        'Penayangan konten final dilakukan tepat pada tanggal dan jam emas (golden hours) yang telah disepakati.',
-      ]
+    pihak_kedua: {
+      nama: kolName || 'Agus Wahyuono',
+      instansi: '-',
+      jabatan: 'Influencer',
+      nik: kolNik || '3603181608790012',
+      alamat: kolAlamat || 'Jl. Selaras 7 blok HV9, Cluster Harmony, Perumahan Talaga Bestari, Desa. Wanakerta, Kec. Sindang Jaya, Kab. Tangerang, Banten',
+      kontak: kolContact || '0878-8385-0022',
+      username: kolUsername || 'sarn_nab'
     },
-    {
-      judul: 'Pasal 3 - Pelaporan Insight & Evaluasi',
-      poin: [
-        'Pihak Kedua wajib mengirimkan screenshot insight lengkap analitik postingan (Views, Reach, Likes, Comments, Shares, Saves) tepat pada hari ke-7 (tujuh) setelah penayangan.',
-        'Pelunasan pembayaran termin akhir akan diproses setelah laporan insight resmi diserahkan kepada Social Media Analyst Kencana.',
-      ]
+    pasal_1_maksud: 'Maksud dilakukan perjanjian kerjasama ini adalah untuk melakukan endorsement (kontrak eksklusif 6 bulan) yang tayang di Youtube, Facebook, dan Tiktok mengenai DIY produk baja ringan KENCANA secara berkala setiap bulannya dengan jenis produk dan proyek DIY yang berbeda berdasarkan diskusi PARA PIHAK setiap bulannya, dengan detail yang disampaikan melalui pasal 2.',
+    pasal_2_hak_kewajiban_p1: [
+      'PARA PIHAK dapat melakukan koordinasi terkait konten yang diproduksi dan diunggah di kanal media sosial yang telah disepakati sesuai di poin 2 pasal 2 di bawah ini.',
+      'PIHAK PERTAMA dapat menginisiasi jadwal unggah konten PIHAK KEDUA.',
+      'PIHAK PERTAMA berhak mengetahui informasi, penjelasan atau peringatan terlebih dahulu terhadap konten yang hilang dan atau pengarsipan konten pada beberapa akun yang tercantum di Scope of Work (SoW).',
+      'PIHAK PERTAMA berhak untuk menerima insight dari setiap konten yang terunggah di kanal media sosial Instagram, YouTube milik PIHAK KEDUA H+7 setelah 1 konten terunggah per bulannya untuk kebutuhan reporting PIHAK PERTAMA.',
+      'PIHAK PERTAMA melakukan pengiriman kebutuhan baja ringan/material setiap bulannya dengan jenis produk yang berbeda untuk proyek DIY yang berbeda berdasarkan hasil diskusi dan kesepakatan PARA PIHAK setiap bulannya dan dapat pula melalui proses drafter, pengecekan harga dan stok yang tersedia.'
+    ],
+    pasal_2_hak_kewajiban_p2: [
+      'Proses produksi dan unggah konten dilakukan oleh PIHAK KEDUA.',
+      'PIHAK KEDUA dapat menginisiasi briefing konten sesuai dengan tren yang ada serta memberikan saran serta masukan agar hasil engagement konten menjadi maksimal.',
+      'PIHAK KEDUA berkewajiban untuk menjaga konten terunggah di beberapa akun media sosial PIHAK KEDUA secara permanen.',
+      'PIHAK KEDUA berkewajiban memberikan informasi, penjelasan atau peringatan terlebih dahulu terhadap konten yang hilang dan atau pengarsipan konten pada akun PIHAK KEDUA yang tercantum di Scope of Work (SoW).',
+      'PIHAK KEDUA berhak mengirimkan preview konten terlebih dahulu sebelum melakukan unggah konten di kanal media sosial PIHAK KEDUA.',
+      'PIHAK KEDUA berkewajiban untuk mengirimkan insight sosial media masing-masing akun H+7 setelah setiap konten terunggah untuk kebutuhan reporting PIHAK PERTAMA.',
+      'PIHAK KEDUA melakukan produksi dan unggah konten pembangunan dan atau promo / produk PT Kencana Maju Bersama yang tayang di Instagram.',
+      'PIHAK KEDUA memberikan file edited yang telah diproduksi kepada PIHAK PERTAMA sebagai owning konten.',
+      'Terkait dengan konten, PIHAK KEDUA wajib melakukan produksi, edit, dan unggah konten tanpa adanya dukungan SDM dari PIHAK PERTAMA.',
+      'SDM dan biaya tukang untuk pembangunan dan produksi konten, 100% (seratus persen) ditanggung oleh PIHAK KEDUA.',
+      'PIHAK KEDUA membebaskan PIHAK PERTAMA dari segala tanggung jawab atas biaya kerugian yang timbul akibat kesalahan proses konstruksi / pembangunan dalam produksi konten.',
+      'PIHAK KEDUA membebaskan PIHAK PERTAMA dari tanggung jawab atas kecelakaan kerja selama proses konstruksi / pembangunan berlangsung.'
+    ],
+    pasal_2_deliverables: [
+      {
+        item: '6x Video panjang (durasi min. 8 menit)\nPlatform: YouTube, TikTok, dan Facebook',
+        detail: 'Brief detail ada di Scope of Work (SoW)'
+      },
+      {
+        item: '6x Video pendek (durasi min. 90 detik)\nPlatform: YouTube, TikTok, dan Facebook',
+        detail: 'Eksklusif maksimal 3 produk'
+      }
+    ],
+    pasal_2_lainnya: [
+      'Perihal caption, dapat meminta approval melalui tim marketing.',
+      'Footer dan header frame konten dapat disiapkan oleh PIHAK PERTAMA.',
+      'Hal lainnya yang belum tertera pada MoU ini dapat didiskusikan melalui meeting online maupun chat via WhatsApp dengan tim marketing.'
+    ],
+    pasal_3_proses: 'Proses pembuatan konten DIY akan dilaksanakan setiap bulannya selama masa berlaku perjanjian kerjasama ini.',
+    pasal_3_lokasi: 'Jl. Selaras 7 blok HV9, Cluster Harmony, Perumahan Talaga Bestari, Desa. Wanakerta, Kec. Sindang Jaya, Kab. Tangerang, Banten',
+    pasal_4_durasi: 'Perjanjian kerjasama ini berlaku selama 6 (enam) bulan, terhitung sejak tanggal 1 Oktober 2026 hingga 31 Maret 2027.',
+    pasal_4_perpanjangan: 'Perjanjian kerjasama ini dapat diperpanjang atas dasar kesepakatan PARA PIHAK, dimana salah satu pihak dapat mengajukan permohonan secara tertulis kepada pihak lainnya, sebelum berakhirnya jangka waktu perjanjian kerjasama.',
+    pasal_4_pengakhiran: 'PIHAK PERTAMA dapat mengakhiri perjanjian kerjasama dengan terlebih dahulu memberikan pemberitahuan secara tertulis kepada PIHAK KEDUA apabila terbukti melakukan pelanggaran hukum tindak pidana, pelanggaran norma dan atau etika yang dapat mempengaruhi brand image PIHAK PERTAMA.',
+    pasal_4_pemberhentian: [
+      'Tidak melakukan kewajiban yang telah disepakati bersama.',
+      'PIHAK KEDUA melakukan tindak pidana, seperti: pembunuhan, tindak kekerasan, pemerkosaan, pencurian, perampokan, perampasan, penipuan, penganiayaan dan lainnya yang bersifat merugikan brand image PIHAK PERTAMA.'
+    ],
+    pasal_5: [
+      'Apabila terjadi perselisihan antara PARA PIHAK, akan diselesaikan secara musyawarah untuk mencapai mufakat.',
+      'Jika kesepakatan tidak mencapai musyawarah mufakat atau tidak ada itikad baik dari PARA PIHAK maka, perselisihan akan dibawa kepada pihak Kepolisian setempat.'
+    ],
+    pasal_6: [
+      'Bila terjadi ketidaksesuaian antara rencana dan kondisi riil dalam pelaksanaan akan dilakukan perubahan sesuai kesepakatan PARA PIHAK.',
+      'Perjanjian kerjasama dapat diubah dan/atau ditambahkan hanya dengan kesepakatan tertulis dari PARA PIHAK.'
+    ],
+    pasal_7_deskripsi: 'Pembayaran kerjasama endorsement dilakukan melalui 2 (dua) termin, yaitu termin I pada bulan Oktober 2026 dan termin II pada bulan Januari 2027 (atau setiap 3 bulan sekali), selambatnya sebelum akhir setiap bulan Oktober 2026 dan Januari 2027.',
+    pasal_7_termin: [
+      { termin: 'Termin I', dpp: 37500000, pph: 937500, total: 36562500, keterangan: 'Bulan Oktober 2026' },
+      { termin: 'Termin II', dpp: 37500000, pph: 937500, total: 36562500, keterangan: 'Bulan Januari 2027' }
+    ],
+    pasal_8: [
+      'Perjanjian kerjasama ini akan batal dengan sendirinya jika dalam keadaan atau situasi yang memaksa, seperti: bencana alam, pemberontakan, perang, huru-hara, kerusuhan, Peraturan Pemerintah atau apapun yang mengakibatkan kerja ini tidak mungkin lagi untuk diwujudkan.',
+      'Force Majeure wajib diberitahukan secara tertulis selambat-lambatnya satu kali dua puluh empat jam (24) jam, masing-masing kepada:'
+    ],
+    nilai_kontrak: 75000000,
+    status_pajak: 'include',
+    diterima_kol: 73125000,
+    kampanye: 'Nota Kesepahaman Kemitraan Konten Digital Kencana x ' + (kolName || 'Agus Wahyuono')
+  }
+}
+
+function normalizeContractData(contract: any) {
+  if (!contract) return {}
+  const b = contract.body_json || {}
+  const kolName = contract.kol?.name || b.pihak_kedua?.nama || 'KOL'
+  const kolUsername = contract.kol?.username || b.pihak_kedua?.username || 'sarn_nab'
+  const isSow = contract.doc_type === 'SOW'
+
+  if (isSow) {
+    const def = getSOWDefaultTemplate(kolName, kolUsername)
+    return {
+      title: b.title || def.title,
+      doc_type: 'SOW',
+      doc_number: contract.doc_number || b.doc_number || '',
+      pic_name: b.pic_name || def.pic_name,
+      pic_phone: b.pic_phone || b.pic_internal || def.pic_phone,
+      project_name: b.project_name || `Endorsement @${kolUsername}`,
+      contract_date_text: b.contract_date_text || def.contract_date_text,
+      objective: b.objective || def.objective,
+      items: (b.items && b.items.length) ? b.items : (b.deliverables && b.deliverables.length ? b.deliverables.map((d: any) => ({
+        item_request: d.format || d.item_request || 'Video Konten',
+        qty: d.qty ? `${d.qty}x` : '1x',
+        approach: d.specs || def.items[0].approach,
+        storyline_title: def.items[0].storyline_title,
+        storyline: def.items[0].storyline,
+        talking_points_title: def.items[0].talking_points_title,
+        talking_points: def.items[0].talking_points
+      })) : def.items),
+      catatan_khusus: (b.catatan_khusus && b.catatan_khusus.length) ? b.catatan_khusus : def.catatan_khusus,
+      kantor_penjualan: b.kantor_penjualan || def.kantor_penjualan,
+      kantor_administrasi: b.kantor_administrasi || def.kantor_administrasi,
+      website: b.website || def.website,
+      nilai_kontrak: b.nilai_kontrak || def.nilai_kontrak,
+      status_pajak: b.status_pajak || def.status_pajak,
+      diterima_kol: b.diterima_kol || def.diterima_kol,
+      kampanye: b.kampanye || def.kampanye
     }
-  ]
+  } else {
+    const def = getMOUDefaultTemplate(kolName, kolUsername)
+    return {
+      title: b.title || def.title,
+      doc_type: 'MOU',
+      doc_number: contract.doc_number || b.doc_number || '',
+      hari_perjanjian: b.hari_perjanjian || def.hari_perjanjian,
+      tanggal_teks: b.tanggal_teks || def.tanggal_teks,
+      pihak_pertama: {
+        nama: b.pihak_pertama?.nama || b.pihak_pertama?.perwakilan || def.pihak_pertama.nama,
+        instansi: b.pihak_pertama?.instansi || b.pihak_pertama?.nama_pt || def.pihak_pertama.instansi,
+        jabatan: b.pihak_pertama?.jabatan || def.pihak_pertama.jabatan,
+        alamat: b.pihak_pertama?.alamat || def.pihak_pertama.alamat
+      },
+      pihak_kedua: {
+        nama: b.pihak_kedua?.nama || kolName,
+        instansi: b.pihak_kedua?.instansi || '-',
+        jabatan: b.pihak_kedua?.jabatan || 'Influencer',
+        nik: b.pihak_kedua?.nik || b.pihak_kedua?.nik_npwp || def.pihak_kedua.nik,
+        alamat: b.pihak_kedua?.alamat || def.pihak_kedua.alamat,
+        kontak: b.pihak_kedua?.kontak || def.pihak_kedua.kontak,
+        username: b.pihak_kedua?.username || kolUsername
+      },
+      pasal_1_maksud: b.pasal_1_maksud || def.pasal_1_maksud,
+      pasal_2_hak_kewajiban_p1: (b.pasal_2_hak_kewajiban_p1 && b.pasal_2_hak_kewajiban_p1.length) ? b.pasal_2_hak_kewajiban_p1 : def.pasal_2_hak_kewajiban_p1,
+      pasal_2_hak_kewajiban_p2: (b.pasal_2_hak_kewajiban_p2 && b.pasal_2_hak_kewajiban_p2.length) ? b.pasal_2_hak_kewajiban_p2 : def.pasal_2_hak_kewajiban_p2,
+      pasal_2_deliverables: (b.pasal_2_deliverables && b.pasal_2_deliverables.length) ? b.pasal_2_deliverables : (b.deliverables && b.deliverables.length ? b.deliverables.map((d: any) => ({
+        item: `${d.qty || 1}x ${d.format || 'Video'}\nPlatform: ${d.platform || 'Sosial Media'}`,
+        detail: d.specs || 'Brief detail ada di Scope of Work (SoW)'
+      })) : def.pasal_2_deliverables),
+      pasal_2_lainnya: (b.pasal_2_lainnya && b.pasal_2_lainnya.length) ? b.pasal_2_lainnya : def.pasal_2_lainnya,
+      pasal_3_proses: b.pasal_3_proses || def.pasal_3_proses,
+      pasal_3_lokasi: b.pasal_3_lokasi || def.pasal_3_lokasi,
+      pasal_4_durasi: b.pasal_4_durasi || def.pasal_4_durasi,
+      pasal_4_perpanjangan: b.pasal_4_perpanjangan || def.pasal_4_perpanjangan,
+      pasal_4_pengakhiran: b.pasal_4_pengakhiran || def.pasal_4_pengakhiran,
+      pasal_4_pemberhentian: (b.pasal_4_pemberhentian && b.pasal_4_pemberhentian.length) ? b.pasal_4_pemberhentian : def.pasal_4_pemberhentian,
+      pasal_5: (b.pasal_5 && b.pasal_5.length) ? b.pasal_5 : def.pasal_5,
+      pasal_6: (b.pasal_6 && b.pasal_6.length) ? b.pasal_6 : def.pasal_6,
+      pasal_7_deskripsi: b.pasal_7_deskripsi || def.pasal_7_deskripsi,
+      pasal_7_termin: (b.pasal_7_termin && b.pasal_7_termin.length) ? b.pasal_7_termin : (b.termin_pembayaran && b.termin_pembayaran.length ? b.termin_pembayaran.map((t: any) => ({
+        termin: t.nama || 'Termin',
+        dpp: t.nominal ? Math.round(t.nominal / 0.975) : 37500000,
+        pph: t.nominal ? Math.round((t.nominal / 0.975) * 0.025) : 937500,
+        total: t.nominal || 36562500,
+        keterangan: t.syarat || ''
+      })) : def.pasal_7_termin),
+      pasal_8: (b.pasal_8 && b.pasal_8.length) ? b.pasal_8 : def.pasal_8,
+      nilai_kontrak: b.nilai_kontrak || def.nilai_kontrak,
+      status_pajak: b.status_pajak || def.status_pajak,
+      diterima_kol: b.diterima_kol || def.diterima_kol,
+      kampanye: b.kampanye || def.kampanye
+    }
+  }
+}
+
+function getFixedClausesForType(type: 'MOU' | 'SOW') {
+  if (type === 'MOU') {
+    return [
+      {
+        judul: 'PASAL 1 - MAKSUD & TUJUAN',
+        poin: [
+          'Maksud dilakukan perjanjian kerjasama ini adalah untuk melakukan endorsement (kontrak eksklusif 6 bulan) yang tayang di Youtube, Facebook, dan Tiktok mengenai DIY produk baja ringan KENCANA secara berkala setiap bulannya dengan jenis produk dan proyek DIY yang berbeda berdasarkan diskusi PARA PIHAK setiap bulannya, dengan detail yang disampaikan melalui pasal 2.'
+        ]
+      },
+      {
+        judul: 'PASAL 2 - RUANG LINGKUP & KEWAJIBAN PIHAK PERTAMA',
+        poin: [
+          'a. PARA PIHAK dapat melakukan koordinasi terkait konten yang diproduksi dan diunggah di kanal media sosial yang telah disepakati.',
+          'b. PIHAK PERTAMA dapat menginisiasi jadwal unggah konten PIHAK KEDUA.',
+          'c. PIHAK PERTAMA berhak mengetahui informasi atau peringatan terlebih dahulu terhadap konten yang hilang/diarsipkan pada akun SoW.',
+          'd. PIHAK PERTAMA berhak untuk menerima insight dari setiap konten terunggah H+7 per bulannya untuk kebutuhan reporting.',
+          'e. PIHAK PERTAMA melakukan pengiriman kebutuhan baja ringan/material setiap bulannya untuk proyek DIY.'
+        ]
+      },
+      {
+        judul: 'PASAL 2 - HAK DAN KEWAJIBAN PIHAK KEDUA',
+        poin: [
+          'a. Proses produksi dan unggah konten dilakukan oleh PIHAK KEDUA.',
+          'b. PIHAK KEDUA dapat menginisiasi briefing konten dan memberikan saran masukan agar engagement konten maksimal.',
+          'c. PIHAK KEDUA berkewajiban untuk menjaga konten terunggah secara permanen.',
+          'd. PIHAK KEDUA wajib memberikan peringatan terlebih dahulu terhadap konten yang hilang/diarsipkan.',
+          'e. PIHAK KEDUA berhak mengirimkan preview konten terlebih dahulu sebelum melakukan unggah.',
+          'f. PIHAK KEDUA berkewajiban mengirimkan insight media sosial H+7 setelah setiap konten terunggah.',
+          'g. SDM dan biaya tukang untuk pembangunan dan produksi konten 100% ditanggung oleh PIHAK KEDUA.',
+          'h. PIHAK KEDUA membebaskan PIHAK PERTAMA dari tanggung jawab atas kecelakaan kerja selama proses konstruksi berlangsung.'
+        ]
+      },
+      {
+        judul: 'PASAL 3 - PELAKSANAAN',
+        poin: [
+          'a. Proses pembuatan konten DIY akan dilaksanakan setiap bulannya selama masa berlaku perjanjian kerjasama ini.',
+          'b. Lokasi pembuatan di Jl. Selaras 7 blok HV9, Cluster Harmony, Perumahan Talaga Bestari, Kab. Tangerang, Banten.'
+        ]
+      },
+      {
+        judul: 'PASAL 4 - JANGKA WAKTU',
+        poin: [
+          '1. Perjanjian kerjasama ini berlaku selama 6 (enam) bulan, terhitung sejak tanggal 1 Oktober 2026 hingga 31 Maret 2027.',
+          '2. Perjanjian dapat diperpanjang atas dasar kesepakatan tertulis PARA PIHAK sebelum berakhirnya jangka waktu.',
+          '3. PIHAK PERTAMA dapat mengakhiri perjanjian apabila terbukti pelanggaran norma/pidana yang mempengaruhi brand image.'
+        ]
+      },
+      {
+        judul: 'PASAL 5 - PENYELESAIAN PERSELISIHAN',
+        poin: [
+          '1. Apabila terjadi perselisihan antara PARA PIHAK, akan diselesaikan secara musyawarah untuk mencapai mufakat.',
+          '2. Jika kesepakatan tidak tercapai, perselisihan akan dibawa kepada pihak Kepolisian setempat.'
+        ]
+      },
+      {
+        judul: 'PASAL 6 - ADDENDUM',
+        poin: [
+          '1. Bila terjadi ketidaksesuaian antara rencana dan kondisi riil pelaksanaan akan dilakukan perubahan sesuai kesepakatan PARA PIHAK.',
+          '2. Perjanjian kerjasama dapat diubah dan/atau ditambahkan hanya dengan kesepakatan tertulis dari PARA PIHAK.'
+        ]
+      },
+      {
+        judul: 'PASAL 7 - METODE PEMBAYARAN',
+        poin: [
+          '1. Pembayaran kerjasama endorsement dilakukan melalui 2 (dua) termin: Termin I (Oktober 2026) dan Termin II (Januari 2027).',
+          '2. Rincian: Termin I DPP Rp 37.500.000, PPh 2.5% Rp 937.500, Total Bayar Rp 36.562.500. Termin II DPP Rp 37.500.000, PPh 2.5% Rp 937.500, Total Bayar Rp 36.562.500.'
+        ]
+      },
+      {
+        judul: 'PASAL 8 - FORCE MAJEURE',
+        poin: [
+          '1. Perjanjian batal dengan sendirinya jika dalam keadaan memaksa (bencana alam, huru-hara, peraturan pemerintah).',
+          '2. Force Majeure wajib diberitahukan tertulis selambat-lambatnya 1x24 jam kepada masing-masing pihak.'
+        ]
+      }
+    ]
+  } else {
+    return [
+      {
+        judul: 'Storyline Video Utama (Reels mirror TikTok, 30–60 detik)',
+        poin: [
+          '1. Hook (0–3 dtk): kondisi tiny house polos dengan teks "Tiny house kok terlihat biasa saja?"',
+          '2. Masalah: plafon/dinding polos membuat ruang terasa datar dan sempit.',
+          '3. Solusi: proses pemasangan 3D ceiling dan para-para (time-lapse).',
+          '4. Reveal: hasil akhir, dengan close-up tekstur, permainan cahaya, dan sudut lebar.',
+          '5. Testimoni: pendapat jujur KOL tentang kualitas, bobot, dan kemudahan pasang mengenai ceiling 3D / Para Para.',
+          '6. Detail produk: Ceiling 3D & Para-para Kencana.'
+        ]
+      },
+      {
+        judul: 'Talking Points Wajib',
+        poin: [
+          '1. Ruang kecil membutuhkan material berkualitas karena semuanya terlihat jelas.',
+          '2. Pola Ceiling 3D dan garis Para-para menciptakan kedalaman dan ilusi ruang.',
+          '3. Ceiling 3D bisa digunakan untuk ceiling dan cladding.',
+          '4. Para-para bisa digunakan untuk partisi dan ceiling di area teras/halaman/carport.',
+          '5. Bobot ringan, cocok untuk struktur tiny house.',
+          '6. Finishing premium dan tahan lama ([sesuai spesifikasi]).',
+          '7. Pemasangan praktis, hasil tetap rapi.',
+          '8. Nama brand: KENCANA, Tagline: Ahlinya Baja Ringan #TidakTIPUTIPU (dari segi: Ketebalan PASTI, Berat PASTI, Sertifikasi SNI dan TKDN).'
+        ]
+      },
+      {
+        judul: 'Catatan Khusus',
+        poin: [
+          '1. Menggunakan pakaian sopan dan rapi.',
+          '2. Tag @kencana.bajaringan, caption dan hashtag #ahlinyabajaringan.',
+          '3. Isi atau atribut dalam video tidak boleh memuat senjata tajam, perkataan kotor, pembahasan politik dan unsur-unsur negatif lainnya.',
+          '4. Keterlambatan edit dan upload konten dapat didiskusikan antara kedua belah pihak, maksimal 3 hari setelah take konten berlangsung.'
+        ]
+      }
+    ]
+  }
 }
 
 function openCreateContract(type: 'MOU' | 'SOW' = 'MOU', prefillPlan?: any) {
@@ -593,21 +938,69 @@ function openCreateContract(type: 'MOU' | 'SOW' = 'MOU', prefillPlan?: any) {
   contractForm.doc_type = type
   contractForm.endorsement_id = prefillPlan ? prefillPlan.id : null
   contractForm.kol_id = prefillPlan ? prefillPlan.kol_id : (kols.value[0]?.id || '')
-  contractForm.title = type === 'MOU'
-    ? 'Nota Kesepahaman (MOU) Kemitraan Konten Digital Kencana'
-    : 'Scope of Work (SOW) Teknis Kampanye Endorsement Kencana'
-  
-  contractForm.doc_number = '' // Will be auto-generated by backend if blank
-  
-  // Fill second party details
+
   const selKol = kols.value.find(k => k.id == contractForm.kol_id)
+  const kolName = selKol?.name || 'KOL Selebgram'
+  const kolUsername = selKol?.username || 'username'
+
+  contractForm.doc_number = '' // Auto-generate jika kosong
+
+  if (type === 'SOW') {
+    const sowTpl = getSOWDefaultTemplate(kolName, kolUsername)
+    contractForm.title = sowTpl.title
+    contractForm.kampanye = sowTpl.kampanye
+    contractForm.nilai_kontrak = 7500000
+    contractForm.diterima_kol = 7312500
+    contractForm.tax_status = 'include'
+    contractForm.pic_internal = `${sowTpl.pic_name} (${sowTpl.pic_phone})`
+    contractForm.first_party = {
+      nama_pt: 'PT Kencana Maju Bersama',
+      perwakilan: 'Adam',
+      jabatan: 'PIC Endorsement & Partnership',
+      alamat: 'Jl. Bubutan No. 127-135 Surabaya',
+      kontak: '+62 838 5452 6739',
+    }
+    contractForm.deliverables = [
+      { format: 'Instagram mirror TikTok', platform: 'TikTok', qty: 1, unit_price: 5000000, specs: 'Transformasi before-after & edukasi produk Kencana' },
+      { format: 'Live Instagram', platform: 'Instagram', qty: 1, unit_price: 2500000, specs: 'Live session interaktif keunggulan genteng metal pasir' },
+    ]
+    contractForm.termin_pembayaran = [
+      { nama: 'Termin I (DP 50%)', persen: 50, nominal: 3656250, syarat: 'Setelah dokumen SOW ditandatangani' },
+      { nama: 'Termin II (Pelunasan 50%)', persen: 50, nominal: 3656250, syarat: 'Setelah seluruh konten tayang & insight 7 hari diserahkan' },
+    ]
+    contractForm.klausul_pasal = getFixedClausesForType('SOW')
+  } else {
+    const mouTpl = getMOUDefaultTemplate(kolName, kolUsername)
+    contractForm.title = mouTpl.title
+    contractForm.kampanye = mouTpl.kampanye
+    contractForm.nilai_kontrak = 75000000
+    contractForm.diterima_kol = 73125000
+    contractForm.tax_status = 'include'
+    contractForm.first_party = {
+      nama_pt: 'PT Kencana Maju Bersama',
+      perwakilan: 'Lely Damayanti Setiawan',
+      jabatan: 'Direktur Utama',
+      alamat: 'Jl. Bubutan No. 127-135 Surabaya',
+      kontak: '(031) 33601144 / 0811-3115-8000',
+    }
+    contractForm.deliverables = [
+      { format: '6x Video panjang (durasi min. 8 menit)', platform: 'YouTube', qty: 6, unit_price: 10000000, specs: 'Brief detail ada di Scope of Work (SoW)' },
+      { format: '6x Video pendek (durasi min. 90 detik)', platform: 'TikTok', qty: 6, unit_price: 2500000, specs: 'Eksklusif maksimal 3 produk' },
+    ]
+    contractForm.termin_pembayaran = [
+      { nama: 'Termin I (Bulan Oktober 2026)', persen: 50, nominal: 36562500, syarat: 'DPP: Rp 37.500.000, PPh 2.5%: Rp 937.500, Total Bayar: Rp 36.562.500' },
+      { nama: 'Termin II (Bulan Januari 2027)', persen: 50, nominal: 36562500, syarat: 'DPP: Rp 37.500.000, PPh 2.5%: Rp 937.500, Total Bayar: Rp 36.562.500' },
+    ]
+    contractForm.klausul_pasal = getFixedClausesForType('MOU')
+  }
+  
   contractForm.second_party = {
-    nama: selKol?.name || '',
-    username: selKol?.username || '',
-    nik_npwp: '3578012345678901 / 82.123.456.7-604.000',
-    kontak: selKol?.contact || '',
-    alamat: 'Surabaya, Jawa Timur',
-    rekening: selKol?.payment_account || 'BCA 123-456-7890 a/n ' + (selKol?.name || 'KOL'),
+    nama: selKol?.name || 'Agus Wahyuono',
+    username: selKol?.username || 'sarn_nab',
+    nik_npwp: '3603181608790012',
+    kontak: selKol?.contact || '0878-8385-0022',
+    alamat: 'Jl. Selaras 7 blok HV9, Cluster Harmony, Perumahan Talaga Bestari, Kab. Tangerang',
+    rekening: selKol?.payment_account || ('BCA 123-456-7890 a/n ' + (selKol?.name || 'KOL')),
   }
 
   if (prefillPlan && prefillPlan.deliverables?.length) {
@@ -616,31 +1009,12 @@ function openCreateContract(type: 'MOU' | 'SOW' = 'MOU', prefillPlan?: any) {
       platform: d.platform,
       qty: d.qty,
       unit_price: d.unit_price,
-      specs: 'Materi edukasi baja ringan SNI',
+      specs: 'Materi edukasi baja ringan SNI Kencana',
     }))
     contractForm.nilai_kontrak = prefillPlan.rate
     contractForm.diterima_kol = prefillPlan.net_to_kol
     contractForm.tax_status = prefillPlan.tax_status
-  } else {
-    contractForm.deliverables = [
-      { format: 'IG Reels Collab', platform: 'Instagram', qty: 1, unit_price: 5000000, specs: 'Review langsung keunggulan genteng metal & baja ringan Kencana' },
-      { format: 'IG Stories', platform: 'Instagram', qty: 2, unit_price: 1500000, specs: 'Swipe up sticker link ke katalog resmi Kencana' },
-    ]
-    contractForm.nilai_kontrak = 8000000
-    contractForm.diterima_kol = 7800000
-    contractForm.tax_status = 'include'
   }
-
-  // Auto termin
-  const dpNominal = Math.round(contractForm.diterima_kol * 0.5)
-  const pelunasanNominal = contractForm.diterima_kol - dpNominal
-  contractForm.termin_pembayaran = [
-    { nama: 'DP 50%', persen: 50, nominal: dpNominal, syarat: 'Setelah dokumen ' + type + ' ditandatangani' },
-    { nama: 'Pelunasan 50%', persen: 50, nominal: pelunasanNominal, syarat: 'Setelah seluruh konten tayang & insight 7 hari diserahkan' },
-  ]
-
-  // Default clauses
-  contractForm.klausul_pasal = type === 'MOU' ? getMOUDefaultClauses() : getSOWDefaultClauses()
 
   showContractBuilderModal.value = true
 }
@@ -652,15 +1026,58 @@ function onKolChangedInContract() {
     contractForm.second_party.username = selKol.username
     contractForm.second_party.kontak = selKol.contact || ''
     contractForm.second_party.rekening = selKol.payment_account || 'BCA 123-456-7890 a/n ' + selKol.name
+    if (contractForm.doc_type === 'MOU') {
+      contractForm.title = `PERJANJIAN KERJASAMA ENDORSEMENT ANTARA PT. KENCANA MAJU BERSAMA DAN ${selKol.name.toUpperCase()}`
+    } else {
+      contractForm.title = 'Scope of Work'
+    }
   }
 }
 
 function switchDocType(type: 'MOU' | 'SOW') {
   contractForm.doc_type = type
-  contractForm.title = type === 'MOU'
-    ? 'Nota Kesepahaman (MOU) Kemitraan Konten Digital Kencana'
-    : 'Scope of Work (SOW) Teknis Kampanye Endorsement Kencana'
-  contractForm.klausul_pasal = type === 'MOU' ? getMOUDefaultClauses() : getSOWDefaultClauses()
+  const selKol = kols.value.find(k => k.id == contractForm.kol_id)
+  const kolName = selKol?.name || 'KOL'
+  const kolUsername = selKol?.username || 'username'
+
+  if (type === 'SOW') {
+    const sow = getSOWDefaultTemplate(kolName, kolUsername)
+    contractForm.title = sow.title
+    contractForm.pic_internal = `${sow.pic_name} (${sow.pic_phone})`
+    contractForm.first_party = {
+      nama_pt: 'PT Kencana Maju Bersama',
+      perwakilan: 'Adam',
+      jabatan: 'PIC Endorsement & Partnership',
+      alamat: 'Jl. Bubutan No. 127-135 Surabaya',
+      kontak: '+62 838 5452 6739',
+    }
+    contractForm.deliverables = [
+      { format: 'Instagram mirror TikTok', platform: 'TikTok', qty: 1, unit_price: 5000000, specs: 'Transformasi before-after & edukasi produk Kencana' },
+      { format: 'Live Instagram', platform: 'Instagram', qty: 1, unit_price: 2500000, specs: 'Live session interaktif keunggulan genteng metal pasir' },
+    ]
+    contractForm.nilai_kontrak = 7500000
+    contractForm.diterima_kol = 7312500
+    contractForm.tax_status = 'include'
+    contractForm.klausul_pasal = getFixedClausesForType('SOW')
+  } else {
+    const mou = getMOUDefaultTemplate(kolName, kolUsername)
+    contractForm.title = mou.title
+    contractForm.first_party = {
+      nama_pt: 'PT Kencana Maju Bersama',
+      perwakilan: 'Lely Damayanti Setiawan',
+      jabatan: 'Direktur Utama',
+      alamat: 'Jl. Bubutan No. 127-135 Surabaya',
+      kontak: '(031) 33601144 / 0811-3115-8000',
+    }
+    contractForm.deliverables = [
+      { format: '6x Video panjang (durasi min. 8 menit)', platform: 'YouTube', qty: 6, unit_price: 10000000, specs: 'Brief detail ada di Scope of Work (SoW)' },
+      { format: '6x Video pendek (durasi min. 90 detik)', platform: 'TikTok', qty: 6, unit_price: 2500000, specs: 'Eksklusif maksimal 3 produk' },
+    ]
+    contractForm.nilai_kontrak = 75000000
+    contractForm.diterima_kol = 73125000
+    contractForm.tax_status = 'include'
+    contractForm.klausul_pasal = getFixedClausesForType('MOU')
+  }
 }
 
 function addContractDeliverable() {
@@ -677,17 +1094,15 @@ function recalcContractValues() {
   const total = contractForm.deliverables.reduce((acc, curr) => acc + (curr.qty * curr.unit_price), 0)
   contractForm.nilai_kontrak = total
   if (contractForm.tax_status === 'include') {
-    // Dipotong PPh 2.5%
     contractForm.diterima_kol = Math.round(total * 0.975)
   } else {
-    // Perusahaan menanggung PPh
     contractForm.diterima_kol = total
   }
   const dpNominal = Math.round(contractForm.diterima_kol * 0.5)
   const pelunasanNominal = contractForm.diterima_kol - dpNominal
   contractForm.termin_pembayaran = [
-    { nama: 'DP 50%', persen: 50, nominal: dpNominal, syarat: 'Setelah dokumen ' + contractForm.doc_type + ' ditandatangani' },
-    { nama: 'Pelunasan 50%', persen: 50, nominal: pelunasanNominal, syarat: 'Setelah seluruh konten tayang & insight 7 hari diserahkan' },
+    { nama: 'Termin I (DP 50%)', persen: 50, nominal: dpNominal, syarat: 'Setelah dokumen ' + contractForm.doc_type + ' ditandatangani' },
+    { nama: 'Termin II (Pelunasan 50%)', persen: 50, nominal: pelunasanNominal, syarat: 'Setelah seluruh konten tayang & insight 7 hari diserahkan' },
   ]
 }
 
@@ -718,38 +1133,62 @@ async function submitContractBuilder() {
   }
   contractBuilderSubmitting.value = true
   try {
+    const selKol = kols.value.find(k => k.id == contractForm.kol_id)
+    const kolName = selKol?.name || contractForm.second_party.nama || 'KOL'
+    const kolUsername = selKol?.username || contractForm.second_party.username || 'username'
+
+    let baseBody: any = {}
+    if (contractForm.doc_type === 'SOW') {
+      baseBody = getSOWDefaultTemplate(kolName, kolUsername)
+      baseBody.title = contractForm.title
+      baseBody.kampanye = contractForm.kampanye
+      baseBody.nilai_kontrak = contractForm.nilai_kontrak
+      baseBody.diterima_kol = contractForm.diterima_kol
+      baseBody.status_pajak = contractForm.tax_status
+      baseBody.deliverables = contractForm.deliverables
+      baseBody.klausul_pasal = contractForm.klausul_pasal
+      baseBody.termin_pembayaran = contractForm.termin_pembayaran
+      if (contractForm.pic_internal) {
+        baseBody.pic_name = contractForm.pic_internal.split('(')[0].trim() || 'Adam'
+      }
+    } else {
+      baseBody = getMOUDefaultTemplate(kolName, kolUsername, contractForm.second_party.nik_npwp, contractForm.second_party.kontak, contractForm.second_party.alamat)
+      baseBody.title = contractForm.title
+      baseBody.kampanye = contractForm.kampanye
+      baseBody.nilai_kontrak = contractForm.nilai_kontrak
+      baseBody.diterima_kol = contractForm.diterima_kol
+      baseBody.status_pajak = contractForm.tax_status
+      baseBody.pihak_pertama = contractForm.first_party
+      baseBody.pihak_kedua = contractForm.second_party
+      baseBody.deliverables = contractForm.deliverables
+      baseBody.klausul_pasal = contractForm.klausul_pasal
+      baseBody.termin_pembayaran = contractForm.termin_pembayaran
+    }
+
     const payload = {
       doc_type: contractForm.doc_type,
       kol_id: contractForm.kol_id,
-      endorsement_id: contractForm.endorsement_id,
+      endorsement_id: contractForm.endorsement_id || null,
       doc_number: contractForm.doc_number || undefined,
-      body_json: {
-        title: contractForm.title,
-        kampanye: contractForm.kampanye,
-        effective_date: contractForm.effective_date,
-        end_date: contractForm.end_date,
-        pihak_pertama: contractForm.first_party,
-        pihak_kedua: contractForm.second_party,
-        deliverables: contractForm.deliverables,
-        nilai_kontrak: contractForm.nilai_kontrak,
-        status_pajak: contractForm.tax_status,
-        diterima_kol: contractForm.diterima_kol,
-        termin_pembayaran: contractForm.termin_pembayaran,
-        klausul_pasal: contractForm.klausul_pasal,
-        pic_internal: contractForm.pic_internal,
-      },
+      body_json: baseBody,
       status: 'menunggu_ttd'
     }
 
+    let savedContract: any = null
     if (contractBuilderMode.value === 'edit' && contractBuilderTargetId.value) {
-      await socmedApi.updateContract(contractBuilderTargetId.value, payload)
+      const res = await socmedApi.updateContract(contractBuilderTargetId.value, payload)
+      savedContract = res.data
       alert('Dokumen berhasil diperbarui!')
     } else {
       const res = await socmedApi.createCustomContract(payload)
+      savedContract = res.data
       alert(`Dokumen ${contractForm.doc_type} berhasil dibuat dengan nomor ${res.data.doc_number}!`)
     }
     showContractBuilderModal.value = false
-    loadContracts()
+    await loadContracts()
+    if (savedContract) {
+      openPreviewContract(savedContract)
+    }
   } catch (e: any) {
     alert('Gagal menyimpan dokumen: ' + (e.response?.data?.message || e.message))
   } finally {
@@ -758,34 +1197,314 @@ async function submitContractBuilder() {
 }
 
 function openEditContract(contract: any) {
-  contractBuilderMode.value = 'edit'
-  contractBuilderTargetId.value = contract.id
-  contractForm.doc_type = contract.doc_type
-  contractForm.doc_number = contract.doc_number
-  contractForm.kol_id = contract.kol_id || contract.endorsement?.kol_id
-  contractForm.endorsement_id = contract.endorsement_id
-  
-  const b = contract.body_json || {}
-  contractForm.title = b.title || `Perjanjian ${contract.doc_type}`
-  contractForm.kampanye = b.kampanye || 'Kampanye Endorsement Kencana'
-  contractForm.effective_date = b.effective_date || new Date().toISOString().substring(0, 10)
-  contractForm.end_date = b.end_date || new Date().toISOString().substring(0, 10)
-  contractForm.first_party = b.pihak_pertama || contractForm.first_party
-  contractForm.second_party = b.pihak_kedua || contractForm.second_party
-  contractForm.deliverables = b.deliverables || []
-  contractForm.nilai_kontrak = b.nilai_kontrak || 0
-  contractForm.tax_status = b.status_pajak || 'include'
-  contractForm.diterima_kol = b.diterima_kol || 0
-  contractForm.termin_pembayaran = b.termin_pembayaran || []
-  contractForm.klausul_pasal = b.klausul_pasal || []
-  contractForm.pic_internal = b.pic_internal || 'Social Media Analyst'
-
-  showContractBuilderModal.value = true
+  openPreviewContract(contract, 'edit')
 }
 
-function openPreviewContract(contract: any) {
+function openPreviewContract(contract: any, mode: 'preview' | 'edit' = 'preview') {
   previewContract.value = contract
+  previewViewMode.value = mode
+  previewSaveSuccess.value = false
+  const normalized = normalizeContractData(contract)
+  Object.assign(previewEditState, normalized)
   showContractPreviewModal.value = true
+}
+
+async function savePreviewContract() {
+  if (!previewContract.value) return
+  isSavingPreviewContract.value = true
+  try {
+    const payload = {
+      doc_number: previewEditState.doc_number || previewContract.value.doc_number,
+      body_json: JSON.parse(JSON.stringify(previewEditState)),
+    }
+    await socmedApi.updateContract(previewContract.value.id, payload)
+    previewContract.value.body_json = JSON.parse(JSON.stringify(previewEditState))
+    previewContract.value.doc_number = payload.doc_number
+    previewSaveSuccess.value = true
+    loadContracts()
+    setTimeout(() => {
+      previewSaveSuccess.value = false
+    }, 4000)
+  } catch (e: any) {
+    alert('Gagal menyimpan perubahan dokumen: ' + (e.response?.data?.message || e.message))
+  } finally {
+    isSavingPreviewContract.value = false
+  }
+}
+
+function resetPreviewToTemplate(docType: 'MOU' | 'SOW') {
+  if (!confirm('Apakah Anda ingin memuat ulang format template standar resmi Kencana? Perubahan yang belum disimpan akan digantikan dengan template default.')) return
+  const kolName = previewContract.value?.kol?.name || previewEditState.pihak_kedua?.nama || 'KOL'
+  const kolUsername = previewContract.value?.kol?.username || previewEditState.pihak_kedua?.username || 'sarn_nab'
+  if (docType === 'SOW') {
+    Object.assign(previewEditState, getSOWDefaultTemplate(kolName, kolUsername))
+  } else {
+    Object.assign(previewEditState, getMOUDefaultTemplate(kolName, kolUsername))
+  }
+}
+
+function downloadContractWord(contract: any) {
+  const norm = normalizeContractData(contract)
+  const docType = contract.doc_type || 'DOKUMEN'
+  const docNum = (contract.doc_number || 'DOK').replace(/[\/\\?%*:|"<>]/g, '_')
+  const kolName = (contract.kol?.name || norm.pihak_kedua?.nama || 'KOL').replace(/\s+/g, '_')
+  const filename = `${docType}_${docNum}_${kolName}.doc`
+
+  let htmlBody = ''
+  if (docType === 'SOW') {
+    htmlBody = `
+      <div style="font-family: Calibri, Arial, sans-serif; font-size: 11pt; color: #111;">
+        <table style="width: 100%; border: none; margin-bottom: 20px;">
+          <tr style="border: none;">
+            <td style="border: none; vertical-align: middle;">
+              <h1 style="color: #E30613; margin: 0; font-size: 24pt; font-weight: bold; letter-spacing: 1px;">KENCANA&reg;</h1>
+              <p style="color: #333; margin: 0; font-size: 11pt; font-weight: bold;">AHLINYA BAJA RINGAN</p>
+            </td>
+            <td style="border: none; text-align: right; vertical-align: middle; font-size: 8.5pt; color: #555; line-height: 1.3;">
+              atap - dek lantai - kanalium - rangka atap - rangka plafon<br/>
+              penutup plafon - rangka dinding - genteng metal - turbin ventilator
+            </td>
+          </tr>
+        </table>
+
+        <h2 style="text-align: center; font-size: 14pt; margin: 25px 0 15px 0; font-weight: bold;">Scope of Work</h2>
+
+        <table style="width: 100%; border-collapse: collapse; margin-bottom: 20px; font-size: 10.5pt;">
+          <tr style="background-color: #fafafa; font-weight: bold;">
+            <th style="border: 1px solid #333; padding: 8px;">Contact Person - PIC</th>
+            <th style="border: 1px solid #333; padding: 8px;">Project</th>
+            <th style="border: 1px solid #333; padding: 8px;">Date Contract</th>
+          </tr>
+          <tr>
+            <td style="border: 1px solid #333; padding: 8px;">${norm.pic_name || ''} ${norm.pic_phone || ''}</td>
+            <td style="border: 1px solid #333; padding: 8px;">${norm.project_name || ''}</td>
+            <td style="border: 1px solid #333; padding: 8px;">${norm.contract_date_text || ''}</td>
+          </tr>
+        </table>
+
+        <div style="margin-bottom: 15px;">
+          <p style="font-weight: bold; margin: 0 0 5px 0;">Objective</p>
+          <p style="margin: 0; color: #333;">${norm.objective || 'Edukasi produk'}</p>
+        </div>
+
+        <table style="width: 100%; border-collapse: collapse; margin-bottom: 20px; font-size: 10pt;">
+          <tr style="background-color: #fafafa; font-weight: bold;">
+            <th style="border: 1px solid #333; padding: 8px; width: 25%;">Item Request</th>
+            <th style="border: 1px solid #333; padding: 8px; width: 10%; text-align: center;">Qty</th>
+            <th style="border: 1px solid #333; padding: 8px; width: 65%;">Brief in Details</th>
+          </tr>
+          ${(norm.items || []).map((it: any) => `
+            <tr>
+              <td style="border: 1px solid #333; padding: 8px; vertical-align: top; font-weight: bold;">${it.item_request}</td>
+              <td style="border: 1px solid #333; padding: 8px; vertical-align: top; text-align: center;">${it.qty}</td>
+              <td style="border: 1px solid #333; padding: 8px; vertical-align: top;">
+                ${it.approach ? `<p style="margin: 0 0 10px 0;"><strong>Pendekatan:</strong> ${it.approach}</p>` : ''}
+                ${it.storyline && it.storyline.length ? `
+                  <p style="margin: 8px 0 4px 0; font-weight: bold;">${it.storyline_title || 'Storyline video utama:'}</p>
+                  <ol style="margin: 0 0 10px 0; padding-left: 20px;">
+                    ${it.storyline.map((s: string) => `<li>${s}</li>`).join('')}
+                  </ol>
+                ` : ''}
+                ${it.talking_points && it.talking_points.length ? `
+                  <p style="margin: 8px 0 4px 0; font-weight: bold;">${it.talking_points_title || 'Talking Points Wajib:'}</p>
+                  <ol style="margin: 0; padding-left: 20px;">
+                    ${it.talking_points.map((t: string) => `<li>${t}</li>`).join('')}
+                  </ol>
+                ` : ''}
+              </td>
+            </tr>
+          `).join('')}
+        </table>
+
+        <div style="margin-bottom: 25px;">
+          <p style="font-weight: bold; margin: 0 0 6px 0;">Catatan Khusus</p>
+          <ol style="margin: 0; padding-left: 20px; font-size: 10pt; line-height: 1.5;">
+            ${(norm.catatan_khusus || []).map((c: string) => `<li>${c}</li>`).join('')}
+          </ol>
+        </div>
+
+        <div style="margin-top: 40px; padding: 15px; border-top: 2px solid #E30613; background-color: #fdf2f2; font-size: 8.5pt;">
+          <table style="width: 100%; border: none;">
+            <tr style="border: none;">
+              <td style="border: none; width: 60%; vertical-align: top;">
+                <strong>KANTOR PUSAT PENJUALAN:</strong> Kencana Building Lt. 2, Jl. Bubutan 127-135 Surabaya, Telp. 031 - 33601144, Halo Kencana 0811-3115-8000<br/>
+                <strong>KANTOR PUSAT ADMINISTRASI:</strong> Jl. Raya By Pass Km 54, RT 003 RW 001 Jampirogo, Sooko, Mojokerto, Telp. 0811 3113 9000
+              </td>
+              <td style="border: none; width: 40%; text-align: right; vertical-align: middle;">
+                <strong style="color: #0d47a1; font-size: 10pt;">PT. KENCANA MAJU BERSAMA</strong><br/>
+                <span style="color: #555;">www.kencanaindonesia.co.id</span>
+              </td>
+            </tr>
+          </table>
+        </div>
+      </div>
+    `
+  } else {
+    htmlBody = `
+      <div style="font-family: Calibri, Arial, sans-serif; font-size: 11pt; color: #111; line-height: 1.5;">
+        <h2 style="text-align: center; font-size: 13pt; font-weight: bold; margin-bottom: 4px;">PERJANJIAN KERJASAMA ENDORSEMENT</h2>
+        <h3 style="text-align: center; font-size: 12pt; font-weight: bold; margin-top: 0; margin-bottom: 25px;">ANTARA PT. KENCANA MAJU BERSAMA DAN ${(norm.pihak_kedua?.nama || 'KOL').toUpperCase()}</h3>
+
+        <p style="text-align: justify; margin-bottom: 12px;">
+          Pada hari <strong>${norm.hari_perjanjian || 'Kamis'}</strong> tanggal <strong>${norm.tanggal_teks || '1 Oktober 2026'}</strong>, disepakati dan ditandatangani Perjanjian Kerjasama antara PT. Kencana Maju Bersama dan ${norm.pihak_kedua?.nama || 'KOL'}. Kami yang bertandatangan di bawah ini:
+        </p>
+
+        <table style="width: 100%; border: none; margin-bottom: 12px;">
+          <tr style="border: none;"><td style="border: none; width: 120px;"><strong>Nama</strong></td><td style="border: none;">: ${norm.pihak_pertama?.nama}</td></tr>
+          <tr style="border: none;"><td style="border: none;"><strong>Instansi</strong></td><td style="border: none;">: ${norm.pihak_pertama?.instansi}</td></tr>
+          <tr style="border: none;"><td style="border: none;"><strong>Jabatan</strong></td><td style="border: none;">: ${norm.pihak_pertama?.jabatan}</td></tr>
+          <tr style="border: none;"><td style="border: none;"><strong>Alamat</strong></td><td style="border: none;">: ${norm.pihak_pertama?.alamat}</td></tr>
+        </table>
+        <p style="margin-bottom: 15px; font-size: 10.5pt;">Pada hal ini bertindak untuk dan atas nama PT. Kencana Maju Bersama, selanjutnya disebut sebagai <strong>PIHAK PERTAMA</strong>.</p>
+
+        <table style="width: 100%; border: none; margin-bottom: 12px;">
+          <tr style="border: none;"><td style="border: none; width: 120px;"><strong>Nama</strong></td><td style="border: none;">: ${norm.pihak_kedua?.nama}</td></tr>
+          <tr style="border: none;"><td style="border: none;"><strong>Instansi</strong></td><td style="border: none;">: ${norm.pihak_kedua?.instansi || '-'}</td></tr>
+          <tr style="border: none;"><td style="border: none;"><strong>Jabatan</strong></td><td style="border: none;">: ${norm.pihak_kedua?.jabatan || 'Influencer'}</td></tr>
+          <tr style="border: none;"><td style="border: none;"><strong>NIK</strong></td><td style="border: none;">: ${norm.pihak_kedua?.nik || '-'}</td></tr>
+          <tr style="border: none;"><td style="border: none;"><strong>Alamat</strong></td><td style="border: none;">: ${norm.pihak_kedua?.alamat || '-'}</td></tr>
+          <tr style="border: none;"><td style="border: none;"><strong>Nomor telepon</strong></td><td style="border: none;">: ${norm.pihak_kedua?.kontak || '-'}</td></tr>
+        </table>
+        <p style="margin-bottom: 15px; font-size: 10.5pt;">Pada hal ini bertindak untuk dan atas ${norm.pihak_kedua?.nama} selanjutnya disebut sebagai <strong>PIHAK KEDUA</strong>.</p>
+
+        <p style="text-align: justify; margin-bottom: 20px;">Kedua belah pihak secara bersama-sama disebut sebagai <strong>PARA PIHAK</strong>, telah bersepakat untuk kerjasama yang dituangkan dalam pasal-pasal, sebagai berikut:</p>
+
+        <h4 style="text-align: center; margin: 15px 0 5px 0;">PASAL 1<br/>MAKSUD &amp; TUJUAN</h4>
+        <p style="text-align: justify; margin-bottom: 15px;">${norm.pasal_1_maksud}</p>
+
+        <h4 style="text-align: center; margin: 15px 0 5px 0;">PASAL 2<br/>RUANG LINGKUP KERJASAMA</h4>
+        <p style="font-weight: bold; margin: 8px 0 4px 0;">1. HAK DAN KEWAJIBAN PIHAK PERTAMA</p>
+        <ol type="a" style="margin: 0 0 10px 0; padding-left: 20px; text-align: justify;">
+          ${(norm.pasal_2_hak_kewajiban_p1 || []).map((p: string) => `<li>${p}</li>`).join('')}
+        </ol>
+
+        <p style="font-weight: bold; margin: 8px 0 4px 0;">2. HAK DAN KEWAJIBAN PIHAK KEDUA</p>
+        <ol type="a" style="margin: 0 0 10px 0; padding-left: 20px; text-align: justify;">
+          ${(norm.pasal_2_hak_kewajiban_p2 || []).map((p: string) => `<li>${p}</li>`).join('')}
+        </ol>
+
+        <p style="margin: 6px 0; font-size: 10pt;">Detail deliverables konten:</p>
+        <table style="width: 100%; border-collapse: collapse; margin-bottom: 12px; font-size: 10pt;">
+          <tr style="background-color: #fafafa; font-weight: bold;">
+            <th style="border: 1px solid #333; padding: 6px; width: 60%;">Item</th>
+            <th style="border: 1px solid #333; padding: 6px; width: 40%;">Detail</th>
+          </tr>
+          ${(norm.pasal_2_deliverables || []).map((d: any) => `
+            <tr>
+              <td style="border: 1px solid #333; padding: 6px; white-space: pre-line;">${d.item}</td>
+              <td style="border: 1px solid #333; padding: 6px;">${d.detail}</td>
+            </tr>
+          `).join('')}
+        </table>
+
+        <p style="font-weight: bold; margin: 8px 0 4px 0;">Lainnya:</p>
+        <ul style="margin: 0 0 15px 0; padding-left: 20px;">
+          ${(norm.pasal_2_lainnya || []).map((l: string) => `<li>${l}</li>`).join('')}
+        </ul>
+
+        <h4 style="text-align: center; margin: 15px 0 5px 0;">PASAL 3<br/>PELAKSANAAN</h4>
+        <p style="text-align: justify; margin: 4px 0;">a. ${norm.pasal_3_proses}</p>
+        <p style="text-align: justify; margin: 4px 0 15px 0;">b. Lokasi pembuatan di ${norm.pasal_3_lokasi}</p>
+
+        <h4 style="text-align: center; margin: 15px 0 5px 0;">PASAL 4<br/>JANGKA WAKTU</h4>
+        <p style="text-align: justify; margin: 4px 0;">1. ${norm.pasal_4_durasi}</p>
+        <p style="text-align: justify; margin: 4px 0;">2. ${norm.pasal_4_perpanjangan}</p>
+        <p style="text-align: justify; margin: 4px 0;">3. ${norm.pasal_4_pengakhiran}</p>
+        <p style="text-align: justify; margin: 4px 0;">4. Adapun pemberhentian kerjasama PIHAK PERTAMA kepada PIHAK KEDUA karena hal-hal berikut:</p>
+        <ul style="margin: 0 0 15px 0; padding-left: 20px;">
+          ${(norm.pasal_4_pemberhentian || []).map((pb: string) => `<li>${pb}</li>`).join('')}
+        </ul>
+
+        <h4 style="text-align: center; margin: 15px 0 5px 0;">PASAL 5<br/>PENYELESAIAN PERSELISIHAN</h4>
+        <ol style="margin: 0 0 15px 0; padding-left: 20px; text-align: justify;">
+          ${(norm.pasal_5 || []).map((ps: string) => `<li>${ps}</li>`).join('')}
+        </ol>
+
+        <h4 style="text-align: center; margin: 15px 0 5px 0;">PASAL 6<br/>ADDENDUM</h4>
+        <ol style="margin: 0 0 15px 0; padding-left: 20px; text-align: justify;">
+          ${(norm.pasal_6 || []).map((ad: string) => `<li>${ad}</li>`).join('')}
+        </ol>
+
+        <h4 style="text-align: center; margin: 15px 0 5px 0;">PASAL 7<br/>METODE PEMBAYARAN</h4>
+        <p style="text-align: justify; margin: 4px 0 8px 0;">1. ${norm.pasal_7_deskripsi}</p>
+        <p style="margin: 4px 0 8px 0;">2. Rincian pembayaran untuk setiap termin adalah sebagai berikut:</p>
+        <table style="width: 100%; border-collapse: collapse; margin-bottom: 15px; font-size: 10pt;">
+          <tr style="background-color: #fafafa; font-weight: bold; text-align: center;">
+            <th style="border: 1px solid #333; padding: 6px;">Termin</th>
+            <th style="border: 1px solid #333; padding: 6px;">DPP</th>
+            <th style="border: 1px solid #333; padding: 6px;">PPh 2,5%</th>
+            <th style="border: 1px solid #333; padding: 6px;">Total Bayar</th>
+          </tr>
+          ${(norm.pasal_7_termin || []).map((t: any) => `
+            <tr>
+              <td style="border: 1px solid #333; padding: 6px; font-weight: bold;">${t.termin}</td>
+              <td style="border: 1px solid #333; padding: 6px; text-align: right;">${formatCurrency(t.dpp)}</td>
+              <td style="border: 1px solid #333; padding: 6px; text-align: right;">${formatCurrency(t.pph)}</td>
+              <td style="border: 1px solid #333; padding: 6px; text-align: right; font-weight: bold;">${formatCurrency(t.total)}</td>
+            </tr>
+          `).join('')}
+          <tr style="background-color: #f2f2f2; font-weight: bold;">
+            <td style="border: 1px solid #333; padding: 6px; text-align: center;">Total</td>
+            <td style="border: 1px solid #333; padding: 6px; text-align: right;">${formatCurrency((norm.pasal_7_termin || []).reduce((acc: number, cur: any) => acc + (cur.dpp || 0), 0))}</td>
+            <td style="border: 1px solid #333; padding: 6px; text-align: right;">${formatCurrency((norm.pasal_7_termin || []).reduce((acc: number, cur: any) => acc + (cur.pph || 0), 0))}</td>
+            <td style="border: 1px solid #333; padding: 6px; text-align: right; color: #166534;">${formatCurrency((norm.pasal_7_termin || []).reduce((acc: number, cur: any) => acc + (cur.total || 0), 0))}</td>
+          </tr>
+        </table>
+
+        <h4 style="text-align: center; margin: 15px 0 5px 0;">PASAL 8<br/>FORCE MAJEURE</h4>
+        <ol style="margin: 0 0 25px 0; padding-left: 20px; text-align: justify;">
+          ${(norm.pasal_8 || []).map((fm: string) => `<li>${fm}</li>`).join('')}
+        </ol>
+
+        <table style="width: 100%; border: none; margin-top: 40px; text-align: center;">
+          <tr style="border: none;">
+            <td style="border: none; width: 50%;">
+              <p style="font-weight: bold; margin-bottom: 70px;">PIHAK PERTAMA</p>
+              <p style="font-weight: bold; margin: 0;">( ${norm.pihak_pertama?.nama || 'Lely Damayanti Setiawan'} )</p>
+            </td>
+            <td style="border: none; width: 50%;">
+              <p style="font-weight: bold; margin-bottom: 20px;">PIHAK KEDUA</p>
+              <div style="margin: 0 auto 20px auto; width: 90px; height: 50px; border: 1px dashed #777; display: flex; align-items: center; justify-content: center; font-size: 8pt; color: #777;">[ Materai 10.000 ]</div>
+              <p style="font-weight: bold; margin: 0;">( ${norm.pihak_kedua?.nama || 'KOL'} )</p>
+            </td>
+          </tr>
+        </table>
+      </div>
+    `
+  }
+
+  const fullHtml = `
+    <html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>
+    <head>
+      <meta charset='utf-8'>
+      <title>${contract.body_json?.title || docType}</title>
+      <style>
+        body { font-family: 'Calibri', 'Arial', sans-serif; font-size: 11pt; line-height: 1.5; color: #111; margin: 25mm 20mm; }
+        h1, h2, h3, h4 { color: #111; }
+        table { border-collapse: collapse; width: 100%; margin: 8pt 0; font-size: 10pt; }
+        th, td { border: 1px solid #333; padding: 6px 8px; vertical-align: top; }
+        th { background-color: #f2f2f2; font-weight: bold; }
+        .text-center { text-align: center; }
+        .text-right { text-align: right; }
+        .text-justify { text-align: justify; }
+        .bold { font-weight: bold; }
+      </style>
+    </head>
+    <body>
+      ${htmlBody}
+    </body>
+    </html>
+  `
+
+  const blob = new Blob(['\ufeff' + fullHtml], { type: 'application/msword;charset=utf-8' })
+  const url = URL.createObjectURL(blob)
+  const a = document.createElement('a')
+  a.href = url
+  a.download = filename
+  document.body.appendChild(a)
+  a.click()
+  document.body.removeChild(a)
+  URL.revokeObjectURL(url)
 }
 
 function printDocument() {
@@ -1431,28 +2150,29 @@ onMounted(() => {
                   <div class="flex items-center justify-end space-x-1.5">
                     <!-- Preview & Print Button -->
                     <button
-                      @click="openPreviewContract(c)"
-                      title="Lihat Format Kop Surat Resmi & Cetak PDF"
+                      @click="openPreviewContract(c, 'preview')"
+                      title="Lihat Format Resmi & Cetak PDF"
                       class="px-2.5 py-1 bg-purple-50 text-purple-700 hover:bg-purple-100 border border-purple-200 rounded-lg font-bold text-[11px] flex items-center space-x-1"
                     >
                       <Eye class="w-3 h-3" />
                       <span>Cetak PDF</span>
                     </button>
 
-                    <!-- Upload Signed File -->
+                    <!-- Direct Download Word .doc Button -->
                     <button
-                      @click="openUploadSigned(c)"
-                      title="Unggah Dokumen Bertanda Tangan"
-                      class="p-1.5 rounded-lg text-emerald-600 hover:bg-emerald-50"
+                      @click="downloadContractWord(c)"
+                      title="Unduh Dokumen Word (.doc)"
+                      class="px-2.5 py-1 bg-blue-50 text-blue-700 hover:bg-blue-100 border border-blue-200 rounded-lg font-bold text-[11px] flex items-center space-x-1"
                     >
-                      <Upload class="w-4 h-4" />
+                      <FileDown class="w-3 h-3" />
+                      <span>Unduh Word</span>
                     </button>
 
-                    <!-- Edit -->
+                    <!-- Edit In-Place -->
                     <button
-                      @click="openEditContract(c)"
-                      title="Edit Isi Dokumen"
-                      class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-white hover:bg-slate-100"
+                      @click="openPreviewContract(c, 'edit')"
+                      title="Edit Isi Dokumen Langsung"
+                      class="p-1.5 rounded-lg text-amber-600 hover:text-amber-800 hover:bg-amber-50"
                     >
                       <Edit class="w-4 h-4" />
                     </button>
@@ -1968,172 +2688,802 @@ onMounted(() => {
     </div>
 
     <!-- ======================================================== -->
-    <!-- MODAL: FORMAL KOP SURAT LETTERHEAD PREVIEW & PRINT (A4) -->
+    <!-- MODAL: DOKUMEN RESMI SOW & MOU (PREVIEW, IN-PLACE EDIT & DOWNLOAD) -->
     <!-- ======================================================== -->
-    <div v-if="showContractPreviewModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-xs">
-      <div class="bg-white text-slate-900 w-full max-w-4xl rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[95vh]">
-        <!-- Action Bar at Top (Hidden on Print) -->
-        <div class="print:hidden p-4 bg-slate-800 text-white flex items-center justify-between">
-          <div class="flex items-center space-x-2">
-            <FileText class="w-4 h-4 text-purple-400" />
-            <span class="font-bold text-xs">Pratinjau Kop Surat Resmi &amp; Format Cetak A4</span>
+    <div v-if="showContractPreviewModal" class="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 bg-black/75 backdrop-blur-xs">
+      <div class="bg-white text-slate-900 w-full max-w-5xl rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[96vh]">
+        <!-- Top Action & Navigation Bar (Hidden on Print) -->
+        <div class="print:hidden p-3.5 sm:p-4 bg-slate-900 text-white flex flex-wrap items-center justify-between gap-3 border-b border-slate-800">
+          <!-- Document Title & Badge -->
+          <div class="flex items-center space-x-2.5">
+            <span
+              class="px-2.5 py-1 rounded-md text-[11px] font-mono font-bold tracking-wider"
+              :class="previewContract?.doc_type === 'SOW' ? 'bg-indigo-600 text-white' : 'bg-purple-600 text-white'"
+            >
+              {{ previewContract?.doc_type }}
+            </span>
+            <div>
+              <div class="flex items-center space-x-2">
+                <span class="font-bold text-xs text-white">
+                  {{ previewEditState.title || (previewContract?.doc_type === 'SOW' ? 'Scope of Work (SOW)' : 'Perjanjian Kerjasama (MOU)') }}
+                </span>
+                <span v-if="previewContract?.doc_number" class="text-[11px] font-mono text-slate-400">
+                  ({{ previewContract.doc_number }})
+                </span>
+              </div>
+              <p class="text-[10.5px] text-slate-400">
+                Pihak Kedua: <strong class="text-slate-200">{{ previewEditState.pihak_kedua?.nama || previewContract?.kol?.name }}</strong> (@{{ previewEditState.pihak_kedua?.username || previewContract?.kol?.username }})
+              </p>
+            </div>
           </div>
 
+          <!-- Mode Switcher Tabs (Pratinjau vs Edit Langsung) -->
+          <div class="flex items-center bg-slate-800 p-0.5 rounded-xl border border-slate-700 text-xs">
+            <button
+              @click="previewViewMode = 'preview'"
+              :class="previewViewMode === 'preview' ? 'bg-purple-600 text-white font-bold shadow-xs' : 'text-slate-400 hover:text-white'"
+              class="px-3 py-1.5 rounded-lg flex items-center space-x-1.5 transition-all text-[11px]"
+            >
+              <Eye class="w-3.5 h-3.5" />
+              <span>Pratinjau Dokumen</span>
+            </button>
+            <button
+              @click="previewViewMode = 'edit'"
+              :class="previewViewMode === 'edit' ? 'bg-amber-600 text-white font-bold shadow-xs' : 'text-slate-400 hover:text-white'"
+              class="px-3 py-1.5 rounded-lg flex items-center space-x-1.5 transition-all text-[11px]"
+            >
+              <Edit class="w-3.5 h-3.5" />
+              <span>Edit Langsung Dokumen</span>
+            </button>
+          </div>
+
+          <!-- Action Buttons -->
           <div class="flex items-center space-x-2">
+            <!-- Save Button (Active in Edit mode or when modified) -->
+            <button
+              @click="savePreviewContract"
+              :disabled="isSavingPreviewContract"
+              class="flex items-center space-x-1.5 bg-emerald-600 hover:bg-emerald-700 text-white px-3 py-1.5 rounded-xl font-bold text-xs shadow-xs transition-colors"
+              title="Simpan perubahan langsung ke sistem"
+            >
+              <Save class="w-3.5 h-3.5" />
+              <span>{{ isSavingPreviewContract ? 'Menyimpan...' : 'Simpan Perubahan' }}</span>
+            </button>
+
+            <!-- Download Word Button -->
+            <button
+              @click="downloadContractWord(previewContract)"
+              class="flex items-center space-x-1.5 bg-blue-600 hover:bg-blue-700 text-white px-3 py-1.5 rounded-xl font-bold text-xs shadow-xs transition-colors"
+              title="Download dokumen dalam format Microsoft Word (.doc)"
+            >
+              <FileDown class="w-3.5 h-3.5" />
+              <span>Unduh Word</span>
+            </button>
+
+            <!-- Print / Save PDF Button -->
             <button
               @click="printDocument"
-              class="flex items-center space-x-1.5 bg-emerald-600 hover:bg-emerald-700 text-white px-3.5 py-1.5 rounded-xl font-bold text-xs shadow-xs"
+              class="flex items-center space-x-1.5 bg-purple-600 hover:bg-purple-700 text-white px-3 py-1.5 rounded-xl font-bold text-xs shadow-xs transition-colors"
+              title="Cetak langsung atau simpan sebagai PDF A4"
             >
               <Printer class="w-3.5 h-3.5" />
-              <span>Cetak / Simpan PDF (A4)</span>
+              <span>Cetak / PDF</span>
             </button>
-            <button @click="showContractPreviewModal = false" class="p-1.5 rounded-lg hover:bg-slate-700">
+
+            <!-- Reset to Default Template -->
+            <button
+              @click="resetPreviewToTemplate(previewContract?.doc_type || 'MOU')"
+              class="p-1.5 rounded-lg text-slate-400 hover:text-amber-400 hover:bg-slate-800 transition-colors"
+              title="Muat ulang teks template resmi standar Kencana"
+            >
+              <RotateCcw class="w-4 h-4" />
+            </button>
+
+            <!-- Close Modal -->
+            <button @click="showContractPreviewModal = false" class="p-1.5 rounded-lg hover:bg-slate-800 text-slate-400 hover:text-white transition-colors">
               <X class="w-4 h-4" />
             </button>
           </div>
         </div>
 
-        <!-- Document Sheet (Styled for Letterhead & Print) -->
-        <div id="printable-contract" class="p-8 md:p-12 overflow-y-auto space-y-6 text-xs text-slate-900 font-serif leading-relaxed bg-white">
-          <!-- Kop Surat Resmi PT Kencana Maju Bersama -->
-          <div class="border-b-4 border-double border-slate-900 pb-4 flex items-center justify-between">
-            <div class="space-y-1">
-              <h1 class="text-xl font-black tracking-wider text-[#E30613] font-sans">PT KENCANA MAJU BERSAMA</h1>
-              <p class="text-[11px] font-sans text-slate-600 leading-tight">
-                Head Office: Jl. Bubutan No. 127, Alun-Alun Contong, Bubutan, Surabaya, Jawa Timur 60174<br />
-                Telp: (031) 5345678 | Email: legal@kencana.org | Website: www.kencana.org
-              </p>
-            </div>
-            <div class="text-right font-sans">
-              <span class="px-3 py-1 rounded bg-slate-100 font-bold text-xs font-mono border">
-                {{ previewContract?.doc_type }}
-              </span>
-            </div>
+        <!-- Success Toast Notification Banner -->
+        <div v-if="previewSaveSuccess" class="print:hidden bg-emerald-50 border-b border-emerald-200 px-4 py-2.5 flex items-center justify-between text-xs text-emerald-800 animate-fadeIn">
+          <div class="flex items-center space-x-2 font-semibold">
+            <CheckCircle2 class="w-4 h-4 text-emerald-600" />
+            <span>Perubahan dokumen berhasil disimpan dan diperbarui di sistem! Anda dapat langsung mengunduh Word atau mencetak PDF.</span>
           </div>
+          <button @click="previewSaveSuccess = false" class="text-emerald-600 hover:text-emerald-800 font-bold">&times;</button>
+        </div>
 
-          <!-- Document Title & Number -->
-          <div class="text-center space-y-1 pt-2">
-            <h2 class="text-sm font-bold uppercase underline tracking-wide">
-              {{ previewContract?.body_json?.title || ('SURAT PERJANJIAN KERJA SAMA ' + previewContract?.doc_type) }}
-            </h2>
-            <p class="text-xs font-mono font-semibold text-slate-700">
-              Nomor: {{ previewContract?.doc_number }}
-            </p>
-          </div>
-
-          <!-- Opening Paragraph -->
-          <p class="text-justify text-xs">
-            Pada hari ini, <strong>{{ new Date().toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) }}</strong>, bertempat di Surabaya, telah dibuat dan disepakati perjanjian kerja sama endorsement konten digital oleh dan antara pihak-pihak di bawah ini:
-          </p>
-
-          <!-- Para Pihak -->
-          <div class="space-y-3 text-xs pl-4 border-l-2 border-slate-300">
-            <div>
-              <strong>1. {{ previewContract?.body_json?.pihak_pertama?.nama_pt || 'PT KENCANA MAJU BERSAMA' }}</strong>, beralamat di {{ previewContract?.body_json?.pihak_pertama?.alamat || 'Surabaya' }}, dalam hal ini diwakili oleh <strong>{{ previewContract?.body_json?.pihak_pertama?.perwakilan || 'David Santoso' }}</strong> selaku {{ previewContract?.body_json?.pihak_pertama?.jabatan || 'Head of Marketing' }}, bertindak untuk dan atas nama perseroan, selanjutnya disebut sebagai <strong>PIHAK PERTAMA</strong>.
-            </div>
-            <div>
-              <strong>2. {{ previewContract?.body_json?.pihak_kedua?.nama || previewContract?.kol?.name }}</strong>, pemilik akun media sosial <strong>@{{ previewContract?.body_json?.pihak_kedua?.username || previewContract?.kol?.username }}</strong>, NIK/NPWP: {{ previewContract?.body_json?.pihak_kedua?.nik_npwp || '-' }}, kontak: {{ previewContract?.body_json?.pihak_kedua?.kontak || '-' }}, selanjutnya disebut sebagai <strong>PIHAK KEDUA</strong>.
-            </div>
-          </div>
-
-          <p class="text-xs text-justify">
-            Kedua belah pihak sepakat mengikatkan diri dalam perjanjian kerja sama kampanye promosi digital <em>"{{ previewContract?.body_json?.kampanye || 'Kencana Baja Ringan SNI' }}"</em> dengan ketentuan dan pasal-pasal sebagai berikut:
-          </p>
-
-          <!-- Deliverables Table -->
-          <div class="space-y-1.5 font-sans">
-            <h4 class="font-bold text-xs uppercase font-serif">Lampiran Ruang Lingkup Deliverables Konten:</h4>
-            <table class="w-full text-left text-xs border border-slate-300">
-              <thead class="bg-slate-100 font-semibold border-b">
-                <tr>
-                  <th class="p-2 border-r">Format Konten</th>
-                  <th class="p-2 border-r">Platform</th>
-                  <th class="p-2 border-r text-center">Jumlah (Qty)</th>
-                  <th class="p-2 border-r text-right">Harga Satuan</th>
-                  <th class="p-2 text-right">Subtotal</th>
-                </tr>
-              </thead>
-              <tbody class="divide-y">
-                <tr v-for="(deliv, dIdx) in (previewContract?.body_json?.deliverables || [])" :key="dIdx">
-                  <td class="p-2 border-r font-medium">{{ deliv.format }}</td>
-                  <td class="p-2 border-r">{{ deliv.platform }}</td>
-                  <td class="p-2 border-r text-center">{{ deliv.qty }}</td>
-                  <td class="p-2 border-r text-right">{{ formatCurrency(deliv.unit_price) }}</td>
-                  <td class="p-2 text-right font-bold">{{ formatCurrency(deliv.qty * deliv.unit_price) }}</td>
-                </tr>
-                <tr class="bg-slate-50 font-bold">
-                  <td colspan="4" class="p-2 border-r text-right">Total Nilai Perjanjian:</td>
-                  <td class="p-2 text-right">{{ formatCurrency(previewContract?.body_json?.nilai_kontrak || 0) }}</td>
-                </tr>
-                <tr class="bg-slate-50 text-[11px]">
-                  <td colspan="4" class="p-2 border-r text-right">Status Pajak &amp; Net Diterima KOL:</td>
-                  <td class="p-2 text-right text-emerald-700 font-bold">
-                    {{ formatCurrency(previewContract?.body_json?.diterima_kol || previewContract?.body_json?.nilai_kontrak || 0) }} ({{ previewContract?.body_json?.status_pajak?.toUpperCase() }})
-                  </td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-
-          <!-- Pasal-Pasal Perjanjian -->
-          <div class="space-y-4 pt-2">
-            <div
-              v-for="(pasal, pIdx) in (previewContract?.body_json?.klausul_pasal || [])"
-              :key="pIdx"
-              class="space-y-1.5"
-            >
-              <h4 class="font-bold uppercase text-xs tracking-wide">{{ pasal.judul }}</h4>
-              <ol class="list-decimal list-inside space-y-1 pl-2 text-xs text-justify">
-                <li v-for="(poin, ptIdx) in pasal.poin" :key="ptIdx">{{ poin }}</li>
-              </ol>
-            </div>
-          </div>
-
-          <!-- Termin Pembayaran -->
-          <div v-if="previewContract?.body_json?.termin_pembayaran?.length" class="space-y-2 pt-2 font-sans">
-            <h4 class="font-bold text-xs uppercase font-serif">Skema Termin Pembayaran:</h4>
-            <div class="grid grid-cols-2 gap-3 text-xs">
-              <div
-                v-for="(term, tIdx) in previewContract?.body_json?.termin_pembayaran"
-                :key="tIdx"
-                class="p-2.5 bg-slate-50 rounded border space-y-1"
-              >
-                <div class="flex justify-between font-bold">
-                  <span>{{ term.nama }} ({{ term.persen }}%)</span>
-                  <span>{{ formatCurrency(term.nominal) }}</span>
+        <!-- ============================================== -->
+        <!-- VIEW MODE 1: OFFICIAL PRATINJAU DOKUMEN (PREVIEW) -->
+        <!-- ============================================== -->
+        <div v-if="previewViewMode === 'preview'" class="overflow-y-auto p-4 sm:p-8 md:p-12 bg-slate-100 dark:bg-slate-900/50 flex justify-center">
+          <!-- Document Sheet (Formatted for Paper / A4 Layout) -->
+          <div
+            id="printable-contract"
+            class="bg-white text-slate-900 w-full max-w-[850px] min-h-[1100px] p-8 sm:p-12 shadow-md border border-slate-200 font-sans leading-relaxed text-xs space-y-6"
+          >
+            <!-- --------------------------------------- -->
+            <!-- TEMPLATE 1: SOW (SCOPE OF WORK) -->
+            <!-- --------------------------------------- -->
+            <div v-if="previewContract?.doc_type === 'SOW'" class="space-y-6">
+              <!-- SOW Official Header -->
+              <div class="flex items-start justify-between border-b pb-4">
+                <div>
+                  <div class="flex items-center space-x-2">
+                    <img src="/assets/img/Logo-Kencana-Ahlinya-Baja-Ringan.webp" alt="KENCANA" class="h-10 sm:h-12 object-contain" />
+                  </div>
                 </div>
-                <p class="text-[10.5px] text-slate-600">{{ term.syarat }}</p>
+                <div class="text-right text-[10px] text-slate-500 leading-tight font-medium max-w-[280px]">
+                  atap - dek lantai - kanalium - rangka atap - rangka plafon<br />
+                  penutup plafon - rangka dinding - genteng metal - turbin ventilator
+                </div>
+              </div>
+
+              <!-- SOW Document Title -->
+              <div class="text-center pt-2">
+                <h1 class="text-base sm:text-lg font-bold text-slate-900 tracking-wide uppercase">
+                  {{ previewEditState.title || 'Scope of Work' }}
+                </h1>
+                <p v-if="previewContract?.doc_number" class="text-[11px] font-mono text-slate-500">
+                  No: {{ previewContract.doc_number }}
+                </p>
+              </div>
+
+              <!-- Contact & Project Metadata Table -->
+              <table class="w-full border-collapse border border-slate-900 text-xs">
+                <thead>
+                  <tr class="bg-slate-50 border-b border-slate-900">
+                    <th class="border-r border-slate-900 p-2 text-left font-bold w-1/3">Contact Person - PIC</th>
+                    <th class="border-r border-slate-900 p-2 text-left font-bold w-1/3">Project</th>
+                    <th class="p-2 text-left font-bold w-1/3">Date Contract</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="border-r border-slate-900 p-2">
+                      {{ previewEditState.pic_name }} {{ previewEditState.pic_phone }}
+                    </td>
+                    <td class="border-r border-slate-900 p-2 font-semibold">
+                      {{ previewEditState.project_name || ('Endorsement @' + (previewEditState.pihak_kedua?.username || previewContract?.kol?.username)) }}
+                    </td>
+                    <td class="p-2">
+                      {{ previewEditState.contract_date_text || 'Oktober 2026' }}
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+
+              <!-- Objective Section -->
+              <div class="space-y-1">
+                <h3 class="font-bold text-xs text-slate-900">Objective</h3>
+                <p class="text-slate-800 text-xs leading-normal">
+                  {{ previewEditState.objective || 'Edukasi produk' }}
+                </p>
+              </div>
+
+              <!-- Deliverables & Brief Table -->
+              <table class="w-full border-collapse border border-slate-900 text-xs">
+                <thead>
+                  <tr class="bg-slate-50 border-b border-slate-900">
+                    <th class="border-r border-slate-900 p-2 text-left font-bold w-1/4">Item Request</th>
+                    <th class="border-r border-slate-900 p-2 text-center font-bold w-16">Qty</th>
+                    <th class="p-2 text-left font-bold">Brief in Details</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-900">
+                  <tr v-for="(item, idx) in previewEditState.items" :key="idx" class="align-top">
+                    <td class="border-r border-slate-900 p-2.5 font-bold text-slate-900">
+                      {{ item.item_request }}
+                    </td>
+                    <td class="border-r border-slate-900 p-2.5 text-center font-semibold">
+                      {{ item.qty }}
+                    </td>
+                    <td class="p-2.5 space-y-2.5 leading-relaxed">
+                      <!-- Pendekatan -->
+                      <p v-if="item.approach" class="text-justify">
+                        <strong class="text-slate-900">Pendekatan:</strong> {{ item.approach }}
+                      </p>
+
+                      <!-- Storyline video utama -->
+                      <div v-if="item.storyline && item.storyline.length" class="space-y-1">
+                        <p class="font-bold text-slate-900">
+                          {{ item.storyline_title || 'Storyline video utama (Reels mirror TikTok, 30–60 detik):' }}
+                        </p>
+                        <ol class="list-decimal list-inside space-y-0.5 text-slate-800 pl-1 text-justify">
+                          <li v-for="(step, sIdx) in item.storyline" :key="sIdx">
+                            {{ step }}
+                          </li>
+                        </ol>
+                      </div>
+
+                      <!-- Talking Points Wajib -->
+                      <div v-if="item.talking_points && item.talking_points.length" class="space-y-1 pt-1">
+                        <p class="font-bold text-slate-900">
+                          {{ item.talking_points_title || 'Talking Points Wajib' }}
+                        </p>
+                        <ol class="list-decimal list-inside space-y-0.5 text-slate-800 pl-1 text-justify">
+                          <li v-for="(tp, tpIdx) in item.talking_points" :key="tpIdx">
+                            {{ tp }}
+                          </li>
+                        </ol>
+                      </div>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+
+              <!-- Catatan Khusus Section -->
+              <div class="space-y-1.5 pt-2">
+                <h3 class="font-bold text-xs text-slate-900">Catatan Khusus</h3>
+                <ol class="list-decimal list-inside space-y-1 text-slate-800 pl-1 text-justify text-xs">
+                  <li v-for="(cat, cIdx) in previewEditState.catatan_khusus" :key="cIdx">
+                    {{ cat }}
+                  </li>
+                </ol>
+              </div>
+
+              <!-- SOW Official Footer (Red Address Cards + KMB Brand) -->
+              <div class="pt-8 mt-12 border-t border-slate-200">
+                <div class="bg-[#E30613] text-white rounded-xl p-4 flex flex-col md:flex-row items-center justify-between gap-4">
+                  <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-[10px] leading-tight font-sans">
+                    <div>
+                      <p class="font-bold tracking-wide text-amber-200 uppercase mb-1">Kantor Pusat Penjualan</p>
+                      <p>Kencana Building Lt. 2, Jl. Bubutan 127-135 Surabaya</p>
+                      <p>Telp. 031 - 33601144 | Halo Kencana: 0811-3115-8000</p>
+                    </div>
+                    <div>
+                      <p class="font-bold tracking-wide text-amber-200 uppercase mb-1">Kantor Pusat Administrasi</p>
+                      <p>Jl. Raya By Pass Km 54, RT 003 RW 001 Jampirogo, Sooko, Mojokerto</p>
+                      <p>Telp. 0811 3113 9000</p>
+                    </div>
+                  </div>
+
+                  <div class="text-right flex flex-col items-end">
+                    <img src="/assets/img/logokmb.png" alt="PT Kencana Maju Bersama" class="h-8 object-contain brightness-0 invert" />
+                    <p class="text-[10px] text-white/90 mt-1 font-mono">www.kencanaindonesia.co.id</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- --------------------------------------- -->
+            <!-- TEMPLATE 2: MOU (PERJANJIAN KERJASAMA) -->
+            <!-- --------------------------------------- -->
+            <div v-else class="space-y-6">
+              <!-- Title -->
+              <div class="text-center space-y-1 pb-2">
+                <h1 class="text-sm sm:text-base font-bold uppercase tracking-wider text-slate-900">
+                  PERJANJIAN KERJASAMA ENDORSEMENT
+                </h1>
+                <h2 class="text-xs sm:text-sm font-bold uppercase text-slate-800">
+                  ANTARA PT. KENCANA MAJU BERSAMA DAN {{ (previewEditState.pihak_kedua?.nama || 'KOL').toUpperCase() }}
+                </h2>
+                <p v-if="previewContract?.doc_number" class="text-[11px] font-mono text-slate-500 pt-1">
+                  Nomor: {{ previewContract.doc_number }}
+                </p>
+              </div>
+
+              <!-- Preamble -->
+              <p class="text-justify text-xs">
+                Pada hari <strong>{{ previewEditState.hari_perjanjian || 'Kamis' }}</strong> tanggal <strong>{{ previewEditState.tanggal_teks || '1 Oktober 2026' }}</strong>, disepakati dan ditandatangani Perjanjian Kerjasama antara PT. Kencana Maju Bersama dan {{ previewEditState.pihak_kedua?.nama || 'KOL' }}. Kami yang bertandatangan di bawah ini:
+              </p>
+
+              <!-- Identitas Para Pihak -->
+              <div class="space-y-3 text-xs pl-3 border-l-2 border-slate-300">
+                <div class="space-y-0.5">
+                  <div class="grid grid-cols-12 gap-1">
+                    <span class="col-span-3 sm:col-span-2 font-bold">Nama</span>
+                    <span class="col-span-9 sm:col-span-10">: {{ previewEditState.pihak_pertama?.nama || 'Lely Damayanti Setiawan' }}</span>
+                  </div>
+                  <div class="grid grid-cols-12 gap-1">
+                    <span class="col-span-3 sm:col-span-2 font-bold">Instansi</span>
+                    <span class="col-span-9 sm:col-span-10">: {{ previewEditState.pihak_pertama?.instansi || 'PT. Kencana Maju Bersama' }}</span>
+                  </div>
+                  <div class="grid grid-cols-12 gap-1">
+                    <span class="col-span-3 sm:col-span-2 font-bold">Jabatan</span>
+                    <span class="col-span-9 sm:col-span-10">: {{ previewEditState.pihak_pertama?.jabatan || 'Direktur Utama' }}</span>
+                  </div>
+                  <div class="grid grid-cols-12 gap-1">
+                    <span class="col-span-3 sm:col-span-2 font-bold">Alamat</span>
+                    <span class="col-span-9 sm:col-span-10">: {{ previewEditState.pihak_pertama?.alamat || 'Jl. Bubutan No. 127-135' }}</span>
+                  </div>
+                  <p class="pt-1 text-[11px] text-slate-600">
+                    Pada hal ini bertindak untuk dan atas nama PT. Kencana Maju Bersama, selanjutnya disebut sebagai <strong>PIHAK PERTAMA</strong>.
+                  </p>
+                </div>
+
+                <div class="space-y-0.5 pt-2">
+                  <div class="grid grid-cols-12 gap-1">
+                    <span class="col-span-3 sm:col-span-2 font-bold">Nama</span>
+                    <span class="col-span-9 sm:col-span-10">: {{ previewEditState.pihak_kedua?.nama || 'Agus Wahyuono' }}</span>
+                  </div>
+                  <div class="grid grid-cols-12 gap-1">
+                    <span class="col-span-3 sm:col-span-2 font-bold">Instansi</span>
+                    <span class="col-span-9 sm:col-span-10">: {{ previewEditState.pihak_kedua?.instansi || '-' }}</span>
+                  </div>
+                  <div class="grid grid-cols-12 gap-1">
+                    <span class="col-span-3 sm:col-span-2 font-bold">Jabatan</span>
+                    <span class="col-span-9 sm:col-span-10">: {{ previewEditState.pihak_kedua?.jabatan || 'Influencer' }}</span>
+                  </div>
+                  <div class="grid grid-cols-12 gap-1">
+                    <span class="col-span-3 sm:col-span-2 font-bold">NIK</span>
+                    <span class="col-span-9 sm:col-span-10">: {{ previewEditState.pihak_kedua?.nik || '-' }}</span>
+                  </div>
+                  <div class="grid grid-cols-12 gap-1">
+                    <span class="col-span-3 sm:col-span-2 font-bold">Alamat</span>
+                    <span class="col-span-9 sm:col-span-10">: {{ previewEditState.pihak_kedua?.alamat || '-' }}</span>
+                  </div>
+                  <div class="grid grid-cols-12 gap-1">
+                    <span class="col-span-3 sm:col-span-2 font-bold">Nomor telepon</span>
+                    <span class="col-span-9 sm:col-span-10">: {{ previewEditState.pihak_kedua?.kontak || '-' }}</span>
+                  </div>
+                  <p class="pt-1 text-[11px] text-slate-600">
+                    Pada hal ini bertindak untuk dan atas {{ previewEditState.pihak_kedua?.nama || 'KOL' }} selanjutnya disebut sebagai <strong>PIHAK KEDUA</strong>.
+                  </p>
+                </div>
+              </div>
+
+              <p class="text-justify text-xs pt-1">
+                Kedua belah pihak secara bersama-sama disebut sebagai <strong>PARA PIHAK</strong>, telah bersepakat untuk kerjasama yang dituangkan dalam pasal-pasal, sebagai berikut:
+              </p>
+
+              <!-- PASAL 1 -->
+              <div class="space-y-1.5 pt-1">
+                <h4 class="text-center font-bold uppercase text-xs">PASAL 1<br />MAKSUD &amp; TUJUAN</h4>
+                <p class="text-justify leading-relaxed">{{ previewEditState.pasal_1_maksud }}</p>
+              </div>
+
+              <!-- PASAL 2 -->
+              <div class="space-y-2 pt-2">
+                <h4 class="text-center font-bold uppercase text-xs">PASAL 2<br />RUANG LINGKUP KERJASAMA</h4>
+                <div>
+                  <p class="font-bold">1. HAK DAN KEWAJIBAN PIHAK PERTAMA</p>
+                  <ol class="list-[lower-alpha] list-inside space-y-1 pl-2 text-justify leading-relaxed pt-1">
+                    <li v-for="(p1, p1Idx) in previewEditState.pasal_2_hak_kewajiban_p1" :key="p1Idx">{{ p1 }}</li>
+                  </ol>
+                </div>
+
+                <div class="pt-2">
+                  <p class="font-bold">2. HAK DAN KEWAJIBAN PIHAK KEDUA</p>
+                  <ol class="list-[lower-alpha] list-inside space-y-1 pl-2 text-justify leading-relaxed pt-1">
+                    <li v-for="(p2, p2Idx) in previewEditState.pasal_2_hak_kewajiban_p2" :key="p2Idx">{{ p2 }}</li>
+                  </ol>
+
+                  <p class="pt-2 font-semibold">Detail jumlah upload dan kanal media yang diupload disertakan pada tabel di bawah ini:</p>
+                  <table class="w-full border-collapse border border-slate-900 text-xs my-2">
+                    <thead class="bg-slate-50 border-b border-slate-900 font-bold">
+                      <tr>
+                        <th class="border-r border-slate-900 p-2 text-left w-3/5">Item</th>
+                        <th class="p-2 text-left w-2/5">Detail</th>
+                      </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-900">
+                      <tr v-for="(deliv, dIdx) in previewEditState.pasal_2_deliverables" :key="dIdx" class="align-top">
+                        <td class="border-r border-slate-900 p-2 whitespace-pre-line font-medium">{{ deliv.item }}</td>
+                        <td class="p-2">{{ deliv.detail }}</td>
+                      </tr>
+                    </tbody>
+                  </table>
+
+                  <div v-if="previewEditState.pasal_2_lainnya?.length" class="space-y-1 pt-1">
+                    <p class="font-bold">Lainnya:</p>
+                    <ul class="list-disc list-inside space-y-0.5 pl-2 text-slate-800">
+                      <li v-for="(ln, lnIdx) in previewEditState.pasal_2_lainnya" :key="lnIdx">{{ ln }}</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+
+              <!-- PASAL 3 -->
+              <div class="space-y-1 pt-2">
+                <h4 class="text-center font-bold uppercase text-xs">PASAL 3<br />PELAKSANAAN</h4>
+                <p class="text-justify leading-relaxed">a. {{ previewEditState.pasal_3_proses }}</p>
+                <p class="text-justify leading-relaxed">b. Lokasi pembuatan di {{ previewEditState.pasal_3_lokasi }}</p>
+              </div>
+
+              <!-- PASAL 4 -->
+              <div class="space-y-1 pt-2">
+                <h4 class="text-center font-bold uppercase text-xs">PASAL 4<br />JANGKA WAKTU</h4>
+                <p class="text-justify leading-relaxed">1. {{ previewEditState.pasal_4_durasi }}</p>
+                <p class="text-justify leading-relaxed">2. {{ previewEditState.pasal_4_perpanjangan }}</p>
+                <p class="text-justify leading-relaxed">3. {{ previewEditState.pasal_4_pengakhiran }}</p>
+                <div class="pt-1">
+                  <p class="text-justify font-semibold">4. Adapun pemberhentian kerjasama PIHAK PERTAMA kepada PIHAK KEDUA karena hal-hal berikut:</p>
+                  <ul class="list-disc list-inside space-y-0.5 pl-3 pt-0.5">
+                    <li v-for="(pb, pbIdx) in previewEditState.pasal_4_pemberhentian" :key="pbIdx">{{ pb }}</li>
+                  </ul>
+                </div>
+              </div>
+
+              <!-- PASAL 5 -->
+              <div class="space-y-1 pt-2">
+                <h4 class="text-center font-bold uppercase text-xs">PASAL 5<br />PENYELESAIAN PERSELISIHAN</h4>
+                <ol class="list-decimal list-inside space-y-1 pl-2 text-justify leading-relaxed">
+                  <li v-for="(ps, psIdx) in previewEditState.pasal_5" :key="psIdx">{{ ps }}</li>
+                </ol>
+              </div>
+
+              <!-- PASAL 6 -->
+              <div class="space-y-1 pt-2">
+                <h4 class="text-center font-bold uppercase text-xs">PASAL 6<br />ADDENDUM</h4>
+                <ol class="list-decimal list-inside space-y-1 pl-2 text-justify leading-relaxed">
+                  <li v-for="(ad, adIdx) in previewEditState.pasal_6" :key="adIdx">{{ ad }}</li>
+                </ol>
+              </div>
+
+              <!-- PASAL 7 -->
+              <div class="space-y-2 pt-2">
+                <h4 class="text-center font-bold uppercase text-xs">PASAL 7<br />METODE PEMBAYARAN</h4>
+                <p class="text-justify leading-relaxed">1. {{ previewEditState.pasal_7_deskripsi }}</p>
+                <p class="font-semibold">2. Rincian pembayaran untuk setiap termin adalah sebagai berikut:</p>
+                <table class="w-full border-collapse border border-slate-900 text-xs my-2">
+                  <thead class="bg-slate-50 border-b border-slate-900 font-bold">
+                    <tr>
+                      <th class="border-r border-slate-900 p-2 text-center w-1/4">Termin</th>
+                      <th class="border-r border-slate-900 p-2 text-right w-1/4">DPP</th>
+                      <th class="border-r border-slate-900 p-2 text-right w-1/4">PPh 2,5%</th>
+                      <th class="p-2 text-right w-1/4">Total Bayar</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-slate-900">
+                    <tr v-for="(term, tIdx) in previewEditState.pasal_7_termin" :key="tIdx">
+                      <td class="border-r border-slate-900 p-2 text-center font-semibold">{{ term.termin }}</td>
+                      <td class="border-r border-slate-900 p-2 text-right">{{ formatCurrency(term.dpp) }}</td>
+                      <td class="border-r border-slate-900 p-2 text-right">{{ formatCurrency(term.pph) }}</td>
+                      <td class="p-2 text-right font-bold">{{ formatCurrency(term.total) }}</td>
+                    </tr>
+                    <tr class="bg-slate-100 font-bold border-t border-slate-900">
+                      <td class="border-r border-slate-900 p-2 text-center">Total</td>
+                      <td class="border-r border-slate-900 p-2 text-right">{{ formatCurrency((previewEditState.pasal_7_termin || []).reduce((acc: number, cur: any) => acc + (cur.dpp || 0), 0)) }}</td>
+                      <td class="border-r border-slate-900 p-2 text-right">{{ formatCurrency((previewEditState.pasal_7_termin || []).reduce((acc: number, cur: any) => acc + (cur.pph || 0), 0)) }}</td>
+                      <td class="p-2 text-right text-emerald-800 font-black">{{ formatCurrency((previewEditState.pasal_7_termin || []).reduce((acc: number, cur: any) => acc + (cur.total || 0), 0)) }}</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <!-- PASAL 8 -->
+              <div class="space-y-1 pt-2">
+                <h4 class="text-center font-bold uppercase text-xs">PASAL 8<br />FORCE MAJEURE</h4>
+                <ol class="list-decimal list-inside space-y-1 pl-2 text-justify leading-relaxed">
+                  <li v-for="(fm, fmIdx) in previewEditState.pasal_8" :key="fmIdx">{{ fm }}</li>
+                </ol>
+                <div class="pl-6 space-y-0.5 text-xs text-justify">
+                  <p>a. PIHAK PERTAMA kepada PIHAK KEDUA</p>
+                  <p>b. PIHAK KEDUA kepada PIHAK PERTAMA</p>
+                </div>
+              </div>
+
+              <!-- Signatures Block -->
+              <div class="pt-10 grid grid-cols-2 gap-8 text-center text-xs">
+                <div>
+                  <p class="font-bold uppercase tracking-wider mb-20">PIHAK PERTAMA</p>
+                  <p class="font-bold underline">( {{ previewEditState.pihak_pertama?.nama || 'Lely Damayanti Setiawan' }} )</p>
+                  <p class="text-[11px] text-slate-500">{{ previewEditState.pihak_pertama?.jabatan || 'Direktur Utama' }}</p>
+                </div>
+
+                <div>
+                  <p class="font-bold uppercase tracking-wider mb-4">PIHAK KEDUA</p>
+                  <div class="mx-auto w-24 h-12 border border-dashed border-slate-400 rounded flex items-center justify-center text-[9px] text-slate-400 font-mono mb-4">
+                    [ Materai 10.000 ]
+                  </div>
+                  <p class="font-bold underline">( {{ previewEditState.pihak_kedua?.nama || 'Agus Wahyuono' }} )</p>
+                  <p class="text-[11px] text-slate-500">{{ previewEditState.pihak_kedua?.jabatan || 'Influencer' }}</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ============================================== -->
+        <!-- VIEW MODE 2: INTERACTIVE LIVE EDITOR (IN-PLACE) -->
+        <!-- ============================================== -->
+        <div v-else class="overflow-y-auto p-4 sm:p-6 space-y-6 text-xs bg-slate-50 dark:bg-slate-900/40">
+          <div class="p-3 bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800 rounded-xl flex items-center justify-between">
+            <div class="flex items-center space-x-2 text-amber-800 dark:text-amber-200">
+              <Sparkles class="w-4 h-4 text-amber-600" />
+              <span><strong>Mode Edit Langsung:</strong> Sesuaikan teks, poin deliverables, klausul hukum, atau nominal pembayaran di bawah ini, lalu klik tombol <strong>"Simpan Perubahan"</strong>.</span>
+            </div>
+            <button
+              @click="previewViewMode = 'preview'"
+              class="px-3 py-1 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 font-bold border rounded-lg hover:bg-slate-50"
+            >
+              Lihat Pratinjau
+            </button>
+          </div>
+
+          <!-- --------------------------------------- -->
+          <!-- EDIT SOW FIELDS -->
+          <!-- --------------------------------------- -->
+          <div v-if="previewContract?.doc_type === 'SOW'" class="space-y-4">
+            <!-- SOW Meta Details -->
+            <div class="p-4 bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 space-y-3">
+              <h3 class="font-bold text-slate-800 dark:text-slate-100 text-xs">1. Identitas Proyek &amp; PIC SOW</h3>
+              <div class="grid grid-cols-1 md:grid-cols-4 gap-3">
+                <div>
+                  <label class="block font-semibold mb-1 text-[11px]">Nama PIC Contact</label>
+                  <input v-model="previewEditState.pic_name" type="text" class="w-full p-2 rounded-lg border text-xs bg-white dark:bg-slate-900" />
+                </div>
+                <div>
+                  <label class="block font-semibold mb-1 text-[11px]">No. Telepon / WA PIC</label>
+                  <input v-model="previewEditState.pic_phone" type="text" class="w-full p-2 rounded-lg border text-xs bg-white dark:bg-slate-900" />
+                </div>
+                <div>
+                  <label class="block font-semibold mb-1 text-[11px]">Nama Project Endorsement</label>
+                  <input v-model="previewEditState.project_name" type="text" class="w-full p-2 rounded-lg border text-xs bg-white dark:bg-slate-900 font-semibold" />
+                </div>
+                <div>
+                  <label class="block font-semibold mb-1 text-[11px]">Bulan &amp; Tahun Kontrak</label>
+                  <input v-model="previewEditState.contract_date_text" type="text" class="w-full p-2 rounded-lg border text-xs bg-white dark:bg-slate-900" />
+                </div>
+              </div>
+
+              <div>
+                <label class="block font-semibold mb-1 text-[11px]">Objective (Tujuan Kampanye)</label>
+                <textarea v-model="previewEditState.objective" rows="2" class="w-full p-2 rounded-lg border text-xs bg-white dark:bg-slate-900"></textarea>
+              </div>
+            </div>
+
+            <!-- Deliverables & Brief List -->
+            <div class="p-4 bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 space-y-4">
+              <div class="flex items-center justify-between">
+                <h3 class="font-bold text-slate-800 dark:text-slate-100 text-xs">2. Item Deliverables &amp; Brief in Details</h3>
+                <button
+                  type="button"
+                  @click="previewEditState.items.push({ item_request: 'Konten Baru', qty: '1x', approach: '', storyline: [], talking_points: [] })"
+                  class="px-2.5 py-1 bg-purple-50 text-purple-700 border border-purple-200 rounded-lg font-bold text-xs"
+                >
+                  + Tambah Item Deliverable
+                </button>
+              </div>
+
+              <div v-for="(it, itIdx) in previewEditState.items" :key="itIdx" class="p-4 bg-slate-50 dark:bg-slate-900/60 rounded-xl border border-slate-200 dark:border-slate-700 space-y-3">
+                <div class="flex items-center justify-between">
+                  <div class="flex items-center space-x-2">
+                    <span class="font-bold text-xs text-purple-700">Item #{{ itIdx + 1 }}</span>
+                    <input v-model="it.item_request" type="text" placeholder="Format Konten (misal: Instagram mirror TikTok)" class="font-bold p-1 rounded border text-xs w-64 bg-white dark:bg-slate-800" />
+                    <input v-model="it.qty" type="text" placeholder="Qty (1x)" class="p-1 rounded border text-xs w-16 text-center font-bold bg-white dark:bg-slate-800" />
+                  </div>
+                  <button type="button" @click="previewEditState.items.splice(itIdx, 1)" class="text-rose-500 hover:text-rose-700 text-xs font-semibold">
+                    Hapus Item
+                  </button>
+                </div>
+
+                <div>
+                  <label class="block font-semibold mb-1 text-[11px]">Pendekatan Konten:</label>
+                  <textarea v-model="it.approach" rows="2" class="w-full p-2 rounded-lg border text-xs bg-white dark:bg-slate-800"></textarea>
+                </div>
+
+                <!-- Storyline Steps -->
+                <div class="space-y-1.5 pl-3 border-l-2 border-indigo-400">
+                  <div class="flex items-center justify-between">
+                    <input v-model="it.storyline_title" type="text" placeholder="Judul Storyline Video" class="font-semibold p-1 rounded border text-xs w-2/3 bg-white dark:bg-slate-800" />
+                    <button type="button" @click="it.storyline.push('Langkah storyline baru')" class="text-xs text-indigo-600 font-semibold hover:underline">
+                      + Tambah Langkah
+                    </button>
+                  </div>
+                  <div v-for="(step, sIdx) in it.storyline" :key="sIdx" class="flex items-center space-x-2">
+                    <span class="text-slate-400 font-mono text-[11px]">{{ sIdx + 1 }}.</span>
+                    <input v-model="it.storyline[sIdx]" type="text" class="flex-1 p-1 rounded border text-xs bg-white dark:bg-slate-800" />
+                    <button type="button" @click="it.storyline.splice(sIdx, 1)" class="text-slate-400 hover:text-rose-500">&times;</button>
+                  </div>
+                </div>
+
+                <!-- Talking Points -->
+                <div class="space-y-1.5 pl-3 border-l-2 border-emerald-400">
+                  <div class="flex items-center justify-between">
+                    <input v-model="it.talking_points_title" type="text" placeholder="Judul Talking Points" class="font-semibold p-1 rounded border text-xs w-2/3 bg-white dark:bg-slate-800" />
+                    <button type="button" @click="it.talking_points.push('Poin edukasi baru')" class="text-xs text-emerald-600 font-semibold hover:underline">
+                      + Tambah Talking Point
+                    </button>
+                  </div>
+                  <div v-for="(tp, tpIdx) in it.talking_points" :key="tpIdx" class="flex items-center space-x-2">
+                    <span class="text-slate-400 font-mono text-[11px]">{{ tpIdx + 1 }}.</span>
+                    <input v-model="it.talking_points[tpIdx]" type="text" class="flex-1 p-1 rounded border text-xs bg-white dark:bg-slate-800" />
+                    <button type="button" @click="it.talking_points.splice(tpIdx, 1)" class="text-slate-400 hover:text-rose-500">&times;</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Catatan Khusus List -->
+            <div class="p-4 bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 space-y-3">
+              <div class="flex items-center justify-between">
+                <h3 class="font-bold text-slate-800 dark:text-slate-100 text-xs">3. Catatan Khusus &amp; Ketentuan Etika</h3>
+                <button
+                  type="button"
+                  @click="previewEditState.catatan_khusus.push('Catatan ketentuan baru')"
+                  class="text-xs text-purple-600 font-bold hover:underline"
+                >
+                  + Tambah Catatan
+                </button>
+              </div>
+
+              <div class="space-y-2">
+                <div v-for="(cat, cIdx) in previewEditState.catatan_khusus" :key="cIdx" class="flex items-center space-x-2">
+                  <span class="text-slate-400 font-mono text-[11px]">{{ cIdx + 1 }}.</span>
+                  <input v-model="previewEditState.catatan_khusus[cIdx]" type="text" class="flex-1 p-1.5 rounded-lg border text-xs bg-white dark:bg-slate-900" />
+                  <button type="button" @click="previewEditState.catatan_khusus.splice(cIdx, 1)" class="text-slate-400 hover:text-rose-500 p-1">
+                    <Trash2 class="w-3.5 h-3.5" />
+                  </button>
+                </div>
               </div>
             </div>
           </div>
 
-          <!-- Kolom Tanda Tangan Para Pihak -->
-          <div class="pt-8 grid grid-cols-2 gap-8 text-center font-sans text-xs">
-            <!-- Pihak 1 -->
-            <div class="space-y-16">
-              <div>
-                <p class="font-bold">PIHAK PERTAMA</p>
-                <p class="text-[11px] text-slate-500">PT Kencana Maju Bersama</p>
-              </div>
-              <div>
-                <p class="font-bold underline">{{ previewContract?.body_json?.pihak_pertama?.perwakilan || 'David Santoso' }}</p>
-                <p class="text-[10px] text-slate-500">{{ previewContract?.body_json?.pihak_pertama?.jabatan || 'Head of Marketing' }}</p>
+          <!-- --------------------------------------- -->
+          <!-- EDIT MOU FIELDS -->
+          <!-- --------------------------------------- -->
+          <div v-else class="space-y-4">
+            <!-- Tanggal & Hari Perjanjian -->
+            <div class="p-4 bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 space-y-3">
+              <h3 class="font-bold text-slate-800 dark:text-slate-100 text-xs">1. Waktu &amp; Tanggal Perjanjian MOU</h3>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                <div>
+                  <label class="block font-semibold mb-1 text-[11px]">Hari Penandatanganan</label>
+                  <input v-model="previewEditState.hari_perjanjian" type="text" placeholder="misal: Kamis" class="w-full p-2 rounded-lg border text-xs bg-white dark:bg-slate-900" />
+                </div>
+                <div>
+                  <label class="block font-semibold mb-1 text-[11px]">Tanggal Lengkap (Teks Resmi)</label>
+                  <input v-model="previewEditState.tanggal_teks" type="text" placeholder="misal: 1 Oktober 2026" class="w-full p-2 rounded-lg border text-xs bg-white dark:bg-slate-900 font-semibold" />
+                </div>
               </div>
             </div>
 
-            <!-- Pihak 2 with Materai Box -->
-            <div class="space-y-6">
+            <!-- Para Pihak -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <!-- Pihak 1 -->
+              <div class="p-4 bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 space-y-2.5">
+                <h4 class="font-bold text-slate-900 dark:text-white text-xs">Pihak Pertama (PT. Kencana Maju Bersama)</h4>
+                <div>
+                  <label class="block text-[11px] text-slate-500">Nama Perwakilan</label>
+                  <input v-model="previewEditState.pihak_pertama.nama" type="text" class="w-full p-1.5 rounded-lg border text-xs bg-white dark:bg-slate-900" />
+                </div>
+                <div>
+                  <label class="block text-[11px] text-slate-500">Jabatan</label>
+                  <input v-model="previewEditState.pihak_pertama.jabatan" type="text" class="w-full p-1.5 rounded-lg border text-xs bg-white dark:bg-slate-900" />
+                </div>
+                <div>
+                  <label class="block text-[11px] text-slate-500">Alamat Kantor</label>
+                  <input v-model="previewEditState.pihak_pertama.alamat" type="text" class="w-full p-1.5 rounded-lg border text-xs bg-white dark:bg-slate-900" />
+                </div>
+              </div>
+
+              <!-- Pihak 2 -->
+              <div class="p-4 bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 space-y-2.5">
+                <h4 class="font-bold text-slate-900 dark:text-white text-xs">Pihak Kedua (KOL / Influencer)</h4>
+                <div>
+                  <label class="block text-[11px] text-slate-500">Nama Lengkap (KTP)</label>
+                  <input v-model="previewEditState.pihak_kedua.nama" type="text" class="w-full p-1.5 rounded-lg border text-xs bg-white dark:bg-slate-900 font-bold" />
+                </div>
+                <div class="grid grid-cols-2 gap-2">
+                  <div>
+                    <label class="block text-[11px] text-slate-500">Nomor NIK / KTP</label>
+                    <input v-model="previewEditState.pihak_kedua.nik" type="text" class="w-full p-1.5 rounded-lg border text-xs bg-white dark:bg-slate-900 font-mono" />
+                  </div>
+                  <div>
+                    <label class="block text-[11px] text-slate-500">No. WhatsApp / HP</label>
+                    <input v-model="previewEditState.pihak_kedua.kontak" type="text" class="w-full p-1.5 rounded-lg border text-xs bg-white dark:bg-slate-900" />
+                  </div>
+                </div>
+                <div>
+                  <label class="block text-[11px] text-slate-500">Alamat Domisili Lengkap</label>
+                  <input v-model="previewEditState.pihak_kedua.alamat" type="text" class="w-full p-1.5 rounded-lg border text-xs bg-white dark:bg-slate-900" />
+                </div>
+              </div>
+            </div>
+
+            <!-- Pasal 1: Maksud & Tujuan -->
+            <div class="p-4 bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 space-y-2">
+              <h4 class="font-bold text-xs">Pasal 1: Maksud &amp; Tujuan</h4>
+              <textarea v-model="previewEditState.pasal_1_maksud" rows="3" class="w-full p-2 rounded-lg border text-xs bg-white dark:bg-slate-900"></textarea>
+            </div>
+
+            <!-- Pasal 2: Deliverables & Catatan -->
+            <div class="p-4 bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 space-y-3">
+              <div class="flex items-center justify-between">
+                <h4 class="font-bold text-xs">Pasal 2: Tabel Deliverables Konten</h4>
+                <button
+                  type="button"
+                  @click="previewEditState.pasal_2_deliverables.push({ item: 'Video Baru\nPlatform: Instagram', detail: 'Brief detail di SOW' })"
+                  class="text-xs text-purple-600 font-bold hover:underline"
+                >
+                  + Tambah Deliverable
+                </button>
+              </div>
+
+              <div class="space-y-2">
+                <div v-for="(deliv, dIdx) in previewEditState.pasal_2_deliverables" :key="dIdx" class="grid grid-cols-12 gap-2 items-center bg-slate-50 dark:bg-slate-900 p-2 rounded-lg border">
+                  <div class="col-span-6">
+                    <textarea v-model="deliv.item" rows="2" placeholder="Item deliverable" class="w-full p-1.5 rounded border text-xs bg-white dark:bg-slate-800 font-semibold"></textarea>
+                  </div>
+                  <div class="col-span-5">
+                    <input v-model="deliv.detail" type="text" placeholder="Detail keterangan" class="w-full p-1.5 rounded border text-xs bg-white dark:bg-slate-800" />
+                  </div>
+                  <div class="col-span-1 text-center">
+                    <button type="button" @click="previewEditState.pasal_2_deliverables.splice(dIdx, 1)" class="text-rose-500 hover:text-rose-700">
+                      <Trash2 class="w-3.5 h-3.5" />
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Pasal 3: Pelaksanaan & Lokasi -->
+            <div class="p-4 bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 space-y-3">
+              <h4 class="font-bold text-xs">Pasal 3: Pelaksanaan &amp; Lokasi</h4>
               <div>
-                <p class="font-bold">PIHAK KEDUA</p>
-                <p class="text-[11px] text-slate-500">KOL / Selebgram</p>
-              </div>
-              <div class="mx-auto w-24 h-14 border border-dashed border-slate-400 rounded flex items-center justify-center text-[9px] text-slate-400 font-mono">
-                [ Materai 10.000 ]
+                <label class="block text-[11px] text-slate-500 mb-1">Proses Pelaksanaan</label>
+                <input v-model="previewEditState.pasal_3_proses" type="text" class="w-full p-1.5 rounded-lg border text-xs bg-white dark:bg-slate-900" />
               </div>
               <div>
-                <p class="font-bold underline">{{ previewContract?.body_json?.pihak_kedua?.nama || previewContract?.kol?.name }}</p>
-                <p class="text-[10px] text-slate-500">@{{ previewContract?.body_json?.pihak_kedua?.username || previewContract?.kol?.username }}</p>
+                <label class="block text-[11px] text-slate-500 mb-1">Lokasi Pembuatan Konten</label>
+                <input v-model="previewEditState.pasal_3_lokasi" type="text" class="w-full p-1.5 rounded-lg border text-xs bg-white dark:bg-slate-900" />
               </div>
+            </div>
+
+            <!-- Pasal 4: Jangka Waktu -->
+            <div class="p-4 bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 space-y-2">
+              <h4 class="font-bold text-xs">Pasal 4: Jangka Waktu Kontrak</h4>
+              <input v-model="previewEditState.pasal_4_durasi" type="text" class="w-full p-1.5 rounded-lg border text-xs bg-white dark:bg-slate-900 font-semibold" />
+            </div>
+
+            <!-- Pasal 7: Skema Termin Pembayaran -->
+            <div class="p-4 bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 space-y-3">
+              <h4 class="font-bold text-xs">Pasal 7: Skema &amp; Rincian Termin Pembayaran</h4>
+              <div>
+                <label class="block text-[11px] text-slate-500 mb-1">Deskripsi Jadwal Pembayaran</label>
+                <input v-model="previewEditState.pasal_7_deskripsi" type="text" class="w-full p-1.5 rounded-lg border text-xs bg-white dark:bg-slate-900" />
+              </div>
+
+              <div class="space-y-2">
+                <div v-for="(term, tIdx) in previewEditState.pasal_7_termin" :key="tIdx" class="grid grid-cols-12 gap-2 items-center bg-slate-50 dark:bg-slate-900 p-2.5 rounded-lg border">
+                  <div class="col-span-3">
+                    <input v-model="term.termin" type="text" placeholder="Nama Termin" class="w-full p-1.5 rounded border text-xs bg-white dark:bg-slate-800 font-bold" />
+                  </div>
+                  <div class="col-span-3">
+                    <label class="block text-[10px] text-slate-400">DPP (Rp)</label>
+                    <input
+                      v-model.number="term.dpp"
+                      @input="term.pph = Math.round(term.dpp * 0.025); term.total = term.dpp - term.pph"
+                      type="number"
+                      step="500000"
+                      class="w-full p-1.5 rounded border text-xs bg-white dark:bg-slate-800 font-mono text-right"
+                    />
+                  </div>
+                  <div class="col-span-3">
+                    <label class="block text-[10px] text-slate-400">PPh 2.5% (Rp)</label>
+                    <input v-model.number="term.pph" type="number" class="w-full p-1.5 rounded border text-xs bg-white dark:bg-slate-800 font-mono text-right text-rose-600" />
+                  </div>
+                  <div class="col-span-3">
+                    <label class="block text-[10px] text-slate-400">Total Bayar (Rp)</label>
+                    <input v-model.number="term.total" type="number" class="w-full p-1.5 rounded border text-xs bg-white dark:bg-slate-800 font-mono text-right font-bold text-emerald-600" />
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bottom Save Bar in Live Editor -->
+          <div class="p-4 bg-white dark:bg-slate-800 rounded-xl border flex items-center justify-between">
+            <span class="text-xs text-slate-500">Perubahan akan langsung disimpan ke database dokumen perjanjian.</span>
+            <div class="flex items-center space-x-2">
+              <button
+                @click="previewViewMode = 'preview'"
+                class="px-4 py-2 rounded-xl text-slate-600 dark:text-slate-300 font-semibold text-xs border"
+              >
+                Batal / Kembali ke Pratinjau
+              </button>
+              <button
+                @click="savePreviewContract"
+                :disabled="isSavingPreviewContract"
+                class="bg-emerald-600 hover:bg-emerald-700 text-white px-5 py-2 rounded-xl font-bold text-xs shadow-xs flex items-center space-x-1.5"
+              >
+                <Save class="w-3.5 h-3.5" />
+                <span>{{ isSavingPreviewContract ? 'Menyimpan...' : 'Simpan Perubahan ke Sistem' }}</span>
+              </button>
             </div>
           </div>
         </div>
@@ -2500,7 +3850,19 @@ onMounted(() => {
 
 <style>
 @media print {
-  /* Sembunyikan elemen non-dokumen saat cetak */
+  @page {
+    size: A4 portrait;
+    margin: 12mm 15mm 15mm 15mm;
+  }
+  /* Sembunyikan semua elemen UI selain dokumen kontrak */
+  body {
+    background: white !important;
+    color: black !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
   body * {
     visibility: hidden;
   }
@@ -2511,13 +3873,24 @@ onMounted(() => {
     position: absolute;
     left: 0;
     top: 0;
-    width: 100%;
-    margin: 0;
-    padding: 1.5cm;
-    font-size: 11pt !important;
-    line-height: 1.6 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-height: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    font-size: 10pt !important;
+    line-height: 1.5 !important;
     background: white !important;
     color: black !important;
+    box-shadow: none !important;
+    border: none !important;
+  }
+  table {
+    page-break-inside: auto;
+  }
+  tr {
+    page-break-inside: avoid;
+    page-break-after: auto;
   }
 }
 </style>

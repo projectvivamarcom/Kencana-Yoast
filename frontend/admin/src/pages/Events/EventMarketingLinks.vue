@@ -11,9 +11,11 @@ import {
   FileSpreadsheet,
   RefreshCw,
   Building2,
-  Calendar
+  Calendar,
+  Eye
 } from 'lucide-vue-next'
 import { eventService } from '../../services/eventService'
+import EventSurveyPreviewModal from './components/EventSurveyPreviewModal.vue'
 
 const loading = ref(true)
 const events = ref<any[]>([])
@@ -24,6 +26,14 @@ const selectedBranch = ref('')
 const copiedId = ref<number | null>(null)
 const previewQrEvent = ref<any | null>(null)
 const qrCanvas = ref<HTMLCanvasElement | null>(null)
+
+const showSurveyPreview = ref(false)
+const selectedSurveyEvent = ref<any | null>(null)
+
+function openSurveyPreview(evt: any) {
+  selectedSurveyEvent.value = evt
+  showSurveyPreview.value = true
+}
 
 const exportingExcelId = ref<number | null>(null)
 const exportingCsvId = ref<number | null>(null)
@@ -291,9 +301,17 @@ onMounted(() => {
               </td>
 
               <td class="p-3 text-center">
-                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200">
+                <button
+                  @click="openSurveyPreview(evt)"
+                  class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-bold transition cursor-pointer"
+                  :class="evt.counted_responses_count > 0 
+                    ? 'bg-emerald-50 hover:bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800' 
+                    : 'bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-400'"
+                  title="Klik untuk melihat siapa yang mengisi survei"
+                >
+                  <Eye class="w-3 h-3 mr-1" />
                   {{ evt.counted_responses_count }} valid
-                </span>
+                </button>
                 <div v-if="evt.responses_count > evt.counted_responses_count" class="text-[10px] text-slate-400 mt-0.5">
                   ({{ evt.responses_count }} total)
                 </div>
@@ -304,7 +322,7 @@ onMounted(() => {
                   <!-- Pratinjau QR -->
                   <button
                     @click="showQrModal(evt)"
-                    class="inline-flex items-center px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-50 transition"
+                    class="inline-flex items-center px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-50 transition cursor-pointer"
                   >
                     <QrIcon class="w-3.5 h-3.5 mr-1 text-[#E30613]" />
                     Lihat QR
@@ -313,34 +331,21 @@ onMounted(() => {
                   <!-- Unduh PNG Langsung -->
                   <button
                     @click="downloadQrImage(evt)"
-                    class="inline-flex items-center px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-[#E30613] hover:bg-red-700 text-white transition shadow-xs"
+                    class="inline-flex items-center px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-[#E30613] hover:bg-red-700 text-white transition shadow-xs cursor-pointer"
                     title="Unduh PNG Resolusi Tinggi"
                   >
                     <Download class="w-3.5 h-3.5 mr-1" />
                     Unduh PNG
                   </button>
 
-                  <!-- Ekspor Respon Excel -->
+                  <!-- Pratinjau & Unduh Hasil Survei -->
                   <button
-                    @click="exportResponsesExcel(evt)"
-                    :disabled="exportingExcelId === evt.id"
-                    class="inline-flex items-center px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-emerald-600 hover:bg-emerald-700 text-white shadow-xs transition disabled:opacity-50"
-                    title="Ekspor Seluruh Respon Survei ke Microsoft Excel (.xlsx)"
+                    @click="openSurveyPreview(evt)"
+                    class="inline-flex items-center px-3 py-1.5 rounded-xl text-xs font-semibold bg-emerald-600 hover:bg-emerald-700 text-white shadow-xs transition cursor-pointer"
+                    title="Lihat siapa yang mengisi dan unduh hasil survei jika sudah sesuai"
                   >
-                    <RefreshCw v-if="exportingExcelId === evt.id" class="w-3.5 h-3.5 mr-1 animate-spin" />
-                    <FileSpreadsheet v-else class="w-3.5 h-3.5 mr-1" />
-                    {{ exportingExcelId === evt.id ? 'Mengunduh...' : 'Excel' }}
-                  </button>
-
-                  <!-- Ekspor CSV Mentah -->
-                  <button
-                    @click="exportResponsesCsv(evt)"
-                    :disabled="exportingCsvId === evt.id"
-                    class="inline-flex items-center px-2 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 transition disabled:opacity-50"
-                    title="Ekspor CSV Respon Mentah untuk Riset Pasar"
-                  >
-                    <RefreshCw v-if="exportingCsvId === evt.id" class="w-3 h-3 mr-1 animate-spin" />
-                    <span>CSV</span>
+                    <Eye class="w-3.5 h-3.5 mr-1" />
+                    Hasil Survei
                   </button>
                 </div>
               </td>
@@ -393,5 +398,15 @@ onMounted(() => {
         </div>
       </div>
     </div>
+
+    <!-- Modal Pratinjau Respon Survei (Preview Siapa yang Mengisi) -->
+    <EventSurveyPreviewModal
+      v-if="showSurveyPreview && selectedSurveyEvent"
+      :is-open="showSurveyPreview"
+      :event-id="selectedSurveyEvent.id"
+      :event-code="selectedSurveyEvent.code"
+      :event-name="selectedSurveyEvent.name"
+      @close="showSurveyPreview = false"
+    />
   </div>
 </template>

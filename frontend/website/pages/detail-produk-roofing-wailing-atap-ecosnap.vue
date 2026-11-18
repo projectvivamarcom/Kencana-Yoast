@@ -113,7 +113,7 @@ useHead({
       :banner-bg="productData.technicalBannerBg"
       :banner-text="productData.technicalBannerText"
       :technical-image="productData.technicalDrawingImage"
-      bg-position="center right"
+      bg-position="left center"
       align="right"
       @open-technical-drawing="openTechnicalDrawing"
     />
@@ -171,7 +171,7 @@ useHead({
     <TechnicalDrawingModal
       :is-open="isTechnicalDrawingOpen"
       :image-url="productData.technicalDrawingImage"
-      :title="locale === 'en' ? 'Ecosnap Technical Drawing Specifications — KENCANA' : 'Gambar Teknis Spek Ecosnap — KENCANA'"
+      :title="locale === 'en' ? `${productData.title} Technical Drawing Specifications — KENCANA` : `Gambar Teknis Spek ${productData.title} — KENCANA`"
       @close="closeTechnicalDrawing"
     />
   </div>

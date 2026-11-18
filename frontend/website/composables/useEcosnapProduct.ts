@@ -75,8 +75,8 @@ export const useEcosnapProduct = () => {
       title: isEn.value ? 'Efficient Roof Drainage Area' : 'Tampungan area atap efisien',
       image: '/assets/roofing-walling/atap/ecosnap-showcase-card1.webp',
       imageAlt: isEn.value
-        ? 'Efficient Roof Drainage Area Ecosnap 445 mm Kencana'
-        : 'Tampungan area atap efisien Ecosnap 445 mm Kencana',
+        ? 'Efficient Roof Drainage Area Ecosnap 450 mm Kencana'
+        : 'Tampungan area atap efisien Ecosnap 450 mm Kencana',
       fit: 'cover'
     },
     {
@@ -162,9 +162,9 @@ export const useEcosnapProduct = () => {
   // Modular types list
   const typesList = computed<RoofingTypeItem[]>(() => [
     {
-      name: 'Ecosnap 445',
-      code: 'ECOSNAP-445',
-      lebarEfektif: '445 mm',
+      name: 'Ecosnap 450',
+      code: 'ECOSNAP-450',
+      lebarEfektif: '450 mm',
       tinggiGelombang: '40 mm',
       aplikasi: isEn.value
         ? 'Modern residences, architectural vertical facades, commercial canopies, resort villas, and minimalist pavilions.'
@@ -204,19 +204,19 @@ export const useEcosnapProduct = () => {
 
   // Step-by-step installation instructions in pure HTML code
   const installationSteps = computed<string[]>(() => isEn.value ? [
-    'Mount the first fixing snap module onto the purlin with precision 445 mm module spacing using SDS screws.',
+    'Mount the first fixing snap module onto the purlin with precision 450 mm module spacing using SDS screws.',
     'Position the first Ecosnap sheet and press the roof rib flange onto the fixing snap clip until it clicks tightly into place.',
     'Interlock the flange of the second sheet over the rib of the first sheet so the snap-lock system fastens uniformly from ridge to gutter.',
     'Inspect seam straightness and tightness along the sheet line to ensure 100% watertightness and optimal aesthetics.'
   ] : [
-    'Pasang modul fixing snap pertama pada gording dengan perataan jarak presisi sesuai modul 445 mm menggunakan baut SDS.',
+    'Pasang modul fixing snap pertama pada gording dengan perataan jarak presisi sesuai modul 450 mm menggunakan baut SDS.',
     'Posisikan lembaran Ecosnap pertama dan tekan sayap gelombang atap ke klip fixing snap hingga terdengar bunyi klik rapat.',
     'Kaitkan sayap lembaran kedua di atas rusuk sayap pertama hingga sistem snap-lock terkunci seragam dari ujung bubungan ke talang.',
     'Periksa kelurusan dan kerapatan sambungan sepanjang garis lembaran untuk menjamin kekedapan air 100% dan estetika optimal.'
   ])
 
   const productData = computed(() => ({
-    title: 'Ecosnap',
+    title: 'Ecosnap 450',
     category: 'Roofing & Walling',
     parentCategory: 'Roofing & Walling',
     parentCategoryUrl: '/produk-roofing-wailling-atap',
@@ -233,8 +233,8 @@ export const useEcosnapProduct = () => {
     sideImage: '/assets/roofing-walling/atap/ecosnap.png',
     technicalBannerBg: '/assets/roofing-walling/atap/banner-ecosnap.webp',
     technicalBannerText: isEn.value
-      ? 'Concealed fastening system, Ecosnap is easier to install without exposed screws.'
-      : 'Sistem pengikat tersembunyi, Ecosnap lebih mudah dipasang tanpa sekrup terbuka.',
+      ? 'Concealed fastening system, Ecosnap 450 is easier to install without exposed screws.'
+      : 'Sistem pengikat tersembunyi, Ecosnap 450 lebih mudah dipasang tanpa sekrup terbuka.',
     technicalDrawingImage: '/assets/roofing-walling/atap/spek-ecosnap1.png',
     model3dUrl: '/assets/roofing-walling/atap/Ecosnap.glb',
     installationVideoUrl: 'https://youtu.be/62fx3A0DuEo?si=kR2dH3WT4dz1x75j'

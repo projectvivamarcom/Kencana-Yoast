@@ -62,7 +62,7 @@ export const useRoofingAtapProducts = () => {
       },
       {
         id: 'ecosnap',
-        name: 'Ecosnap',
+        name: 'Ecosnap 450',
         category: 'boltless',
         categoryLabel: isEn ? 'Boltless / Clip' : 'Boltless / Klip',
         image: '/assets/roofing-walling/atap/ecosnap.png',
@@ -71,7 +71,7 @@ export const useRoofingAtapProducts = () => {
           ? 'Modern standing seam snap-lock roofing with elegant minimalist lines, delivering contemporary architectural aesthetics without external fasteners.'
           : 'Atap berdiri (standing seam snap-lock) modern dengan alur minimalis elegan, menghadirkan estetika arsitektural kontemporer bebas paku sekrup luar.',
         specs: [
-          isEn ? 'Effective Width: 445 mm' : 'Lebar Efektif: 445 mm',
+          isEn ? 'Effective Width: 450 mm' : 'Lebar Efektif: 450 mm',
           isEn ? 'Rib Height: 40 mm' : 'Tinggi Gelombang: 40 mm',
           isEn ? 'Thickness: 0.35 - 0.50 mm' : 'Ketebalan: 0.35 - 0.50 mm'
         ]

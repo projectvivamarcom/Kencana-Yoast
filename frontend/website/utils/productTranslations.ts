@@ -238,7 +238,8 @@ export const FEATURE_TITLES_EN: ProductTextMap = {
   'sekrup pengikat gording': 'Purlin Fastener Screw',
   'baut kepala pipih rata': 'Low-Profile Wafer Head Bolt',
   'ecosnap': 'Ecosnap',
-  'ecosnap 445': 'Ecosnap',
+  'ecosnap 445': 'Ecosnap 450',
+  'ecosnap 450': 'Ecosnap 450',
   'ideal untuk bangunan bentang lebar & landai': 'Ideal for Wide-Span & Low-Pitch Structures',
   'proteksi anti bocor sambungan samping': 'Anti-Leak Lateral Overlap Protection',
   'solusi serbaguna atap & dinding cladding': 'Versatile Roofing & Wall Cladding Solution',
@@ -849,7 +850,6 @@ export const FEATURE_DESCS_EN: ProductTextMap = {
 export const SPEC_LABELS_EN: ProductTextMap = {
   'sni bahan': 'Material Standard',
   'sni profil': 'Profile Standard',
-  'dimensi rong': 'Opening Dimensions',
   'opening dimensions': 'Opening Dimensions',
   'dimensi pintu': 'Door Dimensions',
   'door dimensions': 'Door Dimensions',

@@ -26,7 +26,11 @@ import {
   Edit,
   Copy,
   Check,
-  X
+  X,
+  Eye,
+  BarChart3,
+  ClipboardList,
+  ArrowUpRight
 } from 'lucide-vue-next'
 import { useAuthStore } from '../../stores/authStore'
 import { eventService, type EventListItem } from '../../services/eventService'
@@ -76,7 +80,6 @@ const canDelete = authStore.role === 'super_admin'
 async function loadData(page = 1) {
   loading.value = true
   currentPage.value = page
-
   try {
     const res = await eventService.getEvents({
       page,
@@ -87,7 +90,6 @@ async function loadData(page = 1) {
       verification_status: selectedVerification.value || undefined,
       portfolio: selectedPortfolio.value || undefined,
     })
-
     events.value = res.data
     currentPage.value = res.current_page
     lastPage.value = res.last_page
@@ -138,17 +140,12 @@ async function openDetail(evt: EventListItem) {
   showDetailModal.value = true
   copiedDetailLink.value = false
   copiedDetailCode.value = false
-
   setTimeout(async () => {
     if (detailQrCanvas.value) {
       const url = getSurveyUrl(evt)
       await QRCode.toCanvas(detailQrCanvas.value, url, {
-        width: 240,
-        margin: 2,
-        color: {
-          dark: '#0f172a',
-          light: '#ffffff',
-        },
+        width: 240, margin: 2,
+        color: { dark: '#0f172a', light: '#ffffff' },
       })
     }
   }, 100)
@@ -157,29 +154,21 @@ async function openDetail(evt: EventListItem) {
 function copyDetailLink(url: string) {
   navigator.clipboard.writeText(url)
   copiedDetailLink.value = true
-  setTimeout(() => {
-    copiedDetailLink.value = false
-  }, 2000)
+  setTimeout(() => { copiedDetailLink.value = false }, 2000)
 }
 
 function copyDetailCode(code: string) {
   navigator.clipboard.writeText(code)
   copiedDetailCode.value = true
-  setTimeout(() => {
-    copiedDetailCode.value = false
-  }, 2000)
+  setTimeout(() => { copiedDetailCode.value = false }, 2000)
 }
 
 async function downloadQrFromDetail(evt: EventListItem) {
   try {
     const url = getSurveyUrl(evt)
     const dataUrl = await QRCode.toDataURL(url, {
-      width: 800,
-      margin: 2,
-      color: {
-        dark: '#0f172a',
-        light: '#ffffff',
-      },
+      width: 800, margin: 2,
+      color: { dark: '#0f172a', light: '#ffffff' },
     })
     const link = document.createElement('a')
     link.download = `QR_SURVEI_${evt.code}.png`
@@ -193,9 +182,10 @@ async function downloadQrFromDetail(evt: EventListItem) {
 }
 
 async function handleDelete(evt: EventListItem) {
-  if (!confirm(`Apakah Anda yakin ingin menghapus event [${evt.code}] ${evt.name}?`)) return
+  if (!confirm(`Apakah Anda yakin ingin menghapus event [${evt.code}] "${evt.name}"?\n\nData ini tidak dapat dikembalikan setelah dihapus.`)) return
   try {
     await eventService.deleteEvent(evt.id)
+    alert('Event berhasil dihapus.')
     loadData(currentPage.value)
   } catch (err: any) {
     alert(err?.response?.data?.message || 'Gagal menghapus event.')
@@ -203,7 +193,6 @@ async function handleDelete(evt: EventListItem) {
 }
 
 const isExporting = ref(false)
-
 async function handleExport() {
   isExporting.value = true
   try {
@@ -215,11 +204,19 @@ async function handleExport() {
       portfolio: selectedPortfolio.value || undefined,
     })
   } catch (err: any) {
-    console.error('Failed to export events:', err)
     alert(err?.response?.data?.message || 'Gagal mengekspor data master event.')
   } finally {
     isExporting.value = false
   }
+}
+
+function resetFilters() {
+  search.value = ''
+  selectedBranch.value = ''
+  selectedGoal.value = ''
+  selectedVerification.value = ''
+  selectedPortfolio.value = ''
+  loadData(1)
 }
 
 const formatRupiah = (val: number | null | undefined) => {
@@ -235,248 +232,361 @@ onMounted(() => {
 
 <template>
   <div class="space-y-6">
-    <!-- Header -->
-    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
-      <div>
-        <h1 class="text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100">
-          Master Daftar Event Kencana
-        </h1>
-        <p class="text-xs text-slate-500 dark:text-slate-400">
-          Kelola siklus 3 tahap event: Pengajuan Rencana, Laporan Pasca-Event, dan Pembaruan Omzet H+90.
-        </p>
-      </div>
 
-      <div class="flex flex-wrap items-center gap-2">
-        <router-link
-          to="/events/calendar"
-          class="inline-flex items-center px-3 py-2 rounded-xl text-xs font-semibold bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:bg-slate-50 shadow-sm transition"
-          title="Buka Kalender Event"
-        >
-          <Calendar class="w-4 h-4 mr-1.5 text-slate-500" />
-          Tampilan Kalender
-        </router-link>
+    <!-- ============================================================= -->
+    <!-- HEADER HALAMAN: RAMAH, JELAS, TOMBOL BESAR DAN BERLABEL -->
+    <!-- ============================================================= -->
+    <div class="bg-white dark:bg-slate-800/90 rounded-2xl p-6 border border-slate-200/90 dark:border-slate-700 shadow-sm">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+        <div>
+          <h1 class="text-2xl font-black tracking-tight text-slate-900 dark:text-slate-100">
+            Master Data Event Kencana
+          </h1>
+          <p class="text-sm text-slate-500 dark:text-slate-400 mt-1 max-w-2xl leading-relaxed">
+            Pengelolaan agenda event cabang, pelaporan pasca-acara, dan evaluasi realisasi omzet H+90.
+          </p>
 
-        <button
-          @click="handleExport"
-          :disabled="isExporting"
-          class="inline-flex items-center px-3 py-2 rounded-xl text-xs font-semibold bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:bg-slate-50 shadow-sm transition disabled:opacity-50"
-        >
-          <RefreshCw v-if="isExporting" class="w-4 h-4 mr-1.5 animate-spin text-slate-500" />
-          <Download v-else class="w-4 h-4 mr-1.5 text-slate-500" />
-          {{ isExporting ? 'Mengekspor...' : 'Ekspor CSV (Excel)' }}
-        </button>
+          <!-- Alur Kerja 3 Tahap -->
+          <div class="mt-4 flex flex-wrap items-center gap-2 text-xs">
+            <span class="font-bold text-slate-500 uppercase tracking-wider text-[11px]">Alur Kerja:</span>
+            <div class="flex items-center space-x-1.5 bg-slate-50 dark:bg-slate-900/60 px-2.5 py-1 rounded-lg border border-slate-200 dark:border-slate-700">
+              <span class="w-4 h-4 rounded-full bg-slate-700 text-white font-bold flex items-center justify-center text-[10px]">1</span>
+              <span class="font-semibold text-slate-700 dark:text-slate-300">Pengajuan Rencana</span>
+            </div>
+            <span class="text-slate-400 dark:text-slate-500 font-bold">&rarr;</span>
+            <div class="flex items-center space-x-1.5 bg-slate-50 dark:bg-slate-900/60 px-2.5 py-1 rounded-lg border border-slate-200 dark:border-slate-700">
+              <span class="w-4 h-4 rounded-full bg-blue-600 text-white font-bold flex items-center justify-center text-[10px]">2</span>
+              <span class="font-semibold text-slate-700 dark:text-slate-300">Laporan Pasca-Event</span>
+            </div>
+            <span class="text-slate-400 dark:text-slate-500 font-bold">&rarr;</span>
+            <div class="flex items-center space-x-1.5 bg-slate-50 dark:bg-slate-900/60 px-2.5 py-1 rounded-lg border border-slate-200 dark:border-slate-700">
+              <span class="w-4 h-4 rounded-full bg-purple-600 text-white font-bold flex items-center justify-center text-[10px]">3</span>
+              <span class="font-semibold text-slate-700 dark:text-slate-300">Realisasi Omzet H+90</span>
+            </div>
+          </div>
+        </div>
 
-        <button
-          v-if="canCreate"
-          @click="openCreate"
-          class="inline-flex items-center px-3.5 py-2 rounded-xl text-xs font-semibold bg-[#E30613] hover:bg-red-700 text-white shadow-sm transition"
-        >
-          <Plus class="w-4 h-4 mr-1.5" />
-          Tambah Event Baru
-        </button>
+        <!-- Tombol-tombol Navigasi & Aksi Utama -->
+        <div class="flex flex-wrap items-center gap-2.5">
+
+          <!-- Ke Dashboard Evaluasi -->
+          <button
+            @click="router.push('/events/dashboard')"
+            class="inline-flex items-center px-4 py-2.5 rounded-xl text-xs font-bold bg-white dark:bg-slate-700/80 text-slate-800 dark:text-slate-100 border border-slate-300 dark:border-slate-600 hover:bg-slate-50 dark:hover:bg-slate-700 shadow-xs transition cursor-pointer"
+          >
+            <BarChart3 class="w-4 h-4 mr-2 text-[#E30613]" />
+            Dashboard Evaluasi
+          </button>
+
+          <!-- Ke Kalender Event -->
+          <router-link
+            to="/events/calendar"
+            class="inline-flex items-center px-4 py-2.5 rounded-xl text-xs font-bold bg-white dark:bg-slate-700/80 text-slate-800 dark:text-slate-100 border border-slate-300 dark:border-slate-600 hover:bg-slate-50 dark:hover:bg-slate-700 shadow-xs transition"
+          >
+            <Calendar class="w-4 h-4 mr-2 text-blue-500" />
+            Lihat Kalender
+          </router-link>
+
+          <!-- Unduh CSV Excel -->
+          <button
+            @click="handleExport"
+            :disabled="isExporting"
+            class="inline-flex items-center px-4 py-2.5 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm transition disabled:opacity-60 cursor-pointer"
+          >
+            <RefreshCw v-if="isExporting" class="w-4 h-4 mr-2 animate-spin" />
+            <Download v-else class="w-4 h-4 mr-2" />
+            {{ isExporting ? 'Sedang Mengunduh...' : 'Unduh Excel' }}
+          </button>
+
+          <!-- Tambah Event Baru -->
+          <button
+            v-if="canCreate"
+            @click="openCreate"
+            class="inline-flex items-center px-4 py-2.5 rounded-xl text-xs font-bold bg-[#E30613] hover:bg-red-700 text-white shadow-md transition cursor-pointer"
+          >
+            <Plus class="w-4 h-4 mr-1.5" />
+            Ajukan Event Baru
+          </button>
+
+          <!-- Segarkan Data -->
+          <button
+            @click="loadData(currentPage)"
+            :disabled="loading"
+            class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 dark:hover:bg-slate-600 text-slate-600 dark:text-slate-300 transition cursor-pointer"
+            title="Segarkan data"
+          >
+            <RefreshCw class="w-4 h-4" :class="{ 'animate-spin': loading }" />
+          </button>
+        </div>
       </div>
     </div>
 
-    <!-- Filters Bar -->
-    <div class="bg-white dark:bg-slate-800/90 rounded-2xl p-4 border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-3">
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 text-xs">
-        <!-- Search -->
+    <!-- ============================================================= -->
+    <!-- FILTER PENCARIAN (BESAR, BERLABEL JELAS, RAMAH DIMENGERTI) -->
+    <!-- ============================================================= -->
+    <div class="bg-white dark:bg-slate-800/90 rounded-2xl p-5 border border-slate-200/80 dark:border-slate-700 shadow-sm">
+      <div class="flex items-center space-x-2 mb-3">
+        <Filter class="w-4 h-4 text-[#E30613]" />
+        <span class="text-sm font-bold text-slate-800 dark:text-slate-100">Filter & Pencarian Event</span>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+        <!-- Kolom Pencarian Kata Kunci -->
         <div class="relative lg:col-span-2">
-          <Search class="w-3.5 h-3.5 absolute left-3 top-3 text-slate-400" />
+          <Search class="w-4 h-4 absolute left-3 top-3 text-slate-400" />
           <input
             v-model="search"
             @keyup.enter="loadData(1)"
             type="text"
             placeholder="Cari kode, nama event, atau PIC..."
-            class="w-full pl-9 pr-3 py-2 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl"
+            class="w-full pl-10 pr-3 py-2.5 text-sm bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl focus:ring-2 focus:ring-[#E30613] focus:outline-none"
           />
         </div>
 
-        <!-- Branch Filter -->
+        <!-- Filter Cabang -->
         <div>
           <select
             v-model="selectedBranch"
             @change="loadData(1)"
-            class="w-full px-3 py-2 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl"
+            class="w-full px-3 py-2.5 text-sm font-semibold bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl focus:ring-2 focus:ring-[#E30613] focus:outline-none cursor-pointer"
           >
             <option value="">Semua Cabang</option>
             <option v-for="b in branches" :key="b.id" :value="b.id">
-              {{ b.name }}
+              {{ b.name }} ({{ b.city }})
             </option>
           </select>
         </div>
 
-        <!-- Goal Filter -->
+        <!-- Filter Tujuan Event -->
         <div>
           <select
             v-model="selectedGoal"
             @change="loadData(1)"
-            class="w-full px-3 py-2 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl"
+            class="w-full px-3 py-2.5 text-sm font-semibold bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl focus:ring-2 focus:ring-[#E30613] focus:outline-none cursor-pointer"
           >
             <option value="">Semua Tujuan</option>
-            <option value="sales">Sales (H+90)</option>
-            <option value="awareness">Awareness</option>
-            <option value="relationship">Relationship</option>
+            <option value="sales">Penjualan (Sales)</option>
+            <option value="awareness">Branding / Kesadaran Merek</option>
+            <option value="relationship">Kemitraan / Hubungan</option>
           </select>
         </div>
 
-        <!-- Verification Filter -->
-        <div>
+        <!-- Filter Status & Tombol Reset -->
+        <div class="flex gap-2">
           <select
             v-model="selectedVerification"
             @change="loadData(1)"
-            class="w-full px-3 py-2 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl"
+            class="flex-1 px-3 py-2.5 text-sm font-semibold bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl focus:ring-2 focus:ring-[#E30613] focus:outline-none cursor-pointer"
           >
             <option value="">Semua Status</option>
             <option value="belum_diperiksa">Belum Diperiksa</option>
-            <option value="terverifikasi">Terverifikasi</option>
+            <option value="terverifikasi">Sudah Terverifikasi</option>
             <option value="perlu_koreksi">Perlu Koreksi</option>
           </select>
+          <button
+            @click="resetFilters"
+            class="px-3 py-2.5 rounded-xl text-xs font-bold bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-300 transition shrink-0"
+            title="Hapus semua filter"
+          >
+            Reset
+          </button>
         </div>
+      </div>
+
+      <!-- Info Jumlah Hasil -->
+      <div v-if="!loading" class="mt-3 text-xs font-semibold text-slate-500 dark:text-slate-400">
+        Menampilkan <span class="font-black text-slate-800 dark:text-slate-200">{{ events.length }}</span> event dari total 
+        <span class="font-black text-slate-800 dark:text-slate-200">{{ totalItems }}</span> yang terdaftar.
       </div>
     </div>
 
-    <!-- Table -->
-    <div class="bg-white dark:bg-slate-800/90 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-sm overflow-hidden">
-      <div v-if="loading" class="p-12 text-center text-slate-400">
-        <RefreshCw class="w-8 h-8 animate-spin mx-auto mb-2 text-[#E30613]" />
-        <p class="text-xs">Memuat daftar event...</p>
+    <!-- ============================================================= -->
+    <!-- TABEL MASTER DATA EVENT (LEGA, JELAS, TEKS CUKUP BESAR) -->
+    <!-- ============================================================= -->
+    <div class="bg-white dark:bg-slate-800/90 rounded-2xl border border-slate-200/80 dark:border-slate-700 shadow-sm overflow-hidden">
+
+      <!-- Loading State -->
+      <div v-if="loading" class="p-16 text-center">
+        <RefreshCw class="w-10 h-10 animate-spin mx-auto mb-3 text-[#E30613]" />
+        <h3 class="text-base font-bold text-slate-700 dark:text-slate-300">Memuat Daftar Event...</h3>
+        <p class="text-sm text-slate-400 mt-1">Mohon tunggu sebentar.</p>
       </div>
 
-      <div v-else-if="events.length === 0" class="p-12 text-center text-slate-400 text-xs">
-        Tidak ada event yang sesuai dengan filter pencarian.
+      <!-- Kosong / Tidak Ada Hasil -->
+      <div v-else-if="events.length === 0" class="p-16 text-center">
+        <ClipboardList class="w-12 h-12 mx-auto mb-3 text-slate-300 dark:text-slate-600" />
+        <h3 class="text-base font-bold text-slate-600 dark:text-slate-400">Tidak Ada Event Ditemukan</h3>
+        <p class="text-sm text-slate-400 mt-1">Tidak ada event yang cocok dengan kata kunci atau filter yang dipilih.</p>
+        <button @click="resetFilters" class="mt-4 px-4 py-2 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 transition">
+          Hapus Filter
+        </button>
       </div>
 
+      <!-- Tabel Data Event -->
       <div v-else class="overflow-x-auto">
-        <table class="w-full text-left text-xs">
-          <thead class="bg-slate-50 dark:bg-slate-900/60 text-slate-500 uppercase tracking-wider text-[10px]">
+        <table class="w-full text-left">
+          <thead class="bg-slate-100 dark:bg-slate-900/70 text-slate-600 dark:text-slate-400 uppercase tracking-wider text-xs font-bold border-b border-slate-200 dark:border-slate-700">
             <tr>
-              <th class="p-3">Kode & Nama</th>
-              <th class="p-3">Tanggal & Lokasi</th>
-              <th class="p-3">Cabang & PIC</th>
-              <th class="p-3">Tujuan</th>
-              <th class="p-3 text-right">Biaya Proposal</th>
-              <th class="p-3">Verifikasi</th>
-              <th class="p-3">Tahap & Aksi</th>
+              <th class="py-3.5 px-4">Nama & Kode Event</th>
+              <th class="py-3.5 px-4">Tanggal & Lokasi</th>
+              <th class="py-3.5 px-4">Cabang & PIC</th>
+              <th class="py-3.5 px-4">Tujuan</th>
+              <th class="py-3.5 px-4 text-right">Biaya Proposal</th>
+              <th class="py-3.5 px-4">Status Verifikasi</th>
+              <th class="py-3.5 px-4 min-w-[260px]">Tahap & Aksi</th>
             </tr>
           </thead>
-          <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+          <tbody class="divide-y divide-slate-100 dark:divide-slate-800 text-sm">
             <tr
               v-for="evt in events"
               :key="evt.id"
-              class="hover:bg-slate-50/70 dark:hover:bg-slate-800/50 transition"
+              class="hover:bg-slate-50 dark:hover:bg-slate-800/60 transition group"
             >
-              <td class="p-3">
-                <div class="flex items-center space-x-2">
-                  <span class="font-bold text-slate-900 dark:text-slate-100">{{ evt.code }}</span>
-                  <span
-                    v-if="evt.portfolio !== 'operational'"
-                    class="px-1.5 py-0.2 rounded text-[9px] font-bold uppercase tracking-wider bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300"
-                  >
-                    {{ evt.portfolio }}
-                  </span>
-                </div>
-                <div class="font-medium text-slate-700 dark:text-slate-300 truncate max-w-xs mt-0.5">
-                  {{ evt.name }}
-                </div>
-                <div v-if="evt.slug" class="text-[10px] font-mono text-slate-400 truncate max-w-xs">
-                  /{{ evt.slug }}
+              <!-- Kolom: Nama & Kode -->
+              <td class="py-4 px-4">
+                <div class="flex items-start gap-2">
+                  <div class="min-w-0">
+                    <div class="flex items-center gap-1.5 flex-wrap">
+                      <span class="font-black text-slate-900 dark:text-slate-100 text-sm">{{ evt.code }}</span>
+                      <span
+                        v-if="evt.portfolio !== 'operational'"
+                        class="px-2 py-0.5 rounded-md text-[10px] font-bold uppercase tracking-wider"
+                        :class="evt.portfolio === 'demo' ? 'bg-amber-100 text-amber-800' : 'bg-purple-100 text-purple-800'"
+                      >
+                        {{ evt.portfolio === 'demo' ? 'DEMO' : 'UAT' }}
+                      </span>
+                    </div>
+                    <div class="font-semibold text-slate-700 dark:text-slate-300 mt-0.5 truncate max-w-[200px]">
+                      {{ evt.name }}
+                    </div>
+                    <div v-if="evt.slug" class="text-xs font-mono text-slate-400 truncate max-w-[200px] mt-0.5">
+                      /{{ evt.slug }}
+                    </div>
+                  </div>
                 </div>
               </td>
 
-              <td class="p-3">
-                <div class="font-medium text-slate-800 dark:text-slate-200">{{ evt.event_date_formatted }}</div>
-                <div class="text-[11px] text-slate-400 truncate max-w-[150px]">{{ evt.location }}</div>
+              <!-- Kolom: Tanggal & Lokasi -->
+              <td class="py-4 px-4">
+                <div class="font-bold text-slate-800 dark:text-slate-200 whitespace-nowrap">{{ evt.event_date_formatted }}</div>
+                <div class="text-xs text-slate-500 dark:text-slate-400 truncate max-w-[140px] mt-0.5">{{ evt.location || '-' }}</div>
               </td>
 
-              <td class="p-3">
-                <div class="font-medium text-slate-800 dark:text-slate-200">{{ evt.branch?.name || '-' }}</div>
-                <div class="text-[11px] text-slate-400">PIC: {{ evt.pic_name }}</div>
+              <!-- Kolom: Cabang & PIC -->
+              <td class="py-4 px-4">
+                <div class="font-bold text-slate-800 dark:text-slate-200">{{ evt.branch?.name || '-' }}</div>
+                <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">PIC: {{ evt.pic_name || '-' }}</div>
               </td>
 
-              <td class="p-3">
-                <span class="px-2 py-0.5 rounded text-[10px] font-semibold bg-slate-100 dark:bg-slate-800">
+              <!-- Kolom: Tujuan Utama -->
+              <td class="py-4 px-4">
+                <span
+                  class="inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-bold"
+                  :class="{
+                    'bg-purple-100 text-purple-800 dark:bg-purple-950/60 dark:text-purple-300': evt.goal === 'sales',
+                    'bg-blue-100 text-blue-800 dark:bg-blue-950/60 dark:text-blue-300': evt.goal === 'awareness',
+                    'bg-teal-100 text-teal-800 dark:bg-teal-950/60 dark:text-teal-300': evt.goal === 'relationship',
+                  }"
+                >
                   {{ evt.goal_label }}
                 </span>
               </td>
 
-              <td class="p-3 text-right font-medium text-slate-900 dark:text-slate-100">
-                {{ formatRupiah(evt.proposal_cost) }}
+              <!-- Kolom: Biaya Proposal -->
+              <td class="py-4 px-4 text-right">
+                <span class="font-bold text-slate-900 dark:text-slate-100 whitespace-nowrap">
+                  {{ formatRupiah(evt.proposal_cost) }}
+                </span>
               </td>
 
-              <td class="p-3">
+              <!-- Kolom: Status Verifikasi -->
+              <td class="py-4 px-4">
                 <span
-                  class="px-2 py-0.5 rounded text-[10px] font-semibold"
+                  class="inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-bold"
                   :class="{
-                    'bg-emerald-100 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300': evt.verification_status === 'terverifikasi',
-                    'bg-amber-100 text-amber-700 dark:bg-amber-950/60 dark:text-amber-300': evt.verification_status === 'belum_diperiksa',
-                    'bg-rose-100 text-rose-700 dark:bg-rose-950/60 dark:text-rose-300': evt.verification_status === 'perlu_koreksi',
+                    'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300': evt.verification_status === 'terverifikasi',
+                    'bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300': evt.verification_status === 'belum_diperiksa',
+                    'bg-rose-100 text-rose-800 dark:bg-rose-950/60 dark:text-rose-300': evt.verification_status === 'perlu_koreksi',
                   }"
                 >
+                  <CheckCircle2 v-if="evt.verification_status === 'terverifikasi'" class="w-3.5 h-3.5 mr-1.5" />
+                  <Clock v-else-if="evt.verification_status === 'belum_diperiksa'" class="w-3.5 h-3.5 mr-1.5" />
+                  <AlertTriangle v-else class="w-3.5 h-3.5 mr-1.5" />
                   {{ evt.verification_status_label }}
                 </span>
               </td>
 
-              <td class="p-3">
-                <div class="flex items-center space-x-1.5">
-                  <!-- Detail Link & QR Survei Button -->
+              <!-- Kolom: Tombol Aksi (3 Tahap + Tambahan) -->
+              <td class="py-4 px-4">
+                <div class="flex flex-wrap items-center gap-1.5">
+                  
+                  <!-- Lihat QR & Tautan Survei -->
                   <button
                     @click="openDetail(evt)"
-                    class="p-1.5 rounded-lg text-indigo-600 dark:text-indigo-400 hover:bg-indigo-50 dark:hover:bg-indigo-950/40 transition"
-                    title="Detail Link & QR Survei"
+                    class="inline-flex items-center px-2.5 py-1.5 rounded-lg text-xs font-bold bg-indigo-50 dark:bg-indigo-950/40 text-indigo-700 dark:text-indigo-300 hover:bg-indigo-100 transition"
+                    title="Lihat QR Code dan Tautan Survei Peserta"
                   >
-                    <QrCode class="w-4 h-4" />
+                    <QrCode class="w-3.5 h-3.5 mr-1" />
+                    QR Survei
                   </button>
 
-                  <!-- Edit Event & Slug Button -->
+                  <!-- Edit Event -->
                   <button
                     v-if="canCreate"
                     @click="openEdit(evt)"
-                    class="p-1.5 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 transition"
-                    title="Edit Event & Custom Slug"
+                    class="inline-flex items-center px-2.5 py-1.5 rounded-lg text-xs font-bold bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-200 transition"
+                    title="Edit data dan informasi event"
                   >
-                    <Edit class="w-3.5 h-3.5" />
+                    <Edit class="w-3.5 h-3.5 mr-1" />
+                    Edit
                   </button>
 
-                  <!-- Evaluasi Button -->
+                  <!-- Tombol Evaluasi Dashboard -->
                   <button
                     @click="router.push(`/events/dashboard?event_id=${evt.id}`)"
-                    class="p-1.5 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 transition"
-                    title="Buka Evaluasi di Dashboard"
+                    class="inline-flex items-center px-2.5 py-1.5 rounded-lg text-xs font-bold bg-red-50 dark:bg-red-950/40 text-[#E30613] hover:bg-red-100 transition"
+                    title="Lihat evaluasi lengkap event ini di dashboard"
                   >
-                    <Target class="w-4 h-4 text-[#E30613]" />
+                    <Target class="w-3.5 h-3.5 mr-1" />
+                    Evaluasi
                   </button>
 
-                  <!-- Report Button -->
+                  <!-- Tahap 2: Laporan Pasca-Event -->
                   <button
                     v-if="canReport"
                     @click="openReport(evt)"
-                    class="px-2 py-1 rounded-lg text-[10px] font-semibold transition"
-                    :class="evt.has_report ? 'bg-slate-100 text-slate-700 hover:bg-slate-200' : 'bg-blue-50 text-blue-700 hover:bg-blue-100'"
-                    title="Tahap 2: Laporan Pasca-Event"
+                    class="inline-flex items-center px-2.5 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer"
+                    :class="evt.has_report
+                      ? 'bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-200'
+                      : 'bg-blue-600 text-white hover:bg-blue-700 shadow-xs'"
+                    title="Tahap 2: Laporan Pasca-Event (kehadiran, biaya aktual, dll.)"
                   >
-                    {{ evt.has_report ? 'Edit Laporan' : '+ Laporan' }}
+                    <ClipboardList class="w-3.5 h-3.5 mr-1" />
+                    {{ evt.has_report ? 'Edit Laporan' : 'Isi Laporan' }}
                   </button>
 
-                  <!-- Sales H+90 Button (Sales only) -->
+                  <!-- Tahap 3: Update Omzet H+90 (khusus Sales) -->
                   <button
                     v-if="canSales && evt.goal === 'sales'"
                     @click="openSales(evt)"
-                    class="px-2 py-1 rounded-lg text-[10px] font-semibold transition"
-                    :class="evt.has_sales_update ? 'bg-purple-100 text-purple-700 hover:bg-purple-200' : 'bg-purple-50 text-purple-700 hover:bg-purple-100'"
-                    title="Tahap 3: Pembaruan Omzet H+90"
+                    class="inline-flex items-center px-2.5 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer"
+                    :class="evt.has_sales_update
+                      ? 'bg-purple-100 dark:bg-purple-950/40 text-purple-700 dark:text-purple-300 hover:bg-purple-200'
+                      : 'bg-purple-600 text-white hover:bg-purple-700 shadow-xs'"
+                    title="Tahap 3: Realisasi omzet penjualan H+90 dan berkas bukti"
                   >
-                    {{ evt.has_sales_update ? 'Edit H+90' : '+ H+90' }}
+                    <TrendingUp class="w-3.5 h-3.5 mr-1" />
+                    {{ evt.has_sales_update ? 'Edit H+90' : 'Input H+90' }}
                   </button>
 
-                  <!-- Delete Button -->
+                  <!-- Hapus (hanya Super Admin) -->
                   <button
                     v-if="canDelete"
                     @click="handleDelete(evt)"
-                    class="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition"
-                    title="Hapus Event"
+                    class="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/40 transition"
+                    title="Hapus event ini secara permanen"
                   >
-                    <Trash2 class="w-3.5 h-3.5" />
+                    <Trash2 class="w-4 h-4" />
                   </button>
                 </div>
               </td>
@@ -485,30 +595,53 @@ onMounted(() => {
         </table>
       </div>
 
-      <!-- Pagination -->
-      <div v-if="lastPage > 1" class="p-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs text-slate-500">
-        <span>Menampilkan halaman {{ currentPage }} dari {{ lastPage }} (Total: {{ totalItems }} event)</span>
-        <div class="flex items-center space-x-1">
+      <!-- ============================================================= -->
+      <!-- PAGINATION (NAVIGASI HALAMAN YANG JELAS & MUDAH DIKLIK) -->
+      <!-- ============================================================= -->
+      <div v-if="lastPage > 1" class="p-4 border-t border-slate-100 dark:border-slate-700/60 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <span class="text-sm font-semibold text-slate-600 dark:text-slate-400">
+          Halaman <strong>{{ currentPage }}</strong> dari <strong>{{ lastPage }}</strong>
+          &nbsp;&bull;&nbsp; Total: <strong>{{ totalItems }}</strong> event
+        </span>
+        <div class="flex items-center space-x-2">
+          <button
+            @click="loadData(1)"
+            :disabled="currentPage <= 1"
+            class="px-3 py-2 rounded-xl text-xs font-bold border border-slate-300 dark:border-slate-600 hover:bg-slate-100 dark:hover:bg-slate-700 disabled:opacity-40 transition"
+          >
+            « Pertama
+          </button>
           <button
             @click="loadData(currentPage - 1)"
             :disabled="currentPage <= 1"
-            class="p-1.5 rounded-lg border border-slate-200 hover:bg-slate-50 disabled:opacity-40"
+            class="p-2 rounded-xl border border-slate-300 dark:border-slate-600 hover:bg-slate-100 dark:hover:bg-slate-700 disabled:opacity-40 transition"
           >
             <ChevronLeft class="w-4 h-4" />
           </button>
+          <span class="px-4 py-2 rounded-xl bg-[#E30613] text-white text-sm font-black">
+            {{ currentPage }}
+          </span>
           <button
             @click="loadData(currentPage + 1)"
             :disabled="currentPage >= lastPage"
-            class="p-1.5 rounded-lg border border-slate-200 hover:bg-slate-50 disabled:opacity-40"
+            class="p-2 rounded-xl border border-slate-300 dark:border-slate-600 hover:bg-slate-100 dark:hover:bg-slate-700 disabled:opacity-40 transition"
           >
             <ChevronRight class="w-4 h-4" />
+          </button>
+          <button
+            @click="loadData(lastPage)"
+            :disabled="currentPage >= lastPage"
+            class="px-3 py-2 rounded-xl text-xs font-bold border border-slate-300 dark:border-slate-600 hover:bg-slate-100 dark:hover:bg-slate-700 disabled:opacity-40 transition"
+          >
+            Terakhir »
           </button>
         </div>
       </div>
     </div>
 
-    <!-- Modals -->
-    <!-- Create Modal -->
+    <!-- ============================================================= -->
+    <!-- MODALS -->
+    <!-- ============================================================= -->
     <EventCreateModal
       v-if="showCreateModal"
       :is-open="showCreateModal"
@@ -516,7 +649,6 @@ onMounted(() => {
       @created="loadData(1)"
     />
 
-    <!-- Edit Modal -->
     <EventCreateModal
       v-if="showEditModal"
       :is-open="showEditModal"
@@ -525,7 +657,6 @@ onMounted(() => {
       @updated="loadData(currentPage)"
     />
 
-    <!-- Report Modal -->
     <EventReportModal
       v-if="showReportModal"
       :is-open="showReportModal"
@@ -534,7 +665,6 @@ onMounted(() => {
       @saved="loadData(currentPage)"
     />
 
-    <!-- Sales Modal -->
     <EventSalesModal
       v-if="showSalesModal"
       :is-open="showSalesModal"
@@ -543,82 +673,58 @@ onMounted(() => {
       @saved="loadData(currentPage)"
     />
 
-    <!-- Detail Link & QR Survei Modal -->
+    <!-- Modal Detail QR & Tautan Survei (Diperbesar & Diperjelas) -->
     <div
       v-if="showDetailModal && selectedEventForDetail"
       class="fixed inset-0 z-50 overflow-y-auto flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs"
     >
-      <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl w-full max-w-lg shadow-2xl p-6">
-        <!-- Header -->
+      <div class="bg-white dark:bg-slate-900 border-2 border-slate-300 dark:border-slate-700 rounded-3xl w-full max-w-lg shadow-2xl p-6">
+        
+        <!-- Header Modal -->
         <div class="flex items-center justify-between pb-4 border-b border-slate-100 dark:border-slate-800 mb-5">
           <div>
-            <span class="text-[11px] font-bold uppercase tracking-wider text-[#E30613]">
-              Informasi Link & QR Survei
+            <span class="text-xs font-bold uppercase tracking-wider text-[#E30613]">
+              QR Code & Tautan Survei Peserta
             </span>
-            <h2 class="text-base font-bold text-slate-900 dark:text-slate-100">
-              Detail Survei Peserta Event
+            <h2 class="text-base font-black text-slate-900 dark:text-slate-100 mt-0.5">
+              {{ selectedEventForDetail.name }}
             </h2>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+              Kode: <strong>{{ selectedEventForDetail.code }}</strong> &bull;
+              {{ selectedEventForDetail.branch?.name }} &bull;
+              {{ selectedEventForDetail.event_date_formatted }}
+            </p>
           </div>
           <button
             @click="showDetailModal = false"
-            class="p-1 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition"
+            class="p-2 rounded-xl text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition"
           >
             <X class="w-5 h-5" />
           </button>
         </div>
 
-        <div class="space-y-4 text-xs">
-          <!-- Event Name & Code -->
-          <div class="p-3 bg-slate-50 dark:bg-slate-800/60 rounded-xl space-y-1.5 border border-slate-100 dark:border-slate-800">
-            <div class="flex items-center justify-between">
-              <span class="text-slate-500 font-medium">Nama Event:</span>
-              <span class="font-bold text-slate-900 dark:text-slate-100 text-right">{{ selectedEventForDetail.name }}</span>
-            </div>
-            <div class="flex items-center justify-between">
-              <span class="text-slate-500 font-medium">Kode Event:</span>
-              <div class="flex items-center space-x-1.5">
-                <span class="font-mono font-bold text-[#E30613] bg-red-50 dark:bg-red-950/40 px-2 py-0.5 rounded">
-                  {{ selectedEventForDetail.code }}
-                </span>
-                <button
-                  @click="copyDetailCode(selectedEventForDetail.code)"
-                  class="p-1 hover:bg-slate-200 dark:hover:bg-slate-700 rounded text-slate-500"
-                  title="Salin Kode"
-                >
-                  <Check v-if="copiedDetailCode" class="w-3.5 h-3.5 text-emerald-600" />
-                  <Copy v-else class="w-3.5 h-3.5" />
-                </button>
-              </div>
-            </div>
-            <div class="flex items-center justify-between">
-              <span class="text-slate-500 font-medium">Cabang & Tanggal:</span>
-              <span class="text-slate-700 dark:text-slate-300">
-                {{ selectedEventForDetail.branch?.name }} • {{ selectedEventForDetail.event_date_formatted }}
-              </span>
-            </div>
-          </div>
-
-          <!-- Custom URL / Slug & Copy Link -->
-          <div class="space-y-1.5">
-            <label class="block font-semibold text-slate-700 dark:text-slate-300">
-              Custom URL Survei:
+        <div class="space-y-5">
+          <!-- URL Survei -->
+          <div>
+            <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-2">
+              Tautan / Link Survei Pengunjung:
             </label>
             <div class="flex items-center space-x-2">
-              <div class="flex-1 px-3 py-2 bg-slate-50 dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 font-mono text-[11px] truncate text-slate-700 dark:text-slate-300">
+              <div class="flex-1 px-3 py-2.5 bg-slate-100 dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 font-mono text-xs truncate text-slate-700 dark:text-slate-300">
                 {{ getSurveyUrl(selectedEventForDetail) }}
               </div>
               <button
                 @click="copyDetailLink(getSurveyUrl(selectedEventForDetail))"
-                class="px-3 py-2 rounded-xl text-xs font-semibold flex items-center space-x-1 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition shrink-0"
+                class="px-3 py-2.5 rounded-xl text-xs font-bold flex items-center space-x-1.5 bg-slate-200 dark:bg-slate-700 hover:bg-slate-300 dark:hover:bg-slate-600 text-slate-700 dark:text-slate-200 transition shrink-0"
               >
-                <Check v-if="copiedDetailLink" class="w-3.5 h-3.5 text-emerald-600" />
-                <Copy v-else class="w-3.5 h-3.5" />
-                <span>{{ copiedDetailLink ? 'Tersalin!' : 'Copy Link' }}</span>
+                <Check v-if="copiedDetailLink" class="w-4 h-4 text-emerald-600" />
+                <Copy v-else class="w-4 h-4" />
+                <span>{{ copiedDetailLink ? 'Tersalin!' : 'Salin' }}</span>
               </button>
               <a
                 :href="getSurveyUrl(selectedEventForDetail)"
                 target="_blank"
-                class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 transition shrink-0"
+                class="p-2.5 rounded-xl bg-slate-200 dark:bg-slate-700 hover:bg-slate-300 dark:hover:bg-slate-600 text-slate-600 dark:text-slate-300 transition"
                 title="Buka Survei di Tab Baru"
               >
                 <ExternalLink class="w-4 h-4" />
@@ -626,27 +732,28 @@ onMounted(() => {
             </div>
           </div>
 
-          <!-- Preview QR Code & Download -->
-          <div class="p-4 bg-slate-50 dark:bg-slate-800/40 rounded-xl border border-slate-200/80 dark:border-slate-700/60 flex flex-col items-center justify-center space-y-3">
-            <span class="text-[11px] font-semibold text-slate-500 uppercase tracking-wider">
-              Preview QR Code Meja Registrasi
+          <!-- Preview QR Code Besar & Tombol Unduh -->
+          <div class="bg-slate-50 dark:bg-slate-800/50 rounded-2xl p-5 border border-slate-200 dark:border-slate-700 flex flex-col items-center space-y-4">
+            <span class="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
+              QR Code — Bisa dipasang di meja registrasi atau banner event
             </span>
-            <div class="bg-white p-3 rounded-2xl shadow-sm border border-slate-200">
-              <canvas ref="detailQrCanvas" class="w-52 h-52 block mx-auto"></canvas>
+            <div class="bg-white p-4 rounded-2xl shadow-sm border-2 border-slate-200">
+              <canvas ref="detailQrCanvas" class="w-56 h-56 block mx-auto"></canvas>
             </div>
-            <p class="text-[10px] text-slate-400 text-center max-w-xs">
-              QR Code otomatis mengarah ke link survei resmi dengan slug event terbaru.
+            <p class="text-xs text-slate-400 text-center max-w-xs">
+              Scan QR ini langsung mengarah ke halaman formulir survei digital milik event ini.
             </p>
             <button
               @click="downloadQrFromDetail(selectedEventForDetail)"
-              class="w-full sm:w-auto px-5 py-2.5 rounded-xl text-xs font-semibold bg-[#E30613] hover:bg-red-700 text-white flex items-center justify-center space-x-2 shadow-sm transition"
+              class="w-full px-5 py-3 rounded-xl text-sm font-bold bg-[#E30613] hover:bg-red-700 text-white flex items-center justify-center space-x-2 shadow-sm transition cursor-pointer"
             >
-              <Download class="w-4 h-4" />
-              <span>Unduh QR Code (PNG)</span>
+              <Download class="w-5 h-5" />
+              <span>Unduh Gambar QR Code (PNG - Kualitas Tinggi)</span>
             </button>
           </div>
         </div>
       </div>
     </div>
+
   </div>
 </template>

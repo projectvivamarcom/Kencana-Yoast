@@ -219,8 +219,8 @@ export const useRoofingAtapDetailProducts = () => {
     ecosnap: {
       id: 'ecosnap',
       slug: 'detail-produk-roofing-wailing-atap-ecosnap',
-      title: 'Ecosnap',
-      codeName: 'ECOSNAP-445 (FIXINGSNAP)',
+      title: 'Ecosnap 450',
+      codeName: 'ECOSNAP-450 (FIXINGSNAP)',
       categoryBadge: 'Snap-Lock Interlocking Roof',
       tagline: 'Profil Atap Standing Seam Snap-On Arsitektural Modern Bebas Sekrup Luar',
       description:
@@ -233,16 +233,16 @@ export const useRoofingAtapDetailProducts = () => {
       technicalDrawingImage: '/assets/roofing-walling/atap/spek-ecosnap1.png',
       spekGraphicImage: '/assets/roofing-walling/atap/Spek-atap1-.png',
       glbModel: '/assets/roofing-walling/atap/Ecosnap.glb',
-      lebarEfektif: '445 mm',
+      lebarEfektif: '450 mm',
       tebalStandar: '0.30 – 0.50 mm BMT/TCT',
       kemiringanMin: '2° (Landai)',
       bahanMaterial: 'Zinium (55% Al, 43.5% Zn, 1.5% Si)',
       panjangStandar: 'Sesuai Pesanan (Cut-to-Length)',
       spesifikasi: [
-        { label: 'Nama Produk', value: 'Ecosnap-445 (Fixingsnap) KENCANA' },
+        { label: 'Nama Produk', value: 'Ecosnap 450 (Fixingsnap) KENCANA' },
         { label: 'Bahan Material', value: 'Baja Lapis Seng Aluminium Zinium SNI 4096:2007' },
         { label: 'Tipe Sambungan', value: 'Snap-Lock Interlocking (Fixing Snap Tersembunyi)' },
-        { label: 'Lebar Efektif', value: '445 mm (Tepat Di Bawah Setengah Meter)' },
+        { label: 'Lebar Efektif', value: '450 mm (Tepat Di Bawah Setengah Meter)' },
         { label: 'Ketebalan Lembaran', value: '0.30 mm – 0.50 mm (BMT / TCT)' },
         { label: 'Panjang Lembaran', value: 'Custom Sesuai Panjang Bidang Atap' },
         { label: 'Kemiringan Minimum', value: '2°' },
@@ -253,7 +253,7 @@ export const useRoofingAtapDetailProducts = () => {
         {
           icon: 'Zap',
           title: 'Mudah & Cepat Dipasang',
-          subtitle: 'Lebar Kompak 445 mm',
+          subtitle: 'Lebar Kompak 450 mm',
           description: 'Dimensi modular yang ringan dan praktis memudahkan aplikator bermanuver di atas rangka atap tanpa risiko tertekuk.'
         },
         {
@@ -278,9 +278,9 @@ export const useRoofingAtapDetailProducts = () => {
       colors: commonColors,
       typesList: [
         {
-          name: 'Ecosnap 445',
-          code: 'ECOSNAP-445',
-          lebarEfektif: '445 mm',
+          name: 'Ecosnap 450',
+          code: 'ECOSNAP-450',
+          lebarEfektif: '450 mm',
           tinggiGelombang: '32 mm',
           aplikasi: 'Hunian modern berkelas, vila kontemporer, resor, kafe pavilion, dan fasad dinding vertikal.'
         }

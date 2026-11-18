@@ -146,24 +146,29 @@ async function handleSubmit() {
           ></textarea>
         </div>
 
-        <!-- Lampiran Dokumen Invoice (Opsional) -->
-        <details class="p-3 bg-slate-50/60 dark:bg-slate-800/30 rounded-xl border border-slate-200/60 dark:border-slate-800 group">
-          <summary class="font-semibold text-slate-600 dark:text-slate-400 cursor-pointer list-none flex items-center justify-between text-[11px]">
-            <span>Lampiran Bukti Faktur / Invoice Penjualan (Opsional)</span>
-            <span class="text-slate-400 text-xs transition group-open:rotate-180">▼</span>
-          </summary>
-          <div class="mt-3 pt-3 border-t border-slate-200/60 dark:border-slate-800">
-            <input
-              type="file"
-              accept=".pdf,.jpg,.png,.webp,.xlsx,.zip"
-              @change="handleInvoiceChange"
-              class="w-full text-xs text-slate-500 file:mr-2 file:py-1.5 file:px-2.5 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-slate-200 dark:file:bg-slate-700 file:text-slate-700 dark:file:text-slate-300 hover:file:bg-slate-300"
-            />
-            <span class="text-[10px] text-slate-400 mt-1 block">
-              Dapat dilampirkan berkas bukti invoice penjualan resmi untuk memudahkan verifikasi oleh tim Marketing.
-            </span>
-          </div>
-        </details>
+        <!-- Upload Laporan SP/Invoice H+90 -->
+        <div class="p-3 bg-slate-50/60 dark:bg-slate-800/30 rounded-xl border border-slate-200/60 dark:border-slate-800">
+          <label class="block font-semibold text-slate-700 dark:text-slate-300 mb-1">
+            Upload Laporan SP/Invoice H+90
+          </label>
+          <p class="text-[10px] text-slate-500 dark:text-slate-400 mb-2 leading-relaxed">
+            Wajib upload laporan Excel jika event menghasilkan SP atau Invoice. Jika tidak ada, boleh dikosongkan.
+            <a
+              href="/assets/Template_Laporan_SP_Invoice_H90.xlsx"
+              download
+              class="text-purple-600 dark:text-purple-400 underline hover:text-purple-700 font-medium"
+            >Unduh template</a>
+          </p>
+          <input
+            type="file"
+            accept=".xlsx,.xls,.csv"
+            @change="handleInvoiceChange"
+            class="w-full text-xs text-slate-500 file:mr-2 file:py-1.5 file:px-2.5 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-slate-200 dark:file:bg-slate-700 file:text-slate-700 dark:file:text-slate-300 hover:file:bg-slate-300"
+          />
+          <span class="text-[10px] text-slate-400 mt-1 block">
+            Upload 1 file yang didukung: spreadsheet. Maks 10 MB.
+          </span>
+        </div>
 
         <!-- Buttons -->
         <div class="flex items-center justify-end space-x-2 pt-3 border-t border-slate-100 dark:border-slate-800">

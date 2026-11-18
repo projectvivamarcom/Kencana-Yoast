@@ -195,83 +195,83 @@ onMounted(() => {
 
 <template>
   <div class="space-y-6 max-w-7xl mx-auto pb-12">
-    <!-- Header Page -->
-    <div class="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
-      <div>
-        <div class="flex items-center space-x-2">
-          <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold tracking-wide uppercase bg-red-100 dark:bg-red-900/40 text-[#E30613] dark:text-red-400">
-            Event Marketing
+    <!-- Header Page (Ramah Bapak-bapak: Navigasi Bulan Besar, Tombol Berlabel Jelas) -->
+    <div class="bg-white dark:bg-slate-800/90 rounded-2xl p-6 border border-slate-200/80 dark:border-slate-700 shadow-sm">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+        <div>
+          <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wide bg-red-100 dark:bg-red-900/40 text-[#E30613] dark:text-red-400">
+            <Building2 class="w-3.5 h-3.5 mr-1.5" />
+            Kalender Event Marketing Kencana
           </span>
-          <span class="text-xs text-slate-400 dark:text-slate-500">•</span>
-          <span class="text-xs text-slate-500 dark:text-slate-400">Agenda &amp; Penjadwalan Bulanan</span>
-        </div>
-        <h1 class="text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100 mt-1 flex items-center gap-2">
-          <CalendarIcon class="w-6 h-6 text-[#E30613]" />
-          <span>Kalender Event Kencana</span>
-        </h1>
-        <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-          Jadwal pelaksanaan expo, gathering, seminar, dan aktivasi marketing per cabang
-        </p>
-      </div>
-
-      <div class="flex flex-wrap items-center gap-2.5">
-        <!-- Month Navigator -->
-        <div class="flex items-center space-x-1 bg-slate-50 dark:bg-slate-800 p-1 rounded-xl border border-slate-200/80 dark:border-slate-700">
-          <button
-            @click="prevMonth"
-            class="p-1.5 rounded-lg hover:bg-white dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 transition"
-            title="Bulan Sebelumnya"
-          >
-            <ChevronLeft class="w-4 h-4" />
-          </button>
-          <span class="text-xs font-bold px-3 text-slate-800 dark:text-slate-100 min-w-[130px] text-center">
-            {{ currentMonthLabel }}
-          </span>
-          <button
-            @click="nextMonth"
-            class="p-1.5 rounded-lg hover:bg-white dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 transition"
-            title="Bulan Berikutnya"
-          >
-            <ChevronRight class="w-4 h-4" />
-          </button>
+          <h1 class="text-2xl font-black tracking-tight text-slate-900 dark:text-slate-100 mt-2">
+            Jadwal Agenda Bulanan Seluruh Cabang
+          </h1>
+          <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">
+            Pantau agenda pameran, gathering, seminar, dan aktivasi pemasaran seluruh cabang secara terpusat.
+          </p>
         </div>
 
-        <button
-          @click="goToToday"
-          class="px-3 py-2 text-xs font-semibold rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition"
-        >
-          Hari Ini
-        </button>
+        <div class="flex flex-wrap items-center gap-2.5">
+          <!-- Navigasi Bulan -->
+          <div class="flex items-center bg-white dark:bg-slate-800 border-2 border-slate-300 dark:border-slate-600 rounded-2xl overflow-hidden shadow-xs">
+            <button
+              @click="prevMonth"
+              class="px-4 py-3 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition font-bold cursor-pointer"
+              title="Bulan Sebelumnya"
+            >
+              <ChevronLeft class="w-5 h-5" />
+            </button>
+            <span class="text-base font-black px-4 text-slate-900 dark:text-slate-100 min-w-[160px] text-center border-x-2 border-slate-200 dark:border-slate-600">
+              {{ currentMonthLabel }}
+            </span>
+            <button
+              @click="nextMonth"
+              class="px-4 py-3 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition font-bold cursor-pointer"
+              title="Bulan Berikutnya"
+            >
+              <ChevronRight class="w-5 h-5" />
+            </button>
+          </div>
 
-        <router-link
-          to="/events"
-          class="inline-flex items-center px-3 py-2 rounded-xl text-xs font-semibold bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-700/60 shadow-xs transition"
-          title="Buka Tampilan Tabel Master Event"
-        >
-          <List class="w-4 h-4 mr-1.5 text-slate-500" />
-          Tabel Master
-        </router-link>
+          <!-- Kembali ke Bulan Ini -->
+          <button
+            @click="goToToday"
+            class="px-4 py-2.5 text-xs font-bold rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-700 dark:hover:bg-slate-600 text-slate-800 dark:text-slate-200 transition border border-slate-300 dark:border-slate-600 cursor-pointer"
+          >
+            Bulan Ini
+          </button>
 
-        <button
-          v-if="canCreate"
-          @click="showCreateModal = true"
-          class="inline-flex items-center px-3.5 py-2 rounded-xl text-xs font-semibold bg-[#E30613] hover:bg-red-700 text-white shadow-xs transition"
-        >
-          <Plus class="w-4 h-4 mr-1.5" />
-          Pengajuan Event Baru
-        </button>
+          <!-- Ke Daftar Master Event -->
+          <router-link
+            to="/events"
+            class="inline-flex items-center px-4 py-2.5 rounded-xl text-xs font-bold bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-300 dark:border-slate-600 hover:bg-slate-50 shadow-xs transition"
+          >
+            <List class="w-4 h-4 mr-2 text-slate-500" />
+            Daftar Tabel
+          </router-link>
+
+          <!-- Ajukan Event Baru -->
+          <button
+            v-if="canCreate"
+            @click="showCreateModal = true"
+            class="inline-flex items-center px-4 py-2.5 rounded-xl text-xs font-bold bg-[#E30613] hover:bg-red-700 text-white shadow-sm transition cursor-pointer"
+          >
+            <Plus class="w-4 h-4 mr-1.5" />
+            Ajukan Event Baru
+          </button>
+        </div>
       </div>
     </div>
 
-    <!-- Filters & Stats Bar -->
-    <div class="bg-white dark:bg-slate-800/90 rounded-2xl p-4 border border-slate-200/80 dark:border-slate-800 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4 text-xs">
+    <!-- Filter Bar (Berlabel, Ukuran Nyaman, Ramah Dibaca) -->
+    <div class="bg-white dark:bg-slate-800/90 rounded-2xl p-4 border border-slate-200/80 dark:border-slate-700 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
       <div class="flex flex-wrap items-center gap-3 w-full md:w-auto">
         <!-- Filter Cabang -->
-        <div class="w-full sm:w-48">
+        <div class="w-full sm:w-52">
           <select
             v-model="selectedBranch"
             @change="loadCalendar"
-            class="w-full px-3 py-2 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl text-xs"
+            class="w-full px-3 py-2.5 text-sm font-semibold bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl cursor-pointer"
           >
             <option value="">Semua Cabang</option>
             <option v-for="b in branches" :key="b.id" :value="b.id">
@@ -281,44 +281,44 @@ onMounted(() => {
         </div>
 
         <!-- Filter Portofolio -->
-        <div class="w-full sm:w-40">
+        <div class="w-full sm:w-48">
           <select
             v-model="selectedPortfolio"
             @change="loadCalendar"
-            class="w-full px-3 py-2 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl text-xs"
+            class="w-full px-3 py-2.5 text-sm font-semibold bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl cursor-pointer"
           >
-            <option value="all">Semua Portofolio</option>
+            <option value="all">Semua Jenis Event</option>
             <option value="operational">Operasional Resmi</option>
-            <option value="demo">Simulasi DEMO</option>
-            <option value="uat">Uji Sistem UAT</option>
+            <option value="demo">Simulasi (DEMO)</option>
+            <option value="uat">Uji Sistem (UAT)</option>
           </select>
         </div>
 
-        <!-- Filter Goal -->
-        <div class="w-full sm:w-44">
+        <!-- Filter Tujuan Event -->
+        <div class="w-full sm:w-52">
           <select
             v-model="selectedGoal"
             @change="loadCalendar"
-            class="w-full px-3 py-2 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl text-xs"
+            class="w-full px-3 py-2.5 text-sm font-semibold bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl cursor-pointer"
           >
             <option value="">Semua Tujuan</option>
             <option value="sales">Penjualan (Sales)</option>
-            <option value="awareness">Brand Awareness</option>
-            <option value="relationship">Hubungan Kemitraan</option>
+            <option value="awareness">Branding / Brand Awareness</option>
+            <option value="relationship">Kemitraan / Relationship</option>
           </select>
         </div>
       </div>
 
-      <!-- Quick KPI Badges -->
+      <!-- Statistik Ringkas Bulan Ini -->
       <div class="flex flex-wrap items-center gap-2">
-        <span class="px-2.5 py-1 rounded-xl bg-slate-100 dark:bg-slate-900 font-medium text-slate-700 dark:text-slate-300">
-          Total: <strong class="text-slate-900 dark:text-white">{{ monthStats.total }}</strong> event
+        <span class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-900 font-bold text-slate-800 dark:text-slate-200 text-sm">
+          Total <strong class="text-[#E30613]">{{ monthStats.total }}</strong> event
         </span>
-        <span class="px-2.5 py-1 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 font-medium border border-emerald-200 dark:border-emerald-800/60">
-          ✓ {{ monthStats.verified }} Terverifikasi
+        <span class="px-3 py-1.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 text-emerald-800 dark:text-emerald-300 font-bold text-sm border border-emerald-200 dark:border-emerald-800">
+          {{ monthStats.verified }} Terverifikasi
         </span>
-        <span v-if="monthStats.pending > 0" class="px-2.5 py-1 rounded-xl bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-300 font-medium border border-amber-200 dark:border-amber-800/60">
-          ⏳ {{ monthStats.pending }} Menunggu
+        <span v-if="monthStats.pending > 0" class="px-3 py-1.5 rounded-xl bg-amber-50 dark:bg-amber-950/40 text-amber-800 dark:text-amber-300 font-bold text-sm border border-amber-200 dark:border-amber-800">
+          {{ monthStats.pending }} Menunggu Verifikasi
         </span>
       </div>
     </div>
@@ -342,7 +342,7 @@ onMounted(() => {
       </div>
 
       <div class="flex items-center space-x-2 text-slate-400 text-[11px]">
-        <span>💡 Klik pada kotak event untuk melihat detail evaluasi &amp; aksi</span>
+        <span>Klik pada kotak agenda event untuk melihat evaluasi dan detail</span>
       </div>
     </div>
 
@@ -412,7 +412,7 @@ onMounted(() => {
                 {{ ev.name }}
               </div>
               <div class="text-[9.5px] opacity-75 truncate">
-                📍 {{ ev.branch_name }}
+                {{ ev.branch_name }}
               </div>
             </div>
 
@@ -605,7 +605,7 @@ onMounted(() => {
                 {{ ev.name }}
               </p>
               <p class="text-[11px] text-slate-400">
-                📍 {{ ev.branch_name }}
+                {{ ev.branch_name }}
               </p>
             </div>
             <ExternalLink class="w-4 h-4 text-slate-400" />

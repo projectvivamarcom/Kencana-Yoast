@@ -56,7 +56,7 @@ export const useGlobalSearch = () => {
     },
     {
       id: 'prod-ecosnap',
-      title: 'Ecosnap',
+      title: 'Ecosnap 450',
       category: 'product',
       categoryLabel: 'Roofing & Walling',
       categoryLabelEn: 'Roofing & Walling',
@@ -65,7 +65,7 @@ export const useGlobalSearch = () => {
       link: '/detail-produk-roofing-wailing-atap-ecosnap',
       image: '/assets/roofing-walling/atap/ecosnap.png',
       badge: 'Boltless Clip',
-      keywords: ['ecosnap', 'ekosnap', 'boltless', 'atap klip', 'snap lock', 'zinium']
+      keywords: ['ecosnap 450', 'ecosnap', 'ekosnap', 'boltless', 'atap klip', 'snap lock', 'zinium']
     },
     {
       id: 'prod-kr3-760',
