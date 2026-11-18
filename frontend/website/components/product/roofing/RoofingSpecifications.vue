@@ -271,11 +271,11 @@ const colorConfig: Record<string, ColorVariantData> = {
     roughness: 0.42,
     metallic: 0.18
   },
-  // Hitam Rumbai: Dark Slate / Charcoal Black
+  // Hitam Rumbai: Deep Jet Black
   'hitam-rumbai': {
-    factor: [0.22, 0.22, 0.24, 1.0],
-    roughness: 0.35,
-    metallic: 0.45
+    factor: [0.02, 0.02, 0.02, 1.0],
+    roughness: 0.45,
+    metallic: 0.05
   },
   // Abu-Abu Metalik (supports 'abu-abu', 'abu-abu-metalik', and 'hitam-rumbai')
   'abu-abu': {

@@ -1,0 +1,795 @@
+    <!-- ======================================================== -->
+    <!-- MODAL: DOKUMEN RESMI SOW & MOU (WYSIWYG INLINE EDIT & DOWNLOAD) -->
+    <!-- ======================================================== -->
+    <div v-if="showContractPreviewModal" class="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 bg-black/80 backdrop-blur-xs">
+      <div class="bg-slate-100 dark:bg-slate-900 text-slate-900 w-full max-w-6xl rounded-2xl shadow-2xl overflow-hidden flex flex-col h-[96vh]">
+        <!-- Top Action & Navigation Bar (Hidden on Print) -->
+        <div class="print:hidden p-3 sm:p-4 bg-slate-950 text-white flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 shrink-0">
+          <!-- Document Title, Badge & KOL Switcher -->
+          <div class="flex items-center space-x-3">
+            <span
+              class="px-2.5 py-1 rounded-md text-xs font-mono font-bold tracking-wider"
+              :class="previewContract?.doc_type === 'SOW' ? 'bg-indigo-600 text-white' : 'bg-purple-600 text-white'"
+            >
+              {{ previewContract?.doc_type }}
+            </span>
+            <div>
+              <div class="flex items-center space-x-2">
+                <span class="font-bold text-sm text-white">
+                  {{ previewContract?.doc_type === 'SOW' ? 'Scope of Work (SOW)' : 'Perjanjian Kerjasama (MOU)' }}
+                </span>
+                <span class="text-xs font-mono text-slate-400">
+                  ({{ previewEditState.doc_number || previewContract?.doc_number || 'DRAFT' }})
+                </span>
+              </div>
+              <div class="flex items-center space-x-2 text-xs text-slate-300 pt-0.5">
+                <span>Pihak Kedua (KOL):</span>
+                <select
+                  :value="previewContract?.kol_id || previewEditState.kol_id"
+                  @change="onContractKolChanged(($event.target as HTMLSelectElement).value)"
+                  class="bg-slate-900 text-amber-300 font-bold px-2 py-0.5 rounded border border-slate-700 text-xs focus:ring-1 focus:ring-amber-400"
+                >
+                  <option v-for="kol in kols" :key="kol.id" :value="kol.id">
+                    {{ kol.name }} (@{{ kol.username }})
+                  </option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- Actions & View Mode Toggle -->
+          <div class="flex items-center space-x-2 flex-wrap gap-y-1">
+            <!-- Mode Switcher -->
+            <div class="flex items-center bg-slate-900 p-0.5 rounded-xl border border-slate-800 text-xs">
+              <button
+                @click="previewViewMode = 'edit'"
+                :class="previewViewMode === 'edit' ? 'bg-purple-600 text-white font-bold shadow-xs' : 'text-slate-400 hover:text-white'"
+                class="px-3 py-1.5 rounded-lg flex items-center space-x-1.5 transition-all text-xs"
+                title="Bisa langsung klik dan ubah teks pada halaman dokumen"
+              >
+                <Edit class="w-3.5 h-3.5" />
+                <span>Mode Edit di Dokumen</span>
+              </button>
+              <button
+                @click="previewViewMode = 'preview'"
+                :class="previewViewMode === 'preview' ? 'bg-emerald-600 text-white font-bold shadow-xs' : 'text-slate-400 hover:text-white'"
+                class="px-3 py-1.5 rounded-lg flex items-center space-x-1.5 transition-all text-xs"
+                title="Lihat tampilan rapi siap cetak tanpa garis edit"
+              >
+                <Eye class="w-3.5 h-3.5" />
+                <span>Pratinjau Bersih</span>
+              </button>
+            </div>
+
+            <!-- Save Button -->
+            <button
+              @click="savePreviewContract"
+              :disabled="isSavingPreviewContract"
+              class="flex items-center space-x-1.5 bg-emerald-600 hover:bg-emerald-700 text-white px-3.5 py-1.5 rounded-xl font-bold text-xs shadow-xs transition-colors"
+              title="Simpan dokumen ke database"
+            >
+              <Save class="w-3.5 h-3.5" />
+              <span>{{ isSavingPreviewContract ? 'Menyimpan...' : 'Simpan Dokumen' }}</span>
+            </button>
+
+            <!-- Download Word Button -->
+            <button
+              @click="downloadContractWord(previewContract)"
+              class="flex items-center space-x-1.5 bg-blue-600 hover:bg-blue-700 text-white px-3.5 py-1.5 rounded-xl font-bold text-xs shadow-xs transition-colors"
+              title="Download Microsoft Word (.doc) lengkap"
+            >
+              <FileDown class="w-3.5 h-3.5" />
+              <span>Unduh Word</span>
+            </button>
+
+            <!-- Print / PDF Button -->
+            <button
+              @click="printDocument"
+              class="flex items-center space-x-1.5 bg-purple-600 hover:bg-purple-700 text-white px-3.5 py-1.5 rounded-xl font-bold text-xs shadow-xs transition-colors"
+              title="Cetak langsung atau simpan sebagai PDF A4"
+            >
+              <Printer class="w-3.5 h-3.5" />
+              <span>Cetak / PDF</span>
+            </button>
+
+            <!-- Reset Template -->
+            <button
+              @click="resetPreviewToTemplate(previewContract?.doc_type || 'MOU')"
+              class="p-1.5 rounded-lg text-slate-400 hover:text-amber-400 hover:bg-slate-800 transition-colors"
+              title="Muat ulang teks template resmi standar Kencana"
+            >
+              <RotateCcw class="w-4 h-4" />
+            </button>
+
+            <!-- Close Modal -->
+            <button @click="showContractPreviewModal = false" class="p-1.5 rounded-lg hover:bg-slate-800 text-slate-400 hover:text-white transition-colors">
+              <X class="w-4 h-4" />
+            </button>
+          </div>
+        </div>
+
+        <!-- Success Toast Notification Banner -->
+        <div v-if="previewSaveSuccess" class="print:hidden bg-emerald-50 border-b border-emerald-200 px-4 py-2 flex items-center justify-between text-xs text-emerald-800 shrink-0">
+          <div class="flex items-center space-x-2 font-semibold">
+            <CheckCircle2 class="w-4 h-4 text-emerald-600" />
+            <span>Dokumen berhasil disimpan ke sistem! Anda dapat langsung mengunduh Word atau mencetak PDF.</span>
+          </div>
+          <button @click="previewSaveSuccess = false" class="text-emerald-600 hover:text-emerald-800 font-bold">&times;</button>
+        </div>
+
+        <!-- Edit Mode Helper Banner -->
+        <div v-if="previewViewMode === 'edit'" class="print:hidden bg-purple-50 dark:bg-purple-950/40 border-b border-purple-200 dark:border-purple-800 px-4 py-2 flex items-center justify-between text-xs text-purple-900 dark:text-purple-200 shrink-0">
+          <div class="flex items-center space-x-2">
+            <span class="font-bold">💡 Mode Edit Aktif:</span>
+            <span>Anda dapat langsung mengklik dan mengedit teks, nama, angka di tabel, maupun rincian pasal pada lembar kerja di bawah ini.</span>
+          </div>
+          <button @click="previewViewMode = 'preview'" class="text-purple-700 dark:text-purple-300 font-bold hover:underline">
+            Tutup Edit &amp; Lihat Hasil Rapi &rarr;
+          </button>
+        </div>
+
+        <!-- ============================================== -->
+        <!-- DOCUMENT SHEETS SCROLLER (CENTERED A4 LAYOUT) -->
+        <!-- ============================================== -->
+        <div id="contract-scroll-container" class="overflow-y-auto p-4 sm:p-8 bg-slate-200/90 dark:bg-slate-950 flex flex-col items-center space-y-8 flex-1 min-h-0">
+          
+          <!-- ============================================== -->
+          <!-- TEMPLATE 1: SOW (SCOPE OF WORK - 2 PAGES) -->
+          <!-- ============================================== -->
+          <div v-if="previewContract?.doc_type === 'SOW'" class="space-y-8 w-full max-w-[840px]">
+            <!-- SOW SHEET 1 -->
+            <div class="bg-white text-slate-900 w-full min-h-[1120px] p-8 sm:p-12 shadow-lg border border-slate-300 font-sans leading-relaxed text-xs relative space-y-6 print:shadow-none print:border-none print:m-0 print:p-8 print:break-after-page">
+              <div class="print:hidden absolute top-3 right-4 text-[10px] font-mono text-slate-400 bg-slate-100 px-2 py-0.5 rounded">
+                Halaman 1 dari 2
+              </div>
+
+              <!-- SOW Official Header -->
+              <div class="flex items-start justify-between border-b pb-4">
+                <div>
+                  <img src="/assets/img/Logo-Kencana-Ahlinya-Baja-Ringan.webp" alt="KENCANA" class="h-10 sm:h-12 object-contain" />
+                </div>
+                <div class="text-right text-[10px] text-slate-500 leading-tight font-medium max-w-[280px]">
+                  atap - dek lantai - kanalium - rangka atap - rangka plafon<br />
+                  penutup plafon - rangka dinding - genteng metal - turbin ventilator
+                </div>
+              </div>
+
+              <!-- SOW Document Title -->
+              <div class="text-center pt-1">
+                <h1 v-if="previewViewMode === 'preview'" class="text-base sm:text-lg font-bold text-slate-900 tracking-wide uppercase">
+                  {{ previewEditState.title || 'Scope of Work' }}
+                </h1>
+                <input
+                  v-else
+                  v-model="previewEditState.title"
+                  class="text-base sm:text-lg font-bold text-slate-900 tracking-wide uppercase text-center border-b border-purple-400 bg-purple-50/20 px-2 py-1 w-full max-w-md focus:outline-none"
+                />
+                <p class="text-[11px] font-mono text-slate-500 mt-1">
+                  No: {{ previewEditState.doc_number || previewContract?.doc_number || 'DRAFT' }}
+                </p>
+              </div>
+
+              <!-- Contact & Project Metadata Table -->
+              <table class="w-full border-collapse border border-slate-900 text-xs">
+                <thead>
+                  <tr class="bg-slate-50 border-b border-slate-900">
+                    <th class="border-r border-slate-900 p-2 text-left font-bold w-1/3">Contact Person - PIC</th>
+                    <th class="border-r border-slate-900 p-2 text-left font-bold w-1/3">Project</th>
+                    <th class="p-2 text-left font-bold w-1/3">Date Contract</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="border-r border-slate-900 p-2">
+                      <div v-if="previewViewMode === 'preview'">
+                        {{ previewEditState.pic_name }} {{ previewEditState.pic_phone }}
+                      </div>
+                      <div v-else class="space-y-1">
+                        <input v-model="previewEditState.pic_name" placeholder="Nama PIC" class="w-full border-b border-dashed border-purple-300 bg-purple-50/20 px-1 py-0.5 text-xs font-semibold focus:outline-none" />
+                        <input v-model="previewEditState.pic_phone" placeholder="No. Telp PIC" class="w-full border-b border-dashed border-purple-300 bg-purple-50/20 px-1 py-0.5 text-xs focus:outline-none" />
+                      </div>
+                    </td>
+                    <td class="border-r border-slate-900 p-2 font-semibold">
+                      <div v-if="previewViewMode === 'preview'">
+                        {{ previewEditState.project_name || ('Endorsement @' + (previewEditState.pihak_kedua?.username || previewContract?.kol?.username)) }}
+                      </div>
+                      <input
+                        v-else
+                        v-model="previewEditState.project_name"
+                        class="w-full border-b border-dashed border-purple-300 bg-purple-50/20 px-1 py-0.5 text-xs font-semibold focus:outline-none"
+                      />
+                    </td>
+                    <td class="p-2">
+                      <div v-if="previewViewMode === 'preview'">
+                        {{ previewEditState.contract_date_text || 'Oktober 2026' }}
+                      </div>
+                      <input
+                        v-else
+                        v-model="previewEditState.contract_date_text"
+                        class="w-full border-b border-dashed border-purple-300 bg-purple-50/20 px-1 py-0.5 text-xs focus:outline-none"
+                      />
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+
+              <!-- Objective Section -->
+              <div class="space-y-1">
+                <h3 class="font-bold text-xs text-slate-900">Objective</h3>
+                <p v-if="previewViewMode === 'preview'" class="text-slate-800 text-xs leading-normal">
+                  {{ previewEditState.objective || 'Edukasi produk' }}
+                </p>
+                <input
+                  v-else
+                  v-model="previewEditState.objective"
+                  class="w-full border-b border-dashed border-purple-300 bg-purple-50/20 px-2 py-1 text-xs focus:outline-none"
+                />
+              </div>
+
+              <!-- Deliverables & Brief Table -->
+              <div class="space-y-2">
+                <table class="w-full border-collapse border border-slate-900 text-xs">
+                  <thead>
+                    <tr class="bg-slate-50 border-b border-slate-900">
+                      <th class="border-r border-slate-900 p-2 text-left font-bold w-1/4">Item Request</th>
+                      <th class="border-r border-slate-900 p-2 text-center font-bold w-16">Qty</th>
+                      <th class="p-2 text-left font-bold">Brief in Details</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-slate-900">
+                    <tr v-for="(item, idx) in previewEditState.items" :key="idx" class="align-top">
+                      <td class="border-r border-slate-900 p-2.5 font-bold text-slate-900">
+                        <div v-if="previewViewMode === 'preview'">{{ item.item_request }}</div>
+                        <input v-else v-model="item.item_request" class="w-full border-b border-dashed border-purple-300 bg-purple-50/20 p-1 text-xs font-bold" />
+                      </td>
+                      <td class="border-r border-slate-900 p-2.5 text-center font-semibold">
+                        <div v-if="previewViewMode === 'preview'">{{ item.qty }}</div>
+                        <input v-else v-model="item.qty" class="w-12 text-center border-b border-dashed border-purple-300 bg-purple-50/20 p-1 text-xs font-bold" />
+                      </td>
+                      <td class="p-2.5 space-y-2.5 leading-relaxed">
+                        <!-- Pendekatan -->
+                        <div>
+                          <strong class="text-slate-900">Pendekatan:</strong>
+                          <span v-if="previewViewMode === 'preview'"> {{ item.approach }}</span>
+                          <textarea v-else v-model="item.approach" rows="2" class="w-full mt-1 border border-purple-200 bg-purple-50/20 p-1 text-xs rounded"></textarea>
+                        </div>
+
+                        <!-- Storyline video utama -->
+                        <div class="space-y-1">
+                          <p class="font-bold text-slate-900">
+                            {{ item.storyline_title || 'Storyline video utama (Reels mirror TikTok, 30–60 detik):' }}
+                          </p>
+                          <ol class="list-decimal list-inside space-y-1 text-slate-800 pl-1 text-justify">
+                            <li v-for="(step, sIdx) in item.storyline" :key="sIdx">
+                              <span v-if="previewViewMode === 'preview'">{{ step }}</span>
+                              <div v-else class="flex items-center space-x-1 inline-flex w-full">
+                                <input v-model="item.storyline[sIdx]" class="flex-1 border-b border-dashed border-purple-200 bg-purple-50/20 px-1 py-0.5 text-xs" />
+                                <button type="button" @click="item.storyline.splice(sIdx, 1)" class="text-rose-500 font-bold px-1">&times;</button>
+                              </div>
+                            </li>
+                          </ol>
+                          <button v-if="previewViewMode === 'edit'" type="button" @click="item.storyline.push('Langkah alur konten baru')" class="text-[11px] text-purple-600 font-bold hover:underline pt-1">
+                            + Tambah Langkah Storyline
+                          </button>
+                        </div>
+
+                        <!-- Talking Points Wajib -->
+                        <div class="space-y-1 pt-1">
+                          <p class="font-bold text-slate-900">
+                            {{ item.talking_points_title || 'Talking Points Wajib' }}
+                          </p>
+                          <ol class="list-decimal list-inside space-y-1 text-slate-800 pl-1 text-justify">
+                            <li v-for="(tp, tpIdx) in item.talking_points" :key="tpIdx">
+                              <span v-if="previewViewMode === 'preview'">{{ tp }}</span>
+                              <div v-else class="flex items-center space-x-1 inline-flex w-full">
+                                <input v-model="item.talking_points[tpIdx]" class="flex-1 border-b border-dashed border-purple-200 bg-purple-50/20 px-1 py-0.5 text-xs" />
+                                <button type="button" @click="item.talking_points.splice(tpIdx, 1)" class="text-rose-500 font-bold px-1">&times;</button>
+                              </div>
+                            </li>
+                          </ol>
+                          <button v-if="previewViewMode === 'edit'" type="button" @click="item.talking_points.push('Poin edukasi baru')" class="text-[11px] text-purple-600 font-bold hover:underline pt-1">
+                            + Tambah Talking Point
+                          </button>
+                        </div>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+
+                <button
+                  v-if="previewViewMode === 'edit'"
+                  type="button"
+                  @click="previewEditState.items.push({ item_request: 'Format Baru', qty: '1x', approach: 'Deskripsi pendekatan', storyline: ['Hook konten', 'Review produk'], talking_points: ['Keunggulan Kencana'] })"
+                  class="px-3 py-1 bg-purple-50 text-purple-700 border border-purple-200 rounded-lg font-bold text-xs hover:bg-purple-100"
+                >
+                  + Tambah Baris Deliverable SOW
+                </button>
+              </div>
+
+              <!-- Catatan Khusus Section (Poin 1 - 3) -->
+              <div class="space-y-1.5 pt-2">
+                <h3 class="font-bold text-xs text-slate-900">Catatan Khusus</h3>
+                <ol class="list-decimal list-inside space-y-1 text-slate-800 pl-1 text-justify text-xs">
+                  <li v-for="(cat, cIdx) in (previewEditState.catatan_khusus || []).slice(0, 3)" :key="cIdx">
+                    <span v-if="previewViewMode === 'preview'">{{ cat }}</span>
+                    <input v-else v-model="previewEditState.catatan_khusus[cIdx]" class="w-[90%] border-b border-dashed border-purple-200 bg-purple-50/20 px-1 py-0.5 text-xs" />
+                  </li>
+                </ol>
+              </div>
+            </div>
+
+            <!-- SOW SHEET 2 -->
+            <div class="bg-white text-slate-900 w-full min-h-[1120px] p-8 sm:p-12 shadow-lg border border-slate-300 font-sans leading-relaxed text-xs relative flex flex-col justify-between print:shadow-none print:border-none print:m-0 print:p-8">
+              <div class="print:hidden absolute top-3 right-4 text-[10px] font-mono text-slate-400 bg-slate-100 px-2 py-0.5 rounded">
+                Halaman 2 dari 2
+              </div>
+
+              <!-- Catatan Khusus Poin 4 Lanjutan -->
+              <div class="space-y-3 pt-4">
+                <ol start="4" class="list-decimal list-inside space-y-2 text-slate-800 pl-1 text-justify text-xs">
+                  <li v-for="(cat, cIdx) in (previewEditState.catatan_khusus || []).slice(3)" :key="cIdx">
+                    <span v-if="previewViewMode === 'preview'">{{ cat }}</span>
+                    <input v-else v-model="previewEditState.catatan_khusus[cIdx + 3]" class="w-[90%] border-b border-dashed border-purple-200 bg-purple-50/20 px-1 py-0.5 text-xs" />
+                  </li>
+                </ol>
+                <button
+                  v-if="previewViewMode === 'edit'"
+                  type="button"
+                  @click="previewEditState.catatan_khusus.push('Catatan tambahan')"
+                  class="text-[11px] text-purple-600 font-bold hover:underline block pt-1"
+                >
+                  + Tambah Poin Catatan Khusus
+                </button>
+              </div>
+
+              <!-- SOW Official Footer (Red Address Cards + KMB Brand) -->
+              <div class="pt-8 border-t border-slate-200">
+                <div class="bg-[#E30613] text-white rounded-xl p-4 flex flex-col md:flex-row items-center justify-between gap-4">
+                  <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-[10px] leading-tight font-sans">
+                    <div>
+                      <p class="font-bold tracking-wide text-amber-200 uppercase mb-1">Kantor Pusat Penjualan</p>
+                      <p>Kencana Building Lt. 2, Jl. Bubutan 127-135 Surabaya</p>
+                      <p>Telp. 031 - 33601144 | Halo Kencana: 0811-3115-8000</p>
+                    </div>
+                    <div>
+                      <p class="font-bold tracking-wide text-amber-200 uppercase mb-1">Kantor Pusat Administrasi</p>
+                      <p>Jl. Raya By Pass Km 54, RT 003 RW 001 Jampirogo, Sooko, Mojokerto</p>
+                      <p>Telp. 0811 3113 9000</p>
+                    </div>
+                  </div>
+
+                  <div class="text-right flex flex-col items-end">
+                    <img src="/assets/img/logokmb.png" alt="PT Kencana Maju Bersama" class="h-8 object-contain brightness-0 invert" />
+                    <p class="text-[10px] text-white/90 mt-1 font-mono">www.kencanaindonesia.co.id</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ============================================== -->
+          <!-- TEMPLATE 2: MOU (PERJANJIAN KERJASAMA - 4 PAGES) -->
+          <!-- ============================================== -->
+          <div v-else class="space-y-8 w-full max-w-[840px]">
+            <!-- MOU SHEET 1 -->
+            <div class="bg-white text-slate-900 w-full min-h-[1120px] p-8 sm:p-12 shadow-lg border border-slate-300 font-sans leading-relaxed text-xs relative space-y-6 print:shadow-none print:border-none print:m-0 print:p-8 print:break-after-page">
+              <div class="print:hidden absolute top-3 right-4 text-[10px] font-mono text-slate-400 bg-slate-100 px-2 py-0.5 rounded">
+                Halaman 1 dari 4
+              </div>
+
+              <!-- Title -->
+              <div class="text-center space-y-1 pb-2">
+                <h1 class="text-sm sm:text-base font-bold uppercase tracking-wider text-slate-900">
+                  PERJANJIAN KERJASAMA ENDORSEMENT
+                </h1>
+                <h2 class="text-xs sm:text-sm font-bold uppercase text-slate-800">
+                  ANTARA PT. KENCANA MAJU BERSAMA DAN {{ (previewEditState.pihak_kedua?.nama || 'KOL').toUpperCase() }}
+                </h2>
+                <p class="text-[11px] font-mono text-slate-500 pt-1">
+                  Nomor: {{ previewEditState.doc_number || previewContract?.doc_number || 'DRAFT' }}
+                </p>
+              </div>
+
+              <!-- Preamble -->
+              <p class="text-justify text-xs leading-relaxed">
+                Pada hari
+                <strong v-if="previewViewMode === 'preview'">{{ previewEditState.hari_perjanjian || 'Kamis' }}</strong>
+                <input v-else v-model="previewEditState.hari_perjanjian" class="border-b border-purple-400 bg-purple-50/40 px-1 py-0.5 font-bold w-20 text-xs rounded" />
+                tanggal
+                <strong v-if="previewViewMode === 'preview'">{{ previewEditState.tanggal_teks || '1 Oktober 2026' }}</strong>
+                <input v-else v-model="previewEditState.tanggal_teks" class="border-b border-purple-400 bg-purple-50/40 px-1 py-0.5 font-bold w-36 text-xs rounded" />
+                , disepakati dan ditandatangani Perjanjian Kerjasama antara PT. Kencana Maju Bersama dan {{ previewEditState.pihak_kedua?.nama || 'KOL' }}. Kami yang bertandatangan di bawah ini:
+              </p>
+
+              <!-- Identitas Para Pihak -->
+              <div class="space-y-4 text-xs pl-3 border-l-2 border-slate-300">
+                <!-- Pihak 1 -->
+                <div class="space-y-1">
+                  <div class="grid grid-cols-12 gap-1 items-center">
+                    <span class="col-span-3 sm:col-span-2 font-bold">Nama</span>
+                    <span v-if="previewViewMode === 'preview'" class="col-span-9 sm:col-span-10">: {{ previewEditState.pihak_pertama?.nama || 'Lely Damayanti Setiawan' }}</span>
+                    <input v-else v-model="previewEditState.pihak_pertama.nama" class="col-span-9 sm:col-span-10 border-b border-dashed border-purple-300 bg-purple-50/20 px-1 py-0.5" />
+                  </div>
+                  <div class="grid grid-cols-12 gap-1 items-center">
+                    <span class="col-span-3 sm:col-span-2 font-bold">Instansi</span>
+                    <span v-if="previewViewMode === 'preview'" class="col-span-9 sm:col-span-10">: {{ previewEditState.pihak_pertama?.instansi || 'PT. Kencana Maju Bersama' }}</span>
+                    <input v-else v-model="previewEditState.pihak_pertama.instansi" class="col-span-9 sm:col-span-10 border-b border-dashed border-purple-300 bg-purple-50/20 px-1 py-0.5" />
+                  </div>
+                  <div class="grid grid-cols-12 gap-1 items-center">
+                    <span class="col-span-3 sm:col-span-2 font-bold">Jabatan</span>
+                    <span v-if="previewViewMode === 'preview'" class="col-span-9 sm:col-span-10">: {{ previewEditState.pihak_pertama?.jabatan || 'Direktur Utama' }}</span>
+                    <input v-else v-model="previewEditState.pihak_pertama.jabatan" class="col-span-9 sm:col-span-10 border-b border-dashed border-purple-300 bg-purple-50/20 px-1 py-0.5" />
+                  </div>
+                  <div class="grid grid-cols-12 gap-1 items-center">
+                    <span class="col-span-3 sm:col-span-2 font-bold">Alamat</span>
+                    <span v-if="previewViewMode === 'preview'" class="col-span-9 sm:col-span-10">: {{ previewEditState.pihak_pertama?.alamat || 'Jl. Bubutan No. 127-135' }}</span>
+                    <input v-else v-model="previewEditState.pihak_pertama.alamat" class="col-span-9 sm:col-span-10 border-b border-dashed border-purple-300 bg-purple-50/20 px-1 py-0.5" />
+                  </div>
+                  <p class="pt-1 text-[11px] text-slate-600">
+                    Pada hal ini bertindak untuk dan atas nama PT. Kencana Maju Bersama, selanjutnya disebut sebagai <strong>PIHAK PERTAMA</strong>.
+                  </p>
+                </div>
+
+                <!-- Pihak 2 -->
+                <div class="space-y-1 pt-2">
+                  <div class="grid grid-cols-12 gap-1 items-center">
+                    <span class="col-span-3 sm:col-span-2 font-bold">Nama</span>
+                    <span v-if="previewViewMode === 'preview'" class="col-span-9 sm:col-span-10 font-bold">: {{ previewEditState.pihak_kedua?.nama || 'Agus Wahyuono' }}</span>
+                    <input v-else v-model="previewEditState.pihak_kedua.nama" class="col-span-9 sm:col-span-10 font-bold border-b border-dashed border-purple-300 bg-purple-50/20 px-1 py-0.5" />
+                  </div>
+                  <div class="grid grid-cols-12 gap-1 items-center">
+                    <span class="col-span-3 sm:col-span-2 font-bold">Instansi</span>
+                    <span v-if="previewViewMode === 'preview'" class="col-span-9 sm:col-span-10">: {{ previewEditState.pihak_kedua?.instansi || '-' }}</span>
+                    <input v-else v-model="previewEditState.pihak_kedua.instansi" class="col-span-9 sm:col-span-10 border-b border-dashed border-purple-300 bg-purple-50/20 px-1 py-0.5" />
+                  </div>
+                  <div class="grid grid-cols-12 gap-1 items-center">
+                    <span class="col-span-3 sm:col-span-2 font-bold">Jabatan</span>
+                    <span v-if="previewViewMode === 'preview'" class="col-span-9 sm:col-span-10">: {{ previewEditState.pihak_kedua?.jabatan || 'Influencer' }}</span>
+                    <input v-else v-model="previewEditState.pihak_kedua.jabatan" class="col-span-9 sm:col-span-10 border-b border-dashed border-purple-300 bg-purple-50/20 px-1 py-0.5" />
+                  </div>
+                  <div class="grid grid-cols-12 gap-1 items-center">
+                    <span class="col-span-3 sm:col-span-2 font-bold">NIK</span>
+                    <span v-if="previewViewMode === 'preview'" class="col-span-9 sm:col-span-10 font-mono">: {{ previewEditState.pihak_kedua?.nik || '-' }}</span>
+                    <input v-else v-model="previewEditState.pihak_kedua.nik" class="col-span-9 sm:col-span-10 font-mono border-b border-dashed border-purple-300 bg-purple-50/20 px-1 py-0.5" />
+                  </div>
+                  <div class="grid grid-cols-12 gap-1 items-center">
+                    <span class="col-span-3 sm:col-span-2 font-bold">Alamat</span>
+                    <span v-if="previewViewMode === 'preview'" class="col-span-9 sm:col-span-10">: {{ previewEditState.pihak_kedua?.alamat || '-' }}</span>
+                    <input v-else v-model="previewEditState.pihak_kedua.alamat" class="col-span-9 sm:col-span-10 border-b border-dashed border-purple-300 bg-purple-50/20 px-1 py-0.5" />
+                  </div>
+                  <div class="grid grid-cols-12 gap-1 items-center">
+                    <span class="col-span-3 sm:col-span-2 font-bold">Nomor telepon</span>
+                    <span v-if="previewViewMode === 'preview'" class="col-span-9 sm:col-span-10">: {{ previewEditState.pihak_kedua?.kontak || '-' }}</span>
+                    <input v-else v-model="previewEditState.pihak_kedua.kontak" class="col-span-9 sm:col-span-10 border-b border-dashed border-purple-300 bg-purple-50/20 px-1 py-0.5" />
+                  </div>
+                  <p class="pt-1 text-[11px] text-slate-600">
+                    Pada hal ini bertindak untuk dan atas {{ previewEditState.pihak_kedua?.nama || 'KOL' }} selanjutnya disebut sebagai <strong>PIHAK KEDUA</strong>.
+                  </p>
+                </div>
+              </div>
+
+              <p class="text-justify text-xs pt-1">
+                Kedua belah pihak secara bersama-sama disebut sebagai <strong>PARA PIHAK</strong>, telah bersepakat untuk kerjasama yang dituangkan dalam pasal-pasal, sebagai berikut:
+              </p>
+
+              <!-- PASAL 1 -->
+              <div class="space-y-1.5 pt-1">
+                <h4 class="text-center font-bold uppercase text-xs">PASAL 1<br />MAKSUD &amp; TUJUAN</h4>
+                <p v-if="previewViewMode === 'preview'" class="text-justify leading-relaxed">{{ previewEditState.pasal_1_maksud }}</p>
+                <textarea v-else v-model="previewEditState.pasal_1_maksud" rows="3" class="w-full border border-purple-300 bg-purple-50/20 p-2 text-xs rounded text-justify"></textarea>
+              </div>
+
+              <!-- PASAL 2 (Bagian 1: Pihak Pertama) -->
+              <div class="space-y-2 pt-1">
+                <h4 class="text-center font-bold uppercase text-xs">PASAL 2<br />RUANG LINGKUP KERJASAMA</h4>
+                <div>
+                  <p class="font-bold">1. HAK DAN KEWAJIBAN PIHAK PERTAMA</p>
+                  <ol class="list-[lower-alpha] list-inside space-y-1.5 pl-2 text-justify leading-relaxed pt-1">
+                    <li v-for="(p1, p1Idx) in (previewEditState.pasal_2_hak_kewajiban_p1 || []).slice(0, 3)" :key="p1Idx">
+                      <span v-if="previewViewMode === 'preview'">{{ p1 }}</span>
+                      <div v-else class="flex items-center space-x-1 inline-flex w-[95%]">
+                        <input v-model="previewEditState.pasal_2_hak_kewajiban_p1[p1Idx]" class="flex-1 border-b border-dashed border-purple-200 bg-purple-50/20 px-1 py-0.5 text-xs" />
+                        <button type="button" @click="previewEditState.pasal_2_hak_kewajiban_p1.splice(p1Idx, 1)" class="text-rose-500 font-bold px-1">&times;</button>
+                      </div>
+                    </li>
+                  </ol>
+                </div>
+              </div>
+            </div>
+
+            <!-- MOU SHEET 2 -->
+            <div class="bg-white text-slate-900 w-full min-h-[1120px] p-8 sm:p-12 shadow-lg border border-slate-300 font-sans leading-relaxed text-xs relative space-y-6 print:shadow-none print:border-none print:m-0 print:p-8 print:break-after-page">
+              <div class="print:hidden absolute top-3 right-4 text-[10px] font-mono text-slate-400 bg-slate-100 px-2 py-0.5 rounded">
+                Halaman 2 dari 4
+              </div>
+
+              <!-- Sambungan Pasal 2 Pihak Pertama (poin d & e) -->
+              <div class="space-y-2">
+                <ol start="4" class="list-[lower-alpha] list-inside space-y-1.5 pl-2 text-justify leading-relaxed">
+                  <li v-for="(p1, p1Idx) in (previewEditState.pasal_2_hak_kewajiban_p1 || []).slice(3)" :key="p1Idx">
+                    <span v-if="previewViewMode === 'preview'">{{ p1 }}</span>
+                    <div v-else class="flex items-center space-x-1 inline-flex w-[95%]">
+                      <input v-model="previewEditState.pasal_2_hak_kewajiban_p1[p1Idx + 3]" class="flex-1 border-b border-dashed border-purple-200 bg-purple-50/20 px-1 py-0.5 text-xs" />
+                      <button type="button" @click="previewEditState.pasal_2_hak_kewajiban_p1.splice(p1Idx + 3, 1)" class="text-rose-500 font-bold px-1">&times;</button>
+                    </div>
+                  </li>
+                </ol>
+                <button
+                  v-if="previewViewMode === 'edit'"
+                  type="button"
+                  @click="previewEditState.pasal_2_hak_kewajiban_p1.push('Kewajiban baru Pihak Pertama')"
+                  class="text-[11px] text-purple-600 font-bold hover:underline pl-2 block"
+                >
+                  + Tambah Poin Hak &amp; Kewajiban Pihak Pertama
+                </button>
+              </div>
+
+              <!-- Pasal 2 Pihak Kedua -->
+              <div class="space-y-2 pt-2">
+                <p class="font-bold">2. HAK DAN KEWAJIBAN PIHAK KEDUA</p>
+                <ol class="list-[lower-alpha] list-inside space-y-1.5 pl-2 text-justify leading-relaxed pt-1">
+                  <li v-for="(p2, p2Idx) in previewEditState.pasal_2_hak_kewajiban_p2" :key="p2Idx">
+                    <span v-if="previewViewMode === 'preview'">{{ p2 }}</span>
+                    <div v-else class="flex items-center space-x-1 inline-flex w-[95%]">
+                      <input v-model="previewEditState.pasal_2_hak_kewajiban_p2[p2Idx]" class="flex-1 border-b border-dashed border-purple-200 bg-purple-50/20 px-1 py-0.5 text-xs" />
+                      <button type="button" @click="previewEditState.pasal_2_hak_kewajiban_p2.splice(p2Idx, 1)" class="text-rose-500 font-bold px-1">&times;</button>
+                    </div>
+                  </li>
+                </ol>
+                <button
+                  v-if="previewViewMode === 'edit'"
+                  type="button"
+                  @click="previewEditState.pasal_2_hak_kewajiban_p2.push('Kewajiban baru Pihak Kedua')"
+                  class="text-[11px] text-purple-600 font-bold hover:underline pl-2 block"
+                >
+                  + Tambah Poin Hak &amp; Kewajiban Pihak Kedua
+                </button>
+
+                <p class="pt-2 font-semibold">Detail jumlah upload dan kanal media yang diupload disertakan pada tabel di bawah ini:</p>
+                <table class="w-full border-collapse border border-slate-900 text-xs my-2">
+                  <thead class="bg-slate-50 border-b border-slate-900 font-bold">
+                    <tr>
+                      <th class="border-r border-slate-900 p-2 text-left w-3/5">Item</th>
+                      <th class="p-2 text-left w-2/5">Detail</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-slate-900">
+                    <tr v-for="(deliv, dIdx) in previewEditState.pasal_2_deliverables" :key="dIdx" class="align-top">
+                      <td class="border-r border-slate-900 p-2 whitespace-pre-line font-medium">
+                        <div v-if="previewViewMode === 'preview'">{{ deliv.item }}</div>
+                        <textarea v-else v-model="deliv.item" rows="2" class="w-full border border-purple-200 bg-purple-50/20 p-1 text-xs rounded"></textarea>
+                      </td>
+                      <td class="p-2">
+                        <div v-if="previewViewMode === 'preview'">{{ deliv.detail }}</div>
+                        <div v-else class="flex items-center space-x-1">
+                          <input v-model="deliv.detail" class="flex-1 border border-purple-200 bg-purple-50/20 p-1 text-xs rounded" />
+                          <button type="button" @click="previewEditState.pasal_2_deliverables.splice(dIdx, 1)" class="text-rose-500 font-bold px-1">&times;</button>
+                        </div>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+                <button
+                  v-if="previewViewMode === 'edit'"
+                  type="button"
+                  @click="previewEditState.pasal_2_deliverables.push({ item: 'Konten Baru\nPlatform: Instagram', detail: 'Brief detail di SOW' })"
+                  class="text-[11px] text-purple-600 font-bold hover:underline block"
+                >
+                  + Tambah Baris Deliverable MOU
+                </button>
+
+                <!-- Lainnya -->
+                <div class="space-y-1 pt-2">
+                  <p class="font-bold">Lainnya:</p>
+                  <ul class="list-disc list-inside space-y-1 pl-2 text-slate-800">
+                    <li v-for="(ln, lnIdx) in previewEditState.pasal_2_lainnya" :key="lnIdx">
+                      <span v-if="previewViewMode === 'preview'">{{ ln }}</span>
+                      <div v-else class="flex items-center space-x-1 inline-flex w-[95%]">
+                        <input v-model="previewEditState.pasal_2_lainnya[lnIdx]" class="flex-1 border-b border-dashed border-purple-200 bg-purple-50/20 px-1 py-0.5 text-xs" />
+                        <button type="button" @click="previewEditState.pasal_2_lainnya.splice(lnIdx, 1)" class="text-rose-500 font-bold px-1">&times;</button>
+                      </div>
+                    </li>
+                  </ul>
+                  <button
+                    v-if="previewViewMode === 'edit'"
+                    type="button"
+                    @click="previewEditState.pasal_2_lainnya.push('Ketentuan teknis lainnya.')"
+                    class="text-[11px] text-purple-600 font-bold hover:underline pl-2 block"
+                  >
+                    + Tambah Poin Catatan Lainnya
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- MOU SHEET 3 -->
+            <div class="bg-white text-slate-900 w-full min-h-[1120px] p-8 sm:p-12 shadow-lg border border-slate-300 font-sans leading-relaxed text-xs relative space-y-6 print:shadow-none print:border-none print:m-0 print:p-8 print:break-after-page">
+              <div class="print:hidden absolute top-3 right-4 text-[10px] font-mono text-slate-400 bg-slate-100 px-2 py-0.5 rounded">
+                Halaman 3 dari 4
+              </div>
+
+              <!-- PASAL 3 -->
+              <div class="space-y-1.5">
+                <h4 class="text-center font-bold uppercase text-xs">PASAL 3<br />PELAKSANAAN</h4>
+                <div class="space-y-1 text-justify leading-relaxed">
+                  <p>
+                    a.
+                    <span v-if="previewViewMode === 'preview'">{{ previewEditState.pasal_3_proses }}</span>
+                    <input v-else v-model="previewEditState.pasal_3_proses" class="w-[95%] border-b border-dashed border-purple-200 bg-purple-50/20 px-1 py-0.5 text-xs" />
+                  </p>
+                  <p>
+                    b. Lokasi pembuatan di
+                    <span v-if="previewViewMode === 'preview'">{{ previewEditState.pasal_3_lokasi }}</span>
+                    <input v-else v-model="previewEditState.pasal_3_lokasi" class="w-[85%] border-b border-dashed border-purple-200 bg-purple-50/20 px-1 py-0.5 text-xs" />
+                  </p>
+                </div>
+              </div>
+
+              <!-- PASAL 4 -->
+              <div class="space-y-2 pt-2">
+                <h4 class="text-center font-bold uppercase text-xs">PASAL 4<br />JANGKA WAKTU</h4>
+                <div class="space-y-1.5 text-justify leading-relaxed">
+                  <p>
+                    1.
+                    <span v-if="previewViewMode === 'preview'">{{ previewEditState.pasal_4_durasi }}</span>
+                    <input v-else v-model="previewEditState.pasal_4_durasi" class="w-[95%] border-b border-dashed border-purple-200 bg-purple-50/20 px-1 py-0.5 text-xs font-semibold" />
+                  </p>
+                  <p>
+                    2.
+                    <span v-if="previewViewMode === 'preview'">{{ previewEditState.pasal_4_perpanjangan }}</span>
+                    <input v-else v-model="previewEditState.pasal_4_perpanjangan" class="w-[95%] border-b border-dashed border-purple-200 bg-purple-50/20 px-1 py-0.5 text-xs" />
+                  </p>
+                  <p>
+                    3.
+                    <span v-if="previewViewMode === 'preview'">{{ previewEditState.pasal_4_pengakhiran }}</span>
+                    <input v-else v-model="previewEditState.pasal_4_pengakhiran" class="w-[95%] border-b border-dashed border-purple-200 bg-purple-50/20 px-1 py-0.5 text-xs" />
+                  </p>
+                  <div class="pt-1">
+                    <p class="font-semibold">4. Adapun pemberhentian kerjasama PIHAK PERTAMA kepada PIHAK KEDUA karena hal-hal berikut:</p>
+                    <ul class="list-disc list-inside space-y-1 pl-3 pt-1">
+                      <li v-for="(pb, pbIdx) in previewEditState.pasal_4_pemberhentian" :key="pbIdx">
+                        <span v-if="previewViewMode === 'preview'">{{ pb }}</span>
+                        <div v-else class="flex items-center space-x-1 inline-flex w-[95%]">
+                          <input v-model="previewEditState.pasal_4_pemberhentian[pbIdx]" class="flex-1 border-b border-dashed border-purple-200 bg-purple-50/20 px-1 py-0.5 text-xs" />
+                          <button type="button" @click="previewEditState.pasal_4_pemberhentian.splice(pbIdx, 1)" class="text-rose-500 font-bold px-1">&times;</button>
+                        </div>
+                      </li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+
+              <!-- PASAL 5 -->
+              <div class="space-y-1.5 pt-2">
+                <h4 class="text-center font-bold uppercase text-xs">PASAL 5<br />PENYELESAIAN PERSELISIHAN</h4>
+                <ol class="list-decimal list-inside space-y-1.5 pl-2 text-justify leading-relaxed">
+                  <li v-for="(ps, psIdx) in previewEditState.pasal_5" :key="psIdx">
+                    <span v-if="previewViewMode === 'preview'">{{ ps }}</span>
+                    <div v-else class="flex items-center space-x-1 inline-flex w-[95%]">
+                      <input v-model="previewEditState.pasal_5[psIdx]" class="flex-1 border-b border-dashed border-purple-200 bg-purple-50/20 px-1 py-0.5 text-xs" />
+                      <button type="button" @click="previewEditState.pasal_5.splice(psIdx, 1)" class="text-rose-500 font-bold px-1">&times;</button>
+                    </div>
+                  </li>
+                </ol>
+              </div>
+
+              <!-- PASAL 6 -->
+              <div class="space-y-1.5 pt-2">
+                <h4 class="text-center font-bold uppercase text-xs">PASAL 6<br />ADDENDUM</h4>
+                <ol class="list-decimal list-inside space-y-1.5 pl-2 text-justify leading-relaxed">
+                  <li v-for="(ad, adIdx) in previewEditState.pasal_6" :key="adIdx">
+                    <span v-if="previewViewMode === 'preview'">{{ ad }}</span>
+                    <div v-else class="flex items-center space-x-1 inline-flex w-[95%]">
+                      <input v-model="previewEditState.pasal_6[adIdx]" class="flex-1 border-b border-dashed border-purple-200 bg-purple-50/20 px-1 py-0.5 text-xs" />
+                      <button type="button" @click="previewEditState.pasal_6.splice(adIdx, 1)" class="text-rose-500 font-bold px-1">&times;</button>
+                    </div>
+                  </li>
+                </ol>
+              </div>
+            </div>
+
+            <!-- MOU SHEET 4 -->
+            <div class="bg-white text-slate-900 w-full min-h-[1120px] p-8 sm:p-12 shadow-lg border border-slate-300 font-sans leading-relaxed text-xs relative flex flex-col justify-between print:shadow-none print:border-none print:m-0 print:p-8">
+              <div class="print:hidden absolute top-3 right-4 text-[10px] font-mono text-slate-400 bg-slate-100 px-2 py-0.5 rounded">
+                Halaman 4 dari 4
+              </div>
+
+              <div class="space-y-6">
+                <!-- PASAL 7 -->
+                <div class="space-y-2">
+                  <h4 class="text-center font-bold uppercase text-xs">PASAL 7<br />METODE PEMBAYARAN</h4>
+                  <p v-if="previewViewMode === 'preview'" class="text-justify leading-relaxed">
+                    1. {{ previewEditState.pasal_7_deskripsi }}
+                  </p>
+                  <textarea
+                    v-else
+                    v-model="previewEditState.pasal_7_deskripsi"
+                    rows="2"
+                    class="w-full border border-purple-200 bg-purple-50/20 p-2 text-xs rounded"
+                  ></textarea>
+
+                  <p class="font-semibold pt-1">2. Rincian pembayaran untuk setiap termin adalah sebagai berikut:</p>
+                  <table class="w-full border-collapse border border-slate-900 text-xs my-2">
+                    <thead class="bg-slate-50 border-b border-slate-900 font-bold">
+                      <tr>
+                        <th class="border-r border-slate-900 p-2 text-center w-1/4">Termin</th>
+                        <th class="border-r border-slate-900 p-2 text-right w-1/4">DPP</th>
+                        <th class="border-r border-slate-900 p-2 text-right w-1/4">PPh 2,5%</th>
+                        <th class="p-2 text-right w-1/4">Total Bayar</th>
+                      </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-900">
+                      <tr v-for="(term, tIdx) in previewEditState.pasal_7_termin" :key="tIdx">
+                        <td class="border-r border-slate-900 p-2 text-center font-semibold">
+                          <span v-if="previewViewMode === 'preview'">{{ term.termin }}</span>
+                          <input v-else v-model="term.termin" class="w-full text-center border-b border-dashed border-purple-200 bg-purple-50/20 p-1 text-xs font-semibold" />
+                        </td>
+                        <td class="border-r border-slate-900 p-2 text-right">
+                          <span v-if="previewViewMode === 'preview'">{{ formatCurrency(term.dpp) }}</span>
+                          <input
+                            v-else
+                            v-model.number="term.dpp"
+                            @input="term.pph = Math.round(term.dpp * 0.025); term.total = term.dpp - term.pph"
+                            type="number"
+                            class="w-full text-right border-b border-dashed border-purple-200 bg-purple-50/20 p-1 text-xs"
+                          />
+                        </td>
+                        <td class="border-r border-slate-900 p-2 text-right">
+                          <span>{{ formatCurrency(term.pph) }}</span>
+                        </td>
+                        <td class="p-2 text-right font-bold">
+                          <span>{{ formatCurrency(term.total) }}</span>
+                        </td>
+                      </tr>
+                      <tr class="bg-slate-100 font-bold border-t border-slate-900">
+                        <td class="border-r border-slate-900 p-2 text-center">Total</td>
+                        <td class="border-r border-slate-900 p-2 text-right">{{ formatCurrency((previewEditState.pasal_7_termin || []).reduce((acc: number, cur: any) => acc + (cur.dpp || 0), 0)) }}</td>
+                        <td class="border-r border-slate-900 p-2 text-right">{{ formatCurrency((previewEditState.pasal_7_termin || []).reduce((acc: number, cur: any) => acc + (cur.pph || 0), 0)) }}</td>
+                        <td class="p-2 text-right text-emerald-800 font-black">{{ formatCurrency((previewEditState.pasal_7_termin || []).reduce((acc: number, cur: any) => acc + (cur.total || 0), 0)) }}</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+
+                <!-- PASAL 8 -->
+                <div class="space-y-1.5 pt-2">
+                  <h4 class="text-center font-bold uppercase text-xs">PASAL 8<br />FORCE MAJEURE</h4>
+                  <ol class="list-decimal list-inside space-y-1.5 pl-2 text-justify leading-relaxed">
+                    <li v-for="(fm, fmIdx) in previewEditState.pasal_8" :key="fmIdx">
+                      <span v-if="previewViewMode === 'preview'">{{ fm }}</span>
+                      <div v-else class="flex items-center space-x-1 inline-flex w-[95%]">
+                        <input v-model="previewEditState.pasal_8[fmIdx]" class="flex-1 border-b border-dashed border-purple-200 bg-purple-50/20 px-1 py-0.5 text-xs" />
+                        <button type="button" @click="previewEditState.pasal_8.splice(fmIdx, 1)" class="text-rose-500 font-bold px-1">&times;</button>
+                      </div>
+                    </li>
+                  </ol>
+                  <div class="pl-6 space-y-0.5 text-xs text-justify pt-1">
+                    <p>a. PIHAK PERTAMA kepada PIHAK KEDUA</p>
+                    <p>b. PIHAK KEDUA kepada PIHAK PERTAMA</p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Signatures Block -->
+              <div class="pt-12 grid grid-cols-2 gap-8 text-center text-xs">
+                <div>
+                  <p class="font-bold uppercase tracking-wider mb-20">PIHAK PERTAMA</p>
+                  <p class="font-bold underline">( {{ previewEditState.pihak_pertama?.nama || 'Lely Damayanti Setiawan' }} )</p>
+                  <p class="text-[11px] text-slate-500">{{ previewEditState.pihak_pertama?.jabatan || 'Direktur Utama' }}</p>
+                </div>
+
+                <div>
+                  <p class="font-bold uppercase tracking-wider mb-4">PIHAK KEDUA</p>
+                  <div class="mx-auto w-24 h-12 border border-dashed border-slate-400 rounded flex items-center justify-center text-[9px] text-slate-400 font-mono mb-4">
+                    [ Materai 10.000 ]
+                  </div>
+                  <p class="font-bold underline">( {{ previewEditState.pihak_kedua?.nama || 'Agus Wahyuono' }} )</p>
+                  <p class="text-[11px] text-slate-500">{{ previewEditState.pihak_kedua?.jabatan || 'Influencer' }}</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>

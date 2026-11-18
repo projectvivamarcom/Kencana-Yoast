@@ -96,9 +96,9 @@ const colorConfig: Record<string, ColorVariantData> = {
     metallic: 0.15
   },
   'hitam-rumbai': {
-    factor: [0.22, 0.22, 0.24, 1.0],
-    roughness: 0.35,
-    metallic: 0.45
+    factor: [0.02, 0.02, 0.02, 1.0],
+    roughness: 0.45,
+    metallic: 0.05
   },
   'abu-abu': {
     factor: [0.45, 0.45, 0.48, 1.0],

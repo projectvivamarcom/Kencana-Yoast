@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { ref, reactive, onMounted } from 'vue'
+import { ref, reactive, computed, onMounted } from 'vue'
+import { useRoute } from 'vue-router'
 import {
   Layers,
   Search,
@@ -12,19 +13,48 @@ import {
   MessageSquare,
   FileText,
   ChevronRight,
+  ChevronLeft,
+  ChevronsLeft,
+  ChevronsRight,
+  ChevronDown,
   ExternalLink,
   X,
   Send,
-  Eye
+  Eye,
+  Table as TableIcon,
+  LayoutGrid,
+  Calendar,
+  User as UserIcon,
+  Tag,
+  AlertTriangle,
+  RotateCcw,
+  Check,
+  Package,
+  Sparkles
 } from 'lucide-vue-next'
 import { socmedApi } from '../../services/socmedApi'
 import { useAuthStore } from '../../stores/authStore'
 
 const authStore = useAuthStore()
+const route = useRoute()
 
 const loading = ref(true)
+const detailLoading = ref(false)
 const requests = ref<any[]>([])
 const pillars = ref<any[]>([])
+
+// View Mode: Table (default) vs Grid / Cards
+const viewMode = ref<'table' | 'grid'>('table')
+
+const statusOptions = [
+  { value: 'request_baru', label: 'Request Baru' },
+  { value: 'proses', label: 'Proses Produksi' },
+  { value: 'selesai', label: 'Selesai' },
+  { value: 'revisi', label: 'Perlu Revisi...' },
+  { value: 'ready_to_post', label: 'Ready to Post' },
+  { value: 'sudah_diposting', label: 'Sudah Diposting' },
+  { value: 'dibatalkan', label: 'Dibatalkan' },
+]
 
 const filters = reactive({
   platform: 'all',
@@ -33,6 +63,16 @@ const filters = reactive({
   overdue_only: false,
   search: '',
   page: 1,
+  per_page: 15,
+})
+
+const pagination = reactive({
+  current_page: 1,
+  last_page: 1,
+  per_page: 15,
+  total: 0,
+  from: 0,
+  to: 0,
 })
 
 // Modal Review & Ganti Status
@@ -53,6 +93,44 @@ const uploadSubmitting = ref(false)
 // Drawer Detail
 const showDetailDrawer = ref(false)
 
+// Search debounce
+let searchDebounce: any = null
+function handleSearchInput() {
+  clearTimeout(searchDebounce)
+  searchDebounce = setTimeout(() => {
+    filters.page = 1
+    loadRequests()
+  }, 350)
+}
+
+function onFilterChange() {
+  filters.page = 1
+  loadRequests()
+}
+
+function goToPage(page: number) {
+  if (page < 1 || page > pagination.last_page || page === pagination.current_page) return
+  filters.page = page
+  loadRequests()
+}
+
+// Compute visible page numbers with ellipses
+const visiblePages = computed(() => {
+  const current = pagination.current_page
+  const last = pagination.last_page
+  const delta = 1
+  const pages: (number | string)[] = []
+
+  for (let i = 1; i <= last; i++) {
+    if (i === 1 || i === last || (i >= current - delta && i <= current + delta)) {
+      pages.push(i)
+    } else if (pages[pages.length - 1] !== '...') {
+      pages.push('...')
+    }
+  }
+  return pages
+})
+
 async function loadInitial() {
   try {
     const pRes = await socmedApi.getPillars()
@@ -62,7 +140,10 @@ async function loadInitial() {
   }
 }
 
-async function loadRequests() {
+async function loadRequests(pageNumber?: number) {
+  if (pageNumber) {
+    filters.page = pageNumber
+  }
   loading.value = true
   try {
     const res = await socmedApi.getRequests({
@@ -72,8 +153,26 @@ async function loadRequests() {
       overdue_only: filters.overdue_only,
       search: filters.search,
       page: filters.page,
+      per_page: filters.per_page,
     })
-    requests.value = res.data
+
+    if (res && res.data && Array.isArray(res.data)) {
+      requests.value = res.data
+      pagination.current_page = res.current_page || filters.page
+      pagination.last_page = res.last_page || 1
+      pagination.total = res.total ?? res.data.length
+      pagination.per_page = res.per_page || filters.per_page
+      pagination.from = res.from ?? ((filters.page - 1) * filters.per_page + (res.data.length > 0 ? 1 : 0))
+      pagination.to = res.to ?? (pagination.from + res.data.length - 1)
+    } else if (Array.isArray(res)) {
+      requests.value = res
+      pagination.current_page = 1
+      pagination.last_page = 1
+      pagination.total = res.length
+      pagination.per_page = res.length || filters.per_page
+      pagination.from = res.length > 0 ? 1 : 0
+      pagination.to = res.length
+    }
   } catch (e) {
     console.error('Failed to load requests:', e)
   } finally {
@@ -89,6 +188,38 @@ function openStatusChange(item: any, newStatus: string) {
   showStatusModal.value = true
 }
 
+// Handler Dropdown Status langsung di baris tabel / kartu
+async function handleStatusDropdownChange(item: any, event: Event) {
+  const select = event.target as HTMLSelectElement
+  const newStatus = select.value
+  const oldStatus = item.status
+
+  if (newStatus === oldStatus) return
+
+  // Status revisi WAJIB mengisi catatan perbaikan melalui modal
+  if (newStatus === 'revisi') {
+    select.value = oldStatus // kembalikan tampilan sementara
+    openStatusChange(item, 'revisi')
+    return
+  }
+
+  // Update status langsung secara reaktif
+  item.updatingStatus = true
+  try {
+    await socmedApi.updateRequestStatus(item.id, newStatus)
+    item.status = newStatus
+    if (showDetailDrawer.value && selectedRequest.value?.id === item.id) {
+      selectedRequest.value.status = newStatus
+    }
+  } catch (err: any) {
+    select.value = oldStatus
+    alert('Gagal mengubah status: ' + (err.response?.data?.message || err.message))
+  } finally {
+    item.updatingStatus = false
+    loadRequests()
+  }
+}
+
 async function submitStatusChange() {
   if (targetStatus.value === 'revisi' && !statusNote.value.trim()) {
     statusError.value = 'Catatan revisi WAJIB diisi agar tim produksi mengetahui hal yang perlu diperbaiki.'
@@ -101,6 +232,12 @@ async function submitStatusChange() {
     await socmedApi.updateRequestStatus(selectedRequest.value.id, targetStatus.value, statusNote.value)
     showStatusModal.value = false
     loadRequests()
+    if (showDetailDrawer.value && selectedRequest.value) {
+      try {
+        const updated = await socmedApi.getRequest(selectedRequest.value.id)
+        if (updated) selectedRequest.value = updated
+      } catch {}
+    }
   } catch (e: any) {
     statusError.value = e.response?.data?.message || 'Gagal mengubah status.'
   } finally {
@@ -137,6 +274,12 @@ async function submitUploadResult() {
     await socmedApi.uploadResult(uploadTarget.value.id, formData)
     showUploadModal.value = false
     loadRequests()
+    if (showDetailDrawer.value && selectedRequest.value?.id === uploadTarget.value.id) {
+      try {
+        const updated = await socmedApi.getRequest(uploadTarget.value.id)
+        if (updated) selectedRequest.value = updated
+      } catch {}
+    }
   } catch (e: any) {
     alert('Gagal mengunggah hasil karya: ' + (e.response?.data?.message || e.message))
   } finally {
@@ -144,30 +287,85 @@ async function submitUploadResult() {
   }
 }
 
-function openDetail(item: any) {
+async function openDetail(item: any) {
   selectedRequest.value = item
   showDetailDrawer.value = true
+  detailLoading.value = true
+  try {
+    const fullData = await socmedApi.getRequest(item.id)
+    if (fullData) {
+      selectedRequest.value = fullData
+    }
+  } catch (err) {
+    console.warn('Could not load full detail, using item from list:', err)
+  } finally {
+    detailLoading.value = false
+  }
 }
 
 function isOverdue(item: any) {
+  if (!item?.deadline_at) return false
   if (['ready_to_post', 'sudah_diposting', 'tracking_selesai', 'dibatalkan'].includes(item.status)) return false
   return new Date(item.deadline_at) < new Date()
 }
 
+function formatDate(dateStr?: string) {
+  if (!dateStr) return '-'
+  return new Date(dateStr).toLocaleDateString('id-ID', {
+    day: 'numeric',
+    month: 'short',
+    year: 'numeric'
+  })
+}
+
+function getPlatformBadge(platform: string) {
+  switch (platform?.toLowerCase()) {
+    case 'instagram':
+      return { label: 'Instagram', class: 'bg-pink-50 text-pink-700 border-pink-200 dark:bg-pink-950/40 dark:text-pink-300 dark:border-pink-800' }
+    case 'tiktok':
+      return { label: 'TikTok', class: 'bg-slate-100 text-slate-800 border-slate-200 dark:bg-slate-800 dark:text-slate-200 dark:border-slate-700' }
+    case 'youtube':
+      return { label: 'YouTube', class: 'bg-red-50 text-red-700 border-red-200 dark:bg-red-950/40 dark:text-red-300 dark:border-red-800' }
+    default:
+      return { label: platform || '-', class: 'bg-slate-50 text-slate-700 border-slate-200' }
+  }
+}
+
+function getPriorityBadge(priority: string) {
+  switch (priority) {
+    case 'urgent': return { text: 'Urgent', color: 'bg-red-100 text-red-700 border-red-200 font-bold' }
+    case 'high': return { text: 'Tinggi', color: 'bg-orange-100 text-orange-700 border-orange-200' }
+    case 'normal': return { text: 'Normal', color: 'bg-blue-50 text-blue-700 border-blue-200' }
+    case 'low': return { text: 'Rendah', color: 'bg-slate-100 text-slate-600 border-slate-200' }
+    default: return { text: priority || 'Normal', color: 'bg-slate-100 text-slate-600 border-slate-200' }
+  }
+}
+
 function getStatusBadge(status: string) {
   switch (status) {
-    case 'request_baru': return { text: 'Request Baru', color: 'bg-blue-50 text-blue-700 border-blue-200' }
-    case 'proses': return { text: 'Proses Produksi', color: 'bg-amber-50 text-amber-700 border-amber-200' }
-    case 'selesai': return { text: 'Selesai', color: 'bg-teal-50 text-teal-700 border-teal-200' }
-    case 'revisi': return { text: 'Perlu Revisi', color: 'bg-rose-50 text-rose-700 border-rose-200' }
-    case 'ready_to_post': return { text: 'Ready to Post', color: 'bg-emerald-50 text-emerald-700 border-emerald-200' }
-    case 'sudah_diposting': return { text: 'Sudah Diposting', color: 'bg-purple-50 text-purple-700 border-purple-200' }
-    case 'tracking_selesai': return { text: 'Tracking Selesai', color: 'bg-slate-100 text-slate-700 border-slate-200' }
-    default: return { text: status, color: 'bg-slate-100 text-slate-700 border-slate-200' }
+    case 'request_baru': return { text: 'Request Baru', color: 'bg-blue-50 dark:bg-blue-950/40 text-blue-700 dark:text-blue-300 border-blue-200 dark:border-blue-800' }
+    case 'proses': return { text: 'Proses Produksi', color: 'bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-300 border-amber-200 dark:border-amber-800' }
+    case 'selesai': return { text: 'Selesai', color: 'bg-teal-50 dark:bg-teal-950/40 text-teal-700 dark:text-teal-300 border-teal-200 dark:border-teal-800' }
+    case 'revisi': return { text: 'Perlu Revisi', color: 'bg-rose-50 dark:bg-rose-950/40 text-rose-700 dark:text-rose-300 border-rose-200 dark:border-rose-800' }
+    case 'ready_to_post': return { text: 'Ready to Post', color: 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800' }
+    case 'sudah_diposting': return { text: 'Sudah Diposting', color: 'bg-purple-50 dark:bg-purple-950/40 text-purple-700 dark:text-purple-300 border-purple-200 dark:border-purple-800' }
+    case 'dibatalkan': return { text: 'Dibatalkan', color: 'bg-red-50 dark:bg-red-950/40 text-red-700 dark:text-red-300 border-red-200 dark:border-red-800' }
+    case 'tracking_selesai': return { text: 'Tracking Selesai', color: 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700' }
+    default: return { text: status, color: 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700' }
   }
 }
 
 onMounted(() => {
+  // Sync URL query parameters if present (e.g. ?overdue_only=true)
+  if (route.query.overdue_only === 'true' || route.query.overdue_only === '1') {
+    filters.overdue_only = true
+  }
+  if (route.query.status && typeof route.query.status === 'string') {
+    filters.status = route.query.status
+  }
+  if (route.query.platform && typeof route.query.platform === 'string') {
+    filters.platform = route.query.platform
+  }
   loadInitial()
   loadRequests()
 })
@@ -194,196 +392,506 @@ onMounted(() => {
       </div>
 
       <div class="flex items-center space-x-3">
-        <label class="flex items-center space-x-2 text-xs font-semibold cursor-pointer p-2.5 rounded-xl border" :class="filters.overdue_only ? 'bg-rose-50 text-rose-700 border-rose-200' : 'bg-slate-50 text-slate-600 border-slate-200'">
-          <input type="checkbox" v-model="filters.overdue_only" @change="loadRequests" class="rounded text-rose-600" />
+        <label class="flex items-center space-x-2 text-xs font-semibold cursor-pointer p-2.5 rounded-xl border transition" :class="filters.overdue_only ? 'bg-rose-50 dark:bg-rose-950/40 text-rose-700 dark:text-rose-300 border-rose-200 dark:border-rose-800' : 'bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700'">
+          <input type="checkbox" v-model="filters.overdue_only" @change="onFilterChange" class="rounded text-rose-600 focus:ring-rose-500" />
           <span>Hanya Lewat Deadline</span>
         </label>
       </div>
     </div>
 
-    <!-- Filters Bar -->
-    <div class="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs flex flex-wrap items-center gap-3">
-      <!-- Search Input -->
-      <div class="relative flex-1 min-w-[220px]">
-        <Search class="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
-        <input
-          v-model="filters.search"
-          @input="loadRequests"
-          type="text"
-          placeholder="Cari brief, judul, atau target..."
-          class="w-full bg-slate-50 dark:bg-slate-800 text-xs pl-9 pr-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 focus:outline-hidden focus:border-rose-500 text-slate-800 dark:text-slate-200"
-        />
+    <!-- Filters Bar & View Mode Toggle -->
+    <div class="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs flex flex-wrap items-center justify-between gap-3">
+      <div class="flex flex-wrap items-center gap-3 flex-1">
+        <!-- Search Input -->
+        <div class="relative flex-1 min-w-[220px]">
+          <Search class="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
+          <input
+            v-model="filters.search"
+            @input="handleSearchInput"
+            type="text"
+            placeholder="Cari brief, judul, atau target..."
+            class="w-full bg-slate-50 dark:bg-slate-800 text-xs pl-9 pr-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 focus:outline-hidden focus:border-rose-500 text-slate-800 dark:text-slate-200"
+          />
+        </div>
+
+        <!-- Platform Filter -->
+        <select
+          v-model="filters.platform"
+          @change="onFilterChange"
+          class="bg-slate-50 dark:bg-slate-800 text-xs px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 focus:outline-hidden text-slate-700 dark:text-slate-200"
+        >
+          <option value="all">Semua Platform</option>
+          <option value="instagram">Instagram</option>
+          <option value="tiktok">TikTok</option>
+          <option value="youtube">YouTube</option>
+        </select>
+
+        <!-- Status Filter -->
+        <select
+          v-model="filters.status"
+          @change="onFilterChange"
+          class="bg-slate-50 dark:bg-slate-800 text-xs px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 focus:outline-hidden text-slate-700 dark:text-slate-200"
+        >
+          <option value="all">Semua Status Workflow</option>
+          <option value="request_baru">Request Baru</option>
+          <option value="proses">Sedang Diproses</option>
+          <option value="selesai">Selesai Produksi</option>
+          <option value="revisi">Perlu Revisi</option>
+          <option value="ready_to_post">Ready to Post</option>
+          <option value="sudah_diposting">Sudah Diposting</option>
+          <option value="dibatalkan">Dibatalkan</option>
+        </select>
+
+        <!-- Per-Page Selector -->
+        <select
+          v-model="filters.per_page"
+          @change="onFilterChange"
+          class="bg-slate-50 dark:bg-slate-800 text-xs px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 focus:outline-hidden text-slate-700 dark:text-slate-200"
+          title="Jumlah data per halaman"
+        >
+          <option :value="10">10 baris</option>
+          <option :value="15">15 baris</option>
+          <option :value="25">25 baris</option>
+          <option :value="50">50 baris</option>
+        </select>
       </div>
 
-      <!-- Platform Filter -->
-      <select
-        v-model="filters.platform"
-        @change="loadRequests"
-        class="bg-slate-50 dark:bg-slate-800 text-xs px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 focus:outline-hidden text-slate-700 dark:text-slate-200"
-      >
-        <option value="all">Semua Platform</option>
-        <option value="instagram">Instagram</option>
-        <option value="tiktok">TikTok</option>
-        <option value="youtube">YouTube</option>
-      </select>
-
-      <!-- Status Filter -->
-      <select
-        v-model="filters.status"
-        @change="loadRequests"
-        class="bg-slate-50 dark:bg-slate-800 text-xs px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 focus:outline-hidden text-slate-700 dark:text-slate-200"
-      >
-        <option value="all">Semua Status Workflow</option>
-        <option value="request_baru">Request Baru</option>
-        <option value="proses">Sedang Diproses</option>
-        <option value="selesai">Selesai Produksi</option>
-        <option value="revisi">Perlu Revisi</option>
-        <option value="ready_to_post">Ready to Post</option>
-      </select>
+      <!-- View Switcher (Table vs Grid) -->
+      <div class="flex items-center bg-slate-100 dark:bg-slate-800 p-1 rounded-xl border border-slate-200/80 dark:border-slate-700">
+        <button
+          type="button"
+          @click="viewMode = 'table'"
+          :class="viewMode === 'table' ? 'bg-white dark:bg-slate-700 text-[#E30613] shadow-xs' : 'text-slate-500 hover:text-slate-800 dark:hover:text-slate-200'"
+          class="px-2.5 py-1.5 rounded-lg text-xs font-semibold flex items-center space-x-1.5 transition"
+          title="Tampilan Tabel"
+        >
+          <TableIcon class="w-4 h-4" />
+          <span>Tabel</span>
+        </button>
+        <button
+          type="button"
+          @click="viewMode = 'grid'"
+          :class="viewMode === 'grid' ? 'bg-white dark:bg-slate-700 text-[#E30613] shadow-xs' : 'text-slate-500 hover:text-slate-800 dark:hover:text-slate-200'"
+          class="px-2.5 py-1.5 rounded-lg text-xs font-semibold flex items-center space-x-1.5 transition"
+          title="Tampilan Kartu / Grid"
+        >
+          <LayoutGrid class="w-4 h-4" />
+          <span>Kartu</span>
+        </button>
+      </div>
     </div>
 
-    <!-- Cards Grid Workflow Produksi -->
-    <div v-if="loading" class="p-12 text-center text-xs text-slate-400 bg-white dark:bg-slate-900 rounded-2xl border">
-      Memuat daftar pengerjaan konten...
+    <!-- ============================================================= -->
+    <!-- 1. TAMPILAN TABEL (PRIMARY VIEW DENGAN STATUS DROPDOWN) -->
+    <!-- ============================================================= -->
+    <div v-if="viewMode === 'table'" class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl shadow-xs overflow-hidden">
+      <div class="overflow-x-auto min-h-[300px]">
+        <table class="w-full text-left border-collapse text-xs">
+          <thead class="bg-slate-50/80 dark:bg-slate-800/80 border-b border-slate-200/80 dark:border-slate-800 text-slate-600 dark:text-slate-300 select-none">
+            <tr>
+              <th class="px-4 py-3.5 font-bold w-12 text-center">#</th>
+              <th class="px-4 py-3.5 font-bold min-w-[240px]">Konten / Judul Request</th>
+              <th class="px-4 py-3.5 font-bold min-w-[140px]">Platform &amp; Pilar</th>
+              <th class="px-3 py-3.5 font-bold text-center">Format</th>
+              <th class="px-4 py-3.5 font-bold min-w-[130px]">PIC (Assignee)</th>
+              <th class="px-4 py-3.5 font-bold text-center min-w-[120px]">Deadline</th>
+              <th class="px-4 py-3.5 font-bold text-center min-w-[150px]">Status Workflow</th>
+              <th class="px-4 py-3.5 font-bold text-center min-w-[110px]">Hasil Karya</th>
+              <th class="px-4 py-3.5 font-bold text-right min-w-[100px]">Aksi</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-100 dark:divide-slate-800/60">
+            <!-- Loading Row -->
+            <tr v-if="loading">
+              <td colspan="9" class="p-12 text-center text-slate-400">
+                <div class="flex flex-col items-center justify-center space-y-2">
+                  <div class="w-6 h-6 border-2 border-rose-500 border-t-transparent rounded-full animate-spin"></div>
+                  <span class="text-xs">Memuat daftar pengerjaan konten...</span>
+                </div>
+              </td>
+            </tr>
+
+            <!-- Empty Row -->
+            <tr v-else-if="requests.length === 0">
+              <td colspan="9" class="p-12 text-center text-slate-400">
+                <div class="flex flex-col items-center justify-center space-y-2">
+                  <FileText class="w-8 h-8 text-slate-300 dark:text-slate-600" />
+                  <span class="text-xs">Tidak ada request produksi yang ditemukan.</span>
+                </div>
+              </td>
+            </tr>
+
+            <!-- Data Rows -->
+            <tr
+              v-else
+              v-for="(item, idx) in requests"
+              :key="item.id"
+              class="hover:bg-slate-50/70 dark:hover:bg-slate-800/50 transition-colors group"
+              :class="isOverdue(item) ? 'bg-rose-50/20 dark:bg-rose-950/10' : ''"
+            >
+              <!-- Index Number -->
+              <td class="px-4 py-3.5 text-center font-mono text-slate-400 text-[11px]">
+                {{ (pagination.from || 1) + idx }}
+              </td>
+
+              <!-- Konten / Judul -->
+              <td class="px-4 py-3.5">
+                <div
+                  @click="openDetail(item)"
+                  class="font-semibold text-slate-900 dark:text-white group-hover:text-rose-600 dark:group-hover:text-rose-400 transition-colors cursor-pointer text-xs line-clamp-1"
+                  :title="item.title"
+                >
+                  {{ item.title }}
+                </div>
+                <div v-if="item.objective || item.brief" class="text-[11px] text-slate-400 line-clamp-1 mt-0.5" :title="item.objective || item.brief">
+                  {{ item.objective || item.brief }}
+                </div>
+                <div class="flex items-center gap-1.5 mt-1">
+                  <span v-if="item.target_product" class="inline-flex items-center text-[10px] text-slate-500 dark:text-slate-400 bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 rounded font-medium">
+                    📦 {{ item.target_product }}
+                  </span>
+                  <span v-if="item.priority && item.priority !== 'normal'" class="inline-flex items-center text-[9px] uppercase px-1.5 py-0.5 rounded border" :class="getPriorityBadge(item.priority).color">
+                    {{ item.priority }}
+                  </span>
+                </div>
+              </td>
+
+              <!-- Platform & Pilar -->
+              <td class="px-4 py-3.5">
+                <div class="flex flex-col gap-1 items-start">
+                  <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-md border" :class="getPlatformBadge(item.platform).class">
+                    {{ item.platform }}
+                  </span>
+                  <span
+                    v-if="item.pillar?.name"
+                    class="text-[10px] font-semibold px-2 py-0.5 rounded-md truncate max-w-[130px]"
+                    :style="{ backgroundColor: `${item.pillar?.color || '#64748b'}15`, color: item.pillar?.color || '#64748b' }"
+                    :title="item.pillar?.name"
+                  >
+                    {{ item.pillar?.name }}
+                  </span>
+                </div>
+              </td>
+
+              <!-- Format -->
+              <td class="px-3 py-3.5 text-center">
+                <span class="inline-block text-[11px] font-medium text-slate-700 dark:text-slate-300 bg-slate-100 dark:bg-slate-800 px-2 py-1 rounded-md whitespace-nowrap">
+                  {{ item.format }}
+                </span>
+              </td>
+
+              <!-- PIC (Assignee) -->
+              <td class="px-4 py-3.5">
+                <div v-if="item.assignee?.name" class="flex items-center space-x-1.5">
+                  <div class="w-6 h-6 rounded-full bg-rose-100 dark:bg-rose-950/60 text-rose-600 dark:text-rose-400 flex items-center justify-center font-bold text-[10px] shrink-0">
+                    {{ item.assignee.name.charAt(0).toUpperCase() }}
+                  </div>
+                  <span class="text-xs font-medium text-slate-800 dark:text-slate-200 truncate max-w-[120px]" :title="item.assignee.name">
+                    {{ item.assignee.name }}
+                  </span>
+                </div>
+                <span v-else class="text-[11px] text-slate-400 italic">
+                  Belum Ditugaskan
+                </span>
+              </td>
+
+              <!-- Deadline -->
+              <td class="px-4 py-3.5 text-center whitespace-nowrap">
+                <div class="text-[11px] font-medium" :class="isOverdue(item) ? 'text-rose-600 font-bold' : 'text-slate-700 dark:text-slate-300'">
+                  {{ formatDate(item.deadline_at) }}
+                </div>
+                <span v-if="isOverdue(item)" class="inline-block text-[9px] font-black px-1.5 py-0.5 rounded bg-rose-600 text-white mt-0.5 tracking-wider">
+                  LEWAT DEADLINE
+                </span>
+              </td>
+
+              <!-- ============================================================= -->
+              <!-- STATUS WORKFLOW SEBAGAI DROPDOWN INTERAKTIF -->
+              <!-- ============================================================= -->
+              <td class="px-4 py-3.5 text-center whitespace-nowrap">
+                <div class="relative inline-flex items-center">
+                  <select
+                    :value="item.status"
+                    @change="handleStatusDropdownChange(item, $event)"
+                    :disabled="item.updatingStatus"
+                    class="text-[11px] font-bold py-1.5 pl-3 pr-7 rounded-xl border cursor-pointer focus:outline-hidden transition-all appearance-none text-left tracking-wide"
+                    :class="[
+                      getStatusBadge(item.status).color,
+                      item.updatingStatus ? 'opacity-50 cursor-wait' : 'hover:brightness-95 dark:hover:brightness-110 shadow-2xs'
+                    ]"
+                    title="Klik untuk mengubah status workflow secara langsung"
+                  >
+                    <option
+                      v-for="opt in statusOptions"
+                      :key="opt.value"
+                      :value="opt.value"
+                      class="bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-200 py-1 font-semibold"
+                    >
+                      {{ opt.label }}
+                    </option>
+                  </select>
+                  <div v-if="item.updatingStatus" class="w-3 h-3 absolute right-2 pointer-events-none border-2 border-slate-500 border-t-transparent rounded-full animate-spin"></div>
+                  <ChevronDown v-else class="w-3.5 h-3.5 absolute right-2 pointer-events-none opacity-60" />
+                </div>
+              </td>
+
+              <!-- Hasil Karya -->
+              <td class="px-4 py-3.5 text-center whitespace-nowrap">
+                <div v-if="item.result_link || item.result_file_path" class="flex items-center justify-center space-x-1">
+                  <a
+                    :href="item.result_link || item.result_file_path"
+                    target="_blank"
+                    class="inline-flex items-center space-x-1 text-teal-600 dark:text-teal-400 hover:text-teal-700 font-bold text-[11px] bg-teal-50 dark:bg-teal-950/30 border border-teal-200 dark:border-teal-800/60 px-2 py-1 rounded-md transition hover:bg-teal-100"
+                    title="Buka File / URL Hasil Karya"
+                  >
+                    <CheckCircle2 class="w-3 h-3 text-teal-600" />
+                    <span>File</span>
+                    <ExternalLink class="w-2.5 h-2.5" />
+                  </a>
+                  <button
+                    @click="openUploadResult(item)"
+                    class="p-1 text-slate-400 hover:text-slate-700 dark:hover:text-slate-200"
+                    title="Unggah Ulang Hasil Karya"
+                  >
+                    <Upload class="w-3 h-3" />
+                  </button>
+                </div>
+                <button
+                  v-else
+                  @click="openUploadResult(item)"
+                  class="inline-flex items-center space-x-1 text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200 border border-dashed border-slate-300 dark:border-slate-700 px-2 py-1 rounded-md text-[11px] hover:bg-slate-50 dark:hover:bg-slate-800 transition"
+                  title="Upload Hasil Produksi"
+                >
+                  <Upload class="w-3 h-3" />
+                  <span>Upload</span>
+                </button>
+              </td>
+
+              <!-- Aksi (Detail) -->
+              <td class="px-4 py-3.5 text-right whitespace-nowrap">
+                <div class="flex items-center justify-end space-x-1.5">
+                  <button
+                    @click="openDetail(item)"
+                    class="inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-bold text-xs transition border border-slate-200/80 dark:border-slate-700 shadow-2xs"
+                    title="Lihat Detail Lengkap"
+                  >
+                    <Eye class="w-3.5 h-3.5 text-slate-500" />
+                    <span>Detail</span>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
     </div>
 
-    <div v-else-if="requests.length === 0" class="p-12 text-center text-xs text-slate-400 bg-white dark:bg-slate-900 rounded-2xl border">
-      Tidak ada request produksi yang ditemukan.
-    </div>
+    <!-- ============================================================= -->
+    <!-- 2. TAMPILAN KARTU (GRID VIEW ALTERNATE DENGAN DROPDOWN STATUS) -->
+    <!-- ============================================================= -->
+    <div v-else-if="viewMode === 'grid'">
+      <div v-if="loading" class="p-12 text-center text-xs text-slate-400 bg-white dark:bg-slate-900 rounded-2xl border">
+        Memuat daftar pengerjaan konten...
+      </div>
 
-    <div v-else class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-      <div
-        v-for="item in requests"
-        :key="item.id"
-        class="bg-white dark:bg-slate-900 rounded-2xl border transition-all shadow-xs hover:shadow-md flex flex-col justify-between"
-        :class="isOverdue(item) 
-          ? 'border-rose-300 dark:border-rose-900/60 bg-rose-50/10' 
-          : 'border-slate-200/80 dark:border-slate-800'"
-      >
-        <!-- Card Top -->
-        <div class="p-5 space-y-3">
-          <div class="flex items-center justify-between">
-            <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full" :style="{ backgroundColor: `${item.pillar?.color}15`, color: item.pillar?.color }">
-              {{ item.platform }} • {{ item.pillar?.name }}
-            </span>
-            <span v-if="isOverdue(item)" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-rose-600 text-white animate-pulse">
-              LEWAT DEADLINE
-            </span>
-            <span v-else class="text-[10px] font-semibold px-2 py-0.5 rounded-md border" :class="getStatusBadge(item.status).color">
-              {{ getStatusBadge(item.status).text }}
-            </span>
-          </div>
+      <div v-else-if="requests.length === 0" class="p-12 text-center text-xs text-slate-400 bg-white dark:bg-slate-900 rounded-2xl border">
+        Tidak ada request produksi yang ditemukan.
+      </div>
 
-          <div>
-            <h3 @click="openDetail(item)" class="font-bold text-sm text-slate-900 dark:text-white hover:text-rose-600 cursor-pointer line-clamp-2">
-              {{ item.title }}
-            </h3>
-            <p class="text-[11px] text-slate-400 mt-1 line-clamp-2">
-              {{ item.objective }}
-            </p>
-          </div>
+      <div v-else class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        <div
+          v-for="item in requests"
+          :key="item.id"
+          class="bg-white dark:bg-slate-900 rounded-2xl border transition-all shadow-xs hover:shadow-md flex flex-col justify-between"
+          :class="isOverdue(item) 
+            ? 'border-rose-300 dark:border-rose-900/60 bg-rose-50/10' 
+            : 'border-slate-200/80 dark:border-slate-800'"
+        >
+          <!-- Card Top -->
+          <div class="p-5 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full" :style="{ backgroundColor: `${item.pillar?.color}15`, color: item.pillar?.color }">
+                {{ item.platform }} • {{ item.pillar?.name }}
+              </span>
 
-          <!-- Brief Preview Snippet -->
-          <div class="p-3 bg-slate-50 dark:bg-slate-800/60 rounded-xl text-xs text-slate-600 dark:text-slate-300 space-y-1.5">
-            <div class="font-semibold text-[11px] text-slate-500 uppercase tracking-wider">Brief Ringkas:</div>
-            <p class="line-clamp-3 italic">{{ item.brief }}</p>
-          </div>
-
-          <!-- Meta Info -->
-          <div class="grid grid-cols-2 gap-2 text-[11px] text-slate-500">
-            <div>
-              <span class="text-slate-400">Format:</span>
-              <p class="font-medium text-slate-700 dark:text-slate-300">{{ item.format }}</p>
+              <!-- Status Dropdown di Kartu -->
+              <div class="relative inline-flex items-center">
+                <select
+                  :value="item.status"
+                  @change="handleStatusDropdownChange(item, $event)"
+                  :disabled="item.updatingStatus"
+                  class="text-[10px] font-bold py-1 pl-2 pr-6 rounded-lg border cursor-pointer focus:outline-hidden transition-all appearance-none"
+                  :class="[
+                    getStatusBadge(item.status).color,
+                    item.updatingStatus ? 'opacity-50 cursor-wait' : 'hover:brightness-95'
+                  ]"
+                  title="Klik untuk mengubah status"
+                >
+                  <option
+                    v-for="opt in statusOptions"
+                    :key="opt.value"
+                    :value="opt.value"
+                    class="bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-200 py-1"
+                  >
+                    {{ opt.label }}
+                  </option>
+                </select>
+                <ChevronDown class="w-3 h-3 absolute right-1.5 pointer-events-none opacity-60" />
+              </div>
             </div>
+
             <div>
-              <span class="text-slate-400">PIC:</span>
-              <p class="font-medium text-slate-700 dark:text-slate-300">{{ item.assignee?.name || 'Belum Ditugaskan' }}</p>
-            </div>
-            <div>
-              <span class="text-slate-400">Deadline:</span>
-              <p class="font-semibold" :class="isOverdue(item) ? 'text-rose-600 font-bold' : 'text-slate-700 dark:text-slate-300'">
-                {{ new Date(item.deadline_at).toLocaleDateString('id-ID', { day: 'numeric', month: 'short' }) }}
+              <h3 @click="openDetail(item)" class="font-bold text-sm text-slate-900 dark:text-white hover:text-rose-600 cursor-pointer line-clamp-2">
+                {{ item.title }}
+              </h3>
+              <p class="text-[11px] text-slate-400 mt-1 line-clamp-2">
+                {{ item.objective }}
               </p>
             </div>
-            <div>
-              <span class="text-slate-400">Produk:</span>
-              <p class="font-medium text-slate-700 dark:text-slate-300">{{ item.target_product || '-' }}</p>
+
+            <!-- Brief Preview Snippet -->
+            <div class="p-3 bg-slate-50 dark:bg-slate-800/60 rounded-xl text-xs text-slate-600 dark:text-slate-300 space-y-1.5">
+              <div class="font-semibold text-[11px] text-slate-500 uppercase tracking-wider">Brief Ringkas:</div>
+              <p class="line-clamp-3 italic">{{ item.brief }}</p>
+            </div>
+
+            <!-- Meta Info -->
+            <div class="grid grid-cols-2 gap-2 text-[11px] text-slate-500">
+              <div>
+                <span class="text-slate-400">Format:</span>
+                <p class="font-medium text-slate-700 dark:text-slate-300">{{ item.format }}</p>
+              </div>
+              <div>
+                <span class="text-slate-400">PIC:</span>
+                <p class="font-medium text-slate-700 dark:text-slate-300">{{ item.assignee?.name || 'Belum Ditugaskan' }}</p>
+              </div>
+              <div>
+                <span class="text-slate-400">Deadline:</span>
+                <p class="font-semibold" :class="isOverdue(item) ? 'text-rose-600 font-bold' : 'text-slate-700 dark:text-slate-300'">
+                  {{ formatDate(item.deadline_at) }}
+                </p>
+              </div>
+              <div>
+                <span class="text-slate-400">Produk:</span>
+                <p class="font-medium text-slate-700 dark:text-slate-300">{{ item.target_product || '-' }}</p>
+              </div>
+            </div>
+
+            <!-- Hasil link jika ada -->
+            <div v-if="item.result_link || item.result_file_path" class="p-2.5 rounded-xl bg-teal-50 dark:bg-teal-950/20 border border-teal-200 text-teal-700 dark:text-teal-300 text-[11px] flex items-center justify-between">
+              <span class="font-semibold flex items-center space-x-1.5">
+                <CheckCircle2 class="w-3.5 h-3.5" />
+                <span>Hasil Produksi Tersedia</span>
+              </span>
+              <a :href="item.result_link || item.result_file_path" target="_blank" class="font-bold underline hover:no-underline">
+                Buka File &rarr;
+              </a>
             </div>
           </div>
 
-          <!-- Hasil link jika ada -->
-          <div v-if="item.result_link || item.result_file_path" class="p-2.5 rounded-xl bg-teal-50 dark:bg-teal-950/20 border border-teal-200 text-teal-700 dark:text-teal-300 text-[11px] flex items-center justify-between">
-            <span class="font-semibold flex items-center space-x-1.5">
-              <CheckCircle2 class="w-3.5 h-3.5" />
-              <span>Hasil Produksi Tersedia</span>
-            </span>
-            <a :href="item.result_link || item.result_file_path" target="_blank" class="font-bold underline hover:no-underline">
-              Buka File &rarr;
-            </a>
-          </div>
-        </div>
-
-        <!-- Workflow Action Bar (Footer) -->
-        <div class="p-3.5 bg-slate-50/70 dark:bg-slate-800/40 border-t border-slate-100 dark:border-slate-800 rounded-b-2xl flex items-center justify-between text-xs">
-          <button
-            @click="openUploadResult(item)"
-            class="flex items-center space-x-1 text-slate-600 hover:text-slate-900 font-medium p-1.5 rounded-lg hover:bg-slate-200/50"
-            title="Unggah Hasil Produksi"
-          >
-            <Upload class="w-3.5 h-3.5" />
-            <span>Upload Karya</span>
-          </button>
-
-          <!-- Status Action Dropdown / Buttons -->
-          <div class="flex items-center space-x-1.5">
-            <!-- Jika Request Baru -> Ambil untuk Proses -->
+          <!-- Workflow Action Bar (Footer) -->
+          <div class="p-3.5 bg-slate-50/70 dark:bg-slate-800/40 border-t border-slate-100 dark:border-slate-800 rounded-b-2xl flex items-center justify-between text-xs">
             <button
-              v-if="item.status === 'request_baru'"
-              @click="openStatusChange(item, 'proses')"
-              class="px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-600 text-white font-semibold text-[11px]"
+              @click="openUploadResult(item)"
+              class="flex items-center space-x-1 text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-200 font-medium p-1.5 rounded-lg hover:bg-slate-200/50"
+              title="Unggah Hasil Produksi"
             >
-              Mulai Pengerjaan
+              <Upload class="w-3.5 h-3.5" />
+              <span>Upload</span>
             </button>
 
-            <!-- Jika Proses -> Tandai Selesai -->
-            <button
-              v-if="item.status === 'proses'"
-              @click="openStatusChange(item, 'selesai')"
-              class="px-3 py-1.5 rounded-lg bg-teal-600 hover:bg-teal-700 text-white font-semibold text-[11px]"
-            >
-              Tandai Selesai
-            </button>
-
-            <!-- Jika Selesai -> Siap Diposting atau Minta Revisi -->
-            <template v-if="['selesai', 'revisi'].includes(item.status)">
-              <button
-                @click="openStatusChange(item, 'revisi')"
-                class="px-2.5 py-1.5 rounded-lg bg-rose-50 text-rose-600 border border-rose-200 hover:bg-rose-100 font-semibold text-[11px]"
-              >
-                Revisi
-              </button>
-              <button
-                @click="openStatusChange(item, 'ready_to_post')"
-                class="px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-[11px]"
-              >
-                Ready to Post
-              </button>
-            </template>
-
-            <!-- Buka Detail -->
+            <!-- Tombol Detail -->
             <button
               @click="openDetail(item)"
-              class="p-1.5 text-slate-400 hover:text-slate-700"
+              class="inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-semibold text-xs border border-slate-200 dark:border-slate-700"
               title="Lihat Detail Lengkap"
             >
-              <Eye class="w-4 h-4" />
+              <Eye class="w-3.5 h-3.5 text-slate-500" />
+              <span>Detail</span>
             </button>
           </div>
         </div>
       </div>
     </div>
 
-    <!-- Modal Status Change & Revision Note -->
+    <!-- ============================================================= -->
+    <!-- 3. PAGINATION BAR (JELAS, LENGKAP & MUDAH DIKLIK) -->
+    <!-- ============================================================= -->
+    <div
+      v-if="pagination.total > 0"
+      class="bg-white dark:bg-slate-900 px-5 py-3.5 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs flex flex-col sm:flex-row items-center justify-between gap-3 text-xs"
+    >
+      <div class="text-slate-500 dark:text-slate-400">
+        Menampilkan
+        <span class="font-bold text-slate-800 dark:text-slate-200">{{ pagination.from }}</span>
+        -
+        <span class="font-bold text-slate-800 dark:text-slate-200">{{ pagination.to }}</span>
+        dari
+        <span class="font-bold text-slate-800 dark:text-slate-200">{{ pagination.total }}</span>
+        request konten
+      </div>
+
+      <div class="flex items-center space-x-1 sm:space-x-1.5">
+        <!-- First Page -->
+        <button
+          @click="goToPage(1)"
+          :disabled="pagination.current_page <= 1"
+          class="p-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 disabled:opacity-40 disabled:cursor-not-allowed font-medium text-slate-600 dark:text-slate-300 transition"
+          title="Halaman Pertama"
+        >
+          <ChevronsLeft class="w-3.5 h-3.5" />
+        </button>
+
+        <!-- Previous Page -->
+        <button
+          @click="goToPage(pagination.current_page - 1)"
+          :disabled="pagination.current_page <= 1"
+          class="p-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 disabled:opacity-40 disabled:cursor-not-allowed font-medium text-slate-600 dark:text-slate-300 transition"
+          title="Halaman Sebelumnya"
+        >
+          <ChevronLeft class="w-3.5 h-3.5" />
+        </button>
+
+        <!-- Numbered Pages -->
+        <template v-for="(pageNum, pIdx) in visiblePages" :key="pIdx">
+          <button
+            v-if="typeof pageNum === 'number'"
+            @click="goToPage(pageNum)"
+            class="min-w-[32px] h-8 px-2 rounded-lg font-bold transition flex items-center justify-center text-xs"
+            :class="pageNum === pagination.current_page
+              ? 'bg-[#E30613] text-white shadow-xs'
+              : 'border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-700'"
+          >
+            {{ pageNum }}
+          </button>
+          <span v-else class="px-1 text-slate-400 font-bold select-none">...</span>
+        </template>
+
+        <!-- Next Page -->
+        <button
+          @click="goToPage(pagination.current_page + 1)"
+          :disabled="pagination.current_page >= pagination.last_page"
+          class="p-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 disabled:opacity-40 disabled:cursor-not-allowed font-medium text-slate-600 dark:text-slate-300 transition"
+          title="Halaman Berikutnya"
+        >
+          <ChevronRight class="w-3.5 h-3.5" />
+        </button>
+
+        <!-- Last Page -->
+        <button
+          @click="goToPage(pagination.last_page)"
+          :disabled="pagination.current_page >= pagination.last_page"
+          class="p-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 disabled:opacity-40 disabled:cursor-not-allowed font-medium text-slate-600 dark:text-slate-300 transition"
+          title="Halaman Terakhir"
+        >
+          <ChevronsRight class="w-3.5 h-3.5" />
+        </button>
+      </div>
+    </div>
+
+    <!-- ============================================================= -->
+    <!-- 4. MODAL STATUS CHANGE & REVISION NOTE -->
+    <!-- ============================================================= -->
     <div v-if="showStatusModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs">
       <div class="bg-white dark:bg-slate-900 w-full max-w-md rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xl p-6 space-y-4">
         <h2 class="text-sm font-bold text-slate-900 dark:text-white">
@@ -414,7 +922,7 @@ onMounted(() => {
           <button
             @click="submitStatusChange"
             :disabled="statusSubmitting"
-            class="bg-[#E30613] hover:bg-red-700 text-white px-5 py-2 rounded-xl text-xs font-semibold"
+            class="bg-[#E30613] hover:bg-red-700 text-white px-5 py-2 rounded-xl text-xs font-semibold transition"
           >
             {{ statusSubmitting ? 'Memproses...' : 'Konfirmasi Ubah Status' }}
           </button>
@@ -422,7 +930,9 @@ onMounted(() => {
       </div>
     </div>
 
-    <!-- Modal Upload Hasil Produksi -->
+    <!-- ============================================================= -->
+    <!-- 5. MODAL UPLOAD HASIL PRODUKSI -->
+    <!-- ============================================================= -->
     <div v-if="showUploadModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs">
       <div class="bg-white dark:bg-slate-900 w-full max-w-lg rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xl p-6 space-y-4">
         <h2 class="text-sm font-bold text-slate-900 dark:text-white flex items-center space-x-2">
@@ -435,24 +945,24 @@ onMounted(() => {
 
         <div class="space-y-3 text-xs">
           <div>
-            <label class="block font-semibold mb-1">Tautan Google Drive / Cloud Link</label>
+            <label class="block font-semibold mb-1 text-slate-700 dark:text-slate-300">Tautan Google Drive / Cloud Link</label>
             <input
               v-model="uploadLink"
               type="url"
               placeholder="https://drive.google.com/drive/folders/..."
-              class="w-full bg-slate-50 p-2.5 rounded-xl border text-xs"
+              class="w-full bg-slate-50 dark:bg-slate-800 p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-xs"
             />
           </div>
 
           <div class="text-center font-bold text-slate-400 py-1">— ATAU —</div>
 
           <div>
-            <label class="block font-semibold mb-1">Unggah Berkas Langsung (Video/Gambar max 50MB)</label>
+            <label class="block font-semibold mb-1 text-slate-700 dark:text-slate-300">Unggah Berkas Langsung (Video/Gambar max 50MB)</label>
             <input
               type="file"
               @change="handleFileChange"
               accept="video/*,image/*,.pdf,.zip"
-              class="w-full bg-slate-50 p-2 rounded-xl border text-xs"
+              class="w-full bg-slate-50 dark:bg-slate-800 p-2 rounded-xl border border-slate-200 dark:border-slate-700 text-xs"
             />
           </div>
         </div>
@@ -462,7 +972,7 @@ onMounted(() => {
           <button
             @click="submitUploadResult"
             :disabled="uploadSubmitting"
-            class="bg-[#E30613] text-white px-5 py-2 rounded-xl text-xs font-semibold"
+            class="bg-[#E30613] hover:bg-red-700 text-white px-5 py-2 rounded-xl text-xs font-semibold transition"
           >
             {{ uploadSubmitting ? 'Mengunggah...' : 'Simpan Hasil Produksi' }}
           </button>
@@ -470,75 +980,281 @@ onMounted(() => {
       </div>
     </div>
 
-    <!-- Detail Drawer -->
-    <div v-if="showDetailDrawer && selectedRequest" class="fixed inset-0 z-50 flex justify-end bg-black/40 backdrop-blur-2xs">
-      <div class="bg-white dark:bg-slate-900 w-full max-w-xl h-full shadow-2xl overflow-y-auto p-6 space-y-5 border-l border-slate-200 dark:border-slate-800">
-        <div class="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800">
-          <div>
-            <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-slate-100 text-slate-600">
-              {{ selectedRequest.platform }} • {{ selectedRequest.format }}
-            </span>
-            <h2 class="text-base font-bold text-slate-900 dark:text-white mt-1">{{ selectedRequest.title }}</h2>
+    <!-- ============================================================= -->
+    <!-- 6. DETAIL DRAWER LENGKAP ("KLIK DETAIL") -->
+    <!-- ============================================================= -->
+    <div
+      v-if="showDetailDrawer && selectedRequest"
+      class="fixed inset-0 z-50 flex justify-end bg-black/50 backdrop-blur-2xs transition-opacity"
+      @click.self="showDetailDrawer = false"
+    >
+      <div class="bg-white dark:bg-slate-900 w-full max-w-2xl h-full shadow-2xl overflow-y-auto p-6 space-y-6 border-l border-slate-200 dark:border-slate-800 flex flex-col justify-between">
+        <div class="space-y-6">
+          <!-- Drawer Header -->
+          <div class="flex items-start justify-between pb-4 border-b border-slate-100 dark:border-slate-800 gap-3">
+            <div>
+              <div class="flex flex-wrap items-center gap-2 mb-1.5">
+                <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-md border" :class="getPlatformBadge(selectedRequest.platform).class">
+                  {{ selectedRequest.platform }}
+                </span>
+                <span
+                  v-if="selectedRequest.pillar?.name"
+                  class="text-[10px] font-semibold px-2 py-0.5 rounded-md"
+                  :style="{ backgroundColor: `${selectedRequest.pillar?.color || '#64748b'}15`, color: selectedRequest.pillar?.color || '#64748b' }"
+                >
+                  {{ selectedRequest.pillar?.name }}
+                </span>
+                <span class="text-[10px] font-medium bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 px-2 py-0.5 rounded-md">
+                  {{ selectedRequest.format }}
+                </span>
+                <span v-if="selectedRequest.priority && selectedRequest.priority !== 'normal'" class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-md border" :class="getPriorityBadge(selectedRequest.priority).color">
+                  Prioritas {{ selectedRequest.priority }}
+                </span>
+              </div>
+              <h2 class="text-base font-bold text-slate-900 dark:text-white leading-snug">
+                {{ selectedRequest.title }}
+              </h2>
+            </div>
+            <button
+              @click="showDetailDrawer = false"
+              class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition"
+              title="Tutup (Esc)"
+            >
+              <X class="w-5 h-5" />
+            </button>
           </div>
-          <button @click="showDetailDrawer = false" class="p-1 text-slate-400 hover:text-slate-600">
-            <X class="w-5 h-5" />
-          </button>
-        </div>
 
-        <div class="space-y-4 text-xs">
-          <div>
-            <h3 class="font-bold text-slate-900 dark:text-white mb-1">Brief Lengkap</h3>
-            <div class="bg-slate-50 dark:bg-slate-800 p-3.5 rounded-xl text-slate-700 dark:text-slate-200 whitespace-pre-line leading-relaxed">
-              {{ selectedRequest.brief }}
+          <!-- Workflow Status Banner & Status Dropdown inside Detail -->
+          <div class="p-4 rounded-2xl border flex flex-col sm:flex-row sm:items-center justify-between gap-3" :class="isOverdue(selectedRequest) ? 'bg-rose-50/50 dark:bg-rose-950/20 border-rose-200 dark:border-rose-800/80' : 'bg-slate-50/70 dark:bg-slate-800/50 border-slate-200/80 dark:border-slate-700/80'">
+            <div>
+              <div class="text-[11px] font-medium text-slate-500 dark:text-slate-400">Status Workflow Saat Ini:</div>
+              <div class="flex items-center space-x-2 mt-1">
+                <!-- Dropdown Status di dalam Drawer -->
+                <div class="relative inline-flex items-center">
+                  <select
+                    :value="selectedRequest.status"
+                    @change="handleStatusDropdownChange(selectedRequest, $event)"
+                    :disabled="selectedRequest.updatingStatus"
+                    class="text-xs font-bold py-1.5 pl-3 pr-7 rounded-xl border cursor-pointer focus:outline-hidden transition-all appearance-none"
+                    :class="[
+                      getStatusBadge(selectedRequest.status).color,
+                      selectedRequest.updatingStatus ? 'opacity-50 cursor-wait' : 'hover:brightness-95 shadow-2xs'
+                    ]"
+                  >
+                    <option
+                      v-for="opt in statusOptions"
+                      :key="opt.value"
+                      :value="opt.value"
+                      class="bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-200 py-1"
+                    >
+                      {{ opt.label }}
+                    </option>
+                  </select>
+                  <ChevronDown class="w-3.5 h-3.5 absolute right-2 pointer-events-none opacity-60" />
+                </div>
+
+                <span v-if="isOverdue(selectedRequest)" class="text-[10px] font-black px-2 py-0.5 rounded bg-rose-600 text-white animate-pulse">
+                  LEWAT DEADLINE
+                </span>
+              </div>
+            </div>
+
+            <!-- Action buttons inside Drawer -->
+            <div class="flex flex-wrap items-center gap-1.5">
+              <button
+                @click="openUploadResult(selectedRequest)"
+                class="inline-flex items-center space-x-1 px-3 py-1.5 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:bg-slate-100 text-slate-700 dark:text-slate-200 font-semibold text-xs transition"
+              >
+                <Upload class="w-3.5 h-3.5 text-slate-500" />
+                <span>Upload Karya</span>
+              </button>
             </div>
           </div>
 
-          <div v-if="selectedRequest.references?.length > 0">
-            <h3 class="font-bold text-slate-900 dark:text-white mb-1">Link Referensi</h3>
-            <div class="space-y-1.5">
-              <a
-                v-for="refItem in selectedRequest.references"
-                :key="refItem.id"
-                :href="refItem.url"
-                target="_blank"
-                class="flex items-center space-x-1.5 text-rose-600 hover:underline bg-rose-50 dark:bg-rose-950/20 p-2.5 rounded-xl font-medium"
-              >
-                <LinkIcon class="w-3.5 h-3.5 shrink-0" />
-                <span class="truncate">{{ refItem.url }}</span>
-              </a>
+          <!-- Metadata 4-Box Grid -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
+            <div class="p-3 bg-slate-50/70 dark:bg-slate-800/40 rounded-xl border border-slate-100 dark:border-slate-800">
+              <div class="text-[10px] uppercase font-bold text-slate-400 mb-0.5">PIC (Assignee)</div>
+              <div class="font-semibold text-slate-800 dark:text-slate-200 truncate" :title="selectedRequest.assignee?.name">
+                {{ selectedRequest.assignee?.name || 'Belum Ditugaskan' }}
+              </div>
             </div>
-          </div>
 
-          <div v-if="selectedRequest.result_link">
-            <h3 class="font-bold text-slate-900 dark:text-white mb-1">Hasil Karya / Storage</h3>
-            <a :href="selectedRequest.result_link" target="_blank" class="flex items-center space-x-2 text-teal-600 bg-teal-50 p-2.5 rounded-xl font-bold underline">
-              <ExternalLink class="w-4 h-4" />
-              <span>Buka {{ selectedRequest.result_link }}</span>
-            </a>
-          </div>
+            <div class="p-3 bg-slate-50/70 dark:bg-slate-800/40 rounded-xl border border-slate-100 dark:border-slate-800">
+              <div class="text-[10px] uppercase font-bold text-slate-400 mb-0.5">Deadline</div>
+              <div class="font-semibold" :class="isOverdue(selectedRequest) ? 'text-rose-600 font-bold' : 'text-slate-800 dark:text-slate-200'">
+                {{ formatDate(selectedRequest.deadline_at) }}
+              </div>
+            </div>
 
-          <!-- Activity Audit Log -->
-          <div>
-            <h3 class="font-bold text-slate-900 dark:text-white mb-2">Riwayat Perubahan Status</h3>
-            <div class="space-y-2">
-              <div
-                v-for="log in selectedRequest.status_logs"
-                :key="log.id"
-                class="p-3 rounded-xl border border-slate-100 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-800/40 text-[11px]"
-              >
-                <div class="flex justify-between text-slate-400">
-                  <span class="font-bold text-slate-700 dark:text-slate-300">{{ log.user?.name || 'Sistem' }}</span>
-                  <span>{{ new Date(log.changed_at).toLocaleString('id-ID') }}</span>
-                </div>
-                <div class="mt-1">
-                  Status: <strong>{{ log.from_status }}</strong> &rarr; <strong class="text-rose-600">{{ log.to_status }}</strong>
-                </div>
-                <div v-if="log.note" class="mt-1 text-slate-600 italic bg-white dark:bg-slate-800 p-2 rounded-lg border border-slate-100">
-                  "{{ log.note }}"
-                </div>
+            <div class="p-3 bg-slate-50/70 dark:bg-slate-800/40 rounded-xl border border-slate-100 dark:border-slate-800">
+              <div class="text-[10px] uppercase font-bold text-slate-400 mb-0.5">Produk Target</div>
+              <div class="font-semibold text-slate-800 dark:text-slate-200 truncate" :title="selectedRequest.target_product">
+                {{ selectedRequest.target_product || '-' }}
+              </div>
+            </div>
+
+            <div class="p-3 bg-slate-50/70 dark:bg-slate-800/40 rounded-xl border border-slate-100 dark:border-slate-800">
+              <div class="text-[10px] uppercase font-bold text-slate-400 mb-0.5">Rencana Tayang</div>
+              <div class="font-semibold text-slate-800 dark:text-slate-200">
+                {{ formatDate(selectedRequest.planned_post_at) }}
               </div>
             </div>
           </div>
+
+          <!-- Content Details Body -->
+          <div class="space-y-4 text-xs">
+            <!-- Objective / Sasaran -->
+            <div v-if="selectedRequest.objective">
+              <h3 class="font-bold text-slate-900 dark:text-white mb-1.5 flex items-center space-x-1.5">
+                <Sparkles class="w-4 h-4 text-amber-500" />
+                <span>Sasaran / Objektif Konten</span>
+              </h3>
+              <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 text-slate-700 dark:text-slate-300 border border-slate-100 dark:border-slate-800 leading-relaxed">
+                {{ selectedRequest.objective }}
+              </div>
+            </div>
+
+            <!-- Headline / Subheadline if any -->
+            <div v-if="selectedRequest.headline || selectedRequest.subheadline" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div v-if="selectedRequest.headline" class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-100 dark:border-slate-800">
+                <span class="text-[10px] font-bold text-slate-400 uppercase">Headline Visual</span>
+                <p class="font-bold text-slate-900 dark:text-white mt-0.5">{{ selectedRequest.headline }}</p>
+              </div>
+              <div v-if="selectedRequest.subheadline" class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-100 dark:border-slate-800">
+                <span class="text-[10px] font-bold text-slate-400 uppercase">Subheadline Visual</span>
+                <p class="font-medium text-slate-800 dark:text-slate-200 mt-0.5">{{ selectedRequest.subheadline }}</p>
+              </div>
+            </div>
+
+            <!-- Brief Lengkap -->
+            <div>
+              <h3 class="font-bold text-slate-900 dark:text-white mb-1.5 flex items-center space-x-1.5">
+                <FileText class="w-4 h-4 text-rose-600" />
+                <span>Brief Lengkap</span>
+              </h3>
+              <div class="bg-slate-50 dark:bg-slate-800 p-4 rounded-xl text-slate-700 dark:text-slate-200 whitespace-pre-line leading-relaxed border border-slate-200/80 dark:border-slate-700/80 font-mono text-[11px]">
+                {{ selectedRequest.brief }}
+              </div>
+            </div>
+
+            <!-- Draft Caption if any -->
+            <div v-if="selectedRequest.caption">
+              <h3 class="font-bold text-slate-900 dark:text-white mb-1.5 flex items-center space-x-1.5">
+                <MessageSquare class="w-4 h-4 text-blue-500" />
+                <span>Draf Caption</span>
+              </h3>
+              <div class="bg-slate-50 dark:bg-slate-800/70 p-3.5 rounded-xl text-slate-700 dark:text-slate-200 whitespace-pre-line leading-relaxed border border-slate-100 dark:border-slate-800">
+                {{ selectedRequest.caption }}
+              </div>
+            </div>
+
+            <!-- Hasil Karya / File Upload Link -->
+            <div>
+              <h3 class="font-bold text-slate-900 dark:text-white mb-1.5 flex items-center space-x-1.5">
+                <Upload class="w-4 h-4 text-teal-600" />
+                <span>Hasil Produksi / File Karya</span>
+              </h3>
+              <div v-if="selectedRequest.result_link || selectedRequest.result_file_path" class="p-3.5 rounded-xl bg-teal-50 dark:bg-teal-950/20 border border-teal-200 dark:border-teal-800 text-teal-800 dark:text-teal-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div class="flex items-center space-x-2">
+                  <CheckCircle2 class="w-4 h-4 text-teal-600 shrink-0" />
+                  <span class="font-medium text-xs truncate max-w-sm">
+                    {{ selectedRequest.result_link || selectedRequest.result_file_path }}
+                  </span>
+                </div>
+                <div class="flex items-center space-x-2">
+                  <a
+                    :href="selectedRequest.result_link || selectedRequest.result_file_path"
+                    target="_blank"
+                    class="inline-flex items-center space-x-1 bg-teal-600 hover:bg-teal-700 text-white px-3 py-1.5 rounded-lg font-bold text-xs transition"
+                  >
+                    <span>Buka File</span>
+                    <ExternalLink class="w-3 h-3" />
+                  </a>
+                  <button
+                    @click="openUploadResult(selectedRequest)"
+                    class="px-2.5 py-1.5 rounded-lg border border-teal-300 dark:border-teal-700 bg-white dark:bg-slate-800 text-teal-700 dark:text-teal-300 font-semibold text-xs hover:bg-teal-50"
+                  >
+                    Ganti
+                  </button>
+                </div>
+              </div>
+              <div v-else class="p-4 rounded-xl border border-dashed border-slate-300 dark:border-slate-700 text-center space-y-2 bg-slate-50/50 dark:bg-slate-800/30">
+                <p class="text-slate-400 text-xs">Belum ada file karya atau link Google Drive yang diunggah.</p>
+                <button
+                  @click="openUploadResult(selectedRequest)"
+                  class="inline-flex items-center space-x-1.5 px-3 py-1.5 bg-[#E30613] hover:bg-red-700 text-white rounded-xl text-xs font-semibold transition"
+                >
+                  <Upload class="w-3.5 h-3.5" />
+                  <span>Unggah Hasil Karya</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Link Referensi -->
+            <div v-if="selectedRequest.references?.length > 0">
+              <h3 class="font-bold text-slate-900 dark:text-white mb-1.5 flex items-center space-x-1.5">
+                <LinkIcon class="w-4 h-4 text-rose-600" />
+                <span>Link Referensi</span>
+              </h3>
+              <div class="space-y-1.5">
+                <a
+                  v-for="refItem in selectedRequest.references"
+                  :key="refItem.id"
+                  :href="refItem.url"
+                  target="_blank"
+                  class="flex items-center space-x-2 text-rose-600 hover:underline bg-rose-50 dark:bg-rose-950/20 p-2.5 rounded-xl font-medium border border-rose-100 dark:border-rose-900/40"
+                >
+                  <LinkIcon class="w-3.5 h-3.5 shrink-0" />
+                  <span class="truncate">{{ refItem.url }}</span>
+                  <ExternalLink class="w-3 h-3 shrink-0 ml-auto" />
+                </a>
+              </div>
+            </div>
+
+            <!-- Activity Audit Log / Riwayat Status -->
+            <div>
+              <h3 class="font-bold text-slate-900 dark:text-white mb-2 flex items-center justify-between">
+                <div class="flex items-center space-x-1.5">
+                  <Clock class="w-4 h-4 text-slate-500" />
+                  <span>Riwayat Perubahan Status</span>
+                </div>
+                <span v-if="detailLoading" class="text-[10px] text-slate-400 font-normal">Memperbarui riwayat...</span>
+              </h3>
+              
+              <div v-if="selectedRequest.status_logs && selectedRequest.status_logs.length > 0" class="space-y-2">
+                <div
+                  v-for="log in selectedRequest.status_logs"
+                  :key="log.id"
+                  class="p-3 rounded-xl border border-slate-100 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-800/40 text-[11px]"
+                >
+                  <div class="flex justify-between text-slate-400">
+                    <span class="font-bold text-slate-700 dark:text-slate-300">{{ log.user?.name || 'Sistem' }}</span>
+                    <span>{{ new Date(log.changed_at).toLocaleString('id-ID') }}</span>
+                  </div>
+                  <div class="mt-1">
+                    Status: <span class="capitalize">{{ log.from_status.replace('_', ' ') }}</span> &rarr; <strong class="text-rose-600 capitalize">{{ log.to_status.replace('_', ' ') }}</strong>
+                  </div>
+                  <div v-if="log.note" class="mt-1 text-slate-600 dark:text-slate-300 italic bg-white dark:bg-slate-800 p-2 rounded-lg border border-slate-100 dark:border-slate-700">
+                    "{{ log.note }}"
+                  </div>
+                </div>
+              </div>
+              <div v-else class="text-slate-400 text-xs italic p-3 bg-slate-50 dark:bg-slate-800/40 rounded-xl border border-slate-100 dark:border-slate-800">
+                Belum ada riwayat perubahan status.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Drawer Footer -->
+        <div class="pt-4 border-t border-slate-100 dark:border-slate-800 flex justify-end">
+          <button
+            @click="showDetailDrawer = false"
+            class="px-5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-semibold text-xs transition"
+          >
+            Tutup
+          </button>
         </div>
       </div>
     </div>

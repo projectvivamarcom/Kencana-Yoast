@@ -135,9 +135,9 @@ const ZINIUM_COLOR_MAP: Record<string, ColorVariantData> = {
     hex: '#744210'
   },
   'hitam-rumbai': {
-    factor: [0.45, 0.45, 0.48, 1.0],
-    roughness: 0.35,
-    metallic: 0.3,
+    factor: [0.02, 0.02, 0.02, 1.0],
+    roughness: 0.45,
+    metallic: 0.05,
     bgPattern: '/assets/roofing-walling/atap/swatch-clean-hitam-rumbai.png',
     maskImage: '/assets/roofing-walling/atap/Mask-group-7-300x216.png',
     hex: '#4A5568'

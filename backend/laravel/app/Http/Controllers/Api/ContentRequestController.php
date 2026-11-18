@@ -93,7 +93,7 @@ class ContentRequestController extends Controller
         $validated = $request->validate([
             // Tahap 1
             'content_type' => ['required', Rule::in(['organik', 'paid'])],
-            'platform' => ['required', Rule::in(['instagram', 'tiktok', 'youtube'])],
+            'platform' => ['required', Rule::in(['instagram', 'tiktok', 'youtube', 'linkedin'])],
             'pillar_id' => ['nullable', 'exists:content_pillars,id'],
 
             // Tahap 2 (Organik)
@@ -282,7 +282,7 @@ class ContentRequestController extends Controller
         $validated = $request->validate([
             'status' => [
                 'required',
-                Rule::in(['request_baru', 'proses', 'selesai', 'revisi', 'ready_to_post', 'dibatalkan'])
+                Rule::in(['request_baru', 'proses', 'selesai', 'revisi', 'ready_to_post', 'sudah_diposting', 'dibatalkan'])
             ],
             'note' => ['nullable', 'string'],
         ]);
@@ -380,7 +380,7 @@ class ContentRequestController extends Controller
         $origin = ContentRequest::with('references')->findOrFail($id);
 
         $validated = $request->validate([
-            'target_platform' => ['required', Rule::in(['instagram', 'tiktok', 'youtube'])],
+            'target_platform' => ['required', Rule::in(['instagram', 'tiktok', 'youtube', 'linkedin'])],
             'new_format' => ['required', 'string'],
         ]);
 

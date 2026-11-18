@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Edit, Trash2, Clock, Calendar } from 'lucide-vue-next'
+import { Edit, Trash2, Clock, Calendar, Share2 } from 'lucide-vue-next'
 import type { JobPosting } from '../types/career.types'
 
 defineProps<{
@@ -12,6 +12,7 @@ const emit = defineEmits<{
   (e: 'close-job', job: JobPosting): void
   (e: 'extend-deadline', job: JobPosting): void
   (e: 'view-applicants', job: JobPosting): void
+  (e: 'request-socmed', job: JobPosting): void
 }>()
 
 function getStatusBadge(job: JobPosting) {
@@ -126,6 +127,15 @@ function getStatusBadge(job: JobPosting) {
             <!-- Action Buttons -->
             <td class="px-5 py-3.5 text-right">
               <div class="inline-flex items-center space-x-1">
+                <!-- Request Desain & Sosmed -->
+                <button 
+                  @click="emit('request-socmed', job)"
+                  class="p-1.5 text-slate-400 dark:text-slate-500 hover:text-red-600 dark:hover:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/40 rounded-lg transition-colors cursor-pointer"
+                  title="Request Materi Sosmed (Kirim ke Tim Medsos)"
+                >
+                  <Share2 class="w-3.5 h-3.5" />
+                </button>
+
                 <!-- Edit Job -->
                 <button 
                   @click="emit('edit', job)"

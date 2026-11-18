@@ -134,14 +134,14 @@ const colorPbrMap: Record<string, PbrConfig> = {
     metallic: 0.05
   },
   'swatch-hitam-riam': {
-    factor: [0.14, 0.16, 0.17, 1.0],
+    factor: [0.02, 0.02, 0.02, 1.0],
     useTexture: false,
-    roughness: 0.50,
-    metallic: 0.08
+    roughness: 0.45,
+    metallic: 0.05
   },
   // Backward compatibility
   'swatch-acacia': { factor: [0.48, 0.35, 0.29, 1.0], useTexture: true, roughness: 0.45, metallic: 0.05 },
-  'swatch-black': { factor: [0.14, 0.16, 0.17, 1.0], useTexture: false, roughness: 0.50, metallic: 0.08 },
+  'swatch-black': { factor: [0.02, 0.02, 0.02, 1.0], useTexture: false, roughness: 0.50, metallic: 0.08 },
   'swatch-grey': { factor: [0.57, 0.58, 0.56, 1.0], useTexture: false, roughness: 0.45, metallic: 0.15 },
   'swatch-white': { factor: [0.96, 0.96, 0.96, 1.0], useTexture: false, roughness: 0.35, metallic: 0.05 },
   'swatch-cherry': { factor: [0.84, 0.67, 0.42, 1.0], useTexture: true, roughness: 0.45, metallic: 0.05 }

@@ -15,6 +15,8 @@ import CloseJobModal from './components/CloseJobModal.vue'
 import ExtendDeadlineModal from './components/ExtendDeadlineModal.vue'
 import CandidateModal from './components/CandidateModal.vue'
 import SendEmailModal from './components/SendEmailModal.vue'
+import RequestSocmedModal from './components/RequestSocmedModal.vue'
+import type { JobPosting } from './types/career.types'
 
 const {
   activeTab,
@@ -71,6 +73,24 @@ const {
 } = useCareers()
 
 const candidateModalRef = ref<any>(null)
+
+// ─── REQUEST KONTEN SOSMED (HR -> MEDSOS) ────────────────────
+const isRequestSocmedOpen = ref(false)
+const jobForSocmed = ref<JobPosting | null>(null)
+
+function openRequestSocmed(job: JobPosting) {
+  jobForSocmed.value = job
+  isRequestSocmedOpen.value = true
+}
+
+function handleSocmedSuccess(msg: string) {
+  noticeMessage.value = msg
+  setTimeout(() => {
+    if (noticeMessage.value === msg) {
+      noticeMessage.value = null
+    }
+  }, 6000)
+}
 
 // ─── EMAIL NOTIFICATION CHIME & REALTIME DETECTION ──────────
 const isSoundEnabled = ref(true)
@@ -627,6 +647,7 @@ watch(jobs, (newJobs) => {
         @close-job="openCloseJobModal"
         @extend-deadline="openExtendModal"
         @view-applicants="handleViewJobApplicants"
+        @request-socmed="openRequestSocmed"
       />
     </div>
 
@@ -838,6 +859,14 @@ watch(jobs, (newJobs) => {
       :candidate="candidateForEmail"
       @close="isEmailModalOpen = false"
       @sent="handleEmailSent"
+    />
+
+    <!-- 7. Request Socmed Modal (HR to Socmed) -->
+    <RequestSocmedModal 
+      :is-open="isRequestSocmedOpen"
+      :job="jobForSocmed"
+      @close="isRequestSocmedOpen = false"
+      @success="handleSocmedSuccess"
     />
 
   </div>
