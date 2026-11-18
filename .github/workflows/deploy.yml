@@ -215,6 +215,20 @@ jobs:
             ./backend/laravel/config/ \
             ${{ secrets.SSH_USERNAME }}@${{ secrets.SSH_HOST }}:/home/${{ secrets.SSH_USERNAME }}/laravel/config/
 
+          # Upload composer.json & composer.lock agar composer install di server tahu package terbaru
+          rsync -avz \
+            -e "ssh -o StrictHostKeyChecking=no -p ${{ secrets.SSH_PORT }} -c aes256-gcm@openssh.com" \
+            ./backend/laravel/composer.json \
+            ./backend/laravel/composer.lock \
+            ${{ secrets.SSH_USERNAME }}@${{ secrets.SSH_HOST }}:/home/${{ secrets.SSH_USERNAME }}/laravel/
+
+      - name: 📦 Install/Update Composer Dependencies di Server
+        run: |
+          ssh -o StrictHostKeyChecking=no -p ${{ secrets.SSH_PORT }} -c aes256-gcm@openssh.com ${{ secrets.SSH_USERNAME }}@${{ secrets.SSH_HOST }} \
+            "cd /home/${{ secrets.SSH_USERNAME }}/laravel && \
+             composer install --no-dev --optimize-autoloader --no-interaction --prefer-dist 2>&1 | tail -20 && \
+             echo '✅ Composer install selesai'"
+
       - name: Deploy Static Media Assets (Assets, Images, Fonts, Root Favicons)
         run: |
           rsync -avz \
