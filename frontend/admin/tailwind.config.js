@@ -15,6 +15,15 @@ export default {
           charcoal: '#17212B',
           navy: '#0E1726',
         },
+        // Design tokens: brand vs status colors
+        // Brand CTA: use kencana.red — only for primary action buttons
+        // Status colors: use these for data-driven status only
+        status: {
+          danger:  '#dc2626', // red-600  — overdue, error, critical
+          warning: '#d97706', // amber-600 — needs attention
+          success: '#059669', // emerald-600 — done, achieved
+          neutral: '#64748b', // slate-500 — inactive, default
+        },
         wp: {
           dark: '#1d2327',
           sidebar: '#1d2327',

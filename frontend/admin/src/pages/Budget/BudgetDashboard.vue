@@ -104,10 +104,10 @@ function formatCompact(val: number | null | undefined): string {
 }
 
 function getSerapanBadgeClass(rate: number) {
-  if (rate >= 95) return 'bg-rose-100 text-rose-800 dark:bg-rose-950/50 dark:text-rose-300'
-  if (rate >= 75) return 'bg-amber-100 text-amber-800 dark:bg-amber-950/50 dark:text-amber-300'
-  if (rate >= 50) return 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/50 dark:text-emerald-300'
-  return 'bg-blue-100 text-blue-800 dark:bg-blue-950/50 dark:text-blue-300'
+  if (rate >= 95) return 'bg-red-50 text-red-700 dark:bg-red-950/40 dark:text-red-300'
+  if (rate >= 75) return 'bg-amber-50 text-amber-700 dark:bg-amber-950/40 dark:text-amber-300'
+  if (rate >= 50) return 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300'
+  return 'bg-slate-50 text-slate-600 dark:bg-slate-800 dark:text-slate-400'
 }
 
 // Filtered hierarchical table based on search
@@ -160,199 +160,130 @@ const maxMonthlyVal = computed(() => {
 
 <template>
   <div class="space-y-6 pb-12">
-    <!-- Header & Top Filter Bar -->
-    <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-sm">
-      <div>
-        <div class="flex items-center gap-3">
-          <div class="p-2.5 bg-red-600/10 dark:bg-red-500/20 text-red-600 dark:text-red-400 rounded-xl">
-            <Wallet class="w-6 h-6" />
-          </div>
-          <div>
-            <h1 class="text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
-              Dashboard Budget Marketing
-            </h1>
-            <p class="text-sm text-slate-500 dark:text-slate-400">
-              Monitoring real-time alokasi, pengajuan kegiatan, realisasi invoice, dan penyerapan anggaran
-            </p>
-          </div>
-        </div>
+    <!-- Header -->
+    <div class="flex items-center gap-3 px-1">
+      <div class="p-2 bg-red-600/10 dark:bg-red-500/20 text-red-600 dark:text-red-400 rounded-xl">
+        <Wallet class="w-5 h-5" />
       </div>
-
-      <!-- Control Filters -->
-      <div class="flex flex-wrap items-center gap-2.5">
-        <!-- Basis Realisasi Switcher -->
-        <div class="inline-flex p-1 bg-slate-100 dark:bg-slate-800 rounded-xl border border-slate-200/60 dark:border-slate-700">
-          <button
-            type="button"
-            @click="selectedBasis = 'invoice'"
-            :class="[
-              'px-3 py-1.5 text-xs font-semibold rounded-lg transition-all',
-              selectedBasis === 'invoice'
-                ? 'bg-white dark:bg-slate-900 text-red-600 dark:text-red-400 shadow-sm'
-                : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
-            ]"
-          >
-            Dasar Invoice (Akrual)
-          </button>
-          <button
-            type="button"
-            @click="selectedBasis = 'payment'"
-            :class="[
-              'px-3 py-1.5 text-xs font-semibold rounded-lg transition-all',
-              selectedBasis === 'payment'
-                ? 'bg-white dark:bg-slate-900 text-red-600 dark:text-red-400 shadow-sm'
-                : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
-            ]"
-          >
-            Dasar Bayar (Kas)
-          </button>
-        </div>
-
-        <!-- Year Filter -->
-        <div class="relative">
-          <select
-            v-model="selectedYear"
-            class="appearance-none pl-3 pr-8 py-2 text-sm font-semibold rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-red-500"
-          >
-            <option v-for="y in yearOptions" :key="y" :value="y">Tahun {{ y }}</option>
-          </select>
-          <Calendar class="w-4 h-4 text-slate-400 absolute right-2.5 top-2.5 pointer-events-none" />
-        </div>
-
-        <!-- Category Filter -->
-        <div class="relative">
-          <select
-            v-model="selectedCategory"
-            class="appearance-none pl-3 pr-8 py-2 text-sm font-medium rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-red-500"
-          >
-            <option value="">Semua Divisi</option>
-            <option value="ATL">ATL (Above The Line)</option>
-            <option value="BTL">BTL (Below The Line)</option>
-            <option value="OTH">OTH (Others)</option>
-          </select>
-          <Filter class="w-4 h-4 text-slate-400 absolute right-2.5 top-2.5 pointer-events-none" />
-        </div>
-
-        <!-- Refresh Button -->
-        <button
-          type="button"
-          @click="fetchDashboard"
-          :disabled="loading"
-          class="p-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-750 transition-colors disabled:opacity-50"
-          title="Segarkan data"
-        >
-          <RefreshCw :class="['w-4 h-4', { 'animate-spin': loading }]" />
-        </button>
+      <div>
+        <h1 class="text-xl font-bold tracking-tight text-slate-900 dark:text-white">Dashboard Budget Marketing</h1>
+        <p class="text-xs text-slate-500 dark:text-slate-400">Monitoring alokasi, realisasi, dan penyerapan anggaran</p>
       </div>
     </div>
 
-    <!-- 6 KPI CARDS -->
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-4">
+    <!-- Filter Bar — satu baris rapi -->
+    <div class="flex flex-wrap items-center gap-3">
+      <!-- Tahun -->
+      <div class="relative">
+        <select
+          v-model="selectedYear"
+          class="appearance-none flex items-center gap-1.5 pl-3 pr-8 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs text-slate-700 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-red-500"
+        >
+          <option v-for="y in yearOptions" :key="y" :value="y">Tahun {{ y }}</option>
+        </select>
+        <Calendar class="w-3.5 h-3.5 text-slate-400 absolute right-2.5 top-2 pointer-events-none" />
+      </div>
+
+      <!-- Basis -->
+      <div class="relative">
+        <select
+          v-model="selectedBasis"
+          class="appearance-none flex items-center gap-1.5 pl-3 pr-8 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs text-slate-700 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-red-500"
+        >
+          <option value="invoice">Invoice (Akrual)</option>
+          <option value="payment">Pembayaran (Kas)</option>
+        </select>
+        <BarChart3 class="w-3.5 h-3.5 text-slate-400 absolute right-2.5 top-2 pointer-events-none" />
+      </div>
+
+      <!-- Kategori/Divisi -->
+      <div class="relative">
+        <select
+          v-model="selectedCategory"
+          class="appearance-none flex items-center gap-1.5 pl-3 pr-8 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs text-slate-700 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-red-500"
+        >
+          <option value="">Semua Divisi</option>
+          <option value="ATL">ATL (Above The Line)</option>
+          <option value="BTL">BTL (Below The Line)</option>
+          <option value="OTH">OTH (Others)</option>
+        </select>
+        <Filter class="w-3.5 h-3.5 text-slate-400 absolute right-2.5 top-2 pointer-events-none" />
+      </div>
+
+      <!-- Search -->
+      <div class="relative">
+        <Search class="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-2 pointer-events-none" />
+        <input
+          v-model="searchQuery"
+          type="text"
+          placeholder="Cari divisi atau program..."
+          class="pl-8 pr-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs text-slate-700 dark:text-slate-200 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-red-500 w-52"
+        />
+      </div>
+
+      <!-- Refresh -->
+      <button
+        type="button"
+        @click="fetchDashboard"
+        :disabled="loading"
+        class="p-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-500 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors disabled:opacity-50"
+        title="Segarkan data"
+      >
+        <RefreshCw :class="['w-3.5 h-3.5', { 'animate-spin': loading }]" />
+      </button>
+    </div>
+
+    <!-- 5 KPI CARDS -->
+    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
       <!-- 1. Budget Tahunan -->
-      <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200/80 dark:border-slate-800 shadow-sm relative overflow-hidden group">
-        <div class="flex items-center justify-between mb-2">
-          <span class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Budget Tahunan</span>
-          <div class="p-2 bg-blue-50 dark:bg-blue-950/40 text-blue-600 dark:text-blue-400 rounded-xl">
-            <CircleDollarSign class="w-4 h-4" />
-          </div>
-        </div>
-        <div class="text-xl font-bold text-slate-900 dark:text-white tracking-tight">
-          {{ formatCompact(dashboardData?.kpis.budget_annual) }}
-        </div>
-        <div class="mt-1 flex items-center text-xs text-slate-500 dark:text-slate-400">
-          <span>Plan: {{ formatCompact(dashboardData?.kpis.budget_plan) }}</span>
-        </div>
-        <div class="absolute bottom-0 left-0 right-0 h-1 bg-blue-500/20 group-hover:bg-blue-500 transition-colors"></div>
+      <div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200/80 dark:border-slate-800 p-4">
+        <p class="text-[11px] text-slate-400 uppercase tracking-wide mb-1">Budget Tahunan</p>
+        <p class="text-xl font-extrabold text-slate-900 dark:text-white">{{ formatCompact(dashboardData?.kpis.budget_annual) }}</p>
+        <p class="text-[11px] text-slate-400 mt-1">{{ selectedYear }}</p>
       </div>
 
       <!-- 2. Realisasi -->
-      <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200/80 dark:border-slate-800 shadow-sm relative overflow-hidden group">
-        <div class="flex items-center justify-between mb-2">
-          <span class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Realisasi ({{ selectedBasis === 'invoice' ? 'Akrual' : 'Kas' }})</span>
-          <div class="p-2 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-600 dark:text-emerald-400 rounded-xl">
-            <TrendingUp class="w-4 h-4" />
-          </div>
-        </div>
-        <div class="text-xl font-bold text-emerald-600 dark:text-emerald-400 tracking-tight">
-          {{ formatCompact(dashboardData?.kpis.realization) }}
-        </div>
-        <div class="mt-1 flex items-center text-xs text-slate-500 dark:text-slate-400">
-          <span>{{ selectedBasis === 'invoice' ? 'Total DPP Tagihan' : 'Kas Dikeluarkan' }}</span>
-        </div>
-        <div class="absolute bottom-0 left-0 right-0 h-1 bg-emerald-500/20 group-hover:bg-emerald-500 transition-colors"></div>
+      <div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200/80 dark:border-slate-800 p-4">
+        <p class="text-[11px] text-slate-400 uppercase tracking-wide mb-1">
+          Realisasi
+          <span
+            class="ml-1 inline-block cursor-help"
+            :title="selectedBasis === 'invoice' ? 'Dasar akrual: Total DPP invoice masuk pada periode berjalan' : 'Dasar kas: Total pembayaran yang sudah benar-benar keluar'"
+          >ⓘ</span>
+        </p>
+        <p class="text-xl font-extrabold text-emerald-600 dark:text-emerald-400">{{ formatCompact(dashboardData?.kpis.realization) }}</p>
+        <p class="text-[11px] text-slate-400 mt-1">{{ selectedBasis === 'invoice' ? 'Akrual' : 'Kas' }}</p>
       </div>
 
-      <!-- 3. Serapan Budget -->
-      <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200/80 dark:border-slate-800 shadow-sm relative overflow-hidden group">
-        <div class="flex items-center justify-between mb-2">
-          <span class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Serapan Budget</span>
-          <div class="p-2 bg-violet-50 dark:bg-violet-950/40 text-violet-600 dark:text-violet-400 rounded-xl">
-            <Percent class="w-4 h-4" />
-          </div>
-        </div>
-        <div class="text-xl font-bold text-slate-900 dark:text-white tracking-tight">
-          {{ dashboardData?.kpis.absorption_rate ?? 0 }}%
-        </div>
-        <!-- Mini progress bar -->
-        <div class="mt-2 w-full bg-slate-100 dark:bg-slate-800 h-1.5 rounded-full overflow-hidden">
-          <div
-            class="h-full rounded-full transition-all duration-500"
-            :class="(dashboardData?.kpis.absorption_rate ?? 0) > 90 ? 'bg-amber-500' : 'bg-violet-600'"
-            :style="{ width: `${Math.min(dashboardData?.kpis.absorption_rate ?? 0, 100)}%` }"
-          ></div>
-        </div>
-        <div class="absolute bottom-0 left-0 right-0 h-1 bg-violet-500/20 group-hover:bg-violet-500 transition-colors"></div>
+      <!-- 3. Serapan % -->
+      <div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200/80 dark:border-slate-800 p-4">
+        <p class="text-[11px] text-slate-400 uppercase tracking-wide mb-1">Serapan</p>
+        <p class="text-xl font-extrabold text-slate-900 dark:text-white">{{ dashboardData?.kpis.absorption_rate ?? 0 }}%</p>
+        <span
+          class="inline-block mt-1 text-[10px] font-medium px-2 py-0.5 rounded-full"
+          :class="getSerapanBadgeClass(dashboardData?.kpis.absorption_rate ?? 0)"
+        >
+          {{ (dashboardData?.kpis.absorption_rate ?? 0) >= 95 ? 'Hampir Habis' : (dashboardData?.kpis.absorption_rate ?? 0) >= 75 ? 'Perhatian' : (dashboardData?.kpis.absorption_rate ?? 0) >= 50 ? 'Normal' : 'Rendah' }}
+        </span>
       </div>
 
       <!-- 4. Sisa Budget -->
-      <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200/80 dark:border-slate-800 shadow-sm relative overflow-hidden group">
-        <div class="flex items-center justify-between mb-2">
-          <span class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Sisa Budget</span>
-          <div class="p-2 bg-amber-50 dark:bg-amber-950/40 text-amber-600 dark:text-amber-400 rounded-xl">
-            <Layers class="w-4 h-4" />
-          </div>
-        </div>
-        <div class="text-xl font-bold tracking-tight" :class="(dashboardData?.kpis.remaining_budget ?? 0) < 0 ? 'text-rose-600' : 'text-slate-900 dark:text-white'">
+      <div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200/80 dark:border-slate-800 p-4">
+        <p class="text-[11px] text-slate-400 uppercase tracking-wide mb-1">Sisa Budget</p>
+        <p
+          class="text-xl font-extrabold"
+          :class="(dashboardData?.kpis.remaining_budget ?? 0) < 0 ? 'text-red-600 dark:text-red-400' : 'text-slate-900 dark:text-white'"
+        >
           {{ formatCompact(dashboardData?.kpis.remaining_budget) }}
-        </div>
-        <div class="mt-1 flex items-center text-xs text-slate-500 dark:text-slate-400">
-          <span>Dari pagu disetujui</span>
-        </div>
-        <div class="absolute bottom-0 left-0 right-0 h-1 bg-amber-500/20 group-hover:bg-amber-500 transition-colors"></div>
+        </p>
+        <p class="text-[11px] text-slate-400 mt-1">Dari pagu disetujui</p>
       </div>
 
-      <!-- 5. Selisih vs Rencana -->
-      <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200/80 dark:border-slate-800 shadow-sm relative overflow-hidden group">
-        <div class="flex items-center justify-between mb-2">
-          <span class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Selisih vs Plan</span>
-          <div class="p-2 bg-sky-50 dark:bg-sky-950/40 text-sky-600 dark:text-sky-400 rounded-xl">
-            <BarChart3 class="w-4 h-4" />
-          </div>
-        </div>
-        <div class="text-xl font-bold tracking-tight" :class="(dashboardData?.kpis.variance_vs_plan ?? 0) > 0 ? 'text-rose-600' : 'text-emerald-600 dark:text-emerald-400'">
-          {{ (dashboardData?.kpis.variance_vs_plan ?? 0) > 0 ? '+' : '' }}{{ formatCompact(dashboardData?.kpis.variance_vs_plan) }}
-        </div>
-        <div class="mt-1 flex items-center text-xs text-slate-500 dark:text-slate-400">
-          <span>{{ (dashboardData?.kpis.variance_vs_plan ?? 0) > 0 ? 'Realisasi > Rencana' : 'Dalam batas rencana' }}</span>
-        </div>
-        <div class="absolute bottom-0 left-0 right-0 h-1 bg-sky-500/20 group-hover:bg-sky-500 transition-colors"></div>
-      </div>
-
-      <!-- 6. Outstanding Invoice -->
-      <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200/80 dark:border-slate-800 shadow-sm relative overflow-hidden group">
-        <div class="flex items-center justify-between mb-2">
-          <span class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Outstanding Tagihan</span>
-          <div class="p-2 bg-rose-50 dark:bg-rose-950/40 text-rose-600 dark:text-rose-400 rounded-xl">
-            <Receipt class="w-4 h-4" />
-          </div>
-        </div>
-        <div class="text-xl font-bold text-rose-600 dark:text-rose-400 tracking-tight">
-          {{ formatCompact(dashboardData?.kpis.outstanding_invoice) }}
-        </div>
-        <div class="mt-1 flex items-center text-xs text-slate-500 dark:text-slate-400">
-          <span>Tagihan belum lunas</span>
-        </div>
-        <div class="absolute bottom-0 left-0 right-0 h-1 bg-rose-500/20 group-hover:bg-rose-500 transition-colors"></div>
+      <!-- 5. Outstanding Invoice -->
+      <div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200/80 dark:border-slate-800 p-4">
+        <p class="text-[11px] text-slate-400 uppercase tracking-wide mb-1">Outstanding Tagihan</p>
+        <p class="text-xl font-extrabold text-rose-600 dark:text-rose-400">{{ formatCompact(dashboardData?.kpis.outstanding_invoice) }}</p>
+        <p class="text-[11px] text-slate-400 mt-1">Belum lunas</p>
       </div>
     </div>
 
@@ -361,13 +292,13 @@ const maxMonthlyVal = computed(() => {
       <div
         v-for="(qData, qKey) in dashboardData?.charts.quarters"
         :key="qKey"
-        class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200/80 dark:border-slate-800 shadow-sm"
+        class="bg-white dark:bg-slate-900 rounded-xl p-4 border border-slate-200/80 dark:border-slate-800"
       >
         <div class="flex items-center justify-between mb-2">
           <span class="font-bold text-sm text-slate-900 dark:text-white">{{ qKey }}</span>
           <span
             :class="[
-              'text-xs font-semibold px-2 py-0.5 rounded-full',
+              'text-[10px] font-medium px-2 py-0.5 rounded-full',
               getSerapanBadgeClass(qData.plan > 0 ? Math.round((qData.actual / qData.plan) * 100) : 0)
             ]"
           >
@@ -381,10 +312,10 @@ const maxMonthlyVal = computed(() => {
           </div>
           <div class="flex justify-between text-slate-500 dark:text-slate-400">
             <span>Realisasi:</span>
-            <span class="font-bold text-emerald-600 dark:text-emerald-400">{{ formatCompact(qData.actual) }}</span>
+            <span class="font-semibold text-emerald-600 dark:text-emerald-400">{{ formatCompact(qData.actual) }}</span>
           </div>
         </div>
-        <div class="mt-3 w-full bg-slate-100 dark:bg-slate-800 h-2 rounded-full overflow-hidden">
+        <div class="mt-3 w-full bg-slate-100 dark:bg-slate-800 h-1.5 rounded-full overflow-hidden">
           <div
             class="h-full bg-red-600 rounded-full"
             :style="{ width: `${Math.min(qData.plan > 0 ? (qData.actual / qData.plan) * 100 : 0, 100)}%` }"
@@ -396,20 +327,20 @@ const maxMonthlyVal = computed(() => {
     <!-- CHARTS / VISUALIZATIONS SECTION -->
     <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
       <!-- Monthly Plan vs Realization Bar Visualization -->
-      <div class="lg:col-span-2 bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200/80 dark:border-slate-800 shadow-sm">
+      <div class="lg:col-span-2 bg-white dark:bg-slate-900 rounded-xl p-5 border border-slate-200/80 dark:border-slate-800">
         <div class="flex items-center justify-between mb-6">
           <div>
-            <h2 class="text-base font-bold text-slate-900 dark:text-white">Rencana vs Realisasi Bulanan</h2>
-            <p class="text-xs text-slate-500 dark:text-slate-400">Perbandingan target rencana pengeluaran dengan realisasi {{ selectedBasis }}</p>
+            <h2 class="text-sm font-bold text-slate-900 dark:text-white">Rencana vs Realisasi Bulanan</h2>
+            <p class="text-[11px] text-slate-400">Perbandingan target rencana pengeluaran dengan realisasi {{ selectedBasis }}</p>
           </div>
           <div class="flex items-center gap-4 text-xs">
             <div class="flex items-center gap-1.5">
               <span class="w-3 h-3 rounded bg-slate-300 dark:bg-slate-700 inline-block"></span>
-              <span class="text-slate-600 dark:text-slate-400">Rencana</span>
+              <span class="text-slate-500 dark:text-slate-400">Rencana</span>
             </div>
             <div class="flex items-center gap-1.5">
               <span class="w-3 h-3 rounded bg-red-600 inline-block"></span>
-              <span class="text-slate-600 dark:text-slate-400">Realisasi</span>
+              <span class="text-slate-500 dark:text-slate-400">Realisasi</span>
             </div>
           </div>
         </div>
@@ -442,40 +373,40 @@ const maxMonthlyVal = computed(() => {
               ></div>
             </div>
 
-            <span class="text-[11px] font-medium text-slate-600 dark:text-slate-400">{{ label }}</span>
+            <span class="text-[11px] font-medium text-slate-500 dark:text-slate-400">{{ label }}</span>
           </div>
         </div>
       </div>
 
       <!-- Categories Alokasi Summary -->
-      <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200/80 dark:border-slate-800 shadow-sm flex flex-col justify-between">
+      <div class="bg-white dark:bg-slate-900 rounded-xl p-5 border border-slate-200/80 dark:border-slate-800 flex flex-col justify-between">
         <div>
-          <div class="flex items-center justify-between mb-4">
-            <h2 class="text-base font-bold text-slate-900 dark:text-white">Alokasi per Divisi</h2>
+          <div class="flex items-center justify-between mb-3">
+            <h2 class="text-sm font-bold text-slate-900 dark:text-white">Alokasi per Divisi</h2>
             <PieChart class="w-4 h-4 text-slate-400" />
           </div>
-          <p class="text-xs text-slate-500 dark:text-slate-400 mb-4">Ringkasan pagu budget dan tingkat penyerapan tiap divisi marketing</p>
+          <p class="text-[11px] text-slate-400 mb-4">Ringkasan pagu budget dan tingkat penyerapan tiap divisi marketing</p>
 
-          <div class="space-y-4">
+          <div class="space-y-3">
             <div
               v-for="cat in dashboardData?.charts.categories"
               :key="cat.category_id"
-              class="p-3.5 rounded-xl border border-slate-100 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-800/40"
+              class="p-3 rounded-xl border border-slate-100 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-800/40"
             >
               <div class="flex items-center justify-between mb-1.5">
                 <div class="flex items-center gap-2">
                   <span class="font-bold text-sm text-slate-900 dark:text-white">{{ cat.category_id }}</span>
-                  <span class="text-xs text-slate-500 dark:text-slate-400">({{ cat.category_name }})</span>
+                  <span class="text-xs text-slate-400">({{ cat.category_name }})</span>
                 </div>
-                <span :class="['text-xs font-semibold px-2 py-0.5 rounded-full', getSerapanBadgeClass(cat.absorption_rate)]">
+                <span :class="['text-[10px] font-medium px-2 py-0.5 rounded-full', getSerapanBadgeClass(cat.absorption_rate)]">
                   {{ cat.absorption_rate }}%
                 </span>
               </div>
-              <div class="flex justify-between text-xs text-slate-600 dark:text-slate-300 mb-1">
+              <div class="flex justify-between text-xs text-slate-500 dark:text-slate-400 mb-1">
                 <span>Budget: {{ formatCompact(cat.budget_approved) }}</span>
-                <span class="font-semibold text-emerald-600 dark:text-emerald-400">Realisasi: {{ formatCompact(cat.realization) }}</span>
+                <span class="font-semibold text-emerald-600 dark:text-emerald-400">Real: {{ formatCompact(cat.realization) }}</span>
               </div>
-              <div class="w-full bg-slate-200 dark:bg-slate-700 h-1.5 rounded-full overflow-hidden">
+              <div class="w-full bg-slate-200 dark:bg-slate-700 h-1 rounded-full overflow-hidden">
                 <div
                   class="h-full bg-red-600 rounded-full"
                   :style="{ width: `${Math.min(cat.absorption_rate, 100)}%` }"
@@ -485,7 +416,7 @@ const maxMonthlyVal = computed(() => {
           </div>
         </div>
 
-        <div class="mt-6 pt-4 border-t border-slate-100 dark:border-slate-800 flex justify-end">
+        <div class="mt-5 pt-4 border-t border-slate-100 dark:border-slate-800 flex justify-end">
           <router-link
             to="/budget/annual"
             class="inline-flex items-center gap-1.5 text-xs font-semibold text-red-600 dark:text-red-400 hover:underline"
@@ -497,22 +428,13 @@ const maxMonthlyVal = computed(() => {
       </div>
     </div>
 
-    <!-- HIERARCHICAL TABLE (Divisi -> Sub Divisi -> Program Kerja) -->
-    <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-sm overflow-hidden">
+    <!-- HIERARCHICAL TABLE -->
+    <div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200/80 dark:border-slate-800 overflow-hidden">
       <!-- Table Header & Search -->
-      <div class="p-5 border-b border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+      <div class="p-5 border-b border-slate-100 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <h2 class="text-base font-bold text-slate-900 dark:text-white">Rincian Hirarki Budget Marketing</h2>
-          <p class="text-xs text-slate-500 dark:text-slate-400">Klik baris Divisi atau Sub Divisi untuk melihat program kerja di bawahnya</p>
-        </div>
-        <div class="relative w-full sm:w-72">
-          <Search class="w-4 h-4 text-slate-400 absolute left-3 top-2.5" />
-          <input
-            v-model="searchQuery"
-            type="text"
-            placeholder="Cari divisi, sub divisi, atau program..."
-            class="w-full pl-9 pr-3 py-1.5 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-red-500"
-          />
+          <h2 class="text-sm font-bold text-slate-900 dark:text-white">Rincian Hirarki Budget Marketing</h2>
+          <p class="text-[11px] text-slate-400">Klik baris Divisi atau Sub Divisi untuk melihat program kerja di bawahnya</p>
         </div>
       </div>
 
@@ -520,13 +442,13 @@ const maxMonthlyVal = computed(() => {
       <div class="overflow-x-auto">
         <table class="w-full text-left border-collapse text-sm">
           <thead>
-            <tr class="bg-slate-50 dark:bg-slate-800/60 text-slate-600 dark:text-slate-400 text-xs uppercase font-semibold border-b border-slate-200 dark:border-slate-800">
-              <th class="py-3 px-4">Struktur / Nama Program</th>
-              <th class="py-3 px-4">PIC</th>
-              <th class="py-3 px-4 text-right">Budget Disetujui</th>
-              <th class="py-3 px-4 text-right">Realisasi ({{ selectedBasis }})</th>
-              <th class="py-3 px-4 text-right">Sisa Budget</th>
-              <th class="py-3 px-4 text-center">Serapan</th>
+            <tr class="bg-slate-50 dark:bg-slate-800/60 border-b border-slate-100 dark:border-slate-800">
+              <th class="py-2.5 px-4 text-[11px] uppercase tracking-wider text-slate-400">Struktur / Nama Program</th>
+              <th class="py-2.5 px-4 text-[11px] uppercase tracking-wider text-slate-400">PIC</th>
+              <th class="py-2.5 px-4 text-right text-[11px] uppercase tracking-wider text-slate-400">Budget Disetujui</th>
+              <th class="py-2.5 px-4 text-right text-[11px] uppercase tracking-wider text-slate-400">Realisasi ({{ selectedBasis }})</th>
+              <th class="py-2.5 px-4 text-right text-[11px] uppercase tracking-wider text-slate-400">Sisa Budget</th>
+              <th class="py-2.5 px-4 text-center text-[11px] uppercase tracking-wider text-slate-400">Serapan</th>
             </tr>
           </thead>
           <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
@@ -534,25 +456,25 @@ const maxMonthlyVal = computed(() => {
               <!-- LEVEL 1: Category / Divisi Row -->
               <tr
                 @click="toggleCategory(cat.category_id)"
-                class="bg-slate-100/70 dark:bg-slate-800/80 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer font-bold text-slate-900 dark:text-white transition-colors"
+                class="bg-slate-100/60 dark:bg-slate-800/60 hover:bg-slate-50/60 dark:hover:bg-slate-800/40 cursor-pointer font-bold text-slate-900 dark:text-white transition-colors"
               >
                 <td class="py-3 px-4">
                   <div class="flex items-center gap-2">
                     <component
                       :is="expandedCategories[cat.category_id] ? ChevronDown : ChevronRight"
-                      class="w-4 h-4 text-slate-500"
+                      class="w-4 h-4 text-slate-400"
                     />
                     <span class="px-2 py-0.5 text-xs rounded bg-red-600 text-white font-bold">{{ cat.category_id }}</span>
                     <span>{{ cat.category_name }}</span>
-                    <span class="text-xs font-normal text-slate-500 dark:text-slate-400">({{ cat.subcategories.length }} Sub Divisi)</span>
+                    <span class="text-xs font-normal text-slate-400">({{ cat.subcategories.length }} Sub)</span>
                   </div>
                 </td>
-                <td class="py-3 px-4 text-slate-500 dark:text-slate-400 text-xs">-</td>
+                <td class="py-3 px-4 text-slate-400 text-xs">-</td>
                 <td class="py-3 px-4 text-right font-bold">{{ formatCurrency(cat.budget_approved) }}</td>
                 <td class="py-3 px-4 text-right font-bold text-emerald-600 dark:text-emerald-400">{{ formatCurrency(cat.realization) }}</td>
                 <td class="py-3 px-4 text-right font-bold" :class="cat.remaining < 0 ? 'text-rose-600' : 'text-slate-800 dark:text-slate-200'">{{ formatCurrency(cat.remaining) }}</td>
                 <td class="py-3 px-4 text-center">
-                  <span :class="['text-xs font-semibold px-2 py-0.5 rounded-full', getSerapanBadgeClass(cat.absorption_rate)]">
+                  <span :class="['text-[10px] font-medium px-2 py-0.5 rounded-full', getSerapanBadgeClass(cat.absorption_rate)]">
                     {{ cat.absorption_rate }}%
                   </span>
                 </td>
@@ -564,7 +486,7 @@ const maxMonthlyVal = computed(() => {
                   <!-- LEVEL 2: Subcategory Row -->
                   <tr
                     @click="toggleSubcategory(sub.subcategory_id)"
-                    class="bg-slate-50/50 dark:bg-slate-850/40 hover:bg-slate-100/60 dark:hover:bg-slate-800/50 cursor-pointer text-slate-800 dark:text-slate-200 font-semibold transition-colors"
+                    class="hover:bg-slate-50/60 dark:hover:bg-slate-800/40 cursor-pointer text-slate-800 dark:text-slate-200 font-semibold transition-colors"
                   >
                     <td class="py-2.5 px-4 pl-9">
                       <div class="flex items-center gap-2">
@@ -572,9 +494,9 @@ const maxMonthlyVal = computed(() => {
                           :is="expandedSubcategories[sub.subcategory_id] ? ChevronDown : ChevronRight"
                           class="w-3.5 h-3.5 text-slate-400"
                         />
-                        <span class="font-mono text-xs text-slate-500">{{ sub.subcategory_id }}</span>
+                        <span class="font-mono text-xs text-slate-400">{{ sub.subcategory_id }}</span>
                         <span>{{ sub.subcategory_name }}</span>
-                        <span class="text-xs font-normal text-slate-400">({{ sub.programs.length }} Program)</span>
+                        <span class="text-xs font-normal text-slate-400">({{ sub.programs.length }})</span>
                       </div>
                     </td>
                     <td class="py-2.5 px-4 text-slate-400 text-xs">-</td>
@@ -582,7 +504,7 @@ const maxMonthlyVal = computed(() => {
                     <td class="py-2.5 px-4 text-right text-sm text-emerald-600 dark:text-emerald-400 font-medium">{{ formatCurrency(sub.realization) }}</td>
                     <td class="py-2.5 px-4 text-right text-sm" :class="sub.remaining < 0 ? 'text-rose-600' : 'text-slate-700 dark:text-slate-300'">{{ formatCurrency(sub.remaining) }}</td>
                     <td class="py-2.5 px-4 text-center">
-                      <span :class="['text-[11px] font-semibold px-2 py-0.5 rounded-full', getSerapanBadgeClass(sub.absorption_rate)]">
+                      <span :class="['text-[10px] font-medium px-2 py-0.5 rounded-full', getSerapanBadgeClass(sub.absorption_rate)]">
                         {{ sub.absorption_rate }}%
                       </span>
                     </td>
@@ -593,22 +515,22 @@ const maxMonthlyVal = computed(() => {
                     <tr
                       v-for="prg in sub.programs"
                       :key="prg.program_id"
-                      class="hover:bg-slate-50 dark:hover:bg-slate-800/30 text-xs text-slate-600 dark:text-slate-400 transition-colors"
+                      class="hover:bg-slate-50/60 dark:hover:bg-slate-800/40 text-xs text-slate-600 dark:text-slate-400 transition-colors"
                     >
                       <td class="py-2 px-4 pl-16">
                         <div class="flex items-center gap-2">
-                          <span class="font-mono text-[11px] px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200/60 dark:border-slate-700">
+                          <span class="font-mono text-[11px] px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 border border-slate-200/60 dark:border-slate-700">
                             {{ prg.program_id }}
                           </span>
-                          <span class="text-slate-800 dark:text-slate-200 font-medium">{{ prg.program_name }}</span>
+                          <span class="text-slate-700 dark:text-slate-300 font-medium">{{ prg.program_name }}</span>
                         </div>
                       </td>
-                      <td class="py-2 px-4 text-slate-600 dark:text-slate-400 font-medium">{{ prg.pic || '-' }}</td>
+                      <td class="py-2 px-4 text-slate-500 dark:text-slate-400 font-medium">{{ prg.pic || '-' }}</td>
                       <td class="py-2 px-4 text-right">{{ formatCurrency(prg.budget_approved) }}</td>
                       <td class="py-2 px-4 text-right text-emerald-600 dark:text-emerald-400">{{ formatCurrency(prg.realization) }}</td>
                       <td class="py-2 px-4 text-right" :class="prg.remaining < 0 ? 'text-rose-600' : ''">{{ formatCurrency(prg.remaining) }}</td>
                       <td class="py-2 px-4 text-center">
-                        <span :class="['text-[10px] font-semibold px-2 py-0.5 rounded-full', getSerapanBadgeClass(prg.absorption_rate)]">
+                        <span :class="['text-[10px] font-medium px-2 py-0.5 rounded-full', getSerapanBadgeClass(prg.absorption_rate)]">
                           {{ prg.absorption_rate }}%
                         </span>
                       </td>

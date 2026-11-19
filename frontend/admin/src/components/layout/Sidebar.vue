@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, computed } from 'vue'
+import { ref, computed, watch, onMounted } from 'vue'
 import { useRoute } from 'vue-router'
 import {
   LayoutDashboard,
@@ -15,6 +15,7 @@ import {
   Settings as SettingsIcon,
   ChevronDown,
   ChevronRight,
+  ChevronLeft,
   ShieldCheck,
   UserCheck,
   Feather,
@@ -38,7 +39,10 @@ import {
   CircleDollarSign,
   Receipt,
   FileSpreadsheet,
-  CreditCard
+  CreditCard,
+  UserCircle2,
+  PanelLeftClose,
+  PanelLeftOpen,
 } from 'lucide-vue-next'
 import { usePostStore } from '../../stores/postStore'
 import { useAuthStore } from '../../stores/authStore'
@@ -49,898 +53,586 @@ defineProps<{
 
 const emit = defineEmits<{
   (e: 'close'): void
+  (e: 'collapsed-change', val: boolean): void
 }>()
 
 const route = useRoute()
 const postStore = usePostStore()
 const authStore = useAuthStore()
 
-// State for expandable submenus
-const postsSubmenuOpen = ref(true)
-const productsOpen = ref(true)
-const socmedOpen = ref(true)
-const budgetOpen = ref(true)
+// ── Collapse state (persisted) ──────────────────────────────────────────────
+const COLLAPSE_KEY = 'kencana_sidebar_collapsed'
+const collapsed = ref(localStorage.getItem(COLLAPSE_KEY) === 'true')
 
-const isPostsActive = computed(() => {
-  return route.path.startsWith('/posts') || route.path === '/categories' || route.path === '/tags'
+function toggleCollapse() {
+  collapsed.value = !collapsed.value
+  localStorage.setItem(COLLAPSE_KEY, String(collapsed.value))
+  emit('collapsed-change', collapsed.value)
+}
+
+onMounted(() => {
+  emit('collapsed-change', collapsed.value)
 })
 
-const isSocmedActive = computed(() => {
-  return route.path.startsWith('/socmed')
+// ── Active module detection ────────────────────────────────────────────────
+// Automatically detect active module based on current route
+const activeModule = computed<'main' | 'socmed' | 'budget' | 'event'>(() => {
+  if (route.path.startsWith('/socmed')) return 'socmed'
+  if (route.path.startsWith('/budget')) return 'budget'
+  if (route.path.startsWith('/events')) return 'event'
+  return 'main'
 })
 
-const isBudgetActive = computed(() => {
-  return route.path.startsWith('/budget')
-})
+// ── Route active helpers ───────────────────────────────────────────────────
+const isPostsActive = computed(() =>
+  route.path.startsWith('/posts') || route.path === '/categories' || route.path === '/tags'
+)
 
+// ── Nav item class helper ──────────────────────────────────────────────────
+function navCls(isActive: boolean) {
+  if (isActive) {
+    return 'flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer relative bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-white border-l-2 border-[#E30613]'
+  }
+  return 'flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-medium transition-all cursor-pointer relative text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800/60 hover:text-slate-900 dark:hover:text-slate-100'
+}
+
+function iconCls(isActive: boolean) {
+  return isActive
+    ? 'w-4 h-4 text-[#E30613] dark:text-[#E30613] flex-shrink-0'
+    : 'w-4 h-4 text-slate-400 dark:text-slate-500 flex-shrink-0 group-hover:text-slate-600 dark:group-hover:text-slate-300'
+}
+
+// ── Role badge color (keep for footer) ────────────────────────────────────
 const roleBadgeColor = computed(() => {
   switch (authStore.role) {
-    case 'super_admin': return 'bg-purple-50 dark:bg-purple-950/40 text-purple-700 dark:text-purple-300 border-purple-200 dark:border-purple-800/60'
-    case 'admin': return 'bg-blue-50 dark:bg-blue-950/40 text-blue-700 dark:text-blue-300 border-blue-200 dark:border-blue-800/60'
-    case 'content_writer': return 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800/60'
-    case 'hr': return 'bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-300 border-amber-200 dark:border-amber-800/60'
-    case 'telemarketing': return 'bg-cyan-50 dark:bg-cyan-950/40 text-cyan-700 dark:text-cyan-300 border-cyan-200 dark:border-cyan-800/60'
-    case 'event_pic': return 'bg-orange-50 dark:bg-orange-950/40 text-orange-700 dark:text-orange-300 border-orange-200 dark:border-orange-800/60'
-    case 'event_marketing': return 'bg-indigo-50 dark:bg-indigo-950/40 text-indigo-700 dark:text-indigo-300 border-indigo-200 dark:border-indigo-800/60'
-    case 'event_direksi': return 'bg-red-50 dark:bg-red-950/40 text-[#E30613] dark:text-red-400 border-red-200 dark:border-red-800/60'
-    case 'social_media_analyst': return 'bg-rose-50 dark:bg-rose-950/40 text-rose-700 dark:text-rose-300 border-rose-200 dark:border-rose-800/60'
-    case 'production_team': return 'bg-sky-50 dark:bg-sky-950/40 text-sky-700 dark:text-sky-300 border-sky-200 dark:border-sky-800/60'
-    case 'budget_admin': return 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800/60'
-    case 'branding': return 'bg-violet-50 dark:bg-violet-950/40 text-violet-700 dark:text-violet-300 border-violet-200 dark:border-violet-800/60'
-    default: return 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700'
+    case 'super_admin': return 'text-purple-600 dark:text-purple-400'
+    case 'admin': return 'text-blue-600 dark:text-blue-400'
+    case 'content_writer': return 'text-emerald-600 dark:text-emerald-400'
+    case 'hr': return 'text-amber-600 dark:text-amber-400'
+    case 'telemarketing': return 'text-cyan-600 dark:text-cyan-400'
+    case 'event_pic': return 'text-orange-600 dark:text-orange-400'
+    case 'event_marketing': return 'text-indigo-600 dark:text-indigo-400'
+    case 'event_direksi': return 'text-red-600 dark:text-red-400'
+    case 'social_media_analyst': return 'text-rose-600 dark:text-rose-400'
+    case 'production_team': return 'text-sky-600 dark:text-sky-400'
+    case 'budget_admin': return 'text-emerald-600 dark:text-emerald-400'
+    case 'branding': return 'text-violet-600 dark:text-violet-400'
+    default: return 'text-slate-500 dark:text-slate-400'
   }
 })
+
+// ── Submenu state (posts/products) ────────────────────────────────────────
+const postsSubmenuOpen = ref(true)
+const productsOpen = ref(true)
 </script>
 
 <template>
   <aside
-    class="w-64 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 select-none fixed top-16 bottom-0 left-0 z-40 transition-transform duration-200 ease-in-out border-r border-slate-200/80 dark:border-slate-800 flex flex-col justify-between shadow-[2px_0_8px_rgba(0,0,0,0.02)] dark:shadow-none"
-    :class="isOpen ? 'translate-x-0' : '-translate-x-full md:translate-x-0'"
+    :class="[
+      'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 select-none fixed top-16 bottom-0 left-0 z-40 transition-all duration-200 ease-in-out border-r border-slate-200/80 dark:border-slate-800 flex flex-col shadow-[2px_0_8px_rgba(0,0,0,0.02)] dark:shadow-none',
+      collapsed ? 'w-14' : 'w-64',
+      isOpen ? 'translate-x-0' : '-translate-x-full md:translate-x-0'
+    ]"
   >
-    <!-- Navigation List -->
-    <nav class="p-3 overflow-y-auto flex-1 space-y-4">
-      <!-- Section: Utama (Website Admin Dashboard - disembunyikan untuk role Event dan Sosmed) -->
-      <div v-if="authStore.hasPermission('dashboard.view') && !authStore.isEventOnlyUser && !authStore.isSocmedOnlyUser">
-        <p class="text-[10px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 px-3 mb-1">
-          Menu Utama
-        </p>
-        <ul class="space-y-1">
-          <!-- 1. Dashboard (All Roles with permission) -->
-          <li v-if="authStore.hasPermission('dashboard.view')">
-            <router-link
-              to="/dashboard"
-              @click="emit('close')"
-              class="flex items-center space-x-2.5 px-3 py-2 rounded-xl text-xs font-medium transition-all group relative"
-              :class="route.path === '/dashboard' 
-                ? 'bg-red-50 dark:bg-red-950/40 text-[#E30613] dark:text-red-400 font-semibold' 
-                : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-800/70'"
-            >
-              <LayoutDashboard 
-                class="w-4 h-4 transition-colors" 
-                :class="route.path === '/dashboard' ? 'text-[#E30613] dark:text-red-400' : 'text-slate-400 dark:text-slate-500 group-hover:text-slate-600 dark:group-hover:text-slate-300'" 
-              />
-              <span>Dashboard</span>
-              <span
-                v-if="route.path === '/dashboard'"
-                class="absolute right-2 w-1.5 h-1.5 rounded-full bg-[#E30613]"
-              ></span>
-            </router-link>
-          </li>
-        </ul>
-      </div>
+    <!-- Navigation -->
+    <nav class="p-2 overflow-y-auto flex-1 overflow-x-hidden">
 
-      <!-- Section: Konten & Katalog -->
-      <div v-if="!authStore.isSocmedOnlyUser && (authStore.hasPermission('articles.view') || authStore.hasPermission('products.view') || authStore.hasPermission('media.view'))">
-        <p class="text-[10px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 px-3 mb-1">
-          Konten &amp; Katalog
-        </p>
-        <ul class="space-y-1">
-          <!-- 2. Posts (Parent with Submenu - Content Writer & Super Admin) -->
-          <li v-if="authStore.hasPermission('articles.view')">
+      <!-- ══ MODULE SWITCHER ══════════════════════════════════════════════ -->
+      <!-- Show only when user has access to marketing modules -->
+      <div
+        v-if="authStore.hasPermission('socmed.view') || authStore.hasPermission('budget.view') || authStore.hasPermission('events.view') || authStore.isEventOnlyUser || authStore.isSocmedOnlyUser || authStore.isBudgetOnlyUser || authStore.isSuperAdmin"
+        class="mb-3"
+      >
+        <template v-if="!collapsed">
+          <p class="nav-group-label mt-0">Modul</p>
+          <div class="flex gap-1 p-1 bg-slate-100 dark:bg-slate-800/80 rounded-xl">
+            <!-- Main (hanya untuk non-specialist) -->
+            <button
+              v-if="!authStore.isEventOnlyUser && !authStore.isSocmedOnlyUser && !authStore.isBudgetOnlyUser"
+              @click="$router.push('/dashboard')"
+              :class="[
+                'flex-1 text-[10px] font-semibold py-1.5 rounded-lg transition-all',
+                activeModule === 'main'
+                  ? 'bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-xs'
+                  : 'text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200'
+              ]"
+            >Website</button>
+
+            <button
+              v-if="authStore.hasPermission('socmed.view') || authStore.isSocmedOnlyUser || authStore.isSuperAdmin"
+              @click="$router.push('/socmed/overview')"
+              :class="[
+                'flex-1 text-[10px] font-semibold py-1.5 rounded-lg transition-all',
+                activeModule === 'socmed'
+                  ? 'bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-xs'
+                  : 'text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200'
+              ]"
+            >Sosmed</button>
+
+            <button
+              v-if="authStore.hasPermission('budget.view') || authStore.isBudgetOnlyUser || authStore.isSuperAdmin"
+              @click="$router.push('/budget/dashboard')"
+              :class="[
+                'flex-1 text-[10px] font-semibold py-1.5 rounded-lg transition-all',
+                activeModule === 'budget'
+                  ? 'bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-xs'
+                  : 'text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200'
+              ]"
+            >Budget</button>
+
+            <button
+              v-if="authStore.hasPermission('events.view') || authStore.isEventOnlyUser || authStore.isSuperAdmin"
+              @click="$router.push(authStore.isEventPic ? '/events' : '/events/dashboard')"
+              :class="[
+                'flex-1 text-[10px] font-semibold py-1.5 rounded-lg transition-all',
+                activeModule === 'event'
+                  ? 'bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-xs'
+                  : 'text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200'
+              ]"
+            >Event</button>
+          </div>
+        </template>
+
+        <!-- Collapsed: show only the active module icon indicator -->
+        <template v-else>
+          <div class="flex flex-col items-center gap-1 py-1">
             <div
-              @click="postsSubmenuOpen = !postsSubmenuOpen"
-              class="flex items-center justify-between px-3 py-2 rounded-xl text-xs font-medium transition-all cursor-pointer group"
-              :class="isPostsActive 
-                ? 'bg-red-50/60 dark:bg-red-950/30 text-[#E30613] dark:text-red-400 font-semibold' 
-                : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-800/70'"
+              v-if="activeModule !== 'main'"
+              class="w-7 h-7 rounded-lg flex items-center justify-center bg-slate-100 dark:bg-slate-800"
+              :title="activeModule === 'socmed' ? 'Sosial Media' : activeModule === 'budget' ? 'Budget' : 'Event'"
             >
-              <div class="flex items-center space-x-2.5">
-                <Pin 
-                  class="w-4 h-4 rotate-45 transition-colors" 
-                  :class="isPostsActive ? 'text-[#E30613] dark:text-red-400' : 'text-slate-400 dark:text-slate-500 group-hover:text-slate-600 dark:group-hover:text-slate-300'"
-                />
-                <span>Artikel Edukasi</span>
-              </div>
-              <div class="flex items-center space-x-1.5">
-                <span class="bg-slate-100 dark:bg-slate-800 group-hover:bg-slate-200 dark:group-hover:bg-slate-700 text-[10px] px-1.5 py-0.5 rounded-full text-slate-600 dark:text-slate-300 font-semibold transition-colors">
-                  {{ postStore.posts.length }}
-                </span>
-                <ChevronDown v-if="postsSubmenuOpen" class="w-3.5 h-3.5 text-slate-400 dark:text-slate-500" />
-                <ChevronRight v-else class="w-3.5 h-3.5 text-slate-400 dark:text-slate-500" />
-              </div>
+              <Share2 v-if="activeModule === 'socmed'" class="w-3.5 h-3.5 text-rose-600" />
+              <Wallet v-else-if="activeModule === 'budget'" class="w-3.5 h-3.5 text-emerald-600" />
+              <CalendarCheck v-else class="w-3.5 h-3.5 text-indigo-600" />
             </div>
-
-            <!-- Submenu -->
-            <ul v-show="postsSubmenuOpen" class="border-l-2 border-red-100 dark:border-red-950/60 ml-4 pl-2 space-y-0.5 mt-1">
-              <li>
-                <router-link
-                  to="/posts"
-                  @click="emit('close')"
-                  class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors"
-                  :class="route.path === '/posts' 
-                    ? 'text-[#E30613] dark:text-red-400 font-semibold bg-red-50/80 dark:bg-red-950/40' 
-                    : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-800/70'"
-                >
-                  Semua Artikel
-                </router-link>
-              </li>
-              <li v-if="authStore.hasPermission('articles.create')">
-                <router-link
-                  to="/posts/new"
-                  @click="emit('close')"
-                  class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors"
-                  :class="route.path === '/posts/new' 
-                    ? 'text-[#E30613] dark:text-red-400 font-semibold bg-red-50/80 dark:bg-red-950/40' 
-                    : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-800/70'"
-                >
-                  + Tulis Artikel Baru
-                </router-link>
-              </li>
-              <li v-if="authStore.hasPermission('articles.view')">
-                <router-link
-                  to="/categories"
-                  @click="emit('close')"
-                  class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors"
-                  :class="(route.path === '/categories' || route.path === '/posts/categories') 
-                    ? 'text-[#E30613] dark:text-red-400 font-semibold bg-red-50/80 dark:bg-red-950/40' 
-                    : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-800/70'"
-                >
-                  Kategori
-                </router-link>
-              </li>
-              <li v-if="authStore.hasPermission('articles.view')">
-                <router-link
-                  to="/tags"
-                  @click="emit('close')"
-                  class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors"
-                  :class="(route.path === '/tags' || route.path === '/posts/tags') 
-                    ? 'text-[#E30613] dark:text-red-400 font-semibold bg-red-50/80 dark:bg-red-950/40' 
-                    : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-800/70'"
-                >
-                  Tag
-                </router-link>
-              </li>
-            </ul>
-          </li>
-
-          <!-- 3. Products (Admin & Super Admin) -->
-          <li v-if="authStore.hasPermission('products.view')">
-            <div
-              class="flex items-center justify-between px-3 py-2 rounded-xl text-xs font-medium transition-all cursor-pointer group"
-              :class="route.path.startsWith('/products') 
-                ? 'bg-red-50/60 dark:bg-red-950/30 text-[#E30613] dark:text-red-400 font-semibold' 
-                : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-800/70'"
-              @click="productsOpen = !productsOpen"
-            >
-              <div class="flex items-center space-x-2.5">
-                <Package 
-                  class="w-4 h-4 transition-colors" 
-                  :class="route.path.startsWith('/products') ? 'text-[#E30613] dark:text-red-400' : 'text-slate-400 dark:text-slate-500 group-hover:text-slate-600 dark:group-hover:text-slate-300'"
-                />
-                <span>Produk SNI</span>
-              </div>
-              <ChevronDown v-if="productsOpen" class="w-3.5 h-3.5 text-slate-400 dark:text-slate-500" />
-              <ChevronRight v-else class="w-3.5 h-3.5 text-slate-400 dark:text-slate-500" />
+            <div v-else class="w-7 h-7 rounded-lg flex items-center justify-center bg-slate-100 dark:bg-slate-800" title="Website Admin">
+              <LayoutDashboard class="w-3.5 h-3.5 text-slate-500" />
             </div>
-
-            <!-- Submenu -->
-            <ul v-show="productsOpen" class="border-l-2 border-red-100 dark:border-red-950/60 ml-4 pl-2 space-y-0.5 mt-1">
-              <li>
-                <router-link
-                  to="/products"
-                  @click="emit('close')"
-                  class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors"
-                  :class="route.path === '/products' 
-                    ? 'text-[#E30613] dark:text-red-400 font-semibold bg-red-50/80 dark:bg-red-950/40' 
-                    : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-800/70'"
-                >
-                  Semua Produk
-                </router-link>
-              </li>
-              <li>
-                <router-link
-                  to="/products/categories"
-                  @click="emit('close')"
-                  class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors"
-                  :class="route.path === '/products/categories' 
-                    ? 'text-[#E30613] dark:text-red-400 font-semibold bg-red-50/80 dark:bg-red-950/40' 
-                    : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-800/70'"
-                >
-                  Kategori Produk
-                </router-link>
-              </li>
-            </ul>
-          </li>
-
-          <!-- 6. Media (Admin, Super Admin, Content Writer) -->
-          <li v-if="authStore.hasPermission('media.view')">
-            <router-link
-              to="/media"
-              @click="emit('close')"
-              class="flex items-center space-x-2.5 px-3 py-2 rounded-xl text-xs font-medium transition-all group relative"
-              :class="route.path === '/media' 
-                ? 'bg-red-50 dark:bg-red-950/40 text-[#E30613] dark:text-red-400 font-semibold' 
-                : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-800/70'"
-            >
-              <ImageIcon 
-                class="w-4 h-4 transition-colors" 
-                :class="route.path === '/media' ? 'text-[#E30613] dark:text-red-400' : 'text-slate-400 dark:text-slate-500 group-hover:text-slate-600 dark:group-hover:text-slate-300'"
-              />
-              <span>Pustaka Media</span>
-              <span
-                v-if="route.path === '/media'"
-                class="absolute right-2 w-1.5 h-1.5 rounded-full bg-[#E30613]"
-              ></span>
-            </router-link>
-          </li>
-        </ul>
+          </div>
+        </template>
       </div>
 
-      <!-- Section: Operasional -->
-      <div v-if="!authStore.isSocmedOnlyUser && (authStore.hasPermission('careers.view') || authStore.hasPermission('branches.view') || authStore.hasPermission('estimations.view') || authStore.hasPermission('subscribers.view') || authStore.hasRole(['super_admin', 'admin']))">
-        <p class="text-[10px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 px-3 mb-1">
-          Operasional
-        </p>
-        <ul class="space-y-1">
-          <!-- 4. Careers (HR & Super Admin) -->
-          <li v-if="authStore.hasPermission('careers.view')">
-            <router-link
-              to="/careers"
-              @click="emit('close')"
-              class="flex items-center space-x-2.5 px-3 py-2 rounded-xl text-xs font-medium transition-all group relative"
-              :class="route.path === '/careers' 
-                ? 'bg-red-50 dark:bg-red-950/40 text-[#E30613] dark:text-red-400 font-semibold' 
-                : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-800/70'"
-            >
-              <Briefcase 
-                class="w-4 h-4 transition-colors" 
-                :class="route.path === '/careers' ? 'text-[#E30613] dark:text-red-400' : 'text-slate-400 dark:text-slate-500 group-hover:text-slate-600 dark:group-hover:text-slate-300'"
-              />
-              <span>Karir &amp; Rekrutmen</span>
-              <span
-                v-if="route.path === '/careers'"
-                class="absolute right-2 w-1.5 h-1.5 rounded-full bg-[#E30613]"
-              ></span>
-            </router-link>
+      <!-- ══ SOSIAL MEDIA MENU ═════════════════════════════════════════════ -->
+      <div v-if="activeModule === 'socmed' && (authStore.hasPermission('socmed.view') || authStore.isSuperAdmin || authStore.isSocialMediaAnalyst || authStore.isProductionTeam)">
+        <ul class="space-y-0.5">
+
+          <!-- Group: Konten -->
+          <li v-if="!collapsed">
+            <p class="nav-group-label mt-1">Konten</p>
           </li>
 
-          <!-- 5. Jaringan Cabang (Admin & Super Admin) -->
-          <li v-if="authStore.hasPermission('branches.view') || authStore.hasRole(['super_admin', 'admin'])">
-            <router-link
-              to="/branches"
-              @click="emit('close')"
-              class="flex items-center space-x-2.5 px-3 py-2 rounded-xl text-xs font-medium transition-all group relative"
-              :class="route.path === '/branches' 
-                ? 'bg-red-50 dark:bg-red-950/40 text-[#E30613] dark:text-red-400 font-semibold' 
-                : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-800/70'"
-            >
-              <MapPin 
-                class="w-4 h-4 transition-colors" 
-                :class="route.path === '/branches' ? 'text-[#E30613] dark:text-red-400' : 'text-slate-400 dark:text-slate-500 group-hover:text-slate-600 dark:group-hover:text-slate-300'"
-              />
-              <span>Jaringan Cabang</span>
-              <span
-                v-if="route.path === '/branches'"
-                class="absolute right-2 w-1.5 h-1.5 rounded-full bg-[#E30613]"
-              ></span>
-            </router-link>
-          </li>
-
-          <!-- Estimasi & Leads (Telemarketing, Admin, Super Admin) -->
-          <li v-if="authStore.hasPermission('estimations.view') || authStore.hasRole(['super_admin', 'admin'])">
-            <router-link
-              to="/estimations"
-              @click="emit('close')"
-              class="flex items-center space-x-2.5 px-3 py-2 rounded-xl text-xs font-medium transition-all group relative"
-              :class="route.path === '/estimations' 
-                ? 'bg-red-50 dark:bg-red-950/40 text-[#E30613] dark:text-red-400 font-semibold' 
-                : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-800/70'"
-            >
-              <Calculator 
-                class="w-4 h-4 transition-colors" 
-                :class="route.path === '/estimations' ? 'text-[#E30613] dark:text-red-400' : 'text-slate-400 dark:text-slate-500 group-hover:text-slate-600 dark:group-hover:text-slate-300'" 
-              />
-              <span>Estimasi &amp; Leads</span>
-              <span
-                v-if="route.path === '/estimations'"
-                class="absolute right-2 w-1.5 h-1.5 rounded-full bg-[#E30613]"
-              ></span>
-            </router-link>
-          </li>
-
-          <!-- Pelanggan Newsletter (Admin & Super Admin) -->
-          <li v-if="authStore.hasPermission('subscribers.view') || authStore.hasRole(['super_admin', 'admin'])">
-            <router-link
-              to="/subscribers"
-              @click="emit('close')"
-              class="flex items-center space-x-2.5 px-3 py-2 rounded-xl text-xs font-medium transition-all group relative"
-              :class="route.path === '/subscribers' 
-                ? 'bg-red-50 dark:bg-red-950/40 text-[#E30613] dark:text-red-400 font-semibold' 
-                : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-800/70'"
-            >
-              <Mail 
-                class="w-4 h-4 transition-colors" 
-                :class="route.path === '/subscribers' ? 'text-[#E30613] dark:text-red-400' : 'text-slate-400 dark:text-slate-500 group-hover:text-slate-600 dark:group-hover:text-slate-300'"
-              />
-              <span>Pelanggan Newsletter</span>
-              <span
-                v-if="route.path === '/subscribers'"
-                class="absolute right-2 w-1.5 h-1.5 rounded-full bg-[#E30613]"
-              ></span>
-            </router-link>
-          </li>
-
-          <!-- Percakapan MiCan AI (Operasional) -->
-          <li v-if="authStore.hasPermission('users.view') || authStore.hasRole(['super_admin', 'admin', 'telemarketing'])">
-            <router-link
-              to="/mican-chats"
-              @click="emit('close')"
-              class="flex items-center space-x-2.5 px-3 py-2 rounded-xl text-xs font-medium transition-all group relative"
-              :class="route.path.startsWith('/mican') 
-                ? 'bg-red-50 dark:bg-red-950/40 text-[#E30613] dark:text-red-400 font-semibold' 
-                : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-800/70'"
-            >
-              <Bot 
-                class="w-4 h-4 transition-colors" 
-                :class="route.path.startsWith('/mican') ? 'text-[#E30613] dark:text-red-400' : 'text-slate-400 dark:text-slate-500 group-hover:text-slate-600 dark:group-hover:text-slate-300'"
-              />
-              <span>Percakapan MiCan AI</span>
-              <span
-                v-if="route.path.startsWith('/mican')"
-                class="absolute right-2 w-1.5 h-1.5 rounded-full bg-[#E30613]"
-              ></span>
-            </router-link>
-          </li>
-        </ul>
-      </div>
-
-      <!-- Section: Sosial Media PT Kencana -->
-      <div v-if="authStore.hasPermission('socmed.view') || authStore.isSuperAdmin || authStore.isSocialMediaAnalyst || authStore.isProductionTeam">
-        <p class="text-[10px] font-bold uppercase tracking-wider text-rose-600 dark:text-rose-400 px-3 mb-1 flex items-center justify-between">
-          <span class="flex items-center space-x-1.5">
-            <Share2 class="w-3.5 h-3.5" />
-            <span>Sosial Media Marketing</span>
-          </span>
-          <span class="text-[9px] px-1.5 py-0.2 rounded font-mono bg-rose-100 dark:bg-rose-950/60 text-rose-600 dark:text-rose-400">Sosmed</span>
-        </p>
-        <ul class="space-y-1">
-          <!-- 1. Overview -->
           <li v-if="authStore.hasPermission('socmed.analytics') || authStore.isSuperAdmin || authStore.isSocialMediaAnalyst">
-            <router-link
-              to="/socmed/overview"
-              @click="emit('close')"
-              class="flex items-center space-x-2.5 px-3 py-2 rounded-xl text-xs font-medium transition-all group relative"
-              :class="route.path === '/socmed/overview' 
-                ? 'bg-rose-50 dark:bg-rose-950/40 text-rose-600 dark:text-rose-400 font-semibold' 
-                : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-800/70'"
-            >
-              <LayoutDashboard class="w-4 h-4 transition-colors" :class="route.path === '/socmed/overview' ? 'text-rose-600 dark:text-rose-400' : 'text-slate-400 group-hover:text-slate-600'" />
-              <span>1. Overview</span>
-              <span v-if="route.path === '/socmed/overview'" class="absolute right-2 w-1.5 h-1.5 rounded-full bg-rose-600"></span>
+            <router-link to="/socmed/overview" @click="emit('close')" :class="navCls(route.path === '/socmed/overview')" :title="collapsed ? 'Overview' : ''" class="group">
+              <LayoutDashboard :class="iconCls(route.path === '/socmed/overview')" />
+              <span v-if="!collapsed">Overview</span>
             </router-link>
           </li>
 
-          <!-- 2. Content Planning -->
           <li v-if="authStore.hasPermission('socmed.manage') || authStore.isSuperAdmin || authStore.isSocialMediaAnalyst">
-            <router-link
-              to="/socmed/planning"
-              @click="emit('close')"
-              class="flex items-center space-x-2.5 px-3 py-2 rounded-xl text-xs font-medium transition-all group relative"
-              :class="route.path === '/socmed/planning' 
-                ? 'bg-rose-50 dark:bg-rose-950/40 text-rose-600 dark:text-rose-400 font-semibold' 
-                : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-800/70'"
-            >
-              <FileText class="w-4 h-4 transition-colors" :class="route.path === '/socmed/planning' ? 'text-rose-600 dark:text-rose-400' : 'text-slate-400 group-hover:text-slate-600'" />
-              <span>2. Content Planning</span>
-              <span v-if="route.path === '/socmed/planning'" class="absolute right-2 w-1.5 h-1.5 rounded-full bg-rose-600"></span>
+            <router-link to="/socmed/planning" @click="emit('close')" :class="navCls(route.path === '/socmed/planning')" :title="collapsed ? 'Content Planning' : ''" class="group">
+              <FileText :class="iconCls(route.path === '/socmed/planning')" />
+              <span v-if="!collapsed">Content Planning</span>
             </router-link>
           </li>
 
-          <!-- 3. Request Produksi -->
           <li>
-            <router-link
-              to="/socmed/requests"
-              @click="emit('close')"
-              class="flex items-center space-x-2.5 px-3 py-2 rounded-xl text-xs font-medium transition-all group relative"
-              :class="route.path === '/socmed/requests' 
-                ? 'bg-rose-50 dark:bg-rose-950/40 text-rose-600 dark:text-rose-400 font-semibold' 
-                : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-800/70'"
-            >
-              <Layers class="w-4 h-4 transition-colors" :class="route.path === '/socmed/requests' ? 'text-rose-600 dark:text-rose-400' : 'text-slate-400 group-hover:text-slate-600'" />
-              <span>3. Request Produksi</span>
-              <span v-if="route.path === '/socmed/requests'" class="absolute right-2 w-1.5 h-1.5 rounded-full bg-rose-600"></span>
+            <router-link to="/socmed/requests" @click="emit('close')" :class="navCls(route.path === '/socmed/requests')" :title="collapsed ? 'Request Produksi' : ''" class="group">
+              <Layers :class="iconCls(route.path === '/socmed/requests')" />
+              <span v-if="!collapsed">Request Produksi</span>
             </router-link>
           </li>
 
-          <!-- 4. Kalender Konten -->
           <li>
-            <router-link
-              to="/socmed/calendar"
-              @click="emit('close')"
-              class="flex items-center space-x-2.5 px-3 py-2 rounded-xl text-xs font-medium transition-all group relative"
-              :class="route.path === '/socmed/calendar' 
-                ? 'bg-rose-50 dark:bg-rose-950/40 text-rose-600 dark:text-rose-400 font-semibold' 
-                : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-800/70'"
-            >
-              <Calendar class="w-4 h-4 transition-colors" :class="route.path === '/socmed/calendar' ? 'text-rose-600 dark:text-rose-400' : 'text-slate-400 group-hover:text-slate-600'" />
-              <span>4. Kalender Konten</span>
-              <span v-if="route.path === '/socmed/calendar'" class="absolute right-2 w-1.5 h-1.5 rounded-full bg-rose-600"></span>
+            <router-link to="/socmed/calendar" @click="emit('close')" :class="navCls(route.path === '/socmed/calendar')" :title="collapsed ? 'Kalender Konten' : ''" class="group">
+              <Calendar :class="iconCls(route.path === '/socmed/calendar')" />
+              <span v-if="!collapsed">Kalender Konten</span>
             </router-link>
           </li>
 
-          <!-- 5. Insight Konten -->
-          <li v-if="authStore.hasPermission('socmed.analytics') || authStore.isSuperAdmin || authStore.isSocialMediaAnalyst">
-            <router-link
-              to="/socmed/insights"
-              @click="emit('close')"
-              class="flex items-center space-x-2.5 px-3 py-2 rounded-xl text-xs font-medium transition-all group relative"
-              :class="route.path.startsWith('/socmed/insights') 
-                ? 'bg-rose-50 dark:bg-rose-950/40 text-rose-600 dark:text-rose-400 font-semibold' 
-                : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-800/70'"
-            >
-              <TrendingUp class="w-4 h-4 transition-colors" :class="route.path.startsWith('/socmed/insights') ? 'text-rose-600 dark:text-rose-400' : 'text-slate-400 group-hover:text-slate-600'" />
-              <span>5. Insight Konten</span>
-              <span v-if="route.path.startsWith('/socmed/insights')" class="absolute right-2 w-1.5 h-1.5 rounded-full bg-rose-600"></span>
-            </router-link>
-          </li>
-
-          <!-- 6. Analytics Akun -->
-          <li v-if="authStore.hasPermission('socmed.analytics') || authStore.isSuperAdmin || authStore.isSocialMediaAnalyst">
-            <router-link
-              to="/socmed/analytics"
-              @click="emit('close')"
-              class="flex items-center space-x-2.5 px-3 py-2 rounded-xl text-xs font-medium transition-all group relative"
-              :class="route.path === '/socmed/analytics' 
-                ? 'bg-rose-50 dark:bg-rose-950/40 text-rose-600 dark:text-rose-400 font-semibold' 
-                : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-800/70'"
-            >
-              <BarChart2 class="w-4 h-4 transition-colors" :class="route.path === '/socmed/analytics' ? 'text-rose-600 dark:text-rose-400' : 'text-slate-400 group-hover:text-slate-600'" />
-              <span>6. Analytics Akun</span>
-              <span v-if="route.path === '/socmed/analytics'" class="absolute right-2 w-1.5 h-1.5 rounded-full bg-rose-600"></span>
-            </router-link>
-          </li>
-
-          <!-- 7. Bank Ide -->
           <li>
-            <router-link
-              to="/socmed/ideas"
-              @click="emit('close')"
-              class="flex items-center space-x-2.5 px-3 py-2 rounded-xl text-xs font-medium transition-all group relative"
-              :class="route.path === '/socmed/ideas' 
-                ? 'bg-rose-50 dark:bg-rose-950/40 text-rose-600 dark:text-rose-400 font-semibold' 
-                : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-800/70'"
-            >
-              <Lightbulb class="w-4 h-4 transition-colors" :class="route.path === '/socmed/ideas' ? 'text-rose-600 dark:text-rose-400' : 'text-slate-400 group-hover:text-slate-600'" />
-              <span>7. Bank Ide</span>
-              <span v-if="route.path === '/socmed/ideas'" class="absolute right-2 w-1.5 h-1.5 rounded-full bg-rose-600"></span>
+            <router-link to="/socmed/ideas" @click="emit('close')" :class="navCls(route.path === '/socmed/ideas')" :title="collapsed ? 'Bank Ide' : ''" class="group">
+              <Lightbulb :class="iconCls(route.path === '/socmed/ideas')" />
+              <span v-if="!collapsed">Bank Ide</span>
             </router-link>
           </li>
 
-          <!-- 8. Endorsement -->
-          <li v-if="authStore.hasPermission('socmed.endorsement') || authStore.isSuperAdmin || authStore.isSocialMediaAnalyst">
-            <router-link
-              to="/socmed/endorsements"
-              @click="emit('close')"
-              class="flex items-center space-x-2.5 px-3 py-2 rounded-xl text-xs font-medium transition-all group relative"
-              :class="route.path.startsWith('/socmed/endorsements') 
-                ? 'bg-rose-50 dark:bg-rose-950/40 text-rose-600 dark:text-rose-400 font-semibold' 
-                : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-800/70'"
-            >
-              <Flame class="w-4 h-4 transition-colors" :class="route.path.startsWith('/socmed/endorsements') ? 'text-rose-600 dark:text-rose-400' : 'text-slate-400 group-hover:text-slate-600'" />
-              <span>8. Endorsement</span>
-              <span v-if="route.path.startsWith('/socmed/endorsements')" class="absolute right-2 w-1.5 h-1.5 rounded-full bg-rose-600"></span>
-            </router-link>
+          <!-- Group: Performa -->
+          <li v-if="!collapsed">
+            <p class="nav-group-label">Performa</p>
           </li>
 
-          <!-- 9. Database KOL -->
-          <li v-if="authStore.hasPermission('socmed.endorsement') || authStore.isSuperAdmin || authStore.isSocialMediaAnalyst">
-            <router-link
-              to="/socmed/kols"
-              @click="emit('close')"
-              class="flex items-center space-x-2.5 px-3 py-2 rounded-xl text-xs font-medium transition-all group relative"
-              :class="route.path === '/socmed/kols' 
-                ? 'bg-rose-50 dark:bg-rose-950/40 text-rose-600 dark:text-rose-400 font-semibold' 
-                : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-800/70'"
-            >
-              <Users class="w-4 h-4 transition-colors" :class="route.path === '/socmed/kols' ? 'text-rose-600 dark:text-rose-400' : 'text-slate-400 group-hover:text-slate-600'" />
-              <span>9. Database KOL</span>
-              <span v-if="route.path === '/socmed/kols'" class="absolute right-2 w-1.5 h-1.5 rounded-full bg-rose-600"></span>
-            </router-link>
-          </li>
-
-          <!-- 10. Laporan -->
           <li v-if="authStore.hasPermission('socmed.analytics') || authStore.isSuperAdmin || authStore.isSocialMediaAnalyst">
-            <router-link
-              to="/socmed/reports"
-              @click="emit('close')"
-              class="flex items-center space-x-2.5 px-3 py-2 rounded-xl text-xs font-medium transition-all group relative"
-              :class="route.path === '/socmed/reports' 
-                ? 'bg-rose-50 dark:bg-rose-950/40 text-rose-600 dark:text-rose-400 font-semibold' 
-                : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-800/70'"
-            >
-              <FileCheck2 class="w-4 h-4 transition-colors" :class="route.path === '/socmed/reports' ? 'text-rose-600 dark:text-rose-400' : 'text-slate-400 group-hover:text-slate-600'" />
-              <span>10. Laporan</span>
-              <span v-if="route.path === '/socmed/reports'" class="absolute right-2 w-1.5 h-1.5 rounded-full bg-rose-600"></span>
+            <router-link to="/socmed/insights" @click="emit('close')" :class="navCls(route.path.startsWith('/socmed/insights'))" :title="collapsed ? 'Insight Konten' : ''" class="group">
+              <TrendingUp :class="iconCls(route.path.startsWith('/socmed/insights'))" />
+              <span v-if="!collapsed">Insight Konten</span>
             </router-link>
           </li>
 
-          <!-- 11. Master Data -->
-          <li v-if="authStore.hasPermission('socmed.manage') || authStore.isSuperAdmin || authStore.isSocialMediaAnalyst">
-            <router-link
-              to="/socmed/master"
-              @click="emit('close')"
-              class="flex items-center space-x-2.5 px-3 py-2 rounded-xl text-xs font-medium transition-all group relative"
-              :class="route.path === '/socmed/master' 
-                ? 'bg-rose-50 dark:bg-rose-950/40 text-rose-600 dark:text-rose-400 font-semibold' 
-                : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-800/70'"
-            >
-              <FolderTree class="w-4 h-4 transition-colors" :class="route.path === '/socmed/master' ? 'text-rose-600 dark:text-rose-400' : 'text-slate-400 group-hover:text-slate-600'" />
-              <span>11. Master Data</span>
-              <span v-if="route.path === '/socmed/master'" class="absolute right-2 w-1.5 h-1.5 rounded-full bg-rose-600"></span>
+          <li v-if="authStore.hasPermission('socmed.analytics') || authStore.isSuperAdmin || authStore.isSocialMediaAnalyst">
+            <router-link to="/socmed/analytics" @click="emit('close')" :class="navCls(route.path === '/socmed/analytics')" :title="collapsed ? 'Analytics Akun' : ''" class="group">
+              <BarChart2 :class="iconCls(route.path === '/socmed/analytics')" />
+              <span v-if="!collapsed">Analytics Akun</span>
             </router-link>
           </li>
+
+          <li v-if="authStore.hasPermission('socmed.analytics') || authStore.isSuperAdmin || authStore.isSocialMediaAnalyst">
+            <router-link to="/socmed/reports" @click="emit('close')" :class="navCls(route.path === '/socmed/reports')" :title="collapsed ? 'Laporan' : ''" class="group">
+              <FileCheck2 :class="iconCls(route.path === '/socmed/reports')" />
+              <span v-if="!collapsed">Laporan</span>
+            </router-link>
+          </li>
+
+          <!-- Group: Paid -->
+          <template v-if="authStore.hasPermission('socmed.endorsement') || authStore.isSuperAdmin || authStore.isSocialMediaAnalyst">
+            <li v-if="!collapsed">
+              <p class="nav-group-label">Paid</p>
+            </li>
+            <li>
+              <router-link to="/socmed/endorsements" @click="emit('close')" :class="navCls(route.path.startsWith('/socmed/endorsements'))" :title="collapsed ? 'Endorsement' : ''" class="group">
+                <Flame :class="iconCls(route.path.startsWith('/socmed/endorsements'))" />
+                <span v-if="!collapsed">Endorsement</span>
+              </router-link>
+            </li>
+            <li>
+              <router-link to="/socmed/kols" @click="emit('close')" :class="navCls(route.path === '/socmed/kols')" :title="collapsed ? 'Database KOL' : ''" class="group">
+                <Users :class="iconCls(route.path === '/socmed/kols')" />
+                <span v-if="!collapsed">Database KOL</span>
+              </router-link>
+            </li>
+          </template>
+
+          <!-- Group: Pengaturan -->
+          <template v-if="authStore.hasPermission('socmed.manage') || authStore.isSuperAdmin || authStore.isSocialMediaAnalyst">
+            <li v-if="!collapsed">
+              <p class="nav-group-label">Pengaturan</p>
+            </li>
+            <li>
+              <router-link to="/socmed/master" @click="emit('close')" :class="navCls(route.path === '/socmed/master')" :title="collapsed ? 'Master Data' : ''" class="group">
+                <FolderTree :class="iconCls(route.path === '/socmed/master')" />
+                <span v-if="!collapsed">Master Data</span>
+              </router-link>
+            </li>
+          </template>
         </ul>
       </div>
 
-      <!-- Section: Budget Marketing Kencana -->
-      <div v-if="!authStore.isSocmedOnlyUser && !authStore.isEventOnlyUser && (authStore.hasPermission('budget.view') || authStore.isSuperAdmin || authStore.isBudgetAdmin || authStore.isBranding)">
-        <p class="text-[10px] font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400 px-3 mb-1 flex items-center justify-between">
-          <span class="flex items-center space-x-1.5">
-            <Wallet class="w-3.5 h-3.5" />
-            <span>Budget Marketing</span>
-          </span>
-          <span class="text-[9px] px-1.5 py-0.2 rounded font-mono bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300">Budget</span>
-        </p>
-        <ul class="space-y-1">
-          <!-- 1. Dashboard Budget -->
+      <!-- ══ BUDGET MARKETING MENU ═════════════════════════════════════════ -->
+      <div v-else-if="activeModule === 'budget' && (!authStore.isSocmedOnlyUser && !authStore.isEventOnlyUser && (authStore.hasPermission('budget.view') || authStore.isSuperAdmin || authStore.isBudgetAdmin || authStore.isBranding))">
+        <ul class="space-y-0.5">
+
           <li>
-            <router-link
-              to="/budget/dashboard"
-              @click="emit('close')"
-              class="flex items-center space-x-2.5 px-3 py-2 rounded-xl text-xs font-medium transition-all group relative"
-              :class="route.path === '/budget/dashboard' 
-                ? 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 font-semibold' 
-                : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-800/70'"
-            >
-              <LayoutDashboard class="w-4 h-4 transition-colors" :class="route.path === '/budget/dashboard' ? 'text-emerald-600 dark:text-emerald-400' : 'text-slate-400 group-hover:text-slate-600'" />
-              <span>1. Dashboard Budget</span>
-              <span v-if="route.path === '/budget/dashboard'" class="absolute right-2 w-1.5 h-1.5 rounded-full bg-emerald-600"></span>
+            <router-link to="/budget/dashboard" @click="emit('close')" :class="navCls(route.path === '/budget/dashboard')" :title="collapsed ? 'Dashboard Budget' : ''" class="group">
+              <LayoutDashboard :class="iconCls(route.path === '/budget/dashboard')" />
+              <span v-if="!collapsed">Dashboard Budget</span>
             </router-link>
           </li>
 
-          <!-- 2. Master Data (Divisi, Sub Divisi, Program) -->
-          <li v-if="authStore.hasPermission('budget.master') || authStore.isSuperAdmin || authStore.isBudgetAdmin">
-            <router-link
-              to="/budget/master"
-              @click="emit('close')"
-              class="flex items-center space-x-2.5 px-3 py-2 rounded-xl text-xs font-medium transition-all group relative"
-              :class="route.path === '/budget/master' 
-                ? 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 font-semibold' 
-                : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-800/70'"
-            >
-              <FolderTree class="w-4 h-4 transition-colors" :class="route.path === '/budget/master' ? 'text-emerald-600 dark:text-emerald-400' : 'text-slate-400 group-hover:text-slate-600'" />
-              <span>2. Master Data</span>
-              <span v-if="route.path === '/budget/master'" class="absolute right-2 w-1.5 h-1.5 rounded-full bg-emerald-600"></span>
-            </router-link>
+          <!-- Group: Perencanaan -->
+          <li v-if="!collapsed">
+            <p class="nav-group-label">Perencanaan</p>
           </li>
 
-          <!-- 3. Rumus Pajak -->
-          <li v-if="authStore.hasPermission('budget.master') || authStore.isSuperAdmin || authStore.isBudgetAdmin">
-            <router-link
-              to="/budget/tax-rules"
-              @click="emit('close')"
-              class="flex items-center space-x-2.5 px-3 py-2 rounded-xl text-xs font-medium transition-all group relative"
-              :class="route.path === '/budget/tax-rules' 
-                ? 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 font-semibold' 
-                : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-800/70'"
-            >
-              <Calculator class="w-4 h-4 transition-colors" :class="route.path === '/budget/tax-rules' ? 'text-emerald-600 dark:text-emerald-400' : 'text-slate-400 group-hover:text-slate-600'" />
-              <span>3. Rumus Pajak</span>
-              <span v-if="route.path === '/budget/tax-rules'" class="absolute right-2 w-1.5 h-1.5 rounded-full bg-emerald-600"></span>
-            </router-link>
-          </li>
-
-          <!-- 4. Budget Tahunan -->
           <li v-if="authStore.hasPermission('budget.plan') || authStore.isSuperAdmin || authStore.isBudgetAdmin">
-            <router-link
-              to="/budget/annual"
-              @click="emit('close')"
-              class="flex items-center space-x-2.5 px-3 py-2 rounded-xl text-xs font-medium transition-all group relative"
-              :class="route.path === '/budget/annual' 
-                ? 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 font-semibold' 
-                : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-800/70'"
-            >
-              <Layers class="w-4 h-4 transition-colors" :class="route.path === '/budget/annual' ? 'text-emerald-600 dark:text-emerald-400' : 'text-slate-400 group-hover:text-slate-600'" />
-              <span>4. Budget Tahunan</span>
-              <span v-if="route.path === '/budget/annual'" class="absolute right-2 w-1.5 h-1.5 rounded-full bg-emerald-600"></span>
+            <router-link to="/budget/annual" @click="emit('close')" :class="navCls(route.path === '/budget/annual')" :title="collapsed ? 'Budget Tahunan' : ''" class="group">
+              <Layers :class="iconCls(route.path === '/budget/annual')" />
+              <span v-if="!collapsed">Budget Tahunan</span>
             </router-link>
           </li>
 
-          <!-- 5. Pengajuan Kegiatan -->
           <li>
-            <router-link
-              to="/budget/requests"
-              @click="emit('close')"
-              class="flex items-center space-x-2.5 px-3 py-2 rounded-xl text-xs font-medium transition-all group relative"
-              :class="route.path === '/budget/requests' 
-                ? 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 font-semibold' 
-                : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-800/70'"
-            >
-              <FileCheck2 class="w-4 h-4 transition-colors" :class="route.path === '/budget/requests' ? 'text-emerald-600 dark:text-emerald-400' : 'text-slate-400 group-hover:text-slate-600'" />
-              <span>5. Pengajuan Kegiatan</span>
-              <span v-if="route.path === '/budget/requests'" class="absolute right-2 w-1.5 h-1.5 rounded-full bg-emerald-600"></span>
+            <router-link to="/budget/requests" @click="emit('close')" :class="navCls(route.path === '/budget/requests')" :title="collapsed ? 'Pengajuan Kegiatan' : ''" class="group">
+              <FileCheck2 :class="iconCls(route.path === '/budget/requests')" />
+              <span v-if="!collapsed">Pengajuan Kegiatan</span>
             </router-link>
           </li>
 
-          <!-- 6. Invoice -->
+          <!-- Group: Transaksi -->
+          <li v-if="!collapsed">
+            <p class="nav-group-label">Transaksi</p>
+          </li>
+
           <li>
-            <router-link
-              to="/budget/invoices"
-              @click="emit('close')"
-              class="flex items-center space-x-2.5 px-3 py-2 rounded-xl text-xs font-medium transition-all group relative"
-              :class="route.path === '/budget/invoices' 
-                ? 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 font-semibold' 
-                : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-800/70'"
-            >
-              <Receipt class="w-4 h-4 transition-colors" :class="route.path === '/budget/invoices' ? 'text-emerald-600 dark:text-emerald-400' : 'text-slate-400 group-hover:text-slate-600'" />
-              <span>6. Invoice Vendor</span>
-              <span v-if="route.path === '/budget/invoices'" class="absolute right-2 w-1.5 h-1.5 rounded-full bg-emerald-600"></span>
+            <router-link to="/budget/invoices" @click="emit('close')" :class="navCls(route.path === '/budget/invoices')" :title="collapsed ? 'Invoice Vendor' : ''" class="group">
+              <Receipt :class="iconCls(route.path === '/budget/invoices')" />
+              <span v-if="!collapsed">Invoice Vendor</span>
             </router-link>
           </li>
 
-          <!-- 7. Pembayaran -->
           <li v-if="authStore.hasPermission('budget.payment') || authStore.isSuperAdmin || authStore.isBudgetAdmin">
-            <router-link
-              to="/budget/payments"
-              @click="emit('close')"
-              class="flex items-center space-x-2.5 px-3 py-2 rounded-xl text-xs font-medium transition-all group relative"
-              :class="route.path === '/budget/payments' 
-                ? 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 font-semibold' 
-                : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-800/70'"
-            >
-              <CreditCard class="w-4 h-4 transition-colors" :class="route.path === '/budget/payments' ? 'text-emerald-600 dark:text-emerald-400' : 'text-slate-400 group-hover:text-slate-600'" />
-              <span>7. Pembayaran</span>
-              <span v-if="route.path === '/budget/payments'" class="absolute right-2 w-1.5 h-1.5 rounded-full bg-emerald-600"></span>
+            <router-link to="/budget/payments" @click="emit('close')" :class="navCls(route.path === '/budget/payments')" :title="collapsed ? 'Pembayaran' : ''" class="group">
+              <CreditCard :class="iconCls(route.path === '/budget/payments')" />
+              <span v-if="!collapsed">Pembayaran</span>
             </router-link>
           </li>
 
-          <!-- 8. Laporan & Export -->
           <li v-if="authStore.hasPermission('budget.export') || authStore.isSuperAdmin || authStore.isBudgetAdmin">
-            <router-link
-              to="/budget/reports"
-              @click="emit('close')"
-              class="flex items-center space-x-2.5 px-3 py-2 rounded-xl text-xs font-medium transition-all group relative"
-              :class="route.path === '/budget/reports' 
-                ? 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 font-semibold' 
-                : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-800/70'"
-            >
-              <FileSpreadsheet class="w-4 h-4 transition-colors" :class="route.path === '/budget/reports' ? 'text-emerald-600 dark:text-emerald-400' : 'text-slate-400 group-hover:text-slate-600'" />
-              <span>8. Laporan &amp; Export</span>
-              <span v-if="route.path === '/budget/reports'" class="absolute right-2 w-1.5 h-1.5 rounded-full bg-emerald-600"></span>
+            <router-link to="/budget/reports" @click="emit('close')" :class="navCls(route.path === '/budget/reports')" :title="collapsed ? 'Laporan & Export' : ''" class="group">
+              <FileSpreadsheet :class="iconCls(route.path === '/budget/reports')" />
+              <span v-if="!collapsed">Laporan &amp; Export</span>
             </router-link>
           </li>
+
+          <!-- Group: Pengaturan -->
+          <template v-if="authStore.hasPermission('budget.master') || authStore.isSuperAdmin || authStore.isBudgetAdmin">
+            <li v-if="!collapsed">
+              <p class="nav-group-label">Pengaturan</p>
+            </li>
+            <li>
+              <router-link to="/budget/master" @click="emit('close')" :class="navCls(route.path === '/budget/master')" :title="collapsed ? 'Master Data' : ''" class="group">
+                <FolderTree :class="iconCls(route.path === '/budget/master')" />
+                <span v-if="!collapsed">Master Data</span>
+              </router-link>
+            </li>
+            <li>
+              <router-link to="/budget/tax-rules" @click="emit('close')" :class="navCls(route.path === '/budget/tax-rules')" :title="collapsed ? 'Rumus Pajak' : ''" class="group">
+                <Calculator :class="iconCls(route.path === '/budget/tax-rules')" />
+                <span v-if="!collapsed">Rumus Pajak</span>
+              </router-link>
+            </li>
+          </template>
         </ul>
       </div>
 
-      <!-- Section: Event Marketing Kencana -->
-      <div v-if="!authStore.isSocmedOnlyUser && (authStore.hasPermission('events.view') || authStore.hasRole(['super_admin', 'admin', 'event_pic', 'event_marketing', 'event_direksi']))">
-        <p class="text-[10px] font-bold uppercase tracking-wider text-[#E30613] dark:text-red-400 px-3 mb-1 flex items-center justify-between">
-          <span class="flex items-center space-x-1.5">
-            <CalendarCheck class="w-3.5 h-3.5" />
-            <span>Event Marketing</span>
-          </span>
-          <span class="text-[9px] px-1.5 py-0.2 rounded font-mono bg-red-100 dark:bg-red-950/60 text-[#E30613] dark:text-red-400">Event</span>
-        </p>
-        <ul class="space-y-1">
-          <!-- 1. Dashboard Evaluasi (Sheet 04) -->
+      <!-- ══ EVENT MARKETING MENU ══════════════════════════════════════════ -->
+      <div v-else-if="activeModule === 'event' && (!authStore.isSocmedOnlyUser && (authStore.hasPermission('events.view') || authStore.hasRole(['super_admin', 'admin', 'event_pic', 'event_marketing', 'event_direksi'])))">
+        <ul class="space-y-0.5">
           <li>
-            <router-link
-              to="/events/dashboard"
-              @click="emit('close')"
-              class="flex items-center space-x-2.5 px-3 py-2 rounded-xl text-xs font-medium transition-all group relative"
-              :class="route.path === '/events/dashboard' 
-                ? 'bg-red-50 dark:bg-red-950/40 text-[#E30613] dark:text-red-400 font-semibold' 
-                : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-800/70'"
-            >
-              <Award 
-                class="w-4 h-4 transition-colors" 
-                :class="route.path === '/events/dashboard' ? 'text-[#E30613] dark:text-red-400' : 'text-slate-400 dark:text-slate-500 group-hover:text-slate-600 dark:group-hover:text-slate-300'"
-              />
-              <span>1. Dashboard Evaluasi</span>
-              <span
-                v-if="route.path === '/events/dashboard'"
-                class="absolute right-2 w-1.5 h-1.5 rounded-full bg-[#E30613]"
-              ></span>
+            <router-link to="/events/dashboard" @click="emit('close')" :class="navCls(route.path === '/events/dashboard')" :title="collapsed ? 'Dashboard Evaluasi' : ''" class="group">
+              <Award :class="iconCls(route.path === '/events/dashboard')" />
+              <span v-if="!collapsed">Dashboard Evaluasi</span>
             </router-link>
           </li>
-
-          <!-- 2. Master Daftar Event -->
           <li>
-            <router-link
-              to="/events"
-              @click="emit('close')"
-              class="flex items-center space-x-2.5 px-3 py-2 rounded-xl text-xs font-medium transition-all group relative"
-              :class="route.path === '/events' 
-                ? 'bg-red-50 dark:bg-red-950/40 text-[#E30613] dark:text-red-400 font-semibold' 
-                : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-800/70'"
-            >
-              <CalendarCheck 
-                class="w-4 h-4 transition-colors" 
-                :class="route.path === '/events' ? 'text-[#E30613] dark:text-red-400' : 'text-slate-400 dark:text-slate-500 group-hover:text-slate-600 dark:group-hover:text-slate-300'"
-              />
-              <span>2. Master Event</span>
-              <span
-                v-if="route.path === '/events'"
-                class="absolute right-2 w-1.5 h-1.5 rounded-full bg-[#E30613]"
-              ></span>
+            <router-link to="/events" @click="emit('close')" :class="navCls(route.path === '/events')" :title="collapsed ? 'Master Event' : ''" class="group">
+              <CalendarCheck :class="iconCls(route.path === '/events')" />
+              <span v-if="!collapsed">Master Event</span>
             </router-link>
           </li>
-
-          <!-- 3. Kalender Event -->
           <li>
-            <router-link
-              to="/events/calendar"
-              @click="emit('close')"
-              class="flex items-center space-x-2.5 px-3 py-2 rounded-xl text-xs font-medium transition-all group relative"
-              :class="route.path === '/events/calendar' 
-                ? 'bg-red-50 dark:bg-red-950/40 text-[#E30613] dark:text-red-400 font-semibold' 
-                : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-800/70'"
-            >
-              <Calendar 
-                class="w-4 h-4 transition-colors" 
-                :class="route.path === '/events/calendar' ? 'text-[#E30613] dark:text-red-400' : 'text-slate-400 dark:text-slate-500 group-hover:text-slate-600 dark:group-hover:text-slate-300'"
-              />
-              <span>3. Kalender Event</span>
-              <span
-                v-if="route.path === '/events/calendar'"
-                class="absolute right-2 w-1.5 h-1.5 rounded-full bg-[#E30613]"
-              ></span>
+            <router-link to="/events/calendar" @click="emit('close')" :class="navCls(route.path === '/events/calendar')" :title="collapsed ? 'Kalender Event' : ''" class="group">
+              <Calendar :class="iconCls(route.path === '/events/calendar')" />
+              <span v-if="!collapsed">Kalender Event</span>
             </router-link>
           </li>
-
-          <!-- 4. Tautan & QR Survei (Sheet 08) -->
           <li v-if="authStore.hasPermission('events.manage') || authStore.hasRole(['super_admin', 'admin', 'event_marketing'])">
-            <router-link
-              to="/events/links"
-              @click="emit('close')"
-              class="flex items-center space-x-2.5 px-3 py-2 rounded-xl text-xs font-medium transition-all group relative"
-              :class="route.path === '/events/links' 
-                ? 'bg-red-50 dark:bg-red-950/40 text-[#E30613] dark:text-red-400 font-semibold' 
-                : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-800/70'"
-            >
-              <QrCode 
-                class="w-4 h-4 transition-colors" 
-                :class="route.path === '/events/links' ? 'text-[#E30613] dark:text-red-400' : 'text-slate-400 dark:text-slate-500 group-hover:text-slate-600 dark:group-hover:text-slate-300'"
-              />
-              <span>4. Tautan &amp; QR Survei</span>
-              <span
-                v-if="route.path === '/events/links'"
-                class="absolute right-2 w-1.5 h-1.5 rounded-full bg-[#E30613]"
-              ></span>
+            <router-link to="/events/links" @click="emit('close')" :class="navCls(route.path === '/events/links')" :title="collapsed ? 'Tautan & QR Survei' : ''" class="group">
+              <QrCode :class="iconCls(route.path === '/events/links')" />
+              <span v-if="!collapsed">Tautan &amp; QR Survei</span>
             </router-link>
           </li>
         </ul>
       </div>
 
-      <!-- Section: Optimasi & Sistem -->
-      <div v-if="authStore.hasPermission('seo.analyze') || authStore.hasPermission('users.view') || authStore.hasPermission('settings.view') || authStore.hasRole(['super_admin', 'admin'])">
-        <p class="text-[10px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 px-3 mb-1">
-          Optimasi &amp; Sistem
-        </p>
-        <ul class="space-y-1">
-          <!-- 9. Kencana SEO (Content Writer & Super Admin) -->
-          <li v-if="authStore.hasPermission('seo.analyze')">
-            <router-link
-              to="/seo-audit"
-              @click="emit('close')"
-              class="flex items-center space-x-2.5 px-3 py-2 rounded-xl text-xs font-medium transition-all group relative"
-              :class="route.path === '/seo-audit' 
-                ? 'bg-red-50 dark:bg-red-950/40 text-[#E30613] dark:text-red-400 font-semibold' 
-                : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-800/70'"
-            >
-              <BarChart2 
-                class="w-4 h-4 transition-colors" 
-                :class="route.path === '/seo-audit' ? 'text-[#E30613] dark:text-red-400' : 'text-slate-400 dark:text-slate-500 group-hover:text-slate-600 dark:group-hover:text-slate-300'"
-              />
-              <span>Kencana SEO</span>
-              <span
-                v-if="route.path === '/seo-audit'"
-                class="absolute right-2 w-1.5 h-1.5 rounded-full bg-[#E30613]"
-              ></span>
+      <!-- ══ MAIN WEBSITE MENU ═════════════════════════════════════════════ -->
+      <div v-else-if="activeModule === 'main'">
+        <ul class="space-y-0.5">
+
+          <!-- Dashboard -->
+          <li v-if="authStore.hasPermission('dashboard.view') && !authStore.isEventOnlyUser && !authStore.isSocmedOnlyUser">
+            <router-link to="/dashboard" @click="emit('close')" :class="navCls(route.path === '/dashboard')" :title="collapsed ? 'Dashboard' : ''" class="group">
+              <LayoutDashboard :class="iconCls(route.path === '/dashboard')" />
+              <span v-if="!collapsed">Dashboard</span>
             </router-link>
           </li>
 
-          <!-- 10. Pengguna & Role (Admin & Super Admin) -->
-          <li v-if="authStore.hasPermission('users.view') || authStore.hasRole(['super_admin', 'admin'])">
-            <router-link
-              to="/users"
-              @click="emit('close')"
-              class="flex items-center space-x-2.5 px-3 py-2 rounded-xl text-xs font-medium transition-all group relative"
-              :class="route.path === '/users' 
-                ? 'bg-red-50 dark:bg-red-950/40 text-[#E30613] dark:text-red-400 font-semibold' 
-                : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-800/70'"
-            >
-              <Users 
-                class="w-4 h-4 transition-colors" 
-                :class="route.path === '/users' ? 'text-[#E30613] dark:text-red-400' : 'text-slate-400 dark:text-slate-500 group-hover:text-slate-600 dark:group-hover:text-slate-300'"
-              />
-              <span>Pengguna &amp; Role</span>
-              <span
-                v-if="route.path === '/users'"
-                class="absolute right-2 w-1.5 h-1.5 rounded-full bg-[#E30613]"
-              ></span>
-            </router-link>
-          </li>
+          <!-- Konten & Katalog -->
+          <template v-if="!authStore.isSocmedOnlyUser && (authStore.hasPermission('articles.view') || authStore.hasPermission('products.view') || authStore.hasPermission('media.view'))">
+            <li v-if="!collapsed"><p class="nav-group-label">Konten &amp; Katalog</p></li>
 
-          <!-- 10b. PIC Cabang -->
-          <li v-if="authStore.hasPermission('users.view') || authStore.hasRole(['super_admin', 'admin'])">
-            <router-link
-              to="/users/pic"
-              @click="emit('close')"
-              class="flex items-center space-x-2.5 px-3 py-2 rounded-xl text-xs font-medium transition-all group relative"
-              :class="route.path === '/users/pic' 
-                ? 'bg-blue-50 dark:bg-blue-950/40 text-blue-600 dark:text-blue-400 font-semibold' 
-                : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-800/70'"
-            >
-              <UserCheck 
-                class="w-4 h-4 transition-colors" 
-                :class="route.path === '/users/pic' ? 'text-blue-600 dark:text-blue-400' : 'text-slate-400 dark:text-slate-500 group-hover:text-slate-600 dark:group-hover:text-slate-300'"
-              />
-              <span>PIC Cabang</span>
-              <span
-                v-if="route.path === '/users/pic'"
-                class="absolute right-2 w-1.5 h-1.5 rounded-full bg-blue-600"
-              ></span>
-            </router-link>
-          </li>
+            <!-- Artikel (expandable) -->
+            <li v-if="authStore.hasPermission('articles.view')">
+              <div
+                @click="postsSubmenuOpen = !postsSubmenuOpen"
+                :class="[navCls(isPostsActive), 'justify-between cursor-pointer']"
+                :title="collapsed ? 'Artikel Edukasi' : ''"
+              >
+                <div class="flex items-center gap-2.5">
+                  <Pin :class="iconCls(isPostsActive)" class="rotate-45" />
+                  <span v-if="!collapsed">Artikel Edukasi</span>
+                </div>
+                <div v-if="!collapsed" class="flex items-center gap-1">
+                  <span class="text-[10px] px-1.5 py-0.5 rounded-full bg-slate-100 dark:bg-slate-700 text-slate-500 dark:text-slate-400">
+                    {{ postStore.posts.length }}
+                  </span>
+                  <ChevronDown v-if="postsSubmenuOpen" class="w-3 h-3 text-slate-400" />
+                  <ChevronRight v-else class="w-3 h-3 text-slate-400" />
+                </div>
+              </div>
+              <ul v-show="postsSubmenuOpen && !collapsed" class="border-l border-slate-200 dark:border-slate-700 ml-5 pl-2 space-y-0.5 mt-0.5">
+                <li>
+                  <router-link to="/posts" @click="emit('close')"
+                    class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors"
+                    :class="route.path === '/posts' ? 'text-slate-900 dark:text-white font-semibold' : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-800/60'"
+                  >Semua Artikel</router-link>
+                </li>
+                <li v-if="authStore.hasPermission('articles.create')">
+                  <router-link to="/posts/new" @click="emit('close')"
+                    class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors"
+                    :class="route.path === '/posts/new' ? 'text-slate-900 dark:text-white font-semibold' : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-800/60'"
+                  >+ Tulis Artikel Baru</router-link>
+                </li>
+                <li v-if="authStore.hasPermission('articles.view')">
+                  <router-link to="/categories" @click="emit('close')"
+                    class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors"
+                    :class="route.path === '/categories' ? 'text-slate-900 dark:text-white font-semibold' : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-800/60'"
+                  >Kategori</router-link>
+                </li>
+                <li v-if="authStore.hasPermission('articles.view')">
+                  <router-link to="/tags" @click="emit('close')"
+                    class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors"
+                    :class="route.path === '/tags' ? 'text-slate-900 dark:text-white font-semibold' : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-800/60'"
+                  >Tag</router-link>
+                </li>
+              </ul>
+            </li>
 
-          <!-- 11. Settings (Admin & Super Admin) -->
-          <li v-if="authStore.hasPermission('settings.view')">
-            <router-link
-              to="/settings"
-              @click="emit('close')"
-              class="flex items-center space-x-2.5 px-3 py-2 rounded-xl text-xs font-medium transition-all group relative"
-              :class="route.path === '/settings' 
-                ? 'bg-red-50 dark:bg-red-950/40 text-[#E30613] dark:text-red-400 font-semibold' 
-                : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-800/70'"
-            >
-              <SettingsIcon 
-                class="w-4 h-4 transition-colors" 
-                :class="route.path === '/settings' ? 'text-[#E30613] dark:text-red-400' : 'text-slate-400 dark:text-slate-500 group-hover:text-slate-600 dark:group-hover:text-slate-300'"
-              />
-              <span>Pengaturan</span>
-              <span
-                v-if="route.path === '/settings'"
-                class="absolute right-2 w-1.5 h-1.5 rounded-full bg-[#E30613]"
-              ></span>
-            </router-link>
-          </li>
+            <!-- Produk SNI (expandable) -->
+            <li v-if="authStore.hasPermission('products.view')">
+              <div
+                @click="productsOpen = !productsOpen"
+                :class="[navCls(route.path.startsWith('/products')), 'justify-between cursor-pointer']"
+                :title="collapsed ? 'Produk SNI' : ''"
+              >
+                <div class="flex items-center gap-2.5">
+                  <Package :class="iconCls(route.path.startsWith('/products'))" />
+                  <span v-if="!collapsed">Produk SNI</span>
+                </div>
+                <div v-if="!collapsed">
+                  <ChevronDown v-if="productsOpen" class="w-3 h-3 text-slate-400" />
+                  <ChevronRight v-else class="w-3 h-3 text-slate-400" />
+                </div>
+              </div>
+              <ul v-show="productsOpen && !collapsed" class="border-l border-slate-200 dark:border-slate-700 ml-5 pl-2 space-y-0.5 mt-0.5">
+                <li>
+                  <router-link to="/products" @click="emit('close')"
+                    class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors"
+                    :class="route.path === '/products' ? 'text-slate-900 dark:text-white font-semibold' : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-800/60'"
+                  >Semua Produk</router-link>
+                </li>
+                <li>
+                  <router-link to="/products/categories" @click="emit('close')"
+                    class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors"
+                    :class="route.path === '/products/categories' ? 'text-slate-900 dark:text-white font-semibold' : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-800/60'"
+                  >Kategori Produk</router-link>
+                </li>
+              </ul>
+            </li>
+
+            <li v-if="authStore.hasPermission('media.view')">
+              <router-link to="/media" @click="emit('close')" :class="navCls(route.path === '/media')" :title="collapsed ? 'Pustaka Media' : ''" class="group">
+                <ImageIcon :class="iconCls(route.path === '/media')" />
+                <span v-if="!collapsed">Pustaka Media</span>
+              </router-link>
+            </li>
+          </template>
+
+          <!-- Operasional -->
+          <template v-if="!authStore.isSocmedOnlyUser && (authStore.hasPermission('careers.view') || authStore.hasPermission('branches.view') || authStore.hasPermission('estimations.view') || authStore.hasPermission('subscribers.view') || authStore.hasRole(['super_admin', 'admin']))">
+            <li v-if="!collapsed"><p class="nav-group-label">Operasional</p></li>
+
+            <li v-if="authStore.hasPermission('careers.view')">
+              <router-link to="/careers" @click="emit('close')" :class="navCls(route.path === '/careers')" :title="collapsed ? 'Karir & Rekrutmen' : ''" class="group">
+                <Briefcase :class="iconCls(route.path === '/careers')" />
+                <span v-if="!collapsed">Karir &amp; Rekrutmen</span>
+              </router-link>
+            </li>
+
+            <li v-if="authStore.hasPermission('branches.view') || authStore.hasRole(['super_admin', 'admin'])">
+              <router-link to="/branches" @click="emit('close')" :class="navCls(route.path === '/branches')" :title="collapsed ? 'Jaringan Cabang' : ''" class="group">
+                <MapPin :class="iconCls(route.path === '/branches')" />
+                <span v-if="!collapsed">Jaringan Cabang</span>
+              </router-link>
+            </li>
+
+            <li v-if="authStore.hasPermission('estimations.view') || authStore.hasRole(['super_admin', 'admin'])">
+              <router-link to="/estimations" @click="emit('close')" :class="navCls(route.path === '/estimations')" :title="collapsed ? 'Estimasi & Leads' : ''" class="group">
+                <Calculator :class="iconCls(route.path === '/estimations')" />
+                <span v-if="!collapsed">Estimasi &amp; Leads</span>
+              </router-link>
+            </li>
+
+            <li v-if="authStore.hasPermission('subscribers.view') || authStore.hasRole(['super_admin', 'admin'])">
+              <router-link to="/subscribers" @click="emit('close')" :class="navCls(route.path === '/subscribers')" :title="collapsed ? 'Pelanggan Newsletter' : ''" class="group">
+                <Mail :class="iconCls(route.path === '/subscribers')" />
+                <span v-if="!collapsed">Pelanggan Newsletter</span>
+              </router-link>
+            </li>
+
+            <li v-if="authStore.hasPermission('users.view') || authStore.hasRole(['super_admin', 'admin', 'telemarketing'])">
+              <router-link to="/mican-chats" @click="emit('close')" :class="navCls(route.path.startsWith('/mican'))" :title="collapsed ? 'Percakapan MiCan AI' : ''" class="group">
+                <Bot :class="iconCls(route.path.startsWith('/mican'))" />
+                <span v-if="!collapsed">Percakapan MiCan AI</span>
+              </router-link>
+            </li>
+          </template>
+
+          <!-- Sistem -->
+          <template v-if="authStore.hasPermission('seo.analyze') || authStore.hasPermission('users.view') || authStore.hasPermission('settings.view') || authStore.hasRole(['super_admin', 'admin'])">
+            <li v-if="!collapsed"><p class="nav-group-label">Sistem</p></li>
+
+            <li v-if="authStore.hasPermission('seo.analyze')">
+              <router-link to="/seo-audit" @click="emit('close')" :class="navCls(route.path === '/seo-audit')" :title="collapsed ? 'Kencana SEO' : ''" class="group">
+                <BarChart2 :class="iconCls(route.path === '/seo-audit')" />
+                <span v-if="!collapsed">Kencana SEO</span>
+              </router-link>
+            </li>
+
+            <li v-if="authStore.hasPermission('users.view') || authStore.hasRole(['super_admin', 'admin'])">
+              <router-link to="/users" @click="emit('close')" :class="navCls(route.path === '/users')" :title="collapsed ? 'Pengguna & Role' : ''" class="group">
+                <Users :class="iconCls(route.path === '/users')" />
+                <span v-if="!collapsed">Pengguna &amp; Role</span>
+              </router-link>
+            </li>
+
+            <li v-if="authStore.hasPermission('users.view') || authStore.hasRole(['super_admin', 'admin'])">
+              <router-link to="/users/pic" @click="emit('close')" :class="navCls(route.path === '/users/pic')" :title="collapsed ? 'PIC Cabang' : ''" class="group">
+                <UserCheck :class="iconCls(route.path === '/users/pic')" />
+                <span v-if="!collapsed">PIC Cabang</span>
+              </router-link>
+            </li>
+
+            <li v-if="authStore.hasPermission('settings.view')">
+              <router-link to="/settings" @click="emit('close')" :class="navCls(route.path === '/settings')" :title="collapsed ? 'Pengaturan' : ''" class="group">
+                <SettingsIcon :class="iconCls(route.path === '/settings')" />
+                <span v-if="!collapsed">Pengaturan</span>
+              </router-link>
+            </li>
+          </template>
+
         </ul>
       </div>
     </nav>
 
-    <!-- Sidebar Footer / Role Information -->
-    <div class="p-3 m-3 bg-slate-50 dark:bg-slate-800/60 rounded-2xl border border-slate-100 dark:border-slate-800 text-xs">
-      <div class="flex items-center justify-between mb-1">
-        <span class="text-[10px] text-slate-400 dark:text-slate-500 uppercase tracking-wider font-bold">Role Aktif</span>
-        <span class="text-[10px] font-bold px-2 py-0.5 rounded-full border shadow-2xs" :class="roleBadgeColor">
-          {{ authStore.user?.role_label || authStore.role || 'Super Admin' }}
-        </span>
+    <!-- ── FOOTER: role info + collapse button ─────────────────────────── -->
+    <div class="p-2 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2">
+      <!-- Role info (compact 1-line) -->
+      <div v-if="!collapsed" class="flex items-center gap-2 px-1 min-w-0">
+        <UserCircle2 class="w-4 h-4 flex-shrink-0" :class="roleBadgeColor" />
+        <div class="min-w-0">
+          <p class="text-[11px] font-semibold text-slate-700 dark:text-slate-300 truncate leading-tight">
+            {{ authStore.user?.name || 'Admin' }}
+          </p>
+          <p class="text-[10px] text-slate-400 dark:text-slate-500 truncate leading-tight">
+            {{ authStore.user?.role_label || authStore.role || 'Super Admin' }}
+          </p>
+        </div>
       </div>
-      <div class="text-[10.5px] text-slate-500 dark:text-slate-400 flex items-center space-x-1.5 mt-1.5">
-        <span class="inline-block w-2 h-2 rounded-full bg-emerald-500"></span>
-        <span class="font-medium text-slate-600 dark:text-slate-300">Sistem RBAC Aktif</span>
+      <div v-else class="flex justify-center w-full">
+        <div class="w-7 h-7 rounded-full flex items-center justify-center" :class="roleBadgeColor" :title="authStore.user?.role_label || authStore.role || 'Admin'">
+          <UserCircle2 class="w-4 h-4" />
+        </div>
       </div>
+
+      <!-- Collapse toggle -->
+      <button
+        @click="toggleCollapse"
+        class="hidden md:flex flex-shrink-0 w-7 h-7 items-center justify-center rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+        :aria-label="collapsed ? 'Perluas sidebar' : 'Kerucutkan sidebar'"
+        :title="collapsed ? 'Perluas sidebar' : 'Kerucutkan sidebar'"
+      >
+        <PanelLeftOpen v-if="collapsed" class="w-4 h-4" />
+        <PanelLeftClose v-else class="w-4 h-4" />
+      </button>
     </div>
   </aside>
 </template>

@@ -223,19 +223,6 @@ function triggerQuickAction(action: 'article' | 'product' | 'career' | 'branch' 
 
         <div class="h-5 w-px bg-slate-200 dark:bg-slate-800 hidden sm:block"></div>
 
-        <!-- Visit Site Link -->
-        <a 
-          :href="publicWebsiteUrl" 
-          target="_blank" 
-          rel="noopener" 
-          class="hidden sm:inline-flex items-center gap-1.5 text-xs font-medium text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 px-3 py-1.5 rounded-lg transition-colors"
-          title="Buka Website Publik Kencana"
-        >
-          <Globe class="w-3.5 h-3.5 text-slate-400" />
-          <span>Lihat Website</span>
-          <ExternalLink class="w-3 h-3 text-slate-400 opacity-70" />
-        </a>
-
         <!-- Quick "+ New" Dropdown (Permission-Aware) -->
         <div 
           v-if="authStore.hasPermission('articles.create') || authStore.hasPermission('products.create') || authStore.hasPermission('careers.create') || authStore.hasPermission('branches.create') || authStore.hasPermission('media.create')"
@@ -409,28 +396,6 @@ function triggerQuickAction(action: 'article' | 'product' | 'career' | 'branch' 
         <!-- Theme Toggle (Dark/Light Mode) -->
         <ThemeToggle />
 
-        <!-- SEO Engine Quick Tag (if permitted) -->
-        <router-link 
-          v-if="authStore.hasPermission('seo.analyze')"
-          to="/seo-audit" 
-          class="hidden sm:inline-flex items-center space-x-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium text-slate-600 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-950/40 transition-colors border border-transparent hover:border-blue-100 dark:hover:border-blue-900/40"
-          title="Kencana SEO Engine Active"
-        >
-          <BarChart2 class="w-3.5 h-3.5 text-blue-600 dark:text-blue-400" />
-          <span>SEO Engine</span>
-        </router-link>
-
-        <!-- Role Badge -->
-        <div 
-          class="hidden md:inline-flex items-center space-x-1.5 px-2.5 py-1 rounded-full text-xs font-semibold border shadow-2xs"
-          :class="roleBadgeClass"
-        >
-          <Shield class="w-3 h-3 opacity-80" />
-          <span>{{ authStore.user?.role_label || 'User' }}</span>
-        </div>
-
-        <div class="h-6 w-px bg-slate-200 dark:bg-slate-800 hidden sm:block"></div>
-
         <!-- User Profile Dropdown -->
         <div class="relative" data-dropdown="user-menu">
           <button 
@@ -476,6 +441,28 @@ function triggerQuickAction(action: 'article' | 'product' | 'career' | 'branch' 
               >
                 <SettingsIcon class="w-4 h-4 text-slate-400" />
                 <span class="font-medium">Pengaturan Sistem</span>
+              </router-link>
+
+              <!-- Lihat Website -->
+              <a
+                :href="publicWebsiteUrl"
+                target="_blank"
+                rel="noopener"
+                class="flex items-center space-x-2.5 px-4 py-2.5 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-white transition-colors"
+              >
+                <Globe class="w-4 h-4 text-slate-400" />
+                <span class="font-medium">Lihat Website</span>
+                <ExternalLink class="w-3 h-3 text-slate-400 ml-auto opacity-70" />
+              </a>
+
+              <!-- SEO Engine -->
+              <router-link
+                v-if="authStore.hasPermission('seo.analyze')"
+                to="/seo-audit"
+                class="flex items-center space-x-2.5 px-4 py-2.5 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-white transition-colors"
+              >
+                <BarChart2 class="w-4 h-4 text-blue-500" />
+                <span class="font-medium">SEO Engine</span>
               </router-link>
             </div>
 

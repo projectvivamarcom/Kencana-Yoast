@@ -237,6 +237,34 @@ async function handleSaveVerification() {
   }
 }
 
+// Computed: event yang butuh tindakan berdasarkan status
+const actionableEvents = computed(() => {
+  if (!dashboardData.value?.event_options) return []
+  return (dashboardData.value.event_options as any[]).filter((e: any) =>
+    e.needs_post_report || e.awaiting_verification || e.h90_deadline ||
+    e.post_event_status === 'belum_lapor' || e.verification_status === 'menunggu_verifikasi' ||
+    e.evaluation_status === 'menunggu_h90'
+  ).slice(0, 8)
+})
+
+// Juga ambil dari summary stats jika ada
+const eventSummaryStats = computed(() => dashboardData.value?.summary || null)
+
+function getActionLabel(event: any): string {
+  if (event.h90_deadline || event.evaluation_status === 'menunggu_h90') return 'H+90 Evaluasi'
+  if (event.awaiting_verification || event.verification_status === 'menunggu_verifikasi') return 'Menunggu Verifikasi'
+  if (event.needs_post_report || event.post_event_status === 'belum_lapor') return 'Belum Lapor'
+  return 'Perlu Tindakan'
+}
+
+function getActionBadgeClass(event: any): string {
+  if (event.h90_deadline || event.evaluation_status === 'menunggu_h90')
+    return 'bg-red-50 text-red-600 border-red-200 dark:bg-red-950/40 dark:text-red-400 dark:border-red-900/50'
+  if (event.awaiting_verification || event.verification_status === 'menunggu_verifikasi')
+    return 'bg-amber-50 text-amber-700 border-amber-200 dark:bg-amber-950/40 dark:text-amber-300 dark:border-amber-900/50'
+  return 'bg-slate-50 text-slate-600 border-slate-200 dark:bg-slate-800 dark:text-slate-400 dark:border-slate-700'
+}
+
 onMounted(() => {
   fetchDashboard()
 })
@@ -245,6 +273,29 @@ onMounted(() => {
 <template>
   <div class="space-y-6 text-sm font-sans text-slate-800 dark:text-slate-100">
     
+    <!-- BUTUH TINDAKAN — prioritas tertinggi, tampil di atas -->
+    <div v-if="actionableEvents.length > 0">
+      <div class="flex items-center justify-between mb-2">
+        <div class="flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-red-500 animate-pulse"></span>
+          <h2 class="text-sm font-semibold text-slate-900 dark:text-white">Butuh Tindakan</h2>
+          <span class="text-xs text-red-600 dark:text-red-400 font-medium">{{ actionableEvents.length }} event</span>
+        </div>
+        <router-link to="/events" class="text-xs text-slate-400 hover:text-slate-700 dark:hover:text-slate-200">Lihat semua →</router-link>
+      </div>
+      <div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200/80 dark:border-slate-800 divide-y divide-slate-100 dark:divide-slate-800">
+        <div v-for="event in actionableEvents" :key="event.id" class="flex items-center gap-3 px-4 py-3">
+          <div class="flex-1 min-w-0">
+            <p class="text-sm font-medium text-slate-800 dark:text-slate-200 truncate">{{ event.name || event.code }}</p>
+            <p class="text-[11px] text-slate-400 mt-0.5">{{ event.lokasi || event.location || '-' }} · {{ event.code }}</p>
+          </div>
+          <span class="text-[10px] font-medium px-2 py-0.5 rounded-full border flex-shrink-0" :class="getActionBadgeClass(event)">
+            {{ getActionLabel(event) }}
+          </span>
+        </div>
+      </div>
+    </div>
+
     <!-- HEADER UTAMA -->
     <div class="bg-white dark:bg-slate-800/90 rounded-2xl p-6 border border-slate-200/90 dark:border-slate-700 shadow-sm">
       <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
