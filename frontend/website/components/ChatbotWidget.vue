@@ -112,8 +112,8 @@ const defaultChips = computed(() => {
       : ['Berapa harganya?', 'Tampilkan katalog', 'Rekomendasi atap adem', 'Hitung kebutuhan atap']
   }
   return isEn.value
-    ? ['Contact Telemarketing WA', 'How much does it cost?', 'View product catalog', 'Roof recommendation']
-    : ['Hubungi Telemarketing WA', 'Berapa harganya?', 'Tampilkan katalog', 'Rekomendasi atap adem']
+    ? ['Contact Halo KENCANA WA', 'How much does it cost?', 'View product catalog', 'Roof recommendation']
+    : ['Hubungi Halo KENCANA WA', 'Berapa harganya?', 'Tampilkan katalog', 'Rekomendasi atap adem']
 })
 
 // Quick Suggestion Chips (Dynamic based on context & language)
@@ -124,12 +124,12 @@ const suggestionChips = ref<string[]>([
   'Hitung kebutuhan atap'
 ])
 
-// Filter suggestion chips agar opsi Telemarketing/WhatsApp tidak muncul jika belum ada riwayat chat
+// Filter suggestion chips agar opsi Halo KENCANA/WhatsApp tidak muncul jika belum ada riwayat chat
 const displayedSuggestionChips = computed(() => {
   if (!hasChatHistory.value) {
     return suggestionChips.value.filter(chip => {
       const lower = chip.toLowerCase()
-      return !lower.includes('telemarketing') && !lower.includes('whatsapp') && !/\bwa\b/i.test(lower)
+      return !lower.includes('halo kencana') && !lower.includes('telemarketing') && !lower.includes('whatsapp') && !/\bwa\b/i.test(lower)
     })
   }
   return suggestionChips.value
@@ -234,7 +234,7 @@ const quickActions = computed(() => {
         action: () => sendQuickQuery('Show the latest KENCANA product catalog information.')
       },
       {
-        title: 'Halo KENCANA / Telemarketing',
+        title: 'Halo KENCANA',
         desc: 'Consult pricing via WhatsApp',
         icon: Headphones,
         action: () => redirectToWhatsApp()
@@ -255,7 +255,7 @@ const quickActions = computed(() => {
       action: () => sendQuickQuery('Tampilkan informasi katalog produk terbaru KENCANA.')
     },
     {
-      title: 'Telemarketing / WhatsApp',
+      title: 'Halo KENCANA / WhatsApp',
       desc: 'Tanya harga & konsultasi proyek',
       icon: Headphones,
       action: () => redirectToWhatsApp()
@@ -828,7 +828,7 @@ const downloadConversation = (format: 'txt' | 'md' = 'txt') => {
   }, 2500)
 }
 
-// WhatsApp Number Telemarketing / Halo KENCANA
+// WhatsApp Number Halo KENCANA
 const KENCANA_WA_NUMBER = '6281131158000'
 
 // Helper membersihkan teks markdown & html untuk WhatsApp
@@ -1099,7 +1099,7 @@ const createActionButtonHtml = (url: string, customLabel?: string): string => {
   let iconSvg = `<svg class="w-3.5 h-3.5 inline-block shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>`
 
   if (cleanUrl.includes('wa.me') || cleanUrl.includes('whatsapp')) {
-    if (!customLabel) label = isEn.value ? 'Contact Telemarketing on WhatsApp' : 'Hubungi Telemarketing via WhatsApp'
+    if (!customLabel) label = isEn.value ? 'Contact Halo KENCANA on WhatsApp' : 'Hubungi Halo KENCANA via WhatsApp'
     bgClass = 'bg-emerald-600 hover:bg-emerald-700 text-white'
     iconSvg = `<svg class="w-3.5 h-3.5 inline-block shrink-0 fill-current" viewBox="0 0 24 24"><path d="M12.031 2c-5.514 0-9.999 4.486-9.999 10 0 1.763.459 3.481 1.332 4.996l-1.364 4.986 5.105-1.338c1.458.796 3.102 1.215 4.767 1.215 5.515 0 10-4.486 10-10s-4.485-10-9.999-10zm5.828 14.218c-.244.688-1.428 1.314-1.975 1.371-.502.052-1.156.082-3.351-.828-2.802-1.162-4.593-4.01-4.735-4.198-.139-.188-1.137-1.514-1.137-2.888 0-1.374.72-2.05.975-2.332.254-.282.553-.353.738-.353.184 0 .367.002.528.01.171.008.401-.065.627.478.236.567.804 1.961.875 2.104.07.142.117.309.023.497-.094.187-.141.304-.283.472-.141.169-.297.377-.424.506-.142.143-.29.298-.125.58.165.283.735 1.214 1.577 1.965 1.084.966 1.998 1.266 2.28 1.408.283.141.448.118.614-.071.165-.188.707-.824.895-1.106.188-.283.376-.235.635-.141.259.094 1.646.776 1.928.918.283.141.471.212.542.33.07.118.07.683-.174 1.371z"/></svg>`
     const dynamicWaUrl = getWhatsAppUrl()
@@ -1875,7 +1875,7 @@ const copyToClipboard = async (msg: ChatMessage) => {
         </div>
       </div>
 
-      <!-- TELEMARKETING WHATSAPP BANNER / BUTTON (Direct ke Telemarketing + Riwayat Chat) -->
+      <!-- HALO KENCANA WHATSAPP BANNER / BUTTON (Direct ke Halo KENCANA + Riwayat Chat) -->
       <!-- Hanya tampil jika pengguna sudah memiliki riwayat percakapan aktual -->
       <Transition
         enter-active-class="transition-all duration-300 ease-out"
@@ -1897,7 +1897,7 @@ const copyToClipboard = async (msg: ChatMessage) => {
             </div>
             <div class="flex flex-col min-w-0">
               <span class="text-[11px] font-bold text-emerald-950 truncate leading-tight">
-                {{ isEn ? 'Want official pricing? Chat Telemarketing' : 'Mau info harga resmi? Hubungi Telemarketing' }}
+                {{ isEn ? 'Want official pricing? Chat Halo KENCANA' : 'Mau info harga resmi? Hubungi Halo KENCANA' }}
               </span>
               <span class="text-[10px] text-emerald-700/90 truncate leading-tight">
                 {{ isEn ? 'Chat history automatically attached in WhatsApp' : 'Riwayat chat otomatis terlampir di WhatsApp' }}

@@ -391,7 +391,7 @@ const confirmBulkDelete = async () => {
   }
 }
 
-const handleBulkStatus = async (status: 'inbound_cs' | 'completed' | 'escalated' | 'follow_up') => {
+const handleBulkStatus = async (status: 'inbound_cs' | 'completed' | 'follow_up') => {
   if (selectedIds.value.length === 0) return
   try {
     const res = await laravelClient.post('/admin/estimations/bulk-contact-status', {
@@ -835,7 +835,7 @@ onUnmounted(() => {
     />
 
     <!-- Summary Statistics Grid (Coordinated between Halo KENCANA & Admin) -->
-    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
       <!-- Total Penawaran -->
       <div 
         @click="resetFilters"
@@ -873,24 +873,6 @@ onUnmounted(() => {
         <div>
           <div class="text-[10px] font-bold text-sky-700 dark:text-sky-300 uppercase tracking-wider">Di Halo KENCANA</div>
           <div class="text-xl font-black font-mono text-sky-800 dark:text-white">{{ stats.inbound_cs || 0 }}</div>
-        </div>
-      </div>
-
-      <!-- Eskalasi ke Sales / Cabang (Perlu Tindak Lanjut Admin) -->
-      <div 
-        @click="selectedContactStatus = 'escalated'; fetchEstimations(1)"
-        class="p-3.5 rounded-lg border shadow-xs flex items-center space-x-3 cursor-pointer transition-all"
-        :class="selectedContactStatus === 'escalated' 
-          ? 'bg-orange-100 border-orange-400 ring-2 ring-orange-300' 
-          : 'bg-orange-50/70 dark:bg-orange-950/40 hover:bg-orange-50 dark:hover:bg-orange-900/50 border-orange-200 dark:border-orange-900/60'"
-        title="Tim Halo KENCANA mengeskalasikan data ini agar Tim Admin/Sales menghubungi user"
-      >
-        <div class="w-10 h-10 rounded-lg bg-orange-500 text-white flex items-center justify-center shrink-0 shadow-xs">
-          <AlertCircle class="w-5 h-5" />
-        </div>
-        <div>
-          <div class="text-[10px] font-bold text-orange-700 dark:text-orange-300 uppercase tracking-wider">Eskalasi ke Sales</div>
-          <div class="text-xl font-black font-mono text-orange-800 dark:text-white">{{ stats.escalated || 0 }}</div>
         </div>
       </div>
 
@@ -1119,7 +1101,6 @@ onUnmounted(() => {
             >
               <option value="all">Semua Status ({{ stats.total || 0 }})</option>
               <option value="inbound_cs">📱 Dialihkan ke Halo KENCANA ({{ stats.inbound_cs || 0 }})</option>
-              <option value="escalated">⚠️ Eskalasi ke Sales ({{ stats.escalated || 0 }})</option>
               <option value="completed">✓ Selesai Ditangani Halo KENCANA ({{ (stats.completed || 0) + (stats.contacted || 0) }})</option>
               <option value="follow_up">🔄 Perlu Follow-up ({{ stats.follow_up || 0 }})</option>
               <option value="order">🛒 Order ({{ stats.order || 0 }})</option>
@@ -1300,15 +1281,6 @@ onUnmounted(() => {
             <CheckCircle2 class="w-3.5 h-3.5" />
             <span>Tandai Selesai Halo KENCANA</span>
           </button>
-          <!-- Bulk Mark Eskalasi ke Sales -->
-          <button
-            @click="handleBulkStatus('escalated')"
-            class="px-2.5 py-1 bg-orange-600 hover:bg-orange-700 text-white rounded font-medium flex items-center gap-1 shadow-xs cursor-pointer transition-colors"
-            title="Eskalasikan data ke tim sales cabang/kantor"
-          >
-            <AlertCircle class="w-3.5 h-3.5" />
-            <span>Eskalasi ke Sales</span>
-          </button>
           <!-- Bulk Delete -->
           <button
             @click="requestBulkDelete"
@@ -1433,7 +1405,6 @@ onUnmounted(() => {
                   >
                     <option value="inbound_cs">📱 Dialihkan ke Halo KENCANA</option>
                     <option value="completed">✓ Selesai Ditangani Halo KENCANA</option>
-                    <option value="escalated">⚠️ Eskalasi ke Sales</option>
                     <option value="follow_up">🔄 Perlu Follow-up</option>
                     <option value="order">🛒 Order</option>
                   </select>
@@ -1644,7 +1615,6 @@ onUnmounted(() => {
               >
                 <option value="inbound_cs">📱 Dialihkan ke Halo KENCANA</option>
                 <option value="completed">✓ Selesai Ditangani Halo KENCANA</option>
-                <option value="escalated">⚠️ Eskalasi ke Sales</option>
                 <option value="follow_up">🔄 Perlu Follow-up</option>
                 <option value="order">🛒 Order</option>
               </select>

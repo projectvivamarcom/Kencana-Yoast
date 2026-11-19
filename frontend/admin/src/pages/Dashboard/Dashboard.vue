@@ -350,7 +350,7 @@ const availableTabs = computed(() => {
       </div>
 
       <!-- Telemarketing Specific Quick Workflow Actions -->
-      <div v-else-if="authStore.isTelemarketing" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3">
+      <div v-else-if="authStore.isTelemarketing" class="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-4 gap-3">
         <!-- 1. Semua Leads & Estimasi -->
         <router-link
           to="/estimations"
@@ -393,21 +393,7 @@ const availableTabs = computed(() => {
           </div>
         </router-link>
 
-        <!-- 4. Eskalasi ke Cabang/Sales -->
-        <router-link
-          to="/estimations?contact_status=escalated"
-          class="flex items-center space-x-2.5 p-3 rounded-xl border border-slate-200 dark:border-slate-800 hover:border-orange-300 dark:hover:border-orange-900/60 hover:bg-orange-50/50 dark:hover:bg-orange-950/30 text-slate-700 dark:text-slate-200 hover:text-orange-600 dark:hover:text-orange-400 transition-all text-xs font-semibold group cursor-pointer"
-        >
-          <div class="w-7 h-7 rounded-lg bg-orange-100/60 dark:bg-orange-950/50 text-orange-600 dark:text-orange-400 flex items-center justify-center shrink-0">
-            <AlertCircle class="w-4 h-4" />
-          </div>
-          <div class="truncate">
-            <div class="font-bold truncate">Eskalasi Cabang</div>
-            <div class="text-[10px] text-slate-400 font-normal">Dialihkan ke kantor cabang</div>
-          </div>
-        </router-link>
-
-        <!-- 5. Closing Order (SP) -->
+        <!-- 4. Closing Order (SP) -->
         <router-link
           to="/estimations?contact_status=order"
           class="flex items-center space-x-2.5 p-3 rounded-xl border border-slate-200 dark:border-slate-800 hover:border-emerald-300 dark:hover:border-emerald-900/60 hover:bg-emerald-50/50 dark:hover:bg-emerald-950/30 text-slate-700 dark:text-slate-200 hover:text-emerald-600 dark:hover:text-emerald-400 transition-all text-xs font-semibold group cursor-pointer"

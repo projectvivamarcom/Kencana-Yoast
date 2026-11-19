@@ -100,7 +100,7 @@ export const useDekoratifProducts = () => {
         description: isEn
           ? 'Create a minimalist home interior with KENCANA Ceiling. Learn more about this product.'
           : 'Ciptakan Interior Rumah Minimalis dengan KENCANA Ceiling. Lihat selengkapnya tentang produk ini.',
-        href: '/ciptakan-interior-rumah-minimalis-dengan-kencana-ceiling',
+        href: '/berita/ciptakan-interior-rumah-minimalis-dengan-kencana-ceiling',
         image: '/images/produk-dekoratif/proyek-ceiling.jpg',
         icon: 'map'
       },
@@ -110,7 +110,7 @@ export const useDekoratifProducts = () => {
         description: isEn
           ? 'Inspired by nature, these colors bring fresh vibrancy to modern dwellings. Learn more about this project.'
           : 'Terinspirasi dari Alam, Warna-warna Ini Ciptakan Kesegaran pada Hunian. Lihat selengkapnya tentang proyek ini.',
-        href: '/terinspirasi-dari-alam-warna-warna-ini-ciptakan-kesegaran-pada-hunian',
+        href: '/berita/terinspirasi-dari-alam-warna-warna-ini-ciptakan-kesegaran-pada-hunian',
         image: '/images/produk-dekoratif/proyek-louvre.jpg',
         icon: 'warehouse'
       },
@@ -120,7 +120,7 @@ export const useDekoratifProducts = () => {
         description: isEn
           ? 'The secret to longer-lasting, sturdier bathroom doors. Learn more about this product.'
           : 'Rahasia Pintu Kamar Mandi Lebih Awet dan Kokoh. Lihat selengkapnya tentang produk ini.',
-        href: '/rahasia-pintu-kamar-mandi-lebih-awet-dan-kokoh',
+        href: '/berita/pintu-kamar-mandi-kencana-jadi-pelengkap-tampilan-rumah-minimalis',
         image: '/images/produk-dekoratif/proyek-pintu-km.webp',
         icon: 'door'
       },
@@ -130,7 +130,7 @@ export const useDekoratifProducts = () => {
         description: isEn
           ? 'KENCANA Interior Door: Indonesian aesthetics and durability. Learn more about this project.'
           : 'Pintu Ruangan KENCANA: Estetika dan Durabilitas Karya Anak Bangsa Lihat selengkapnya tentang proyek ini.',
-        href: '/pintu-ruangan-kencana-baja-ringan',
+        href: '/berita/pintu-ruangan-kencana-baja-ringan',
         image: '/images/produk-dekoratif/proyek-pintu-ruangan.jpg',
         icon: 'door'
       },
@@ -140,7 +140,7 @@ export const useDekoratifProducts = () => {
         description: isEn
           ? 'Livelier ceilings with KENCANA Para-Para. Learn more about this project.'
           : 'Plafon Lebih Hidup dengan Para-Para KENCANA. Lihat selengkapnya tentang proyek ini.',
-        href: '/plafon-lebih-hidup-dengan-para-para-kencana',
+        href: '/berita/plafon-lebih-hidup-dengan-para-para-kencana',
         image: '/images/produk-dekoratif/proyek-para-para.webp',
         icon: 'bars'
       }

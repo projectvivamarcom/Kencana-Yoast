@@ -219,7 +219,7 @@ defineProps<{
         </div>
         <div class="flex items-baseline justify-between">
           <div class="text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">
-            {{ (counts.estimations_inbound_cs ?? 0) + (counts.estimations_follow_up ?? 0) + (counts.estimations_escalated ?? 0) }}
+            {{ (counts.estimations_inbound_cs ?? 0) + (counts.estimations_follow_up ?? 0) }}
           </div>
           <ArrowUpRight class="w-4 h-4 text-slate-300 group-hover:text-sky-500 transition-colors" />
         </div>

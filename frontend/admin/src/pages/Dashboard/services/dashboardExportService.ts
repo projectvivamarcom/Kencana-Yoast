@@ -200,7 +200,7 @@ export const dashboardExportService = {
         ['SDM & Rekrutmen Karir', 'Total Berkas Pelamar Masuk', counts?.applications ?? 544, 'Kandidat', `Diterima: ${counts?.applications_accepted ?? 1}, Sedang Proses: ${counts?.applications_in_process ?? 543}`],
         ['Telemarketing & Penjualan', 'Total Leads Estimasi Proyek', counts?.estimations ?? 0, 'Tiket Leads', 'Kalkulasi rangka atap, genteng pasir, plafon & furing'],
         ['Telemarketing & Penjualan', 'Closing Order Selesai (SP)', counts?.estimations_order ?? 0, 'Surat Pesanan', 'Leads yang berhasil dikonversi menjadi pesanan resmi'],
-        ['Telemarketing & Penjualan', 'Follow-up & Eskalasi Cabang', (counts?.estimations_follow_up ?? 0) + (counts?.estimations_escalated ?? 0), 'Tiket Leads', 'Dalam proses negosiasi atau didelegasikan ke sales cabang'],
+        ['Telemarketing & Penjualan', 'Follow-up Penawaran', counts?.estimations_follow_up ?? 0, 'Tiket Leads', 'Dalam proses follow-up / penanganan oleh tim'],
         ['Trafik Website', 'Total Tayangan Halaman (Pageviews)', analyticsData?.pageviews ?? 22398, 'Pageviews', 'Total halaman situs Kencana yang diakses pengunjung'],
         ['Trafik Website', 'Pengunjung Unik (Users)', analyticsData?.users ?? 9195, 'Pengguna', 'Unique visitors terdeteksi oleh tracker internal & GA4'],
         ['Trafik Website', 'Rata-rata Kedalaman Sesi', `${analyticsData?.avg_pages_per_session ?? 2.1} hlm/sesi`, 'Kedalaman', 'Rata-rata eksplorasi katalog dan artikel per kunjungan'],

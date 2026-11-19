@@ -81,16 +81,6 @@ const statusList = computed(() => [
     barClass: 'bg-purple-500'
   },
   {
-    key: 'escalated',
-    label: 'Eskalasi ke Sales / Cabang',
-    shortLabel: 'Eskalasi Cabang',
-    count: props.counts.estimations_escalated ?? 0,
-    percent: calcPercent(props.counts.estimations_escalated),
-    color: '#F97316',
-    icon: AlertCircle,
-    barClass: 'bg-orange-500'
-  },
-  {
     key: 'order',
     label: 'Closing Order (SP Resmi)',
     shortLabel: 'Closing Order',
@@ -233,17 +223,11 @@ onBeforeUnmount(() => {
         </div>
 
         <!-- Metric Highlights Mini Ribbon -->
-        <div class="grid grid-cols-3 gap-2.5 mb-5 text-center">
+        <div class="grid grid-cols-2 gap-2.5 mb-5 text-center">
           <div class="p-2.5 rounded-xl bg-amber-50/50 dark:bg-amber-950/30 border border-amber-100 dark:border-amber-900/40">
             <div class="text-[10px] text-amber-700 dark:text-amber-300 font-semibold uppercase tracking-wider">Menunggu Follow-up</div>
             <div class="text-xl font-black text-amber-800 dark:text-amber-200 mt-0.5">
               {{ (counts.estimations_pending ?? 0) + (counts.estimations_follow_up ?? 0) }}
-            </div>
-          </div>
-          <div class="p-2.5 rounded-xl bg-orange-50/50 dark:bg-orange-950/30 border border-orange-100 dark:border-orange-900/40">
-            <div class="text-[10px] text-orange-700 dark:text-orange-300 font-semibold uppercase tracking-wider">Eskalasi Cabang</div>
-            <div class="text-xl font-black text-orange-800 dark:text-orange-200 mt-0.5">
-              {{ counts.estimations_escalated ?? 0 }}
             </div>
           </div>
           <div class="p-2.5 rounded-xl bg-emerald-50/50 dark:bg-emerald-950/30 border border-emerald-100 dark:border-emerald-900/40">

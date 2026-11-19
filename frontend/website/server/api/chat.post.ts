@@ -907,13 +907,13 @@ function getSmartKnowledgeReply(
   ) {
     if (isEnglish) {
       return {
-        reply: `For **project discounts, volume purchasing, and contractor/developer partnerships**, KENCANA provides specialized pricing and direct factory support, Kak! 💼📈\n\nBenefits for projects & contractors:\n1. 💰 **Special Volume Discounts**: Tailored pricing based on total BOQ volume.\n2. 🚚 **Direct Jobsite Delivery**: Coordinated logistics from our manufacturing plants across Indonesia.\n3. 📜 **Mill Certificate & SNI Compliance**: Official lab certification letters provided for project inspection and handover.\n\nPlease connect directly with our **Telemarketing Project Desk via WhatsApp**. Your chat history will be automatically forwarded so our team can provide your quotation immediately! 😊\n\n👉 [Contact Telemarketing KENCANA via WhatsApp](https://wa.me/6281131158000)`,
-        suggestions: ['Contact Telemarketing WA 💬', 'View Product Catalog 📖', 'Find Nearest Branches 📍']
+        reply: `For **project discounts, volume purchasing, and contractor/developer partnerships**, KENCANA provides specialized pricing and direct factory support, Kak! 💼📈\n\nBenefits for projects & contractors:\n1. 💰 **Special Volume Discounts**: Tailored pricing based on total BOQ volume.\n2. 🚚 **Direct Jobsite Delivery**: Coordinated logistics from our manufacturing plants across Indonesia.\n3. 📜 **Mill Certificate & SNI Compliance**: Official lab certification letters provided for project inspection and handover.\n\nPlease connect directly with our **Halo KENCANA Project Desk via WhatsApp**. Your chat history will be automatically forwarded so our team can provide your quotation immediately! 😊\n\n👉 [Contact Halo KENCANA via WhatsApp](https://wa.me/6281131158000)`,
+        suggestions: ['Contact Halo KENCANA WA 💬', 'View Product Catalog 📖', 'Find Nearest Branches 📍']
       }
     }
     return {
-      reply: `Untuk **diskon proyek perumahan, kontraktor, pemborong, maupun pembelian partai besar**, KENCANA siap memberikan penawaran harga khusus (*special project pricing*) langsung dari pabrik, Kak! 💼📈\n\nKeuntungan pengadaan proyek bersama Kencana:\n1. 💰 **Diskon Khusus Volume Proyek**: Penawaran harga bersaing sesuai rincian volume BOQ material Kakak.\n2. 🚚 **Pengiriman Langsung ke Lokasi Proyek**: Didukung jaringan armada pabrik dan depo Kencana di berbagai kota.\n3. 📜 **Dokumen Mill Certificate & SNI**: Kami menyediakan Surat Jaminan Mutu dan hasil uji lab resmi untuk kelengkapan administrasi tender proyek.\n\nKakak bisa langsung konsultasikan daftar kebutuhan proyek ke **Tim Telemarketing Halo KENCANA via WhatsApp**. Riwayat chat ini otomatis terlampir sehingga tim kami langsung tanggap! 😊\n\n👉 [Hubungi Telemarketing KENCANA via WhatsApp](https://wa.me/6281131158000)`,
-      suggestions: ['Hubungi Telemarketing WA 💬', 'Lihat Katalog Produk 📖', 'Cek Lokasi Cabang 📍']
+      reply: `Untuk **diskon proyek perumahan, kontraktor, pemborong, maupun pembelian partai besar**, KENCANA siap memberikan penawaran harga khusus (*special project pricing*) langsung dari pabrik, Kak! 💼📈\n\nKeuntungan pengadaan proyek bersama Kencana:\n1. 💰 **Diskon Khusus Volume Proyek**: Penawaran harga bersaing sesuai rincian volume BOQ material Kakak.\n2. 🚚 **Pengiriman Langsung ke Lokasi Proyek**: Didukung jaringan armada pabrik dan depo Kencana di berbagai kota.\n3. 📜 **Dokumen Mill Certificate & SNI**: Kami menyediakan Surat Jaminan Mutu dan hasil uji lab resmi untuk kelengkapan administrasi tender proyek.\n\nKakak bisa langsung konsultasikan daftar kebutuhan proyek ke **Tim Halo KENCANA via WhatsApp**. Riwayat chat ini otomatis terlampir sehingga tim kami langsung tanggap! 😊\n\n👉 [Hubungi Halo KENCANA via WhatsApp](https://wa.me/6281131158000)`,
+      suggestions: ['Hubungi Halo KENCANA WA 💬', 'Lihat Katalog Produk 📖', 'Cek Lokasi Cabang 📍']
     }
   }
 
@@ -1131,13 +1131,13 @@ function getSmartKnowledgeReply(
 
     if (isEnglish) {
       return {
-        reply: `Official pricing for KENCANA lightweight steel${contextNote} varies depending on certified thickness (TCT/BMT), profile type, delivery location, and project volume, Kak.\n\nKENCANA guarantees certified genuine SNI thickness without compromise (*"Kualitas Pasti, Tidak Tipu-Tipu"*).\n\nBecause official pricing and project discounts are handled directly by our **Telemarketing Team**, please click the WhatsApp button below or in the chatbot header. Your consultation history will be automatically forwarded so our team immediately knows what you asked previously! 😊\n\n- 💬 **Get Direct Official Quotation & Project Discounts**:\n👉 [Contact Telemarketing KENCANA via WhatsApp](https://wa.me/6281131158000)\n\n- 🛒 **Retail Purchase / Shop Online**:\n👉 [Visit KENCANA Online Store](https://kencanastore.co.id/)\n\n- 📖 **Browse Complete Specifications in Catalog**:\n👉 [Open Official Kencana Catalog](/katalog)`,
-        suggestions: ['Contact Telemarketing WA 💬', 'Visit KENCANA Store 🛒', 'View Product Catalog 📖']
+        reply: `Official pricing for KENCANA lightweight steel${contextNote} varies depending on certified thickness (TCT/BMT), profile type, delivery location, and project volume, Kak.\n\nKENCANA guarantees certified genuine SNI thickness without compromise (*"Kualitas Pasti, Tidak Tipu-Tipu"*).\n\nBecause official pricing and project discounts are handled directly by our **Halo KENCANA Team**, please click the WhatsApp button below or in the chatbot header. Your consultation history will be automatically forwarded so our team immediately knows what you asked previously! 😊\n\n- 💬 **Get Direct Official Quotation & Project Discounts**:\n👉 [Contact Halo KENCANA via WhatsApp](https://wa.me/6281131158000)\n\n- 🛒 **Retail Purchase / Shop Online**:\n👉 [Visit KENCANA Online Store](https://kencanastore.co.id/)\n\n- 📖 **Browse Complete Specifications in Catalog**:\n👉 [Open Official Kencana Catalog](/katalog)`,
+        suggestions: ['Contact Halo KENCANA WA 💬', 'Visit KENCANA Store 🛒', 'View Product Catalog 📖']
       }
     }
     return {
-      reply: `Untuk harga resmi baja ringan KENCANA${contextNote}, bervariasi tergantung varian profil, ketebalan berstandar SNI (BMT/TCT), volume pemesanan proyek, dan wilayah pengiriman ya Kak! 😊\n\nKENCANA memberikan jaminan pasti ketebalan asli ber-SNI tanpa manipulasi (*"Kualitas Pasti, Tidak Tipu-Tipu"*).\n\nKarena harga resmi dan diskon proyek ditangani langsung oleh **Tim Telemarketing Kencana**, Kakak bisa langsung klik tombol WhatsApp di bawah atau di header chatbot. Riwayat tanya-jawab Kakak di chatbot ini akan otomatis terlampir ke WhatsApp sehingga tim Telemarketing kami langsung paham kebutuhan dan produk yang Kakak tanyakan sebelumnya!\n\n- 💬 **Dapatkan Penawaran Harga Resmi dari Telemarketing**:\n👉 [Hubungi Telemarketing KENCANA via WhatsApp](https://wa.me/6281131158000)\n\n- 🛒 **Pembelian Retail / Belanja Online Resmi**:\n👉 [Kunjungi KENCANA Store](https://kencanastore.co.id/)\n\n- 📖 **Lihat Rincian Varian & Ukuran di Katalog**:\n👉 [Buka Katalog Resmi Kencana](/katalog)\n\nAda lagi spesifikasi atau kebutuhan material lain yang bisa MiCan bantu Kak? 😊`,
-      suggestions: ['Hubungi Telemarketing WA 💬', 'Kunjungi KENCANA Store 🛒', 'Lihat Katalog Produk 📖']
+      reply: `Untuk harga resmi baja ringan KENCANA${contextNote}, bervariasi tergantung varian profil, ketebalan berstandar SNI (BMT/TCT), volume pemesanan proyek, dan wilayah pengiriman ya Kak! 😊\n\nKENCANA memberikan jaminan pasti ketebalan asli ber-SNI tanpa manipulasi (*"Kualitas Pasti, Tidak Tipu-Tipu"*).\n\nKarena harga resmi dan diskon proyek ditangani langsung oleh **Tim Halo KENCANA**, Kakak bisa langsung klik tombol WhatsApp di bawah atau di header chatbot. Riwayat tanya-jawab Kakak di chatbot ini akan otomatis terlampir ke WhatsApp sehingga tim Halo KENCANA kami langsung paham kebutuhan dan produk yang Kakak tanyakan sebelumnya!\n\n- 💬 **Dapatkan Penawaran Harga Resmi dari Halo KENCANA**:\n👉 [Hubungi Halo KENCANA via WhatsApp](https://wa.me/6281131158000)\n\n- 🛒 **Pembelian Retail / Belanja Online Resmi**:\n👉 [Kunjungi KENCANA Store](https://kencanastore.co.id/)\n\n- 📖 **Lihat Rincian Varian & Ukuran di Katalog**:\n👉 [Buka Katalog Resmi Kencana](/katalog)\n\nAda lagi spesifikasi atau kebutuhan material lain yang bisa MiCan bantu Kak? 😊`,
+      suggestions: ['Hubungi Halo KENCANA WA 💬', 'Kunjungi KENCANA Store 🛒', 'Lihat Katalog Produk 📖']
     }
   }
 
@@ -1643,7 +1643,7 @@ Bahasa aktif adalah BAHASA INDONESIA.
 - KEMAMPUAN BAHASA SANTAI: MiCan memahami 100% bahasa santai sehari-hari, bahasa gaul, singkatan chat (misal: "gmn", "brp", "itungin dong", "spill harga", "bagusan mana", "adem ga", "bocor ga", "klo", "pake apa", "ada apa aja sih", "makasih", dll).
 - GAYA BICARA: Luwes, santai tapi tetap santun, jelas, runtut, dan mudah dipahami orang awam. DILARANG KERAS menggunakan emotikon atau emoji apapun. Seluruh kalimat dan respon HARUS bersih tanpa emoji.
 - ATURAN FORMAT: DILARANG KERAS menggunakan simbol heading markdown (###, ##, #) pada point jawaban maupun sub-judul. Gunakan penomoran biasa (1., 2.) atau bullet points (-) dan cetak tebal (**Judul Point**).
-- ATURAN HARGA & KALKULATOR: Kalkulator Baja Ringan Kencana HANYA menghitung jumlah fisik material (batang/lembar), TIDAK MEMILIKI ESTIMASI HARGA/BIAYA/RUPIAH. DILARANG KERAS menyarankan kalkulator untuk cek harga. Pertanyaan harga wajib diarahkan HANYA ke WhatsApp Telemarketing Kencana.`
+- ATURAN HARGA & KALKULATOR: Kalkulator Baja Ringan Kencana HANYA menghitung jumlah fisik material (batang/lembar), TIDAK MEMILIKI ESTIMASI HARGA/BIAYA/RUPIAH. DILARANG KERAS menyarankan kalkulator untuk cek harga. Pertanyaan harga wajib diarahkan HANYA ke WhatsApp Halo KENCANA.`
   }
 
   let activeSystemPrompt = `${languageDirective}\n\n${basePrompt}`
@@ -1979,7 +1979,7 @@ function generateSuggestions(reply: string, query: string, isEnglish = false): s
       return ['Difference between Reng & C-Channel', 'Find Branches', 'Contact Halo KENCANA WhatsApp']
     }
     if (lower.includes('price') || lower.includes('cost') || lower.includes('buy') || lower.includes('order') || lower.includes('harga') || lower.includes('spill')) {
-      return ['Contact Telemarketing WA', 'View Product Catalog']
+      return ['Contact Halo KENCANA WA', 'View Product Catalog']
     }
     if (lower.includes('calculate') || lower.includes('calculator') || lower.includes('estimate') || lower.includes('hitung')) {
       return ['Open Calculator', 'View Product Catalog', 'Contact Halo KENCANA WhatsApp']
@@ -1997,7 +1997,7 @@ function generateSuggestions(reply: string, query: string, isEnglish = false): s
     return ['Bedanya Reng & Kanal C', 'Rekomendasi Atap Adem', 'Hitung Kebutuhan Atap']
   }
   if (lower.includes('harg') || lower.includes('beli') || lower.includes('pesan') || lower.includes('spill') || lower.includes('diskon')) {
-    return ['Hubungi Telemarketing WA', 'Lihat Katalog Produk']
+    return ['Hubungi Halo KENCANA WA', 'Lihat Katalog Produk']
   }
   if (lower.includes('hitung') || lower.includes('kalkulator') || lower.includes('kebutuhan') || lower.includes('ukuran') || lower.includes('itung')) {
     return ['Buka Kalkulator Baja Ringan', 'Lihat Katalog Produk', 'Hubungi Halo KENCANA WhatsApp']
