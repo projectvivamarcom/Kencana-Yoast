@@ -248,7 +248,7 @@ const actionableEvents = computed(() => {
 })
 
 // Juga ambil dari summary stats jika ada
-const eventSummaryStats = computed(() => dashboardData.value?.summary || null)
+const eventSummaryStats = computed(() => (dashboardData.value as any)?.summary || null)
 
 function getActionLabel(event: any): string {
   if (event.h90_deadline || event.evaluation_status === 'menunggu_h90') return 'H+90 Evaluasi'

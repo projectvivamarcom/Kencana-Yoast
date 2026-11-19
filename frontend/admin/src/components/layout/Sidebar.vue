@@ -138,9 +138,9 @@ const productsOpen = ref(true)
     <nav class="p-2 overflow-y-auto flex-1 overflow-x-hidden">
 
       <!-- ══ MODULE SWITCHER ══════════════════════════════════════════════ -->
-      <!-- Show only when user has access to marketing modules -->
+      <!-- Show only when user has access to multiple modules and not production team -->
       <div
-        v-if="authStore.hasPermission('socmed.view') || authStore.hasPermission('budget.view') || authStore.hasPermission('events.view') || authStore.isEventOnlyUser || authStore.isSocmedOnlyUser || authStore.isBudgetOnlyUser || authStore.isSuperAdmin"
+        v-if="!authStore.isProductionTeam && (authStore.hasPermission('socmed.view') || authStore.hasPermission('budget.view') || authStore.hasPermission('events.view') || authStore.isEventOnlyUser || authStore.isSocmedOnlyUser || authStore.isBudgetOnlyUser || authStore.isSuperAdmin)"
         class="mb-3"
       >
         <template v-if="!collapsed">
@@ -160,7 +160,7 @@ const productsOpen = ref(true)
 
             <button
               v-if="authStore.hasPermission('socmed.view') || authStore.isSocmedOnlyUser || authStore.isSuperAdmin"
-              @click="$router.push('/socmed/overview')"
+              @click="$router.push(authStore.isProductionTeam ? '/socmed/requests' : '/socmed/overview')"
               :class="[
                 'flex-1 text-[10px] font-semibold py-1.5 rounded-lg transition-all',
                 activeModule === 'socmed'
@@ -170,7 +170,7 @@ const productsOpen = ref(true)
             >Sosmed</button>
 
             <button
-              v-if="authStore.hasPermission('budget.view') || authStore.isBudgetOnlyUser || authStore.isSuperAdmin"
+              v-if="!authStore.isSocmedOnlyUser && (authStore.hasPermission('budget.view') || authStore.isBudgetOnlyUser || authStore.isSuperAdmin)"
               @click="$router.push('/budget/dashboard')"
               :class="[
                 'flex-1 text-[10px] font-semibold py-1.5 rounded-lg transition-all',
@@ -181,7 +181,7 @@ const productsOpen = ref(true)
             >Budget</button>
 
             <button
-              v-if="authStore.hasPermission('events.view') || authStore.isEventOnlyUser || authStore.isSuperAdmin"
+              v-if="!authStore.isSocmedOnlyUser && (authStore.hasPermission('events.view') || authStore.isEventOnlyUser || authStore.isSuperAdmin)"
               @click="$router.push(authStore.isEventPic ? '/events' : '/events/dashboard')"
               :class="[
                 'flex-1 text-[10px] font-semibold py-1.5 rounded-lg transition-all',
@@ -214,7 +214,21 @@ const productsOpen = ref(true)
 
       <!-- ══ SOSIAL MEDIA MENU ═════════════════════════════════════════════ -->
       <div v-if="activeModule === 'socmed' && (authStore.hasPermission('socmed.view') || authStore.isSuperAdmin || authStore.isSocialMediaAnalyst || authStore.isProductionTeam)">
-        <ul class="space-y-0.5">
+        <!-- Khusus Tim Produksi: HANYA AKSES KONTEN PRODUKSI -->
+        <ul v-if="authStore.isProductionTeam" class="space-y-0.5">
+          <li v-if="!collapsed">
+            <p class="nav-group-label mt-1">Produksi Konten</p>
+          </li>
+          <li>
+            <router-link to="/socmed/requests" @click="emit('close')" :class="navCls(route.path === '/socmed/requests')" :title="collapsed ? 'Request Produksi' : ''" class="group">
+              <Layers :class="iconCls(route.path === '/socmed/requests')" />
+              <span v-if="!collapsed">Request Produksi</span>
+            </router-link>
+          </li>
+        </ul>
+
+        <!-- Menu Penuh untuk Social Media Analyst / Admin -->
+        <ul v-else class="space-y-0.5">
 
           <!-- Group: Konten -->
           <li v-if="!collapsed">
@@ -242,14 +256,14 @@ const productsOpen = ref(true)
             </router-link>
           </li>
 
-          <li>
+          <li v-if="authStore.hasPermission('socmed.calendar') || authStore.isSuperAdmin || authStore.isSocialMediaAnalyst">
             <router-link to="/socmed/calendar" @click="emit('close')" :class="navCls(route.path === '/socmed/calendar')" :title="collapsed ? 'Kalender Konten' : ''" class="group">
               <Calendar :class="iconCls(route.path === '/socmed/calendar')" />
               <span v-if="!collapsed">Kalender Konten</span>
             </router-link>
           </li>
 
-          <li>
+          <li v-if="authStore.hasPermission('socmed.manage') || authStore.isSuperAdmin || authStore.isSocialMediaAnalyst">
             <router-link to="/socmed/ideas" @click="emit('close')" :class="navCls(route.path === '/socmed/ideas')" :title="collapsed ? 'Bank Ide' : ''" class="group">
               <Lightbulb :class="iconCls(route.path === '/socmed/ideas')" />
               <span v-if="!collapsed">Bank Ide</span>

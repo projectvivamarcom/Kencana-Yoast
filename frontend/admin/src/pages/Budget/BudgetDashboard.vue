@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, onMounted, computed, watch } from 'vue'
+import { ref, onMounted, onUnmounted, computed, watch, nextTick } from 'vue'
 import { useRouter } from 'vue-router'
 import {
   Wallet,
@@ -23,9 +23,17 @@ import {
   Eye,
   FileSpreadsheet
 } from 'lucide-vue-next'
+import {
+  Chart as ChartJS,
+  PieController,
+  ArcElement,
+  Tooltip as ChartTooltip
+} from 'chart.js'
 import { budgetApi } from '../../services/budgetApi'
 import type { BudgetDashboardData } from '../../types/budget'
 import { useAuthStore } from '../../stores/authStore'
+
+ChartJS.register(PieController, ArcElement, ChartTooltip)
 
 const router = useRouter()
 const authStore = useAuthStore()
@@ -68,10 +76,6 @@ async function fetchDashboard() {
 }
 
 watch([selectedYear, selectedBasis, selectedCategory], () => {
-  fetchDashboard()
-})
-
-onMounted(() => {
   fetchDashboard()
 })
 
@@ -155,6 +159,186 @@ const maxMonthlyVal = computed(() => {
   const actuals = dashboardData.value.charts.monthly_actual || []
   const max = Math.max(...plans, ...actuals, 1000)
   return max
+})
+
+// ── Chart Switcher State: 'category' (Kategori Divisi) vs 'subdivision' (Nama Divisi) ──
+const chartView = ref<'category' | 'subdivision'>('category')
+const pieCanvasRef = ref<HTMLCanvasElement | null>(null)
+let chartInstance: ChartJS | null = null
+
+// ── Palette Warna Elegan & Tenang (Modern Executive, Tidak Norak) ──
+const categoryColors = [
+  '#e11d48', // Kencana Crimson (ATL)
+  '#38bdf8', // Soft Steel Sky (BTL)
+  '#94a3b8', // Muted Slate (OTH)
+  '#818cf8', // Soft Indigo
+  '#34d399'  // Soft Mint
+]
+
+// 12 Warna Harmonis untuk Nama Divisi (Tonal Seimbang, Soft & Kontras Jelas)
+const subdivisionColors = [
+  '#e11d48', // Crimson soft
+  '#38bdf8', // Sky soft
+  '#818cf8', // Indigo soft
+  '#34d399', // Mint soft
+  '#fbbf24', // Amber soft
+  '#a78bfa', // Lavender soft
+  '#f472b6', // Rose soft
+  '#2dd4bf', // Teal soft
+  '#fb923c', // Tangerine soft
+  '#94a3b8', // Slate soft
+  '#60a5fa', // Blue soft
+  '#c084fc'  // Purple soft
+]
+
+// Raw Subdivisions Data
+const rawSubdivisions = computed(() => {
+  if (dashboardData.value?.charts?.subdivisions && dashboardData.value.charts.subdivisions.length > 0) {
+    return dashboardData.value.charts.subdivisions
+  }
+  if (dashboardData.value?.table) {
+    const list: Array<{
+      subcategory_id: string
+      subcategory_name: string
+      category_id: string
+      budget_approved: number
+      realization: number
+      absorption_rate: number
+    }> = []
+    dashboardData.value.table.forEach(cat => {
+      cat.subcategories.forEach(sub => {
+        list.push({
+          subcategory_id: sub.subcategory_id,
+          subcategory_name: sub.subcategory_name,
+          category_id: cat.category_id,
+          budget_approved: sub.budget_approved,
+          realization: sub.realization,
+          absorption_rate: sub.absorption_rate
+        })
+      })
+    })
+    return list
+  }
+  return []
+})
+
+function renderPieChart() {
+  if (!pieCanvasRef.value) return
+
+  if (chartInstance) {
+    chartInstance.destroy()
+    chartInstance = null
+  }
+
+  const isCategory = chartView.value === 'category'
+  let labels: string[] = []
+  let data: number[] = []
+  let realizations: number[] = []
+  let bgColors: string[] = []
+
+  if (isCategory) {
+    const cats = dashboardData.value?.charts?.categories || []
+    labels = cats.map(c => `${c.category_id} - ${c.category_name}`)
+    data = cats.map(c => c.budget_approved || 0)
+    realizations = cats.map(c => c.realization || 0)
+    bgColors = cats.map((_, i) => categoryColors[i % categoryColors.length])
+  } else {
+    const subs = [...rawSubdivisions.value].sort((a, b) => (b.budget_approved || 0) - (a.budget_approved || 0))
+    labels = subs.map(s => `${s.subcategory_name} (${s.category_id})`)
+    data = subs.map(s => s.budget_approved || 0)
+    realizations = subs.map(s => s.realization || 0)
+    bgColors = subs.map((_, i) => subdivisionColors[i % subdivisionColors.length])
+  }
+
+  if (data.length === 0 || data.every(v => v === 0)) {
+    labels = ['Belum ada alokasi']
+    data = [1]
+    realizations = [0]
+    bgColors = ['#94a3b8']
+  }
+
+  const isDarkMode = typeof document !== 'undefined' && document.documentElement.classList.contains('dark')
+
+  chartInstance = new ChartJS(pieCanvasRef.value, {
+    type: 'pie',
+    data: {
+      labels,
+      datasets: [
+        {
+          data,
+          backgroundColor: bgColors,
+          borderColor: isDarkMode ? '#0f172a' : '#ffffff',
+          borderWidth: 2,
+          hoverOffset: 12,
+        }
+      ]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      layout: {
+        padding: 16
+      },
+      plugins: {
+        legend: {
+          display: false
+        },
+        tooltip: {
+          enabled: true,
+          backgroundColor: 'rgba(15, 23, 42, 0.95)',
+          titleColor: '#ffffff',
+          titleFont: { size: 12, weight: 'bold' },
+          bodyColor: '#e2e8f0',
+          bodyFont: { size: 11 },
+          padding: 12,
+          cornerRadius: 10,
+          boxPadding: 6,
+          displayColors: true,
+          borderColor: 'rgba(255, 255, 255, 0.1)',
+          borderWidth: 1,
+          callbacks: {
+            label: function(context) {
+              const val = context.raw as number
+              const total = (context.dataset.data as number[]).reduce((a, b) => a + b, 0)
+              const pct = total > 0 ? ((val / total) * 100).toFixed(1) : '0'
+              return ` Pagu: ${formatCompact(val)} (${pct}%)`
+            },
+            afterLabel: function(context) {
+              const real = realizations[context.dataIndex]
+              if (real !== undefined && real !== null) {
+                return ` Realisasi: ${formatCompact(real)}`
+              }
+              return ''
+            }
+          }
+        }
+      }
+    }
+  })
+}
+
+watch(chartView, async () => {
+  await nextTick()
+  renderPieChart()
+})
+
+watch(() => dashboardData.value, async () => {
+  await nextTick()
+  renderPieChart()
+})
+
+onMounted(() => {
+  fetchDashboard()
+  nextTick(() => {
+    renderPieChart()
+  })
+})
+
+onUnmounted(() => {
+  if (chartInstance) {
+    chartInstance.destroy()
+    chartInstance = null
+  }
 })
 </script>
 
@@ -378,48 +562,61 @@ const maxMonthlyVal = computed(() => {
         </div>
       </div>
 
-      <!-- Categories Alokasi Summary -->
-      <div class="bg-white dark:bg-slate-900 rounded-xl p-5 border border-slate-200/80 dark:border-slate-800 flex flex-col justify-between">
+      <!-- Switchable Chart Card (Kategori Divisi vs Nama Divisi) -->
+      <div class="bg-white dark:bg-slate-900 rounded-xl p-5 border border-slate-200/80 dark:border-slate-800 flex flex-col justify-between min-h-[380px]">
         <div>
-          <div class="flex items-center justify-between mb-3">
-            <h2 class="text-sm font-bold text-slate-900 dark:text-white">Alokasi per Divisi</h2>
-            <PieChart class="w-4 h-4 text-slate-400" />
-          </div>
-          <p class="text-[11px] text-slate-400 mb-4">Ringkasan pagu budget dan tingkat penyerapan tiap divisi marketing</p>
-
-          <div class="space-y-3">
-            <div
-              v-for="cat in dashboardData?.charts.categories"
-              :key="cat.category_id"
-              class="p-3 rounded-xl border border-slate-100 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-800/40"
-            >
-              <div class="flex items-center justify-between mb-1.5">
-                <div class="flex items-center gap-2">
-                  <span class="font-bold text-sm text-slate-900 dark:text-white">{{ cat.category_id }}</span>
-                  <span class="text-xs text-slate-400">({{ cat.category_name }})</span>
-                </div>
-                <span :class="['text-[10px] font-medium px-2 py-0.5 rounded-full', getSerapanBadgeClass(cat.absorption_rate)]">
-                  {{ cat.absorption_rate }}%
-                </span>
-              </div>
-              <div class="flex justify-between text-xs text-slate-500 dark:text-slate-400 mb-1">
-                <span>Budget: {{ formatCompact(cat.budget_approved) }}</span>
-                <span class="font-semibold text-emerald-600 dark:text-emerald-400">Real: {{ formatCompact(cat.realization) }}</span>
-              </div>
-              <div class="w-full bg-slate-200 dark:bg-slate-700 h-1 rounded-full overflow-hidden">
-                <div
-                  class="h-full bg-red-600 rounded-full"
-                  :style="{ width: `${Math.min(cat.absorption_rate, 100)}%` }"
-                ></div>
-              </div>
+          <!-- Card Header with Switcher -->
+          <div class="flex items-center justify-between gap-2 mb-2">
+            <div>
+              <h2 class="text-sm font-bold text-slate-900 dark:text-white">
+                {{ chartView === 'category' ? 'Chart Kategori Divisi' : 'Chart Nama Divisi' }}
+              </h2>
+              <p class="text-[11px] text-slate-400">
+                {{ chartView === 'category' ? 'Distribusi alokasi pagu per kategori' : 'Porsi pagu per nama divisi program' }}
+              </p>
             </div>
+
+            <!-- Switcher Segmented Control -->
+            <div class="inline-flex p-0.5 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200/60 dark:border-slate-700 text-xs shrink-0">
+              <button
+                type="button"
+                @click="chartView = 'category'"
+                class="flex items-center gap-1.5 px-2.5 py-1 rounded-md text-[11px] font-medium transition-all cursor-pointer"
+                :class="chartView === 'category'
+                  ? 'bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-xs font-semibold'
+                  : 'text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white'"
+              >
+                <PieChart class="w-3.5 h-3.5" />
+                <span>Kategori</span>
+              </button>
+              <button
+                type="button"
+                @click="chartView = 'subdivision'"
+                class="flex items-center gap-1.5 px-2.5 py-1 rounded-md text-[11px] font-medium transition-all cursor-pointer"
+                :class="chartView === 'subdivision'
+                  ? 'bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-xs font-semibold'
+                  : 'text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white'"
+              >
+                <PieChart class="w-3.5 h-3.5" />
+                <span>Nama Divisi</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- ══════ SOLID PIE CHART BULAT PENUH (BESAR, TANPA KETERANGAN DI BAWAHNYA) ══════ -->
+          <div class="flex items-center justify-center py-2 h-72 sm:h-80 relative">
+            <canvas ref="pieCanvasRef" class="w-full h-full max-h-[320px]"></canvas>
           </div>
         </div>
 
-        <div class="mt-5 pt-4 border-t border-slate-100 dark:border-slate-800 flex justify-end">
+        <!-- Footer Link (Minimal, Bersih) -->
+        <div class="mt-2 pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs">
+          <span class="text-[11px] text-slate-400">
+            {{ chartView === 'category' ? `${dashboardData?.charts.categories?.length || 0} Kategori Divisi` : `${rawSubdivisions.length} Nama Divisi` }}
+          </span>
           <router-link
             to="/budget/annual"
-            class="inline-flex items-center gap-1.5 text-xs font-semibold text-red-600 dark:text-red-400 hover:underline"
+            class="inline-flex items-center gap-1 font-semibold text-red-600 dark:text-red-400 hover:underline"
           >
             Kelola Budget Tahunan
             <ArrowUpRight class="w-3.5 h-3.5" />

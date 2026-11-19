@@ -63,6 +63,14 @@ class User extends Authenticatable
     }
 
     /**
+     * Content production requests assigned to this user (PIC Produksi).
+     */
+    public function assignedRequests(): \Illuminate\Database\Eloquent\Relations\HasMany
+    {
+        return $this->hasMany(ContentRequest::class, 'assigned_to');
+    }
+
+    /**
      * The roof & building estimation histories belonging to the user.
      */
     public function estimationHistories(): \Illuminate\Database\Eloquent\Relations\HasMany

@@ -29,6 +29,7 @@ const loading = ref(true)
 const requests = ref<any[]>([])
 const pillars = ref<any[]>([])
 const accounts = ref<any[]>([])
+const productionTeam = ref<any[]>([])
 const pagination = ref({ current_page: 1, last_page: 1, total: 0 })
 
 // Filter State
@@ -105,12 +106,14 @@ const selectedDetail = ref<any>(null)
 
 async function loadPillarsAndAccounts() {
   try {
-    const [pRes, aRes] = await Promise.all([
+    const [pRes, aRes, teamRes] = await Promise.all([
       socmedApi.getPillars(),
-      socmedApi.getAccounts()
+      socmedApi.getAccounts(),
+      socmedApi.getProductionTeam().catch(() => [])
     ])
     pillars.value = pRes
     accounts.value = aRes
+    productionTeam.value = teamRes || []
     if (pillars.value.length > 0 && !formData.pillar_id) {
       formData.pillar_id = pillars.value[0].id
     }
@@ -196,6 +199,7 @@ async function submitCreate() {
     const cleanRefs = formData.references.filter(r => r.trim() !== '')
     await socmedApi.createRequest({
       ...formData,
+      assigned_to: formData.assigned_to ? Number(formData.assigned_to) : null,
       references: cleanRefs,
     })
     showModal.value = false
@@ -669,7 +673,7 @@ onMounted(() => {
               </div>
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
                 <label class="block font-semibold text-slate-700 dark:text-slate-300 mb-1">Deadline Produksi *</label>
                 <input
@@ -685,6 +689,21 @@ onMounted(() => {
                   type="datetime-local"
                   class="w-full bg-slate-50 dark:bg-slate-800 p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-xs focus:outline-hidden"
                 />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block font-semibold text-slate-700 dark:text-slate-300 mb-1">PIC Produksi (Assignee)</label>
+                <select
+                  v-model="formData.assigned_to"
+                  class="w-full bg-slate-50 dark:bg-slate-800 p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-xs focus:outline-hidden"
+                >
+                  <option value="">— Belum Ditugaskan —</option>
+                  <option v-for="member in productionTeam" :key="member.id" :value="member.id">
+                    {{ member.name }} ({{ member.active_tasks_count || 0 }} tugas aktif)
+                  </option>
+                </select>
               </div>
               <div>
                 <label class="block font-semibold text-slate-700 dark:text-slate-300 mb-1">Prioritas</label>

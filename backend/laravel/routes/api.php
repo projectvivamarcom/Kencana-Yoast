@@ -729,10 +729,14 @@ Route::prefix('v1')->group(function () {
         Route::get('/overview', [\App\Http\Controllers\Api\SocmedOverviewController::class, 'stats']);
 
         // Content Requests (Planning & Workflow)
+        Route::get('/production-team', [\App\Http\Controllers\Api\ContentRequestController::class, 'listProductionTeam']);
+        Route::post('/production-team', [\App\Http\Controllers\Api\ContentRequestController::class, 'storeProductionTeam']);
+        Route::delete('/production-team/{id}', [\App\Http\Controllers\Api\ContentRequestController::class, 'deleteProductionTeam']);
         Route::get('/requests', [\App\Http\Controllers\Api\ContentRequestController::class, 'index']);
         Route::post('/requests', [\App\Http\Controllers\Api\ContentRequestController::class, 'store']);
         Route::get('/requests/{id}', [\App\Http\Controllers\Api\ContentRequestController::class, 'show']);
         Route::put('/requests/{id}', [\App\Http\Controllers\Api\ContentRequestController::class, 'update']);
+        Route::post('/requests/{id}/assign', [\App\Http\Controllers\Api\ContentRequestController::class, 'assignPic']);
         Route::post('/requests/{id}/status', [\App\Http\Controllers\Api\ContentRequestController::class, 'updateStatus']);
         Route::post('/requests/{id}/upload-result', [\App\Http\Controllers\Api\ContentRequestController::class, 'uploadResult']);
         Route::post('/requests/{id}/duplicate', [\App\Http\Controllers\Api\ContentRequestController::class, 'duplicate']);

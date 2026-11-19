@@ -50,6 +50,29 @@ export const socmedApi = {
     return res.data
   },
 
+  // 2.1 PIC & Production Team Management
+  async getProductionTeam() {
+    const res = await laravelClient.get('/admin/socmed/production-team')
+    return res.data.data
+  },
+
+  async createProductionTeam(payload: { name: string; username?: string; email?: string; phone?: string; password?: string }) {
+    const res = await laravelClient.post('/admin/socmed/production-team', payload)
+    return res.data
+  },
+
+  async deleteProductionTeam(id: number | string) {
+    const res = await laravelClient.delete(`/admin/socmed/production-team/${id}`)
+    return res.data
+  },
+
+  async assignRequestPic(requestId: number | string, assignedTo: number | string | null) {
+    const res = await laravelClient.post(`/admin/socmed/requests/${requestId}/assign`, {
+      assigned_to: assignedTo || null
+    })
+    return res.data
+  },
+
   // 3. Posts & 7-Day Tracking
   async getPosts(params: any = {}) {
     const res = await laravelClient.get('/admin/socmed/posts', { params })

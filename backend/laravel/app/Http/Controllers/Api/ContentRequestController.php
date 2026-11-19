@@ -6,12 +6,14 @@ use App\Http\Controllers\Controller;
 use App\Models\ContentReference;
 use App\Models\ContentRequest;
 use App\Models\ContentStatusLog;
+use App\Models\Role;
 use App\Models\SocmedNotification;
 use App\Models\User;
 use Carbon\Carbon;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\Rule;
 
@@ -446,6 +448,147 @@ class ContentRequestController extends Controller
         return response()->json([
             'status' => 'success',
             'message' => 'Request konten berhasil dihapus.',
+        ]);
+    }
+
+    /**
+     * List Production Team Members (PIC Produksi) for Dropdown
+     */
+    public function listProductionTeam(Request $request): JsonResponse
+    {
+        $team = User::whereHas('roles', fn($q) => $q->where('name', 'production_team'))
+            ->withCount(['assignedRequests as active_tasks_count' => function ($q) {
+                $q->whereNotIn('status', ['ready_to_post', 'sudah_diposting', 'dibatalkan']);
+            }])
+            ->orderBy('name')
+            ->get(['id', 'name', 'username', 'email', 'avatar', 'phone', 'created_at']);
+
+        return response()->json([
+            'status' => 'success',
+            'data' => $team,
+        ]);
+    }
+
+    /**
+     * Store a new Production Team Member (PIC)
+     */
+    public function storeProductionTeam(Request $request): JsonResponse
+    {
+        $validated = $request->validate([
+            'name' => ['required', 'string', 'max:150'],
+            'email' => ['nullable', 'email', 'unique:users,email'],
+            'username' => ['nullable', 'string', 'max:100', 'unique:users,username'],
+            'password' => ['nullable', 'string', 'min:6'],
+            'phone' => ['nullable', 'string', 'max:25'],
+        ]);
+
+        $base = strtolower(preg_replace('/[^a-zA-Z0-9]/', '', $validated['name']));
+        if (empty($base)) $base = 'pic';
+        
+        $username = !empty($validated['username']) ? $validated['username'] : $base;
+        $counter = 1;
+        while (User::where('username', $username)->exists()) {
+            $username = $base . $counter++;
+        }
+
+        $email = !empty($validated['email']) ? $validated['email'] : ($username . '@kencana.id');
+        $counter = 1;
+        while (User::where('email', $email)->exists()) {
+            $email = $username . $counter++ . '@kencana.id';
+        }
+
+        $password = $validated['password'] ?? 'password123';
+
+        $user = User::create([
+            'name' => $validated['name'],
+            'username' => $username,
+            'email' => $email,
+            'phone' => $validated['phone'] ?? null,
+            'password' => Hash::make($password),
+            'email_verified_at' => now(),
+        ]);
+
+        $prodRole = Role::firstOrCreate(
+            ['name' => 'production_team'],
+            ['label' => 'Tim Produksi (Visualitator)', 'description' => 'Akses khusus pengerjaan request konten']
+        );
+        $user->roles()->syncWithoutDetaching([$prodRole->id]);
+
+        return response()->json([
+            'status' => 'success',
+            'message' => "Anggota PIC '{$user->name}' berhasil ditambahkan ke Tim Produksi.",
+            'data' => $user->load('roles'),
+        ], 201);
+    }
+
+    /**
+     * Delete a Production Team Member (or revoke role if user has other roles)
+     */
+    public function deleteProductionTeam($id): JsonResponse
+    {
+        $user = User::findOrFail($id);
+
+        // Unassign any requests assigned to this user
+        ContentRequest::where('assigned_to', $user->id)->update(['assigned_to' => null]);
+
+        $hasOtherRoles = $user->roles()->where('name', '!=', 'production_team')->exists();
+        if ($hasOtherRoles) {
+            $prodRole = Role::where('name', 'production_team')->first();
+            if ($prodRole) {
+                $user->roles()->detach($prodRole->id);
+            }
+            $message = "Role Tim Produksi berhasil dicabut dari '{$user->name}'.";
+        } else {
+            $name = $user->name;
+            $user->roles()->detach();
+            $user->delete();
+            $message = "Anggota PIC '{$name}' berhasil dihapus dari sistem.";
+        }
+
+        return response()->json([
+            'status' => 'success',
+            'message' => $message,
+        ]);
+    }
+
+    /**
+     * Assign or unassign PIC on a Content Request
+     */
+    public function assignPic(Request $request, $id): JsonResponse
+    {
+        $contentRequest = ContentRequest::findOrFail($id);
+
+        $validated = $request->validate([
+            'assigned_to' => ['nullable'],
+        ]);
+
+        $newPicId = !empty($validated['assigned_to']) ? (int)$validated['assigned_to'] : null;
+        if ($newPicId && !User::where('id', $newPicId)->exists()) {
+            return response()->json([
+                'status' => 'error',
+                'message' => 'User PIC yang dipilih tidak valid atau sudah tidak aktif.',
+            ], 422);
+        }
+
+        $oldPicId = $contentRequest->assigned_to;
+        $contentRequest->assigned_to = $newPicId;
+        $contentRequest->save();
+
+        // Notification to new PIC if assigned
+        if ($newPicId && $newPicId != $oldPicId) {
+            SocmedNotification::create([
+                'user_id' => $newPicId,
+                'title' => 'Tugas Konten Baru',
+                'message' => "Anda ditugaskan pada request konten: {$contentRequest->title}",
+                'type' => 'info',
+                'link' => "/socmed/requests",
+            ]);
+        }
+
+        return response()->json([
+            'status' => 'success',
+            'message' => $newPicId ? 'PIC berhasil ditugaskan.' : 'Penugasan PIC berhasil dikosongkan.',
+            'data' => $contentRequest->fresh(['pillar', 'assignee', 'creator']),
         ]);
     }
 }

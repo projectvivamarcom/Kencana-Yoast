@@ -401,6 +401,11 @@ router.beforeEach(async (to, from, next) => {
     return next({ path: '/login', query: { redirect: to.fullPath } })
   }
 
+  // Khusus Tim Produksi: Hanya diperbolehkan mengakses konten produksi (/socmed/requests)
+  if (authStore.isAuthenticated && authStore.isProductionTeam && to.path !== '/socmed/requests' && !to.meta.guestOnly) {
+    return next('/socmed/requests')
+  }
+
   // 3. Intercept general /dashboard for Event-only, Socmed-only, and Budget-only roles
   if (to.path === '/dashboard' || to.path === '/') {
     if (authStore.isBudgetOnlyUser) {

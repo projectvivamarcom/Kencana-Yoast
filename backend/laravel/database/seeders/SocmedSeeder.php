@@ -65,9 +65,9 @@ class SocmedSeeder extends Seeder
             collect($createdPerms)->pluck('id')->toArray()
         );
 
-        // Production Team Permissions
+        // Production Team Permissions (Hanya akses pengerjaan request konten)
         $prodPermIds = collect($createdPerms)
-            ->filter(fn($p, $key) => in_array($key, ['socmed.view', 'socmed.production', 'socmed.calendar']))
+            ->filter(fn($p, $key) => in_array($key, ['socmed.view', 'socmed.production']))
             ->pluck('id')
             ->toArray();
         $productionRole->permissions()->sync($prodPermIds);
