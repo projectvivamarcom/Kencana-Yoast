@@ -87,7 +87,7 @@ export const usePendukungProducts = () => {
         description: isEn
           ? 'What is the estimated cost of installing lightweight steel and gutters for a type 36 home roof? Learn dimension estimates and optimal drainage systems to prevent water overflow.'
           : 'Berapa sih perkiraan biaya pasang baja ringan dan talang saluran air untuk atap rumah type 36? Pelajari estimasi dimensi dan sistem talang yang optimal agar bebas luapan air.',
-        href: '/proyek-kencana',
+        href: '/berita/berapa-sih-biaya-pasang-baja-ringan-untuk-atap-rumah-type-36',
         image: '/assets/pendukung/2-2.jpeg',
         badge: isEn ? 'Gutter Case Study' : 'Studi Kasus Talang'
       },
@@ -99,7 +99,7 @@ export const usePendukungProducts = () => {
         description: isEn
           ? 'Tips to ensure gutter channels and downpipe discharge stay clean and smooth while the house is left unattended, preventing water overflow and ceiling leak risks.'
           : 'Kiat memastikan saluran talang dan pipa pembuangan air hujan tetap bersih dan lancar saat rumah ditinggal mudik panjang, mencegah risiko luapan dan kebocoran plafon.',
-        href: '/proyek-kencana',
+        href: '/berita/atap-rumah-aman-dari-bocor-bikin-tenang-saat-ditinggal-mudik',
         image: '/assets/pendukung/close-up-view-leaf.jpg',
         badge: isEn ? 'Drainage Protection' : 'Proteksi Drainase'
       },
@@ -111,7 +111,7 @@ export const usePendukungProducts = () => {
         description: isEn
           ? 'Why SDS Self Drilling Screws with precision threads and high torque heads are critical for roof truss stability and building structural safety.'
           : 'Mengapa baut SDS Self Drilling Screw dengan ulir presisi dan kepala bertorsi tinggi sangat krusial untuk kestabilan kuda-kuda atap dan keselamatan struktur bangunan.',
-        href: '/proyek-kencana',
+        href: '/berita/atap-baja-ringan-dipasang-tanpa-baut-memang-bisa',
         image: '/assets/pendukung/DJI_0204-768x576-2.jpg',
         badge: isEn ? 'Fastener Education' : 'Edukasi Fastener'
       },
@@ -123,7 +123,7 @@ export const usePendukungProducts = () => {
         description: isEn
           ? 'Understand technical differences between hex head SDS screws for trusses and partition screws to ensure strong, non-stripping installations that resist corrosion for decades.'
           : 'Kenali perbedaan teknis antara baut SDS hex head untuk truss dan sekrup partisi agar hasil instalasi kuat, tidak mudah slek / dol, dan tahan korosi puluhan tahun.',
-        href: '/proyek-kencana',
+        href: '/berita/jangan-keliru-ini-perbedaan-sekrup-dan-baut-baja-ringan',
         image: '/assets/pendukung/3.png',
         badge: isEn ? 'Technical Guide' : 'Panduan Teknis'
       },
@@ -135,7 +135,7 @@ export const usePendukungProducts = () => {
         description: isEn
           ? 'The combination of Zinium metal roofing and KENCANA Bubble Insulation creates cool, quiet dwellings that withstand extreme weather without rusting.'
           : 'Kombinasi atap metal Zinium bersama lapisan Bubble Insulation KENCANA menghadirkan hunian yang sejuk, hening, dan tahan cuaca ekstrem tanpa karat.',
-        href: '/proyek-kencana',
+        href: '/berita/beda-dengan-seng-atap-baja-ringan-kencana-tawarkan-ketahanan-dan-kenyamanan-lebih-optimal',
         image: '/assets/pendukung/kr-5-zoom-out.jpg',
         badge: isEn ? 'Thermal Solution' : 'Solusi Termal'
       },
@@ -147,7 +147,7 @@ export const usePendukungProducts = () => {
         description: isEn
           ? 'Practical solutions to dampen the sound of heavy raindrops on lightweight steel roofs using reflective double bubble foil that effectively reduces noise decibel levels.'
           : 'Solusi praktis meredam suara tetesan hujan lebat pada atap baja ringan dengan pemasangan reflective double bubble foil yang efektif menurunkan intensitas desibel suara.',
-        href: '/proyek-kencana',
+        href: '/berita/atap-baja-ringan-berisik-saat-hujan-ini-3-cara-untuk-mengatasinya',
         image: '/assets/pendukung/ss-e1747279300537.jpg',
         badge: isEn ? 'Sound Dampener' : 'Peredam Suara'
       }

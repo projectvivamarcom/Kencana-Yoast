@@ -124,7 +124,7 @@ export const useStrukturalProducts = () => {
         description: isEn
           ? 'Technical analysis of load-bearing capacities and Zinium truss spans to support heavy clay roof tiles stably, precisely, and safely for years.'
           : 'Analisis teknis daya dukung beban dan bentang kuda-kuda truss Zinium untuk menopang genteng tanah liat berbobot berat secara stabil, presisi, dan aman bertahun-tahun.',
-        href: '/proyek-kencana',
+        href: '/berita/genteng-tanah-liat-pakai-rangka-atap-baja-ringan-apakah-aman-dan-kuat',
         image: '/assets/struktural/proyek-atap-smkn.jpg',
         badge: isEn ? 'Light Steel Roof Truss' : 'Rangka Atap Baja Ringan'
       },
@@ -137,7 +137,7 @@ export const useStrukturalProducts = () => {
         description: isEn
           ? 'Installation tips for cross-joints and wall angles on light steel ceiling hollow framing to keep ceiling surfaces flat, rigid, and ripple-free.'
           : 'Tips pemasangan sambungan cross joint dan wall angle pada hollow plafon baja ringan agar bidang plafon tetap rata, kokoh, dan tidak bergelombang.',
-        href: '/proyek-kencana',
+        href: '/berita/kenali-jenis-sambungan-pada-hollow-baja-ringan-plafon-gak-mudah-letoy',
         image: '/assets/struktural/proyek-hollow-plafon.jpg',
         badge: isEn ? 'Ceiling Framing' : 'Rangka Plafon'
       },
@@ -150,7 +150,7 @@ export const useStrukturalProducts = () => {
         description: isEn
           ? 'Maximum time efficiency and strength of KENCANA modular furring systems for residential interiors, offices, and commercial high-rises.'
           : 'Efisiensi waktu dan kekuatan maksimal sistem rangka furing modular KENCANA untuk interior residensial, perkantoran, dan gedung komersial modern.',
-        href: '/proyek-kencana',
+        href: '/berita/furing-system-kencana-inovasi-sistem-rangka-plafon-untuk-dukung-pembangunan-modern',
         image: '/assets/struktural/proyek-furing-system.jpg',
         badge: isEn ? 'Ceiling Framing' : 'Rangka Plafon'
       }

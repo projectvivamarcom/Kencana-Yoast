@@ -92,7 +92,7 @@ export const useRoofingWallingProducts = () => {
         description: isEn
           ? 'Understanding pitch slope differences, rainwater drainage efficiency, and structural aesthetics of hip versus pyramid roofs for tropical climates.'
           : 'Memahami perbedaan sudut kemiringan, efisiensi aliran air hujan, dan estetika struktur atap limasan versus perisai untuk iklim tropis Indonesia.',
-        href: '/proyek-kencana',
+        href: '/berita/atap-perisai-dan-limas-itu-berbeda-mending-pilih-mana',
         image: '/assets/roofing-walling/Bentuk-Atap-Limasan-dok.-Instagram.com-@dougsibb.jpg',
         badge: isEn ? 'Roof Design' : 'Desain Atap'
       },
@@ -103,7 +103,7 @@ export const useRoofingWallingProducts = () => {
         description: isEn
           ? 'Practical tips for maintaining sand granular coating to keep it clean, moss-free, and preserve heat and rain noise dampening longevity.'
           : 'Tips praktis menjaga lapisan butiran pasir genteng metal agar tetap bersih, bebas lumut, dan mempertahankan daya redam panas serta suara hujan lebih awet.',
-        href: '/proyek-kencana',
+        href: '/berita/genteng-metal-pasir-gampang-lumutan-begini-cara-merawatnya-agar-lebih-awet',
         image: '/assets/roofing-walling/kondisi-terkini-smkn-1-cileungsi-usai-atap-4-kelas-ambruk-31-siswa-jadi-korban-1757573866631_169.jpg',
         badge: isEn ? 'Maintenance' : 'Perawatan'
       },
@@ -114,7 +114,7 @@ export const useRoofingWallingProducts = () => {
         description: isEn
           ? 'Dead and live load calculations when integrating roof coverings with BjLAS G550 light steel trusses for sturdy construction free of collapse risk.'
           : 'Perhitungan beban mati dan hidup saat mengintegrasikan penutup atap dengan rangka baja ringan BjLAS G550 agar konstruksi kokoh dan bebas risiko ambruk.',
-        href: '/proyek-kencana',
+        href: '/berita/rangka-baja-ringan-feat-atap-genteng-tanah-liat-apakah-cocok',
         image: '/assets/roofing-walling/PICT0374-768x577-1.jpg',
         badge: isEn ? 'Structural Safety' : 'Keamanan Struktur'
       },
@@ -125,7 +125,7 @@ export const useRoofingWallingProducts = () => {
         description: isEn
           ? 'SNI-standard pure Zinc-Aluminium alloy technology locking the steel core against corrosion, acid rain, and environmental pollution exposure.'
           : 'Teknologi paduan Zinc-Aluminium murni berstandar SNI yang mengunci baja inti dari bahaya korosi, asam hujan, dan paparan polusi lingkungan.',
-        href: '/proyek-kencana',
+        href: '/berita/benarkah-baja-ringan-itu-anti-karat',
         image: '/assets/roofing-walling/WhatsApp-Image-2026-03-25-at-10.04.32-1.jpeg',
         badge: isEn ? 'Zinium Quality' : 'Mutu Zinium'
       },
@@ -136,7 +136,7 @@ export const useRoofingWallingProducts = () => {
         description: isEn
           ? 'Integration of turbine ventilators and roof air gaps to exhaust excess hot air, maintain stable humidity, and save cooling energy.'
           : 'Integrasi ventilator turbin dan celah udara atap untuk membuang udara panas berlebih, menjaga kelembaban stabil, dan menghemat konsumsi energi pendingin ruang.',
-        href: '/proyek-kencana',
+        href: '/berita/bagaimana-cara-kerja-turbin-ventilator',
         image: '/assets/roofing-walling/metallic-ventilation-system-768x577-1.jpg',
         badge: isEn ? 'Air Ventilation' : 'Ventilasi Udara'
       }
