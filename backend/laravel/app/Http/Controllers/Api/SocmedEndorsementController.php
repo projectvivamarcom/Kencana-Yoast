@@ -533,6 +533,16 @@ class SocmedEndorsementController extends Controller
             $docNumber = $validated['doc_number'];
         }
 
+        // Pastikan doc_number unik jika sudah ada nomor yang sama
+        if (Contract::where('doc_number', $docNumber)->exists()) {
+            $countThisYear = Contract::where('doc_type', $docType)->whereYear('created_at', $currentYear)->count() + 1;
+            $docNumber = sprintf("%03d/%s/KMB/%s/%s", $countThisYear, $docType, $romanMonth, $currentYear);
+            while (Contract::where('doc_number', $docNumber)->exists()) {
+                $countThisYear++;
+                $docNumber = sprintf("%03d/%s/KMB/%s/%s", $countThisYear, $docType, $romanMonth, $currentYear);
+            }
+        }
+
         $contract = Contract::create([
             'endorsement_id' => $validated['endorsement_id'] ?? null,
             'kol_id' => $validated['kol_id'],
@@ -560,6 +570,7 @@ class SocmedEndorsementController extends Controller
         $contract = Contract::findOrFail($id);
 
         $validated = $request->validate([
+            'kol_id' => ['sometimes', 'exists:kol_profiles,id'],
             'doc_number' => ['sometimes', 'string', 'max:100', Rule::unique('contracts')->ignore($contract->id)],
             'body_json' => ['sometimes', 'array'],
             'status' => ['sometimes', Rule::in(['draft', 'menunggu_ttd', 'ditandatangani', 'dibatalkan'])],
