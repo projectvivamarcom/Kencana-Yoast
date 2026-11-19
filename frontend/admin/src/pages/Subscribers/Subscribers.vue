@@ -16,8 +16,6 @@ import {
   ExternalLink,
   Calendar,
   Sparkles,
-  ToggleLeft,
-  ToggleRight,
   Globe,
   Monitor,
   Users,
@@ -804,16 +802,6 @@ onMounted(() => {
                       title="Kirim email broadcast ke pelanggan ini"
                     >
                       <Send class="w-4 h-4" />
-                    </button>
-
-                    <!-- Toggle Status -->
-                    <button
-                      @click="toggleStatus(sub)"
-                      class="p-1.5 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 transition cursor-pointer"
-                      :title="sub.status === 'subscribed' ? 'Ubah ke Unsubscribed' : 'Ubah ke Subscribed'"
-                    >
-                      <ToggleRight v-if="sub.status === 'subscribed'" class="w-4 h-4 text-emerald-600" />
-                      <ToggleLeft v-else class="w-4 h-4 text-slate-400" />
                     </button>
 
                     <!-- Delete -->
