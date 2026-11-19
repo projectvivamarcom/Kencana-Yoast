@@ -4,9 +4,11 @@ namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
 use App\Models\EstimationHistory;
+use App\Models\Subscriber;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Validator;
+use Illuminate\Support\Facades\Log;
 
 class MemberEstimationController extends Controller
 {
@@ -84,6 +86,23 @@ class MemberEstimationController extends Controller
             'contact_status' => 'inbound_cs',
             'contacted_at' => now(),
         ]);
+
+        // Auto-sync email into newsletter subscribers if user has valid email
+        if (!empty($request->user()->email)) {
+            try {
+                Subscriber::firstOrCreate(
+                    ['email' => $request->user()->email],
+                    [
+                        'status' => 'subscribed',
+                        'source_url' => '/kalkulator-kencana',
+                        'ip_address' => $request->ip(),
+                        'user_agent' => $request->userAgent(),
+                    ]
+                );
+            } catch (\Throwable $e) {
+                Log::warning("Gagal auto-subscribe kalkulator lead: " . $e->getMessage());
+            }
+        }
 
         return response()->json([
             'status' => 'success',

@@ -4,8 +4,12 @@ namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
 use App\Models\EstimationHistory;
+use App\Models\Subscriber;
+use App\Mail\EstimationQuotationMail;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Facades\Log;
 use Symfony\Component\HttpFoundation\StreamedResponse;
 
 class AdminEstimationController extends Controller
@@ -618,6 +622,71 @@ class AdminEstimationController extends Controller
             'status' => 'success',
             'message' => "Sebanyak {$count} data penawaran berhasil diubah menjadi: {$label}.",
         ]);
+    }
+
+    /**
+     * Send personalized quotation & material estimation email to the client.
+     */
+    public function sendQuotationEmail(Request $request, int $id): JsonResponse
+    {
+        $estimation = EstimationHistory::with(['user'])->findOrFail($id);
+
+        $recipientEmail = $request->input('recipient_email') ?: $estimation->user?->email;
+        if (empty($recipientEmail) || !filter_var($recipientEmail, FILTER_VALIDATE_EMAIL)) {
+            return response()->json([
+                'status' => 'error',
+                'message' => 'Alamat email penerima tidak valid atau belum terdaftar pada akun pengguna ini.',
+            ], 422);
+        }
+
+        $recipientName = $request->input('recipient_name') ?: ($estimation->user?->name ?: 'Pelanggan Kencana');
+        $subject = $request->input('subject') ?: ('[KENCANA] Rangkuman Estimasi & Penawaran Kebutuhan Material - ' . ($estimation->title ?: 'Proyek Anda'));
+        $customNote = $request->input('custom_note');
+
+        try {
+            Mail::to($recipientEmail)->send(new EstimationQuotationMail(
+                $estimation,
+                $recipientName,
+                $subject,
+                $customNote
+            ));
+
+            // Auto-sync into newsletter subscribers if not already present
+            try {
+                Subscriber::firstOrCreate(
+                    ['email' => $recipientEmail],
+                    [
+                        'status' => 'subscribed',
+                        'source_url' => '/kalkulator-kencana',
+                        'ip_address' => $request->ip(),
+                        'user_agent' => $request->userAgent(),
+                    ]
+                );
+            } catch (\Throwable $subErr) {
+                Log::warning("Gagal auto-sync subscriber dari estimasi #{$id}: " . $subErr->getMessage());
+            }
+
+            // Update contact status if still pending
+            if (empty($estimation->contact_status) || $estimation->contact_status === 'pending') {
+                $estimation->update([
+                    'contact_status' => 'follow_up',
+                    'contacted_at' => now(),
+                    'contacted_by' => $request->user()?->id,
+                ]);
+            }
+
+            return response()->json([
+                'status' => 'success',
+                'message' => "Email penawaran berhasil dikirim ke {$recipientEmail}.",
+                'data' => $estimation->fresh(['user', 'contactedByUser']),
+            ]);
+        } catch (\Throwable $e) {
+            Log::error("Gagal mengirim email penawaran estimasi #{$id}: " . $e->getMessage());
+            return response()->json([
+                'status' => 'error',
+                'message' => 'Gagal mengirim email: ' . $e->getMessage(),
+            ], 500);
+        }
     }
 
     /**

@@ -449,6 +449,61 @@ const closeOrderModal = () => {
   orderForm.value = { sp_number: '', order_amount: '' }
 }
 
+// Send Quotation Email State & Handlers
+const isSendEmailModalOpen = ref(false)
+const emailTargetEstimation = ref<EstimationLead | null>(null)
+const emailForm = ref({
+  recipient_name: '',
+  recipient_email: '',
+  subject: '',
+  custom_note: ''
+})
+const isSendingEmail = ref(false)
+
+const openSendEmailModal = (item: EstimationLead) => {
+  emailTargetEstimation.value = item
+  emailForm.value = {
+    recipient_name: item.user?.name || item.inputs?.client_name || 'Pelanggan Kencana',
+    recipient_email: item.user?.email || '',
+    subject: `[KENCANA] Rangkuman Estimasi & Penawaran Kebutuhan Material - ${item.title || 'Proyek Anda'}`,
+    custom_note: ''
+  }
+  isSendEmailModalOpen.value = true
+}
+
+const handleSendEmail = async () => {
+  if (!emailTargetEstimation.value) return
+  if (!emailForm.value.recipient_email) {
+    noticeMessage.value = 'Alamat email penerima wajib diisi.'
+    return
+  }
+
+  isSendingEmail.value = true
+  try {
+    const res = await laravelClient.post(`/admin/estimations/${emailTargetEstimation.value.id}/send-email`, {
+      recipient_name: emailForm.value.recipient_name,
+      recipient_email: emailForm.value.recipient_email,
+      subject: emailForm.value.subject,
+      custom_note: emailForm.value.custom_note
+    })
+
+    if (res.data.status === 'success') {
+      noticeMessage.value = res.data.message || 'Email penawaran berhasil dikirim ke pelanggan.'
+      isSendEmailModalOpen.value = false
+      await fetchEstimations(currentPage.value)
+      if (selectedEstimation.value && selectedEstimation.value.id === emailTargetEstimation.value.id) {
+        selectedEstimation.value = res.data.data
+      }
+    } else {
+      noticeMessage.value = res.data.message || 'Gagal mengirim email.'
+    }
+  } catch (err: any) {
+    noticeMessage.value = err.response?.data?.message || err.message || 'Gagal mengirim email penawaran.'
+  } finally {
+    isSendingEmail.value = false
+  }
+}
+
 const handleStatusChange = async (item: EstimationLead, event: Event) => {
   const selectEl = event.target as HTMLSelectElement
   const newStatus = selectEl.value
@@ -1495,6 +1550,16 @@ onUnmounted(() => {
                     <MessageCircle class="w-3.5 h-3.5" />
                   </button>
 
+                  <!-- Send Quotation Email -->
+                  <button
+                    type="button"
+                    @click="openSendEmailModal(item)"
+                    class="p-1.5 rounded-lg transition-all cursor-pointer text-red-600 dark:text-red-400 hover:text-red-800 bg-red-50 dark:bg-red-950/60 hover:bg-red-100 dark:hover:bg-red-900/60"
+                    title="Kirim Email Penawaran & Estimasi Material"
+                  >
+                    <Mail class="w-3.5 h-3.5" />
+                  </button>
+
                   <!-- View Details -->
                   <button
                     @click="openDetail(item)"
@@ -1777,6 +1842,15 @@ onUnmounted(() => {
           </button>
 
           <button
+            type="button"
+            @click="openSendEmailModal(selectedEstimation)"
+            class="bg-red-600 hover:bg-red-700 text-white font-bold py-2 px-4 rounded-lg flex items-center gap-1.5 shadow-sm hover:shadow transition-all cursor-pointer"
+          >
+            <Mail class="w-4 h-4" />
+            <span>Kirim Email Penawaran</span>
+          </button>
+
+          <button
             v-if="selectedEstimation.inputs?.client_phone || selectedEstimation.user?.phone"
             type="button"
             @click="handleAdminWhatsAppContact(selectedEstimation)"
@@ -1950,6 +2024,141 @@ onUnmounted(() => {
               <span v-if="isSubmittingOrder" class="inline-block w-3.5 h-3.5 border-2 border-white border-t-transparent rounded-full animate-spin"></span>
               <Check class="w-4 h-4" v-else />
               <span>{{ isSubmittingOrder ? 'Menyimpan...' : 'Submit & Ubah Status Order' }}</span>
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Send Quotation Email Modal -->
+    <div
+      v-if="isSendEmailModalOpen && emailTargetEstimation"
+      class="fixed inset-0 z-50 overflow-y-auto bg-black/60 backdrop-blur-xs flex items-center justify-center p-4 animate-fadeIn"
+    >
+      <div class="bg-white dark:bg-slate-900 rounded-2xl shadow-2xl border border-gray-200 dark:border-slate-800 w-full max-w-lg overflow-hidden transform transition-all">
+        <!-- Header -->
+        <div class="px-5 py-4 bg-gradient-to-r from-red-600 via-rose-600 to-red-700 text-white flex items-center justify-between">
+          <div class="flex items-center space-x-2.5">
+            <div class="w-9 h-9 rounded-xl bg-white/20 flex items-center justify-center shrink-0">
+              <Mail class="w-5 h-5 text-white" />
+            </div>
+            <div>
+              <h3 class="font-bold text-base leading-tight">Kirim Email Penawaran &amp; Estimasi</h3>
+              <p class="text-xs text-red-100 font-mono">
+                Tiket: #{{ emailTargetEstimation.ticket_code || `EST-${String(emailTargetEstimation.id).padStart(5, '0')}` }}
+              </p>
+            </div>
+          </div>
+          <button
+            type="button"
+            @click="isSendEmailModalOpen = false"
+            class="text-white/80 hover:text-white p-1 rounded-lg hover:bg-white/10 cursor-pointer"
+          >
+            <X class="w-5 h-5" />
+          </button>
+        </div>
+
+        <!-- Body -->
+        <form @submit.prevent="handleSendEmail" class="p-5 space-y-4 text-xs">
+          <!-- Recipient Preview -->
+          <div class="bg-slate-50 dark:bg-slate-850 border border-slate-200 dark:border-slate-800 rounded-xl p-3 space-y-2">
+            <div class="flex items-center justify-between">
+              <div>
+                <span class="text-[10px] text-gray-400 uppercase font-semibold block">Penerima:</span>
+                <span class="font-bold text-gray-900 dark:text-white">{{ emailForm.recipient_name }}</span>
+              </div>
+              <div class="text-right">
+                <span class="text-[10px] text-gray-400 uppercase font-semibold block">Email:</span>
+                <span class="font-mono font-bold text-blue-600 dark:text-blue-400">{{ emailForm.recipient_email || 'Belum ada email' }}</span>
+              </div>
+            </div>
+            <div class="pt-2 border-t border-slate-200/60 dark:border-slate-700/60 text-[11px] text-gray-600 dark:text-slate-300">
+              <strong>Proyek:</strong> {{ emailTargetEstimation.title }}
+            </div>
+          </div>
+
+          <!-- Input Email if empty or editable -->
+          <div class="space-y-1.5" v-if="!emailTargetEstimation.user?.email">
+            <label class="block font-bold text-gray-800 dark:text-slate-200 text-xs">
+              Alamat Email Penerima <span class="text-rose-500">*</span>
+            </label>
+            <input
+              v-model="emailForm.recipient_email"
+              type="email"
+              required
+              placeholder="nama@gmail.com"
+              class="w-full px-3 py-2 border border-gray-300 dark:border-slate-700 dark:bg-slate-800 rounded-lg text-xs text-gray-900 dark:text-white focus:ring-2 focus:ring-red-500 outline-none"
+            />
+          </div>
+
+          <!-- Subject -->
+          <div class="space-y-1.5">
+            <label class="block font-bold text-gray-800 dark:text-slate-200 text-xs">
+              Subjek Email <span class="text-rose-500">*</span>
+            </label>
+            <input
+              v-model="emailForm.subject"
+              type="text"
+              required
+              class="w-full px-3 py-2 border border-gray-300 dark:border-slate-700 dark:bg-slate-800 rounded-lg text-xs font-medium text-gray-900 dark:text-white focus:ring-2 focus:ring-red-500 outline-none"
+            />
+          </div>
+
+          <!-- Material Calculation Preview -->
+          <div class="space-y-1.5">
+            <label class="block font-bold text-gray-800 dark:text-slate-200 text-xs">
+              Rincian Material yang Dikirimkan (Otomatis dari Kalkulator):
+            </label>
+            <div class="max-h-32 overflow-y-auto border border-gray-200 dark:border-slate-700 rounded-lg bg-gray-50 dark:bg-slate-800/50 p-2 space-y-1">
+              <div
+                v-for="(val, key) in emailTargetEstimation.results"
+                :key="key"
+                class="flex justify-between items-center text-[11px] py-0.5 border-b border-gray-100 dark:border-slate-700/50 last:border-0"
+              >
+                <span class="text-gray-600 dark:text-slate-300 capitalize">{{ String(key).replace(/([A-Z])/g, ' $1') }}</span>
+                <span class="font-mono font-bold text-gray-900 dark:text-white">{{ val }}</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Optional Custom Note / Special Discount -->
+          <div class="space-y-1.5">
+            <label class="block font-bold text-gray-800 dark:text-slate-200 text-xs">
+              Catatan Khusus / Penawaran Diskon Proyek (Opsional):
+            </label>
+            <textarea
+              v-model="emailForm.custom_note"
+              rows="3"
+              placeholder="Contoh: Kami berikan diskon volume 5% untuk pemesanan minggu ini dan gratis ongkir wilayah Anda..."
+              class="w-full px-3 py-2 border border-gray-300 dark:border-slate-700 dark:bg-slate-800 rounded-lg text-xs text-gray-900 dark:text-white focus:ring-2 focus:ring-red-500 outline-none"
+            ></textarea>
+            <p class="text-[10px] text-gray-400">Catatan ini akan tampil di dalam kotak khusus berdesain eksklusif pada email customer.</p>
+          </div>
+
+          <!-- Auto Newsletter Note -->
+          <div class="bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-900/60 rounded-xl p-2.5 text-[11px] text-emerald-800 dark:text-emerald-300 flex items-center gap-2">
+            <CheckCircle2 class="w-4 h-4 text-emerald-600 shrink-0" />
+            <span>Email penerima otomatis tersinkronisasi ke daftar <strong>Pelanggan Newsletter</strong> Kencana.</span>
+          </div>
+
+          <!-- Footer Buttons -->
+          <div class="flex items-center justify-end space-x-2 pt-2 border-t border-gray-100 dark:border-slate-800">
+            <button
+              type="button"
+              @click="isSendEmailModalOpen = false"
+              :disabled="isSendingEmail"
+              class="wp-btn-secondary px-4 py-2 cursor-pointer text-xs"
+            >
+              Batal
+            </button>
+            <button
+              type="submit"
+              :disabled="isSendingEmail || !emailForm.recipient_email"
+              class="px-5 py-2 bg-red-600 hover:bg-red-700 text-white font-bold rounded-lg text-xs cursor-pointer flex items-center gap-1.5 shadow-sm transition-all disabled:opacity-50"
+            >
+              <span v-if="isSendingEmail" class="inline-block w-3.5 h-3.5 border-2 border-white border-t-transparent rounded-full animate-spin"></span>
+              <Send class="w-3.5 h-3.5" v-else />
+              <span>{{ isSendingEmail ? 'Mengirim Email...' : 'Kirim Email Penawaran' }}</span>
             </button>
           </div>
         </form>
