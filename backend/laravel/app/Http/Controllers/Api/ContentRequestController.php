@@ -222,17 +222,20 @@ class ContentRequestController extends Controller
         $contentRequest = ContentRequest::findOrFail($id);
 
         $validated = $request->validate([
+            'content_type' => ['sometimes', Rule::in(['organik', 'paid'])],
+            'platform' => ['sometimes', Rule::in(['instagram', 'tiktok', 'youtube', 'linkedin'])],
             'title' => ['sometimes', 'string', 'max:255'],
             'brief' => ['sometimes', 'string'],
             'objective' => ['sometimes', 'string'],
             'format' => ['sometimes', 'string', 'max:100'],
-            'pillar_id' => ['nullable', 'exists:content_pillars,id'],
+            'pillar_id' => ['nullable'],
             'priority' => ['sometimes', Rule::in(['low', 'normal', 'high', 'urgent'])],
+            'status' => ['sometimes', Rule::in(['request_baru', 'proses', 'selesai', 'revisi', 'ready_to_post', 'sudah_diposting', 'tracking_selesai', 'dibatalkan'])],
             'deadline_at' => ['sometimes', 'date'],
-            'planned_post_at' => ['nullable', 'date'],
+            'planned_post_at' => ['nullable'],
             'caption' => ['nullable', 'string'],
             'target_product' => ['nullable', 'string', 'max:255'],
-            'assigned_to' => ['nullable', 'exists:users,id'],
+            'assigned_to' => ['nullable'],
             'result_link' => ['nullable', 'string'],
             'headline' => ['nullable', 'string', 'max:255'],
             'subheadline' => ['nullable', 'string', 'max:255'],
@@ -240,9 +243,36 @@ class ContentRequestController extends Controller
             'references' => ['nullable', 'array'],
         ]);
 
+        if (array_key_exists('pillar_id', $validated)) {
+            $validated['pillar_id'] = !empty($validated['pillar_id']) ? $validated['pillar_id'] : null;
+        }
+        if (array_key_exists('assigned_to', $validated)) {
+            $validated['assigned_to'] = !empty($validated['assigned_to']) ? $validated['assigned_to'] : null;
+        }
+        if (array_key_exists('planned_post_at', $validated)) {
+            $validated['planned_post_at'] = !empty($validated['planned_post_at']) ? Carbon::parse($validated['planned_post_at']) : null;
+        }
+        if (array_key_exists('deadline_at', $validated) && !empty($validated['deadline_at'])) {
+            $validated['deadline_at'] = Carbon::parse($validated['deadline_at']);
+        }
+
         DB::beginTransaction();
         try {
+            $oldStatus = $contentRequest->status;
+            $newStatus = $validated['status'] ?? null;
+
             $contentRequest->update($validated);
+
+            if ($newStatus && $newStatus !== $oldStatus) {
+                ContentStatusLog::create([
+                    'request_id' => $contentRequest->id,
+                    'from_status' => $oldStatus,
+                    'to_status' => $newStatus,
+                    'changed_by' => $request->user()?->id,
+                    'note' => 'Perubahan status via edit planning',
+                    'changed_at' => now(),
+                ]);
+            }
 
             if ($request->has('references')) {
                 $contentRequest->references()->delete();
@@ -261,7 +291,7 @@ class ContentRequestController extends Controller
             return response()->json([
                 'status' => 'success',
                 'message' => 'Data konten berhasil diperbarui.',
-                'data' => $contentRequest->fresh(['pillar', 'references', 'assignee']),
+                'data' => $contentRequest->fresh(['pillar', 'references', 'assignee', 'statusLogs']),
             ]);
         } catch (\Throwable $e) {
             DB::rollBack();
@@ -442,13 +472,20 @@ class ContentRequestController extends Controller
      */
     public function destroy($id): JsonResponse
     {
-        $contentRequest = ContentRequest::findOrFail($id);
-        $contentRequest->delete();
+        try {
+            $contentRequest = ContentRequest::findOrFail($id);
+            $contentRequest->delete();
 
-        return response()->json([
-            'status' => 'success',
-            'message' => 'Request konten berhasil dihapus.',
-        ]);
+            return response()->json([
+                'status' => 'success',
+                'message' => 'Request konten berhasil dihapus.',
+            ]);
+        } catch (\Throwable $e) {
+            return response()->json([
+                'status' => 'error',
+                'message' => 'Gagal menghapus konten: ' . $e->getMessage(),
+            ], 500);
+        }
     }
 
     /**

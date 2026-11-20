@@ -17,7 +17,10 @@ import {
   Layers,
   Sparkles,
   Link as LinkIcon,
-  Send
+  Send,
+  ChevronLeft,
+  ChevronRight,
+  AlertTriangle
 } from 'lucide-vue-next'
 import { socmedApi } from '../../services/socmedApi'
 import { useAuthStore } from '../../stores/authStore'
@@ -42,8 +45,10 @@ const filters = reactive({
   page: 1,
 })
 
-// Modal Form State (Dua Tahap)
+// Modal Form State (Dua Tahap — Create & Edit)
 const showModal = ref(false)
+const isEditing = ref(false)
+const editingId = ref<number | null>(null)
 const modalStep = ref(1) // 1: Tipe, Platform, Pillar; 2: Detail Brief Organik
 const formSubmitting = ref(false)
 const formError = ref<string | null>(null)
@@ -63,6 +68,7 @@ const formData = reactive({
   deadline_at: '',
   planned_post_at: '',
   priority: 'normal',
+  status: 'request_baru',
   caption: '',
   target_product: 'Baja Ringan SNI',
   assigned_to: '' as any,
@@ -100,9 +106,42 @@ const postForm = reactive({
   posted_at: new Date().toISOString().substring(0, 16),
 })
 
+// Modal Konfirmasi Hapus
+const showDeleteModal = ref(false)
+const deleteTarget = ref<any>(null)
+const deleting = ref(false)
+
+// Toast Notification
+const toastMessage = ref<string | null>(null)
+const toastType = ref<'success' | 'error'>('success')
+let toastTimer: any = null
+
+function showToast(msg: string, type: 'success' | 'error' = 'success') {
+  toastMessage.value = msg
+  toastType.value = type
+  if (toastTimer) clearTimeout(toastTimer)
+  toastTimer = setTimeout(() => {
+    toastMessage.value = null
+  }, 4000)
+}
+
 // Detail Drawer
 const showDetailDrawer = ref(false)
 const selectedDetail = ref<any>(null)
+
+// Format date to local datetime-local format (YYYY-MM-DDTHH:mm)
+function formatDateTimeLocal(dateStr: string) {
+  if (!dateStr) return ''
+  const d = new Date(dateStr)
+  if (isNaN(d.getTime())) return ''
+  const pad = (n: number) => String(n).padStart(2, '0')
+  const year = d.getFullYear()
+  const month = pad(d.getMonth() + 1)
+  const day = pad(d.getDate())
+  const hours = pad(d.getHours())
+  const minutes = pad(d.getMinutes())
+  return `${year}-${month}-${day}T${hours}:${minutes}`
+}
 
 async function loadPillarsAndAccounts() {
   try {
@@ -149,20 +188,87 @@ async function loadRequests() {
   }
 }
 
+let searchTimer: any = null
+function onSearchInput() {
+  if (searchTimer) clearTimeout(searchTimer)
+  searchTimer = setTimeout(() => {
+    filters.page = 1
+    loadRequests()
+  }, 350)
+}
+
+function onFilterChange() {
+  filters.page = 1
+  loadRequests()
+}
+
+function changePage(page: number) {
+  if (page < 1 || page > pagination.value.last_page) return
+  filters.page = page
+  loadRequests()
+}
+
+// Buka Modal Create Baru
 function openCreateModal() {
+  isEditing.value = false
+  editingId.value = null
   modalStep.value = 1
   formError.value = null
+  formData.content_type = 'organik'
+  formData.platform = 'instagram'
+  formData.pillar_id = pillars.value.length > 0 ? pillars.value[0].id : ''
   formData.title = ''
   formData.brief = ''
   formData.objective = ''
+  formData.format = 'Reels'
   formData.references = ['']
   formData.deadline_at = ''
   formData.planned_post_at = ''
+  formData.priority = 'normal'
+  formData.status = 'request_baru'
   formData.caption = ''
+  formData.target_product = 'Baja Ringan SNI'
+  formData.assigned_to = ''
   formData.headline = ''
   formData.subheadline = ''
   formData.cover_ref_url = ''
   formData.result_link = ''
+  showModal.value = true
+}
+
+// Buka Modal Edit
+function openEditModal(item: any) {
+  isEditing.value = true
+  editingId.value = item.id
+  modalStep.value = 1
+  formError.value = null
+
+  formData.content_type = item.content_type || 'organik'
+  formData.platform = item.platform || 'instagram'
+  formData.pillar_id = item.pillar_id || item.pillar?.id || ''
+  formData.title = item.title || ''
+  formData.brief = item.brief || ''
+  formData.objective = item.objective || ''
+  formData.format = item.format || 'Reels'
+  formData.target_product = item.target_product || ''
+  formData.priority = item.priority || 'normal'
+  formData.status = item.status || 'request_baru'
+  formData.caption = item.caption || ''
+  formData.assigned_to = item.assigned_to || item.assignee?.id || ''
+  formData.result_link = item.result_link || ''
+  formData.headline = item.headline || ''
+  formData.subheadline = item.subheadline || ''
+  formData.cover_ref_url = item.cover_ref_url || ''
+
+  if (Array.isArray(item.references) && item.references.length > 0) {
+    formData.references = item.references.map((r: any) => typeof r === 'string' ? r : (r.url || ''))
+  } else {
+    formData.references = ['']
+  }
+
+  formData.deadline_at = item.deadline_at ? formatDateTimeLocal(item.deadline_at) : ''
+  formData.planned_post_at = item.planned_post_at ? formatDateTimeLocal(item.planned_post_at) : ''
+
   showModal.value = true
 }
 
@@ -187,7 +293,7 @@ function removeReferenceUrl(index: number) {
   formData.references.splice(index, 1)
 }
 
-async function submitCreate() {
+async function submitForm() {
   if (!formData.title || !formData.brief || !formData.objective || !formData.deadline_at) {
     formError.value = 'Judul, Brief, Objective, dan Deadline wajib diisi.'
     return
@@ -196,18 +302,72 @@ async function submitCreate() {
   formSubmitting.value = true
   formError.value = null
   try {
-    const cleanRefs = formData.references.filter(r => r.trim() !== '')
-    await socmedApi.createRequest({
-      ...formData,
+    const cleanRefs = formData.references.filter(r => r && r.trim() !== '')
+    const payload: any = {
+      content_type: formData.content_type,
+      platform: formData.platform,
+      pillar_id: formData.pillar_id ? Number(formData.pillar_id) : null,
+      title: formData.title,
+      brief: formData.brief,
+      objective: formData.objective,
+      format: formData.format,
+      target_product: formData.target_product || null,
+      deadline_at: formData.deadline_at,
+      planned_post_at: formData.planned_post_at || null,
+      priority: formData.priority,
+      caption: formData.caption || null,
       assigned_to: formData.assigned_to ? Number(formData.assigned_to) : null,
+      result_link: formData.result_link || null,
+      headline: formData.headline || null,
+      subheadline: formData.subheadline || null,
+      cover_ref_url: formData.cover_ref_url || null,
       references: cleanRefs,
-    })
+    }
+
+    if (isEditing.value && editingId.value) {
+      payload.status = formData.status
+      await socmedApi.updateRequest(editingId.value, payload)
+      showToast('Content Plan berhasil diperbarui!', 'success')
+      if (showDetailDrawer.value && selectedDetail.value?.id === editingId.value) {
+        await openDetail(editingId.value)
+      }
+    } else {
+      await socmedApi.createRequest(payload)
+      showToast('Content Plan baru berhasil dibuat!', 'success')
+    }
+
     showModal.value = false
     loadRequests()
   } catch (e: any) {
     formError.value = e.response?.data?.message || 'Gagal menyimpan request konten.'
   } finally {
     formSubmitting.value = false
+  }
+}
+
+// Buka Modal Konfirmasi Hapus
+function openDeleteModal(item: any) {
+  deleteTarget.value = item
+  showDeleteModal.value = true
+}
+
+async function confirmDelete() {
+  if (!deleteTarget.value) return
+  deleting.value = true
+  try {
+    await socmedApi.deleteRequest(deleteTarget.value.id)
+    showToast(`Content Plan "${deleteTarget.value.title}" berhasil dihapus.`, 'success')
+    showDeleteModal.value = false
+    if (showDetailDrawer.value && selectedDetail.value?.id === deleteTarget.value.id) {
+      showDetailDrawer.value = false
+      selectedDetail.value = null
+    }
+    deleteTarget.value = null
+    loadRequests()
+  } catch (e: any) {
+    showToast('Gagal menghapus konten: ' + (e.response?.data?.message || e.message), 'error')
+  } finally {
+    deleting.value = false
   }
 }
 
@@ -222,10 +382,11 @@ async function submitDuplicate() {
   if (!duplicateTarget.value) return
   try {
     await socmedApi.duplicateRequest(duplicateTarget.value.id, duplicateForm.target_platform, duplicateForm.new_format)
+    showToast('Konten berhasil diduplikasi ke platform tujuan.', 'success')
     showDuplicateModal.value = false
     loadRequests()
   } catch (e: any) {
-    alert('Gagal menduplikasi: ' + (e.response?.data?.message || e.message))
+    showToast('Gagal menduplikasi: ' + (e.response?.data?.message || e.message), 'error')
   }
 }
 
@@ -242,15 +403,19 @@ function openPostModal(item: any) {
 
 async function submitMarkPosted() {
   if (!postTarget.value || !postForm.post_url) {
-    alert('URL Postingan wajib diisi.')
+    showToast('URL Postingan wajib diisi.', 'error')
     return
   }
   try {
     await socmedApi.markAsPosted(postTarget.value.id, postForm)
+    showToast('Konten ditandai tayang & tracking 7 hari dimulai!', 'success')
     showPostModal.value = false
     loadRequests()
+    if (showDetailDrawer.value && selectedDetail.value?.id === postTarget.value.id) {
+      openDetail(postTarget.value.id)
+    }
   } catch (e: any) {
-    alert('Gagal menandai posting: ' + (e.response?.data?.message || e.message))
+    showToast('Gagal menandai posting: ' + (e.response?.data?.message || e.message), 'error')
   }
 }
 
@@ -301,7 +466,7 @@ onMounted(() => {
       <div class="flex items-center space-x-3">
         <button
           @click="openCreateModal"
-          class="flex items-center space-x-2 bg-[#E30613] hover:bg-red-700 text-white px-4 py-2.5 rounded-xl text-xs font-semibold shadow-xs transition-all"
+          class="flex items-center space-x-2 bg-[#E30613] hover:bg-red-700 text-white px-4 py-2.5 rounded-xl text-xs font-semibold shadow-xs transition-all cursor-pointer"
         >
           <Plus class="w-4 h-4" />
           <span>+ Buat Content Plan Baru</span>
@@ -316,18 +481,36 @@ onMounted(() => {
         <Search class="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
         <input
           v-model="filters.search"
-          @input="loadRequests"
+          @input="onSearchInput"
           type="text"
           placeholder="Cari judul, brief, atau target produk..."
-          class="w-full bg-slate-50 dark:bg-slate-800 text-xs pl-9 pr-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 focus:outline-hidden focus:border-rose-500 text-slate-800 dark:text-slate-200"
+          class="w-full bg-slate-50 dark:bg-slate-800 text-xs pl-9 pr-8 py-2 rounded-xl border border-slate-200 dark:border-slate-700 focus:outline-hidden focus:border-rose-500 text-slate-800 dark:text-slate-200"
         />
+        <button
+          v-if="filters.search"
+          @click="filters.search = ''; onSearchInput()"
+          class="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 p-0.5"
+        >
+          <X class="w-3.5 h-3.5" />
+        </button>
       </div>
+
+      <!-- Tipe Konten Filter -->
+      <select
+        v-model="filters.content_type"
+        @change="onFilterChange"
+        class="bg-slate-50 dark:bg-slate-800 text-xs px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 focus:outline-hidden text-slate-700 dark:text-slate-200 cursor-pointer"
+      >
+        <option value="all">Semua Tipe Konten</option>
+        <option value="organik">Organik</option>
+        <option value="paid">Paid (Endorsement)</option>
+      </select>
 
       <!-- Platform Filter -->
       <select
         v-model="filters.platform"
-        @change="loadRequests"
-        class="bg-slate-50 dark:bg-slate-800 text-xs px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 focus:outline-hidden text-slate-700 dark:text-slate-200"
+        @change="onFilterChange"
+        class="bg-slate-50 dark:bg-slate-800 text-xs px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 focus:outline-hidden text-slate-700 dark:text-slate-200 cursor-pointer"
       >
         <option value="all">Semua Platform</option>
         <option value="instagram">Instagram</option>
@@ -338,8 +521,8 @@ onMounted(() => {
       <!-- Content Pillar Filter -->
       <select
         v-model="filters.pillar_id"
-        @change="loadRequests"
-        class="bg-slate-50 dark:bg-slate-800 text-xs px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 focus:outline-hidden text-slate-700 dark:text-slate-200"
+        @change="onFilterChange"
+        class="bg-slate-50 dark:bg-slate-800 text-xs px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 focus:outline-hidden text-slate-700 dark:text-slate-200 cursor-pointer"
       >
         <option value="all">Semua Content Pillar</option>
         <option v-for="p in pillars" :key="p.id" :value="p.id">{{ p.name }}</option>
@@ -348,8 +531,8 @@ onMounted(() => {
       <!-- Status Filter -->
       <select
         v-model="filters.status"
-        @change="loadRequests"
-        class="bg-slate-50 dark:bg-slate-800 text-xs px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 focus:outline-hidden text-slate-700 dark:text-slate-200"
+        @change="onFilterChange"
+        class="bg-slate-50 dark:bg-slate-800 text-xs px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 focus:outline-hidden text-slate-700 dark:text-slate-200 cursor-pointer"
       >
         <option value="all">Semua Status</option>
         <option value="request_baru">Request Baru</option>
@@ -359,6 +542,7 @@ onMounted(() => {
         <option value="ready_to_post">Ready to Post</option>
         <option value="sudah_diposting">Sudah Diposting</option>
         <option value="tracking_selesai">Tracking Selesai</option>
+        <option value="dibatalkan">Dibatalkan</option>
       </select>
     </div>
 
@@ -368,8 +552,15 @@ onMounted(() => {
         Memuat daftar content planning...
       </div>
 
-      <div v-else-if="requests.length === 0" class="p-12 text-center text-xs text-slate-400">
-        Belum ada request konten yang sesuai dengan filter.
+      <div v-else-if="requests.length === 0" class="p-12 text-center space-y-3">
+        <p class="text-xs text-slate-400">Belum ada request konten yang sesuai dengan filter.</p>
+        <button
+          @click="openCreateModal"
+          class="inline-flex items-center space-x-1.5 px-3.5 py-1.5 bg-[#E30613] text-white text-xs font-semibold rounded-lg hover:bg-red-700 transition-colors"
+        >
+          <Plus class="w-3.5 h-3.5" />
+          <span>Buat Content Plan Pertama</span>
+        </button>
       </div>
 
       <div v-else class="overflow-x-auto">
@@ -395,9 +586,15 @@ onMounted(() => {
               <!-- Konten & Platform -->
               <td class="p-3.5">
                 <div class="space-y-1 max-w-sm">
-                  <div class="flex items-center space-x-1.5">
+                  <div class="flex items-center space-x-1.5 flex-wrap gap-y-1">
                     <span class="text-[9.5px] uppercase font-bold px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600">
                       {{ item.platform }}
+                    </span>
+                    <span
+                      v-if="item.content_type === 'paid'"
+                      class="text-[9.5px] font-bold px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300"
+                    >
+                      PAID
                     </span>
                     <span v-if="item.priority === 'urgent'" class="text-[9.5px] font-bold px-1.5 py-0.5 rounded bg-red-600 text-white animate-pulse">
                       URGENT
@@ -461,9 +658,9 @@ onMounted(() => {
                 </span>
               </td>
 
-              <!-- Action buttons -->
+              <!-- Action buttons (CRUD: Edit, Delete, Duplicate, Detail) -->
               <td class="p-3.5 text-right">
-                <div class="flex items-center justify-end space-x-1.5">
+                <div class="flex items-center justify-end space-x-1">
                   <!-- Duplikasi ke Platform Lain -->
                   <button
                     @click="openDuplicate(item)"
@@ -471,6 +668,24 @@ onMounted(() => {
                     class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
                   >
                     <Copy class="w-3.5 h-3.5" />
+                  </button>
+
+                  <!-- Edit Content Plan (UPDATE) -->
+                  <button
+                    @click="openEditModal(item)"
+                    title="Edit Content Plan"
+                    class="p-1.5 rounded-lg text-amber-600 hover:text-amber-700 hover:bg-amber-50 dark:hover:bg-amber-950/40 transition-colors"
+                  >
+                    <Edit class="w-3.5 h-3.5" />
+                  </button>
+
+                  <!-- Hapus Content Plan (DELETE) -->
+                  <button
+                    @click="openDeleteModal(item)"
+                    title="Hapus Content Plan"
+                    class="p-1.5 rounded-lg text-rose-500 hover:text-rose-700 hover:bg-rose-50 dark:hover:bg-rose-950/40 transition-colors"
+                  >
+                    <Trash2 class="w-3.5 h-3.5" />
                   </button>
 
                   <!-- Tandai Sudah Diposting (Hanya jika Ready to Post) -->
@@ -483,7 +698,7 @@ onMounted(() => {
                     <Send class="w-3.5 h-3.5" />
                   </button>
 
-                  <!-- Buka Detail -->
+                  <!-- Buka Detail (READ) -->
                   <button
                     @click="openDetail(item.id)"
                     class="p-1.5 rounded-lg text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/40 transition-colors"
@@ -497,23 +712,84 @@ onMounted(() => {
           </tbody>
         </table>
       </div>
+
+      <!-- Pagination Bar -->
+      <div
+        v-if="pagination.total > 0"
+        class="bg-slate-50/50 dark:bg-slate-800/40 px-5 py-3.5 border-t border-slate-100 dark:border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs"
+      >
+        <div class="text-slate-500 dark:text-slate-400">
+          Menampilkan
+          <span class="font-semibold text-slate-800 dark:text-slate-200">{{ ((pagination.current_page - 1) * 15) + 1 }}</span>
+          sampai
+          <span class="font-semibold text-slate-800 dark:text-slate-200">{{ Math.min(pagination.current_page * 15, pagination.total) }}</span>
+          dari
+          <span class="font-semibold text-slate-800 dark:text-slate-200">{{ pagination.total }}</span>
+          konten
+        </div>
+
+        <div class="flex items-center space-x-1.5">
+          <button
+            @click="changePage(pagination.current_page - 1)"
+            :disabled="pagination.current_page <= 1"
+            class="p-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 disabled:opacity-40 disabled:cursor-not-allowed hover:bg-white dark:hover:bg-slate-700 transition-colors"
+            title="Halaman Sebelumnya"
+          >
+            <ChevronLeft class="w-4 h-4" />
+          </button>
+
+          <span class="px-3 py-1 font-semibold text-slate-700 dark:text-slate-300">
+            {{ pagination.current_page }} / {{ pagination.last_page }}
+          </span>
+
+          <button
+            @click="changePage(pagination.current_page + 1)"
+            :disabled="pagination.current_page >= pagination.last_page"
+            class="p-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 disabled:opacity-40 disabled:cursor-not-allowed hover:bg-white dark:hover:bg-slate-700 transition-colors"
+            title="Halaman Selanjutnya"
+          >
+            <ChevronRight class="w-4 h-4" />
+          </button>
+        </div>
+      </div>
     </div>
 
-    <!-- Modal Form Dua Tahap -->
+    <!-- Modal Form Dua Tahap (CREATE & EDIT) -->
     <div v-if="showModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs">
       <div class="bg-white dark:bg-slate-900 w-full max-w-2xl rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xl overflow-hidden flex flex-col max-h-[90vh]">
         <!-- Modal Header -->
         <div class="p-5 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
           <div>
-            <h2 class="text-sm font-bold text-slate-900 dark:text-white">
-              Form Buat Content Planning — Tahap {{ modalStep }} dari 2
+            <h2 class="text-sm font-bold text-slate-900 dark:text-white flex items-center space-x-2">
+              <span v-if="isEditing" class="px-2 py-0.5 rounded bg-amber-100 dark:bg-amber-950 text-amber-700 dark:text-amber-300 text-[10px] uppercase font-bold">Mode Edit</span>
+              <span>{{ isEditing ? 'Edit Content Planning: ' + (formData.title || 'Konten') : 'Form Buat Content Planning — Tahap ' + modalStep + ' dari 2' }}</span>
             </h2>
-            <p class="text-xs text-slate-400">
-              {{ modalStep === 1 ? 'Pilih Tipe Perencanaan, Platform Sosial Media, dan Content Pillar' : 'Isi Brief Konten, Referensi, Target Produk, dan Jadwal Produksi' }}
+            <p class="text-xs text-slate-400 mt-0.5">
+              {{ isEditing ? 'Perbarui data brief konten, platform, jadwal produksi, status, atau PIC.' : (modalStep === 1 ? 'Pilih Tipe Perencanaan, Platform Sosial Media, dan Content Pillar' : 'Isi Brief Konten, Referensi, Target Produk, dan Jadwal Produksi') }}
             </p>
           </div>
-          <button @click="showModal = false" class="p-1 text-slate-400 hover:text-slate-600">
+          <button @click="showModal = false" class="p-1 text-slate-400 hover:text-slate-600 rounded-lg">
             <X class="w-4 h-4" />
+          </button>
+        </div>
+
+        <!-- Step Navigation Tabs -->
+        <div class="flex border-b border-slate-100 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-800/30 text-xs font-semibold">
+          <button
+            type="button"
+            @click="modalStep = 1"
+            class="flex-1 py-2.5 text-center border-b-2 transition-colors cursor-pointer"
+            :class="modalStep === 1 ? 'border-rose-600 text-rose-600 bg-white dark:bg-slate-900' : 'border-transparent text-slate-500 hover:text-slate-800 dark:hover:text-slate-200'"
+          >
+            1. Tipe &amp; Platform
+          </button>
+          <button
+            type="button"
+            @click="nextStep"
+            class="flex-1 py-2.5 text-center border-b-2 transition-colors cursor-pointer"
+            :class="modalStep === 2 ? 'border-rose-600 text-rose-600 bg-white dark:bg-slate-900' : 'border-transparent text-slate-500 hover:text-slate-800 dark:hover:text-slate-200'"
+          >
+            2. Detail Brief &amp; Jadwal
           </button>
         </div>
 
@@ -531,7 +807,7 @@ onMounted(() => {
                 <button
                   type="button"
                   @click="formData.content_type = 'organik'"
-                  class="p-4 rounded-xl border text-left transition-all"
+                  class="p-4 rounded-xl border text-left transition-all cursor-pointer"
                   :class="formData.content_type === 'organik' ? 'border-rose-500 bg-rose-50/40 dark:bg-rose-950/20 text-rose-700 dark:text-rose-300 font-bold' : 'border-slate-200 dark:border-slate-700 text-slate-600'"
                 >
                   <div class="font-bold">Organik</div>
@@ -540,7 +816,7 @@ onMounted(() => {
                 <button
                   type="button"
                   @click="formData.content_type = 'paid'"
-                  class="p-4 rounded-xl border text-left transition-all"
+                  class="p-4 rounded-xl border text-left transition-all cursor-pointer"
                   :class="formData.content_type === 'paid' ? 'border-amber-500 bg-amber-50/40 dark:bg-amber-950/20 text-amber-700 dark:text-amber-300 font-bold' : 'border-slate-200 dark:border-slate-700 text-slate-600'"
                 >
                   <div class="font-bold">Paid (Endorsement)</div>
@@ -557,7 +833,7 @@ onMounted(() => {
                   v-for="plat in ['instagram', 'tiktok', 'youtube']"
                   :key="plat"
                   @click="formData.platform = plat"
-                  class="p-3 rounded-xl border text-center capitalize transition-all"
+                  class="p-3 rounded-xl border text-center capitalize transition-all cursor-pointer"
                   :class="formData.platform === plat ? 'border-rose-500 bg-rose-50/40 dark:bg-rose-950/20 text-rose-700 dark:text-rose-300 font-bold' : 'border-slate-200 dark:border-slate-700 text-slate-600'"
                 >
                   {{ plat }}
@@ -573,7 +849,7 @@ onMounted(() => {
                   v-for="p in pillars"
                   :key="p.id"
                   @click="formData.pillar_id = p.id"
-                  class="p-3 rounded-xl border text-left transition-all flex items-center justify-between"
+                  class="p-3 rounded-xl border text-left transition-all flex items-center justify-between cursor-pointer"
                   :class="formData.pillar_id === p.id ? 'border-rose-500 bg-rose-50/40 dark:bg-rose-950/20 font-bold' : 'border-slate-200 dark:border-slate-700'"
                 >
                   <div>
@@ -588,15 +864,33 @@ onMounted(() => {
             </div>
           </div>
 
-          <!-- TAHAP 2: Detail Brief Organik -->
+          <!-- TAHAP 2: Detail Brief Organik & Jadwal -->
           <div v-else class="space-y-4">
+            <!-- Status Konten (Khusus Mode Edit) -->
+            <div v-if="isEditing">
+              <label class="block font-semibold text-slate-700 dark:text-slate-300 mb-1">Status Konten</label>
+              <select
+                v-model="formData.status"
+                class="w-full bg-slate-50 dark:bg-slate-800 p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-xs focus:outline-hidden text-slate-800 dark:text-slate-200 font-medium"
+              >
+                <option value="request_baru">Request Baru</option>
+                <option value="proses">Proses Produksi</option>
+                <option value="selesai">Selesai</option>
+                <option value="revisi">Perlu Revisi</option>
+                <option value="ready_to_post">Ready to Post</option>
+                <option value="sudah_diposting">Sudah Diposting</option>
+                <option value="tracking_selesai">Tracking Selesai</option>
+                <option value="dibatalkan">Dibatalkan</option>
+              </select>
+            </div>
+
             <div>
               <label class="block font-semibold text-slate-700 dark:text-slate-300 mb-1">Judul Konten *</label>
               <input
                 v-model="formData.title"
                 type="text"
                 placeholder="Mis. Cara Cek Ketebalan BMT Baja Ringan Kencana Asli"
-                class="w-full bg-slate-50 dark:bg-slate-800 p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-xs focus:outline-hidden focus:border-rose-500"
+                class="w-full bg-slate-50 dark:bg-slate-800 p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-xs focus:outline-hidden focus:border-rose-500 text-slate-800 dark:text-slate-200"
               />
             </div>
 
@@ -605,7 +899,7 @@ onMounted(() => {
                 <label class="block font-semibold text-slate-700 dark:text-slate-300 mb-1">Format Konten *</label>
                 <select
                   v-model="formData.format"
-                  class="w-full bg-slate-50 dark:bg-slate-800 p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-xs focus:outline-hidden"
+                  class="w-full bg-slate-50 dark:bg-slate-800 p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-xs focus:outline-hidden text-slate-800 dark:text-slate-200"
                 >
                   <option v-for="f in formatOptions" :key="f" :value="f">{{ f }}</option>
                 </select>
@@ -616,7 +910,7 @@ onMounted(() => {
                   v-model="formData.target_product"
                   type="text"
                   placeholder="Mis. Kencana Truss C75, Genteng Klasik"
-                  class="w-full bg-slate-50 dark:bg-slate-800 p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-xs focus:outline-hidden"
+                  class="w-full bg-slate-50 dark:bg-slate-800 p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-xs focus:outline-hidden text-slate-800 dark:text-slate-200"
                 />
               </div>
             </div>
@@ -627,7 +921,7 @@ onMounted(() => {
                 v-model="formData.objective"
                 rows="2"
                 placeholder="Mis. Edukasi konsumen agar mengenali sertifikasi SNI resmi dan meningkatkan brand trust"
-                class="w-full bg-slate-50 dark:bg-slate-800 p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-xs focus:outline-hidden"
+                class="w-full bg-slate-50 dark:bg-slate-800 p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-xs focus:outline-hidden text-slate-800 dark:text-slate-200"
               ></textarea>
             </div>
 
@@ -637,7 +931,7 @@ onMounted(() => {
                 v-model="formData.brief"
                 rows="3"
                 placeholder="Jelaskan alur video/desain, hook detik awal, poin utama, visualisasi yang diinginkan, dan call-to-action (CTA)..."
-                class="w-full bg-slate-50 dark:bg-slate-800 p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-xs focus:outline-hidden"
+                class="w-full bg-slate-50 dark:bg-slate-800 p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-xs focus:outline-hidden text-slate-800 dark:text-slate-200"
               ></textarea>
             </div>
 
@@ -648,7 +942,7 @@ onMounted(() => {
                 <button
                   type="button"
                   @click="addReferenceUrl"
-                  class="text-[11px] text-rose-600 hover:text-rose-700 font-semibold"
+                  class="text-[11px] text-rose-600 hover:text-rose-700 font-semibold cursor-pointer"
                 >
                   + Tambah URL
                 </button>
@@ -659,13 +953,13 @@ onMounted(() => {
                     v-model="formData.references[idx]"
                     type="url"
                     placeholder="https://www.tiktok.com/@contoh/video/123..."
-                    class="flex-1 bg-slate-50 dark:bg-slate-800 p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-xs focus:outline-hidden"
+                    class="flex-1 bg-slate-50 dark:bg-slate-800 p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-xs focus:outline-hidden text-slate-800 dark:text-slate-200"
                   />
                   <button
                     v-if="formData.references.length > 1"
                     type="button"
                     @click="removeReferenceUrl(idx)"
-                    class="p-2 text-rose-500 hover:text-rose-700"
+                    class="p-2 text-rose-500 hover:text-rose-700 cursor-pointer"
                   >
                     <Trash2 class="w-3.5 h-3.5" />
                   </button>
@@ -679,7 +973,7 @@ onMounted(() => {
                 <input
                   v-model="formData.deadline_at"
                   type="datetime-local"
-                  class="w-full bg-slate-50 dark:bg-slate-800 p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-xs focus:outline-hidden"
+                  class="w-full bg-slate-50 dark:bg-slate-800 p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-xs focus:outline-hidden text-slate-800 dark:text-slate-200"
                 />
               </div>
               <div>
@@ -687,7 +981,7 @@ onMounted(() => {
                 <input
                   v-model="formData.planned_post_at"
                   type="datetime-local"
-                  class="w-full bg-slate-50 dark:bg-slate-800 p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-xs focus:outline-hidden"
+                  class="w-full bg-slate-50 dark:bg-slate-800 p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-xs focus:outline-hidden text-slate-800 dark:text-slate-200"
                 />
               </div>
             </div>
@@ -697,7 +991,7 @@ onMounted(() => {
                 <label class="block font-semibold text-slate-700 dark:text-slate-300 mb-1">PIC Produksi (Assignee)</label>
                 <select
                   v-model="formData.assigned_to"
-                  class="w-full bg-slate-50 dark:bg-slate-800 p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-xs focus:outline-hidden"
+                  class="w-full bg-slate-50 dark:bg-slate-800 p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-xs focus:outline-hidden text-slate-800 dark:text-slate-200"
                 >
                   <option value="">— Belum Ditugaskan —</option>
                   <option v-for="member in productionTeam" :key="member.id" :value="member.id">
@@ -709,7 +1003,7 @@ onMounted(() => {
                 <label class="block font-semibold text-slate-700 dark:text-slate-300 mb-1">Prioritas</label>
                 <select
                   v-model="formData.priority"
-                  class="w-full bg-slate-50 dark:bg-slate-800 p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-xs focus:outline-hidden"
+                  class="w-full bg-slate-50 dark:bg-slate-800 p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-xs focus:outline-hidden text-slate-800 dark:text-slate-200"
                 >
                   <option value="low">Rendah</option>
                   <option value="normal">Normal</option>
@@ -725,8 +1019,30 @@ onMounted(() => {
                 v-model="formData.caption"
                 rows="2"
                 placeholder="Tulis caption dan hashtag resmi #KencanaBajaRingan #SNIPastiAman..."
-                class="w-full bg-slate-50 dark:bg-slate-800 p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-xs focus:outline-hidden"
+                class="w-full bg-slate-50 dark:bg-slate-800 p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-xs focus:outline-hidden text-slate-800 dark:text-slate-200"
               ></textarea>
+            </div>
+
+            <!-- Link Hasil Produksi & Cover Reference -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block font-semibold text-slate-700 dark:text-slate-300 mb-1">Link Drive / Hasil Produksi</label>
+                <input
+                  v-model="formData.result_link"
+                  type="url"
+                  placeholder="https://drive.google.com/..."
+                  class="w-full bg-slate-50 dark:bg-slate-800 p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-xs focus:outline-hidden text-slate-800 dark:text-slate-200"
+                />
+              </div>
+              <div>
+                <label class="block font-semibold text-slate-700 dark:text-slate-300 mb-1">Headline Cover (Opsional)</label>
+                <input
+                  v-model="formData.headline"
+                  type="text"
+                  placeholder="Mis. Jangan Salah Beli Baja Ringan!"
+                  class="w-full bg-slate-50 dark:bg-slate-800 p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-xs focus:outline-hidden text-slate-800 dark:text-slate-200"
+                />
+              </div>
             </div>
           </div>
         </div>
@@ -737,7 +1053,7 @@ onMounted(() => {
             v-if="modalStep === 2"
             type="button"
             @click="modalStep = 1"
-            class="px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:bg-slate-100"
+            class="px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer"
           >
             &larr; Kembali ke Tahap 1
           </button>
@@ -747,7 +1063,7 @@ onMounted(() => {
             <button
               type="button"
               @click="showModal = false"
-              class="px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:bg-slate-100"
+              class="px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer"
             >
               Batal
             </button>
@@ -755,7 +1071,7 @@ onMounted(() => {
               v-if="modalStep === 1"
               type="button"
               @click="nextStep"
-              class="bg-[#E30613] hover:bg-red-700 text-white px-5 py-2 rounded-xl text-xs font-semibold"
+              class="bg-[#E30613] hover:bg-red-700 text-white px-5 py-2 rounded-xl text-xs font-semibold cursor-pointer"
             >
               Lanjut ke Tahap 2 &rarr;
             </button>
@@ -763,12 +1079,51 @@ onMounted(() => {
               v-else
               type="button"
               :disabled="formSubmitting"
-              @click="submitCreate"
-              class="bg-[#E30613] hover:bg-red-700 text-white px-5 py-2 rounded-xl text-xs font-semibold"
+              @click="submitForm"
+              class="bg-[#E30613] hover:bg-red-700 text-white px-5 py-2 rounded-xl text-xs font-semibold disabled:opacity-50 cursor-pointer transition-all"
             >
-              {{ formSubmitting ? 'Menyimpan...' : 'Simpan Content Request' }}
+              {{ formSubmitting ? 'Menyimpan...' : (isEditing ? 'Simpan Perubahan' : 'Simpan Content Request') }}
             </button>
           </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal Konfirmasi Hapus (DELETE) -->
+    <div v-if="showDeleteModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs">
+      <div class="bg-white dark:bg-slate-900 w-full max-w-md rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xl p-6 space-y-4">
+        <div class="flex items-center space-x-3 text-rose-600">
+          <div class="w-10 h-10 rounded-full bg-rose-50 dark:bg-rose-950/40 flex items-center justify-center shrink-0">
+            <Trash2 class="w-5 h-5 text-rose-600" />
+          </div>
+          <div>
+            <h3 class="text-sm font-bold text-slate-900 dark:text-white">Hapus Content Plan</h3>
+            <p class="text-xs text-slate-400">Konfirmasi tindakan penghapusan</p>
+          </div>
+        </div>
+
+        <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+          Apakah Anda yakin ingin menghapus content plan <strong>"{{ deleteTarget?.title }}"</strong>? Tindakan ini akan menghapus brief, link referensi, dan riwayat status secara permanen.
+        </p>
+
+        <div class="flex items-center justify-end space-x-2 pt-2">
+          <button
+            type="button"
+            :disabled="deleting"
+            @click="showDeleteModal = false"
+            class="px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer"
+          >
+            Batal
+          </button>
+          <button
+            type="button"
+            :disabled="deleting"
+            @click="confirmDelete"
+            class="bg-rose-600 hover:bg-rose-700 text-white px-4 py-2 rounded-xl text-xs font-semibold transition-colors disabled:opacity-50 flex items-center space-x-1.5 cursor-pointer"
+          >
+            <span v-if="deleting">Menghapus...</span>
+            <span v-else>Ya, Hapus Konten</span>
+          </button>
         </div>
       </div>
     </div>
@@ -787,7 +1142,7 @@ onMounted(() => {
         <div class="space-y-3 text-xs">
           <div>
             <label class="block font-semibold mb-1">Target Platform Tujuan</label>
-            <select v-model="duplicateForm.target_platform" class="w-full bg-slate-50 p-2.5 rounded-xl border text-xs">
+            <select v-model="duplicateForm.target_platform" class="w-full bg-slate-50 dark:bg-slate-800 p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-xs">
               <option value="instagram">Instagram</option>
               <option value="tiktok">TikTok</option>
               <option value="youtube">YouTube</option>
@@ -795,13 +1150,13 @@ onMounted(() => {
           </div>
           <div>
             <label class="block font-semibold mb-1">Format Baru</label>
-            <input v-model="duplicateForm.new_format" type="text" class="w-full bg-slate-50 p-2.5 rounded-xl border text-xs" />
+            <input v-model="duplicateForm.new_format" type="text" class="w-full bg-slate-50 dark:bg-slate-800 p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-xs" />
           </div>
         </div>
 
         <div class="flex justify-end space-x-2 pt-2">
-          <button @click="showDuplicateModal = false" class="px-4 py-2 rounded-xl text-xs font-semibold text-slate-600">Batal</button>
-          <button @click="submitDuplicate" class="bg-[#E30613] text-white px-4 py-2 rounded-xl text-xs font-semibold">Duplikasi Sekarang</button>
+          <button @click="showDuplicateModal = false" class="px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-400 cursor-pointer">Batal</button>
+          <button @click="submitDuplicate" class="bg-[#E30613] hover:bg-red-700 text-white px-4 py-2 rounded-xl text-xs font-semibold cursor-pointer">Duplikasi Sekarang</button>
         </div>
       </div>
     </div>
@@ -813,14 +1168,14 @@ onMounted(() => {
           <Send class="w-5 h-5" />
           <h2 class="text-sm font-bold text-slate-900 dark:text-white">Tandai Konten Sudah Diposting</h2>
         </div>
-        <p class="text-xs text-slate-500">
+        <p class="text-xs text-slate-500 leading-relaxed">
           Sistem akan mencatat waktu tayang dan secara otomatis memulai pelacakan insight performa selama tepat <strong>7 × 24 jam</strong> sejak waktu posting.
         </p>
 
         <div class="space-y-3 text-xs">
           <div>
             <label class="block font-semibold mb-1">Pilih Akun Platform *</label>
-            <select v-model="postForm.account_id" class="w-full bg-slate-50 p-2.5 rounded-xl border text-xs">
+            <select v-model="postForm.account_id" class="w-full bg-slate-50 dark:bg-slate-800 p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-xs">
               <option v-for="a in accounts" :key="a.id" :value="a.id">
                 {{ a.account_name }} ({{ a.account_handle }}) • {{ a.platform }}
               </option>
@@ -833,7 +1188,7 @@ onMounted(() => {
               v-model="postForm.post_url"
               type="url"
               placeholder="https://www.instagram.com/reel/C.../"
-              class="w-full bg-slate-50 p-2.5 rounded-xl border text-xs"
+              class="w-full bg-slate-50 dark:bg-slate-800 p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-xs"
             />
           </div>
 
@@ -842,45 +1197,83 @@ onMounted(() => {
             <input
               v-model="postForm.posted_at"
               type="datetime-local"
-              class="w-full bg-slate-50 p-2.5 rounded-xl border text-xs"
+              class="w-full bg-slate-50 dark:bg-slate-800 p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-xs"
             />
             <p class="text-[10px] text-slate-400 mt-1">Disimpan dalam UTC dan dihitung otomatis selama 7 hari (WIB).</p>
           </div>
         </div>
 
         <div class="flex justify-end space-x-2 pt-3">
-          <button @click="showPostModal = false" class="px-4 py-2 rounded-xl text-xs font-semibold text-slate-600">Batal</button>
-          <button @click="submitMarkPosted" class="bg-purple-600 text-white px-5 py-2 rounded-xl text-xs font-semibold">
+          <button @click="showPostModal = false" class="px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-400 cursor-pointer">Batal</button>
+          <button @click="submitMarkPosted" class="bg-purple-600 hover:bg-purple-700 text-white px-5 py-2 rounded-xl text-xs font-semibold cursor-pointer">
             Konfirmasi &amp; Mulai Tracking 7 Hari
           </button>
         </div>
       </div>
     </div>
 
-    <!-- Detail Drawer -->
+    <!-- Detail Drawer (READ, EDIT, DELETE triggers) -->
     <div v-if="showDetailDrawer && selectedDetail" class="fixed inset-0 z-50 flex justify-end bg-black/40 backdrop-blur-2xs">
       <div class="bg-white dark:bg-slate-900 w-full max-w-xl h-full shadow-2xl overflow-y-auto p-6 space-y-5 border-l border-slate-200 dark:border-slate-800">
+        <!-- Drawer Header with CRUD Actions -->
         <div class="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800">
           <div>
-            <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-slate-100 text-slate-600">
-              {{ selectedDetail.platform }} • {{ selectedDetail.format }}
-            </span>
-            <h2 class="text-base font-bold text-slate-900 dark:text-white mt-1">{{ selectedDetail.title }}</h2>
+            <div class="flex items-center space-x-1.5 mb-1">
+              <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
+                {{ selectedDetail.platform }} • {{ selectedDetail.format }}
+              </span>
+              <span v-if="selectedDetail.content_type === 'paid'" class="text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-amber-100 text-amber-800">
+                PAID
+              </span>
+            </div>
+            <h2 class="text-base font-bold text-slate-900 dark:text-white">{{ selectedDetail.title }}</h2>
           </div>
-          <button @click="showDetailDrawer = false" class="p-1 text-slate-400 hover:text-slate-600">
-            <X class="w-5 h-5" />
-          </button>
+
+          <div class="flex items-center space-x-1.5 shrink-0">
+            <!-- Edit Button -->
+            <button
+              @click="openEditModal(selectedDetail)"
+              title="Edit Content Plan"
+              class="flex items-center space-x-1 px-2.5 py-1.5 rounded-lg bg-amber-50 hover:bg-amber-100 dark:bg-amber-950/30 dark:hover:bg-amber-900/40 text-amber-700 dark:text-amber-300 border border-amber-200 dark:border-amber-800 text-xs font-semibold transition-colors cursor-pointer"
+            >
+              <Edit class="w-3.5 h-3.5" />
+              <span>Edit</span>
+            </button>
+
+            <!-- Delete Button -->
+            <button
+              @click="openDeleteModal(selectedDetail)"
+              title="Hapus Content Plan"
+              class="flex items-center space-x-1 px-2.5 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 dark:bg-rose-950/30 dark:hover:bg-rose-900/40 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-800 text-xs font-semibold transition-colors cursor-pointer"
+            >
+              <Trash2 class="w-3.5 h-3.5" />
+              <span>Hapus</span>
+            </button>
+
+            <!-- Close Drawer -->
+            <button @click="showDetailDrawer = false" class="p-1.5 text-slate-400 hover:text-slate-600 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer">
+              <X class="w-5 h-5" />
+            </button>
+          </div>
         </div>
 
         <div class="space-y-4 text-xs">
           <div class="grid grid-cols-2 gap-3 p-3 bg-slate-50 dark:bg-slate-800 rounded-xl">
             <div>
               <span class="text-slate-400">Content Pillar:</span>
-              <p class="font-bold text-slate-800 dark:text-slate-200">{{ selectedDetail.pillar?.name }}</p>
+              <p class="font-bold text-slate-800 dark:text-slate-200">{{ selectedDetail.pillar?.name || '-' }}</p>
             </div>
             <div>
               <span class="text-slate-400">Target Produk:</span>
               <p class="font-bold text-slate-800 dark:text-slate-200">{{ selectedDetail.target_product || '-' }}</p>
+            </div>
+            <div>
+              <span class="text-slate-400">PIC Produksi:</span>
+              <p class="font-bold text-slate-800 dark:text-slate-200">{{ selectedDetail.assignee?.name || 'Belum Ditugaskan' }}</p>
+            </div>
+            <div>
+              <span class="text-slate-400">Prioritas:</span>
+              <p class="font-bold uppercase text-slate-800 dark:text-slate-200">{{ selectedDetail.priority }}</p>
             </div>
             <div>
               <span class="text-slate-400">Deadline:</span>
@@ -894,12 +1287,12 @@ onMounted(() => {
 
           <div>
             <h3 class="font-bold text-slate-900 dark:text-white mb-1">Objective</h3>
-            <p class="text-slate-600 dark:text-slate-300 bg-slate-50 dark:bg-slate-800 p-3 rounded-xl">{{ selectedDetail.objective }}</p>
+            <p class="text-slate-600 dark:text-slate-300 bg-slate-50 dark:bg-slate-800 p-3 rounded-xl leading-relaxed">{{ selectedDetail.objective }}</p>
           </div>
 
           <div>
             <h3 class="font-bold text-slate-900 dark:text-white mb-1">Brief Konten</h3>
-            <div class="text-slate-600 dark:text-slate-300 bg-slate-50 dark:bg-slate-800 p-3 rounded-xl whitespace-pre-line">{{ selectedDetail.brief }}</div>
+            <div class="text-slate-600 dark:text-slate-300 bg-slate-50 dark:bg-slate-800 p-3 rounded-xl whitespace-pre-line leading-relaxed">{{ selectedDetail.brief }}</div>
           </div>
 
           <div v-if="selectedDetail.references?.length > 0">
@@ -918,9 +1311,21 @@ onMounted(() => {
             </div>
           </div>
 
+          <div v-if="selectedDetail.result_link">
+            <h3 class="font-bold text-slate-900 dark:text-white mb-1">Link Hasil Produksi</h3>
+            <a
+              :href="selectedDetail.result_link"
+              target="_blank"
+              class="flex items-center space-x-1.5 text-blue-600 hover:underline bg-blue-50 dark:bg-blue-950/20 p-2 rounded-lg"
+            >
+              <ExternalLink class="w-3.5 h-3.5 shrink-0" />
+              <span class="truncate">{{ selectedDetail.result_link }}</span>
+            </a>
+          </div>
+
           <div v-if="selectedDetail.caption">
             <h3 class="font-bold text-slate-900 dark:text-white mb-1">Caption &amp; Hashtag</h3>
-            <p class="text-slate-600 dark:text-slate-300 bg-slate-50 dark:bg-slate-800 p-3 rounded-xl whitespace-pre-line">{{ selectedDetail.caption }}</p>
+            <p class="text-slate-600 dark:text-slate-300 bg-slate-50 dark:bg-slate-800 p-3 rounded-xl whitespace-pre-line leading-relaxed">{{ selectedDetail.caption }}</p>
           </div>
 
           <!-- Status Logs & Komentar Revisi -->
@@ -939,7 +1344,7 @@ onMounted(() => {
                 <div class="mt-1">
                   Status: <strong>{{ log.from_status }}</strong> &rarr; <strong class="text-rose-600">{{ log.to_status }}</strong>
                 </div>
-                <div v-if="log.note" class="mt-1 text-slate-500 italic bg-slate-50 p-1.5 rounded">
+                <div v-if="log.note" class="mt-1 text-slate-500 italic bg-slate-50 dark:bg-slate-900 p-1.5 rounded">
                   "{{ log.note }}"
                 </div>
               </div>
@@ -947,6 +1352,20 @@ onMounted(() => {
           </div>
         </div>
       </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div
+      v-if="toastMessage"
+      class="fixed bottom-6 right-6 z-50 flex items-center space-x-2.5 px-4 py-3 rounded-xl shadow-lg border text-xs font-medium transition-all"
+      :class="toastType === 'success' ? 'bg-emerald-600 text-white border-emerald-500' : 'bg-rose-600 text-white border-rose-500'"
+    >
+      <CheckCircle2 v-if="toastType === 'success'" class="w-4 h-4" />
+      <AlertCircle v-else class="w-4 h-4" />
+      <span>{{ toastMessage }}</span>
+      <button @click="toastMessage = null" class="ml-2 hover:opacity-80 p-0.5 cursor-pointer">
+        <X class="w-3.5 h-3.5" />
+      </button>
     </div>
   </div>
 </template>
