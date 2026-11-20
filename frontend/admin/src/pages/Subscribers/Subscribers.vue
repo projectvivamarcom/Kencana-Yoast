@@ -147,7 +147,7 @@ const fetchSubscribers = async () => {
       sort_dir: 'desc'
     })
 
-    subscribers.value = res.data || []
+    subscribers.value = Array.isArray(res?.data) ? res.data : []
     if (res.pagination) {
       currentPage.value = res.pagination.current_page
       lastPage.value = res.pagination.last_page
@@ -192,7 +192,7 @@ const fetchCampaigns = async () => {
       status: selectedCampaignStatus.value !== 'all' ? selectedCampaignStatus.value : undefined
     })
 
-    campaigns.value = res.data || []
+    campaigns.value = Array.isArray(res?.data) ? res.data : []
     if (res.pagination) {
       campaignsCurrentPage.value = res.pagination.current_page
       campaignsLastPage.value = res.pagination.last_page
@@ -225,10 +225,11 @@ watch(selectedCampaignStatus, () => {
 
 // Checkbox helpers
 const isAllSelected = computed(() => {
-  return subscribers.value.length > 0 && subscribers.value.every(s => selectedIds.value.includes(s.id))
+  return Array.isArray(subscribers.value) && subscribers.value.length > 0 && subscribers.value.every(s => selectedIds.value.includes(s.id))
 })
 
 const toggleSelectAll = () => {
+  if (!Array.isArray(subscribers.value)) return
   if (isAllSelected.value) {
     selectedIds.value = []
   } else {
@@ -246,7 +247,7 @@ const toggleSelect = (id: number) => {
 }
 
 const selectedSubscribersList = computed(() => {
-  return subscribers.value.filter(s => selectedIds.value.includes(s.id))
+  return Array.isArray(subscribers.value) ? subscribers.value.filter(s => selectedIds.value.includes(s.id)) : []
 })
 
 // Single Delete Subscriber
