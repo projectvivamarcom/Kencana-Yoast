@@ -90,51 +90,51 @@ function getWhatsAppUrl(est: any): string | undefined {
 const typeBadges: Record<string, { label: string; class: string }> = {
   rangkaAtap: {
     label: 'Rangka Atap',
-    class: 'bg-blue-50 text-blue-700 border-blue-200'
+    class: 'bg-blue-50 dark:bg-blue-950/40 text-blue-700 dark:text-blue-300 border-blue-200 dark:border-blue-800/60'
   },
   kebutuhanAtap: {
     label: 'Penutup Atap',
-    class: 'bg-emerald-50 text-emerald-700 border-emerald-200'
+    class: 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800/60'
   },
   paraPara: {
     label: 'Para-Para',
-    class: 'bg-purple-50 text-purple-700 border-purple-200'
+    class: 'bg-purple-50 dark:bg-purple-950/40 text-purple-700 dark:text-purple-300 border-purple-200 dark:border-purple-800/60'
   },
   furing: {
     label: 'Furing Plafon',
-    class: 'bg-amber-50 text-amber-700 border-amber-200'
+    class: 'bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-300 border-amber-200 dark:border-amber-800/60'
   }
 }
 
 const statusBadges: Record<string, { label: string; class: string; icon: any }> = {
   inbound_cs: {
     label: 'Dialihkan Halo KENCANA',
-    class: 'bg-sky-50 text-sky-700 border-sky-300',
+    class: 'bg-sky-50 dark:bg-sky-950/40 text-sky-700 dark:text-sky-300 border-sky-300 dark:border-sky-800/60',
     icon: PhoneForwarded
   },
   completed: {
     label: 'Selesai Halo KENCANA',
-    class: 'bg-emerald-50 text-emerald-700 border-emerald-300',
+    class: 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 border-emerald-300 dark:border-emerald-800/60',
     icon: CheckCircle2
   },
   escalated: {
     label: 'Eskalasi ke Sales',
-    class: 'bg-orange-50 text-orange-700 border-orange-300 font-bold',
+    class: 'bg-orange-50 dark:bg-orange-950/40 text-orange-700 dark:text-orange-300 border-orange-300 dark:border-orange-800/60 font-bold',
     icon: AlertCircle
   },
   follow_up: {
     label: 'Perlu Follow-up',
-    class: 'bg-purple-50 text-purple-700 border-purple-300',
+    class: 'bg-purple-50 dark:bg-purple-950/40 text-purple-700 dark:text-purple-300 border-purple-300 dark:border-purple-800/60',
     icon: ArrowRightCircle
   },
   order: {
     label: 'Order (SP)',
-    class: 'bg-emerald-100 text-emerald-900 border-emerald-400 font-bold',
+    class: 'bg-emerald-100 dark:bg-emerald-950/60 text-emerald-900 dark:text-emerald-200 border-emerald-400 dark:border-emerald-700 font-bold',
     icon: ShoppingCart
   },
   pending: {
     label: 'Belum Dihubungi',
-    class: 'bg-slate-100 text-slate-700 border-slate-300',
+    class: 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-300 dark:border-slate-700',
     icon: Clock
   }
 }
@@ -184,12 +184,12 @@ function formatCost(est: any) {
       </div>
 
       <!-- Navigation Tabs -->
-      <div class="flex items-center space-x-1 bg-slate-200/60 dark:bg-slate-800 p-1 rounded-xl text-xs font-semibold">
+      <div class="flex items-center gap-1 bg-slate-200/60 dark:bg-slate-800 p-1 rounded-xl text-xs font-semibold max-w-full overflow-x-auto no-scrollbar">
         <!-- Artikel (Hidden for HR & Telemarketing) -->
         <button
           v-if="!isHR && !isTelemarketing && (isSuperAdmin || hasPermission?.('articles.view'))"
           @click="activeTab = 'articles'"
-          class="px-3 py-1.5 rounded-lg transition-all cursor-pointer flex items-center space-x-1.5"
+          class="px-3 py-1.5 rounded-lg transition-all cursor-pointer flex items-center space-x-1.5 shrink-0 whitespace-nowrap"
           :class="activeTab === 'articles' ? 'bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-xs' : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'"
         >
           <FileText class="w-3.5 h-3.5" :class="activeTab === 'articles' ? 'text-[#E30613] dark:text-red-400' : 'text-slate-400 dark:text-slate-500'" />
@@ -200,7 +200,7 @@ function formatCost(est: any) {
         <button
           v-if="!isHR && !isTelemarketing && (isSuperAdmin || hasPermission?.('products.view'))"
           @click="activeTab = 'products'"
-          class="px-3 py-1.5 rounded-lg transition-all cursor-pointer flex items-center space-x-1.5"
+          class="px-3 py-1.5 rounded-lg transition-all cursor-pointer flex items-center space-x-1.5 shrink-0 whitespace-nowrap"
           :class="activeTab === 'products' ? 'bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-xs' : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'"
         >
           <Package class="w-3.5 h-3.5" :class="activeTab === 'products' ? 'text-blue-600 dark:text-blue-400' : 'text-slate-400 dark:text-slate-500'" />
@@ -211,7 +211,7 @@ function formatCost(est: any) {
         <button
           v-if="!isTelemarketing && (isHR || isSuperAdmin || hasPermission?.('careers.view'))"
           @click="activeTab = 'applications'"
-          class="px-3 py-1.5 rounded-lg transition-all cursor-pointer flex items-center space-x-1.5"
+          class="px-3 py-1.5 rounded-lg transition-all cursor-pointer flex items-center space-x-1.5 shrink-0 whitespace-nowrap"
           :class="activeTab === 'applications' ? 'bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-xs' : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'"
         >
           <UserCheck class="w-3.5 h-3.5" :class="activeTab === 'applications' ? 'text-emerald-600 dark:text-emerald-400' : 'text-slate-400 dark:text-slate-500'" />
@@ -222,7 +222,7 @@ function formatCost(est: any) {
         <button
           v-if="!isTelemarketing && (isHR || isSuperAdmin || hasPermission?.('careers.view'))"
           @click="activeTab = 'jobs'"
-          class="px-3 py-1.5 rounded-lg transition-all cursor-pointer flex items-center space-x-1.5"
+          class="px-3 py-1.5 rounded-lg transition-all cursor-pointer flex items-center space-x-1.5 shrink-0 whitespace-nowrap"
           :class="activeTab === 'jobs' ? 'bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-xs' : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'"
         >
           <Briefcase class="w-3.5 h-3.5" :class="activeTab === 'jobs' ? 'text-amber-600 dark:text-amber-400' : 'text-slate-400 dark:text-slate-500'" />
@@ -233,7 +233,7 @@ function formatCost(est: any) {
         <button
           v-if="!isHR && (isSuperAdmin || isTelemarketing || hasPermission?.('estimations.view'))"
           @click="activeTab = 'estimations'"
-          class="px-3 py-1.5 rounded-lg transition-all cursor-pointer flex items-center space-x-1.5"
+          class="px-3 py-1.5 rounded-lg transition-all cursor-pointer flex items-center space-x-1.5 shrink-0 whitespace-nowrap"
           :class="activeTab === 'estimations' ? 'bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-xs' : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'"
         >
           <Calculator class="w-3.5 h-3.5" :class="activeTab === 'estimations' ? 'text-cyan-600 dark:text-cyan-400' : 'text-slate-400 dark:text-slate-500'" />
@@ -244,7 +244,7 @@ function formatCost(est: any) {
 
     <!-- Tab 1: Articles Content -->
     <div v-if="activeTab === 'articles'" class="overflow-x-auto">
-      <table class="w-full text-xs text-left">
+      <table class="w-full text-xs text-left min-w-[560px]">
         <thead class="bg-slate-50/50 dark:bg-slate-800/60 text-slate-500 dark:text-slate-400 uppercase text-[10px] font-bold tracking-wider border-b border-slate-100 dark:border-slate-800">
           <tr>
             <th class="px-5 py-3">Judul Artikel</th>
@@ -260,15 +260,15 @@ function formatCost(est: any) {
             <td class="px-5 py-3.5 font-semibold text-slate-900 dark:text-slate-100 max-w-xs truncate">
               {{ article.title }}
             </td>
-            <td class="px-4 py-3.5 text-slate-600">
+            <td class="px-4 py-3.5 text-slate-600 dark:text-slate-300">
               {{ article.category || 'Edukasi' }}
             </td>
             <td class="px-4 py-3.5">
               <span 
                 class="px-2.5 py-0.5 rounded-full text-[10px] font-semibold border"
                 :class="article.status?.toLowerCase() === 'published' 
-                  ? 'bg-emerald-50 text-emerald-700 border-emerald-200' 
-                  : 'bg-amber-50 text-amber-700 border-amber-200'"
+                  ? 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-400 border-emerald-200 dark:border-emerald-800/60' 
+                  : 'bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-400 border-amber-200 dark:border-amber-800/60'"
               >
                 {{ article.status || 'Draft' }}
               </span>
@@ -277,15 +277,15 @@ function formatCost(est: any) {
               <span 
                 class="px-2 py-0.5 rounded font-mono font-bold text-[11px]"
                 :class="(article.seo_score ?? 0) >= 76 
-                  ? 'bg-emerald-50 text-emerald-700' 
+                  ? 'bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-400' 
                   : (article.seo_score ?? 0) >= 50 
-                    ? 'bg-amber-50 text-amber-700' 
-                    : 'bg-rose-50 text-rose-700'"
+                    ? 'bg-amber-50 dark:bg-amber-950/50 text-amber-700 dark:text-amber-400' 
+                    : 'bg-rose-50 dark:bg-rose-950/50 text-rose-700 dark:text-rose-400'"
               >
                 {{ article.seo_score ?? 60 }}/100
               </span>
             </td>
-            <td class="px-4 py-3.5 text-slate-400 text-[11px]">
+            <td class="px-4 py-3.5 text-slate-400 dark:text-slate-500 text-[11px]">
               {{ formatDate(article.created_at) }}
             </td>
             <td class="px-5 py-3.5 text-right">
@@ -301,8 +301,8 @@ function formatCost(est: any) {
         </tbody>
       </table>
       <div class="p-3 bg-slate-50/60 dark:bg-slate-800/50 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs px-5">
-        <span class="text-slate-500">Menampilkan 6 artikel edukasi terbaru</span>
-        <router-link to="/posts" class="text-[#E30613] font-semibold hover:underline flex items-center gap-1">
+        <span class="text-slate-500 dark:text-slate-400">Menampilkan 6 artikel edukasi terbaru</span>
+        <router-link to="/posts" class="text-[#E30613] dark:text-red-400 font-semibold hover:underline flex items-center gap-1">
           <span>Lihat Semua Artikel</span>
           <ArrowRight class="w-3.5 h-3.5" />
         </router-link>
@@ -311,7 +311,7 @@ function formatCost(est: any) {
 
     <!-- Tab 2: Products Content -->
     <div v-else-if="activeTab === 'products'" class="overflow-x-auto">
-      <table class="w-full text-xs text-left">
+      <table class="w-full text-xs text-left min-w-[560px]">
         <thead class="bg-slate-50/50 dark:bg-slate-800/60 text-slate-500 dark:text-slate-400 uppercase text-[10px] font-bold tracking-wider border-b border-slate-100 dark:border-slate-800">
           <tr>
             <th class="px-5 py-3">Nama Produk SNI</th>
@@ -327,24 +327,24 @@ function formatCost(est: any) {
             <td class="px-5 py-3.5 font-semibold text-slate-900 dark:text-slate-100">
               {{ prod.name }}
             </td>
-            <td class="px-4 py-3.5 text-slate-600">
+            <td class="px-4 py-3.5 text-slate-600 dark:text-slate-300">
               {{ prod.category?.name || 'Baja Ringan' }}
             </td>
-            <td class="px-4 py-3.5 text-emerald-700 font-mono font-medium">
+            <td class="px-4 py-3.5 text-emerald-700 dark:text-emerald-400 font-mono font-medium">
               {{ prod.fields?.sni_standard || 'SNI Terverifikasi' }}
             </td>
             <td class="px-4 py-3.5">
-              <span class="px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
+              <span class="px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-800/60">
                 {{ prod.status || 'Aktif' }}
               </span>
             </td>
-            <td class="px-4 py-3.5 text-slate-400 text-[11px]">
+            <td class="px-4 py-3.5 text-slate-400 dark:text-slate-500 text-[11px]">
               {{ formatDate(prod.created_at) }}
             </td>
             <td class="px-5 py-3.5 text-right">
               <router-link 
                 to="/products" 
-                class="text-xs text-blue-600 hover:underline font-semibold inline-flex items-center gap-1"
+                class="text-xs text-blue-600 dark:text-blue-400 hover:underline font-semibold inline-flex items-center gap-1"
               >
                 <span>Lihat</span>
                 <ArrowRight class="w-3 h-3" />
@@ -354,8 +354,8 @@ function formatCost(est: any) {
         </tbody>
       </table>
       <div class="p-3 bg-slate-50/60 dark:bg-slate-800/50 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs px-5">
-        <span class="text-slate-500">Menampilkan produk katalog pilihan Kencana</span>
-        <router-link to="/products" class="text-blue-600 font-semibold hover:underline flex items-center gap-1">
+        <span class="text-slate-500 dark:text-slate-400">Menampilkan produk katalog pilihan Kencana</span>
+        <router-link to="/products" class="text-blue-600 dark:text-blue-400 font-semibold hover:underline flex items-center gap-1">
           <span>Kelola Semua Produk SNI</span>
           <ArrowRight class="w-3.5 h-3.5" />
         </router-link>
@@ -364,7 +364,7 @@ function formatCost(est: any) {
 
     <!-- Tab 3: Applications Content -->
     <div v-else-if="activeTab === 'applications'" class="overflow-x-auto">
-      <table class="w-full text-xs text-left">
+      <table class="w-full text-xs text-left min-w-[560px]">
         <thead class="bg-slate-50/50 dark:bg-slate-800/60 text-slate-500 dark:text-slate-400 uppercase text-[10px] font-bold tracking-wider border-b border-slate-100 dark:border-slate-800">
           <tr>
             <th class="px-5 py-3">Nama Pelamar</th>
@@ -380,32 +380,32 @@ function formatCost(est: any) {
             <td class="px-5 py-3.5 font-semibold text-slate-900 dark:text-slate-100">
               {{ app.full_name }}
             </td>
-            <td class="px-4 py-3.5 text-slate-700 font-medium">
+            <td class="px-4 py-3.5 text-slate-700 dark:text-slate-200 font-medium">
               {{ app.job_title }}
             </td>
-            <td class="px-4 py-3.5 text-slate-500 text-[11px]">
+            <td class="px-4 py-3.5 text-slate-500 dark:text-slate-400 text-[11px]">
               <div>{{ app.email }}</div>
-              <div class="text-slate-400">{{ app.phone }}</div>
+              <div class="text-slate-400 dark:text-slate-500">{{ app.phone }}</div>
             </td>
             <td class="px-4 py-3.5">
               <span 
                 class="px-2.5 py-0.5 rounded-full text-[10px] font-semibold border capitalize"
                 :class="app.status === 'reviewed' 
-                  ? 'bg-blue-50 text-blue-700 border-blue-200' 
+                  ? 'bg-blue-50 dark:bg-blue-950/40 text-blue-700 dark:text-blue-300 border-blue-200 dark:border-blue-800/60' 
                   : app.status === 'rejected'
-                    ? 'bg-rose-50 text-rose-700 border-rose-200'
-                    : 'bg-amber-50 text-amber-700 border-amber-200'"
+                    ? 'bg-rose-50 dark:bg-rose-950/40 text-rose-700 dark:text-rose-300 border-rose-200 dark:border-rose-800/60'
+                    : 'bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-300 border-amber-200 dark:border-amber-800/60'"
               >
                 {{ app.status || 'Pending' }}
               </span>
             </td>
-            <td class="px-4 py-3.5 text-slate-400 text-[11px]">
+            <td class="px-4 py-3.5 text-slate-400 dark:text-slate-500 text-[11px]">
               {{ formatDate(app.created_at) }}
             </td>
             <td class="px-5 py-3.5 text-right">
               <router-link 
                 :to="`/careers?tab=applicants&applicantId=${app.id}`" 
-                class="text-xs text-amber-600 hover:underline font-semibold inline-flex items-center gap-1"
+                class="text-xs text-amber-600 dark:text-amber-400 hover:underline font-semibold inline-flex items-center gap-1"
               >
                 <span>Review</span>
                 <ArrowRight class="w-3 h-3" />
@@ -415,8 +415,8 @@ function formatCost(est: any) {
         </tbody>
       </table>
       <div class="p-3 bg-slate-50/60 dark:bg-slate-800/50 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs px-5">
-        <span class="text-slate-500">Total {{ totalApplications ?? recentApplications.length }} berkas lamaran karir tersimpan</span>
-        <router-link to="/careers?tab=applicants" class="text-amber-600 font-semibold hover:underline flex items-center gap-1">
+        <span class="text-slate-500 dark:text-slate-400">Total {{ totalApplications ?? recentApplications.length }} berkas lamaran karir tersimpan</span>
+        <router-link to="/careers?tab=applicants" class="text-amber-600 dark:text-amber-400 font-semibold hover:underline flex items-center gap-1">
           <span>Kelola Semua Pelamar</span>
           <ArrowRight class="w-3.5 h-3.5" />
         </router-link>
@@ -425,7 +425,7 @@ function formatCost(est: any) {
 
     <!-- Tab 4: Lowongan Karir Content -->
     <div v-else-if="activeTab === 'jobs'" class="overflow-x-auto">
-      <table class="w-full text-xs text-left">
+      <table class="w-full text-xs text-left min-w-[560px]">
         <thead class="bg-slate-50/50 dark:bg-slate-800/60 text-slate-500 dark:text-slate-400 uppercase text-[10px] font-bold tracking-wider border-b border-slate-100 dark:border-slate-800">
           <tr>
             <th class="px-5 py-3">Posisi Lowongan</th>
@@ -441,7 +441,7 @@ function formatCost(est: any) {
           <tr v-for="job in recentJobs" :key="job.id" class="hover:bg-slate-50/80 dark:hover:bg-slate-800/40 transition-colors">
             <td class="px-5 py-3.5 font-semibold text-slate-900 dark:text-slate-100">
               <div>{{ job.title }}</div>
-              <div class="text-[11px] text-slate-400 font-mono">/karir/{{ job.slug }}</div>
+              <div class="text-[11px] text-slate-400 dark:text-slate-500 font-mono">/karir/{{ job.slug }}</div>
             </td>
             <td class="px-4 py-3.5 text-slate-600 dark:text-slate-300">
               {{ job.department || 'Operasional' }}
@@ -456,21 +456,21 @@ function formatCost(est: any) {
               <span 
                 class="px-2.5 py-0.5 rounded-full text-[10px] font-semibold border capitalize"
                 :class="job.status === 'open' 
-                  ? 'bg-emerald-50 text-emerald-700 border-emerald-200' 
+                  ? 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-400 border-emerald-200 dark:border-emerald-800/60' 
                   : job.status === 'draft'
-                    ? 'bg-slate-100 text-slate-600 border-slate-200'
-                    : 'bg-rose-50 text-rose-700 border-rose-200'"
+                    ? 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 border-slate-200 dark:border-slate-700'
+                    : 'bg-rose-50 dark:bg-rose-950/40 text-rose-700 dark:text-rose-400 border-rose-200 dark:border-rose-800/60'"
               >
                 {{ job.status === 'open' ? 'Aktif (Open)' : job.status }}
               </span>
             </td>
-            <td class="px-4 py-3.5 text-slate-400 text-[11px]">
+            <td class="px-4 py-3.5 text-slate-400 dark:text-slate-500 text-[11px]">
               {{ formatDate(job.created_at) }}
             </td>
             <td class="px-5 py-3.5 text-right">
               <router-link 
                 :to="`/careers?tab=jobs&jobId=${job.id}`" 
-                class="text-xs text-amber-600 hover:underline font-semibold inline-flex items-center gap-1"
+                class="text-xs text-amber-600 dark:text-amber-400 hover:underline font-semibold inline-flex items-center gap-1"
               >
                 <span>Kelola</span>
                 <ArrowRight class="w-3 h-3" />
@@ -480,8 +480,8 @@ function formatCost(est: any) {
         </tbody>
       </table>
       <div class="p-3 bg-slate-50/60 dark:bg-slate-800/50 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs px-5">
-        <span class="text-slate-500">Menampilkan lowongan karir aktif Kencana</span>
-        <router-link to="/careers?tab=jobs" class="text-amber-600 font-semibold hover:underline flex items-center gap-1">
+        <span class="text-slate-500 dark:text-slate-400">Menampilkan lowongan karir aktif Kencana</span>
+        <router-link to="/careers?tab=jobs" class="text-amber-600 dark:text-amber-400 font-semibold hover:underline flex items-center gap-1">
           <span>Kelola Semua Lowongan</span>
           <ArrowRight class="w-3.5 h-3.5" />
         </router-link>
@@ -490,7 +490,7 @@ function formatCost(est: any) {
 
     <!-- Tab 5: Estimations Content -->
     <div v-else-if="activeTab === 'estimations'" class="overflow-x-auto">
-      <table class="w-full text-xs text-left">
+      <table class="w-full text-xs text-left min-w-[640px]">
         <thead class="bg-slate-50/50 dark:bg-slate-800/60 text-slate-500 dark:text-slate-400 uppercase text-[10px] font-bold tracking-wider border-b border-slate-100 dark:border-slate-800">
           <tr>
             <th class="px-5 py-3">No. Tiket</th>

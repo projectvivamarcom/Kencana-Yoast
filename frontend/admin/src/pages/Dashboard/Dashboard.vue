@@ -211,33 +211,33 @@ const availableTabs = computed(() => {
       </div>
 
       <!-- Controls: Export Multi-Sheet Excel, Refresh Data & Role Badge -->
-      <div class="flex items-center flex-wrap gap-2 shrink-0">
+      <div class="flex items-center flex-wrap sm:flex-nowrap gap-2 shrink-0 w-full sm:w-auto">
         <!-- Multi-sheet Excel Export Button -->
         <button
           @click="showExportModal = true"
           :disabled="isExporting || isLoadingStats"
-          class="inline-flex items-center space-x-1.5 px-3 py-1.5 bg-emerald-600 hover:bg-emerald-700 active:bg-emerald-800 text-white text-xs font-semibold rounded-xl shadow-xs transition-all disabled:opacity-50 cursor-pointer"
+          class="flex-1 sm:flex-none inline-flex items-center justify-center space-x-1.5 px-3 py-2 sm:py-1.5 bg-emerald-600 hover:bg-emerald-700 active:bg-emerald-800 text-white text-xs font-semibold rounded-xl shadow-xs transition-all disabled:opacity-50 cursor-pointer"
           title="Buka pengaturan ekspor Excel multi-sheet terpisah (.xlsx)"
         >
           <FileSpreadsheet v-if="!isExporting" class="w-3.5 h-3.5" />
           <RefreshCw v-else class="w-3.5 h-3.5 animate-spin" />
-          <span>{{ isExporting ? 'Menyiapkan Excel...' : 'Ekspor Excel (.xlsx)' }}</span>
+          <span>{{ isExporting ? 'Menyiapkan...' : 'Ekspor Excel' }}</span>
         </button>
 
         <!-- Live Refresh Button -->
         <button
           @click="loadStats"
           :disabled="isLoadingStats"
-          class="inline-flex items-center space-x-1.5 px-3 py-1.5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 text-xs font-semibold rounded-xl shadow-2xs transition-all disabled:opacity-50 cursor-pointer"
+          class="flex-1 sm:flex-none inline-flex items-center justify-center space-x-1.5 px-3 py-2 sm:py-1.5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 text-xs font-semibold rounded-xl shadow-2xs transition-all disabled:opacity-50 cursor-pointer"
           title="Sinkronisasi data database terbaru"
         >
           <RefreshCw class="w-3.5 h-3.5" :class="{ 'animate-spin text-[#E30613]': isLoadingStats }" />
-          <span>{{ isLoadingStats ? 'Memuat Data...' : 'Segarkan Data' }}</span>
+          <span>{{ isLoadingStats ? 'Memuat...' : 'Segarkan Data' }}</span>
         </button>
 
         <!-- Role Badge -->
         <div 
-          class="flex items-center space-x-1.5 px-3 py-1.5 rounded-full text-xs font-semibold border shadow-2xs"
+          class="inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-full text-xs font-semibold border shadow-2xs shrink-0 self-center"
           :class="authStore.role === 'super_admin' ? 'bg-purple-50 dark:bg-purple-950/40 text-purple-700 dark:text-purple-300 border-purple-200 dark:border-purple-800/60' :
                   authStore.role === 'admin' ? 'bg-blue-50 dark:bg-blue-950/40 text-blue-700 dark:text-blue-300 border-blue-200 dark:border-blue-800/60' :
                   authStore.role === 'content_writer' ? 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800/60' :
@@ -409,7 +409,7 @@ const availableTabs = computed(() => {
       </div>
 
       <!-- General Quick Workflow Action Buttons (Other Roles) -->
-      <div v-else class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-2.5">
+      <div v-else class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-7 gap-2.5">
         <router-link
           v-if="authStore.hasPermission('articles.create')"
           to="/posts/new"
@@ -513,7 +513,7 @@ const availableTabs = computed(() => {
         </div>
 
         <!-- Segmented Tab Pills -->
-        <div class="flex items-center flex-wrap gap-1 bg-slate-100/80 dark:bg-slate-800/80 p-1 rounded-xl">
+        <div class="flex items-center gap-1 bg-slate-100/80 dark:bg-slate-800/80 p-1 rounded-xl overflow-x-auto max-w-full no-scrollbar">
           <button
             v-for="tab in availableTabs"
             :key="tab.key"
@@ -521,7 +521,7 @@ const availableTabs = computed(() => {
             :class="activeAnalyticsTab === tab.key 
               ? 'bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-2xs font-bold border border-slate-200/60 dark:border-slate-700/60' 
               : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 font-medium hover:bg-white/40 dark:hover:bg-slate-900/30'"
-            class="px-3 py-1.5 rounded-lg text-xs transition-all flex items-center space-x-2 cursor-pointer"
+            class="px-3 py-1.5 rounded-lg text-xs transition-all flex items-center space-x-2 cursor-pointer shrink-0 whitespace-nowrap"
           >
             <component :is="tab.icon" class="w-3.5 h-3.5" :class="activeAnalyticsTab === tab.key ? 'text-[#E30613]' : 'text-slate-400'" />
             <span>{{ tab.label }}</span>

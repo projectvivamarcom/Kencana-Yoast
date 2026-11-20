@@ -180,7 +180,7 @@ function triggerQuickAction(action: 'article' | 'product' | 'career' | 'branch' 
 </script>
 
 <template>
-  <header class="h-16 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800 fixed top-0 left-0 right-0 z-50 select-none px-4 sm:px-6 transition-all shadow-[0_1px_3px_rgba(0,0,0,0.03)] dark:shadow-none">
+  <header class="h-16 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800 fixed top-0 left-0 right-0 z-50 select-none px-3 sm:px-6 transition-all shadow-[0_1px_3px_rgba(0,0,0,0.03)] dark:shadow-none">
     <div class="h-full flex items-center justify-between">
       <!-- Left Section -->
       <div class="flex items-center space-x-3 sm:space-x-4">
@@ -351,7 +351,7 @@ function triggerQuickAction(action: 'article' | 'product' | 'career' | 'branch' 
           <!-- Notifications Dropdown Menu -->
           <div
             v-if="showNotificationsDropdown"
-            class="absolute top-full right-0 mt-2 w-80 sm:w-96 bg-white dark:bg-slate-900 rounded-2xl shadow-xl border border-slate-100 dark:border-slate-800 py-2 text-xs z-50 divide-y divide-slate-100 dark:divide-slate-800 animate-in fade-in slide-in-from-top-1 duration-150"
+            class="fixed sm:absolute top-16 sm:top-full left-3 sm:left-auto right-3 sm:right-0 mt-2 w-auto sm:w-96 bg-white dark:bg-slate-900 rounded-2xl shadow-xl border border-slate-100 dark:border-slate-800 py-2 text-xs z-50 divide-y divide-slate-100 dark:divide-slate-800 animate-in fade-in slide-in-from-top-1 duration-150"
           >
             <div class="px-4 py-2.5 flex items-center justify-between">
               <div class="flex items-center space-x-1.5">
@@ -420,7 +420,7 @@ function triggerQuickAction(action: 'article' | 'product' | 'career' | 'branch' 
           <div 
             v-if="showUserDropdown"
             @click="showUserDropdown = false"
-            class="absolute top-full right-0 mt-2 w-60 bg-white dark:bg-slate-900 rounded-2xl shadow-xl border border-slate-100 dark:border-slate-800 py-2 text-xs z-50 divide-y divide-slate-100 dark:divide-slate-800 animate-in fade-in slide-in-from-top-1 duration-150"
+            class="absolute top-full right-0 mt-2 w-60 max-w-[calc(100vw-1.5rem)] bg-white dark:bg-slate-900 rounded-2xl shadow-xl border border-slate-100 dark:border-slate-800 py-2 text-xs z-50 divide-y divide-slate-100 dark:divide-slate-800 animate-in fade-in slide-in-from-top-1 duration-150"
           >
             <div class="px-4 py-3">
               <p class="font-bold text-slate-900 dark:text-white truncate text-sm">{{ authStore.user?.name || 'Admin Kencana' }}</p>

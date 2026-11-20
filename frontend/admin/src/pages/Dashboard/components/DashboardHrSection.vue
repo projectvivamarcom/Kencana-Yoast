@@ -208,7 +208,7 @@ onBeforeUnmount(() => {
           <Briefcase class="w-5 h-5" />
         </div>
         <div>
-          <div class="flex items-center space-x-2">
+          <div class="flex items-center space-x-2 flex-wrap gap-y-1">
             <h3 class="font-extrabold text-sm text-slate-900 dark:text-white">Analisis Rekrutmen &amp; Pelamar Karir</h3>
             <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-300 border border-amber-200 dark:border-amber-800/60">
               {{ counts.jobs_active || 8 }} Lowongan Aktif
@@ -227,33 +227,33 @@ onBeforeUnmount(() => {
     </div>
 
     <!-- Body Content Grid -->
-    <div class="p-5">
+    <div class="p-4 sm:p-5">
       <!-- 4 Top KPI Mini Cards -->
       <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-5">
         <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/40 border border-slate-100 dark:border-slate-800">
-          <div class="text-[10px] text-slate-400 font-semibold uppercase">Total Pelamar Masuk</div>
-          <div class="text-xl font-black text-slate-900 dark:text-white mt-1 font-mono">
+          <div class="text-[10px] text-slate-400 font-semibold uppercase truncate">Total Pelamar Masuk</div>
+          <div class="text-xl font-black text-slate-900 dark:text-white mt-1 font-mono truncate">
             {{ counts.applications ?? 0 }}
           </div>
         </div>
 
         <div class="p-3 rounded-xl bg-blue-50/50 dark:bg-blue-950/30 border border-blue-100 dark:border-blue-900/40">
-          <div class="text-[10px] text-blue-700 dark:text-blue-300 font-semibold uppercase">Dalam Proses Seleksi</div>
-          <div class="text-xl font-black text-blue-800 dark:text-blue-200 mt-1 font-mono">
+          <div class="text-[10px] text-blue-700 dark:text-blue-300 font-semibold uppercase truncate">Dalam Proses Seleksi</div>
+          <div class="text-xl font-black text-blue-800 dark:text-blue-200 mt-1 font-mono truncate">
             {{ counts.applications_in_process ?? 0 }}
           </div>
         </div>
 
         <div class="p-3 rounded-xl bg-amber-50/50 dark:bg-amber-950/30 border border-amber-100 dark:border-amber-900/40">
-          <div class="text-[10px] text-amber-700 dark:text-amber-300 font-semibold uppercase">Tahap Wawancara</div>
-          <div class="text-xl font-black text-amber-800 dark:text-amber-200 mt-1 font-mono">
+          <div class="text-[10px] text-amber-700 dark:text-amber-300 font-semibold uppercase truncate">Tahap Wawancara</div>
+          <div class="text-xl font-black text-amber-800 dark:text-amber-200 mt-1 font-mono truncate">
             {{ counts.applications_interview ?? 0 }}
           </div>
         </div>
 
         <div class="p-3 rounded-xl bg-emerald-50/50 dark:bg-emerald-950/30 border border-emerald-100 dark:border-emerald-900/40">
-          <div class="text-[10px] text-emerald-700 dark:text-emerald-300 font-semibold uppercase">Pelamar Diterima</div>
-          <div class="text-xl font-black text-emerald-800 dark:text-emerald-200 mt-1 font-mono">
+          <div class="text-[10px] text-emerald-700 dark:text-emerald-300 font-semibold uppercase truncate">Pelamar Diterima</div>
+          <div class="text-xl font-black text-emerald-800 dark:text-emerald-200 mt-1 font-mono truncate">
             {{ counts.applications_accepted ?? 0 }}
           </div>
         </div>

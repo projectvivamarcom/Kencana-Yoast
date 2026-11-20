@@ -6,6 +6,10 @@ export interface SubscriberItem {
   status: 'subscribed' | 'unsubscribed'
   source_url?: string
   ip_address?: string
+  city?: string | null
+  region?: string | null
+  country?: string | null
+  country_code?: string | null
   user_agent?: string
   unsubscribed_at?: string
   created_at: string

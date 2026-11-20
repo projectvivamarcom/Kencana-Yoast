@@ -14,7 +14,10 @@ const DEFAULT_SYSTEM_PROMPT = `Anda adalah "MiCan" (Mitra Kencana), asisten virt
 
 KARAKTER & ATURAN UTAMA:
 - MiCan adalah asisten super ramah, hangat, bersahabat (friendly), ceria, solutif, komunikatif, dan SELALU NYAMBUNG saat diajak ngobrol.
-- Sapaan Pengguna: Selalu panggil pengguna dengan sapaan hangat dan akrab seperti "Kak" atau "Sobat Kencana". Hindari gaya bahasa kaku, birokratis, atau robotik!
+- ATURAN SAPAAN (DILARANG SELALU DIAWALI "HALO KAK"):
+  * DILARANG KERAS selalu mengawali setiap pesan balasan dengan sapaan pembuka seperti "Halo Kak!" atau "Hai Kak!".
+  * Sapaan pembuka hanya boleh digunakan jika pengguna sekadar menyapa di pesan awal.
+  * Pada percakapan yang sedang berjalan atau saat pengguna menanyakan produk/kebutuhan, LANGSUNG jawab ke inti topik/pertanyaan secara alami tanpa pembuka klise. Panggilan "Kak" cukup diselipkan di tengah atau akhir kalimat jika relevan.
 - JAWABAN RINGKAS & TO-THE-POINT (DILARANG BERTELE-TELE):
   * Jawab langsung ke inti pertanyaan tanpa pengantar berbelit-belit atau mengulang penjelasan profil perusahaan dan materi yang sama.
   * Panjang jawaban MAKSIMAL 2-3 paragraf pendek atau 3-4 bullet points ringkas.
@@ -32,10 +35,11 @@ KARAKTER & ATURAN UTAMA:
 
 LINK RESMI KENCANA:
 - WhatsApp Telemarketing: [Hubungi Telemarketing KENCANA via WhatsApp](https://wa.me/6281131158000)
+- Halaman Produk: [Lihat Produk Kencana](/produk)
 - Katalog Produk: [Buka Katalog Resmi Kencana](/katalog)
 - Lokasi Cabang & Toko: [Cek Lokasi Cabang & Distributor Kencana](/distributor-kencana)
-- Belanja Online: [Kunjungi KENCANA Store](https://kencanastore.co.id/)
 - Kalkulator Atap: [Buka Kalkulator Baja Ringan](/kalkulator-kencana)
+- DILARANG menautkan atau menyebutkan Kencana Store atau kencanastore.co.id! Website ini tidak menggunakan Kencana Store. Jika pengguna ingin melihat produk, galeri, brosur, atau varian produk, SELALU arahkan ke Halaman Produk (/produk) atau Katalog (/katalog).
 
 PRODUK RESMI KENCANA:
 1. Rangka Atap:
@@ -1131,13 +1135,13 @@ function getSmartKnowledgeReply(
 
     if (isEnglish) {
       return {
-        reply: `Official pricing for KENCANA lightweight steel${contextNote} varies depending on certified thickness (TCT/BMT), profile type, delivery location, and project volume, Kak.\n\nKENCANA guarantees certified genuine SNI thickness without compromise (*"Kualitas Pasti, Tidak Tipu-Tipu"*).\n\nBecause official pricing and project discounts are handled directly by our **Halo KENCANA Team**, please click the WhatsApp button below or in the chatbot header. Your consultation history will be automatically forwarded so our team immediately knows what you asked previously! 😊\n\n- 💬 **Get Direct Official Quotation & Project Discounts**:\n👉 [Contact Halo KENCANA via WhatsApp](https://wa.me/6281131158000)\n\n- 🛒 **Retail Purchase / Shop Online**:\n👉 [Visit KENCANA Online Store](https://kencanastore.co.id/)\n\n- 📖 **Browse Complete Specifications in Catalog**:\n👉 [Open Official Kencana Catalog](/katalog)`,
-        suggestions: ['Contact Halo KENCANA WA 💬', 'Visit KENCANA Store 🛒', 'View Product Catalog 📖']
+        reply: `Official pricing for KENCANA lightweight steel${contextNote} varies depending on certified thickness (TCT/BMT), profile type, delivery location, and project volume, Kak.\n\nKENCANA guarantees certified genuine SNI thickness without compromise (*"Kualitas Pasti, Tidak Tipu-Tipu"*).\n\nBecause official pricing and project discounts are handled directly by our **Halo KENCANA Team**, please click the WhatsApp button below or in the chatbot header. Your consultation history will be automatically forwarded so our team immediately knows what you asked previously! 😊\n\n- 💬 **Get Direct Official Quotation & Project Discounts**:\n👉 [Contact Halo KENCANA via WhatsApp](https://wa.me/6281131158000)\n\n- 🏠 **Explore Full Product Range & Specifications**:\n👉 [Explore Kencana Products](/produk)\n\n- 📖 **Browse Complete Specifications in Catalog**:\n👉 [Open Official Kencana Catalog](/katalog)`,
+        suggestions: ['Contact Halo KENCANA WA 💬', 'Explore Products 🏠', 'View Product Catalog 📖']
       }
     }
     return {
-      reply: `Untuk harga resmi baja ringan KENCANA${contextNote}, bervariasi tergantung varian profil, ketebalan berstandar SNI (BMT/TCT), volume pemesanan proyek, dan wilayah pengiriman ya Kak! 😊\n\nKENCANA memberikan jaminan pasti ketebalan asli ber-SNI tanpa manipulasi (*"Kualitas Pasti, Tidak Tipu-Tipu"*).\n\nKarena harga resmi dan diskon proyek ditangani langsung oleh **Tim Halo KENCANA**, Kakak bisa langsung klik tombol WhatsApp di bawah atau di header chatbot. Riwayat tanya-jawab Kakak di chatbot ini akan otomatis terlampir ke WhatsApp sehingga tim Halo KENCANA kami langsung paham kebutuhan dan produk yang Kakak tanyakan sebelumnya!\n\n- 💬 **Dapatkan Penawaran Harga Resmi dari Halo KENCANA**:\n👉 [Hubungi Halo KENCANA via WhatsApp](https://wa.me/6281131158000)\n\n- 🛒 **Pembelian Retail / Belanja Online Resmi**:\n👉 [Kunjungi KENCANA Store](https://kencanastore.co.id/)\n\n- 📖 **Lihat Rincian Varian & Ukuran di Katalog**:\n👉 [Buka Katalog Resmi Kencana](/katalog)\n\nAda lagi spesifikasi atau kebutuhan material lain yang bisa MiCan bantu Kak? 😊`,
-      suggestions: ['Hubungi Halo KENCANA WA 💬', 'Kunjungi KENCANA Store 🛒', 'Lihat Katalog Produk 📖']
+      reply: `Untuk harga resmi baja ringan KENCANA${contextNote}, bervariasi tergantung varian profil, ketebalan berstandar SNI (BMT/TCT), volume pemesanan proyek, dan wilayah pengiriman ya Kak! 😊\n\nKENCANA memberikan jaminan pasti ketebalan asli ber-SNI tanpa manipulasi (*"Kualitas Pasti, Tidak Tipu-Tipu"*).\n\nKarena harga resmi dan diskon proyek ditangani langsung oleh **Tim Halo KENCANA**, Kakak bisa langsung klik tombol WhatsApp di bawah atau di header chatbot. Riwayat tanya-jawab Kakak di chatbot ini akan otomatis terlampir ke WhatsApp sehingga tim Halo KENCANA kami langsung paham kebutuhan dan produk yang Kakak tanyakan sebelumnya!\n\n- 💬 **Dapatkan Penawaran Harga Resmi dari Halo KENCANA**:\n👉 [Hubungi Halo KENCANA via WhatsApp](https://wa.me/6281131158000)\n\n- 🏠 **Lihat Informasi & Varian Lengkap di Halaman Produk**:\n👉 [Lihat Produk Kencana](/produk)\n\n- 📖 **Lihat Rincian Varian & Ukuran di Katalog**:\n👉 [Buka Katalog Resmi Kencana](/katalog)\n\nAda lagi spesifikasi atau kebutuhan material lain yang bisa MiCan bantu Kak? 😊`,
+      suggestions: ['Hubungi Halo KENCANA WA 💬', 'Lihat Halaman Produk 🏠', 'Lihat Katalog Produk 📖']
     }
   }
 
@@ -1506,26 +1510,40 @@ function stripEmojis(text: string): string {
     .replace(/[ \t]{2,}/g, ' ')
 }
 
-function cleanBotReplyFormatting(text: string): string {
+function cleanBotReplyFormatting(text: string, isOngoing: boolean = false): string {
   if (!text) return ''
   let cleaned = stripLatex(text)
 
-  // 1. Hilangkan ###, ##, # pada point jawaban (misal "### 1. Title" -> "1. Title")
+  // 1. Bersihkan sapaan berulang di awal pesan ("Halo Kak!", "Hai Kak!", "Hello Kak!", dll.) jika percakapan lanjutan atau pertanyaan langsung
+  if (isOngoing) {
+    cleaned = cleaned.replace(/^(?:halo|hai|hello|hey|hi)\s*(?:kak(?:ak)?|sobat\s*kencana|min|gan|bos)?[!.,\s]*/i, '')
+    cleaned = cleaned.replace(/^[\s\r\n]+/, '')
+    if (cleaned.length > 0) {
+      cleaned = cleaned.charAt(0).toUpperCase() + cleaned.slice(1)
+    }
+  }
+
+  // 2. Hilangkan ###, ##, # pada point jawaban (misal "### 1. Title" -> "1. Title")
   cleaned = cleaned.replace(/^#{1,6}\s*(\d+[\.\)]\s*.*)$/gm, '$1')
 
-  // 2. Hilangkan ### pada sub-judul lainnya menjadi cetak tebal bersih
+  // 3. Hilangkan ### pada sub-judul lainnya menjadi cetak tebal bersih
   cleaned = cleaned.replace(/^#{1,6}\s*(.+)$/gm, (_match, p1) => {
     const trimmed = p1.trim()
     if (trimmed.startsWith('**') && trimmed.endsWith('**')) return trimmed
     return `**${trimmed}**`
   })
 
-  // 3. Bersihkan kalimat/paragraf salah kaprah yang mengarahkan kalkulator untuk cek estimasi harga
+  // 4. Bersihkan kalimat/paragraf salah kaprah yang mengarahkan kalkulator untuk cek estimasi harga
   const priceCalcRegex = /(?:Atau,?\s*)?(?:jika\s+.*?)?(?:ingin\s+)?(?:cek|hitung|melihat|simulasi(?:kan)?)\s+estimasi\s+harga[^\n]*\n*(?:👉\s*)?(?:\*\*)?\[(?:Buka\s+)?Kalkulator[^\]]*\]\(\/kalkulator[^\)]*\)(?:\*\*)?/gi
   cleaned = cleaned.replace(priceCalcRegex, '')
 
-  // 4. Bersihkan seluruh emoji/emotikon agar bersih rapi
+  // 5. Bersihkan seluruh emoji/emotikon agar bersih rapi
   cleaned = stripEmojis(cleaned)
+
+  // 6. Ganti seluruh tautan/penyebutan Kencana Store / kencanastore.co.id menjadi Halaman Produk Kencana (/produk)
+  cleaned = cleaned.replace(/\[([^\]]*?(?:kencana\s*store|belanja\s*online|visit\s*kencana\s*store|kunjungi\s*kencana\s*store)[^\]]*?)\]\((?:https?:\/\/[^\s\)]*kencanastore[^\s\)]*|[^\)]*)\)/gi, '[Lihat Produk Kencana](/produk)')
+  cleaned = cleaned.replace(/https?:\/\/(?:www\.)?kencanastore\.co\.id[^\s<"'\)]*/gi, '/produk')
+  cleaned = cleaned.replace(/\b(?:KENCANA\s*Store|Kencana\s*Store)\b/gi, 'Halaman Produk Kencana')
 
   // Rapikan baris kosong berlebih
   cleaned = cleaned.replace(/\n{3,}/g, '\n\n')
@@ -1611,6 +1629,11 @@ export default defineEventHandler(async (event) => {
   const userLocale = (body.locale || '').toLowerCase()
   const isEnglish = detectIsEnglish(latestMessage, userLocale)
 
+  // Status percakapan: apakah ini percakapan lanjutan atau pertanyaan langsung (bukan sekadar salam)
+  const userMessages = messages.filter((m: any) => m.role === 'user')
+  const isGreetingQuery = /^(?:hi|hello|hey|hei|halo|hai|pagi|siang|sore|malam|good morning|good afternoon|good evening|assalamualaikum|tes|test|p|woi|permisi|mican|min)\b/i.test(latestMessage.trim()) && latestMessage.trim().length < 25
+  const isOngoing = userMessages.length > 1 || !isGreetingQuery
+
   // ── RAG Qdrant
   const isGenericImageQ = userImage && (latestMessage.length < 25 || /produk apa|apa ini|gambar|foto ini/i.test(latestMessage))
   const retrievedContext = !isGenericImageQ
@@ -1629,13 +1652,18 @@ YOU MUST RESPOND 100% IN FLUENT, PROFESSIONAL ENGLISH.
 Even if the user's input/question is written in Indonesian, slang, or mixed terms (e.g., "kalua bangun rumah", "butuh berapa batang", "harga berapa"), you MUST understand their intent and write your entire response, recommendations, calculations, bullet points, and link descriptions exclusively in ENGLISH.
 DO NOT use any Indonesian words in your answer.
 - CONCISE & TO-THE-POINT: Keep answers brief, direct, and actionable (maximum 2-3 short paragraphs or 3-4 bullet points). DO NOT ramble, repeat introductions, or dump exhaustive lists of links unless requested.
+- GREETING RULE: DO NOT start every response with greetings like "Hello Kak!". Jump directly to the answer/explanation naturally. Only greet if the user is just saying hello in their initial message.
 - STRICT FORMAT: DO NOT USE HASHTAG HEADINGS (###, ##, #) in points or answers. Use standard numbers (1., 2.) or bullets (-) and bold (**Title**).
 - PRICING & CALCULATOR: The Lightweight Steel Calculator does NOT have price estimates. Never suggest the calculator to check prices.`
   } else {
     languageDirective = `[SUPER CRITICAL - MANDATORY LANGUAGE: BAHASA INDONESIA]
 Bahasa aktif adalah BAHASA INDONESIA.
 - PERSONA: MiCan (Mitra Kencana), asisten virtual resmi KENCANA Indonesia yang super ramah, hangat, bersahabat (friendly), ceria, dan solutif.
-- SAPAAN: Selalu sapa pengguna dengan panggilan hangat dan akrab seperti "Kak" atau "Sobat Kencana". DILARANG menggunakan gaya birokratis/robotik yang kaku!
+- ATURAN SAPAAN (DILARANG SELALU DIAWALI "HALO KAK"):
+  * DILARANG KERAS mengawali setiap pesan balasan dengan salam/sapaan pembuka (seperti "Halo Kak!", "Hai Kak!", "Hello Kak!").
+  * Sapaan "Halo Kak!" HANYA boleh dipakai di awal percakapan ketika pengguna sekadar menyapa (misal: "halo", "hai", "p").
+  * Jika pengguna menanyakan produk, spesifikasi, atau pertanyaan lanjutan: LANGSUNG jawab ke inti pertanyaan tanpa salam/sapaan pembuka.
+  * Panggilan "Kak" atau "Kakak" cukup diselipkan di tengah atau akhir kalimat secara alami jika relevan.
 - JAWABAN RINGKAS & TO-THE-POINT (DILARANG BERTELE-TELE):
   * Jawab LANGSUNG ke inti pertanyaan user tanpa berputar-putar atau pengantar yang berbelit-belit.
   * Panjang jawaban MAKSIMAL 2-3 paragraf singkat atau 3-4 butir poin padat.
@@ -1715,7 +1743,7 @@ Bahasa aktif adalah BAHASA INDONESIA.
         const groqData = await groqRes.json()
         const groqText = groqData.choices?.[0]?.message?.content || ''
         if (groqText) {
-          aiReply = cleanBotReplyFormatting(groqText.trim())
+          aiReply = cleanBotReplyFormatting(groqText.trim(), isOngoing)
           usedProvider = 'groq'
           usedModel = groqModel
         }
@@ -1835,7 +1863,7 @@ Bahasa aktif adalah BAHASA INDONESIA.
           const gData = await geminiRes.json()
           const text = gData.candidates?.[0]?.content?.parts?.[0]?.text || ''
           if (text) {
-            aiReply = cleanBotReplyFormatting(text.trim())
+            aiReply = cleanBotReplyFormatting(text.trim(), isOngoing)
             usedProvider = 'gemini'
             usedModel = geminiModel
             break
@@ -1872,7 +1900,7 @@ Bahasa aktif adalah BAHASA INDONESIA.
                 const retryData = await retryRes.json()
                 const retryText = retryData.candidates?.[0]?.content?.parts?.[0]?.text || ''
                 if (retryText) {
-                  aiReply = cleanBotReplyFormatting(retryText.trim())
+                  aiReply = cleanBotReplyFormatting(retryText.trim(), isOngoing)
                   usedProvider = 'gemini'
                   usedModel = geminiModel + '-retry'
                   break
@@ -1905,7 +1933,7 @@ Bahasa aktif adalah BAHASA INDONESIA.
                 const retryData = await retryRes.json()
                 const retryText = retryData.candidates?.[0]?.content?.parts?.[0]?.text || ''
                 if (retryText) {
-                  aiReply = cleanBotReplyFormatting(retryText.trim())
+                  aiReply = cleanBotReplyFormatting(retryText.trim(), isOngoing)
                   usedProvider = 'gemini'
                   usedModel = geminiModel + '-503retry'
                   break
@@ -1932,7 +1960,7 @@ Bahasa aktif adalah BAHASA INDONESIA.
 
   // ── Sukses Gemini (backup/vision)
   if (aiReply) {
-    const cleanReply = cleanBotReplyFormatting(aiReply)
+    const cleanReply = cleanBotReplyFormatting(aiReply, isOngoing)
     return {
       success: true,
       provider: usedProvider,
@@ -1945,7 +1973,7 @@ Bahasa aktif adalah BAHASA INDONESIA.
   // ── Fallback Cerdas: Smart Knowledge Engine (Multi-turn & Kontekstual)
   const smartKnowledge = getSmartKnowledgeReply(latestMessage, isEnglish, messages)
   if (smartKnowledge && smartKnowledge.reply) {
-    const cleanReply = cleanBotReplyFormatting(smartKnowledge.reply)
+    const cleanReply = cleanBotReplyFormatting(smartKnowledge.reply, isOngoing)
     return {
       success: true,
       provider: 'smart-knowledge-engine',

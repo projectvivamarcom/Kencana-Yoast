@@ -33,6 +33,12 @@ class VisitorTrackerService
         }
 
         $title = Str::limit(trim((string) $request->input('title', '')), 200);
+
+        // Discard any foreign-script or auto-translated titles (e.g. Chinese, Japanese, Korean)
+        if ($this->containsForeignScript($title)) {
+            $title = $this->guessPageTitle($path);
+        }
+
         $referrer = (string) $request->input('referrer', $request->header('referer', ''));
         $deviceId = trim((string) $request->input('device_id', ''));
 
@@ -166,20 +172,54 @@ class VisitorTrackerService
     }
 
     /**
-     * Fallback title guessing based on clean route path.
+     * Detect if text contains non-Latin scripts (e.g. Chinese, Japanese, Korean, Arabic, Cyrillic, Thai).
      */
-    protected function guessPageTitle(string $path): string
+    public function containsForeignScript(string $text): bool
     {
-        if ($path === '/' || empty($path)) return 'Beranda Kencana';
-        if (str_starts_with($path, '/produk')) return 'Katalog Produk Kencana';
-        if (str_starts_with($path, '/estimasi') || str_starts_with($path, '/kalkulator')) return 'Simulasi Estimasi Atap';
-        if (str_starts_with($path, '/berita') || str_starts_with($path, '/artikel')) return 'Artikel & Berita Edukasi';
-        if (str_starts_with($path, '/karir')) return 'Karir & Rekrutmen';
-        if (str_starts_with($path, '/distributor') || str_starts_with($path, '/cabang')) return 'Distributor & Cabang Resmi';
-        if (str_starts_with($path, '/proyek')) return 'Portofolio Proyek Kencana';
-        if (str_starts_with($path, '/perusahaan') || str_starts_with($path, '/tentang')) return 'Tentang PT Kencana';
+        if (empty($text)) {
+            return false;
+        }
+        return (bool) preg_match('/[\p{Han}\p{Hiragana}\p{Katakana}\p{Hangul}\p{Arabic}\p{Cyrillic}\p{Thai}]/u', $text);
+    }
 
-        $clean = trim(str_replace(['/', '-', '_'], ' ', $path));
+    /**
+     * Fallback canonical title based on clean route path.
+     */
+    public function guessPageTitle(string $path): string
+    {
+        $cleanPath = '/' . ltrim(trim($path), '/');
+        if ($cleanPath === '/' || empty($cleanPath)) {
+            return 'KENCANA Ahlinya Baja Ringan | Tidak Tipu-Tipu | Distributor';
+        }
+        if ($cleanPath === '/produk' || $cleanPath === '/produk/') {
+            return 'Produk - Kencana Ahlinya Baja Ringan';
+        }
+        if (str_starts_with($cleanPath, '/produk/')) {
+            return 'Produk Kencana - ' . ucwords(str_replace(['/produk/', '-', '_'], ' ', $cleanPath));
+        }
+        if (str_starts_with($cleanPath, '/estimasi') || str_starts_with($cleanPath, '/kalkulator')) {
+            return 'Kalkulator Simulasi Estimasi Rangka Atap Kencana';
+        }
+        if (str_starts_with($cleanPath, '/berita') || str_starts_with($cleanPath, '/artikel')) {
+            return 'Artikel & Edukasi Baja Ringan Kencana';
+        }
+        if (str_starts_with($cleanPath, '/karir')) {
+            return 'Karir & Budaya Kerja PT Kencana Maju Bersama';
+        }
+        if (str_starts_with($cleanPath, '/distributor') || str_starts_with($cleanPath, '/cabang')) {
+            return 'Lokasi Cabang & Distributor Resmi Kencana';
+        }
+        if (str_starts_with($cleanPath, '/proyek')) {
+            return 'Portofolio Proyek Kencana';
+        }
+        if (str_starts_with($cleanPath, '/perusahaan') || str_starts_with($cleanPath, '/tentang')) {
+            return 'Tentang PT Kencana Maju Bersama';
+        }
+        if (str_starts_with($cleanPath, '/katalog')) {
+            return 'Product Catalog KENCANA | Lightweight Steel & SNI Metal';
+        }
+
+        $clean = trim(str_replace(['/', '-', '_'], ' ', $cleanPath));
         return ucwords($clean);
     }
 
@@ -257,7 +297,7 @@ class VisitorTrackerService
 
         // 3. Query Top Pages
         $topPagesRaw = WebsiteVisitLog::where('visited_at', '>=', $startDate)
-            ->selectRaw('path, MAX(title) as title, COUNT(id) as pageviews, COUNT(DISTINCT device_id) as users')
+            ->selectRaw('path, COUNT(id) as pageviews, COUNT(DISTINCT device_id) as users')
             ->groupBy('path')
             ->orderByDesc('pageviews')
             ->limit(20)
@@ -265,12 +305,41 @@ class VisitorTrackerService
 
         $topPages = [];
         if ($topPagesRaw->isNotEmpty()) {
+            $topPaths = $topPagesRaw->pluck('path')->toArray();
+
+            // Fetch distinct titles ordered by frequency for the top paths to avoid MAX(title) Unicode sorting bugs
+            $titlesGrouped = WebsiteVisitLog::where('visited_at', '>=', $startDate)
+                ->whereIn('path', $topPaths)
+                ->whereNotNull('title')
+                ->where('title', '!=', '')
+                ->selectRaw('path, title, COUNT(id) as count')
+                ->groupBy('path', 'title')
+                ->orderByDesc('count')
+                ->get()
+                ->groupBy('path');
+
             foreach ($topPagesRaw as $p) {
                 $pv = (int) $p->pageviews;
                 $pct = $runningTotalPageviews > 0 ? (float) number_format(($pv / $runningTotalPageviews) * 100, 1) : 0;
+
+                // Pick the most frequent valid title (ignoring any auto-translated foreign scripts)
+                $selectedTitle = null;
+                if (isset($titlesGrouped[$p->path])) {
+                    foreach ($titlesGrouped[$p->path] as $titleRow) {
+                        if (!$this->containsForeignScript($titleRow->title)) {
+                            $selectedTitle = $titleRow->title;
+                            break;
+                        }
+                    }
+                }
+
+                if (empty($selectedTitle)) {
+                    $selectedTitle = $this->guessPageTitle($p->path);
+                }
+
                 $topPages[] = [
                     'path' => $p->path,
-                    'title' => $p->title ?: $this->guessPageTitle($p->path),
+                    'title' => $selectedTitle,
                     'pageviews' => $pv,
                     'users' => (int) $p->users,
                     'percentage' => $pct,

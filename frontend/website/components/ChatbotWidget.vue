@@ -171,7 +171,7 @@ const allPopularCategories = computed(() => {
         questions: [
           'What is the estimated price of Kencana lightweight steel?',
           'How to calculate lightweight steel needs using the calculator?',
-          'How to shop online at KENCANA Store?',
+          'Where can I view all Kencana products?',
           'What is the price of Kencana stone-coated metal roof tiles?'
         ]
       },
@@ -202,7 +202,7 @@ const allPopularCategories = computed(() => {
       questions: [
         'Berapa perkiraan harga baja ringan Kencana?',
         'Bagaimana cara menghitung kebutuhan baja ringan dengan kalkulator?',
-        'Bagaimana cara belanja di KENCANA Store secara online?',
+        'Bagaimana cara melihat daftar produk Kencana?',
         'Berapa harga genteng metal pasir Kencana?'
       ]
     },
@@ -1093,10 +1093,18 @@ const sendMessage = async () => {
 
 // Helper untuk membuat HTML button action link (Direct ke link, target="_blank" untuk eksternal atau buka halaman)
 const createActionButtonHtml = (url: string, customLabel?: string): string => {
-  const cleanUrl = url.replace(/[\.,;\)]+$/, '').trim()
+  let cleanUrl = url.replace(/[\.,;\)]+$/, '').trim()
   let label = customLabel || (isEn.value ? 'Open Link' : 'Buka Link')
   let bgClass = 'bg-red-600 hover:bg-red-700 text-white'
   let iconSvg = `<svg class="w-3.5 h-3.5 inline-block shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>`
+
+  // Arahkan kencanastore.co.id langsung ke Halaman Produk (/produk)
+  if (cleanUrl.includes('kencanastore.co.id')) {
+    cleanUrl = '/produk'
+    if (!customLabel || /kencana\s*store|store/i.test(customLabel)) {
+      label = isEn.value ? 'Explore Kencana Products' : 'Lihat Produk Kencana'
+    }
+  }
 
   if (cleanUrl.includes('wa.me') || cleanUrl.includes('whatsapp')) {
     if (!customLabel) label = isEn.value ? 'Contact Halo KENCANA on WhatsApp' : 'Hubungi Halo KENCANA via WhatsApp'
@@ -1104,9 +1112,19 @@ const createActionButtonHtml = (url: string, customLabel?: string): string => {
     iconSvg = `<svg class="w-3.5 h-3.5 inline-block shrink-0 fill-current" viewBox="0 0 24 24"><path d="M12.031 2c-5.514 0-9.999 4.486-9.999 10 0 1.763.459 3.481 1.332 4.996l-1.364 4.986 5.105-1.338c1.458.796 3.102 1.215 4.767 1.215 5.515 0 10-4.486 10-10s-4.485-10-9.999-10zm5.828 14.218c-.244.688-1.428 1.314-1.975 1.371-.502.052-1.156.082-3.351-.828-2.802-1.162-4.593-4.01-4.735-4.198-.139-.188-1.137-1.514-1.137-2.888 0-1.374.72-2.05.975-2.332.254-.282.553-.353.738-.353.184 0 .367.002.528.01.171.008.401-.065.627.478.236.567.804 1.961.875 2.104.07.142.117.309.023.497-.094.187-.141.304-.283.472-.141.169-.297.377-.424.506-.142.143-.29.298-.125.58.165.283.735 1.214 1.577 1.965 1.084.966 1.998 1.266 2.28 1.408.283.141.448.118.614-.071.165-.188.707-.824.895-1.106.188-.283.376-.235.635-.141.259.094 1.646.776 1.928.918.283.141.471.212.542.33.07.118.07.683-.174 1.371z"/></svg>`
     const dynamicWaUrl = getWhatsAppUrl()
     return `<a href="${dynamicWaUrl}" target="_blank" rel="noopener noreferrer" data-action="telemarketing-whatsapp" class="mican-wa-action-btn inline-flex items-center gap-1.5 px-3.5 py-2 my-1.5 rounded-xl font-bold text-xs shadow-sm transition-all no-underline cursor-pointer ${bgClass} hover:shadow-md hover:scale-[1.02] active:scale-[0.98]">${label} ${iconSvg}</a>`
-  } else if (cleanUrl.includes('kencanastore.co.id')) {
-    if (!customLabel) label = isEn.value ? 'Visit KENCANA Store' : 'Kunjungi KENCANA Store'
+  } else if (
+    cleanUrl === '/produk' ||
+    cleanUrl.startsWith('/produk') ||
+    cleanUrl === '/products' ||
+    cleanUrl.startsWith('/products') ||
+    cleanUrl.includes('detail-produk') ||
+    cleanUrl.includes('produk-')
+  ) {
+    if (!customLabel || /kencana\s*store|store/i.test(customLabel)) {
+      label = isEn.value ? 'Explore Kencana Products' : 'Lihat Produk Kencana'
+    }
     bgClass = 'bg-red-600 hover:bg-red-700 text-white'
+    iconSvg = `<svg class="w-3.5 h-3.5 inline-block shrink-0 fill-current" viewBox="0 0 24 24"><path d="M12 2l9 4.9v10.2L12 22l-9-4.9V6.9L12 2zm0 2.2L5.5 7.6 12 11.2l6.5-3.6L12 4.2zm-7 5.1v7.6l6 3.3v-7.6l-6-3.3zm14 0l-6 3.3v7.6l6-3.3v-7.6z"/></svg>`
   } else if (cleanUrl.includes('kalkulator-kencana') || cleanUrl.includes('kalkulator')) {
     if (!customLabel) label = isEn.value ? 'Open Lightweight Steel Calculator' : 'Buka Kalkulator Baja Ringan'
     bgClass = 'bg-amber-600 hover:bg-amber-700 text-white'
@@ -1118,15 +1136,11 @@ const createActionButtonHtml = (url: string, customLabel?: string): string => {
     bgClass = 'bg-slate-800 hover:bg-slate-900 text-white'
   }
   // Aturan tab baru (target="_blank"):
-  // HANYA untuk:
-  // 1. Hubungi Halo KENCANA via WhatsApp (wa.me / whatsapp)
-  // 2. KENCANA Store (kencanastore.co.id)
-  // 3. Katalog Produk (katalog / /katalog)
-  // Link lainnya (seperti Kalkulator Baja Ringan, Cabang Kencana, dll.) dibuka di halaman/tab yang sama (riwayat chat tetap tersimpan aman).
+  // HANYA untuk WhatsApp dan Katalog jika diinginkan.
+  // Link internal seperti Halaman Produk (/produk), Kalkulator Baja Ringan, Cabang Kencana dibuka di halaman/tab yang sama (riwayat chat tetap tersimpan aman).
   const isNewTab =
     cleanUrl.includes('wa.me') ||
     cleanUrl.includes('whatsapp') ||
-    cleanUrl.includes('kencanastore.co.id') ||
     cleanUrl.includes('katalog')
 
   const targetAttr = isNewTab ? 'target="_blank" rel="noopener noreferrer"' : ''
@@ -1187,14 +1201,28 @@ const parseBotResponse = (content: string) => {
         description: description.replace(/^#{1,6}\s*/, '').trim()
       })
     } else if (foundNumbered && trimmed) {
-      outroLines.push(trimmed)
+      const isOutro =
+        /^(?:apakah|kira-kira|ada lagi|yuk|jika|silakan|semoga|untuk informasi|hubungi|cek|buka)\b/i.test(trimmed) ||
+        trimmed.startsWith('[') ||
+        trimmed.startsWith('👉') ||
+        outroLines.length > 0
+
+      if (!isOutro && numberedItems.length > 0) {
+        const last = numberedItems[numberedItems.length - 1]
+        last.description = last.description ? `${last.description}\n${trimmed}` : trimmed
+      } else {
+        outroLines.push(trimmed)
+      }
     } else if (!foundNumbered && trimmed) {
       introLines.push(trimmed)
     }
   }
 
+  // Hanya jadikan layout kartu bernomor jika ada minimal 2 item dan setiap item memiliki deskripsi jelas
+  const hasValidCards = numberedItems.length >= 2 && numberedItems.every(i => i.title.length > 0 && i.description.length > 0)
+
   return {
-    hasNumberedList: numberedItems.length > 0,
+    hasNumberedList: hasValidCards,
     intro: introLines.join('\n'),
     numberedItems,
     outro: outroLines.join('\n')
@@ -1235,6 +1263,13 @@ const formatMarkdown = (text: string) => {
   const priceCalcRegex = /(?:Atau,?\s*)?(?:jika\s+.*?)?(?:ingin\s+)?(?:cek|hitung|melihat|simulasi(?:kan)?)\s+estimasi\s+harga[^\n]*\n*(?:👉\s*)?(?:\*\*)?\[(?:Buka\s+)?Kalkulator[^\]]*\]\(\/kalkulator[^\)]*\)(?:\*\*)?/gi
   result = result.replace(priceCalcRegex, '')
 
+  // ── Bersihkan tautan atau referensi Kencana Store / kencanastore.co.id menjadi Halaman Produk Kencana (/produk) ──
+  result = result.replace(/\[([^\]]*?(?:kencana\s*store|belanja\s*online|visit\s*kencana\s*store|kunjungi\s*kencana\s*store)[^\]]*?)\]\((?:https?:\/\/[^\s\)]*kencanastore[^\s\)]*|[^\)]*)\)/gi, (_m, _title) => {
+    return isEn.value ? '[Explore Kencana Products](/produk)' : '[Lihat Produk Kencana](/produk)'
+  })
+  result = result.replace(/https?:\/\/(?:www\.)?kencanastore\.co\.id[^\s<"'\)]*/gi, '/produk')
+  result = result.replace(/\b(?:KENCANA\s*Store|Kencana\s*Store)\b/gi, isEn.value ? 'Kencana Product Page' : 'Halaman Produk Kencana')
+
   // Convert markdown links [Text](URL) into Action Buttons (supports https://, http://, or relative paths like /katalog)
   result = result.replace(/\[([^\]]+)\]\(((?:https?:\/\/|\/)[^\s\)]+)\)/g, (_match, title, url) => {
     return createActionButtonHtml(url, title)
@@ -1246,8 +1281,8 @@ const formatMarkdown = (text: string) => {
     return createActionButtonHtml(url)
   })
 
-  // Convert standalone relative route paths (/katalog, /branches, /kalkulator-kencana) preceded by whitespace/newline/bullet
-  const standaloneRouteRegex = /(?<=^|[\s\n>•\-\:])(\/(?:katalog|branches|cabang|kalkulator-kencana|distributor-kencana)[^\s<"'\)]*)/gm
+  // Convert standalone relative route paths (/katalog, /produk, /branches, /kalkulator-kencana) preceded by whitespace/newline/bullet
+  const standaloneRouteRegex = /(?<=^|[\s\n>•\-\:])(\/(?:katalog|produk|products|detail-produk[^\s<"'\)]*|branches|cabang|kalkulator-kencana|distributor-kencana)[^\s<"'\)]*)/gm
   result = result.replace(standaloneRouteRegex, (url) => {
     return createActionButtonHtml(url)
   })
@@ -1786,7 +1821,7 @@ const copyToClipboard = async (msg: ChatMessage) => {
                   </div>
 
                   <!-- Regular Markdown Bot Bubble -->
-                  <div class="whitespace-pre-line leading-relaxed" v-html="formatMarkdown(msg.content)"></div>
+                  <div v-else class="whitespace-pre-line leading-relaxed" v-html="formatMarkdown(msg.content)"></div>
                 </div>
 
                 <!-- Footer Bubble: Timestamp + Reaksi Feedback -->

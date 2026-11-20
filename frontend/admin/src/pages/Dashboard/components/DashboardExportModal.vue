@@ -190,9 +190,12 @@ const handleExport = () => {
               :key="opt.id"
               type="button"
               @click="selectedPeriod = opt.id"
-              :class="selectedPeriod === opt.id 
-                ? 'bg-white dark:bg-slate-900 text-emerald-600 dark:text-emerald-400 shadow-2xs border border-slate-200/80 dark:border-slate-700 font-bold' 
-                : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white font-medium'"
+              :class="[
+                selectedPeriod === opt.id 
+                  ? 'bg-white dark:bg-slate-900 text-emerald-600 dark:text-emerald-400 shadow-2xs border border-slate-200/80 dark:border-slate-700 font-bold' 
+                  : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white font-medium',
+                opt.id === 'custom' ? 'col-span-2 sm:col-span-1' : ''
+              ]"
               class="py-2 px-2 rounded-lg transition-all text-center cursor-pointer"
             >
               {{ opt.label }}
@@ -292,20 +295,20 @@ const handleExport = () => {
       </div>
 
       <!-- Footer Buttons -->
-      <div class="p-4 sm:p-5 border-t border-slate-100 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 flex items-center justify-between gap-3">
-        <div class="text-xs font-semibold text-slate-500 dark:text-slate-400">
+      <div class="p-4 sm:p-5 border-t border-slate-100 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="text-xs font-semibold text-slate-500 dark:text-slate-400 text-center sm:text-left">
           <span :class="selectedSheets.length > 0 ? 'text-emerald-600 dark:text-emerald-400 font-bold' : 'text-red-500'">
             {{ selectedSheets.length }}
           </span>
           dari {{ availableSheets.length }} sheet dipilih
         </div>
 
-        <div class="flex items-center space-x-2">
+        <div class="flex items-center space-x-2 w-full sm:w-auto">
           <button
             type="button"
             @click="$emit('close')"
             :disabled="isExporting"
-            class="px-3.5 py-2 text-xs font-semibold rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors cursor-pointer disabled:opacity-50"
+            class="flex-1 sm:flex-none justify-center px-3.5 py-2 text-xs font-semibold rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors cursor-pointer disabled:opacity-50"
           >
             Batal
           </button>
@@ -314,11 +317,11 @@ const handleExport = () => {
             type="button"
             @click="handleExport"
             :disabled="isExporting || selectedSheets.length === 0"
-            class="inline-flex items-center space-x-1.5 px-4 py-2 bg-emerald-600 hover:bg-emerald-700 active:bg-emerald-800 text-white text-xs font-bold rounded-xl shadow-xs transition-all disabled:opacity-50 cursor-pointer"
+            class="flex-1 sm:flex-none justify-center inline-flex items-center space-x-1.5 px-4 py-2 bg-emerald-600 hover:bg-emerald-700 active:bg-emerald-800 text-white text-xs font-bold rounded-xl shadow-xs transition-all disabled:opacity-50 cursor-pointer"
           >
             <RefreshCw v-if="isExporting" class="w-3.5 h-3.5 animate-spin" />
             <FileSpreadsheet v-else class="w-3.5 h-3.5" />
-            <span>{{ isExporting ? 'Memproses File Excel...' : 'Unduh File Excel (.xlsx)' }}</span>
+            <span>{{ isExporting ? 'Memproses...' : 'Unduh Excel (.xlsx)' }}</span>
           </button>
         </div>
       </div>

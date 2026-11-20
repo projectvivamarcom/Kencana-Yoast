@@ -44,6 +44,16 @@ let typeChartInstance: Chart | null = null
 
 const total = computed(() => props.counts.estimations || 0)
 
+const kalkulatorUrl = computed(() => {
+  if (typeof window !== 'undefined') {
+    if (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') {
+      return `${window.location.protocol}//${window.location.hostname}:3000/kalkulator-kencana`
+    }
+    return `${window.location.origin}/kalkulator-kencana`
+  }
+  return 'https://kencanaindonesia.co.id/kalkulator-kencana'
+})
+
 const calcPercent = (count?: number) => {
   if (!total.value || !count) return 0
   return Math.min(100, Math.round((count / total.value) * 100))
@@ -340,7 +350,7 @@ onBeforeUnmount(() => {
       <div class="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs">
         <span class="text-[11px] text-slate-400">Simulasi kebutuhan atap:</span>
         <a 
-          href="http://localhost:3000/kalkulator-kencana" 
+          :href="kalkulatorUrl" 
           target="_blank" 
           rel="noopener noreferrer"
           class="text-xs text-cyan-600 dark:text-cyan-400 font-semibold hover:underline inline-flex items-center gap-1"

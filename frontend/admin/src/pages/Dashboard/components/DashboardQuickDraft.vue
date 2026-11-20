@@ -18,7 +18,7 @@ const emit = defineEmits<{
 <template>
   <div class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl shadow-xs overflow-hidden flex flex-col justify-between">
     <div>
-      <div class="px-5 py-4 bg-slate-50/60 dark:bg-slate-800/50 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
+      <div class="px-4 sm:px-5 py-3.5 sm:py-4 bg-slate-50/60 dark:bg-slate-800/50 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
         <div class="flex items-center space-x-2 font-bold text-xs text-slate-800 dark:text-white">
           <div class="w-7 h-7 rounded-lg bg-red-50 dark:bg-red-950/40 text-[#E30613] dark:text-red-400 flex items-center justify-center">
             <Feather class="w-4 h-4" />
@@ -31,7 +31,7 @@ const emit = defineEmits<{
         </router-link>
       </div>
 
-      <div class="p-5 space-y-3.5 text-xs">
+      <div class="p-4 sm:p-5 space-y-3.5 text-xs">
         <!-- Notice Alert -->
         <div 
           v-if="draftNotice" 
@@ -74,7 +74,7 @@ const emit = defineEmits<{
       </div>
     </div>
 
-    <div class="p-5 pt-0 flex items-center justify-between">
+    <div class="p-4 sm:p-5 pt-0 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
       <span class="text-[11px] text-slate-400 dark:text-slate-500">
         Disimpan langsung ke database MySQL
       </span>
@@ -82,7 +82,7 @@ const emit = defineEmits<{
         type="button" 
         @click="emit('save')"
         :disabled="!quickDraftTitle.trim() || isSavingDraft"
-        class="px-4 py-2.5 bg-[#E30613] hover:bg-[#C90510] text-white rounded-xl text-xs font-semibold shadow-xs shadow-red-500/20 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer transition-all flex items-center space-x-2"
+        class="w-full sm:w-auto justify-center px-4 py-2.5 bg-[#E30613] hover:bg-[#C90510] text-white rounded-xl text-xs font-semibold shadow-xs shadow-red-500/20 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer transition-all flex items-center space-x-2"
       >
         <Loader2 v-if="isSavingDraft" class="w-3.5 h-3.5 animate-spin" />
         <Send v-else class="w-3.5 h-3.5" />

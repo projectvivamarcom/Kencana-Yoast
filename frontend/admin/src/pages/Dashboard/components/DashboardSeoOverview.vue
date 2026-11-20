@@ -90,7 +90,7 @@ onBeforeUnmount(() => {
 <template>
   <div class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl shadow-xs overflow-hidden flex flex-col justify-between">
     <!-- Header -->
-    <div class="px-5 py-4 bg-slate-50/60 dark:bg-slate-800/50 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
+    <div class="px-4 sm:px-5 py-3.5 sm:py-4 bg-slate-50/60 dark:bg-slate-800/50 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
       <div class="flex items-center space-x-2.5 font-bold text-xs text-slate-800 dark:text-white">
         <div class="w-8 h-8 rounded-xl bg-red-50 dark:bg-red-950/40 text-[#E30613] dark:text-red-400 flex items-center justify-center">
           <BarChart2 class="w-4 h-4" />
@@ -102,7 +102,7 @@ onBeforeUnmount(() => {
       </div>
       <router-link
         to="/seo-audit"
-        class="text-xs font-bold bg-red-50 dark:bg-red-950/40 text-[#E30613] dark:text-red-400 px-3 py-1.5 rounded-xl border border-red-100 dark:border-red-900/60 hover:bg-red-100/60 transition-colors flex items-center gap-1"
+        class="text-xs font-bold bg-red-50 dark:bg-red-950/40 text-[#E30613] dark:text-red-400 px-3 py-1.5 rounded-xl border border-red-100 dark:border-red-900/60 hover:bg-red-100/60 transition-colors flex items-center gap-1 shrink-0"
       >
         <span>Audit SEO</span>
         <ArrowRight class="w-3 h-3" />
@@ -110,7 +110,7 @@ onBeforeUnmount(() => {
     </div>
 
     <!-- Body -->
-    <div class="p-5 space-y-5">
+    <div class="p-4 sm:p-5 space-y-5">
       <!-- Main Visual Row: Doughnut Gauge + 3 Metric Cards -->
       <div class="grid grid-cols-1 sm:grid-cols-12 gap-4 items-center">
         <!-- Donut Chart (5 Cols) -->
@@ -171,7 +171,7 @@ onBeforeUnmount(() => {
             <Sparkles class="w-3.5 h-3.5 text-amber-500" />
             <span>Top Artikel Terpopuler</span>
           </span>
-          <router-link to="/articles" class="text-slate-400 hover:text-slate-700 dark:hover:text-white text-[10px]">
+          <router-link to="/posts" class="text-slate-400 hover:text-slate-700 dark:hover:text-white text-[10px]">
             Lihat Semua
           </router-link>
         </div>
@@ -182,7 +182,7 @@ onBeforeUnmount(() => {
             :key="art.id"
             class="flex items-center justify-between p-2 rounded-lg bg-slate-50 dark:bg-slate-800/40 text-xs hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
           >
-            <span class="truncate font-medium text-slate-800 dark:text-slate-200 max-w-[260px]" :title="art.title">
+            <span class="truncate font-medium text-slate-800 dark:text-slate-200 max-w-[150px] sm:max-w-[260px]" :title="art.title">
               {{ art.title }}
             </span>
             <div class="flex items-center space-x-2 shrink-0">

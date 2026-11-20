@@ -16,6 +16,10 @@ class Subscriber extends Model
         'status',
         'source_url',
         'ip_address',
+        'city',
+        'region',
+        'country',
+        'country_code',
         'user_agent',
         'unsubscribed_at',
     ];

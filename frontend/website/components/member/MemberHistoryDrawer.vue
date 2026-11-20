@@ -243,7 +243,13 @@ const continueWhatsAppChat = (item: EstimationRecord) => {
       ? `Hello Halo KENCANA, I would like to continue consulting regarding material estimation [Ticket No.: #${ticket}]:\nTitle: ${item.title}\nIs there any info on stock availability? Thank you.`
       : `Halo KENCANA, saya ingin melanjutkan konsultasi terkait estimasi material [No. Tiket: #${ticket}]:\nJudul: ${item.title}\nApakah ada info ketersediaan stok? Terima kasih.`
   )
-  window.open(`https://wa.me/${phone}?text=${text}`, '_blank')
+  const waUrl = `https://wa.me/${phone}?text=${text}`
+  const isMobile = typeof navigator !== 'undefined' && /iPhone|iPad|iPod|Android|webOS|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent)
+  if (isMobile) {
+    window.location.href = waUrl
+  } else {
+    window.open(waUrl, '_blank')
+  }
 }
 </script>
 

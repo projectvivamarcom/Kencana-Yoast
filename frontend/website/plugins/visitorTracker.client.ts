@@ -34,9 +34,21 @@ export default defineNuxtPlugin((nuxtApp) => {
     clearTimeout(throttleTimer)
     throttleTimer = setTimeout(() => {
       try {
+        // Detect if browser auto-translation (e.g. Chrome/Edge/Google Translate) altered the title
+        const isTranslated = document.documentElement.classList.contains('translated-ltr') ||
+                             document.documentElement.classList.contains('translated-rtl') ||
+                             !!document.querySelector('.goog-te-banner-frame')
+        const hasForeignScript = /[\u3040-\u30ff\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff\uff66-\uff9f\uac00-\ud7af\u0600-\u06ff]/.test(document.title || '')
+
+        let pageTitle = document.title || 'Kencana Ahlinya Baja Ringan'
+        if (isTranslated || hasForeignScript) {
+          // Leave blank so backend uses canonical Indonesian/English title
+          pageTitle = ''
+        }
+
         const payload = JSON.stringify({
           path: path || window.location.pathname,
-          title: document.title || 'Kencana Ahlinya Baja Ringan',
+          title: pageTitle,
           referrer: document.referrer || '',
           device_id: visitorId
         })
@@ -61,7 +73,7 @@ export default defineNuxtPlugin((nuxtApp) => {
           (window as any).dataLayer.push({
             event: 'page_view',
             page_path: path || window.location.pathname,
-            page_title: document.title || 'Kencana Ahlinya Baja Ringan'
+            page_title: pageTitle || 'Kencana Ahlinya Baja Ringan'
           })
         }
       } catch {

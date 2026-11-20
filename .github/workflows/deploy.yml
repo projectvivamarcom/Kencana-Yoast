@@ -142,6 +142,7 @@ jobs:
                       /home/${{ secrets.SSH_USERNAME }}/public_html/models \
                       /home/${{ secrets.SSH_USERNAME }}/public_html/docs \
                       /home/${{ secrets.SSH_USERNAME }}/laravel/storage/api-docs \
+                      /home/${{ secrets.SSH_USERNAME }}/laravel/resources \
                       /home/${{ secrets.SSH_USERNAME }}/laravel/public/uploads"
 
       - name: 🚀 Upload Nuxt Server ke folder staging (tidak ganggu pengunjung)
@@ -215,6 +216,11 @@ jobs:
             -e "ssh -o StrictHostKeyChecking=no -p ${{ secrets.SSH_PORT }} -c aes256-gcm@openssh.com" \
             ./backend/laravel/config/ \
             ${{ secrets.SSH_USERNAME }}@${{ secrets.SSH_HOST }}:/home/${{ secrets.SSH_USERNAME }}/laravel/config/
+
+          rsync -avz \
+            -e "ssh -o StrictHostKeyChecking=no -p ${{ secrets.SSH_PORT }} -c aes256-gcm@openssh.com" \
+            ./backend/laravel/resources/ \
+            ${{ secrets.SSH_USERNAME }}@${{ secrets.SSH_HOST }}:/home/${{ secrets.SSH_USERNAME }}/laravel/resources/
 
           # Upload composer.json & composer.lock agar composer install di server tahu package terbaru
           rsync -avz \
@@ -301,6 +307,8 @@ jobs:
               find /home/${{ secrets.SSH_USERNAME }}/public_html/models -type f -exec chmod 644 {} + 2>/dev/null || true; \
               find /home/${{ secrets.SSH_USERNAME }}/public_html/docs -type d -exec chmod 755 {} + 2>/dev/null || true; \
               find /home/${{ secrets.SSH_USERNAME }}/public_html/docs -type f -exec chmod 644 {} + 2>/dev/null || true; \
+             find /home/${{ secrets.SSH_USERNAME }}/laravel/resources -type d -exec chmod 755 {} + 2>/dev/null || true; \
+             find /home/${{ secrets.SSH_USERNAME }}/laravel/resources -type f -exec chmod 644 {} + 2>/dev/null || true; \
              ln -sfn /home/${{ secrets.SSH_USERNAME }}/laravel/public/uploads /home/${{ secrets.SSH_USERNAME }}/public_html/uploads; \
              ln -sfn /home/${{ secrets.SSH_USERNAME }}/laravel/storage/app/public /home/${{ secrets.SSH_USERNAME }}/public_html/storage; \
              php /home/${{ secrets.SSH_USERNAME }}/laravel/artisan migrate --force 2>/dev/null || true; \

@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
 use App\Models\Subscriber;
+use App\Services\GeoIpService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Validator;
@@ -36,6 +37,11 @@ class SubscriberController extends Controller
         $email = strtolower(trim($request->input('email')));
         $subscriber = Subscriber::where('email', $email)->first();
 
+        // Resolve real public client IP and geolocation
+        $geoIpService = app(GeoIpService::class);
+        $clientIp = $geoIpService->resolveClientIp($request);
+        $location = $geoIpService->lookup($clientIp);
+
         if ($subscriber) {
             if ($subscriber->status === 'subscribed') {
                 return response()->json([
@@ -44,13 +50,22 @@ class SubscriberController extends Controller
                     'data' => $subscriber
                 ], 200);
             } else {
-                $subscriber->update([
+                $updateData = [
                     'status' => 'subscribed',
                     'unsubscribed_at' => null,
                     'source_url' => $request->input('source_url', $subscriber->source_url),
-                    'ip_address' => $request->ip(),
+                    'ip_address' => $clientIp ?? $request->ip(),
                     'user_agent' => $request->userAgent(),
-                ]);
+                ];
+
+                if (!empty($location['city'])) {
+                    $updateData['city'] = $location['city'];
+                    $updateData['region'] = $location['region'];
+                    $updateData['country'] = $location['country'];
+                    $updateData['country_code'] = $location['country_code'];
+                }
+
+                $subscriber->update($updateData);
 
                 return response()->json([
                     'status' => 'success',
@@ -64,7 +79,11 @@ class SubscriberController extends Controller
             'email' => $email,
             'status' => 'subscribed',
             'source_url' => $request->input('source_url'),
-            'ip_address' => $request->ip(),
+            'ip_address' => $clientIp ?? $request->ip(),
+            'city' => $location['city'] ?? null,
+            'region' => $location['region'] ?? null,
+            'country' => $location['country'] ?? null,
+            'country_code' => $location['country_code'] ?? null,
             'user_agent' => $request->userAgent(),
         ]);
 
@@ -88,7 +107,10 @@ class SubscriberController extends Controller
             $query->where(function ($q) use ($search) {
                 $q->where('email', 'like', "%{$search}%")
                   ->orWhere('source_url', 'like', "%{$search}%")
-                  ->orWhere('ip_address', 'like', "%{$search}%");
+                  ->orWhere('ip_address', 'like', "%{$search}%")
+                  ->orWhere('city', 'like', "%{$search}%")
+                  ->orWhere('region', 'like', "%{$search}%")
+                  ->orWhere('country', 'like', "%{$search}%");
             });
         }
 
@@ -100,7 +122,7 @@ class SubscriberController extends Controller
         // 3. Sorting
         $sortBy = $request->input('sort_by', 'created_at');
         $sortDir = strtolower($request->input('sort_dir', 'desc')) === 'asc' ? 'asc' : 'desc';
-        $allowedSorts = ['id', 'email', 'status', 'source_url', 'created_at'];
+        $allowedSorts = ['id', 'email', 'status', 'city', 'country', 'source_url', 'created_at'];
 
         if (in_array($sortBy, $allowedSorts)) {
             $query->orderBy($sortBy, $sortDir);
@@ -216,7 +238,11 @@ class SubscriberController extends Controller
             $search = trim($request->search);
             $query->where(function ($q) use ($search) {
                 $q->where('email', 'like', "%{$search}%")
-                  ->orWhere('source_url', 'like', "%{$search}%");
+                  ->orWhere('source_url', 'like', "%{$search}%")
+                  ->orWhere('ip_address', 'like', "%{$search}%")
+                  ->orWhere('city', 'like', "%{$search}%")
+                  ->orWhere('region', 'like', "%{$search}%")
+                  ->orWhere('country', 'like', "%{$search}%");
             });
         }
 
@@ -242,7 +268,7 @@ class SubscriberController extends Controller
             fwrite($handle, "sep=,\r\n");
 
             // Header row
-            fputcsv($handle, ['No', 'ID', 'Email', 'Status', 'Sumber URL', 'IP Address', 'User Agent', 'Tanggal Berlangganan', 'Tanggal Unsubscribe'], ',', '"', "\\", "\r\n");
+            fputcsv($handle, ['No', 'ID', 'Email', 'Status', 'Kota', 'Provinsi', 'Negara', 'Sumber URL', 'IP Address', 'User Agent', 'Tanggal Berlangganan', 'Tanggal Unsubscribe'], ',', '"', "\\", "\r\n");
 
             $no = 1;
             $query->chunk(200, function ($subscribers) use ($handle, &$no) {
@@ -255,6 +281,9 @@ class SubscriberController extends Controller
                         $s->id,
                         $s->email,
                         $s->status,
+                        $s->city ?? '-',
+                        $s->region ?? '-',
+                        $s->country ?? '-',
                         $s->source_url ?? '-',
                         $s->ip_address ?? '-',
                         $userAgent,

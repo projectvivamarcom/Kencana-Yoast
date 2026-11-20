@@ -62,6 +62,16 @@ const avgMessages = computed(() => props.micanStats?.avg_messages_per_session ??
 const handoverWa = computed(() => props.micanStats?.handover_wa ?? 64)
 const handoverCalc = computed(() => props.micanStats?.handover_calculator ?? 48)
 
+const publicMicanUrl = computed(() => {
+  if (typeof window !== 'undefined') {
+    if (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') {
+      return `${window.location.protocol}//${window.location.hostname}:3000/#mican`
+    }
+    return `${window.location.origin}/#mican`
+  }
+  return 'https://kencanaindonesia.co.id/#mican'
+})
+
 const topTopics = computed(() => {
   if (props.micanStats?.top_topics && props.micanStats.top_topics.length > 0) {
     return props.micanStats.top_topics
@@ -228,7 +238,7 @@ onBeforeUnmount(() => {
             <Bot class="w-6 h-6" />
           </div>
           <div>
-            <div class="flex items-center space-x-2">
+            <div class="flex items-center space-x-2 flex-wrap gap-y-1">
               <h2 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">
                 Analisis Interaksi Chatbot MiCan (Mitra Kencana AI)
               </h2>
@@ -243,11 +253,11 @@ onBeforeUnmount(() => {
           </div>
         </div>
 
-        <div class="flex items-center space-x-2 shrink-0">
+        <div class="flex items-center space-x-2 shrink-0 w-full sm:w-auto">
           <a
-            href="/#mican"
+            :href="publicMicanUrl"
             target="_blank"
-            class="inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 text-slate-700 dark:text-slate-300 hover:text-[#E30613] dark:hover:text-red-400 hover:border-red-300 dark:hover:border-red-800 text-xs font-semibold transition-all cursor-pointer"
+            class="w-full sm:w-auto justify-center inline-flex items-center space-x-1.5 px-3 py-2 sm:py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 text-slate-700 dark:text-slate-300 hover:text-[#E30613] dark:hover:text-red-400 hover:border-red-300 dark:hover:border-red-800 text-xs font-semibold transition-all cursor-pointer"
           >
             <Sparkles class="w-3.5 h-3.5 text-amber-500" />
             <span>Coba Chatbot di Web</span>
@@ -266,10 +276,10 @@ onBeforeUnmount(() => {
               <MessageSquare class="w-3.5 h-3.5" />
             </div>
           </div>
-          <div class="text-xl sm:text-2xl font-black text-slate-900 dark:text-white mt-1.5">
+          <div class="text-xl sm:text-2xl font-black text-slate-900 dark:text-white mt-1.5 truncate">
             {{ totalSessions.toLocaleString('id-ID') }}
           </div>
-          <div class="text-[11px] text-slate-400 dark:text-slate-500 mt-0.5">
+          <div class="text-[11px] text-slate-400 dark:text-slate-500 mt-0.5 truncate">
             Sesi konsultasi pengunjung
           </div>
         </div>
@@ -282,10 +292,10 @@ onBeforeUnmount(() => {
               <MessagesSquare class="w-3.5 h-3.5" />
             </div>
           </div>
-          <div class="text-xl sm:text-2xl font-black text-slate-900 dark:text-white mt-1.5">
+          <div class="text-xl sm:text-2xl font-black text-slate-900 dark:text-white mt-1.5 truncate">
             {{ totalMessages.toLocaleString('id-ID') }}
           </div>
-          <div class="text-[11px] text-slate-400 dark:text-slate-500 mt-0.5">
+          <div class="text-[11px] text-slate-400 dark:text-slate-500 mt-0.5 truncate">
             Total dialog tanya &amp; jawab
           </div>
         </div>
@@ -298,10 +308,10 @@ onBeforeUnmount(() => {
               <TrendingUp class="w-3.5 h-3.5" />
             </div>
           </div>
-          <div class="text-xl sm:text-2xl font-black text-slate-900 dark:text-white mt-1.5">
+          <div class="text-xl sm:text-2xl font-black text-slate-900 dark:text-white mt-1.5 truncate">
             {{ avgMessages }} <span class="text-xs font-semibold text-slate-400">msg/sesi</span>
           </div>
-          <div class="text-[11px] text-emerald-600 dark:text-emerald-400 mt-0.5 font-medium">
+          <div class="text-[11px] text-emerald-600 dark:text-emerald-400 mt-0.5 font-medium truncate">
             Engagement interaktif tinggi
           </div>
         </div>
@@ -314,10 +324,10 @@ onBeforeUnmount(() => {
               <PhoneForwarded class="w-3.5 h-3.5" />
             </div>
           </div>
-          <div class="text-xl sm:text-2xl font-black text-slate-900 dark:text-white mt-1.5">
+          <div class="text-xl sm:text-2xl font-black text-slate-900 dark:text-white mt-1.5 truncate">
             {{ handoverWa + handoverCalc }} <span class="text-xs font-semibold text-slate-400">leads</span>
           </div>
-          <div class="text-[11px] text-slate-400 dark:text-slate-500 mt-0.5">
+          <div class="text-[11px] text-slate-400 dark:text-slate-500 mt-0.5 truncate">
             WA ({{ handoverWa }}) &bull; Kalkulator ({{ handoverCalc }})
           </div>
         </div>

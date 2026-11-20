@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, computed, watch, onMounted } from 'vue'
+import { ref, computed, watch, onMounted, onUnmounted } from 'vue'
 import { useRoute } from 'vue-router'
 import {
   LayoutDashboard,
@@ -60,18 +60,38 @@ const route = useRoute()
 const postStore = usePostStore()
 const authStore = useAuthStore()
 
-// ── Collapse state (persisted) ──────────────────────────────────────────────
+// ── Collapse state (persisted & mobile-responsive) ──────────────────────────
 const COLLAPSE_KEY = 'kencana_sidebar_collapsed'
-const collapsed = ref(localStorage.getItem(COLLAPSE_KEY) === 'true')
+const rawCollapsed = ref(localStorage.getItem(COLLAPSE_KEY) === 'true')
+const isMobile = ref(false)
+
+function checkMobile() {
+  if (typeof window !== 'undefined') {
+    isMobile.value = window.innerWidth < 768
+  }
+}
+
+const collapsed = computed({
+  get: () => !isMobile.value && rawCollapsed.value,
+  set: (val: boolean) => {
+    rawCollapsed.value = val
+    localStorage.setItem(COLLAPSE_KEY, String(val))
+    emit('collapsed-change', val)
+  }
+})
 
 function toggleCollapse() {
   collapsed.value = !collapsed.value
-  localStorage.setItem(COLLAPSE_KEY, String(collapsed.value))
-  emit('collapsed-change', collapsed.value)
 }
 
 onMounted(() => {
-  emit('collapsed-change', collapsed.value)
+  checkMobile()
+  window.addEventListener('resize', checkMobile)
+  emit('collapsed-change', rawCollapsed.value)
+})
+
+onUnmounted(() => {
+  window.removeEventListener('resize', checkMobile)
 })
 
 // ── Active module detection ────────────────────────────────────────────────
@@ -129,8 +149,8 @@ const productsOpen = ref(true)
 <template>
   <aside
     :class="[
-      'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 select-none fixed top-16 bottom-0 left-0 z-40 transition-all duration-200 ease-in-out border-r border-slate-200/80 dark:border-slate-800 flex flex-col shadow-[2px_0_8px_rgba(0,0,0,0.02)] dark:shadow-none',
-      collapsed ? 'w-14' : 'w-64',
+      'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 select-none fixed top-16 bottom-0 left-0 z-40 transition-all duration-200 ease-in-out border-r border-slate-200/80 dark:border-slate-800 flex flex-col shadow-xl md:shadow-[2px_0_8px_rgba(0,0,0,0.02)] dark:shadow-none',
+      collapsed ? 'w-14' : 'w-64 max-w-[85vw] md:max-w-none',
       isOpen ? 'translate-x-0' : '-translate-x-full md:translate-x-0'
     ]"
   >

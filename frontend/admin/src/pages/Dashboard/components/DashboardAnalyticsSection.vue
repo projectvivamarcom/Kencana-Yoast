@@ -296,7 +296,7 @@ onBeforeUnmount(() => {
           <Globe class="w-5 h-5" />
         </div>
         <div>
-          <div class="flex items-center space-x-2">
+          <div class="flex items-center space-x-2 flex-wrap gap-y-1">
             <h2 class="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white tracking-tight">
               Trafik Pengunjung Website
             </h2>
@@ -335,7 +335,7 @@ onBeforeUnmount(() => {
       </div>
 
       <!-- Controls: Period Selector & Refresh -->
-      <div class="flex items-center space-x-2 self-start md:self-auto shrink-0">
+      <div class="flex items-center space-x-2 self-start md:self-auto shrink-0 flex-wrap gap-y-2">
         <!-- Period Switcher -->
         <div class="flex items-center bg-slate-100 dark:bg-slate-800 p-1 rounded-xl text-xs font-semibold">
           <button
@@ -421,10 +421,10 @@ onBeforeUnmount(() => {
             <span class="text-[11px] font-bold text-slate-500 dark:text-slate-400">Tayangan Halaman</span>
             <Eye class="w-4 h-4 text-[#E30613]" />
           </div>
-          <div class="text-2xl font-black text-slate-900 dark:text-white mt-1.5">
+          <div class="text-xl sm:text-2xl font-black text-slate-900 dark:text-white mt-1.5 truncate">
             {{ analyticsData?.summary?.pageviews?.toLocaleString('id-ID') || 0 }}
           </div>
-          <div class="text-[10px] text-slate-500 dark:text-slate-400 mt-1">Total pageviews terhitung</div>
+          <div class="text-[10px] text-slate-500 dark:text-slate-400 mt-1 truncate">Total pageviews terhitung</div>
         </div>
 
         <!-- 2. Pengunjung Unik (Users) -->
@@ -433,10 +433,10 @@ onBeforeUnmount(() => {
             <span class="text-[11px] font-bold text-slate-500 dark:text-slate-400">Pengunjung Unik</span>
             <Users class="w-4 h-4 text-blue-600" />
           </div>
-          <div class="text-2xl font-black text-slate-900 dark:text-white mt-1.5">
+          <div class="text-xl sm:text-2xl font-black text-slate-900 dark:text-white mt-1.5 truncate">
             {{ analyticsData?.summary?.total_users?.toLocaleString('id-ID') || 0 }}
           </div>
-          <div class="text-[10px] text-slate-500 dark:text-slate-400 mt-1">Active users dalam periode</div>
+          <div class="text-[10px] text-slate-500 dark:text-slate-400 mt-1 truncate">Active users dalam periode</div>
         </div>
 
         <!-- 3. Total Sesi (Sessions) -->
@@ -445,10 +445,10 @@ onBeforeUnmount(() => {
             <span class="text-[11px] font-bold text-slate-500 dark:text-slate-400">Sesi Kunjungan</span>
             <Activity class="w-4 h-4 text-emerald-600" />
           </div>
-          <div class="text-2xl font-black text-slate-900 dark:text-white mt-1.5">
+          <div class="text-xl sm:text-2xl font-black text-slate-900 dark:text-white mt-1.5 truncate">
             {{ analyticsData?.summary?.sessions?.toLocaleString('id-ID') || 0 }}
           </div>
-          <div class="text-[10px] text-slate-500 dark:text-slate-400 mt-1">Sesi interaksi pengguna</div>
+          <div class="text-[10px] text-slate-500 dark:text-slate-400 mt-1 truncate">Sesi interaksi pengguna</div>
         </div>
 
         <!-- 4. Rata-rata Halaman per Sesi -->
@@ -457,11 +457,11 @@ onBeforeUnmount(() => {
             <span class="text-[11px] font-bold text-slate-500 dark:text-slate-400">Kedalaman Sesi</span>
             <Layers class="w-4 h-4 text-purple-600" />
           </div>
-          <div class="text-2xl font-black text-slate-900 dark:text-white mt-1.5">
+          <div class="text-xl sm:text-2xl font-black text-slate-900 dark:text-white mt-1.5 truncate">
             {{ analyticsData?.summary?.avg_pages_per_session || 0 }}
             <span class="text-xs font-normal text-slate-500">hlm/sesi</span>
           </div>
-          <div class="text-[10px] text-slate-500 dark:text-slate-400 mt-1">Rata-rata halaman dijelajahi</div>
+          <div class="text-[10px] text-slate-500 dark:text-slate-400 mt-1 truncate">Rata-rata halaman dijelajahi</div>
         </div>
       </div>
 
@@ -553,7 +553,7 @@ onBeforeUnmount(() => {
             </div>
 
             <div class="overflow-x-auto max-h-72 overflow-y-auto pr-1">
-              <table class="w-full text-left text-xs">
+              <table class="w-full text-left text-xs min-w-[320px]">
                 <thead>
                   <tr class="border-b border-slate-200 dark:border-slate-700 text-slate-400 text-[10px] uppercase font-bold tracking-wider sticky top-0 bg-slate-50/90 dark:bg-slate-900/90 backdrop-blur-xs">
                     <th class="pb-2">Judul &amp; URL Halaman</th>
@@ -564,16 +564,16 @@ onBeforeUnmount(() => {
                 <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
                   <tr v-for="page in filteredPages" :key="page.path" class="hover:bg-slate-100/50 dark:hover:bg-slate-800/50 transition-colors">
                     <td class="py-2.5 pr-2">
-                      <div class="font-semibold text-slate-800 dark:text-slate-200 truncate max-w-xs" :title="page.title">
+                      <div class="font-semibold text-slate-800 dark:text-slate-200 truncate max-w-[150px] sm:max-w-xs" :title="page.title">
                         {{ page.title }}
                       </div>
                       <div class="flex items-center space-x-1.5 mt-0.5">
-                        <span class="text-[10px] text-slate-400 font-mono truncate max-w-[200px]">{{ page.path }}</span>
+                        <span class="text-[10px] text-slate-400 font-mono truncate max-w-[120px] sm:max-w-[200px]">{{ page.path }}</span>
                         <a 
                           :href="getPublicPageUrl(page.path)" 
                           target="_blank" 
                           rel="noopener noreferrer"
-                          class="text-slate-400 hover:text-[#E30613] transition-colors"
+                          class="text-slate-400 hover:text-[#E30613] transition-colors shrink-0"
                           title="Buka halaman ini"
                         >
                           <ExternalLink class="w-3 h-3" />
@@ -607,7 +607,7 @@ onBeforeUnmount(() => {
         <div class="lg:col-span-5 p-4 rounded-xl border border-slate-100 dark:border-slate-800 bg-slate-50/40 dark:bg-slate-800/30 flex flex-col justify-between">
           <div>
             <!-- Header with Sub-tab Switcher -->
-            <div class="flex items-center justify-between pb-3 border-b border-slate-200/60 dark:border-slate-800 mb-3">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between pb-3 border-b border-slate-200/60 dark:border-slate-800 mb-3 gap-2">
               <div>
                 <div class="text-xs font-bold text-slate-800 dark:text-slate-100">
                   {{ sideTab === 'cities' ? 'Asal Wilayah / Kota Pengunjung' : 'Sumber Kunjungan (Traffic Channels)' }}
@@ -618,7 +618,7 @@ onBeforeUnmount(() => {
               </div>
 
               <!-- Pill Toggle -->
-              <div class="flex items-center bg-slate-200/80 dark:bg-slate-800 p-0.5 rounded-lg text-[10px] font-bold shrink-0">
+              <div class="flex items-center bg-slate-200/80 dark:bg-slate-800 p-0.5 rounded-lg text-[10px] font-bold shrink-0 self-start sm:self-auto">
                 <button
                   @click="sideTab = 'cities'"
                   :class="sideTab === 'cities' ? 'bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-2xs' : 'text-slate-500 hover:text-slate-900 dark:text-slate-400'"

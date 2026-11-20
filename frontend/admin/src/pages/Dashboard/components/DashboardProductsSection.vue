@@ -13,7 +13,7 @@ defineProps<{
 </script>
 
 <template>
-  <div class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl shadow-xs p-6 transition-colors">
+  <div class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl shadow-xs p-4 sm:p-6 transition-colors">
     <div class="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-slate-100 dark:border-slate-800 mb-4 gap-2">
       <div class="flex items-center space-x-3">
         <div class="w-9 h-9 rounded-xl bg-blue-50 dark:bg-blue-950/50 text-blue-600 dark:text-blue-400 flex items-center justify-center shrink-0">
@@ -31,7 +31,7 @@ defineProps<{
     </div>
 
     <div class="overflow-x-auto">
-      <table class="w-full text-xs text-left">
+      <table class="w-full text-xs text-left min-w-[480px]">
         <thead class="bg-slate-50/70 dark:bg-slate-800/60 text-slate-500 dark:text-slate-400 uppercase text-[10.5px] font-semibold tracking-wider">
           <tr>
             <th class="px-3.5 py-2.5 rounded-l-lg">Nama Produk</th>

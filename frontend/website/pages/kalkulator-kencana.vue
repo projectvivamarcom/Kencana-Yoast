@@ -438,6 +438,7 @@ const setTab = (tab: TabType) => {
 
 const { user, isLoggedIn, openAuthModal, saveEstimation, openHistoryDrawer } = useMemberAuth()
 const saveSuccessToast = ref(false)
+const lastWaUrl = ref('')
 
 // Core calculation logic (results displayed, but NOT saved to history until Penawaran is submitted)
 const executeCalculation = () => {
@@ -785,31 +786,6 @@ const handleConsultationSubmit = async () => {
 
   const displaySource = finalSource === 'Website' ? 'Website KENCANA' : finalSource
 
-  try {
-    await saveEstimation({
-      calculation_type: activeTab.value,
-      title: `Penawaran: ${categoryName}`,
-      inputs: {
-        ...inputsMap[activeTab.value],
-        client_name: clientName.value.trim(),
-        client_phone: clientPhone.value.trim(),
-        source: finalSource
-      },
-      results: resultsMap[activeTab.value] || {},
-      total_cost: resultsMap[activeTab.value]?.totalBiayaMaterial || undefined,
-      notes: `Sumber Info: ${displaySource} | Pemohon: ${clientName.value.trim()} (WA: ${clientPhone.value.trim()})`
-    })
-
-    saveSuccessToast.value = true
-    setTimeout(() => {
-      saveSuccessToast.value = false
-    }, 5500)
-  } catch (err) {
-    console.error('Gagal mencatat riwayat penawaran estimasi:', err)
-  } finally {
-    isSubmittingConsultation.value = false
-  }
-
   const message = `Halo KENCANA 👋
 
 Saya ingin berkonsultasi mengenai kebutuhan material baja ringan berdasarkan hasil estimasi kalkulator KENCANA. Saya juga ingin mendapatkan informasi harga dan ketersediaan material dari distributor resmi terdekat.
@@ -836,8 +812,61 @@ Mohon bantuannya untuk meninjau hasil estimasi tersebut sebelum saya melanjutkan
 Terima kasih.`
 
   const waUrl = `https://wa.me/6281130189000?text=${encodeURIComponent(message)}`
+  lastWaUrl.value = waUrl
+
+  // Deteksi perangkat HP / mobile (Android, iOS Safari, iPhone, iPad)
+  const isMobile = typeof navigator !== 'undefined' && /iPhone|iPad|iPod|Android|webOS|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent)
+
+  // Di browser desktop, buka reference tab baru secara sinkron dari user gesture klik
+  // agar TIDAK dicegat oleh pop-up blocker browser setelah operasi async (await)
+  let desktopPopup: Window | null = null
+  if (!isMobile && typeof window !== 'undefined') {
+    desktopPopup = window.open('about:blank', '_blank')
+  }
+
+  try {
+    // Simpan ke database estimasi dengan safeguard timeout (maks 2.5s) agar pengguna tidak tertahan
+    await Promise.race([
+      saveEstimation({
+        calculation_type: activeTab.value,
+        title: `Penawaran: ${categoryName}`,
+        inputs: {
+          ...inputsMap[activeTab.value],
+          client_name: clientName.value.trim(),
+          client_phone: clientPhone.value.trim(),
+          source: finalSource
+        },
+        results: resultsMap[activeTab.value] || {},
+        total_cost: resultsMap[activeTab.value]?.totalBiayaMaterial || undefined,
+        notes: `Sumber Info: ${displaySource} | Pemohon: ${clientName.value.trim()} (WA: ${clientPhone.value.trim()})`
+      }),
+      new Promise((resolve) => setTimeout(resolve, 2500))
+    ])
+
+    saveSuccessToast.value = true
+    setTimeout(() => {
+      saveSuccessToast.value = false
+    }, 8000)
+  } catch (err) {
+    console.error('Gagal mencatat riwayat penawaran estimasi:', err)
+  } finally {
+    isSubmittingConsultation.value = false
+  }
+
+  // Buka WhatsApp
   if (typeof window !== 'undefined') {
-    window.open(waUrl, '_blank')
+    if (isMobile) {
+      // Di HP (iOS Safari / Android), window.location.href langsung memicu Universal Link
+      // ke aplikasi WhatsApp native tanpa diblokir pop-up blocker
+      window.location.href = waUrl
+    } else {
+      // Di desktop, arahkan tab baru yang sudah dibuka sebelumnya
+      if (desktopPopup && !desktopPopup.closed) {
+        desktopPopup.location.href = waUrl
+      } else {
+        window.location.href = waUrl
+      }
+    }
   }
 }
 </script>
@@ -948,17 +977,39 @@ Terima kasih.`
         <Transition name="fade">
           <div 
             v-if="saveSuccessToast"
-            class="fixed bottom-6 right-6 z-50 bg-emerald-600 text-white px-5 py-3.5 rounded-2xl shadow-xl flex items-center gap-3 text-xs font-bold"
+            class="fixed bottom-6 right-4 sm:right-6 left-4 sm:left-auto z-50 bg-emerald-700 text-white px-4 sm:px-5 py-3.5 rounded-2xl shadow-2xl flex flex-wrap items-center justify-between gap-3 text-xs font-bold border border-emerald-500/40 backdrop-blur-sm"
           >
-            <BookmarkCheck class="w-4 h-4 shrink-0" />
-            <span>{{ locale === 'en' ? 'Quotation & material estimation successfully submitted and saved to your account!' : 'Penawaran & estimasi kebutuhan berhasil dikirim dan tersimpan di akun Anda!' }}</span>
-            <button
-              type="button"
-              @click="openHistoryDrawer('estimations')"
-              class="ml-2 bg-white/20 hover:bg-white/30 px-2.5 py-1 rounded-lg text-[11px] font-semibold underline cursor-pointer shrink-0"
-            >
-              {{ locale === 'en' ? 'View History' : 'Lihat Riwayat' }}
-            </button>
+            <div class="flex items-center gap-2.5 min-w-0">
+              <BookmarkCheck class="w-4 h-4 shrink-0 text-emerald-300" />
+              <span class="truncate sm:whitespace-normal">{{ locale === 'en' ? 'Quotation saved & connecting to WhatsApp...' : 'Penawaran tersimpan & menghubungkan ke WhatsApp...' }}</span>
+            </div>
+            <div class="flex items-center gap-2 shrink-0 ml-auto sm:ml-2">
+              <a
+                v-if="lastWaUrl"
+                :href="lastWaUrl"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="bg-white text-emerald-800 hover:bg-emerald-50 px-3 py-1.5 rounded-lg text-xs font-extrabold flex items-center gap-1.5 shadow-sm transition-all"
+              >
+                <MessageCircle :size="14" />
+                <span>{{ locale === 'en' ? 'Open WhatsApp' : 'Buka WhatsApp' }}</span>
+              </a>
+              <button
+                type="button"
+                @click="openHistoryDrawer('estimations')"
+                class="bg-emerald-800 hover:bg-emerald-900 px-2.5 py-1.5 rounded-lg text-[11px] font-semibold text-emerald-100 hover:text-white cursor-pointer transition-colors"
+              >
+                {{ locale === 'en' ? 'History' : 'Riwayat' }}
+              </button>
+              <button
+                type="button"
+                @click="saveSuccessToast = false"
+                class="text-emerald-200 hover:text-white p-1 rounded-lg transition-colors cursor-pointer"
+                title="Tutup"
+              >
+                <X :size="14" />
+              </button>
+            </div>
           </div>
         </Transition>
 
@@ -2035,7 +2086,7 @@ Terima kasih.`
 
               <div class="bg-red-50/50 border border-red-100 rounded-xl p-3.5 flex gap-2.5 mt-5 text-[11px] text-red-800 leading-relaxed italic">
                 <Info :size="16" class="text-red-600 shrink-0 mt-0.5" />
-                <span>{{ locale === 'en' ? 'SNI profiles and fasteners have been rounded up for purchasing practicality at official KENCANA stores & distributors.' : 'Batang profil SNI dan pengencang telah dibulatkan ke atas demi kepraktisan pembelian di toko & distributor resmi KENCANA.' }}</span>
+                <span>{{ locale === 'en' ? 'SNI profiles and fasteners have been rounded up for purchasing practicality at official KENCANA distributors & retail partners.' : 'Batang profil SNI dan pengencang telah dibulatkan ke atas demi kepraktisan pembelian di mitra toko & distributor resmi KENCANA.' }}</span>
               </div>
             </div>
           </div>
