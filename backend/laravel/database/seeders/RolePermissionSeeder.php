@@ -101,6 +101,24 @@ class RolePermissionSeeder extends Seeder
             ['name' => 'events.verify', 'group' => 'events', 'description' => 'Memverifikasi kelayakan data event (Marketing)'],
             ['name' => 'events.decision', 'group' => 'events', 'description' => 'Mengambil dan mencatat keputusan akhir Direksi'],
             ['name' => 'events.manage', 'group' => 'events', 'description' => 'Mengelola seluruh siklus event, export & QR survei'],
+
+            // Social Media Marketing & Analytics
+            ['name' => 'socmed.view', 'group' => 'socmed', 'description' => 'Melihat daftar rencana konten dan request produksi'],
+            ['name' => 'socmed.manage', 'group' => 'socmed', 'description' => 'Membuat, mengedit content plan, menandai posting, dan master data sosmed'],
+            ['name' => 'socmed.production', 'group' => 'socmed', 'description' => 'Mengerjakan request, mengubah status produksi, revisi, dan upload hasil'],
+            ['name' => 'socmed.analytics', 'group' => 'socmed', 'description' => 'Melihat insight performa konten 7 hari dan analitik akun'],
+            ['name' => 'socmed.endorsement', 'group' => 'socmed', 'description' => 'Mengelola modul Paid/Endorsement KOL, screening, SOW/MOU, dan pembayaran'],
+            ['name' => 'socmed.calendar', 'group' => 'socmed', 'description' => 'Mengelola kalender konten, bank ide, dan catatan bulanan'],
+
+            // Budget Marketing Management
+            ['name' => 'budget.view', 'group' => 'budget', 'description' => 'Melihat dashboard monitoring dan laporan budget marketing'],
+            ['name' => 'budget.master', 'group' => 'budget', 'description' => 'Mengelola master divisi, sub divisi, program, dan rumus pajak'],
+            ['name' => 'budget.plan', 'group' => 'budget', 'description' => 'Mengelola dan mendistribusikan budget tahunan per program'],
+            ['name' => 'budget.request', 'group' => 'budget', 'description' => 'Membuat pengajuan kegiatan marketing'],
+            ['name' => 'budget.approve', 'group' => 'budget', 'description' => 'Menyetujui atau menolak pengajuan kegiatan marketing'],
+            ['name' => 'budget.invoice', 'group' => 'budget', 'description' => 'Menginput invoice vendor dan mengunggah dokumen tagihan'],
+            ['name' => 'budget.payment', 'group' => 'budget', 'description' => 'Mencatat pembayaran termin/lunas dan bukti potong pajak'],
+            ['name' => 'budget.export', 'group' => 'budget', 'description' => 'Mengekspor laporan rekapitulasi budget ke Excel'],
         ];
 
         // Create or update permissions

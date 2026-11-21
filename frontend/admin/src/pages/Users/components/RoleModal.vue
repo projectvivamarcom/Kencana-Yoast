@@ -78,6 +78,33 @@ const fallbackPermissions: RolePermission[] = [
   { id: 23, name: 'faq.create', group: 'faq', description: 'Menambahkan tanya jawab baru' },
   { id: 24, name: 'faq.update', group: 'faq', description: 'Mengedit data FAQ' },
   { id: 25, name: 'faq.delete', group: 'faq', description: 'Menghapus data FAQ' },
+
+  // Sosial Media
+  { id: 54, name: 'socmed.view', group: 'socmed', description: 'Melihat daftar rencana konten dan request produksi' },
+  { id: 55, name: 'socmed.manage', group: 'socmed', description: 'Membuat, mengedit content plan, menandai posting, dan master data' },
+  { id: 56, name: 'socmed.production', group: 'socmed', description: 'Mengerjakan request, mengubah status produksi, revisi, dan upload hasil' },
+  { id: 57, name: 'socmed.analytics', group: 'socmed', description: 'Melihat insight performa konten 7 hari dan analitik akun' },
+  { id: 58, name: 'socmed.endorsement', group: 'socmed', description: 'Mengelola modul Paid/Endorsement KOL, screening, SOW/MOU, dan pembayaran' },
+  { id: 59, name: 'socmed.calendar', group: 'socmed', description: 'Mengelola kalender konten, bank ide, dan catatan bulanan' },
+
+  // Budget Marketing
+  { id: 60, name: 'budget.view', group: 'budget', description: 'Melihat dashboard monitoring dan laporan budget marketing' },
+  { id: 61, name: 'budget.master', group: 'budget', description: 'Mengelola master divisi, sub divisi, program, dan rumus pajak' },
+  { id: 62, name: 'budget.plan', group: 'budget', description: 'Mengelola dan mendistribusikan budget tahunan per program' },
+  { id: 63, name: 'budget.request', group: 'budget', description: 'Membuat pengajuan kegiatan marketing' },
+  { id: 64, name: 'budget.approve', group: 'budget', description: 'Menyetujui atau menolak pengajuan kegiatan marketing' },
+  { id: 65, name: 'budget.invoice', group: 'budget', description: 'Menginput invoice vendor dan mengunggah dokumen tagihan' },
+  { id: 66, name: 'budget.payment', group: 'budget', description: 'Mencatat pembayaran termin/lunas dan bukti potong pajak' },
+  { id: 67, name: 'budget.export', group: 'budget', description: 'Mengekspor laporan rekapitulasi budget ke Excel' },
+
+  // Events Marketing
+  { id: 47, name: 'events.view', group: 'events', description: 'Melihat data dan dashboard evaluasi event' },
+  { id: 48, name: 'events.create', group: 'events', description: 'Mengajukan proposal event baru' },
+  { id: 49, name: 'events.report', group: 'events', description: 'Mengisi laporan realisasi pasca-event' },
+  { id: 50, name: 'events.sales_update', group: 'events', description: 'Mengisi pembaruan omzet H+90' },
+  { id: 51, name: 'events.verify', group: 'events', description: 'Memverifikasi kelayakan data event (Marketing)' },
+  { id: 52, name: 'events.decision', group: 'events', description: 'Mengambil dan mencatat keputusan akhir Direksi' },
+  { id: 53, name: 'events.manage', group: 'events', description: 'Mengelola seluruh siklus event, export & QR survei' },
 ]
 
 const permissionsList = ref<RolePermission[]>([])
@@ -97,6 +124,9 @@ const isCoreRole = computed(() => {
 // Human readable group labels & icons
 const groupMetadata: Record<string, { label: string; icon: string; desc: string }> = {
   dashboard: { label: 'Dashboard Utama', icon: '📊', desc: 'Ringkasan performa dan metrik website' },
+  socmed: { label: 'Sosial Media & KOL', icon: '📱', desc: 'Perencanaan konten, pelacakan insight 7 hari, analitik akun, dan endorsement KOL' },
+  budget: { label: 'Budget Marketing', icon: '💰', desc: 'Monitoring alokasi budget, pengajuan kegiatan, invoice vendor, dan pembayaran' },
+  events: { label: 'Event Marketing', icon: '🎪', desc: 'Manajemen siklus proposal event, realisasi, verifikasi omzet, dan evaluasi' },
   estimations: { label: 'Estimasi & Leads (Kalkulator)', icon: '📐', desc: 'Daftar penawaran, data leads kalkulator, dan follow up pembeli' },
   products: { label: 'Katalog Produk SNI', icon: '📦', desc: 'Daftar produk baja ringan, genteng metal, hollow, dan kategori' },
   articles: { label: 'Artikel Edukasi', icon: '✍️', desc: 'Artikel blog edukasi, berita, kategori, dan tag' },
@@ -113,16 +143,54 @@ const groupMetadata: Record<string, { label: string; icon: string; desc: string 
   faq: { label: 'Tanya Jawab (FAQ)', icon: '❓', desc: 'Pertanyaan yang sering diajukan pelanggan' },
 }
 
-// Group permissions
+// Logical display order for groups in modal
+const groupDisplayOrder = [
+  'dashboard',
+  'socmed',
+  'budget',
+  'events',
+  'estimations',
+  'products',
+  'articles',
+  'careers',
+  'branches',
+  'subscribers',
+  'media',
+  'seo',
+  'users',
+  'settings',
+  'homepage',
+  'about',
+  'catalog',
+  'faq',
+]
+
+// Group permissions in logical order
 const groupedPermissions = computed(() => {
   const source = permissionsList.value.length > 0 ? permissionsList.value : fallbackPermissions
-  const groups: Record<string, RolePermission[]> = {}
+  const rawGroups: Record<string, RolePermission[]> = {}
   source.forEach((p) => {
     const g = p.group || 'general'
-    if (!groups[g]) groups[g] = []
-    groups[g].push(p)
+    if (!rawGroups[g]) rawGroups[g] = []
+    rawGroups[g].push(p)
   })
-  return groups
+
+  // Sort groups according to defined order
+  const orderedGroups: Record<string, RolePermission[]> = {}
+  groupDisplayOrder.forEach((key) => {
+    if (rawGroups[key]) {
+      orderedGroups[key] = rawGroups[key]
+    }
+  })
+
+  // Append any groups not explicitly listed in groupDisplayOrder
+  Object.keys(rawGroups).forEach((key) => {
+    if (!orderedGroups[key]) {
+      orderedGroups[key] = rawGroups[key]
+    }
+  })
+
+  return orderedGroups
 })
 
 async function loadPermissions() {
