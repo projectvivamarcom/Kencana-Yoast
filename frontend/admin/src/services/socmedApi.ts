@@ -294,6 +294,37 @@ export const socmedApi = {
     return res.data.data
   },
 
+  async storeAccount(payload: {
+    platform: string
+    account_name: string
+    account_handle: string
+    external_id?: string | null
+    access_token?: string | null
+    avatar_url?: string | null
+    is_active?: boolean
+  }) {
+    const res = await laravelClient.post('/admin/socmed/accounts', payload)
+    return res.data
+  },
+
+  async updateAccount(id: number | string, payload: {
+    platform?: string
+    account_name?: string
+    account_handle?: string
+    external_id?: string | null
+    access_token?: string | null
+    avatar_url?: string | null
+    is_active?: boolean
+  }) {
+    const res = await laravelClient.put(`/admin/socmed/accounts/${id}`, payload)
+    return res.data
+  },
+
+  async deleteAccount(id: number | string) {
+    const res = await laravelClient.delete(`/admin/socmed/accounts/${id}`)
+    return res.data
+  },
+
   // 9. In-App Notifications
   async getNotifications() {
     const res = await laravelClient.get('/admin/socmed/notifications')

@@ -254,10 +254,111 @@ class SocmedSupportController extends Controller
 
     public function listAccounts(): JsonResponse
     {
-        $accounts = PlatformAccount::orderBy('id', 'asc')->get();
+        $accounts = PlatformAccount::withCount('posts')
+            ->orderBy('id', 'asc')
+            ->get()
+            ->map(function ($acc) {
+                return array_merge($acc->toArray(), [
+                    'has_token' => !empty($acc->access_token) && !str_starts_with($acc->access_token, 'dummy'),
+                    'masked_token' => !empty($acc->access_token) ? substr($acc->access_token, 0, 6) . '••••••••' . substr($acc->access_token, -4) : null,
+                ]);
+            });
+
         return response()->json([
             'status' => 'success',
             'data' => $accounts,
+        ]);
+    }
+
+    public function storeAccount(Request $request): JsonResponse
+    {
+        $validated = $request->validate([
+            'platform' => ['required', 'string', Rule::in(['instagram', 'tiktok', 'youtube', 'facebook', 'twitter', 'linkedin'])],
+            'account_name' => ['required', 'string', 'max:255'],
+            'account_handle' => ['required', 'string', 'max:255'],
+            'external_id' => ['nullable', 'string', 'max:255'],
+            'access_token' => ['nullable', 'string'],
+            'avatar_url' => ['nullable', 'string', 'max:500'],
+            'is_active' => ['nullable', 'boolean'],
+        ]);
+
+        $accountHandle = trim($validated['account_handle']);
+        if (!str_starts_with($accountHandle, '@')) {
+            $accountHandle = '@' . $accountHandle;
+        }
+
+        $account = PlatformAccount::create([
+            'platform' => strtolower($validated['platform']),
+            'account_name' => $validated['account_name'],
+            'account_handle' => $accountHandle,
+            'external_id' => $validated['external_id'] ?? null,
+            'access_token' => !empty($validated['access_token']) ? $validated['access_token'] : null,
+            'avatar_url' => $validated['avatar_url'] ?? null,
+            'is_active' => $validated['is_active'] ?? true,
+        ]);
+
+        return response()->json([
+            'status' => 'success',
+            'message' => 'Akun platform media sosial berhasil ditambahkan.',
+            'data' => $account,
+        ], 201);
+    }
+
+    public function updateAccount(Request $request, $id): JsonResponse
+    {
+        $account = PlatformAccount::findOrFail($id);
+
+        $validated = $request->validate([
+            'platform' => ['sometimes', 'string', Rule::in(['instagram', 'tiktok', 'youtube', 'facebook', 'twitter', 'linkedin'])],
+            'account_name' => ['sometimes', 'string', 'max:255'],
+            'account_handle' => ['sometimes', 'string', 'max:255'],
+            'external_id' => ['nullable', 'string', 'max:255'],
+            'access_token' => ['nullable', 'string'],
+            'avatar_url' => ['nullable', 'string', 'max:500'],
+            'is_active' => ['sometimes', 'boolean'],
+        ]);
+
+        if (isset($validated['account_handle'])) {
+            $handle = trim($validated['account_handle']);
+            if (!str_starts_with($handle, '@')) {
+                $handle = '@' . $handle;
+            }
+            $validated['account_handle'] = $handle;
+        }
+
+        // Jika access_token sengaja dikosongkan string kosong (''), set null
+        if (array_key_exists('access_token', $validated) && $validated['access_token'] === '') {
+            $validated['access_token'] = null;
+        }
+
+        $account->update($validated);
+
+        return response()->json([
+            'status' => 'success',
+            'message' => 'Akun platform media sosial berhasil diperbarui.',
+            'data' => $account,
+        ]);
+    }
+
+    public function destroyAccount($id): JsonResponse
+    {
+        $account = PlatformAccount::findOrFail($id);
+
+        $hasPosts = $account->posts()->exists();
+        if ($hasPosts) {
+            $account->update(['is_active' => false]);
+            return response()->json([
+                'status' => 'success',
+                'message' => 'Akun memiliki riwayat postingan pelacakan, sehingga dinonaktifkan (arsip) agar data analitik tetap aman.',
+                'data' => $account,
+            ]);
+        }
+
+        $account->delete();
+
+        return response()->json([
+            'status' => 'success',
+            'message' => 'Akun platform media sosial berhasil dihapus.',
         ]);
     }
 

@@ -9,13 +9,51 @@ import {
   Plus,
   Key,
   Layers,
-  Sparkles
+  Sparkles,
+  Edit3,
+  Trash2,
+  Eye,
+  EyeOff,
+  ExternalLink,
+  ShieldCheck,
+  X,
+  Power
 } from 'lucide-vue-next'
 import { socmedApi } from '../../services/socmedApi'
 
 const loading = ref(true)
 const pillars = ref<any[]>([])
 const accounts = ref<any[]>([])
+
+// Modal State
+const showAccountModal = ref(false)
+const isEditing = ref(false)
+const savingAccount = ref(false)
+const showToken = ref(false)
+
+const accountForm = ref({
+  id: null as number | null,
+  platform: 'instagram',
+  account_name: '',
+  account_handle: '',
+  external_id: '',
+  access_token: '',
+  is_active: true,
+})
+
+// Feedback Toast
+const toast = ref({
+  show: false,
+  message: '',
+  type: 'success' as 'success' | 'error',
+})
+
+function showToast(message: string, type: 'success' | 'error' = 'success') {
+  toast.value = { show: true, message, type }
+  setTimeout(() => {
+    toast.value.show = false
+  }, 4000)
+}
 
 async function loadData() {
   loading.value = true
@@ -26,10 +64,128 @@ async function loadData() {
     ])
     pillars.value = pRes
     accounts.value = aRes
-  } catch (e) {
+  } catch (e: any) {
     console.error('Failed to load master data:', e)
+    showToast('Gagal memuat master data.', 'error')
   } finally {
     loading.value = false
+  }
+}
+
+function openCreateModal() {
+  isEditing.value = false
+  showToken.value = false
+  accountForm.value = {
+    id: null,
+    platform: 'instagram',
+    account_name: '',
+    account_handle: '',
+    external_id: '',
+    access_token: '',
+    is_active: true,
+  }
+  showAccountModal.value = true
+}
+
+function openEditModal(acc: any) {
+  isEditing.value = true
+  showToken.value = false
+  accountForm.value = {
+    id: acc.id,
+    platform: acc.platform,
+    account_name: acc.account_name,
+    account_handle: acc.account_handle,
+    external_id: acc.external_id || '',
+    access_token: acc.access_token || '',
+    is_active: acc.is_active,
+  }
+  showAccountModal.value = true
+}
+
+async function saveAccount() {
+  if (!accountForm.value.account_name.trim() || !accountForm.value.account_handle.trim()) {
+    showToast('Nama akun dan handle/username wajib diisi.', 'error')
+    return
+  }
+
+  savingAccount.value = true
+  try {
+    if (isEditing.value && accountForm.value.id) {
+      await socmedApi.updateAccount(accountForm.value.id, {
+        platform: accountForm.value.platform,
+        account_name: accountForm.value.account_name.trim(),
+        account_handle: accountForm.value.account_handle.trim(),
+        external_id: accountForm.value.external_id?.trim() || null,
+        access_token: accountForm.value.access_token?.trim() || null,
+        is_active: accountForm.value.is_active,
+      })
+      showToast('Akun sosial media berhasil diperbarui.')
+    } else {
+      await socmedApi.storeAccount({
+        platform: accountForm.value.platform,
+        account_name: accountForm.value.account_name.trim(),
+        account_handle: accountForm.value.account_handle.trim(),
+        external_id: accountForm.value.external_id?.trim() || undefined,
+        access_token: accountForm.value.access_token?.trim() || undefined,
+        is_active: accountForm.value.is_active,
+      })
+      showToast('Akun sosial media baru berhasil ditambahkan.')
+    }
+
+    showAccountModal.value = false
+    await loadData()
+  } catch (e: any) {
+    console.error('Failed to save account:', e)
+    const errMsg = e.response?.data?.message || 'Gagal menyimpan akun sosial media.'
+    showToast(errMsg, 'error')
+  } finally {
+    savingAccount.value = false
+  }
+}
+
+async function toggleActive(acc: any) {
+  try {
+    await socmedApi.updateAccount(acc.id, {
+      is_active: !acc.is_active,
+    })
+    showToast(`Status akun ${acc.account_name} berhasil diubah.`)
+    await loadData()
+  } catch (e) {
+    showToast('Gagal mengubah status akun.', 'error')
+  }
+}
+
+async function deleteAccount(acc: any) {
+  const confirmMsg = acc.posts_count > 0
+    ? `Akun ${acc.account_name} memiliki ${acc.posts_count} riwayat postingan pelacakan. Akun akan dinonaktifkan (arsip). Lanjutkan?`
+    : `Apakah Anda yakin ingin menghapus akun ${acc.account_name} (${acc.account_handle})?`
+
+  if (!confirm(confirmMsg)) return
+
+  try {
+    const res = await socmedApi.deleteAccount(acc.id)
+    showToast(res.message || 'Akun berhasil dihapus.')
+    await loadData()
+  } catch (e: any) {
+    const msg = e.response?.data?.message || 'Gagal menghapus akun.'
+    showToast(msg, 'error')
+  }
+}
+
+function getPlatformBadgeClass(platform: string) {
+  switch (platform.toLowerCase()) {
+    case 'instagram':
+      return 'bg-gradient-to-r from-purple-500/10 via-rose-500/10 to-amber-500/10 text-rose-600 border border-rose-200 dark:border-rose-900/30'
+    case 'tiktok':
+      return 'bg-slate-900 text-white dark:bg-white dark:text-slate-900'
+    case 'youtube':
+      return 'bg-red-500/10 text-red-600 border border-red-200 dark:border-red-900/30'
+    case 'facebook':
+      return 'bg-blue-500/10 text-blue-600 border border-blue-200 dark:border-blue-900/30'
+    case 'linkedin':
+      return 'bg-sky-500/10 text-sky-600 border border-sky-200 dark:border-sky-900/30'
+    default:
+      return 'bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200'
   }
 }
 
@@ -40,6 +196,26 @@ onMounted(() => {
 
 <template>
   <div class="space-y-6 max-w-7xl mx-auto pb-12">
+    <!-- Toast Notification -->
+    <transition
+      enter-active-class="transform ease-out duration-300 transition"
+      enter-from-class="translate-y-2 opacity-0 sm:translate-y-0 sm:translate-x-2"
+      enter-to-class="translate-y-0 opacity-100 sm:translate-x-0"
+      leave-active-class="transition ease-in duration-100"
+      leave-from-class="opacity-100"
+      leave-to-class="opacity-0"
+    >
+      <div
+        v-if="toast.show"
+        class="fixed bottom-6 right-6 z-50 flex items-center space-x-3 px-4 py-3 rounded-xl shadow-lg border text-xs font-semibold"
+        :class="toast.type === 'success' ? 'bg-emerald-500 text-white border-emerald-600' : 'bg-rose-500 text-white border-rose-600'"
+      >
+        <CheckCircle2 v-if="toast.type === 'success'" class="w-4 h-4 shrink-0" />
+        <AlertTriangle v-else class="w-4 h-4 shrink-0" />
+        <span>{{ toast.message }}</span>
+      </div>
+    </transition>
+
     <!-- Header -->
     <div class="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
       <div>
@@ -58,18 +234,28 @@ onMounted(() => {
         </div>
       </div>
 
-      <button
-        @click="loadData"
-        class="flex items-center space-x-2 bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 px-3.5 py-2 rounded-xl text-xs font-semibold"
-      >
-        <RefreshCw class="w-4 h-4" :class="{ 'animate-spin': loading }" />
-        <span>Segarkan Master</span>
-      </button>
+      <div class="flex items-center space-x-2">
+        <button
+          @click="loadData"
+          class="flex items-center space-x-2 bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 px-3.5 py-2 rounded-xl text-xs font-semibold transition cursor-pointer"
+        >
+          <RefreshCw class="w-4 h-4" :class="{ 'animate-spin': loading }" />
+          <span>Segarkan</span>
+        </button>
+
+        <button
+          @click="openCreateModal"
+          class="flex items-center space-x-2 bg-rose-600 hover:bg-rose-700 text-white px-4 py-2 rounded-xl text-xs font-semibold shadow-xs hover:shadow transition cursor-pointer"
+        >
+          <Plus class="w-4 h-4" />
+          <span>Tambah Akun Sosmed</span>
+        </button>
+      </div>
     </div>
 
     <!-- Section 1: Akun Platform Terhubung -->
     <div class="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs space-y-4">
-      <div class="flex items-center justify-between">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
         <div>
           <h2 class="text-sm font-bold text-slate-900 dark:text-white flex items-center space-x-2">
             <Share2 class="w-4 h-4 text-rose-600" />
@@ -79,32 +265,128 @@ onMounted(() => {
             Akun resmi yang terhubung dengan API adapter untuk pelacakan metrik insight otomatis selama 7 hari
           </p>
         </div>
+
+        <button
+          @click="openCreateModal"
+          class="inline-flex items-center space-x-1.5 text-xs font-semibold text-rose-600 hover:text-rose-700 dark:text-rose-400 cursor-pointer"
+        >
+          <Plus class="w-3.5 h-3.5" />
+          <span>Tambah Akun Baru</span>
+        </button>
       </div>
 
+      <!-- Grid Akun -->
       <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
         <div
           v-for="acc in accounts"
           :key="acc.id"
-          class="p-4 rounded-xl border border-slate-100 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-800/40 space-y-3"
+          class="p-4 rounded-xl border transition flex flex-col justify-between"
+          :class="acc.is_active
+            ? 'border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-800/40 hover:border-slate-300 dark:hover:border-slate-700 shadow-2xs'
+            : 'border-slate-200/50 dark:border-slate-800/40 bg-slate-50/50 dark:bg-slate-900/30 opacity-70'"
         >
-          <div class="flex items-center justify-between">
-            <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200">
-              {{ acc.platform }}
-            </span>
-            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 flex items-center space-x-1">
-              <CheckCircle2 class="w-3 h-3" />
-              <span>Terhubung (Aktif)</span>
-            </span>
+          <div class="space-y-3">
+            <!-- Platform & Status Badges -->
+            <div class="flex items-center justify-between gap-2">
+              <span
+                class="text-[10px] font-bold uppercase px-2.5 py-0.5 rounded-md"
+                :class="getPlatformBadgeClass(acc.platform)"
+              >
+                {{ acc.platform }}
+              </span>
+
+              <div class="flex items-center space-x-1">
+                <span
+                  v-if="acc.is_active"
+                  class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 dark:bg-emerald-950/50 dark:text-emerald-400 flex items-center space-x-1"
+                >
+                  <CheckCircle2 class="w-3 h-3" />
+                  <span>Aktif</span>
+                </span>
+                <span
+                  v-else
+                  class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-200 text-slate-600 dark:bg-slate-800 dark:text-slate-400"
+                >
+                  Nonaktif
+                </span>
+              </div>
+            </div>
+
+            <!-- Account Details -->
+            <div>
+              <h3 class="font-bold text-sm text-slate-900 dark:text-white line-clamp-1">
+                {{ acc.account_name }}
+              </h3>
+              <p class="text-xs text-rose-600 dark:text-rose-400 font-semibold">
+                {{ acc.account_handle }}
+              </p>
+            </div>
+
+            <!-- API / Adapter Connection Info -->
+            <div class="text-[11px] text-slate-500 dark:text-slate-400 pt-2 border-t border-slate-100 dark:border-slate-700/60 space-y-1.5">
+              <div class="flex items-center justify-between">
+                <span>ID Eksternal:</span>
+                <span class="font-mono text-slate-700 dark:text-slate-300 text-[10px] font-medium truncate max-w-[150px]">
+                  {{ acc.external_id || 'Otorisasi Default' }}
+                </span>
+              </div>
+
+              <div class="flex items-center justify-between">
+                <span>Status Pelacakan:</span>
+                <span
+                  v-if="acc.has_token"
+                  class="text-emerald-600 dark:text-emerald-400 font-semibold flex items-center space-x-1"
+                  title="Token API resmi terpasang"
+                >
+                  <ShieldCheck class="w-3.5 h-3.5" />
+                  <span>Live API Token</span>
+                </span>
+                <span
+                  v-else
+                  class="text-blue-600 dark:text-blue-400 font-semibold flex items-center space-x-1"
+                  title="Menggunakan continuous growth adapter"
+                >
+                  <Sparkles class="w-3.5 h-3.5" />
+                  <span>Smart Adapter</span>
+                </span>
+              </div>
+
+              <div v-if="acc.has_token && acc.masked_token" class="flex items-center justify-between text-[10px] text-slate-400 font-mono">
+                <span>Token:</span>
+                <span>{{ acc.masked_token }}</span>
+              </div>
+            </div>
           </div>
 
-          <div>
-            <h3 class="font-bold text-sm text-slate-900 dark:text-white">{{ acc.account_name }}</h3>
-            <p class="text-xs text-rose-600 font-semibold">{{ acc.account_handle }}</p>
-          </div>
+          <!-- Actions -->
+          <div class="mt-4 pt-3 border-t border-slate-100 dark:border-slate-700/60 flex items-center justify-between">
+            <button
+              @click="toggleActive(acc)"
+              class="text-[11px] font-medium flex items-center space-x-1 transition cursor-pointer"
+              :class="acc.is_active ? 'text-slate-400 hover:text-amber-600' : 'text-emerald-600 hover:text-emerald-700'"
+              :title="acc.is_active ? 'Nonaktifkan akun' : 'Aktifkan akun'"
+            >
+              <Power class="w-3.5 h-3.5" />
+              <span>{{ acc.is_active ? 'Nonaktifkan' : 'Aktifkan' }}</span>
+            </button>
 
-          <div class="text-[11px] text-slate-400 pt-2 border-t border-slate-100 dark:border-slate-700 space-y-1">
-            <p>ID Eksternal: <span class="font-mono text-slate-600 dark:text-slate-300">{{ acc.external_id || 'Otorisasi API' }}</span></p>
-            <p>Status Adapter: <span class="text-emerald-600 font-semibold">Tersambung (7x24 Jam Scheduler)</span></p>
+            <div class="flex items-center space-x-1">
+              <button
+                @click="openEditModal(acc)"
+                class="p-1.5 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 transition cursor-pointer"
+                title="Edit Akun & Token API"
+              >
+                <Edit3 class="w-3.5 h-3.5" />
+              </button>
+
+              <button
+                @click="deleteAccount(acc)"
+                class="p-1.5 rounded-lg text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-950/40 transition cursor-pointer"
+                title="Hapus Akun"
+              >
+                <Trash2 class="w-3.5 h-3.5" />
+              </button>
+            </div>
           </div>
         </div>
       </div>
@@ -118,13 +400,13 @@ onMounted(() => {
           <span>Kategori Content Pillar &amp; Target Kuota Bulanan</span>
         </h2>
         <p class="text-xs text-slate-400 mt-0.5">
-          Standar komposisi pillar marketing Kencana berdasarkan file Excel resmi
+          Standar komposisi pillar marketing Kencana berdasarkan panduan strategi resmi
         </p>
       </div>
 
       <div class="overflow-x-auto">
         <table class="w-full text-left text-xs text-slate-600 dark:text-slate-300">
-          <thead class="bg-slate-50 dark:bg-slate-800 text-slate-500 font-semibold border-b">
+          <thead class="bg-slate-50 dark:bg-slate-800 text-slate-500 font-semibold border-b border-slate-200 dark:border-slate-700">
             <tr>
               <th class="p-3">Nama Pillar</th>
               <th class="p-3">Kode</th>
@@ -135,10 +417,10 @@ onMounted(() => {
             </tr>
           </thead>
           <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
-            <tr v-for="pil in pillars" :key="pil.id" class="hover:bg-slate-50/60">
+            <tr v-for="pil in pillars" :key="pil.id" class="hover:bg-slate-50/60 dark:hover:bg-slate-800/40 transition">
               <td class="p-3 font-bold" :style="{ color: pil.color }">{{ pil.name }}</td>
               <td class="p-3 font-mono text-[11px] uppercase">{{ pil.code }}</td>
-              <td class="p-3 text-slate-500 max-w-sm">{{ pil.description }}</td>
+              <td class="p-3 text-slate-500 dark:text-slate-400 max-w-sm">{{ pil.description }}</td>
               <td class="p-3 text-center font-bold text-sm text-slate-900 dark:text-white">
                 {{ pil.target_quota }} konten
               </td>
@@ -146,13 +428,159 @@ onMounted(() => {
                 <span class="inline-block w-4 h-4 rounded-full border border-slate-200 shadow-2xs" :style="{ backgroundColor: pil.color }"></span>
               </td>
               <td class="p-3 text-center">
-                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700">
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 dark:bg-emerald-950/50 dark:text-emerald-400">
                   Aktif
                 </span>
               </td>
             </tr>
           </tbody>
         </table>
+      </div>
+    </div>
+
+    <!-- Modal Tambah / Edit Akun Sosmed -->
+    <div
+      v-if="showAccountModal"
+      class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs"
+    >
+      <div class="bg-white dark:bg-slate-900 w-full max-w-lg rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xl p-6 space-y-4">
+        <!-- Modal Header -->
+        <div class="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800">
+          <div class="flex items-center space-x-2.5">
+            <div class="p-2 rounded-xl bg-rose-50 dark:bg-rose-950/40 text-rose-600">
+              <Key class="w-5 h-5" />
+            </div>
+            <div>
+              <h2 class="text-sm font-bold text-slate-900 dark:text-white">
+                {{ isEditing ? 'Edit Akun & Konfigurasi Token' : 'Tambah Akun Sosial Media Baru' }}
+              </h2>
+              <p class="text-xs text-slate-500">
+                Hubungkan akun platform resmi untuk pelacakan metrik insight di dashboard
+              </p>
+            </div>
+          </div>
+
+          <button
+            @click="showAccountModal = false"
+            class="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 p-1 rounded-lg"
+          >
+            <X class="w-5 h-5" />
+          </button>
+        </div>
+
+        <!-- Form Body -->
+        <div class="space-y-3.5 text-xs">
+          <!-- Platform & Handle -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block font-semibold mb-1 text-slate-700 dark:text-slate-300">Platform *</label>
+              <select
+                v-model="accountForm.platform"
+                class="w-full bg-slate-50 dark:bg-slate-800 p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-medium text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-rose-500"
+              >
+                <option value="instagram">Instagram</option>
+                <option value="tiktok">TikTok</option>
+                <option value="youtube">YouTube</option>
+                <option value="facebook">Facebook</option>
+                <option value="twitter">X / Twitter</option>
+                <option value="linkedin">LinkedIn</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="block font-semibold mb-1 text-slate-700 dark:text-slate-300">Username / Handle *</label>
+              <input
+                v-model="accountForm.account_handle"
+                type="text"
+                placeholder="@kencana.id"
+                class="w-full bg-slate-50 dark:bg-slate-800 p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-xs text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-rose-500"
+              />
+            </div>
+          </div>
+
+          <!-- Account Name -->
+          <div>
+            <label class="block font-semibold mb-1 text-slate-700 dark:text-slate-300">Nama Tampilan Akun *</label>
+            <input
+              v-model="accountForm.account_name"
+              type="text"
+              placeholder="Contoh: Kencana Indonesia Official"
+              class="w-full bg-slate-50 dark:bg-slate-800 p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-xs text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-rose-500"
+            />
+          </div>
+
+          <!-- External ID -->
+          <div>
+            <div class="flex items-center justify-between mb-1">
+              <label class="font-semibold text-slate-700 dark:text-slate-300">ID Eksternal Akun (Opsional)</label>
+              <span class="text-[10px] text-slate-400">IG Business ID / Channel ID</span>
+            </div>
+            <input
+              v-model="accountForm.external_id"
+              type="text"
+              placeholder="Contoh: ig_1784140001 atau UCkencana001"
+              class="w-full bg-slate-50 dark:bg-slate-800 p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-mono text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-rose-500"
+            />
+          </div>
+
+          <!-- Access Token / API Key -->
+          <div>
+            <div class="flex items-center justify-between mb-1">
+              <label class="font-semibold text-slate-700 dark:text-slate-300">Access Token / API Key (Opsional)</label>
+              <button
+                type="button"
+                @click="showToken = !showToken"
+                class="text-[11px] text-rose-600 dark:text-rose-400 font-medium flex items-center space-x-1"
+              >
+                <component :is="showToken ? EyeOff : Eye" class="w-3.5 h-3.5" />
+                <span>{{ showToken ? 'Sembunyikan' : 'Tampilkan' }}</span>
+              </button>
+            </div>
+            <textarea
+              v-model="accountForm.access_token"
+              :rows="showToken ? 3 : 2"
+              placeholder="Tempelkan Token API Meta Graph atau YouTube di sini..."
+              class="w-full bg-slate-50 dark:bg-slate-800 p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-mono text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-rose-500"
+            ></textarea>
+            <p class="text-[10px] text-slate-400 mt-1 leading-relaxed">
+              * Jika dikosongkan, sistem otomatis mengaktifkan <strong>Smart Simulation Adapter</strong> sehingga tracking performa &amp; analitik tetap berjalan tanpa error.
+            </p>
+          </div>
+
+          <!-- Active Toggle -->
+          <div class="pt-2">
+            <label class="flex items-center space-x-2.5 cursor-pointer">
+              <input
+                v-model="accountForm.is_active"
+                type="checkbox"
+                class="w-4 h-4 rounded text-rose-600 focus:ring-rose-500 border-slate-300 dark:border-slate-700"
+              />
+              <span class="text-xs font-semibold text-slate-700 dark:text-slate-300">
+                Aktifkan akun ini untuk pelacakan konten
+              </span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Modal Footer -->
+        <div class="flex items-center justify-end space-x-2 pt-3 border-t border-slate-100 dark:border-slate-800">
+          <button
+            type="button"
+            @click="showAccountModal = false"
+            class="px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition cursor-pointer"
+          >
+            Batal
+          </button>
+          <button
+            type="button"
+            @click="saveAccount"
+            :disabled="savingAccount"
+            class="bg-rose-600 hover:bg-rose-700 text-white px-5 py-2 rounded-xl text-xs font-semibold flex items-center space-x-2 shadow-xs transition cursor-pointer disabled:opacity-50"
+          >
+            <RefreshCw v-if="savingAccount" class="w-3.5 h-3.5 animate-spin" />
+            <span>{{ savingAccount ? 'Menyimpan...' : 'Simpan Akun' }}</span>
+          </button>
+        </div>
       </div>
     </div>
   </div>

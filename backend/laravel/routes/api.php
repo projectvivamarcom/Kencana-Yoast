@@ -796,6 +796,9 @@ Route::prefix('v1')->group(function () {
 
         Route::get('/pillars', [\App\Http\Controllers\Api\SocmedSupportController::class, 'listPillars']);
         Route::get('/accounts', [\App\Http\Controllers\Api\SocmedSupportController::class, 'listAccounts']);
+        Route::post('/accounts', [\App\Http\Controllers\Api\SocmedSupportController::class, 'storeAccount']);
+        Route::put('/accounts/{id}', [\App\Http\Controllers\Api\SocmedSupportController::class, 'updateAccount']);
+        Route::delete('/accounts/{id}', [\App\Http\Controllers\Api\SocmedSupportController::class, 'destroyAccount']);
         Route::get('/calendar', [\App\Http\Controllers\Api\SocmedSupportController::class, 'getCalendarEvents']);
 
         // Notifications
