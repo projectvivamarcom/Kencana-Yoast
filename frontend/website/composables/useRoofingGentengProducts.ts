@@ -128,7 +128,7 @@ export const useRoofingGentengProducts = () => {
           ? '3 Signs Metal Tiles Need Replacement: Check your home roof condition immediately! Learn maintenance and inspection guides from construction experts.'
           : '3 Tanda Genteng Metal Perlu Diganti, Yuk Segera Cek Kondisi Atap di Rumah! Pelajari panduan perawatan dan inspeksi dari para ahli konstruksi.',
         image: '/assets/roofing-walling/genteng/proyek/tanda-ganti.jpg',
-        link: '/proyek-kencana'
+        link: '/berita/tanda-genteng-metal-perlu-diganti'
       },
       {
         id: 'peredam-bising',
@@ -137,7 +137,7 @@ export const useRoofingGentengProducts = () => {
           ? 'Tips to overcome rain noise on metal tiles during heavy rainfall using KENCANA natural stone coating technology.'
           : 'Tips Atasi Suara Bising pada Genteng Metal Saat Hujan Deras dengan Teknologi Pelapis Pasir Alami KENCANA.',
         image: '/assets/roofing-walling/genteng/proyek/suara-bising.jpg',
-        link: '/proyek-kencana'
+        link: '/berita/tips-atasi-suara-bising-pada-genteng-metal-saat-hujan'
       },
       {
         id: 'rangka-kompatibel',
@@ -146,7 +146,7 @@ export const useRoofingGentengProducts = () => {
           ? 'Light steel trusses with clay tiles vs metal tiles: Which is best for your building structure load?'
           : 'Rangka Baja Ringan feat Atap Genteng Tanah Liat vs Genteng Metal, Mana yang Paling Tepat untuk Beban Bangunan Anda?',
         image: '/assets/roofing-walling/Bentuk-Atap-Limasan-dok.-Instagram.com-@dougsibb.jpg',
-        link: '/proyek-kencana'
+        link: '/berita/rangka-baja-ringan-feat-atap-genteng-tanah-liat-apakah-cocok'
       },
       {
         id: 'perawatan-metal',
@@ -155,7 +155,7 @@ export const useRoofingGentengProducts = () => {
           ? 'Care guide for stone-coated metal tiles to stay clean, moss-free, and maintain vibrant colors for decades.'
           : 'Panduan Perawatan Genteng Metal Berpasir agar Tetap Bersih Bebas Lumut dan Menjaga Ketahanan Warna Cerah Puluhan Tahun.',
         image: '/assets/roofing-walling/atap/proyek/kr5-zoom-out.jpg',
-        link: '/proyek-kencana'
+        link: '/berita/genteng-metal-pasir-gampang-lumutan-begini-cara-merawatnya-agar-lebih-awet'
       }
     ]
   })
