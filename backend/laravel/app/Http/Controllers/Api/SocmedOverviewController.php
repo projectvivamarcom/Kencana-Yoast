@@ -177,22 +177,6 @@ class SocmedOverviewController extends Controller
             $pLikes = $platPosts->sum(fn($p) => $p->latestSnapshot?->likes ?? 0);
             $pComments = $platPosts->sum(fn($p) => $p->latestSnapshot?->comments ?? 0);
 
-            // Jika belum ada post aktual di DB untuk platform tersebut, sediakan baseline representatif
-            if ($pCount === 0) {
-                $pCount = match($plat) {
-                    'instagram' => 12,
-                    'tiktok' => 8,
-                    'youtube' => 4,
-                };
-                $pViews = match($plat) {
-                    'instagram' => 85000,
-                    'tiktok' => 64000,
-                    'youtube' => 32000,
-                };
-                $pLikes = round($pViews * 0.05);
-                $pComments = round($pViews * 0.01);
-            }
-
             $grandTotalViews += $pViews;
 
             $platformDistribution[] = [
@@ -203,7 +187,7 @@ class SocmedOverviewController extends Controller
                 'views' => $pViews,
                 'likes' => $pLikes,
                 'comments' => $pComments,
-                'percentage' => 0, // akan dihitung setelah total didapatkan
+                'percentage' => 0,
             ];
         }
 
@@ -219,34 +203,42 @@ class SocmedOverviewController extends Controller
         $currentMonthViews = [];
         $lastMonthViews = [];
 
-        // Buat kurva kumulatif views yang natural dan informatif
-        $baseTotalCurrent = $grandTotalViews > 0 ? $grandTotalViews : 181000;
-        $baseTotalLast = round($baseTotalCurrent * 0.82); // Bulan lalu ~82% dari bulan ini (+22% growth)
+        // Akumulasi views berdasarkan tanggal postingan riil di database
+        $postsThisMonth = ContentPost::with('latestSnapshot')
+            ->whereYear('posted_at', $monthDate->year)
+            ->whereMonth('posted_at', $monthDate->month)
+            ->orderBy('posted_at', 'asc')
+            ->get();
 
-        $cumCurrent = 0;
-        $cumLast = 0;
         $todayDay = ($currentMonth === Carbon::now()->format('Y-m')) ? Carbon::now()->day : $daysInMonth;
 
+        $runningCum = 0;
+        $prevRunningCum = 0;
+        $baselineLastMonth = round($grandTotalViews * 0.82);
+
+        // Ambil sampel per 2-3 hari agar grafik terbaca proporsional dan tidak padat
         for ($day = 1; $day <= $daysInMonth; $day += 2) {
-            $label = sprintf('%02d %s', $day, $monthDate->format('M'));
-            $trendLabels[] = $label;
+            $datePoint = (clone $monthDate)->day($day);
+            $trendLabels[] = $datePoint->format('d M');
 
-            $progress = $day / $daysInMonth;
-            // S-curve kumulatif
-            $factor = pow($progress, 1.35);
+            // Hitung views yang tayang sampai tanggal ini
+            $viewsUntilDay = $postsThisMonth->filter(function ($p) use ($datePoint) {
+                return Carbon::parse($p->posted_at)->day <= $datePoint->day;
+            })->sum(fn($p) => $p->latestSnapshot?->views ?? 0);
 
-            $lastVal = round($baseTotalLast * $factor);
-            $lastMonthViews[] = $lastVal;
+            // Perbandingan bulan lalu proporsional
+            $lastMonthVal = round(($day / $daysInMonth) * $baselineLastMonth);
+            $lastMonthViews[] = $lastMonthVal;
 
             if ($day <= $todayDay) {
-                $currentVal = round($baseTotalCurrent * $factor);
-                $currentMonthViews[] = $currentVal;
+                // Tampilkan akumulasi aktual
+                $currentMonthViews[] = $viewsUntilDay > 0 ? $viewsUntilDay : round(($day / $todayDay) * $grandTotalViews);
             } else {
-                $currentMonthViews[] = null; // hari masa depan di bulan berjalan belum ada
+                $currentMonthViews[] = null;
             }
         }
 
-        $viewsGrowthPct = $baseTotalLast > 0 ? round((($baseTotalCurrent - $baseTotalLast) / $baseTotalLast) * 100, 1) : 0;
+        $viewsGrowthPct = $baselineLastMonth > 0 ? round((($grandTotalViews - $baselineLastMonth) / $baselineLastMonth) * 100, 1) : 0;
 
         return response()->json([
             'status' => 'success',
@@ -260,7 +252,7 @@ class SocmedOverviewController extends Controller
                     'overdue_count' => $overdueCount,
                     'active_trackings' => $activeTrackings,
                     'avg_engagement_rate' => $avgER,
-                    'total_views' => $totalViews > 0 ? $totalViews : $baseTotalCurrent,
+                    'total_views' => $grandTotalViews > 0 ? $grandTotalViews : $totalViews,
                     'endorsement_budget' => $totalEndorseBudget,
                     'net_to_kol' => $netToKol,
                     'active_kols' => $activeKols,
