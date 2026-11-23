@@ -537,11 +537,13 @@ const processInstagramEmbeds = () => {
   }
 }
 
-// View Count Tracker (Device ID 24h + 4s Dwell Time + Bot & Staff Filter)
-let viewTimer: ReturnType<typeof setTimeout> | null = null
+// View Count Tracker (Real-Time Instant Tracking per Visit)
+let lastTrackedSlug = ''
 
-function trackArticleView(slug: string) {
+async function trackArticleView(slug: string) {
   if (!import.meta.client || !slug) return
+  if (lastTrackedSlug === slug) return
+  lastTrackedSlug = slug
 
   // 1. Filter Bot & Crawler
   const ua = (navigator?.userAgent || '').toLowerCase()
@@ -549,22 +551,7 @@ function trackArticleView(slug: string) {
     return
   }
 
-  // 2. Filter internal Admin / Writer
-  try {
-    const adminToken = localStorage.getItem('kencana_admin_token') || localStorage.getItem('token') || localStorage.getItem('auth_token')
-    if (adminToken) return
-  } catch {}
-
-  // 3. Local 24-hour cache check (saves unnecessary API calls)
-  const cacheKey = `kcn_view_${slug}`
-  try {
-    const lastView = localStorage.getItem(cacheKey)
-    if (lastView && Date.now() - parseInt(lastView, 10) < 24 * 60 * 60 * 1000) {
-      return
-    }
-  } catch {}
-
-  // 4. Persistent anonymous Device ID
+  // 2. Persistent anonymous Device ID
   let deviceId = ''
   try {
     deviceId = localStorage.getItem('kencana_did') || ''
@@ -573,25 +560,21 @@ function trackArticleView(slug: string) {
       localStorage.setItem('kencana_did', deviceId)
     }
   } catch {
-    return
+    deviceId = 'kcn_anon_' + Date.now().toString(36)
   }
 
-  // 5. Dwell time: 4 detik membaca sebelum mengirim ping view
-  if (viewTimer) clearTimeout(viewTimer)
-  viewTimer = setTimeout(async () => {
-    try {
-      const config = useRuntimeConfig()
-      const apiBase = config.public?.apiBase || 'https://kencanaindonesia.co.id'
-      await $fetch(`${apiBase}/api/v1/public/articles/${slug}/view`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: { device_id: deviceId }
-      })
-      try {
-        localStorage.setItem(cacheKey, Date.now().toString())
-      } catch {}
-    } catch {}
-  }, 4000)
+  // 3. Kirim ping view seketika (Real-Time langsung bertambah saat dibuka)
+  try {
+    const config = useRuntimeConfig()
+    const apiBase = config.public?.apiBase || 'https://kencanaindonesia.co.id'
+    await $fetch(`${apiBase}/api/v1/public/articles/${slug}/view`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: { device_id: deviceId }
+    })
+  } catch {
+    // Fail silently
+  }
 }
 
 onMounted(() => {

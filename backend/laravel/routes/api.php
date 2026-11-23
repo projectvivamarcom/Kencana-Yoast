@@ -90,13 +90,10 @@ Route::prefix('v1')->group(function () {
             }
         }
 
-        // 2. Validate device_id
+        // 2. Validate / normalize device_id
         $deviceId = trim($request->input('device_id', ''));
         if (empty($deviceId) || strlen($deviceId) < 8 || strlen($deviceId) > 64) {
-            return response()->json([
-                'status' => 'error',
-                'message' => 'Valid device_id is required'
-            ], 422);
+            $deviceId = 'kcn_ip_' . substr(hash('sha256', $request->ip() . 'salt'), 0, 16);
         }
 
         // 3. Find article by slug or ID
@@ -111,41 +108,22 @@ Route::prefix('v1')->group(function () {
             ], 404);
         }
 
-        // 4. Exclude internal staff views if bearer token is valid admin/writer
-        $token = $request->bearerToken();
-        if (!empty($token)) {
-            try {
-                $personalAccessToken = \Laravel\Sanctum\PersonalAccessToken::findToken($token);
-                if ($personalAccessToken && $personalAccessToken->tokenable) {
-                    $user = $personalAccessToken->tokenable;
-                    if ($user->hasRole('admin') || $user->hasRole('super_admin') || $user->hasRole('content_writer')) {
-                        return response()->json([
-                            'status' => 'ignored',
-                            'reason' => 'internal_staff'
-                        ]);
-                    }
-                }
-            } catch (\Throwable $e) {
-                // Ignore token check error and proceed
-            }
-        }
-
-        // 5. Check if this device already viewed this article within the last 24 hours
-        $since = now()->subHours(24);
-        $alreadyViewed = \App\Models\ArticleViewLog::where('article_id', $article->id)
+        // 4. Anti-spam debounce: batasi spam refresh bertubi-tubi dalam 30 detik dari perangkat yang sama
+        $cooldown = now()->subSeconds(30);
+        $recentView = \App\Models\ArticleViewLog::where('article_id', $article->id)
             ->where('device_id', $deviceId)
-            ->where('viewed_at', '>=', $since)
+            ->where('viewed_at', '>=', $cooldown)
             ->exists();
 
-        if ($alreadyViewed) {
+        if ($recentView) {
             return response()->json([
                 'status' => 'success',
                 'counted' => false,
-                'message' => 'Already counted within 24h window'
+                'message' => 'Debounced within 30s'
             ]);
         }
 
-        // 6. Record view log and increment view count
+        // 5. Catat log dan langsung increment views secara realtime
         $ipHash = hash('sha256', ($request->ip() ?: '') . config('app.key', 'kencana-salt'));
         \App\Models\ArticleViewLog::create([
             'article_id' => $article->id,
@@ -156,8 +134,21 @@ Route::prefix('v1')->group(function () {
 
         $article->increment('views');
 
-        // 7. Light auto-pruning lottery: 1 in 100 requests prune logs older than 48 hours
+        // 6. Light auto-pruning lottery: 1 in 100 requests prune logs older than 48 hours
         if (mt_rand(1, 100) === 1) {
+            try {
+                \App\Models\ArticleViewLog::where('viewed_at', '<', now()->subHours(48))->delete();
+            } catch (\Throwable $e) {
+                // Silently continue
+            }
+        }
+
+        return response()->json([
+            'status' => 'success',
+            'counted' => true,
+            'views' => $article->fresh()->views
+        ]);
+    });
             try {
                 \App\Models\ArticleViewLog::where('viewed_at', '<', now()->subHours(48))->delete();
             } catch (\Throwable $e) {
