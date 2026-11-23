@@ -149,18 +149,6 @@ Route::prefix('v1')->group(function () {
             'views' => $article->fresh()->views
         ]);
     });
-            try {
-                \App\Models\ArticleViewLog::where('viewed_at', '<', now()->subHours(48))->delete();
-            } catch (\Throwable $e) {
-                // Silently continue
-            }
-        }
-
-        return response()->json([
-            'status' => 'success',
-            'counted' => true
-        ]);
-    });
     Route::get('/public/seo-settings', function () {
         $settings = \App\Models\SeoSetting::all()->pluck('value', 'key');
         return response()->json([
