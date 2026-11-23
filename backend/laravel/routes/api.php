@@ -90,13 +90,29 @@ Route::prefix('v1')->group(function () {
             }
         }
 
-        // 2. Validate / normalize device_id
+        // 2. Strict Admin / Internal Staff Exclusion (Token Authentication)
+        $token = $request->bearerToken() ?: $request->header('X-Admin-Token');
+        if (!empty($token)) {
+            try {
+                $personalAccessToken = \Laravel\Sanctum\PersonalAccessToken::findToken($token);
+                if ($personalAccessToken && $personalAccessToken->tokenable) {
+                    return response()->json([
+                        'status' => 'ignored',
+                        'reason' => 'internal_staff'
+                    ]);
+                }
+            } catch (\Throwable $e) {
+                // Silently continue
+            }
+        }
+
+        // 3. Validate / normalize device_id
         $deviceId = trim($request->input('device_id', ''));
         if (empty($deviceId) || strlen($deviceId) < 8 || strlen($deviceId) > 64) {
             $deviceId = 'kcn_ip_' . substr(hash('sha256', $request->ip() . 'salt'), 0, 16);
         }
 
-        // 3. Find article by slug or ID
+        // 4. Find article by slug or ID
         $article = \App\Models\Article::where('slug', $slug)
             ->orWhere('id', is_numeric($slug) ? (int)$slug : 0)
             ->first();
@@ -108,22 +124,23 @@ Route::prefix('v1')->group(function () {
             ], 404);
         }
 
-        // 4. Anti-spam debounce: batasi spam refresh bertubi-tubi dalam 30 detik dari perangkat yang sama
-        $cooldown = now()->subSeconds(30);
-        $recentView = \App\Models\ArticleViewLog::where('article_id', $article->id)
+        // 5. Strict 24-hour Unique Window: user hanya dihitung 1x per 24 jam per artikel
+        $window24h = now()->subHours(24);
+        $alreadyViewed = \App\Models\ArticleViewLog::where('article_id', $article->id)
             ->where('device_id', $deviceId)
-            ->where('viewed_at', '>=', $cooldown)
+            ->where('viewed_at', '>=', $window24h)
             ->exists();
 
-        if ($recentView) {
+        if ($alreadyViewed) {
             return response()->json([
                 'status' => 'success',
                 'counted' => false,
-                'message' => 'Debounced within 30s'
+                'message' => 'Already counted within 24h window',
+                'views' => (int) $article->views
             ]);
         }
 
-        // 5. Catat log dan langsung increment views secara realtime
+        // 6. Catat log dan langsung increment views secara realtime
         $ipHash = hash('sha256', ($request->ip() ?: '') . config('app.key', 'kencana-salt'));
         \App\Models\ArticleViewLog::create([
             'article_id' => $article->id,
@@ -134,7 +151,7 @@ Route::prefix('v1')->group(function () {
 
         $article->increment('views');
 
-        // 6. Light auto-pruning lottery: 1 in 100 requests prune logs older than 48 hours
+        // 7. Light auto-pruning lottery: 1 in 100 requests prune logs older than 48 hours (menjaga log 24 jam tetap utuh)
         if (mt_rand(1, 100) === 1) {
             try {
                 \App\Models\ArticleViewLog::where('viewed_at', '<', now()->subHours(48))->delete();
@@ -146,7 +163,7 @@ Route::prefix('v1')->group(function () {
         return response()->json([
             'status' => 'success',
             'counted' => true,
-            'views' => $article->fresh()->views
+            'views' => (int) $article->fresh()->views
         ]);
     });
     Route::get('/public/seo-settings', function () {

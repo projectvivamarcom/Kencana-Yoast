@@ -537,7 +537,7 @@ const processInstagramEmbeds = () => {
   }
 }
 
-// View Count Tracker (Real-Time Instant Tracking per Visit)
+// View Count Tracker (Real-Time 24h Window with Admin Exclusion)
 let lastTrackedSlug = ''
 
 async function trackArticleView(slug: string) {
@@ -551,7 +551,31 @@ async function trackArticleView(slug: string) {
     return
   }
 
-  // 2. Persistent anonymous Device ID
+  // 2. Strict Admin / Internal Staff Exclusion
+  let adminToken = ''
+  try {
+    adminToken = localStorage.getItem('kencana_auth_token') ||
+      localStorage.getItem('kencana_admin_token') ||
+      localStorage.getItem('token') ||
+      localStorage.getItem('auth_token') || ''
+    const authUser = localStorage.getItem('kencana_auth_user')
+
+    // If logged in as admin/staff in this browser, do not count views
+    if (adminToken || authUser) {
+      return
+    }
+  } catch {}
+
+  // 3. Client-side 24-hour cache guard (prevents redundant network hits)
+  const cacheKey = `kcn_view_${slug}`
+  try {
+    const lastView = localStorage.getItem(cacheKey)
+    if (lastView && Date.now() - parseInt(lastView, 10) < 24 * 60 * 60 * 1000) {
+      return
+    }
+  } catch {}
+
+  // 4. Persistent anonymous Device ID
   let deviceId = ''
   try {
     deviceId = localStorage.getItem('kencana_did') || ''
@@ -563,15 +587,27 @@ async function trackArticleView(slug: string) {
     deviceId = 'kcn_anon_' + Date.now().toString(36)
   }
 
-  // 3. Kirim ping view seketika (Real-Time langsung bertambah saat dibuka)
+  // 5. Send real-time view ping
   try {
     const config = useRuntimeConfig()
     const apiBase = config.public?.apiBase || 'https://kencanaindonesia.co.id'
-    await $fetch(`${apiBase}/api/v1/public/articles/${slug}/view`, {
+    const headers: Record<string, string> = { 'Content-Type': 'application/json' }
+    if (adminToken) {
+      headers['X-Admin-Token'] = adminToken
+      headers['Authorization'] = `Bearer ${adminToken}`
+    }
+
+    const res: any = await $fetch(`${apiBase}/api/v1/public/articles/${slug}/view`, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers,
       body: { device_id: deviceId }
     })
+
+    if (res?.status === 'success') {
+      try {
+        localStorage.setItem(cacheKey, Date.now().toString())
+      } catch {}
+    }
   } catch {
     // Fail silently
   }
@@ -588,10 +624,7 @@ onMounted(() => {
 })
 
 onUnmounted(() => {
-  if (viewTimer) {
-    clearTimeout(viewTimer)
-    viewTimer = null
-  }
+  // Safe cleanup
 })
 
 watch(() => route.params.slug, (newSlug) => {
