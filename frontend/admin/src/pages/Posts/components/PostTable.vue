@@ -100,16 +100,37 @@ const formatViews = (views?: number) => {
 const formatDate = (dateStr?: string) => {
   if (!dateStr) return '—'
   try {
+    // 1. Indonesian format with time: "24 November 2026 pukul 14:00 WIB"
+    const indoMatch = dateStr.match(/(\d{1,2})\s+([a-zA-Z]+)\s+(\d{4})(?:.*?(\d{1,2})[:.](\d{2}))?/)
+    if (indoMatch) {
+      const day = indoMatch[1]
+      const monthShort = indoMatch[2].substring(0, 3)
+      const year = indoMatch[3]
+      const timePart = (indoMatch[4] && indoMatch[5]) ? `, ${indoMatch[4].padStart(2, '0')}:${indoMatch[5]}` : ''
+      return `${day} ${monthShort} ${year}${timePart}`
+    }
+
+    // 2. Format with "at": "2026/02/28 at 10:15 am"
     const raw = dateStr.includes(' at ') ? dateStr.split(' at ')[0] : dateStr
+    const timeMatch = dateStr.match(/at\s+(\d{1,2}):(\d{2})\s*(am|pm)?/i)
     const d = new Date(raw.replace(/\//g, '-'))
     if (!isNaN(d.getTime())) {
-      return d.toLocaleDateString('id-ID', {
+      const formattedDate = d.toLocaleDateString('id-ID', {
         day: 'numeric',
         month: 'short',
         year: 'numeric'
       })
+      if (timeMatch) {
+        let h = parseInt(timeMatch[1], 10)
+        const m = timeMatch[2]
+        const ampm = timeMatch[3]?.toLowerCase()
+        if (ampm === 'pm' && h < 12) h += 12
+        if (ampm === 'am' && h === 12) h = 0
+        return `${formattedDate}, ${String(h).padStart(2, '0')}:${m}`
+      }
+      return formattedDate
     }
-    return raw
+    return dateStr
   } catch {
     return dateStr
   }

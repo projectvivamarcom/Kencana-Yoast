@@ -20,7 +20,17 @@ export function usePostEditor(initialPostId?: number) {
   const robotsMeta = ref<Post['robotsMeta']>('index, follow')
   const status = ref<Post['status']>('Draft')
   const visibility = ref<'Public' | 'Private' | 'Password protected'>('Public')
-  const publishDate = ref(new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' }))
+  const formatCurrentPublishDate = () => {
+    const now = new Date()
+    const pad = (n: number) => String(n).padStart(2, '0')
+    const indoMonths = [
+      'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni',
+      'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'
+    ]
+    return `${now.getDate()} ${indoMonths[now.getMonth()]} ${now.getFullYear()} pukul ${pad(now.getHours())}:${pad(now.getMinutes())} WIB`
+  }
+
+  const publishDate = ref(formatCurrentPublishDate())
   const selectedCategories = ref<string[]>([])
   const selectedTags = ref<string[]>([])
   const featuredImage = ref('')
@@ -207,6 +217,7 @@ export function usePostEditor(initialPostId?: number) {
       robotsMeta: (robotsIndex.value === 'noindex' ? 'noindex, follow' : 'index, follow') as Post['robotsMeta'],
       indexStatus: (robotsIndex.value === 'noindex' ? 'Noindex' : 'Indexed') as Post['indexStatus'],
       status: 'Published' as const,
+      date: publishDate.value,
       content: content.value,
       contentEn: contentEn.value,
       excerptEn: excerptEn.value,
@@ -248,6 +259,8 @@ export function usePostEditor(initialPostId?: number) {
         meta_description_en: metaDescriptionEn.value,
         canonical_url: canonicalUrl.value,
         status: 'published',
+        published_at: publishDate.value,
+        date_published: publishDate.value,
         category: selectedCategories.value[0] || 'Branding',
         image: featuredImage.value,
         seo_score: seoScore.value,
@@ -307,6 +320,7 @@ export function usePostEditor(initialPostId?: number) {
       robotsMeta: 'noindex, nofollow' as const,
       indexStatus: 'Excluded' as const,
       status: 'Draft' as const,
+      date: publishDate.value,
       content: content.value,
       contentEn: contentEn.value,
       excerptEn: excerptEn.value,
@@ -347,6 +361,8 @@ export function usePostEditor(initialPostId?: number) {
         meta_description_en: metaDescriptionEn.value,
         canonical_url: canonicalUrl.value,
         status: 'draft',
+        published_at: publishDate.value,
+        date_published: publishDate.value,
         category: selectedCategories.value[0] || 'Branding',
         image: featuredImage.value,
         seo_score: seoScore.value,
@@ -402,6 +418,7 @@ export function usePostEditor(initialPostId?: number) {
       canonicalUrl: canonicalUrl.value,
       robotsMeta: (robotsIndex.value === 'noindex' ? 'noindex, follow' : 'index, follow') as Post['robotsMeta'],
       status: status.value,
+      date: publishDate.value,
       categories: [...selectedCategories.value],
       tags: [...selectedTags.value],
       featuredImage: featuredImage.value,
@@ -442,6 +459,8 @@ export function usePostEditor(initialPostId?: number) {
         meta_description_en: metaDescriptionEn.value,
         canonical_url: canonicalUrl.value,
         status: status.value.toLowerCase(),
+        published_at: publishDate.value,
+        date_published: publishDate.value,
         category: selectedCategories.value[0] || 'Branding',
         image: featuredImage.value,
         seo_score: seoScore.value,

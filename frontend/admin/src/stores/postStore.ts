@@ -472,7 +472,7 @@ export const usePostStore = defineStore('posts', {
     },
 
     // Add new post
-    addPost(newPost: Omit<Post, 'id' | 'date'>): Post {
+    addPost(newPost: Omit<Post, 'id' | 'date'> & { date?: string }): Post {
       const id = this.posts.length ? Math.max(...this.posts.map((p) => p.id)) + 1 : 1
       const now = new Date()
       const dateFormatted = `${now.getFullYear()}/${String(now.getMonth() + 1).padStart(2, '0')}/${String(now.getDate()).padStart(2, '0')} at ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')} ${now.getHours() >= 12 ? 'pm' : 'am'}`
@@ -480,7 +480,7 @@ export const usePostStore = defineStore('posts', {
       const created: Post = {
         ...newPost,
         id,
-        date: dateFormatted,
+        date: newPost.date || dateFormatted,
         indexStatus: newPost.robotsMeta.includes('noindex') ? 'Noindex' : 'Indexed'
       }
 
