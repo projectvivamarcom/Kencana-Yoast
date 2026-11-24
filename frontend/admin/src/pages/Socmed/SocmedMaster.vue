@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, reactive, onMounted } from 'vue'
+import { ref, reactive, onMounted, computed, watch } from 'vue'
 import {
   FolderTree,
   Share2,
@@ -18,13 +18,77 @@ import {
   ShieldCheck,
   X,
   Power,
-  Activity
+  Activity,
+  Search,
+  ChevronLeft,
+  ChevronRight,
+  ChevronsLeft,
+  ChevronsRight
 } from 'lucide-vue-next'
 import { socmedApi } from '../../services/socmedApi'
 
 const loading = ref(true)
 const pillars = ref<any[]>([])
 const accounts = ref<any[]>([])
+
+// ==========================================
+// SEARCH & FILTER: ACCOUNTS
+// ==========================================
+const accountSearch = ref('')
+const accountPlatformFilter = ref('all')
+
+const filteredAccounts = computed(() => {
+  return accounts.value.filter(acc => {
+    if (accountPlatformFilter.value !== 'all' && acc.platform !== accountPlatformFilter.value) {
+      return false
+    }
+    if (accountSearch.value) {
+      const q = accountSearch.value.toLowerCase()
+      const nameMatch = acc.account_name?.toLowerCase().includes(q)
+      const handleMatch = acc.account_handle?.toLowerCase().includes(q)
+      if (!nameMatch && !handleMatch) return false
+    }
+    return true
+  })
+})
+
+// ==========================================
+// SEARCH, FILTER & PAGINATION: CONTENT PILLARS
+// ==========================================
+const pillarSearch = ref('')
+const pillarStatusFilter = ref('all')
+const pillarCurrentPage = ref(1)
+const pillarPerPage = ref(8)
+
+const filteredPillars = computed(() => {
+  return pillars.value.filter(pil => {
+    if (pillarStatusFilter.value !== 'all') {
+      const wantActive = pillarStatusFilter.value === 'active'
+      if (pil.is_active !== wantActive) return false
+    }
+    if (pillarSearch.value) {
+      const q = pillarSearch.value.toLowerCase()
+      const nameMatch = pil.name?.toLowerCase().includes(q)
+      const codeMatch = pil.code?.toLowerCase().includes(q)
+      const descMatch = pil.description?.toLowerCase().includes(q)
+      if (!nameMatch && !codeMatch && !descMatch) return false
+    }
+    return true
+  })
+})
+
+const totalPillarPages = computed(() => {
+  return Math.ceil(filteredPillars.value.length / pillarPerPage.value) || 1
+})
+
+const paginatedPillars = computed(() => {
+  const start = (pillarCurrentPage.value - 1) * pillarPerPage.value
+  return filteredPillars.value.slice(start, start + pillarPerPage.value)
+})
+
+watch([pillarSearch, pillarStatusFilter], () => {
+  pillarCurrentPage.value = 1
+})
 
 // Modal State: Account
 const showAccountModal = ref(false)
@@ -385,10 +449,38 @@ onMounted(() => {
         </button>
       </div>
 
+      <!-- Filter Bar Akun -->
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-3 text-xs pt-1">
+        <div class="relative flex-1 w-full sm:max-w-xs">
+          <Search class="w-3.5 h-3.5 text-slate-400 absolute left-3 top-2.5" />
+          <input
+            v-model="accountSearch"
+            type="text"
+            placeholder="Cari nama akun / username..."
+            class="w-full bg-slate-50 dark:bg-slate-800/80 pl-8 pr-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 focus:outline-hidden text-xs"
+          />
+        </div>
+
+        <select
+          v-model="accountPlatformFilter"
+          class="w-full sm:w-auto bg-slate-50 dark:bg-slate-800/80 px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 text-xs"
+        >
+          <option value="all">Semua Platform</option>
+          <option value="instagram">Instagram</option>
+          <option value="tiktok">TikTok</option>
+          <option value="youtube">YouTube</option>
+          <option value="facebook">Facebook</option>
+        </select>
+      </div>
+
       <!-- Grid Akun -->
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+      <div v-if="filteredAccounts.length === 0" class="p-8 text-center text-xs text-slate-400 bg-slate-50/50 dark:bg-slate-800/30 rounded-xl border border-slate-100 dark:border-slate-800">
+        Tidak ada akun platform yang sesuai dengan pencarian.
+      </div>
+
+      <div v-else class="grid grid-cols-1 md:grid-cols-3 gap-4">
         <div
-          v-for="acc in accounts"
+          v-for="acc in filteredAccounts"
           :key="acc.id"
           class="p-4 rounded-xl border transition flex flex-col justify-between"
           :class="acc.is_active
@@ -533,6 +625,28 @@ onMounted(() => {
         </button>
       </div>
 
+      <!-- Filter Bar Content Pillars -->
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-3 text-xs pt-1">
+        <div class="relative flex-1 w-full sm:max-w-xs">
+          <Search class="w-3.5 h-3.5 text-slate-400 absolute left-3 top-2.5" />
+          <input
+            v-model="pillarSearch"
+            type="text"
+            placeholder="Cari nama pilar / kode / deskripsi..."
+            class="w-full bg-slate-50 dark:bg-slate-800/80 pl-8 pr-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 focus:outline-hidden text-xs"
+          />
+        </div>
+
+        <select
+          v-model="pillarStatusFilter"
+          class="w-full sm:w-auto bg-slate-50 dark:bg-slate-800/80 px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 text-xs"
+        >
+          <option value="all">Semua Status ({{ pillars.length }})</option>
+          <option value="active">Hanya Aktif</option>
+          <option value="inactive">Hanya Nonaktif</option>
+        </select>
+      </div>
+
       <div class="overflow-x-auto">
         <table class="w-full text-left text-xs text-slate-600 dark:text-slate-300">
           <thead class="bg-slate-50 dark:bg-slate-800 text-slate-500 font-semibold border-b border-slate-200 dark:border-slate-700">
@@ -547,7 +661,12 @@ onMounted(() => {
             </tr>
           </thead>
           <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
-            <tr v-for="pil in pillars" :key="pil.id" class="hover:bg-slate-50/60 dark:hover:bg-slate-800/40 transition">
+            <tr v-if="filteredPillars.length === 0">
+              <td colspan="7" class="p-6 text-center text-xs text-slate-400">
+                Tidak ada data content pillar yang sesuai dengan filter / pencarian.
+              </td>
+            </tr>
+            <tr v-for="pil in paginatedPillars" :key="pil.id" class="hover:bg-slate-50/60 dark:hover:bg-slate-800/40 transition">
               <td class="p-3 font-bold" :style="{ color: pil.color }">{{ pil.name }}</td>
               <td class="p-3 font-mono text-[11px] uppercase">{{ pil.code }}</td>
               <td class="p-3 text-slate-500 dark:text-slate-400 max-w-sm">{{ pil.description || '-' }}</td>
@@ -584,6 +703,61 @@ onMounted(() => {
             </tr>
           </tbody>
         </table>
+      </div>
+
+      <!-- Pagination Bar Content Pillars -->
+      <div
+        v-if="filteredPillars.length > 0"
+        class="pt-3 border-t border-slate-100 dark:border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500"
+      >
+        <div>
+          Menampilkan
+          <span class="font-bold text-slate-700 dark:text-slate-300">{{ (pillarCurrentPage - 1) * pillarPerPage + 1 }}</span>
+          -
+          <span class="font-bold text-slate-700 dark:text-slate-300">{{ Math.min(pillarCurrentPage * pillarPerPage, filteredPillars.length) }}</span>
+          dari
+          <span class="font-bold text-slate-700 dark:text-slate-300">{{ filteredPillars.length }}</span> pillar
+        </div>
+
+        <div class="flex items-center space-x-2">
+          <button
+            :disabled="pillarCurrentPage === 1"
+            @click="pillarCurrentPage = 1"
+            class="p-1.5 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 disabled:opacity-40 disabled:cursor-not-allowed"
+            title="Halaman Pertama"
+          >
+            <ChevronsLeft class="w-4 h-4" />
+          </button>
+          <button
+            :disabled="pillarCurrentPage === 1"
+            @click="pillarCurrentPage--"
+            class="p-1.5 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 disabled:opacity-40 disabled:cursor-not-allowed"
+            title="Halaman Sebelumnya"
+          >
+            <ChevronLeft class="w-4 h-4" />
+          </button>
+
+          <span class="px-3 py-1 font-semibold text-slate-700 dark:text-slate-200 bg-slate-50 dark:bg-slate-800 rounded-lg border border-slate-200 dark:border-slate-700">
+            {{ pillarCurrentPage }} / {{ totalPillarPages }}
+          </span>
+
+          <button
+            :disabled="pillarCurrentPage >= totalPillarPages"
+            @click="pillarCurrentPage++"
+            class="p-1.5 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 disabled:opacity-40 disabled:cursor-not-allowed"
+            title="Halaman Selanjutnya"
+          >
+            <ChevronRight class="w-4 h-4" />
+          </button>
+          <button
+            :disabled="pillarCurrentPage >= totalPillarPages"
+            @click="pillarCurrentPage = totalPillarPages"
+            class="p-1.5 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 disabled:opacity-40 disabled:cursor-not-allowed"
+            title="Halaman Terakhir"
+          >
+            <ChevronsRight class="w-4 h-4" />
+          </button>
+        </div>
       </div>
     </div>
 

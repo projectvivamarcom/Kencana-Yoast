@@ -38,7 +38,10 @@ import {
   Link,
   Copy,
   Share2,
-  ChevronDown
+  ChevronDown,
+  ChevronLeft,
+  ChevronsLeft,
+  ChevronsRight
 } from 'lucide-vue-next'
 import { socmedApi } from '../../services/socmedApi'
 
@@ -2021,6 +2024,85 @@ const filteredContracts = computed(() => {
   })
 })
 
+// ==========================================
+// SEARCH, FILTER & PAGINATION: TAB 1 (PLANS)
+// ==========================================
+const planSearch = ref('')
+const planStatusFilter = ref('all')
+const planCurrentPage = ref(1)
+const planPerPage = ref(10)
+
+const filteredPlans = computed(() => {
+  return plans.value.filter(plan => {
+    if (planStatusFilter.value !== 'all' && plan.status !== planStatusFilter.value) {
+      return false
+    }
+    if (planSearch.value) {
+      const q = planSearch.value.toLowerCase()
+      const kolName = plan.kol?.name?.toLowerCase() || ''
+      const kolUser = plan.kol?.username?.toLowerCase() || ''
+      const prod = plan.product_category?.toLowerCase() || ''
+      const obj = plan.objective?.toLowerCase() || ''
+      const week = plan.week?.toLowerCase() || ''
+      if (!kolName.includes(q) && !kolUser.includes(q) && !prod.includes(q) && !obj.includes(q) && !week.includes(q)) {
+        return false
+      }
+    }
+    return true
+  })
+})
+
+const totalPlanPages = computed(() => {
+  return Math.ceil(filteredPlans.value.length / planPerPage.value) || 1
+})
+
+const paginatedPlans = computed(() => {
+  const start = (planCurrentPage.value - 1) * planPerPage.value
+  return filteredPlans.value.slice(start, start + planPerPage.value)
+})
+
+watch([planSearch, planStatusFilter, currentMonth], () => {
+  planCurrentPage.value = 1
+})
+
+// ==========================================
+// PAGINATION: TAB 2 (MEETINGS)
+// ==========================================
+const meetingCurrentPage = ref(1)
+const meetingPerPage = ref(8)
+
+const totalMeetingPages = computed(() => {
+  return Math.ceil(filteredMeetings.value.length / meetingPerPage.value) || 1
+})
+
+const paginatedMeetings = computed(() => {
+  const start = (meetingCurrentPage.value - 1) * meetingPerPage.value
+  return filteredMeetings.value.slice(start, start + meetingPerPage.value)
+})
+
+watch([meetingSearch, meetingFilterStatus, meetingFilterKol], () => {
+  meetingCurrentPage.value = 1
+})
+
+// ==========================================
+// PAGINATION: TAB 3 (CONTRACTS)
+// ==========================================
+const contractCurrentPage = ref(1)
+const contractPerPage = ref(10)
+
+const totalContractPages = computed(() => {
+  return Math.ceil(filteredContracts.value.length / contractPerPage.value) || 1
+})
+
+const paginatedContracts = computed(() => {
+  const start = (contractCurrentPage.value - 1) * contractPerPage.value
+  return filteredContracts.value.slice(start, start + contractPerPage.value)
+})
+
+watch([contractSearch, contractDocTypeFilter, contractStatusFilter], () => {
+  contractCurrentPage.value = 1
+})
+
 function formatCurrency(val: number) {
   return new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', maximumFractionDigits: 0 }).format(val || 0)
 }
@@ -2258,17 +2340,41 @@ onUnmounted(() => {
         </div>
       </div>
 
-      <!-- Month Filter Bar -->
-      <div class="flex items-center justify-between bg-white dark:bg-slate-900 p-3.5 rounded-2xl border border-slate-200/80 dark:border-slate-800 text-xs">
-        <div class="text-slate-600 dark:text-slate-400 font-medium">
-          Menampilkan rencana endorsement untuk periode:
+      <!-- Search & Filter Bar -->
+      <div class="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs flex flex-col md:flex-row items-center justify-between gap-3 text-xs">
+        <div class="flex flex-wrap items-center gap-2.5 w-full md:w-auto">
+          <div class="relative flex-1 md:w-64">
+            <Search class="w-4 h-4 text-slate-400 absolute left-3 top-2.5" />
+            <input
+              v-model="planSearch"
+              type="text"
+              placeholder="Cari KOL, produk, campaign..."
+              class="w-full bg-slate-50 dark:bg-slate-800 pl-9 pr-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 focus:outline-hidden text-xs"
+            />
+          </div>
+
+          <select v-model="planStatusFilter" class="bg-slate-50 dark:bg-slate-800 p-2 rounded-xl border border-slate-200 dark:border-slate-700 text-xs">
+            <option value="all">Semua Status ({{ plans.length }})</option>
+            <option value="rencana">1. Rencana</option>
+            <option value="screening">2. Screening</option>
+            <option value="layak">3. Layak</option>
+            <option value="mou_sow">4. MOU / SOW</option>
+            <option value="acc">5. ACC</option>
+            <option value="dibayar">6. Dibayar</option>
+            <option value="tayang">7. Tayang</option>
+            <option value="selesai">8. Selesai</option>
+          </select>
         </div>
-        <input
-          v-model="currentMonth"
-          type="month"
-          @change="loadData"
-          class="bg-slate-50 dark:bg-slate-800 px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 font-semibold text-slate-900 dark:text-white focus:outline-hidden"
-        />
+
+        <div class="flex items-center space-x-2 text-xs">
+          <span class="text-slate-500 font-medium">Periode:</span>
+          <input
+            v-model="currentMonth"
+            type="month"
+            @change="loadData"
+            class="bg-slate-50 dark:bg-slate-800 px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 font-semibold text-slate-900 dark:text-white focus:outline-hidden"
+          />
+        </div>
       </div>
 
       <!-- Endorsements Table -->
@@ -2277,8 +2383,8 @@ onUnmounted(() => {
           Memuat data endorsement...
         </div>
 
-        <div v-else-if="plans.length === 0" class="p-12 text-center text-xs text-slate-400">
-          Belum ada rencana endorsement untuk periode {{ currentMonth }}.
+        <div v-else-if="filteredPlans.length === 0" class="p-12 text-center text-xs text-slate-400">
+          Tidak ada data rencana endorsement yang cocok dengan filter / pencarian.
         </div>
 
         <div v-else class="overflow-x-auto">
@@ -2295,7 +2401,7 @@ onUnmounted(() => {
               </tr>
             </thead>
             <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
-              <tr v-for="plan in plans" :key="plan.id" class="hover:bg-slate-50/60 transition-colors">
+              <tr v-for="plan in paginatedPlans" :key="plan.id" class="hover:bg-slate-50/60 transition-colors">
                 <!-- KOL Info -->
                 <td class="p-3.5">
                   <div class="space-y-0.5">
@@ -2449,6 +2555,61 @@ onUnmounted(() => {
             </tbody>
           </table>
         </div>
+
+        <!-- Pagination Bar Plans -->
+        <div
+          v-if="filteredPlans.length > 0"
+          class="px-5 py-3.5 border-t border-slate-100 dark:border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500"
+        >
+          <div>
+            Menampilkan
+            <span class="font-bold text-slate-700 dark:text-slate-300">{{ (planCurrentPage - 1) * planPerPage + 1 }}</span>
+            -
+            <span class="font-bold text-slate-700 dark:text-slate-300">{{ Math.min(planCurrentPage * planPerPage, filteredPlans.length) }}</span>
+            dari
+            <span class="font-bold text-slate-700 dark:text-slate-300">{{ filteredPlans.length }}</span> rencana
+          </div>
+
+          <div class="flex items-center space-x-2">
+            <button
+              :disabled="planCurrentPage === 1"
+              @click="planCurrentPage = 1"
+              class="p-1.5 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 disabled:opacity-40 disabled:cursor-not-allowed"
+              title="Halaman Pertama"
+            >
+              <ChevronsLeft class="w-4 h-4" />
+            </button>
+            <button
+              :disabled="planCurrentPage === 1"
+              @click="planCurrentPage--"
+              class="p-1.5 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 disabled:opacity-40 disabled:cursor-not-allowed"
+              title="Halaman Sebelumnya"
+            >
+              <ChevronLeft class="w-4 h-4" />
+            </button>
+
+            <span class="px-3 py-1 font-semibold text-slate-700 dark:text-slate-200 bg-slate-50 dark:bg-slate-800 rounded-lg border border-slate-200 dark:border-slate-700">
+              {{ planCurrentPage }} / {{ totalPlanPages }}
+            </span>
+
+            <button
+              :disabled="planCurrentPage >= totalPlanPages"
+              @click="planCurrentPage++"
+              class="p-1.5 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 disabled:opacity-40 disabled:cursor-not-allowed"
+              title="Halaman Selanjutnya"
+            >
+              <ChevronRight class="w-4 h-4" />
+            </button>
+            <button
+              :disabled="planCurrentPage >= totalPlanPages"
+              @click="planCurrentPage = totalPlanPages"
+              class="p-1.5 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 disabled:opacity-40 disabled:cursor-not-allowed"
+              title="Halaman Terakhir"
+            >
+              <ChevronsRight class="w-4 h-4" />
+            </button>
+          </div>
+        </div>
       </div>
     </div>
 
@@ -2503,7 +2664,7 @@ onUnmounted(() => {
 
       <div v-else class="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div
-          v-for="m in filteredMeetings"
+          v-for="m in paginatedMeetings"
           :key="m.id"
           class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-5 shadow-xs flex flex-col justify-between hover:border-amber-400 transition-all space-y-4"
         >
@@ -2630,6 +2791,61 @@ onUnmounted(() => {
           </div>
         </div>
       </div>
+
+      <!-- Pagination Bar Meetings -->
+      <div
+        v-if="filteredMeetings.length > 0"
+        class="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500"
+      >
+        <div>
+          Menampilkan
+          <span class="font-bold text-slate-700 dark:text-slate-300">{{ (meetingCurrentPage - 1) * meetingPerPage + 1 }}</span>
+          -
+          <span class="font-bold text-slate-700 dark:text-slate-300">{{ Math.min(meetingCurrentPage * meetingPerPage, filteredMeetings.length) }}</span>
+          dari
+          <span class="font-bold text-slate-700 dark:text-slate-300">{{ filteredMeetings.length }}</span> jadwal
+        </div>
+
+        <div class="flex items-center space-x-2">
+          <button
+            :disabled="meetingCurrentPage === 1"
+            @click="meetingCurrentPage = 1"
+            class="p-1.5 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 disabled:opacity-40 disabled:cursor-not-allowed"
+            title="Halaman Pertama"
+          >
+            <ChevronsLeft class="w-4 h-4" />
+          </button>
+          <button
+            :disabled="meetingCurrentPage === 1"
+            @click="meetingCurrentPage--"
+            class="p-1.5 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 disabled:opacity-40 disabled:cursor-not-allowed"
+            title="Halaman Sebelumnya"
+          >
+            <ChevronLeft class="w-4 h-4" />
+          </button>
+
+          <span class="px-3 py-1 font-semibold text-slate-700 dark:text-slate-200 bg-slate-50 dark:bg-slate-800 rounded-lg border border-slate-200 dark:border-slate-700">
+            {{ meetingCurrentPage }} / {{ totalMeetingPages }}
+          </span>
+
+          <button
+            :disabled="meetingCurrentPage >= totalMeetingPages"
+            @click="meetingCurrentPage++"
+            class="p-1.5 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 disabled:opacity-40 disabled:cursor-not-allowed"
+            title="Halaman Selanjutnya"
+          >
+            <ChevronRight class="w-4 h-4" />
+          </button>
+          <button
+            :disabled="meetingCurrentPage >= totalMeetingPages"
+            @click="meetingCurrentPage = totalMeetingPages"
+            class="p-1.5 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 disabled:opacity-40 disabled:cursor-not-allowed"
+            title="Halaman Terakhir"
+          >
+            <ChevronsRight class="w-4 h-4" />
+          </button>
+        </div>
+      </div>
     </div>
 
     <!-- ======================================================== -->
@@ -2704,7 +2920,7 @@ onUnmounted(() => {
               </tr>
             </thead>
             <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
-              <tr v-for="c in filteredContracts" :key="c.id" class="hover:bg-slate-50/60 transition-colors">
+              <tr v-for="c in paginatedContracts" :key="c.id" class="hover:bg-slate-50/60 transition-colors">
                 <!-- Doc Number & Type -->
                 <td class="p-3.5">
                   <div class="space-y-0.5">
@@ -2820,6 +3036,61 @@ onUnmounted(() => {
               </tr>
             </tbody>
           </table>
+        </div>
+
+        <!-- Pagination Bar Contracts -->
+        <div
+          v-if="filteredContracts.length > 0"
+          class="px-5 py-3.5 border-t border-slate-100 dark:border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500"
+        >
+          <div>
+            Menampilkan
+            <span class="font-bold text-slate-700 dark:text-slate-300">{{ (contractCurrentPage - 1) * contractPerPage + 1 }}</span>
+            -
+            <span class="font-bold text-slate-700 dark:text-slate-300">{{ Math.min(contractCurrentPage * contractPerPage, filteredContracts.length) }}</span>
+            dari
+            <span class="font-bold text-slate-700 dark:text-slate-300">{{ filteredContracts.length }}</span> dokumen
+          </div>
+
+          <div class="flex items-center space-x-2">
+            <button
+              :disabled="contractCurrentPage === 1"
+              @click="contractCurrentPage = 1"
+              class="p-1.5 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 disabled:opacity-40 disabled:cursor-not-allowed"
+              title="Halaman Pertama"
+            >
+              <ChevronsLeft class="w-4 h-4" />
+            </button>
+            <button
+              :disabled="contractCurrentPage === 1"
+              @click="contractCurrentPage--"
+              class="p-1.5 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 disabled:opacity-40 disabled:cursor-not-allowed"
+              title="Halaman Sebelumnya"
+            >
+              <ChevronLeft class="w-4 h-4" />
+            </button>
+
+            <span class="px-3 py-1 font-semibold text-slate-700 dark:text-slate-200 bg-slate-50 dark:bg-slate-800 rounded-lg border border-slate-200 dark:border-slate-700">
+              {{ contractCurrentPage }} / {{ totalContractPages }}
+            </span>
+
+            <button
+              :disabled="contractCurrentPage >= totalContractPages"
+              @click="contractCurrentPage++"
+              class="p-1.5 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 disabled:opacity-40 disabled:cursor-not-allowed"
+              title="Halaman Selanjutnya"
+            >
+              <ChevronRight class="w-4 h-4" />
+            </button>
+            <button
+              :disabled="contractCurrentPage >= totalContractPages"
+              @click="contractCurrentPage = totalContractPages"
+              class="p-1.5 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 disabled:opacity-40 disabled:cursor-not-allowed"
+              title="Halaman Terakhir"
+            >
+              <ChevronsRight class="w-4 h-4" />
+            </button>
+          </div>
         </div>
       </div>
     </div>

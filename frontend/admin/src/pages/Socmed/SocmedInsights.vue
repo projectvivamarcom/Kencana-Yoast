@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, reactive, onMounted } from 'vue'
+import { ref, reactive, onMounted, watch } from 'vue'
 import {
   TrendingUp,
   Clock,
@@ -15,7 +15,11 @@ import {
   CheckCircle2,
   AlertTriangle,
   Award,
-  X
+  X,
+  ChevronLeft,
+  ChevronRight,
+  ChevronsLeft,
+  ChevronsRight
 } from 'lucide-vue-next'
 import { socmedApi } from '../../services/socmedApi'
 
@@ -27,6 +31,15 @@ const filters = reactive({
   tracking_status: 'all',
   search: '',
   page: 1,
+})
+
+const pagination = reactive({
+  current_page: 1,
+  last_page: 1,
+  total: 0,
+  from: 0,
+  to: 0,
+  per_page: 15,
 })
 
 // Modal Detail Insight & Growth Chart
@@ -44,13 +57,52 @@ async function loadPosts() {
       search: filters.search,
       page: filters.page,
     })
-    posts.value = res.data
+    if (res && res.data) {
+      posts.value = res.data
+      pagination.current_page = res.current_page || 1
+      pagination.last_page = res.last_page || 1
+      pagination.total = res.total || res.data.length || 0
+      pagination.from = res.from || 1
+      pagination.to = res.to || res.data.length || 0
+      pagination.per_page = res.per_page || 15
+    } else if (Array.isArray(res)) {
+      posts.value = res
+      pagination.total = res.length
+      pagination.from = 1
+      pagination.to = res.length
+    }
   } catch (e) {
     console.error('Failed to load posts:', e)
   } finally {
     loading.value = false
   }
 }
+
+function goToPage(page: number) {
+  if (page < 1 || page > pagination.last_page || page === filters.page) return
+  filters.page = page
+  loadPosts()
+}
+
+watch(
+  () => [filters.platform, filters.tracking_status],
+  () => {
+    filters.page = 1
+    loadPosts()
+  }
+)
+
+let searchTimeout: any = null
+watch(
+  () => filters.search,
+  () => {
+    clearTimeout(searchTimeout)
+    searchTimeout = setTimeout(() => {
+      filters.page = 1
+      loadPosts()
+    }, 400)
+  }
+)
 
 async function openDetailInsight(postId: number) {
   insightLoading.value = true
@@ -269,6 +321,61 @@ onMounted(() => {
             </tr>
           </tbody>
         </table>
+      </div>
+
+      <!-- Pagination Bar Insights -->
+      <div
+        v-if="pagination.total > 0"
+        class="px-5 py-3.5 border-t border-slate-100 dark:border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500"
+      >
+        <div>
+          Menampilkan
+          <span class="font-bold text-slate-700 dark:text-slate-300">{{ pagination.from || 1 }}</span>
+          -
+          <span class="font-bold text-slate-700 dark:text-slate-300">{{ pagination.to || posts.length }}</span>
+          dari
+          <span class="font-bold text-slate-700 dark:text-slate-300">{{ pagination.total }}</span> konten tayang
+        </div>
+
+        <div class="flex items-center space-x-2">
+          <button
+            :disabled="pagination.current_page === 1"
+            @click="goToPage(1)"
+            class="p-1.5 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 disabled:opacity-40 disabled:cursor-not-allowed"
+            title="Halaman Pertama"
+          >
+            <ChevronsLeft class="w-4 h-4" />
+          </button>
+          <button
+            :disabled="pagination.current_page === 1"
+            @click="goToPage(pagination.current_page - 1)"
+            class="p-1.5 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 disabled:opacity-40 disabled:cursor-not-allowed"
+            title="Halaman Sebelumnya"
+          >
+            <ChevronLeft class="w-4 h-4" />
+          </button>
+
+          <span class="px-3 py-1 font-semibold text-slate-700 dark:text-slate-200 bg-slate-50 dark:bg-slate-800 rounded-lg border border-slate-200 dark:border-slate-700">
+            {{ pagination.current_page }} / {{ pagination.last_page }}
+          </span>
+
+          <button
+            :disabled="pagination.current_page >= pagination.last_page"
+            @click="goToPage(pagination.current_page + 1)"
+            class="p-1.5 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 disabled:opacity-40 disabled:cursor-not-allowed"
+            title="Halaman Selanjutnya"
+          >
+            <ChevronRight class="w-4 h-4" />
+          </button>
+          <button
+            :disabled="pagination.current_page >= pagination.last_page"
+            @click="goToPage(pagination.last_page)"
+            class="p-1.5 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 disabled:opacity-40 disabled:cursor-not-allowed"
+            title="Halaman Terakhir"
+          >
+            <ChevronsRight class="w-4 h-4" />
+          </button>
+        </div>
       </div>
     </div>
 
