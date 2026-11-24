@@ -42,6 +42,11 @@ class ArticleTranslationService
     public function translateToEnglish(array $payload): array
     {
         $rawContent = (string) ($payload['content'] ?? '');
+        // Clean backslash-escaped quotes that corrupt DOM HTML tag attributes (href, title, src)
+        $rawContent = str_replace(['\"', "\\'"], ['"', "'"], $rawContent);
+        // Strip Gutenberg/Editor block metadata attributes
+        $rawContent = preg_replace('/\s*data-pm-slice=["\'][^"\']*["\']/i', '', $rawContent);
+
         $protected = $this->protectContentMedia($rawContent);
         $normalizedProtectedHtml = $this->normalizeHtmlStructure($protected['html']);
 
@@ -718,7 +723,7 @@ class ArticleTranslationService
             $html = str_replace("[[KENCANA_SHORTCODE_{$idx}]]", $scHtml, $html);
         }
 
-        return $html;
+        return $this->sanitizeBrandTranslations($html);
     }
 
     /**
@@ -775,6 +780,14 @@ class ArticleTranslationService
         $html = preg_replace('/\broof\s+DATE\b/i', 'roof KENCANA', $html);
         $html = preg_replace('/\bDoors\s+DATE\b/i', 'Doors KENCANA', $html);
         $html = preg_replace('/\babout\s+DATE\b/i', 'about KENCANA', $html);
+
+        // Fix corrupted escaped quotes inside <a> tags e.g. href='\"https://...\"'
+        $html = preg_replace_callback('/<a\b[^>]*>/i', function ($m) {
+            $tag = $m[0];
+            $tag = str_replace(['\"', "\\'", 'href="\"', 'href=\'\"'], ['"', "'", 'href="', "href='"], $tag);
+            $tag = str_replace(['\""', "\"'"], ['"', "'"], $tag);
+            return $tag;
+        }, $html);
 
         return $html;
     }
@@ -869,6 +882,7 @@ Translate the provided Indonesian HTML chunk into fluent, professional English.
 CRITICAL RULES:
 1. TRANSLATE 100% OF THE TEXT — NEVER OMIT, SKIP, OR SUMMARIZE ANY PARAGRAPH OR SENTENCE.
 2. PRESERVE ALL HTML TAGS AND ATTRIBUTES (`<p>`, `<h2>`, `<h3>`, `<h4>`, `<ul>`, `<ol>`, `<li>`, `<a>`, `<blockquote>`, `<strong>`, `<em>`, `<div>`, `<figure>`, `<figcaption>`, `href`, `class`, `style`).
+   - NEVER TRANSLATE OR ALTER URLs inside `href` or `src` attributes. Keep all URLs and links exact and untouched.
 3. KEEP EVERY PLACEHOLDER TOKEN (`[[KENCANA_IMG_...]]`, `[[KENCANA_CAPTION_...]]`, `[[KENCANA_MEDIA_...]]`, `[[KENCANA_SHORTCODE_...]]`) EXACTLY AS-IS IN ITS ORIGINAL POSITION.
 4. DO NOT TRANSLATE brand/product names: "KENCANA", "PT Kencana Maju Bersama", "PT Kepuh Kencana Arum", "KMB", "KKA", "Kencana Truss", "Kanalum", "Tora-Tora", "Rocky", "Klasik", "Cakra", "Ecospan", "Ecotrim", "Ecodeck", "Ecoclip", "Ecosnap", "Trimlock", "Airclad", "Maxi", "Para-Para".
 5. OUTPUT STRICT JSON ONLY:
@@ -894,6 +908,7 @@ CRITICAL RULES:
    - You MUST translate EVERY paragraph, heading, list item, and quote from the very first sentence (the opening lead paragraph) to the very last sentence.
    - NEVER omit, condense, or move the opening/lead paragraph only into `excerpt_en`; it MUST remain inside `content_en`.
    - Keep all HTML tags (`<p>`, `<h2>`, `<h3>`, `<h4>`, `<ul>`, `<ol>`, `<li>`, `<a>`, `<blockquote>`, `<strong>`, `<em>`, `<div>`, `<figure>`, `<figcaption>`) and their attributes (`href`, `class`, `style`, `target`, `rel`) clean and properly closed.
+   - NEVER TRANSLATE OR ALTER URLs inside `href` or `src` attributes. Keep all URLs, internal slugs, and links exact and untouched.
    - Keep EVERY placeholder token (`[[KENCANA_IMG_...]]`, `[[KENCANA_CAPTION_...]]`, `[[KENCANA_MEDIA_...]]`, `[[KENCANA_SHORTCODE_...]]`) EXACTLY AS-IS in its original position — do NOT delete, rename, or alter these tokens.
    - If `captions` object is non-empty, translate each caption key into `captions_en` with the same numeric keys.
 2. PRESERVE OFFICIAL BRAND AND PRODUCT NAMES:

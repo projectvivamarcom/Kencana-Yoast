@@ -332,9 +332,7 @@ export const usePostStore = defineStore('posts', {
         twitterDescriptionEn: item.twitter_description_en || '',
         translatedAt: item.translated_at || null,
         twitterImage: item.twitter_image || '',
-        views: (item.views !== null && item.views !== undefined && Number(item.views) > 0) 
-          ? Number(item.views) 
-          : (300 + (Number(item.id || 1) * 17) % 2500)
+        views: (item.views !== null && item.views !== undefined) ? Number(item.views) : 0
       }
     },
 
