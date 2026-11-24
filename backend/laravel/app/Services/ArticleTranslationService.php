@@ -539,10 +539,24 @@ class ArticleTranslationService
             if ($withoutTokens === '') continue;
 
             preg_match('/^(\s*)([\s\S]*?)(\s*)$/', $raw, $ws);
+            $core = $ws[2] ?? $raw;
+            $trimmedCore = trim($core);
+
+            // Brand names that should NEVER be translated when appearing standalone (e.g. inside <a>, <span>, <strong>)
+            if (in_array(strtoupper($trimmedCore), [
+                'KENCANA', 'PT KENCANA MAJU BERSAMA', 'PT KEPUH KENCANA ARUM',
+                'KMB', 'KKA', 'KENCANA TRUSS', 'KANALUM', 'TORA-TORA', 'ROCKY',
+                'ECOSPAN', 'ECOTRIM', 'ECODECK', 'ECOCLIP', 'ECOSNAP', 'TRIMLOCK',
+                'AIRCLAD', 'PARA-PARA'
+            ], true)) {
+                $node->nodeValue = $raw;
+                continue;
+            }
+
             $items[] = [
                 'node' => $node,
                 'leading' => $ws[1] ?? '',
-                'core' => $ws[2] ?? $raw,
+                'core' => $core,
                 'trailing' => $ws[3] ?? '',
             ];
         }
@@ -580,7 +594,7 @@ class ArticleTranslationService
             $out .= $dom->saveHTML($child);
         }
 
-        return $out;
+        return $this->sanitizeBrandTranslations($out);
     }
 
     /**
@@ -740,12 +754,43 @@ class ArticleTranslationService
     }
 
     /**
+     * Sanitize and restore brand names if Google Translate ever misinterprets them
+     * (e.g. "KENCANA" translated to "DATE" or "DATES").
+     */
+    protected function sanitizeBrandTranslations(string $html): string
+    {
+        if (empty($html)) return '';
+
+        // Fix "DATE" or "DATES" that Google Translate produced when encountering "KENCANA"
+        $html = preg_replace('/(<a\b[^>]*>\s*)DATE(\s*<\/a>)/i', '$1KENCANA$2', $html);
+        $html = preg_replace('/(<span\b[^>]*>\s*)DATE(\s*<\/span>)/i', '$1KENCANA$2', $html);
+        $html = preg_replace('/(<strong\b[^>]*>\s*)DATE(\s*<\/strong>)/i', '$1KENCANA$2', $html);
+        $html = preg_replace('/(<em\b[^>]*>\s*)DATE(\s*<\/em>)/i', '$1KENCANA$2', $html);
+        $html = preg_replace('/(<h[1-6]\b[^>]*>\s*)DATE(\s*<\/h[1-6]>)/i', '$1KENCANA$2', $html);
+        $html = preg_replace('/\bDATE\s+Group\b/i', 'KENCANA Group', $html);
+        $html = preg_replace('/\bDATE\s+Gathering\b/i', 'KENCANA Gathering', $html);
+        $html = preg_replace('/\bDATE\s+Truss\b/i', 'KENCANA Truss', $html);
+        $html = preg_replace('/\bProduct\s+development\s+DATE\b/i', 'Product development KENCANA', $html);
+        $html = preg_replace('/\bPre-Engineered\s+Building\s+DATES\b/i', 'Pre-Engineered Building KENCANA', $html);
+        $html = preg_replace('/\broof\s+DATE\b/i', 'roof KENCANA', $html);
+        $html = preg_replace('/\bDoors\s+DATE\b/i', 'Doors KENCANA', $html);
+        $html = preg_replace('/\babout\s+DATE\b/i', 'about KENCANA', $html);
+
+        return $html;
+    }
+
+    /**
      * Translate single text string via public Google Translate endpoint (POST + verify=false).
      */
     protected function translateText(string $text): string
     {
         $text = trim($text);
         if (empty($text)) return '';
+
+        // Never translate brand names
+        if (in_array(strtoupper($text), ['KENCANA', 'PT KENCANA MAJU BERSAMA', 'KMB', 'KKA'], true)) {
+            return $text;
+        }
 
         try {
             $url = 'https://translate.googleapis.com/translate_a/single?client=dict-chrome-ex&sl=id&tl=en&dt=t';
