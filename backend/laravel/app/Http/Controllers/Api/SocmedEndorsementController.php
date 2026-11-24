@@ -120,6 +120,23 @@ class SocmedEndorsementController extends Controller
         ]);
     }
 
+    public function deleteKol($id): JsonResponse
+    {
+        $kol = KolProfile::findOrFail($id);
+        if ($kol->endorsements()->exists()) {
+            return response()->json([
+                'status' => 'error',
+                'message' => 'KOL memiliki riwayat endorsement / kontrak, tidak dapat dihapus permanen demi arsip keuangan.',
+            ], 422);
+        }
+        $kol->delete();
+
+        return response()->json([
+            'status' => 'success',
+            'message' => 'Profil KOL berhasil dihapus.',
+        ]);
+    }
+
     // ==========================================
     // 2. ENDORSEMENT PLANS & DELIVERABLES
     // ==========================================

@@ -769,6 +769,7 @@ Route::prefix('v1')->group(function () {
         Route::post('/kols', [\App\Http\Controllers\Api\SocmedEndorsementController::class, 'storeKol']);
         Route::get('/kols/{id}', [\App\Http\Controllers\Api\SocmedEndorsementController::class, 'showKol']);
         Route::put('/kols/{id}', [\App\Http\Controllers\Api\SocmedEndorsementController::class, 'updateKol']);
+        Route::delete('/kols/{id}', [\App\Http\Controllers\Api\SocmedEndorsementController::class, 'deleteKol']);
 
         Route::get('/endorsements', [\App\Http\Controllers\Api\SocmedEndorsementController::class, 'listPlans']);
         Route::post('/endorsements', [\App\Http\Controllers\Api\SocmedEndorsementController::class, 'storePlan']);
@@ -807,10 +808,15 @@ Route::prefix('v1')->group(function () {
         Route::delete('/monthly-notes/{id}', [\App\Http\Controllers\Api\SocmedSupportController::class, 'destroyMonthlyNote']);
 
         Route::get('/pillars', [\App\Http\Controllers\Api\SocmedSupportController::class, 'listPillars']);
+        Route::post('/pillars', [\App\Http\Controllers\Api\SocmedSupportController::class, 'storePillar']);
+        Route::put('/pillars/{id}', [\App\Http\Controllers\Api\SocmedSupportController::class, 'updatePillar']);
+        Route::delete('/pillars/{id}', [\App\Http\Controllers\Api\SocmedSupportController::class, 'deletePillar']);
+
         Route::get('/accounts', [\App\Http\Controllers\Api\SocmedSupportController::class, 'listAccounts']);
         Route::post('/accounts', [\App\Http\Controllers\Api\SocmedSupportController::class, 'storeAccount']);
         Route::put('/accounts/{id}', [\App\Http\Controllers\Api\SocmedSupportController::class, 'updateAccount']);
         Route::delete('/accounts/{id}', [\App\Http\Controllers\Api\SocmedSupportController::class, 'destroyAccount']);
+        Route::post('/accounts/{id}/test-connection', [\App\Http\Controllers\Api\SocmedSupportController::class, 'testAccountConnection']);
         Route::get('/calendar', [\App\Http\Controllers\Api\SocmedSupportController::class, 'getCalendarEvents']);
 
         // Notifications

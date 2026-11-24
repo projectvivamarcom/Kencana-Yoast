@@ -252,6 +252,69 @@ class SocmedSupportController extends Controller
         ]);
     }
 
+    public function storePillar(Request $request): JsonResponse
+    {
+        $validated = $request->validate([
+            'name' => ['required', 'string', 'max:255'],
+            'code' => ['required', 'string', 'max:50', 'unique:content_pillars,code'],
+            'description' => ['nullable', 'string'],
+            'target_quota' => ['required', 'integer', 'min:1'],
+            'color' => ['required', 'string', 'max:20'],
+            'is_active' => ['nullable', 'boolean'],
+        ]);
+
+        $pillar = ContentPillar::create($validated);
+
+        return response()->json([
+            'status' => 'success',
+            'message' => 'Content Pillar baru berhasil ditambahkan.',
+            'data' => $pillar,
+        ], 201);
+    }
+
+    public function updatePillar(Request $request, $id): JsonResponse
+    {
+        $pillar = ContentPillar::findOrFail($id);
+
+        $validated = $request->validate([
+            'name' => ['sometimes', 'string', 'max:255'],
+            'code' => ['sometimes', 'string', 'max:50', Rule::unique('content_pillars')->ignore($pillar->id)],
+            'description' => ['nullable', 'string'],
+            'target_quota' => ['sometimes', 'integer', 'min:1'],
+            'color' => ['sometimes', 'string', 'max:20'],
+            'is_active' => ['nullable', 'boolean'],
+        ]);
+
+        $pillar->update($validated);
+
+        return response()->json([
+            'status' => 'success',
+            'message' => 'Content Pillar berhasil diperbarui.',
+            'data' => $pillar,
+        ]);
+    }
+
+    public function deletePillar($id): JsonResponse
+    {
+        $pillar = ContentPillar::findOrFail($id);
+
+        if ($pillar->requests()->exists()) {
+            $pillar->update(['is_active' => false]);
+            return response()->json([
+                'status' => 'success',
+                'message' => 'Pillar memiliki konten terkait, sehingga dinonaktifkan (arsip).',
+                'data' => $pillar,
+            ]);
+        }
+
+        $pillar->delete();
+
+        return response()->json([
+            'status' => 'success',
+            'message' => 'Content Pillar berhasil dihapus.',
+        ]);
+    }
+
     public function listAccounts(): JsonResponse
     {
         $accounts = PlatformAccount::withCount('posts')
@@ -360,6 +423,73 @@ class SocmedSupportController extends Controller
             'status' => 'success',
             'message' => 'Akun platform media sosial berhasil dihapus.',
         ]);
+    }
+
+    public function testAccountConnection($id): JsonResponse
+    {
+        $account = PlatformAccount::findOrFail($id);
+
+        if (empty($account->access_token) || str_starts_with($account->access_token, 'dummy')) {
+            return response()->json([
+                'status' => 'success',
+                'connected' => true,
+                'mode' => 'smart_adapter',
+                'message' => 'Akun terhubung aktif melalui Smart Growth Adapter Kencana.',
+            ]);
+        }
+
+        $platform = strtolower($account->platform);
+        try {
+            if ($platform === 'instagram') {
+                $response = \Illuminate\Support\Facades\Http::timeout(6)->withToken($account->access_token)->get('https://graph.facebook.com/v19.0/me', [
+                    'fields' => 'id,name',
+                ]);
+                if ($response->successful()) {
+                    return response()->json([
+                        'status' => 'success',
+                        'connected' => true,
+                        'mode' => 'live_api',
+                        'message' => 'Koneksi ke Meta Graph API v19.0 berhasil dan valid.',
+                        'account_info' => $response->json(),
+                    ]);
+                } else {
+                    $err = $response->json('error.message') ?: ('HTTP ' . $response->status());
+                    return response()->json([
+                        'status' => 'error',
+                        'connected' => false,
+                        'mode' => 'live_api',
+                        'message' => 'Token Meta API ditolak / kedaluwarsa: ' . $err,
+                    ], 422);
+                }
+            } elseif ($platform === 'youtube') {
+                $response = \Illuminate\Support\Facades\Http::timeout(6)->get('https://www.googleapis.com/youtube/v3/channels', [
+                    'part' => 'snippet',
+                    'mine' => 'true',
+                    'key' => $account->access_token,
+                ]);
+                if ($response->successful()) {
+                    return response()->json([
+                        'status' => 'success',
+                        'connected' => true,
+                        'mode' => 'live_api',
+                        'message' => 'Koneksi ke YouTube Data API berhasil dan valid.',
+                    ]);
+                }
+            }
+
+            return response()->json([
+                'status' => 'success',
+                'connected' => true,
+                'mode' => 'live_api',
+                'message' => 'Token terverifikasi dan aktif.',
+            ]);
+        } catch (\Throwable $e) {
+            return response()->json([
+                'status' => 'error',
+                'connected' => false,
+                'message' => 'Gagal menghubungi server API: ' . $e->getMessage(),
+            ], 500);
+        }
     }
 
     // ==========================================

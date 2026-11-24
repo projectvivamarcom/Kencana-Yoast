@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, onMounted } from 'vue'
+import { ref, reactive, onMounted } from 'vue'
 import {
   FolderTree,
   Share2,
@@ -17,7 +17,8 @@ import {
   ExternalLink,
   ShieldCheck,
   X,
-  Power
+  Power,
+  Activity
 } from 'lucide-vue-next'
 import { socmedApi } from '../../services/socmedApi'
 
@@ -25,11 +26,12 @@ const loading = ref(true)
 const pillars = ref<any[]>([])
 const accounts = ref<any[]>([])
 
-// Modal State
+// Modal State: Account
 const showAccountModal = ref(false)
 const isEditing = ref(false)
 const savingAccount = ref(false)
 const showToken = ref(false)
+const testingAccountId = ref<number | null>(null)
 
 const accountForm = ref({
   id: null as number | null,
@@ -39,6 +41,20 @@ const accountForm = ref({
   external_id: '',
   access_token: '',
   is_active: true,
+})
+
+// Modal State: Content Pillar CRUD
+const showPillarModal = ref(false)
+const isEditingPillar = ref(false)
+const savingPillar = ref(false)
+const pillarForm = reactive({
+  id: null as number | null,
+  name: '',
+  code: '',
+  description: '',
+  target_quota: 10,
+  color: '#E30613',
+  is_active: true
 })
 
 // Feedback Toast
@@ -52,7 +68,7 @@ function showToast(message: string, type: 'success' | 'error' = 'success') {
   toast.value = { show: true, message, type }
   setTimeout(() => {
     toast.value.show = false
-  }, 4000)
+  }, 4500)
 }
 
 async function loadData() {
@@ -62,8 +78,8 @@ async function loadData() {
       socmedApi.getPillars(),
       socmedApi.getAccounts()
     ])
-    pillars.value = pRes
-    accounts.value = aRes
+    pillars.value = pRes || []
+    accounts.value = aRes || []
   } catch (e: any) {
     console.error('Failed to load master data:', e)
     showToast('Gagal memuat master data.', 'error')
@@ -72,6 +88,9 @@ async function loadData() {
   }
 }
 
+// ==========================================
+// ACCOUNT METHODS
+// ==========================================
 function openCreateModal() {
   isEditing.value = false
   showToken.value = false
@@ -143,6 +162,22 @@ async function saveAccount() {
   }
 }
 
+async function testConnection(acc: any) {
+  testingAccountId.value = acc.id
+  try {
+    const res = await socmedApi.testAccountConnection(acc.id)
+    if (res.connected) {
+      showToast(`${acc.account_name}: ${res.message}`, 'success')
+    } else {
+      showToast(`${acc.account_name}: ${res.message}`, 'error')
+    }
+  } catch (err: any) {
+    showToast(err.response?.data?.message || 'Gagal menguji koneksi API platform.', 'error')
+  } finally {
+    testingAccountId.value = null
+  }
+}
+
 async function toggleActive(acc: any) {
   try {
     await socmedApi.updateAccount(acc.id, {
@@ -169,6 +204,81 @@ async function deleteAccount(acc: any) {
   } catch (e: any) {
     const msg = e.response?.data?.message || 'Gagal menghapus akun.'
     showToast(msg, 'error')
+  }
+}
+
+// ==========================================
+// PILLAR METHODS (CRUD)
+// ==========================================
+function openCreatePillar() {
+  isEditingPillar.value = false
+  pillarForm.id = null
+  pillarForm.name = ''
+  pillarForm.code = ''
+  pillarForm.description = ''
+  pillarForm.target_quota = 10
+  pillarForm.color = '#E30613'
+  pillarForm.is_active = true
+  showPillarModal.value = true
+}
+
+function openEditPillar(pil: any) {
+  isEditingPillar.value = true
+  pillarForm.id = pil.id
+  pillarForm.name = pil.name
+  pillarForm.code = pil.code
+  pillarForm.description = pil.description || ''
+  pillarForm.target_quota = pil.target_quota || 10
+  pillarForm.color = pil.color || '#E30613'
+  pillarForm.is_active = pil.is_active
+  showPillarModal.value = true
+}
+
+async function savePillar() {
+  if (!pillarForm.name.trim() || !pillarForm.code.trim()) {
+    showToast('Nama dan Kode Pillar wajib diisi.', 'error')
+    return
+  }
+  savingPillar.value = true
+  try {
+    if (isEditingPillar.value && pillarForm.id) {
+      await socmedApi.updatePillar(pillarForm.id, {
+        name: pillarForm.name.trim(),
+        code: pillarForm.code.trim().toUpperCase(),
+        description: pillarForm.description.trim(),
+        target_quota: Number(pillarForm.target_quota),
+        color: pillarForm.color,
+        is_active: pillarForm.is_active
+      })
+      showToast('Content Pillar berhasil diperbarui.')
+    } else {
+      await socmedApi.storePillar({
+        name: pillarForm.name.trim(),
+        code: pillarForm.code.trim().toUpperCase(),
+        description: pillarForm.description.trim(),
+        target_quota: Number(pillarForm.target_quota),
+        color: pillarForm.color,
+        is_active: pillarForm.is_active
+      })
+      showToast('Content Pillar baru berhasil ditambahkan.')
+    }
+    showPillarModal.value = false
+    await loadData()
+  } catch (err: any) {
+    showToast(err.response?.data?.message || 'Gagal menyimpan Content Pillar.', 'error')
+  } finally {
+    savingPillar.value = false
+  }
+}
+
+async function deletePillar(pil: any) {
+  if (!confirm(`Hapus atau arsipkan Content Pillar "${pil.name}"?`)) return
+  try {
+    const res = await socmedApi.deletePillar(pil.id)
+    showToast(res.message || 'Pillar berhasil dihapus.')
+    await loadData()
+  } catch (err: any) {
+    showToast(err.response?.data?.message || 'Gagal menghapus Pillar.', 'error')
   }
 }
 
@@ -359,7 +469,7 @@ onMounted(() => {
           </div>
 
           <!-- Actions -->
-          <div class="mt-4 pt-3 border-t border-slate-100 dark:border-slate-700/60 flex items-center justify-between">
+          <div class="mt-4 pt-3 border-t border-slate-100 dark:border-slate-700/60 flex items-center justify-between gap-1">
             <button
               @click="toggleActive(acc)"
               class="text-[11px] font-medium flex items-center space-x-1 transition cursor-pointer"
@@ -371,6 +481,15 @@ onMounted(() => {
             </button>
 
             <div class="flex items-center space-x-1">
+              <button
+                @click="testConnection(acc)"
+                :disabled="testingAccountId === acc.id"
+                class="p-1.5 rounded-lg text-blue-600 dark:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-950/40 transition cursor-pointer"
+                title="Test Validasi Koneksi Token API"
+              >
+                <Activity class="w-3.5 h-3.5" :class="{ 'animate-pulse text-rose-500': testingAccountId === acc.id }" />
+              </button>
+
               <button
                 @click="openEditModal(acc)"
                 class="p-1.5 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 transition cursor-pointer"
@@ -392,16 +511,26 @@ onMounted(() => {
       </div>
     </div>
 
-    <!-- Section 2: Master Content Pillars & Kuota -->
+    <!-- Section 2: Master Content Pillars & Kuota (Dengan CRUD Penuh) -->
     <div class="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs space-y-4">
-      <div>
-        <h2 class="text-sm font-bold text-slate-900 dark:text-white flex items-center space-x-2">
-          <Layers class="w-4 h-4 text-blue-600" />
-          <span>Kategori Content Pillar &amp; Target Kuota Bulanan</span>
-        </h2>
-        <p class="text-xs text-slate-400 mt-0.5">
-          Standar komposisi pillar marketing Kencana berdasarkan panduan strategi resmi
-        </p>
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div>
+          <h2 class="text-sm font-bold text-slate-900 dark:text-white flex items-center space-x-2">
+            <Layers class="w-4 h-4 text-blue-600" />
+            <span>Kategori Content Pillar &amp; Target Kuota Bulanan</span>
+          </h2>
+          <p class="text-xs text-slate-400 mt-0.5">
+            Kelola alokasi kuota bulanan dan kategori pilar pemasaran konten Kencana
+          </p>
+        </div>
+
+        <button
+          @click="openCreatePillar"
+          class="flex items-center space-x-1.5 bg-blue-50 hover:bg-blue-100 dark:bg-blue-950/40 text-blue-700 dark:text-blue-300 py-2 px-3.5 rounded-xl font-bold text-xs transition cursor-pointer"
+        >
+          <Plus class="w-3.5 h-3.5" />
+          <span>+ Tambah Content Pillar</span>
+        </button>
       </div>
 
       <div class="overflow-x-auto">
@@ -414,13 +543,14 @@ onMounted(() => {
               <th class="p-3 text-center">Target Kuota / Bulan</th>
               <th class="p-3 text-center">Warna Label</th>
               <th class="p-3 text-center">Status</th>
+              <th class="p-3 text-right">Aksi</th>
             </tr>
           </thead>
           <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
             <tr v-for="pil in pillars" :key="pil.id" class="hover:bg-slate-50/60 dark:hover:bg-slate-800/40 transition">
               <td class="p-3 font-bold" :style="{ color: pil.color }">{{ pil.name }}</td>
               <td class="p-3 font-mono text-[11px] uppercase">{{ pil.code }}</td>
-              <td class="p-3 text-slate-500 dark:text-slate-400 max-w-sm">{{ pil.description }}</td>
+              <td class="p-3 text-slate-500 dark:text-slate-400 max-w-sm">{{ pil.description || '-' }}</td>
               <td class="p-3 text-center font-bold text-sm text-slate-900 dark:text-white">
                 {{ pil.target_quota }} konten
               </td>
@@ -428,9 +558,28 @@ onMounted(() => {
                 <span class="inline-block w-4 h-4 rounded-full border border-slate-200 shadow-2xs" :style="{ backgroundColor: pil.color }"></span>
               </td>
               <td class="p-3 text-center">
-                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 dark:bg-emerald-950/50 dark:text-emerald-400">
-                  Aktif
+                <span
+                  class="text-[10px] font-bold px-2 py-0.5 rounded-full"
+                  :class="pil.is_active ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-950/50 dark:text-emerald-400' : 'bg-slate-200 text-slate-600'"
+                >
+                  {{ pil.is_active ? 'Aktif' : 'Nonaktif' }}
                 </span>
+              </td>
+              <td class="p-3 text-right space-x-1 whitespace-nowrap">
+                <button
+                  @click="openEditPillar(pil)"
+                  class="p-1.5 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 transition"
+                  title="Edit Target Kuota & Pillar"
+                >
+                  <Edit3 class="w-3.5 h-3.5" />
+                </button>
+                <button
+                  @click="deletePillar(pil)"
+                  class="p-1.5 rounded-lg text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-950/40 transition"
+                  title="Hapus / Arsipkan Pillar"
+                >
+                  <Trash2 class="w-3.5 h-3.5" />
+                </button>
               </td>
             </tr>
           </tbody>
@@ -581,6 +730,75 @@ onMounted(() => {
             <span>{{ savingAccount ? 'Menyimpan...' : 'Simpan Akun' }}</span>
           </button>
         </div>
+      </div>
+    </div>
+
+    <!-- MODAL TAMBAH / EDIT CONTENT PILLAR -->
+    <div
+      v-if="showPillarModal"
+      class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs"
+    >
+      <div class="bg-white dark:bg-slate-900 w-full max-w-md rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xl p-6 space-y-4 text-xs animate-in fade-in zoom-in-95">
+        <div class="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800">
+          <div class="flex items-center space-x-2">
+            <div class="p-2 rounded-xl bg-blue-50 text-blue-600">
+              <Layers class="w-4 h-4" />
+            </div>
+            <div>
+              <h2 class="text-sm font-bold text-slate-900 dark:text-white">
+                {{ isEditingPillar ? 'Edit Content Pillar' : 'Tambah Content Pillar Baru' }}
+              </h2>
+              <p class="text-[11px] text-slate-500">Konfigurasi kuota bulanan dan kategori konten pemasaran</p>
+            </div>
+          </div>
+          <button @click="showPillarModal = false"><X class="w-4 h-4 text-slate-400 hover:text-slate-600" /></button>
+        </div>
+
+        <form @submit.prevent="savePillar" class="space-y-3">
+          <div>
+            <label class="block font-bold text-slate-700 dark:text-slate-300 mb-1">Nama Pillar *</label>
+            <input v-model="pillarForm.name" type="text" placeholder="Mis. Edukasi Baja Ringan" required class="w-full bg-slate-50 dark:bg-slate-800 p-2.5 rounded-xl border text-xs focus:outline-none" />
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block font-bold text-slate-700 dark:text-slate-300 mb-1">Kode Singkatan *</label>
+              <input v-model="pillarForm.code" type="text" placeholder="EDU" required class="w-full bg-slate-50 dark:bg-slate-800 p-2.5 rounded-xl border text-xs font-mono uppercase focus:outline-none" />
+            </div>
+
+            <div>
+              <label class="block font-bold text-slate-700 dark:text-slate-300 mb-1">Target Kuota / Bulan</label>
+              <input v-model.number="pillarForm.target_quota" type="number" min="1" required class="w-full bg-slate-50 dark:bg-slate-800 p-2.5 rounded-xl border text-xs font-bold focus:outline-none" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block font-bold text-slate-700 dark:text-slate-300 mb-1">Warna Label</label>
+            <div class="flex items-center space-x-2">
+              <input v-model="pillarForm.color" type="color" class="w-10 h-9 p-0.5 border rounded-lg cursor-pointer" />
+              <input v-model="pillarForm.color" type="text" class="flex-1 bg-slate-50 dark:bg-slate-800 p-2 rounded-xl border text-xs font-mono" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block font-bold text-slate-700 dark:text-slate-300 mb-1">Deskripsi Strategis</label>
+            <textarea v-model="pillarForm.description" rows="2" placeholder="Fokus konten, objektif, atau pedoman materi..." class="w-full bg-slate-50 dark:bg-slate-800 p-2 rounded-xl border text-xs focus:outline-none"></textarea>
+          </div>
+
+          <div>
+            <label class="flex items-center space-x-2 cursor-pointer pt-1">
+              <input v-model="pillarForm.is_active" type="checkbox" class="w-4 h-4 rounded text-blue-600 focus:ring-blue-500" />
+              <span class="font-bold text-slate-700 dark:text-slate-300">Pillar Aktif Digunakan</span>
+            </label>
+          </div>
+
+          <div class="flex justify-end space-x-2 pt-3 border-t">
+            <button type="button" @click="showPillarModal = false" class="px-4 py-2 border rounded-xl text-slate-600 font-semibold">Batal</button>
+            <button type="submit" :disabled="savingPillar" class="px-5 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-xl font-bold shadow-xs">
+              {{ savingPillar ? 'Menyimpan...' : 'Simpan Pillar' }}
+            </button>
+          </div>
+        </form>
       </div>
     </div>
   </div>

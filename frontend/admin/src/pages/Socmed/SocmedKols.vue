@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { ref, reactive, onMounted } from 'vue'
+import { useRouter } from 'vue-router'
 import {
   Users,
   Plus,
@@ -10,9 +11,14 @@ import {
   Tag,
   CreditCard,
   Edit,
+  Trash2,
+  FileCheck2,
+  MessageCircle,
   X
 } from 'lucide-vue-next'
 import { socmedApi } from '../../services/socmedApi'
+
+const router = useRouter()
 
 const loading = ref(true)
 const kols = ref<any[]>([])
@@ -24,9 +30,26 @@ const filters = reactive({
   page: 1,
 })
 
+// Modal Tambah KOL
 const showCreateModal = ref(false)
 const createSubmitting = ref(false)
 const kolForm = reactive({
+  name: '',
+  username: '',
+  platform: 'instagram',
+  profile_url: '',
+  category: 'Arsitektur & Konstruksi',
+  contact: '',
+  payment_account: '',
+  notes: '',
+  rating: 5.0,
+})
+
+// Modal Edit KOL
+const showEditModal = ref(false)
+const editSubmitting = ref(false)
+const editingKolId = ref<number | null>(null)
+const editForm = reactive({
   name: '',
   username: '',
   platform: 'instagram',
@@ -42,7 +65,7 @@ async function loadKols() {
   loading.value = true
   try {
     const res = await socmedApi.getKols(filters)
-    kols.value = res.data
+    kols.value = res.data || []
   } catch (e) {
     console.error('Failed to load kols:', e)
   } finally {
@@ -78,6 +101,56 @@ async function submitCreate() {
   }
 }
 
+function openEdit(kol: any) {
+  editingKolId.value = kol.id
+  editForm.name = kol.name
+  editForm.username = kol.username
+  editForm.platform = kol.platform
+  editForm.profile_url = kol.profile_url || ''
+  editForm.category = kol.category || 'Arsitektur & Konstruksi'
+  editForm.contact = kol.contact || ''
+  editForm.payment_account = kol.payment_account || ''
+  editForm.notes = kol.notes || ''
+  editForm.rating = Number(kol.rating) || 5.0
+  showEditModal.value = true
+}
+
+async function submitEdit() {
+  if (!editingKolId.value) return
+  editSubmitting.value = true
+  try {
+    await socmedApi.updateKol(editingKolId.value, editForm)
+    showEditModal.value = false
+    loadKols()
+  } catch (e: any) {
+    alert('Gagal mengupdate KOL: ' + (e.response?.data?.message || e.message))
+  } finally {
+    editSubmitting.value = false
+  }
+}
+
+async function handleDelete(kol: any) {
+  if (!confirm(`Hapus KOL "${kol.name}" (@${kol.username}) dari direktori?`)) return
+  try {
+    await socmedApi.deleteKol(kol.id)
+    loadKols()
+  } catch (e: any) {
+    alert(e.response?.data?.message || 'Gagal menghapus KOL.')
+  }
+}
+
+function createContractForKol(kol: any) {
+  router.push({
+    path: '/socmed/endorsements',
+    query: {
+      kol_id: kol.id,
+      kol_name: kol.name,
+      kol_username: kol.username,
+      action: 'new_contract'
+    }
+  })
+}
+
 onMounted(() => {
   loadKols()
 })
@@ -105,7 +178,7 @@ onMounted(() => {
 
       <button
         @click="openCreate"
-        class="flex items-center space-x-2 bg-[#E30613] hover:bg-red-700 text-white px-4 py-2.5 rounded-xl text-xs font-semibold shadow-xs"
+        class="flex items-center space-x-2 bg-[#E30613] hover:bg-red-700 text-white px-4 py-2.5 rounded-xl text-xs font-semibold shadow-xs transition"
       >
         <Plus class="w-4 h-4" />
         <span>+ Tambah KOL Baru</span>
@@ -121,19 +194,32 @@ onMounted(() => {
           @input="loadKols"
           type="text"
           placeholder="Cari nama KOL, username, atau kategori..."
-          class="w-full bg-slate-50 dark:bg-slate-800 text-xs pl-9 pr-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200 focus:outline-hidden"
+          class="w-full bg-slate-50 dark:bg-slate-800 text-xs pl-9 pr-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200 focus:outline-none"
         />
       </div>
 
       <select
         v-model="filters.platform"
         @change="loadKols"
-        class="bg-slate-50 dark:bg-slate-800 text-xs px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 focus:outline-hidden"
+        class="bg-slate-50 dark:bg-slate-800 text-xs px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 focus:outline-none"
       >
         <option value="all">Semua Platform</option>
         <option value="instagram">Instagram</option>
         <option value="tiktok">TikTok</option>
         <option value="youtube">YouTube</option>
+      </select>
+
+      <select
+        v-model="filters.category"
+        @change="loadKols"
+        class="bg-slate-50 dark:bg-slate-800 text-xs px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 focus:outline-none"
+      >
+        <option value="all">Semua Niche / Kategori</option>
+        <option value="Arsitektur">Arsitektur & Konstruksi</option>
+        <option value="Tukang">Tukang & Aplikator</option>
+        <option value="Interior">Interior & Home Decor</option>
+        <option value="Teknik">Edukasi Teknik & Sipil</option>
+        <option value="Lifestyle">Lifestyle & Konten Kreator</option>
       </select>
     </div>
 
@@ -154,115 +240,220 @@ onMounted(() => {
       >
         <div class="space-y-3">
           <div class="flex items-center justify-between">
-            <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-purple-50 text-purple-700">
+            <span class="text-[10px] font-bold uppercase px-2.5 py-0.5 rounded-full bg-purple-50 text-purple-700 dark:bg-purple-950/40 dark:text-purple-300">
               {{ kol.platform }}
             </span>
             <div class="flex items-center space-x-1 text-amber-500 font-bold text-xs">
-              <Star class="w-3.5 h-3.5 fill-current" />
-              <span>{{ kol.rating }}</span>
+              <Star class="w-3.5 h-3.5 fill-amber-500" />
+              <span>{{ kol.rating ? Number(kol.rating).toFixed(1) : '5.0' }}</span>
             </div>
           </div>
 
           <div>
-            <h3 class="font-bold text-base text-slate-900 dark:text-white">{{ kol.name }}</h3>
-            <p class="text-xs text-slate-500 font-medium">{{ kol.username }}</p>
+            <h3 class="font-bold text-sm text-slate-900 dark:text-white line-clamp-1">
+              {{ kol.name }}
+            </h3>
+            <a
+              :href="kol.profile_url || `https://${kol.platform}.com/${kol.username}`"
+              target="_blank"
+              class="text-xs text-purple-600 dark:text-purple-400 font-medium hover:underline inline-flex items-center space-x-1 mt-0.5"
+            >
+              <span>@{{ kol.username }}</span>
+              <ExternalLink class="w-3 h-3" />
+            </a>
           </div>
 
-          <div class="space-y-1.5 text-xs text-slate-600 dark:text-slate-300">
-            <div class="flex items-center space-x-2 text-[11px]">
-              <Tag class="w-3.5 h-3.5 text-slate-400 shrink-0" />
-              <span>{{ kol.category || 'Umum' }}</span>
-            </div>
-            <div v-if="kol.contact" class="flex items-center space-x-2 text-[11px]">
-              <Phone class="w-3.5 h-3.5 text-slate-400 shrink-0" />
-              <span>{{ kol.contact }}</span>
-            </div>
+          <!-- Niche Badge -->
+          <div class="flex items-center space-x-1.5 text-xs text-slate-500">
+            <Tag class="w-3.5 h-3.5 text-slate-400 shrink-0" />
+            <span class="truncate">{{ kol.category || 'Konstruksi & Baja Ringan' }}</span>
           </div>
 
-          <p v-if="kol.notes" class="text-[11px] text-slate-500 bg-slate-50 dark:bg-slate-800 p-2.5 rounded-xl italic line-clamp-2">
+          <!-- Contact WhatsApp / Phone -->
+          <div v-if="kol.contact" class="flex items-center justify-between text-xs text-slate-600 dark:text-slate-300 bg-slate-50 dark:bg-slate-800/60 p-2 rounded-xl">
+            <div class="flex items-center space-x-1.5 truncate">
+              <Phone class="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+              <span class="font-mono text-[11px] truncate">{{ kol.contact }}</span>
+            </div>
+            <a
+              v-if="kol.contact.replace(/\D/g, '')"
+              :href="`https://wa.me/${kol.contact.replace(/\D/g, '').replace(/^0/, '62')}`"
+              target="_blank"
+              class="text-emerald-600 font-bold text-[11px] hover:underline flex items-center space-x-1"
+            >
+              <MessageCircle class="w-3 h-3" />
+              <span>Chat</span>
+            </a>
+          </div>
+
+          <!-- Rekening Transfer / Bank -->
+          <div v-if="kol.payment_account" class="flex items-center space-x-1.5 text-[11px] text-slate-500">
+            <CreditCard class="w-3.5 h-3.5 text-slate-400 shrink-0" />
+            <span class="truncate font-mono">{{ kol.payment_account }}</span>
+          </div>
+
+          <!-- Notes -->
+          <p v-if="kol.notes" class="text-[11px] text-slate-400 line-clamp-2 italic">
             "{{ kol.notes }}"
           </p>
         </div>
 
-        <div class="pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs">
-          <span class="text-[11px] text-slate-400">
-            {{ kol.endorsements_count || 0 }}x Kerja Sama
-          </span>
-
-          <a
-            v-if="kol.profile_url"
-            :href="kol.profile_url"
-            target="_blank"
-            class="flex items-center space-x-1 text-purple-600 hover:underline font-semibold text-[11px]"
+        <!-- Action Buttons -->
+        <div class="pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2">
+          <button
+            @click="createContractForKol(kol)"
+            class="flex-1 flex items-center justify-center space-x-1.5 bg-purple-50 hover:bg-purple-100 dark:bg-purple-950/40 text-purple-700 dark:text-purple-300 py-1.5 px-3 rounded-xl font-bold text-xs transition"
           >
-            <span>Buka Profil</span>
-            <ExternalLink class="w-3.5 h-3.5" />
-          </a>
+            <FileCheck2 class="w-3.5 h-3.5" />
+            <span>Buat Kontrak</span>
+          </button>
+
+          <button
+            @click="openEdit(kol)"
+            class="p-2 rounded-xl text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800 transition"
+            title="Edit Profil KOL"
+          >
+            <Edit class="w-3.5 h-3.5" />
+          </button>
+
+          <button
+            @click="handleDelete(kol)"
+            class="p-2 rounded-xl text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-950/40 transition"
+            title="Hapus KOL"
+          >
+            <Trash2 class="w-3.5 h-3.5" />
+          </button>
         </div>
       </div>
     </div>
 
-    <!-- Modal Buat KOL Baru -->
+    <!-- MODAL TAMBAH KOL -->
     <div v-if="showCreateModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs">
-      <div class="bg-white dark:bg-slate-900 w-full max-w-lg rounded-2xl border shadow-xl p-6 space-y-4 text-xs">
-        <h2 class="text-sm font-bold text-slate-900 dark:text-white flex items-center space-x-2">
-          <Users class="w-4 h-4 text-purple-600" />
-          <span>Tambah Profil KOL Baru</span>
-        </h2>
-
-        <div class="grid grid-cols-2 gap-3">
-          <div>
-            <label class="block font-semibold mb-1">Nama Lengkap / Talent *</label>
-            <input v-model="kolForm.name" type="text" placeholder="Mis. Mitrabangun Arsitektur" class="w-full bg-slate-50 p-2.5 rounded-xl border text-xs" />
-          </div>
-          <div>
-            <label class="block font-semibold mb-1">Username / Handle *</label>
-            <input v-model="kolForm.username" type="text" placeholder="@mitrabangun" class="w-full bg-slate-50 p-2.5 rounded-xl border text-xs" />
-          </div>
+      <div class="bg-white dark:bg-slate-900 w-full max-w-md rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xl p-6 space-y-4 text-xs">
+        <div class="flex items-center justify-between pb-2 border-b">
+          <h2 class="text-sm font-bold text-slate-900 dark:text-white">Tambah KOL Baru</h2>
+          <button @click="showCreateModal = false"><X class="w-4 h-4 text-slate-400" /></button>
         </div>
 
-        <div class="grid grid-cols-2 gap-3">
+        <form @submit.prevent="submitCreate" class="space-y-3">
           <div>
-            <label class="block font-semibold mb-1">Platform Utama *</label>
-            <select v-model="kolForm.platform" class="w-full bg-slate-50 p-2.5 rounded-xl border text-xs">
-              <option value="instagram">Instagram</option>
-              <option value="tiktok">TikTok</option>
-              <option value="youtube">YouTube</option>
-            </select>
+            <label class="block text-slate-700 font-bold mb-1">Nama Lengkap / Channel *</label>
+            <input v-model="kolForm.name" type="text" placeholder="Mis. Mitrabangun Arsitektur" required class="w-full bg-slate-50 p-2 rounded-lg border text-xs" />
           </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-slate-700 font-bold mb-1">Username *</label>
+              <input v-model="kolForm.username" type="text" placeholder="mitrabangun" required class="w-full bg-slate-50 p-2 rounded-lg border text-xs" />
+            </div>
+            <div>
+              <label class="block text-slate-700 font-bold mb-1">Platform Utama</label>
+              <select v-model="kolForm.platform" class="w-full bg-slate-50 p-2 rounded-lg border text-xs">
+                <option value="instagram">Instagram</option>
+                <option value="tiktok">TikTok</option>
+                <option value="youtube">YouTube</option>
+              </select>
+            </div>
+          </div>
+
           <div>
-            <label class="block font-semibold mb-1">Kategori / Niche</label>
-            <input v-model="kolForm.category" type="text" placeholder="Arsitektur, DIY, Home Living" class="w-full bg-slate-50 p-2.5 rounded-xl border text-xs" />
+            <label class="block text-slate-700 font-bold mb-1">Kategori / Niche</label>
+            <input v-model="kolForm.category" type="text" placeholder="Mis. Arsitektur, Tukang Baja Ringan" class="w-full bg-slate-50 p-2 rounded-lg border text-xs" />
           </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-slate-700 font-bold mb-1">Kontak WhatsApp</label>
+              <input v-model="kolForm.contact" type="text" placeholder="08123456789" class="w-full bg-slate-50 p-2 rounded-lg border text-xs" />
+            </div>
+            <div>
+              <label class="block text-slate-700 font-bold mb-1">Rating Kerja Sama</label>
+              <input v-model.number="kolForm.rating" type="number" step="0.1" min="1" max="5" class="w-full bg-slate-50 p-2 rounded-lg border text-xs" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-slate-700 font-bold mb-1">Rekening Pembayaran</label>
+            <input v-model="kolForm.payment_account" type="text" placeholder="BCA 12345678 a.n Mitrabangun" class="w-full bg-slate-50 p-2 rounded-lg border text-xs" />
+          </div>
+
+          <div>
+            <label class="block text-slate-700 font-bold mb-1">Catatan Tambahan</label>
+            <textarea v-model="kolForm.notes" rows="2" placeholder="Catatan karakter konten, rate normal, atau syarat kerja sama" class="w-full bg-slate-50 p-2 rounded-lg border text-xs"></textarea>
+          </div>
+
+          <div class="flex justify-end space-x-2 pt-2 border-t">
+            <button type="button" @click="showCreateModal = false" class="px-4 py-2 border rounded-xl text-slate-600 font-semibold">Batal</button>
+            <button type="submit" :disabled="createSubmitting" class="px-4 py-2 bg-[#E30613] hover:bg-red-700 text-white rounded-xl font-bold">
+              {{ createSubmitting ? 'Menyimpan...' : 'Simpan' }}
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- MODAL EDIT KOL -->
+    <div v-if="showEditModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs">
+      <div class="bg-white dark:bg-slate-900 w-full max-w-md rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xl p-6 space-y-4 text-xs">
+        <div class="flex items-center justify-between pb-2 border-b">
+          <h2 class="text-sm font-bold text-slate-900 dark:text-white">Edit Profil KOL</h2>
+          <button @click="showEditModal = false"><X class="w-4 h-4 text-slate-400" /></button>
         </div>
 
-        <div>
-          <label class="block font-semibold mb-1">URL Profil</label>
-          <input v-model="kolForm.profile_url" type="url" placeholder="https://instagram.com/mitrabangun" class="w-full bg-slate-50 p-2.5 rounded-xl border text-xs" />
-        </div>
-
-        <div class="grid grid-cols-2 gap-3">
+        <form @submit.prevent="submitEdit" class="space-y-3">
           <div>
-            <label class="block font-semibold mb-1">Kontak (WhatsApp / Email)</label>
-            <input v-model="kolForm.contact" type="text" placeholder="+62812... / email@..." class="w-full bg-slate-50 p-2.5 rounded-xl border text-xs" />
+            <label class="block text-slate-700 font-bold mb-1">Nama Lengkap / Channel *</label>
+            <input v-model="editForm.name" type="text" required class="w-full bg-slate-50 p-2 rounded-lg border text-xs" />
           </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-slate-700 font-bold mb-1">Username *</label>
+              <input v-model="editForm.username" type="text" required class="w-full bg-slate-50 p-2 rounded-lg border text-xs" />
+            </div>
+            <div>
+              <label class="block text-slate-700 font-bold mb-1">Platform Utama</label>
+              <select v-model="editForm.platform" class="w-full bg-slate-50 p-2 rounded-lg border text-xs">
+                <option value="instagram">Instagram</option>
+                <option value="tiktok">TikTok</option>
+                <option value="youtube">YouTube</option>
+              </select>
+            </div>
+          </div>
+
           <div>
-            <label class="block font-semibold mb-1">Rating Historis (1 - 5)</label>
-            <input v-model.number="kolForm.rating" type="number" step="0.1" min="1" max="5" class="w-full bg-slate-50 p-2.5 rounded-xl border text-xs" />
+            <label class="block text-slate-700 font-bold mb-1">Kategori / Niche</label>
+            <input v-model="editForm.category" type="text" class="w-full bg-slate-50 p-2 rounded-lg border text-xs" />
           </div>
-        </div>
 
-        <div>
-          <label class="block font-semibold mb-1">Catatan Tambahan &amp; Rekening Pembayaran</label>
-          <textarea v-model="kolForm.notes" rows="2" placeholder="Catatan gaya konten, reputasi, atau info rekening..." class="w-full bg-slate-50 p-2 rounded-xl border text-xs"></textarea>
-        </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-slate-700 font-bold mb-1">Kontak WhatsApp</label>
+              <input v-model="editForm.contact" type="text" class="w-full bg-slate-50 p-2 rounded-lg border text-xs" />
+            </div>
+            <div>
+              <label class="block text-slate-700 font-bold mb-1">Rating</label>
+              <input v-model.number="editForm.rating" type="number" step="0.1" min="1" max="5" class="w-full bg-slate-50 p-2 rounded-lg border text-xs" />
+            </div>
+          </div>
 
-        <div class="flex justify-end space-x-2 pt-2">
-          <button @click="showCreateModal = false" class="px-4 py-2 rounded-xl text-slate-600 font-semibold">Batal</button>
-          <button @click="submitCreate" :disabled="createSubmitting" class="bg-[#E30613] text-white px-5 py-2 rounded-xl font-semibold">
-            Simpan KOL
-          </button>
-        </div>
+          <div>
+            <label class="block text-slate-700 font-bold mb-1">Rekening Pembayaran</label>
+            <input v-model="editForm.payment_account" type="text" class="w-full bg-slate-50 p-2 rounded-lg border text-xs" />
+          </div>
+
+          <div>
+            <label class="block text-slate-700 font-bold mb-1">Catatan Tambahan</label>
+            <textarea v-model="editForm.notes" rows="2" class="w-full bg-slate-50 p-2 rounded-lg border text-xs"></textarea>
+          </div>
+
+          <div class="flex justify-end space-x-2 pt-2 border-t">
+            <button type="button" @click="showEditModal = false" class="px-4 py-2 border rounded-xl text-slate-600 font-semibold">Batal</button>
+            <button type="submit" :disabled="editSubmitting" class="px-4 py-2 bg-purple-600 hover:bg-purple-700 text-white rounded-xl font-bold">
+              {{ editSubmitting ? 'Memperbarui...' : 'Simpan Perubahan' }}
+            </button>
+          </div>
+        </form>
       </div>
     </div>
   </div>

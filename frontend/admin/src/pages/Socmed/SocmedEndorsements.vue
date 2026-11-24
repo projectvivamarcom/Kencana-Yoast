@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { ref, reactive, onMounted, onUnmounted, computed, watch, nextTick } from 'vue'
+import { useRoute } from 'vue-router'
 import {
   Flame,
   Plus,
@@ -36,6 +37,8 @@ import {
 } from 'lucide-vue-next'
 import { socmedApi } from '../../services/socmedApi'
 
+const route = useRoute()
+
 // Main Tabs
 const activeTab = ref<'plans' | 'meetings' | 'contracts'>('plans')
 
@@ -49,6 +52,58 @@ const plans = ref<any[]>([])
 const kols = ref<any[]>([])
 
 const currentMonth = ref(new Date().toISOString().substring(0, 7))
+
+// ==========================================
+// EXECUTIVE BUDGET TRACKER
+// ==========================================
+const monthlyBudgetLimit = ref(50000000)
+
+const totalBudgetContracted = computed(() => {
+  return plans.value.reduce((acc, curr) => acc + (Number(curr.rate) || 0), 0)
+})
+
+const totalBudgetPaid = computed(() => {
+  return plans.value.reduce((acc, curr) => {
+    if (['dibayar', 'tayang', 'selesai'].includes(curr.status)) {
+      return acc + (Number(curr.net_to_kol) || Number(curr.rate) || 0)
+    }
+    return acc
+  }, 0)
+})
+
+const remainingBudget = computed(() => {
+  return Math.max(0, monthlyBudgetLimit.value - totalBudgetContracted.value)
+})
+
+const budgetPercentUsed = computed(() => {
+  if (monthlyBudgetLimit.value <= 0) return 0
+  return Math.min(100, Math.round((totalBudgetContracted.value / monthlyBudgetLimit.value) * 100))
+})
+
+// Google Calendar 1-Click Sync Helper
+function addToGoogleCalendar(m: any) {
+  const start = m.meeting_date ? new Date(m.meeting_date) : new Date()
+  const durationMin = m.duration_minutes || 45
+  const end = new Date(start.getTime() + durationMin * 60 * 1000)
+
+  const formatGCalDate = (d: Date) => {
+    return d.toISOString().replace(/-|:|\.\d\d\d/g, "")
+  }
+
+  const title = encodeURIComponent(m.title || `Meeting Selebgram: ${m.kol?.name || 'KOL'}`)
+  const dates = `${formatGCalDate(start)}/${formatGCalDate(end)}`
+  const details = encodeURIComponent(
+    `Meeting Bersama: ${m.kol?.name || 'KOL'} (@${m.kol?.username || '-'})\n` +
+    `Internal Kencana: ${m.internal_attendees || '-'}\n` +
+    `Peserta Eksternal: ${m.external_attendees || '-'}\n` +
+    `Catatan / Agenda: ${m.notes || '-'}\n\n` +
+    `Link / Lokasi: ${m.location_or_link || '-'}`
+  )
+  const location = encodeURIComponent(m.location_or_link || (m.platform_type === 'online' ? 'Google Meet' : 'Kantor PT Kencana Maju Bersama'))
+
+  const gcalUrl = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${title}&dates=${dates}&details=${details}&location=${location}`
+  window.open(gcalUrl, '_blank')
+}
 
 // ==========================================
 // 1. ENDORSEMENT PLANS STATE
@@ -1724,6 +1779,15 @@ onMounted(() => {
   window.addEventListener('keydown', handleContractPrintKeydown)
   window.addEventListener('beforeprint', handleBeforePrint)
   window.addEventListener('afterprint', handleAfterPrint)
+
+  // Auto-route from KOL List: "Buat Kontrak" shortcut
+  if (route.query.action === 'new_contract') {
+    activeTab.value = 'contracts'
+    const targetKolId = route.query.kol_id ? Number(route.query.kol_id) : null
+    setTimeout(() => {
+      openCreateContract('MOU', targetKolId ? { kol_id: targetKolId } : undefined)
+    }, 400)
+  }
 })
 
 onUnmounted(() => {
@@ -1833,6 +1897,78 @@ onUnmounted(() => {
     <!-- TAB 1: RENCANA ENDORSEMENT -->
     <!-- ======================================================== -->
     <div v-if="activeTab === 'plans'" class="space-y-6">
+      <!-- Executive Budget Tracker Widget -->
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-5 shadow-xs space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="flex items-center space-x-2.5">
+            <div class="p-2 rounded-xl bg-red-50 text-[#E30613] dark:bg-red-950/40">
+              <DollarSign class="w-5 h-5" />
+            </div>
+            <div>
+              <h3 class="text-sm font-bold text-slate-900 dark:text-white">
+                Executive Endorsement Budget Tracker
+              </h3>
+              <p class="text-[11px] text-slate-500">
+                Monitoring plafon pengeluaran endorsement &amp; realisasi bayar netto KOL periode {{ currentMonth }}
+              </p>
+            </div>
+          </div>
+          <div class="flex items-center space-x-2 text-xs">
+            <span class="text-slate-500 font-medium">Batas Plafon Bulanan:</span>
+            <div class="relative flex items-center">
+              <span class="absolute left-2.5 text-slate-400 font-bold text-xs">Rp</span>
+              <input
+                v-model.number="monthlyBudgetLimit"
+                type="number"
+                step="5000000"
+                class="w-36 pl-8 pr-2 py-1 rounded-lg border border-slate-200 dark:border-slate-700 font-bold text-slate-800 dark:text-white bg-slate-50 dark:bg-slate-800 text-xs focus:outline-hidden"
+              />
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+          <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-100 dark:border-slate-800">
+            <span class="text-[11px] font-semibold text-slate-400">Total Plafon Anggaran</span>
+            <p class="text-base font-extrabold text-slate-900 dark:text-white mt-1">{{ formatCurrency(monthlyBudgetLimit) }}</p>
+            <span class="text-[10px] text-slate-400">Target Bulanan Kencana</span>
+          </div>
+
+          <div class="p-3.5 rounded-xl bg-purple-50/70 dark:bg-purple-950/20 border border-purple-100 dark:border-purple-900/40">
+            <span class="text-[11px] font-semibold text-purple-700 dark:text-purple-300">Total Terkontrak (Gross)</span>
+            <p class="text-base font-extrabold text-purple-900 dark:text-purple-100 mt-1">{{ formatCurrency(totalBudgetContracted) }}</p>
+            <span class="text-[10px] text-purple-600/80">{{ budgetPercentUsed }}% dari Plafon Bulanan</span>
+          </div>
+
+          <div class="p-3.5 rounded-xl bg-emerald-50/70 dark:bg-emerald-950/20 border border-emerald-100 dark:border-emerald-900/40">
+            <span class="text-[11px] font-semibold text-emerald-700 dark:text-emerald-300">Sudah Direalisasikan (Netto)</span>
+            <p class="text-base font-extrabold text-emerald-900 dark:text-emerald-100 mt-1">{{ formatCurrency(totalBudgetPaid) }}</p>
+            <span class="text-[10px] text-emerald-600/80">Termin Terbayar + PPh 2.5%</span>
+          </div>
+
+          <div class="p-3.5 rounded-xl border" :class="remainingBudget > 0 ? 'bg-amber-50/70 dark:bg-amber-950/20 border-amber-100 dark:border-amber-900/40 text-amber-900' : 'bg-red-50 dark:bg-red-950/20 border-red-200 text-red-900'">
+            <span class="text-[11px] font-semibold" :class="remainingBudget > 0 ? 'text-amber-700 dark:text-amber-300' : 'text-red-700 dark:text-red-300'">Sisa Plafon Anggaran</span>
+            <p class="text-base font-extrabold mt-1" :class="remainingBudget > 0 ? 'text-amber-900 dark:text-amber-100' : 'text-red-900 dark:text-red-100'">{{ formatCurrency(remainingBudget) }}</p>
+            <span class="text-[10px]" :class="remainingBudget > 0 ? 'text-amber-600/80' : 'text-red-600/80'">{{ remainingBudget > 0 ? 'Aman untuk ekspansi KOL baru' : 'Overbudget!' }}</span>
+          </div>
+        </div>
+
+        <!-- Budget Progress Bar -->
+        <div class="space-y-1.5 pt-1">
+          <div class="flex items-center justify-between text-[11px] font-medium text-slate-500">
+            <span>Tingkat Penyerapan Plafon Anggaran</span>
+            <span class="font-bold text-slate-800 dark:text-slate-200">{{ budgetPercentUsed }}% Terpakai</span>
+          </div>
+          <div class="w-full bg-slate-100 dark:bg-slate-800 rounded-full h-2 overflow-hidden">
+            <div
+              class="h-full rounded-full transition-all duration-500"
+              :class="budgetPercentUsed > 90 ? 'bg-red-500' : (budgetPercentUsed > 70 ? 'bg-amber-500' : 'bg-[#E30613]')"
+              :style="{ width: `${budgetPercentUsed}%` }"
+            ></div>
+          </div>
+        </div>
+      </div>
+
       <!-- Funnel Status Guide Bar -->
       <div class="p-4 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs flex flex-wrap items-center justify-between gap-2 text-[11px] font-medium text-slate-500">
         <div class="flex items-center space-x-1 text-slate-700 dark:text-slate-300 font-bold">
@@ -1937,11 +2073,21 @@ onUnmounted(() => {
                   {{ formatCurrency(plan.net_to_kol) }}
                 </td>
 
-                <!-- Status -->
+                <!-- Status & SOW SLA Alerts -->
                 <td class="p-3.5">
-                  <span class="text-[10.5px] font-bold px-2 py-1 rounded-lg border" :class="getPlanBadge(plan.status).color">
-                    {{ getPlanBadge(plan.status).text }}
-                  </span>
+                  <div class="space-y-1.5">
+                    <span class="text-[10.5px] font-bold px-2 py-1 rounded-lg border block text-center" :class="getPlanBadge(plan.status).color">
+                      {{ getPlanBadge(plan.status).text }}
+                    </span>
+                    <div
+                      v-if="['acc', 'dibayar'].includes(plan.status)"
+                      class="px-2 py-0.5 rounded bg-amber-50 border border-amber-200 text-amber-800 font-semibold text-[10px] flex items-center space-x-1"
+                      title="SOW Klausul 3: Preview konten & draft video wajib diserahkan maksimal H-2 sebelum tanggal tayang"
+                    >
+                      <AlertCircle class="w-3 h-3 text-amber-600 shrink-0" />
+                      <span>H-2: Menunggu Draft Video</span>
+                    </div>
+                  </div>
                 </td>
 
                 <!-- Actions per Workflow Step -->
@@ -2140,14 +2286,25 @@ onUnmounted(() => {
           </div>
 
           <!-- Card Actions -->
-          <div class="pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs">
-            <button
-              @click="openMoM(m)"
-              class="px-3 py-1.5 rounded-xl bg-amber-50 text-amber-800 hover:bg-amber-100 font-bold border border-amber-200 flex items-center space-x-1"
-            >
-              <Check class="w-3.5 h-3.5" />
-              <span>{{ m.notes ? 'Edit Notulen / MoM' : '+ Isi Notulen (MoM)' }}</span>
-            </button>
+          <div class="pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs flex-wrap gap-2">
+            <div class="flex items-center space-x-2">
+              <button
+                @click="openMoM(m)"
+                class="px-3 py-1.5 rounded-xl bg-amber-50 text-amber-800 hover:bg-amber-100 font-bold border border-amber-200 flex items-center space-x-1"
+              >
+                <Check class="w-3.5 h-3.5" />
+                <span>{{ m.notes ? 'Edit Notulen / MoM' : '+ Isi Notulen (MoM)' }}</span>
+              </button>
+
+              <button
+                @click="addToGoogleCalendar(m)"
+                class="px-2.5 py-1.5 rounded-xl bg-blue-50 text-blue-700 hover:bg-blue-100 font-bold border border-blue-200 flex items-center space-x-1"
+                title="Sinkronkan jadwal meeting ke Google Calendar"
+              >
+                <Calendar class="w-3.5 h-3.5 text-blue-600" />
+                <span>+ Google Calendar</span>
+              </button>
+            </div>
 
             <div class="flex items-center space-x-1.5">
               <button

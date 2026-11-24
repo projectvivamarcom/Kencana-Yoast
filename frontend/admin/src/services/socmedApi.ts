@@ -126,6 +126,11 @@ export const socmedApi = {
     return res.data
   },
 
+  async deleteKol(id: number | string) {
+    const res = await laravelClient.delete(`/admin/socmed/kols/${id}`)
+    return res.data
+  },
+
   async getEndorsements(params: any = {}) {
     const res = await laravelClient.get('/admin/socmed/endorsements', { params })
     return res.data.data
@@ -289,9 +294,43 @@ export const socmedApi = {
     return res.data.data
   },
 
+  async storePillar(payload: {
+    name: string
+    code: string
+    description?: string
+    target_quota: number
+    color: string
+    is_active?: boolean
+  }) {
+    const res = await laravelClient.post('/admin/socmed/pillars', payload)
+    return res.data
+  },
+
+  async updatePillar(id: number | string, payload: {
+    name?: string
+    code?: string
+    description?: string
+    target_quota?: number
+    color?: string
+    is_active?: boolean
+  }) {
+    const res = await laravelClient.put(`/admin/socmed/pillars/${id}`, payload)
+    return res.data
+  },
+
+  async deletePillar(id: number | string) {
+    const res = await laravelClient.delete(`/admin/socmed/pillars/${id}`)
+    return res.data
+  },
+
   async getAccounts() {
     const res = await laravelClient.get('/admin/socmed/accounts')
     return res.data.data
+  },
+
+  async testAccountConnection(id: number | string) {
+    const res = await laravelClient.post(`/admin/socmed/accounts/${id}/test-connection`)
+    return res.data
   },
 
   async storeAccount(payload: {
