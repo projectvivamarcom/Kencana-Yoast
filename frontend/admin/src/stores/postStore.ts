@@ -248,6 +248,26 @@ export const usePostStore = defineStore('posts', {
       }
       this.filters.page = 1
     },
+    // Real-time check and auto-promote scheduled posts when time has passed
+    async checkAndPromoteScheduledPosts() {
+      const now = Date.now()
+      let hasChanges = false
+      this.posts.forEach((post) => {
+        if (post.status === 'Scheduled') {
+          // If publishedAt exists and has arrived/passed, transition to Published
+          const targetTime = post.publishedAt ? new Date(post.publishedAt).getTime() : NaN
+          if (!isNaN(targetTime) && targetTime <= now) {
+            post.status = 'Published'
+            hasChanges = true
+          }
+        }
+      })
+      if (hasChanges) {
+        // Trigger a fresh fetch from Laravel which runs the auto-publish query on DB and loads fresh state
+        await this.fetchPosts(true)
+      }
+      return hasChanges
+    },
     // Fetch articles from Laravel API (with fallback)
     async fetchPosts(force = false) {
       if (this.isLoaded && !force) return
@@ -278,14 +298,16 @@ export const usePostStore = defineStore('posts', {
       )
 
       let statusCapitalized: Post['status'] = 'Published'
-      if (rawStatus === 'scheduled' || rawStatus === 'future' || isFutureDate) {
-        statusCapitalized = 'Scheduled'
+      if (rawStatus === 'scheduled' || rawStatus === 'future') {
+        statusCapitalized = isFutureDate ? 'Scheduled' : 'Published'
       } else if (rawStatus === 'draft') {
         statusCapitalized = 'Draft'
       } else if (rawStatus === 'pending review') {
         statusCapitalized = 'Pending Review'
       } else if (rawStatus === 'archived') {
         statusCapitalized = 'Archived'
+      } else if (isFutureDate) {
+        statusCapitalized = 'Scheduled'
       } else {
         statusCapitalized = 'Published'
       }
@@ -297,7 +319,8 @@ export const usePostStore = defineStore('posts', {
       if (!formattedDate && item.published_at) {
         try {
           const d = new Date(item.published_at)
-          formattedDate = `${d.getFullYear()}/${String(d.getMonth() + 1).padStart(2, '0')}/${String(d.getDate()).padStart(2, '0')}`
+          const pad = (n: number) => String(n).padStart(2, '0')
+          formattedDate = `${d.getFullYear()}/${pad(d.getMonth() + 1)}/${pad(d.getDate())} at ${pad(d.getHours())}:${pad(d.getMinutes())}`
         } catch {
           formattedDate = '2026/09/16'
         }
@@ -323,6 +346,7 @@ export const usePostStore = defineStore('posts', {
         robotsMeta: 'index, follow',
         indexStatus: 'Indexed',
         date: formattedDate || '2026/09/16 at 10:00 am',
+        publishedAt: item.published_at || null,
         status: statusCapitalized,
         content: item.content || '',
         contentEn: item.content_en || '',
@@ -513,6 +537,100 @@ export const usePostStore = defineStore('posts', {
           ...this.posts[idx],
           ...updated,
           indexStatus: updated.robotsMeta ? (updated.robotsMeta.includes('noindex') ? 'Noindex' : 'Indexed') : this.posts[idx].indexStatus
+        }
+      }
+    },
+
+    async reschedulePost(id: number, newDateStr: string, newStandardDatetime: string) {
+      const idx = this.posts.findIndex((p) => p.id === id)
+      if (idx !== -1) {
+        const isFuture = new Date(newStandardDatetime.replace(' ', 'T')).getTime() > Date.now()
+        const newStatus: Post['status'] = isFuture ? 'Scheduled' : 'Published'
+        this.posts[idx].date = newDateStr
+        this.posts[idx].publishedAt = newStandardDatetime
+        this.posts[idx].status = newStatus
+
+        try {
+          await laravelClient.put(`/articles/${id}`, {
+            published_at: newStandardDatetime,
+            date_published: newDateStr,
+            status: newStatus.toLowerCase()
+          })
+          await this.fetchPosts(true)
+        } catch (e) {
+          console.warn('Failed to sync reschedule to backend:', e)
+        }
+      }
+    },
+
+    async cancelSchedule(id: number) {
+      const idx = this.posts.findIndex((p) => p.id === id)
+      if (idx !== -1) {
+        this.posts[idx].status = 'Draft'
+        this.posts[idx].publishedAt = null
+        this.posts[idx].robotsMeta = 'noindex, follow'
+        this.posts[idx].indexStatus = 'Noindex'
+
+        try {
+          await laravelClient.put(`/articles/${id}`, {
+            status: 'draft',
+            robots_index: 'noindex',
+            robots_follow: 'follow'
+          })
+          await this.fetchPosts(true)
+        } catch (e) {
+          console.warn('Failed to sync cancel schedule to backend:', e)
+        }
+      }
+    },
+
+    async publishNow(id: number) {
+      const idx = this.posts.findIndex((p) => p.id === id)
+      if (idx !== -1) {
+        const post = this.posts[idx]
+        const now = new Date()
+        const pad2 = (n: number) => String(n).padStart(2, '0')
+        const nowStandard = `${now.getFullYear()}-${pad2(now.getMonth() + 1)}-${pad2(now.getDate())} ${pad2(now.getHours())}:${pad2(now.getMinutes())}:00`
+        const INDO_MONTHS = [
+          'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni',
+          'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'
+        ]
+        const nowDisplay = `${now.getDate()} ${INDO_MONTHS[now.getMonth()]} ${now.getFullYear()} pukul ${pad2(now.getHours())}:${pad2(now.getMinutes())} WIB`
+
+        this.posts[idx].status = 'Published'
+        this.posts[idx].date = nowDisplay
+        this.posts[idx].publishedAt = nowStandard
+        this.posts[idx].robotsMeta = 'index, follow'
+        this.posts[idx].indexStatus = 'Indexed'
+
+        try {
+          await laravelClient.put(`/articles/${id}`, {
+            published_at: nowStandard,
+            date_published: nowDisplay,
+            status: 'published'
+          })
+          await this.fetchPosts(true)
+        } catch (e: any) {
+          // If 404 or backend hasn't stored it yet (e.g. was a client-side draft), create it via POST
+          try {
+            await laravelClient.post('/articles', {
+              title: post.title,
+              title_en: post.titleEn || '',
+              slug: post.slug,
+              content: post.content || '',
+              status: 'published',
+              published_at: nowStandard,
+              date_published: nowDisplay,
+              category: post.categories?.[0] || 'Branding',
+              image: post.featuredImage || '',
+              seo_title: post.seoTitle || post.title,
+              meta_description: post.metaDescription || '',
+              focus_keyword: post.focusKeyword || ''
+            })
+            await this.fetchPosts(true)
+          } catch (createErr) {
+            console.warn('Could not create article during publishNow:', createErr)
+          }
         }
       }
     },

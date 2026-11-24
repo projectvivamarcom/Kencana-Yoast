@@ -313,6 +313,8 @@ export function usePostEditor(initialPostId?: number) {
         twitter_image: twitterImage.value,
         translated_at: translatedAt.value
       })
+      // Immediately refresh post store with fresh server data & updated statuses
+      await postStore.fetchPosts(true)
     } catch (e: any) {
       isSaving.value = false
       const errorMsg = e.response?.data?.message || e.message || 'Gagal menyimpan ke server'
@@ -420,6 +422,8 @@ export function usePostEditor(initialPostId?: number) {
         twitter_image: twitterImage.value,
         translated_at: translatedAt.value
       })
+      // Immediately refresh post store with fresh server data & updated statuses
+      await postStore.fetchPosts(true)
     } catch (e: any) {
       isSaving.value = false
       const errorMsg = e.response?.data?.message || e.message || 'Gagal menyimpan draf ke server'
@@ -522,6 +526,8 @@ export function usePostEditor(initialPostId?: number) {
         twitter_image: twitterImage.value,
         translated_at: translatedAt.value
       })
+      // Immediately refresh post store with fresh server data & updated statuses
+      await postStore.fetchPosts(true)
     } catch (e: any) {
       isSaving.value = false
       const errorMsg = e.response?.data?.message || e.message || 'Gagal memperbarui artikel di server'

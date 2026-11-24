@@ -29,7 +29,13 @@ Route::prefix('v1')->group(function () {
 
     // Public Content Endpoints (Nuxt Public Website)
     Route::get('/public/articles', function () {
-        $articles = \App\Models\Article::whereIn('status', ['published', 'Published', 'scheduled'])
+        // Auto-publish scheduled articles whose time has arrived
+        \App\Models\Article::where('status', 'scheduled')
+            ->whereNotNull('published_at')
+            ->where('published_at', '<=', now())
+            ->update(['status' => 'published']);
+
+        $articles = \App\Models\Article::whereIn('status', ['published', 'Published'])
             ->select([
                 'id', 'slug', 'title', 'title_en', 'excerpt', 'excerpt_en', 'category', 'author',
                 'image', 'read_time', 'published_at', 'created_at',
@@ -223,6 +229,12 @@ Route::prefix('v1')->group(function () {
 
         // Articles Endpoints (Protected with RBAC)
         Route::get('/articles', function (Request $request) {
+            // Auto-publish scheduled articles whose time has arrived
+            \App\Models\Article::where('status', 'scheduled')
+                ->whereNotNull('published_at')
+                ->where('published_at', '<=', now())
+                ->update(['status' => 'published']);
+
             $query = \App\Models\Article::query();
 
             if ($request->has('status') && $request->status !== 'all') {

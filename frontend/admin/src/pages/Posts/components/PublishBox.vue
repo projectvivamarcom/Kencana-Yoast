@@ -207,6 +207,15 @@ const setPresetSlot = (time: string) => {
   selectedTime.value = time
 }
 
+const handleMainButtonClick = () => {
+  if (isTargetInFuture.value) {
+    emit('update:status', 'Scheduled')
+  } else {
+    emit('update:status', 'Published')
+  }
+  emit('publish')
+}
+
 const formattedPreview = computed(() => {
   return formatPublishString(selectedDate.value, selectedTime.value)
 })
@@ -498,11 +507,11 @@ const formattedPreview = computed(() => {
 
         <button
           type="button"
-          @click="emit('publish')"
+          @click="handleMainButtonClick"
           :disabled="isSaving"
           class="bg-[#2271b1] hover:bg-[#135e96] text-white text-[13px] font-medium px-4 py-1.5 rounded-[3px] border border-[#2271b1] shadow-2xs cursor-pointer disabled:opacity-50 transition-colors"
         >
-          {{ isSaving ? 'Saving...' : (isEditMode ? 'Update' : (isTargetInFuture ? 'Schedule' : 'Publish')) }}
+          {{ isSaving ? 'Saving...' : (status === 'Draft' ? (isTargetInFuture ? 'Schedule' : 'Publish') : (isEditMode ? 'Update' : (isTargetInFuture ? 'Schedule' : 'Publish'))) }}
         </button>
       </div>
     </div>

@@ -161,6 +161,7 @@ const handleSave = () => {
             <label class="font-semibold text-gray-800 dark:text-slate-200">Status</label>
             <select v-model="form.status" class="wp-select w-full text-xs">
               <option value="Published">Published</option>
+              <option value="Scheduled">Scheduled (Terjadwal)</option>
               <option value="Draft">Draft</option>
               <option value="Pending Review">Pending Review</option>
             </select>

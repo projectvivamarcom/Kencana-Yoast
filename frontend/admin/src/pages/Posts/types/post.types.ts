@@ -18,6 +18,7 @@ export interface Post {
   robotsMeta: 'index, follow' | 'noindex, follow' | 'noindex, nofollow' | 'index, nofollow'
   indexStatus: 'Indexed' | 'Noindex' | 'Excluded'
   date: string
+  publishedAt?: string | null
   status: 'Published' | 'Draft' | 'Pending Review' | 'Archived' | 'Scheduled'
   content: string
   contentEn?: string

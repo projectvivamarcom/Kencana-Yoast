@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, computed } from 'vue'
+import { ref, computed, onMounted, onUnmounted } from 'vue'
 import { useRouter } from 'vue-router'
 import { 
   ChevronLeft, 
@@ -15,14 +15,35 @@ import {
   ChevronDown,
   ChevronUp,
   Sparkles,
-  Columns
+  Columns,
+  Clock,
+  CalendarX,
+  Send
 } from 'lucide-vue-next'
 import { usePostStore } from '../../../stores/postStore'
 import type { Post } from '../types/post.types'
 import ScoreBadge from '../../../components/common/ScoreBadge.vue'
+import RescheduleModal from './RescheduleModal.vue'
 
 const router = useRouter()
 const postStore = usePostStore()
+
+// Real-time automatic promotion of scheduled posts when time arrives
+let autoPromoteTimer: ReturnType<typeof setInterval> | null = null
+
+onMounted(() => {
+  postStore.checkAndPromoteScheduledPosts()
+  autoPromoteTimer = setInterval(() => {
+    postStore.checkAndPromoteScheduledPosts()
+  }, 10000)
+})
+
+onUnmounted(() => {
+  if (autoPromoteTimer) {
+    clearInterval(autoPromoteTimer)
+    autoPromoteTimer = null
+  }
+})
 
 // 3 View Modes:
 // - 'compact': Pas 1 layar tanpa scroll samping (Default)
@@ -133,6 +154,26 @@ const formatDate = (dateStr?: string) => {
     return dateStr
   } catch {
     return dateStr
+  }
+}
+// Reschedule Modal state & handlers
+const selectedReschedulePost = ref<Post | null>(null)
+const isRescheduleModalOpen = ref(false)
+
+const openRescheduleModal = (post: Post) => {
+  selectedReschedulePost.value = post
+  isRescheduleModalOpen.value = true
+}
+
+const handleCancelScheduleDirect = async (post: Post) => {
+  if (confirm(`Batalkan jadwal untuk "${post.title}" dan kembalikan ke Draf?`)) {
+    await postStore.cancelSchedule(post.id)
+  }
+}
+
+const handlePublishNowDirect = async (post: Post) => {
+  if (confirm(`Tayangkan "${post.title}" SEKARANG juga ke website publik?`)) {
+    await postStore.publishNow(post.id)
   }
 }
 </script>
@@ -395,6 +436,59 @@ const formatDate = (dateStr?: string) => {
                         <span>Lihat</span>
                         <ExternalLink class="w-2.5 h-2.5" />
                       </a>
+
+                      <!-- Khusus Status Terjadwal: Atur Ulang & Batalkan Jadwal -->
+                      <template v-if="post.status === 'Scheduled'">
+                        <span>|</span>
+                        <button 
+                          @click="openRescheduleModal(post)"
+                          class="text-purple-600 dark:text-purple-400 hover:underline font-semibold flex items-center gap-1 cursor-pointer"
+                          title="Atur ulang tanggal dan jam tayang"
+                        >
+                          <Clock class="w-3 h-3" />
+                          <span>Atur Ulang Jadwal</span>
+                        </button>
+                        <span>|</span>
+                        <button 
+                          @click="handleCancelScheduleDirect(post)"
+                          class="text-amber-600 dark:text-amber-400 hover:underline font-medium flex items-center gap-1 cursor-pointer"
+                          title="Batalkan jadwal dan kembalikan ke draf"
+                        >
+                          <CalendarX class="w-3 h-3" />
+                          <span>Batalkan Jadwal</span>
+                        </button>
+                        <span>|</span>
+                        <button 
+                          @click="handlePublishNowDirect(post)"
+                          class="text-emerald-600 dark:text-emerald-400 hover:underline font-semibold flex items-center gap-1 cursor-pointer"
+                          title="Terbitkan sekarang ke website tanpa menunggu"
+                        >
+                          <Send class="w-3 h-3" />
+                          <span>Tayang Sekarang</span>
+                        </button>
+                      </template>
+
+                      <!-- Khusus Status Draf: Terbitkan Sekarang & Jadwalkan -->
+                      <template v-if="post.status === 'Draft'">
+                        <span>|</span>
+                        <button 
+                          @click="handlePublishNowDirect(post)"
+                          class="text-emerald-600 dark:text-emerald-400 hover:underline font-semibold flex items-center gap-1 cursor-pointer"
+                          title="Terbitkan draf ini sekarang juga ke website"
+                        >
+                          <Send class="w-3 h-3" />
+                          <span>Terbitkan Sekarang</span>
+                        </button>
+                        <span>|</span>
+                        <button 
+                          @click="openRescheduleModal(post)"
+                          class="text-purple-600 dark:text-purple-400 hover:underline font-medium flex items-center gap-1 cursor-pointer"
+                          title="Atur jadwal penerbitan untuk draf ini"
+                        >
+                          <Clock class="w-3 h-3" />
+                          <span>Jadwalkan</span>
+                        </button>
+                      </template>
                       <template v-if="viewMode === 'compact'">
                         <span>|</span>
                         <!-- Toggle Detail SEO Button -->
@@ -558,6 +652,28 @@ const formatDate = (dateStr?: string) => {
                   <span v-else-if="post.status === 'Draft'" class="text-amber-600 dark:text-amber-400 font-medium">Draf</span>
                   <span v-else class="text-slate-400">{{ post.status }}</span>
                 </div>
+                <!-- Tombol Cepat Jadwal di Kolom Tanggal -->
+                <div v-if="post.status === 'Scheduled'" class="mt-1 flex items-center gap-1">
+                  <button
+                    @click="openRescheduleModal(post)"
+                    class="px-1.5 py-0.5 text-[10px] bg-purple-50 dark:bg-purple-950/40 text-purple-700 dark:text-purple-300 border border-purple-200 dark:border-purple-800 rounded hover:bg-purple-100 dark:hover:bg-purple-900/40 flex items-center gap-1 cursor-pointer transition-colors"
+                    title="Ubah jam atau tanggal publikasi"
+                  >
+                    <Clock class="w-2.5 h-2.5" />
+                    <span>Ubah Jadwal</span>
+                  </button>
+                </div>
+                <!-- Tombol Cepat Terbitkan di Kolom Tanggal untuk Draf -->
+                <div v-if="post.status === 'Draft'" class="mt-1 flex items-center gap-1">
+                  <button
+                    @click="handlePublishNowDirect(post)"
+                    class="px-1.5 py-0.5 text-[10px] bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 rounded hover:bg-emerald-100 dark:hover:bg-emerald-900/40 flex items-center gap-1 cursor-pointer transition-colors font-medium"
+                    title="Terbitkan artikel ini sekarang ke website"
+                  >
+                    <Send class="w-2.5 h-2.5" />
+                    <span>Terbitkan</span>
+                  </button>
+                </div>
               </td>
             </tr>
 
@@ -684,5 +800,11 @@ const formatDate = (dateStr?: string) => {
         </button>
       </div>
     </div>
+    <!-- Reschedule / Cancel Schedule Modal -->
+    <RescheduleModal 
+      :post="selectedReschedulePost"
+      :is-open="isRescheduleModalOpen"
+      @close="isRescheduleModalOpen = false; selectedReschedulePost = null"
+    />
   </div>
 </template>

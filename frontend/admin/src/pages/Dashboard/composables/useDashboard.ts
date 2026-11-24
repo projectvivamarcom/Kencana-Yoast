@@ -68,6 +68,7 @@ export function useDashboard() {
 
       // Refresh live server counts and recent articles
       await loadStats()
+      await postStore.fetchPosts(true)
 
       setTimeout(() => {
         draftNotice.value = null

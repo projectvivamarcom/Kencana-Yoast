@@ -6,8 +6,8 @@ export function usePosts() {
   const postStore = usePostStore()
   const noticeMessage = ref<string | null>(null)
 
-  onMounted(() => {
-    postStore.fetchPosts()
+  onMounted(async () => {
+    await postStore.fetchPosts(true)
   })
 
   const handleSaveQuickEdit = (updated: QuickEditData) => {

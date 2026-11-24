@@ -1,11 +1,21 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { Search, RotateCcw } from 'lucide-vue-next'
+import { Search, RotateCcw, RefreshCw } from 'lucide-vue-next'
 import { usePostStore } from '../../../stores/postStore'
 
 const postStore = usePostStore()
 
 const selectedBulkAction = ref('')
+const isRefreshing = ref(false)
+
+const refreshData = async () => {
+  isRefreshing.value = true
+  try {
+    await postStore.fetchPosts(true)
+  } finally {
+    isRefreshing.value = false
+  }
+}
 
 const applyBulk = () => {
   if (selectedBulkAction.value) {
@@ -186,6 +196,17 @@ const resetFilters = () => {
         >
           <RotateCcw class="w-3.5 h-3.5" />
           <span class="text-xs">Reset</span>
+        </button>
+
+        <!-- Segarkan / Refresh Button -->
+        <button 
+          @click="refreshData"
+          :disabled="isRefreshing"
+          class="p-1.5 bg-blue-50 dark:bg-blue-950/40 hover:bg-blue-100 dark:hover:bg-blue-900/40 text-[#2271b1] dark:text-blue-400 rounded-lg border border-blue-200 dark:border-blue-800 transition-colors flex items-center gap-1 cursor-pointer font-medium disabled:opacity-50"
+          title="Segarkan data artikel dari server sekarang"
+        >
+          <RefreshCw class="w-3.5 h-3.5" :class="{ 'animate-spin': isRefreshing }" />
+          <span class="text-xs">Segarkan</span>
         </button>
       </div>
     </div>

@@ -71,6 +71,13 @@ const {
 onMounted(() => {
   loadPost(postId.value)
 })
+
+const handlePublishClick = (id: number) => {
+  if (status.value === 'Draft' || status.value === 'Pending Review') {
+    status.value = 'Published'
+  }
+  handleUpdateExisting(id)
+}
 </script>
 
 <template>
@@ -169,7 +176,7 @@ onMounted(() => {
           :is-edit-mode="true"
           :is-saving="isSaving"
           @save-draft="status = 'Draft'; handleUpdateExisting(postId)"
-          @publish="handleUpdateExisting(postId)"
+          @publish="handlePublishClick(postId)"
           @preview="showPreviewModal = true"
           @delete="handleDeletePost(postId)"
         />

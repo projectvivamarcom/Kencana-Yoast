@@ -40,6 +40,12 @@ class DashboardController extends Controller
         $user = $request->user();
         $role = $user->getRoleName();
 
+        // Auto-publish scheduled articles whose time has arrived
+        Article::where('status', 'scheduled')
+            ->whereNotNull('published_at')
+            ->where('published_at', '<=', now())
+            ->update(['status' => 'published']);
+
         // 1. Live Global System Counts
         $totalProducts = Product::count();
         $totalArticles = Article::count();
