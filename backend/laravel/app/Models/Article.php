@@ -68,6 +68,54 @@ class Article extends Model
         return $this->hasMany(ArticleViewLog::class);
     }
 
+    public function setPublishedAtAttribute($value)
+    {
+        if (empty($value)) {
+            $this->attributes['published_at'] = null;
+            return;
+        }
+
+        if ($value instanceof \DateTimeInterface) {
+            $this->attributes['published_at'] = $value;
+            return;
+        }
+
+        // Handle Indonesian date string: e.g. "24 November 2026 pukul 10:30 WIB"
+        $indoMonths = [
+            'januari' => '01', 'februari' => '02', 'maret' => '03', 'april' => '04',
+            'mei' => '05', 'juni' => '06', 'juli' => '07', 'agustus' => '08',
+            'september' => '09', 'oktober' => '10', 'november' => '11', 'desember' => '12',
+            'jan' => '01', 'feb' => '02', 'mar' => '03', 'apr' => '04',
+            'agu' => '08', 'agt' => '08', 'sep' => '09', 'okt' => '10', 'nov' => '11', 'des' => '12'
+        ];
+
+        if (is_string($value) && preg_match('/(\d{1,2})\s+([a-zA-Z]+)\s+(\d{4})(?:.*?(\d{1,2})[:.](\d{2}))?/', $value, $m)) {
+            $day = str_pad($m[1], 2, '0', STR_PAD_LEFT);
+            $monthKey = strtolower($m[2]);
+            $month = $indoMonths[$monthKey] ?? '01';
+            $year = $m[3];
+            $hour = isset($m[4]) ? str_pad($m[4], 2, '0', STR_PAD_LEFT) : '00';
+            $min = isset($m[5]) ? str_pad($m[5], 2, '0', STR_PAD_LEFT) : '00';
+
+            try {
+                $this->attributes['published_at'] = \Carbon\Carbon::createFromFormat(
+                    'Y-m-d H:i:s',
+                    "{$year}-{$month}-{$day} {$hour}:{$min}:00",
+                    config('app.timezone', 'Asia/Jakarta')
+                );
+                return;
+            } catch (\Throwable $e) {
+                // fallback
+            }
+        }
+
+        try {
+            $this->attributes['published_at'] = \Carbon\Carbon::parse($value, config('app.timezone', 'Asia/Jakarta'));
+        } catch (\Throwable $e) {
+            $this->attributes['published_at'] = now();
+        }
+    }
+
     protected static function booted()
     {
         static::saving(function ($article) {

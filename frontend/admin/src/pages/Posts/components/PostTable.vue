@@ -347,9 +347,12 @@ const formatDate = (dateStr?: string) => {
                       <!-- Status Pill if not Published -->
                       <span 
                         v-if="post.status !== 'Published'" 
-                        class="inline-flex items-center text-[10px] font-semibold px-2 py-0.5 rounded-full bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-300 border border-amber-200 dark:border-amber-800/60 shrink-0"
+                        class="inline-flex items-center text-[10px] font-semibold px-2 py-0.5 rounded-full shrink-0"
+                        :class="post.status === 'Scheduled' 
+                          ? 'bg-purple-50 dark:bg-purple-950/40 text-purple-700 dark:text-purple-300 border border-purple-200 dark:border-purple-800/60' 
+                          : 'bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-300 border border-amber-200 dark:border-amber-800/60'"
                       >
-                        Draf
+                        {{ post.status === 'Scheduled' ? 'Terjadwal' : (post.status === 'Draft' ? 'Draf' : post.status) }}
                       </span>
                     </div>
 
@@ -549,8 +552,11 @@ const formatDate = (dateStr?: string) => {
               <!-- Tanggal Publikasi -->
               <td class="px-3 py-3 align-top text-slate-600 text-[11px] whitespace-nowrap" :class="viewMode === 'columns' ? 'min-w-[120px]' : 'w-24'">
                 <div class="font-medium text-slate-800 dark:text-slate-200">{{ formatDate(post.date) }}</div>
-                <div class="text-[10px] text-slate-400">
-                  {{ post.status === 'Published' ? 'Terbit' : 'Draf' }}
+                <div class="text-[10px]">
+                  <span v-if="post.status === 'Scheduled'" class="text-purple-600 dark:text-purple-400 font-semibold">Terjadwal</span>
+                  <span v-else-if="post.status === 'Published'" class="text-slate-400">Terbit</span>
+                  <span v-else-if="post.status === 'Draft'" class="text-amber-600 dark:text-amber-400 font-medium">Draf</span>
+                  <span v-else class="text-slate-400">{{ post.status }}</span>
                 </div>
               </td>
             </tr>

@@ -230,6 +230,7 @@ export const usePostStore = defineStore('posts', {
       return {
         all: state.posts.length,
         published: state.posts.filter((p) => p.status === 'Published').length,
+        scheduled: state.posts.filter((p) => p.status === 'Scheduled').length,
         draft: state.posts.filter((p) => p.status === 'Draft').length,
         pending: state.posts.filter((p) => p.status === 'Pending Review').length,
         trash: 0
@@ -272,11 +273,22 @@ export const usePostStore = defineStore('posts', {
 
     mapArticleToPost(item: any): Post {
       const rawStatus = (item.status || 'published').toLowerCase()
-      const statusCapitalized: Post['status'] = rawStatus === 'draft' 
-        ? 'Draft' 
-        : rawStatus === 'pending review' 
-          ? 'Pending Review' 
-          : 'Published'
+      const isFutureDate = Boolean(
+        item.published_at && (new Date(item.published_at).getTime() > Date.now())
+      )
+
+      let statusCapitalized: Post['status'] = 'Published'
+      if (rawStatus === 'scheduled' || rawStatus === 'future' || isFutureDate) {
+        statusCapitalized = 'Scheduled'
+      } else if (rawStatus === 'draft') {
+        statusCapitalized = 'Draft'
+      } else if (rawStatus === 'pending review') {
+        statusCapitalized = 'Pending Review'
+      } else if (rawStatus === 'archived') {
+        statusCapitalized = 'Archived'
+      } else {
+        statusCapitalized = 'Published'
+      }
 
       const catName = item.category || 'Berita'
 
@@ -461,6 +473,11 @@ export const usePostStore = defineStore('posts', {
       } else if (action === 'publish') {
         this.posts.forEach((p) => {
           if (this.selectedPostIds.includes(p.id)) p.status = 'Published'
+        })
+        this.selectedPostIds = []
+      } else if (action === 'schedule') {
+        this.posts.forEach((p) => {
+          if (this.selectedPostIds.includes(p.id)) p.status = 'Scheduled'
         })
         this.selectedPostIds = []
       } else if (action === 'draft') {

@@ -3,7 +3,7 @@ import { ref, watch, computed } from 'vue'
 import { Calendar, Clock, Timer, Eye, FileText, ChevronDown, ChevronUp } from 'lucide-vue-next'
 
 const props = defineProps<{
-  status: 'Published' | 'Draft' | 'Pending Review' | 'Archived'
+  status: 'Published' | 'Draft' | 'Pending Review' | 'Archived' | 'Scheduled'
   visibility?: 'Public' | 'Private' | 'Password protected'
   publishDate: string
   isEditMode?: boolean
@@ -11,7 +11,7 @@ const props = defineProps<{
 }>()
 
 const emit = defineEmits<{
-  (e: 'update:status', val: 'Published' | 'Draft' | 'Pending Review' | 'Archived'): void
+  (e: 'update:status', val: 'Published' | 'Draft' | 'Pending Review' | 'Archived' | 'Scheduled'): void
   (e: 'update:visibility', val: 'Public' | 'Private' | 'Password protected'): void
   (e: 'update:publishDate', val: string): void
   (e: 'saveDraft'): void
@@ -159,9 +159,23 @@ const toggleEditDate = () => {
   isEditingDate.value = !isEditingDate.value
 }
 
+const isTargetInFuture = computed(() => {
+  if (!selectedDate.value) return false
+  const parts = selectedDate.value.split('-').map(Number)
+  if (parts.length < 3) return false
+  const [hh, mm] = (selectedTime.value || '00:00').split(':').map(Number)
+  const target = new Date(parts[0], parts[1] - 1, parts[2], hh, mm)
+  return target.getTime() > Date.now()
+})
+
 const handleSaveDate = () => {
   const formatted = formatPublishString(selectedDate.value, selectedTime.value)
   emit('update:publishDate', formatted)
+  if (isTargetInFuture.value && props.status !== 'Draft' && props.status !== 'Pending Review') {
+    emit('update:status', 'Scheduled')
+  } else if (!isTargetInFuture.value && props.status === 'Scheduled') {
+    emit('update:status', 'Published')
+  }
   isEditingDate.value = false
 }
 
@@ -259,7 +273,8 @@ const formattedPreview = computed(() => {
               v-model="tempStatus"
               class="w-full border border-[#8c8f94] rounded-[3px] px-2 py-1 text-[13px] bg-white text-[#2c3338] outline-none focus:border-[#2271b1]"
             >
-              <option value="Published">Published</option>
+              <option value="Published">Published (Terbit)</option>
+              <option value="Scheduled">Scheduled (Terjadwal)</option>
               <option value="Pending Review">Pending Review</option>
               <option value="Draft">Draft</option>
               <option value="Archived">Archived</option>
@@ -487,7 +502,7 @@ const formattedPreview = computed(() => {
           :disabled="isSaving"
           class="bg-[#2271b1] hover:bg-[#135e96] text-white text-[13px] font-medium px-4 py-1.5 rounded-[3px] border border-[#2271b1] shadow-2xs cursor-pointer disabled:opacity-50 transition-colors"
         >
-          {{ isSaving ? 'Saving...' : (isEditMode ? 'Update' : 'Publish') }}
+          {{ isSaving ? 'Saving...' : (isEditMode ? 'Update' : (isTargetInFuture ? 'Schedule' : 'Publish')) }}
         </button>
       </div>
     </div>

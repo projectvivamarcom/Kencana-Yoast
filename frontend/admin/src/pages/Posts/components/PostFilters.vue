@@ -72,6 +72,17 @@ const resetFilters = () => {
         >
           Menunggu Review <span :class="postStore.filters.statusFilter === 'Pending Review' ? 'text-blue-200' : 'text-slate-400 dark:text-slate-500'">({{ postStore.postCountsByStatus.pending }})</span>
         </button>
+
+        <button 
+          @click="postStore.filters.statusFilter = 'Scheduled'"
+          class="px-2.5 py-1 rounded-md transition-all cursor-pointer whitespace-nowrap flex items-center gap-1.5"
+          :class="postStore.filters.statusFilter === 'Scheduled' 
+            ? 'bg-purple-700 dark:bg-purple-600 text-white font-semibold shadow-2xs' 
+            : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800'"
+        >
+          <span>Terjadwal</span>
+          <span :class="postStore.filters.statusFilter === 'Scheduled' ? 'text-purple-200' : 'text-slate-400 dark:text-slate-500'">({{ postStore.postCountsByStatus.scheduled }})</span>
+        </button>
       </div>
 
       <!-- Search Input -->
@@ -105,6 +116,7 @@ const resetFilters = () => {
         >
           <option value="">Tindakan Masal</option>
           <option value="publish">Tandai sebagai Terbit</option>
+          <option value="schedule">Tandai sebagai Terjadwal</option>
           <option value="draft">Ubah ke Draf</option>
           <option value="delete">Pindahkan ke Sampah</option>
         </select>

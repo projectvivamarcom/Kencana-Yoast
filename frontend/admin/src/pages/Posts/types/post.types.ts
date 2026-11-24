@@ -18,7 +18,7 @@ export interface Post {
   robotsMeta: 'index, follow' | 'noindex, follow' | 'noindex, nofollow' | 'index, nofollow'
   indexStatus: 'Indexed' | 'Noindex' | 'Excluded'
   date: string
-  status: 'Published' | 'Draft' | 'Pending Review' | 'Archived'
+  status: 'Published' | 'Draft' | 'Pending Review' | 'Archived' | 'Scheduled'
   content: string
   contentEn?: string
   excerptEn?: string
@@ -60,7 +60,7 @@ export interface QuickEditData {
 export interface PostFilterState {
   search: string
   category: string
-  statusFilter: 'all' | 'Published' | 'Draft' | 'Pending Review' | 'Archived'
+  statusFilter: 'all' | 'Published' | 'Draft' | 'Pending Review' | 'Archived' | 'Scheduled'
   seoScoreFilter: 'all' | 'good' | 'improvement' | 'poor'
   readabilityFilter: 'all' | 'good' | 'improvement' | 'poor'
   indexStatusFilter: 'all' | 'Indexed' | 'Noindex'

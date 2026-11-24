@@ -71,11 +71,18 @@ class VerificationController extends Controller
         $status = strtolower($data['status'] ?? 'published');
         $data['status'] = $status;
 
-        if (empty($data['published_at']) && $status === 'published') {
+        if (empty($data['published_at']) && in_array($status, ['published', 'scheduled'])) {
             $data['published_at'] = now();
         }
         if (empty($data['date_published']) && !empty($data['published_at'])) {
-            $data['date_published'] = now()->translatedFormat('d F Y');
+            try {
+                $dt = $data['published_at'] instanceof \DateTimeInterface 
+                    ? $data['published_at'] 
+                    : \Carbon\Carbon::parse($data['published_at']);
+                $data['date_published'] = $dt->translatedFormat('d F Y');
+            } catch (\Throwable $e) {
+                $data['date_published'] = now()->translatedFormat('d F Y');
+            }
         }
         if (empty($data['author'])) {
             $data['author'] = $request->user()?->name ?? 'Redaksi Kencana';
@@ -108,7 +115,7 @@ class VerificationController extends Controller
             'status' => 'success',
             'message' => 'Akses diizinkan: artikel baru berhasil dibuat dan disimpan ke database.',
             'user' => $request->user()?->name ?? 'Admin',
-            'role' => method_exists($request->user(), 'getRoleName') ? $request->user()->getRoleName() : 'admin',
+            'role' => ($request->user() && method_exists($request->user(), 'getRoleName')) ? $request->user()->getRoleName() : 'admin',
             'data' => $article
         ], 201);
     }

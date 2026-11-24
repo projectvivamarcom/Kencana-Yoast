@@ -29,12 +29,16 @@ Route::prefix('v1')->group(function () {
 
     // Public Content Endpoints (Nuxt Public Website)
     Route::get('/public/articles', function () {
-        $articles = \App\Models\Article::whereIn('status', ['published', 'Published'])
+        $articles = \App\Models\Article::whereIn('status', ['published', 'Published', 'scheduled'])
             ->select([
                 'id', 'slug', 'title', 'title_en', 'excerpt', 'excerpt_en', 'category', 'author',
                 'image', 'read_time', 'published_at', 'created_at',
                 'seo_title', 'seo_title_en', 'meta_description', 'meta_description_en', 'og_image'
             ])
+            ->where(function ($q) {
+                $q->whereNull('published_at')
+                  ->orWhere('published_at', '<=', now());
+            })
             ->orderByRaw('COALESCE(published_at, created_at) DESC')
             ->orderBy('id', 'DESC')
             ->get();

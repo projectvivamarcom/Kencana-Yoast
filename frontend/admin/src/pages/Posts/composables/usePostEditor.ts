@@ -31,6 +31,32 @@ export function usePostEditor(initialPostId?: number) {
   }
 
   const publishDate = ref(formatCurrentPublishDate())
+
+  const formatToStandardDatetime = (dateStr: string): string => {
+    if (!dateStr) return ''
+    const indoMonths: Record<string, string> = {
+      'januari': '01', 'februari': '02', 'maret': '03', 'april': '04',
+      'mei': '05', 'juni': '06', 'juli': '07', 'agustus': '08',
+      'september': '09', 'oktober': '10', 'november': '11', 'desember': '12',
+      'jan': '01', 'feb': '02', 'mar': '03', 'apr': '04',
+      'agu': '08', 'agt': '08', 'sep': '09', 'okt': '10', 'nov': '11', 'des': '12'
+    }
+    const m = dateStr.match(/(\d{1,2})\s+([a-zA-Z]+)\s+(\d{4})(?:.*?(\d{1,2})[:.](\d{2}))?/)
+    if (m) {
+      const d = m[1].padStart(2, '0')
+      const mon = indoMonths[m[2].toLowerCase()] || '01'
+      const y = m[3]
+      const hh = (m[4] || '00').padStart(2, '0')
+      const mm = (m[5] || '00').padStart(2, '0')
+      return `${y}-${mon}-${d} ${hh}:${mm}:00`
+    }
+    const d = new Date(dateStr)
+    if (!isNaN(d.getTime())) {
+      const pad = (n: number) => String(n).padStart(2, '0')
+      return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}:00`
+    }
+    return dateStr
+  }
   const selectedCategories = ref<string[]>([])
   const selectedTags = ref<string[]>([])
   const featuredImage = ref('')
@@ -196,7 +222,12 @@ export function usePostEditor(initialPostId?: number) {
     }
 
     isSaving.value = true
-    status.value = 'Published'
+    const standardPublishDate = formatToStandardDatetime(publishDate.value)
+    const isFuture = Boolean(
+      standardPublishDate && new Date(standardPublishDate.replace(' ', 'T')).getTime() > Date.now()
+    )
+    const targetStatus: Post['status'] = isFuture ? 'Scheduled' : 'Published'
+    status.value = targetStatus
 
     const postPayload = {
       title: title.value,
@@ -216,7 +247,7 @@ export function usePostEditor(initialPostId?: number) {
       canonicalUrl: canonicalUrl.value,
       robotsMeta: (robotsIndex.value === 'noindex' ? 'noindex, follow' : 'index, follow') as Post['robotsMeta'],
       indexStatus: (robotsIndex.value === 'noindex' ? 'Noindex' : 'Indexed') as Post['indexStatus'],
-      status: 'Published' as const,
+      status: targetStatus,
       date: publishDate.value,
       content: content.value,
       contentEn: contentEn.value,
@@ -258,8 +289,8 @@ export function usePostEditor(initialPostId?: number) {
         meta_description: metaDescription.value,
         meta_description_en: metaDescriptionEn.value,
         canonical_url: canonicalUrl.value,
-        status: 'published',
-        published_at: publishDate.value,
+        status: targetStatus.toLowerCase(),
+        published_at: standardPublishDate,
         date_published: publishDate.value,
         category: selectedCategories.value[0] || 'Branding',
         image: featuredImage.value,
@@ -282,12 +313,17 @@ export function usePostEditor(initialPostId?: number) {
         twitter_image: twitterImage.value,
         translated_at: translatedAt.value
       })
-    } catch (e) {
-      console.warn('Could not sync new article to backend:', e)
+    } catch (e: any) {
+      isSaving.value = false
+      const errorMsg = e.response?.data?.message || e.message || 'Gagal menyimpan ke server'
+      showNotification('error', `Gagal menyimpan ke server: ${errorMsg}`, 5000)
+      console.error('Could not sync new article to backend:', e)
+      return
     }
 
     isSaving.value = false
-    showNotification('success', `Post "${created.title}" berhasil dipublikasikan & tersinkronisasi!`, 1200)
+    const actionLabel = targetStatus === 'Scheduled' ? 'dijadwalkan' : 'dipublikasikan'
+    showNotification('success', `Post "${created.title}" berhasil ${actionLabel} & tersinkronisasi!`, 1500)
 
     setTimeout(() => {
       router.push('/posts')
@@ -361,7 +397,7 @@ export function usePostEditor(initialPostId?: number) {
         meta_description_en: metaDescriptionEn.value,
         canonical_url: canonicalUrl.value,
         status: 'draft',
-        published_at: publishDate.value,
+        published_at: formatToStandardDatetime(publishDate.value),
         date_published: publishDate.value,
         category: selectedCategories.value[0] || 'Branding',
         image: featuredImage.value,
@@ -384,8 +420,12 @@ export function usePostEditor(initialPostId?: number) {
         twitter_image: twitterImage.value,
         translated_at: translatedAt.value
       })
-    } catch (e) {
-      console.warn('Could not sync draft to backend:', e)
+    } catch (e: any) {
+      isSaving.value = false
+      const errorMsg = e.response?.data?.message || e.message || 'Gagal menyimpan draf ke server'
+      showNotification('error', `Gagal menyimpan draf ke server: ${errorMsg}`, 5000)
+      console.error('Could not sync draft to backend:', e)
+      return
     }
 
     isSaving.value = false
@@ -459,7 +499,7 @@ export function usePostEditor(initialPostId?: number) {
         meta_description_en: metaDescriptionEn.value,
         canonical_url: canonicalUrl.value,
         status: status.value.toLowerCase(),
-        published_at: publishDate.value,
+        published_at: formatToStandardDatetime(publishDate.value),
         date_published: publishDate.value,
         category: selectedCategories.value[0] || 'Branding',
         image: featuredImage.value,
@@ -482,8 +522,12 @@ export function usePostEditor(initialPostId?: number) {
         twitter_image: twitterImage.value,
         translated_at: translatedAt.value
       })
-    } catch (e) {
-      console.warn('Could not sync update to backend:', e)
+    } catch (e: any) {
+      isSaving.value = false
+      const errorMsg = e.response?.data?.message || e.message || 'Gagal memperbarui artikel di server'
+      showNotification('error', `Gagal memperbarui artikel di server: ${errorMsg}`, 5000)
+      console.error('Could not sync update to backend:', e)
+      return
     }
 
     isSaving.value = false
