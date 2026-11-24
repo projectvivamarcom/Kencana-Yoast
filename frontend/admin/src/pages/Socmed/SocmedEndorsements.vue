@@ -33,7 +33,12 @@ import {
   Download,
   FileDown,
   Save,
-  RotateCcw
+  RotateCcw,
+  MessageSquare,
+  Link,
+  Copy,
+  Share2,
+  ChevronDown
 } from 'lucide-vue-next'
 import { socmedApi } from '../../services/socmedApi'
 
@@ -103,6 +108,190 @@ function addToGoogleCalendar(m: any) {
 
   const gcalUrl = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${title}&dates=${dates}&details=${details}&location=${location}`
   window.open(gcalUrl, '_blank')
+}
+
+// ==========================================
+// WHATSAPP TEMPLATE GENERATOR
+// ==========================================
+function cleanPhoneNumber(phone?: string) {
+  if (!phone) return ''
+  let cleaned = phone.replace(/[^0-9]/g, '')
+  if (cleaned.startsWith('0')) {
+    cleaned = '62' + cleaned.substring(1)
+  }
+  return cleaned
+}
+
+function openWhatsAppMeeting(m: any) {
+  const phone = cleanPhoneNumber(m.kol?.contact)
+  const kolName = m.kol?.name || 'KOL'
+  const dateFormatted = m.meeting_date ? new Date(m.meeting_date).toLocaleString('id-ID', { dateStyle: 'full', timeStyle: 'short' }) : '-'
+  const msg = 
+`Halo Kak ${kolName}, salam dari PT Kencana Maju Bersama.
+
+Berikut kami sampaikan jadwal meeting koordinasi konten:
+📌 *Topik:* ${m.title || 'Briefing Teknis Konten'}
+🗓️ *Waktu:* ${dateFormatted} WIB (${m.duration_minutes || 45} menit)
+📍 *Link/Lokasi:* ${m.location_or_link || 'Google Meet'}
+👥 *Tim Kencana:* ${m.internal_attendees || 'David Santoso & Tim Marketing'}
+
+Agenda / Catatan:
+${m.notes || 'Pembahasan storyline, review brief & deliverables konten'}
+
+Mohon konfirmasi kehadirannya ya kak. Terima kasih! 🙏`
+
+  const url = phone ? `https://wa.me/${phone}?text=${encodeURIComponent(msg)}` : `https://wa.me/?text=${encodeURIComponent(msg)}`
+  window.open(url, '_blank')
+}
+
+function openWhatsAppH2(plan: any) {
+  const phone = cleanPhoneNumber(plan.kol?.contact)
+  const kolName = plan.kol?.name || 'KOL'
+  const delivText = (plan.deliverables || []).map((d: any) => `• ${d.qty}x ${d.format} (${d.platform})`).join('\n')
+  
+  const msg =
+`Halo Kak ${kolName}, salam hangat dari Tim Social Media PT Kencana Maju Bersama.
+
+Mengingatkan kembali sesuai kesepakatan Dokumen SOW (Klausul 3):
+⚠️ *Batas waktu pengumpulan preview materi konten & draft video adalah H-2 sebelum tanggal penayangan.*
+
+🗓️ *Jadwal Tayang:* ${plan.week} (${plan.month})
+📦 *Deliverables:*
+${delivText || 'Video Review Produk Baja Ringan Kencana'}
+
+Mohon dapat mengirimkan link preview video untuk review dan approval tim kami.
+Jika ada kendala produksi atau revisi teknis, silakan kabari kami ya kak. Terima kasih banyak! 🙏`
+
+  const url = phone ? `https://wa.me/${phone}?text=${encodeURIComponent(msg)}` : `https://wa.me/?text=${encodeURIComponent(msg)}`
+  window.open(url, '_blank')
+}
+
+function openWhatsAppSOW(contract: any) {
+  const norm = (previewEditState && previewEditState.doc_number === contract.doc_number) ? previewEditState : normalizeContractData(contract)
+  const phone = cleanPhoneNumber(contract.kol?.contact || norm.pihak_kedua?.kontak)
+  const kolName = norm.pihak_kedua?.nama || contract.kol?.name || 'KOL'
+  const docType = norm.doc_type || contract.doc_type || 'MOU'
+  const docNumber = norm.doc_number || contract.doc_number || '-'
+  const campaign = norm.kampanye || norm.project_name || contract.body_json?.kampanye || 'Kampanye Endorsement Kencana'
+  const nilai = formatCurrency(norm.nilai_kontrak || contract.body_json?.nilai_kontrak || 0)
+  const bersih = formatCurrency(norm.diterima_kol || contract.body_json?.diterima_kol || 0)
+
+  const msg =
+`Halo Kak ${kolName}, salam dari PT Kencana Maju Bersama.
+
+Berikut kami sampaikan rincian dokumen resmi kerjasama endorsement:
+📄 *Tipe Dokumen:* ${docType} (Nomor: ${docNumber})
+🎯 *Kampanye:* ${campaign}
+💰 *Nilai Kerjasama:* ${nilai} (Netto diterima: ${bersih})
+
+Dokumen lengkap dapat diakses dan diunduh pada sistem kami.
+PIC Kencana: ${norm.pic_name || 'Adam'} (${norm.pic_phone || '+62 838 5452 6739'}).
+
+Mohon dikonfirmasi jika draft sudah sesuai. Terima kasih atas kerjasamanya! 🙏`
+
+  const url = phone ? `https://wa.me/${phone}?text=${encodeURIComponent(msg)}` : `https://wa.me/?text=${encodeURIComponent(msg)}`
+  window.open(url, '_blank')
+}
+
+// ==========================================
+// PAYMENT VOUCHER & BUKTI POTONG PPh 2.5%
+// ==========================================
+const showPaymentVoucherModal = ref(false)
+const voucherTarget = ref<any>(null)
+
+function angkaTerbilang(n: number): string {
+  n = Math.abs(Math.round(n || 0))
+  const bilangan = ['', 'Satu', 'Dua', 'Tiga', 'Empat', 'Lima', 'Enam', 'Tujuh', 'Delapan', 'Sembilan', 'Sepuluh', 'Sebelas']
+  if (n < 12) return bilangan[n]
+  if (n < 20) return bilangan[n - 10] + ' Belas'
+  if (n < 100) return (bilangan[Math.floor(n / 10)] + ' Puluh ' + bilangan[n % 10]).trim()
+  if (n < 200) return ('Seratus ' + angkaTerbilang(n - 100)).trim()
+  if (n < 1000) return (bilangan[Math.floor(n / 100)] + ' Ratus ' + angkaTerbilang(n % 100)).trim()
+  if (n < 2000) return ('Seribu ' + angkaTerbilang(n - 1000)).trim()
+  if (n < 1000000) return (angkaTerbilang(Math.floor(n / 1000)) + ' Ribu ' + angkaTerbilang(n % 1000)).trim()
+  if (n < 1000000000) return (angkaTerbilang(Math.floor(n / 1000000)) + ' Juta ' + angkaTerbilang(n % 1000000)).trim()
+  return (angkaTerbilang(Math.floor(n / 1000000000)) + ' Miliar ' + angkaTerbilang(n % 1000000000)).trim()
+}
+
+function openPaymentVoucher(plan: any) {
+  voucherTarget.value = plan
+  showPaymentVoucherModal.value = true
+}
+
+function printPaymentVoucher() {
+  window.print()
+}
+
+function sendVoucherWhatsApp() {
+  if (!voucherTarget.value) return
+  const phone = cleanPhoneNumber(voucherTarget.value.kol?.contact)
+  const kolName = voucherTarget.value.kol?.name || 'KOL'
+  const gross = formatCurrency(voucherTarget.value.rate)
+  const pph = formatCurrency(voucherTarget.value.pph_amount)
+  const netto = formatCurrency(voucherTarget.value.net_to_kol)
+  const norek = voucherTarget.value.kol?.payment_account || 'Rekening terdaftar'
+
+  const msg =
+`Halo Kak ${kolName}, salam dari Tim Finance & Accounting PT Kencana Maju Bersama.
+
+Berikut kami kirimkan rincian Bukti Pembayaran / Payment Voucher Honorarium Endorsement:
+📄 *No. Voucher:* PV-KMB/${voucherTarget.value.id || '001'}/${(voucherTarget.value.month || currentMonth.value).replace('-', '')}
+👤 *Penerima:* ${kolName} (${norek})
+💰 *DPP (Honor Bruto):* ${gross}
+📉 *Potongan PPh 23 / 2.5%:* -${pph}
+💵 *Total Transfer Bersih (Netto):* *${netto}*
+🗓️ *Tanggal:* ${new Date().toLocaleDateString('id-ID', { dateStyle: 'full' })}
+
+Pembayaran telah kami proses ke rekening kakak. Terima kasih atas kerjasamanya! 🙏`
+
+  const url = phone ? `https://wa.me/${phone}?text=${encodeURIComponent(msg)}` : `https://wa.me/?text=${encodeURIComponent(msg)}`
+  window.open(url, '_blank')
+}
+
+// ==========================================
+// UTM LINK GENERATOR (WEBSITE & KALKULATOR)
+// ==========================================
+const showUtmModal = ref(false)
+const utmTarget = ref<any>(null)
+const utmBaseUrl = ref('https://kencana.id/kalkulator-kencana')
+const utmCampaign = ref('edukasi_sni_2026')
+const utmMedium = ref('kol_endorsement')
+const copiedFeedback = ref(false)
+
+function openUtmModal(plan: any) {
+  utmTarget.value = plan
+  utmCampaign.value = `kol_${(plan.kol?.username || 'kol').replace('@', '').toLowerCase()}_${plan.product_category ? plan.product_category.toLowerCase().replace(/\s+/g, '_') : 'baja_ringan'}`
+  showUtmModal.value = true
+}
+
+const generatedUtmUrl = computed(() => {
+  const source = utmTarget.value?.kol?.platform || 'instagram'
+  const content = utmTarget.value?.kol?.username?.replace('@', '') || 'kol'
+  return `${utmBaseUrl.value}?utm_source=${source}&utm_medium=${utmMedium.value}&utm_campaign=${utmCampaign.value}&utm_content=${content}`
+})
+
+async function copyUtmLink() {
+  try {
+    await navigator.clipboard.writeText(generatedUtmUrl.value)
+    copiedFeedback.value = true
+    setTimeout(() => { copiedFeedback.value = false }, 3000)
+  } catch (err) {
+    alert('URL berhasil disalin: ' + generatedUtmUrl.value)
+  }
+}
+
+function sendUtmWhatsApp() {
+  if (!utmTarget.value) return
+  const phone = cleanPhoneNumber(utmTarget.value.kol?.contact)
+  const kolName = utmTarget.value.kol?.name || 'KOL'
+  const msg =
+`Halo Kak ${kolName}, berikut link promo resmi Kencana untuk disematkan di bio / sticker link IG Stories ya:
+🔗 ${generatedUtmUrl.value}
+
+Link ini mengarahkan audiens langsung ke Kalkulator Kencana & katalog resmi produk baja ringan SNI Kencana. Terima kasih! 🙏`
+
+  const url = phone ? `https://wa.me/${phone}?text=${encodeURIComponent(msg)}` : `https://wa.me/?text=${encodeURIComponent(msg)}`
+  window.open(url, '_blank')
 }
 
 // ==========================================
@@ -177,9 +366,40 @@ const impactForm = reactive({
   followers_before: 25000,
   followers_after: 25800,
   profile_visit_delta: 420,
+  views: 35000,
+  likes: 2500,
+  comments: 120,
+  shares: 300,
+  saves: 450,
   impact_level: 'tinggi',
   recommendation: 'kolaborasi_lagi',
   notes: '',
+})
+
+const impactComputedMetrics = computed(() => {
+  const rate = Number(impactTarget.value?.rate) || 5000000
+  const views = Number(impactForm.views) || 1
+  const totalEngagement = Number(impactForm.likes || 0) + Number(impactForm.comments || 0) + Number(impactForm.shares || 0) + Number(impactForm.saves || 0)
+  const followers = Number(impactTarget.value?.kol?.followers || impactForm.followers_after || 50000)
+  
+  const cpv = Math.round(rate / Math.max(1, views))
+  const cpe = Math.round(rate / Math.max(1, totalEngagement))
+  const er = ((totalEngagement / Math.max(1, followers)) * 100).toFixed(2)
+
+  let badgeText = ''
+  let badgeColor = ''
+  if (cpv <= 150) {
+    badgeText = '🔥 Super Efisien (CPV di bawah Rp 150)'
+    badgeColor = 'bg-emerald-50 text-emerald-700 border-emerald-200'
+  } else if (cpv <= 300) {
+    badgeText = '✅ Efisien Sesuai Target (CPV Rp 150 - 300)'
+    badgeColor = 'bg-blue-50 text-blue-700 border-blue-200'
+  } else {
+    badgeText = '⚠️ Kurang Efisien / Mahal (CPV > Rp 300)'
+    badgeColor = 'bg-amber-50 text-amber-700 border-amber-200'
+  }
+
+  return { cpv, cpe, totalEngagement, er, badgeText, badgeColor }
 })
 
 // ==========================================
@@ -235,6 +455,7 @@ const contractBuilderSubmitting = ref(false)
 
 const contractForm = reactive({
   doc_type: 'MOU' as 'MOU' | 'SOW',
+  status: 'menunggu_ttd' as 'draft' | 'menunggu_ttd' | 'ditandatangani' | 'dibatalkan',
   kol_id: '' as any,
   endorsement_id: null as number | null,
   doc_number: '',
@@ -483,6 +704,25 @@ async function submitPostInsight() {
 
 function openImpact(plan: any) {
   impactTarget.value = plan
+  const insight = plan.post_insight || {}
+  impactForm.views = insight.views || 35000
+  impactForm.likes = insight.likes || 2500
+  impactForm.comments = insight.comments || 120
+  impactForm.shares = insight.shares || 300
+  impactForm.saves = insight.saves || 450
+  impactForm.followers_before = plan.kol?.followers || 25000
+  impactForm.followers_after = Math.round(impactForm.followers_before * 1.03)
+  impactForm.profile_visit_delta = 420
+  impactForm.notes = plan.evaluation_notes || ''
+
+  const cpv = Math.round((plan.rate || 5000000) / Math.max(1, impactForm.views))
+  if (cpv <= 250) {
+    impactForm.recommendation = 'kolaborasi_lagi'
+    impactForm.impact_level = 'tinggi'
+  } else {
+    impactForm.recommendation = 'evaluasi_ulang'
+    impactForm.impact_level = 'sedang'
+  }
   showImpactModal.value = true
 }
 
@@ -1227,7 +1467,7 @@ async function submitContractBuilder() {
       endorsement_id: contractForm.endorsement_id || null,
       doc_number: contractForm.doc_number || undefined,
       body_json: baseBody,
-      status: 'menunggu_ttd'
+      status: contractForm.status || 'menunggu_ttd'
     }
 
     let savedContract: any = null
@@ -1732,6 +1972,31 @@ async function submitUploadSignedFile() {
   }
 }
 
+const updatingContractId = ref<number | null>(null)
+
+async function onUpdateContractStatus(contract: any, newStatus: string) {
+  if (!contract || contract.status === newStatus) return
+  const oldStatus = contract.status
+  updatingContractId.value = contract.id
+  try {
+    await socmedApi.updateContract(contract.id, { status: newStatus })
+    contract.status = newStatus
+    if (previewContract.value && previewContract.value.id === contract.id) {
+      previewContract.value.status = newStatus
+    }
+    if (newStatus === 'ditandatangani') {
+      alert(`Status dokumen ${contract.doc_number || contract.doc_type} berhasil diubah menjadi DITANDATANGANI (ACC)!`)
+    }
+    await loadContracts()
+    await loadData()
+  } catch (err: any) {
+    contract.status = oldStatus
+    alert('Gagal mengubah status dokumen: ' + (err.response?.data?.message || err.message))
+  } finally {
+    updatingContractId.value = null
+  }
+}
+
 async function deleteContract(id: number) {
   if (!confirm('Apakah Anda yakin ingin menghapus dokumen ini?')) return
   try {
@@ -2081,11 +2346,21 @@ onUnmounted(() => {
                     </span>
                     <div
                       v-if="['acc', 'dibayar'].includes(plan.status)"
-                      class="px-2 py-0.5 rounded bg-amber-50 border border-amber-200 text-amber-800 font-semibold text-[10px] flex items-center space-x-1"
+                      class="px-2 py-1 rounded bg-amber-50 border border-amber-200 text-amber-800 font-semibold text-[10px] flex items-center justify-between space-x-1"
                       title="SOW Klausul 3: Preview konten & draft video wajib diserahkan maksimal H-2 sebelum tanggal tayang"
                     >
-                      <AlertCircle class="w-3 h-3 text-amber-600 shrink-0" />
-                      <span>H-2: Menunggu Draft Video</span>
+                      <div class="flex items-center space-x-1 truncate">
+                        <AlertCircle class="w-3 h-3 text-amber-600 shrink-0" />
+                        <span class="truncate">H-2: Tunggu Video</span>
+                      </div>
+                      <button
+                        @click="openWhatsAppH2(plan)"
+                        title="Kirim Pengingat H-2 ke WhatsApp KOL"
+                        class="p-0.5 rounded hover:bg-emerald-100 text-emerald-700 font-bold shrink-0 flex items-center space-x-0.5"
+                      >
+                        <MessageSquare class="w-3 h-3 text-emerald-600" />
+                        <span class="text-[9px]">WA</span>
+                      </button>
                     </div>
                   </div>
                 </td>
@@ -2101,6 +2376,16 @@ onUnmounted(() => {
                     >
                       <Calendar class="w-3 h-3" />
                       <span>Meeting</span>
+                    </button>
+
+                    <!-- UTM Link Generator Button -->
+                    <button
+                      @click="openUtmModal(plan)"
+                      title="Buat Link Promo UTM (Kalkulator Kencana / Website)"
+                      class="px-2 py-1 rounded-lg bg-indigo-50 text-indigo-700 border border-indigo-200 hover:bg-indigo-100 font-semibold text-[11px] flex items-center space-x-1"
+                    >
+                      <Link class="w-3 h-3" />
+                      <span>UTM Link</span>
                     </button>
 
                     <!-- Step 2: Screening & Scoring -->
@@ -2128,6 +2413,17 @@ onUnmounted(() => {
                       class="px-2.5 py-1 rounded-lg bg-amber-50 text-amber-700 border border-amber-200 hover:bg-amber-100 font-semibold text-[11px]"
                     >
                       Catat Bayar
+                    </button>
+
+                    <!-- Cetak Payment Voucher & Bukti Potong Pajak -->
+                    <button
+                      v-if="['acc', 'dibayar', 'tayang', 'selesai'].includes(plan.status)"
+                      @click="openPaymentVoucher(plan)"
+                      title="Cetak Payment Voucher & Bukti Potong Pajak PPh 2.5%"
+                      class="px-2 py-1 rounded-lg bg-teal-50 text-teal-700 border border-teal-200 hover:bg-teal-100 font-semibold text-[11px] flex items-center space-x-1"
+                    >
+                      <FileText class="w-3 h-3" />
+                      <span>Slip Bayar</span>
                     </button>
 
                     <!-- Step 7: Input Insight Tayang -->
@@ -2304,6 +2600,15 @@ onUnmounted(() => {
                 <Calendar class="w-3.5 h-3.5 text-blue-600" />
                 <span>+ Google Calendar</span>
               </button>
+
+              <button
+                @click="openWhatsAppMeeting(m)"
+                class="px-2.5 py-1.5 rounded-xl bg-emerald-50 text-emerald-700 hover:bg-emerald-100 font-bold border border-emerald-200 flex items-center space-x-1"
+                title="Kirim Undangan Jadwal Meeting via WhatsApp"
+              >
+                <MessageSquare class="w-3.5 h-3.5 text-emerald-600" />
+                <span>Undang WA</span>
+              </button>
             </div>
 
             <div class="flex items-center space-x-1.5">
@@ -2435,19 +2740,29 @@ onUnmounted(() => {
                   {{ formatCurrency(c.body_json?.nilai_kontrak || c.endorsement?.rate || 0) }}
                 </td>
 
-                <!-- Status -->
+                <!-- Status Tanda Tangan (Interactive Dropdown Changer) -->
                 <td class="p-3.5">
-                  <span
-                    class="text-[10px] font-bold px-2 py-0.5 rounded-full"
-                    :class="{
-                      'bg-slate-100 text-slate-600': c.status === 'draft',
-                      'bg-amber-50 text-amber-700': c.status === 'menunggu_ttd',
-                      'bg-emerald-50 text-emerald-700': c.status === 'ditandatangani',
-                      'bg-rose-50 text-rose-700': c.status === 'dibatalkan',
-                    }"
-                  >
-                    {{ c.status === 'ditandatangani' ? 'Ditandatangani (ACC)' : c.status.toUpperCase() }}
-                  </span>
+                  <div class="relative inline-flex items-center">
+                    <select
+                      :value="c.status"
+                      @change="onUpdateContractStatus(c, ($event.target as HTMLSelectElement).value)"
+                      :disabled="updatingContractId === c.id"
+                      title="Klik untuk mengubah status dokumen"
+                      :class="[
+                        'text-[10px] font-bold px-2.5 py-1 rounded-full border transition-all cursor-pointer focus:outline-hidden appearance-none pr-6',
+                        c.status === 'draft' ? 'bg-slate-100 text-slate-700 border-slate-300 dark:bg-slate-800 dark:text-slate-300 hover:border-slate-400' :
+                        c.status === 'menunggu_ttd' ? 'bg-amber-50 text-amber-800 border-amber-300 dark:bg-amber-950/40 dark:text-amber-300 hover:border-amber-400' :
+                        c.status === 'ditandatangani' ? 'bg-emerald-50 text-emerald-800 border-emerald-300 dark:bg-emerald-950/40 dark:text-emerald-300 hover:border-emerald-400' :
+                        'bg-rose-50 text-rose-800 border-rose-300 dark:bg-rose-950/40 dark:text-rose-300 hover:border-rose-400'
+                      ]"
+                    >
+                      <option value="draft">DRAFT</option>
+                      <option value="menunggu_ttd">MENUNGGU TTD</option>
+                      <option value="ditandatangani">DITANDATANGANI (ACC)</option>
+                      <option value="dibatalkan">DIBATALKAN</option>
+                    </select>
+                    <ChevronDown class="w-3 h-3 absolute right-1.5 top-2 pointer-events-none opacity-60" />
+                  </div>
                 </td>
 
                 <!-- Actions -->
@@ -2471,6 +2786,16 @@ onUnmounted(() => {
                     >
                       <FileDown class="w-3 h-3" />
                       <span>Unduh Word</span>
+                    </button>
+
+                    <!-- Kirim WA Button -->
+                    <button
+                      @click="openWhatsAppSOW(c)"
+                      title="Kirim Ringkasan Dokumen ke WhatsApp KOL"
+                      class="px-2 py-1 bg-emerald-50 text-emerald-700 hover:bg-emerald-100 border border-emerald-200 rounded-lg font-bold text-[11px] flex items-center space-x-1"
+                    >
+                      <MessageSquare class="w-3 h-3 text-emerald-600" />
+                      <span>Kirim WA</span>
                     </button>
 
                     <!-- Edit In-Place -->
@@ -2744,13 +3069,13 @@ onUnmounted(() => {
               </div>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-3">
               <div>
-                <label class="block font-semibold mb-1">Nomor Dokumen (Opsional Auto)</label>
+                <label class="block font-semibold mb-1">Nomor Dokumen</label>
                 <input
                   v-model="contractForm.doc_number"
                   type="text"
-                  placeholder="Auto-generate jika kosong"
+                  placeholder="Auto-generate"
                   class="w-full bg-white dark:bg-slate-800 p-2 rounded-xl border text-xs font-mono"
                 />
               </div>
@@ -2761,6 +3086,18 @@ onUnmounted(() => {
                   type="text"
                   class="w-full bg-white dark:bg-slate-800 p-2 rounded-xl border text-xs font-bold"
                 />
+              </div>
+              <div>
+                <label class="block font-semibold mb-1">Status Dokumen *</label>
+                <select
+                  v-model="contractForm.status"
+                  class="w-full bg-white dark:bg-slate-800 p-2 rounded-xl border text-xs font-bold text-slate-800 dark:text-white"
+                >
+                  <option value="draft">DRAFT</option>
+                  <option value="menunggu_ttd">MENUNGGU TTD</option>
+                  <option value="ditandatangani">DITANDATANGANI (ACC)</option>
+                  <option value="dibatalkan">DIBATALKAN</option>
+                </select>
               </div>
             </div>
 
@@ -3027,6 +3364,18 @@ onUnmounted(() => {
                   <option v-for="kol in kols" :key="kol.id" :value="kol.id">
                     {{ kol.name }} (@{{ kol.username }})
                   </option>
+                </select>
+
+                <span class="ml-2 text-slate-400">Status:</span>
+                <select
+                  :value="previewContract?.status || 'menunggu_ttd'"
+                  @change="previewContract.id ? onUpdateContractStatus(previewContract, ($event.target as HTMLSelectElement).value) : (previewContract.status = ($event.target as HTMLSelectElement).value)"
+                  class="bg-slate-900 text-emerald-400 font-bold px-2 py-0.5 rounded border border-slate-700 text-xs focus:ring-1 focus:ring-emerald-400 cursor-pointer"
+                >
+                  <option value="draft">DRAFT</option>
+                  <option value="menunggu_ttd">MENUNGGU TTD</option>
+                  <option value="ditandatangani">DITANDATANGANI (ACC)</option>
+                  <option value="dibatalkan">DIBATALKAN</option>
                 </select>
               </div>
             </div>
@@ -4144,59 +4493,359 @@ onUnmounted(() => {
     </div>
 
     <!-- ======================================================== -->
-    <!-- MODAL: EVALUASI IMPACT -->
+    <!-- MODAL: EVALUASI IMPACT & KALKULATOR ROI -->
     <!-- ======================================================== -->
     <div v-if="showImpactModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs">
-      <div class="bg-white dark:bg-slate-900 w-full max-w-lg rounded-2xl border shadow-xl p-6 space-y-4 text-xs">
-        <h2 class="text-sm font-bold text-slate-900 flex items-center space-x-2">
-          <CheckCircle2 class="w-4 h-4 text-emerald-600" />
-          <span>Evaluasi Dampak bagi Perusahaan</span>
-        </h2>
+      <div class="bg-white dark:bg-slate-900 w-full max-w-xl rounded-2xl border shadow-xl p-6 space-y-4 text-xs max-h-[90vh] overflow-y-auto">
+        <div class="flex items-center justify-between pb-2 border-b border-slate-100 dark:border-slate-800">
+          <h2 class="text-sm font-bold text-slate-900 dark:text-white flex items-center space-x-2">
+            <CheckCircle2 class="w-4 h-4 text-emerald-600" />
+            <span>Evaluasi Dampak &amp; Analisis ROI — {{ impactTarget?.kol?.name }}</span>
+          </h2>
+          <span class="text-xs font-bold text-slate-500">Rate: {{ formatCurrency(impactTarget?.rate) }}</span>
+        </div>
 
-        <div class="grid grid-cols-2 gap-3">
-          <div>
-            <label class="block font-semibold mb-1">Followers Akun Sebelum Tayang</label>
-            <input v-model.number="impactForm.followers_before" type="number" class="w-full bg-slate-50 p-2 rounded-xl border text-xs" />
-          </div>
-          <div>
-            <label class="block font-semibold mb-1">Followers Akun Setelah Tayang</label>
-            <input v-model.number="impactForm.followers_after" type="number" class="w-full bg-slate-50 p-2 rounded-xl border text-xs" />
+        <!-- Metrik Performa Riil Konten -->
+        <div class="space-y-2">
+          <span class="font-bold text-slate-700 dark:text-slate-300 block">1. Metrik Postingan Konten Aktual</span>
+          <div class="grid grid-cols-2 sm:grid-cols-5 gap-2">
+            <div>
+              <label class="block text-[10px] font-semibold text-slate-400 mb-0.5">Total Views</label>
+              <input v-model.number="impactForm.views" type="number" class="w-full bg-slate-50 dark:bg-slate-800 p-2 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-bold" />
+            </div>
+            <div>
+              <label class="block text-[10px] font-semibold text-slate-400 mb-0.5">Likes</label>
+              <input v-model.number="impactForm.likes" type="number" class="w-full bg-slate-50 dark:bg-slate-800 p-2 rounded-xl border border-slate-200 dark:border-slate-700 text-xs" />
+            </div>
+            <div>
+              <label class="block text-[10px] font-semibold text-slate-400 mb-0.5">Comments</label>
+              <input v-model.number="impactForm.comments" type="number" class="w-full bg-slate-50 dark:bg-slate-800 p-2 rounded-xl border border-slate-200 dark:border-slate-700 text-xs" />
+            </div>
+            <div>
+              <label class="block text-[10px] font-semibold text-slate-400 mb-0.5">Shares</label>
+              <input v-model.number="impactForm.shares" type="number" class="w-full bg-slate-50 dark:bg-slate-800 p-2 rounded-xl border border-slate-200 dark:border-slate-700 text-xs" />
+            </div>
+            <div>
+              <label class="block text-[10px] font-semibold text-slate-400 mb-0.5">Saves</label>
+              <input v-model.number="impactForm.saves" type="number" class="w-full bg-slate-50 dark:bg-slate-800 p-2 rounded-xl border border-slate-200 dark:border-slate-700 text-xs" />
+            </div>
           </div>
         </div>
 
-        <div>
-          <label class="block font-semibold mb-1">Kenaikan Kunjungan Profil (Profile Visit)</label>
-          <input v-model.number="impactForm.profile_visit_delta" type="number" class="w-full bg-slate-50 p-2 rounded-xl border text-xs" />
+        <!-- Kalkulator Efisiensi Biaya (CPV, CPE, ER) -->
+        <div class="p-3.5 bg-slate-50 dark:bg-slate-800/60 rounded-xl border border-slate-200 dark:border-slate-700 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <span class="font-bold text-slate-800 dark:text-slate-200">2. Analisis Efisiensi Biaya (Kalkulator ROI)</span>
+            <span class="px-2 py-0.5 rounded-lg border font-bold text-[10px]" :class="impactComputedMetrics.badgeColor">
+              {{ impactComputedMetrics.badgeText }}
+            </span>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center">
+            <div class="p-2 bg-white dark:bg-slate-900 rounded-lg border border-slate-100 dark:border-slate-800">
+              <span class="text-[10px] text-slate-400 font-semibold block">CPV (Cost Per View)</span>
+              <p class="text-sm font-extrabold text-slate-900 dark:text-white mt-0.5">{{ formatCurrency(impactComputedMetrics.cpv) }}</p>
+              <span class="text-[9px] text-slate-400">Target &le; Rp 200</span>
+            </div>
+            <div class="p-2 bg-white dark:bg-slate-900 rounded-lg border border-slate-100 dark:border-slate-800">
+              <span class="text-[10px] text-slate-400 font-semibold block">CPE (Cost Per Engage)</span>
+              <p class="text-sm font-extrabold text-slate-900 dark:text-white mt-0.5">{{ formatCurrency(impactComputedMetrics.cpe) }}</p>
+              <span class="text-[9px] text-slate-400">Per Interaksi</span>
+            </div>
+            <div class="p-2 bg-white dark:bg-slate-900 rounded-lg border border-slate-100 dark:border-slate-800">
+              <span class="text-[10px] text-slate-400 font-semibold block">Total Engagement</span>
+              <p class="text-sm font-extrabold text-purple-600 mt-0.5">{{ impactComputedMetrics.totalEngagement.toLocaleString('id-ID') }}</p>
+              <span class="text-[9px] text-slate-400">Likes+Komen+Share</span>
+            </div>
+            <div class="p-2 bg-white dark:bg-slate-900 rounded-lg border border-slate-100 dark:border-slate-800">
+              <span class="text-[10px] text-slate-400 font-semibold block">Engagement Rate</span>
+              <p class="text-sm font-extrabold text-emerald-600 mt-0.5">{{ impactComputedMetrics.er }}%</p>
+              <span class="text-[9px] text-slate-400">Dihitung dr Followers</span>
+            </div>
+          </div>
         </div>
 
-        <div class="grid grid-cols-2 gap-3">
-          <div>
-            <label class="block font-semibold mb-1">Tingkat Impact</label>
-            <select v-model="impactForm.impact_level" class="w-full bg-slate-50 p-2.5 rounded-xl border text-xs">
-              <option value="tinggi">Tinggi</option>
-              <option value="sedang">Sedang</option>
-              <option value="rendah">Rendah</option>
-              <option value="tidak_ada">Tidak Ada Dampak</option>
-            </select>
+        <!-- Dampak Followers & Kunjungan Profil -->
+        <div class="space-y-2">
+          <span class="font-bold text-slate-700 dark:text-slate-300 block">3. Dampak ke Akun Resmi Kencana</span>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block font-semibold mb-1">Followers Akun Sebelum Tayang</label>
+              <input v-model.number="impactForm.followers_before" type="number" class="w-full bg-slate-50 dark:bg-slate-800 p-2 rounded-xl border border-slate-200 dark:border-slate-700 text-xs" />
+            </div>
+            <div>
+              <label class="block font-semibold mb-1">Followers Akun Setelah Tayang</label>
+              <input v-model.number="impactForm.followers_after" type="number" class="w-full bg-slate-50 dark:bg-slate-800 p-2 rounded-xl border border-slate-200 dark:border-slate-700 text-xs" />
+            </div>
           </div>
+
           <div>
-            <label class="block font-semibold mb-1">Rekomendasi Kerja Sama Berikutnya</label>
-            <select v-model="impactForm.recommendation" class="w-full bg-slate-50 p-2.5 rounded-xl border text-xs font-semibold">
-              <option value="kolaborasi_lagi">Kolaborasi Lagi</option>
-              <option value="evaluasi_ulang">Evaluasi Ulang</option>
-              <option value="stop">Stop / Tidak Lanjut</option>
-            </select>
+            <label class="block font-semibold mb-1">Kenaikan Kunjungan Profil (Profile Visit)</label>
+            <input v-model.number="impactForm.profile_visit_delta" type="number" class="w-full bg-slate-50 dark:bg-slate-800 p-2 rounded-xl border border-slate-200 dark:border-slate-700 text-xs" />
           </div>
         </div>
 
-        <div class="flex justify-end space-x-2 pt-2">
-          <button @click="showImpactModal = false" class="px-4 py-2 rounded-xl text-slate-600 font-semibold">Batal</button>
-          <button @click="submitImpact" class="bg-emerald-600 text-white px-5 py-2 rounded-xl font-semibold">
+        <!-- Rekomendasi Kerja Sama -->
+        <div class="space-y-2">
+          <span class="font-bold text-slate-700 dark:text-slate-300 block">4. Keputusan Rekomendasi Manajemen</span>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block font-semibold mb-1">Tingkat Impact</label>
+              <select v-model="impactForm.impact_level" class="w-full bg-slate-50 dark:bg-slate-800 p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-semibold">
+                <option value="tinggi">Tinggi (Sangat Berdampak)</option>
+                <option value="sedang">Sedang (Standar)</option>
+                <option value="rendah">Rendah (Kurang Maksimal)</option>
+                <option value="tidak_ada">Tidak Ada Dampak</option>
+              </select>
+            </div>
+            <div>
+              <label class="block font-semibold mb-1">Rekomendasi Kerja Sama Berikutnya</label>
+              <select v-model="impactForm.recommendation" class="w-full bg-slate-50 dark:bg-slate-800 p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-bold text-slate-800 dark:text-white">
+                <option value="kolaborasi_lagi">🔥 Kolaborasi Lagi (Prioritas)</option>
+                <option value="evaluasi_ulang">⏳ Evaluasi Ulang (Negosiasi Rate)</option>
+                <option value="stop">🛑 Stop / Tidak Lanjut</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label class="block font-semibold mb-1">Catatan Evaluasi Khusus (MoM / Insight Kualitatif)</label>
+            <textarea v-model="impactForm.notes" rows="2" placeholder="Catatan respons audiens, pertanyaan terbanyak tentang produk, dll." class="w-full bg-slate-50 dark:bg-slate-800 p-2 rounded-xl border border-slate-200 dark:border-slate-700 text-xs"></textarea>
+          </div>
+        </div>
+
+        <div class="flex justify-end space-x-2 pt-2 border-t border-slate-100 dark:border-slate-800">
+          <button @click="showImpactModal = false" class="px-4 py-2 rounded-xl text-slate-600 font-semibold hover:bg-slate-100">Batal</button>
+          <button @click="submitImpact" class="bg-emerald-600 hover:bg-emerald-700 text-white px-5 py-2 rounded-xl font-semibold shadow-xs">
             Simpan Evaluasi Dampak
           </button>
         </div>
       </div>
     </div>
+
+    <!-- ======================================================== -->
+    <!-- MODAL: PAYMENT VOUCHER & BUKTI POTONG PPh 2.5% -->
+    <!-- ======================================================== -->
+    <Teleport to="body">
+      <div v-if="showPaymentVoucherModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs overflow-y-auto">
+        <div class="bg-white text-slate-900 w-full max-w-2xl rounded-2xl shadow-2xl p-6 sm:p-8 space-y-5 text-xs my-8 border border-slate-200">
+          <!-- Top Toolbar -->
+          <div class="flex items-center justify-between pb-3 border-b border-slate-200 no-print">
+            <div class="flex items-center space-x-2">
+              <div class="p-2 rounded-xl bg-teal-50 text-teal-700">
+                <FileText class="w-5 h-5" />
+              </div>
+              <div>
+                <h2 class="text-sm font-bold text-slate-900">Payment Voucher &amp; Bukti Potong Pajak</h2>
+                <p class="text-[11px] text-slate-500">PT Kencana Maju Bersama — Dokumen Kas Keluar Honorarium KOL</p>
+              </div>
+            </div>
+            <div class="flex items-center space-x-2">
+              <button
+                @click="sendVoucherWhatsApp"
+                class="px-3 py-1.5 rounded-xl bg-emerald-50 text-emerald-700 hover:bg-emerald-100 font-bold border border-emerald-200 flex items-center space-x-1"
+              >
+                <MessageSquare class="w-3.5 h-3.5" />
+                <span>Kirim WA</span>
+              </button>
+              <button
+                @click="printPaymentVoucher"
+                class="px-3.5 py-1.5 rounded-xl bg-[#E30613] text-white hover:bg-red-700 font-bold flex items-center space-x-1 shadow-xs"
+              >
+                <Printer class="w-3.5 h-3.5" />
+                <span>Cetak Slip</span>
+              </button>
+              <button
+                @click="showPaymentVoucherModal = false"
+                class="p-1.5 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-slate-100"
+              >
+                <X class="w-5 h-5" />
+              </button>
+            </div>
+          </div>
+
+          <!-- Voucher Printable Body -->
+          <div class="p-6 border border-slate-300 rounded-xl space-y-4 bg-white" id="printable-voucher-card">
+            <!-- Kop Surat Mini -->
+            <div class="flex items-center justify-between border-b-2 border-slate-800 pb-3">
+              <div>
+                <h1 class="text-xl font-black text-[#E30613] tracking-wider m-0">KENCANA&reg;</h1>
+                <p class="text-[10px] font-bold text-slate-700 tracking-wide m-0">AHLINYA BAJA RINGAN</p>
+              </div>
+              <div class="text-right text-[10px] text-slate-600 leading-tight">
+                <p class="font-bold text-slate-900">PT. KENCANA MAJU BERSAMA</p>
+                <p>Kantor Pusat Penjualan: Jl. Bubutan No. 127-135 Surabaya</p>
+                <p>Telp. (031) 33601144 &bull; Halo Kencana 0811-3115-8000</p>
+              </div>
+            </div>
+
+            <!-- Judul Dokumen -->
+            <div class="text-center py-1">
+              <h2 class="text-sm font-black tracking-wide uppercase text-slate-900">PAYMENT VOUCHER &amp; BUKTI POTONG HONORARIUM KOL</h2>
+              <p class="text-[11px] font-mono text-slate-600 mt-0.5">
+                No. Voucher: PV-KMB/{{ String(voucherTarget?.id || 1).padStart(4, '0') }}/{{ (voucherTarget?.month || currentMonth).replace('-', '') }}
+              </p>
+            </div>
+
+            <!-- Info Penerima & Tanggal -->
+            <div class="grid grid-cols-2 gap-4 p-3 bg-slate-50 rounded-lg border border-slate-200 text-xs">
+              <div class="space-y-1">
+                <div class="flex"><span class="w-28 text-slate-500">Nama Penerima</span><span class="font-bold text-slate-900">: {{ voucherTarget?.kol?.name }}</span></div>
+                <div class="flex"><span class="w-28 text-slate-500">Akun Medsos</span><span class="text-slate-800">: @{{ voucherTarget?.kol?.username }} ({{ voucherTarget?.kol?.platform }})</span></div>
+                <div class="flex"><span class="w-28 text-slate-500">NIK / NPWP</span><span class="text-slate-800">: {{ voucherTarget?.kol?.nik_npwp || '-' }}</span></div>
+              </div>
+              <div class="space-y-1">
+                <div class="flex"><span class="w-28 text-slate-500">Tanggal Bayar</span><span class="font-bold text-slate-900">: {{ new Date().toLocaleDateString('id-ID', { dateStyle: 'long' }) }}</span></div>
+                <div class="flex"><span class="w-28 text-slate-500">No. Rekening</span><span class="font-bold text-slate-900">: {{ voucherTarget?.kol?.payment_account || 'BCA (Terkonfirmasi)' }}</span></div>
+                <div class="flex"><span class="w-28 text-slate-500">Metode Bayar</span><span class="text-slate-800">: Bank Transfer (BCA KMB)</span></div>
+              </div>
+            </div>
+
+            <!-- Rincian Tabel Pembayaran -->
+            <table class="w-full text-left text-xs border border-slate-300 border-collapse">
+              <thead class="bg-slate-100 font-bold border-b border-slate-300">
+                <tr>
+                  <th class="p-2 border-r border-slate-300">Keterangan / Keperluan</th>
+                  <th class="p-2 text-right w-44">Jumlah (IDR)</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200">
+                <tr>
+                  <td class="p-2 border-r border-slate-300">
+                    <p class="font-bold text-slate-900">Honorarium Kerjasama Endorsement (DPP)</p>
+                    <p class="text-[10px] text-slate-500">{{ voucherTarget?.objective || 'Kampanye Edukasi Produk Kencana' }} &bull; {{ voucherTarget?.week }} ({{ voucherTarget?.month }})</p>
+                  </td>
+                  <td class="p-2 text-right font-bold text-slate-900">{{ formatCurrency(voucherTarget?.rate) }}</td>
+                </tr>
+                <tr>
+                  <td class="p-2 border-r border-slate-300">
+                    <p class="font-semibold text-rose-700">Potongan Pajak Penghasilan PPh Pasal 23 / 21 Final (2.5%)</p>
+                    <p class="text-[10px] text-slate-500">Dipungut dan disetorkan oleh PT Kencana Maju Bersama ke Kas Negara</p>
+                  </td>
+                  <td class="p-2 text-right font-semibold text-rose-700">- {{ formatCurrency(voucherTarget?.pph_amount) }}</td>
+                </tr>
+                <tr class="bg-emerald-50/70 font-extrabold">
+                  <td class="p-2.5 border-r border-slate-300 text-emerald-900 text-xs">TOTAL BERSIH DITRANSFER KE KOL (NETTO)</td>
+                  <td class="p-2.5 text-right text-emerald-800 text-sm font-black">{{ formatCurrency(voucherTarget?.net_to_kol) }}</td>
+                </tr>
+              </tbody>
+            </table>
+
+            <!-- Terbilang -->
+            <div class="p-2.5 bg-slate-50 border border-slate-200 rounded-lg text-xs">
+              <span class="font-semibold text-slate-500">Terbilang: </span>
+              <span class="font-bold italic text-slate-800 capitalize">{{ angkaTerbilang(voucherTarget?.net_to_kol) }} Rupiah</span>
+            </div>
+
+            <!-- Tanda Tangan 3 Kolom -->
+            <div class="grid grid-cols-3 gap-2 pt-4 text-center text-xs">
+              <div class="space-y-12">
+                <p class="font-bold text-slate-700">Disiapkan Oleh,</p>
+                <div>
+                  <p class="font-bold text-slate-900 underline">Citra Lestari</p>
+                  <p class="text-[10px] text-slate-500">Social Media Analyst</p>
+                </div>
+              </div>
+              <div class="space-y-12">
+                <p class="font-bold text-slate-700">Diverifikasi Oleh,</p>
+                <div>
+                  <p class="font-bold text-slate-900 underline">Adam Prasetya</p>
+                  <p class="text-[10px] text-slate-500">Finance &amp; Tax Kencana</p>
+                </div>
+              </div>
+              <div class="space-y-12">
+                <p class="font-bold text-slate-700">Disetujui Oleh,</p>
+                <div>
+                  <p class="font-bold text-slate-900 underline">David Santoso</p>
+                  <p class="text-[10px] text-slate-500">Head of Marketing</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex justify-end space-x-2 pt-2 no-print">
+            <button @click="showPaymentVoucherModal = false" class="px-4 py-2 rounded-xl text-slate-600 font-semibold hover:bg-slate-100">Tutup</button>
+          </div>
+        </div>
+      </div>
+    </Teleport>
+
+    <!-- ======================================================== -->
+    <!-- MODAL: UTM LINK GENERATOR (WEBSITE & KALKULATOR) -->
+    <!-- ======================================================== -->
+    <Teleport to="body">
+      <div v-if="showUtmModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs">
+        <div class="bg-white dark:bg-slate-900 w-full max-w-lg rounded-2xl border shadow-xl p-6 space-y-4 text-xs">
+          <div class="flex items-center justify-between pb-2 border-b border-slate-100 dark:border-slate-800">
+            <h2 class="text-sm font-bold text-slate-900 dark:text-white flex items-center space-x-2">
+              <Link class="w-4 h-4 text-indigo-600" />
+              <span>Generator Link Promosi UTM — {{ utmTarget?.kol?.name }}</span>
+            </h2>
+            <button @click="showUtmModal = false" class="text-slate-400 hover:text-slate-600">
+              <X class="w-4 h-4" />
+            </button>
+          </div>
+
+          <div>
+            <label class="block font-semibold mb-1 text-slate-700 dark:text-slate-300">Pilih Halaman Tujuan (Landing Page Kencana)</label>
+            <select v-model="utmBaseUrl" class="w-full bg-slate-50 dark:bg-slate-800 p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 font-semibold text-xs text-slate-900 dark:text-white">
+              <option value="https://kencana.id/kalkulator-kencana">📐 Kalkulator Kencana (Hitung Estimasi Atap &amp; Rangka)</option>
+              <option value="https://kencana.id/produk/atap">🏠 Katalog Genteng Metal &amp; Seng Pasir Kencana</option>
+              <option value="https://kencana.id/produk/baja-ringan">🏗️ Katalog Kanal C &amp; Reng Baja Ringan SNI</option>
+              <option value="https://kencana.id/distributor">📍 Cari Toko &amp; Distributor Kencana Terdekat</option>
+            </select>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block font-semibold mb-1 text-slate-700 dark:text-slate-300">UTM Source (Platform)</label>
+              <input :value="utmTarget?.kol?.platform || 'instagram'" readonly class="w-full bg-slate-100 dark:bg-slate-800 p-2 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-mono text-slate-500" />
+            </div>
+            <div>
+              <label class="block font-semibold mb-1 text-slate-700 dark:text-slate-300">UTM Medium</label>
+              <input v-model="utmMedium" type="text" class="w-full bg-slate-50 dark:bg-slate-800 p-2 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-mono" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block font-semibold mb-1 text-slate-700 dark:text-slate-300">UTM Campaign Name</label>
+            <input v-model="utmCampaign" type="text" class="w-full bg-slate-50 dark:bg-slate-800 p-2 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-mono" />
+          </div>
+
+          <!-- Generated Result Box -->
+          <div class="p-3 bg-indigo-50/70 dark:bg-indigo-950/30 rounded-xl border border-indigo-200 dark:border-indigo-800 space-y-2">
+            <div class="flex items-center justify-between text-[11px] font-bold text-indigo-900 dark:text-indigo-300">
+              <span>Link Promosi Siap Pasang:</span>
+              <span v-if="copiedFeedback" class="text-emerald-600 dark:text-emerald-400 font-bold flex items-center space-x-1">
+                <Check class="w-3.5 h-3.5" />
+                <span>Link Berhasil Disalin!</span>
+              </span>
+            </div>
+            <div class="p-2.5 bg-white dark:bg-slate-900 rounded-lg border border-indigo-100 dark:border-indigo-900 text-xs font-mono break-all text-slate-800 dark:text-slate-200 select-all">
+              {{ generatedUtmUrl }}
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between pt-2">
+            <button
+              @click="sendUtmWhatsApp"
+              class="px-3.5 py-2 rounded-xl bg-emerald-50 text-emerald-700 hover:bg-emerald-100 font-bold border border-emerald-200 flex items-center space-x-1.5"
+            >
+              <MessageSquare class="w-3.5 h-3.5 text-emerald-600" />
+              <span>Kirim Link ke WA KOL</span>
+            </button>
+
+            <div class="flex items-center space-x-2">
+              <button @click="showUtmModal = false" class="px-4 py-2 rounded-xl text-slate-600 font-semibold hover:bg-slate-100">Tutup</button>
+              <button @click="copyUtmLink" class="bg-indigo-600 hover:bg-indigo-700 text-white px-5 py-2 rounded-xl font-bold flex items-center space-x-1.5 shadow-xs">
+                <Copy class="w-3.5 h-3.5" />
+                <span>Salin Link Promo</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </Teleport>
   </div>
 </template>
 
@@ -4219,9 +4868,10 @@ onUnmounted(() => {
     print-color-adjust: exact !important;
   }
 
-  /* Sembunyikan elemen utama admin portal saat mencetak dokumen kontrak */
+  /* Sembunyikan elemen utama admin portal saat mencetak dokumen kontrak atau voucher */
   body.printing-contract #app,
-  body:has(#printable-contract-content) #app {
+  body:has(#printable-contract-content) #app,
+  body:has(#printable-voucher-card) #app {
     display: none !important;
   }
 

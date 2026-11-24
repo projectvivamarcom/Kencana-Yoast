@@ -596,6 +596,13 @@ class SocmedEndorsementController extends Controller
 
         $contract->update($validated);
 
+        if (isset($validated['status']) && $validated['status'] === 'ditandatangani') {
+            $contract->update(['signed_at' => now()]);
+            if ($contract->endorsement_id) {
+                \App\Models\EndorsementPlan::where('id', $contract->endorsement_id)->update(['status' => 'acc']);
+            }
+        }
+
         return response()->json([
             'status' => 'success',
             'message' => 'Dokumen berhasil diperbarui.',
