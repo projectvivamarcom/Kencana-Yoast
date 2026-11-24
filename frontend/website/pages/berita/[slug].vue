@@ -954,8 +954,10 @@ useHead({
 }
 
 /* Styling Khusus Konten Artikel WordPress (v-html) disesuaikan dengan main.css */
+@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@400;700&family=EB+Garamond:ital,wght@0,400;0,700;1,400&family=Fira+Code:wght@400;600&family=Inter:wght@400;600;700&family=Lato:wght@400;700&family=Lora:ital,wght@0,400;0,600;1,400&family=Merriweather:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@400;600;700&family=Nunito:wght@400;600;700&family=Open+Sans:wght@400;600;700&family=Oswald:wght@400;600;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;600;700&family=Poppins:wght@400;600;700&family=Roboto:wght@400;500;700&display=swap');
+
 .article-content {
-  font-family: 'Figtree', sans-serif !important;
+  font-family: 'Figtree', sans-serif;
   font-size: 1rem;
   line-height: 1.6;
   letter-spacing: 0em;
@@ -963,74 +965,74 @@ useHead({
 }
 
 .article-content :deep(p) {
-  font-family: 'Figtree', sans-serif !important;
-  font-size: 1rem !important;
-  line-height: 1.6 !important;
-  letter-spacing: 0em !important;
+  font-family: inherit;
+  font-size: inherit;
+  line-height: inherit;
+  letter-spacing: 0em;
   margin-top: 0;
-  margin-bottom: 20px !important;
+  margin-bottom: 20px;
   color: #374151;
   text-align: left;
 }
 
 .article-content :deep(p + p) {
-  margin-top: 20px !important;
+  margin-top: 20px;
 }
 
 .article-content :deep(h1) {
-  font-family: 'Figtree', sans-serif !important;
-  font-size: 2rem !important;
-  line-height: 1.2 !important;
-  font-weight: 800 !important;
+  font-family: inherit;
+  font-size: 2rem;
+  line-height: 1.2;
+  font-weight: 800;
   color: #111827;
   margin-top: 2.25rem;
   margin-bottom: 1rem;
-  letter-spacing: 0em !important;
+  letter-spacing: 0em;
 }
 
 .article-content :deep(h2) {
-  font-family: 'Figtree', sans-serif !important;
-  font-size: 1.5rem !important;
-  line-height: 1.25 !important;
-  font-weight: 800 !important;
+  font-family: inherit;
+  font-size: 1.5rem;
+  line-height: 1.25;
+  font-weight: 800;
   color: #111827;
   margin-top: 2rem;
   margin-bottom: 0.75rem;
-  letter-spacing: 0em !important;
+  letter-spacing: 0em;
 }
 
 .article-content :deep(h3) {
-  font-family: 'Figtree', sans-serif !important;
-  font-size: 1.25rem !important;
-  line-height: 1.3 !important;
-  font-weight: 600 !important;
+  font-family: inherit;
+  font-size: 1.25rem;
+  line-height: 1.3;
+  font-weight: 600;
   color: #1f2937;
   margin-top: 1.5rem;
   margin-bottom: 0.5rem;
-  letter-spacing: 0em !important;
+  letter-spacing: 0em;
 }
 
 .article-content :deep(h4) {
-  font-family: 'Figtree', sans-serif !important;
-  font-size: 1.125rem !important;
-  line-height: 1.35 !important;
-  font-weight: 600 !important;
+  font-family: inherit;
+  font-size: 1.125rem;
+  line-height: 1.35;
+  font-weight: 600;
   color: #1f2937;
   margin-top: 1.25rem;
   margin-bottom: 0.5rem;
-  letter-spacing: 0em !important;
+  letter-spacing: 0em;
 }
 
 .article-content :deep(h5),
 .article-content :deep(h6) {
-  font-family: 'Figtree', sans-serif !important;
-  font-size: 1rem !important;
-  line-height: 1.4 !important;
-  font-weight: 600 !important;
+  font-family: inherit;
+  font-size: 1rem;
+  line-height: 1.4;
+  font-weight: 600;
   color: #374151;
   margin-top: 1rem;
   margin-bottom: 0.25rem;
-  letter-spacing: 0em !important;
+  letter-spacing: 0em;
 }
 
 .article-content :deep(a) {
@@ -1069,18 +1071,18 @@ useHead({
 }
 
 .article-content :deep(li) {
-  font-family: 'Figtree', sans-serif !important;
+  font-family: inherit;
   margin-bottom: 0.5rem;
-  font-size: 1rem !important;
-  line-height: 1.6 !important;
-  letter-spacing: 0em !important;
+  font-size: inherit;
+  line-height: 1.6;
+  letter-spacing: 0em;
   color: #374151;
 }
 
 .article-content :deep(li > p) {
   margin-top: 0.25rem;
   margin-bottom: 0.5rem;
-  line-height: 1.6 !important;
+  line-height: 1.6;
 }
 
 .article-content :deep(strong),

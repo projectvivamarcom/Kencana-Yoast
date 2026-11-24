@@ -35,7 +35,10 @@ import {
   HelpCircle,
   ClipboardPaste,
   RotateCw,
-  Globe
+  Globe,
+  Underline,
+  Highlighter,
+  AlignJustify
 } from 'lucide-vue-next'
 import { generateSlug } from '../../../utils/slug'
 import { usePostStore } from '../../../stores/postStore'
@@ -93,6 +96,97 @@ const showKitchenSink = ref(true)
 
 // Current block format in dropdown
 const currentBlockFormat = ref('p')
+
+// Font Family state
+const selectedFontFamily = ref("'Figtree', sans-serif")
+const fontGroups = [
+  {
+    name: 'Brand & Sans-Serif Modern',
+    fonts: [
+      { label: 'Default (Figtree - Kencana)', value: "'Figtree', sans-serif" },
+      { label: 'Plus Jakarta Sans', value: "'Plus Jakarta Sans', sans-serif" },
+      { label: 'Inter', value: "'Inter', sans-serif" },
+      { label: 'Roboto', value: "'Roboto', sans-serif" },
+      { label: 'Open Sans', value: "'Open Sans', sans-serif" },
+      { label: 'Poppins', value: "'Poppins', sans-serif" },
+      { label: 'Montserrat', value: "'Montserrat', sans-serif" },
+      { label: 'Lato', value: "'Lato', sans-serif" },
+      { label: 'Nunito', value: "'Nunito', sans-serif" },
+      { label: 'Arial / Helvetica', value: 'Arial, Helvetica, sans-serif' },
+      { label: 'Verdana', value: 'Verdana, Geneva, sans-serif' },
+      { label: 'Trebuchet MS', value: "'Trebuchet MS', Helvetica, sans-serif" },
+      { label: 'Segoe UI', value: "'Segoe UI', Tahoma, Geneva, Verdana, sans-serif" }
+    ]
+  },
+  {
+    name: 'Serif & Editorial (Majalah / Formal)',
+    fonts: [
+      { label: 'Merriweather', value: "'Merriweather', serif" },
+      { label: 'Georgia', value: "'Georgia', serif" },
+      { label: 'Playfair Display', value: "'Playfair Display', serif" },
+      { label: 'Lora', value: "'Lora', serif" },
+      { label: 'EB Garamond', value: "'EB Garamond', Garamond, serif" },
+      { label: 'Times New Roman', value: "'Times New Roman', Times, serif" }
+    ]
+  },
+  {
+    name: 'Display & Judul Menonjol',
+    fonts: [
+      { label: 'Oswald', value: "'Oswald', sans-serif" },
+      { label: 'Caveat (Tulisan Tangan)', value: "'Caveat', cursive" },
+      { label: 'Comic Sans MS', value: "'Comic Sans MS', cursive, sans-serif" }
+    ]
+  },
+  {
+    name: 'Monospace & Teknis (Spesifikasi)',
+    fonts: [
+      { label: 'Fira Code', value: "'Fira Code', monospace" },
+      { label: 'Courier New', value: "'Courier New', Courier, monospace" },
+      { label: 'Consolas', value: 'Consolas, monospace' }
+    ]
+  }
+]
+
+const fontFamilies = fontGroups.flatMap((g) => g.fonts)
+
+// Font Size state
+const selectedFontSize = ref('16px')
+const fontSizes = [
+  { label: '11px (Sangat Kecil)', value: '11px' },
+  { label: '12px (Kecil)', value: '12px' },
+  { label: '14px (Ringkas)', value: '14px' },
+  { label: '16px (Normal / Body)', value: '16px' },
+  { label: '18px (Sedang)', value: '18px' },
+  { label: '20px (Menengah)', value: '20px' },
+  { label: '24px (Besar)', value: '24px' },
+  { label: '28px (Ekstra Besar)', value: '28px' },
+  { label: '32px (Judul Besar)', value: '32px' },
+  { label: '36px (Jumbo)', value: '36px' }
+]
+
+// Line Height (Jarak Spasi Baris) state
+const selectedLineHeight = ref('1.6')
+const lineHeights = [
+  { label: '1.2 (Sangat Rapat)', value: '1.2' },
+  { label: '1.4 (Rapat)', value: '1.4' },
+  { label: '1.6 (Normal)', value: '1.6' },
+  { label: '1.8 (Longgar)', value: '1.8' },
+  { label: '2.0 (Ganda)', value: '2.0' }
+]
+
+// Highlight / Background Color state
+const showHighlightPicker = ref(false)
+const selectedHighlightColor = ref('#fef08a')
+const highlightColors = [
+  '#fef08a', // Yellow
+  '#bbf7d0', // Green
+  '#bae6fd', // Sky Blue
+  '#fed7aa', // Light Orange
+  '#fbcfe8', // Pink
+  '#e9d5ff', // Purple
+  '#e2e8f0', // Light Gray
+  'transparent' // Clear / None
+]
 
 // Paste as plain text toggle
 const pasteAsPlainText = ref(false)
@@ -444,6 +538,66 @@ const saveCurrentEditorSelection = () => {
     const r = sel.getRangeAt(0)
     if (visualEditorRef.value?.contains(r.commonAncestorContainer)) {
       lastEditorSelectionRange.value = r.cloneRange()
+    }
+  }
+}
+
+const restoreSelection = () => {
+  if (lastEditorSelectionRange.value) {
+    const sel = window.getSelection()
+    if (sel) {
+      sel.removeAllRanges()
+      sel.addRange(lastEditorSelectionRange.value)
+    }
+  }
+}
+
+// Bi-directional font sync: when user clicks or moves cursor, detect active font styles
+const syncActiveFontSettings = () => {
+  const sel = window.getSelection()
+  if (!sel || sel.rangeCount === 0 || !visualEditorRef.value) return
+  let node: Node | null = sel.anchorNode
+  if (node?.nodeType === Node.TEXT_NODE) node = node.parentElement
+  if (node && visualEditorRef.value.contains(node)) {
+    const el = node as HTMLElement
+    const computed = window.getComputedStyle(el)
+
+    // Sync Font Family
+    const family = (el.style.fontFamily || computed.fontFamily || '').toLowerCase()
+    if (family) {
+      const match = fontFamilies.find((f) => {
+        const primary = f.value.split(',')[0].replace(/['"]/g, '').trim().toLowerCase()
+        return family.includes(primary)
+      })
+      if (match) {
+        selectedFontFamily.value = match.value
+      }
+    }
+
+    // Sync Font Size
+    const size = el.style.fontSize || computed.fontSize
+    if (size) {
+      const px = parseInt(size)
+      if (!isNaN(px)) {
+        const found = fontSizes.find((s) => parseInt(s.value) === px)
+        if (found) {
+          selectedFontSize.value = found.value
+        } else {
+          selectedFontSize.value = `${px}px`
+        }
+      }
+    }
+
+    // Sync Line Height
+    const lh = el.style.lineHeight || computed.lineHeight
+    if (lh) {
+      const parsedLh = parseFloat(lh)
+      if (!isNaN(parsedLh) && parsedLh < 10) {
+        const found = lineHeights.find((l) => Math.abs(parseFloat(l.value) - parsedLh) < 0.15)
+        if (found) {
+          selectedLineHeight.value = found.value
+        }
+      }
     }
   }
 }
@@ -961,6 +1115,18 @@ const onVisualClick = (e: MouseEvent) => {
     deselectImage()
     closeInlineLink()
   }
+  saveCurrentEditorSelection()
+  syncActiveFontSettings()
+}
+
+const onVisualMouseUp = () => {
+  saveCurrentEditorSelection()
+  syncActiveFontSettings()
+}
+
+const onVisualKeyUp = () => {
+  saveCurrentEditorSelection()
+  syncActiveFontSettings()
 }
 
 const handleGlobalClick = (e: MouseEvent) => {
@@ -972,16 +1138,18 @@ const handleGlobalClick = (e: MouseEvent) => {
     target.closest('.wp-inline-link-popup') ||
     target.closest('.image-overlay-toolbar') ||
     target.closest('.color-picker-dropdown') ||
+    target.closest('.highlight-picker-dropdown') ||
     target.closest('.link-modal-dialog')
   ) {
     return
   }
   if (target.tagName === 'IMG' && visualEditorRef.value?.contains(target)) return
   if (target.tagName === 'A' && visualEditorRef.value?.contains(target)) return
-  if (target.closest('.image-overlay-toolbar') || target.closest('.wp-inline-link-popup') || target.closest('.color-picker-dropdown')) return
+  if (target.closest('.image-overlay-toolbar') || target.closest('.wp-inline-link-popup') || target.closest('.color-picker-dropdown') || target.closest('.highlight-picker-dropdown')) return
   deselectImage()
   closeInlineLink()
   showColorPicker.value = false
+  showHighlightPicker.value = false
 }
 
 // Format and synchronize props.content to visualEditorRef
@@ -1162,11 +1330,20 @@ const onVisualPaste = (e: ClipboardEvent) => {
   }
 }
 
-// Handle Ctrl+K keyboard shortcut for link
+// Handle keyboard shortcuts (Ctrl+K for link, Ctrl+U for underline, Ctrl+] / Ctrl+[ for font size)
 const onVisualKeydown = (e: KeyboardEvent) => {
   if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
     e.preventDefault()
     handleLinkClickFromToolbar()
+  } else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'u') {
+    e.preventDefault()
+    handleUnderline()
+  } else if ((e.ctrlKey || e.metaKey) && (e.key === ']' || e.key === '}')) {
+    e.preventDefault()
+    stepFontSize(2)
+  } else if ((e.ctrlKey || e.metaKey) && (e.key === '[' || e.key === '{')) {
+    e.preventDefault()
+    stepFontSize(-2)
   }
 }
 
@@ -1241,6 +1418,105 @@ const handleFormatBlock = (tag: string) => {
   }
 }
 
+// Font Family Action
+const handleFontFamilyChange = (fontVal: string) => {
+  selectedFontFamily.value = fontVal
+  if (mode.value === 'visual') {
+    if (!visualEditorRef.value) return
+    visualEditorRef.value.focus()
+    restoreSelection()
+
+    const sel = window.getSelection()
+    if (!sel || sel.rangeCount === 0) return
+    const range = sel.getRangeAt(0)
+
+    try {
+      document.execCommand('styleWithCSS', false, 'true')
+    } catch {}
+
+    if (range.collapsed) {
+      let el = sel.anchorNode as HTMLElement | null
+      if (el?.nodeType === Node.TEXT_NODE) el = el.parentElement
+      if (el && el !== visualEditorRef.value && visualEditorRef.value.contains(el)) {
+        if (el.tagName === 'SPAN') {
+          el.style.fontFamily = fontVal
+          emitCleanContent()
+          return
+        }
+      }
+    }
+
+    document.execCommand('fontName', false, fontVal)
+
+    // Normalize any <font face="..."> to <span style="font-family: ...">
+    if (visualEditorRef.value) {
+      const fontEls = visualEditorRef.value.querySelectorAll('font[face]')
+      fontEls.forEach((f) => {
+        const span = document.createElement('span')
+        span.style.fontFamily = f.getAttribute('face') || fontVal
+        span.innerHTML = f.innerHTML
+        f.parentNode?.replaceChild(span, f)
+      })
+    }
+    emitCleanContent()
+  } else {
+    insertTextInCode(`<span style="font-family: ${fontVal};">`, '</span>', 'Teks Berfont')
+  }
+}
+
+// Font Size Action
+const handleFontSizeChange = (sizeVal: string) => {
+  selectedFontSize.value = sizeVal
+  if (mode.value === 'visual') {
+    if (!visualEditorRef.value) return
+    visualEditorRef.value.focus()
+    restoreSelection()
+
+    const sel = window.getSelection()
+    if (!sel || sel.rangeCount === 0) return
+    const range = sel.getRangeAt(0)
+
+    try {
+      document.execCommand('styleWithCSS', false, 'true')
+    } catch {}
+
+    if (range.collapsed) {
+      let el = sel.anchorNode as HTMLElement | null
+      if (el?.nodeType === Node.TEXT_NODE) el = el.parentElement
+      if (el && el !== visualEditorRef.value && visualEditorRef.value.contains(el)) {
+        if (el.tagName === 'SPAN') {
+          el.style.fontSize = sizeVal
+          emitCleanContent()
+          return
+        }
+      }
+    }
+
+    document.execCommand('fontSize', false, '7')
+
+    if (visualEditorRef.value) {
+      const styledEls = visualEditorRef.value.querySelectorAll(
+        'font[size="7"], span[style*="xxx-large"], span[style*="-webkit-xxx-large"]'
+      )
+      styledEls.forEach((el) => {
+        const hEl = el as HTMLElement
+        hEl.style.fontSize = sizeVal
+        hEl.removeAttribute('size')
+      })
+    }
+    emitCleanContent()
+  } else {
+    insertTextInCode(`<span style="font-size: ${sizeVal};">`, '</span>', 'Teks Berukuran')
+  }
+}
+
+const stepFontSize = (delta: number) => {
+  const currentPx = parseInt(selectedFontSize.value) || 16
+  const newPx = Math.max(10, Math.min(48, currentPx + delta))
+  const newSizeVal = `${newPx}px`
+  handleFontSizeChange(newSizeVal)
+}
+
 const handleBold = () => {
   if (mode.value === 'visual') {
     formatVisual('bold')
@@ -1254,6 +1530,14 @@ const handleItalic = () => {
     formatVisual('italic')
   } else {
     insertTextInCode('<em>', '</em>', 'Italic Text')
+  }
+}
+
+const handleUnderline = () => {
+  if (mode.value === 'visual') {
+    formatVisual('underline')
+  } else {
+    insertTextInCode('<u>', '</u>', 'Underlined Text')
   }
 }
 
@@ -1281,13 +1565,50 @@ const handleBlockquote = () => {
   }
 }
 
-const handleAlign = (align: 'left' | 'center' | 'right') => {
+const handleAlign = (align: 'left' | 'center' | 'right' | 'justify') => {
   if (mode.value === 'visual') {
     if (align === 'left') formatVisual('justifyLeft')
     else if (align === 'center') formatVisual('justifyCenter')
     else if (align === 'right') formatVisual('justifyRight')
+    else if (align === 'justify') formatVisual('justifyFull')
   } else {
     insertTextInCode(`\n<p style="text-align: ${align};">`, '</p>\n', 'Aligned text')
+  }
+}
+
+// Line Height Action
+const handleLineHeightChange = (lhVal: string) => {
+  selectedLineHeight.value = lhVal
+  if (mode.value === 'visual') {
+    if (!visualEditorRef.value) return
+    visualEditorRef.value.focus()
+    restoreSelection()
+
+    const sel = window.getSelection()
+    if (!sel || sel.rangeCount === 0) return
+    const range = sel.getRangeAt(0)
+
+    let node: Node | null = range.commonAncestorContainer
+    if (node?.nodeType === Node.TEXT_NODE) node = node.parentElement
+
+    let block: HTMLElement | null = node as HTMLElement | null
+    while (block && block !== visualEditorRef.value && !['P', 'H1', 'H2', 'H3', 'H4', 'H5', 'H6', 'DIV', 'LI', 'BLOCKQUOTE'].includes(block.tagName)) {
+      block = block.parentElement
+    }
+
+    if (block && block !== visualEditorRef.value) {
+      block.style.lineHeight = lhVal
+    } else if (visualEditorRef.value.contains(node)) {
+      const blocks = visualEditorRef.value.querySelectorAll('p, h1, h2, h3, h4, h5, h6, li, blockquote')
+      blocks.forEach((b) => {
+        if (sel.containsNode(b, true)) {
+          ;(b as HTMLElement).style.lineHeight = lhVal
+        }
+      })
+    }
+    emitCleanContent()
+  } else {
+    insertTextInCode(`\n<p style="line-height: ${lhVal};">`, '</p>\n', 'Teks dengan spasi baris')
   }
 }
 
@@ -1329,10 +1650,60 @@ const applyTextColor = (color: string) => {
   }
 }
 
+// Row 2: Text Highlight / Stabilo Color Action
+const applyHighlightColor = (color: string) => {
+  selectedHighlightColor.value = color
+  showHighlightPicker.value = false
+  if (mode.value === 'visual') {
+    if (!visualEditorRef.value) return
+    visualEditorRef.value.focus()
+    restoreSelection()
+    try {
+      document.execCommand('styleWithCSS', false, 'true')
+    } catch {}
+    if (color === 'transparent') {
+      document.execCommand('removeFormat', false)
+    } else {
+      document.execCommand('hiliteColor', false, color)
+    }
+    emitCleanContent()
+  } else {
+    if (color === 'transparent') {
+      insertTextInCode('<span>', '</span>', 'teks')
+    } else {
+      insertTextInCode(`<span style="background-color: ${color};">`, '</span>', 'teks stabilo')
+    }
+  }
+}
+
 // Row 2: Clear Formatting
 const handleClearFormatting = () => {
   if (mode.value === 'visual') {
-    formatVisual('removeFormat')
+    if (visualEditorRef.value) {
+      visualEditorRef.value.focus()
+      restoreSelection()
+      document.execCommand('removeFormat', false)
+
+      const sel = window.getSelection()
+      if (sel && sel.rangeCount > 0) {
+        const range = sel.getRangeAt(0)
+        const container = range.commonAncestorContainer
+        let parent = container.nodeType === Node.TEXT_NODE ? container.parentElement : (container as HTMLElement)
+        if (parent && visualEditorRef.value.contains(parent)) {
+          if (parent.tagName === 'SPAN' || parent.tagName === 'FONT') {
+            parent.style.fontFamily = ''
+            parent.style.fontSize = ''
+            parent.style.lineHeight = ''
+            parent.style.color = ''
+            parent.style.backgroundColor = ''
+          }
+        }
+      }
+      selectedFontFamily.value = "'Figtree', sans-serif"
+      selectedFontSize.value = '16px'
+      selectedLineHeight.value = '1.6'
+      emitCleanContent()
+    }
   } else {
     cleanHtmlFormatting()
   }
@@ -1656,13 +2027,14 @@ const cleanHtmlFormatting = () => {
         
         <!-- ROW 1: Standard Formatting Toolbar -->
         <div class="px-3 py-1.5 flex items-center justify-between flex-wrap gap-1.5">
-          <div class="flex items-center flex-wrap gap-1 text-gray-700">
+          <div class="flex items-center flex-wrap gap-1 text-gray-700 dark:text-slate-200">
             
             <!-- 1. Paragraph / Heading Dropdown -->
             <div class="relative mr-1">
               <select
                 v-model="currentBlockFormat"
                 @change="handleFormatBlock(currentBlockFormat)"
+                title="Format Paragraf & Heading"
                 class="bg-white dark:bg-slate-800 border border-gray-300 dark:border-slate-700 rounded px-2 py-0.5 text-xs text-gray-700 dark:text-slate-200 font-medium hover:border-gray-400 focus:outline-none focus:border-wp-blue shadow-2xs h-7 cursor-pointer"
               >
                 <option value="p">Paragraph</option>
@@ -1676,129 +2048,207 @@ const cleanHtmlFormatting = () => {
               </select>
             </div>
 
-            <!-- 2. Bold (B) -->
+            <!-- 2. Font Family Dropdown -->
+            <div class="relative mr-1">
+              <select
+                v-model="selectedFontFamily"
+                @change="handleFontFamilyChange(selectedFontFamily)"
+                title="Pilih Jenis Font (Font Family)"
+                class="bg-white dark:bg-slate-800 border border-gray-300 dark:border-slate-700 rounded px-2 py-0.5 text-xs text-gray-700 dark:text-slate-200 font-medium hover:border-gray-400 focus:outline-none focus:border-wp-blue shadow-2xs h-7 cursor-pointer max-w-[130px] sm:max-w-[160px] truncate"
+                :style="{ fontFamily: selectedFontFamily }"
+              >
+                <optgroup v-for="grp in fontGroups" :key="grp.name" :label="grp.name">
+                  <option
+                    v-for="f in grp.fonts"
+                    :key="f.value"
+                    :value="f.value"
+                    :style="{ fontFamily: f.value }"
+                  >
+                    {{ f.label }}
+                  </option>
+                </optgroup>
+              </select>
+            </div>
+
+            <!-- 3. Font Size Dropdown + Steppers (A- / A+) -->
+            <div class="relative mr-1 flex items-center">
+              <select
+                v-model="selectedFontSize"
+                @change="handleFontSizeChange(selectedFontSize)"
+                title="Ukuran Font (Font Size)"
+                class="bg-white dark:bg-slate-800 border border-gray-300 dark:border-slate-700 rounded-l px-1.5 py-0.5 text-xs text-gray-700 dark:text-slate-200 font-medium hover:border-gray-400 focus:outline-none focus:border-wp-blue shadow-2xs h-7 cursor-pointer max-w-[95px] sm:max-w-[110px]"
+              >
+                <option v-for="s in fontSizes" :key="s.value" :value="s.value">
+                  {{ s.label }}
+                </option>
+              </select>
+              <button
+                type="button"
+                @mousedown.prevent
+                @click="stepFontSize(-2)"
+                title="Kecilkan Font (2px) [Ctrl+[]"
+                class="h-7 px-1.5 bg-gray-100 hover:bg-gray-200 dark:bg-slate-700 dark:hover:bg-slate-600 border-t border-b border-r border-gray-300 dark:border-slate-700 text-gray-700 dark:text-slate-200 text-[10px] font-bold flex items-center justify-center transition-colors cursor-pointer"
+              >
+                A-
+              </button>
+              <button
+                type="button"
+                @mousedown.prevent
+                @click="stepFontSize(2)"
+                title="Besarkan Font (2px) [Ctrl+]]"
+                class="h-7 px-1.5 bg-gray-100 hover:bg-gray-200 dark:bg-slate-700 dark:hover:bg-slate-600 border-t border-b border-r border-gray-300 dark:border-slate-700 rounded-r text-gray-700 dark:text-slate-200 text-[11px] font-bold flex items-center justify-center transition-colors cursor-pointer"
+              >
+                A+
+              </button>
+            </div>
+
+            <span class="w-[1px] h-4 bg-gray-300 dark:bg-slate-700 mx-0.5"></span>
+
+            <!-- 4. Bold (B) -->
             <button
               type="button"
               @mousedown.prevent
               @click="handleBold"
               title="Bold (Ctrl+B)"
-              class="w-7 h-7 flex items-center justify-center rounded hover:bg-gray-200 transition-colors"
+              class="w-7 h-7 flex items-center justify-center rounded hover:bg-gray-200 dark:hover:bg-slate-700 transition-colors"
             >
-              <Bold class="w-4 h-4 text-gray-800 font-bold" />
+              <Bold class="w-4 h-4 text-gray-800 dark:text-slate-200 font-bold" />
             </button>
 
-            <!-- 3. Italic (I) -->
+            <!-- 5. Italic (I) -->
             <button
               type="button"
               @mousedown.prevent
               @click="handleItalic"
               title="Italic (Ctrl+I)"
-              class="w-7 h-7 flex items-center justify-center rounded hover:bg-gray-200 transition-colors"
+              class="w-7 h-7 flex items-center justify-center rounded hover:bg-gray-200 dark:hover:bg-slate-700 transition-colors"
             >
-              <Italic class="w-4 h-4 text-gray-800" />
+              <Italic class="w-4 h-4 text-gray-800 dark:text-slate-200" />
             </button>
 
-            <!-- 4. Bullet List -->
+            <!-- 6. Underline (U) -->
+            <button
+              type="button"
+              @mousedown.prevent
+              @click="handleUnderline"
+              title="Underline (Ctrl+U)"
+              class="w-7 h-7 flex items-center justify-center rounded hover:bg-gray-200 dark:hover:bg-slate-700 transition-colors"
+            >
+              <Underline class="w-4 h-4 text-gray-800 dark:text-slate-200" />
+            </button>
+
+            <!-- 7. Bullet List -->
             <button
               type="button"
               @mousedown.prevent
               @click="handleUnorderedList"
               title="Bulleted list (Shift+Alt+U)"
-              class="w-7 h-7 flex items-center justify-center rounded hover:bg-gray-200 transition-colors"
+              class="w-7 h-7 flex items-center justify-center rounded hover:bg-gray-200 dark:hover:bg-slate-700 transition-colors"
             >
               <List class="w-4 h-4" />
             </button>
 
-            <!-- 5. Numbered List -->
+            <!-- 8. Numbered List -->
             <button
               type="button"
               @mousedown.prevent
               @click="handleOrderedList"
               title="Numbered list (Shift+Alt+O)"
-              class="w-7 h-7 flex items-center justify-center rounded hover:bg-gray-200 transition-colors"
+              class="w-7 h-7 flex items-center justify-center rounded hover:bg-gray-200 dark:hover:bg-slate-700 transition-colors"
             >
               <ListOrdered class="w-4 h-4" />
             </button>
 
-            <!-- 6. Blockquote -->
+            <!-- 9. Blockquote -->
             <button
               type="button"
               @mousedown.prevent
               @click="handleBlockquote"
               title="Blockquote (Shift+Alt+Q)"
-              class="w-7 h-7 flex items-center justify-center rounded hover:bg-gray-200 transition-colors"
+              class="w-7 h-7 flex items-center justify-center rounded hover:bg-gray-200 dark:hover:bg-slate-700 transition-colors"
             >
               <Quote class="w-4 h-4" />
             </button>
 
-            <!-- 7. Align Left -->
+            <!-- 10. Align Left -->
             <button
               type="button"
               @mousedown.prevent
               @click="handleAlign('left')"
               title="Align left (Shift+Alt+L)"
-              class="w-7 h-7 flex items-center justify-center rounded hover:bg-gray-200 transition-colors"
+              class="w-7 h-7 flex items-center justify-center rounded hover:bg-gray-200 dark:hover:bg-slate-700 transition-colors"
             >
               <AlignLeft class="w-4 h-4" />
             </button>
 
-            <!-- 8. Align Center -->
+            <!-- 11. Align Center -->
             <button
               type="button"
               @mousedown.prevent
               @click="handleAlign('center')"
               title="Align center (Shift+Alt+C)"
-              class="w-7 h-7 flex items-center justify-center rounded hover:bg-gray-200 transition-colors"
+              class="w-7 h-7 flex items-center justify-center rounded hover:bg-gray-200 dark:hover:bg-slate-700 transition-colors"
             >
               <AlignCenter class="w-4 h-4" />
             </button>
 
-            <!-- 9. Align Right -->
+            <!-- 12. Align Right -->
             <button
               type="button"
               @mousedown.prevent
               @click="handleAlign('right')"
               title="Align right (Shift+Alt+R)"
-              class="w-7 h-7 flex items-center justify-center rounded hover:bg-gray-200 transition-colors"
+              class="w-7 h-7 flex items-center justify-center rounded hover:bg-gray-200 dark:hover:bg-slate-700 transition-colors"
             >
               <AlignRight class="w-4 h-4" />
             </button>
 
-            <!-- 10. Insert/edit link -->
+            <!-- 13. Align Justify -->
+            <button
+              type="button"
+              @mousedown.prevent
+              @click="handleAlign('justify')"
+              title="Align justify (Rata Kanan-Kiri)"
+              class="w-7 h-7 flex items-center justify-center rounded hover:bg-gray-200 dark:hover:bg-slate-700 transition-colors"
+            >
+              <AlignJustify class="w-4 h-4" />
+            </button>
+
+            <!-- 14. Insert/edit link -->
             <button
               type="button"
               @mousedown.prevent
               @click.stop="handleLinkClickFromToolbar"
               title="Insert/edit link (Ctrl+K)"
-              class="w-7 h-7 flex items-center justify-center rounded hover:bg-gray-200 transition-colors"
-              :class="{ 'bg-blue-100 text-blue-700': inlineLinkMode !== null }"
+              class="w-7 h-7 flex items-center justify-center rounded hover:bg-gray-200 dark:hover:bg-slate-700 transition-colors"
+              :class="{ 'bg-blue-100 text-blue-700 dark:bg-blue-900/40 dark:text-blue-300': inlineLinkMode !== null }"
             >
               <LinkIcon class="w-4 h-4" />
             </button>
 
-            <!-- 11. Insert Read More Tag (<!--more-->) -->
+            <!-- 15. Insert Read More Tag (<!--more-->) -->
             <button
               type="button"
               @mousedown.prevent
               @click="handleInsertMore"
               title="Insert Read More tag (Shift+Alt+T)"
-              class="w-7 h-7 flex items-center justify-center rounded hover:bg-gray-200 transition-colors"
+              class="w-7 h-7 flex items-center justify-center rounded hover:bg-gray-200 dark:hover:bg-slate-700 transition-colors"
             >
-              <svg class="w-4 h-4 text-gray-700" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <svg class="w-4 h-4 text-gray-700 dark:text-slate-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                 <path d="M3 5h18" stroke-width="2.5" />
                 <path d="M3 12h3m3 0h3m3 0h3m3 0h3" stroke-dasharray="2 2" />
                 <path d="M3 19h18" stroke-width="2.5" />
               </svg>
             </button>
 
-            <!-- 12. Toolbar Toggle (The Classic Kitchen Sink) -->
+            <!-- 16. Toolbar Toggle (The Classic Kitchen Sink) -->
             <button
               type="button"
               @mousedown.prevent
               @click="showKitchenSink = !showKitchenSink"
               title="Toolbar Toggle (Shift+Alt+Z)"
               class="w-7 h-7 flex items-center justify-center rounded border transition-colors"
-              :class="showKitchenSink ? 'bg-gray-200 border-gray-400 text-gray-900 shadow-2xs' : 'border-gray-300 hover:bg-gray-200 text-gray-700'"
+              :class="showKitchenSink ? 'bg-gray-200 dark:bg-slate-700 border-gray-400 dark:border-slate-600 text-gray-900 dark:text-white shadow-2xs' : 'border-gray-300 dark:border-slate-700 hover:bg-gray-200 dark:hover:bg-slate-700 text-gray-700 dark:text-slate-300'"
             >
               <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                 <rect x="3" y="3" width="18" height="7" rx="1" />
@@ -1837,7 +2287,7 @@ const cleanHtmlFormatting = () => {
             @mousedown.prevent
             @click="handleStrikethrough"
             title="Strikethrough (Shift+Alt+D)"
-            class="w-7 h-7 flex items-center justify-center rounded hover:bg-gray-200 transition-colors"
+            class="w-7 h-7 flex items-center justify-center rounded hover:bg-gray-200 dark:hover:bg-slate-700 transition-colors"
           >
             <span class="font-bold text-[11px] tracking-tighter line-through font-sans">ABC</span>
           </button>
@@ -1848,7 +2298,7 @@ const cleanHtmlFormatting = () => {
             @mousedown.prevent
             @click="handleHorizontalRule"
             title="Horizontal line"
-            class="w-7 h-7 flex items-center justify-center rounded hover:bg-gray-200 transition-colors"
+            class="w-7 h-7 flex items-center justify-center rounded hover:bg-gray-200 dark:hover:bg-slate-700 transition-colors"
           >
             <Minus class="w-4 h-4 stroke-[3]" />
           </button>
@@ -1859,8 +2309,8 @@ const cleanHtmlFormatting = () => {
               type="button"
               @mousedown.prevent
               @click="showColorPicker = !showColorPicker"
-              title="Text color"
-              class="h-7 px-1.5 flex items-center space-x-0.5 rounded hover:bg-gray-200 transition-colors"
+              title="Warna Huruf (Text Color)"
+              class="h-7 px-1.5 flex items-center space-x-0.5 rounded hover:bg-gray-200 dark:hover:bg-slate-700 transition-colors"
             >
               <div class="flex flex-col items-center">
                 <span class="font-bold text-xs leading-none">A</span>
@@ -1872,7 +2322,7 @@ const cleanHtmlFormatting = () => {
             <!-- Color Palette Dropdown -->
             <div 
               v-if="showColorPicker" 
-              class="absolute top-8 left-0 z-40 bg-white border border-gray-300 rounded shadow-xl p-2 w-44 grid grid-cols-6 gap-1.5"
+              class="absolute top-8 left-0 z-40 bg-white dark:bg-slate-800 border border-gray-300 dark:border-slate-700 rounded shadow-xl p-2 w-44 grid grid-cols-6 gap-1.5"
               @click.stop
             >
               <button
@@ -1880,14 +2330,67 @@ const cleanHtmlFormatting = () => {
                 :key="c"
                 type="button"
                 @click="applyTextColor(c)"
-                class="w-5 h-5 rounded-xs border border-gray-200 hover:scale-110 transition-transform shadow-2xs"
+                class="w-5 h-5 rounded-xs border border-gray-200 dark:border-slate-700 hover:scale-110 transition-transform shadow-2xs"
                 :style="{ backgroundColor: c }"
                 :title="c"
               ></button>
             </div>
           </div>
 
-          <!-- 4. Paste as Text (Clipboard T) -->
+          <!-- 4. Text Highlight / Stabilo (Penanda Teks) -->
+          <div class="relative highlight-picker-dropdown">
+            <button
+              type="button"
+              @mousedown.prevent
+              @click="showHighlightPicker = !showHighlightPicker"
+              title="Warna Stabilo (Highlight Text)"
+              class="h-7 px-1.5 flex items-center space-x-0.5 rounded hover:bg-gray-200 dark:hover:bg-slate-700 transition-colors"
+            >
+              <div class="flex flex-col items-center">
+                <Highlighter class="w-3.5 h-3.5 text-gray-700 dark:text-slate-300" />
+                <span class="w-3.5 h-1 rounded-xs mt-0.5" :style="{ backgroundColor: selectedHighlightColor === 'transparent' ? '#cbd5e1' : selectedHighlightColor }"></span>
+              </div>
+              <span class="text-[8px] text-gray-500">▼</span>
+            </button>
+
+            <!-- Highlight Palette Dropdown -->
+            <div 
+              v-if="showHighlightPicker" 
+              class="absolute top-8 left-0 z-40 bg-white dark:bg-slate-800 border border-gray-300 dark:border-slate-700 rounded shadow-xl p-2 w-44 grid grid-cols-4 gap-1.5"
+              @click.stop
+            >
+              <button
+                v-for="hc in highlightColors"
+                :key="hc"
+                type="button"
+                @click="applyHighlightColor(hc)"
+                class="h-6 rounded border border-gray-200 dark:border-slate-700 hover:scale-110 transition-transform shadow-2xs flex items-center justify-center text-[10px]"
+                :style="{ backgroundColor: hc === 'transparent' ? '#ffffff' : hc }"
+                :title="hc === 'transparent' ? 'Hapus Stabilo (None)' : hc"
+              >
+                <span v-if="hc === 'transparent'" class="text-rose-600 font-bold text-xs">✕</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- 5. Line Height (Spasi Baris) Dropdown -->
+          <div class="relative flex items-center mr-1 ml-1">
+            <span class="text-[10px] text-gray-500 dark:text-slate-400 mr-1 font-medium hidden sm:inline">Spasi:</span>
+            <select
+              v-model="selectedLineHeight"
+              @change="handleLineHeightChange(selectedLineHeight)"
+              title="Jarak Spasi Baris (Line Height)"
+              class="bg-white dark:bg-slate-800 border border-gray-300 dark:border-slate-700 rounded px-1.5 py-0.5 text-xs text-gray-700 dark:text-slate-200 font-medium hover:border-gray-400 focus:outline-none focus:border-wp-blue shadow-2xs h-7 cursor-pointer"
+            >
+              <option v-for="lh in lineHeights" :key="lh.value" :value="lh.value">
+                {{ lh.label }}
+              </option>
+            </select>
+          </div>
+
+          <span class="w-[1px] h-4 bg-gray-300 dark:bg-slate-700 mx-1"></span>
+
+          <!-- 6. Paste as Text (Clipboard T) -->
           <button
             type="button"
             @mousedown.prevent
@@ -2022,8 +2525,8 @@ const cleanHtmlFormatting = () => {
           @paste="onVisualPaste"
           @click="onVisualClick"
           @keydown="onVisualKeydown"
-          @mouseup="saveCurrentEditorSelection"
-          @keyup="saveCurrentEditorSelection"
+          @mouseup="onVisualMouseUp"
+          @keyup="onVisualKeyUp"
           @scroll="updateOverlayPosition"
           data-placeholder="Mulai tulis artikel atau konten seputar properti dan baja ringan Kencana di sini..."
           class="wp-visual-editor article-content w-full p-4 min-h-[380px] max-h-[650px] overflow-y-auto focus:outline-none text-gray-800 dark:text-slate-100 text-base leading-normal font-sans tracking-normal bg-white dark:bg-slate-900"
@@ -2435,6 +2938,14 @@ const cleanHtmlFormatting = () => {
                 <kbd class="px-1.5 py-0.5 bg-gray-100 border border-gray-300 rounded text-[11px] font-mono">Ctrl + I</kbd>
               </div>
               <div class="flex justify-between py-1 border-b border-gray-100">
+                <span class="text-gray-600">Underline</span>
+                <kbd class="px-1.5 py-0.5 bg-gray-100 border border-gray-300 rounded text-[11px] font-mono">Ctrl + U</kbd>
+              </div>
+              <div class="flex justify-between py-1 border-b border-gray-100">
+                <span class="text-gray-600">Besarkan / Kecilkan Font</span>
+                <kbd class="px-1.5 py-0.5 bg-gray-100 border border-gray-300 rounded text-[11px] font-mono">Ctrl + ] / [</kbd>
+              </div>
+              <div class="flex justify-between py-1 border-b border-gray-100">
                 <span class="text-gray-600">Insert/edit link</span>
                 <kbd class="px-1.5 py-0.5 bg-gray-100 border border-gray-300 rounded text-[11px] font-mono">Ctrl + K</kbd>
               </div>
@@ -2494,6 +3005,8 @@ const cleanHtmlFormatting = () => {
 </template>
 
 <style scoped>
+@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@400;700&family=EB+Garamond:ital,wght@0,400;0,700;1,400&family=Fira+Code:wght@400;600&family=Inter:wght@400;600;700&family=Lato:wght@400;700&family=Lora:ital,wght@0,400;0,600;1,400&family=Merriweather:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@400;600;700&family=Nunito:wght@400;600;700&family=Open+Sans:wght@400;600;700&family=Oswald:wght@400;600;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;600;700&family=Poppins:wght@400;600;700&family=Roboto:wght@400;500;700&display=swap');
+
 /* Rich WYSIWYG Visual Editor Styling */
 .wp-visual-editor {
   word-break: break-word;
@@ -2506,44 +3019,44 @@ const cleanHtmlFormatting = () => {
 }
 
 .wp-visual-editor {
-  font-family: 'Figtree', sans-serif !important;
+  font-family: 'Figtree', sans-serif;
   font-size: 1rem;
   line-height: 1.6;
   letter-spacing: 0em;
 }
 
 .wp-visual-editor :deep(p) {
-  font-family: 'Figtree', sans-serif !important;
-  font-size: 1rem !important;
-  line-height: 1.6 !important;
-  letter-spacing: 0em !important;
+  font-family: inherit;
+  font-size: inherit;
+  line-height: inherit;
+  letter-spacing: 0em;
   margin-top: 0;
-  margin-bottom: 20px !important;
+  margin-bottom: 20px;
   color: #374151;
   text-align: left;
 }
 
 .wp-visual-editor :deep(p + p) {
-  margin-top: 20px !important;
+  margin-top: 20px;
 }
 
 .wp-visual-editor :deep(h1) {
-  font-family: 'Figtree', sans-serif !important;
-  font-size: 2rem !important;
-  font-weight: 800 !important;
-  line-height: 1.2 !important;
-  letter-spacing: 0em !important;
+  font-family: inherit;
+  font-size: 2rem;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: 0em;
   margin-top: 2.25rem;
   margin-bottom: 1rem;
   color: #111827;
 }
 
 .wp-visual-editor :deep(h2) {
-  font-family: 'Figtree', sans-serif !important;
-  font-size: 1.5rem !important;
-  font-weight: 800 !important;
-  line-height: 1.25 !important;
-  letter-spacing: 0em !important;
+  font-family: inherit;
+  font-size: 1.5rem;
+  font-weight: 800;
+  line-height: 1.25;
+  letter-spacing: 0em;
   margin-top: 2rem;
   margin-bottom: 0.75rem;
   color: #111827;
@@ -2552,22 +3065,22 @@ const cleanHtmlFormatting = () => {
 }
 
 .wp-visual-editor :deep(h3) {
-  font-family: 'Figtree', sans-serif !important;
-  font-size: 1.25rem !important;
-  font-weight: 600 !important;
-  line-height: 1.3 !important;
-  letter-spacing: 0em !important;
+  font-family: inherit;
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: 0em;
   margin-top: 1.5rem;
   margin-bottom: 0.5rem;
   color: #1f2937;
 }
 
 .wp-visual-editor :deep(h4) {
-  font-family: 'Figtree', sans-serif !important;
-  font-size: 1.125rem !important;
-  font-weight: 600 !important;
-  line-height: 1.35 !important;
-  letter-spacing: 0em !important;
+  font-family: inherit;
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: 0em;
   margin-top: 1.25rem;
   margin-bottom: 0.5rem;
   color: #1f2937;
@@ -2575,11 +3088,11 @@ const cleanHtmlFormatting = () => {
 
 .wp-visual-editor :deep(h5),
 .wp-visual-editor :deep(h6) {
-  font-family: 'Figtree', sans-serif !important;
-  font-size: 1rem !important;
-  font-weight: 600 !important;
-  line-height: 1.4 !important;
-  letter-spacing: 0em !important;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0em;
   margin-top: 1rem;
   margin-bottom: 0.25rem;
   color: #374151;
@@ -2610,22 +3123,22 @@ const cleanHtmlFormatting = () => {
 }
 
 .wp-visual-editor :deep(li) {
-  font-family: 'Figtree', sans-serif !important;
-  font-size: 1rem !important;
-  line-height: 1.6 !important;
-  letter-spacing: 0em !important;
+  font-family: inherit;
+  font-size: inherit;
+  line-height: 1.6;
+  letter-spacing: 0em;
   margin-bottom: 0.5rem;
 }
 
 .wp-visual-editor :deep(blockquote) {
-  font-family: 'Figtree', sans-serif !important;
+  font-family: inherit;
   border-left: 4px solid #E3000F;
   padding-left: 1rem;
   margin: 1.5rem 0;
   font-style: italic;
-  font-size: 1rem !important;
-  line-height: 1.6 !important;
-  letter-spacing: 0em !important;
+  font-size: inherit;
+  line-height: 1.6;
+  letter-spacing: 0em;
   color: #4b5563;
   background-color: #f8fafc;
   padding-top: 0.75rem;

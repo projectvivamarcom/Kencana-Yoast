@@ -31,10 +31,10 @@ const {
       total-label="Artikel"
     >
       <template #actions>
-        <button class="wp-btn-primary text-xs py-1 px-2.5 flex items-center space-x-1 cursor-pointer">
+        <router-link to="/posts/new" class="wp-btn-primary text-xs py-1 px-2.5 flex items-center space-x-1 cursor-pointer">
           <Plus class="w-3.5 h-3.5" />
           <span>Add New Article</span>
-        </button>
+        </router-link>
       </template>
     </PageHeader>
 

@@ -59,9 +59,9 @@ const emit = defineEmits<{
             </td>
             <td class="px-4 py-3 text-right">
               <div class="flex items-center justify-end space-x-2">
-                <button class="text-blue-600 hover:text-blue-800 p-1" title="Edit Article">
+                <router-link :to="'/posts/edit/' + art.id" class="text-blue-600 hover:text-blue-800 p-1 inline-flex items-center" title="Edit Article">
                   <Edit class="w-3.5 h-3.5" />
-                </button>
+                </router-link>
                 <button @click="emit('delete', art)" class="text-rose-600 hover:text-rose-800 p-1" title="Delete Article">
                   <Trash2 class="w-3.5 h-3.5" />
                 </button>
