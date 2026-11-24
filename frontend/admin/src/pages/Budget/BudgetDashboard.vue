@@ -32,6 +32,7 @@ import {
 import { budgetApi } from '../../services/budgetApi'
 import type { BudgetDashboardData } from '../../types/budget'
 import { useAuthStore } from '../../stores/authStore'
+import ExcelJS from 'exceljs'
 
 ChartJS.register(PieController, ArcElement, ChartTooltip)
 
@@ -340,19 +341,551 @@ onUnmounted(() => {
     chartInstance = null
   }
 })
+
+// ════════════════════════════════════════════════════════════════
+// EXPORT DASHBOARD REKAP TO EXCEL (.XLSX) DENGAN FORMAT PROFESIONAL
+// ════════════════════════════════════════════════════════════════
+async function exportDashboardToExcel() {
+  if (!dashboardData.value) return
+
+  const kpis = dashboardData.value.kpis
+  const charts = dashboardData.value.charts
+  const table = dashboardData.value.table || []
+
+  const workbook = new ExcelJS.Workbook()
+  workbook.creator = 'PT Kencana Maju Bersama'
+  workbook.lastModifiedBy = 'Kencana Admin Portal'
+  workbook.created = new Date()
+  workbook.modified = new Date()
+
+  // ──────────────────────────────────────────
+  // SHEET 1: RINGKASAN EKSEKUTIF
+  // ──────────────────────────────────────────
+  const ws1 = workbook.addWorksheet('Ringkasan Eksekutif', {
+    views: [{ showGridLines: true }]
+  })
+
+  // Columns Width
+  ws1.columns = [
+    { width: 36 }, // A: Indikator / Label
+    { width: 24 }, // B: Nominal Rencana / Disetujui
+    { width: 24 }, // C: Realisasi
+    { width: 24 }, // D: Sisa / Varian
+    { width: 22 }, // E: % Serap / Keterangan
+  ]
+
+  // Brand Header
+  const titleRow1 = ws1.addRow(['PT KENCANA MAJU BERSAMA'])
+  titleRow1.height = 28
+  titleRow1.font = { name: 'Segoe UI', size: 14, bold: true, color: { argb: 'FFFFFFFF' } }
+  titleRow1.alignment = { vertical: 'middle', horizontal: 'center' }
+  titleRow1.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFE30613' } } // Kencana Crimson Red
+  ws1.mergeCells('A1:E1')
+
+  const titleRow2 = ws1.addRow(['EXECUTIVE DASHBOARD MONITORING BUDGET MARKETING'])
+  titleRow2.height = 22
+  titleRow2.font = { name: 'Segoe UI', size: 11, bold: true, color: { argb: 'FFFFFFFF' } }
+  titleRow2.alignment = { vertical: 'middle', horizontal: 'center' }
+  titleRow2.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FF1E293B' } } // Slate Navy
+  ws1.mergeCells('A2:E2')
+
+  const basisLabel = selectedBasis.value === 'invoice' ? 'Invoice (Akrual)' : 'Pembayaran (Kas)'
+  const catLabel = selectedCategory.value ? `Divisi ${selectedCategory.value}` : 'Semua Divisi'
+  const titleRow3 = ws1.addRow([`Tahun Anggaran: ${selectedYear.value}  |  Basis: ${basisLabel}  |  Filter: ${catLabel}  |  Waktu Unduh: ${new Date().toLocaleString('id-ID')} WIB`])
+  titleRow3.height = 20
+  titleRow3.font = { name: 'Segoe UI', size: 9, italic: true, color: { argb: 'FF475569' } }
+  titleRow3.alignment = { vertical: 'middle', horizontal: 'center' }
+  titleRow3.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFF8FAFC' } }
+  ws1.mergeCells('A3:E3')
+
+  ws1.addRow([]) // Row 4 empty
+
+  // Helper styles
+  const thinBorder: Partial<ExcelJS.Borders> = {
+    top: { style: 'thin', color: { argb: 'FFE2E8F0' } },
+    left: { style: 'thin', color: { argb: 'FFE2E8F0' } },
+    bottom: { style: 'thin', color: { argb: 'FFE2E8F0' } },
+    right: { style: 'thin', color: { argb: 'FFE2E8F0' } }
+  }
+
+  const sectionFill: ExcelJS.FillPattern = {
+    type: 'pattern',
+    pattern: 'solid',
+    fgColor: { argb: 'FFF1F5F9' }
+  }
+
+  const tableHeaderFill: ExcelJS.FillPattern = {
+    type: 'pattern',
+    pattern: 'solid',
+    fgColor: { argb: 'FF0F172A' }
+  }
+
+  // SECTION I: INDIKATOR UTAMA
+  const sec1 = ws1.addRow(['I. INDIKATOR UTAMA (KPIS)'])
+  sec1.font = { name: 'Segoe UI', size: 11, bold: true, color: { argb: 'FF0F172A' } }
+  sec1.fill = sectionFill
+  sec1.height = 24
+  ws1.mergeCells(`A${sec1.number}:E${sec1.number}`)
+
+  const th1 = ws1.addRow(['Indikator Kinerja', 'Pagu / Target (Rp)', 'Realisasi (Rp)', 'Sisa Pagu (Rp)', 'Status & Keterangan'])
+  th1.height = 24
+  th1.eachCell(cell => {
+    cell.font = { name: 'Segoe UI', size: 10, bold: true, color: { argb: 'FFFFFFFF' } }
+    cell.fill = tableHeaderFill
+    cell.alignment = { vertical: 'middle', horizontal: 'center' }
+  })
+  th1.getCell(1).alignment = { vertical: 'middle', horizontal: 'left' }
+
+  // KPI Rows
+  const kpiData = [
+    {
+      name: 'Total Pagu Anggaran Tahunan',
+      plan: kpis.budget_annual || 0,
+      real: kpis.realization || 0,
+      rem: kpis.remaining_budget || 0,
+      status: 'Pagu resmi disetujui direksi'
+    },
+    {
+      name: 'Target Rencana Belanja (Plan)',
+      plan: kpis.budget_plan || 0,
+      real: kpis.realization || 0,
+      rem: (kpis.budget_plan || 0) - (kpis.realization || 0),
+      status: 'Alokasi perencanaan 12 bulan'
+    },
+    {
+      name: 'Tingkat Penyerapan Anggaran (%)',
+      plan: null,
+      real: (kpis.absorption_rate || 0) / 100,
+      rem: null,
+      status: (kpis.absorption_rate || 0) >= 95 ? 'Kritis (Hampir Habis)' : ((kpis.absorption_rate || 0) >= 75 ? 'Perhatian' : 'Normal / Sehat')
+    },
+    {
+      name: 'Outstanding Tagihan Vendor (Belum Lunas)',
+      plan: null,
+      real: kpis.outstanding_invoice || 0,
+      rem: null,
+      status: 'Invoice vendor belum terbayar'
+    }
+  ]
+
+  kpiData.forEach(row => {
+    const r = ws1.addRow([
+      row.name,
+      row.plan !== null ? row.plan : '-',
+      row.name.includes('%') ? row.real : (row.real !== null ? row.real : '-'),
+      row.rem !== null ? row.rem : '-',
+      row.status
+    ])
+    r.height = 22
+    r.getCell(1).font = { name: 'Segoe UI', size: 10, bold: true }
+    r.getCell(1).alignment = { vertical: 'middle', horizontal: 'left' }
+
+    if (row.plan !== null) {
+      r.getCell(2).numFmt = '"Rp "#,##0'
+      r.getCell(2).alignment = { vertical: 'middle', horizontal: 'right' }
+    } else {
+      r.getCell(2).alignment = { vertical: 'middle', horizontal: 'center' }
+    }
+
+    if (row.name.includes('%')) {
+      r.getCell(3).numFmt = '0.00%'
+      r.getCell(3).font = { name: 'Segoe UI', size: 10, bold: true, color: { argb: (kpis.absorption_rate || 0) >= 95 ? 'FFDC2626' : 'FF059669' } }
+      r.getCell(3).alignment = { vertical: 'middle', horizontal: 'right' }
+    } else if (row.real !== null) {
+      r.getCell(3).numFmt = '"Rp "#,##0'
+      r.getCell(3).font = { name: 'Segoe UI', size: 10, bold: true, color: { argb: 'FF059669' } }
+      r.getCell(3).alignment = { vertical: 'middle', horizontal: 'right' }
+    }
+
+    if (row.rem !== null) {
+      r.getCell(4).numFmt = '"Rp "#,##0'
+      r.getCell(4).font = { name: 'Segoe UI', size: 10, bold: true, color: { argb: row.rem < 0 ? 'FFDC2626' : 'FF0F172A' } }
+      r.getCell(4).alignment = { vertical: 'middle', horizontal: 'right' }
+    } else {
+      r.getCell(4).alignment = { vertical: 'middle', horizontal: 'center' }
+    }
+
+    r.getCell(5).font = { name: 'Segoe UI', size: 9.5, italic: true }
+    r.getCell(5).alignment = { vertical: 'middle', horizontal: 'center' }
+
+    r.eachCell(c => { c.border = thinBorder })
+  })
+
+  ws1.addRow([]) // Empty
+
+  // SECTION II: KINERJA PER KUARTAL
+  const sec2 = ws1.addRow(['II. KINERJA BUDGET PER KUARTAL'])
+  sec2.font = { name: 'Segoe UI', size: 11, bold: true, color: { argb: 'FF0F172A' } }
+  sec2.fill = sectionFill
+  sec2.height = 24
+  ws1.mergeCells(`A${sec2.number}:E${sec2.number}`)
+
+  const th2 = ws1.addRow(['Kuartal', 'Target Rencana (Rp)', 'Realisasi Aktual (Rp)', 'Sisa Pagu (Rp)', 'Tingkat Serapan (%)'])
+  th2.height = 24
+  th2.eachCell(cell => {
+    cell.font = { name: 'Segoe UI', size: 10, bold: true, color: { argb: 'FFFFFFFF' } }
+    cell.fill = tableHeaderFill
+    cell.alignment = { vertical: 'middle', horizontal: 'center' }
+  })
+  th2.getCell(1).alignment = { vertical: 'middle', horizontal: 'left' }
+
+  if (charts?.quarters) {
+    for (const [qKey, qVal] of Object.entries(charts.quarters)) {
+      const qPlan = qVal.plan || 0
+      const qActual = qVal.actual || 0
+      const qRem = qPlan - qActual
+      const qRate = qPlan > 0 ? (qActual / qPlan) : 0
+
+      const r = ws1.addRow([qKey, qPlan, qActual, qRem, qRate])
+      r.height = 21
+      r.getCell(1).font = { name: 'Segoe UI', size: 10, bold: true }
+      r.getCell(1).alignment = { vertical: 'middle', horizontal: 'center' }
+
+      r.getCell(2).numFmt = '"Rp "#,##0'
+      r.getCell(2).alignment = { vertical: 'middle', horizontal: 'right' }
+
+      r.getCell(3).numFmt = '"Rp "#,##0'
+      r.getCell(3).font = { name: 'Segoe UI', size: 10, bold: true, color: { argb: 'FF059669' } }
+      r.getCell(3).alignment = { vertical: 'middle', horizontal: 'right' }
+
+      r.getCell(4).numFmt = '"Rp "#,##0'
+      r.getCell(4).font = { name: 'Segoe UI', size: 10, bold: true, color: { argb: qRem < 0 ? 'FFDC2626' : 'FF0F172A' } }
+      r.getCell(4).alignment = { vertical: 'middle', horizontal: 'right' }
+
+      r.getCell(5).numFmt = '0.0%'
+      r.getCell(5).font = { name: 'Segoe UI', size: 10, bold: true }
+      r.getCell(5).alignment = { vertical: 'middle', horizontal: 'center' }
+
+      r.eachCell(c => { c.border = thinBorder })
+    }
+  }
+
+  ws1.addRow([]) // Empty
+
+  // SECTION III: TREN 12 BULAN
+  const sec3 = ws1.addRow(['III. TREN RENCANA VS REALISASI 12 BULAN'])
+  sec3.font = { name: 'Segoe UI', size: 11, bold: true, color: { argb: 'FF0F172A' } }
+  sec3.fill = sectionFill
+  sec3.height = 24
+  ws1.mergeCells(`A${sec3.number}:E${sec3.number}`)
+
+  const th3 = ws1.addRow(['Bulan', 'Target Rencana (Rp)', 'Realisasi Aktual (Rp)', 'Selisih / Varian (Rp)', 'Tingkat Serapan (%)'])
+  th3.height = 24
+  th3.eachCell(cell => {
+    cell.font = { name: 'Segoe UI', size: 10, bold: true, color: { argb: 'FFFFFFFF' } }
+    cell.fill = tableHeaderFill
+    cell.alignment = { vertical: 'middle', horizontal: 'center' }
+  })
+  th3.getCell(1).alignment = { vertical: 'middle', horizontal: 'left' }
+
+  if (charts?.month_labels && charts.month_labels.length) {
+    charts.month_labels.forEach((mLabel, idx) => {
+      const mPlan = charts.monthly_plan[idx] || 0
+      const mAct = charts.monthly_actual[idx] || 0
+      const mDiff = mPlan - mAct
+      const mRate = mPlan > 0 ? (mAct / mPlan) : 0
+
+      const r = ws1.addRow([mLabel, mPlan, mAct, mDiff, mRate])
+      r.height = 20
+      r.getCell(1).font = { name: 'Segoe UI', size: 10 }
+      r.getCell(1).alignment = { vertical: 'middle', horizontal: 'center' }
+
+      r.getCell(2).numFmt = '"Rp "#,##0'
+      r.getCell(2).alignment = { vertical: 'middle', horizontal: 'right' }
+
+      r.getCell(3).numFmt = '"Rp "#,##0'
+      r.getCell(3).font = { name: 'Segoe UI', size: 10, color: { argb: mAct > 0 ? 'FF059669' : 'FF64748B' } }
+      r.getCell(3).alignment = { vertical: 'middle', horizontal: 'right' }
+
+      r.getCell(4).numFmt = '"Rp "#,##0'
+      r.getCell(4).alignment = { vertical: 'middle', horizontal: 'right' }
+
+      r.getCell(5).numFmt = '0.0%'
+      r.getCell(5).alignment = { vertical: 'middle', horizontal: 'center' }
+
+      r.eachCell(c => { c.border = thinBorder })
+    })
+  }
+
+  // ──────────────────────────────────────────
+  // SHEET 2: RINCIAN HIRARKI ANGGARAN
+  // ──────────────────────────────────────────
+  const ws2 = workbook.addWorksheet('Rincian Hirarki Anggaran', {
+    views: [{ showGridLines: true, state: 'frozen', ySplit: 4 }]
+  })
+
+  ws2.columns = [
+    { width: 8 },  // A: No
+    { width: 14 }, // B: Kode Divisi
+    { width: 22 }, // C: Divisi Utama
+    { width: 16 }, // D: Kode Sub Divisi
+    { width: 24 }, // E: Sub Divisi
+    { width: 18 }, // F: Kode Program
+    { width: 42 }, // G: Nama Program Kerja
+    { width: 18 }, // H: PIC
+    { width: 24 }, // I: Pagu Disetujui (Rp)
+    { width: 24 }, // J: Realisasi (Rp)
+    { width: 24 }, // K: Sisa Budget (Rp)
+    { width: 16 }, // L: Serapan (%)
+    { width: 22 }, // M: Status
+  ]
+
+  // Header Banner Sheet 2
+  const s2Title1 = ws2.addRow(['PT KENCANA MAJU BERSAMA - STRUKTUR HIRARKI BUDGET MARKETING'])
+  s2Title1.height = 28
+  s2Title1.font = { name: 'Segoe UI', size: 13, bold: true, color: { argb: 'FFFFFFFF' } }
+  s2Title1.alignment = { vertical: 'middle', horizontal: 'center' }
+  s2Title1.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFE30613' } }
+  ws2.mergeCells('A1:M1')
+
+  const s2Title2 = ws2.addRow([`Tahun Anggaran: ${selectedYear.value}  |  Basis: ${basisLabel}  |  Filter: ${catLabel}  |  Waktu Unduh: ${new Date().toLocaleString('id-ID')} WIB`])
+  s2Title2.height = 20
+  s2Title2.font = { name: 'Segoe UI', size: 9, italic: true, color: { argb: 'FF475569' } }
+  s2Title2.alignment = { vertical: 'middle', horizontal: 'center' }
+  s2Title2.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFF8FAFC' } }
+  ws2.mergeCells('A2:M2')
+
+  ws2.addRow([]) // Row 3 empty
+
+  // Table Column Headers (Row 4)
+  const headers2 = [
+    'No',
+    'Kode Divisi',
+    'Divisi Utama',
+    'Kode Sub',
+    'Nama Sub Divisi',
+    'Kode Program',
+    'Nama Program Kerja',
+    'PIC',
+    'Pagu Disetujui (Rp)',
+    'Realisasi (Rp)',
+    'Sisa Budget (Rp)',
+    'Serapan (%)',
+    'Status'
+  ]
+  const thRow2 = ws2.addRow(headers2)
+  thRow2.height = 26
+  thRow2.eachCell(cell => {
+    cell.font = { name: 'Segoe UI', size: 9.5, bold: true, color: { argb: 'FFFFFFFF' } }
+    cell.fill = tableHeaderFill
+    cell.alignment = { vertical: 'middle', horizontal: 'center', wrapText: true }
+    cell.border = thinBorder
+  })
+
+  let rowNumber = 1
+
+  table.forEach(cat => {
+    // ── LEVEL 1: DIVISI UTAMA ──
+    const catRate = (cat.absorption_rate || 0) / 100
+    const catRow = ws2.addRow([
+      rowNumber++,
+      cat.category_id,
+      cat.category_name,
+      '-',
+      '-',
+      '-',
+      `[TOTAL] ${cat.category_name}`,
+      '-',
+      cat.budget_approved || 0,
+      cat.realization || 0,
+      cat.remaining || 0,
+      catRate,
+      (cat.absorption_rate || 0) >= 95 ? 'Kritis / Hampir Habis' : ((cat.absorption_rate || 0) >= 75 ? 'Perhatian' : 'Aman')
+    ])
+    catRow.height = 25
+    catRow.eachCell((cell, colNumber) => {
+      cell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFFEE2E2' } } // Soft Crimson accent
+      cell.font = { name: 'Segoe UI', size: 10, bold: true, color: { argb: 'FF991B1B' } }
+      cell.border = thinBorder
+      if ([9, 10, 11].includes(colNumber)) {
+        cell.numFmt = '"Rp "#,##0'
+        cell.alignment = { vertical: 'middle', horizontal: 'right' }
+      } else if (colNumber === 12) {
+        cell.numFmt = '0.00%'
+        cell.alignment = { vertical: 'middle', horizontal: 'right' }
+      } else if ([1, 2, 4, 6, 8, 13].includes(colNumber)) {
+        cell.alignment = { vertical: 'middle', horizontal: 'center' }
+      } else {
+        cell.alignment = { vertical: 'middle', horizontal: 'left' }
+      }
+    })
+
+    if (cat.subcategories && cat.subcategories.length) {
+      cat.subcategories.forEach(sub => {
+        // ── LEVEL 2: SUB DIVISI ──
+        const subRate = (sub.absorption_rate || 0) / 100
+        const subRow = ws2.addRow([
+          '',
+          cat.category_id,
+          cat.category_name,
+          sub.subcategory_id,
+          sub.subcategory_name,
+          '-',
+          `↳ Sub: ${sub.subcategory_name}`,
+          '-',
+          sub.budget_approved || 0,
+          sub.realization || 0,
+          sub.remaining || 0,
+          subRate,
+          (sub.absorption_rate || 0) >= 95 ? 'Kritis' : ((sub.absorption_rate || 0) >= 75 ? 'Perhatian' : 'Aman')
+        ])
+        subRow.height = 22
+        subRow.eachCell((cell, colNumber) => {
+          cell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFF1F5F9' } } // Soft Slate
+          cell.font = { name: 'Segoe UI', size: 9.5, bold: true, color: { argb: 'FF1E293B' } }
+          cell.border = thinBorder
+          if ([9, 10, 11].includes(colNumber)) {
+            cell.numFmt = '"Rp "#,##0'
+            cell.alignment = { vertical: 'middle', horizontal: 'right' }
+          } else if (colNumber === 12) {
+            cell.numFmt = '0.00%'
+            cell.alignment = { vertical: 'middle', horizontal: 'right' }
+          } else if ([1, 2, 4, 6, 8, 13].includes(colNumber)) {
+            cell.alignment = { vertical: 'middle', horizontal: 'center' }
+          } else {
+            cell.alignment = { vertical: 'middle', horizontal: 'left' }
+          }
+        })
+
+        if (sub.programs && sub.programs.length) {
+          sub.programs.forEach(prg => {
+            // ── LEVEL 3: PROGRAM KERJA ──
+            const prgRate = (prg.absorption_rate || 0) / 100
+            const prgRow = ws2.addRow([
+              '',
+              cat.category_id,
+              cat.category_name,
+              sub.subcategory_id,
+              sub.subcategory_name,
+              prg.program_id,
+              `    • ${prg.program_name}`,
+              prg.pic || '-',
+              prg.budget_approved || 0,
+              prg.realization || 0,
+              prg.remaining || 0,
+              prgRate,
+              (prg.absorption_rate || 0) >= 95 ? 'Kritis' : ((prg.absorption_rate || 0) >= 75 ? 'Perhatian' : 'Aman')
+            ])
+            prgRow.height = 20
+            prgRow.eachCell((cell, colNumber) => {
+              cell.font = { name: 'Segoe UI', size: 9.5, color: { argb: 'FF334155' } }
+              cell.border = thinBorder
+              if ([9, 10, 11].includes(colNumber)) {
+                cell.numFmt = '"Rp "#,##0'
+                cell.alignment = { vertical: 'middle', horizontal: 'right' }
+                if (colNumber === 10 && (prg.realization || 0) > 0) {
+                  cell.font = { name: 'Segoe UI', size: 9.5, bold: true, color: { argb: 'FF059669' } }
+                }
+                if (colNumber === 11 && (prg.remaining || 0) < 0) {
+                  cell.font = { name: 'Segoe UI', size: 9.5, bold: true, color: { argb: 'FFDC2626' } }
+                }
+              } else if (colNumber === 12) {
+                cell.numFmt = '0.00%'
+                cell.alignment = { vertical: 'middle', horizontal: 'right' }
+              } else if (colNumber === 13) {
+                cell.alignment = { vertical: 'middle', horizontal: 'center' }
+                cell.font = { name: 'Segoe UI', size: 9, bold: true }
+                if ((prg.absorption_rate || 0) >= 95) {
+                  cell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFFEF2F2' } }
+                  cell.font = { ...cell.font, color: { argb: 'FFDC2626' } }
+                } else if ((prg.absorption_rate || 0) >= 75) {
+                  cell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFFFFBEB' } }
+                  cell.font = { ...cell.font, color: { argb: 'FFD97706' } }
+                } else {
+                  cell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFECFDF5' } }
+                  cell.font = { ...cell.font, color: { argb: 'FF059669' } }
+                }
+              } else if ([1, 2, 4, 6, 8].includes(colNumber)) {
+                cell.alignment = { vertical: 'middle', horizontal: 'center' }
+              } else {
+                cell.alignment = { vertical: 'middle', horizontal: 'left' }
+              }
+            })
+          })
+        }
+      })
+    }
+  })
+
+  // Grand Total Row
+  const totalRate = (kpis.budget_annual || 0) > 0 ? ((kpis.realization || 0) / (kpis.budget_annual || 0)) : 0
+  const grandRow = ws2.addRow([
+    '',
+    '',
+    '',
+    '',
+    '',
+    '',
+    'TOTAL KESELURUHAN BUDGET MARKETING',
+    '',
+    kpis.budget_annual || 0,
+    kpis.realization || 0,
+    kpis.remaining_budget || 0,
+    totalRate,
+    (kpis.absorption_rate || 0) >= 95 ? 'Kritis' : ((kpis.absorption_rate || 0) >= 75 ? 'Perhatian' : 'Aman')
+  ])
+  grandRow.height = 28
+  grandRow.eachCell((cell, colNumber) => {
+    cell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FF0F172A' } }
+    cell.font = { name: 'Segoe UI', size: 10, bold: true, color: { argb: 'FFFFFFFF' } }
+    cell.border = {
+      top: { style: 'medium', color: { argb: 'FFFFFFFF' } },
+      bottom: { style: 'double', color: { argb: 'FFFFFFFF' } }
+    }
+    if ([9, 10, 11].includes(colNumber)) {
+      cell.numFmt = '"Rp "#,##0'
+      cell.alignment = { vertical: 'middle', horizontal: 'right' }
+    } else if (colNumber === 12) {
+      cell.numFmt = '0.00%'
+      cell.alignment = { vertical: 'middle', horizontal: 'right' }
+    } else {
+      cell.alignment = { vertical: 'middle', horizontal: 'center' }
+    }
+  })
+  grandRow.getCell(7).alignment = { vertical: 'middle', horizontal: 'left' }
+
+  // ══════════════════════════════════════════════════════════
+  // WRITE AND DOWNLOAD IN BROWSER
+  // ══════════════════════════════════════════════════════════
+  const buffer = await workbook.xlsx.writeBuffer()
+  const blob = new Blob([buffer], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' })
+  const url = window.URL.createObjectURL(blob)
+  const anchor = document.createElement('a')
+  anchor.href = url
+  const dateTag = new Date().toISOString().slice(0, 10)
+  anchor.download = `Rekap_Dashboard_Budget_Kencana_${selectedYear.value}_${selectedBasis.value}_${dateTag}.xlsx`
+  document.body.appendChild(anchor)
+  anchor.click()
+  document.body.removeChild(anchor)
+  window.URL.revokeObjectURL(url)
+}
 </script>
 
 <template>
   <div class="space-y-6 pb-12">
     <!-- Header -->
-    <div class="flex items-center gap-3 px-1">
-      <div class="p-2 bg-red-600/10 dark:bg-red-500/20 text-red-600 dark:text-red-400 rounded-xl">
-        <Wallet class="w-5 h-5" />
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 px-1">
+      <div class="flex items-center gap-3">
+        <div class="p-2 bg-red-600/10 dark:bg-red-500/20 text-red-600 dark:text-red-400 rounded-xl">
+          <Wallet class="w-5 h-5" />
+        </div>
+        <div>
+          <h1 class="text-xl font-bold tracking-tight text-slate-900 dark:text-white">Dashboard Budget Marketing</h1>
+          <p class="text-xs text-slate-500 dark:text-slate-400">Monitoring alokasi, realisasi, dan penyerapan anggaran</p>
+        </div>
       </div>
-      <div>
-        <h1 class="text-xl font-bold tracking-tight text-slate-900 dark:text-white">Dashboard Budget Marketing</h1>
-        <p class="text-xs text-slate-500 dark:text-slate-400">Monitoring alokasi, realisasi, dan penyerapan anggaran</p>
-      </div>
+
+      <!-- Export Excel Action -->
+      <button
+        type="button"
+        @click="exportDashboardToExcel"
+        :disabled="loading || !dashboardData"
+        class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition shadow-xs disabled:opacity-50 cursor-pointer self-start sm:self-auto"
+        title="Download Rekap Dashboard Budget ke File Excel (.xlsx)"
+      >
+        <FileSpreadsheet class="w-4 h-4" />
+        <span>Export Excel (.xlsx)</span>
+      </button>
     </div>
 
     <!-- Filter Bar — satu baris rapi -->
@@ -633,6 +1166,17 @@ onUnmounted(() => {
           <h2 class="text-sm font-bold text-slate-900 dark:text-white">Rincian Hirarki Budget Marketing</h2>
           <p class="text-[11px] text-slate-400">Klik baris Divisi atau Sub Divisi untuk melihat program kerja di bawahnya</p>
         </div>
+
+        <button
+          type="button"
+          @click="exportDashboardToExcel"
+          :disabled="loading || !dashboardData"
+          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 text-xs font-semibold border border-emerald-200 dark:border-emerald-800 transition shadow-2xs disabled:opacity-50 cursor-pointer self-start sm:self-auto"
+          title="Export Rincian Hirarki ke Excel (.xlsx)"
+        >
+          <FileSpreadsheet class="w-3.5 h-3.5" />
+          <span>Export Excel</span>
+        </button>
       </div>
 
       <!-- Table Content -->
