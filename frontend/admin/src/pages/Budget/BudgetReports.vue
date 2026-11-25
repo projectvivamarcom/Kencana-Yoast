@@ -17,6 +17,7 @@ import {
 } from 'lucide-vue-next'
 import { budgetApi } from '../../services/budgetApi'
 import type { BudgetInvoice } from '../../types/budget'
+import ExcelJS from 'exceljs'
 
 const currentYear = new Date().getFullYear()
 const selectedYear = ref<number>(currentYear)
@@ -92,7 +93,209 @@ const totalBill = computed(() => filteredInvoices.value.reduce((s, i) => s + Num
 const totalPaid = computed(() => filteredInvoices.value.reduce((s, i) => s + Number(i.paid_amount), 0))
 const totalRemaining = computed(() => filteredInvoices.value.reduce((s, i) => s + Number(i.remaining_due ?? (i.bill_amount - i.paid_amount)), 0))
 
-// Export CSV
+// Export to Excel (.xlsx) using ExcelJS with Kencana Corporate Styling
+async function exportExcel() {
+  if (!filteredInvoices.value.length) return
+
+  const workbook = new ExcelJS.Workbook()
+  workbook.creator = 'PT Kencana Maju Bersama'
+  workbook.created = new Date()
+
+  const ws = workbook.addWorksheet('Laporan Tagihan Vendor', {
+    views: [{ showGridLines: true, state: 'frozen', ySplit: 4 }]
+  })
+
+  // Title Banner
+  const titleRow = ws.addRow(['PT KENCANA MAJU BERSAMA — REKAPITULASI LAPORAN BUDGET & INVOICE VENDOR MARKETING'])
+  titleRow.height = 30
+  titleRow.font = { name: 'Segoe UI', size: 13, bold: true, color: { argb: 'FFFFFFFF' } }
+  titleRow.alignment = { vertical: 'middle', horizontal: 'center' }
+  titleRow.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFE30613' } }
+  ws.mergeCells('A1:S1')
+
+  const subTitle = ws.addRow([
+    `Tahun Anggaran: ${selectedYear.value}  |  Divisi: ${selectedCategory.value || 'Semua Divisi'}  |  Status: ${selectedStatus.value || 'Semua Status'}  |  Total Data: ${filteredInvoices.value.length} Baris  |  Unduh: ${new Date().toLocaleString('id-ID')} WIB`
+  ])
+  subTitle.height = 20
+  subTitle.font = { name: 'Segoe UI', size: 9, italic: true, color: { argb: 'FF475569' } }
+  subTitle.alignment = { vertical: 'middle', horizontal: 'center' }
+  subTitle.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFF1F5F9' } }
+  ws.mergeCells('A2:S2')
+
+  ws.addRow([]) // Row 3 empty
+
+  const thinBorder: Partial<ExcelJS.Borders> = {
+    top: { style: 'thin', color: { argb: 'FFE2E8F0' } },
+    left: { style: 'thin', color: { argb: 'FFE2E8F0' } },
+    bottom: { style: 'thin', color: { argb: 'FFE2E8F0' } },
+    right: { style: 'thin', color: { argb: 'FFE2E8F0' } }
+  }
+
+  // Headers (Row 4)
+  const headers = [
+    'No',
+    'Invoice ID',
+    'No. Invoice',
+    'Tanggal Invoice',
+    'Jatuh Tempo',
+    'Vendor',
+    'Divisi',
+    'Sub Divisi',
+    'Program Kerja',
+    'Nama Kegiatan',
+    'No. Faktur Pajak',
+    'Nominal Awal (Rp)',
+    'DPP (Rp)',
+    'PPN (Rp)',
+    'PPh (Rp)',
+    'Tagihan Bersih (Rp)',
+    'Sudah Dibayar (Rp)',
+    'Sisa Tagihan (Rp)',
+    'Status'
+  ]
+
+  const thRow = ws.addRow(headers)
+  thRow.height = 26
+  thRow.eachCell(cell => {
+    cell.font = { name: 'Segoe UI', size: 9.5, bold: true, color: { argb: 'FFFFFFFF' } }
+    cell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FF0F172A' } }
+    cell.alignment = { vertical: 'middle', horizontal: 'center' }
+    cell.border = thinBorder
+  })
+
+  // Data Rows
+  filteredInvoices.value.forEach((inv, idx) => {
+    const rem = Number(inv.remaining_due ?? (inv.bill_amount - inv.paid_amount))
+    const r = ws.addRow([
+      idx + 1,
+      inv.invoice_id,
+      inv.invoice_number,
+      inv.invoice_date,
+      inv.due_date,
+      inv.vendor_name,
+      inv.budget?.program?.subcategory?.category_id || '-',
+      inv.budget?.program?.subcategory_id || '-',
+      inv.budget?.program?.name || '-',
+      inv.activity_name || '-',
+      inv.faktur_number || '-',
+      Number(inv.initial_amount) || 0,
+      Number(inv.dpp) || 0,
+      Number(inv.ppn) || 0,
+      Number(inv.pph) || 0,
+      Number(inv.bill_amount) || 0,
+      Number(inv.paid_amount) || 0,
+      rem,
+      inv.status === 'Paid' ? 'Lunas' : (inv.status === 'Partially Paid' ? 'Dibayar Sebagian' : 'Belum Dibayar')
+    ])
+    r.height = 22
+
+    // Alignments
+    r.getCell(1).alignment = { vertical: 'middle', horizontal: 'center' }
+    r.getCell(2).alignment = { vertical: 'middle', horizontal: 'center' }
+    r.getCell(3).alignment = { vertical: 'middle', horizontal: 'left' }
+    r.getCell(4).alignment = { vertical: 'middle', horizontal: 'center' }
+    r.getCell(5).alignment = { vertical: 'middle', horizontal: 'center' }
+    r.getCell(6).alignment = { vertical: 'middle', horizontal: 'left' }
+    r.getCell(7).alignment = { vertical: 'middle', horizontal: 'center' }
+    r.getCell(8).alignment = { vertical: 'middle', horizontal: 'center' }
+    r.getCell(9).alignment = { vertical: 'middle', horizontal: 'left' }
+    r.getCell(10).alignment = { vertical: 'middle', horizontal: 'left' }
+    r.getCell(11).alignment = { vertical: 'middle', horizontal: 'center' }
+
+    // Currency columns 12..18 (L..R)
+    ;[12, 13, 14, 15, 16, 17, 18].forEach(colIdx => {
+      const cell = r.getCell(colIdx)
+      cell.numFmt = '"Rp "#,##0'
+      cell.alignment = { vertical: 'middle', horizontal: 'right' }
+    })
+
+    if (rem > 0 && inv.status !== 'Paid') {
+      r.getCell(18).font = { name: 'Segoe UI', size: 9.5, bold: true, color: { argb: 'FFDC2626' } }
+    }
+
+    r.getCell(19).alignment = { vertical: 'middle', horizontal: 'center' }
+    r.getCell(19).font = { name: 'Segoe UI', size: 9, bold: true }
+
+    r.eachCell(c => { c.border = thinBorder })
+  })
+
+  // Grand Total Row
+  const startRow = 5
+  const endRow = 4 + filteredInvoices.value.length
+  const totalRow = ws.addRow([
+    '',
+    '',
+    'TOTAL KESELURUHAN',
+    '',
+    '',
+    '',
+    '',
+    '',
+    '',
+    '',
+    '',
+    { formula: `SUM(L${startRow}:L${endRow})` },
+    { formula: `SUM(M${startRow}:M${endRow})` },
+    { formula: `SUM(N${startRow}:N${endRow})` },
+    { formula: `SUM(O${startRow}:O${endRow})` },
+    { formula: `SUM(P${startRow}:P${endRow})` },
+    { formula: `SUM(Q${startRow}:Q${endRow})` },
+    { formula: `SUM(R${startRow}:R${endRow})` },
+    ''
+  ])
+  totalRow.height = 26
+  totalRow.eachCell((cell, col) => {
+    cell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FF0F172A' } }
+    cell.font = { name: 'Segoe UI', size: 10, bold: true, color: { argb: 'FFFFFFFF' } }
+    cell.border = {
+      top: { style: 'medium', color: { argb: 'FFFFFFFF' } },
+      bottom: { style: 'double', color: { argb: 'FFFFFFFF' } }
+    }
+    if ([12, 13, 14, 15, 16, 17, 18].includes(col)) {
+      cell.numFmt = '"Rp "#,##0'
+      cell.alignment = { vertical: 'middle', horizontal: 'right' }
+    } else {
+      cell.alignment = { vertical: 'middle', horizontal: 'center' }
+    }
+  })
+  totalRow.getCell(3).alignment = { vertical: 'middle', horizontal: 'left' }
+
+  // Set column widths
+  ws.columns = [
+    { width: 6 },  // No
+    { width: 14 }, // Inv ID
+    { width: 18 }, // No. Inv
+    { width: 14 }, // Tgl
+    { width: 14 }, // Jatuh tempo
+    { width: 26 }, // Vendor
+    { width: 10 }, // Divisi
+    { width: 14 }, // Sub divisi
+    { width: 28 }, // Program kerja
+    { width: 28 }, // Kegiatan
+    { width: 20 }, // No faktur
+    { width: 20 }, // Awal
+    { width: 20 }, // DPP
+    { width: 18 }, // PPN
+    { width: 18 }, // PPh
+    { width: 22 }, // Tagihan bersih
+    { width: 20 }, // Sudah bayar
+    { width: 20 }, // Sisa
+    { width: 18 }  // Status
+  ]
+
+  const buffer = await workbook.xlsx.writeBuffer()
+  const blob = new Blob([buffer], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' })
+  const url = URL.createObjectURL(blob)
+  const link = document.createElement('a')
+  link.setAttribute('href', url)
+  link.setAttribute('download', `Laporan_Budget_Marketing_${selectedYear.value}_${new Date().toISOString().substring(0, 10)}.xlsx`)
+  document.body.appendChild(link)
+  link.click()
+  document.body.removeChild(link)
+  URL.revokeObjectURL(url)
+}
+
+// Export CSV (cadangan)
 function exportCSV() {
   if (!filteredInvoices.value.length) return
 
@@ -221,14 +424,14 @@ function printReport() {
           <span>Cetak</span>
         </button>
 
-        <!-- Export CSV Button -->
+        <!-- Export Excel (.xlsx) Button -->
         <button
-          @click="exportCSV"
+          @click="exportExcel"
           :disabled="!filteredInvoices.length"
           class="inline-flex items-center gap-1.5 px-3.5 py-2 text-sm font-semibold rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white transition-colors shadow-sm disabled:opacity-50"
         >
-          <Download class="w-4 h-4" />
-          <span>Export Excel (CSV)</span>
+          <FileSpreadsheet class="w-4 h-4" />
+          <span>Export Excel (.xlsx)</span>
         </button>
       </div>
     </div>

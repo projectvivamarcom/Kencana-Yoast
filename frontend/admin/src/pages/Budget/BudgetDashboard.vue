@@ -21,7 +21,8 @@ import {
   CircleDollarSign,
   PieChart,
   Eye,
-  FileSpreadsheet
+  FileSpreadsheet,
+  FileText
 } from 'lucide-vue-next'
 import {
   Chart as ChartJS,
@@ -113,6 +114,56 @@ function getSerapanBadgeClass(rate: number) {
   if (rate >= 75) return 'bg-amber-50 text-amber-700 dark:bg-amber-950/40 dark:text-amber-300'
   if (rate >= 50) return 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300'
   return 'bg-slate-50 text-slate-600 dark:bg-slate-800 dark:text-slate-400'
+}
+
+const showCriticalList = ref(false)
+
+const criticalPrograms = computed(() => {
+  if (!dashboardData.value?.table) return []
+  const list: Array<{
+    category_id: string
+    category_name: string
+    subcategory_id: string
+    subcategory_name: string
+    program_id: string
+    program_name: string
+    budget_approved: number
+    realization: number
+    remaining: number
+    absorption_rate: number
+    pic: string | null
+    is_overbudget: boolean
+  }> = []
+
+  dashboardData.value.table.forEach(cat => {
+    cat.subcategories?.forEach(sub => {
+      sub.programs?.forEach(prg => {
+        const rate = Number(prg.absorption_rate) || 0
+        const rem = Number(prg.remaining) || 0
+        if (rate >= 90 || rem < 0) {
+          list.push({
+            category_id: cat.category_id,
+            category_name: cat.category_name,
+            subcategory_id: sub.subcategory_id,
+            subcategory_name: sub.subcategory_name,
+            program_id: prg.program_id,
+            program_name: prg.program_name,
+            budget_approved: prg.budget_approved,
+            realization: prg.realization,
+            remaining: rem,
+            absorption_rate: rate,
+            pic: prg.pic ?? null,
+            is_overbudget: rem < 0
+          })
+        }
+      })
+    })
+  })
+  return list.sort((a, b) => b.absorption_rate - a.absorption_rate)
+})
+
+function filterByProgram(name: string) {
+  searchQuery.value = name
 }
 
 // Filtered hierarchical table based on search
@@ -864,10 +915,10 @@ async function exportDashboardToExcel() {
 <template>
   <div class="space-y-6 pb-12">
     <!-- Header -->
-    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 px-1">
+    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 px-1">
       <div class="flex items-center gap-3">
-        <div class="p-2 bg-red-600/10 dark:bg-red-500/20 text-red-600 dark:text-red-400 rounded-xl">
-          <Wallet class="w-5 h-5" />
+        <div class="p-2.5 bg-red-600/10 dark:bg-red-500/20 text-red-600 dark:text-red-400 rounded-xl">
+          <Wallet class="w-6 h-6" />
         </div>
         <div>
           <h1 class="text-xl font-bold tracking-tight text-slate-900 dark:text-white">Dashboard Budget Marketing</h1>
@@ -875,17 +926,43 @@ async function exportDashboardToExcel() {
         </div>
       </div>
 
-      <!-- Export Excel Action -->
-      <button
-        type="button"
-        @click="exportDashboardToExcel"
-        :disabled="loading || !dashboardData"
-        class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition shadow-xs disabled:opacity-50 cursor-pointer self-start sm:self-auto"
-        title="Download Rekap Dashboard Budget ke File Excel (.xlsx)"
-      >
-        <FileSpreadsheet class="w-4 h-4" />
-        <span>Export Excel (.xlsx)</span>
-      </button>
+      <!-- Quick Actions & Export -->
+      <div class="flex flex-wrap items-center gap-2">
+        <router-link
+          to="/budget/requests?action=new"
+          class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs font-bold transition shadow-xs"
+        >
+          <FileText class="w-3.5 h-3.5" />
+          <span>+ Buat Pengajuan</span>
+        </router-link>
+
+        <router-link
+          to="/budget/invoices?action=new"
+          class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 dark:bg-slate-800 dark:hover:bg-slate-700 text-white text-xs font-bold transition shadow-xs"
+        >
+          <Receipt class="w-3.5 h-3.5" />
+          <span>+ Input Invoice</span>
+        </router-link>
+
+        <router-link
+          to="/budget/payments?action=new"
+          class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition shadow-xs"
+        >
+          <CreditCard class="w-3.5 h-3.5" />
+          <span>+ Catat Bayar</span>
+        </router-link>
+
+        <button
+          type="button"
+          @click="exportDashboardToExcel"
+          :disabled="loading || !dashboardData"
+          class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition shadow-xs disabled:opacity-50 cursor-pointer"
+          title="Download Rekap Dashboard Budget ke File Excel (.xlsx)"
+        >
+          <FileSpreadsheet class="w-3.5 h-3.5" />
+          <span>Export Excel (.xlsx)</span>
+        </button>
+      </div>
     </div>
 
     <!-- Filter Bar — satu baris rapi -->
@@ -1001,6 +1078,94 @@ async function exportDashboardToExcel() {
         <p class="text-[11px] text-slate-400 uppercase tracking-wide mb-1">Outstanding Tagihan</p>
         <p class="text-xl font-extrabold text-rose-600 dark:text-rose-400">{{ formatCompact(dashboardData?.kpis.outstanding_invoice) }}</p>
         <p class="text-[11px] text-slate-400 mt-1">Belum lunas</p>
+      </div>
+    </div>
+
+    <!-- Alert Banner: Program Anggaran Kritis (>90% atau Overbudget) -->
+    <div
+      v-if="criticalPrograms.length > 0"
+      class="rounded-2xl border border-red-200 dark:border-red-900/60 bg-gradient-to-r from-red-50/90 via-rose-50/60 to-amber-50/40 dark:from-red-950/40 dark:via-rose-950/30 dark:to-amber-950/20 p-4 shadow-xs"
+    >
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="flex items-start sm:items-center gap-3">
+          <div class="p-2.5 rounded-xl bg-red-600 text-white shadow-xs shrink-0">
+            <AlertTriangle class="w-5 h-5 animate-pulse" />
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <h3 class="text-sm font-bold text-red-950 dark:text-red-200">
+                Peringatan Anggaran: {{ criticalPrograms.length }} Program Kerja Kritis
+              </h3>
+              <span class="px-2 py-0.5 text-[10px] font-extrabold uppercase rounded-full bg-red-600 text-white shadow-xs">
+                Perlu Perhatian
+              </span>
+            </div>
+            <p class="text-xs text-red-800/80 dark:text-red-300/80 mt-0.5">
+              Terdapat program kerja dengan tingkat serapan &ge; 90% atau mengalami defisit sisa anggaran (overbudget).
+            </p>
+          </div>
+        </div>
+
+        <button
+          type="button"
+          @click="showCriticalList = !showCriticalList"
+          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-white dark:bg-slate-800 border border-red-200 dark:border-red-800 text-red-700 dark:text-red-300 hover:bg-red-50 dark:hover:bg-slate-700 transition shrink-0 cursor-pointer"
+        >
+          <span>{{ showCriticalList ? 'Sembunyikan Rincian' : 'Lihat ' + criticalPrograms.length + ' Program Kritis' }}</span>
+          <ChevronDown :class="['w-3.5 h-3.5 transition-transform duration-200', { 'rotate-180': showCriticalList }]" />
+        </button>
+      </div>
+
+      <!-- Collapsible Critical Programs List -->
+      <div v-if="showCriticalList" class="mt-3.5 pt-3.5 border-t border-red-200/80 dark:border-red-800/50">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
+          <div
+            v-for="prg in criticalPrograms"
+            :key="prg.program_id"
+            class="p-3 rounded-xl bg-white/90 dark:bg-slate-900/90 border border-red-200/60 dark:border-red-800/40 shadow-xs flex flex-col justify-between"
+          >
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-1">
+                <span class="text-[10px] font-mono font-bold text-red-600 dark:text-red-400 bg-red-50 dark:bg-red-950/50 px-1.5 py-0.5 rounded">
+                  {{ prg.program_id }}
+                </span>
+                <span
+                  :class="[
+                    'text-[10px] font-bold px-2 py-0.5 rounded-full',
+                    prg.is_overbudget
+                      ? 'bg-red-600 text-white'
+                      : 'bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300'
+                  ]"
+                >
+                  {{ prg.is_overbudget ? 'OVERBUDGET' : prg.absorption_rate.toFixed(1) + '% Terpakai' }}
+                </span>
+              </div>
+              <h4 class="text-xs font-bold text-slate-900 dark:text-white line-clamp-1" :title="prg.program_name">
+                {{ prg.program_name }}
+              </h4>
+              <p class="text-[11px] text-slate-500 line-clamp-1">
+                {{ prg.category_name }} &rsaquo; {{ prg.subcategory_name }}
+              </p>
+            </div>
+
+            <div class="mt-2.5 pt-2 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-[11px]">
+              <div>
+                <span class="text-slate-400">Sisa: </span>
+                <span :class="['font-bold', prg.remaining < 0 ? 'text-red-600 dark:text-red-400' : 'text-slate-800 dark:text-slate-200']">
+                  {{ formatCurrency(prg.remaining) }}
+                </span>
+              </div>
+              <button
+                type="button"
+                @click="filterByProgram(prg.program_name)"
+                class="text-red-600 dark:text-red-400 hover:underline font-semibold flex items-center gap-0.5 cursor-pointer"
+              >
+                <span>Cari</span>
+                <ArrowUpRight class="w-3 h-3" />
+              </button>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
 

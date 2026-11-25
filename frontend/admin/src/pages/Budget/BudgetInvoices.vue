@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref, onMounted, computed, watch } from 'vue'
-import { useRouter } from 'vue-router'
+import { useRouter, useRoute } from 'vue-router'
 import {
   Receipt,
   Plus,
@@ -19,12 +19,18 @@ import {
   UploadCloud,
   ExternalLink,
   Clock,
-  ArrowRight
+  ArrowRight,
+  FileSpreadsheet,
+  AlertTriangle,
+  ChevronLeft,
+  ChevronRight
 } from 'lucide-vue-next'
 import { budgetApi } from '../../services/budgetApi'
 import type { BudgetInvoice, BudgetAnnualBudget, BudgetTaxRule, BudgetRequest } from '../../types/budget'
+import ExcelJS from 'exceljs'
 
 const router = useRouter()
+const route = useRoute()
 
 const currentYear = new Date().getFullYear()
 const selectedYear = ref<number>(currentYear)
@@ -158,6 +164,9 @@ watch([selectedYear, selectedStatus], () => {
 
 onMounted(() => {
   loadData()
+  if (route.query.action === 'new' || route.query.create === '1') {
+    openModal()
+  }
 })
 
 function formatCurrency(val: number | null | undefined): string {
@@ -180,6 +189,14 @@ function isOverdue(dueDateStr: string, status: string): boolean {
   const due = new Date(dueDateStr).getTime()
   const today = new Date().setHours(0, 0, 0, 0)
   return due < today
+}
+
+function isNearDue(dueDateStr: string, status: string): boolean {
+  if (status === 'Paid') return false
+  const due = new Date(dueDateStr).getTime()
+  const today = new Date().setHours(0, 0, 0, 0)
+  const diffDays = Math.ceil((due - today) / (1000 * 60 * 60 * 24))
+  return diffDays >= 0 && diffDays <= 3
 }
 
 function getStatusBadge(status: string) {
@@ -354,6 +371,202 @@ const filteredInvoices = computed(() => {
     return matchSearch
   })
 })
+
+// Overdue & Near due statistics
+const overdueInvoices = computed(() => invoices.value.filter(inv => isOverdue(inv.due_date, inv.status)))
+const nearDueInvoices = computed(() => invoices.value.filter(inv => isNearDue(inv.due_date, inv.status)))
+const totalOverdueAmount = computed(() => overdueInvoices.value.reduce((s, i) => s + Number(i.remaining_due ?? (i.bill_amount - i.paid_amount)), 0))
+
+// Pagination
+const currentPage = ref(1)
+const pageSize = ref(10)
+
+const totalPages = computed(() => Math.ceil(filteredInvoices.value.length / pageSize.value) || 1)
+
+const paginatedInvoices = computed(() => {
+  const start = (currentPage.value - 1) * pageSize.value
+  return filteredInvoices.value.slice(start, start + pageSize.value)
+})
+
+watch([searchQuery, selectedYear, selectedStatus], () => {
+  currentPage.value = 1
+})
+
+function prevPage() {
+  if (currentPage.value > 1) currentPage.value--
+}
+
+function nextPage() {
+  if (currentPage.value < totalPages.value) currentPage.value++
+}
+
+// Export Invoices to Excel (.xlsx) using ExcelJS
+async function exportInvoicesToExcel() {
+  if (!filteredInvoices.value.length) return
+
+  const workbook = new ExcelJS.Workbook()
+  workbook.creator = 'PT Kencana Maju Bersama'
+  workbook.created = new Date()
+
+  const ws = workbook.addWorksheet('Invoice Vendor', {
+    views: [{ showGridLines: true, state: 'frozen', ySplit: 4 }]
+  })
+
+  // Title Banner
+  const titleRow = ws.addRow(['PT KENCANA MAJU BERSAMA — DAFTAR INVOICE & TAGIHAN VENDOR MARKETING'])
+  titleRow.height = 30
+  titleRow.font = { name: 'Segoe UI', size: 13, bold: true, color: { argb: 'FFFFFFFF' } }
+  titleRow.alignment = { vertical: 'middle', horizontal: 'center' }
+  titleRow.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFE30613' } }
+  ws.mergeCells('A1:N1')
+
+  const subTitle = ws.addRow([`Tahun Anggaran: ${selectedYear.value}  |  Filter: ${selectedStatus.value || 'Semua Status'}  |  Total Data: ${filteredInvoices.value.length} Invoice  |  Unduh: ${new Date().toLocaleString('id-ID')} WIB`])
+  subTitle.height = 20
+  subTitle.font = { name: 'Segoe UI', size: 9, italic: true, color: { argb: 'FF475569' } }
+  subTitle.alignment = { vertical: 'middle', horizontal: 'center' }
+  subTitle.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFF1F5F9' } }
+  ws.mergeCells('A2:N2')
+
+  ws.addRow([]) // Row 3 empty
+
+  const thinBorder: Partial<ExcelJS.Borders> = {
+    top: { style: 'thin', color: { argb: 'FFE2E8F0' } },
+    left: { style: 'thin', color: { argb: 'FFE2E8F0' } },
+    bottom: { style: 'thin', color: { argb: 'FFE2E8F0' } },
+    right: { style: 'thin', color: { argb: 'FFE2E8F0' } }
+  }
+
+  // Headers (Row 4)
+  const headers = [
+    'No',
+    'Invoice ID',
+    'No. Invoice',
+    'Tanggal',
+    'Jatuh Tempo',
+    'Nama Vendor',
+    'Program Kerja',
+    'Nama Kegiatan',
+    'Nominal Awal (Rp)',
+    'DPP (Rp)',
+    'Tagihan Netto (Rp)',
+    'Sudah Dibayar (Rp)',
+    'Sisa Tagihan (Rp)',
+    'Status Pembayaran'
+  ]
+
+  const thRow = ws.addRow(headers)
+  thRow.height = 26
+  thRow.eachCell(cell => {
+    cell.font = { name: 'Segoe UI', size: 9.5, bold: true, color: { argb: 'FFFFFFFF' } }
+    cell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FF0F172A' } }
+    cell.alignment = { vertical: 'middle', horizontal: 'center' }
+    cell.border = thinBorder
+  })
+
+  // Data Rows
+  filteredInvoices.value.forEach((inv, idx) => {
+    const rem = Number(inv.remaining_due ?? (inv.bill_amount - inv.paid_amount))
+    const r = ws.addRow([
+      idx + 1,
+      inv.invoice_id,
+      inv.invoice_number,
+      inv.invoice_date,
+      inv.due_date,
+      inv.vendor_name,
+      inv.budget?.program?.name || '-',
+      inv.activity_name || '-',
+      Number(inv.initial_amount) || 0,
+      Number(inv.dpp) || 0,
+      Number(inv.bill_amount) || 0,
+      Number(inv.paid_amount) || 0,
+      rem,
+      inv.status === 'Paid' ? 'Lunas' : (inv.status === 'Partially Paid' ? 'Dibayar Sebagian' : (isOverdue(inv.due_date, inv.status) ? 'Lewat Jatuh Tempo' : 'Belum Dibayar'))
+    ])
+    r.height = 22
+    r.getCell(1).alignment = { vertical: 'middle', horizontal: 'center' }
+    r.getCell(2).alignment = { vertical: 'middle', horizontal: 'center' }
+    r.getCell(3).alignment = { vertical: 'middle', horizontal: 'left' }
+    r.getCell(4).alignment = { vertical: 'middle', horizontal: 'center' }
+    r.getCell(5).alignment = { vertical: 'middle', horizontal: 'center' }
+    r.getCell(6).alignment = { vertical: 'middle', horizontal: 'left' }
+    r.getCell(7).alignment = { vertical: 'middle', horizontal: 'left' }
+    r.getCell(8).alignment = { vertical: 'middle', horizontal: 'left' }
+
+    ;[9, 10, 11, 12, 13].forEach(colIdx => {
+      const cell = r.getCell(colIdx)
+      cell.numFmt = '"Rp "#,##0'
+      cell.alignment = { vertical: 'middle', horizontal: 'right' }
+    })
+
+    if (rem > 0 && isOverdue(inv.due_date, inv.status)) {
+      r.getCell(13).font = { name: 'Segoe UI', size: 9.5, bold: true, color: { argb: 'FFDC2626' } }
+    }
+
+    r.getCell(14).alignment = { vertical: 'middle', horizontal: 'center' }
+    r.getCell(14).font = { name: 'Segoe UI', size: 9, bold: true }
+
+    r.eachCell(c => { c.border = thinBorder })
+  })
+
+  // Total Row
+  const totalRow = ws.addRow([
+    '',
+    '',
+    'TOTAL KESELURUHAN',
+    '',
+    '',
+    '',
+    '',
+    '',
+    { formula: `SUM(I5:I${4 + filteredInvoices.value.length})` },
+    { formula: `SUM(J5:J${4 + filteredInvoices.value.length})` },
+    { formula: `SUM(K5:K${4 + filteredInvoices.value.length})` },
+    { formula: `SUM(L5:L${4 + filteredInvoices.value.length})` },
+    { formula: `SUM(M5:M${4 + filteredInvoices.value.length})` },
+    ''
+  ])
+  totalRow.height = 26
+  totalRow.eachCell((cell, col) => {
+    cell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FF0F172A' } }
+    cell.font = { name: 'Segoe UI', size: 10, bold: true, color: { argb: 'FFFFFFFF' } }
+    cell.border = { top: { style: 'medium', color: { argb: 'FFFFFFFF' } }, bottom: { style: 'double', color: { argb: 'FFFFFFFF' } } }
+    if ([9, 10, 11, 12, 13].includes(col)) {
+      cell.numFmt = '"Rp "#,##0'
+      cell.alignment = { vertical: 'middle', horizontal: 'right' }
+    } else {
+      cell.alignment = { vertical: 'middle', horizontal: 'center' }
+    }
+  })
+  totalRow.getCell(3).alignment = { vertical: 'middle', horizontal: 'left' }
+
+  ws.columns = [
+    { width: 6 },
+    { width: 14 },
+    { width: 18 },
+    { width: 13 },
+    { width: 13 },
+    { width: 26 },
+    { width: 28 },
+    { width: 28 },
+    { width: 18 },
+    { width: 18 },
+    { width: 18 },
+    { width: 18 },
+    { width: 18 },
+    { width: 18 }
+  ]
+
+  const buffer = await workbook.xlsx.writeBuffer()
+  const blob = new Blob([buffer], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' })
+  const url = window.URL.createObjectURL(blob)
+  const a = document.createElement('a')
+  a.href = url
+  a.download = `Rekap_Invoice_Vendor_Kencana_${selectedYear.value}_${new Date().toISOString().substring(0, 10)}.xlsx`
+  document.body.appendChild(a)
+  a.click()
+  document.body.removeChild(a)
+  window.URL.revokeObjectURL(url)
+}
 </script>
 
 <template>
@@ -394,6 +607,17 @@ const filteredInvoices = computed(() => {
         </select>
 
         <button
+          type="button"
+          @click="exportInvoicesToExcel"
+          :disabled="loading || !filteredInvoices.length"
+          class="inline-flex items-center gap-1.5 px-3.5 py-2 text-sm font-semibold rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white transition-colors shadow-sm disabled:opacity-50 cursor-pointer"
+          title="Export Daftar Invoice ke Excel (.xlsx)"
+        >
+          <FileSpreadsheet class="w-4 h-4" />
+          <span>Export Excel</span>
+        </button>
+
+        <button
           @click="loadData"
           :disabled="loading"
           class="p-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-50 transition-colors"
@@ -420,6 +644,44 @@ const filteredInvoices = computed(() => {
     <div v-if="errorMessage" class="p-4 bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800 rounded-xl text-rose-800 dark:text-rose-300 text-sm flex items-center gap-2">
       <AlertCircle class="w-4 h-4 shrink-0" />
       <span>{{ errorMessage }}</span>
+    </div>
+
+    <!-- Overdue & Due Soon Alerts Banner -->
+    <div v-if="overdueInvoices.length > 0 || nearDueInvoices.length > 0" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <div v-if="overdueInvoices.length > 0" class="p-4 rounded-2xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-900/60 flex items-start gap-3">
+        <div class="p-2 rounded-xl bg-rose-600 text-white shrink-0 mt-0.5">
+          <AlertTriangle class="w-5 h-5 animate-pulse" />
+        </div>
+        <div class="flex-1">
+          <div class="flex items-center justify-between">
+            <h4 class="text-xs font-bold uppercase tracking-wider text-rose-900 dark:text-rose-200">
+              {{ overdueInvoices.length }} Invoice Lewat Jatuh Tempo
+            </h4>
+            <span class="text-xs font-black text-rose-700 dark:text-rose-300">
+              {{ formatCurrency(totalOverdueAmount) }}
+            </span>
+          </div>
+          <p class="text-xs text-rose-700/80 dark:text-rose-300/80 mt-0.5">
+            Harap segera koordinasikan pelunasan kas tagihan vendor dengan tim Finance.
+          </p>
+        </div>
+      </div>
+
+      <div v-if="nearDueInvoices.length > 0" class="p-4 rounded-2xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-900/60 flex items-start gap-3">
+        <div class="p-2 rounded-xl bg-amber-600 text-white shrink-0 mt-0.5">
+          <Clock class="w-5 h-5" />
+        </div>
+        <div class="flex-1">
+          <div class="flex items-center justify-between">
+            <h4 class="text-xs font-bold uppercase tracking-wider text-amber-900 dark:text-amber-200">
+              {{ nearDueInvoices.length }} Invoice Mendekati Jatuh Tempo (H-3)
+            </h4>
+          </div>
+          <p class="text-xs text-amber-700/80 dark:text-amber-300/80 mt-0.5">
+            Jatuh tempo pembayaran dalam rentang 3 hari ke depan.
+          </p>
+        </div>
+      </div>
     </div>
 
     <!-- Invoices Table -->
@@ -454,7 +716,7 @@ const filteredInvoices = computed(() => {
           </thead>
           <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
             <tr
-              v-for="inv in filteredInvoices"
+              v-for="inv in paginatedInvoices"
               :key="inv.id"
               class="hover:bg-slate-50 dark:hover:bg-slate-800/40 transition-colors"
             >
@@ -470,11 +732,14 @@ const filteredInvoices = computed(() => {
                 <div v-if="inv.activity_name" class="text-xs text-slate-400 truncate max-w-xs">{{ inv.activity_name }}</div>
               </td>
               <td class="py-3 px-4 text-xs">
-                <div :class="isOverdue(inv.due_date, inv.status) ? 'text-rose-600 font-bold' : 'text-slate-600 dark:text-slate-400'">
+                <div :class="isOverdue(inv.due_date, inv.status) ? 'text-rose-600 font-bold' : (isNearDue(inv.due_date, inv.status) ? 'text-amber-600 font-bold' : 'text-slate-600 dark:text-slate-400')">
                   {{ formatDate(inv.due_date) }}
                 </div>
-                <span v-if="isOverdue(inv.due_date, inv.status)" class="text-[10px] text-rose-500 font-semibold">
-                  (Lewat tempo!)
+                <span v-if="isOverdue(inv.due_date, inv.status)" class="inline-block mt-0.5 px-1.5 py-0.2 rounded text-[10px] font-bold bg-rose-100 text-rose-700 dark:bg-rose-950/60 dark:text-rose-300">
+                  Lewat tempo
+                </span>
+                <span v-else-if="isNearDue(inv.due_date, inv.status)" class="inline-block mt-0.5 px-1.5 py-0.2 rounded text-[10px] font-bold bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300">
+                  H-3 Tempo
                 </span>
               </td>
               <td class="py-3 px-4 text-right text-xs font-medium text-slate-700 dark:text-slate-300">
@@ -536,6 +801,37 @@ const filteredInvoices = computed(() => {
             </tr>
           </tbody>
         </table>
+      </div>
+
+      <!-- Pagination Bar -->
+      <div v-if="filteredInvoices.length > 0" class="p-4 border-t border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500 dark:text-slate-400">
+        <div>
+          Menampilkan <span class="font-bold text-slate-800 dark:text-slate-200">{{ ((currentPage - 1) * pageSize) + 1 }}</span> - <span class="font-bold text-slate-800 dark:text-slate-200">{{ Math.min(currentPage * pageSize, filteredInvoices.length) }}</span> dari <span class="font-bold text-slate-800 dark:text-slate-200">{{ filteredInvoices.length }}</span> invoice
+        </div>
+
+        <div class="flex items-center gap-1.5">
+          <button
+            @click="prevPage"
+            :disabled="currentPage === 1"
+            class="px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 disabled:opacity-40 hover:bg-slate-50 transition flex items-center gap-1 cursor-pointer disabled:cursor-not-allowed"
+          >
+            <ChevronLeft class="w-3.5 h-3.5" />
+            <span>Sebelumnya</span>
+          </button>
+
+          <span class="px-3 py-1 font-semibold text-slate-800 dark:text-slate-200 bg-slate-100 dark:bg-slate-800 rounded-lg">
+            {{ currentPage }} / {{ totalPages }}
+          </span>
+
+          <button
+            @click="nextPage"
+            :disabled="currentPage === totalPages"
+            class="px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 disabled:opacity-40 hover:bg-slate-50 transition flex items-center gap-1 cursor-pointer disabled:cursor-not-allowed"
+          >
+            <span>Selanjutnya</span>
+            <ChevronRight class="w-3.5 h-3.5" />
+          </button>
+        </div>
       </div>
     </div>
 

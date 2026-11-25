@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { ref, onMounted, computed, watch } from 'vue'
+import { useRoute } from 'vue-router'
 import {
   FileText,
   Plus,
@@ -16,12 +17,17 @@ import {
   Check,
   X,
   ExternalLink,
-  CircleDollarSign
+  CircleDollarSign,
+  Printer,
+  MessageSquare,
+  ChevronLeft,
+  ChevronRight
 } from 'lucide-vue-next'
 import { budgetApi } from '../../services/budgetApi'
 import type { BudgetRequest, BudgetAnnualBudget } from '../../types/budget'
 import { useAuthStore } from '../../stores/authStore'
 
+const route = useRoute()
 const authStore = useAuthStore()
 
 const currentYear = new Date().getFullYear()
@@ -98,6 +104,9 @@ watch([selectedYear, selectedStatus], () => {
 
 onMounted(() => {
   loadData()
+  if (route.query.action === 'new' || route.query.create === '1') {
+    openModal()
+  }
 })
 
 function formatCurrency(val: number | null | undefined): string {
@@ -277,6 +286,64 @@ const filteredRequests = computed(() => {
     return matchSearch
   })
 })
+
+// Pagination
+const currentPage = ref(1)
+const pageSize = ref(10)
+
+const totalPages = computed(() => Math.ceil(filteredRequests.value.length / pageSize.value) || 1)
+
+const paginatedRequests = computed(() => {
+  const start = (currentPage.value - 1) * pageSize.value
+  return filteredRequests.value.slice(start, start + pageSize.value)
+})
+
+watch([searchQuery, selectedYear, selectedStatus], () => {
+  currentPage.value = 1
+})
+
+function prevPage() {
+  if (currentPage.value > 1) currentPage.value--
+}
+
+function nextPage() {
+  if (currentPage.value < totalPages.value) currentPage.value++
+}
+
+// Print & WA actions
+const showPrintModal = ref(false)
+const printTarget = ref<BudgetRequest | null>(null)
+
+function openPrintModal(req: BudgetRequest) {
+  printTarget.value = req
+  showPrintModal.value = true
+}
+
+function printForm() {
+  window.print()
+}
+
+function sendWhatsApp(req: BudgetRequest) {
+  const text = [
+    `*FORM PENGAJUAN KEGIATAN MARKETING*`,
+    `*PT KENCANA MAJU BERSAMA*`,
+    `----------------------------------------`,
+    `*No. Pengajuan:* ${req.request_id}`,
+    `*Tanggal:* ${formatDate(req.submission_date)}`,
+    `*Nama Kegiatan:* ${req.activity_name}`,
+    `*Program Kerja:* ${req.budget?.program?.name || '-'} (${req.budget?.budget_id || '-'})`,
+    `*Vendor Rencana:* ${req.vendor_plan || '-'}`,
+    `*Estimasi Biaya:* ${formatCurrency(req.submission_amount)}`,
+    req.approved_amount ? `*Nilai Disetujui:* ${formatCurrency(req.approved_amount)}` : '',
+    `*Status:* ${req.status}`,
+    req.target_kpi ? `*Target KPI:* ${req.target_kpi}` : '',
+    req.purpose ? `*Tujuan:* ${req.purpose}` : '',
+    `----------------------------------------`,
+    `Mohon ditinjau dan diberikan persetujuan. Terima kasih.`
+  ].filter(Boolean).join('\n')
+
+  window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(text)}`, '_blank')
+}
 </script>
 
 <template>
@@ -378,7 +445,7 @@ const filteredRequests = computed(() => {
           </thead>
           <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
             <tr
-              v-for="req in filteredRequests"
+              v-for="req in paginatedRequests"
               :key="req.id"
               class="hover:bg-slate-50 dark:hover:bg-slate-800/40 transition-colors"
             >
@@ -430,6 +497,24 @@ const filteredRequests = computed(() => {
                     </button>
                   </template>
 
+                  <!-- Cetak Form Pengajuan Resmi -->
+                  <button
+                    @click="openPrintModal(req)"
+                    class="p-1.5 text-teal-600 hover:text-teal-700 rounded-lg hover:bg-teal-50 dark:hover:bg-teal-950/40 transition-colors"
+                    title="Cetak Formulir Pengajuan Kegiatan"
+                  >
+                    <Printer class="w-4 h-4" />
+                  </button>
+
+                  <!-- Kirim Ringkasan ke WA -->
+                  <button
+                    @click="sendWhatsApp(req)"
+                    class="p-1.5 text-emerald-600 hover:text-emerald-700 rounded-lg hover:bg-emerald-50 dark:hover:bg-emerald-950/40 transition-colors"
+                    title="Kirim Ringkasan ke WhatsApp"
+                  >
+                    <MessageSquare class="w-4 h-4" />
+                  </button>
+
                   <!-- View detail -->
                   <button
                     @click="viewDetail(req)"
@@ -466,6 +551,37 @@ const filteredRequests = computed(() => {
             </tr>
           </tbody>
         </table>
+      </div>
+
+      <!-- Pagination Bar -->
+      <div v-if="filteredRequests.length > 0" class="p-4 border-t border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500 dark:text-slate-400">
+        <div>
+          Menampilkan <span class="font-bold text-slate-800 dark:text-slate-200">{{ ((currentPage - 1) * pageSize) + 1 }}</span> - <span class="font-bold text-slate-800 dark:text-slate-200">{{ Math.min(currentPage * pageSize, filteredRequests.length) }}</span> dari <span class="font-bold text-slate-800 dark:text-slate-200">{{ filteredRequests.length }}</span> pengajuan
+        </div>
+
+        <div class="flex items-center gap-1.5">
+          <button
+            @click="prevPage"
+            :disabled="currentPage === 1"
+            class="px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 disabled:opacity-40 hover:bg-slate-50 transition flex items-center gap-1 cursor-pointer disabled:cursor-not-allowed"
+          >
+            <ChevronLeft class="w-3.5 h-3.5" />
+            <span>Sebelumnya</span>
+          </button>
+
+          <span class="px-3 py-1 font-semibold text-slate-800 dark:text-slate-200 bg-slate-100 dark:bg-slate-800 rounded-lg">
+            {{ currentPage }} / {{ totalPages }}
+          </span>
+
+          <button
+            @click="nextPage"
+            :disabled="currentPage === totalPages"
+            class="px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 disabled:opacity-40 hover:bg-slate-50 transition flex items-center gap-1 cursor-pointer disabled:cursor-not-allowed"
+          >
+            <span>Selanjutnya</span>
+            <ChevronRight class="w-3.5 h-3.5" />
+          </button>
+        </div>
       </div>
     </div>
 
@@ -780,6 +896,160 @@ const filteredRequests = computed(() => {
             class="px-4 py-2 text-sm font-semibold rounded-xl bg-rose-600 hover:bg-rose-700 text-white transition-colors disabled:opacity-50"
           >
             {{ actionLoading ? 'Menghapus...' : 'Ya, Hapus' }}
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= MODAL: PRINT FORM PENGAJUAN RESMI ================= -->
+    <div v-if="showPrintModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs overflow-y-auto">
+      <div class="bg-white text-slate-900 w-full max-w-3xl rounded-2xl shadow-2xl p-6 sm:p-8 space-y-5 text-xs my-8 border border-slate-200">
+        <!-- Top Toolbar (Hidden on Print) -->
+        <div class="flex items-center justify-between pb-3 border-b border-slate-200 print:hidden">
+          <div class="flex items-center gap-2">
+            <div class="p-2 rounded-xl bg-red-50 text-red-700">
+              <FileText class="w-5 h-5" />
+            </div>
+            <div>
+              <h2 class="text-sm font-bold text-slate-900">Form Pengajuan Kegiatan Marketing</h2>
+              <p class="text-[11px] text-slate-500">PT Kencana Maju Bersama — Dokumen Otorisasi Rencana Anggaran</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-2">
+            <button
+              type="button"
+              @click="printTarget && sendWhatsApp(printTarget)"
+              class="px-3 py-1.5 rounded-xl bg-emerald-50 text-emerald-700 hover:bg-emerald-100 font-bold border border-emerald-200 flex items-center gap-1 cursor-pointer"
+            >
+              <MessageSquare class="w-3.5 h-3.5" />
+              <span>Kirim WA</span>
+            </button>
+            <button
+              type="button"
+              @click="printForm"
+              class="px-3.5 py-1.5 rounded-xl bg-red-600 text-white hover:bg-red-700 font-bold flex items-center gap-1 shadow-xs cursor-pointer"
+            >
+              <Printer class="w-3.5 h-3.5" />
+              <span>Cetak / PDF</span>
+            </button>
+            <button
+              type="button"
+              @click="showPrintModal = false"
+              class="p-1.5 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-slate-100 cursor-pointer"
+            >
+              <X class="w-5 h-5" />
+            </button>
+          </div>
+        </div>
+
+        <!-- Printable Document Body -->
+        <div class="p-6 border border-slate-300 rounded-xl space-y-5 bg-white text-slate-900">
+          <!-- Kop Surat PT Kencana Maju Bersama -->
+          <div class="flex items-center justify-between border-b-2 border-slate-900 pb-3">
+            <div>
+              <h1 class="text-2xl font-black text-[#E30613] tracking-wider m-0">KENCANA&reg;</h1>
+              <p class="text-[10px] font-bold text-slate-800 tracking-wider m-0">AHLINYA BAJA RINGAN</p>
+            </div>
+            <div class="text-right text-[10px] text-slate-600 leading-tight">
+              <p class="font-bold text-slate-900 text-xs">PT. KENCANA MAJU BERSAMA</p>
+              <p>Kantor Pusat: Jl. Bubutan No. 127-135 Surabaya</p>
+              <p>Telp. (031) 33601144 &bull; Email: marketing@kencana.id</p>
+            </div>
+          </div>
+
+          <!-- Judul Formulir -->
+          <div class="text-center py-1">
+            <h2 class="text-base font-black tracking-wide uppercase text-slate-900 underline">
+              FORMULIR PENGAJUAN KEGIATAN &amp; ANGGARAN MARKETING
+            </h2>
+            <p class="text-xs font-mono text-slate-600 mt-1">
+              Nomor: {{ printTarget?.request_id }} &bull; Tanggal: {{ formatDate(printTarget?.submission_date) }}
+            </p>
+          </div>
+
+          <!-- Informasi Program & Status -->
+          <div class="grid grid-cols-2 gap-4 p-3 bg-slate-50 rounded-lg border border-slate-200 text-xs">
+            <div class="space-y-1.5">
+              <div class="flex"><span class="w-32 text-slate-500">Program Kerja</span><span class="font-bold text-slate-900">: {{ printTarget?.budget?.program?.name || '-' }}</span></div>
+              <div class="flex"><span class="w-32 text-slate-500">Kode Budget</span><span class="font-mono text-slate-800">: {{ printTarget?.budget?.budget_id || '-' }}</span></div>
+              <div class="flex"><span class="w-32 text-slate-500">Pagu Disetujui</span><span class="font-semibold text-slate-800">: {{ formatCurrency(printTarget?.budget?.budget_approved) }}</span></div>
+            </div>
+            <div class="space-y-1.5">
+              <div class="flex"><span class="w-32 text-slate-500">Vendor Rencana</span><span class="font-bold text-slate-900">: {{ printTarget?.vendor_plan || '-' }}</span></div>
+              <div class="flex"><span class="w-32 text-slate-500">Status Pengajuan</span><span class="font-bold text-slate-900">: {{ printTarget?.status }}</span></div>
+              <div class="flex" v-if="printTarget?.document_link">
+                <span class="w-32 text-slate-500">Proposal / TOR</span>
+                <span class="text-blue-600 truncate max-w-xs">: {{ printTarget.document_link }}</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Rincian Biaya -->
+          <table class="w-full text-left text-xs border border-slate-300 border-collapse">
+            <thead class="bg-slate-100 font-bold border-b border-slate-300">
+              <tr>
+                <th class="p-2.5 border-r border-slate-300">Uraian / Nama Kegiatan</th>
+                <th class="p-2.5 text-right w-44 border-r border-slate-300">Estimasi Pengajuan</th>
+                <th class="p-2.5 text-right w-44">Nilai Disetujui</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200">
+              <tr>
+                <td class="p-3 border-r border-slate-300">
+                  <p class="font-bold text-slate-900 text-sm">{{ printTarget?.activity_name }}</p>
+                  <p v-if="printTarget?.target_kpi" class="text-xs text-slate-600 mt-1"><strong>Target KPI:</strong> {{ printTarget.target_kpi }}</p>
+                  <p v-if="printTarget?.purpose" class="text-xs text-slate-600 mt-0.5"><strong>Maksud/Tujuan:</strong> {{ printTarget.purpose }}</p>
+                  <p v-if="printTarget?.benefit" class="text-xs text-slate-600 mt-0.5"><strong>Manfaat:</strong> {{ printTarget.benefit }}</p>
+                </td>
+                <td class="p-3 text-right font-bold text-slate-900 border-r border-slate-300 text-sm">
+                  {{ formatCurrency(printTarget?.submission_amount) }}
+                </td>
+                <td class="p-3 text-right font-black text-emerald-700 text-sm">
+                  {{ printTarget?.approved_amount ? formatCurrency(printTarget.approved_amount) : '(Menunggu ACC)' }}
+                </td>
+              </tr>
+            </tbody>
+          </table>
+
+          <!-- Catatan / Justifikasi -->
+          <div v-if="printTarget?.notes" class="p-3 bg-slate-50 rounded-lg border border-slate-200 text-xs">
+            <span class="font-bold text-slate-700">Catatan / Justifikasi Tambahan:</span>
+            <p class="text-slate-600 mt-1 italic">{{ printTarget.notes }}</p>
+          </div>
+
+          <!-- Otorisasi 3 Kolom Tanda Tangan -->
+          <div class="grid grid-cols-3 gap-2 pt-6 text-center text-xs">
+            <div class="space-y-14">
+              <p class="font-bold text-slate-700">Diajukan Oleh,</p>
+              <div>
+                <p class="font-bold text-slate-900 underline">Staff / PIC Marketing</p>
+                <p class="text-[10px] text-slate-500">Tanggal: {{ formatDate(printTarget?.submission_date) }}</p>
+              </div>
+            </div>
+            <div class="space-y-14">
+              <p class="font-bold text-slate-700">Diperiksa Oleh,</p>
+              <div>
+                <p class="font-bold text-slate-900 underline">Budget Controller / Finance</p>
+                <p class="text-[10px] text-slate-500">PT Kencana Maju Bersama</p>
+              </div>
+            </div>
+            <div class="space-y-14">
+              <p class="font-bold text-slate-700">Disetujui Oleh,</p>
+              <div>
+                <p class="font-bold text-slate-900 underline">Head of Marketing</p>
+                <p class="text-[10px] text-slate-500">PT Kencana Maju Bersama</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex justify-end gap-2 pt-2 print:hidden">
+          <button
+            type="button"
+            @click="showPrintModal = false"
+            class="px-4 py-2 rounded-xl text-slate-600 font-semibold hover:bg-slate-100 cursor-pointer"
+          >
+            Tutup
           </button>
         </div>
       </div>

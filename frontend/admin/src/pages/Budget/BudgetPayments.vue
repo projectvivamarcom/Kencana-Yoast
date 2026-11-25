@@ -18,7 +18,11 @@ import {
   UploadCloud,
   ExternalLink,
   Receipt,
-  Download
+  Download,
+  Printer,
+  MessageSquare,
+  ChevronLeft,
+  ChevronRight
 } from 'lucide-vue-next'
 import { budgetApi } from '../../services/budgetApi'
 import type { BudgetPayment, BudgetInvoice } from '../../types/budget'
@@ -272,6 +276,82 @@ const filteredPayments = computed(() => {
     return matchSearch
   })
 })
+
+// Pagination
+const currentPage = ref(1)
+const pageSize = ref(10)
+
+const totalPages = computed(() => Math.ceil(filteredPayments.value.length / pageSize.value) || 1)
+
+const paginatedPayments = computed(() => {
+  const start = (currentPage.value - 1) * pageSize.value
+  return filteredPayments.value.slice(start, start + pageSize.value)
+})
+
+watch(searchQuery, () => {
+  currentPage.value = 1
+})
+
+function prevPage() {
+  if (currentPage.value > 1) currentPage.value--
+}
+
+function nextPage() {
+  if (currentPage.value < totalPages.value) currentPage.value++
+}
+
+// Payment Voucher / Bukti Kas Keluar (BKK)
+const showVoucherModal = ref(false)
+const voucherTarget = ref<BudgetPayment | null>(null)
+
+function angkaTerbilang(n: number): string {
+  n = Math.abs(Math.round(n || 0))
+  const bilangan = ['', 'Satu', 'Dua', 'Tiga', 'Empat', 'Lima', 'Enam', 'Tujuh', 'Delapan', 'Sembilan', 'Sepuluh', 'Sebelas']
+  if (n < 12) return bilangan[n]
+  if (n < 20) return bilangan[n - 10] + ' Belas'
+  if (n < 100) return (bilangan[Math.floor(n / 10)] + ' Puluh ' + bilangan[n % 10]).trim()
+  if (n < 200) return ('Seratus ' + angkaTerbilang(n - 100)).trim()
+  if (n < 1000) return (bilangan[Math.floor(n / 100)] + ' Ratus ' + angkaTerbilang(n % 100)).trim()
+  if (n < 2000) return ('Seribu ' + angkaTerbilang(n - 1000)).trim()
+  if (n < 1_000_000) return (angkaTerbilang(Math.floor(n / 1000)) + ' Ribu ' + angkaTerbilang(n % 1000)).trim()
+  if (n < 1_000_000_000) return (angkaTerbilang(Math.floor(n / 1_000_000)) + ' Juta ' + angkaTerbilang(n % 1_000_000)).trim()
+  return (angkaTerbilang(Math.floor(n / 1_000_000_000)) + ' Miliar ' + angkaTerbilang(n % 1_000_000_000)).trim()
+}
+
+function openVoucher(pay: BudgetPayment) {
+  voucherTarget.value = pay
+  showVoucherModal.value = true
+}
+
+function printVoucher() {
+  window.print()
+}
+
+function sendVoucherWA(pay: BudgetPayment) {
+  const dpp = Number(pay.invoice?.dpp) || Number(pay.amount)
+  const pph = Number(pay.invoice?.pph) || 0
+  const ppn = Number(pay.invoice?.ppn) || 0
+  const text = [
+    `*BUKTI KAS KELUAR (BKK)*`,
+    `*PT KENCANA MAJU BERSAMA*`,
+    `No. Voucher: BKK-KMB/${String(pay.id).padStart(4,'0')}/${pay.payment_date.substring(0,7).replace('-','')}`,
+    `────────────────────────────`,
+    `*Tanggal Bayar:* ${formatDate(pay.payment_date)}`,
+    `*No. Invoice:* ${pay.invoice?.invoice_number || '-'}`,
+    `*Vendor / Penerima:* ${pay.invoice?.vendor_name || '-'}`,
+    `*Jenis Pembayaran:* ${pay.payment_type}`,
+    `────────────────────────────`,
+    `*DPP:* ${formatCurrency(dpp)}`,
+    ppn > 0 ? `*PPN:* ${formatCurrency(ppn)}` : '',
+    pph > 0 ? `*PPh (dipotong):* ${formatCurrency(pph)}` : '',
+    `*Nominal Dibayar:* ${formatCurrency(pay.amount)}`,
+    `*Terbilang:* ${angkaTerbilang(pay.amount)} Rupiah`,
+    `────────────────────────────`,
+    pay.receipt_number ? `*No. Kwitansi/TT:* ${pay.receipt_number}` : '',
+    `Mohon dikonfirmasi penerimaannya. Terima kasih.`
+  ].filter(Boolean).join('\n')
+  window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(text)}`, '_blank')
+}
 </script>
 
 <template>
@@ -381,7 +461,7 @@ const filteredPayments = computed(() => {
           </thead>
           <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
             <tr
-              v-for="pay in filteredPayments"
+              v-for="pay in paginatedPayments"
               :key="pay.id"
               class="hover:bg-slate-50 dark:hover:bg-slate-800/40 transition-colors"
             >
@@ -431,6 +511,22 @@ const filteredPayments = computed(() => {
               </td>
               <td class="py-3 px-4 text-right">
                 <div class="inline-flex items-center gap-1">
+                  <!-- Cetak Bukti Kas Keluar (BKK) -->
+                  <button
+                    @click="openVoucher(pay)"
+                    class="p-1.5 text-teal-600 hover:text-teal-700 rounded-lg hover:bg-teal-50 dark:hover:bg-teal-950/40 transition-colors"
+                    title="Cetak Bukti Kas Keluar (BKK)"
+                  >
+                    <Printer class="w-4 h-4" />
+                  </button>
+                  <!-- Kirim Ringkasan ke WA -->
+                  <button
+                    @click="sendVoucherWA(pay)"
+                    class="p-1.5 text-emerald-600 hover:text-emerald-700 rounded-lg hover:bg-emerald-50 dark:hover:bg-emerald-950/40 transition-colors"
+                    title="Kirim Ringkasan ke WhatsApp"
+                  >
+                    <MessageSquare class="w-4 h-4" />
+                  </button>
                   <button
                     @click="viewDetail(pay)"
                     class="p-1.5 text-slate-500 hover:text-slate-900 dark:hover:text-white rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
@@ -462,6 +558,37 @@ const filteredPayments = computed(() => {
             </tr>
           </tbody>
         </table>
+      </div>
+
+      <!-- Pagination Bar -->
+      <div v-if="filteredPayments.length > 0" class="p-4 border-t border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500 dark:text-slate-400">
+        <div>
+          Menampilkan <span class="font-bold text-slate-800 dark:text-slate-200">{{ ((currentPage - 1) * pageSize) + 1 }}</span> - <span class="font-bold text-slate-800 dark:text-slate-200">{{ Math.min(currentPage * pageSize, filteredPayments.length) }}</span> dari <span class="font-bold text-slate-800 dark:text-slate-200">{{ filteredPayments.length }}</span> pembayaran
+        </div>
+
+        <div class="flex items-center gap-1.5">
+          <button
+            @click="prevPage"
+            :disabled="currentPage === 1"
+            class="px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 disabled:opacity-40 hover:bg-slate-50 transition flex items-center gap-1 cursor-pointer disabled:cursor-not-allowed"
+          >
+            <ChevronLeft class="w-3.5 h-3.5" />
+            <span>Sebelumnya</span>
+          </button>
+
+          <span class="px-3 py-1 font-semibold text-slate-800 dark:text-slate-200 bg-slate-100 dark:bg-slate-800 rounded-lg">
+            {{ currentPage }} / {{ totalPages }}
+          </span>
+
+          <button
+            @click="nextPage"
+            :disabled="currentPage === totalPages"
+            class="px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 disabled:opacity-40 hover:bg-slate-50 transition flex items-center gap-1 cursor-pointer disabled:cursor-not-allowed"
+          >
+            <span>Selanjutnya</span>
+            <ChevronRight class="w-3.5 h-3.5" />
+          </button>
+        </div>
       </div>
     </div>
 
@@ -704,6 +831,177 @@ const filteredPayments = computed(() => {
             class="px-4 py-2 text-sm font-semibold rounded-xl bg-rose-600 hover:bg-rose-700 text-white transition-colors disabled:opacity-50"
           >
             {{ actionLoading ? 'Menghapus...' : 'Ya, Hapus' }}
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= MODAL: CETAK BUKTI KAS KELUAR (BKK) ================= -->
+    <div v-if="showVoucherModal && voucherTarget" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm overflow-y-auto">
+      <div class="bg-white rounded-2xl border border-slate-300 shadow-2xl max-w-2xl w-full p-6 space-y-4 my-8 max-h-[92vh] overflow-y-auto text-slate-900">
+        <!-- Toolbar Modal (Hidden on Print) -->
+        <div class="flex items-center justify-between pb-3 border-b border-slate-200 print:hidden">
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-teal-700 bg-teal-50 px-2.5 py-1 rounded-lg">
+              Pratinjau Bukti Kas Keluar
+            </span>
+          </div>
+          <div class="flex items-center gap-2">
+            <button
+              @click="sendVoucherWA(voucherTarget)"
+              class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white transition-colors"
+              title="Kirim ke WhatsApp"
+            >
+              <MessageSquare class="w-3.5 h-3.5" />
+              <span>Kirim WA</span>
+            </button>
+            <button
+              @click="printVoucher"
+              class="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-semibold rounded-xl bg-[#E30613] hover:bg-red-700 text-white transition-colors shadow-sm"
+            >
+              <Printer class="w-3.5 h-3.5" />
+              <span>Cetak / PDF</span>
+            </button>
+            <button
+              @click="showVoucherModal = false"
+              class="p-1.5 text-slate-400 hover:text-slate-600 rounded-lg hover:bg-slate-100 transition-colors"
+            >
+              <X class="w-5 h-5" />
+            </button>
+          </div>
+        </div>
+
+        <!-- Printable Document Body -->
+        <div class="p-6 border border-slate-300 rounded-xl space-y-5 bg-white text-slate-900">
+          <!-- Kop Surat PT Kencana Maju Bersama -->
+          <div class="flex items-center justify-between border-b-2 border-slate-900 pb-3">
+            <div>
+              <h1 class="text-2xl font-black text-[#E30613] tracking-wider m-0">KENCANA&reg;</h1>
+              <p class="text-[10px] font-bold text-slate-800 tracking-wider m-0">AHLINYA BAJA RINGAN</p>
+            </div>
+            <div class="text-right text-[10px] text-slate-600 leading-tight">
+              <p class="font-bold text-slate-900 text-xs">PT. KENCANA MAJU BERSAMA</p>
+              <p>Kantor Pusat: Jl. Bubutan No. 127-135 Surabaya</p>
+              <p>Telp. (031) 33601144 &bull; Email: finance@kencana.id</p>
+            </div>
+          </div>
+
+          <!-- Judul Dokumen -->
+          <div class="text-center py-1">
+            <h2 class="text-base font-black tracking-wide uppercase text-slate-900 underline">
+              BUKTI KAS KELUAR (BKK)
+            </h2>
+            <p class="text-xs font-mono text-slate-600 mt-1">
+              No. Voucher: BKK-KMB/{{ String(voucherTarget.id).padStart(4, '0') }}/{{ voucherTarget.payment_date.substring(0, 7).replace('-', '') }} &bull; Tanggal: {{ formatDate(voucherTarget.payment_date) }}
+            </p>
+          </div>
+
+          <!-- Informasi Penerima & Referensi -->
+          <div class="grid grid-cols-2 gap-4 p-3 bg-slate-50 rounded-lg border border-slate-200 text-xs">
+            <div class="space-y-1.5">
+              <div class="flex"><span class="w-32 text-slate-500">Dibayarkan Kepada</span><span class="font-bold text-slate-900">: {{ voucherTarget.invoice?.vendor_name || '-' }}</span></div>
+              <div class="flex"><span class="w-32 text-slate-500">No. Invoice Vendor</span><span class="font-mono font-semibold text-slate-800">: {{ voucherTarget.invoice?.invoice_number || '-' }}</span></div>
+              <div class="flex"><span class="w-32 text-slate-500">Program Kerja</span><span class="font-semibold text-slate-800">: {{ voucherTarget.invoice?.budget?.program?.name || '-' }}</span></div>
+            </div>
+            <div class="space-y-1.5">
+              <div class="flex"><span class="w-32 text-slate-500">Jenis Pembayaran</span><span class="font-bold text-blue-700">: {{ voucherTarget.payment_type }}</span></div>
+              <div class="flex"><span class="w-32 text-slate-500">No. Ref / Kwitansi</span><span class="font-mono text-slate-900">: {{ voucherTarget.receipt_number || '-' }}</span></div>
+              <div class="flex"><span class="w-32 text-slate-500">No. Bupot Pajak</span><span class="font-mono text-slate-900">: {{ voucherTarget.withholding_tax_number || '-' }}</span></div>
+            </div>
+          </div>
+
+          <!-- Rincian Nilai Pembayaran -->
+          <table class="w-full text-left text-xs border border-slate-300 border-collapse">
+            <thead class="bg-slate-100 font-bold border-b border-slate-300">
+              <tr>
+                <th class="p-2.5 border-r border-slate-300">Keterangan / Pos Pembayaran</th>
+                <th class="p-2.5 text-right w-44">Jumlah (Rp)</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200">
+              <tr>
+                <td class="p-2.5 border-r border-slate-300">
+                  <span class="font-semibold text-slate-900">Dasar Pengenaan Pajak (DPP) Tagihan</span>
+                  <div class="text-[10px] text-slate-500">{{ voucherTarget.invoice?.activity_name || 'Pembayaran Kegiatan Marketing' }}</div>
+                </td>
+                <td class="p-2.5 text-right font-medium text-slate-800">
+                  {{ formatCurrency(voucherTarget.invoice?.dpp || voucherTarget.amount) }}
+                </td>
+              </tr>
+              <tr v-if="voucherTarget.invoice?.ppn && voucherTarget.invoice.ppn > 0">
+                <td class="p-2.5 border-r border-slate-300 text-emerald-700 font-medium">
+                  PPN Ditambahkan
+                </td>
+                <td class="p-2.5 text-right font-medium text-emerald-700">
+                  + {{ formatCurrency(voucherTarget.invoice.ppn) }}
+                </td>
+              </tr>
+              <tr v-if="voucherTarget.invoice?.pph && voucherTarget.invoice.pph > 0">
+                <td class="p-2.5 border-r border-slate-300 text-amber-700 font-medium">
+                  Potongan PPh (Bupot PPh)
+                </td>
+                <td class="p-2.5 text-right font-medium text-amber-700">
+                  - {{ formatCurrency(voucherTarget.invoice.pph) }}
+                </td>
+              </tr>
+              <tr class="bg-slate-100 font-black text-sm">
+                <td class="p-2.5 border-r border-slate-300 text-slate-900">
+                  TOTAL REALISASI KAS DIBAYARKAN (NETTO)
+                </td>
+                <td class="p-2.5 text-right text-emerald-700">
+                  {{ formatCurrency(voucherTarget.amount) }}
+                </td>
+              </tr>
+            </tbody>
+          </table>
+
+          <!-- Terbilang -->
+          <div class="p-3 bg-emerald-50 rounded-lg border border-emerald-200 text-xs">
+            <span class="font-bold text-emerald-900">Terbilang:</span>
+            <p class="text-emerald-800 font-semibold italic mt-0.5">
+              # {{ angkaTerbilang(voucherTarget.amount) }} Rupiah #
+            </p>
+          </div>
+
+          <!-- Catatan / Notes -->
+          <div v-if="voucherTarget.notes" class="p-3 bg-slate-50 rounded-lg border border-slate-200 text-xs">
+            <span class="font-bold text-slate-700">Catatan Pembayaran:</span>
+            <p class="text-slate-600 mt-0.5 italic">{{ voucherTarget.notes }}</p>
+          </div>
+
+          <!-- Otorisasi 3 Kolom Tanda Tangan -->
+          <div class="grid grid-cols-3 gap-2 pt-6 text-center text-xs">
+            <div class="space-y-14">
+              <p class="font-bold text-slate-700">Dibayarkan Oleh,</p>
+              <div>
+                <p class="font-bold text-slate-900 underline">Kasir / Finance Dept</p>
+                <p class="text-[10px] text-slate-500">PT Kencana Maju Bersama</p>
+              </div>
+            </div>
+            <div class="space-y-14">
+              <p class="font-bold text-slate-700">Diverifikasi Oleh,</p>
+              <div>
+                <p class="font-bold text-slate-900 underline">Accounting / Tax</p>
+                <p class="text-[10px] text-slate-500">PT Kencana Maju Bersama</p>
+              </div>
+            </div>
+            <div class="space-y-14">
+              <p class="font-bold text-slate-700">Disetujui Oleh,</p>
+              <div>
+                <p class="font-bold text-slate-900 underline">Finance Manager / Direksi</p>
+                <p class="text-[10px] text-slate-500">PT Kencana Maju Bersama</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex justify-end gap-2 pt-2 print:hidden">
+          <button
+            type="button"
+            @click="showVoucherModal = false"
+            class="px-4 py-2 rounded-xl text-slate-600 font-semibold hover:bg-slate-100 cursor-pointer"
+          >
+            Tutup
           </button>
         </div>
       </div>
