@@ -414,6 +414,22 @@ export const eventService = {
     const query = token ? `?token=${encodeURIComponent(token)}` : ''
     return `/api/v1/admin/events/marketing/${id}/responses/export${query}`
   },
+
+  // In-App Notifications
+  async getNotifications() {
+    const res = await laravelClient.get('/admin/events/notifications')
+    return res.data.data
+  },
+
+  async markNotificationRead(id: number | string) {
+    const res = await laravelClient.post(`/admin/events/notifications/${id}/read`)
+    return res.data
+  },
+
+  async markAllNotificationsRead() {
+    const res = await laravelClient.post('/admin/events/notifications/read-all')
+    return res.data
+  },
 }
 
 export default eventService

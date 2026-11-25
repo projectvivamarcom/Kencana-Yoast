@@ -5,7 +5,7 @@ namespace App\Services;
 use App\Enums\Goal;
 use App\Mail\EventReminderMail;
 use App\Models\Event;
-use App\Models\SocmedNotification;
+use App\Models\EventNotification;
 use App\Models\User;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\Log;
@@ -43,7 +43,7 @@ class EventReminderService
 
                 foreach ($recipients as $user) {
                     // Hindari duplikasi dalam 24 jam terakhir untuk event yang sama
-                    $alreadyNotifiedToday = SocmedNotification::where('user_id', $user->id)
+                    $alreadyNotifiedToday = EventNotification::where('user_id', $user->id)
                         ->where('type', 'event_reminder_report')
                         ->where('title', 'like', "%{$event->code}%")
                         ->where('created_at', '>=', now()->subHours(24))
@@ -55,7 +55,7 @@ class EventReminderService
 
                     if (!$dryRun) {
                         // 1. Buat In-App Bell Notification
-                        SocmedNotification::create([
+                        EventNotification::create([
                             'user_id' => $user->id,
                             'title' => "Pengingat Laporan Event (H+{$daysPassed}) - {$event->code}",
                             'message' => "Event '{$event->name}' telah selesai {$daysPassed} hari lalu. Silakan lengkapi Laporan Pelaksanaan Tahap 2.",
@@ -108,7 +108,7 @@ class EventReminderService
                 $recipients = $this->resolveRecipients($event);
 
                 foreach ($recipients as $user) {
-                    $alreadyNotifiedToday = SocmedNotification::where('user_id', $user->id)
+                    $alreadyNotifiedToday = EventNotification::where('user_id', $user->id)
                         ->where('type', 'event_reminder_sales')
                         ->where('title', 'like', "%{$event->code}%")
                         ->where('created_at', '>=', now()->subHours(24))
@@ -120,7 +120,7 @@ class EventReminderService
 
                     if (!$dryRun) {
                         // 1. Buat In-App Bell Notification
-                        SocmedNotification::create([
+                        EventNotification::create([
                             'user_id' => $user->id,
                             'title' => "Pengingat Realisasi Sales Event (H+{$daysPassed}) - {$event->code}",
                             'message' => "Event '{$event->name}' telah memasuki H+{$daysPassed}. Silakan input realisasi omset penjualan Tahap 3.",

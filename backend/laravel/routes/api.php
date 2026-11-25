@@ -736,6 +736,35 @@ Route::prefix('v1')->group(function () {
         Route::post('/reminders/send', function (\App\Services\EventReminderService $service) {
             return response()->json($service->checkAndSendReminders(false));
         });
+
+        // Event In-App Notifications (Separated from Socmed)
+        Route::get('/notifications', function (Request $request) {
+            $user = $request->user();
+            $notifications = \App\Models\EventNotification::where('user_id', $user->id)
+                ->latest('id')
+                ->take(20)
+                ->get();
+            $unreadCount = \App\Models\EventNotification::where('user_id', $user->id)
+                ->where('is_read', false)
+                ->count();
+
+            return response()->json([
+                'status' => 'success',
+                'data' => [
+                    'unread_count' => $unreadCount,
+                    'notifications' => $notifications,
+                ],
+            ]);
+        });
+        Route::post('/notifications/{id}/read', function ($id) {
+            $notif = \App\Models\EventNotification::findOrFail($id);
+            $notif->update(['is_read' => true]);
+            return response()->json(['status' => 'success']);
+        });
+        Route::post('/notifications/read-all', function (Request $request) {
+            \App\Models\EventNotification::where('user_id', $request->user()->id)->update(['is_read' => true]);
+            return response()->json(['status' => 'success']);
+        });
     });
 
     // Public Survey Endpoints (Website Nuxt / QR Code)
@@ -834,6 +863,17 @@ Route::prefix('v1')->group(function () {
         Route::get('/notifications', [\App\Http\Controllers\Api\SocmedSupportController::class, 'listNotifications']);
         Route::post('/notifications/{id}/read', [\App\Http\Controllers\Api\SocmedSupportController::class, 'markNotificationRead']);
         Route::post('/notifications/read-all', [\App\Http\Controllers\Api\SocmedSupportController::class, 'markAllNotificationsRead']);
+
+        // Auto-Reminders (Approaching Post Deadlines, Production Deadlines & KOL Meetings)
+        Route::get('/reminders/pending', function (\App\Services\SocmedReminderService $service) {
+            return response()->json([
+                'status' => 'success',
+                'data' => $service->getPendingReminders(),
+            ]);
+        });
+        Route::post('/reminders/send', function (\App\Services\SocmedReminderService $service) {
+            return response()->json($service->checkAndSendReminders(false));
+        });
     });
 
     // ================================================================

@@ -26,4 +26,11 @@ Schedule::command('events:send-reminders')
     ->withoutOverlapping(10)
     ->runInBackground();
 
+// Schedule automated social media reminders (approaching posting deadlines, production deadlines, and KOL meetings)
+Schedule::command('socmed:send-reminders')
+    ->everyTwoHours()
+    ->withoutOverlapping(10)
+    ->runInBackground();
+
+
 

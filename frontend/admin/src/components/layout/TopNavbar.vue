@@ -18,11 +18,14 @@ import {
   MapPin,
   Settings as SettingsIcon,
   Bell,
-  CheckCheck
+  CheckCheck,
+  Calendar,
+  Share2
 } from 'lucide-vue-next'
 import { usePostStore } from '../../stores/postStore'
 import { useAuthStore } from '../../stores/authStore'
 import { socmedApi } from '../../services/socmedApi'
+import eventService from '../../services/eventService'
 import ThemeToggle from '../common/ThemeToggle.vue'
 
 defineProps<{
@@ -52,25 +55,102 @@ function handleLogoError(e: Event, isDark: boolean) {
 const showUserDropdown = ref(false)
 const showNewDropdown = ref(false)
 const showNotificationsDropdown = ref(false)
-const notifications = ref<any[]>([])
+const socmedNotifications = ref<any[]>([])
+const eventNotifications = ref<any[]>([])
 const loadingNotifications = ref(false)
+const activeNotifTab = ref<'all' | 'socmed' | 'event'>('all')
 
-const unreadCount = computed(() => notifications.value.filter(n => !n.is_read).length)
+const canViewEvent = computed(() => {
+  if (authStore.isSocmedOnlyUser) return false
+  return authStore.isSuperAdmin || authStore.isAdmin || authStore.isEventPic || authStore.isEventStaff || authStore.isEventDireksi
+})
+
+const canViewSocmed = computed(() => {
+  if (authStore.isEventOnlyUser) return false
+  return authStore.isSuperAdmin || authStore.isAdmin || authStore.isSocialMediaAnalyst || authStore.isProductionTeam
+})
+
+const unreadSocmedCount = computed(() => socmedNotifications.value.filter(n => !n.is_read).length)
+const unreadEventCount = computed(() => eventNotifications.value.filter(n => !n.is_read).length)
+
+const totalUnreadCount = computed(() => {
+  let count = 0
+  if (canViewSocmed.value) count += unreadSocmedCount.value
+  if (canViewEvent.value) count += unreadEventCount.value
+  return count
+})
+
+const currentTabUnreadCount = computed(() => {
+  if (activeNotifTab.value === 'socmed') return unreadSocmedCount.value
+  if (activeNotifTab.value === 'event') return unreadEventCount.value
+  return totalUnreadCount.value
+})
+
+const displayedNotifications = computed(() => {
+  if (activeNotifTab.value === 'socmed') {
+    return socmedNotifications.value
+  }
+  if (activeNotifTab.value === 'event') {
+    return eventNotifications.value
+  }
+  const list = []
+  if (canViewSocmed.value) list.push(...socmedNotifications.value)
+  if (canViewEvent.value) list.push(...eventNotifications.value)
+  return list.sort((a, b) => new Date(b.created_at).getTime() - new Date(a.created_at).getTime())
+})
 
 async function fetchNotifications() {
   if (!authStore.isAuthenticated) return
-  try {
-    const data = await socmedApi.getNotifications()
-    notifications.value = Array.isArray(data) ? data : (data?.notifications || [])
-  } catch (e) {
-    // Silently continue if not socmed enabled
+  loadingNotifications.value = true
+
+  const promises: Promise<any>[] = []
+  if (canViewSocmed.value) {
+    promises.push(
+      socmedApi.getNotifications()
+        .then(data => {
+          const list = Array.isArray(data) ? data : (data?.notifications || [])
+          socmedNotifications.value = list.map((item: any) => ({ ...item, module: 'socmed' }))
+        })
+        .catch(() => {})
+    )
   }
+  if (canViewEvent.value) {
+    promises.push(
+      eventService.getNotifications()
+        .then(data => {
+          const list = Array.isArray(data) ? data : (data?.notifications || [])
+          eventNotifications.value = list.map((item: any) => ({ ...item, module: 'event' }))
+        })
+        .catch(() => {})
+    )
+  }
+
+  await Promise.allSettled(promises)
+  loadingNotifications.value = false
 }
 
 async function markAllNotifications() {
   try {
-    await socmedApi.markAllNotificationsRead()
-    notifications.value.forEach(n => n.is_read = true)
+    if (activeNotifTab.value === 'socmed') {
+      await socmedApi.markAllNotificationsRead()
+      socmedNotifications.value.forEach(n => n.is_read = true)
+    } else if (activeNotifTab.value === 'event') {
+      await eventService.markAllNotificationsRead()
+      eventNotifications.value.forEach(n => n.is_read = true)
+    } else {
+      const calls: Promise<any>[] = []
+      if (canViewSocmed.value) {
+        calls.push(socmedApi.markAllNotificationsRead().then(() => {
+          socmedNotifications.value.forEach(n => n.is_read = true)
+        }))
+      }
+      if (canViewEvent.value) {
+        calls.push(eventService.markAllNotificationsRead().then(() => {
+          eventNotifications.value.forEach(n => n.is_read = true)
+        }))
+      }
+      await Promise.allSettled(calls)
+    }
   } catch (e) {
     console.error(e)
   }
@@ -79,7 +159,11 @@ async function markAllNotifications() {
 async function handleNotificationClick(n: any) {
   if (!n.is_read) {
     try {
-      await socmedApi.markNotificationRead(n.id)
+      if (n.module === 'event') {
+        await eventService.markNotificationRead(n.id)
+      } else {
+        await socmedApi.markNotificationRead(n.id)
+      }
       n.is_read = true
     } catch (e) {}
   }
@@ -139,6 +223,17 @@ function handleGlobalClick(e: MouseEvent) {
 
 onMounted(() => {
   window.addEventListener('click', handleGlobalClick)
+  if (authStore.isEventOnlyUser) {
+    activeNotifTab.value = 'event'
+  } else if (authStore.isSocmedOnlyUser) {
+    activeNotifTab.value = 'socmed'
+  } else if (router.currentRoute.value.path.startsWith('/events')) {
+    activeNotifTab.value = 'event'
+  } else if (router.currentRoute.value.path.startsWith('/socmed')) {
+    activeNotifTab.value = 'socmed'
+  } else {
+    activeNotifTab.value = 'all'
+  }
   fetchNotifications()
 })
 
@@ -342,27 +437,28 @@ function triggerQuickAction(action: 'article' | 'product' | 'career' | 'branch' 
           >
             <Bell class="w-4 h-4" />
             <span
-              v-if="unreadCount > 0"
+              v-if="totalUnreadCount > 0"
               class="absolute -top-1 -right-1 min-w-[17px] h-[17px] px-1 rounded-full bg-[#E30613] text-white text-[10px] font-bold flex items-center justify-center leading-none border-2 border-white dark:border-slate-900 shadow-sm pointer-events-none"
             >
-              {{ unreadCount > 9 ? '9+' : unreadCount }}
+              {{ totalUnreadCount > 9 ? '9+' : totalUnreadCount }}
             </span>
           </button>
 
           <!-- Notifications Dropdown Menu -->
           <div
             v-if="showNotificationsDropdown"
-            class="fixed sm:absolute top-16 sm:top-full left-3 sm:left-auto right-3 sm:right-0 mt-2 w-auto sm:w-96 bg-white dark:bg-slate-900 rounded-2xl shadow-xl border border-slate-100 dark:border-slate-800 py-2 text-xs z-50 divide-y divide-slate-100 dark:divide-slate-800 animate-in fade-in slide-in-from-top-1 duration-150"
+            class="fixed sm:absolute top-16 sm:top-full left-3 sm:left-auto right-3 sm:right-0 mt-2 w-auto sm:w-[420px] bg-white dark:bg-slate-900 rounded-2xl shadow-xl border border-slate-100 dark:border-slate-800 py-2 text-xs z-50 divide-y divide-slate-100 dark:divide-slate-800 animate-in fade-in slide-in-from-top-1 duration-150"
           >
+            <!-- Dropdown Header -->
             <div class="px-4 py-2.5 flex items-center justify-between">
               <div class="flex items-center space-x-1.5">
                 <span class="font-bold text-slate-900 dark:text-white text-xs">Pemberitahuan</span>
-                <span v-if="unreadCount > 0" class="px-1.5 py-0.2 bg-red-100 text-[#E30613] dark:bg-red-950/40 dark:text-red-400 rounded-full text-[10px] font-bold">
-                  {{ unreadCount }} baru
+                <span v-if="totalUnreadCount > 0" class="px-1.5 py-0.2 bg-red-100 text-[#E30613] dark:bg-red-950/40 dark:text-red-400 rounded-full text-[10px] font-bold">
+                  {{ totalUnreadCount }} baru
                 </span>
               </div>
               <button
-                v-if="unreadCount > 0"
+                v-if="currentTabUnreadCount > 0"
                 @click="markAllNotifications"
                 class="text-[10px] text-blue-600 dark:text-blue-400 font-semibold hover:underline flex items-center space-x-1 cursor-pointer"
               >
@@ -371,13 +467,67 @@ function triggerQuickAction(action: 'article' | 'product' | 'career' | 'branch' 
               </button>
             </div>
 
+            <!-- Tab Switcher (Segregated between Sosmed & Event) -->
+            <div v-if="canViewEvent && canViewSocmed" class="px-3 py-1.5 bg-slate-50/70 dark:bg-slate-800/40 border-b border-slate-100 dark:border-slate-800">
+              <div class="flex p-0.5 rounded-lg bg-slate-200/60 dark:bg-slate-800 gap-1 text-[11px]">
+                <button
+                  type="button"
+                  @click="activeNotifTab = 'all'"
+                  :class="[
+                    'flex-1 py-1 px-2 font-medium rounded-md transition-all flex items-center justify-center gap-1.5 cursor-pointer',
+                    activeNotifTab === 'all'
+                      ? 'bg-white dark:bg-slate-900 text-slate-900 dark:text-white font-bold shadow-xs'
+                      : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+                  ]"
+                >
+                  <span>Semua</span>
+                  <span v-if="totalUnreadCount > 0" class="min-w-[16px] h-4 px-1 rounded-full text-[9px] font-bold flex items-center justify-center bg-red-100 text-[#E30613] dark:bg-red-950 dark:text-red-400">
+                    {{ totalUnreadCount }}
+                  </span>
+                </button>
+                <button
+                  type="button"
+                  @click="activeNotifTab = 'socmed'"
+                  :class="[
+                    'flex-1 py-1 px-2 font-medium rounded-md transition-all flex items-center justify-center gap-1.5 cursor-pointer',
+                    activeNotifTab === 'socmed'
+                      ? 'bg-white dark:bg-slate-900 text-sky-600 dark:text-sky-400 font-bold shadow-xs'
+                      : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+                  ]"
+                >
+                  <Share2 class="w-3 h-3 shrink-0" />
+                  <span>Sosmed & Produksi</span>
+                  <span v-if="unreadSocmedCount > 0" class="min-w-[16px] h-4 px-1 rounded-full text-[9px] font-bold flex items-center justify-center bg-sky-100 text-sky-700 dark:bg-sky-950 dark:text-sky-400">
+                    {{ unreadSocmedCount }}
+                  </span>
+                </button>
+                <button
+                  type="button"
+                  @click="activeNotifTab = 'event'"
+                  :class="[
+                    'flex-1 py-1 px-2 font-medium rounded-md transition-all flex items-center justify-center gap-1.5 cursor-pointer',
+                    activeNotifTab === 'event'
+                      ? 'bg-white dark:bg-slate-900 text-amber-600 dark:text-amber-400 font-bold shadow-xs'
+                      : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+                  ]"
+                >
+                  <Calendar class="w-3 h-3 shrink-0" />
+                  <span>Event</span>
+                  <span v-if="unreadEventCount > 0" class="min-w-[16px] h-4 px-1 rounded-full text-[9px] font-bold flex items-center justify-center bg-amber-100 text-amber-700 dark:bg-amber-950 dark:text-amber-400">
+                    {{ unreadEventCount }}
+                  </span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Notifications List -->
             <div class="max-h-80 overflow-y-auto divide-y divide-slate-50 dark:divide-slate-800/60">
-              <div v-if="notifications.length === 0" class="p-8 text-center text-slate-400 text-xs">
-                Tidak ada notifikasi saat ini.
+              <div v-if="displayedNotifications.length === 0" class="p-8 text-center text-slate-400 text-xs">
+                Tidak ada notifikasi {{ activeNotifTab === 'socmed' ? 'sosmed & produksi' : activeNotifTab === 'event' ? 'event marketing' : '' }} saat ini.
               </div>
               <div
-                v-for="n in notifications"
-                :key="n.id"
+                v-for="n in displayedNotifications"
+                :key="`${n.module || 'item'}_${n.id}`"
                 @click="handleNotificationClick(n)"
                 :class="[
                   'p-3.5 hover:bg-slate-50 dark:hover:bg-slate-800/60 transition-colors cursor-pointer space-y-1',
@@ -397,6 +547,24 @@ function triggerQuickAction(action: 'article' | 'product' | 'career' | 'branch' 
                       class="px-1.5 py-0.2 rounded text-[9px] font-bold bg-purple-100 text-purple-800 dark:bg-purple-950/60 dark:text-purple-300 shrink-0"
                     >
                       Event H+90
+                    </span>
+                    <span
+                      v-else-if="n.type === 'socmed_reminder_post'"
+                      class="px-1.5 py-0.2 rounded text-[9px] font-bold bg-sky-100 text-sky-800 dark:bg-sky-950/60 dark:text-sky-300 shrink-0"
+                    >
+                      Posting
+                    </span>
+                    <span
+                      v-else-if="n.type === 'socmed_reminder_deadline'"
+                      class="px-1.5 py-0.2 rounded text-[9px] font-bold bg-rose-100 text-rose-800 dark:bg-rose-950/60 dark:text-rose-300 shrink-0"
+                    >
+                      Deadline
+                    </span>
+                    <span
+                      v-else-if="n.type === 'socmed_reminder_kol_meeting'"
+                      class="px-1.5 py-0.2 rounded text-[9px] font-bold bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300 shrink-0"
+                    >
+                      Meeting KOL
                     </span>
                     <span class="font-bold text-slate-800 dark:text-slate-200 text-xs truncate">{{ n.title }}</span>
                   </div>
