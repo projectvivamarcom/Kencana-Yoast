@@ -58,6 +58,8 @@ let printRestoreTimer: any = null
 const loading = ref(true)
 const plans = ref<any[]>([])
 const kols = ref<any[]>([])
+const accounts = ref<any[]>([])
+const planAccountFilter = ref('all')
 
 const currentMonth = ref(new Date().toISOString().substring(0, 7))
 
@@ -304,6 +306,7 @@ const showCreatePlanModal = ref(false)
 const createPlanSubmitting = ref(false)
 const planForm = reactive({
   kol_id: '' as any,
+  account_id: '' as any,
   month: new Date().toISOString().substring(0, 7),
   week: 'Week 1',
   product_category: 'Baja Ringan',
@@ -555,14 +558,23 @@ const uploadSignedSubmitting = ref(false)
 async function loadData() {
   loading.value = true
   try {
-    const [pRes, kRes] = await Promise.all([
-      socmedApi.getEndorsements({ month: currentMonth.value }),
-      socmedApi.getKols()
+    const params: any = { month: currentMonth.value }
+    if (planAccountFilter.value !== 'all') {
+      params.account_id = planAccountFilter.value
+    }
+    const [pRes, kRes, aRes] = await Promise.all([
+      socmedApi.getEndorsements(params),
+      socmedApi.getKols(),
+      socmedApi.getAccounts().catch(() => [])
     ])
-    plans.value = pRes.data
-    kols.value = kRes.data
+    plans.value = (pRes && pRes.data) ? pRes.data : (Array.isArray(pRes) ? pRes : [])
+    kols.value = (kRes && kRes.data) ? kRes.data : (Array.isArray(kRes) ? kRes : [])
+    accounts.value = aRes || []
     if (kols.value.length > 0 && !planForm.kol_id) {
       planForm.kol_id = kols.value[0].id
+    }
+    if (accounts.value.length > 0 && !planForm.account_id) {
+      planForm.account_id = accounts.value[0].id
     }
   } catch (e) {
     console.error('Failed to load endorsement data:', e)
@@ -2037,6 +2049,9 @@ const filteredPlans = computed(() => {
     if (planStatusFilter.value !== 'all' && plan.status !== planStatusFilter.value) {
       return false
     }
+    if (planAccountFilter.value !== 'all' && plan.account_id != planAccountFilter.value) {
+      return false
+    }
     if (planSearch.value) {
       const q = planSearch.value.toLowerCase()
       const kolName = plan.kol?.name?.toLowerCase() || ''
@@ -2044,7 +2059,8 @@ const filteredPlans = computed(() => {
       const prod = plan.product_category?.toLowerCase() || ''
       const obj = plan.objective?.toLowerCase() || ''
       const week = plan.week?.toLowerCase() || ''
-      if (!kolName.includes(q) && !kolUser.includes(q) && !prod.includes(q) && !obj.includes(q) && !week.includes(q)) {
+      const acc = plan.account?.account_handle?.toLowerCase() || plan.account?.account_name?.toLowerCase() || ''
+      if (!kolName.includes(q) && !kolUser.includes(q) && !prod.includes(q) && !obj.includes(q) && !week.includes(q) && !acc.includes(q)) {
         return false
       }
     }
@@ -2061,7 +2077,7 @@ const paginatedPlans = computed(() => {
   return filteredPlans.value.slice(start, start + planPerPage.value)
 })
 
-watch([planSearch, planStatusFilter, currentMonth], () => {
+watch([planSearch, planStatusFilter, planAccountFilter, currentMonth], () => {
   planCurrentPage.value = 1
 })
 
@@ -2364,6 +2380,17 @@ onUnmounted(() => {
             <option value="tayang">7. Tayang</option>
             <option value="selesai">8. Selesai</option>
           </select>
+
+          <select
+            v-model="planAccountFilter"
+            @change="loadData"
+            class="bg-slate-50 dark:bg-slate-800 p-2 rounded-xl border border-slate-200 dark:border-slate-700 text-xs text-slate-700 dark:text-slate-200"
+          >
+            <option value="all">Semua Akun Kencana</option>
+            <option v-for="acc in accounts" :key="acc.id" :value="acc.id">
+              {{ acc.account_name }} ({{ acc.account_handle }})
+            </option>
+          </select>
         </div>
 
         <div class="flex items-center space-x-2 text-xs">
@@ -2404,9 +2431,13 @@ onUnmounted(() => {
               <tr v-for="plan in paginatedPlans" :key="plan.id" class="hover:bg-slate-50/60 transition-colors">
                 <!-- KOL Info -->
                 <td class="p-3.5">
-                  <div class="space-y-0.5">
+                  <div class="space-y-1">
                     <h3 class="font-bold text-slate-900 dark:text-white">{{ plan.kol?.name }}</h3>
                     <p class="text-[11px] text-slate-400">{{ plan.kol?.username }} &bull; {{ plan.kol?.platform }}</p>
+                    <div v-if="plan.account" class="inline-flex items-center space-x-1 px-2 py-0.5 rounded text-[10px] bg-red-50 text-[#E30613] dark:bg-red-950/40 font-semibold border border-red-200/50 dark:border-red-900/40">
+                      <span>Akun:</span>
+                      <span class="font-bold">{{ plan.account.account_handle }}</span>
+                    </div>
                   </div>
                 </td>
 
@@ -4524,12 +4555,21 @@ onUnmounted(() => {
               </select>
             </div>
             <div>
-              <label class="block font-semibold mb-1">Kategori Produk</label>
-              <input v-model="planForm.product_category" type="text" class="w-full bg-slate-50 p-2.5 rounded-xl border text-xs" />
+              <label class="block font-semibold mb-1">Target Akun Kencana *</label>
+              <select v-model="planForm.account_id" class="w-full bg-slate-50 p-2.5 rounded-xl border text-xs">
+                <option value="">-- Multi-Akun / Umum --</option>
+                <option v-for="acc in accounts" :key="acc.id" :value="acc.id">
+                  {{ acc.account_name }} ({{ acc.account_handle }}) &bull; {{ acc.platform }}
+                </option>
+              </select>
             </div>
           </div>
 
-          <div class="grid grid-cols-2 gap-3">
+          <div class="grid grid-cols-3 gap-3">
+            <div>
+              <label class="block font-semibold mb-1">Kategori Produk</label>
+              <input v-model="planForm.product_category" type="text" class="w-full bg-slate-50 p-2.5 rounded-xl border text-xs" />
+            </div>
             <div>
               <label class="block font-semibold mb-1">Bulan</label>
               <input v-model="planForm.month" type="month" class="w-full bg-slate-50 p-2 rounded-xl border text-xs" />

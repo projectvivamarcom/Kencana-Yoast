@@ -20,7 +20,11 @@ import {
   Send,
   ChevronLeft,
   ChevronRight,
-  AlertTriangle
+  AlertTriangle,
+  Users,
+  UserPlus,
+  Phone,
+  Mail
 } from 'lucide-vue-next'
 import { socmedApi } from '../../services/socmedApi'
 import { useAuthStore } from '../../stores/authStore'
@@ -38,6 +42,7 @@ const pagination = ref({ current_page: 1, last_page: 1, total: 0 })
 // Filter State
 const filters = reactive({
   content_type: 'all',
+  account_id: 'all',
   platform: 'all',
   pillar_id: 'all',
   status: 'all',
@@ -57,6 +62,7 @@ const formData = reactive({
   // Tahap 1
   content_type: 'organik',
   platform: 'instagram',
+  account_id: '' as any,
   pillar_id: '' as any,
 
   // Tahap 2
@@ -76,6 +82,14 @@ const formData = reactive({
   headline: '',
   subheadline: '',
   cover_ref_url: '',
+})
+
+// Filtered Accounts by Platform
+const filteredAccountsByPlatform = computed(() => {
+  if (!formData.platform) return accounts.value
+  const plat = formData.platform.toLowerCase()
+  const matched = accounts.value.filter(a => a.platform && a.platform.toLowerCase() === plat)
+  return matched.length > 0 ? matched : accounts.value
 })
 
 // Format options per platform
@@ -158,6 +172,75 @@ async function submitQuickPillar() {
   }
 }
 
+// Quick Add PIC & Manage Tim Produksi State
+const showManagePicModal = ref(false)
+const showQuickPicModal = ref(false)
+const savingQuickPic = ref(false)
+const quickPicForm = reactive({
+  name: '',
+  phone: '',
+  username: '',
+  email: '',
+  password: 'password123',
+})
+
+function openQuickAddPic() {
+  quickPicForm.name = ''
+  quickPicForm.phone = ''
+  quickPicForm.username = ''
+  quickPicForm.email = ''
+  quickPicForm.password = 'password123'
+  showQuickPicModal.value = true
+}
+
+function openManagePicModal() {
+  showManagePicModal.value = true
+}
+
+async function submitQuickPic() {
+  if (!quickPicForm.name.trim()) {
+    showToast('Nama anggota tim produksi wajib diisi.', 'error')
+    return
+  }
+  savingQuickPic.value = true
+  try {
+    const res = await socmedApi.createProductionTeam({
+      name: quickPicForm.name.trim(),
+      phone: quickPicForm.phone?.trim() || undefined,
+      username: quickPicForm.username?.trim() || undefined,
+      email: quickPicForm.email?.trim() || undefined,
+      password: quickPicForm.password || 'password123',
+    })
+    const newMember = res.data
+    const teamRes = await socmedApi.getProductionTeam().catch(() => [])
+    productionTeam.value = teamRes || []
+    if (newMember && newMember.id) {
+      formData.assigned_to = newMember.id
+    }
+    showToast(`Anggota '${quickPicForm.name}' berhasil ditambahkan ke Tim Produksi.`)
+    showQuickPicModal.value = false
+  } catch (err: any) {
+    showToast(err.response?.data?.message || 'Gagal menambahkan anggota tim produksi.', 'error')
+  } finally {
+    savingQuickPic.value = false
+  }
+}
+
+async function deletePicFromTeam(member: any) {
+  if (!confirm(`Hapus '${member.name}' dari Tim Produksi? Semua tugas yang ditugaskan ke PIC ini akan dikosongkan.`)) return
+  try {
+    await socmedApi.deleteProductionTeam(member.id)
+    const teamRes = await socmedApi.getProductionTeam().catch(() => [])
+    productionTeam.value = teamRes || []
+    if (formData.assigned_to === member.id) {
+      formData.assigned_to = ''
+    }
+    showToast('Anggota PIC berhasil dihapus dari tim produksi.')
+  } catch (err: any) {
+    showToast(err.response?.data?.message || 'Gagal menghapus anggota tim produksi.', 'error')
+  }
+}
+
 // Toast Notification
 const toastMessage = ref<string | null>(null)
 const toastType = ref<'success' | 'error'>('success')
@@ -217,6 +300,7 @@ async function loadRequests() {
     const res = await socmedApi.getRequests({
       content_type: filters.content_type,
       platform: filters.platform,
+      account_id: filters.account_id !== 'all' ? filters.account_id : undefined,
       pillar_id: filters.pillar_id,
       status: filters.status,
       search: filters.search,
@@ -263,6 +347,7 @@ function openCreateModal() {
   formError.value = null
   formData.content_type = 'organik'
   formData.platform = 'instagram'
+  formData.account_id = ''
   formData.pillar_id = pillars.value.length > 0 ? pillars.value[0].id : ''
   formData.title = ''
   formData.brief = ''
@@ -292,6 +377,7 @@ function openEditModal(item: any) {
 
   formData.content_type = item.content_type || 'organik'
   formData.platform = item.platform || 'instagram'
+  formData.account_id = item.account_id || item.account?.id || ''
   formData.pillar_id = item.pillar_id || item.pillar?.id || ''
   formData.title = item.title || ''
   formData.brief = item.brief || ''
@@ -353,6 +439,7 @@ async function submitForm() {
     const payload: any = {
       content_type: formData.content_type,
       platform: formData.platform,
+      account_id: formData.account_id ? Number(formData.account_id) : null,
       pillar_id: formData.pillar_id ? Number(formData.pillar_id) : null,
       title: formData.title,
       brief: formData.brief,
@@ -510,7 +597,15 @@ onMounted(() => {
         </p>
       </div>
 
-      <div class="flex items-center space-x-3">
+      <div class="flex items-center space-x-2.5">
+        <button
+          @click="openManagePicModal"
+          class="flex items-center space-x-2 bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-200 px-3.5 py-2.5 rounded-xl text-xs font-semibold transition-all cursor-pointer"
+        >
+          <Users class="w-4 h-4 text-purple-600" />
+          <span>Tim Produksi ({{ productionTeam.length }})</span>
+        </button>
+
         <button
           @click="openCreateModal"
           class="flex items-center space-x-2 bg-[#E30613] hover:bg-red-700 text-white px-4 py-2.5 rounded-xl text-xs font-semibold shadow-xs transition-all cursor-pointer"
@@ -563,6 +658,18 @@ onMounted(() => {
         <option value="instagram">Instagram</option>
         <option value="tiktok">TikTok</option>
         <option value="youtube">YouTube</option>
+      </select>
+
+      <!-- Account Filter (Multi-Akun) -->
+      <select
+        v-model="filters.account_id"
+        @change="onFilterChange"
+        class="bg-slate-50 dark:bg-slate-800 text-xs px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 focus:outline-hidden text-slate-700 dark:text-slate-200 cursor-pointer font-medium"
+      >
+        <option value="all">Semua Akun Sosmed</option>
+        <option v-for="acc in accounts" :key="acc.id" :value="acc.id">
+          {{ acc.account_name }} ({{ acc.account_handle }})
+        </option>
       </select>
 
       <!-- Content Pillar Filter -->
@@ -636,6 +743,12 @@ onMounted(() => {
                   <div class="flex items-center space-x-1.5 flex-wrap gap-y-1">
                     <span class="text-[9.5px] uppercase font-bold px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600">
                       {{ item.platform }}
+                    </span>
+                    <span
+                      v-if="item.account"
+                      class="text-[9.5px] font-semibold px-1.5 py-0.5 rounded bg-blue-50 text-blue-700 dark:bg-blue-950 dark:text-blue-300"
+                    >
+                      {{ item.account.account_handle || item.account.account_name }}
                     </span>
                     <span
                       v-if="item.content_type === 'paid'"
@@ -888,6 +1001,26 @@ onMounted(() => {
               </div>
             </div>
 
+            <div>
+              <label class="block font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Pilih Akun Sosial Media Kencana</label>
+              <select
+                v-model="formData.account_id"
+                class="w-full px-3 py-2.5 text-xs rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 font-medium cursor-pointer"
+              >
+                <option value="">-- Otomatis / Akun Default Platform --</option>
+                <option
+                  v-for="acc in filteredAccountsByPlatform"
+                  :key="acc.id"
+                  :value="acc.id"
+                >
+                  {{ acc.account_name }} ({{ acc.account_handle }})
+                </option>
+              </select>
+              <p class="text-[10px] text-slate-400 mt-1">
+                Pilih akun target yang akan menerbitkan konten ini (misal: @kencana.indonesia, @kencana.karir, @kencana.atap).
+              </p>
+            </div>
+
             <div v-if="formData.content_type === 'organik'">
               <div class="flex items-center justify-between mb-1.5">
                 <label class="block font-semibold text-slate-700 dark:text-slate-300">Kategori Content Pillar (Excel Kencana) *</label>
@@ -1071,7 +1204,17 @@ onMounted(() => {
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <label class="block font-semibold text-slate-700 dark:text-slate-300 mb-1">PIC Produksi (Assignee)</label>
+                <div class="flex items-center justify-between mb-1">
+                  <label class="block font-semibold text-slate-700 dark:text-slate-300">PIC Produksi (Assignee)</label>
+                  <button
+                    type="button"
+                    @click="openQuickAddPic"
+                    class="text-[11px] font-bold text-rose-600 hover:text-rose-700 dark:text-rose-400 hover:underline flex items-center space-x-0.5 cursor-pointer"
+                  >
+                    <Plus class="w-3 h-3" />
+                    <span>+ Tambah PIC Baru</span>
+                  </button>
+                </div>
                 <select
                   v-model="formData.assigned_to"
                   class="w-full bg-slate-50 dark:bg-slate-800 p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-xs focus:outline-hidden text-slate-800 dark:text-slate-200"
@@ -1525,6 +1668,170 @@ onMounted(() => {
             </button>
           </div>
         </form>
+      </div>
+    </div>
+
+    <!-- Modal Quick Tambah PIC Baru -->
+    <div
+      v-if="showQuickPicModal"
+      class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs"
+    >
+      <div class="bg-white dark:bg-slate-900 w-full max-w-md rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xl p-6 space-y-4">
+        <div class="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800">
+          <div class="flex items-center space-x-2.5">
+            <div class="p-2 rounded-xl bg-purple-50 dark:bg-purple-950/40 text-purple-600">
+              <UserPlus class="w-5 h-5" />
+            </div>
+            <div>
+              <h2 class="text-sm font-bold text-slate-900 dark:text-white">Tambah PIC Tim Produksi</h2>
+              <p class="text-xs text-slate-500">Input anggota tim kreatif internal untuk ditugaskan</p>
+            </div>
+          </div>
+          <button @click="showQuickPicModal = false" class="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 p-1">
+            <X class="w-5 h-5" />
+          </button>
+        </div>
+
+        <form @submit.prevent="submitQuickPic" class="space-y-3 text-xs">
+          <div>
+            <label class="block font-semibold mb-1 text-slate-700 dark:text-slate-300">Nama Lengkap PIC *</label>
+            <input
+              v-model="quickPicForm.name"
+              type="text"
+              placeholder="Mis. Dimas Pratama (Video Editor)"
+              required
+              class="w-full bg-slate-50 dark:bg-slate-800 p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-xs text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-purple-500"
+            />
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block font-semibold mb-1 text-slate-700 dark:text-slate-300">No. WhatsApp / HP</label>
+              <input
+                v-model="quickPicForm.phone"
+                type="text"
+                placeholder="08123456789"
+                class="w-full bg-slate-50 dark:bg-slate-800 p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-xs text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-purple-500"
+              />
+            </div>
+            <div>
+              <label class="block font-semibold mb-1 text-slate-700 dark:text-slate-300">Username (Opsional)</label>
+              <input
+                v-model="quickPicForm.username"
+                type="text"
+                placeholder="dimas"
+                class="w-full bg-slate-50 dark:bg-slate-800 p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-xs text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-purple-500"
+              />
+            </div>
+          </div>
+
+          <div>
+            <label class="block font-semibold mb-1 text-slate-700 dark:text-slate-300">Email (Opsional)</label>
+            <input
+              v-model="quickPicForm.email"
+              type="email"
+              placeholder="dimas@kencana.id"
+              class="w-full bg-slate-50 dark:bg-slate-800 p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-xs text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-purple-500"
+            />
+          </div>
+
+          <div class="flex justify-end space-x-2 pt-3 border-t border-slate-100 dark:border-slate-800">
+            <button
+              type="button"
+              @click="showQuickPicModal = false"
+              class="px-4 py-2 border border-slate-200 dark:border-slate-700 rounded-xl text-slate-600 dark:text-slate-400 font-semibold cursor-pointer"
+            >
+              Batal
+            </button>
+            <button
+              type="submit"
+              :disabled="savingQuickPic"
+              class="px-5 py-2 bg-purple-600 hover:bg-purple-700 text-white rounded-xl font-bold shadow-xs cursor-pointer disabled:opacity-50"
+            >
+              {{ savingQuickPic ? 'Menyimpan...' : 'Simpan & Pilih PIC' }}
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Modal Kelola Tim Produksi -->
+    <div
+      v-if="showManagePicModal"
+      class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs"
+    >
+      <div class="bg-white dark:bg-slate-900 w-full max-w-xl rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xl p-6 space-y-4">
+        <div class="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800">
+          <div class="flex items-center space-x-2.5">
+            <div class="p-2 rounded-xl bg-purple-50 dark:bg-purple-950/40 text-purple-600">
+              <Users class="w-5 h-5" />
+            </div>
+            <div>
+              <h2 class="text-sm font-bold text-slate-900 dark:text-white">Daftar Tim Produksi &amp; PIC</h2>
+              <p class="text-xs text-slate-500">{{ productionTeam.length }} anggota tim kreatif terdaftar</p>
+            </div>
+          </div>
+          <button @click="showManagePicModal = false" class="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 p-1">
+            <X class="w-5 h-5" />
+          </button>
+        </div>
+
+        <div class="flex justify-end">
+          <button
+            type="button"
+            @click="showManagePicModal = false; openQuickAddPic()"
+            class="flex items-center space-x-1.5 bg-purple-600 hover:bg-purple-700 text-white px-3.5 py-1.5 rounded-xl text-xs font-bold transition"
+          >
+            <UserPlus class="w-3.5 h-3.5" />
+            <span>+ Tambah Anggota Baru</span>
+          </button>
+        </div>
+
+        <div v-if="productionTeam.length === 0" class="p-8 text-center text-xs text-slate-400 bg-slate-50 dark:bg-slate-800 rounded-xl">
+          Belum ada anggota tim produksi.
+        </div>
+
+        <div v-else class="max-h-[50vh] overflow-y-auto space-y-2">
+          <div
+            v-for="member in productionTeam"
+            :key="member.id"
+            class="p-3 rounded-xl border border-slate-200/80 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-800/40 flex items-center justify-between"
+          >
+            <div class="flex items-center space-x-3">
+              <div class="w-8 h-8 rounded-full bg-rose-50 dark:bg-rose-950/40 text-[#E30613] font-bold flex items-center justify-center text-xs uppercase">
+                {{ member.name ? member.name.substring(0, 2) : 'PIC' }}
+              </div>
+              <div>
+                <h4 class="font-bold text-xs text-slate-900 dark:text-white">{{ member.name }}</h4>
+                <p class="text-[11px] text-slate-400">{{ member.phone || member.email || member.username || '-' }}</p>
+              </div>
+            </div>
+
+            <div class="flex items-center space-x-3">
+              <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-purple-50 text-purple-700 dark:bg-purple-950/40 dark:text-purple-300">
+                {{ member.active_tasks_count || 0 }} tugas aktif
+              </span>
+
+              <button
+                @click="deletePicFromTeam(member)"
+                class="text-rose-500 hover:text-rose-700 p-1 rounded"
+                title="Hapus Anggota"
+              >
+                <Trash2 class="w-3.5 h-3.5" />
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex justify-end pt-3 border-t border-slate-100 dark:border-slate-800">
+          <button
+            type="button"
+            @click="showManagePicModal = false"
+            class="px-4 py-2 border border-slate-200 dark:border-slate-700 rounded-xl text-slate-600 dark:text-slate-400 font-semibold text-xs"
+          >
+            Tutup
+          </button>
+        </div>
       </div>
     </div>
 

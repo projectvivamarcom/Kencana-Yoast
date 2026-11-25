@@ -47,6 +47,7 @@ const detailLoading = ref(false)
 const requests = ref<any[]>([])
 const pillars = ref<any[]>([])
 const productionTeam = ref<any[]>([])
+const accounts = ref<any[]>([])
 
 // State Modal Kelola Tim Produksi (PIC)
 const showTeamModal = ref(false)
@@ -76,6 +77,7 @@ const statusOptions = [
 ]
 
 const filters = reactive({
+  account_id: 'all',
   platform: 'all',
   pillar_id: 'all',
   status: 'all',
@@ -152,12 +154,14 @@ const visiblePages = computed(() => {
 
 async function loadInitial() {
   try {
-    const [pRes, teamRes] = await Promise.all([
+    const [pRes, teamRes, accRes] = await Promise.all([
       socmedApi.getPillars(),
-      socmedApi.getProductionTeam().catch(() => [])
+      socmedApi.getProductionTeam().catch(() => []),
+      socmedApi.getAccounts().catch(() => [])
     ])
     pillars.value = pRes
     productionTeam.value = teamRes || []
+    accounts.value = accRes || []
   } catch (e) {
     console.error('Failed to load initial data:', e)
   }
@@ -263,6 +267,7 @@ async function loadRequests(pageNumber?: number) {
   loading.value = true
   try {
     const res = await socmedApi.getRequests({
+      account_id: filters.account_id,
       platform: filters.platform,
       pillar_id: filters.pillar_id,
       status: filters.status,
@@ -542,6 +547,18 @@ onMounted(() => {
           <option value="youtube">YouTube</option>
         </select>
 
+        <!-- Akun Filter (Multi-Akun) -->
+        <select
+          v-model="filters.account_id"
+          @change="onFilterChange"
+          class="bg-slate-50 dark:bg-slate-800 text-xs px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 focus:outline-hidden text-slate-700 dark:text-slate-200"
+        >
+          <option value="all">Semua Akun Sosmed</option>
+          <option v-for="acc in accounts" :key="acc.id" :value="acc.id">
+            {{ acc.account_name }} ({{ acc.account_handle }})
+          </option>
+        </select>
+
         <!-- Status Filter -->
         <select
           v-model="filters.status"
@@ -689,9 +706,18 @@ onMounted(() => {
               <!-- Platform & Pilar -->
               <td class="px-4 py-3.5">
                 <div class="flex flex-col gap-1 items-start">
-                  <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-md border" :class="getPlatformBadge(item.platform).class">
-                    {{ item.platform }}
-                  </span>
+                  <div class="flex items-center gap-1 flex-wrap">
+                    <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-md border" :class="getPlatformBadge(item.platform).class">
+                      {{ item.platform }}
+                    </span>
+                    <span
+                      v-if="item.account"
+                      class="text-[10px] font-bold px-1.5 py-0.5 rounded-md bg-blue-50 text-blue-700 dark:bg-blue-950/40 dark:text-blue-300 border border-blue-200/60 dark:border-blue-800"
+                      :title="item.account.account_name"
+                    >
+                      {{ item.account.account_handle }}
+                    </span>
+                  </div>
                   <span
                     v-if="item.pillar?.name"
                     class="text-[10px] font-semibold px-2 py-0.5 rounded-md truncate max-w-[130px]"
@@ -870,9 +896,14 @@ onMounted(() => {
           <!-- Card Top -->
           <div class="p-5 space-y-3">
             <div class="flex items-center justify-between">
-              <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full" :style="{ backgroundColor: `${item.pillar?.color}15`, color: item.pillar?.color }">
-                {{ item.platform }} • {{ item.pillar?.name }}
-              </span>
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full" :style="{ backgroundColor: `${item.pillar?.color}15`, color: item.pillar?.color }">
+                  {{ item.platform }} • {{ item.pillar?.name }}
+                </span>
+                <span v-if="item.account" class="text-[9px] font-bold px-1.5 py-0.5 rounded-full bg-blue-50 text-blue-700 dark:bg-blue-950/40 dark:text-blue-300 border border-blue-200/60 dark:border-blue-800">
+                  {{ item.account.account_handle }}
+                </span>
+              </div>
 
               <!-- Status Dropdown di Kartu -->
               <div class="relative inline-flex items-center">

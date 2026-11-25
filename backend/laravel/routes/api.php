@@ -814,6 +814,7 @@ Route::prefix('v1')->group(function () {
         Route::get('/endorsements', [\App\Http\Controllers\Api\SocmedEndorsementController::class, 'listPlans']);
         Route::post('/endorsements', [\App\Http\Controllers\Api\SocmedEndorsementController::class, 'storePlan']);
         Route::get('/endorsements/{id}', [\App\Http\Controllers\Api\SocmedEndorsementController::class, 'showPlan']);
+        Route::put('/endorsements/{id}', [\App\Http\Controllers\Api\SocmedEndorsementController::class, 'updatePlan']);
         Route::post('/endorsements/{id}/status', [\App\Http\Controllers\Api\SocmedEndorsementController::class, 'updatePlanStatus']);
         Route::post('/endorsements/{id}/screen', [\App\Http\Controllers\Api\SocmedEndorsementController::class, 'screenKol']);
         Route::post('/endorsements/{id}/contract', [\App\Http\Controllers\Api\SocmedEndorsementController::class, 'generateContract']);
@@ -937,6 +938,5 @@ Route::prefix('v1')->group(function () {
         // 9. Reports & Summary
         Route::get('/reports/summary', [\App\Http\Controllers\Api\BudgetMarketingController::class, 'getReportSummary']);
     });
+
 });
-
-

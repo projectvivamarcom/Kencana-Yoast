@@ -25,10 +25,22 @@ class SocmedAccountAnalyticsController extends Controller
     public function index(Request $request): JsonResponse
     {
         $platform = $request->input('platform', 'instagram');
-        $account = PlatformAccount::where('platform', $platform)->first();
+        $accountId = $request->input('account_id');
+
+        $availableAccounts = PlatformAccount::where('is_active', true)
+            ->select('id', 'platform', 'account_name', 'account_handle', 'avatar_url')
+            ->orderBy('platform')
+            ->orderBy('account_name')
+            ->get();
+
+        if ($accountId) {
+            $account = PlatformAccount::find($accountId);
+        } else {
+            $account = PlatformAccount::where('platform', $platform)->where('is_active', true)->first();
+        }
 
         if (!$account) {
-            $account = PlatformAccount::first();
+            $account = $availableAccounts->first() ?: PlatformAccount::first();
         }
 
         if (!$account) {
@@ -163,6 +175,7 @@ class SocmedAccountAnalyticsController extends Controller
         return response()->json([
             'status' => 'success',
             'data' => [
+                'available_accounts' => $availableAccounts,
                 'account' => [
                     'id' => $account->id,
                     'platform' => $account->platform,

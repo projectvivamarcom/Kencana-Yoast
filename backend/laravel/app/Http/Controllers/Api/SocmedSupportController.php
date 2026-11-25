@@ -101,15 +101,25 @@ class SocmedSupportController extends Controller
 
         $validated = $request->validate([
             'platform' => ['required', Rule::in(['instagram', 'tiktok', 'youtube'])],
+            'account_id' => ['nullable', 'exists:platform_accounts,id'],
             'format' => ['required', 'string'],
             'deadline_at' => ['required', 'date', 'after_or_equal:today'],
             'pillar_id' => ['nullable', 'exists:content_pillars,id'],
         ]);
 
+        // Jika account_id tidak dipilih, default ke akun utama platform tersebut
+        $accountId = $validated['account_id'] ?? null;
+        if (!$accountId) {
+            $accountId = PlatformAccount::where('platform', $validated['platform'])
+                ->where('is_active', true)
+                ->value('id');
+        }
+
         DB::beginTransaction();
         try {
             $contentRequest = ContentRequest::create([
                 'content_type' => 'organik',
+                'account_id' => $accountId,
                 'title' => $idea->title,
                 'platform' => $validated['platform'],
                 'format' => $validated['format'],
@@ -542,10 +552,21 @@ class SocmedSupportController extends Controller
         $endStr = $request->input('end', Carbon::now()->endOfMonth()->addDays(7)->format('Y-m-d'));
 
         // 1. Rencana Posting Konten
-        $requests = ContentRequest::with(['pillar', 'assignee'])
-            ->whereBetween('planned_post_at', [$startStr, $endStr])
-            ->orWhereBetween('deadline_at', [$startStr, $endStr])
-            ->get();
+        $query = ContentRequest::with(['pillar', 'assignee', 'account'])
+            ->where(function($q) use ($startStr, $endStr) {
+                $q->whereBetween('planned_post_at', [$startStr, $endStr])
+                  ->orWhereBetween('deadline_at', [$startStr, $endStr]);
+            });
+
+        if ($request->filled('account_id') && $request->account_id !== 'all') {
+            $query->where('account_id', $request->account_id);
+        }
+
+        if ($request->filled('platform') && $request->platform !== 'all') {
+            $query->where('platform', strtolower($request->platform));
+        }
+
+        $requests = $query->get();
 
         $events = [];
 
@@ -559,6 +580,10 @@ class SocmedSupportController extends Controller
                     'time' => $r->planned_post_at->format('H:i'),
                     'type' => 'planned_post',
                     'platform' => $r->platform,
+                    'account_id' => $r->account_id,
+                    'account_name' => $r->account?->account_name,
+                    'account_handle' => $r->account?->account_handle,
+                    'account_avatar' => $r->account?->avatar_url,
                     'format' => $r->format,
                     'pillar' => $r->pillar?->name ?? 'Umum',
                     'color' => $r->pillar?->color ?? '#E30613',
@@ -576,6 +601,10 @@ class SocmedSupportController extends Controller
                     'time' => $r->deadline_at->format('H:i'),
                     'type' => 'deadline',
                     'platform' => $r->platform,
+                    'account_id' => $r->account_id,
+                    'account_name' => $r->account?->account_name,
+                    'account_handle' => $r->account?->account_handle,
+                    'account_avatar' => $r->account?->avatar_url,
                     'format' => $r->format,
                     'pillar' => $r->pillar?->name ?? 'Umum',
                     'color' => '#DC2626',

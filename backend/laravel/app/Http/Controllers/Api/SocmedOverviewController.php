@@ -23,14 +23,26 @@ class SocmedOverviewController extends Controller
     public function stats(Request $request): JsonResponse
     {
         $currentMonth = $request->input('month', Carbon::now()->format('Y-m'));
+        $accountId = $request->input('account_id');
 
-        // 1. Total Content Requests by Status
-        $totalRequests = ContentRequest::count();
-        $inProgress = ContentRequest::whereIn('status', ['request_baru', 'proses'])->count();
-        $inReview = ContentRequest::whereIn('status', ['selesai', 'revisi'])->count();
-        $readyToPost = ContentRequest::where('status', 'ready_to_post')->count();
-        $published = ContentRequest::whereIn('status', ['sudah_diposting', 'tracking_selesai'])->count();
-        $overdueCount = ContentRequest::whereNotIn('status', ['ready_to_post', 'sudah_diposting', 'tracking_selesai', 'dibatalkan'])
+        $availableAccounts = PlatformAccount::where('is_active', true)
+            ->select('id', 'platform', 'account_name', 'account_handle', 'avatar_url')
+            ->orderBy('platform')
+            ->orderBy('account_name')
+            ->get();
+
+        // 1. Total Content Requests by Status (filtered by account if specified)
+        $reqQuery = ContentRequest::query();
+        if ($accountId && $accountId !== 'all') {
+            $reqQuery->where('account_id', $accountId);
+        }
+
+        $totalRequests = (clone $reqQuery)->count();
+        $inProgress = (clone $reqQuery)->whereIn('status', ['request_baru', 'proses'])->count();
+        $inReview = (clone $reqQuery)->whereIn('status', ['selesai', 'revisi'])->count();
+        $readyToPost = (clone $reqQuery)->where('status', 'ready_to_post')->count();
+        $published = (clone $reqQuery)->whereIn('status', ['sudah_diposting', 'tracking_selesai'])->count();
+        $overdueCount = (clone $reqQuery)->whereNotIn('status', ['ready_to_post', 'sudah_diposting', 'tracking_selesai', 'dibatalkan'])
             ->where('deadline_at', '<', now())
             ->count();
 
@@ -247,6 +259,8 @@ class SocmedOverviewController extends Controller
         return response()->json([
             'status' => 'success',
             'data' => [
+                'available_accounts' => $availableAccounts,
+                'selected_account_id' => $accountId,
                 'overview' => [
                     'total_requests' => $totalRequests,
                     'in_progress' => $inProgress,

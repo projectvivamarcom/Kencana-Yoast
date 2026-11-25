@@ -14,6 +14,7 @@ class EndorsementPlan extends Model
 
     protected $fillable = [
         'request_id',
+        'account_id',
         'kol_id',
         'month',
         'week',
@@ -40,6 +41,11 @@ class EndorsementPlan extends Model
     public function kol(): BelongsTo
     {
         return $this->belongsTo(KolProfile::class, 'kol_id');
+    }
+
+    public function account(): BelongsTo
+    {
+        return $this->belongsTo(PlatformAccount::class, 'account_id');
     }
 
     public function request(): BelongsTo

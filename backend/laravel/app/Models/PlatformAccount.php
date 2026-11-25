@@ -35,4 +35,14 @@ class PlatformAccount extends Model
     {
         return $this->hasMany(AccountSnapshot::class, 'account_id');
     }
+
+    public function endorsements(): HasMany
+    {
+        return $this->hasMany(EndorsementPlan::class, 'account_id');
+    }
+
+    public function kols(): HasMany
+    {
+        return $this->hasMany(KolProfile::class, 'account_id');
+    }
 }

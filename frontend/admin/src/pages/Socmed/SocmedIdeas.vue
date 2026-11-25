@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, reactive, onMounted } from 'vue'
+import { ref, reactive, computed, onMounted } from 'vue'
 import {
   Lightbulb,
   Plus,
@@ -17,6 +17,7 @@ import { socmedApi } from '../../services/socmedApi'
 const loading = ref(true)
 const ideas = ref<any[]>([])
 const pillars = ref<any[]>([])
+const accounts = ref<any[]>([])
 
 // Modal Buat Ide
 const showCreateModal = ref(false)
@@ -34,20 +35,28 @@ const convertTarget = ref<any>(null)
 const convertSubmitting = ref(false)
 const convertForm = reactive({
   platform: 'instagram',
+  account_id: '' as any,
   format: 'Reels',
   pillar_id: '' as any,
   deadline_at: new Date(Date.now() + 3 * 86400000).toISOString().substring(0, 16),
 })
 
+const filteredAccounts = computed(() => {
+  if (!convertForm.platform) return accounts.value
+  return accounts.value.filter(a => a.platform?.toLowerCase() === convertForm.platform.toLowerCase())
+})
+
 async function loadData() {
   loading.value = true
   try {
-    const [iRes, pRes] = await Promise.all([
+    const [iRes, pRes, aRes] = await Promise.all([
       socmedApi.getIdeas(),
-      socmedApi.getPillars()
+      socmedApi.getPillars(),
+      socmedApi.getAccounts().catch(() => [])
     ])
     ideas.value = iRes
     pillars.value = pRes
+    accounts.value = aRes || []
     if (pillars.value.length > 0) {
       convertForm.pillar_id = pillars.value[0].id
     }
@@ -271,6 +280,16 @@ onMounted(() => {
             <option value="instagram">Instagram</option>
             <option value="tiktok">TikTok</option>
             <option value="youtube">YouTube</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="block font-semibold mb-1">Target Akun Sosmed *</label>
+          <select v-model="convertForm.account_id" class="w-full bg-slate-50 p-2.5 rounded-xl border text-xs">
+            <option value="">-- Gunakan Akun Default Platform --</option>
+            <option v-for="acc in filteredAccounts" :key="acc.id" :value="acc.id">
+              {{ acc.account_name }} ({{ acc.account_handle }})
+            </option>
           </select>
         </div>
 

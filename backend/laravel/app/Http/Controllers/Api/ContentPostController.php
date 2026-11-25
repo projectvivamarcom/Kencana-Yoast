@@ -37,11 +37,17 @@ class ContentPostController extends Controller
             $query->where('tracking_status', $request->tracking_status);
         }
 
+        if ($request->filled('account_id') && $request->account_id !== 'all') {
+            $query->where('account_id', $request->account_id);
+        }
+
         if ($request->filled('search')) {
             $s = trim($request->search);
-            $query->whereHas('request', function ($q) use ($s) {
-                $q->where('title', 'like', "%{$s}%");
-            })->orWhere('post_url', 'like', "%{$s}%");
+            $query->where(function ($sub) use ($s) {
+                $sub->whereHas('request', function ($q) use ($s) {
+                    $q->where('title', 'like', "%{$s}%");
+                })->orWhere('post_url', 'like', "%{$s}%");
+            });
         }
 
         $query->orderBy('posted_at', 'desc');
@@ -67,6 +73,7 @@ class ContentPostController extends Controller
             return [
                 'id' => $post->id,
                 'request_id' => $post->request_id,
+                'account_id' => $post->account_id,
                 'title' => $post->request?->title ?? '-',
                 'platform' => $post->platform,
                 'format' => $post->request?->format ?? '-',
@@ -92,9 +99,13 @@ class ContentPostController extends Controller
             ];
         });
 
+        $accounts = \App\Models\PlatformAccount::where('is_active', true)
+            ->get(['id', 'platform', 'account_name', 'account_handle']);
+
         return response()->json([
             'status' => 'success',
             'data' => $posts,
+            'available_accounts' => $accounts,
         ]);
     }
 
@@ -258,6 +269,9 @@ class ContentPostController extends Controller
                 'post' => [
                     'id' => $post->id,
                     'request_id' => $post->request_id,
+                    'account_id' => $post->account_id,
+                    'account_name' => $post->account?->account_name ?? 'Akun Resmi',
+                    'account_handle' => $post->account?->account_handle ?? '@kencana.id',
                     'title' => $post->request?->title,
                     'platform' => $post->platform,
                     'format' => $post->request?->format,

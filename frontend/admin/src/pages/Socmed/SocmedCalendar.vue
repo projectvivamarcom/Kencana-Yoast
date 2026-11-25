@@ -23,7 +23,9 @@ const currentMonth = ref(new Date().getMonth()) // 0 - 11
 const loading = ref(true)
 const calendarEvents = ref<any[]>([])
 const pillars = ref<any[]>([])
+const accounts = ref<any[]>([])
 const selectedPlatformFilter = ref('all')
+const selectedAccountFilter = ref('all')
 
 // Modal Detail Event
 const showEventModal = ref(false)
@@ -53,13 +55,17 @@ const daysOfWeek = ['Min', 'Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab']
 
 const currentMonthLabel = computed(() => `${monthNames[currentMonth.value]} ${currentYear.value}`)
 
-// Filter events by platform if set
+// Filter events by platform & account if set
 const filteredEvents = computed(() => {
-  if (selectedPlatformFilter.value === 'all') return calendarEvents.value
   return calendarEvents.value.filter(e => {
-    const pl = (e.platform || '').toLowerCase()
-    const title = (e.title || '').toLowerCase()
-    return pl.includes(selectedPlatformFilter.value) || title.includes(selectedPlatformFilter.value)
+    if (selectedPlatformFilter.value !== 'all') {
+      const pl = (e.platform || '').toLowerCase()
+      if (!pl.includes(selectedPlatformFilter.value.toLowerCase())) return false
+    }
+    if (selectedAccountFilter.value !== 'all') {
+      if (String(e.account_id) !== String(selectedAccountFilter.value)) return false
+    }
+    return true
   })
 })
 
@@ -104,12 +110,17 @@ async function loadCalendar() {
   try {
     const start = `${currentYear.value}-${String(currentMonth.value + 1).padStart(2, '0')}-01`
     const end = `${currentYear.value}-${String(currentMonth.value + 1).padStart(2, '0')}-31`
-    const [eventsRes, pillarsRes] = await Promise.all([
-      socmedApi.getCalendarEvents(start, end),
-      socmedApi.getPillars().catch(() => [])
+    const [eventsRes, pillarsRes, accountsRes] = await Promise.all([
+      socmedApi.getCalendarEvents(start, end, {
+        account_id: selectedAccountFilter.value !== 'all' ? selectedAccountFilter.value : undefined,
+        platform: selectedPlatformFilter.value !== 'all' ? selectedPlatformFilter.value : undefined
+      }),
+      socmedApi.getPillars().catch(() => []),
+      socmedApi.getAccounts().catch(() => [])
     ])
     calendarEvents.value = eventsRes || []
     pillars.value = pillarsRes || []
+    accounts.value = accountsRes || []
   } catch (e) {
     console.error('Failed to load calendar events:', e)
   } finally {
@@ -280,6 +291,20 @@ onMounted(() => {
         >
           YouTube
         </button>
+
+        <div class="h-4 w-px bg-slate-200 dark:bg-slate-700 mx-1"></div>
+
+        <!-- Multi-Account Filter -->
+        <select
+          v-model="selectedAccountFilter"
+          @change="loadCalendar"
+          class="bg-slate-50 dark:bg-slate-800 text-xs px-2.5 py-1 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 font-semibold cursor-pointer"
+        >
+          <option value="all">Semua Akun</option>
+          <option v-for="acc in accounts" :key="acc.id" :value="acc.id">
+            {{ acc.account_handle || acc.account_name }}
+          </option>
+        </select>
       </div>
 
       <!-- Legend -->
@@ -344,6 +369,7 @@ onMounted(() => {
               :title="ev.title"
             >
               <span class="font-bold mr-1">{{ ev.time || '' }}</span>
+              <span v-if="ev.account_handle" class="font-bold px-1 rounded bg-black/10 dark:bg-white/10 mr-1">{{ ev.account_handle }}</span>
               <span>{{ ev.title }}</span>
             </div>
           </div>
@@ -376,6 +402,10 @@ onMounted(() => {
             <div class="bg-slate-50 dark:bg-slate-800 p-2.5 rounded-xl">
               <span class="text-[10px] font-bold text-slate-400 block">Kategori / Platform:</span>
               <span class="font-semibold text-slate-800 dark:text-slate-200 capitalize">{{ selectedEvent.platform || selectedEvent.type || '-' }}</span>
+            </div>
+            <div v-if="selectedEvent.account_handle || selectedEvent.account_name" class="col-span-2 bg-blue-50/60 dark:bg-blue-950/30 p-2.5 rounded-xl border border-blue-200/50 dark:border-blue-800/50">
+              <span class="text-[10px] font-bold text-blue-600 dark:text-blue-400 block">Akun Target:</span>
+              <span class="font-bold text-blue-900 dark:text-blue-200">{{ selectedEvent.account_name }} ({{ selectedEvent.account_handle }})</span>
             </div>
           </div>
 

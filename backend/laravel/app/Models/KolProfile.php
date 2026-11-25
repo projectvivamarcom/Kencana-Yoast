@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class KolProfile extends Model
@@ -14,6 +15,7 @@ class KolProfile extends Model
         'name',
         'username',
         'platform',
+        'account_id',
         'profile_url',
         'category',
         'contact',
@@ -25,6 +27,11 @@ class KolProfile extends Model
     protected $casts = [
         'rating' => 'decimal:2',
     ];
+
+    public function account(): BelongsTo
+    {
+        return $this->belongsTo(PlatformAccount::class, 'account_id');
+    }
 
     public function endorsements(): HasMany
     {

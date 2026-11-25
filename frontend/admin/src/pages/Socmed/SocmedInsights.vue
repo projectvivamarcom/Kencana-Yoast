@@ -19,16 +19,20 @@ import {
   ChevronLeft,
   ChevronRight,
   ChevronsLeft,
-  ChevronsRight
+  ChevronsRight,
+  Download
 } from 'lucide-vue-next'
 import { socmedApi } from '../../services/socmedApi'
+import * as XLSX from 'xlsx'
 
 const loading = ref(true)
 const posts = ref<any[]>([])
+const accounts = ref<any[]>([])
 
 const filters = reactive({
   platform: 'all',
   tracking_status: 'all',
+  account_id: 'all',
   search: '',
   page: 1,
 })
@@ -48,12 +52,22 @@ const selectedInsight = ref<any>(null)
 const insightLoading = ref(false)
 const snapshotTriggering = ref(false)
 
+async function loadAccounts() {
+  try {
+    const res = await socmedApi.getAccounts()
+    accounts.value = res || []
+  } catch (e) {
+    console.error('Failed to load accounts:', e)
+  }
+}
+
 async function loadPosts() {
   loading.value = true
   try {
     const res = await socmedApi.getPosts({
       platform: filters.platform,
       tracking_status: filters.tracking_status,
+      account_id: filters.account_id !== 'all' ? filters.account_id : undefined,
       search: filters.search,
       page: filters.page,
     })
@@ -85,7 +99,7 @@ function goToPage(page: number) {
 }
 
 watch(
-  () => [filters.platform, filters.tracking_status],
+  () => [filters.platform, filters.tracking_status, filters.account_id],
   () => {
     filters.page = 1
     loadPosts()
@@ -130,6 +144,52 @@ async function triggerSnapshot(postId: number) {
   }
 }
 
+function getBenchmarkBadge(er: number | string) {
+  const val = Number(er) || 0
+  if (val >= 10) {
+    return {
+      label: '🔥 Top Performer',
+      class: 'bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-950/40 dark:text-emerald-300 dark:border-emerald-800'
+    }
+  } else if (val >= 4) {
+    return {
+      label: '⭐ Good / Healthy',
+      class: 'bg-blue-50 text-blue-700 border-blue-200 dark:bg-blue-950/40 dark:text-blue-300 dark:border-blue-800'
+    }
+  } else {
+    return {
+      label: '⚠️ Perlu Optimasi',
+      class: 'bg-amber-50 text-amber-700 border-amber-200 dark:bg-amber-950/40 dark:text-amber-300 dark:border-amber-800'
+    }
+  }
+}
+
+function exportQuickExcel() {
+  const wb = XLSX.utils.book_new()
+  const data = posts.value.map(p => ({
+    'ID Post': p.id,
+    'Target Akun': p.account_handle || '-',
+    'Judul Postingan': p.title,
+    'Platform': p.platform,
+    'Format': p.format,
+    'Pillar': p.pillar,
+    'URL Post': p.post_url,
+    'Waktu Tayang': p.posted_at,
+    'Views': p.views,
+    'Reach': p.reach,
+    'Likes': p.likes,
+    'Comments': p.comments,
+    'Shares': p.shares,
+    'Saves': p.saves,
+    'Engagement Rate (%)': p.engagement_rate,
+    'Benchmark Performa': getBenchmarkBadge(p.engagement_rate).label,
+    'Status Tracking': p.tracking_status,
+  }))
+  const ws = XLSX.utils.json_to_sheet(data)
+  XLSX.utils.book_append_sheet(wb, ws, 'Insight Konten')
+  XLSX.writeFile(wb, `Insight_Konten_7Hari_Kencana_${new Date().toISOString().substring(0, 10)}.xlsx`)
+}
+
 function formatNumber(val: number) {
   return new Intl.NumberFormat('id-ID').format(val || 0)
 }
@@ -140,6 +200,7 @@ function formatDate(dateStr: string) {
 }
 
 onMounted(() => {
+  loadAccounts()
   loadPosts()
 })
 </script>
@@ -198,6 +259,17 @@ onMounted(() => {
       </select>
 
       <select
+        v-model="filters.account_id"
+        @change="loadPosts"
+        class="bg-slate-50 dark:bg-slate-800 text-xs px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 focus:outline-hidden"
+      >
+        <option value="all">Semua Akun Sosmed</option>
+        <option v-for="acc in accounts" :key="acc.id" :value="acc.id">
+          {{ acc.account_name }} ({{ acc.account_handle }})
+        </option>
+      </select>
+
+      <select
         v-model="filters.tracking_status"
         @change="loadPosts"
         class="bg-slate-50 dark:bg-slate-800 text-xs px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 focus:outline-hidden"
@@ -206,6 +278,15 @@ onMounted(() => {
         <option value="active">Sedang Aktif (7 Hari)</option>
         <option value="completed">Tracking Selesai (Final Terkunci)</option>
       </select>
+
+      <button
+        @click="exportQuickExcel"
+        class="flex items-center space-x-1.5 bg-emerald-600 hover:bg-emerald-700 text-white px-3.5 py-2 rounded-xl text-xs font-semibold shadow-xs transition cursor-pointer"
+        title="Download rekapan metriks insight ke Excel"
+      >
+        <Download class="w-3.5 h-3.5" />
+        <span>Export Excel</span>
+      </button>
     </div>
 
     <!-- Table of Published Posts -->
@@ -257,10 +338,14 @@ onMounted(() => {
                   >
                     {{ post.title }}
                   </h3>
-                  <a :href="post.post_url" target="_blank" class="text-[11px] text-slate-400 hover:text-rose-600 flex items-center space-x-1">
-                    <span>{{ post.account_handle }}</span>
-                    <ExternalLink class="w-3 h-3" />
-                  </a>
+                  <div class="flex items-center space-x-1.5 pt-0.5">
+                    <span class="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-bold bg-blue-50 dark:bg-blue-950/40 text-blue-700 dark:text-blue-300 border border-blue-200/50 dark:border-blue-900/40">
+                      {{ post.account_handle }}
+                    </span>
+                    <a :href="post.post_url" target="_blank" class="text-[11px] text-slate-400 hover:text-rose-600 flex items-center space-x-0.5">
+                      <ExternalLink class="w-3 h-3" />
+                    </a>
+                  </div>
                 </div>
               </td>
 
@@ -302,11 +387,19 @@ onMounted(() => {
                 {{ formatNumber(post.saves) }}
               </td>
 
-              <!-- Engagement Rate -->
+              <!-- Engagement Rate & Benchmark Evaluation -->
               <td class="p-3.5 text-right">
-                <span class="font-bold text-xs px-2 py-1 rounded-lg bg-rose-50 dark:bg-rose-950/40 text-rose-600 dark:text-rose-400 border border-rose-100 dark:border-rose-900/60">
-                  {{ post.engagement_rate }}%
-                </span>
+                <div class="flex flex-col items-end gap-1">
+                  <span class="font-bold text-xs px-2 py-0.5 rounded-lg bg-rose-50 dark:bg-rose-950/40 text-rose-600 dark:text-rose-400 border border-rose-100 dark:border-rose-900/60">
+                    {{ post.engagement_rate }}%
+                  </span>
+                  <span
+                    class="text-[9.5px] font-bold px-1.5 py-0.5 rounded-md border inline-flex items-center whitespace-nowrap"
+                    :class="getBenchmarkBadge(post.engagement_rate).class"
+                  >
+                    {{ getBenchmarkBadge(post.engagement_rate).label }}
+                  </span>
+                </div>
               </td>
 
               <!-- Actions -->
@@ -388,6 +481,9 @@ onMounted(() => {
             <div class="flex items-center space-x-2">
               <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-slate-100 text-slate-600">
                 {{ selectedInsight?.post?.platform }} • {{ selectedInsight?.post?.format }}
+              </span>
+              <span v-if="selectedInsight?.post?.account_handle" class="text-[10px] font-bold px-2 py-0.5 rounded bg-blue-50 text-blue-700 dark:bg-blue-950/40 dark:text-blue-300">
+                {{ selectedInsight?.post?.account_handle }}
               </span>
               <span v-if="selectedInsight?.benchmark?.is_top_performer" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-500 text-white flex items-center space-x-1">
                 <Award class="w-3 h-3" />

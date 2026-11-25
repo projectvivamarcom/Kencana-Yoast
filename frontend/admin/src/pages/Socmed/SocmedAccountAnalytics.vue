@@ -18,8 +18,10 @@ import { socmedApi } from '../../services/socmedApi'
 
 const loading = ref(true)
 const activePlatform = ref('instagram')
+const selectedAccountId = ref<number | null>(null)
 
 const analyticsData = ref<any>({
+  available_accounts: [],
   account: {},
   summary: {
     followers: 0,
@@ -51,8 +53,12 @@ async function loadAnalytics() {
   loading.value = true
   saveSuccess.value = false
   try {
-    const res = await socmedApi.getAccountAnalytics(activePlatform.value)
+    const res = await socmedApi.getAccountAnalytics(activePlatform.value, selectedAccountId.value || undefined)
     analyticsData.value = res
+    if (res.account?.id) {
+      selectedAccountId.value = res.account.id
+      activePlatform.value = res.account.platform
+    }
     evalText.value = res.notes?.evaluation || ''
     actionPlanText.value = res.notes?.action_plan || ''
   } catch (e) {
@@ -60,6 +66,16 @@ async function loadAnalytics() {
   } finally {
     loading.value = false
   }
+}
+
+function onAccountChange() {
+  loadAnalytics()
+}
+
+function switchPlatform(p: string) {
+  activePlatform.value = p
+  selectedAccountId.value = null
+  loadAnalytics()
 }
 
 async function saveEvaluationPlan() {
@@ -85,11 +101,6 @@ function formatNumber(val: number) {
   return new Intl.NumberFormat('id-ID').format(val || 0)
 }
 
-function switchPlatform(p: string) {
-  activePlatform.value = p
-  loadAnalytics()
-}
-
 onMounted(() => {
   loadAnalytics()
 })
@@ -105,29 +116,53 @@ onMounted(() => {
             <BarChart2 class="w-6 h-6" />
           </div>
           <div>
-            <h1 class="text-xl font-bold text-slate-900 dark:text-white">
-              Analytics Akun Sosial Media
+            <h1 class="text-xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
+              <span>Analytics Akun Sosial Media</span>
+              <span v-if="analyticsData.account?.account_handle" class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-rose-50 dark:bg-rose-950/50 text-[#E30613] border border-rose-200 dark:border-rose-800">
+                {{ analyticsData.account.account_handle }}
+              </span>
             </h1>
             <p class="text-xs text-slate-500 dark:text-slate-400">
-              Pertumbuhan followers, perbandingan periode (hari/minggu/bulan), performa pillar &amp; format, serta evaluasi analyst
+              Pertumbuhan followers, perbandingan periode (hari/minggu/bulan), performa pillar &amp; format, serta evaluasi per akun
             </p>
           </div>
         </div>
       </div>
 
-      <!-- Platform Tabs -->
-      <div class="flex items-center p-1 bg-slate-100 dark:bg-slate-800 rounded-xl border border-slate-200/60 dark:border-slate-700">
-        <button
-          v-for="plat in ['instagram', 'tiktok', 'youtube']"
-          :key="plat"
-          @click="switchPlatform(plat)"
-          class="px-4 py-1.5 rounded-lg text-xs font-semibold capitalize transition-all"
-          :class="activePlatform === plat 
-            ? 'bg-white dark:bg-slate-900 text-rose-600 dark:text-rose-400 shadow-xs font-bold' 
-            : 'text-slate-600 dark:text-slate-400 hover:text-slate-900'"
-        >
-          {{ plat }}
-        </button>
+      <!-- Controls: Account Selector & Platform Tabs -->
+      <div class="flex items-center gap-3 flex-wrap">
+        <!-- Multi-Account Selector -->
+        <div class="flex items-center gap-2 bg-slate-50 dark:bg-slate-800 px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 text-xs">
+          <span class="font-bold text-slate-400 uppercase text-[10px] tracking-wider">Pilih Akun:</span>
+          <select
+            v-model="selectedAccountId"
+            @change="onAccountChange"
+            class="font-bold text-slate-800 dark:text-slate-100 bg-transparent focus:outline-none cursor-pointer"
+          >
+            <option
+              v-for="acc in analyticsData.available_accounts || []"
+              :key="acc.id"
+              :value="acc.id"
+            >
+              {{ acc.account_name }} ({{ acc.account_handle }}) [{{ acc.platform }}]
+            </option>
+          </select>
+        </div>
+
+        <!-- Platform Tabs -->
+        <div class="flex items-center p-1 bg-slate-100 dark:bg-slate-800 rounded-xl border border-slate-200/60 dark:border-slate-700">
+          <button
+            v-for="plat in ['instagram', 'tiktok', 'youtube']"
+            :key="plat"
+            @click="switchPlatform(plat)"
+            class="px-3.5 py-1.5 rounded-lg text-xs font-semibold capitalize transition-all"
+            :class="activePlatform === plat 
+              ? 'bg-white dark:bg-slate-900 text-rose-600 dark:text-rose-400 shadow-xs font-bold' 
+              : 'text-slate-600 dark:text-slate-400 hover:text-slate-900'"
+          >
+            {{ plat }}
+          </button>
+        </div>
       </div>
     </div>
 

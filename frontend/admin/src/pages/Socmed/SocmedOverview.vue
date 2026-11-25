@@ -26,6 +26,7 @@ const authStore = useAuthStore()
 
 const loading = ref(true)
 const selectedMonth = ref(new Date().toISOString().substring(0, 7))
+const selectedAccountId = ref('all')
 const logsExpanded = ref(false)
 
 // Canvas Refs
@@ -75,7 +76,10 @@ const grandTotalPlatformViews = computed(() => {
 async function loadData() {
   loading.value = true
   try {
-    const res = await socmedApi.getOverview(selectedMonth.value)
+    const res = await socmedApi.getOverview(
+      selectedMonth.value,
+      selectedAccountId.value !== 'all' ? selectedAccountId.value : undefined
+    )
     stats.value = res
     await nextTick()
     renderCharts()
@@ -300,7 +304,26 @@ onBeforeUnmount(() => {
         </p>
       </div>
 
-      <div class="flex items-center gap-2">
+      <div class="flex items-center gap-2 flex-wrap">
+        <!-- Multi-Account Filter -->
+        <div class="flex items-center gap-1.5 bg-slate-50 dark:bg-slate-800 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700">
+          <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Akun:</span>
+          <select
+            v-model="selectedAccountId"
+            @change="loadData"
+            class="bg-transparent text-xs font-semibold text-slate-700 dark:text-slate-200 focus:outline-hidden cursor-pointer"
+          >
+            <option value="all">Semua Akun (Konsolidasi)</option>
+            <option
+              v-for="acc in stats.available_accounts || []"
+              :key="acc.id"
+              :value="acc.id"
+            >
+              {{ acc.account_handle || acc.account_name }} ({{ acc.platform }})
+            </option>
+          </select>
+        </div>
+
         <div class="flex items-center gap-2 bg-slate-50 dark:bg-slate-800 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700">
           <Calendar class="w-4 h-4 text-slate-400" />
           <input

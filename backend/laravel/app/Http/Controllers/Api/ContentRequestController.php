@@ -24,11 +24,16 @@ class ContentRequestController extends Controller
      */
     public function index(Request $request): JsonResponse
     {
-        $query = ContentRequest::with(['pillar', 'creator', 'assignee', 'references', 'post.latestSnapshot']);
+        $query = ContentRequest::with(['pillar', 'creator', 'assignee', 'account', 'references', 'post.latestSnapshot']);
 
         // Filter: Tipe (organik / paid)
         if ($request->filled('content_type') && $request->content_type !== 'all') {
             $query->where('content_type', $request->content_type);
+        }
+
+        // Filter: Account ID (Multi-Akun)
+        if ($request->filled('account_id') && $request->account_id !== 'all') {
+            $query->where('account_id', $request->account_id);
         }
 
         // Filter: Platform
@@ -96,6 +101,7 @@ class ContentRequestController extends Controller
             // Tahap 1
             'content_type' => ['required', Rule::in(['organik', 'paid'])],
             'platform' => ['required', Rule::in(['instagram', 'tiktok', 'youtube', 'linkedin'])],
+            'account_id' => ['nullable', 'exists:platform_accounts,id'],
             'pillar_id' => ['nullable', 'exists:content_pillars,id'],
 
             // Tahap 2 (Organik)
@@ -124,6 +130,7 @@ class ContentRequestController extends Controller
             $contentRequest = ContentRequest::create([
                 'content_type' => $validated['content_type'],
                 'platform' => $validated['platform'],
+                'account_id' => $validated['account_id'] ?? null,
                 'pillar_id' => $validated['pillar_id'] ?? null,
                 'title' => $validated['title'],
                 'brief' => $validated['brief'],
@@ -201,6 +208,7 @@ class ContentRequestController extends Controller
             'pillar',
             'creator',
             'assignee',
+            'account',
             'references',
             'statusLogs.user',
             'post.latestSnapshot',
@@ -224,6 +232,7 @@ class ContentRequestController extends Controller
         $validated = $request->validate([
             'content_type' => ['sometimes', Rule::in(['organik', 'paid'])],
             'platform' => ['sometimes', Rule::in(['instagram', 'tiktok', 'youtube', 'linkedin'])],
+            'account_id' => ['nullable', 'exists:platform_accounts,id'],
             'title' => ['sometimes', 'string', 'max:255'],
             'brief' => ['sometimes', 'string'],
             'objective' => ['sometimes', 'string'],
@@ -242,6 +251,10 @@ class ContentRequestController extends Controller
             'cover_ref_url' => ['nullable', 'string'],
             'references' => ['nullable', 'array'],
         ]);
+
+        if (array_key_exists('account_id', $validated)) {
+            $validated['account_id'] = !empty($validated['account_id']) ? (int)$validated['account_id'] : null;
+        }
 
         if (array_key_exists('pillar_id', $validated)) {
             $validated['pillar_id'] = !empty($validated['pillar_id']) ? $validated['pillar_id'] : null;

@@ -24,6 +24,8 @@ import { socmedApi } from '../../services/socmedApi'
 import * as XLSX from 'xlsx'
 
 const currentMonth = ref(new Date().toISOString().substring(0, 7))
+const selectedAccountId = ref<string | number>('all')
+const accounts = ref<any[]>([])
 const activeTab = ref<'executive' | 'tabular'>('executive')
 const loading = ref(true)
 
@@ -32,6 +34,15 @@ const requests = ref<any[]>([])
 const posts = ref<any[]>([])
 const endorsements = ref<any[]>([])
 const accountAnalytics = ref<any>(null)
+
+async function loadAccounts() {
+  try {
+    const res = await socmedApi.getAccounts()
+    accounts.value = res || []
+  } catch (e) {
+    console.error('Failed to load accounts in reports:', e)
+  }
+}
 
 const formattedMonthName = computed(() => {
   if (!currentMonth.value) return ''
@@ -54,12 +65,19 @@ const printDate = computed(() => {
 async function loadReportData() {
   loading.value = true
   try {
+    const isFiltered = selectedAccountId.value !== 'all'
+    const reqPostParams: any = { per_page: 100 }
+    if (isFiltered) reqPostParams.account_id = selectedAccountId.value
+
+    const endParams: any = { month: currentMonth.value }
+    if (isFiltered) endParams.account_id = selectedAccountId.value
+
     const [ovRes, reqRes, postRes, endRes, accRes] = await Promise.all([
-      socmedApi.getOverview(currentMonth.value),
-      socmedApi.getRequests({ per_page: 100 }),
-      socmedApi.getPosts({ per_page: 100 }),
-      socmedApi.getEndorsements({ month: currentMonth.value }),
-      socmedApi.getAccountAnalytics('instagram').catch(() => null)
+      socmedApi.getOverview(currentMonth.value, isFiltered ? selectedAccountId.value : undefined),
+      socmedApi.getRequests(reqPostParams),
+      socmedApi.getPosts(reqPostParams),
+      socmedApi.getEndorsements(endParams),
+      socmedApi.getAccountAnalytics('instagram', isFiltered ? selectedAccountId.value : undefined).catch(() => null)
     ])
     overview.value = ovRes
     requests.value = reqRes.data || []
@@ -79,6 +97,7 @@ function exportExcel() {
   // Sheet 1: Content Planning Requests
   const reqData = requests.value.map(r => ({
     'ID': r.id,
+    'Target Akun': r.account ? `${r.account.account_name} (${r.account.account_handle})` : '-',
     'Tipe': r.content_type,
     'Platform': r.platform,
     'Pillar': r.pillar?.name || '-',
@@ -95,6 +114,7 @@ function exportExcel() {
   // Sheet 2: Posting & Insight 7 Hari
   const postData = posts.value.map(p => ({
     'Post ID': p.id,
+    'Target Akun': p.account ? `${p.account.account_name} (${p.account.account_handle})` : '-',
     'Judul': p.title,
     'Platform': p.platform,
     'URL': p.post_url,
@@ -114,6 +134,7 @@ function exportExcel() {
   // Sheet 3: Endorsement Paid
   const endData = endorsements.value.map(e => ({
     'ID': e.id,
+    'Target Akun': e.account ? `${e.account.account_name} (${e.account.account_handle})` : '-',
     'KOL': e.kol?.name,
     'Username': e.kol?.username,
     'Kategori': e.product_category,
@@ -125,7 +146,9 @@ function exportExcel() {
   const ws3 = XLSX.utils.json_to_sheet(endData)
   XLSX.utils.book_append_sheet(wb, ws3, 'Endorsement KOL')
 
-  XLSX.writeFile(wb, `Laporan_Sosmed_Kencana_${currentMonth.value}.xlsx`)
+  const selectedAcc = accounts.value.find(a => a.id === selectedAccountId.value)
+  const accSlug = selectedAcc ? `_${selectedAcc.account_handle.replace('@', '')}` : '_SemuaAkun'
+  XLSX.writeFile(wb, `Laporan_Sosmed_Kencana${accSlug}_${currentMonth.value}.xlsx`)
 }
 
 function printExecutivePdf() {
@@ -144,6 +167,7 @@ function formatNumber(val: number) {
 }
 
 onMounted(() => {
+  loadAccounts()
   loadReportData()
 })
 </script>
@@ -173,6 +197,18 @@ onMounted(() => {
 
       <!-- Controls & Actions -->
       <div class="flex flex-wrap items-center gap-2">
+        <!-- Filter Akun Sosmed -->
+        <select
+          v-model="selectedAccountId"
+          @change="loadReportData"
+          class="bg-slate-50 dark:bg-slate-800 text-xs px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 focus:outline-hidden"
+        >
+          <option value="all">Semua Akun Sosmed (Konsolidasi)</option>
+          <option v-for="acc in accounts" :key="acc.id" :value="acc.id">
+            {{ acc.account_name }} ({{ acc.account_handle }})
+          </option>
+        </select>
+
         <div class="flex items-center gap-1.5 bg-slate-50 dark:bg-slate-800 px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700">
           <Calendar class="w-4 h-4 text-slate-400" />
           <input
@@ -186,7 +222,7 @@ onMounted(() => {
         <button
           @click="exportExcel"
           class="flex items-center space-x-1.5 bg-emerald-600 hover:bg-emerald-700 text-white px-3.5 py-2 rounded-xl text-xs font-semibold shadow-xs transition cursor-pointer"
-          title="Ekspor spreadsheet mentah"
+          title="Ekspor spreadsheet mentah dengan kolom akun target"
         >
           <Download class="w-4 h-4" />
           <span>Export Excel</span>
@@ -470,6 +506,7 @@ onMounted(() => {
             <thead class="bg-slate-50 dark:bg-slate-800 font-semibold border-b border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300">
               <tr>
                 <th class="p-3">Judul Konten</th>
+                <th class="p-3">Target Akun</th>
                 <th class="p-3">Platform</th>
                 <th class="p-3">Pillar</th>
                 <th class="p-3 text-right">Views</th>
@@ -484,6 +521,12 @@ onMounted(() => {
             <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
               <tr v-for="p in posts" :key="p.id" class="hover:bg-slate-50/50 dark:hover:bg-slate-800/40 transition">
                 <td class="p-3 font-semibold text-slate-900 dark:text-white max-w-xs truncate">{{ p.title }}</td>
+                <td class="p-3">
+                  <span v-if="p.account" class="text-[11px] font-semibold text-purple-600 dark:text-purple-400">
+                    {{ p.account.account_handle }}
+                  </span>
+                  <span v-else class="text-slate-400">-</span>
+                </td>
                 <td class="p-3 capitalize">{{ p.platform }}</td>
                 <td class="p-3">{{ p.pillar }}</td>
                 <td class="p-3 text-right font-bold">{{ formatNumber(p.views) }}</td>
@@ -513,6 +556,7 @@ onMounted(() => {
             <thead class="bg-slate-50 dark:bg-slate-800 font-semibold border-b border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300">
               <tr>
                 <th class="p-3">Nama KOL</th>
+                <th class="p-3">Target Akun</th>
                 <th class="p-3">Username</th>
                 <th class="p-3">Kategori Produk</th>
                 <th class="p-3 text-right">Nilai Kontrak</th>
@@ -524,6 +568,12 @@ onMounted(() => {
             <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
               <tr v-for="e in endorsements" :key="e.id" class="hover:bg-slate-50/50 dark:hover:bg-slate-800/40 transition">
                 <td class="p-3 font-semibold text-slate-900 dark:text-white">{{ e.kol?.name || '-' }}</td>
+                <td class="p-3">
+                  <span v-if="e.account" class="text-[11px] font-semibold text-blue-600 dark:text-blue-400">
+                    {{ e.account.account_handle }}
+                  </span>
+                  <span v-else class="text-slate-400">-</span>
+                </td>
                 <td class="p-3 text-rose-600">{{ e.kol?.username || '-' }}</td>
                 <td class="p-3">{{ e.product_category }}</td>
                 <td class="p-3 text-right font-mono">{{ formatCurrency(e.rate) }}</td>
@@ -543,22 +593,24 @@ onMounted(() => {
   </div>
 </template>
 
-<style scoped>
+<style>
 @media print {
   /* Set A4 page printing */
   @page {
     size: A4 portrait;
-    margin: 15mm 15mm 15mm 15mm;
+    margin: 10mm 12mm 10mm 12mm;
   }
 
   body {
     background-color: #FFFFFF !important;
     color: #0F172A !important;
     font-size: 11pt;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
   }
 
   /* Hide UI elements not meant for printed memo */
-  header, nav, aside, .print\:hidden {
+  header, nav, aside, .print\:hidden, [role="navigation"] {
     display: none !important;
   }
 
@@ -568,6 +620,7 @@ onMounted(() => {
     box-shadow: none !important;
     width: 100% !important;
     max-width: 100% !important;
+    margin: 0 !important;
   }
 
   /* Prevent page breaks inside cards & tables */

@@ -26,10 +26,12 @@ const router = useRouter()
 
 const loading = ref(true)
 const kols = ref<any[]>([])
+const accounts = ref<any[]>([])
 
 const filters = reactive({
   platform: 'all',
   category: 'all',
+  account_id: 'all',
   search: '',
   page: 1,
 })
@@ -50,6 +52,7 @@ const kolForm = reactive({
   name: '',
   username: '',
   platform: 'instagram',
+  account_id: '' as any,
   profile_url: '',
   category: 'Arsitektur & Konstruksi',
   contact: '',
@@ -66,6 +69,7 @@ const editForm = reactive({
   name: '',
   username: '',
   platform: 'instagram',
+  account_id: '' as any,
   profile_url: '',
   category: 'Arsitektur & Konstruksi',
   contact: '',
@@ -73,6 +77,23 @@ const editForm = reactive({
   notes: '',
   rating: 5.0,
 })
+
+async function loadAccounts() {
+  try {
+    const res = await socmedApi.getAccounts()
+    accounts.value = res || []
+  } catch (e) {
+    console.error('Failed to load accounts:', e)
+  }
+}
+
+function getUniqueAccounts(endorsements: any[] = []) {
+  const set = new Set<string>()
+  endorsements.forEach(e => {
+    if (e.account?.account_handle) set.add(e.account.account_handle)
+  })
+  return Array.from(set)
+}
 
 async function loadKols() {
   loading.value = true
@@ -106,7 +127,7 @@ function goToPage(page: number) {
 }
 
 watch(
-  () => [filters.platform, filters.category],
+  () => [filters.platform, filters.category, filters.account_id],
   () => {
     filters.page = 1
     loadKols()
@@ -128,6 +149,7 @@ watch(
 function openCreate() {
   kolForm.name = ''
   kolForm.username = ''
+  kolForm.account_id = ''
   kolForm.profile_url = ''
   kolForm.contact = ''
   kolForm.payment_account = ''
@@ -158,6 +180,7 @@ function openEdit(kol: any) {
   editForm.name = kol.name
   editForm.username = kol.username
   editForm.platform = kol.platform
+  editForm.account_id = kol.account_id || ''
   editForm.profile_url = kol.profile_url || ''
   editForm.category = kol.category || 'Arsitektur & Konstruksi'
   editForm.contact = kol.contact || ''
@@ -204,6 +227,7 @@ function createContractForKol(kol: any) {
 }
 
 onMounted(() => {
+  loadAccounts()
   loadKols()
 })
 </script>
@@ -273,9 +297,20 @@ onMounted(() => {
         <option value="Teknik">Edukasi Teknik & Sipil</option>
         <option value="Lifestyle">Lifestyle & Konten Kreator</option>
       </select>
+
+      <select
+        v-model="filters.account_id"
+        @change="loadKols"
+        class="bg-slate-50 dark:bg-slate-800 text-xs px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 focus:outline-none"
+      >
+        <option value="all">Semua Akun Kencana</option>
+        <option v-for="acc in accounts" :key="acc.id" :value="acc.id">
+          {{ acc.account_name }} ({{ acc.account_handle }})
+        </option>
+      </select>
     </div>
 
-    <!-- KOL Cards Grid -->
+    <!-- KOL Data Table (Compact & Space-Saving) -->
     <div v-if="loading" class="p-12 text-center text-xs text-slate-400 bg-white dark:bg-slate-900 rounded-2xl border">
       Memuat direktori KOL...
     </div>
@@ -284,98 +319,146 @@ onMounted(() => {
       Belum ada data KOL yang terdaftar.
     </div>
 
-    <div v-else class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-      <div
-        v-for="kol in kols"
-        :key="kol.id"
-        class="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs flex flex-col justify-between space-y-4 hover:shadow-md transition-all"
-      >
-        <div class="space-y-3">
-          <div class="flex items-center justify-between">
-            <span class="text-[10px] font-bold uppercase px-2.5 py-0.5 rounded-full bg-purple-50 text-purple-700 dark:bg-purple-950/40 dark:text-purple-300">
-              {{ kol.platform }}
-            </span>
-            <div class="flex items-center space-x-1 text-amber-500 font-bold text-xs">
-              <Star class="w-3.5 h-3.5 fill-amber-500" />
-              <span>{{ kol.rating ? Number(kol.rating).toFixed(1) : '5.0' }}</span>
-            </div>
-          </div>
-
-          <div>
-            <h3 class="font-bold text-sm text-slate-900 dark:text-white line-clamp-1">
-              {{ kol.name }}
-            </h3>
-            <a
-              :href="kol.profile_url || `https://${kol.platform}.com/${kol.username}`"
-              target="_blank"
-              class="text-xs text-purple-600 dark:text-purple-400 font-medium hover:underline inline-flex items-center space-x-1 mt-0.5"
+    <div v-else class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs overflow-hidden">
+      <div class="overflow-x-auto">
+        <table class="w-full text-left text-xs text-slate-600 dark:text-slate-300">
+          <thead class="bg-slate-50 dark:bg-slate-800/80 text-slate-500 font-semibold border-b border-slate-200 dark:border-slate-700">
+            <tr>
+              <th class="p-3.5">Influencer / KOL</th>
+              <th class="p-3.5">Platform</th>
+              <th class="p-3.5">Niche / Kategori</th>
+              <th class="p-3.5">Akun Target Kencana</th>
+              <th class="p-3.5">Kontak &amp; WhatsApp</th>
+              <th class="p-3.5 text-center">Rating</th>
+              <th class="p-3.5">Info Rekening</th>
+              <th class="p-3.5 text-right">Aksi</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+            <tr
+              v-for="kol in kols"
+              :key="kol.id"
+              class="hover:bg-slate-50/70 dark:hover:bg-slate-800/40 transition"
             >
-              <span>@{{ kol.username }}</span>
-              <ExternalLink class="w-3 h-3" />
-            </a>
-          </div>
+              <!-- KOL & Username -->
+              <td class="p-3.5">
+                <div class="flex items-center space-x-2.5">
+                  <div class="w-8 h-8 rounded-full bg-purple-50 dark:bg-purple-950/40 text-purple-600 font-extrabold flex items-center justify-center text-xs uppercase border border-purple-200/60 dark:border-purple-800 shrink-0">
+                    {{ kol.name ? kol.name.substring(0, 2) : 'KL' }}
+                  </div>
+                  <div>
+                    <span class="font-bold text-slate-900 dark:text-white block">{{ kol.name }}</span>
+                    <a
+                      :href="kol.profile_url || `https://${kol.platform}.com/${kol.username}`"
+                      target="_blank"
+                      class="text-[11px] text-purple-600 dark:text-purple-400 font-medium hover:underline inline-flex items-center space-x-1"
+                    >
+                      <span>@{{ kol.username }}</span>
+                      <ExternalLink class="w-2.5 h-2.5" />
+                    </a>
+                  </div>
+                </div>
+              </td>
 
-          <!-- Niche Badge -->
-          <div class="flex items-center space-x-1.5 text-xs text-slate-500">
-            <Tag class="w-3.5 h-3.5 text-slate-400 shrink-0" />
-            <span class="truncate">{{ kol.category || 'Konstruksi & Baja Ringan' }}</span>
-          </div>
+              <!-- Platform -->
+              <td class="p-3.5">
+                <span class="text-[10px] font-bold uppercase px-2.5 py-0.5 rounded-full bg-purple-50 text-purple-700 dark:bg-purple-950/40 dark:text-purple-300">
+                  {{ kol.platform }}
+                </span>
+              </td>
 
-          <!-- Contact WhatsApp / Phone -->
-          <div v-if="kol.contact" class="flex items-center justify-between text-xs text-slate-600 dark:text-slate-300 bg-slate-50 dark:bg-slate-800/60 p-2 rounded-xl">
-            <div class="flex items-center space-x-1.5 truncate">
-              <Phone class="w-3.5 h-3.5 text-emerald-600 shrink-0" />
-              <span class="font-mono text-[11px] truncate">{{ kol.contact }}</span>
-            </div>
-            <a
-              v-if="kol.contact.replace(/\D/g, '')"
-              :href="`https://wa.me/${kol.contact.replace(/\D/g, '').replace(/^0/, '62')}`"
-              target="_blank"
-              class="text-emerald-600 font-bold text-[11px] hover:underline flex items-center space-x-1"
-            >
-              <MessageCircle class="w-3 h-3" />
-              <span>Chat</span>
-            </a>
-          </div>
+              <!-- Niche -->
+              <td class="p-3.5">
+                <div class="flex items-center space-x-1 text-slate-700 dark:text-slate-300">
+                  <Tag class="w-3 h-3 text-slate-400 shrink-0" />
+                  <span class="truncate max-w-[140px]">{{ kol.category || 'Konstruksi & Baja Ringan' }}</span>
+                </div>
+              </td>
 
-          <!-- Rekening Transfer / Bank -->
-          <div v-if="kol.payment_account" class="flex items-center space-x-1.5 text-[11px] text-slate-500">
-            <CreditCard class="w-3.5 h-3.5 text-slate-400 shrink-0" />
-            <span class="truncate font-mono">{{ kol.payment_account }}</span>
-          </div>
+              <!-- Account association -->
+              <td class="p-3.5">
+                <div v-if="kol.account">
+                  <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-blue-50 text-blue-700 dark:bg-blue-950/40 dark:text-blue-300 border border-blue-200/60 dark:border-blue-800">
+                    {{ kol.account.account_handle }}
+                  </span>
+                </div>
+                <div v-else-if="kol.endorsements && kol.endorsements.length > 0" class="flex flex-wrap items-center gap-1">
+                  <span
+                    v-for="h in getUniqueAccounts(kol.endorsements)"
+                    :key="h"
+                    class="text-[9px] font-semibold px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300"
+                  >
+                    {{ h }}
+                  </span>
+                </div>
+                <div v-else class="text-slate-400 text-[11px]">-</div>
+              </td>
 
-          <!-- Notes -->
-          <p v-if="kol.notes" class="text-[11px] text-slate-400 line-clamp-2 italic">
-            "{{ kol.notes }}"
-          </p>
-        </div>
+              <!-- Contact -->
+              <td class="p-3.5">
+                <div v-if="kol.contact" class="flex items-center space-x-2">
+                  <span class="font-mono text-[11px] text-slate-700 dark:text-slate-300">{{ kol.contact }}</span>
+                  <a
+                    v-if="kol.contact.replace(/\D/g, '')"
+                    :href="`https://wa.me/${kol.contact.replace(/\D/g, '').replace(/^0/, '62')}`"
+                    target="_blank"
+                    class="inline-flex items-center space-x-0.5 text-emerald-600 hover:text-emerald-700 font-bold text-[10px] bg-emerald-50 dark:bg-emerald-950/40 px-1.5 py-0.5 rounded"
+                    title="Kirim Chat WhatsApp"
+                  >
+                    <MessageCircle class="w-2.5 h-2.5" />
+                    <span>WA</span>
+                  </a>
+                </div>
+                <span v-else class="text-slate-400 text-[11px]">-</span>
+              </td>
 
-        <!-- Action Buttons -->
-        <div class="pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2">
-          <button
-            @click="createContractForKol(kol)"
-            class="flex-1 flex items-center justify-center space-x-1.5 bg-purple-50 hover:bg-purple-100 dark:bg-purple-950/40 text-purple-700 dark:text-purple-300 py-1.5 px-3 rounded-xl font-bold text-xs transition"
-          >
-            <FileCheck2 class="w-3.5 h-3.5" />
-            <span>Buat Kontrak</span>
-          </button>
+              <!-- Rating -->
+              <td class="p-3.5 text-center">
+                <div class="inline-flex items-center space-x-1 text-amber-500 font-bold text-xs bg-amber-50 dark:bg-amber-950/40 px-2 py-0.5 rounded-full">
+                  <Star class="w-3 h-3 fill-amber-500" />
+                  <span>{{ kol.rating ? Number(kol.rating).toFixed(1) : '5.0' }}</span>
+                </div>
+              </td>
 
-          <button
-            @click="openEdit(kol)"
-            class="p-2 rounded-xl text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800 transition"
-            title="Edit Profil KOL"
-          >
-            <Edit class="w-3.5 h-3.5" />
-          </button>
+              <!-- Payment Account -->
+              <td class="p-3.5">
+                <div v-if="kol.payment_account" class="flex items-center space-x-1 text-[11px] text-slate-600 dark:text-slate-400">
+                  <CreditCard class="w-3 h-3 text-slate-400 shrink-0" />
+                  <span class="truncate max-w-[130px] font-mono">{{ kol.payment_account }}</span>
+                </div>
+                <span v-else class="text-slate-400 text-[11px]">-</span>
+              </td>
 
-          <button
-            @click="handleDelete(kol)"
-            class="p-2 rounded-xl text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-950/40 transition"
-            title="Hapus KOL"
-          >
-            <Trash2 class="w-3.5 h-3.5" />
-          </button>
-        </div>
+              <!-- Action buttons -->
+              <td class="p-3.5 text-right whitespace-nowrap space-x-1">
+                <button
+                  @click="createContractForKol(kol)"
+                  class="inline-flex items-center space-x-1 bg-purple-50 hover:bg-purple-100 dark:bg-purple-950/40 text-purple-700 dark:text-purple-300 py-1 px-2.5 rounded-lg font-bold text-[11px] transition cursor-pointer"
+                  title="Buat Kontrak Endorsement"
+                >
+                  <FileCheck2 class="w-3 h-3" />
+                  <span>+ Kontrak</span>
+                </button>
+
+                <button
+                  @click="openEdit(kol)"
+                  class="p-1.5 rounded-lg text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800 transition cursor-pointer"
+                  title="Edit Profil KOL"
+                >
+                  <Edit class="w-3.5 h-3.5" />
+                </button>
+
+                <button
+                  @click="handleDelete(kol)"
+                  class="p-1.5 rounded-lg text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-950/40 transition cursor-pointer"
+                  title="Hapus KOL"
+                >
+                  <Trash2 class="w-3.5 h-3.5" />
+                </button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
       </div>
     </div>
 
@@ -468,6 +551,16 @@ onMounted(() => {
             <input v-model="kolForm.category" type="text" placeholder="Mis. Arsitektur, Tukang Baja Ringan" class="w-full bg-slate-50 p-2 rounded-lg border text-xs" />
           </div>
 
+          <div>
+            <label class="block text-slate-700 font-bold mb-1">Target Akun Kencana (Opsional)</label>
+            <select v-model="kolForm.account_id" class="w-full bg-slate-50 p-2 rounded-lg border text-xs">
+              <option value="">-- Multi-Akun / Umum --</option>
+              <option v-for="acc in accounts" :key="acc.id" :value="acc.id">
+                {{ acc.account_name }} ({{ acc.account_handle }}) &bull; {{ acc.platform }}
+              </option>
+            </select>
+          </div>
+
           <div class="grid grid-cols-2 gap-3">
             <div>
               <label class="block text-slate-700 font-bold mb-1">Kontak WhatsApp</label>
@@ -531,6 +624,16 @@ onMounted(() => {
           <div>
             <label class="block text-slate-700 font-bold mb-1">Kategori / Niche</label>
             <input v-model="editForm.category" type="text" class="w-full bg-slate-50 p-2 rounded-lg border text-xs" />
+          </div>
+
+          <div>
+            <label class="block text-slate-700 font-bold mb-1">Target Akun Kencana (Opsional)</label>
+            <select v-model="editForm.account_id" class="w-full bg-slate-50 p-2 rounded-lg border text-xs">
+              <option value="">-- Multi-Akun / Umum --</option>
+              <option v-for="acc in accounts" :key="acc.id" :value="acc.id">
+                {{ acc.account_name }} ({{ acc.account_handle }}) &bull; {{ acc.platform }}
+              </option>
+            </select>
           </div>
 
           <div class="grid grid-cols-2 gap-3">

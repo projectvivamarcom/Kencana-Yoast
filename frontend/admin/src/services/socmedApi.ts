@@ -2,8 +2,8 @@ import { laravelClient } from './http/laravelClient'
 
 export const socmedApi = {
   // 1. Overview & Quota
-  async getOverview(month?: string) {
-    const res = await laravelClient.get('/admin/socmed/overview', { params: { month } })
+  async getOverview(month?: string, account_id?: number | string) {
+    const res = await laravelClient.get('/admin/socmed/overview', { params: { month, account_id } })
     return res.data.data
   },
 
@@ -95,8 +95,8 @@ export const socmedApi = {
   },
 
   // 4. Account Analytics
-  async getAccountAnalytics(platform: string = 'instagram') {
-    const res = await laravelClient.get('/admin/socmed/analytics/account', { params: { platform } })
+  async getAccountAnalytics(platform: string = 'instagram', account_id?: number | string) {
+    const res = await laravelClient.get('/admin/socmed/analytics/account', { params: { platform, account_id } })
     return res.data.data
   },
 
@@ -143,6 +143,11 @@ export const socmedApi = {
 
   async createEndorsement(payload: any) {
     const res = await laravelClient.post('/admin/socmed/endorsements', payload)
+    return res.data
+  },
+
+  async updateEndorsement(id: number | string, payload: any) {
+    const res = await laravelClient.put(`/admin/socmed/endorsements/${id}`, payload)
     return res.data
   },
 
@@ -283,8 +288,8 @@ export const socmedApi = {
     return res.data
   },
 
-  async getCalendarEvents(start?: string, end?: string) {
-    const res = await laravelClient.get('/admin/socmed/calendar', { params: { start, end } })
+  async getCalendarEvents(start?: string, end?: string, extraParams: any = {}) {
+    const res = await laravelClient.get('/admin/socmed/calendar', { params: { start, end, ...extraParams } })
     return res.data.data
   },
 

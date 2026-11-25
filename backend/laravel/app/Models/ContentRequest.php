@@ -16,6 +16,7 @@ class ContentRequest extends Model
         'content_type',
         'title',
         'platform',
+        'account_id',
         'pillar_id',
         'target_product',
         'objective',
@@ -39,6 +40,11 @@ class ContentRequest extends Model
         'deadline_at' => 'datetime',
         'planned_post_at' => 'datetime',
     ];
+
+    public function account(): BelongsTo
+    {
+        return $this->belongsTo(PlatformAccount::class, 'account_id');
+    }
 
     public function pillar(): BelongsTo
     {

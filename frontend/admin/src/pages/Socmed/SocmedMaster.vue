@@ -23,7 +23,11 @@ import {
   ChevronLeft,
   ChevronRight,
   ChevronsLeft,
-  ChevronsRight
+  ChevronsRight,
+  Users,
+  UserPlus,
+  Phone,
+  Mail
 } from 'lucide-vue-next'
 import { socmedApi } from '../../services/socmedApi'
 
@@ -138,12 +142,14 @@ function showToast(message: string, type: 'success' | 'error' = 'success') {
 async function loadData() {
   loading.value = true
   try {
-    const [pRes, aRes] = await Promise.all([
+    const [pRes, aRes, teamRes] = await Promise.all([
       socmedApi.getPillars(),
-      socmedApi.getAccounts()
+      socmedApi.getAccounts(),
+      socmedApi.getProductionTeam().catch(() => [])
     ])
     pillars.value = pRes || []
     accounts.value = aRes || []
+    productionTeam.value = teamRes || []
   } catch (e: any) {
     console.error('Failed to load master data:', e)
     showToast('Gagal memuat master data.', 'error')
@@ -363,6 +369,82 @@ function getPlatformBadgeClass(platform: string) {
   }
 }
 
+// ==========================================
+// PRODUCTION TEAM (PIC) STATE & METHODS
+// ==========================================
+const productionTeam = ref<any[]>([])
+const teamSearch = ref('')
+const showTeamModal = ref(false)
+const savingTeam = ref(false)
+const teamForm = reactive({
+  name: '',
+  username: '',
+  email: '',
+  phone: '',
+  password: 'password123',
+})
+
+const filteredTeam = computed(() => {
+  if (!teamSearch.value) return productionTeam.value
+  const q = teamSearch.value.toLowerCase()
+  return productionTeam.value.filter(m => {
+    return (
+      m.name?.toLowerCase().includes(q) ||
+      m.username?.toLowerCase().includes(q) ||
+      m.email?.toLowerCase().includes(q) ||
+      m.phone?.toLowerCase().includes(q)
+    )
+  })
+})
+
+function openCreateTeamModal() {
+  teamForm.name = ''
+  teamForm.username = ''
+  teamForm.email = ''
+  teamForm.phone = ''
+  teamForm.password = 'password123'
+  showTeamModal.value = true
+}
+
+async function handleSaveTeam() {
+  if (!teamForm.name.trim()) {
+    showToast('Nama anggota tim produksi wajib diisi.', 'error')
+    return
+  }
+  savingTeam.value = true
+  try {
+    const res = await socmedApi.createProductionTeam({
+      name: teamForm.name.trim(),
+      username: teamForm.username?.trim() || undefined,
+      email: teamForm.email?.trim() || undefined,
+      phone: teamForm.phone?.trim() || undefined,
+      password: teamForm.password || 'password123',
+    })
+    showToast(res.message || `Anggota '${teamForm.name}' berhasil ditambahkan ke tim produksi.`, 'success')
+    showTeamModal.value = false
+    const updated = await socmedApi.getProductionTeam().catch(() => [])
+    productionTeam.value = updated || []
+  } catch (err: any) {
+    const msg = err.response?.data?.message || 'Gagal menambahkan anggota tim produksi.'
+    showToast(msg, 'error')
+  } finally {
+    savingTeam.value = false
+  }
+}
+
+async function handleDeleteTeam(member: any) {
+  if (!confirm(`Hapus '${member.name}' dari Tim Produksi? Semua tugas yang ditugaskan ke PIC ini akan dikosongkan.`)) return
+  try {
+    const res = await socmedApi.deleteProductionTeam(member.id)
+    showToast(res.message || 'Anggota PIC berhasil dihapus dari tim produksi.', 'success')
+    const updated = await socmedApi.getProductionTeam().catch(() => [])
+    productionTeam.value = updated || []
+  } catch (err: any) {
+    const msg = err.response?.data?.message || 'Gagal menghapus anggota tim produksi.'
+    showToast(msg, 'error')
+  }
+}
+
 onMounted(() => {
   loadData()
 })
@@ -415,6 +497,14 @@ onMounted(() => {
         >
           <RefreshCw class="w-4 h-4" :class="{ 'animate-spin': loading }" />
           <span>Segarkan</span>
+        </button>
+
+        <button
+          @click="openCreateTeamModal"
+          class="flex items-center space-x-2 bg-purple-600 hover:bg-purple-700 text-white px-4 py-2 rounded-xl text-xs font-semibold shadow-xs hover:shadow transition cursor-pointer"
+        >
+          <UserPlus class="w-4 h-4" />
+          <span>+ Tambah PIC Produksi</span>
         </button>
 
         <button
@@ -758,6 +848,225 @@ onMounted(() => {
             <ChevronsRight class="w-4 h-4" />
           </button>
         </div>
+      </div>
+    </div>
+
+    <!-- Section 3: Tim Produksi & PIC Sosial Media -->
+    <div class="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div>
+          <h2 class="text-sm font-bold text-slate-900 dark:text-white flex items-center space-x-2">
+            <Users class="w-4 h-4 text-rose-600" />
+            <span>Tim Produksi &amp; PIC Kreatif Sosial Media</span>
+          </h2>
+          <p class="text-xs text-slate-400 mt-0.5">
+            Daftar tim kreatif internal (Desainer Grafis, Video Editor, Motion Designer, Content Creator) untuk penugasan request konten
+          </p>
+        </div>
+
+        <button
+          @click="openCreateTeamModal"
+          class="inline-flex items-center space-x-1.5 text-xs font-semibold text-rose-600 hover:text-rose-700 dark:text-rose-400 cursor-pointer"
+        >
+          <UserPlus class="w-3.5 h-3.5" />
+          <span>Tambah Anggota Tim Produksi</span>
+        </button>
+      </div>
+
+      <!-- Search Tim Produksi -->
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-3 text-xs pt-1">
+        <div class="relative flex-1 w-full sm:max-w-xs">
+          <Search class="w-3.5 h-3.5 text-slate-400 absolute left-3 top-2.5" />
+          <input
+            v-model="teamSearch"
+            type="text"
+            placeholder="Cari nama, email, username, no hp..."
+            class="w-full bg-slate-50 dark:bg-slate-800/80 pl-8 pr-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 focus:outline-hidden text-xs"
+          />
+        </div>
+        <div class="text-xs text-slate-500">
+          Total: <span class="font-bold text-slate-800 dark:text-slate-200">{{ filteredTeam.length }}</span> anggota tim
+        </div>
+      </div>
+
+      <!-- Tabel Tim Produksi (Compact & Space-Saving) -->
+      <div v-if="filteredTeam.length === 0" class="p-8 text-center text-xs text-slate-400 bg-slate-50/50 dark:bg-slate-800/30 rounded-xl border border-slate-100 dark:border-slate-800">
+        Belum ada anggota tim produksi yang terdaftar. Klik "Tambah Anggota Tim Produksi" di atas untuk menambahkan PIC.
+      </div>
+
+      <div v-else class="overflow-x-auto border border-slate-200/80 dark:border-slate-800 rounded-xl">
+        <table class="w-full text-left text-xs text-slate-600 dark:text-slate-300">
+          <thead class="bg-slate-50 dark:bg-slate-800 text-slate-500 font-semibold border-b border-slate-200 dark:border-slate-700">
+            <tr>
+              <th class="p-3">Anggota PIC Produksi</th>
+              <th class="p-3">Username &amp; Role</th>
+              <th class="p-3">Kontak (Email / Telepon)</th>
+              <th class="p-3 text-center">Beban Tugas Aktif</th>
+              <th class="p-3 text-center">Status</th>
+              <th class="p-3 text-right">Aksi</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+            <tr
+              v-for="member in filteredTeam"
+              :key="member.id"
+              class="hover:bg-slate-50/60 dark:hover:bg-slate-800/40 transition"
+            >
+              <td class="p-3">
+                <div class="flex items-center space-x-2.5">
+                  <div class="w-8 h-8 rounded-full bg-rose-50 dark:bg-rose-950/40 text-[#E30613] font-extrabold flex items-center justify-center text-xs uppercase border border-rose-200/60 dark:border-rose-900/40 shrink-0">
+                    {{ member.name ? member.name.substring(0, 2) : 'PIC' }}
+                  </div>
+                  <div>
+                    <span class="font-bold text-slate-900 dark:text-white block">{{ member.name }}</span>
+                    <span class="text-[11px] text-slate-400">ID #{{ member.id }}</span>
+                  </div>
+                </div>
+              </td>
+
+              <td class="p-3">
+                <span class="font-mono text-[11px] text-slate-700 dark:text-slate-300 block">@{{ member.username || '-' }}</span>
+                <span class="inline-block mt-0.5 text-[10px] font-semibold px-2 py-0.5 rounded-full bg-purple-50 text-purple-700 dark:bg-purple-950/40 dark:text-purple-300">
+                  Tim Produksi Kreatif
+                </span>
+              </td>
+
+              <td class="p-3">
+                <div class="space-y-0.5 text-[11px]">
+                  <div v-if="member.email" class="flex items-center space-x-1 text-slate-600 dark:text-slate-400">
+                    <Mail class="w-3 h-3 text-slate-400 shrink-0" />
+                    <span class="truncate max-w-[180px]">{{ member.email }}</span>
+                  </div>
+                  <div v-if="member.phone" class="flex items-center space-x-1 text-slate-600 dark:text-slate-400">
+                    <Phone class="w-3 h-3 text-emerald-500 shrink-0" />
+                    <span>{{ member.phone }}</span>
+                  </div>
+                  <div v-if="!member.email && !member.phone" class="text-slate-400">-</div>
+                </div>
+              </td>
+
+              <td class="p-3 text-center">
+                <span
+                  class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold"
+                  :class="member.active_tasks_count > 0 ? 'bg-rose-50 text-rose-700 border border-rose-200 dark:bg-rose-950/40 dark:text-rose-300 dark:border-rose-900/30' : 'bg-slate-100 text-slate-500 dark:bg-slate-800 dark:text-slate-400'"
+                >
+                  {{ member.active_tasks_count || 0 }} tugas aktif
+                </span>
+              </td>
+
+              <td class="p-3 text-center">
+                <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-700 dark:bg-emerald-950/50 dark:text-emerald-400">
+                  Aktif
+                </span>
+              </td>
+
+              <td class="p-3 text-right">
+                <button
+                  @click="handleDeleteTeam(member)"
+                  class="inline-flex items-center space-x-1 text-xs text-rose-500 hover:text-rose-700 dark:hover:text-rose-400 font-semibold p-1.5 rounded-lg hover:bg-rose-50 dark:hover:bg-rose-950/40 transition cursor-pointer"
+                  title="Hapus dari Tim Produksi"
+                >
+                  <Trash2 class="w-3.5 h-3.5" />
+                  <span>Hapus</span>
+                </button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Modal Tambah Anggota Tim Produksi -->
+    <div
+      v-if="showTeamModal"
+      class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs"
+    >
+      <div class="bg-white dark:bg-slate-900 w-full max-w-md rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xl p-6 space-y-4">
+        <div class="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800">
+          <div class="flex items-center space-x-2.5">
+            <div class="p-2 rounded-xl bg-purple-50 dark:bg-purple-950/40 text-purple-600">
+              <UserPlus class="w-5 h-5" />
+            </div>
+            <div>
+              <h2 class="text-sm font-bold text-slate-900 dark:text-white">
+                Tambah Anggota Tim Produksi (PIC)
+              </h2>
+              <p class="text-xs text-slate-500">
+                Input nama desainer, video editor, atau tim kreatif internal
+              </p>
+            </div>
+          </div>
+
+          <button
+            @click="showTeamModal = false"
+            class="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 p-1 rounded-lg"
+          >
+            <X class="w-5 h-5" />
+          </button>
+        </div>
+
+        <form @submit.prevent="handleSaveTeam" class="space-y-3.5 text-xs">
+          <div>
+            <label class="block font-semibold mb-1 text-slate-700 dark:text-slate-300">Nama Lengkap PIC *</label>
+            <input
+              v-model="teamForm.name"
+              type="text"
+              placeholder="Mis. Dimas Pratama (Video Editor)"
+              required
+              class="w-full bg-slate-50 dark:bg-slate-800 p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-xs text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-purple-500"
+            />
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block font-semibold mb-1 text-slate-700 dark:text-slate-300">Nomor WhatsApp / HP</label>
+              <input
+                v-model="teamForm.phone"
+                type="text"
+                placeholder="08123456789"
+                class="w-full bg-slate-50 dark:bg-slate-800 p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-xs text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-purple-500"
+              />
+            </div>
+            <div>
+              <label class="block font-semibold mb-1 text-slate-700 dark:text-slate-300">Username (Opsional)</label>
+              <input
+                v-model="teamForm.username"
+                type="text"
+                placeholder="dimas"
+                class="w-full bg-slate-50 dark:bg-slate-800 p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-xs text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-purple-500"
+              />
+            </div>
+          </div>
+
+          <div>
+            <label class="block font-semibold mb-1 text-slate-700 dark:text-slate-300">Email (Opsional)</label>
+            <input
+              v-model="teamForm.email"
+              type="email"
+              placeholder="dimas@kencana.id"
+              class="w-full bg-slate-50 dark:bg-slate-800 p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-xs text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-purple-500"
+            />
+            <span class="text-[10px] text-slate-400 mt-0.5 block">Jika dikosongkan, username &amp; email akan digenerate otomatis.</span>
+          </div>
+
+          <div class="flex items-center justify-end space-x-2 pt-3 border-t border-slate-100 dark:border-slate-800">
+            <button
+              type="button"
+              @click="showTeamModal = false"
+              class="px-4 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 font-semibold hover:bg-slate-50 dark:hover:bg-slate-800 cursor-pointer"
+            >
+              Batal
+            </button>
+            <button
+              type="submit"
+              :disabled="savingTeam"
+              class="px-5 py-2 rounded-xl bg-purple-600 hover:bg-purple-700 text-white font-semibold flex items-center space-x-1.5 shadow-xs cursor-pointer disabled:opacity-50"
+            >
+              <RefreshCw v-if="savingTeam" class="w-3.5 h-3.5 animate-spin" />
+              <span>{{ savingTeam ? 'Menyimpan...' : 'Simpan Anggota PIC' }}</span>
+            </button>
+          </div>
+        </form>
       </div>
     </div>
 

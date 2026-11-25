@@ -13,6 +13,7 @@ use App\Models\KolProfile;
 use App\Models\KolScreening;
 use App\Models\PaidPostInsight;
 use App\Models\Payment;
+use App\Models\PlatformAccount;
 use App\Models\SocmedNotification;
 use Carbon\Carbon;
 use Illuminate\Http\JsonResponse;
@@ -29,7 +30,7 @@ class SocmedEndorsementController extends Controller
 
     public function listKols(Request $request): JsonResponse
     {
-        $query = KolProfile::withCount('endorsements');
+        $query = KolProfile::with(['account', 'endorsements.account'])->withCount('endorsements');
 
         if ($request->filled('platform') && $request->platform !== 'all') {
             $query->where('platform', strtolower($request->platform));
@@ -37,6 +38,16 @@ class SocmedEndorsementController extends Controller
 
         if ($request->filled('category') && $request->category !== 'all') {
             $query->where('category', 'like', "%{$request->category}%");
+        }
+
+        if ($request->filled('account_id') && $request->account_id !== 'all') {
+            $accId = $request->account_id;
+            $query->where(function ($q) use ($accId) {
+                $q->where('account_id', $accId)
+                  ->orWhereHas('endorsements', function ($eq) use ($accId) {
+                      $eq->where('account_id', $accId);
+                  });
+            });
         }
 
         if ($request->filled('search')) {
@@ -51,9 +62,13 @@ class SocmedEndorsementController extends Controller
         $perPage = min((int)$request->input('per_page', 15), 100);
         $kols = $query->paginate($perPage);
 
+        $accounts = PlatformAccount::where('is_active', true)
+            ->get(['id', 'platform', 'account_name', 'account_handle']);
+
         return response()->json([
             'status' => 'success',
             'data' => $kols,
+            'available_accounts' => $accounts,
         ]);
     }
 
@@ -63,6 +78,7 @@ class SocmedEndorsementController extends Controller
             'name' => ['required', 'string', 'max:255'],
             'username' => ['required', 'string', 'max:255', 'unique:kol_profiles,username'],
             'platform' => ['required', Rule::in(['instagram', 'tiktok', 'youtube'])],
+            'account_id' => ['nullable', 'exists:platform_accounts,id'],
             'profile_url' => ['nullable', 'url'],
             'category' => ['nullable', 'string', 'max:255'],
             'contact' => ['nullable', 'string', 'max:255'],
@@ -76,13 +92,15 @@ class SocmedEndorsementController extends Controller
         return response()->json([
             'status' => 'success',
             'message' => 'Profil KOL berhasil ditambahkan.',
-            'data' => $kol,
+            'data' => $kol->load('account'),
         ], 201);
     }
 
     public function showKol($id): JsonResponse
     {
         $kol = KolProfile::with([
+            'account',
+            'endorsements.account',
             'endorsements.deliverables',
             'endorsements.postInsights',
             'endorsements.impactEvaluation',
@@ -103,6 +121,7 @@ class SocmedEndorsementController extends Controller
             'name' => ['sometimes', 'string', 'max:255'],
             'username' => ['sometimes', 'string', 'max:255', Rule::unique('kol_profiles')->ignore($kol->id)],
             'platform' => ['sometimes', Rule::in(['instagram', 'tiktok', 'youtube'])],
+            'account_id' => ['nullable', 'exists:platform_accounts,id'],
             'profile_url' => ['nullable', 'url'],
             'category' => ['nullable', 'string', 'max:255'],
             'contact' => ['nullable', 'string', 'max:255'],
@@ -116,7 +135,7 @@ class SocmedEndorsementController extends Controller
         return response()->json([
             'status' => 'success',
             'message' => 'Profil KOL berhasil diperbarui.',
-            'data' => $kol,
+            'data' => $kol->fresh(['account']),
         ]);
     }
 
@@ -143,7 +162,7 @@ class SocmedEndorsementController extends Controller
 
     public function listPlans(Request $request): JsonResponse
     {
-        $query = EndorsementPlan::with(['kol', 'deliverables', 'screenings', 'impactEvaluation']);
+        $query = EndorsementPlan::with(['kol', 'account', 'deliverables', 'screenings', 'impactEvaluation']);
 
         if ($request->filled('month')) {
             $query->where('month', $request->month);
@@ -151,6 +170,10 @@ class SocmedEndorsementController extends Controller
 
         if ($request->filled('status') && $request->status !== 'all') {
             $query->where('status', $request->status);
+        }
+
+        if ($request->filled('account_id') && $request->account_id !== 'all') {
+            $query->where('account_id', $request->account_id);
         }
 
         if ($request->filled('product_category') && $request->product_category !== 'all') {
@@ -170,9 +193,13 @@ class SocmedEndorsementController extends Controller
         $perPage = min((int)$request->input('per_page', 15), 100);
         $plans = $query->paginate($perPage);
 
+        $accounts = PlatformAccount::where('is_active', true)
+            ->get(['id', 'platform', 'account_name', 'account_handle']);
+
         return response()->json([
             'status' => 'success',
             'data' => $plans,
+            'available_accounts' => $accounts,
         ]);
     }
 
@@ -180,6 +207,7 @@ class SocmedEndorsementController extends Controller
     {
         $validated = $request->validate([
             'kol_id' => ['required', 'exists:kol_profiles,id'],
+            'account_id' => ['nullable', 'exists:platform_accounts,id'],
             'month' => ['required', 'string', 'max:10'], // YYYY-MM
             'week' => ['required', 'string', 'max:20'],
             'product_category' => ['required', 'string', 'max:255'],
@@ -205,6 +233,7 @@ class SocmedEndorsementController extends Controller
 
             $plan = EndorsementPlan::create([
                 'kol_id' => $validated['kol_id'],
+                'account_id' => $validated['account_id'] ?? null,
                 'month' => $validated['month'],
                 'week' => $validated['week'],
                 'product_category' => $validated['product_category'],
@@ -236,7 +265,7 @@ class SocmedEndorsementController extends Controller
             return response()->json([
                 'status' => 'success',
                 'message' => 'Rencana endorsement berhasil dibuat.',
-                'data' => $plan->load(['kol', 'deliverables']),
+                'data' => $plan->load(['kol', 'account', 'deliverables']),
             ], 201);
         } catch (\Throwable $e) {
             DB::rollBack();
@@ -251,6 +280,7 @@ class SocmedEndorsementController extends Controller
     {
         $plan = EndorsementPlan::with([
             'kol',
+            'account',
             'deliverables',
             'screenings',
             'contracts',
@@ -262,6 +292,42 @@ class SocmedEndorsementController extends Controller
         return response()->json([
             'status' => 'success',
             'data' => $plan,
+        ]);
+    }
+
+    public function updatePlan(Request $request, $id): JsonResponse
+    {
+        $plan = EndorsementPlan::findOrFail($id);
+
+        $validated = $request->validate([
+            'kol_id' => ['sometimes', 'exists:kol_profiles,id'],
+            'account_id' => ['nullable', 'exists:platform_accounts,id'],
+            'month' => ['sometimes', 'string', 'max:10'],
+            'week' => ['sometimes', 'string', 'max:20'],
+            'product_category' => ['sometimes', 'string', 'max:255'],
+            'kol_category' => ['nullable', 'string', 'max:255'],
+            'objective' => ['sometimes', 'string'],
+            'compensation_type' => ['sometimes', Rule::in(['uang', 'barter', 'campuran'])],
+            'tax_status' => ['sometimes', Rule::in(['include', 'exclude'])],
+            'rate' => ['sometimes', 'numeric', 'min:0'],
+            'brief' => ['nullable', 'string'],
+            'status' => ['sometimes', 'string'],
+        ]);
+
+        if (isset($validated['rate'])) {
+            $rate = (float)$validated['rate'];
+            $taxStatus = $validated['tax_status'] ?? $plan->tax_status;
+            $validated['pph_amount'] = round($rate * 0.025, 2);
+            $validated['dpp'] = $taxStatus === 'include' ? ($rate - $validated['pph_amount']) : $rate;
+            $validated['net_to_kol'] = $taxStatus === 'include' ? ($rate - $validated['pph_amount']) : $rate;
+        }
+
+        $plan->update($validated);
+
+        return response()->json([
+            'status' => 'success',
+            'message' => 'Rencana endorsement berhasil diperbarui.',
+            'data' => $plan->fresh(['kol', 'account', 'deliverables']),
         ]);
     }
 
