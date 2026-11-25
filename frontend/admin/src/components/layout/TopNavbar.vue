@@ -337,13 +337,13 @@ function triggerQuickAction(action: 'article' | 'product' | 'career' | 'branch' 
           <button
             type="button"
             @click.stop="showNotificationsDropdown = !showNotificationsDropdown"
-            class="relative p-2 rounded-xl text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
+            class="relative p-2 rounded-xl text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer flex items-center justify-center"
             title="Notifikasi Sistem"
           >
             <Bell class="w-4 h-4" />
             <span
               v-if="unreadCount > 0"
-              class="absolute top-1 right-1 w-4 h-4 rounded-full bg-[#E30613] text-white text-[9px] font-bold flex items-center justify-center animate-pulse"
+              class="absolute -top-1 -right-1 min-w-[17px] h-[17px] px-1 rounded-full bg-[#E30613] text-white text-[10px] font-bold flex items-center justify-center leading-none border-2 border-white dark:border-slate-900 shadow-sm pointer-events-none"
             >
               {{ unreadCount > 9 ? '9+' : unreadCount }}
             </span>
