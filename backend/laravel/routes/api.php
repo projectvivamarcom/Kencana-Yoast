@@ -725,6 +725,17 @@ Route::prefix('v1')->group(function () {
         Route::get('/marketing/links', [\App\Http\Controllers\Api\EventMarketingLinkController::class, 'index']);
         Route::get('/marketing/{id}/responses', [\App\Http\Controllers\Api\EventMarketingLinkController::class, 'getSurveyResponses']);
         Route::get('/marketing/{id}/responses/export', [\App\Http\Controllers\Api\EventMarketingLinkController::class, 'exportSurveyResponses']);
+
+        // Auto-Reminders (H+1 s/d H+7 Laporan & H+85 s/d H+90 Sales Update)
+        Route::get('/reminders/pending', function (\App\Services\EventReminderService $service) {
+            return response()->json([
+                'status' => 'success',
+                'data' => $service->getPendingReminders(),
+            ]);
+        });
+        Route::post('/reminders/send', function (\App\Services\EventReminderService $service) {
+            return response()->json($service->checkAndSendReminders(false));
+        });
     });
 
     // Public Survey Endpoints (Website Nuxt / QR Code)

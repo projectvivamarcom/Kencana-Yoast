@@ -20,3 +20,10 @@ Schedule::command('socmed:track-insights')
     ->withoutOverlapping(10)
     ->runInBackground();
 
+// Schedule daily automated event evaluation reminders (H+1 to H+7 for reports, H+85 to H+90 for sales updates)
+Schedule::command('events:send-reminders')
+    ->dailyAt('08:00')
+    ->withoutOverlapping(10)
+    ->runInBackground();
+
+

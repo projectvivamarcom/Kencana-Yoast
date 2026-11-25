@@ -109,6 +109,29 @@ async function loadBranches() {
   }
 }
 
+function getDaysPassed(eventDateStr: string | null | undefined): number {
+  if (!eventDateStr) return 0
+  const d = new Date(eventDateStr)
+  if (isNaN(d.getTime())) return 0
+  const today = new Date()
+  today.setHours(0, 0, 0, 0)
+  d.setHours(0, 0, 0, 0)
+  const diffTime = today.getTime() - d.getTime()
+  return Math.floor(diffTime / (1000 * 60 * 60 * 24))
+}
+
+function needsReportReminder(evt: any): boolean {
+  if (evt.has_report) return false
+  const days = getDaysPassed(evt.event_date)
+  return days >= 1
+}
+
+function needsSalesReminder(evt: any): boolean {
+  if (evt.goal !== 'sales' || evt.has_sales_update) return false
+  const days = getDaysPassed(evt.event_date)
+  return days >= 85
+}
+
 function openCreate() {
   selectedEventToEdit.value = null
   showCreateModal.value = true
@@ -461,6 +484,26 @@ onMounted(() => {
                     </div>
                     <div v-if="evt.slug" class="text-xs font-mono text-slate-400 truncate max-w-[200px] mt-0.5">
                       /{{ evt.slug }}
+                    </div>
+
+                    <!-- Auto-Reminder Badges (H+7 & H+90) -->
+                    <div class="flex items-center gap-1.5 flex-wrap mt-1.5">
+                      <span
+                        v-if="needsReportReminder(evt)"
+                        class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-bold bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300"
+                        :title="`Event telah lewat ${getDaysPassed(evt.event_date)} hari dan belum mengisi Laporan Pelaksanaan Tahap 2.`"
+                      >
+                        <AlertTriangle class="w-2.5 h-2.5" />
+                        Perlu Laporan (H+{{ getDaysPassed(evt.event_date) }})
+                      </span>
+                      <span
+                        v-if="needsSalesReminder(evt)"
+                        class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-bold bg-purple-100 text-purple-800 dark:bg-purple-950/60 dark:text-purple-300"
+                        :title="`Event telah memasuki H+${getDaysPassed(evt.event_date)} dan belum diinput omset penjualan H+90.`"
+                      >
+                        <TrendingUp class="w-2.5 h-2.5" />
+                        Perlu Omset (H+{{ getDaysPassed(evt.event_date) }})
+                      </span>
                     </div>
                   </div>
                 </div>

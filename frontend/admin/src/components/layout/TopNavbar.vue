@@ -61,7 +61,7 @@ async function fetchNotifications() {
   if (!authStore.isAuthenticated) return
   try {
     const data = await socmedApi.getNotifications()
-    notifications.value = data || []
+    notifications.value = Array.isArray(data) ? data : (data?.notifications || [])
   } catch (e) {
     // Silently continue if not socmed enabled
   }
@@ -84,8 +84,9 @@ async function handleNotificationClick(n: any) {
     } catch (e) {}
   }
   showNotificationsDropdown.value = false
-  if (n.action_url) {
-    router.push(n.action_url)
+  const targetUrl = n.action_url || n.link
+  if (targetUrl) {
+    router.push(targetUrl)
   }
 }
 
@@ -383,9 +384,23 @@ function triggerQuickAction(action: 'article' | 'product' | 'career' | 'branch' 
                   !n.is_read ? 'bg-amber-50/40 dark:bg-amber-950/20' : ''
                 ]"
               >
-                <div class="flex items-center justify-between">
-                  <span class="font-bold text-slate-800 dark:text-slate-200 text-xs">{{ n.title }}</span>
-                  <span class="text-[10px] text-slate-400">{{ new Date(n.created_at).toLocaleDateString('id-ID', { hour: '2-digit', minute: '2-digit' }) }}</span>
+                <div class="flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-1.5 min-w-0">
+                    <span
+                      v-if="n.type === 'event_reminder_report'"
+                      class="px-1.5 py-0.2 rounded text-[9px] font-bold bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300 shrink-0"
+                    >
+                      Event H+7
+                    </span>
+                    <span
+                      v-else-if="n.type === 'event_reminder_sales'"
+                      class="px-1.5 py-0.2 rounded text-[9px] font-bold bg-purple-100 text-purple-800 dark:bg-purple-950/60 dark:text-purple-300 shrink-0"
+                    >
+                      Event H+90
+                    </span>
+                    <span class="font-bold text-slate-800 dark:text-slate-200 text-xs truncate">{{ n.title }}</span>
+                  </div>
+                  <span class="text-[10px] text-slate-400 shrink-0">{{ new Date(n.created_at).toLocaleDateString('id-ID', { hour: '2-digit', minute: '2-digit' }) }}</span>
                 </div>
                 <p class="text-[11px] text-slate-500 dark:text-slate-400 leading-snug">{{ n.message }}</p>
               </div>
