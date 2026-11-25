@@ -64,9 +64,13 @@ class SocmedOverviewController extends Controller
         $avgER = $avgViews > 0 ? round(($totalEngagements / $avgViews) * 100, 2) : 0;
 
         // 4. Content Pillar Quota vs Realization for Current Month
-        $pillars = ContentPillar::where('is_active', true)->get()->map(function ($pillar) use ($currentMonth) {
+        $monthDate = Carbon::parse($currentMonth);
+        $startOfMonth = $monthDate->copy()->startOfMonth();
+        $endOfMonth = $monthDate->copy()->endOfMonth();
+
+        $pillars = ContentPillar::where('is_active', true)->get()->map(function ($pillar) use ($startOfMonth, $endOfMonth) {
             $count = ContentRequest::where('pillar_id', $pillar->id)
-                ->whereRaw("strftime('%Y-%m', created_at) = ?", [$currentMonth])
+                ->whereBetween('created_at', [$startOfMonth, $endOfMonth])
                 ->count();
             return [
                 'id' => $pillar->id,

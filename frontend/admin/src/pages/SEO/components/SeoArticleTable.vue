@@ -2,7 +2,7 @@
 import { computed } from 'vue'
 import {
   Search, Filter, ChevronUp, ChevronDown, ChevronLeft, ChevronRight,
-  ExternalLink, Pencil, X, RotateCw, ChevronsUpDown
+  ExternalLink, Pencil, X, RotateCw, ChevronsUpDown, Eye
 } from 'lucide-vue-next'
 import type { SeoArticleRow } from '../composables/useSeoAudit'
 import ScoreBadge from '../../../components/common/ScoreBadge.vue'
@@ -59,6 +59,11 @@ function robotsBadge(index: string) {
 function formatDate(dt: string | null) {
   if (!dt) return '—'
   return new Date(dt).toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric' })
+}
+
+function formatViews(views: number | null | undefined): string {
+  if (!views || views <= 0) return '0'
+  return new Intl.NumberFormat('id-ID').format(views)
 }
 
 const activeFiltersCount = computed(() => {
@@ -193,6 +198,15 @@ const activeFiltersCount = computed(() => {
                 </th>
                 <th class="px-3 py-3 text-left font-semibold hidden md:table-cell">Focus Keyword</th>
                 <th class="px-3 py-3 text-center font-semibold">
+                  <button type="button" @click="emit('setSort', 'views')" class="flex items-center gap-1 mx-auto cursor-pointer hover:text-[#0f172a] dark:hover:text-white transition-colors" title="Urutkan berdasarkan Views terbanyak">
+                    <span>Views</span>
+                    <Eye class="w-3.5 h-3.5 text-blue-600 dark:text-blue-400" />
+                    <ChevronUp v-if="sortBy === 'views' && sortDir === 'asc'" class="w-3 h-3 text-blue-600 dark:text-blue-400" />
+                    <ChevronDown v-else-if="sortBy === 'views' && sortDir === 'desc'" class="w-3 h-3 text-blue-600 dark:text-blue-400" />
+                    <ChevronsUpDown v-else class="w-3 h-3 opacity-50" />
+                  </button>
+                </th>
+                <th class="px-3 py-3 text-center font-semibold">
                   <button type="button" @click="emit('setSort', 'seo_score')" class="flex items-center gap-1 mx-auto cursor-pointer hover:text-[#0f172a]">
                     SEO
                     <ChevronUp v-if="sortBy === 'seo_score' && sortDir === 'asc'" class="w-3 h-3" />
@@ -236,6 +250,20 @@ const activeFiltersCount = computed(() => {
                 <td class="px-3 py-3 hidden md:table-cell">
                   <span v-if="article.focus_keyword" class="text-[#1e293b] dark:text-slate-200 font-medium">{{ article.focus_keyword }}</span>
                   <span v-else class="text-gray-300 italic text-[11px]">— belum di-set</span>
+                </td>
+
+                <!-- Views -->
+                <td class="px-3 py-3 text-center whitespace-nowrap">
+                  <div
+                    class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold transition-all"
+                    :class="article.views && article.views > 0
+                      ? 'bg-blue-50 dark:bg-blue-950/40 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-800/60 shadow-2xs'
+                      : 'bg-slate-50 dark:bg-slate-800 text-slate-400 dark:text-slate-500 border border-slate-200/60 dark:border-slate-700'"
+                    :title="`${article.views || 0} views tercatat`"
+                  >
+                    <Eye class="w-3 h-3" :class="article.views && article.views > 0 ? 'text-blue-500' : 'text-slate-400'" />
+                    <span>{{ formatViews(article.views) }}</span>
+                  </div>
                 </td>
 
                 <!-- SEO Score -->

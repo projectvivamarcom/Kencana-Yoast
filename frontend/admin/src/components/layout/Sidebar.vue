@@ -179,7 +179,7 @@ const productsOpen = ref(true)
             >Website</button>
 
             <button
-              v-if="authStore.hasPermission('socmed.view') || authStore.isSocmedOnlyUser || authStore.isSuperAdmin"
+              v-if="authStore.hasPermission('socmed.view') || authStore.isSocmedOnlyUser || authStore.isSuperAdmin || authStore.isAdmin"
               @click="$router.push(authStore.isProductionTeam ? '/socmed/requests' : '/socmed/overview')"
               :class="[
                 'flex-1 text-[10px] font-semibold py-1.5 rounded-lg transition-all',
@@ -233,7 +233,7 @@ const productsOpen = ref(true)
       </div>
 
       <!-- ══ SOSIAL MEDIA MENU ═════════════════════════════════════════════ -->
-      <div v-if="activeModule === 'socmed' && (authStore.hasPermission('socmed.view') || authStore.isSuperAdmin || authStore.isSocialMediaAnalyst || authStore.isProductionTeam)">
+      <div v-if="activeModule === 'socmed' && (authStore.hasPermission('socmed.view') || authStore.isSuperAdmin || authStore.isAdmin || authStore.isSocialMediaAnalyst || authStore.isProductionTeam)">
         <!-- Khusus Tim Produksi: HANYA AKSES KONTEN PRODUKSI -->
         <ul v-if="authStore.isProductionTeam" class="space-y-0.5">
           <li v-if="!collapsed">
@@ -255,14 +255,14 @@ const productsOpen = ref(true)
             <p class="nav-group-label mt-1">Konten</p>
           </li>
 
-          <li v-if="authStore.hasPermission('socmed.analytics') || authStore.isSuperAdmin || authStore.isSocialMediaAnalyst">
+          <li v-if="authStore.hasPermission('socmed.analytics') || authStore.isSuperAdmin || authStore.isAdmin || authStore.isSocialMediaAnalyst">
             <router-link to="/socmed/overview" @click="emit('close')" :class="navCls(route.path === '/socmed/overview')" :title="collapsed ? 'Overview' : ''" class="group">
               <LayoutDashboard :class="iconCls(route.path === '/socmed/overview')" />
               <span v-if="!collapsed">Overview</span>
             </router-link>
           </li>
 
-          <li v-if="authStore.hasPermission('socmed.manage') || authStore.isSuperAdmin || authStore.isSocialMediaAnalyst">
+          <li v-if="authStore.hasPermission('socmed.manage') || authStore.isSuperAdmin || authStore.isAdmin || authStore.isSocialMediaAnalyst">
             <router-link to="/socmed/planning" @click="emit('close')" :class="navCls(route.path === '/socmed/planning')" :title="collapsed ? 'Content Planning' : ''" class="group">
               <FileText :class="iconCls(route.path === '/socmed/planning')" />
               <span v-if="!collapsed">Content Planning</span>
@@ -276,14 +276,14 @@ const productsOpen = ref(true)
             </router-link>
           </li>
 
-          <li v-if="authStore.hasPermission('socmed.calendar') || authStore.isSuperAdmin || authStore.isSocialMediaAnalyst">
+          <li v-if="authStore.hasPermission('socmed.calendar') || authStore.isSuperAdmin || authStore.isAdmin || authStore.isSocialMediaAnalyst">
             <router-link to="/socmed/calendar" @click="emit('close')" :class="navCls(route.path === '/socmed/calendar')" :title="collapsed ? 'Kalender Konten' : ''" class="group">
               <Calendar :class="iconCls(route.path === '/socmed/calendar')" />
               <span v-if="!collapsed">Kalender Konten</span>
             </router-link>
           </li>
 
-          <li v-if="authStore.hasPermission('socmed.manage') || authStore.isSuperAdmin || authStore.isSocialMediaAnalyst">
+          <li v-if="authStore.hasPermission('socmed.manage') || authStore.isSuperAdmin || authStore.isAdmin || authStore.isSocialMediaAnalyst">
             <router-link to="/socmed/ideas" @click="emit('close')" :class="navCls(route.path === '/socmed/ideas')" :title="collapsed ? 'Bank Ide' : ''" class="group">
               <Lightbulb :class="iconCls(route.path === '/socmed/ideas')" />
               <span v-if="!collapsed">Bank Ide</span>
@@ -295,21 +295,21 @@ const productsOpen = ref(true)
             <p class="nav-group-label">Performa</p>
           </li>
 
-          <li v-if="authStore.hasPermission('socmed.analytics') || authStore.isSuperAdmin || authStore.isSocialMediaAnalyst">
+          <li v-if="authStore.hasPermission('socmed.analytics') || authStore.isSuperAdmin || authStore.isAdmin || authStore.isSocialMediaAnalyst">
             <router-link to="/socmed/insights" @click="emit('close')" :class="navCls(route.path.startsWith('/socmed/insights'))" :title="collapsed ? 'Insight Konten' : ''" class="group">
               <TrendingUp :class="iconCls(route.path.startsWith('/socmed/insights'))" />
               <span v-if="!collapsed">Insight Konten</span>
             </router-link>
           </li>
 
-          <li v-if="authStore.hasPermission('socmed.analytics') || authStore.isSuperAdmin || authStore.isSocialMediaAnalyst">
+          <li v-if="authStore.hasPermission('socmed.analytics') || authStore.isSuperAdmin || authStore.isAdmin || authStore.isSocialMediaAnalyst">
             <router-link to="/socmed/analytics" @click="emit('close')" :class="navCls(route.path === '/socmed/analytics')" :title="collapsed ? 'Analytics Akun' : ''" class="group">
               <BarChart2 :class="iconCls(route.path === '/socmed/analytics')" />
               <span v-if="!collapsed">Analytics Akun</span>
             </router-link>
           </li>
 
-          <li v-if="authStore.hasPermission('socmed.analytics') || authStore.isSuperAdmin || authStore.isSocialMediaAnalyst">
+          <li v-if="authStore.hasPermission('socmed.analytics') || authStore.isSuperAdmin || authStore.isAdmin || authStore.isSocialMediaAnalyst">
             <router-link to="/socmed/reports" @click="emit('close')" :class="navCls(route.path === '/socmed/reports')" :title="collapsed ? 'Laporan' : ''" class="group">
               <FileCheck2 :class="iconCls(route.path === '/socmed/reports')" />
               <span v-if="!collapsed">Laporan</span>
@@ -317,7 +317,7 @@ const productsOpen = ref(true)
           </li>
 
           <!-- Group: Paid -->
-          <template v-if="authStore.hasPermission('socmed.endorsement') || authStore.isSuperAdmin || authStore.isSocialMediaAnalyst">
+          <template v-if="authStore.hasPermission('socmed.endorsement') || authStore.isSuperAdmin || authStore.isAdmin || authStore.isSocialMediaAnalyst">
             <li v-if="!collapsed">
               <p class="nav-group-label">Paid</p>
             </li>
@@ -336,7 +336,7 @@ const productsOpen = ref(true)
           </template>
 
           <!-- Group: Pengaturan -->
-          <template v-if="authStore.hasPermission('socmed.manage') || authStore.isSuperAdmin || authStore.isSocialMediaAnalyst">
+          <template v-if="authStore.hasPermission('socmed.manage') || authStore.isSuperAdmin || authStore.isAdmin || authStore.isSocialMediaAnalyst">
             <li v-if="!collapsed">
               <p class="nav-group-label">Pengaturan</p>
             </li>

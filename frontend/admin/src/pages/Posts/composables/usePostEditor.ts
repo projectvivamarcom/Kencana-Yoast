@@ -4,6 +4,7 @@ import { usePostStore } from '../../../stores/postStore'
 import { laravelClient } from '../../../services/http/laravelClient'
 import { generateSlug } from '../../../utils/slug'
 import type { Post } from '../types/post.types'
+import { analyzeYoastSeo } from '../../SEO/utils/yoastAnalyzer'
 
 export function usePostEditor(initialPostId?: number) {
   const router = useRouter()
@@ -144,6 +145,27 @@ export function usePostEditor(initialPostId?: number) {
     readabilityScore.value = scores.readabilityScore
   }
 
+  // Kalkulasi skor fallback saat save — jika panel belum emit (misal artikel baru langsung langsung di-Publish)
+  const getEffectiveScores = () => {
+    if (seoScore.value !== null && seoScore.value !== undefined && seoScore.value > 0 &&
+        readabilityScore.value !== null && readabilityScore.value !== undefined && readabilityScore.value > 0) {
+      return { seo: seoScore.value, read: readabilityScore.value }
+    }
+    // Hitung langsung kalau belum ada
+    const result = analyzeYoastSeo({
+      title: title.value,
+      slug: slug.value,
+      content: content.value,
+      focusKeyphrase: focusKeyphrase.value,
+      seoTitle: seoTitle.value,
+      metaDescription: metaDescription.value,
+      canonicalUrl: canonicalUrl.value,
+      savedSeoScore: null,
+      savedReadabilityScore: null,
+    })
+    return { seo: result.seoScore, read: result.readabilityScore }
+  }
+
   // Load existing post if editing (always fetch direct from Laravel database first)
   const loadPost = async (id: number) => {
     let post: any = null
@@ -228,6 +250,11 @@ export function usePostEditor(initialPostId?: number) {
     )
     const targetStatus: Post['status'] = isFuture ? 'Scheduled' : 'Published'
     status.value = targetStatus
+
+    // Pastikan skor ada sebelum save (fallback kalkulasi jika panel belum emit)
+    const effectiveScores = getEffectiveScores()
+    seoScore.value = effectiveScores.seo
+    readabilityScore.value = effectiveScores.read
 
     const postPayload = {
       title: title.value,
@@ -339,6 +366,11 @@ export function usePostEditor(initialPostId?: number) {
     robotsIndex.value = 'noindex'
     robotsFollow.value = 'nofollow'
 
+    // Pastikan skor ada sebelum save (fallback kalkulasi jika panel belum emit)
+    const effectiveScores = getEffectiveScores()
+    seoScore.value = effectiveScores.seo
+    readabilityScore.value = effectiveScores.read
+
     const postPayload = {
       title: title.value || 'Draft Post Tanpa Judul',
       titleEn: titleEn.value,
@@ -444,6 +476,11 @@ export function usePostEditor(initialPostId?: number) {
     }
 
     isSaving.value = true
+
+    // Pastikan skor ada sebelum save (fallback kalkulasi jika panel belum emit)
+    const effectiveScores = getEffectiveScores()
+    seoScore.value = effectiveScores.seo
+    readabilityScore.value = effectiveScores.read
 
     // 1. Update Pinia Store state
     postStore.updatePost(id, {

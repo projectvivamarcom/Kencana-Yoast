@@ -111,6 +111,53 @@ const showDeleteModal = ref(false)
 const deleteTarget = ref<any>(null)
 const deleting = ref(false)
 
+// Quick Add Pillar Modal State
+const showQuickPillarModal = ref(false)
+const quickPillarLoading = ref(false)
+const quickPillarForm = reactive({
+  name: '',
+  code: '',
+  description: '',
+  target_quota: 3,
+  color: '#E30613',
+})
+
+function openQuickAddPillar() {
+  quickPillarForm.name = ''
+  quickPillarForm.code = ''
+  quickPillarForm.description = ''
+  quickPillarForm.target_quota = 3
+  quickPillarForm.color = '#E30613'
+  showQuickPillarModal.value = true
+}
+
+async function submitQuickPillar() {
+  if (!quickPillarForm.name.trim() || !quickPillarForm.code.trim()) {
+    showToast('Nama dan Kode Pillar wajib diisi.', 'error')
+    return
+  }
+  quickPillarLoading.value = true
+  try {
+    const res = await socmedApi.storePillar({
+      name: quickPillarForm.name.trim(),
+      code: quickPillarForm.code.trim().toUpperCase(),
+      description: quickPillarForm.description.trim(),
+      target_quota: Number(quickPillarForm.target_quota) || 3,
+      color: quickPillarForm.color || '#E30613',
+      is_active: true
+    })
+    const newPillar = res.data || res
+    pillars.value.push(newPillar)
+    formData.pillar_id = newPillar.id
+    showQuickPillarModal.value = false
+    showToast(`Content Pillar "${newPillar.name}" berhasil ditambahkan.`)
+  } catch (e: any) {
+    showToast(e.response?.data?.message || 'Gagal menambahkan pillar.', 'error')
+  } finally {
+    quickPillarLoading.value = false
+  }
+}
+
 // Toast Notification
 const toastMessage = ref<string | null>(null)
 const toastType = ref<'success' | 'error'>('success')
@@ -842,8 +889,19 @@ onMounted(() => {
             </div>
 
             <div v-if="formData.content_type === 'organik'">
-              <label class="block font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Kategori Content Pillar (Excel Kencana) *</label>
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <div class="flex items-center justify-between mb-1.5">
+                <label class="block font-semibold text-slate-700 dark:text-slate-300">Kategori Content Pillar (Excel Kencana) *</label>
+                <button
+                  type="button"
+                  @click="openQuickAddPillar"
+                  class="text-[11px] text-rose-600 hover:text-rose-700 dark:text-rose-400 font-semibold flex items-center gap-1 cursor-pointer"
+                >
+                  <Plus class="w-3.5 h-3.5" />
+                  <span>+ Input Pillar Baru</span>
+                </button>
+              </div>
+
+              <div v-if="pillars.length > 0" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                 <button
                   type="button"
                   v-for="p in pillars"
@@ -860,6 +918,31 @@ onMounted(() => {
                     Target: {{ p.target_quota }}
                   </span>
                 </button>
+              </div>
+
+              <!-- Empty state jika database di hosting belum memiliki content pillar -->
+              <div v-else class="p-4 rounded-xl border border-dashed border-amber-300 bg-amber-50 dark:bg-amber-950/30 dark:border-amber-700/50 text-center">
+                <AlertTriangle class="w-6 h-6 text-amber-500 mx-auto mb-1.5" />
+                <p class="font-bold text-amber-900 dark:text-amber-200 text-xs">Belum Ada Content Pillar Terdaftar</p>
+                <p class="text-[11px] text-amber-700 dark:text-amber-400 mt-1 max-w-sm mx-auto">
+                  Tabel Content Pillar di database hosting masih kosong. Anda dapat langsung menginput pilar baru sekarang atau menjalankan seeder di hosting.
+                </p>
+                <div class="flex items-center justify-center gap-2 mt-3">
+                  <button
+                    type="button"
+                    @click="openQuickAddPillar"
+                    class="inline-flex items-center gap-1 px-3 py-1.5 bg-rose-600 hover:bg-rose-700 text-white rounded-lg text-xs font-semibold cursor-pointer shadow-xs"
+                  >
+                    <Plus class="w-3.5 h-3.5" />
+                    <span>+ Input Pillar Baru Sekarang</span>
+                  </button>
+                  <router-link
+                    to="/socmed/master"
+                    class="inline-flex items-center gap-1 px-3 py-1.5 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 rounded-lg text-xs font-semibold hover:bg-slate-50 cursor-pointer"
+                  >
+                    <span>Buka Master Data</span>
+                  </router-link>
+                </div>
               </div>
             </div>
           </div>
@@ -1351,6 +1434,97 @@ onMounted(() => {
             </div>
           </div>
         </div>
+      </div>
+    </div>
+
+    <!-- Modal Quick Add Pillar -->
+    <div v-if="showQuickPillarModal" class="fixed inset-0 z-60 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs">
+      <div class="bg-white dark:bg-slate-900 w-full max-w-md rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xl p-5 space-y-4">
+        <div class="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800">
+          <div class="flex items-center space-x-2">
+            <div class="w-8 h-8 rounded-lg bg-rose-100 dark:bg-rose-950/50 flex items-center justify-center text-rose-600">
+              <Plus class="w-4 h-4" />
+            </div>
+            <div>
+              <h2 class="text-sm font-bold text-slate-900 dark:text-white">Tambah Content Pillar Baru</h2>
+              <p class="text-[10px] text-slate-400">Tambahkan kategori pilar konten untuk perencanaan</p>
+            </div>
+          </div>
+          <button @click="showQuickPillarModal = false" class="text-slate-400 hover:text-slate-600 cursor-pointer">
+            <X class="w-5 h-5" />
+          </button>
+        </div>
+
+        <form @submit.prevent="submitQuickPillar" class="space-y-3 text-xs">
+          <div>
+            <label class="block font-semibold mb-1 text-slate-700 dark:text-slate-300">Nama Pillar *</label>
+            <input
+              v-model="quickPillarForm.name"
+              type="text"
+              placeholder="Contoh: Edukasi, Promosi, Interaksi"
+              required
+              class="w-full bg-slate-50 dark:bg-slate-800 p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-xs text-slate-900 dark:text-white focus:outline-hidden focus:ring-2 focus:ring-rose-500"
+            />
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block font-semibold mb-1 text-slate-700 dark:text-slate-300">Kode Singkatan *</label>
+              <input
+                v-model="quickPillarForm.code"
+                type="text"
+                placeholder="EDUKASI / PROMO"
+                required
+                class="w-full bg-slate-50 dark:bg-slate-800 p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-mono uppercase text-slate-900 dark:text-white focus:outline-hidden focus:ring-2 focus:ring-rose-500"
+              />
+            </div>
+            <div>
+              <label class="block font-semibold mb-1 text-slate-700 dark:text-slate-300">Target Kuota / Bulan *</label>
+              <input
+                v-model.number="quickPillarForm.target_quota"
+                type="number"
+                min="1"
+                required
+                class="w-full bg-slate-50 dark:bg-slate-800 p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-bold text-slate-900 dark:text-white focus:outline-hidden focus:ring-2 focus:ring-rose-500"
+              />
+            </div>
+          </div>
+
+          <div>
+            <label class="block font-semibold mb-1 text-slate-700 dark:text-slate-300">Warna Label</label>
+            <div class="flex items-center space-x-2">
+              <input v-model="quickPillarForm.color" type="color" class="w-10 h-9 p-0.5 border rounded-lg cursor-pointer" />
+              <input v-model="quickPillarForm.color" type="text" class="flex-1 bg-slate-50 dark:bg-slate-800 p-2 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-mono text-slate-900 dark:text-white" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block font-semibold mb-1 text-slate-700 dark:text-slate-300">Deskripsi Singkat</label>
+            <textarea
+              v-model="quickPillarForm.description"
+              rows="2"
+              placeholder="Fokus materi atau tujuan pilar ini..."
+              class="w-full bg-slate-50 dark:bg-slate-800 p-2 rounded-xl border border-slate-200 dark:border-slate-700 text-xs text-slate-900 dark:text-white focus:outline-hidden focus:ring-2 focus:ring-rose-500"
+            ></textarea>
+          </div>
+
+          <div class="flex justify-end space-x-2 pt-3 border-t border-slate-100 dark:border-slate-800">
+            <button
+              type="button"
+              @click="showQuickPillarModal = false"
+              class="px-4 py-2 border border-slate-200 dark:border-slate-700 rounded-xl text-slate-600 dark:text-slate-400 font-semibold cursor-pointer"
+            >
+              Batal
+            </button>
+            <button
+              type="submit"
+              :disabled="quickPillarLoading"
+              class="px-5 py-2 bg-rose-600 hover:bg-rose-700 text-white rounded-xl font-bold shadow-xs cursor-pointer disabled:opacity-50"
+            >
+              {{ quickPillarLoading ? 'Menyimpan...' : 'Simpan Pillar' }}
+            </button>
+          </div>
+        </form>
       </div>
     </div>
 

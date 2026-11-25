@@ -30,6 +30,7 @@ export interface SeoArticleRow {
   og_description: string | null
   published_at: string | null
   category: string | null
+  views: number
 }
 
 export interface SeoStats {
@@ -85,7 +86,7 @@ export function useSeoAudit() {
   const filterNoKeyword = ref(false)
   const filterNoImage = ref(false)
   const filterNoindex = ref(false)
-  const sortBy = ref<'title' | 'seo_score' | 'readability_score' | 'status'>('seo_score')
+  const sortBy = ref<'title' | 'seo_score' | 'readability_score' | 'status' | 'views'>('seo_score')
   const sortDir = ref<'asc' | 'desc'>('asc')
   const currentPage = ref(1)
   const perPage = 15
@@ -202,6 +203,7 @@ export function useSeoAudit() {
         og_description:    a.og_description || null,
         published_at:      a.published_at || null,
         category:          a.category || null,
+        views:             (a.views !== null && a.views !== undefined) ? Number(a.views) : 0,
       }))
     } catch (e) {
       console.error('[useSeoAudit] fetchArticles error:', e)
@@ -314,7 +316,7 @@ export function useSeoAudit() {
       sortDir.value = sortDir.value === 'asc' ? 'desc' : 'asc'
     } else {
       sortBy.value = field
-      sortDir.value = field === 'seo_score' ? 'asc' : 'desc'
+      sortDir.value = (field === 'seo_score' || field === 'readability_score') ? 'asc' : 'desc'
     }
     currentPage.value = 1
   }

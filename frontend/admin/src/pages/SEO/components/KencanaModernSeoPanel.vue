@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, computed, watch } from 'vue'
+import { ref, computed, watch, onMounted } from 'vue'
 import {
   BarChart2,
   RotateCw,
@@ -745,6 +745,20 @@ const activeReadabilityScore = computed(() => {
     return Number(props.savedReadabilityScore)
   }
   return currentReadabilityScore.value
+})
+
+// Saat mount: emit skor kalkulasi ke parent jika DB score belum ada (null/0)
+// Ini memastikan artikel baru/artikel lama tanpa skor langsung punya nilai saat disimpan
+onMounted(() => {
+  const hasSavedSeo = props.savedSeoScore !== null && props.savedSeoScore !== undefined && Number(props.savedSeoScore) > 0
+  const hasSavedRead = props.savedReadabilityScore !== null && props.savedReadabilityScore !== undefined && Number(props.savedReadabilityScore) > 0
+  if (!hasSavedSeo || !hasSavedRead) {
+    // Kalau salah satu atau keduanya belum ada, emit skor kalkulasi ke parent
+    emit('scoresChanged', {
+      seoScore: hasSavedSeo ? Number(props.savedSeoScore) : currentSeoScore.value,
+      readabilityScore: hasSavedRead ? Number(props.savedReadabilityScore) : currentReadabilityScore.value
+    })
+  }
 })
 
 // Live emit score updates only when modified by user action so database scores are preserved on initial load

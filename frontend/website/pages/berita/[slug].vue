@@ -590,7 +590,7 @@ async function trackArticleView(slug: string) {
   // 5. Send real-time view ping
   try {
     const config = useRuntimeConfig()
-    const apiBase = config.public?.apiBase || 'https://kencanaindonesia.co.id'
+    const apiBase = config.public?.apiBase || ''
     const headers: Record<string, string> = { 'Content-Type': 'application/json' }
     if (adminToken) {
       headers['X-Admin-Token'] = adminToken
