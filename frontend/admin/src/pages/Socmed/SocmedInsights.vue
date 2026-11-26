@@ -148,17 +148,17 @@ function getBenchmarkBadge(er: number | string) {
   const val = Number(er) || 0
   if (val >= 10) {
     return {
-      label: '🔥 Top Performer',
+      label: 'Top Performer',
       class: 'bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-950/40 dark:text-emerald-300 dark:border-emerald-800'
     }
   } else if (val >= 4) {
     return {
-      label: '⭐ Good / Healthy',
+      label: 'Optimal / Sehat',
       class: 'bg-blue-50 text-blue-700 border-blue-200 dark:bg-blue-950/40 dark:text-blue-300 dark:border-blue-800'
     }
   } else {
     return {
-      label: '⚠️ Perlu Optimasi',
+      label: 'Perlu Optimasi',
       class: 'bg-amber-50 text-amber-700 border-amber-200 dark:bg-amber-950/40 dark:text-amber-300 dark:border-amber-800'
     }
   }
@@ -208,7 +208,7 @@ onMounted(() => {
 <template>
   <div class="space-y-6 max-w-7xl mx-auto pb-12">
     <!-- Header -->
-    <div class="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
+    <div class="bg-white dark:bg-slate-900 p-5 rounded-xl border border-slate-200/80 dark:border-slate-800 shadow-2xs flex flex-col md:flex-row md:items-center justify-between gap-4">
       <div>
         <div class="flex items-center space-x-2.5">
           <div class="p-2.5 rounded-xl bg-rose-50 dark:bg-rose-950/40 text-rose-600 dark:text-rose-400">
@@ -235,22 +235,22 @@ onMounted(() => {
     </div>
 
     <!-- Filters Bar -->
-    <div class="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs flex flex-wrap items-center gap-3">
+    <div class="bg-white dark:bg-slate-900 p-4 rounded-xl border border-slate-200/80 dark:border-slate-800 shadow-2xs flex flex-wrap items-center gap-3">
       <div class="relative flex-1 min-w-[220px]">
-        <Search class="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
+        <Search class="w-3.5 h-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
         <input
           v-model="filters.search"
           @input="loadPosts"
           type="text"
           placeholder="Cari judul postingan..."
-          class="w-full bg-slate-50 dark:bg-slate-800 text-xs pl-9 pr-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200 focus:outline-hidden"
+          class="w-full bg-slate-50 dark:bg-slate-800 text-xs pl-8 pr-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200 focus:outline-hidden"
         />
       </div>
 
       <select
         v-model="filters.platform"
         @change="loadPosts"
-        class="bg-slate-50 dark:bg-slate-800 text-xs px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 focus:outline-hidden"
+        class="bg-slate-50 dark:bg-slate-800 text-xs px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 focus:outline-hidden cursor-pointer"
       >
         <option value="all">Semua Platform</option>
         <option value="instagram">Instagram</option>
@@ -290,7 +290,7 @@ onMounted(() => {
     </div>
 
     <!-- Table of Published Posts -->
-    <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs overflow-hidden">
+    <div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200/80 dark:border-slate-800 shadow-2xs overflow-hidden">
       <div v-if="loading" class="p-12 text-center text-xs text-slate-400">
         Memuat data tracking insight...
       </div>
@@ -474,7 +474,7 @@ onMounted(() => {
 
     <!-- Modal Detail Insight & Snapshot Growth -->
     <div v-if="showInsightModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs">
-      <div class="bg-white dark:bg-slate-900 w-full max-w-4xl rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xl overflow-hidden flex flex-col max-h-[92vh]">
+      <div class="bg-white dark:bg-slate-900 w-full max-w-4xl rounded-xl border border-slate-200 dark:border-slate-800 shadow-xl overflow-hidden flex flex-col max-h-[92vh]">
         <!-- Modal Top Bar -->
         <div class="p-5 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
           <div>

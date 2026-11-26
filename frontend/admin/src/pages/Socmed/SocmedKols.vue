@@ -235,7 +235,7 @@ onMounted(() => {
 <template>
   <div class="space-y-6 max-w-7xl mx-auto pb-12">
     <!-- Header -->
-    <div class="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
+    <div class="bg-white dark:bg-slate-900 p-6 rounded-xl border border-slate-200/80 dark:border-slate-800 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
       <div>
         <div class="flex items-center space-x-2.5">
           <div class="p-2.5 rounded-xl bg-purple-50 dark:bg-purple-950/40 text-purple-600 dark:text-purple-400">
@@ -262,7 +262,7 @@ onMounted(() => {
     </div>
 
     <!-- Filters Bar -->
-    <div class="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs flex flex-wrap items-center gap-3">
+    <div class="bg-white dark:bg-slate-900 p-4 rounded-xl border border-slate-200/80 dark:border-slate-800 shadow-xs flex flex-wrap items-center gap-3">
       <div class="relative flex-1 min-w-[220px]">
         <Search class="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
         <input
@@ -311,15 +311,15 @@ onMounted(() => {
     </div>
 
     <!-- KOL Data Table (Compact & Space-Saving) -->
-    <div v-if="loading" class="p-12 text-center text-xs text-slate-400 bg-white dark:bg-slate-900 rounded-2xl border">
+    <div v-if="loading" class="p-12 text-center text-xs text-slate-400 bg-white dark:bg-slate-900 rounded-xl border">
       Memuat direktori KOL...
     </div>
 
-    <div v-else-if="kols.length === 0" class="p-12 text-center text-xs text-slate-400 bg-white dark:bg-slate-900 rounded-2xl border">
+    <div v-else-if="kols.length === 0" class="p-12 text-center text-xs text-slate-400 bg-white dark:bg-slate-900 rounded-xl border">
       Belum ada data KOL yang terdaftar.
     </div>
 
-    <div v-else class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs overflow-hidden">
+    <div v-else class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200/80 dark:border-slate-800 shadow-xs overflow-hidden">
       <div class="overflow-x-auto">
         <table class="w-full text-left text-xs text-slate-600 dark:text-slate-300">
           <thead class="bg-slate-50 dark:bg-slate-800/80 text-slate-500 font-semibold border-b border-slate-200 dark:border-slate-700">
@@ -465,7 +465,7 @@ onMounted(() => {
     <!-- Pagination Bar KOLs -->
     <div
       v-if="pagination.total > 0"
-      class="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500"
+      class="bg-white dark:bg-slate-900 p-4 rounded-xl border border-slate-200/80 dark:border-slate-800 shadow-xs flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500"
     >
       <div>
         Menampilkan
@@ -519,7 +519,7 @@ onMounted(() => {
 
     <!-- MODAL TAMBAH KOL -->
     <div v-if="showCreateModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs">
-      <div class="bg-white dark:bg-slate-900 w-full max-w-md rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xl p-6 space-y-4 text-xs">
+      <div class="bg-white dark:bg-slate-900 w-full max-w-md rounded-xl border border-slate-200 dark:border-slate-800 shadow-xl p-6 space-y-4 text-xs">
         <div class="flex items-center justify-between pb-2 border-b">
           <h2 class="text-sm font-bold text-slate-900 dark:text-white">Tambah KOL Baru</h2>
           <button @click="showCreateModal = false"><X class="w-4 h-4 text-slate-400" /></button>
@@ -594,7 +594,7 @@ onMounted(() => {
 
     <!-- MODAL EDIT KOL -->
     <div v-if="showEditModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs">
-      <div class="bg-white dark:bg-slate-900 w-full max-w-md rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xl p-6 space-y-4 text-xs">
+      <div class="bg-white dark:bg-slate-900 w-full max-w-md rounded-xl border border-slate-200 dark:border-slate-800 shadow-xl p-6 space-y-4 text-xs">
         <div class="flex items-center justify-between pb-2 border-b">
           <h2 class="text-sm font-bold text-slate-900 dark:text-white">Edit Profil KOL</h2>
           <button @click="showEditModal = false"><X class="w-4 h-4 text-slate-400" /></button>

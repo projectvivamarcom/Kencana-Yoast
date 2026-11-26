@@ -306,14 +306,14 @@ function formatCompact(val: number | null | undefined): string {
 <template>
   <div class="space-y-6 pb-12">
     <!-- Header -->
-    <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-sm">
+    <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 bg-white dark:bg-slate-900 p-5 rounded-xl border border-slate-200/80 dark:border-slate-800 shadow-2xs">
       <div class="flex items-center gap-3">
-        <div class="p-2.5 bg-red-600/10 dark:bg-red-500/20 text-red-600 dark:text-red-400 rounded-xl">
-          <CircleDollarSign class="w-6 h-6" />
+        <div class="p-2.5 bg-red-50 text-red-600 dark:bg-red-950/40 dark:text-red-400 rounded-lg">
+          <CircleDollarSign class="w-5 h-5" />
         </div>
         <div>
-          <h1 class="text-2xl font-bold tracking-tight text-slate-900 dark:text-white">Budget Tahunan Marketing</h1>
-          <p class="text-sm text-slate-500 dark:text-slate-400">Plafon anggaran kerja per program dan alokasi rencana 12 bulan</p>
+          <h1 class="text-xl font-bold tracking-tight text-slate-900 dark:text-white">Budget Tahunan Marketing</h1>
+          <p class="text-xs text-slate-500 dark:text-slate-400">Plafon anggaran kerja per program dan alokasi rencana 12 bulan</p>
         </div>
       </div>
 
@@ -322,17 +322,17 @@ function formatCompact(val: number | null | undefined): string {
         <div class="relative">
           <select
             v-model="selectedYear"
-            class="appearance-none pl-3 pr-8 py-2 text-sm font-semibold rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-red-500"
+            class="appearance-none pl-3 pr-8 py-1.5 text-xs font-semibold rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-200 focus:outline-none focus:ring-1 focus:ring-[#E30613]"
           >
             <option v-for="y in yearOptions" :key="y" :value="y">Tahun {{ y }}</option>
           </select>
-          <Calendar class="w-4 h-4 text-slate-400 absolute right-2.5 top-2.5 pointer-events-none" />
+          <Calendar class="w-3.5 h-3.5 text-slate-400 absolute right-2.5 top-2 pointer-events-none" />
         </div>
 
         <!-- Category filter -->
         <select
           v-model="selectedCategory"
-          class="py-2 px-3 text-sm font-medium rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-red-500"
+          class="py-1.5 px-3 text-xs font-medium rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-200 focus:outline-none focus:ring-1 focus:ring-[#E30613]"
         >
           <option value="">Semua Divisi</option>
           <option value="ATL">ATL (Above The Line)</option>
@@ -343,53 +343,53 @@ function formatCompact(val: number | null | undefined): string {
         <button
           @click="loadData"
           :disabled="loading"
-          class="p-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-50 transition-colors"
+          class="p-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-50 transition-colors shadow-2xs cursor-pointer"
           title="Segarkan"
         >
-          <RefreshCw :class="['w-4 h-4', { 'animate-spin': loading }]" />
+          <RefreshCw :class="['w-3.5 h-3.5', { 'animate-spin': loading }]" />
         </button>
 
         <button
           @click="openModal()"
-          class="inline-flex items-center gap-1.5 px-3.5 py-2 text-sm font-semibold rounded-xl bg-red-600 hover:bg-red-700 text-white transition-colors shadow-sm"
+          class="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-medium rounded-lg bg-[#E30613] hover:bg-[#c90510] text-white transition-colors shadow-2xs cursor-pointer"
         >
-          <Plus class="w-4 h-4" />
+          <Plus class="w-3.5 h-3.5" />
           <span>Tambah Budget</span>
         </button>
       </div>
     </div>
 
     <!-- Alert Messages -->
-    <div v-if="successMessage" class="p-4 bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 rounded-xl text-emerald-800 dark:text-emerald-300 text-sm flex items-center gap-2">
+    <div v-if="successMessage" class="p-3 bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 rounded-lg text-emerald-800 dark:text-emerald-300 text-xs flex items-center gap-2">
       <CheckCircle2 class="w-4 h-4 shrink-0" />
       <span>{{ successMessage }}</span>
     </div>
-    <div v-if="errorMessage" class="p-4 bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800 rounded-xl text-rose-800 dark:text-rose-300 text-sm flex items-center gap-2">
+    <div v-if="errorMessage" class="p-3 bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800 rounded-lg text-rose-800 dark:text-rose-300 text-xs flex items-center gap-2">
       <AlertCircle class="w-4 h-4 shrink-0" />
       <span>{{ errorMessage }}</span>
     </div>
 
     <!-- Summary KPI Cards -->
-    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-      <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200/80 dark:border-slate-800 shadow-sm">
-        <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Total Usulan (Plan) {{ selectedYear }}</span>
-        <div class="text-2xl font-bold text-slate-900 dark:text-white mt-1">{{ formatCompact(totalPlan) }}</div>
-        <div class="text-xs text-slate-400 mt-0.5">{{ formatCurrency(totalPlan) }}</div>
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+      <div class="bg-white dark:bg-slate-900 rounded-lg p-4 border border-slate-200 dark:border-slate-800 shadow-2xs">
+        <span class="text-[11px] font-semibold text-slate-500 uppercase tracking-wider">Total Usulan (Plan) {{ selectedYear }}</span>
+        <div class="text-xl font-bold tabular-nums text-slate-900 dark:text-white mt-1">{{ formatCompact(totalPlan) }}</div>
+        <div class="text-[11px] text-slate-400 mt-0.5">{{ formatCurrency(totalPlan) }}</div>
       </div>
-      <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200/80 dark:border-slate-800 shadow-sm">
-        <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Total Disetujui (Approved) {{ selectedYear }}</span>
-        <div class="text-2xl font-bold text-red-600 dark:text-red-400 mt-1">{{ formatCompact(totalApproved) }}</div>
-        <div class="text-xs text-slate-400 mt-0.5">{{ formatCurrency(totalApproved) }}</div>
+      <div class="bg-white dark:bg-slate-900 rounded-lg p-4 border border-slate-200 dark:border-slate-800 shadow-2xs">
+        <span class="text-[11px] font-semibold text-slate-500 uppercase tracking-wider">Total Disetujui (Approved) {{ selectedYear }}</span>
+        <div class="text-xl font-bold tabular-nums text-red-600 dark:text-red-400 mt-1">{{ formatCompact(totalApproved) }}</div>
+        <div class="text-[11px] text-slate-400 mt-0.5">{{ formatCurrency(totalApproved) }}</div>
       </div>
-      <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200/80 dark:border-slate-800 shadow-sm">
-        <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Program Kerja Terdaftar</span>
-        <div class="text-2xl font-bold text-slate-900 dark:text-white mt-1">{{ annualBudgets.length }} Program</div>
-        <div class="text-xs text-slate-400 mt-0.5">Tahun anggaran {{ selectedYear }}</div>
+      <div class="bg-white dark:bg-slate-900 rounded-lg p-4 border border-slate-200 dark:border-slate-800 shadow-2xs">
+        <span class="text-[11px] font-semibold text-slate-500 uppercase tracking-wider">Program Kerja Terdaftar</span>
+        <div class="text-xl font-bold tabular-nums text-slate-900 dark:text-white mt-1">{{ annualBudgets.length }} Program</div>
+        <div class="text-[11px] text-slate-400 mt-0.5">Tahun anggaran {{ selectedYear }}</div>
       </div>
     </div>
 
     <!-- Budgets Table -->
-    <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-sm overflow-hidden">
+    <div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 shadow-2xs overflow-hidden">
       <!-- Search bar -->
       <div class="p-4 border-b border-slate-200 dark:border-slate-800 flex items-center gap-3">
         <div class="relative flex-1 sm:w-72">
@@ -490,10 +490,10 @@ function formatCompact(val: number | null | undefined): string {
     </div>
 
     <!-- ================= MODAL: CREATE / EDIT BUDGET TAHUNAN ================= -->
-    <div v-if="showModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm overflow-y-auto">
-      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xl max-w-2xl w-full p-6 space-y-4 my-8 max-h-[90vh] overflow-y-auto">
+    <div v-if="showModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs overflow-y-auto">
+      <div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 shadow-xl max-w-2xl w-full p-6 space-y-4 my-8 max-h-[90vh] overflow-y-auto">
         <div class="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-slate-800">
-          <h3 class="text-lg font-bold text-slate-900 dark:text-white">
+          <h3 class="text-base font-bold text-slate-900 dark:text-white">
             {{ editingBudget ? 'Edit Budget Tahunan' : 'Tambah Budget Tahunan Baru' }}
           </h3>
           <button @click="showModal = false" class="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">
@@ -509,7 +509,7 @@ function formatCompact(val: number | null | undefined): string {
                 v-model.number="form.year"
                 type="number"
                 required
-                class="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-2 focus:ring-red-500 font-bold"
+                class="w-full px-3 py-1.5 text-xs rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-1 focus:ring-[#E30613] font-bold"
               />
             </div>
             <div>
@@ -518,7 +518,7 @@ function formatCompact(val: number | null | undefined): string {
                 v-model.number="form.program_id"
                 required
                 :disabled="Boolean(editingBudget)"
-                class="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-2 focus:ring-red-500 disabled:opacity-60"
+                class="w-full px-3 py-1.5 text-xs rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-1 focus:ring-[#E30613] disabled:opacity-60"
               >
                 <option value="0" disabled>Pilih Program Kerja</option>
                 <option v-for="p in programs" :key="p.id" :value="p.id">
@@ -661,11 +661,11 @@ function formatCompact(val: number | null | undefined): string {
     </div>
 
     <!-- ================= MODAL: DETAIL BULANAN ================= -->
-    <div v-if="showDetailModal && detailBudget" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm">
-      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xl max-w-xl w-full p-6 space-y-4">
+    <div v-if="showDetailModal && detailBudget" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs">
+      <div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 shadow-xl max-w-xl w-full p-6 space-y-4">
         <div class="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-slate-800">
           <div>
-            <h3 class="text-base font-bold text-slate-900 dark:text-white">Rincian Rencana Bulanan</h3>
+            <h3 class="text-sm font-bold text-slate-900 dark:text-white">Rincian Rencana Bulanan</h3>
             <p class="text-xs text-slate-500 font-mono">{{ detailBudget.budget_id }} - {{ detailBudget.program?.name }}</p>
           </div>
           <button @click="showDetailModal = false" class="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">
@@ -673,7 +673,7 @@ function formatCompact(val: number | null | undefined): string {
           </button>
         </div>
 
-        <div class="grid grid-cols-2 gap-3 text-xs p-3 bg-slate-50 dark:bg-slate-800/60 rounded-xl">
+        <div class="grid grid-cols-2 gap-3 text-xs p-3 bg-slate-50 dark:bg-slate-800/60 rounded-lg">
           <div><span class="text-slate-500">Tahun:</span> <strong class="text-slate-900 dark:text-white">{{ detailBudget.year }}</strong></div>
           <div><span class="text-slate-500">Tipe:</span> <strong class="text-slate-900 dark:text-white">{{ detailBudget.distribution_type === 'flat' ? 'Merata (12 Bln)' : 'Manual' }}</strong></div>
           <div><span class="text-slate-500">Budget Plan:</span> <strong class="text-slate-900 dark:text-white">{{ formatCurrency(detailBudget.budget_plan) }}</strong></div>
@@ -681,7 +681,7 @@ function formatCompact(val: number | null | undefined): string {
         </div>
 
         <!-- 12 Months breakdown table -->
-        <div class="overflow-hidden rounded-xl border border-slate-200 dark:border-slate-700">
+        <div class="overflow-hidden rounded-lg border border-slate-200 dark:border-slate-700">
           <table class="w-full text-xs text-left">
             <thead class="bg-slate-50 dark:bg-slate-800 font-semibold text-slate-600 dark:text-slate-400 border-b border-slate-200 dark:border-slate-700">
               <tr>
@@ -703,7 +703,7 @@ function formatCompact(val: number | null | undefined): string {
         <div class="flex justify-end pt-2">
           <button
             @click="showDetailModal = false"
-            class="px-4 py-2 text-sm font-medium rounded-xl border border-slate-200 dark:border-slate-700 text-slate-600 hover:bg-slate-50 transition-colors"
+            class="px-3.5 py-1.5 text-xs font-medium rounded-lg border border-slate-200 dark:border-slate-700 text-slate-600 hover:bg-slate-50 transition-colors shadow-2xs"
           >
             Tutup
           </button>
@@ -712,13 +712,13 @@ function formatCompact(val: number | null | undefined): string {
     </div>
 
     <!-- ================= MODAL: DELETE CONFIRMATION ================= -->
-    <div v-if="showDeleteModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm">
-      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xl max-w-sm w-full p-6 text-center space-y-4">
-        <div class="w-12 h-12 bg-rose-100 text-rose-600 rounded-2xl flex items-center justify-center mx-auto">
-          <Trash2 class="w-6 h-6" />
+    <div v-if="showDeleteModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs">
+      <div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 shadow-xl max-w-sm w-full p-6 text-center space-y-4">
+        <div class="w-10 h-10 bg-rose-50 text-rose-600 dark:bg-rose-950/40 dark:text-rose-400 rounded-lg flex items-center justify-center mx-auto">
+          <Trash2 class="w-5 h-5" />
         </div>
         <div>
-          <h3 class="text-base font-bold text-slate-900 dark:text-white">Hapus Budget Tahunan?</h3>
+          <h3 class="text-sm font-bold text-slate-900 dark:text-white">Hapus Budget Tahunan?</h3>
           <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">
             Budget <strong>{{ budgetToDelete?.budget_id }}</strong> akan dihapus permanen jika belum ada transaksi invoice atau pengajuan kegiatan terkait.
           </p>
@@ -727,7 +727,7 @@ function formatCompact(val: number | null | undefined): string {
           <button
             type="button"
             @click="showDeleteModal = false"
-            class="px-4 py-2 text-sm font-medium rounded-xl border border-slate-200 dark:border-slate-700 text-slate-600 hover:bg-slate-50 transition-colors"
+            class="px-3.5 py-1.5 text-xs font-medium rounded-lg border border-slate-200 dark:border-slate-700 text-slate-600 hover:bg-slate-50 transition-colors shadow-2xs cursor-pointer"
           >
             Batal
           </button>
@@ -735,7 +735,7 @@ function formatCompact(val: number | null | undefined): string {
             type="button"
             @click="executeDelete"
             :disabled="actionLoading"
-            class="px-4 py-2 text-sm font-semibold rounded-xl bg-rose-600 hover:bg-rose-700 text-white transition-colors disabled:opacity-50"
+            class="px-3.5 py-1.5 text-xs font-medium rounded-lg bg-rose-600 hover:bg-rose-700 text-white transition-colors disabled:opacity-50 shadow-2xs cursor-pointer"
           >
             {{ actionLoading ? 'Menghapus...' : 'Ya, Hapus' }}
           </button>

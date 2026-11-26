@@ -355,7 +355,7 @@ async function deletePillar(pil: any) {
 function getPlatformBadgeClass(platform: string) {
   switch (platform.toLowerCase()) {
     case 'instagram':
-      return 'bg-gradient-to-r from-purple-500/10 via-rose-500/10 to-amber-500/10 text-rose-600 border border-rose-200 dark:border-rose-900/30'
+      return 'bg-pink-50 text-pink-700 border border-pink-200 dark:bg-pink-950/40 dark:text-pink-300 dark:border-pink-800'
     case 'tiktok':
       return 'bg-slate-900 text-white dark:bg-white dark:text-slate-900'
     case 'youtube':
@@ -473,7 +473,7 @@ onMounted(() => {
     </transition>
 
     <!-- Header -->
-    <div class="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
+    <div class="bg-white dark:bg-slate-900 p-6 rounded-xl border border-slate-200/80 dark:border-slate-800 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
       <div>
         <div class="flex items-center space-x-2.5">
           <div class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
@@ -518,7 +518,7 @@ onMounted(() => {
     </div>
 
     <!-- Section 1: Akun Platform Terhubung -->
-    <div class="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs space-y-4">
+    <div class="bg-white dark:bg-slate-900 p-6 rounded-xl border border-slate-200/80 dark:border-slate-800 shadow-xs space-y-4">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
         <div>
           <h2 class="text-sm font-bold text-slate-900 dark:text-white flex items-center space-x-2">
@@ -669,7 +669,7 @@ onMounted(() => {
                 class="p-1.5 rounded-lg text-blue-600 dark:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-950/40 transition cursor-pointer"
                 title="Test Validasi Koneksi Token API"
               >
-                <Activity class="w-3.5 h-3.5" :class="{ 'animate-pulse text-rose-500': testingAccountId === acc.id }" />
+                <Activity class="w-3.5 h-3.5" :class="{ 'animate-spin text-blue-600': testingAccountId === acc.id }" />
               </button>
 
               <button
@@ -694,7 +694,7 @@ onMounted(() => {
     </div>
 
     <!-- Section 2: Master Content Pillars & Kuota (Dengan CRUD Penuh) -->
-    <div class="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs space-y-4">
+    <div class="bg-white dark:bg-slate-900 p-6 rounded-xl border border-slate-200/80 dark:border-slate-800 shadow-xs space-y-4">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
         <div>
           <h2 class="text-sm font-bold text-slate-900 dark:text-white flex items-center space-x-2">
@@ -852,7 +852,7 @@ onMounted(() => {
     </div>
 
     <!-- Section 3: Tim Produksi & PIC Sosial Media -->
-    <div class="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs space-y-4">
+    <div class="bg-white dark:bg-slate-900 p-6 rounded-xl border border-slate-200/80 dark:border-slate-800 shadow-xs space-y-4">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
         <div>
           <h2 class="text-sm font-bold text-slate-900 dark:text-white flex items-center space-x-2">
@@ -981,7 +981,7 @@ onMounted(() => {
       v-if="showTeamModal"
       class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs"
     >
-      <div class="bg-white dark:bg-slate-900 w-full max-w-md rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xl p-6 space-y-4">
+      <div class="bg-white dark:bg-slate-900 w-full max-w-md rounded-xl border border-slate-200 dark:border-slate-800 shadow-2xl p-6 space-y-4">
         <div class="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800">
           <div class="flex items-center space-x-2.5">
             <div class="p-2 rounded-xl bg-purple-50 dark:bg-purple-950/40 text-purple-600">
@@ -1075,7 +1075,7 @@ onMounted(() => {
       v-if="showAccountModal"
       class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs"
     >
-      <div class="bg-white dark:bg-slate-900 w-full max-w-lg rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xl p-6 space-y-4">
+      <div class="bg-white dark:bg-slate-900 w-full max-w-lg rounded-xl border border-slate-200 dark:border-slate-800 shadow-2xl p-6 space-y-4">
         <!-- Modal Header -->
         <div class="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800">
           <div class="flex items-center space-x-2.5">
@@ -1221,7 +1221,7 @@ onMounted(() => {
       v-if="showPillarModal"
       class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs"
     >
-      <div class="bg-white dark:bg-slate-900 w-full max-w-md rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xl p-6 space-y-4 text-xs animate-in fade-in zoom-in-95">
+      <div class="bg-white dark:bg-slate-900 w-full max-w-md rounded-xl border border-slate-200 dark:border-slate-800 shadow-2xl p-6 space-y-4 text-xs animate-in fade-in zoom-in-95">
         <div class="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800">
           <div class="flex items-center space-x-2">
             <div class="p-2 rounded-xl bg-blue-50 text-blue-600">

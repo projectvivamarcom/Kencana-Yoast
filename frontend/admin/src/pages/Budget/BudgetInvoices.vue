@@ -572,14 +572,14 @@ async function exportInvoicesToExcel() {
 <template>
   <div class="space-y-6 pb-12">
     <!-- Header -->
-    <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-sm">
+    <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 bg-white dark:bg-slate-900 p-5 rounded-xl border border-slate-200/80 dark:border-slate-800 shadow-2xs">
       <div class="flex items-center gap-3">
-        <div class="p-2.5 bg-red-600/10 dark:bg-red-500/20 text-red-600 dark:text-red-400 rounded-xl">
-          <Receipt class="w-6 h-6" />
+        <div class="p-2.5 bg-red-50 text-red-600 dark:bg-red-950/40 dark:text-red-400 rounded-lg">
+          <Receipt class="w-5 h-5" />
         </div>
         <div>
-          <h1 class="text-2xl font-bold tracking-tight text-slate-900 dark:text-white">Invoice Vendor Marketing</h1>
-          <p class="text-sm text-slate-500 dark:text-slate-400">Pencatatan tagihan vendor, perhitungan pajak otomatis, dan pemantauan jatuh tempo</p>
+          <h1 class="text-xl font-bold tracking-tight text-slate-900 dark:text-white">Invoice Vendor Marketing</h1>
+          <p class="text-xs text-slate-500 dark:text-slate-400">Pencatatan tagihan vendor, perhitungan pajak otomatis, dan pemantauan jatuh tempo</p>
         </div>
       </div>
 
@@ -588,17 +588,17 @@ async function exportInvoicesToExcel() {
         <div class="relative">
           <select
             v-model="selectedYear"
-            class="appearance-none pl-3 pr-8 py-2 text-sm font-semibold rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-red-500"
+            class="appearance-none pl-3 pr-8 py-1.5 text-xs font-semibold rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-200 focus:outline-none focus:ring-1 focus:ring-[#E30613]"
           >
             <option v-for="y in yearOptions" :key="y" :value="y">Tahun {{ y }}</option>
           </select>
-          <Calendar class="w-4 h-4 text-slate-400 absolute right-2.5 top-2.5 pointer-events-none" />
+          <Calendar class="w-3.5 h-3.5 text-slate-400 absolute right-2.5 top-2 pointer-events-none" />
         </div>
 
         <!-- Status filter -->
         <select
           v-model="selectedStatus"
-          class="py-2 px-3 text-sm font-medium rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-red-500"
+          class="py-1.5 px-3 text-xs font-medium rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-200 focus:outline-none focus:ring-1 focus:ring-[#E30613]"
         >
           <option value="">Semua Status Bayar</option>
           <option value="Unpaid">Belum Dibayar (Unpaid)</option>
@@ -610,66 +610,66 @@ async function exportInvoicesToExcel() {
           type="button"
           @click="exportInvoicesToExcel"
           :disabled="loading || !filteredInvoices.length"
-          class="inline-flex items-center gap-1.5 px-3.5 py-2 text-sm font-semibold rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white transition-colors shadow-sm disabled:opacity-50 cursor-pointer"
+          class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white transition-colors shadow-2xs disabled:opacity-50 cursor-pointer"
           title="Export Daftar Invoice ke Excel (.xlsx)"
         >
-          <FileSpreadsheet class="w-4 h-4" />
+          <FileSpreadsheet class="w-3.5 h-3.5" />
           <span>Export Excel</span>
         </button>
 
         <button
           @click="loadData"
           :disabled="loading"
-          class="p-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-50 transition-colors"
+          class="p-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-50 transition-colors shadow-2xs cursor-pointer"
           title="Segarkan"
         >
-          <RefreshCw :class="['w-4 h-4', { 'animate-spin': loading }]" />
+          <RefreshCw :class="['w-3.5 h-3.5', { 'animate-spin': loading }]" />
         </button>
 
         <button
           @click="openModal()"
-          class="inline-flex items-center gap-1.5 px-3.5 py-2 text-sm font-semibold rounded-xl bg-red-600 hover:bg-red-700 text-white transition-colors shadow-sm"
+          class="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-medium rounded-lg bg-[#E30613] hover:bg-[#c90510] text-white transition-colors shadow-2xs cursor-pointer"
         >
-          <Plus class="w-4 h-4" />
+          <Plus class="w-3.5 h-3.5" />
           <span>Tambah Invoice</span>
         </button>
       </div>
     </div>
 
     <!-- Alert Messages -->
-    <div v-if="successMessage" class="p-4 bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 rounded-xl text-emerald-800 dark:text-emerald-300 text-sm flex items-center gap-2">
+    <div v-if="successMessage" class="p-3 bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 rounded-lg text-emerald-800 dark:text-emerald-300 text-xs flex items-center gap-2">
       <CheckCircle2 class="w-4 h-4 shrink-0" />
       <span>{{ successMessage }}</span>
     </div>
-    <div v-if="errorMessage" class="p-4 bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800 rounded-xl text-rose-800 dark:text-rose-300 text-sm flex items-center gap-2">
+    <div v-if="errorMessage" class="p-3 bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800 rounded-lg text-rose-800 dark:text-rose-300 text-xs flex items-center gap-2">
       <AlertCircle class="w-4 h-4 shrink-0" />
       <span>{{ errorMessage }}</span>
     </div>
 
     <!-- Overdue & Due Soon Alerts Banner -->
-    <div v-if="overdueInvoices.length > 0 || nearDueInvoices.length > 0" class="grid grid-cols-1 md:grid-cols-2 gap-4">
-      <div v-if="overdueInvoices.length > 0" class="p-4 rounded-2xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-900/60 flex items-start gap-3">
-        <div class="p-2 rounded-xl bg-rose-600 text-white shrink-0 mt-0.5">
-          <AlertTriangle class="w-5 h-5 animate-pulse" />
+    <div v-if="overdueInvoices.length > 0 || nearDueInvoices.length > 0" class="grid grid-cols-1 md:grid-cols-2 gap-3">
+      <div v-if="overdueInvoices.length > 0" class="p-3.5 rounded-xl bg-rose-50/60 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-900/60 flex items-start gap-3 shadow-2xs">
+        <div class="p-2 rounded-lg bg-rose-100 text-rose-700 dark:bg-rose-900/50 dark:text-rose-300 shrink-0 mt-0.5">
+          <AlertTriangle class="w-4 h-4" />
         </div>
         <div class="flex-1">
           <div class="flex items-center justify-between">
             <h4 class="text-xs font-bold uppercase tracking-wider text-rose-900 dark:text-rose-200">
               {{ overdueInvoices.length }} Invoice Lewat Jatuh Tempo
             </h4>
-            <span class="text-xs font-black text-rose-700 dark:text-rose-300">
+            <span class="text-xs font-bold text-rose-700 dark:text-rose-300 tabular-nums">
               {{ formatCurrency(totalOverdueAmount) }}
             </span>
           </div>
-          <p class="text-xs text-rose-700/80 dark:text-rose-300/80 mt-0.5">
+          <p class="text-[11px] text-rose-700/80 dark:text-rose-300/80 mt-0.5">
             Harap segera koordinasikan pelunasan kas tagihan vendor dengan tim Finance.
           </p>
         </div>
       </div>
 
-      <div v-if="nearDueInvoices.length > 0" class="p-4 rounded-2xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-900/60 flex items-start gap-3">
-        <div class="p-2 rounded-xl bg-amber-600 text-white shrink-0 mt-0.5">
-          <Clock class="w-5 h-5" />
+      <div v-if="nearDueInvoices.length > 0" class="p-3.5 rounded-xl bg-amber-50/60 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-900/60 flex items-start gap-3 shadow-2xs">
+        <div class="p-2 rounded-lg bg-amber-100 text-amber-700 dark:bg-amber-900/50 dark:text-amber-300 shrink-0 mt-0.5">
+          <Clock class="w-4 h-4" />
         </div>
         <div class="flex-1">
           <div class="flex items-center justify-between">
@@ -677,7 +677,7 @@ async function exportInvoicesToExcel() {
               {{ nearDueInvoices.length }} Invoice Mendekati Jatuh Tempo (H-3)
             </h4>
           </div>
-          <p class="text-xs text-amber-700/80 dark:text-amber-300/80 mt-0.5">
+          <p class="text-[11px] text-amber-700/80 dark:text-amber-300/80 mt-0.5">
             Jatuh tempo pembayaran dalam rentang 3 hari ke depan.
           </p>
         </div>
@@ -685,7 +685,7 @@ async function exportInvoicesToExcel() {
     </div>
 
     <!-- Invoices Table -->
-    <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-sm overflow-hidden">
+    <div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 shadow-2xs overflow-hidden">
       <!-- Search bar -->
       <div class="p-4 border-b border-slate-200 dark:border-slate-800 flex items-center gap-3">
         <div class="relative flex-1 sm:w-80">
@@ -836,10 +836,10 @@ async function exportInvoicesToExcel() {
     </div>
 
     <!-- ================= MODAL: CREATE / EDIT INVOICE ================= -->
-    <div v-if="showModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm overflow-y-auto">
-      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xl max-w-2xl w-full p-6 space-y-4 my-8 max-h-[90vh] overflow-y-auto">
+    <div v-if="showModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs overflow-y-auto">
+      <div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 shadow-xl max-w-2xl w-full p-6 space-y-4 my-8 max-h-[90vh] overflow-y-auto">
         <div class="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-slate-800">
-          <h3 class="text-lg font-bold text-slate-900 dark:text-white">
+          <h3 class="text-base font-bold text-slate-900 dark:text-white">
             {{ editingInvoice ? 'Edit Invoice Vendor' : 'Tambah Invoice Vendor Baru' }}
           </h3>
           <button @click="showModal = false" class="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">
@@ -1025,11 +1025,11 @@ async function exportInvoicesToExcel() {
     </div>
 
     <!-- ================= MODAL: DETAIL INVOICE & TAX ================= -->
-    <div v-if="showDetailModal && detailInvoice" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm">
-      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xl max-w-lg w-full p-6 space-y-4 max-h-[90vh] overflow-y-auto">
+    <div v-if="showDetailModal && detailInvoice" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs">
+      <div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 shadow-xl max-w-lg w-full p-6 space-y-4 max-h-[90vh] overflow-y-auto">
         <div class="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-slate-800">
           <div>
-            <h3 class="text-base font-bold text-slate-900 dark:text-white">Detail Invoice Vendor</h3>
+            <h3 class="text-sm font-bold text-slate-900 dark:text-white">Detail Invoice Vendor</h3>
             <p class="text-xs text-slate-500 font-mono">{{ detailInvoice.invoice_id }} - {{ detailInvoice.invoice_number }}</p>
           </div>
           <button @click="showDetailModal = false" class="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">
@@ -1105,13 +1105,13 @@ async function exportInvoicesToExcel() {
     </div>
 
     <!-- ================= MODAL: DELETE CONFIRMATION ================= -->
-    <div v-if="showDeleteModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm">
-      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xl max-w-sm w-full p-6 text-center space-y-4">
-        <div class="w-12 h-12 bg-rose-100 text-rose-600 rounded-2xl flex items-center justify-center mx-auto">
-          <Trash2 class="w-6 h-6" />
+    <div v-if="showDeleteModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs">
+      <div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 shadow-xl max-w-sm w-full p-6 text-center space-y-4">
+        <div class="w-10 h-10 bg-rose-50 text-rose-600 dark:bg-rose-950/40 dark:text-rose-400 rounded-lg flex items-center justify-center mx-auto">
+          <Trash2 class="w-5 h-5" />
         </div>
         <div>
-          <h3 class="text-base font-bold text-slate-900 dark:text-white">Hapus Invoice Ini?</h3>
+          <h3 class="text-sm font-bold text-slate-900 dark:text-white">Hapus Invoice Ini?</h3>
           <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">
             Invoice <strong>{{ invoiceToDelete?.invoice_id }} - {{ invoiceToDelete?.invoice_number }}</strong> akan dihapus permanen jika belum ada riwayat pembayaran.
           </p>
@@ -1120,7 +1120,7 @@ async function exportInvoicesToExcel() {
           <button
             type="button"
             @click="showDeleteModal = false"
-            class="px-4 py-2 text-sm font-medium rounded-xl border border-slate-200 dark:border-slate-700 text-slate-600 hover:bg-slate-50 transition-colors"
+            class="px-3.5 py-1.5 text-xs font-medium rounded-lg border border-slate-200 dark:border-slate-700 text-slate-600 hover:bg-slate-50 transition-colors shadow-2xs cursor-pointer"
           >
             Batal
           </button>
@@ -1128,7 +1128,7 @@ async function exportInvoicesToExcel() {
             type="button"
             @click="executeDelete"
             :disabled="actionLoading"
-            class="px-4 py-2 text-sm font-semibold rounded-xl bg-rose-600 hover:bg-rose-700 text-white transition-colors disabled:opacity-50"
+            class="px-3.5 py-1.5 text-xs font-medium rounded-lg bg-rose-600 hover:bg-rose-700 text-white transition-colors disabled:opacity-50 shadow-2xs cursor-pointer"
           >
             {{ actionLoading ? 'Menghapus...' : 'Ya, Hapus' }}
           </button>

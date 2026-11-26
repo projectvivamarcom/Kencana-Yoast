@@ -210,11 +210,11 @@ onMounted(() => {
 <template>
   <div class="space-y-6 max-w-7xl mx-auto pb-12">
     <!-- Header -->
-    <div class="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
+    <div class="bg-white dark:bg-slate-900 p-5 rounded-xl border border-slate-200/80 dark:border-slate-800 shadow-2xs flex flex-col md:flex-row md:items-center justify-between gap-4">
       <div>
         <div class="flex items-center space-x-2.5">
-          <div class="p-2.5 rounded-xl bg-rose-50 dark:bg-rose-950/40 text-rose-600 dark:text-rose-400">
-            <CalendarIcon class="w-6 h-6" />
+          <div class="p-2 rounded-lg bg-red-50 dark:bg-red-950/40 text-red-600 dark:text-red-400">
+            <CalendarIcon class="w-5 h-5" />
           </div>
           <div>
             <h1 class="text-xl font-bold text-slate-900 dark:text-white">
@@ -227,39 +227,39 @@ onMounted(() => {
         </div>
       </div>
 
-      <div class="flex flex-wrap items-center gap-3">
+      <div class="flex flex-wrap items-center gap-2.5">
         <!-- Month Navigator -->
-        <div class="flex items-center space-x-1.5 bg-slate-50 dark:bg-slate-800 p-1.5 rounded-xl border border-slate-200/80 dark:border-slate-700">
-          <button @click="prevMonth" class="p-1.5 rounded-lg hover:bg-white dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 transition" title="Bulan Sebelumnya">
-            <ChevronLeft class="w-4 h-4" />
+        <div class="flex items-center space-x-1.5 bg-slate-50 dark:bg-slate-800 p-1 rounded-lg border border-slate-200/80 dark:border-slate-700">
+          <button @click="prevMonth" class="p-1 rounded-md hover:bg-white dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 transition" title="Bulan Sebelumnya">
+            <ChevronLeft class="w-3.5 h-3.5" />
           </button>
-          <span class="text-xs font-bold px-3 text-slate-800 dark:text-slate-200 min-w-[130px] text-center select-none">
+          <span class="text-xs font-bold px-2 text-slate-800 dark:text-slate-200 min-w-[120px] text-center select-none">
             {{ currentMonthLabel }}
           </span>
-          <button @click="nextMonth" class="p-1.5 rounded-lg hover:bg-white dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 transition" title="Bulan Berikutnya">
-            <ChevronRight class="w-4 h-4" />
+          <button @click="nextMonth" class="p-1 rounded-md hover:bg-white dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 transition" title="Bulan Berikutnya">
+            <ChevronRight class="w-3.5 h-3.5" />
           </button>
         </div>
 
         <button
           @click="jumpToToday"
-          class="px-3 py-2 bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 rounded-xl text-xs font-semibold transition"
+          class="px-3 py-1.5 bg-slate-50 hover:bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 rounded-lg text-xs font-medium border border-slate-200 dark:border-slate-700 transition shadow-2xs cursor-pointer"
         >
           Hari Ini
         </button>
 
         <router-link
           to="/socmed/planning"
-          class="flex items-center space-x-1.5 bg-[#E30613] hover:bg-red-700 text-white px-4 py-2 rounded-xl text-xs font-semibold shadow-xs transition"
+          class="flex items-center space-x-1.5 bg-[#E30613] hover:bg-[#c90510] text-white px-3.5 py-1.5 rounded-lg text-xs font-medium shadow-2xs transition cursor-pointer"
         >
-          <Plus class="w-4 h-4" />
+          <Plus class="w-3.5 h-3.5" />
           <span>+ Buat Jadwal Lengkap</span>
         </router-link>
       </div>
     </div>
 
     <!-- Filter Bar & Legend -->
-    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs bg-white dark:bg-slate-900 p-4 rounded-xl border border-slate-200/80 dark:border-slate-800 shadow-2xs">
       <!-- Platform Filters -->
       <div class="flex items-center space-x-2 overflow-x-auto">
         <span class="font-bold text-slate-400 text-[11px] uppercase tracking-wider mr-1">Filter:</span>
@@ -325,7 +325,7 @@ onMounted(() => {
     </div>
 
     <!-- Calendar Grid -->
-    <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs overflow-hidden">
+    <div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200/80 dark:border-slate-800 shadow-2xs overflow-hidden">
       <!-- Days of Week Header -->
       <div class="grid grid-cols-7 border-b border-slate-100 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/40 text-center text-xs font-bold text-slate-500 py-3">
         <div v-for="d in daysOfWeek" :key="d">{{ d }}</div>
@@ -379,7 +379,7 @@ onMounted(() => {
 
     <!-- MODAL: EVENT DETAIL POP-UP -->
     <div v-if="showEventModal && selectedEvent" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs">
-      <div class="bg-white dark:bg-slate-900 w-full max-w-md rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xl p-6 space-y-4 text-xs animate-in fade-in zoom-in-95">
+      <div class="bg-white dark:bg-slate-900 w-full max-w-md rounded-xl border border-slate-200 dark:border-slate-800 shadow-2xl p-6 space-y-4 text-xs animate-in fade-in zoom-in-95">
         <div class="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800">
           <div class="flex items-center space-x-2">
             <div class="w-3 h-3 rounded-full" :style="{ backgroundColor: selectedEvent.color }"></div>
@@ -431,7 +431,7 @@ onMounted(() => {
 
     <!-- MODAL: QUICK SCHEDULE CONTENT -->
     <div v-if="showQuickAddModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs">
-      <div class="bg-white dark:bg-slate-900 w-full max-w-lg rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xl p-6 space-y-4 text-xs">
+      <div class="bg-white dark:bg-slate-900 w-full max-w-lg rounded-xl border border-slate-200 dark:border-slate-800 shadow-2xl p-6 space-y-4 text-xs">
         <div class="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800">
           <div class="flex items-center space-x-2">
             <div class="p-2 rounded-xl bg-rose-50 text-rose-600"><Plus class="w-4 h-4" /></div>

@@ -175,7 +175,7 @@ onMounted(() => {
 <template>
   <div class="space-y-6 max-w-7xl mx-auto pb-12">
     <!-- Header -->
-    <div class="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-2xs flex flex-col md:flex-row md:items-center justify-between gap-4 print:hidden">
+    <div class="bg-white dark:bg-slate-900 p-6 rounded-xl border border-slate-200/80 dark:border-slate-800 shadow-2xs flex flex-col md:flex-row md:items-center justify-between gap-4 print:hidden">
       <div>
         <div class="flex items-center space-x-2.5">
           <div class="p-2.5 rounded-xl bg-rose-50 dark:bg-rose-950/40 text-rose-600 dark:text-rose-400">
@@ -270,7 +270,7 @@ onMounted(() => {
     <div
       v-if="activeTab === 'executive'"
       id="executive-report-paper"
-      class="bg-white text-slate-900 p-8 sm:p-10 rounded-2xl border border-slate-200 shadow-sm space-y-6 print:p-0 print:border-none print:shadow-none"
+      class="bg-white text-slate-900 p-8 sm:p-10 rounded-xl border border-slate-200 shadow-sm space-y-6 print:p-0 print:border-none print:shadow-none"
     >
       <!-- Corporate Header / Kop Surat Kencana -->
       <div class="pb-5 border-b-2 border-rose-600 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
@@ -493,7 +493,7 @@ onMounted(() => {
     <!-- ======================================================== -->
     <div v-else class="space-y-6">
       <!-- Published Posts Insight Table -->
-      <div class="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-2xs space-y-3">
+      <div class="bg-white dark:bg-slate-900 p-6 rounded-xl border border-slate-200/80 dark:border-slate-800 shadow-2xs space-y-3">
         <div class="flex items-center justify-between">
           <h3 class="text-sm font-bold text-slate-900 dark:text-white uppercase tracking-wider">
             Rekap Detail Insight Konten Tayang (7 Hari)
@@ -543,7 +543,7 @@ onMounted(() => {
       </div>
 
       <!-- Endorsements Table -->
-      <div class="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-2xs space-y-3">
+      <div class="bg-white dark:bg-slate-900 p-6 rounded-xl border border-slate-200/80 dark:border-slate-800 shadow-2xs space-y-3">
         <div class="flex items-center justify-between">
           <h3 class="text-sm font-bold text-slate-900 dark:text-white uppercase tracking-wider">
             Rekap Endorsement KOL &amp; Pajak PPh

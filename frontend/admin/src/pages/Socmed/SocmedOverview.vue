@@ -359,21 +359,21 @@ onBeforeUnmount(() => {
         <div class="flex items-center gap-2">
           <span
             v-if="stats.overview.overdue_count > 0"
-            class="w-2 h-2 rounded-full bg-red-500 animate-pulse"
+            class="w-2 h-2 rounded-full bg-red-600"
           ></span>
           <h2 class="text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300">
             Perlu Tindakan &bull; Deadline Terdekat
           </h2>
           <span
             v-if="stats.overview.overdue_count > 0"
-            class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-red-100 text-red-700"
+            class="text-[10px] font-bold px-2 py-0.5 rounded bg-red-50 text-red-700 border border-red-200/60 dark:bg-red-950/40 dark:text-red-300 dark:border-red-900/40"
           >
             {{ stats.overview.overdue_count }} overdue
           </span>
         </div>
         <router-link
           to="/socmed/requests"
-          class="text-xs text-slate-500 hover:text-rose-600"
+          class="text-xs font-medium text-slate-500 hover:text-[#E30613]"
         >
           Lihat semua request →
         </router-link>

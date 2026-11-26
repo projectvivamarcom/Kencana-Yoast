@@ -129,11 +129,11 @@ onMounted(() => {
 <template>
   <div class="space-y-6 max-w-7xl mx-auto pb-12">
     <!-- Header -->
-    <div class="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
+    <div class="bg-white dark:bg-slate-900 p-5 rounded-xl border border-slate-200/80 dark:border-slate-800 shadow-2xs flex flex-col md:flex-row md:items-center justify-between gap-4">
       <div>
         <div class="flex items-center space-x-2.5">
-          <div class="p-2.5 rounded-xl bg-amber-50 dark:bg-amber-950/40 text-amber-600 dark:text-amber-400">
-            <Lightbulb class="w-6 h-6" />
+          <div class="p-2 rounded-lg bg-amber-50 dark:bg-amber-950/40 text-amber-600 dark:text-amber-400">
+            <Lightbulb class="w-5 h-5" />
           </div>
           <div>
             <h1 class="text-xl font-bold text-slate-900 dark:text-white">
@@ -148,19 +148,19 @@ onMounted(() => {
 
       <button
         @click="openCreate"
-        class="flex items-center space-x-2 bg-[#E30613] hover:bg-red-700 text-white px-4 py-2.5 rounded-xl text-xs font-semibold shadow-xs"
+        class="flex items-center space-x-1.5 bg-[#E30613] hover:bg-[#c90510] text-white px-3.5 py-2 rounded-lg text-xs font-medium shadow-2xs transition cursor-pointer"
       >
-        <Plus class="w-4 h-4" />
+        <Plus class="w-3.5 h-3.5" />
         <span>+ Tambah Ide Baru</span>
       </button>
     </div>
 
     <!-- Ideas Grid -->
-    <div v-if="loading" class="p-12 text-center text-xs text-slate-400 bg-white dark:bg-slate-900 rounded-2xl border">
+    <div v-if="loading" class="p-12 text-center text-xs text-slate-400 bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800">
       Memuat bank ide konten...
     </div>
 
-    <div v-else-if="ideas.length === 0" class="p-12 text-center text-xs text-slate-400 bg-white dark:bg-slate-900 rounded-2xl border">
+    <div v-else-if="ideas.length === 0" class="p-12 text-center text-xs text-slate-400 bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800">
       Belum ada ide yang disimpan di Bank Ide.
     </div>
 
@@ -168,7 +168,7 @@ onMounted(() => {
       <div
         v-for="idea in ideas"
         :key="idea.id"
-        class="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs flex flex-col justify-between space-y-4 hover:shadow-md transition-all"
+        class="bg-white dark:bg-slate-900 p-5 rounded-xl border border-slate-200/80 dark:border-slate-800 shadow-2xs flex flex-col justify-between space-y-4 hover:shadow-md transition-all"
         :class="{ 'opacity-70 bg-slate-50/50': idea.status === 'dipakai' }"
       >
         <div class="space-y-3">
@@ -228,7 +228,7 @@ onMounted(() => {
 
     <!-- Modal Tambah Ide Baru -->
     <div v-if="showCreateModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs">
-      <div class="bg-white dark:bg-slate-900 w-full max-w-lg rounded-2xl border shadow-xl p-6 space-y-4 text-xs">
+      <div class="bg-white dark:bg-slate-900 w-full max-w-lg rounded-xl border border-slate-200 dark:border-slate-800 shadow-xl p-6 space-y-4 text-xs">
         <h2 class="text-sm font-bold text-slate-900 dark:text-white flex items-center space-x-2">
           <Lightbulb class="w-4 h-4 text-amber-500" />
           <span>Tambah Ide Konten Baru ke Bank Ide</span>
@@ -265,7 +265,7 @@ onMounted(() => {
 
     <!-- Modal Konversi Ide Jadi Request -->
     <div v-if="showConvertModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs">
-      <div class="bg-white dark:bg-slate-900 w-full max-w-md rounded-2xl border shadow-xl p-6 space-y-4 text-xs">
+      <div class="bg-white dark:bg-slate-900 w-full max-w-md rounded-xl border border-slate-200 dark:border-slate-800 shadow-xl p-6 space-y-4 text-xs">
         <h2 class="text-sm font-bold text-slate-900 dark:text-white flex items-center space-x-2">
           <Sparkles class="w-4 h-4 text-rose-600" />
           <span>Jadikan Request Konten</span>

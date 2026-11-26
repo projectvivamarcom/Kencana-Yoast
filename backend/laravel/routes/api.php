@@ -882,10 +882,11 @@ Route::prefix('v1')->group(function () {
     // ================================================================
     // BUDGET MARKETING MANAGEMENT ROUTES
     // ================================================================
-    Route::prefix('admin/budget')->middleware(['auth:sanctum'])->group(function () {
-        // 1. Dashboard Monitoring
-        Route::get('/dashboard', [\App\Http\Controllers\Api\BudgetMarketingController::class, 'dashboard']);
+    // 1. Dashboard Monitoring (Public Executive Aggregate & Admin View)
+    Route::get('/admin/budget/dashboard', [\App\Http\Controllers\Api\BudgetMarketingController::class, 'dashboard']);
+    Route::get('/public/budget/dashboard', [\App\Http\Controllers\Api\BudgetMarketingController::class, 'dashboard']);
 
+    Route::prefix('admin/budget')->middleware(['auth:sanctum'])->group(function () {
         // 2. Master Categories (Divisi & Sub Divisi)
         Route::get('/categories', [\App\Http\Controllers\Api\BudgetMarketingController::class, 'listCategories']);
         Route::post('/categories', [\App\Http\Controllers\Api\BudgetMarketingController::class, 'storeCategory']);

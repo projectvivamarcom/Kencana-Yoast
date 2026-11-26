@@ -586,10 +586,10 @@ onMounted(() => {
 <template>
   <div class="space-y-6 max-w-7xl mx-auto pb-12">
     <!-- Header -->
-    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs">
+    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white dark:bg-slate-900 p-5 rounded-xl border border-slate-200/80 dark:border-slate-800 shadow-2xs">
       <div>
         <h1 class="text-xl font-bold text-slate-900 dark:text-white flex items-center space-x-2.5">
-          <FileText class="w-6 h-6 text-rose-600" />
+          <FileText class="w-5 h-5 text-red-600" />
           <span>Content Planning Organik &amp; Paid</span>
         </h1>
         <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">
@@ -597,36 +597,36 @@ onMounted(() => {
         </p>
       </div>
 
-      <div class="flex items-center space-x-2.5">
+      <div class="flex items-center space-x-2">
         <button
           @click="openManagePicModal"
-          class="flex items-center space-x-2 bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-200 px-3.5 py-2.5 rounded-xl text-xs font-semibold transition-all cursor-pointer"
+          class="flex items-center space-x-1.5 bg-slate-50 hover:bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 px-3 py-2 rounded-lg text-xs font-medium border border-slate-200 dark:border-slate-700 transition-all cursor-pointer shadow-2xs"
         >
-          <Users class="w-4 h-4 text-purple-600" />
+          <Users class="w-3.5 h-3.5 text-slate-500" />
           <span>Tim Produksi ({{ productionTeam.length }})</span>
         </button>
 
         <button
           @click="openCreateModal"
-          class="flex items-center space-x-2 bg-[#E30613] hover:bg-red-700 text-white px-4 py-2.5 rounded-xl text-xs font-semibold shadow-xs transition-all cursor-pointer"
+          class="flex items-center space-x-1.5 bg-[#E30613] hover:bg-[#c90510] text-white px-3.5 py-2 rounded-lg text-xs font-medium shadow-2xs transition-all cursor-pointer"
         >
-          <Plus class="w-4 h-4" />
-          <span>+ Buat Content Plan Baru</span>
+          <Plus class="w-3.5 h-3.5" />
+          <span>Buat Content Plan Baru</span>
         </button>
       </div>
     </div>
 
     <!-- Filters Bar -->
-    <div class="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs flex flex-wrap items-center gap-3">
+    <div class="bg-white dark:bg-slate-900 p-4 rounded-xl border border-slate-200/80 dark:border-slate-800 shadow-2xs flex flex-wrap items-center gap-3">
       <!-- Search Input -->
       <div class="relative flex-1 min-w-[220px]">
-        <Search class="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
+        <Search class="w-3.5 h-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
         <input
           v-model="filters.search"
           @input="onSearchInput"
           type="text"
           placeholder="Cari judul, brief, atau target produk..."
-          class="w-full bg-slate-50 dark:bg-slate-800 text-xs pl-9 pr-8 py-2 rounded-xl border border-slate-200 dark:border-slate-700 focus:outline-hidden focus:border-rose-500 text-slate-800 dark:text-slate-200"
+          class="w-full bg-slate-50 dark:bg-slate-800 text-xs pl-8 pr-8 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 focus:outline-hidden focus:border-red-500 text-slate-800 dark:text-slate-200"
         />
         <button
           v-if="filters.search"
@@ -641,7 +641,7 @@ onMounted(() => {
       <select
         v-model="filters.content_type"
         @change="onFilterChange"
-        class="bg-slate-50 dark:bg-slate-800 text-xs px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 focus:outline-hidden text-slate-700 dark:text-slate-200 cursor-pointer"
+        class="bg-slate-50 dark:bg-slate-800 text-xs px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 focus:outline-hidden text-slate-700 dark:text-slate-200 cursor-pointer"
       >
         <option value="all">Semua Tipe Konten</option>
         <option value="organik">Organik</option>
@@ -701,7 +701,7 @@ onMounted(() => {
     </div>
 
     <!-- Data Table Content Requests -->
-    <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs overflow-hidden">
+    <div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200/80 dark:border-slate-800 shadow-2xs overflow-hidden">
       <div v-if="loading" class="p-12 text-center text-xs text-slate-400">
         Memuat daftar content planning...
       </div>
@@ -756,7 +756,7 @@ onMounted(() => {
                     >
                       PAID
                     </span>
-                    <span v-if="item.priority === 'urgent'" class="text-[9.5px] font-bold px-1.5 py-0.5 rounded bg-red-600 text-white animate-pulse">
+                    <span v-if="item.priority === 'urgent'" class="text-[9.5px] font-bold px-1.5 py-0.5 rounded bg-red-600 text-white">
                       URGENT
                     </span>
                     <span v-else-if="item.priority === 'high'" class="text-[9.5px] font-bold px-1.5 py-0.5 rounded bg-amber-500 text-white">
@@ -916,7 +916,7 @@ onMounted(() => {
 
     <!-- Modal Form Dua Tahap (CREATE & EDIT) -->
     <div v-if="showModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs">
-      <div class="bg-white dark:bg-slate-900 w-full max-w-2xl rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xl overflow-hidden flex flex-col max-h-[90vh]">
+      <div class="bg-white dark:bg-slate-900 w-full max-w-2xl rounded-xl border border-slate-200 dark:border-slate-800 shadow-xl overflow-hidden flex flex-col max-h-[90vh]">
         <!-- Modal Header -->
         <div class="p-5 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
           <div>
@@ -1317,7 +1317,7 @@ onMounted(() => {
 
     <!-- Modal Konfirmasi Hapus (DELETE) -->
     <div v-if="showDeleteModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs">
-      <div class="bg-white dark:bg-slate-900 w-full max-w-md rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xl p-6 space-y-4">
+      <div class="bg-white dark:bg-slate-900 w-full max-w-md rounded-xl border border-slate-200 dark:border-slate-800 shadow-xl p-6 space-y-4">
         <div class="flex items-center space-x-3 text-rose-600">
           <div class="w-10 h-10 rounded-full bg-rose-50 dark:bg-rose-950/40 flex items-center justify-center shrink-0">
             <Trash2 class="w-5 h-5 text-rose-600" />
@@ -1356,7 +1356,7 @@ onMounted(() => {
 
     <!-- Modal Duplikasi ke Platform Lain -->
     <div v-if="showDuplicateModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs">
-      <div class="bg-white dark:bg-slate-900 w-full max-w-md rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xl p-5 space-y-4">
+      <div class="bg-white dark:bg-slate-900 w-full max-w-md rounded-xl border border-slate-200 dark:border-slate-800 shadow-xl p-5 space-y-4">
         <h2 class="text-sm font-bold text-slate-900 dark:text-white flex items-center space-x-2">
           <Copy class="w-4 h-4 text-rose-600" />
           <span>Duplikasi ke Platform Lain</span>
@@ -1389,7 +1389,7 @@ onMounted(() => {
 
     <!-- Modal Tandai Sudah Diposting (Memicu Tracker 7 Hari) -->
     <div v-if="showPostModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs">
-      <div class="bg-white dark:bg-slate-900 w-full max-w-lg rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xl p-6 space-y-4">
+      <div class="bg-white dark:bg-slate-900 w-full max-w-lg rounded-xl border border-slate-200 dark:border-slate-800 shadow-xl p-6 space-y-4">
         <div class="flex items-center space-x-2.5 text-purple-600">
           <Send class="w-5 h-5" />
           <h2 class="text-sm font-bold text-slate-900 dark:text-white">Tandai Konten Sudah Diposting</h2>
@@ -1582,7 +1582,7 @@ onMounted(() => {
 
     <!-- Modal Quick Add Pillar -->
     <div v-if="showQuickPillarModal" class="fixed inset-0 z-60 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs">
-      <div class="bg-white dark:bg-slate-900 w-full max-w-md rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xl p-5 space-y-4">
+      <div class="bg-white dark:bg-slate-900 w-full max-w-md rounded-xl border border-slate-200 dark:border-slate-800 shadow-2xl p-5 space-y-4">
         <div class="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800">
           <div class="flex items-center space-x-2">
             <div class="w-8 h-8 rounded-lg bg-rose-100 dark:bg-rose-950/50 flex items-center justify-center text-rose-600">
@@ -1676,7 +1676,7 @@ onMounted(() => {
       v-if="showQuickPicModal"
       class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs"
     >
-      <div class="bg-white dark:bg-slate-900 w-full max-w-md rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xl p-6 space-y-4">
+      <div class="bg-white dark:bg-slate-900 w-full max-w-md rounded-xl border border-slate-200 dark:border-slate-800 shadow-2xl p-6 space-y-4">
         <div class="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800">
           <div class="flex items-center space-x-2.5">
             <div class="p-2 rounded-xl bg-purple-50 dark:bg-purple-950/40 text-purple-600">
@@ -1760,7 +1760,7 @@ onMounted(() => {
       v-if="showManagePicModal"
       class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs"
     >
-      <div class="bg-white dark:bg-slate-900 w-full max-w-xl rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xl p-6 space-y-4">
+      <div class="bg-white dark:bg-slate-900 w-full max-w-xl rounded-xl border border-slate-200 dark:border-slate-800 shadow-2xl p-6 space-y-4">
         <div class="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800">
           <div class="flex items-center space-x-2.5">
             <div class="p-2 rounded-xl bg-purple-50 dark:bg-purple-950/40 text-purple-600">

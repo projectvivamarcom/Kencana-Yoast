@@ -495,11 +495,11 @@ onMounted(() => {
 <template>
   <div class="space-y-6 max-w-7xl mx-auto pb-12">
     <!-- Header -->
-    <div class="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
+    <div class="bg-white dark:bg-slate-900 p-5 rounded-xl border border-slate-200/80 dark:border-slate-800 shadow-2xs flex flex-col md:flex-row md:items-center justify-between gap-4">
       <div>
         <div class="flex items-center space-x-2.5">
-          <div class="p-2.5 rounded-xl bg-rose-50 dark:bg-rose-950/40 text-rose-600 dark:text-rose-400">
-            <Layers class="w-6 h-6" />
+          <div class="p-2 rounded-lg bg-red-50 dark:bg-red-950/40 text-red-600 dark:text-red-400">
+            <Layers class="w-5 h-5" />
           </div>
           <div>
             <h1 class="text-xl font-bold text-slate-900 dark:text-white">
@@ -513,25 +513,25 @@ onMounted(() => {
       </div>
 
       <div class="flex items-center space-x-3">
-        <label class="flex items-center space-x-2 text-xs font-semibold cursor-pointer p-2.5 rounded-xl border transition" :class="filters.overdue_only ? 'bg-rose-50 dark:bg-rose-950/40 text-rose-700 dark:text-rose-300 border-rose-200 dark:border-rose-800' : 'bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700'">
-          <input type="checkbox" v-model="filters.overdue_only" @change="onFilterChange" class="rounded text-rose-600 focus:ring-rose-500" />
+        <label class="flex items-center space-x-2 text-xs font-medium cursor-pointer p-2 rounded-lg border transition shadow-2xs" :class="filters.overdue_only ? 'bg-red-50 dark:bg-red-950/40 text-red-700 dark:text-red-300 border-red-200 dark:border-red-800' : 'bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700'">
+          <input type="checkbox" v-model="filters.overdue_only" @change="onFilterChange" class="rounded text-red-600 focus:ring-red-500" />
           <span>Hanya Lewat Deadline</span>
         </label>
       </div>
     </div>
 
     <!-- Filters Bar & View Mode Toggle -->
-    <div class="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs flex flex-wrap items-center justify-between gap-3">
+    <div class="bg-white dark:bg-slate-900 p-4 rounded-xl border border-slate-200/80 dark:border-slate-800 shadow-2xs flex flex-wrap items-center justify-between gap-3">
       <div class="flex flex-wrap items-center gap-3 flex-1">
         <!-- Search Input -->
         <div class="relative flex-1 min-w-[220px]">
-          <Search class="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
+          <Search class="w-3.5 h-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
           <input
             v-model="filters.search"
             @input="handleSearchInput"
             type="text"
             placeholder="Cari brief, judul, atau target..."
-            class="w-full bg-slate-50 dark:bg-slate-800 text-xs pl-9 pr-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 focus:outline-hidden focus:border-rose-500 text-slate-800 dark:text-slate-200"
+            class="w-full bg-slate-50 dark:bg-slate-800 text-xs pl-8 pr-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 focus:outline-hidden focus:border-red-500 text-slate-800 dark:text-slate-200"
           />
         </div>
 
@@ -539,7 +539,7 @@ onMounted(() => {
         <select
           v-model="filters.platform"
           @change="onFilterChange"
-          class="bg-slate-50 dark:bg-slate-800 text-xs px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 focus:outline-hidden text-slate-700 dark:text-slate-200"
+          class="bg-slate-50 dark:bg-slate-800 text-xs px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 focus:outline-hidden text-slate-700 dark:text-slate-200"
         >
           <option value="all">Semua Platform</option>
           <option value="instagram">Instagram</option>
@@ -631,7 +631,7 @@ onMounted(() => {
     <!-- ============================================================= -->
     <!-- 1. TAMPILAN TABEL (PRIMARY VIEW DENGAN STATUS DROPDOWN) -->
     <!-- ============================================================= -->
-    <div v-if="viewMode === 'table'" class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl shadow-xs overflow-hidden">
+    <div v-if="viewMode === 'table'" class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-xl shadow-2xs overflow-hidden">
       <div class="overflow-x-auto min-h-[300px]">
         <table class="w-full text-left border-collapse text-xs">
           <thead class="bg-slate-50/80 dark:bg-slate-800/80 border-b border-slate-200/80 dark:border-slate-800 text-slate-600 dark:text-slate-300 select-none">
@@ -694,8 +694,9 @@ onMounted(() => {
                   {{ item.objective || item.brief }}
                 </div>
                 <div class="flex items-center gap-1.5 mt-1">
-                  <span v-if="item.target_product" class="inline-flex items-center text-[10px] text-slate-500 dark:text-slate-400 bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 rounded font-medium">
-                    📦 {{ item.target_product }}
+                  <span v-if="item.target_product" class="inline-flex items-center gap-1 text-[10px] text-slate-500 dark:text-slate-400 bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 rounded font-medium">
+                    <Package class="w-3 h-3 text-slate-400" />
+                    <span>{{ item.target_product }}</span>
                   </span>
                   <span v-if="item.priority && item.priority !== 'normal'" class="inline-flex items-center text-[9px] uppercase px-1.5 py-0.5 rounded border" :class="getPriorityBadge(item.priority).color">
                     {{ item.priority }}
@@ -876,11 +877,11 @@ onMounted(() => {
     <!-- 2. TAMPILAN KARTU (GRID VIEW ALTERNATE DENGAN DROPDOWN STATUS) -->
     <!-- ============================================================= -->
     <div v-else-if="viewMode === 'grid'">
-      <div v-if="loading" class="p-12 text-center text-xs text-slate-400 bg-white dark:bg-slate-900 rounded-2xl border">
+      <div v-if="loading" class="p-12 text-center text-xs text-slate-400 bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800">
         Memuat daftar pengerjaan konten...
       </div>
 
-      <div v-else-if="requests.length === 0" class="p-12 text-center text-xs text-slate-400 bg-white dark:bg-slate-900 rounded-2xl border">
+      <div v-else-if="requests.length === 0" class="p-12 text-center text-xs text-slate-400 bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800">
         Tidak ada request produksi yang ditemukan.
       </div>
 
@@ -888,9 +889,9 @@ onMounted(() => {
         <div
           v-for="item in requests"
           :key="item.id"
-          class="bg-white dark:bg-slate-900 rounded-2xl border transition-all shadow-xs hover:shadow-md flex flex-col justify-between"
+          class="bg-white dark:bg-slate-900 rounded-xl border transition-all shadow-2xs hover:shadow-md flex flex-col justify-between"
           :class="isOverdue(item) 
-            ? 'border-rose-300 dark:border-rose-900/60 bg-rose-50/10' 
+            ? 'border-red-300 dark:border-red-900/60 bg-red-50/10' 
             : 'border-slate-200/80 dark:border-slate-800'"
         >
           <!-- Card Top -->
@@ -1019,7 +1020,7 @@ onMounted(() => {
     <!-- ============================================================= -->
     <div
       v-if="pagination.total > 0"
-      class="bg-white dark:bg-slate-900 px-5 py-3.5 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs flex flex-col sm:flex-row items-center justify-between gap-3 text-xs"
+      class="bg-white dark:bg-slate-900 px-5 py-3.5 rounded-xl border border-slate-200/80 dark:border-slate-800 shadow-2xs flex flex-col sm:flex-row items-center justify-between gap-3 text-xs"
     >
       <div class="text-slate-500 dark:text-slate-400">
         Menampilkan
@@ -1093,7 +1094,7 @@ onMounted(() => {
     <!-- 4. MODAL STATUS CHANGE & REVISION NOTE -->
     <!-- ============================================================= -->
     <div v-if="showStatusModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs">
-      <div class="bg-white dark:bg-slate-900 w-full max-w-md rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xl p-6 space-y-4">
+      <div class="bg-white dark:bg-slate-900 w-full max-w-md rounded-xl border border-slate-200 dark:border-slate-800 shadow-xl p-6 space-y-4">
         <h2 class="text-sm font-bold text-slate-900 dark:text-white">
           Ubah Status Menjadi: <span class="capitalize text-rose-600">{{ targetStatus.replace('_', ' ') }}</span>
         </h2>
@@ -1134,7 +1135,7 @@ onMounted(() => {
     <!-- 5. MODAL UPLOAD HASIL PRODUKSI -->
     <!-- ============================================================= -->
     <div v-if="showUploadModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs">
-      <div class="bg-white dark:bg-slate-900 w-full max-w-lg rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xl p-6 space-y-4">
+      <div class="bg-white dark:bg-slate-900 w-full max-w-lg rounded-xl border border-slate-200 dark:border-slate-800 shadow-xl p-6 space-y-4">
         <h2 class="text-sm font-bold text-slate-900 dark:text-white flex items-center space-x-2">
           <Upload class="w-4 h-4 text-rose-600" />
           <span>Upload Hasil Karya / File Produksi</span>
@@ -1182,7 +1183,7 @@ onMounted(() => {
 
     <!-- Modal Kelola Tim Produksi (PIC) -->
     <div v-if="showTeamModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs">
-      <div class="bg-white dark:bg-slate-900 w-full max-w-xl rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xl p-6 space-y-5">
+      <div class="bg-white dark:bg-slate-900 w-full max-w-xl rounded-xl border border-slate-200 dark:border-slate-800 shadow-xl p-6 space-y-5">
         <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
           <div>
             <h2 class="text-sm font-bold text-slate-900 dark:text-white flex items-center space-x-2">
@@ -1383,7 +1384,7 @@ onMounted(() => {
           </div>
 
           <!-- Workflow Status Banner & Status Dropdown inside Detail -->
-          <div class="p-4 rounded-2xl border flex flex-col sm:flex-row sm:items-center justify-between gap-3" :class="isOverdue(selectedRequest) ? 'bg-rose-50/50 dark:bg-rose-950/20 border-rose-200 dark:border-rose-800/80' : 'bg-slate-50/70 dark:bg-slate-800/50 border-slate-200/80 dark:border-slate-700/80'">
+          <div class="p-4 rounded-xl border flex flex-col sm:flex-row sm:items-center justify-between gap-3" :class="isOverdue(selectedRequest) ? 'bg-red-50/50 dark:bg-red-950/20 border-red-200 dark:border-red-800/80' : 'bg-slate-50/70 dark:bg-slate-800/50 border-slate-200/80 dark:border-slate-700/80'">
             <div>
               <div class="text-[11px] font-medium text-slate-500 dark:text-slate-400">Status Workflow Saat Ini:</div>
               <div class="flex items-center space-x-2 mt-1">
@@ -1393,7 +1394,7 @@ onMounted(() => {
                     :value="selectedRequest.status"
                     @change="handleStatusDropdownChange(selectedRequest, $event)"
                     :disabled="selectedRequest.updatingStatus"
-                    class="text-xs font-bold py-1.5 pl-3 pr-7 rounded-xl border cursor-pointer focus:outline-hidden transition-all appearance-none"
+                    class="text-xs font-bold py-1.5 pl-3 pr-7 rounded-lg border cursor-pointer focus:outline-hidden transition-all appearance-none"
                     :class="[
                       getStatusBadge(selectedRequest.status).color,
                       selectedRequest.updatingStatus ? 'opacity-50 cursor-wait' : 'hover:brightness-95 shadow-2xs'
@@ -1411,7 +1412,7 @@ onMounted(() => {
                   <ChevronDown class="w-3.5 h-3.5 absolute right-2 pointer-events-none opacity-60" />
                 </div>
 
-                <span v-if="isOverdue(selectedRequest)" class="text-[10px] font-black px-2 py-0.5 rounded bg-rose-600 text-white animate-pulse">
+                <span v-if="isOverdue(selectedRequest)" class="text-[10px] font-bold px-2 py-0.5 rounded bg-red-600 text-white">
                   LEWAT DEADLINE
                 </span>
               </div>

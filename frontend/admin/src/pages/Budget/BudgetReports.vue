@@ -361,14 +361,14 @@ function printReport() {
 <template>
   <div class="space-y-6 pb-12 print:p-0">
     <!-- Header -->
-    <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-sm print:hidden">
+    <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 bg-white dark:bg-slate-900 p-5 rounded-xl border border-slate-200/80 dark:border-slate-800 shadow-2xs print:hidden">
       <div class="flex items-center gap-3">
-        <div class="p-2.5 bg-red-600/10 dark:bg-red-500/20 text-red-600 dark:text-red-400 rounded-xl">
-          <FileSpreadsheet class="w-6 h-6" />
+        <div class="p-2.5 bg-red-50 text-red-600 dark:bg-red-950/40 dark:text-red-400 rounded-lg">
+          <FileSpreadsheet class="w-5 h-5" />
         </div>
         <div>
-          <h1 class="text-2xl font-bold tracking-tight text-slate-900 dark:text-white">Laporan & Rekapitulasi Budget</h1>
-          <p class="text-sm text-slate-500 dark:text-slate-400">Rangkuman komprehensif tagihan, perhitungan pajak, dan realisasi anggaran marketing</p>
+          <h1 class="text-xl font-bold tracking-tight text-slate-900 dark:text-white">Laporan & Rekapitulasi Budget</h1>
+          <p class="text-xs text-slate-500 dark:text-slate-400">Rangkuman komprehensif tagihan, perhitungan pajak, dan realisasi anggaran marketing</p>
         </div>
       </div>
 
@@ -483,7 +483,7 @@ function printReport() {
     </div>
 
     <!-- Detailed Invoices Report Table -->
-    <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-sm overflow-hidden print:border-none print:shadow-none">
+    <div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 shadow-2xs overflow-hidden print:border-none print:shadow-none">
       <div class="p-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-3 print:hidden">
         <div class="relative flex-1 sm:w-80">
           <Search class="w-4 h-4 text-slate-400 absolute left-3 top-2.5" />

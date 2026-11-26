@@ -239,41 +239,41 @@ function formatPercent(val: number): string {
 <template>
   <div class="space-y-6 pb-12">
     <!-- Header -->
-    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-sm">
+    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 bg-white dark:bg-slate-900 p-5 rounded-xl border border-slate-200/80 dark:border-slate-800 shadow-2xs">
       <div class="flex items-center gap-3">
-        <div class="p-2.5 bg-red-600/10 dark:bg-red-500/20 text-red-600 dark:text-red-400 rounded-xl">
-          <Percent class="w-6 h-6" />
+        <div class="p-2.5 bg-red-50 text-red-600 dark:bg-red-950/40 dark:text-red-400 rounded-lg">
+          <Percent class="w-5 h-5" />
         </div>
         <div>
-          <h1 class="text-2xl font-bold tracking-tight text-slate-900 dark:text-white">Rumus Pajak Budget Marketing</h1>
-          <p class="text-sm text-slate-500 dark:text-slate-400">Master aturan perhitungan otomatis DPP, PPN, PPh, dan Tagihan Bersih vendor</p>
+          <h1 class="text-xl font-bold tracking-tight text-slate-900 dark:text-white">Rumus Pajak Budget Marketing</h1>
+          <p class="text-xs text-slate-500 dark:text-slate-400">Master aturan perhitungan otomatis DPP, PPN, PPh, dan Tagihan Bersih vendor</p>
         </div>
       </div>
       <div class="flex items-center gap-2">
         <button
           @click="loadRules"
           :disabled="loading"
-          class="inline-flex items-center gap-2 px-3 py-2 text-sm font-medium rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-50 transition-colors"
+          class="inline-flex items-center gap-2 px-3 py-1.5 text-xs font-medium rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-50 transition-colors shadow-2xs cursor-pointer"
         >
-          <RefreshCw :class="['w-4 h-4', { 'animate-spin': loading }]" />
+          <RefreshCw :class="['w-3.5 h-3.5', { 'animate-spin': loading }]" />
           <span>Segarkan</span>
         </button>
         <button
           @click="openModal()"
-          class="inline-flex items-center gap-1.5 px-3.5 py-2 text-sm font-semibold rounded-xl bg-red-600 hover:bg-red-700 text-white transition-colors shadow-sm"
+          class="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-medium rounded-lg bg-[#E30613] hover:bg-[#c90510] text-white transition-colors shadow-2xs cursor-pointer"
         >
-          <Plus class="w-4 h-4" />
+          <Plus class="w-3.5 h-3.5" />
           <span>Tambah Rumus Pajak</span>
         </button>
       </div>
     </div>
 
     <!-- Alert Messages -->
-    <div v-if="successMessage" class="p-4 bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 rounded-xl text-emerald-800 dark:text-emerald-300 text-sm flex items-center gap-2">
+    <div v-if="successMessage" class="p-3 bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 rounded-lg text-emerald-800 dark:text-emerald-300 text-xs flex items-center gap-2">
       <CheckCircle2 class="w-4 h-4 shrink-0" />
       <span>{{ successMessage }}</span>
     </div>
-    <div v-if="errorMessage" class="p-4 bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800 rounded-xl text-rose-800 dark:text-rose-300 text-sm flex items-center gap-2">
+    <div v-if="errorMessage" class="p-3 bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800 rounded-lg text-rose-800 dark:text-rose-300 text-xs flex items-center gap-2">
       <AlertCircle class="w-4 h-4 shrink-0" />
       <span>{{ errorMessage }}</span>
     </div>
@@ -296,7 +296,7 @@ function formatPercent(val: number): string {
           <span class="text-xs text-slate-500">Total: {{ filteredRules.length }} Rumus</span>
         </div>
 
-        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-sm overflow-hidden">
+        <div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 shadow-2xs overflow-hidden">
           <div class="overflow-x-auto">
             <table class="w-full text-left border-collapse text-sm">
               <thead>
@@ -387,14 +387,14 @@ function formatPercent(val: number): string {
 
       <!-- INTERACTIVE TAX SIMULATOR (1 Col) -->
       <div class="space-y-4">
-        <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-4">
+        <div class="bg-white dark:bg-slate-900 rounded-xl p-5 border border-slate-200 dark:border-slate-800 shadow-2xs space-y-4">
           <div class="flex items-center gap-2 pb-3 border-b border-slate-200 dark:border-slate-800">
-            <div class="p-2 bg-red-600/10 text-red-600 rounded-xl">
-              <Calculator class="w-5 h-5" />
+            <div class="p-2 bg-red-50 text-red-600 dark:bg-red-950/40 dark:text-red-400 rounded-lg">
+              <Calculator class="w-4 h-4" />
             </div>
             <div>
-              <h2 class="text-base font-bold text-slate-900 dark:text-white">Simulator Pajak Interaktif</h2>
-              <p class="text-xs text-slate-500">Uji hitung otomatis rumus pajak secara langsung</p>
+              <h2 class="text-sm font-bold text-slate-900 dark:text-white">Simulator Pajak Interaktif</h2>
+              <p class="text-[11px] text-slate-500">Uji hitung otomatis rumus pajak secara langsung</p>
             </div>
           </div>
 
@@ -481,10 +481,10 @@ function formatPercent(val: number): string {
     </div>
 
     <!-- ================= MODAL: CREATE / EDIT TAX RULE ================= -->
-    <div v-if="showModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm">
-      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xl max-w-lg w-full p-6 space-y-4">
+    <div v-if="showModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs">
+      <div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 shadow-xl max-w-lg w-full p-6 space-y-4">
         <div class="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-slate-800">
-          <h3 class="text-lg font-bold text-slate-900 dark:text-white">
+          <h3 class="text-base font-bold text-slate-900 dark:text-white">
             {{ editingRule ? 'Edit Rumus Pajak' : 'Tambah Rumus Pajak Baru' }}
           </h3>
           <button @click="showModal = false" class="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">
@@ -604,13 +604,13 @@ function formatPercent(val: number): string {
     </div>
 
     <!-- ================= MODAL: DELETE CONFIRMATION ================= -->
-    <div v-if="showDeleteModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm">
-      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xl max-w-sm w-full p-6 text-center space-y-4">
-        <div class="w-12 h-12 bg-rose-100 text-rose-600 rounded-2xl flex items-center justify-center mx-auto">
-          <Trash2 class="w-6 h-6" />
+    <div v-if="showDeleteModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs">
+      <div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 shadow-xl max-w-sm w-full p-6 text-center space-y-4">
+        <div class="w-10 h-10 bg-rose-50 text-rose-600 dark:bg-rose-950/40 dark:text-rose-400 rounded-lg flex items-center justify-center mx-auto">
+          <Trash2 class="w-5 h-5" />
         </div>
         <div>
-          <h3 class="text-base font-bold text-slate-900 dark:text-white">Hapus Rumus Pajak?</h3>
+          <h3 class="text-sm font-bold text-slate-900 dark:text-white">Hapus Rumus Pajak?</h3>
           <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">
             Rumus <strong>{{ ruleToDelete?.rule_id }} - {{ ruleToDelete?.name }}</strong> akan dihapus permanen jika belum digunakan pada invoice vendor.
           </p>
@@ -619,7 +619,7 @@ function formatPercent(val: number): string {
           <button
             type="button"
             @click="showDeleteModal = false"
-            class="px-4 py-2 text-sm font-medium rounded-xl border border-slate-200 dark:border-slate-700 text-slate-600 hover:bg-slate-50 transition-colors"
+            class="px-3.5 py-1.5 text-xs font-medium rounded-lg border border-slate-200 dark:border-slate-700 text-slate-600 hover:bg-slate-50 transition-colors shadow-2xs cursor-pointer"
           >
             Batal
           </button>
@@ -627,7 +627,7 @@ function formatPercent(val: number): string {
             type="button"
             @click="executeDelete"
             :disabled="actionLoading"
-            class="px-4 py-2 text-sm font-semibold rounded-xl bg-rose-600 hover:bg-rose-700 text-white transition-colors disabled:opacity-50"
+            class="px-3.5 py-1.5 text-xs font-medium rounded-lg bg-rose-600 hover:bg-rose-700 text-white transition-colors disabled:opacity-50 shadow-2xs cursor-pointer"
           >
             {{ actionLoading ? 'Menghapus...' : 'Ya, Hapus' }}
           </button>

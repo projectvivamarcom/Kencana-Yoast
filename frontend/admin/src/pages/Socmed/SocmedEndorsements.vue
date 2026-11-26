@@ -395,13 +395,13 @@ const impactComputedMetrics = computed(() => {
   let badgeText = ''
   let badgeColor = ''
   if (cpv <= 150) {
-    badgeText = '🔥 Super Efisien (CPV di bawah Rp 150)'
+    badgeText = 'Super Efisien (CPV di bawah Rp 150)'
     badgeColor = 'bg-emerald-50 text-emerald-700 border-emerald-200'
   } else if (cpv <= 300) {
-    badgeText = '✅ Efisien Sesuai Target (CPV Rp 150 - 300)'
+    badgeText = 'Efisien Sesuai Target (CPV Rp 150 - 300)'
     badgeColor = 'bg-blue-50 text-blue-700 border-blue-200'
   } else {
-    badgeText = '⚠️ Kurang Efisien / Mahal (CPV > Rp 300)'
+    badgeText = 'Kurang Efisien / Mahal (CPV > Rp 300)'
     badgeColor = 'bg-amber-50 text-amber-700 border-amber-200'
   }
 
@@ -2163,7 +2163,7 @@ onUnmounted(() => {
 <template>
   <div class="space-y-6 max-w-7xl mx-auto pb-12">
     <!-- Top Header -->
-    <div class="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
+    <div class="bg-white dark:bg-slate-900 p-6 rounded-xl border border-slate-200/80 dark:border-slate-800 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
       <div>
         <div class="flex items-center space-x-2.5">
           <div class="p-2.5 rounded-xl bg-amber-50 dark:bg-amber-950/40 text-amber-600 dark:text-amber-400">
@@ -2261,7 +2261,7 @@ onUnmounted(() => {
     <!-- ======================================================== -->
     <div v-if="activeTab === 'plans'" class="space-y-6">
       <!-- Executive Budget Tracker Widget -->
-      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-5 shadow-xs space-y-4">
+      <div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200/80 dark:border-slate-800 p-5 shadow-xs space-y-4">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div class="flex items-center space-x-2.5">
             <div class="p-2 rounded-xl bg-red-50 text-[#E30613] dark:bg-red-950/40">
@@ -2333,7 +2333,7 @@ onUnmounted(() => {
       </div>
 
       <!-- Funnel Status Guide Bar -->
-      <div class="p-4 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs flex flex-wrap items-center justify-between gap-2 text-[11px] font-medium text-slate-500">
+      <div class="p-4 bg-white dark:bg-slate-900 rounded-xl border border-slate-200/80 dark:border-slate-800 shadow-xs flex flex-wrap items-center justify-between gap-2 text-[11px] font-medium text-slate-500">
         <div class="flex items-center space-x-1 text-slate-700 dark:text-slate-300 font-bold">
           <span>Alur Status Endorsement:</span>
         </div>
@@ -2357,7 +2357,7 @@ onUnmounted(() => {
       </div>
 
       <!-- Search & Filter Bar -->
-      <div class="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs flex flex-col md:flex-row items-center justify-between gap-3 text-xs">
+      <div class="bg-white dark:bg-slate-900 p-4 rounded-xl border border-slate-200/80 dark:border-slate-800 shadow-xs flex flex-col md:flex-row items-center justify-between gap-3 text-xs">
         <div class="flex flex-wrap items-center gap-2.5 w-full md:w-auto">
           <div class="relative flex-1 md:w-64">
             <Search class="w-4 h-4 text-slate-400 absolute left-3 top-2.5" />
@@ -2405,7 +2405,7 @@ onUnmounted(() => {
       </div>
 
       <!-- Endorsements Table -->
-      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs overflow-hidden">
+      <div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200/80 dark:border-slate-800 shadow-xs overflow-hidden">
         <div v-if="loading" class="p-12 text-center text-xs text-slate-400">
           Memuat data endorsement...
         </div>
@@ -2649,7 +2649,7 @@ onUnmounted(() => {
     <!-- ======================================================== -->
     <div v-if="activeTab === 'meetings'" class="space-y-6">
       <!-- Filter Bar -->
-      <div class="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs flex flex-col md:flex-row items-center justify-between gap-3 text-xs">
+      <div class="bg-white dark:bg-slate-900 p-4 rounded-xl border border-slate-200/80 dark:border-slate-800 shadow-xs flex flex-col md:flex-row items-center justify-between gap-3 text-xs">
         <div class="flex items-center space-x-3 w-full md:w-auto">
           <div class="relative flex-1 md:w-64">
             <Search class="w-4 h-4 text-slate-400 absolute left-3 top-2.5" />
@@ -2685,11 +2685,11 @@ onUnmounted(() => {
       </div>
 
       <!-- Meetings List Cards -->
-      <div v-if="loadingMeetings" class="p-12 text-center text-xs text-slate-400 bg-white dark:bg-slate-900 rounded-2xl border">
+      <div v-if="loadingMeetings" class="p-12 text-center text-xs text-slate-400 bg-white dark:bg-slate-900 rounded-xl border">
         Memuat jadwal meeting selebgram...
       </div>
 
-      <div v-else-if="filteredMeetings.length === 0" class="p-12 text-center text-xs text-slate-400 bg-white dark:bg-slate-900 rounded-2xl border">
+      <div v-else-if="filteredMeetings.length === 0" class="p-12 text-center text-xs text-slate-400 bg-white dark:bg-slate-900 rounded-xl border">
         Belum ada jadwal meeting selebgram yang sesuai dengan filter.
       </div>
 
@@ -2697,7 +2697,7 @@ onUnmounted(() => {
         <div
           v-for="m in paginatedMeetings"
           :key="m.id"
-          class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-5 shadow-xs flex flex-col justify-between hover:border-amber-400 transition-all space-y-4"
+          class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200/80 dark:border-slate-800 p-5 shadow-xs flex flex-col justify-between hover:border-amber-400 transition-all space-y-4"
         >
           <div>
             <!-- Card Header: Date & Status -->
@@ -2826,7 +2826,7 @@ onUnmounted(() => {
       <!-- Pagination Bar Meetings -->
       <div
         v-if="filteredMeetings.length > 0"
-        class="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500"
+        class="bg-white dark:bg-slate-900 p-4 rounded-xl border border-slate-200/80 dark:border-slate-800 shadow-xs flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500"
       >
         <div>
           Menampilkan
@@ -2884,7 +2884,7 @@ onUnmounted(() => {
     <!-- ======================================================== -->
     <div v-if="activeTab === 'contracts'" class="space-y-6">
       <!-- Filter Bar -->
-      <div class="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs flex flex-col md:flex-row items-center justify-between gap-3 text-xs">
+      <div class="bg-white dark:bg-slate-900 p-4 rounded-xl border border-slate-200/80 dark:border-slate-800 shadow-xs flex flex-col md:flex-row items-center justify-between gap-3 text-xs">
         <div class="flex items-center space-x-3 w-full md:w-auto">
           <div class="relative flex-1 md:w-64">
             <Search class="w-4 h-4 text-slate-400 absolute left-3 top-2.5" />
@@ -2929,7 +2929,7 @@ onUnmounted(() => {
       </div>
 
       <!-- Contracts Table -->
-      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs overflow-hidden">
+      <div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200/80 dark:border-slate-800 shadow-xs overflow-hidden">
         <div v-if="loadingContracts" class="p-12 text-center text-xs text-slate-400">
           Memuat dokumen perjanjian SOW &amp; MOU...
         </div>
@@ -3130,7 +3130,7 @@ onUnmounted(() => {
     <!-- MODAL: ATUR JADWAL MEETING BARU / EDIT -->
     <!-- ======================================================== -->
     <div v-if="showMeetingModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs">
-      <div class="bg-white dark:bg-slate-900 w-full max-w-xl rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xl overflow-hidden flex flex-col max-h-[90vh]">
+      <div class="bg-white dark:bg-slate-900 w-full max-w-xl rounded-xl border border-slate-200 dark:border-slate-800 shadow-xl overflow-hidden flex flex-col max-h-[90vh]">
         <div class="p-5 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
           <div class="flex items-center space-x-2">
             <Calendar class="w-5 h-5 text-amber-600" />
@@ -3271,7 +3271,7 @@ onUnmounted(() => {
     <!-- MODAL: ISI NOTULEN / MOM HASIL MEETING -->
     <!-- ======================================================== -->
     <div v-if="showMoMModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs">
-      <div class="bg-white dark:bg-slate-900 w-full max-w-lg rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xl p-6 space-y-4 text-xs">
+      <div class="bg-white dark:bg-slate-900 w-full max-w-lg rounded-xl border border-slate-200 dark:border-slate-800 shadow-xl p-6 space-y-4 text-xs">
         <div class="flex items-center justify-between pb-2 border-b">
           <div class="flex items-center space-x-2">
             <CheckCircle2 class="w-4 h-4 text-amber-600" />
@@ -3331,7 +3331,7 @@ onUnmounted(() => {
     <!-- MODAL: INTERACTIVE SOW / MOU CONTRACT BUILDER -->
     <!-- ======================================================== -->
     <div v-if="showContractBuilderModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs">
-      <div class="bg-white dark:bg-slate-900 w-full max-w-4xl rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xl overflow-hidden flex flex-col max-h-[92vh]">
+      <div class="bg-white dark:bg-slate-900 w-full max-w-4xl rounded-xl border border-slate-200 dark:border-slate-800 shadow-xl overflow-hidden flex flex-col max-h-[92vh]">
         <!-- Modal Header -->
         <div class="p-5 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
           <div class="flex items-center space-x-2">
@@ -3348,7 +3348,7 @@ onUnmounted(() => {
 
         <div class="p-6 overflow-y-auto space-y-6 text-xs">
           <!-- 1. Tipe Dokumen & Identitas -->
-          <div class="p-4 bg-slate-50 dark:bg-slate-800/50 rounded-2xl border space-y-4">
+          <div class="p-4 bg-slate-50 dark:bg-slate-800/50 rounded-xl border space-y-4">
             <div class="flex items-center justify-between">
               <span class="font-bold text-slate-800 dark:text-slate-200 text-xs">1. Identitas Dokumen &amp; Jenis Perjanjian</span>
               <div class="flex items-center space-x-2">
@@ -3430,7 +3430,7 @@ onUnmounted(() => {
           <!-- 2. Pihak Pertama & Pihak Kedua -->
           <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
             <!-- Pihak 1 -->
-            <div class="p-4 bg-slate-50 dark:bg-slate-800/40 rounded-2xl border space-y-2.5">
+            <div class="p-4 bg-slate-50 dark:bg-slate-800/40 rounded-xl border space-y-2.5">
               <span class="font-bold text-slate-800 dark:text-slate-200">Pihak Pertama (Perusahaan)</span>
               <div>
                 <label class="block text-[11px] font-semibold text-slate-500">Nama Badan Usaha</label>
@@ -3453,7 +3453,7 @@ onUnmounted(() => {
             </div>
 
             <!-- Pihak 2 -->
-            <div class="p-4 bg-slate-50 dark:bg-slate-800/40 rounded-2xl border space-y-2.5">
+            <div class="p-4 bg-slate-50 dark:bg-slate-800/40 rounded-xl border space-y-2.5">
               <span class="font-bold text-slate-800 dark:text-slate-200">Pihak Kedua (Selebgram / KOL)</span>
               <div class="grid grid-cols-2 gap-2">
                 <div>
@@ -3483,7 +3483,7 @@ onUnmounted(() => {
           </div>
 
           <!-- 3. Deliverables & Nilai Kontrak -->
-          <div class="p-4 bg-slate-50 dark:bg-slate-800/50 rounded-2xl border space-y-3">
+          <div class="p-4 bg-slate-50 dark:bg-slate-800/50 rounded-xl border space-y-3">
             <div class="flex items-center justify-between">
               <span class="font-bold text-slate-800 dark:text-slate-200">2. Rincian Deliverables &amp; Nilai Kontrak</span>
               <button
@@ -3550,7 +3550,7 @@ onUnmounted(() => {
           </div>
 
           <!-- 4. Klausul & Pasal-Pasal Perjanjian (Editable) -->
-          <div class="p-4 bg-slate-50 dark:bg-slate-800/50 rounded-2xl border space-y-3">
+          <div class="p-4 bg-slate-50 dark:bg-slate-800/50 rounded-xl border space-y-3">
             <div class="flex items-center justify-between">
               <span class="font-bold text-slate-800 dark:text-slate-200">3. Klausul &amp; Pasal-Pasal Hukum Perjanjian</span>
               <button
@@ -3636,7 +3636,7 @@ onUnmounted(() => {
     <!-- ======================================================== -->
     <Teleport to="body">
       <div v-if="showContractPreviewModal" class="contract-preview-modal-overlay fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 bg-black/80 backdrop-blur-xs print:static print:p-0 print:bg-white print:z-auto print:block">
-        <div class="contract-preview-modal-container bg-slate-100 dark:bg-slate-900 text-slate-900 w-full max-w-6xl rounded-2xl shadow-2xl overflow-hidden flex flex-col h-[96vh] print:h-auto print:max-w-none print:shadow-none print:rounded-none print:overflow-visible print:bg-white print:block">
+        <div class="contract-preview-modal-container bg-slate-100 dark:bg-slate-900 text-slate-900 w-full max-w-6xl rounded-xl shadow-2xl overflow-hidden flex flex-col h-[96vh] print:h-auto print:max-w-none print:shadow-none print:rounded-none print:overflow-visible print:bg-white print:block">
         <!-- Top Action & Navigation Bar (Hidden on Print) -->
         <div class="print:hidden p-3 sm:p-4 bg-slate-950 text-white flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 shrink-0">
           <!-- Document Title, Badge & KOL Switcher -->
@@ -3767,7 +3767,7 @@ onUnmounted(() => {
         <!-- Edit Mode Helper Banner -->
         <div v-if="previewViewMode === 'edit'" class="print:hidden bg-purple-50 dark:bg-purple-950/40 border-b border-purple-200 dark:border-purple-800 px-4 py-2 flex items-center justify-between text-xs text-purple-900 dark:text-purple-200 shrink-0">
           <div class="flex items-center space-x-2">
-            <span class="font-bold">💡 Mode Edit Aktif:</span>
+            <span class="font-bold">Mode Edit Aktif:</span>
             <span>Anda dapat langsung mengklik dan mengedit teks, nama, angka di tabel, maupun rincian pasal pada lembar kerja di bawah ini.</span>
           </div>
           <button @click="previewViewMode = 'preview'" class="text-purple-700 dark:text-purple-300 font-bold hover:underline">
@@ -4497,7 +4497,7 @@ onUnmounted(() => {
     <!-- MODAL: UPLOAD SIGNED DOCUMENT FILE -->
     <!-- ======================================================== -->
     <div v-if="showUploadSignedModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs">
-      <div class="bg-white dark:bg-slate-900 w-full max-w-md rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xl p-6 space-y-4 text-xs">
+      <div class="bg-white dark:bg-slate-900 w-full max-w-md rounded-xl border border-slate-200 dark:border-slate-800 shadow-xl p-6 space-y-4 text-xs">
         <div class="flex items-center justify-between pb-2 border-b">
           <div class="flex items-center space-x-2">
             <Upload class="w-4 h-4 text-emerald-600" />
@@ -4538,7 +4538,7 @@ onUnmounted(() => {
     <!-- MODAL: FORM RENCANA ENDORSEMENT BARU -->
     <!-- ======================================================== -->
     <div v-if="showCreatePlanModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs">
-      <div class="bg-white dark:bg-slate-900 w-full max-w-2xl rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xl overflow-hidden flex flex-col max-h-[90vh]">
+      <div class="bg-white dark:bg-slate-900 w-full max-w-2xl rounded-xl border border-slate-200 dark:border-slate-800 shadow-xl overflow-hidden flex flex-col max-h-[90vh]">
         <div class="p-5 border-b border-slate-100 flex items-center justify-between">
           <h2 class="text-sm font-bold text-slate-900 dark:text-white">Form Rencana Endorsement KOL Baru</h2>
           <button @click="showCreatePlanModal = false"><X class="w-4 h-4 text-slate-400" /></button>
@@ -4643,7 +4643,7 @@ onUnmounted(() => {
     <!-- MODAL: SCREENING KOL -->
     <!-- ======================================================== -->
     <div v-if="showScreenModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs">
-      <div class="bg-white dark:bg-slate-900 w-full max-w-lg rounded-2xl border shadow-xl p-6 space-y-4 text-xs">
+      <div class="bg-white dark:bg-slate-900 w-full max-w-lg rounded-xl border shadow-xl p-6 space-y-4 text-xs">
         <h2 class="text-sm font-bold text-slate-900 flex items-center space-x-2">
           <Award class="w-4 h-4 text-blue-600" />
           <span>Screening &amp; Scoring Otomatis — {{ screenTarget?.kol?.name }}</span>
@@ -4704,7 +4704,7 @@ onUnmounted(() => {
     <!-- MODAL: CATAT PEMBAYARAN -->
     <!-- ======================================================== -->
     <div v-if="showPaymentModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs">
-      <div class="bg-white dark:bg-slate-900 w-full max-w-md rounded-2xl border shadow-xl p-6 space-y-4 text-xs">
+      <div class="bg-white dark:bg-slate-900 w-full max-w-md rounded-xl border shadow-xl p-6 space-y-4 text-xs">
         <h2 class="text-sm font-bold text-slate-900 flex items-center space-x-2">
           <CreditCard class="w-4 h-4 text-amber-600" />
           <span>Catat Pembayaran Endorsement</span>
@@ -4753,7 +4753,7 @@ onUnmounted(() => {
     <!-- MODAL: POST INSIGHT -->
     <!-- ======================================================== -->
     <div v-if="showInsightModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs">
-      <div class="bg-white dark:bg-slate-900 w-full max-w-lg rounded-2xl border shadow-xl p-6 space-y-4 text-xs">
+      <div class="bg-white dark:bg-slate-900 w-full max-w-lg rounded-xl border shadow-xl p-6 space-y-4 text-xs">
         <h2 class="text-sm font-bold text-slate-900 flex items-center space-x-2">
           <Flame class="w-4 h-4 text-rose-600" />
           <span>Input Insight Postingan Tayang — {{ insightTarget?.kol?.name }}</span>
@@ -4807,7 +4807,7 @@ onUnmounted(() => {
     <!-- MODAL: EVALUASI IMPACT & KALKULATOR ROI -->
     <!-- ======================================================== -->
     <div v-if="showImpactModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs">
-      <div class="bg-white dark:bg-slate-900 w-full max-w-xl rounded-2xl border shadow-xl p-6 space-y-4 text-xs max-h-[90vh] overflow-y-auto">
+      <div class="bg-white dark:bg-slate-900 w-full max-w-xl rounded-xl border shadow-xl p-6 space-y-4 text-xs max-h-[90vh] overflow-y-auto">
         <div class="flex items-center justify-between pb-2 border-b border-slate-100 dark:border-slate-800">
           <h2 class="text-sm font-bold text-slate-900 dark:text-white flex items-center space-x-2">
             <CheckCircle2 class="w-4 h-4 text-emerald-600" />
@@ -4912,9 +4912,9 @@ onUnmounted(() => {
             <div>
               <label class="block font-semibold mb-1">Rekomendasi Kerja Sama Berikutnya</label>
               <select v-model="impactForm.recommendation" class="w-full bg-slate-50 dark:bg-slate-800 p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-bold text-slate-800 dark:text-white">
-                <option value="kolaborasi_lagi">🔥 Kolaborasi Lagi (Prioritas)</option>
-                <option value="evaluasi_ulang">⏳ Evaluasi Ulang (Negosiasi Rate)</option>
-                <option value="stop">🛑 Stop / Tidak Lanjut</option>
+                <option value="kolaborasi_lagi">Kolaborasi Lagi (Prioritas)</option>
+                <option value="evaluasi_ulang">Evaluasi Ulang (Negosiasi Rate)</option>
+                <option value="stop">Stop / Tidak Lanjut</option>
               </select>
             </div>
           </div>
@@ -4939,7 +4939,7 @@ onUnmounted(() => {
     <!-- ======================================================== -->
     <Teleport to="body">
       <div v-if="showPaymentVoucherModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs overflow-y-auto">
-        <div class="bg-white text-slate-900 w-full max-w-2xl rounded-2xl shadow-2xl p-6 sm:p-8 space-y-5 text-xs my-8 border border-slate-200">
+        <div class="bg-white text-slate-900 w-full max-w-2xl rounded-xl shadow-2xl p-6 sm:p-8 space-y-5 text-xs my-8 border border-slate-200">
           <!-- Top Toolbar -->
           <div class="flex items-center justify-between pb-3 border-b border-slate-200 no-print">
             <div class="flex items-center space-x-2">
@@ -5086,7 +5086,7 @@ onUnmounted(() => {
     <!-- ======================================================== -->
     <Teleport to="body">
       <div v-if="showUtmModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs">
-        <div class="bg-white dark:bg-slate-900 w-full max-w-lg rounded-2xl border shadow-xl p-6 space-y-4 text-xs">
+        <div class="bg-white dark:bg-slate-900 w-full max-w-lg rounded-xl border shadow-xl p-6 space-y-4 text-xs">
           <div class="flex items-center justify-between pb-2 border-b border-slate-100 dark:border-slate-800">
             <h2 class="text-sm font-bold text-slate-900 dark:text-white flex items-center space-x-2">
               <Link class="w-4 h-4 text-indigo-600" />
@@ -5100,10 +5100,10 @@ onUnmounted(() => {
           <div>
             <label class="block font-semibold mb-1 text-slate-700 dark:text-slate-300">Pilih Halaman Tujuan (Landing Page Kencana)</label>
             <select v-model="utmBaseUrl" class="w-full bg-slate-50 dark:bg-slate-800 p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 font-semibold text-xs text-slate-900 dark:text-white">
-              <option value="https://kencana.id/kalkulator-kencana">📐 Kalkulator Kencana (Hitung Estimasi Atap &amp; Rangka)</option>
-              <option value="https://kencana.id/produk/atap">🏠 Katalog Genteng Metal &amp; Seng Pasir Kencana</option>
-              <option value="https://kencana.id/produk/baja-ringan">🏗️ Katalog Kanal C &amp; Reng Baja Ringan SNI</option>
-              <option value="https://kencana.id/distributor">📍 Cari Toko &amp; Distributor Kencana Terdekat</option>
+              <option value="https://kencana.id/kalkulator-kencana">Kalkulator Kencana (Hitung Estimasi Atap &amp; Rangka)</option>
+              <option value="https://kencana.id/produk/atap">Katalog Genteng Metal &amp; Seng Pasir Kencana</option>
+              <option value="https://kencana.id/produk/baja-ringan">Katalog Kanal C &amp; Reng Baja Ringan SNI</option>
+              <option value="https://kencana.id/distributor">Cari Toko &amp; Distributor Kencana Terdekat</option>
             </select>
           </div>
 

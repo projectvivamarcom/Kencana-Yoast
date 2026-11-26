@@ -317,7 +317,7 @@ const routes = [
     path: '/budget/dashboard',
     name: 'BudgetDashboard',
     component: BudgetDashboard,
-    meta: { requiresAuth: true, title: 'Dashboard Budget Marketing ‹ Kencana Admin' }
+    meta: { requiresAuth: false, title: 'Dashboard Budget Marketing ‹ Kencana Admin' }
   },
   {
     path: '/budget/master',
