@@ -61,6 +61,11 @@ export const useAuthStore = defineStore('auth', () => {
     return (isBudgetAdmin.value || isBranding.value) && !isSuperAdmin.value && !isAdmin.value
   })
 
+  const isNmccMarketing = computed<boolean>(() => role.value === 'nmcc_marketing')
+  const isNmccOnlyUser = computed<boolean>(() => {
+    return isNmccMarketing.value && !isSuperAdmin.value && !isAdmin.value
+  })
+
   /**
    * Check if the authenticated user has a specific role or any of the given roles
    */
@@ -171,6 +176,8 @@ export const useAuthStore = defineStore('auth', () => {
     isBudgetAdmin,
     isBranding,
     isBudgetOnlyUser,
+    isNmccMarketing,
+    isNmccOnlyUser,
 
     // Methods
     hasRole,

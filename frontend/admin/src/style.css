@@ -676,3 +676,81 @@
     color: #fca5a5 !important;
   }
 }
+
+/* ==========================================================================
+   GLOBAL PRINT RULES FOR EXECUTIVE PDF REPORTS & MEMOS
+   ========================================================================== */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 10mm 12mm 10mm 12mm;
+  }
+
+  html, body {
+    background: #FFFFFF !important;
+    background-color: #FFFFFF !important;
+    color: #0F172A !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    font-size: 11pt !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  /* Sembunyikan elemen navigasi, topbar admin bar, sidebar, dan tombol */
+  header,
+  nav,
+  aside,
+  #top-navbar,
+  #sidebar,
+  [role="navigation"],
+  .print\:hidden,
+  [data-dropdown],
+  .fixed.top-0,
+  button,
+  .btn {
+    display: none !important;
+  }
+
+  /* Reset layout wrapper admin agar dokumen menempati halaman penuh */
+  .min-h-screen,
+  .flex-1 {
+    min-height: auto !important;
+    background: transparent !important;
+  }
+
+  .pt-16 {
+    padding-top: 0 !important;
+  }
+
+  main {
+    margin: 0 !important;
+    padding: 0 !important;
+    max-width: 100% !important;
+    width: 100% !important;
+    min-height: auto !important;
+  }
+
+  main > div {
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  /* Executive Report Sheet Styling */
+  #executive-report-paper {
+    padding: 0 !important;
+    margin: 0 !important;
+    border: none !important;
+    box-shadow: none !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    background: #FFFFFF !important;
+  }
+
+  /* Hindari pemotongan di tengah blok tabel & kartu */
+  .grid, table, tr, .space-y-6 > div {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+}

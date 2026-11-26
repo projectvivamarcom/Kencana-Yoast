@@ -592,6 +592,8 @@ Route::prefix('v1')->group(function () {
     // ==========================================
     // Admin Branch Network Endpoints
     // ==========================================
+    Route::middleware('auth:sanctum')->get('/branches', [\App\Http\Controllers\Api\AdminBranchController::class, 'index']);
+
     Route::middleware('auth:sanctum')->prefix('admin/branches')->group(function () {
         Route::get('/stats', [\App\Http\Controllers\Api\AdminBranchController::class, 'stats']);
         Route::get('/', [\App\Http\Controllers\Api\AdminBranchController::class, 'index']);
@@ -939,4 +941,124 @@ Route::prefix('v1')->group(function () {
         Route::get('/reports/summary', [\App\Http\Controllers\Api\BudgetMarketingController::class, 'getReportSummary']);
     });
 
+    // =========================================================================
+    // Kencana National Media Control Center (NMCC) API Routes
+    // =========================================================================
+    Route::prefix('nmcc')->middleware('auth:sanctum')->group(function () {
+        // Master Jaringan Cabang (Tersinkronisasi Realtime)
+        Route::get('/branches', [\App\Http\Controllers\Api\AdminBranchController::class, 'index']);
+
+        // 1. Executive Dashboard & Audit Trail
+        Route::get('/dashboard', [\App\Http\Controllers\Api\Nmcc\NmccDashboardController::class, 'index']);
+        Route::get('/audit-logs', [\App\Http\Controllers\Api\Nmcc\NmccDashboardController::class, 'auditLogs']);
+
+        // 2. National Area Mapping & Coverage
+        Route::get('/mapping', [\App\Http\Controllers\Api\Nmcc\NmccAreaMappingController::class, 'index']);
+        Route::post('/mapping/coverage-areas', [\App\Http\Controllers\Api\Nmcc\NmccAreaMappingController::class, 'storeCoverageArea']);
+        Route::delete('/mapping/coverage-areas/{id}', [\App\Http\Controllers\Api\Nmcc\NmccAreaMappingController::class, 'deleteCoverageArea']);
+
+        // 3. OOH Monitoring
+        Route::get('/ooh', [\App\Http\Controllers\Api\Nmcc\NmccOohController::class, 'index']);
+        Route::post('/ooh', [\App\Http\Controllers\Api\Nmcc\NmccOohController::class, 'store']);
+        Route::get('/ooh/{id}', [\App\Http\Controllers\Api\Nmcc\NmccOohController::class, 'show']);
+        Route::put('/ooh/{id}', [\App\Http\Controllers\Api\Nmcc\NmccOohController::class, 'update']);
+        Route::delete('/ooh/{id}', [\App\Http\Controllers\Api\Nmcc\NmccOohController::class, 'destroy']);
+        Route::post('/ooh/{id}/documents', [\App\Http\Controllers\Api\Nmcc\NmccOohController::class, 'uploadDocument']);
+        Route::post('/ooh/{id}/inspection', [\App\Http\Controllers\Api\Nmcc\NmccOohController::class, 'recordInspection']);
+
+        // 4. TV Monitoring
+        Route::get('/tv', [\App\Http\Controllers\Api\Nmcc\NmccTvRadioController::class, 'tvIndex']);
+        Route::post('/tv', [\App\Http\Controllers\Api\Nmcc\NmccTvRadioController::class, 'tvStore']);
+        Route::get('/tv/{id}', [\App\Http\Controllers\Api\Nmcc\NmccTvRadioController::class, 'tvShow']);
+        Route::put('/tv/{id}', [\App\Http\Controllers\Api\Nmcc\NmccTvRadioController::class, 'tvUpdate']);
+        Route::delete('/tv/{id}', [\App\Http\Controllers\Api\Nmcc\NmccTvRadioController::class, 'tvDestroy']);
+        Route::post('/tv/{id}/proofs', [\App\Http\Controllers\Api\Nmcc\NmccTvRadioController::class, 'tvUploadProof']);
+
+        // 5. Radio Monitoring
+        Route::get('/radio', [\App\Http\Controllers\Api\Nmcc\NmccTvRadioController::class, 'radioIndex']);
+        Route::post('/radio', [\App\Http\Controllers\Api\Nmcc\NmccTvRadioController::class, 'radioStore']);
+        Route::get('/radio/{id}', [\App\Http\Controllers\Api\Nmcc\NmccTvRadioController::class, 'radioShow']);
+        Route::put('/radio/{id}', [\App\Http\Controllers\Api\Nmcc\NmccTvRadioController::class, 'radioUpdate']);
+        Route::delete('/radio/{id}', [\App\Http\Controllers\Api\Nmcc\NmccTvRadioController::class, 'radioDestroy']);
+        Route::post('/radio/{id}/proofs', [\App\Http\Controllers\Api\Nmcc\NmccTvRadioController::class, 'radioUploadProof']);
+
+        // 6. Portal / PR Online
+        Route::get('/portal', [\App\Http\Controllers\Api\Nmcc\NmccPortalPntController::class, 'portalIndex']);
+        Route::post('/portal', [\App\Http\Controllers\Api\Nmcc\NmccPortalPntController::class, 'portalStore']);
+        Route::get('/portal/{id}', [\App\Http\Controllers\Api\Nmcc\NmccPortalPntController::class, 'portalShow']);
+        Route::put('/portal/{id}', [\App\Http\Controllers\Api\Nmcc\NmccPortalPntController::class, 'portalUpdate']);
+        Route::delete('/portal/{id}', [\App\Http\Controllers\Api\Nmcc\NmccPortalPntController::class, 'portalDestroy']);
+        Route::post('/portal/{id}/proof', [\App\Http\Controllers\Api\Nmcc\NmccPortalPntController::class, 'portalUploadProof']);
+
+        // 7. PNT (Papan Nama Toko)
+        Route::get('/pnt', [\App\Http\Controllers\Api\Nmcc\NmccPortalPntController::class, 'pntIndex']);
+        Route::get('/pnt/export-digital-stores', [\App\Http\Controllers\Api\Nmcc\NmccPortalPntController::class, 'exportDigitalStores']);
+        Route::post('/pnt', [\App\Http\Controllers\Api\Nmcc\NmccPortalPntController::class, 'pntStore']);
+        Route::get('/pnt/{id}', [\App\Http\Controllers\Api\Nmcc\NmccPortalPntController::class, 'pntShow']);
+        Route::put('/pnt/{id}', [\App\Http\Controllers\Api\Nmcc\NmccPortalPntController::class, 'pntUpdate']);
+        Route::delete('/pnt/{id}', [\App\Http\Controllers\Api\Nmcc\NmccPortalPntController::class, 'pntDestroy']);
+        Route::post('/pnt/{id}/approve', [\App\Http\Controllers\Api\Nmcc\NmccPortalPntController::class, 'pntApprove']);
+        Route::post('/pnt/{id}/documents', [\App\Http\Controllers\Api\Nmcc\NmccPortalPntController::class, 'pntUploadDocument']);
+
+        // 8. Budget & Contracts
+        Route::get('/budget/overview', [\App\Http\Controllers\Api\Nmcc\NmccBudgetContractController::class, 'budgetOverview']);
+        Route::post('/budget/plans', [\App\Http\Controllers\Api\Nmcc\NmccBudgetContractController::class, 'storeBudgetPlan']);
+        Route::get('/budget/period-locks', [\App\Http\Controllers\Api\Nmcc\NmccBudgetContractController::class, 'getPeriodLocks']);
+        Route::post('/budget/period-locks/lock', [\App\Http\Controllers\Api\Nmcc\NmccBudgetContractController::class, 'lockPeriod']);
+        Route::post('/budget/period-locks/unlock', [\App\Http\Controllers\Api\Nmcc\NmccBudgetContractController::class, 'unlockPeriod']);
+        Route::get('/contracts', [\App\Http\Controllers\Api\Nmcc\NmccBudgetContractController::class, 'contractIndex']);
+        Route::post('/contracts', [\App\Http\Controllers\Api\Nmcc\NmccBudgetContractController::class, 'contractStore']);
+        Route::get('/contracts/{id}', [\App\Http\Controllers\Api\Nmcc\NmccBudgetContractController::class, 'contractShow']);
+        Route::put('/contracts/{id}', [\App\Http\Controllers\Api\Nmcc\NmccBudgetContractController::class, 'contractUpdate']);
+        Route::delete('/contracts/{id}', [\App\Http\Controllers\Api\Nmcc\NmccBudgetContractController::class, 'contractDestroy']);
+        Route::post('/contracts/{id}/documents', [\App\Http\Controllers\Api\Nmcc\NmccBudgetContractController::class, 'contractUploadDocument']);
+
+        // 9. PR Management
+        Route::get('/pr/contacts', [\App\Http\Controllers\Api\Nmcc\NmccPrHijackingController::class, 'contactsIndex']);
+        Route::post('/pr/contacts', [\App\Http\Controllers\Api\Nmcc\NmccPrHijackingController::class, 'contactsStore']);
+        Route::put('/pr/contacts/{id}', [\App\Http\Controllers\Api\Nmcc\NmccPrHijackingController::class, 'contactsUpdate']);
+        Route::delete('/pr/contacts/{id}', [\App\Http\Controllers\Api\Nmcc\NmccPrHijackingController::class, 'contactsDestroy']);
+        Route::get('/pr/pitches', [\App\Http\Controllers\Api\Nmcc\NmccPrHijackingController::class, 'pitchesIndex']);
+        Route::post('/pr/pitches', [\App\Http\Controllers\Api\Nmcc\NmccPrHijackingController::class, 'pitchesStore']);
+        Route::put('/pr/pitches/{id}', [\App\Http\Controllers\Api\Nmcc\NmccPrHijackingController::class, 'pitchesUpdate']);
+        Route::delete('/pr/pitches/{id}', [\App\Http\Controllers\Api\Nmcc\NmccPrHijackingController::class, 'pitchesDestroy']);
+
+        // 10. Hijacking Program
+        Route::get('/hijacking', [\App\Http\Controllers\Api\Nmcc\NmccPrHijackingController::class, 'hijackIndex']);
+        Route::post('/hijacking', [\App\Http\Controllers\Api\Nmcc\NmccPrHijackingController::class, 'hijackStore']);
+        Route::get('/hijacking/{id}', [\App\Http\Controllers\Api\Nmcc\NmccPrHijackingController::class, 'hijackShow']);
+        Route::put('/hijacking/{id}', [\App\Http\Controllers\Api\Nmcc\NmccPrHijackingController::class, 'hijackUpdate']);
+        Route::delete('/hijacking/{id}', [\App\Http\Controllers\Api\Nmcc\NmccPrHijackingController::class, 'hijackDestroy']);
+        Route::post('/hijacking/{id}/status', [\App\Http\Controllers\Api\Nmcc\NmccPrHijackingController::class, 'hijackUpdateStatus']);
+        Route::post('/hijacking/{id}/documents', [\App\Http\Controllers\Api\Nmcc\NmccPrHijackingController::class, 'hijackUploadDocument']);
+
+        // 11. KPI & Evaluation (Including P1 Growth Matrix)
+        Route::get('/evaluation/kpis', [\App\Http\Controllers\Api\Nmcc\NmccEvaluationReportController::class, 'kpiIndex']);
+        Route::post('/evaluation/kpis', [\App\Http\Controllers\Api\Nmcc\NmccEvaluationReportController::class, 'kpiStore']);
+        Route::delete('/evaluation/kpis/{id}', [\App\Http\Controllers\Api\Nmcc\NmccEvaluationReportController::class, 'kpiDestroy']);
+        Route::get('/evaluation/reviews', [\App\Http\Controllers\Api\Nmcc\NmccEvaluationReportController::class, 'evaluationIndex']);
+        Route::post('/evaluation/reviews', [\App\Http\Controllers\Api\Nmcc\NmccEvaluationReportController::class, 'evaluationStore']);
+        Route::get('/evaluation/growth-matrix', [\App\Http\Controllers\Api\Nmcc\NmccEvaluationReportController::class, 'getBranchGrowthMatrix']);
+        Route::post('/evaluation/branch-metrics', [\App\Http\Controllers\Api\Nmcc\NmccEvaluationReportController::class, 'storeBranchMetrics']);
+
+        // 12. Master Data (Vendors & Campaigns)
+        Route::get('/master/vendors', [\App\Http\Controllers\Api\Nmcc\NmccEvaluationReportController::class, 'vendorsIndex']);
+        Route::post('/master/vendors', [\App\Http\Controllers\Api\Nmcc\NmccEvaluationReportController::class, 'vendorsStore']);
+        Route::put('/master/vendors/{id}', [\App\Http\Controllers\Api\Nmcc\NmccEvaluationReportController::class, 'vendorsUpdate']);
+        Route::delete('/master/vendors/{id}', [\App\Http\Controllers\Api\Nmcc\NmccEvaluationReportController::class, 'vendorsDestroy']);
+        Route::get('/master/campaigns', [\App\Http\Controllers\Api\Nmcc\NmccEvaluationReportController::class, 'campaignsIndex']);
+        Route::post('/master/campaigns', [\App\Http\Controllers\Api\Nmcc\NmccEvaluationReportController::class, 'campaignsStore']);
+        Route::put('/master/campaigns/{id}', [\App\Http\Controllers\Api\Nmcc\NmccEvaluationReportController::class, 'campaignsUpdate']);
+        Route::delete('/master/campaigns/{id}', [\App\Http\Controllers\Api\Nmcc\NmccEvaluationReportController::class, 'campaignsDestroy']);
+
+        // 13. Reports (12 BRD Output Reports)
+        Route::get('/reports/{type}', [\App\Http\Controllers\Api\Nmcc\NmccEvaluationReportController::class, 'getReport']);
+
+        // 14. Notifications
+        Route::get('/notifications', [\App\Http\Controllers\Api\Nmcc\NmccNotificationController::class, 'index']);
+        Route::post('/notifications/{id}/read', [\App\Http\Controllers\Api\Nmcc\NmccNotificationController::class, 'markAsRead']);
+        Route::post('/notifications/read-all', [\App\Http\Controllers\Api\Nmcc\NmccNotificationController::class, 'markAllAsRead']);
+    });
 });
+
+

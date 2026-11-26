@@ -276,7 +276,7 @@ function triggerQuickAction(action: 'article' | 'product' | 'career' | 'branch' 
 </script>
 
 <template>
-  <header class="h-16 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800 fixed top-0 left-0 right-0 z-50 select-none px-3 sm:px-6 transition-all shadow-[0_1px_3px_rgba(0,0,0,0.03)] dark:shadow-none">
+  <header class="h-16 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800 fixed top-0 left-0 right-0 z-50 select-none px-3 sm:px-6 transition-all shadow-[0_1px_3px_rgba(0,0,0,0.03)] dark:shadow-none print:hidden">
     <div class="h-full flex items-center justify-between">
       <!-- Left Section -->
       <div class="flex items-center space-x-3 sm:space-x-4">

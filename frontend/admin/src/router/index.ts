@@ -46,6 +46,20 @@ import BudgetRequests from '../pages/Budget/BudgetRequests.vue'
 import BudgetInvoices from '../pages/Budget/BudgetInvoices.vue'
 import BudgetPayments from '../pages/Budget/BudgetPayments.vue'
 import BudgetReports from '../pages/Budget/BudgetReports.vue'
+import NmccDashboard from '../pages/NMCC/NmccDashboard.vue'
+import NmccAreaMapping from '../pages/NMCC/NmccAreaMapping.vue'
+import OohList from '../pages/NMCC/OOH/OohList.vue'
+import TvList from '../pages/NMCC/TV/TvList.vue'
+import RadioList from '../pages/NMCC/Radio/RadioList.vue'
+import PortalList from '../pages/NMCC/Portal/PortalList.vue'
+import PntList from '../pages/NMCC/PNT/PntList.vue'
+import NmccBudgetOverview from '../pages/NMCC/Budget/NmccBudgetOverview.vue'
+import NmccContracts from '../pages/NMCC/Budget/NmccContracts.vue'
+import NmccPrManagement from '../pages/NMCC/PR/NmccPrManagement.vue'
+import NmccHijacking from '../pages/NMCC/Hijacking/NmccHijacking.vue'
+import NmccEvaluation from '../pages/NMCC/Evaluation/NmccEvaluation.vue'
+import NmccReports from '../pages/NMCC/Reports/NmccReports.vue'
+import NmccMaster from '../pages/NMCC/Master/NmccMaster.vue'
 
 const routes = [
   {
@@ -70,6 +84,7 @@ const routes = [
     path: '/',
     redirect: () => {
       const authStore = useAuthStore()
+      if (authStore.isNmccMarketing || authStore.isNmccOnlyUser) return '/nmcc/dashboard'
       if (authStore.isBudgetAdmin || authStore.isBranding || authStore.isBudgetOnlyUser) return '/budget/dashboard'
       if (authStore.isProductionTeam) return '/socmed/requests'
       if (authStore.isSocialMediaAnalyst) return '/socmed/overview'
@@ -346,6 +361,91 @@ const routes = [
     component: BudgetReports,
     meta: { requiresAuth: true, title: 'Laporan & Rekapitulasi Budget ‹ Kencana Admin' }
   },
+  // NMCC (National Media Control Center)
+  {
+    path: '/nmcc/dashboard',
+    name: 'NmccDashboard',
+    component: NmccDashboard,
+    meta: { requiresAuth: true, permission: 'nmcc.dashboard.view', title: 'Executive Media Dashboard ‹ Kencana Admin' }
+  },
+  {
+    path: '/nmcc/mapping',
+    name: 'NmccAreaMapping',
+    component: NmccAreaMapping,
+    meta: { requiresAuth: true, permission: 'nmcc.mapping.view', title: 'National Area Mapping (60 Cabang) ‹ Kencana Admin' }
+  },
+  {
+    path: '/nmcc/ooh',
+    name: 'NmccOoh',
+    component: OohList,
+    meta: { requiresAuth: true, permission: 'nmcc.ooh.view', title: 'OOH & Billboard Monitoring ‹ Kencana Admin' }
+  },
+  {
+    path: '/nmcc/tv',
+    name: 'NmccTv',
+    component: TvList,
+    meta: { requiresAuth: true, permission: 'nmcc.tv.view', title: 'TV Broadcast Monitoring ‹ Kencana Admin' }
+  },
+  {
+    path: '/nmcc/radio',
+    name: 'NmccRadio',
+    component: RadioList,
+    meta: { requiresAuth: true, permission: 'nmcc.radio.view', title: 'Radio Broadcast Monitoring ‹ Kencana Admin' }
+  },
+  {
+    path: '/nmcc/portal',
+    name: 'NmccPortal',
+    component: PortalList,
+    meta: { requiresAuth: true, permission: 'nmcc.portal.view', title: 'Portal Online & PR Media ‹ Kencana Admin' }
+  },
+  {
+    path: '/nmcc/pnt',
+    name: 'NmccPnt',
+    component: PntList,
+    meta: { requiresAuth: true, permission: 'nmcc.pnt.view', title: 'Papan Nama Toko (PNT) ‹ Kencana Admin' }
+  },
+  {
+    path: '/nmcc/budget',
+    name: 'NmccBudget',
+    component: NmccBudgetOverview,
+    meta: { requiresAuth: true, permission: 'nmcc.budget.view', title: 'Alokasi & Realisasi Anggaran Media ‹ Kencana Admin' }
+  },
+  {
+    path: '/nmcc/contracts',
+    name: 'NmccContracts',
+    component: NmccContracts,
+    meta: { requiresAuth: true, permission: 'nmcc.contracts.view', title: 'Kontrak Media & Expiry Reminder ‹ Kencana Admin' }
+  },
+  {
+    path: '/nmcc/pr',
+    name: 'NmccPr',
+    component: NmccPrManagement,
+    meta: { requiresAuth: true, permission: 'nmcc.pr.view', title: 'PR & Media Relations ‹ Kencana Admin' }
+  },
+  {
+    path: '/nmcc/hijacking',
+    name: 'NmccHijacking',
+    component: NmccHijacking,
+    meta: { requiresAuth: true, permission: 'nmcc.hijacking.view', title: 'Hijacking & Tactical Activation ‹ Kencana Admin' }
+  },
+  {
+    path: '/nmcc/evaluation',
+    name: 'NmccEvaluation',
+    component: NmccEvaluation,
+    meta: { requiresAuth: true, permission: 'nmcc.evaluation.view', title: 'Evaluasi KPI & Rekomendasi ‹ Kencana Admin' }
+  },
+  {
+    path: '/nmcc/reports',
+    name: 'NmccReports',
+    component: NmccReports,
+    meta: { requiresAuth: true, permission: 'nmcc.reports.view', title: 'Laporan Konsolidasi Media (12 Laporan) ‹ Kencana Admin' }
+  },
+  {
+    path: '/nmcc/master',
+    name: 'NmccMaster',
+    component: NmccMaster,
+    meta: { requiresAuth: true, permission: 'nmcc.master.view', title: 'Master Vendor & Campaign Media ‹ Kencana Admin' }
+  },
   {
     path: '/:pathMatch(.*)*',
     redirect: '/dashboard'
@@ -383,6 +483,7 @@ router.beforeEach(async (to, from, next) => {
 
   // Helper for role-aware home path
   const getHomePath = () => {
+    if (authStore.isNmccMarketing || authStore.isNmccOnlyUser) return '/nmcc/dashboard'
     if (authStore.isBudgetAdmin || authStore.isBranding || authStore.isBudgetOnlyUser) return '/budget/dashboard'
     if (authStore.isProductionTeam) return '/socmed/requests'
     if (authStore.isSocialMediaAnalyst) return '/socmed/overview'
@@ -406,12 +507,15 @@ router.beforeEach(async (to, from, next) => {
     return next('/socmed/requests')
   }
 
-  // 3. Intercept general /dashboard for Event-only, Socmed-only, and Budget-only roles
+  // 3. Intercept general /dashboard for Event-only, Socmed-only, Budget-only, and NMCC-only roles
   if (to.path === '/dashboard' || to.path === '/') {
+    if (authStore.isNmccOnlyUser) {
+      return next('/nmcc/dashboard')
+    }
     if (authStore.isBudgetOnlyUser) {
       return next('/budget/dashboard')
     }
-    if (authStore.isSocmedOnlyUser || authStore.isEventOnlyUser || (!authStore.hasPermission('dashboard.view') && (authStore.hasPermission('events.view') || authStore.hasPermission('socmed.view')))) {
+    if (authStore.isSocmedOnlyUser || authStore.isEventOnlyUser || (!authStore.hasPermission('dashboard.view') && (authStore.hasPermission('events.view') || authStore.hasPermission('socmed.view') || authStore.hasPermission('nmcc.dashboard.view')))) {
       return next(getHomePath())
     }
   }
