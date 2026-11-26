@@ -110,6 +110,7 @@ class AuthController extends Controller
                 'email' => $user->email,
                 'role' => $primaryRole?->name ?? 'user',
                 'role_label' => $primaryRole?->label ?? 'User',
+                'division' => $user->division,
                 'permissions' => $permissions,
             ],
             'message' => 'Login berhasil. Selamat datang di Kencana Admin CMS.',
@@ -185,6 +186,7 @@ class AuthController extends Controller
             'email' => $user->email,
             'role' => $primaryRole?->name ?? 'user',
             'role_label' => $primaryRole?->label ?? 'User',
+            'division' => $user->division,
             'permissions' => $permissions,
         ]);
     }

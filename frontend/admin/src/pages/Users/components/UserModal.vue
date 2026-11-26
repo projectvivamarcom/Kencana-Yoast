@@ -23,6 +23,7 @@ const name = ref('')
 const email = ref('')
 const username = ref('')
 const phone = ref('')
+const division = ref('')
 const role = ref('admin')
 const password = ref('')
 const passwordConfirmation = ref('')
@@ -41,6 +42,7 @@ watch(() => props.isOpen, (val) => {
       email.value = props.userToEdit.email || ''
       username.value = props.userToEdit.username || ''
       phone.value = props.userToEdit.phone || ''
+      division.value = props.userToEdit.division || ''
       const primaryRole = props.userToEdit.roles?.[0]?.name || 'admin'
       role.value = primaryRole
       password.value = ''
@@ -50,6 +52,7 @@ watch(() => props.isOpen, (val) => {
       email.value = ''
       username.value = ''
       phone.value = ''
+      division.value = ''
       role.value = 'admin'
       password.value = ''
       passwordConfirmation.value = ''
@@ -65,6 +68,8 @@ function getRoleBadgeColor(roleName: string) {
       return 'bg-blue-50 text-blue-700 border-blue-200'
     case 'content_writer':
       return 'bg-emerald-50 text-emerald-700 border-emerald-200'
+    case 'content_requester':
+      return 'bg-rose-50 text-rose-700 border-rose-200'
     case 'hr':
       return 'bg-amber-50 text-amber-700 border-amber-200'
     case 'telemarketing':
@@ -120,6 +125,7 @@ async function handleSubmit() {
         email: email.value.trim(),
         username: username.value.trim() || undefined,
         phone: phone.value.trim() || undefined,
+        division: division.value.trim() || undefined,
         role: role.value,
         password: password.value || undefined,
         password_confirmation: passwordConfirmation.value || undefined
@@ -130,6 +136,7 @@ async function handleSubmit() {
         email: email.value.trim(),
         username: username.value.trim() || undefined,
         phone: phone.value.trim() || undefined,
+        division: division.value.trim() || undefined,
         role: role.value,
         password: password.value,
         password_confirmation: passwordConfirmation.value
@@ -249,22 +256,39 @@ async function handleSubmit() {
           </div>
         </div>
 
-        <!-- Nomor Telepon -->
-        <div class="space-y-1.5">
-          <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider" for="user-phone">
-            Nomor Telepon / WhatsApp
-          </label>
-          <div class="relative rounded-xl shadow-xs">
-            <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
-              <Phone class="w-4 h-4" />
+        <!-- Nomor Telepon & Divisi -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="space-y-1.5">
+            <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider" for="user-phone">
+              Nomor Telepon / WA
+            </label>
+            <div class="relative rounded-xl shadow-xs">
+              <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
+                <Phone class="w-4 h-4" />
+              </div>
+              <input 
+                v-model="phone"
+                id="user-phone"
+                type="tel" 
+                placeholder="081234567890"
+                class="block w-full h-11 pl-10 pr-3 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 text-sm rounded-xl border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-[#E30613]/25 focus:border-[#E30613] transition-all"
+              />
             </div>
-            <input 
-              v-model="phone"
-              id="user-phone"
-              type="tel" 
-              placeholder="081234567890"
-              class="block w-full h-11 pl-10 pr-3 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 text-sm rounded-xl border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-[#E30613]/25 focus:border-[#E30613] transition-all"
-            />
+          </div>
+
+          <div class="space-y-1.5">
+            <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider" for="user-division">
+              Asal Divisi / Departemen
+            </label>
+            <div class="relative rounded-xl shadow-xs">
+              <input 
+                v-model="division"
+                id="user-division"
+                type="text" 
+                placeholder="HR, Sales, Project, Cabang, dll"
+                class="block w-full h-11 px-3.5 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 text-sm rounded-xl border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-[#E30613]/25 focus:border-[#E30613] transition-all"
+              />
+            </div>
           </div>
         </div>
 

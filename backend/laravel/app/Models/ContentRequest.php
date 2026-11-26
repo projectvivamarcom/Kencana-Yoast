@@ -14,6 +14,7 @@ class ContentRequest extends Model
 
     protected $fillable = [
         'content_type',
+        'division',
         'title',
         'platform',
         'account_id',

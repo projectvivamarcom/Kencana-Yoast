@@ -22,6 +22,7 @@ class User extends Authenticatable
         'username',
         'phone',
         'branch_id',
+        'division',
         'wp_id',
         'avatar',
     ];

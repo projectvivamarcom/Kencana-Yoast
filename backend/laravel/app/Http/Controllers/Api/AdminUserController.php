@@ -185,6 +185,7 @@ class AdminUserController extends Controller
             'email' => ['required', 'string', 'email', 'max:150', 'unique:users,email'],
             'username' => ['nullable', 'string', 'max:60', 'unique:users,username'],
             'phone' => ['nullable', 'string', 'max:30'],
+            'division' => ['nullable', 'string', 'max:100'],
             'role' => ['required', 'string', 'exists:roles,name'],
             'password' => ['required', 'string', 'min:6', 'confirmed'],
         ], [
@@ -227,6 +228,7 @@ class AdminUserController extends Controller
             'email' => strtolower(trim($validated['email'])),
             'username' => $username,
             'phone' => $validated['phone'] ?? null,
+            'division' => $validated['division'] ?? null,
             'password' => Hash::make($validated['password']),
         ]);
 
@@ -264,6 +266,7 @@ class AdminUserController extends Controller
             'email' => ['required', 'string', 'email', 'max:150', 'unique:users,email,' . $user->id],
             'username' => ['nullable', 'string', 'max:60', 'unique:users,username,' . $user->id],
             'phone' => ['nullable', 'string', 'max:30'],
+            'division' => ['nullable', 'string', 'max:100'],
             'role' => ['sometimes', 'required', 'string', 'exists:roles,name'],
             'password' => ['nullable', 'string', 'min:6', 'confirmed'],
         ], [
@@ -293,6 +296,9 @@ class AdminUserController extends Controller
         }
         if (isset($validated['phone'])) {
             $user->phone = $validated['phone'];
+        }
+        if (array_key_exists('division', $validated)) {
+            $user->division = $validated['division'];
         }
 
         if (!empty($validated['password'])) {

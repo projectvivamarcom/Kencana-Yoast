@@ -166,9 +166,9 @@ const productsOpen = ref(true)
     <nav class="p-2 overflow-y-auto flex-1 overflow-x-hidden">
 
       <!-- ══ MODULE SWITCHER ══════════════════════════════════════════════ -->
-      <!-- Show only when user has access to multiple modules and not production team -->
+      <!-- Show only when user has access to multiple modules and not production team or content requester -->
       <div
-        v-if="!authStore.isProductionTeam && (authStore.hasPermission('socmed.view') || authStore.hasPermission('budget.view') || authStore.hasPermission('events.view') || authStore.isEventOnlyUser || authStore.isSocmedOnlyUser || authStore.isBudgetOnlyUser || authStore.isSuperAdmin)"
+        v-if="!authStore.isProductionTeam && !authStore.isContentRequester && (authStore.hasPermission('socmed.view') || authStore.hasPermission('budget.view') || authStore.hasPermission('events.view') || authStore.isEventOnlyUser || authStore.isSocmedOnlyUser || authStore.isBudgetOnlyUser || authStore.isSuperAdmin)"
         class="mb-3"
       >
         <template v-if="!collapsed">
@@ -253,7 +253,7 @@ const productsOpen = ref(true)
       </div>
 
       <!-- ══ SOSIAL MEDIA MENU ═════════════════════════════════════════════ -->
-      <div v-if="activeModule === 'socmed' && (authStore.hasPermission('socmed.view') || authStore.isSuperAdmin || authStore.isAdmin || authStore.isSocialMediaAnalyst || authStore.isProductionTeam)">
+      <div v-if="activeModule === 'socmed' && (authStore.hasPermission('socmed.view') || authStore.isSuperAdmin || authStore.isAdmin || authStore.isSocialMediaAnalyst || authStore.isProductionTeam || authStore.isContentRequester)">
         <!-- Khusus Tim Produksi: HANYA AKSES KONTEN PRODUKSI -->
         <ul v-if="authStore.isProductionTeam" class="space-y-0.5">
           <li v-if="!collapsed">
@@ -263,6 +263,19 @@ const productsOpen = ref(true)
             <router-link to="/socmed/requests" @click="emit('close')" :class="navCls(route.path === '/socmed/requests')" :title="collapsed ? 'Request Produksi' : ''" class="group">
               <Layers :class="iconCls(route.path === '/socmed/requests')" />
               <span v-if="!collapsed">Request Produksi</span>
+            </router-link>
+          </li>
+        </ul>
+
+        <!-- Khusus Pemohon Konten Divisi: HANYA AKSES PENGAJUAN & TRACKING KONTEN -->
+        <ul v-else-if="authStore.isContentRequester" class="space-y-0.5">
+          <li v-if="!collapsed">
+            <p class="nav-group-label mt-1">Pengajuan Konten</p>
+          </li>
+          <li>
+            <router-link to="/socmed/requests" @click="emit('close')" :class="navCls(route.path === '/socmed/requests')" :title="collapsed ? 'Request Konten Saya' : ''" class="group">
+              <Layers :class="iconCls(route.path === '/socmed/requests')" />
+              <span v-if="!collapsed">Request Konten Saya</span>
             </router-link>
           </li>
         </ul>

@@ -86,7 +86,7 @@ const routes = [
       const authStore = useAuthStore()
       if (authStore.isNmccMarketing || authStore.isNmccOnlyUser) return '/nmcc/dashboard'
       if (authStore.isBudgetAdmin || authStore.isBranding || authStore.isBudgetOnlyUser) return '/budget/dashboard'
-      if (authStore.isProductionTeam) return '/socmed/requests'
+      if (authStore.isProductionTeam || authStore.isContentRequester) return '/socmed/requests'
       if (authStore.isSocialMediaAnalyst) return '/socmed/overview'
       if (authStore.isEventPic) return '/events'
       if (authStore.isEventStaff || authStore.isEventDireksi || authStore.isEventOnlyUser) return '/events/dashboard'
@@ -485,7 +485,7 @@ router.beforeEach(async (to, from, next) => {
   const getHomePath = () => {
     if (authStore.isNmccMarketing || authStore.isNmccOnlyUser) return '/nmcc/dashboard'
     if (authStore.isBudgetAdmin || authStore.isBranding || authStore.isBudgetOnlyUser) return '/budget/dashboard'
-    if (authStore.isProductionTeam) return '/socmed/requests'
+    if (authStore.isProductionTeam || authStore.isContentRequester) return '/socmed/requests'
     if (authStore.isSocialMediaAnalyst) return '/socmed/overview'
     if (authStore.isEventPic) return '/events'
     if (authStore.isEventStaff || authStore.isEventDireksi || authStore.isEventOnlyUser) return '/events/dashboard'
@@ -502,8 +502,8 @@ router.beforeEach(async (to, from, next) => {
     return next({ path: '/login', query: { redirect: to.fullPath } })
   }
 
-  // Khusus Tim Produksi: Hanya diperbolehkan mengakses konten produksi (/socmed/requests)
-  if (authStore.isAuthenticated && authStore.isProductionTeam && to.path !== '/socmed/requests' && !to.meta.guestOnly) {
+  // Khusus Tim Produksi & Pemohon Divisi: Hanya diperbolehkan mengakses konten request (/socmed/requests)
+  if (authStore.isAuthenticated && (authStore.isProductionTeam || authStore.isContentRequester) && to.path !== '/socmed/requests' && !to.meta.guestOnly) {
     return next('/socmed/requests')
   }
 

@@ -50,6 +50,7 @@ export interface UserItem {
   email: string
   username: string
   phone?: string | null
+  division?: string | null
   avatar?: string | null
   created_at: string
   updated_at: string
@@ -130,6 +131,7 @@ export const userService = {
     email: string
     username?: string
     phone?: string
+    division?: string
     role: string
     password: string
     password_confirmation: string
@@ -148,6 +150,7 @@ export const userService = {
       email: string
       username?: string
       phone?: string
+      division?: string
       role?: string
       password?: string
       password_confirmation?: string

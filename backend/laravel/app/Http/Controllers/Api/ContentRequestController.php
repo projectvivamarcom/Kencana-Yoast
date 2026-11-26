@@ -24,7 +24,25 @@ class ContentRequestController extends Controller
      */
     public function index(Request $request): JsonResponse
     {
+        $user = $request->user();
+        $isRequester = $user && $user->hasRole('content_requester') && !$user->hasRole(['super_admin', 'admin', 'social_media_analyst']);
+
         $query = ContentRequest::with(['pillar', 'creator', 'assignee', 'account', 'references', 'post.latestSnapshot']);
+
+        // Scope khusus Content Requester: Hanya melihat request miliknya atau satu divisi
+        if ($isRequester) {
+            $query->where(function ($q) use ($user) {
+                $q->where('created_by', $user->id);
+                if (!empty($user->division)) {
+                    $q->orWhere('division', $user->division);
+                }
+            });
+        }
+
+        // Filter: Divisi
+        if ($request->filled('division') && $request->division !== 'all') {
+            $query->where('division', $request->division);
+        }
 
         // Filter: Tipe (organik / paid)
         if ($request->filled('content_type') && $request->content_type !== 'all') {
@@ -97,9 +115,13 @@ class ContentRequestController extends Controller
      */
     public function store(Request $request): JsonResponse
     {
+        $user = $request->user();
+        $isRequester = $user && $user->hasRole('content_requester') && !$user->hasRole(['super_admin', 'admin', 'social_media_analyst']);
+
         $validated = $request->validate([
             // Tahap 1
             'content_type' => ['required', Rule::in(['organik', 'paid'])],
+            'division' => ['nullable', 'string', 'max:100'],
             'platform' => ['required', Rule::in(['instagram', 'tiktok', 'youtube', 'linkedin'])],
             'account_id' => ['nullable', 'exists:platform_accounts,id'],
             'pillar_id' => ['nullable', 'exists:content_pillars,id'],
@@ -123,12 +145,16 @@ class ContentRequestController extends Controller
             'cover_ref_url' => ['nullable', 'string'],
         ]);
 
-        $user = $request->user();
+        if ($isRequester) {
+            $validated['content_type'] = 'organik';
+            $validated['division'] = $validated['division'] ?? $user?->division ?? 'Umum';
+        }
 
         DB::beginTransaction();
         try {
             $contentRequest = ContentRequest::create([
                 'content_type' => $validated['content_type'],
+                'division' => $validated['division'] ?? $user?->division ?? null,
                 'platform' => $validated['platform'],
                 'account_id' => $validated['account_id'] ?? null,
                 'pillar_id' => $validated['pillar_id'] ?? null,
@@ -183,6 +209,21 @@ class ContentRequestController extends Controller
                 ]);
             }
 
+            // Notifikasi ke Social Media Analyst jika diajukan oleh pemohon divisi
+            if ($isRequester) {
+                $analysts = User::whereHas('roles', fn($q) => $q->where('name', 'social_media_analyst'))->get();
+                $divName = $contentRequest->division ?: 'Divisi Pemohon';
+                foreach ($analysts as $an) {
+                    SocmedNotification::create([
+                        'user_id' => $an->id,
+                        'title' => "Pengajuan Konten Baru ({$divName})",
+                        'message' => "{$user->name} ({$divName}) mengajukan konten baru: {$contentRequest->title} (Deadline: {$contentRequest->deadline_at->format('d M Y')})",
+                        'type' => 'info',
+                        'link' => "/socmed/requests/{$contentRequest->id}",
+                    ]);
+                }
+            }
+
             DB::commit();
 
             return response()->json([
@@ -202,8 +243,11 @@ class ContentRequestController extends Controller
     /**
      * Show single request detail with all history & logs
      */
-    public function show($id): JsonResponse
+    public function show(Request $request, $id): JsonResponse
     {
+        $user = $request->user();
+        $isRequester = $user && $user->hasRole('content_requester') && !$user->hasRole(['super_admin', 'admin', 'social_media_analyst']);
+
         $contentRequest = ContentRequest::with([
             'pillar',
             'creator',
@@ -215,6 +259,16 @@ class ContentRequestController extends Controller
             'post.snapshots',
             'endorsementPlan.kol',
         ])->findOrFail($id);
+
+        if ($isRequester) {
+            $canAccess = ($contentRequest->created_by === $user->id) || (!empty($user->division) && $contentRequest->division === $user->division);
+            if (!$canAccess) {
+                return response()->json([
+                    'status' => 'error',
+                    'message' => 'Anda tidak memiliki hak akses untuk melihat pengajuan divisi lain.',
+                ], 403);
+            }
+        }
 
         return response()->json([
             'status' => 'success',
@@ -228,9 +282,29 @@ class ContentRequestController extends Controller
     public function update(Request $request, $id): JsonResponse
     {
         $contentRequest = ContentRequest::findOrFail($id);
+        $user = $request->user();
+        $isRequester = $user && $user->hasRole('content_requester') && !$user->hasRole(['super_admin', 'admin', 'social_media_analyst']);
+
+        if ($isRequester) {
+            $canAccess = ($contentRequest->created_by === $user->id) || (!empty($user->division) && $contentRequest->division === $user->division);
+            if (!$canAccess) {
+                return response()->json([
+                    'status' => 'error',
+                    'message' => 'Anda tidak memiliki akses mengubah pengajuan divisi lain.',
+                ], 403);
+            }
+
+            if (!in_array($contentRequest->status, ['request_baru', 'revisi'])) {
+                return response()->json([
+                    'status' => 'error',
+                    'message' => 'Pengajuan yang sedang diproduksi atau sudah siap tayang tidak dapat diedit secara langsung.',
+                ], 403);
+            }
+        }
 
         $validated = $request->validate([
             'content_type' => ['sometimes', Rule::in(['organik', 'paid'])],
+            'division' => ['nullable', 'string', 'max:100'],
             'platform' => ['sometimes', Rule::in(['instagram', 'tiktok', 'youtube', 'linkedin'])],
             'account_id' => ['nullable', 'exists:platform_accounts,id'],
             'title' => ['sometimes', 'string', 'max:255'],
@@ -323,6 +397,17 @@ class ContentRequestController extends Controller
     {
         $contentRequest = ContentRequest::findOrFail($id);
         $user = $request->user();
+        $isRequester = $user && $user->hasRole('content_requester') && !$user->hasRole(['super_admin', 'admin', 'social_media_analyst']);
+
+        if ($isRequester) {
+            $canAccess = ($contentRequest->created_by === $user->id) || (!empty($user->division) && $contentRequest->division === $user->division);
+            if (!$canAccess) {
+                return response()->json([
+                    'status' => 'error',
+                    'message' => 'Anda tidak memiliki hak akses mengubah status pengajuan divisi lain.',
+                ], 403);
+            }
+        }
 
         $validated = $request->validate([
             'status' => [
@@ -334,6 +419,14 @@ class ContentRequestController extends Controller
 
         $newStatus = $validated['status'];
         $fromStatus = $contentRequest->status;
+
+        // Aturan khusus pemohon: hanya boleh meminta revisi draft, menyetujui (ready_to_post), atau membatalkan
+        if ($isRequester && !in_array($newStatus, ['revisi', 'ready_to_post', 'dibatalkan'])) {
+            return response()->json([
+                'status' => 'error',
+                'message' => 'Sebagai pemohon, Anda hanya diperkenankan meminta revisi draft, menyetujui hasil (Ready to Post), atau membatalkan pengajuan.',
+            ], 403);
+        }
 
         // Aturan: Status Revisi WAJIB menyertakan catatan
         if ($newStatus === 'revisi' && empty(trim($validated['note'] ?? ''))) {
@@ -483,10 +576,28 @@ class ContentRequestController extends Controller
     /**
      * Delete Request
      */
-    public function destroy($id): JsonResponse
+    public function destroy(Request $request, $id): JsonResponse
     {
         try {
+            $user = $request->user();
             $contentRequest = ContentRequest::findOrFail($id);
+
+            $isRequester = $user && $user->hasRole('content_requester') && !$user->hasRole(['super_admin', 'admin', 'social_media_analyst']);
+            if ($isRequester) {
+                if ($contentRequest->created_by !== $user->id) {
+                    return response()->json([
+                        'status' => 'error',
+                        'message' => 'Anda hanya dapat menghapus pengajuan yang Anda buat sendiri.',
+                    ], 403);
+                }
+                if ($contentRequest->status !== 'request_baru') {
+                    return response()->json([
+                        'status' => 'error',
+                        'message' => 'Pengajuan yang sudah masuk proses produksi tidak dapat dihapus. Silakan ajukan pembatalan status.',
+                    ], 403);
+                }
+            }
+
             $contentRequest->delete();
 
             return response()->json([

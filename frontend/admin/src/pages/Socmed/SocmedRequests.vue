@@ -5,6 +5,7 @@ import {
   Layers,
   Search,
   Filter,
+  Plus,
   CheckCircle2,
   AlertCircle,
   Clock,
@@ -81,6 +82,7 @@ const filters = reactive({
   account_id: 'all',
   platform: 'all',
   pillar_id: 'all',
+  division: 'all',
   status: 'all',
   overdue_only: false,
   search: '',
@@ -101,16 +103,117 @@ const requestKpiStats = computed(() => {
   const total = pagination.total || requests.value.length
   let inProgress = 0
   let inRevision = 0
+  let readyToPost = 0
   let overdue = 0
   
   requests.value.forEach(r => {
     if (r.status === 'proses') inProgress++
     if (r.status === 'revisi') inRevision++
+    if (r.status === 'ready_to_post' || r.status === 'selesai' || r.status === 'sudah_diposting') readyToPost++
     if (isOverdue(r)) overdue++
   })
 
-  return { total, inProgress, inRevision, overdue }
+  return { total, inProgress, inRevision, readyToPost, overdue }
 })
+
+// Modal Buat Request Baru (Untuk Pemohon Divisi & Tim Internal)
+const showCreateModal = ref(false)
+const createLoading = ref(false)
+const createError = ref<string | null>(null)
+
+const divisionList = [
+  'HR & People',
+  'Sales & Marketing',
+  'Project & B2B',
+  'R&D & Produk',
+  'Operasional & Jaringan Cabang',
+  'Pabrik / Produksi',
+  'Corporate Secretary & Legal',
+  'Umum'
+]
+
+const requestForm = reactive({
+  title: '',
+  division: authStore.user?.division || 'Umum',
+  objective: 'Edukasi Produk',
+  platform: 'instagram',
+  format: 'Reels / Video Vertikal',
+  target_product: 'Baja Ringan Kencana',
+  priority: 'normal',
+  deadline_at: '',
+  brief: '',
+  references: [''],
+})
+
+function openCreateModal() {
+  requestForm.title = ''
+  requestForm.division = authStore.user?.division || 'Umum'
+  requestForm.objective = 'Edukasi Produk'
+  requestForm.platform = 'instagram'
+  requestForm.format = 'Reels / Video Vertikal'
+  requestForm.target_product = 'Baja Ringan Kencana'
+  requestForm.priority = 'normal'
+  const nextWeek = new Date()
+  nextWeek.setDate(nextWeek.getDate() + 7)
+  requestForm.deadline_at = nextWeek.toISOString().slice(0, 10)
+  requestForm.brief = ''
+  requestForm.references = ['']
+  createError.value = null
+  showCreateModal.value = true
+}
+
+function addReferenceField() {
+  requestForm.references.push('')
+}
+
+function removeReferenceField(index: number) {
+  if (requestForm.references.length > 1) {
+    requestForm.references.splice(index, 1)
+  } else {
+    requestForm.references[0] = ''
+  }
+}
+
+async function submitCreateRequest() {
+  if (!requestForm.title.trim()) {
+    createError.value = 'Judul / topik kebutuhan konten wajib diisi.'
+    return
+  }
+  if (!requestForm.brief.trim()) {
+    createError.value = 'Rincian brief atau poin pesan wajib diisi.'
+    return
+  }
+  if (!requestForm.deadline_at) {
+    createError.value = 'Tenggat waktu kebutuhan konten wajib diisi.'
+    return
+  }
+
+  createLoading.value = true
+  createError.value = null
+
+  try {
+    await socmedApi.createRequest({
+      content_type: 'organik',
+      title: requestForm.title.trim(),
+      division: requestForm.division,
+      objective: requestForm.objective,
+      platform: requestForm.platform,
+      format: requestForm.format,
+      target_product: requestForm.target_product,
+      priority: requestForm.priority,
+      deadline_at: requestForm.deadline_at,
+      brief: requestForm.brief.trim(),
+      references: requestForm.references.filter(r => r.trim() !== ''),
+    })
+
+    showCreateModal.value = false
+    await loadRequests()
+  } catch (err: any) {
+    createError.value = err.response?.data?.message || 'Gagal mengajukan request konten.'
+  } finally {
+    createLoading.value = false
+  }
+}
 
 // Modal Review & Ganti Status
 const showStatusModal = ref(false)
@@ -286,6 +389,7 @@ async function loadRequests(pageNumber?: number) {
       account_id: filters.account_id,
       platform: filters.platform,
       pillar_id: filters.pillar_id,
+      division: filters.division !== 'all' ? filters.division : undefined,
       status: filters.status,
       overdue_only: filters.overdue_only,
       search: filters.search,
@@ -512,14 +616,26 @@ onMounted(() => {
   <div class="space-y-6 max-w-7xl mx-auto pb-12">
     <!-- Top Page Header -->
     <PageHeader
-      title="Manajemen Request &amp; Produksi Konten"
-      subtitle="Workflow visualitator &amp; editorial: Request Baru &rarr; Proses &rarr; Selesai &rarr; Revisi &rarr; Ready to Post"
+      :title="authStore.isContentRequester ? 'Portal Pengajuan & Pelacakan Request Konten Divisi' : 'Manajemen Request & Produksi Konten'"
+      :subtitle="authStore.isContentRequester ? 'Ajukan kebutuhan konten media sosial divisi Anda dan pantau status produksi hingga tayang secara transparan' : 'Workflow visualitator & editorial: Request Baru → Proses → Selesai → Revisi → Ready to Post'"
       :totalCount="pagination.total"
-      totalLabel="Request"
+      :totalLabel="authStore.isContentRequester ? 'Pengajuan' : 'Request'"
     >
       <template #actions>
+        <!-- Tombol Buat Request Baru (Dapat diakses Pemohon Divisi, Analyst, dan Admin) -->
         <button
           v-if="!authStore.isProductionTeam"
+          type="button"
+          @click="openCreateModal"
+          class="inline-flex items-center space-x-1.5 px-3.5 py-1.5 rounded-lg bg-red-600 hover:bg-red-700 text-white text-xs font-bold shadow-xs transition-colors cursor-pointer"
+        >
+          <Plus class="w-4 h-4" />
+          <span>Buat Request Baru</span>
+        </button>
+
+        <!-- Tombol Kelola Tim PIC (Hanya untuk Analyst / Admin) -->
+        <button
+          v-if="!authStore.isProductionTeam && !authStore.isContentRequester"
           type="button"
           @click="openTeamModal"
           class="inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-50 text-xs font-semibold shadow-xs transition cursor-pointer"
@@ -550,10 +666,12 @@ onMounted(() => {
           <Layers class="w-6 h-6" />
         </div>
         <div>
-          <div class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Total Request</div>
+          <div class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
+            {{ authStore.isContentRequester ? 'Total Pengajuan' : 'Total Request' }}
+          </div>
           <div class="text-2xl font-extrabold text-slate-900 dark:text-white mt-0.5">{{ requestKpiStats.total }} <span class="text-xs font-normal text-slate-400">Item</span></div>
           <div class="text-[11px] text-slate-500 mt-1">
-            <span>Seluruh antrean produksi aktif</span>
+            <span>{{ authStore.isContentRequester ? 'Semua pengajuan dari divisi Anda' : 'Seluruh antrean produksi aktif' }}</span>
           </div>
         </div>
       </div>
@@ -572,22 +690,37 @@ onMounted(() => {
         </div>
       </div>
 
-      <!-- Perlu Revisi -->
+      <!-- Perlu Revisi / Feedback -->
       <div class="p-5 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs flex items-center space-x-4">
         <div class="w-12 h-12 rounded-xl bg-amber-50 dark:bg-amber-950/40 text-amber-600 dark:text-amber-400 flex items-center justify-center shrink-0">
           <RotateCcw class="w-6 h-6" />
         </div>
         <div>
-          <div class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Perlu Revisi</div>
+          <div class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
+            {{ authStore.isContentRequester ? 'Perlu Feedback' : 'Perlu Revisi' }}
+          </div>
           <div class="text-2xl font-extrabold text-slate-900 dark:text-white mt-0.5">{{ requestKpiStats.inRevision }} <span class="text-xs font-normal text-amber-600 font-bold">Catatan</span></div>
           <div class="text-[11px] text-slate-500 mt-1">
-            <span>Menunggu feedback tim kreatif</span>
+            <span>{{ authStore.isContentRequester ? 'Perlu tindakan review dari pemohon' : 'Menunggu feedback tim kreatif' }}</span>
           </div>
         </div>
       </div>
 
-      <!-- Lewat Deadline (Overdue) -->
-      <div class="p-5 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs flex items-center space-x-4">
+      <!-- Card 4: Siap Tayang / Overdue -->
+      <div v-if="authStore.isContentRequester" class="p-5 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs flex items-center space-x-4">
+        <div class="w-12 h-12 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
+          <CheckCircle2 class="w-6 h-6" />
+        </div>
+        <div>
+          <div class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Siap Tayang / Selesai</div>
+          <div class="text-2xl font-extrabold text-slate-900 dark:text-white mt-0.5 text-emerald-600">{{ requestKpiStats.readyToPost }} <span class="text-xs font-normal text-slate-400">Konten</span></div>
+          <div class="text-[11px] text-slate-500 mt-1">
+            <span class="text-emerald-700 font-semibold">Telah di-ACC & siap dipublikasi</span>
+          </div>
+        </div>
+      </div>
+
+      <div v-else class="p-5 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs flex items-center space-x-4">
         <div class="w-12 h-12 rounded-xl bg-rose-50 dark:bg-rose-950/40 text-rose-600 dark:text-rose-400 flex items-center justify-center shrink-0">
           <AlertTriangle class="w-6 h-6" />
         </div>
@@ -653,6 +786,17 @@ onMounted(() => {
       <!-- Second Line: Dropdowns with "FILTER:" prefix -->
       <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-slate-100 dark:border-slate-800 text-xs">
         <span class="text-xs font-bold text-slate-400 uppercase tracking-wider mr-1">FILTER:</span>
+
+        <!-- Divisi Filter -->
+        <select
+          v-if="!authStore.isContentRequester"
+          v-model="filters.division"
+          @change="onFilterChange"
+          class="bg-slate-50 dark:bg-slate-800 text-xs px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 font-medium"
+        >
+          <option value="all">Semua Divisi Pemohon</option>
+          <option v-for="d in divisionList" :key="d" :value="d">{{ d }}</option>
+        </select>
 
         <!-- Platform Filter -->
         <select
@@ -786,7 +930,10 @@ onMounted(() => {
                 <div v-if="item.objective || item.brief" class="text-[11px] text-slate-400 line-clamp-1 mt-0.5" :title="item.objective || item.brief">
                   {{ item.objective || item.brief }}
                 </div>
-                <div class="flex items-center gap-1.5 mt-1">
+                <div class="flex items-center gap-1.5 mt-1 flex-wrap">
+                  <span v-if="item.division" class="inline-flex items-center text-[10px] font-bold text-rose-700 dark:text-rose-300 bg-rose-50 dark:bg-rose-950/40 border border-rose-200/60 dark:border-rose-900/60 px-1.5 py-0.5 rounded">
+                    {{ item.division }}
+                  </span>
                   <span v-if="item.target_product" class="inline-flex items-center gap-1 text-[10px] text-slate-500 dark:text-slate-400 bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 rounded font-medium">
                     <Package class="w-3 h-3 text-slate-400" />
                     <span>{{ item.target_product }}</span>
@@ -851,8 +998,14 @@ onMounted(() => {
                       <UserIcon class="w-3 h-3" />
                     </div>
 
-                    <!-- Dropdown Select PIC -->
+                    <!-- Display untuk Content Requester: Hanya baca PIC -->
+                    <span v-if="authStore.isContentRequester" class="text-xs font-medium text-slate-700 dark:text-slate-300 truncate max-w-[135px]">
+                      {{ item.assignee?.name || 'Menunggu PIC' }}
+                    </span>
+
+                    <!-- Dropdown Select PIC untuk Tim Internal / Analyst -->
                     <select
+                      v-else
                       :value="item.assigned_to || ''"
                       @change="handlePicChange(item, $event)"
                       class="text-xs bg-slate-50/80 dark:bg-slate-800/80 py-1 pl-1.5 pr-6 rounded-lg border border-slate-200/60 dark:border-slate-700/60 hover:border-slate-300 dark:hover:border-slate-600 focus:border-rose-400 focus:bg-white dark:focus:bg-slate-800 focus:outline-hidden transition-all truncate cursor-pointer font-medium max-w-[135px]"
@@ -889,7 +1042,17 @@ onMounted(() => {
               <!-- STATUS WORKFLOW SEBAGAI DROPDOWN INTERAKTIF -->
               <!-- ============================================================= -->
               <td class="px-4 py-3.5 text-center whitespace-nowrap">
-                <div class="relative inline-flex items-center">
+                <!-- Badge Statis untuk Pemohon Divisi -->
+                <span
+                  v-if="authStore.isContentRequester"
+                  class="text-[11px] font-bold py-1.5 px-3 rounded-xl border tracking-wide inline-block shadow-2xs"
+                  :class="getStatusBadge(item.status).color"
+                >
+                  {{ getStatusBadge(item.status).text }}
+                </span>
+
+                <!-- Dropdown Aktif untuk Analyst & Produksi -->
+                <div v-else class="relative inline-flex items-center">
                   <select
                     :value="item.status"
                     @change="handleStatusDropdownChange(item, $event)"
@@ -929,6 +1092,7 @@ onMounted(() => {
                     <ExternalLink class="w-2.5 h-2.5" />
                   </a>
                   <button
+                    v-if="!authStore.isContentRequester"
                     @click="openUploadResult(item)"
                     class="p-1 text-slate-400 hover:text-slate-700 dark:hover:text-slate-200"
                     title="Unggah Ulang Hasil Karya"
@@ -991,6 +1155,9 @@ onMounted(() => {
           <div class="p-5 space-y-3">
             <div class="flex items-center justify-between">
               <div class="flex items-center gap-1.5 flex-wrap">
+                <span v-if="item.division" class="text-[9px] font-bold px-1.5 py-0.5 rounded-full bg-rose-50 text-rose-700 dark:bg-rose-950/40 dark:text-rose-300 border border-rose-200/60 dark:border-rose-900/60">
+                  {{ item.division }}
+                </span>
                 <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full" :style="{ backgroundColor: `${item.pillar?.color}15`, color: item.pillar?.color }">
                   {{ item.platform }} • {{ item.pillar?.name }}
                 </span>
@@ -999,8 +1166,15 @@ onMounted(() => {
                 </span>
               </div>
 
-              <!-- Status Dropdown di Kartu -->
-              <div class="relative inline-flex items-center">
+              <!-- Status di Kartu: Statis untuk Requester, Dropdown untuk Staff -->
+              <span
+                v-if="authStore.isContentRequester"
+                class="text-[10px] font-bold py-1 px-2.5 rounded-lg border shadow-2xs"
+                :class="getStatusBadge(item.status).color"
+              >
+                {{ getStatusBadge(item.status).text }}
+              </span>
+              <div v-else class="relative inline-flex items-center">
                 <select
                   :value="item.status"
                   @change="handleStatusDropdownChange(item, $event)"
@@ -1180,6 +1354,253 @@ onMounted(() => {
         >
           <ChevronsRight class="w-3.5 h-3.5" />
         </button>
+      </div>
+    </div>
+
+    <!-- ============================================================= -->
+    <!-- MODAL BUAT REQUEST KONTEN BARU (LINTAS DIVISI) -->
+    <!-- ============================================================= -->
+    <div
+      v-if="showCreateModal"
+      class="fixed inset-0 z-50 overflow-y-auto bg-black/60 backdrop-blur-xs flex items-center justify-center p-4 sm:p-6"
+      @click.self="showCreateModal = false"
+    >
+      <div
+        class="relative w-full max-w-2xl bg-white dark:bg-slate-900 rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-800 overflow-hidden transform transition-all animate-scale-in flex flex-col max-h-[90vh]"
+        role="dialog"
+        aria-modal="true"
+      >
+        <!-- Modal Header -->
+        <div class="px-6 py-4.5 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between shrink-0 bg-slate-50/50 dark:bg-slate-800/50">
+          <div class="flex items-center space-x-3">
+            <div class="w-9 h-9 rounded-xl bg-red-50 dark:bg-red-950/40 text-red-600 dark:text-red-400 flex items-center justify-center shrink-0">
+              <Plus class="w-5 h-5" />
+            </div>
+            <div>
+              <h2 class="text-sm font-bold text-slate-900 dark:text-white">
+                Pengajuan Kebutuhan Konten Media Sosial
+              </h2>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+                Lengkapi formulir brief kebutuhan konten divisi Anda untuk diproses oleh tim media &amp; kreatif
+              </p>
+            </div>
+          </div>
+          <button
+            @click="showCreateModal = false"
+            class="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition cursor-pointer"
+          >
+            <X class="w-5 h-5" />
+          </button>
+        </div>
+
+        <!-- Modal Body (Scrollable) -->
+        <form @submit.prevent="submitCreateRequest" class="p-6 space-y-4.5 overflow-y-auto text-xs">
+          <!-- Error Alert -->
+          <div v-if="createError" class="p-3.5 rounded-xl bg-rose-50 text-rose-700 border border-rose-200 text-xs flex items-center space-x-2">
+            <AlertCircle class="w-4 h-4 shrink-0" />
+            <span>{{ createError }}</span>
+          </div>
+
+          <!-- Row 1: Divisi Pemohon & Target Produk -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="space-y-1.5">
+              <label class="block font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider text-[11px]">
+                Divisi Pemohon <span class="text-red-500">*</span>
+              </label>
+              <select
+                v-model="requestForm.division"
+                required
+                class="w-full bg-slate-50 dark:bg-slate-800 px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-xs focus:ring-1 focus:ring-red-500 font-medium"
+              >
+                <option v-for="divItem in divisionList" :key="divItem" :value="divItem">
+                  {{ divItem }}
+                </option>
+              </select>
+            </div>
+
+            <div class="space-y-1.5">
+              <label class="block font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider text-[11px]">
+                Target Produk / Kategori
+              </label>
+              <input
+                v-model="requestForm.target_product"
+                type="text"
+                placeholder="misal: Baja Ringan SNI, Genteng Metal Pasir, dll"
+                class="w-full bg-slate-50 dark:bg-slate-800 px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-xs focus:ring-1 focus:ring-red-500 font-medium placeholder:text-slate-400"
+              />
+            </div>
+          </div>
+
+          <!-- Row 2: Topik / Judul Kebutuhan -->
+          <div class="space-y-1.5">
+            <label class="block font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider text-[11px]">
+              Topik / Judul Kebutuhan Konten <span class="text-red-500">*</span>
+            </label>
+            <input
+              v-model="requestForm.title"
+              type="text"
+              required
+              placeholder="contoh: Video Tutorial Pemasangan Baja Ringan untuk Pemula"
+              class="w-full bg-slate-50 dark:bg-slate-800 px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-xs focus:ring-1 focus:ring-red-500 font-medium placeholder:text-slate-400"
+            />
+          </div>
+
+          <!-- Row 3: Tujuan Konten & Prioritas -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="space-y-1.5">
+              <label class="block font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider text-[11px]">
+                Tujuan / Objective Konten <span class="text-red-500">*</span>
+              </label>
+              <select
+                v-model="requestForm.objective"
+                required
+                class="w-full bg-slate-50 dark:bg-slate-800 px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-xs focus:ring-1 focus:ring-red-500 font-medium"
+              >
+                <option value="Edukasi Produk">Edukasi Produk &amp; Teknis</option>
+                <option value="Promosi & Penjualan">Promosi Produk &amp; Promo Spesial</option>
+                <option value="Rekrutmen / Budaya Perusahaan">Rekrutmen &amp; Budaya Perusahaan (HR)</option>
+                <option value="Liputan Event Cabang">Liputan Event &amp; Komunitas Cabang</option>
+                <option value="Portofolio Proyek B2B">Portofolio Proyek Bangunan B2B</option>
+                <option value="Pengumuman Resmi Perusahaan">Pengumuman Resmi Perusahaan</option>
+              </select>
+            </div>
+
+            <div class="space-y-1.5">
+              <label class="block font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider text-[11px]">
+                Tingkat Urgensi (Prioritas)
+              </label>
+              <select
+                v-model="requestForm.priority"
+                class="w-full bg-slate-50 dark:bg-slate-800 px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-xs focus:ring-1 focus:ring-red-500 font-medium"
+              >
+                <option value="low">Low (Jadwal Santai)</option>
+                <option value="normal">Normal (Sesuai Antrean Standar)</option>
+                <option value="high">High (Dibutuhkan Cepat)</option>
+                <option value="urgent">Urgent (Prioritas Utama / Event Dekat)</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Row 4: Platform, Format, & Deadline -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div class="space-y-1.5">
+              <label class="block font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider text-[11px]">
+                Platform Harapan <span class="text-red-500">*</span>
+              </label>
+              <select
+                v-model="requestForm.platform"
+                required
+                class="w-full bg-slate-50 dark:bg-slate-800 px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-xs focus:ring-1 focus:ring-red-500 font-medium"
+              >
+                <option value="instagram">Instagram</option>
+                <option value="tiktok">TikTok</option>
+                <option value="youtube">YouTube</option>
+              </select>
+            </div>
+
+            <div class="space-y-1.5">
+              <label class="block font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider text-[11px]">
+                Format Harapan <span class="text-red-500">*</span>
+              </label>
+              <select
+                v-model="requestForm.format"
+                required
+                class="w-full bg-slate-50 dark:bg-slate-800 px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-xs focus:ring-1 focus:ring-red-500 font-medium"
+              >
+                <option value="Reels / Video Vertikal">Reels / Video Vertikal (9:16)</option>
+                <option value="Feed Carousel / Edukasi Multi-slide">Feed Carousel / Infografis</option>
+                <option value="Single Post / Banner Pengumuman">Single Image / Poster</option>
+                <option value="Story / Flyer Singkat">Instagram Story / Flyer</option>
+                <option value="Video Panjang YouTube">Video Panjang YouTube (16:9)</option>
+              </select>
+            </div>
+
+            <div class="space-y-1.5">
+              <label class="block font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider text-[11px]">
+                Tenggat Waktu Selesai <span class="text-red-500">*</span>
+              </label>
+              <input
+                v-model="requestForm.deadline_at"
+                type="date"
+                required
+                class="w-full bg-slate-50 dark:bg-slate-800 px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-xs focus:ring-1 focus:ring-red-500 font-medium"
+              />
+            </div>
+          </div>
+
+          <!-- Row 5: Rincian Brief & Poin Penting -->
+          <div class="space-y-1.5">
+            <label class="block font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider text-[11px]">
+              Rincian Brief &amp; Poin Pesan Wajib <span class="text-red-500">*</span>
+            </label>
+            <textarea
+              v-model="requestForm.brief"
+              rows="4"
+              required
+              placeholder="Jelaskan kebutuhan konten Anda secara detail: konsep, poin penting yang harus disebutkan, nomor kontak/Call To Action, nama cabang, atau arahan visual..."
+              class="w-full bg-slate-50 dark:bg-slate-800 p-3 rounded-xl border border-slate-200 dark:border-slate-700 text-xs focus:ring-1 focus:ring-red-500 placeholder:text-slate-400 font-sans"
+            ></textarea>
+          </div>
+
+          <!-- Row 6: Tautan Materi Mentah / Referensi (Multi URL) -->
+          <div class="space-y-2">
+            <div class="flex items-center justify-between">
+              <label class="block font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider text-[11px]">
+                Tautan Materi Mentah / Google Drive / Referensi Video
+              </label>
+              <button
+                type="button"
+                @click="addReferenceField"
+                class="inline-flex items-center space-x-1 text-[11px] font-bold text-rose-600 hover:text-rose-700 cursor-pointer"
+              >
+                <Plus class="w-3.5 h-3.5" />
+                <span>Tambah Link</span>
+              </button>
+            </div>
+
+            <div v-for="(refLink, rIdx) in requestForm.references" :key="rIdx" class="flex items-center space-x-2">
+              <div class="relative flex-1">
+                <LinkIcon class="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+                <input
+                  v-model="requestForm.references[rIdx]"
+                  type="url"
+                  placeholder="https://drive.google.com/... atau https://..."
+                  class="w-full bg-slate-50 dark:bg-slate-800 text-xs pl-8 pr-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 focus:ring-1 focus:ring-red-500 placeholder:text-slate-400"
+                />
+              </div>
+              <button
+                type="button"
+                @click="removeReferenceField(rIdx)"
+                class="p-2 text-slate-400 hover:text-rose-600 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition cursor-pointer"
+                title="Hapus Link Ini"
+              >
+                <Trash2 class="w-4 h-4" />
+              </button>
+            </div>
+            <p class="text-[11px] text-slate-400">
+              Lampirkan link Google Drive terbuka (folder foto/video resolusi tinggi, aset logo, atau dokumen pendukung).
+            </p>
+          </div>
+
+          <!-- Modal Footer -->
+          <div class="pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-end space-x-2.5">
+            <button
+              type="button"
+              @click="showCreateModal = false"
+              class="px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition cursor-pointer"
+            >
+              Batal
+            </button>
+            <button
+              type="submit"
+              :disabled="createLoading"
+              class="inline-flex items-center space-x-2 bg-red-600 hover:bg-red-700 text-white px-5 py-2.5 rounded-xl text-xs font-bold shadow-xs transition-colors cursor-pointer disabled:opacity-50"
+            >
+              <Loader2 v-if="createLoading" class="w-4 h-4 animate-spin" />
+              <span>{{ createLoading ? 'Mengirim Pengajuan...' : 'Kirim Pengajuan Konten' }}</span>
+            </button>
+          </div>
+        </form>
       </div>
     </div>
 
@@ -1446,6 +1867,9 @@ onMounted(() => {
           <div class="flex items-start justify-between pb-4 border-b border-slate-100 dark:border-slate-800 gap-3">
             <div>
               <div class="flex flex-wrap items-center gap-2 mb-1.5">
+                <span v-if="selectedRequest.division" class="text-[10px] font-bold px-2 py-0.5 rounded-md bg-rose-50 text-rose-700 dark:bg-rose-950/40 dark:text-rose-300 border border-rose-200/60 dark:border-rose-900/60">
+                  Divisi: {{ selectedRequest.division }}
+                </span>
                 <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-md border" :class="getPlatformBadge(selectedRequest.platform).class">
                   {{ selectedRequest.platform }}
                 </span>
@@ -1481,8 +1905,17 @@ onMounted(() => {
             <div>
               <div class="text-[11px] font-medium text-slate-500 dark:text-slate-400">Status Workflow Saat Ini:</div>
               <div class="flex items-center space-x-2 mt-1">
-                <!-- Dropdown Status di dalam Drawer -->
-                <div class="relative inline-flex items-center">
+                <!-- Status Badge untuk Pemohon Divisi -->
+                <span
+                  v-if="authStore.isContentRequester"
+                  class="text-xs font-bold py-1.5 px-3 rounded-lg border shadow-2xs inline-block"
+                  :class="getStatusBadge(selectedRequest.status).color"
+                >
+                  {{ getStatusBadge(selectedRequest.status).text }}
+                </span>
+
+                <!-- Dropdown Status di dalam Drawer untuk Staff / Produksi -->
+                <div v-else class="relative inline-flex items-center">
                   <select
                     :value="selectedRequest.status"
                     @change="handleStatusDropdownChange(selectedRequest, $event)"
@@ -1513,12 +1946,34 @@ onMounted(() => {
 
             <!-- Action buttons inside Drawer -->
             <div class="flex flex-wrap items-center gap-1.5">
+              <!-- Tombol Aksi Review untuk Pemohon Divisi jika Hasil Sudah Siap -->
+              <template v-if="authStore.isContentRequester && (selectedRequest.result_link || selectedRequest.result_file_path)">
+                <button
+                  type="button"
+                  @click="openStatusChange(selectedRequest, 'revisi')"
+                  class="inline-flex items-center space-x-1 px-3 py-1.5 rounded-xl border border-amber-300 bg-amber-50 hover:bg-amber-100 text-amber-800 font-bold text-xs transition cursor-pointer"
+                >
+                  <RotateCcw class="w-3.5 h-3.5 text-amber-600" />
+                  <span>Minta Revisi Draft</span>
+                </button>
+                <button
+                  type="button"
+                  @click="openStatusChange(selectedRequest, 'ready_to_post')"
+                  class="inline-flex items-center space-x-1 px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow-xs transition cursor-pointer"
+                >
+                  <CheckCircle2 class="w-3.5 h-3.5 text-white" />
+                  <span>Setujui Draft (ACC)</span>
+                </button>
+              </template>
+
+              <!-- Tombol Upload untuk Tim Produksi / Analyst -->
               <button
+                v-if="!authStore.isContentRequester"
                 @click="openUploadResult(selectedRequest)"
-                class="inline-flex items-center space-x-1 px-3 py-1.5 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:bg-slate-100 text-slate-700 dark:text-slate-200 font-semibold text-xs transition"
+                class="inline-flex items-center space-x-1 px-3 py-1.5 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:bg-slate-100 text-slate-700 dark:text-slate-200 font-semibold text-xs transition cursor-pointer"
               >
                 <Upload class="w-3.5 h-3.5 text-slate-500" />
-                <span>Upload Karya</span>
+                <span>Upload File Hasil</span>
               </button>
             </div>
           </div>

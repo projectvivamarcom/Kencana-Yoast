@@ -51,8 +51,9 @@ export const useAuthStore = defineStore('auth', () => {
 
   const isSocialMediaAnalyst = computed<boolean>(() => role.value === 'social_media_analyst')
   const isProductionTeam = computed<boolean>(() => role.value === 'production_team')
+  const isContentRequester = computed<boolean>(() => role.value === 'content_requester')
   const isSocmedOnlyUser = computed<boolean>(() => {
-    return (isSocialMediaAnalyst.value || isProductionTeam.value) && !isSuperAdmin.value && !isAdmin.value
+    return (isSocialMediaAnalyst.value || isProductionTeam.value || isContentRequester.value) && !isSuperAdmin.value && !isAdmin.value
   })
 
   const isBudgetAdmin = computed<boolean>(() => role.value === 'budget_admin')
@@ -172,6 +173,7 @@ export const useAuthStore = defineStore('auth', () => {
     isEventOnlyUser,
     isSocialMediaAnalyst,
     isProductionTeam,
+    isContentRequester,
     isSocmedOnlyUser,
     isBudgetAdmin,
     isBranding,
