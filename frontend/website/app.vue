@@ -9,7 +9,7 @@ useHead(() => {
   const gsc = settings.google_site_verification?.trim()
   const gaId = settings.google_analytics_id?.trim() || 'G-7BMXTL20L6'
   const gtmId = settings.google_tag_manager_id?.trim() || 'GTM-T2WBP736'
-  const googleAdsId = settings.google_ads_id?.trim() || 'AW-574466501'
+  const googleAdsId = settings.google_ads_id?.trim() || ''
 
   const metaList: Array<{ name: string; content: string }> = []
   if (gsc) {
