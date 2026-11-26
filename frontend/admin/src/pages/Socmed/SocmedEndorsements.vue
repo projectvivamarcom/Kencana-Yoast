@@ -44,6 +44,7 @@ import {
   ChevronsRight
 } from 'lucide-vue-next'
 import { socmedApi } from '../../services/socmedApi'
+import PageHeader from '../../components/common/PageHeader.vue'
 
 const route = useRoute()
 
@@ -2162,54 +2163,53 @@ onUnmounted(() => {
 
 <template>
   <div class="space-y-6 max-w-7xl mx-auto pb-12">
-    <!-- Top Header -->
-    <div class="bg-white dark:bg-slate-900 p-6 rounded-xl border border-slate-200/80 dark:border-slate-800 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
-      <div>
-        <div class="flex items-center space-x-2.5">
-          <div class="p-2.5 rounded-xl bg-amber-50 dark:bg-amber-950/40 text-amber-600 dark:text-amber-400">
-            <Flame class="w-6 h-6" />
-          </div>
-          <div>
-            <h1 class="text-xl font-bold text-slate-900 dark:text-white">
-              Modul Paid — Endorsement KOL &amp; Selebgram
-            </h1>
-            <p class="text-xs text-slate-500 dark:text-slate-400">
-              Kelola rencana endorsement, jadwalkan meeting dengan selebgram, dan terbitkan dokumen SOW &amp; MOU resmi berbadan hukum.
-            </p>
-          </div>
-        </div>
-      </div>
-
-      <!-- Quick Action Buttons -->
-      <div class="flex items-center flex-wrap gap-2.5">
+    <!-- Top Page Header -->
+    <PageHeader
+      title="Paid Endorsement &amp; KOL"
+      subtitle="Kelola rencana endorsement, negosiasi rate selebgram, dan terbitkan dokumen SOW &amp; MOU resmi berbadan hukum"
+      :totalCount="plans.length"
+      totalLabel="Rencana"
+    >
+      <template #actions>
         <button
           v-if="activeTab === 'plans'"
           @click="openCreatePlan"
-          class="flex items-center space-x-2 bg-[#E30613] hover:bg-red-700 text-white px-4 py-2.5 rounded-xl text-xs font-semibold shadow-xs transition-colors"
+          class="inline-flex items-center space-x-1.5 px-3.5 py-1.5 rounded-lg bg-red-600 hover:bg-red-700 text-white text-xs font-bold shadow-xs transition-colors cursor-pointer"
         >
           <Plus class="w-4 h-4" />
-          <span>+ Rencana Endorsement</span>
+          <span>Rencana Endorsement</span>
         </button>
 
         <button
           v-if="activeTab === 'meetings'"
           @click="openCreateMeeting()"
-          class="flex items-center space-x-2 bg-amber-600 hover:bg-amber-700 text-white px-4 py-2.5 rounded-xl text-xs font-semibold shadow-xs transition-colors"
+          class="inline-flex items-center space-x-1.5 px-3.5 py-1.5 rounded-lg bg-red-600 hover:bg-red-700 text-white text-xs font-bold shadow-xs transition-colors cursor-pointer"
         >
           <Calendar class="w-4 h-4" />
-          <span>+ Atur Jadwal Meeting Selebgram</span>
+          <span>Jadwal Meeting Selebgram</span>
         </button>
 
         <button
           v-if="activeTab === 'contracts'"
           @click="openCreateContract('MOU')"
-          class="flex items-center space-x-2 bg-purple-600 hover:bg-purple-700 text-white px-4 py-2.5 rounded-xl text-xs font-semibold shadow-xs transition-colors"
+          class="inline-flex items-center space-x-1.5 px-3.5 py-1.5 rounded-lg bg-red-600 hover:bg-red-700 text-white text-xs font-bold shadow-xs transition-colors cursor-pointer"
         >
           <FileText class="w-4 h-4" />
-          <span>+ Buat SOW / MOU Baru</span>
+          <span>Buat SOW / MOU</span>
         </button>
-      </div>
-    </div>
+      </template>
+
+      <template #right>
+        <button
+          @click="loadData"
+          class="inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 text-slate-700 dark:text-slate-200 text-xs font-semibold transition cursor-pointer"
+          title="Segarkan Data"
+        >
+          <RotateCcw class="w-3.5 h-3.5" :class="{ 'animate-spin': loading }" />
+          <span>Segarkan</span>
+        </button>
+      </template>
+    </PageHeader>
 
     <!-- Navigation Tabs -->
     <div class="flex items-center space-x-2 border-b border-slate-200 dark:border-slate-800 pb-2">

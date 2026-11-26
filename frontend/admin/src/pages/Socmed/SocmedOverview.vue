@@ -4,12 +4,16 @@ import { useRouter } from 'vue-router'
 import {
   Calendar,
   RefreshCw,
+  RotateCcw,
   Plus,
   ChevronDown,
   TrendingUp,
   Eye,
   ExternalLink,
   Flame,
+  Award,
+  Wallet,
+  CheckCircle2,
   PieChart as PieChartIcon,
   ArrowUpRight,
   Clock,
@@ -18,6 +22,7 @@ import {
 import { Chart, registerables } from 'chart.js'
 import { socmedApi } from '../../services/socmedApi'
 import { useAuthStore } from '../../stores/authStore'
+import PageHeader from '../../components/common/PageHeader.vue'
 
 Chart.register(...registerables)
 
@@ -293,20 +298,27 @@ onBeforeUnmount(() => {
 <template>
   <div class="max-w-7xl mx-auto pb-12 pt-1 space-y-5">
 
-    <!-- ① Header Panel -->
-    <div class="bg-white dark:bg-slate-900 p-5 rounded-xl border border-slate-200/80 dark:border-slate-800 flex flex-col md:flex-row md:items-center justify-between gap-4">
-      <div>
-        <h1 class="text-xl font-bold text-slate-900 dark:text-white">
-          Overview Sosial Media
-        </h1>
-        <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-          Perencanaan konten, pelacakan performa tayang, dan target kuota marketing
-        </p>
-      </div>
+    <!-- Top Page Header -->
+    <PageHeader
+      title="Overview Sosial Media"
+      subtitle="Perencanaan konten, pelacakan performa tayang, dan target kuota marketing"
+      :totalCount="stats.overview.total_requests"
+      totalLabel="Request"
+    >
+      <template #actions>
+        <router-link
+          v-if="authStore.hasPermission('socmed.manage')"
+          to="/socmed/planning"
+          class="inline-flex items-center space-x-1.5 px-3.5 py-1.5 rounded-lg bg-red-600 hover:bg-red-700 text-white text-xs font-bold shadow-xs transition-colors cursor-pointer"
+        >
+          <Plus class="w-4 h-4" />
+          <span>Buat Content Plan</span>
+        </router-link>
+      </template>
 
-      <div class="flex items-center gap-2 flex-wrap">
+      <template #right>
         <!-- Multi-Account Filter -->
-        <div class="flex items-center gap-1.5 bg-slate-50 dark:bg-slate-800 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700">
+        <div class="flex items-center gap-1.5 bg-white dark:bg-slate-800 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-xs">
           <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Akun:</span>
           <select
             v-model="selectedAccountId"
@@ -324,8 +336,8 @@ onBeforeUnmount(() => {
           </select>
         </div>
 
-        <div class="flex items-center gap-2 bg-slate-50 dark:bg-slate-800 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700">
-          <Calendar class="w-4 h-4 text-slate-400" />
+        <div class="flex items-center gap-2 bg-white dark:bg-slate-800 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-xs">
+          <Calendar class="w-3.5 h-3.5 text-slate-400" />
           <input
             v-model="selectedMonth"
             type="month"
@@ -336,22 +348,14 @@ onBeforeUnmount(() => {
 
         <button
           @click="loadData"
-          class="p-2 text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg transition-colors cursor-pointer"
+          class="inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-750 text-slate-700 dark:text-slate-200 text-xs font-semibold transition-colors cursor-pointer"
           title="Segarkan Data"
         >
-          <RefreshCw class="w-4 h-4" :class="{ 'animate-spin': loading }" />
+          <RotateCcw class="w-3.5 h-3.5" :class="{ 'animate-spin': loading }" />
+          <span>Segarkan</span>
         </button>
-
-        <router-link
-          v-if="authStore.hasPermission('socmed.manage')"
-          to="/socmed/planning"
-          class="inline-flex items-center gap-1.5 px-3.5 py-2 bg-[#E30613] text-white text-xs font-semibold rounded-lg hover:bg-[#C90510] transition-colors cursor-pointer"
-        >
-          <Plus class="w-3.5 h-3.5" />
-          <span>Buat Content Plan</span>
-        </router-link>
-      </div>
-    </div>
+      </template>
+    </PageHeader>
 
     <!-- ② Perlu Tindakan (Jika Ada Overdue / Deadline) -->
     <div v-if="stats.upcoming_deadlines?.length > 0">
@@ -418,62 +422,81 @@ onBeforeUnmount(() => {
       </div>
     </div>
 
-    <!-- ③ KPI Summary Cards Row -->
+    <!-- KPI Metric Cards Grid -->
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
       <!-- Card 1: Pipeline Konten -->
-      <div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200/80 dark:border-slate-800 p-4">
-        <span class="text-[11px] text-slate-400 uppercase font-semibold block mb-1">Pipeline Konten</span>
-        <div class="flex items-baseline space-x-1">
-          <span class="text-2xl font-bold text-slate-900 dark:text-white">{{ stats.overview.total_requests }}</span>
-          <span class="text-xs text-slate-400">request</span>
+      <div class="p-5 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs flex items-center space-x-4">
+        <div class="w-12 h-12 rounded-xl bg-red-50 dark:bg-red-950/40 text-red-600 dark:text-red-400 flex items-center justify-center shrink-0">
+          <Layers class="w-6 h-6" />
         </div>
-        <div class="mt-2.5 flex items-center justify-between text-[11px] text-slate-500 pt-2 border-t border-slate-100 dark:border-slate-800">
-          <span>Proses: <strong>{{ stats.overview.in_progress }}</strong></span>
-          <span>Ready: <strong>{{ stats.overview.ready_to_post }}</strong></span>
-          <span>Posted: <strong>{{ stats.overview.published }}</strong></span>
+        <div>
+          <div class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Pipeline Konten</div>
+          <div class="text-2xl font-extrabold text-slate-900 dark:text-white mt-0.5">
+            {{ stats.overview.total_requests }} <span class="text-xs font-normal text-slate-400">Request</span>
+          </div>
+          <div class="text-[11px] text-slate-500 mt-1 flex items-center gap-1.5">
+            <span>Proses: <strong class="text-slate-700 dark:text-slate-300 font-bold">{{ stats.overview.in_progress }}</strong></span>
+            <span>&bull;</span>
+            <span>Ready: <strong class="text-slate-700 dark:text-slate-300 font-bold">{{ stats.overview.ready_to_post }}</strong></span>
+            <span>&bull;</span>
+            <span>Tayang: <strong class="text-emerald-600 font-bold">{{ stats.overview.published }}</strong></span>
+          </div>
         </div>
       </div>
 
       <!-- Card 2: Views -->
-      <div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200/80 dark:border-slate-800 p-4">
-        <div class="flex items-center justify-between">
-          <span class="text-[11px] text-slate-400 uppercase font-semibold">Total Views</span>
-          <span v-if="stats.overview.views_growth_pct > 0" class="text-[10px] font-bold text-emerald-600 bg-emerald-50 px-1.5 py-0.5 rounded">
-            +{{ stats.overview.views_growth_pct }}%
-          </span>
+      <div class="p-5 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs flex items-center space-x-4">
+        <div class="w-12 h-12 rounded-xl bg-blue-50 dark:bg-blue-950/40 text-blue-600 dark:text-blue-400 flex items-center justify-center shrink-0">
+          <TrendingUp class="w-6 h-6" />
         </div>
-        <div class="mt-1">
-          <span class="text-2xl font-bold text-slate-900 dark:text-white">{{ formatNumber(stats.overview.total_views) }}</span>
-        </div>
-        <div class="mt-2.5 text-[11px] text-slate-500 pt-2 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between">
-          <span>Rata-rata ER:</span>
-          <strong class="text-rose-600">{{ stats.overview.avg_engagement_rate }}%</strong>
+        <div>
+          <div class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider flex items-center justify-between">
+            <span>Total Views</span>
+            <span v-if="stats.overview.views_growth_pct > 0" class="text-[10px] font-bold text-emerald-600 bg-emerald-50 px-1.5 py-0.5 rounded ml-2">
+              +{{ stats.overview.views_growth_pct }}%
+            </span>
+          </div>
+          <div class="text-2xl font-extrabold text-slate-900 dark:text-white mt-0.5">
+            {{ formatNumber(stats.overview.total_views) }}
+          </div>
+          <div class="text-[11px] text-slate-500 mt-1 flex items-center gap-1">
+            <span>Rata-rata Engagement Rate:</span>
+            <strong class="text-rose-600 font-bold">{{ stats.overview.avg_engagement_rate }}%</strong>
+          </div>
         </div>
       </div>
 
       <!-- Card 3: Tracking 7 Hari -->
-      <div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200/80 dark:border-slate-800 p-4">
-        <span class="text-[11px] text-slate-400 uppercase font-semibold block mb-1">Pelacakan 7 Hari</span>
-        <div class="flex items-baseline space-x-1">
-          <span class="text-2xl font-bold text-slate-900 dark:text-white">{{ stats.overview.active_trackings }}</span>
-          <span class="text-xs text-slate-400">konten aktif</span>
+      <div class="p-5 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs flex items-center space-x-4">
+        <div class="w-12 h-12 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
+          <Clock class="w-6 h-6" />
         </div>
-        <div class="mt-2.5 text-[11px] text-slate-500 pt-2 border-t border-slate-100 dark:border-slate-800">
-          <span>Dipantau berkala tiap 1–6 jam</span>
+        <div>
+          <div class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Tracking 7 Hari</div>
+          <div class="text-2xl font-extrabold text-slate-900 dark:text-white mt-0.5">
+            {{ stats.overview.active_trackings }} <span class="text-xs font-normal text-slate-400">Konten</span>
+          </div>
+          <div class="text-[11px] text-slate-500 mt-1">
+            <span class="text-emerald-700 font-semibold">Monitoring berkala 1–6 jam</span>
+          </div>
         </div>
       </div>
 
       <!-- Card 4: Budget KOL -->
-      <div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200/80 dark:border-slate-800 p-4">
-        <span class="text-[11px] text-slate-400 uppercase font-semibold block mb-1">Realisasi Budget KOL</span>
-        <div class="mt-1">
-          <span class="text-xl font-bold text-slate-900 dark:text-white truncate block">
-            {{ formatCurrency(stats.overview.net_to_kol) }}
-          </span>
+      <div class="p-5 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs flex items-center space-x-4">
+        <div class="w-12 h-12 rounded-xl bg-amber-50 dark:bg-amber-950/40 text-amber-600 dark:text-amber-400 flex items-center justify-center shrink-0">
+          <Wallet class="w-6 h-6" />
         </div>
-        <div class="mt-2.5 text-[11px] text-slate-500 pt-2 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between">
-          <span>{{ stats.overview.active_kols }} Influencer</span>
-          <span>Pagu: {{ formatCurrency(stats.overview.endorsement_budget) }}</span>
+        <div>
+          <div class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Realisasi Budget KOL</div>
+          <div class="text-xl font-extrabold text-slate-900 dark:text-white mt-0.5 truncate">
+            {{ formatCurrency(stats.overview.net_to_kol) }}
+          </div>
+          <div class="text-[11px] text-slate-500 mt-1 flex items-center gap-1.5">
+            <span class="font-semibold text-slate-700 dark:text-slate-300">{{ stats.overview.active_kols }} Influencer</span>
+            <span>&bull;</span>
+            <span>Pagu: {{ formatCurrency(stats.overview.endorsement_budget) }}</span>
+          </div>
         </div>
       </div>
     </div>
@@ -558,87 +581,94 @@ onBeforeUnmount(() => {
 
     </div>
 
-    <!-- ⑤ Top 3 Konten Bulan Ini -->
-    <div v-if="!isProductionTeam && stats.top_content?.length > 0" class="space-y-3">
-      <div class="flex items-center justify-between px-0.5">
-        <div>
-          <h2 class="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-1.5">
-            <Flame class="w-4 h-4 text-amber-500" />
-            <span>Top 3 Konten Bulan Ini</span>
-          </h2>
-          <p class="text-[11px] text-slate-400 mt-0.5">
-            Konten dengan perolehan views dan interaksi tertinggi
-          </p>
+    <!-- ⑤ Top Konten: Corporate Ranking Table -->
+    <div v-if="!isProductionTeam && stats.top_content?.length > 0" class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs overflow-hidden">
+      <div class="p-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
+        <div class="flex items-center space-x-3">
+          <div class="w-8 h-8 rounded-lg bg-red-50 dark:bg-red-950/40 text-red-600 flex items-center justify-center shrink-0">
+            <Award class="w-4 h-4" />
+          </div>
+          <div>
+            <h2 class="text-sm font-bold text-slate-900 dark:text-white">
+              Konten Performa Tertinggi (Top Performing Content)
+            </h2>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400">
+              Peringkat konten dengan perolehan penayangan dan rasio interaksi tertinggi bulan ini
+            </p>
+          </div>
         </div>
-
         <router-link
           to="/socmed/insights"
-          class="text-xs font-semibold text-rose-600 hover:underline flex items-center gap-1"
+          class="inline-flex items-center space-x-1 text-xs font-semibold text-red-600 hover:text-red-700"
         >
-          <span>Semua insight</span>
+          <span>Lihat Semua Insight</span>
           <ArrowUpRight class="w-3.5 h-3.5" />
         </router-link>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-        <div
-          v-for="item in stats.top_content"
-          :key="item.id"
-          class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200/80 dark:border-slate-800 p-4 flex flex-col justify-between hover:border-slate-300 dark:hover:border-slate-700 transition"
-        >
-          <div class="space-y-2">
-            <div class="flex items-center justify-between">
-              <div class="flex items-center space-x-1.5">
-                <span class="w-5 h-5 rounded-full flex items-center justify-center text-[10px] font-bold bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300">
-                  {{ item.rank }}
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse text-xs">
+          <thead class="bg-slate-50/80 dark:bg-slate-800/80 border-b border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 select-none">
+            <tr>
+              <th class="px-4 py-3 font-bold text-center w-14">Rank</th>
+              <th class="px-4 py-3 font-bold min-w-[260px]">Judul &amp; Topik Konten</th>
+              <th class="px-4 py-3 font-bold min-w-[140px]">Platform &amp; Format</th>
+              <th class="px-4 py-3 font-bold min-w-[140px]">Pilar Marketing</th>
+              <th class="px-4 py-3 font-bold text-center">Tanggal Tayang</th>
+              <th class="px-4 py-3 font-bold text-right">Total Views</th>
+              <th class="px-4 py-3 font-bold text-center">Engagement Rate</th>
+              <th class="px-4 py-3 font-bold text-right">Aksi</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-100 dark:divide-slate-800/60">
+            <tr
+              v-for="item in stats.top_content"
+              :key="item.id"
+              class="hover:bg-slate-50/80 dark:hover:bg-slate-800/50 transition-colors"
+            >
+              <td class="px-4 py-3 text-center">
+                <span class="inline-flex items-center justify-center w-6 h-6 rounded-full font-bold text-xs" :class="item.rank === 1 ? 'bg-amber-100 text-amber-800 font-extrabold border border-amber-300' : item.rank === 2 ? 'bg-slate-100 text-slate-700 border border-slate-300' : 'bg-slate-50 text-slate-600 border border-slate-200'">
+                  #{{ item.rank }}
                 </span>
-                <span
-                  class="text-[10px] font-semibold uppercase px-2 py-0.5 rounded border"
-                  :class="getPlatformPillClass(item.platform)"
-                >
+              </td>
+              <td class="px-4 py-3">
+                <span class="font-semibold text-slate-900 dark:text-white line-clamp-1" :title="item.title">{{ item.title }}</span>
+              </td>
+              <td class="px-4 py-3">
+                <span class="text-[10px] font-semibold uppercase px-2 py-0.5 rounded border" :class="getPlatformPillClass(item.platform)">
                   {{ item.platform }} &bull; {{ item.format }}
                 </span>
-              </div>
-
-              <span
-                class="text-[10px] font-semibold px-2 py-0.5 rounded"
-                :style="{ color: item.pillar_color, backgroundColor: `${item.pillar_color}15` }"
-              >
-                {{ item.pillar_name }}
-              </span>
-            </div>
-
-            <h3 class="font-bold text-xs text-slate-900 dark:text-white line-clamp-2 leading-relaxed">
-              {{ item.title }}
-            </h3>
-
-            <p class="text-[10.5px] text-slate-400">
-              Tayang: {{ item.posted_at }}
-            </p>
-          </div>
-
-          <div class="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs">
-            <div class="flex items-center space-x-3">
-              <span class="font-bold text-slate-900 dark:text-white flex items-center gap-1">
-                <Eye class="w-3.5 h-3.5 text-slate-400" />
+              </td>
+              <td class="px-4 py-3">
+                <span class="text-[10px] font-semibold px-2 py-0.5 rounded" :style="{ color: item.pillar_color, backgroundColor: `${item.pillar_color}15` }">
+                  {{ item.pillar_name }}
+                </span>
+              </td>
+              <td class="px-4 py-3 text-center text-slate-500 font-mono text-[11px]">
+                {{ item.posted_at }}
+              </td>
+              <td class="px-4 py-3 text-right font-mono font-bold text-slate-900 dark:text-white">
                 {{ formatNumber(item.views) }}
-              </span>
-              <span class="font-bold text-rose-600">
-                {{ item.er }}% ER
-              </span>
-            </div>
-
-            <a
-              v-if="item.post_url"
-              :href="item.post_url"
-              target="_blank"
-              class="text-slate-500 hover:text-rose-600 font-semibold inline-flex items-center gap-0.5 text-xs"
-            >
-              <span>Buka</span>
-              <ExternalLink class="w-3 h-3" />
-            </a>
-          </div>
-        </div>
+              </td>
+              <td class="px-4 py-3 text-center">
+                <span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-rose-50 text-rose-700 border border-rose-200">
+                  {{ item.er }}%
+                </span>
+              </td>
+              <td class="px-4 py-3 text-right">
+                <a
+                  v-if="item.post_url"
+                  :href="item.post_url"
+                  target="_blank"
+                  class="inline-flex items-center gap-1 text-xs font-semibold text-red-600 hover:text-red-700 hover:underline"
+                >
+                  <span>Buka URL</span>
+                  <ExternalLink class="w-3 h-3" />
+                </a>
+              </td>
+            </tr>
+          </tbody>
+        </table>
       </div>
     </div>
 

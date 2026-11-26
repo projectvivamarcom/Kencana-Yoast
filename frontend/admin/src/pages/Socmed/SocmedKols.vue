@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, reactive, onMounted, watch } from 'vue'
+import { ref, reactive, onMounted, watch, computed } from 'vue'
 import { useRouter } from 'vue-router'
 import {
   Users,
@@ -18,9 +18,13 @@ import {
   ChevronLeft,
   ChevronRight,
   ChevronsLeft,
-  ChevronsRight
+  ChevronsRight,
+  RotateCcw,
+  Layers,
+  Video
 } from 'lucide-vue-next'
 import { socmedApi } from '../../services/socmedApi'
+import PageHeader from '../../components/common/PageHeader.vue'
 
 const router = useRouter()
 
@@ -43,6 +47,21 @@ const pagination = reactive({
   from: 0,
   to: 0,
   per_page: 12,
+})
+
+const kolKpiStats = computed(() => {
+  const total = pagination.total || kols.value.length
+  let igCount = 0
+  let ttCount = 0
+  let ytCount = 0
+
+  kols.value.forEach(k => {
+    if (k.platform === 'instagram') igCount++
+    else if (k.platform === 'tiktok') ttCount++
+    else if (k.platform === 'youtube') ytCount++
+  })
+
+  return { total, igCount, ttCount, ytCount }
 })
 
 // Modal Tambah KOL
@@ -234,92 +253,173 @@ onMounted(() => {
 
 <template>
   <div class="space-y-6 max-w-7xl mx-auto pb-12">
-    <!-- Header -->
-    <div class="bg-white dark:bg-slate-900 p-6 rounded-xl border border-slate-200/80 dark:border-slate-800 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
-      <div>
-        <div class="flex items-center space-x-2.5">
-          <div class="p-2.5 rounded-xl bg-purple-50 dark:bg-purple-950/40 text-purple-600 dark:text-purple-400">
-            <Users class="w-6 h-6" />
-          </div>
-          <div>
-            <h1 class="text-xl font-bold text-slate-900 dark:text-white">
-              Database KOL (Key Opinion Leader) &amp; Selebgram
-            </h1>
-            <p class="text-xs text-slate-500 dark:text-slate-400">
-              Direktori influencer mitra PT Kencana Maju Bersama, kontak, niche kategori, dan rekam jejak kerja sama
-            </p>
+    <!-- Top Page Header -->
+    <PageHeader
+      title="Database KOL (Key Opinion Leader) &amp; Selebgram"
+      subtitle="Direktori influencer mitra PT Kencana Maju Bersama, kontak, niche kategori, dan rekam jejak kerja sama"
+      :totalCount="pagination.total || kols.length"
+      totalLabel="Talent"
+    >
+      <template #actions>
+        <button
+          @click="openCreate"
+          class="inline-flex items-center space-x-1.5 px-3.5 py-1.5 rounded-lg bg-red-600 hover:bg-red-700 text-white text-xs font-bold shadow-xs transition cursor-pointer"
+        >
+          <Plus class="w-4 h-4" />
+          <span>Tambah KOL Baru</span>
+        </button>
+      </template>
+
+      <template #right>
+        <button
+          @click="loadKols"
+          class="inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 text-slate-700 dark:text-slate-200 text-xs font-semibold transition cursor-pointer"
+          title="Segarkan Data"
+        >
+          <RotateCcw class="w-3.5 h-3.5" :class="{ 'animate-spin': loading }" />
+          <span>Segarkan</span>
+        </button>
+      </template>
+    </PageHeader>
+
+    <!-- KPI Metric Cards Grid -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <!-- Total Talent KOL -->
+      <div class="p-5 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs flex items-center space-x-4">
+        <div class="w-12 h-12 rounded-xl bg-purple-50 dark:bg-purple-950/40 text-purple-600 dark:text-purple-400 flex items-center justify-center shrink-0">
+          <Users class="w-6 h-6" />
+        </div>
+        <div>
+          <div class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Total Talent KOL</div>
+          <div class="text-2xl font-extrabold text-slate-900 dark:text-white mt-0.5">{{ kolKpiStats.total }} <span class="text-xs font-normal text-slate-400">Talent</span></div>
+          <div class="text-[11px] text-slate-500 mt-1">
+            <span>Database mitra terverifikasi</span>
           </div>
         </div>
       </div>
 
-      <button
-        @click="openCreate"
-        class="flex items-center space-x-2 bg-[#E30613] hover:bg-red-700 text-white px-4 py-2.5 rounded-xl text-xs font-semibold shadow-xs transition"
-      >
-        <Plus class="w-4 h-4" />
-        <span>+ Tambah KOL Baru</span>
-      </button>
-    </div>
-
-    <!-- Filters Bar -->
-    <div class="bg-white dark:bg-slate-900 p-4 rounded-xl border border-slate-200/80 dark:border-slate-800 shadow-xs flex flex-wrap items-center gap-3">
-      <div class="relative flex-1 min-w-[220px]">
-        <Search class="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
-        <input
-          v-model="filters.search"
-          @input="loadKols"
-          type="text"
-          placeholder="Cari nama KOL, username, atau kategori..."
-          class="w-full bg-slate-50 dark:bg-slate-800 text-xs pl-9 pr-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200 focus:outline-none"
-        />
+      <!-- Instagram KOL -->
+      <div class="p-5 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs flex items-center space-x-4">
+        <div class="w-12 h-12 rounded-xl bg-pink-50 dark:bg-pink-950/40 text-pink-600 dark:text-pink-400 flex items-center justify-center shrink-0">
+          <Layers class="w-6 h-6" />
+        </div>
+        <div>
+          <div class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">KOL Instagram</div>
+          <div class="text-2xl font-extrabold text-slate-900 dark:text-white mt-0.5">{{ kolKpiStats.igCount }} <span class="text-xs font-normal text-pink-600 font-bold">Kreator</span></div>
+          <div class="text-[11px] text-slate-500 mt-1">
+            <span>Reels, Feed &amp; Story</span>
+          </div>
+        </div>
       </div>
 
-      <select
-        v-model="filters.platform"
-        @change="loadKols"
-        class="bg-slate-50 dark:bg-slate-800 text-xs px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 focus:outline-none"
-      >
-        <option value="all">Semua Platform</option>
-        <option value="instagram">Instagram</option>
-        <option value="tiktok">TikTok</option>
-        <option value="youtube">YouTube</option>
-      </select>
+      <!-- TikTok KOL -->
+      <div class="p-5 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs flex items-center space-x-4">
+        <div class="w-12 h-12 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 flex items-center justify-center shrink-0">
+          <Video class="w-6 h-6" />
+        </div>
+        <div>
+          <div class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">KOL TikTok</div>
+          <div class="text-2xl font-extrabold text-slate-900 dark:text-white mt-0.5">{{ kolKpiStats.ttCount }} <span class="text-xs font-normal text-slate-600 font-bold">Kreator</span></div>
+          <div class="text-[11px] text-slate-500 mt-1">
+            <span>Short Video &amp; Sound</span>
+          </div>
+        </div>
+      </div>
 
-      <select
-        v-model="filters.category"
-        @change="loadKols"
-        class="bg-slate-50 dark:bg-slate-800 text-xs px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 focus:outline-none"
-      >
-        <option value="all">Semua Niche / Kategori</option>
-        <option value="Arsitektur">Arsitektur & Konstruksi</option>
-        <option value="Tukang">Tukang & Aplikator</option>
-        <option value="Interior">Interior & Home Decor</option>
-        <option value="Teknik">Edukasi Teknik & Sipil</option>
-        <option value="Lifestyle">Lifestyle & Konten Kreator</option>
-      </select>
+      <!-- YouTube KOL -->
+      <div class="p-5 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs flex items-center space-x-4">
+        <div class="w-12 h-12 rounded-xl bg-red-50 dark:bg-red-950/40 text-red-600 dark:text-red-400 flex items-center justify-center shrink-0">
+          <Star class="w-6 h-6" />
+        </div>
+        <div>
+          <div class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">KOL YouTube</div>
+          <div class="text-2xl font-extrabold text-slate-900 dark:text-white mt-0.5">{{ kolKpiStats.ytCount }} <span class="text-xs font-normal text-red-600 font-bold">Channel</span></div>
+          <div class="text-[11px] text-slate-500 mt-1">
+            <span>Review &amp; Long Video</span>
+          </div>
+        </div>
+      </div>
+    </div>
 
-      <select
-        v-model="filters.account_id"
-        @change="loadKols"
-        class="bg-slate-50 dark:bg-slate-800 text-xs px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 focus:outline-none"
-      >
-        <option value="all">Semua Akun Kencana</option>
-        <option v-for="acc in accounts" :key="acc.id" :value="acc.id">
-          {{ acc.account_name }} ({{ acc.account_handle }})
-        </option>
-      </select>
+    <!-- Filter & Toolbar Bar -->
+    <div class="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs space-y-3">
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-3">
+        <!-- Search Input -->
+        <div class="relative w-full sm:w-80">
+          <Search class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+          <input
+            v-model="filters.search"
+            @input="loadKols"
+            type="text"
+            placeholder="Cari nama KOL, username, atau kategori..."
+            class="w-full bg-slate-50 dark:bg-slate-800 text-xs pl-9 pr-4 py-2 rounded-xl border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-1 focus:ring-red-500 text-slate-800 dark:text-slate-100 placeholder:text-slate-400"
+          />
+        </div>
+      </div>
+
+      <!-- Second Line: Dropdowns with "FILTER:" prefix -->
+      <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-slate-100 dark:border-slate-800 text-xs">
+        <span class="text-xs font-bold text-slate-400 uppercase tracking-wider mr-1">FILTER:</span>
+
+        <select
+          v-model="filters.platform"
+          @change="loadKols"
+          class="bg-slate-50 dark:bg-slate-800 text-xs px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 font-medium"
+        >
+          <option value="all">Semua Platform</option>
+          <option value="instagram">Instagram</option>
+          <option value="tiktok">TikTok</option>
+          <option value="youtube">YouTube</option>
+        </select>
+
+        <select
+          v-model="filters.category"
+          @change="loadKols"
+          class="bg-slate-50 dark:bg-slate-800 text-xs px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 font-medium"
+        >
+          <option value="all">Semua Niche / Kategori</option>
+          <option value="Arsitektur">Arsitektur &amp; Konstruksi</option>
+          <option value="Tukang">Tukang &amp; Aplikator</option>
+          <option value="Interior">Interior &amp; Home Decor</option>
+          <option value="Teknik">Edukasi Teknik &amp; Sipil</option>
+          <option value="Lifestyle">Lifestyle &amp; Konten Kreator</option>
+        </select>
+
+        <select
+          v-model="filters.account_id"
+          @change="loadKols"
+          class="bg-slate-50 dark:bg-slate-800 text-xs px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 font-medium"
+        >
+          <option value="all">Semua Akun Kencana</option>
+          <option v-for="acc in accounts" :key="acc.id" :value="acc.id">
+            {{ acc.account_name }} ({{ acc.account_handle }})
+          </option>
+        </select>
+      </div>
     </div>
 
     <!-- KOL Data Table (Compact & Space-Saving) -->
-    <div v-if="loading" class="p-12 text-center text-xs text-slate-400 bg-white dark:bg-slate-900 rounded-xl border">
+    <div v-if="loading" class="p-12 text-center text-xs text-slate-400 bg-white dark:bg-slate-900 rounded-2xl border">
       Memuat direktori KOL...
     </div>
 
-    <div v-else-if="kols.length === 0" class="p-12 text-center text-xs text-slate-400 bg-white dark:bg-slate-900 rounded-xl border">
+    <div v-else-if="kols.length === 0" class="p-12 text-center text-xs text-slate-400 bg-white dark:bg-slate-900 rounded-2xl border">
       Belum ada data KOL yang terdaftar.
     </div>
 
-    <div v-else class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200/80 dark:border-slate-800 shadow-xs overflow-hidden">
+    <div v-else class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs overflow-hidden">
+      <!-- Card Header -->
+      <div class="p-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
+        <div class="flex items-center space-x-3">
+          <div class="w-8 h-8 rounded-lg bg-red-50 dark:bg-red-950/40 text-red-600 flex items-center justify-center shrink-0">
+            <Users class="w-4 h-4" />
+          </div>
+          <div>
+            <h3 class="text-sm font-bold text-slate-900 dark:text-white">Direktori Talent &amp; Influencer</h3>
+            <p class="text-[11px] text-slate-500">Daftar kontak talent, channel media sosial, rate card, dan status kemitraan</p>
+          </div>
+        </div>
+      </div>
       <div class="overflow-x-auto">
         <table class="w-full text-left text-xs text-slate-600 dark:text-slate-300">
           <thead class="bg-slate-50 dark:bg-slate-800/80 text-slate-500 font-semibold border-b border-slate-200 dark:border-slate-700">

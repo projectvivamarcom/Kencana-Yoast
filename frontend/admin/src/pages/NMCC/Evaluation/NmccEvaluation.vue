@@ -19,8 +19,12 @@ import {
   ArrowUpRight,
   ArrowDownRight,
   Building2,
-  RefreshCw
+  RefreshCw,
+  Eye,
+  Radio,
+  FileText
 } from 'lucide-vue-next'
+import PageHeader from '../../../components/common/PageHeader.vue'
 import { nmccService } from '../../../services/nmccService'
 
 const activeTab = ref<'matrix' | 'kpis' | 'reviews'>('matrix')
@@ -248,27 +252,18 @@ function formatRupiah(val: number) {
 
 <template>
   <div class="space-y-6 text-sm font-sans text-slate-800 dark:text-slate-100">
-    <!-- Header -->
-    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 bg-white dark:bg-slate-900 rounded-lg p-5 border border-slate-200 dark:border-slate-800 shadow-2xs">
-      <div>
-        <div class="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400 mb-1">
-          <span class="font-semibold text-slate-700 dark:text-slate-300">Evaluasi Kinerja &amp; Dampak Media</span>
-          <span>&bull;</span>
-          <span>Analisis Strategis 60 Cabang Kencana</span>
-        </div>
-        <h1 class="text-xl font-bold text-slate-900 dark:text-white tracking-tight">
-          Performance Evaluation &amp; Branch Growth Matrix
-        </h1>
-        <p class="text-xs text-slate-500 mt-1 max-w-2xl leading-relaxed">
-          Matriks 2x2 evaluasi korelasi alokasi media terhadap pertumbuhan penjualan 60 Cabang Kencana, 4-Level Program Scorecard, dan target KPI kepatuhan media.
-        </p>
-      </div>
-
-      <div class="flex items-center gap-2">
+    <!-- Header PageHeader -->
+    <PageHeader
+      title="Evaluasi Kinerja & Matriks Pertumbuhan Cabang"
+      subtitle="Analisis korelasi investasi media terhadap omzet 60 Cabang Kencana, 4-Level Program Scorecard, dan rekomendasi strategis"
+      :totalCount="60"
+      totalLabel="Total Cabang Dievaluasi"
+    >
+      <template #actions>
         <button
           v-if="activeTab === 'matrix'"
           @click="openBranchMetricModal"
-          class="flex items-center gap-1.5 px-3.5 py-2 bg-[#E30613] hover:bg-red-700 text-white rounded-lg font-medium text-xs transition cursor-pointer shadow-2xs"
+          class="flex items-center gap-1.5 px-3.5 py-1.5 bg-red-600 hover:bg-red-700 text-white rounded-lg font-bold text-xs shadow-xs transition-colors cursor-pointer"
         >
           <Plus class="w-3.5 h-3.5" />
           <span>Input Omzet Cabang</span>
@@ -276,7 +271,7 @@ function formatRupiah(val: number) {
         <button
           v-else-if="activeTab === 'kpis'"
           @click="openCreateKpi"
-          class="flex items-center gap-1.5 px-3.5 py-2 bg-[#E30613] hover:bg-red-700 text-white rounded-lg font-medium text-xs transition cursor-pointer shadow-2xs"
+          class="flex items-center gap-1.5 px-3.5 py-1.5 bg-red-600 hover:bg-red-700 text-white rounded-lg font-bold text-xs shadow-xs transition-colors cursor-pointer"
         >
           <Plus class="w-3.5 h-3.5" />
           <span>Atur Target KPI</span>
@@ -284,29 +279,38 @@ function formatRupiah(val: number) {
         <button
           v-else
           @click="openCreateReview"
-          class="flex items-center gap-1.5 px-3.5 py-2 bg-[#E30613] hover:bg-red-700 text-white rounded-lg font-medium text-xs transition cursor-pointer shadow-2xs"
+          class="flex items-center gap-1.5 px-3.5 py-1.5 bg-red-600 hover:bg-red-700 text-white rounded-lg font-bold text-xs shadow-xs transition-colors cursor-pointer"
         >
           <Plus class="w-3.5 h-3.5" />
-          <span>Buat Evaluasi &amp; Rekomendasi</span>
+          <span>Buat Rekomendasi</span>
         </button>
-      </div>
-    </div>
+      </template>
+      <template #right>
+        <button
+          @click="fetchGrowthMatrix"
+          class="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-semibold text-slate-700 bg-white border border-slate-200 rounded-lg hover:bg-slate-50 transition shadow-xs cursor-pointer"
+        >
+          <RotateCcw class="w-3.5 h-3.5 text-slate-500" />
+          <span>Segarkan Data</span>
+        </button>
+      </template>
+    </PageHeader>
 
     <!-- Navigation Tabs -->
     <div class="flex border-b border-slate-200 dark:border-slate-800 gap-6">
       <button
         @click="activeTab = 'matrix'"
-        :class="activeTab === 'matrix' ? 'border-[#E30613] text-[#E30613] font-black' : 'border-transparent text-slate-500 hover:text-slate-700 font-bold'"
+        :class="activeTab === 'matrix' ? 'border-red-600 text-red-600 font-bold' : 'border-transparent text-slate-500 hover:text-slate-700 font-semibold'"
         class="pb-3 px-1 border-b-2 text-xs flex items-center gap-2 cursor-pointer transition"
       >
         <Grid class="w-4 h-4" />
         <span>Matriks Pertumbuhan 2x2 &amp; Scorecard</span>
-        <span class="px-2 py-0.5 rounded-full text-[10px] bg-red-50 text-[#E30613] border border-red-200 dark:border-red-900/50 font-bold">60 Cabang</span>
+        <span class="px-2 py-0.5 rounded-full text-[10px] bg-red-50 text-red-600 border border-red-200 font-bold">60 Cabang</span>
       </button>
 
       <button
         @click="activeTab = 'kpis'"
-        :class="activeTab === 'kpis' ? 'border-[#E30613] text-[#E30613] font-black' : 'border-transparent text-slate-500 hover:text-slate-700 font-bold'"
+        :class="activeTab === 'kpis' ? 'border-red-600 text-red-600 font-bold' : 'border-transparent text-slate-500 hover:text-slate-700 font-semibold'"
         class="pb-3 px-1 border-b-2 text-xs flex items-center gap-2 cursor-pointer transition"
       >
         <Target class="w-4 h-4" />
@@ -315,7 +319,7 @@ function formatRupiah(val: number) {
 
       <button
         @click="activeTab = 'reviews'"
-        :class="activeTab === 'reviews' ? 'border-[#E30613] text-[#E30613] font-black' : 'border-transparent text-slate-500 hover:text-slate-700 font-bold'"
+        :class="activeTab === 'reviews' ? 'border-red-600 text-red-600 font-bold' : 'border-transparent text-slate-500 hover:text-slate-700 font-semibold'"
         class="pb-3 px-1 border-b-2 text-xs flex items-center gap-2 cursor-pointer transition"
       >
         <ShieldCheck class="w-4 h-4" />
@@ -325,75 +329,87 @@ function formatRupiah(val: number) {
 
     <!-- TAB 1: 2x2 GROWTH MATRIX & SCORECARD -->
     <div v-if="activeTab === 'matrix'" class="space-y-6">
-      <!-- 4-Level Program Scorecard -->
+      <!-- SIGNATURE 4-LEVEL PROGRAM SCORECARD (48x48) -->
       <div v-if="matrixData?.scorecard_4_level" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <!-- Level 1: Delivery -->
-        <div class="bg-white dark:bg-slate-900 rounded-lg p-4 border border-slate-200 dark:border-slate-800 shadow-2xs">
-          <div class="flex items-center justify-between text-xs font-medium text-slate-500 uppercase tracking-wider">
-            <span>Level 1: Delivery</span>
-            <span class="px-2 py-0.5 rounded text-[10px] font-semibold bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-800">Tercapai</span>
+        <div class="p-5 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs flex items-center space-x-4">
+          <div class="w-12 h-12 rounded-xl bg-blue-50 dark:bg-blue-900/30 text-blue-600 flex items-center justify-center shrink-0">
+            <CheckCircle class="w-6 h-6" />
           </div>
-          <div class="text-2xl font-bold text-slate-900 dark:text-white tabular-nums tracking-tight mt-1">
-            {{ matrixData.scorecard_4_level.level_1_delivery.score }}%
+          <div class="min-w-0 flex-1">
+            <p class="text-xs font-semibold uppercase tracking-wider text-slate-500 truncate">Level 1: Delivery</p>
+            <h3 class="text-2xl font-extrabold text-slate-900 dark:text-white tabular-nums tracking-tight">
+              {{ matrixData.scorecard_4_level.level_1_delivery.score }}%
+            </h3>
+            <p class="text-[11px] text-slate-500 mt-1 truncate">{{ matrixData.scorecard_4_level.level_1_delivery.metric }}</p>
           </div>
-          <div class="text-[11px] text-slate-500 mt-2 pt-2 border-t border-slate-100 dark:border-slate-800">{{ matrixData.scorecard_4_level.level_1_delivery.metric }}</div>
         </div>
 
         <!-- Level 2: Exposure -->
-        <div class="bg-white dark:bg-slate-900 rounded-lg p-4 border border-slate-200 dark:border-slate-800 shadow-2xs">
-          <div class="flex items-center justify-between text-xs font-medium text-slate-500 uppercase tracking-wider">
-            <span>Level 2: Exposure</span>
-            <span class="px-2 py-0.5 rounded text-[10px] font-semibold bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300 border border-slate-200 dark:border-slate-700">Tinggi</span>
+        <div class="p-5 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs flex items-center space-x-4">
+          <div class="w-12 h-12 rounded-xl bg-red-50 dark:bg-red-950/40 text-red-600 flex items-center justify-center shrink-0">
+            <Eye class="w-6 h-6" />
           </div>
-          <div class="text-2xl font-bold text-slate-900 dark:text-white tabular-nums tracking-tight mt-1">
-            1.85 Juta
+          <div class="min-w-0 flex-1">
+            <p class="text-xs font-semibold uppercase tracking-wider text-slate-500 truncate">Level 2: Exposure</p>
+            <h3 class="text-2xl font-extrabold text-slate-900 dark:text-white tabular-nums tracking-tight">
+              1.85 Juta
+            </h3>
+            <p class="text-[11px] text-slate-500 mt-1 truncate">{{ matrixData.scorecard_4_level.level_2_exposure.metric }}</p>
           </div>
-          <div class="text-[11px] text-slate-500 mt-2 pt-2 border-t border-slate-100 dark:border-slate-800">{{ matrixData.scorecard_4_level.level_2_exposure.metric }}</div>
         </div>
 
         <!-- Level 3: Response -->
-        <div class="bg-white dark:bg-slate-900 rounded-lg p-4 border border-slate-200 dark:border-slate-800 shadow-2xs">
-          <div class="flex items-center justify-between text-xs font-medium text-slate-500 uppercase tracking-wider">
-            <span>Level 3: Response</span>
-            <span class="px-2 py-0.5 rounded text-[10px] font-semibold bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300 border border-slate-200 dark:border-slate-700">Aktif</span>
+        <div class="p-5 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs flex items-center space-x-4">
+          <div class="w-12 h-12 rounded-xl bg-amber-50 dark:bg-amber-900/30 text-amber-600 flex items-center justify-center shrink-0">
+            <Radio class="w-6 h-6" />
           </div>
-          <div class="text-2xl font-bold text-slate-900 dark:text-white tabular-nums tracking-tight mt-1">
-            {{ matrixData.scorecard_4_level.level_3_response.score.toLocaleString('id-ID') }}
+          <div class="min-w-0 flex-1">
+            <p class="text-xs font-semibold uppercase tracking-wider text-slate-500 truncate">Level 3: Response</p>
+            <h3 class="text-2xl font-extrabold text-slate-900 dark:text-white tabular-nums tracking-tight">
+              {{ matrixData.scorecard_4_level.level_3_response.score.toLocaleString('id-ID') }}
+            </h3>
+            <p class="text-[11px] text-slate-500 mt-1 truncate">{{ matrixData.scorecard_4_level.level_3_response.metric }}</p>
           </div>
-          <div class="text-[11px] text-slate-500 mt-2 pt-2 border-t border-slate-100 dark:border-slate-800">{{ matrixData.scorecard_4_level.level_3_response.metric }}</div>
         </div>
 
         <!-- Level 4: Business Impact -->
-        <div class="bg-white dark:bg-slate-900 rounded-lg p-4 border border-slate-200 dark:border-slate-800 shadow-2xs">
-          <div class="flex items-center justify-between text-xs font-medium text-slate-500 uppercase tracking-wider">
-            <span>Level 4: Business Impact</span>
-            <span class="px-2 py-0.5 rounded text-[10px] font-semibold bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-800">On Track</span>
+        <div class="p-5 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs flex items-center space-x-4">
+          <div class="w-12 h-12 rounded-xl bg-emerald-50 dark:bg-emerald-950/30 text-emerald-600 flex items-center justify-center shrink-0">
+            <TrendingUp class="w-6 h-6" />
           </div>
-          <div class="text-2xl font-bold text-emerald-700 dark:text-emerald-400 tabular-nums tracking-tight mt-1">
-            +{{ matrixData.scorecard_4_level.level_4_business.score }}%
+          <div class="min-w-0 flex-1">
+            <p class="text-xs font-semibold uppercase tracking-wider text-slate-500 truncate">Level 4: Impact</p>
+            <h3 class="text-2xl font-extrabold text-emerald-600 dark:text-emerald-400 tabular-nums tracking-tight">
+              +{{ matrixData.scorecard_4_level.level_4_business.score }}%
+            </h3>
+            <p class="text-[11px] text-emerald-600 mt-1 font-medium truncate">{{ matrixData.scorecard_4_level.level_4_business.metric }}</p>
           </div>
-          <div class="text-[11px] text-slate-500 mt-2 pt-2 border-t border-slate-100 dark:border-slate-800">{{ matrixData.scorecard_4_level.level_4_business.metric }}</div>
         </div>
       </div>
 
       <!-- 2x2 Matrix Visual Grid (4 Kuadran Kencana) -->
-      <div class="bg-white dark:bg-slate-900 rounded-lg p-5 border border-slate-200 dark:border-slate-800 shadow-2xs space-y-4">
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs p-5 space-y-4">
         <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 pb-3 border-b border-slate-100 dark:border-slate-800">
-          <div>
-            <h3 class="text-base font-black text-slate-900 dark:text-white flex items-center gap-2">
-              <Grid class="w-5 h-5 text-[#E30613]" />
-              <span>Matriks 2x2: Investasi Media vs Pertumbuhan Penjualan Cabang</span>
-            </h3>
-            <p class="text-xs text-slate-500 mt-0.5">
-              Median Split Alokasi: Investasi Media <strong>{{ formatRupiah(matrixData?.median_investment || 0) }}</strong> &bull; Pertumbuhan Omzet Median: <strong>{{ matrixData?.median_growth_pct || 0 }}%</strong>
-            </p>
+          <div class="flex items-center space-x-3">
+            <div class="w-8 h-8 rounded-lg bg-red-50 dark:bg-red-950/40 text-red-600 flex items-center justify-center">
+              <Grid class="w-4 h-4" />
+            </div>
+            <div>
+              <h3 class="text-sm font-bold text-slate-900 dark:text-white">
+                Matriks 2x2: Investasi Media vs Pertumbuhan Penjualan Cabang
+              </h3>
+              <p class="text-xs text-slate-500 mt-0.5">
+                Median Split Alokasi: Investasi Media <strong>{{ formatRupiah(matrixData?.median_investment || 0) }}</strong> &bull; Pertumbuhan Omzet Median: <strong>{{ matrixData?.median_growth_pct || 0 }}%</strong>
+              </p>
+            </div>
           </div>
 
           <div class="flex items-center gap-2">
             <select
               v-model="selectedYear"
               @change="fetchGrowthMatrix"
-              class="px-3 py-1.5 text-xs font-bold rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 cursor-pointer"
+              class="px-3 py-1.5 text-xs font-bold rounded-lg border border-slate-200 bg-slate-50 text-slate-800 cursor-pointer"
             >
               <option :value="2024">Tahun 2024</option>
               <option :value="2025">Tahun 2025</option>

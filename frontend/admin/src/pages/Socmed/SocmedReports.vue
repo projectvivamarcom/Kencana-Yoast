@@ -22,6 +22,7 @@ import {
 } from 'lucide-vue-next'
 import { socmedApi } from '../../services/socmedApi'
 import * as XLSX from 'xlsx'
+import PageHeader from '../../components/common/PageHeader.vue'
 
 const currentMonth = ref(new Date().toISOString().substring(0, 7))
 const selectedAccountId = ref<string | number>('all')
@@ -174,70 +175,55 @@ onMounted(() => {
 
 <template>
   <div class="space-y-6 max-w-7xl mx-auto pb-12">
-    <!-- Header -->
-    <div class="bg-white dark:bg-slate-900 p-6 rounded-xl border border-slate-200/80 dark:border-slate-800 shadow-2xs flex flex-col md:flex-row md:items-center justify-between gap-4 print:hidden">
-      <div>
-        <div class="flex items-center space-x-2.5">
-          <div class="p-2.5 rounded-xl bg-rose-50 dark:bg-rose-950/40 text-rose-600 dark:text-rose-400">
-            <FileCheck2 class="w-6 h-6" />
-          </div>
-          <div>
-            <h1 class="text-xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
-              <span>Laporan Eksekutif Sosial Media &amp; KOL</span>
-              <span class="text-xs font-semibold px-2 py-0.5 rounded-full bg-rose-100 text-rose-700 dark:bg-rose-950/50 dark:text-rose-400">
-                Direksi &amp; Manajemen
-              </span>
-            </h1>
-            <p class="text-xs text-slate-500 dark:text-slate-400">
-              Rekapitulasi pencapaian kuota pillar, efektivitas konten, performa influencer, dan evaluasi strategis
-            </p>
-          </div>
-        </div>
-      </div>
-
-      <!-- Controls & Actions -->
-      <div class="flex flex-wrap items-center gap-2">
-        <!-- Filter Akun Sosmed -->
-        <select
-          v-model="selectedAccountId"
-          @change="loadReportData"
-          class="bg-slate-50 dark:bg-slate-800 text-xs px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 focus:outline-hidden"
-        >
-          <option value="all">Semua Akun Sosmed (Konsolidasi)</option>
-          <option v-for="acc in accounts" :key="acc.id" :value="acc.id">
-            {{ acc.account_name }} ({{ acc.account_handle }})
-          </option>
-        </select>
-
-        <div class="flex items-center gap-1.5 bg-slate-50 dark:bg-slate-800 px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700">
-          <Calendar class="w-4 h-4 text-slate-400" />
-          <input
-            v-model="currentMonth"
-            type="month"
-            @change="loadReportData"
-            class="bg-transparent text-xs font-medium text-slate-700 dark:text-slate-200 focus:outline-hidden"
-          />
-        </div>
-
-        <button
-          @click="exportExcel"
-          class="flex items-center space-x-1.5 bg-emerald-600 hover:bg-emerald-700 text-white px-3.5 py-2 rounded-xl text-xs font-semibold shadow-xs transition cursor-pointer"
-          title="Ekspor spreadsheet mentah dengan kolom akun target"
-        >
-          <Download class="w-4 h-4" />
-          <span>Export Excel</span>
-        </button>
-
+    <!-- Top Page Header -->
+    <PageHeader
+      title="Laporan Eksekutif Sosial Media &amp; KOL"
+      subtitle="Rekapitulasi pencapaian kuota pillar, efektivitas konten, performa influencer, dan evaluasi strategis Direksi &amp; Manajemen"
+    >
+      <template #actions>
         <button
           @click="printExecutivePdf"
-          class="flex items-center space-x-1.5 bg-rose-600 hover:bg-rose-700 text-white px-4 py-2 rounded-xl text-xs font-semibold shadow-xs hover:shadow transition cursor-pointer"
+          class="inline-flex items-center space-x-1.5 px-3.5 py-1.5 rounded-lg bg-red-600 hover:bg-red-700 text-white text-xs font-bold shadow-xs transition cursor-pointer"
           title="Unduh / Cetak PDF Laporan Eksekutif Resmi"
         >
           <Printer class="w-4 h-4" />
           <span>Cetak PDF Eksekutif</span>
         </button>
-      </div>
-    </div>
+
+        <button
+          @click="exportExcel"
+          class="inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 text-slate-700 dark:text-slate-200 text-xs font-semibold shadow-xs transition cursor-pointer"
+          title="Ekspor spreadsheet mentah dengan kolom akun target"
+        >
+          <Download class="w-3.5 h-3.5" />
+          <span>Ekspor Excel</span>
+        </button>
+      </template>
+
+      <template #right>
+        <!-- Filter Akun Sosmed -->
+        <select
+          v-model="selectedAccountId"
+          @change="loadReportData"
+          class="bg-white dark:bg-slate-800 text-xs px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 font-medium"
+        >
+          <option value="all">Semua Akun Sosmed</option>
+          <option v-for="acc in accounts" :key="acc.id" :value="acc.id">
+            {{ acc.account_name }} ({{ acc.account_handle }})
+          </option>
+        </select>
+
+        <div class="flex items-center gap-1.5 bg-white dark:bg-slate-800 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-xs">
+          <Calendar class="w-3.5 h-3.5 text-slate-400" />
+          <input
+            v-model="currentMonth"
+            type="month"
+            @change="loadReportData"
+            class="bg-transparent text-xs font-medium text-slate-700 dark:text-slate-200 focus:outline-hidden cursor-pointer"
+          />
+        </div>
+      </template>
+    </PageHeader>
 
     <!-- Tab View Switcher (Print: Hidden) -->
     <div class="flex items-center space-x-2 border-b border-slate-200 dark:border-slate-800 pb-2 print:hidden">

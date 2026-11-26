@@ -17,8 +17,10 @@ import {
   Unlock,
   ShieldCheck,
   Calendar,
-  X
+  X,
+  RotateCcw
 } from 'lucide-vue-next'
+import PageHeader from '../../../components/common/PageHeader.vue'
 import { nmccService } from '../../../services/nmccService'
 
 const loading = ref(true)
@@ -196,157 +198,149 @@ function formatRupiah(val: number) {
 
 <template>
   <div class="space-y-6">
-    <!-- Header -->
-    <div class="bg-white dark:bg-slate-900 rounded-lg border border-slate-200 dark:border-slate-800 p-5 shadow-2xs">
-      <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
-        <div>
-          <div class="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400 mb-1">
-            <span class="font-semibold text-slate-700 dark:text-slate-300">Tata Kelola Keuangan</span>
-            <span>&bull;</span>
-            <span>Pagu Anggaran &amp; Rekonsiliasi Finansial</span>
-          </div>
-          <h1 class="text-xl font-bold text-slate-900 dark:text-white tracking-tight">
-            Alokasi Anggaran &amp; Realisasi Kontrak
-          </h1>
-        </div>
-        <div class="flex items-center gap-2">
-          <button
-            @click="openAddPlanModal"
-            class="flex items-center gap-1.5 px-3.5 py-2 bg-[#E30613] hover:bg-red-700 text-white rounded-lg font-medium text-xs transition-colors shadow-2xs cursor-pointer"
-          >
-            <Plus class="w-3.5 h-3.5" />
-            <span>Alokasikan Anggaran</span>
-          </button>
-        </div>
-      </div>
-    </div>
+    <!-- Header PageHeader -->
+    <PageHeader
+      title="Alokasi Anggaran & Realisasi Kontrak"
+      subtitle="Tata kelola pagu anggaran, serapan kontrak media, dan status penguncian periode bulanan"
+    >
+      <template #actions>
+        <button
+          @click="openAddPlanModal"
+          class="flex items-center gap-1.5 px-3.5 py-1.5 bg-red-600 hover:bg-red-700 text-white rounded-lg font-bold text-xs shadow-xs transition-colors cursor-pointer"
+        >
+          <Plus class="w-3.5 h-3.5" />
+          <span>Alokasikan Anggaran</span>
+        </button>
+      </template>
+      <template #right>
+        <button
+          @click="fetchBudgetOverview"
+          class="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-semibold text-slate-700 bg-white border border-slate-200 rounded-lg hover:bg-slate-50 transition shadow-xs cursor-pointer"
+        >
+          <RotateCcw class="w-3.5 h-3.5 text-slate-500" />
+          <span>Segarkan Data</span>
+        </button>
+      </template>
+    </PageHeader>
 
-    <!-- Filter Bar -->
-    <div class="bg-white dark:bg-slate-900 rounded-lg p-4 border border-slate-200 dark:border-slate-800 shadow-2xs flex flex-wrap gap-3 items-center justify-between">
-      <div class="flex flex-wrap items-center gap-3">
-        <div>
-          <label class="text-[11px] font-medium text-slate-500 uppercase tracking-wide block mb-1">Tahun Anggaran</label>
-          <select
-            v-model="selectedYear"
-            @change="fetchBudgetOverview"
-            class="px-3 py-1.5 text-xs rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white cursor-pointer focus:outline-none focus:ring-1 focus:ring-[#E30613]"
-          >
-            <option :value="2024">2024</option>
-            <option :value="2025">2025</option>
-            <option :value="2026">2026</option>
-            <option :value="2027">2027</option>
-          </select>
+    <!-- KARTU INDIKATOR ANGGARAN (CORPORATE KPI CARDS 48x48) -->
+    <div v-if="budgetData" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <!-- 1. Approved Budget -->
+      <div class="p-5 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs flex items-center space-x-4">
+        <div class="w-12 h-12 rounded-xl bg-blue-50 dark:bg-blue-900/30 text-blue-600 flex items-center justify-center shrink-0">
+          <DollarSign class="w-6 h-6" />
         </div>
-        <div>
-          <label class="text-[11px] font-medium text-slate-500 uppercase tracking-wide block mb-1">Kanal Media</label>
-          <select
-            v-model="selectedMediaType"
-            @change="fetchBudgetOverview"
-            class="px-3 py-1.5 text-xs rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white cursor-pointer focus:outline-none focus:ring-1 focus:ring-[#E30613]"
-          >
-            <option value="">Semua Kanal Media</option>
-            <option v-for="m in mediaOptions" :key="m.value" :value="m.value">{{ m.label }}</option>
-          </select>
-        </div>
-        <div>
-          <label class="text-[11px] font-medium text-slate-500 uppercase tracking-wide block mb-1">Cabang Kencana</label>
-          <select
-            v-model="selectedBranch"
-            @change="fetchBudgetOverview"
-            class="px-3 py-1.5 text-xs rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white cursor-pointer focus:outline-none focus:ring-1 focus:ring-[#E30613]"
-          >
-            <option value="">Semua Cabang (Nasional)</option>
-            <option v-for="b in branches" :key="b.id" :value="b.id">{{ b.name }} ({{ b.code }})</option>
-          </select>
+        <div class="min-w-0 flex-1">
+          <p class="text-xs font-semibold uppercase tracking-wider text-slate-500 truncate">Pagu Disetujui</p>
+          <h3 class="text-2xl font-extrabold text-slate-900 dark:text-white tabular-nums tracking-tight">
+            {{ formatRupiah(budgetData.total_approved ?? budgetData.approved_budget) }}
+          </h3>
+          <p class="text-[11px] text-slate-500 mt-1">Pagu Tahunan Resmi 100%</p>
         </div>
       </div>
-      <button
-        @click="fetchBudgetOverview"
-        class="px-3.5 py-1.5 text-xs font-medium text-slate-700 dark:text-slate-300 bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-700 transition cursor-pointer self-end"
-      >
-        Segarkan
-      </button>
+
+      <!-- 2. Committed Budget -->
+      <div class="p-5 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs flex items-center space-x-4">
+        <div class="w-12 h-12 rounded-xl bg-amber-50 dark:bg-amber-900/30 text-amber-600 flex items-center justify-center shrink-0">
+          <FileText class="w-6 h-6" />
+        </div>
+        <div class="min-w-0 flex-1">
+          <p class="text-xs font-semibold uppercase tracking-wider text-slate-500 truncate">Terikat Kontrak</p>
+          <h3 class="text-2xl font-extrabold text-amber-600 dark:text-amber-400 tabular-nums tracking-tight">
+            {{ formatRupiah(budgetData.total_committed ?? budgetData.committed_budget) }}
+          </h3>
+          <p class="text-[11px] mt-1" :class="budgetData.is_commitment_rate_warning ? 'text-red-600 font-bold' : 'text-slate-500'">
+            Commitment Rate: {{ budgetData.commitment_rate }}%
+          </p>
+        </div>
+      </div>
+
+      <!-- 3. Actual Spending -->
+      <div class="p-5 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs flex items-center space-x-4">
+        <div class="w-12 h-12 rounded-xl bg-red-50 dark:bg-red-950/40 text-red-600 flex items-center justify-center shrink-0">
+          <TrendingUp class="w-6 h-6" />
+        </div>
+        <div class="min-w-0 flex-1">
+          <p class="text-xs font-semibold uppercase tracking-wider text-slate-500 truncate">Realisasi Kas (Actual)</p>
+          <h3 class="text-2xl font-extrabold text-slate-900 dark:text-white tabular-nums tracking-tight">
+            {{ formatRupiah(budgetData.total_actual ?? budgetData.actual_spending) }}
+          </h3>
+          <p class="text-[11px] text-slate-500 mt-1">Utilisasi: {{ budgetData.budget_utilization ?? budgetData.utilization_rate }}%</p>
+        </div>
+      </div>
+
+      <!-- 4. Remaining Budget -->
+      <div class="p-5 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs flex items-center space-x-4">
+        <div class="w-12 h-12 rounded-xl bg-emerald-50 dark:bg-emerald-950/30 text-emerald-600 flex items-center justify-center shrink-0">
+          <Wallet class="w-6 h-6" />
+        </div>
+        <div class="min-w-0 flex-1">
+          <p class="text-xs font-semibold uppercase tracking-wider text-slate-500 truncate">Sisa Anggaran</p>
+          <h3 class="text-2xl font-extrabold text-emerald-700 dark:text-emerald-400 tabular-nums tracking-tight">
+            {{ formatRupiah(budgetData.total_remaining ?? budgetData.remaining_budget) }}
+          </h3>
+          <p class="text-[11px] text-emerald-600 mt-1 font-medium">Sisa Pagu Tersedia Aktif</p>
+        </div>
+      </div>
     </div>
 
     <!-- Alert Overspend Warning -->
     <div
       v-if="budgetData?.is_commitment_rate_warning"
-      class="p-3.5 rounded-lg border border-red-300 dark:border-red-900 bg-red-50/70 dark:bg-red-950/40 text-red-900 dark:text-red-200 flex items-start gap-3"
+      class="p-4 rounded-2xl border border-red-300 dark:border-red-900 bg-red-50/70 dark:bg-red-950/40 text-red-900 dark:text-red-200 flex items-start gap-3 shadow-xs"
     >
-      <AlertTriangle class="w-4 h-4 text-[#E30613] shrink-0 mt-0.5" />
+      <AlertTriangle class="w-5 h-5 text-red-600 shrink-0 mt-0.5" />
       <div>
-        <h4 class="text-xs font-bold uppercase tracking-wider">Peringatan Dini: Commitment Rate {{ budgetData.commitment_rate }}% (&gt; 90%)</h4>
+        <h4 class="text-xs font-bold uppercase tracking-wider text-red-700 dark:text-red-300">Peringatan Dini: Commitment Rate {{ budgetData.commitment_rate }}% (&gt; 90%)</h4>
         <p class="text-xs text-red-800 dark:text-red-300 mt-0.5 leading-relaxed">
           Total komitmen kontrak dan realisasi aktual telah mengikat lebih dari 90% pagu yang disetujui. Mohon koordinasi dengan Manager Marketing sebelum menerbitkan PO atau komitmen baru.
         </p>
       </div>
     </div>
 
-    <!-- KARTU INDIKATOR ANGGARAN (KPI CARDS) -->
-    <div v-if="budgetData" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-      <!-- 1. Approved Budget -->
-      <div class="bg-white dark:bg-slate-900 rounded-lg p-4 border border-slate-200 dark:border-slate-800 shadow-2xs">
-        <div class="flex items-center justify-between text-slate-500 text-xs font-medium uppercase tracking-wider">
-          <span>Pagu Disetujui (Approved)</span>
-          <DollarSign class="w-4 h-4 text-slate-400" />
+    <!-- Two-Tier Filter & Toolbar -->
+    <div class="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">FILTER:</span>
+          <select
+            v-model="selectedYear"
+            @change="fetchBudgetOverview"
+            class="px-3 py-1.5 text-xs rounded-lg border border-slate-200 bg-slate-50 text-slate-800 font-medium cursor-pointer focus:outline-none focus:ring-1 focus:ring-red-600"
+          >
+            <option :value="2024">Tahun 2024</option>
+            <option :value="2025">Tahun 2025</option>
+            <option :value="2026">Tahun 2026</option>
+            <option :value="2027">Tahun 2027</option>
+          </select>
+          <select
+            v-model="selectedMediaType"
+            @change="fetchBudgetOverview"
+            class="px-3 py-1.5 text-xs rounded-lg border border-slate-200 bg-slate-50 text-slate-800 font-medium cursor-pointer focus:outline-none focus:ring-1 focus:ring-red-600"
+          >
+            <option value="">Semua Kanal Media</option>
+            <option v-for="m in mediaOptions" :key="m.value" :value="m.value">{{ m.label }}</option>
+          </select>
+          <select
+            v-model="selectedBranch"
+            @change="fetchBudgetOverview"
+            class="px-3 py-1.5 text-xs rounded-lg border border-slate-200 bg-slate-50 text-slate-800 font-medium cursor-pointer focus:outline-none focus:ring-1 focus:ring-red-600"
+          >
+            <option value="">Semua Cabang (Nasional)</option>
+            <option v-for="b in branches" :key="b.id" :value="b.id">{{ b.name }} ({{ b.code }})</option>
+          </select>
         </div>
-        <div class="text-2xl font-bold text-slate-900 dark:text-white tabular-nums tracking-tight mt-1">
-          {{ formatRupiah(budgetData.total_approved ?? budgetData.approved_budget) }}
-        </div>
-        <div class="text-[11px] text-slate-500 mt-2 pt-2 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between">
-          <span>Pagu Tahunan Resmi</span>
-          <span class="font-semibold text-slate-700 dark:text-slate-300">100%</span>
-        </div>
-      </div>
-
-      <!-- 2. Committed Budget -->
-      <div class="bg-white dark:bg-slate-900 rounded-lg p-4 border border-slate-200 dark:border-slate-800 shadow-2xs">
-        <div class="flex items-center justify-between text-slate-500 text-xs font-medium uppercase tracking-wider">
-          <span>Terikat Kontrak (Committed)</span>
-          <FileText class="w-4 h-4 text-slate-400" />
-        </div>
-        <div class="text-2xl font-bold text-slate-900 dark:text-white tabular-nums tracking-tight mt-1">
-          {{ formatRupiah(budgetData.total_committed ?? budgetData.committed_budget) }}
-        </div>
-        <div class="text-[11px] text-slate-500 mt-2 pt-2 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between">
-          <span>Commitment Rate:</span>
-          <strong :class="budgetData.is_commitment_rate_warning ? 'text-[#E30613]' : 'text-slate-800 dark:text-slate-200'">{{ budgetData.commitment_rate }}%</strong>
-        </div>
-      </div>
-
-      <!-- 3. Actual Spending -->
-      <div class="bg-white dark:bg-slate-900 rounded-lg p-4 border border-slate-200 dark:border-slate-800 shadow-2xs">
-        <div class="flex items-center justify-between text-slate-500 text-xs font-medium uppercase tracking-wider">
-          <span>Realisasi Kas (Actual)</span>
-          <TrendingUp class="w-4 h-4 text-slate-400" />
-        </div>
-        <div class="text-2xl font-bold text-slate-900 dark:text-white tabular-nums tracking-tight mt-1">
-          {{ formatRupiah(budgetData.total_actual ?? budgetData.actual_spending) }}
-        </div>
-        <div class="text-[11px] text-slate-500 mt-2 pt-2 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between">
-          <span>Utilisasi Anggaran:</span>
-          <strong class="text-slate-800 dark:text-slate-200 font-semibold">{{ budgetData.budget_utilization ?? budgetData.utilization_rate }}%</strong>
-        </div>
-      </div>
-
-      <!-- 4. Remaining Budget -->
-      <div class="bg-white dark:bg-slate-900 rounded-lg p-4 border border-slate-200 dark:border-slate-800 shadow-2xs">
-        <div class="flex items-center justify-between text-slate-500 text-xs font-medium uppercase tracking-wider">
-          <span>Sisa Anggaran (Remaining)</span>
-          <Wallet class="w-4 h-4 text-slate-400" />
-        </div>
-        <div class="text-2xl font-bold text-emerald-700 dark:text-emerald-400 tabular-nums tracking-tight mt-1">
-          {{ formatRupiah(budgetData.total_remaining ?? budgetData.remaining_budget) }}
-        </div>
-        <div class="text-[11px] text-slate-500 mt-2 pt-2 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between">
-          <span>Sisa Pagu Tersedia</span>
-          <span class="font-semibold text-emerald-600">Aktif</span>
+        <div class="flex items-center gap-2">
+          <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 bg-slate-50 px-2.5 py-1 rounded-lg border border-slate-200">
+            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+            Pagu Sinkron
+          </span>
         </div>
       </div>
     </div>
 
     <!-- PENGUNCIAN PERIODE REKONSILIASI FINANSIAL -->
-    <div class="bg-white dark:bg-slate-900 rounded-lg p-5 border border-slate-200 dark:border-slate-800 shadow-2xs space-y-4">
+    <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs p-5 space-y-4">
       <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 pb-3 border-b border-slate-100 dark:border-slate-800">
         <div>
           <h3 class="text-sm font-bold text-slate-900 dark:text-white uppercase tracking-wider flex items-center gap-2">
@@ -364,7 +358,7 @@ function formatRupiah(val: number) {
         <div
           v-for="(name, idx) in monthNames"
           :key="idx"
-          class="p-3.5 rounded-lg border text-xs transition shadow-2xs hover:shadow-xs"
+          class="p-3.5 rounded-xl border text-xs transition shadow-2xs hover:shadow-xs"
           :class="isMonthLocked(idx + 1)
             ? 'bg-slate-50 dark:bg-slate-800/80 border-slate-300 dark:border-slate-700 text-slate-800 dark:text-slate-200'
             : 'bg-emerald-50/40 dark:bg-emerald-950/20 border-emerald-200 dark:border-emerald-900/60 text-emerald-900 dark:text-emerald-200'"
@@ -387,7 +381,7 @@ function formatRupiah(val: number) {
             </span>
           </div>
 
-          <div class="pt-2 border-t border-neutral-200/60 dark:border-neutral-700 flex justify-end">
+          <div class="pt-2 border-t border-slate-200/60 dark:border-slate-700 flex justify-end">
             <button
               v-if="isMonthLocked(idx + 1)"
               @click="openUnlockPeriod(idx + 1)"
@@ -398,7 +392,7 @@ function formatRupiah(val: number) {
             <button
               v-else
               @click="openLockPeriod(idx + 1)"
-              class="text-[11px] font-bold text-slate-600 hover:text-[#E30613] hover:underline cursor-pointer"
+              class="text-[11px] font-bold text-slate-600 hover:text-red-600 hover:underline cursor-pointer"
             >
               Kunci Periode
             </button>
@@ -408,12 +402,19 @@ function formatRupiah(val: number) {
     </div>
 
     <!-- Breakdown by Media Type Table -->
-    <div class="bg-white dark:bg-slate-900 rounded-lg border border-slate-200 dark:border-slate-800 overflow-hidden shadow-2xs">
-      <div class="p-4 border-b border-slate-200 dark:border-slate-800 flex justify-between items-center">
-        <h2 class="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
-          <Layers class="w-5 h-5 text-[#E30613]" />
-          Rincian Alokasi Per Kanal Media (Tahun {{ selectedYear }})
-        </h2>
+    <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 overflow-hidden shadow-xs">
+      <div class="p-4 border-b border-slate-100 dark:border-slate-800 flex justify-between items-center">
+        <div class="flex items-center space-x-3">
+          <div class="w-8 h-8 rounded-lg bg-red-50 dark:bg-red-950/40 text-red-600 flex items-center justify-center">
+            <Layers class="w-4 h-4" />
+          </div>
+          <div>
+            <h2 class="text-sm font-bold text-slate-900 dark:text-white">
+              Rincian Alokasi Per Kanal Media (Tahun {{ selectedYear }})
+            </h2>
+            <p class="text-xs text-slate-500">Pagu approved, komitmen kontrak, dan realisasi per kanal</p>
+          </div>
+        </div>
       </div>
 
       <div v-if="loading" class="p-8 text-center text-slate-400">

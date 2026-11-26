@@ -38,6 +38,7 @@ import {
 } from 'lucide-vue-next'
 import { socmedApi } from '../../services/socmedApi'
 import { useAuthStore } from '../../stores/authStore'
+import PageHeader from '../../components/common/PageHeader.vue'
 
 const authStore = useAuthStore()
 const route = useRoute()
@@ -94,6 +95,21 @@ const pagination = reactive({
   total: 0,
   from: 0,
   to: 0,
+})
+
+const requestKpiStats = computed(() => {
+  const total = pagination.total || requests.value.length
+  let inProgress = 0
+  let inRevision = 0
+  let overdue = 0
+  
+  requests.value.forEach(r => {
+    if (r.status === 'proses') inProgress++
+    if (r.status === 'revisi') inRevision++
+    if (isOverdue(r)) overdue++
+  })
+
+  return { total, inProgress, inRevision, overdue }
 })
 
 // Modal Review & Ganti Status
@@ -494,52 +510,155 @@ onMounted(() => {
 
 <template>
   <div class="space-y-6 max-w-7xl mx-auto pb-12">
-    <!-- Header -->
-    <div class="bg-white dark:bg-slate-900 p-5 rounded-xl border border-slate-200/80 dark:border-slate-800 shadow-2xs flex flex-col md:flex-row md:items-center justify-between gap-4">
-      <div>
-        <div class="flex items-center space-x-2.5">
-          <div class="p-2 rounded-lg bg-red-50 dark:bg-red-950/40 text-red-600 dark:text-red-400">
-            <Layers class="w-5 h-5" />
-          </div>
-          <div>
-            <h1 class="text-xl font-bold text-slate-900 dark:text-white">
-              Manajemen Request &amp; Produksi Konten
-            </h1>
-            <p class="text-xs text-slate-500 dark:text-slate-400">
-              Workflow pengerjaan visual: Request Baru &rarr; Proses &rarr; Selesai &rarr; Revisi &rarr; Ready to Post
-            </p>
+    <!-- Top Page Header -->
+    <PageHeader
+      title="Manajemen Request &amp; Produksi Konten"
+      subtitle="Workflow visualitator &amp; editorial: Request Baru &rarr; Proses &rarr; Selesai &rarr; Revisi &rarr; Ready to Post"
+      :totalCount="pagination.total"
+      totalLabel="Request"
+    >
+      <template #actions>
+        <button
+          v-if="!authStore.isProductionTeam"
+          type="button"
+          @click="openTeamModal"
+          class="inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-50 text-xs font-semibold shadow-xs transition cursor-pointer"
+          title="Kelola Tim PIC Produksi"
+        >
+          <Users class="w-3.5 h-3.5 text-slate-500" />
+          <span>Kelola Tim PIC</span>
+        </button>
+      </template>
+
+      <template #right>
+        <button
+          @click="() => loadRequests()"
+          class="inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 text-slate-700 dark:text-slate-200 text-xs font-semibold transition cursor-pointer"
+          title="Segarkan Data"
+        >
+          <RotateCcw class="w-3.5 h-3.5" :class="{ 'animate-spin': loading }" />
+          <span>Segarkan</span>
+        </button>
+      </template>
+    </PageHeader>
+
+    <!-- KPI Metric Cards Grid -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <!-- Total Antrean Request -->
+      <div class="p-5 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs flex items-center space-x-4">
+        <div class="w-12 h-12 rounded-xl bg-red-50 dark:bg-red-950/40 text-red-600 dark:text-red-400 flex items-center justify-center shrink-0">
+          <Layers class="w-6 h-6" />
+        </div>
+        <div>
+          <div class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Total Request</div>
+          <div class="text-2xl font-extrabold text-slate-900 dark:text-white mt-0.5">{{ requestKpiStats.total }} <span class="text-xs font-normal text-slate-400">Item</span></div>
+          <div class="text-[11px] text-slate-500 mt-1">
+            <span>Seluruh antrean produksi aktif</span>
           </div>
         </div>
       </div>
 
-      <div class="flex items-center space-x-3">
-        <label class="flex items-center space-x-2 text-xs font-medium cursor-pointer p-2 rounded-lg border transition shadow-2xs" :class="filters.overdue_only ? 'bg-red-50 dark:bg-red-950/40 text-red-700 dark:text-red-300 border-red-200 dark:border-red-800' : 'bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700'">
-          <input type="checkbox" v-model="filters.overdue_only" @change="onFilterChange" class="rounded text-red-600 focus:ring-red-500" />
-          <span>Hanya Lewat Deadline</span>
-        </label>
+      <!-- Sedang Diproses -->
+      <div class="p-5 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs flex items-center space-x-4">
+        <div class="w-12 h-12 rounded-xl bg-blue-50 dark:bg-blue-950/40 text-blue-600 dark:text-blue-400 flex items-center justify-center shrink-0">
+          <Clock class="w-6 h-6" />
+        </div>
+        <div>
+          <div class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Sedang Diproses</div>
+          <div class="text-2xl font-extrabold text-slate-900 dark:text-white mt-0.5">{{ requestKpiStats.inProgress }} <span class="text-xs font-normal text-blue-600 font-bold">Proses</span></div>
+          <div class="text-[11px] text-slate-500 mt-1">
+            <span>Dikerjakan oleh Visualitator</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Perlu Revisi -->
+      <div class="p-5 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs flex items-center space-x-4">
+        <div class="w-12 h-12 rounded-xl bg-amber-50 dark:bg-amber-950/40 text-amber-600 dark:text-amber-400 flex items-center justify-center shrink-0">
+          <RotateCcw class="w-6 h-6" />
+        </div>
+        <div>
+          <div class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Perlu Revisi</div>
+          <div class="text-2xl font-extrabold text-slate-900 dark:text-white mt-0.5">{{ requestKpiStats.inRevision }} <span class="text-xs font-normal text-amber-600 font-bold">Catatan</span></div>
+          <div class="text-[11px] text-slate-500 mt-1">
+            <span>Menunggu feedback tim kreatif</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Lewat Deadline (Overdue) -->
+      <div class="p-5 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs flex items-center space-x-4">
+        <div class="w-12 h-12 rounded-xl bg-rose-50 dark:bg-rose-950/40 text-rose-600 dark:text-rose-400 flex items-center justify-center shrink-0">
+          <AlertTriangle class="w-6 h-6" />
+        </div>
+        <div>
+          <div class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Lewat Deadline</div>
+          <div class="text-2xl font-extrabold text-slate-900 dark:text-white mt-0.5" :class="requestKpiStats.overdue > 0 ? 'text-rose-600' : ''">{{ requestKpiStats.overdue }} <span class="text-xs font-normal text-slate-400">Overdue</span></div>
+          <div class="text-[11px] text-slate-500 mt-1">
+            <span v-if="requestKpiStats.overdue > 0" class="text-rose-600 font-bold">Perlu eskalasi prioritas</span>
+            <span v-else class="text-emerald-700 font-semibold">Semua SLA terpenuhi</span>
+          </div>
+        </div>
       </div>
     </div>
 
-    <!-- Filters Bar & View Mode Toggle -->
-    <div class="bg-white dark:bg-slate-900 p-4 rounded-xl border border-slate-200/80 dark:border-slate-800 shadow-2xs flex flex-wrap items-center justify-between gap-3">
-      <div class="flex flex-wrap items-center gap-3 flex-1">
+    <!-- Filter & Toolbar Bar -->
+    <div class="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs space-y-3">
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-3">
         <!-- Search Input -->
-        <div class="relative flex-1 min-w-[220px]">
-          <Search class="w-3.5 h-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
+        <div class="relative w-full sm:w-80">
+          <Search class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
           <input
             v-model="filters.search"
             @input="handleSearchInput"
             type="text"
             placeholder="Cari brief, judul, atau target..."
-            class="w-full bg-slate-50 dark:bg-slate-800 text-xs pl-8 pr-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 focus:outline-hidden focus:border-red-500 text-slate-800 dark:text-slate-200"
+            class="w-full bg-slate-50 dark:bg-slate-800 text-xs pl-9 pr-4 py-2 rounded-xl border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-1 focus:ring-red-500 text-slate-800 dark:text-slate-100 placeholder:text-slate-400"
           />
         </div>
+
+        <div class="flex items-center space-x-2">
+          <!-- Overdue Checkbox Pill -->
+          <label class="flex items-center space-x-2 text-xs font-medium cursor-pointer px-3 py-1.5 rounded-lg border transition" :class="filters.overdue_only ? 'bg-red-50 dark:bg-red-950/40 text-red-700 dark:text-red-300 border-red-200 dark:border-red-800' : 'bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700'">
+            <input type="checkbox" v-model="filters.overdue_only" @change="onFilterChange" class="rounded text-red-600 focus:ring-red-500" />
+            <span>Hanya Lewat Deadline</span>
+          </label>
+
+          <!-- View Switcher (Table vs Grid) -->
+          <div class="flex items-center bg-slate-100 dark:bg-slate-800 p-1 rounded-xl border border-slate-200/80 dark:border-slate-700">
+            <button
+              type="button"
+              @click="viewMode = 'table'"
+              :class="viewMode === 'table' ? 'bg-white dark:bg-slate-700 text-[#E30613] shadow-xs' : 'text-slate-500 hover:text-slate-800 dark:hover:text-slate-200'"
+              class="px-2.5 py-1.5 rounded-lg text-xs font-semibold flex items-center space-x-1.5 transition cursor-pointer"
+              title="Tampilan Tabel"
+            >
+              <TableIcon class="w-3.5 h-3.5" />
+              <span>Tabel</span>
+            </button>
+            <button
+              type="button"
+              @click="viewMode = 'grid'"
+              :class="viewMode === 'grid' ? 'bg-white dark:bg-slate-700 text-[#E30613] shadow-xs' : 'text-slate-500 hover:text-slate-800 dark:hover:text-slate-200'"
+              class="px-2.5 py-1.5 rounded-lg text-xs font-semibold flex items-center space-x-1.5 transition cursor-pointer"
+              title="Tampilan Kartu / Grid"
+            >
+              <LayoutGrid class="w-3.5 h-3.5" />
+              <span>Kartu</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Second Line: Dropdowns with "FILTER:" prefix -->
+      <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-slate-100 dark:border-slate-800 text-xs">
+        <span class="text-xs font-bold text-slate-400 uppercase tracking-wider mr-1">FILTER:</span>
 
         <!-- Platform Filter -->
         <select
           v-model="filters.platform"
           @change="onFilterChange"
-          class="bg-slate-50 dark:bg-slate-800 text-xs px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 focus:outline-hidden text-slate-700 dark:text-slate-200"
+          class="bg-slate-50 dark:bg-slate-800 text-xs px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 font-medium"
         >
           <option value="all">Semua Platform</option>
           <option value="instagram">Instagram</option>
@@ -547,11 +666,11 @@ onMounted(() => {
           <option value="youtube">YouTube</option>
         </select>
 
-        <!-- Akun Filter (Multi-Akun) -->
+        <!-- Akun Filter -->
         <select
           v-model="filters.account_id"
           @change="onFilterChange"
-          class="bg-slate-50 dark:bg-slate-800 text-xs px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 focus:outline-hidden text-slate-700 dark:text-slate-200"
+          class="bg-slate-50 dark:bg-slate-800 text-xs px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 font-medium"
         >
           <option value="all">Semua Akun Sosmed</option>
           <option v-for="acc in accounts" :key="acc.id" :value="acc.id">
@@ -563,7 +682,7 @@ onMounted(() => {
         <select
           v-model="filters.status"
           @change="onFilterChange"
-          class="bg-slate-50 dark:bg-slate-800 text-xs px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 focus:outline-hidden text-slate-700 dark:text-slate-200"
+          class="bg-slate-50 dark:bg-slate-800 text-xs px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 font-medium"
         >
           <option value="all">Semua Status Workflow</option>
           <option value="request_baru">Request Baru</option>
@@ -579,8 +698,8 @@ onMounted(() => {
         <select
           v-model="filters.per_page"
           @change="onFilterChange"
-          class="bg-slate-50 dark:bg-slate-800 text-xs px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 focus:outline-hidden text-slate-700 dark:text-slate-200"
-          title="Jumlah data per halaman"
+          class="bg-slate-50 dark:bg-slate-800 text-xs px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 font-medium"
+          title="Jumlah baris per halaman"
         >
           <option :value="10">10 baris</option>
           <option :value="15">15 baris</option>
@@ -588,50 +707,24 @@ onMounted(() => {
           <option :value="50">50 baris</option>
         </select>
       </div>
-
-      <div class="flex items-center space-x-2">
-        <!-- Tombol Kelola Tim PIC (Hanya untuk non-tim produksi) -->
-        <button
-          v-if="!authStore.isProductionTeam"
-          type="button"
-          @click="openTeamModal"
-          class="px-3 py-2 rounded-xl text-xs font-semibold border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-700/60 flex items-center space-x-1.5 transition shadow-xs"
-          title="Kelola Daftar Anggota Tim PIC Produksi"
-        >
-          <Users class="w-3.5 h-3.5 text-slate-500" />
-          <span>Kelola Tim PIC</span>
-        </button>
-
-        <!-- View Switcher (Table vs Grid) -->
-        <div class="flex items-center bg-slate-100 dark:bg-slate-800 p-1 rounded-xl border border-slate-200/80 dark:border-slate-700">
-        <button
-          type="button"
-          @click="viewMode = 'table'"
-          :class="viewMode === 'table' ? 'bg-white dark:bg-slate-700 text-[#E30613] shadow-xs' : 'text-slate-500 hover:text-slate-800 dark:hover:text-slate-200'"
-          class="px-2.5 py-1.5 rounded-lg text-xs font-semibold flex items-center space-x-1.5 transition"
-          title="Tampilan Tabel"
-        >
-          <TableIcon class="w-4 h-4" />
-          <span>Tabel</span>
-        </button>
-        <button
-          type="button"
-          @click="viewMode = 'grid'"
-          :class="viewMode === 'grid' ? 'bg-white dark:bg-slate-700 text-[#E30613] shadow-xs' : 'text-slate-500 hover:text-slate-800 dark:hover:text-slate-200'"
-          class="px-2.5 py-1.5 rounded-lg text-xs font-semibold flex items-center space-x-1.5 transition"
-          title="Tampilan Kartu / Grid"
-        >
-          <LayoutGrid class="w-4 h-4" />
-          <span>Kartu</span>
-        </button>
-      </div>
-      </div>
     </div>
 
     <!-- ============================================================= -->
     <!-- 1. TAMPILAN TABEL (PRIMARY VIEW DENGAN STATUS DROPDOWN) -->
     <!-- ============================================================= -->
-    <div v-if="viewMode === 'table'" class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-xl shadow-2xs overflow-hidden">
+    <div v-if="viewMode === 'table'" class="bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 rounded-2xl shadow-xs overflow-hidden">
+      <!-- Card Header -->
+      <div class="p-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
+        <div class="flex items-center space-x-3">
+          <div class="w-8 h-8 rounded-lg bg-red-50 dark:bg-red-950/40 text-red-600 flex items-center justify-center shrink-0">
+            <Layers class="w-4 h-4" />
+          </div>
+          <div>
+            <h3 class="text-sm font-bold text-slate-900 dark:text-white">Daftar Request Produksi Konten</h3>
+            <p class="text-[11px] text-slate-500">Antrean pengerjaan visual visualitator, brief kreatif, dan status approval</p>
+          </div>
+        </div>
+      </div>
       <div class="overflow-x-auto min-h-[300px]">
         <table class="w-full text-left border-collapse text-xs">
           <thead class="bg-slate-50/80 dark:bg-slate-800/80 border-b border-slate-200/80 dark:border-slate-800 text-slate-600 dark:text-slate-300 select-none">

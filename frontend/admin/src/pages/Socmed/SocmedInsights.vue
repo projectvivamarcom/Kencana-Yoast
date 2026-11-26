@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, reactive, onMounted, watch } from 'vue'
+import { ref, reactive, onMounted, watch, computed } from 'vue'
 import {
   TrendingUp,
   Clock,
@@ -20,10 +20,13 @@ import {
   ChevronRight,
   ChevronsLeft,
   ChevronsRight,
-  Download
+  Download,
+  RotateCcw,
+  Layers
 } from 'lucide-vue-next'
 import { socmedApi } from '../../services/socmedApi'
 import * as XLSX from 'xlsx'
+import PageHeader from '../../components/common/PageHeader.vue'
 
 const loading = ref(true)
 const posts = ref<any[]>([])
@@ -44,6 +47,22 @@ const pagination = reactive({
   from: 0,
   to: 0,
   per_page: 15,
+})
+
+const insightsKpiStats = computed(() => {
+  const total = pagination.total || posts.value.length
+  let activeTracking = 0
+  let totalViews = 0
+  let avgErSum = 0
+
+  posts.value.forEach(p => {
+    if (p.tracking_status === 'active') activeTracking++
+    totalViews += Number(p.views) || 0
+    avgErSum += Number(p.engagement_rate) || 0
+  })
+
+  const avgEr = posts.value.length > 0 ? (avgErSum / posts.value.length).toFixed(2) : '0.00'
+  return { total, activeTracking, totalViews, avgEr }
 })
 
 // Modal Detail Insight & Growth Chart
@@ -207,90 +226,167 @@ onMounted(() => {
 
 <template>
   <div class="space-y-6 max-w-7xl mx-auto pb-12">
-    <!-- Header -->
-    <div class="bg-white dark:bg-slate-900 p-5 rounded-xl border border-slate-200/80 dark:border-slate-800 shadow-2xs flex flex-col md:flex-row md:items-center justify-between gap-4">
-      <div>
-        <div class="flex items-center space-x-2.5">
-          <div class="p-2.5 rounded-xl bg-rose-50 dark:bg-rose-950/40 text-rose-600 dark:text-rose-400">
-            <TrendingUp class="w-6 h-6" />
-          </div>
-          <div>
-            <h1 class="text-xl font-bold text-slate-900 dark:text-white">
-              Insight &amp; Pelacakan Konten Otomatis 7 Hari
-            </h1>
-            <p class="text-xs text-slate-500 dark:text-slate-400">
-              Pengambilan metrik performa berkala selama tepat 7 &times; 24 jam (UTC/WIB) dan dikunci otomatis setelah snapshot final
-            </p>
+    <!-- Top Page Header -->
+    <PageHeader
+      title="Insight &amp; Pelacakan Konten Otomatis 7 Hari"
+      subtitle="Pengambilan metrik performa berkala selama tepat 7 x 24 jam (UTC/WIB) dan dikunci otomatis setelah snapshot final"
+      :totalCount="pagination.total || posts.length"
+      totalLabel="Post"
+    >
+      <template #actions>
+        <button
+          @click="exportQuickExcel"
+          class="inline-flex items-center space-x-1.5 px-3.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-xs transition cursor-pointer"
+          title="Download rekapan metriks insight ke Excel"
+        >
+          <Download class="w-3.5 h-3.5" />
+          <span>Ekspor Excel</span>
+        </button>
+      </template>
+
+      <template #right>
+        <button
+          @click="loadPosts"
+          class="inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 text-slate-700 dark:text-slate-200 text-xs font-semibold transition cursor-pointer"
+          title="Segarkan Data"
+        >
+          <RotateCcw class="w-3.5 h-3.5" :class="{ 'animate-spin': loading }" />
+          <span>Segarkan</span>
+        </button>
+      </template>
+    </PageHeader>
+
+    <!-- KPI Metric Cards Grid -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <!-- Total Postingan -->
+      <div class="p-5 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs flex items-center space-x-4">
+        <div class="w-12 h-12 rounded-xl bg-red-50 dark:bg-red-950/40 text-red-600 dark:text-red-400 flex items-center justify-center shrink-0">
+          <Layers class="w-6 h-6" />
+        </div>
+        <div>
+          <div class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Total Postingan</div>
+          <div class="text-2xl font-extrabold text-slate-900 dark:text-white mt-0.5">{{ insightsKpiStats.total }} <span class="text-xs font-normal text-slate-400">Konten</span></div>
+          <div class="text-[11px] text-slate-500 mt-1">
+            <span>Seluruh konten terlacak</span>
           </div>
         </div>
       </div>
 
-      <!-- Formula Notice Badge -->
-      <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200/80 dark:border-slate-700 text-xs">
-        <span class="text-slate-400 block text-[10px] uppercase font-bold tracking-wider">Rumus Engagement Rate Resmi:</span>
-        <span class="font-mono font-bold text-slate-800 dark:text-slate-200">
-          ER = (Likes + Comments + Shares + Saves) ÷ Views &times; 100%
-        </span>
+      <!-- Tracking Aktif 7 Hari -->
+      <div class="p-5 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs flex items-center space-x-4">
+        <div class="w-12 h-12 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
+          <Clock class="w-6 h-6" />
+        </div>
+        <div>
+          <div class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Tracking Aktif 7 Hari</div>
+          <div class="text-2xl font-extrabold text-slate-900 dark:text-white mt-0.5">{{ insightsKpiStats.activeTracking }} <span class="text-xs font-normal text-emerald-600 font-bold">Aktif</span></div>
+          <div class="text-[11px] text-slate-500 mt-1">
+            <span>Snapshot otomatis tiap 1-6 jam</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Total Views -->
+      <div class="p-5 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs flex items-center space-x-4">
+        <div class="w-12 h-12 rounded-xl bg-blue-50 dark:bg-blue-950/40 text-blue-600 dark:text-blue-400 flex items-center justify-center shrink-0">
+          <TrendingUp class="w-6 h-6" />
+        </div>
+        <div>
+          <div class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Total Penayangan</div>
+          <div class="text-2xl font-extrabold text-slate-900 dark:text-white mt-0.5">{{ formatNumber(insightsKpiStats.totalViews) }}</div>
+          <div class="text-[11px] text-slate-500 mt-1">
+            <span>Akumulasi views organik &amp; paid</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Rata-rata ER -->
+      <div class="p-5 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs flex items-center space-x-4">
+        <div class="w-12 h-12 rounded-xl bg-amber-50 dark:bg-amber-950/40 text-amber-600 dark:text-amber-400 flex items-center justify-center shrink-0">
+          <Award class="w-6 h-6" />
+        </div>
+        <div>
+          <div class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Rata-rata ER</div>
+          <div class="text-2xl font-extrabold text-slate-900 dark:text-white mt-0.5 text-rose-600">{{ insightsKpiStats.avgEr }}%</div>
+          <div class="text-[11px] text-slate-500 mt-1">
+            <span>Standar optimal industri > 3%</span>
+          </div>
+        </div>
       </div>
     </div>
 
-    <!-- Filters Bar -->
-    <div class="bg-white dark:bg-slate-900 p-4 rounded-xl border border-slate-200/80 dark:border-slate-800 shadow-2xs flex flex-wrap items-center gap-3">
-      <div class="relative flex-1 min-w-[220px]">
-        <Search class="w-3.5 h-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
-        <input
-          v-model="filters.search"
-          @input="loadPosts"
-          type="text"
-          placeholder="Cari judul postingan..."
-          class="w-full bg-slate-50 dark:bg-slate-800 text-xs pl-8 pr-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200 focus:outline-hidden"
-        />
+    <!-- Filter & Toolbar Bar -->
+    <div class="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs space-y-3">
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-3">
+        <!-- Search Input -->
+        <div class="relative w-full sm:w-80">
+          <Search class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+          <input
+            v-model="filters.search"
+            @input="loadPosts"
+            type="text"
+            placeholder="Cari judul postingan..."
+            class="w-full bg-slate-50 dark:bg-slate-800 text-xs pl-9 pr-4 py-2 rounded-xl border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-1 focus:ring-red-500 text-slate-800 dark:text-slate-100 placeholder:text-slate-400"
+          />
+        </div>
+
+        <div class="text-xs font-mono text-slate-400 bg-slate-50 dark:bg-slate-800 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700">
+          ER = (Likes + Comments + Shares + Saves) ÷ Views &times; 100%
+        </div>
       </div>
 
-      <select
-        v-model="filters.platform"
-        @change="loadPosts"
-        class="bg-slate-50 dark:bg-slate-800 text-xs px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 focus:outline-hidden cursor-pointer"
-      >
-        <option value="all">Semua Platform</option>
-        <option value="instagram">Instagram</option>
-        <option value="tiktok">TikTok</option>
-        <option value="youtube">YouTube</option>
-      </select>
+      <!-- Second Line: Dropdowns with "FILTER:" prefix -->
+      <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-slate-100 dark:border-slate-800 text-xs">
+        <span class="text-xs font-bold text-slate-400 uppercase tracking-wider mr-1">FILTER:</span>
 
-      <select
-        v-model="filters.account_id"
-        @change="loadPosts"
-        class="bg-slate-50 dark:bg-slate-800 text-xs px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 focus:outline-hidden"
-      >
-        <option value="all">Semua Akun Sosmed</option>
-        <option v-for="acc in accounts" :key="acc.id" :value="acc.id">
-          {{ acc.account_name }} ({{ acc.account_handle }})
-        </option>
-      </select>
+        <select
+          v-model="filters.platform"
+          @change="loadPosts"
+          class="bg-slate-50 dark:bg-slate-800 text-xs px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 font-medium"
+        >
+          <option value="all">Semua Platform</option>
+          <option value="instagram">Instagram</option>
+          <option value="tiktok">TikTok</option>
+          <option value="youtube">YouTube</option>
+        </select>
 
-      <select
-        v-model="filters.tracking_status"
-        @change="loadPosts"
-        class="bg-slate-50 dark:bg-slate-800 text-xs px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 focus:outline-hidden"
-      >
-        <option value="all">Semua Status Tracking</option>
-        <option value="active">Sedang Aktif (7 Hari)</option>
-        <option value="completed">Tracking Selesai (Final Terkunci)</option>
-      </select>
+        <select
+          v-model="filters.account_id"
+          @change="loadPosts"
+          class="bg-slate-50 dark:bg-slate-800 text-xs px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 font-medium"
+        >
+          <option value="all">Semua Akun Sosmed</option>
+          <option v-for="acc in accounts" :key="acc.id" :value="acc.id">
+            {{ acc.account_name }} ({{ acc.account_handle }})
+          </option>
+        </select>
 
-      <button
-        @click="exportQuickExcel"
-        class="flex items-center space-x-1.5 bg-emerald-600 hover:bg-emerald-700 text-white px-3.5 py-2 rounded-xl text-xs font-semibold shadow-xs transition cursor-pointer"
-        title="Download rekapan metriks insight ke Excel"
-      >
-        <Download class="w-3.5 h-3.5" />
-        <span>Export Excel</span>
-      </button>
+        <select
+          v-model="filters.tracking_status"
+          @change="loadPosts"
+          class="bg-slate-50 dark:bg-slate-800 text-xs px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 font-medium"
+        >
+          <option value="all">Semua Status Tracking</option>
+          <option value="active">Sedang Aktif (7 Hari)</option>
+          <option value="completed">Tracking Selesai (Final Terkunci)</option>
+        </select>
+      </div>
     </div>
 
     <!-- Table of Published Posts -->
-    <div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200/80 dark:border-slate-800 shadow-2xs overflow-hidden">
+    <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs overflow-hidden">
+      <!-- Card Header -->
+      <div class="p-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
+        <div class="flex items-center space-x-3">
+          <div class="w-8 h-8 rounded-lg bg-red-50 dark:bg-red-950/40 text-red-600 flex items-center justify-center shrink-0">
+            <TrendingUp class="w-4 h-4" />
+          </div>
+          <div>
+            <h3 class="text-sm font-bold text-slate-900 dark:text-white">Daftar Konten Terlacak (Siklus 7 Hari)</h3>
+            <p class="text-[11px] text-slate-500">Hasil pelacakan otomatis per jam, snapshot performa, dan rasio interaksi audiens</p>
+          </div>
+        </div>
+      </div>
       <div v-if="loading" class="p-12 text-center text-xs text-slate-400">
         Memuat data tracking insight...
       </div>

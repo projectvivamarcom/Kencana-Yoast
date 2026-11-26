@@ -18,6 +18,7 @@ import {
 import { budgetApi } from '../../services/budgetApi'
 import type { BudgetInvoice } from '../../types/budget'
 import ExcelJS from 'exceljs'
+import PageHeader from '../../components/common/PageHeader.vue'
 
 const currentYear = new Date().getFullYear()
 const selectedYear = ref<number>(currentYear)
@@ -360,34 +361,78 @@ function printReport() {
 
 <template>
   <div class="space-y-6 pb-12 print:p-0">
-    <!-- Header -->
-    <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 bg-white dark:bg-slate-900 p-5 rounded-xl border border-slate-200/80 dark:border-slate-800 shadow-2xs print:hidden">
-      <div class="flex items-center gap-3">
-        <div class="p-2.5 bg-red-50 text-red-600 dark:bg-red-950/40 dark:text-red-400 rounded-lg">
-          <FileSpreadsheet class="w-5 h-5" />
-        </div>
-        <div>
-          <h1 class="text-xl font-bold tracking-tight text-slate-900 dark:text-white">Laporan & Rekapitulasi Budget</h1>
-          <p class="text-xs text-slate-500 dark:text-slate-400">Rangkuman komprehensif tagihan, perhitungan pajak, dan realisasi anggaran marketing</p>
+    <!-- Top Page Header -->
+    <PageHeader
+      title="Laporan & Rekapitulasi Budget"
+      subtitle="Rangkuman komprehensif tagihan, perhitungan pajak, dan realisasi anggaran marketing"
+      :totalCount="filteredInvoices.length"
+      totalLabel="Total Tagihan"
+      class="print:hidden"
+    >
+      <template #actions>
+        <button
+          @click="exportExcel"
+          :disabled="!filteredInvoices.length"
+          class="inline-flex items-center space-x-1.5 px-3.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-xs transition-colors cursor-pointer disabled:opacity-50"
+          title="Export Laporan Rekap ke File Excel (.xlsx)"
+        >
+          <FileSpreadsheet class="w-4 h-4" />
+          <span>Ekspor Excel</span>
+        </button>
+      </template>
+
+      <template #right>
+        <button
+          @click="printReport"
+          class="inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-750 text-slate-700 dark:text-slate-200 text-xs font-semibold transition-colors cursor-pointer"
+        >
+          <Printer class="w-3.5 h-3.5" />
+          <span>Cetak</span>
+        </button>
+
+        <button
+          @click="loadData"
+          :disabled="loading"
+          class="inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-750 text-slate-700 dark:text-slate-200 text-xs font-semibold transition-colors cursor-pointer disabled:opacity-50"
+          title="Segarkan data"
+        >
+          <RefreshCw class="w-3.5 h-3.5" :class="{ 'animate-spin': loading }" />
+          <span>Segarkan</span>
+        </button>
+      </template>
+    </PageHeader>
+
+    <!-- Filter & Toolbar Bar -->
+    <div class="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs space-y-3 print:hidden">
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-3">
+        <!-- Search Input -->
+        <div class="relative w-full sm:w-80">
+          <Search class="w-4 h-4 text-slate-400 absolute left-3.5 top-3" />
+          <input
+            v-model="searchQuery"
+            type="text"
+            placeholder="Cari invoice, program, atau vendor..."
+            class="w-full pl-9 pr-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800 focus:bg-white dark:focus:bg-slate-850 focus:border-red-500 outline-hidden text-xs text-slate-800 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500"
+          />
         </div>
       </div>
 
-      <div class="flex flex-wrap items-center gap-2.5">
+      <!-- Secondary Filters -->
+      <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-slate-100 dark:border-slate-800 text-xs">
+        <span class="text-slate-400 font-semibold text-[11px] uppercase tracking-wider mr-1">Filter:</span>
+
         <!-- Year filter -->
-        <div class="relative">
-          <select
-            v-model="selectedYear"
-            class="appearance-none pl-3 pr-8 py-2 text-sm font-semibold rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-red-500"
-          >
-            <option v-for="y in yearOptions" :key="y" :value="y">Tahun {{ y }}</option>
-          </select>
-          <Calendar class="w-4 h-4 text-slate-400 absolute right-2.5 top-2.5 pointer-events-none" />
-        </div>
+        <select
+          v-model="selectedYear"
+          class="px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 font-medium outline-hidden focus:border-red-500"
+        >
+          <option v-for="y in yearOptions" :key="y" :value="y">Tahun Anggaran {{ y }}</option>
+        </select>
 
         <!-- Category filter -->
         <select
           v-model="selectedCategory"
-          class="py-2 px-3 text-sm font-medium rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-red-500"
+          class="px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 font-medium outline-hidden focus:border-red-500"
         >
           <option value="">Semua Divisi</option>
           <option value="ATL">ATL (Above The Line)</option>
@@ -398,41 +443,13 @@ function printReport() {
         <!-- Status filter -->
         <select
           v-model="selectedStatus"
-          class="py-2 px-3 text-sm font-medium rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-red-500"
+          class="px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 font-medium outline-hidden focus:border-red-500"
         >
           <option value="">Semua Status</option>
           <option value="Unpaid">Belum Dibayar</option>
           <option value="Partially Paid">Dibayar Sebagian</option>
           <option value="Paid">Lunas</option>
         </select>
-
-        <button
-          @click="loadData"
-          :disabled="loading"
-          class="p-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-50 transition-colors"
-          title="Segarkan"
-        >
-          <RefreshCw :class="['w-4 h-4', { 'animate-spin': loading }]" />
-        </button>
-
-        <!-- Print Button -->
-        <button
-          @click="printReport"
-          class="inline-flex items-center gap-1.5 px-3 py-2 text-sm font-medium rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-50 transition-colors"
-        >
-          <Printer class="w-4 h-4" />
-          <span>Cetak</span>
-        </button>
-
-        <!-- Export Excel (.xlsx) Button -->
-        <button
-          @click="exportExcel"
-          :disabled="!filteredInvoices.length"
-          class="inline-flex items-center gap-1.5 px-3.5 py-2 text-sm font-semibold rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white transition-colors shadow-sm disabled:opacity-50"
-        >
-          <FileSpreadsheet class="w-4 h-4" />
-          <span>Export Excel (.xlsx)</span>
-        </button>
       </div>
     </div>
 

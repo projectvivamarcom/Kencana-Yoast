@@ -16,6 +16,7 @@ import {
   AlertCircle
 } from 'lucide-vue-next'
 import { socmedApi } from '../../services/socmedApi'
+import PageHeader from '../../components/common/PageHeader.vue'
 
 const currentYear = ref(new Date().getFullYear())
 const currentMonth = ref(new Date().getMonth()) // 0 - 11
@@ -209,54 +210,53 @@ onMounted(() => {
 
 <template>
   <div class="space-y-6 max-w-7xl mx-auto pb-12">
-    <!-- Header -->
-    <div class="bg-white dark:bg-slate-900 p-5 rounded-xl border border-slate-200/80 dark:border-slate-800 shadow-2xs flex flex-col md:flex-row md:items-center justify-between gap-4">
-      <div>
-        <div class="flex items-center space-x-2.5">
-          <div class="p-2 rounded-lg bg-red-50 dark:bg-red-950/40 text-red-600 dark:text-red-400">
-            <CalendarIcon class="w-5 h-5" />
-          </div>
-          <div>
-            <h1 class="text-xl font-bold text-slate-900 dark:text-white">
-              Kalender Konten Sosial Media
-            </h1>
-            <p class="text-xs text-slate-500 dark:text-slate-400">
-              Jadwal rencana posting, deadline produksi tim, dan agenda kolaborasi bulanan
-            </p>
-          </div>
-        </div>
-      </div>
+    <!-- Top Page Header -->
+    <PageHeader
+      title="Kalender Konten Sosial Media"
+      subtitle="Jadwal rencana posting, deadline produksi tim, dan agenda kolaborasi bulanan"
+      :totalCount="calendarEvents.length"
+      totalLabel="Agenda"
+    >
+      <template #actions>
+        <router-link
+          to="/socmed/planning"
+          class="inline-flex items-center space-x-1.5 px-3.5 py-1.5 rounded-lg bg-red-600 hover:bg-red-700 text-white text-xs font-bold shadow-xs transition cursor-pointer"
+        >
+          <Plus class="w-4 h-4" />
+          <span>Buat Jadwal Lengkap</span>
+        </router-link>
+      </template>
 
-      <div class="flex flex-wrap items-center gap-2.5">
+      <template #right>
         <!-- Month Navigator -->
-        <div class="flex items-center space-x-1.5 bg-slate-50 dark:bg-slate-800 p-1 rounded-lg border border-slate-200/80 dark:border-slate-700">
-          <button @click="prevMonth" class="p-1 rounded-md hover:bg-white dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 transition" title="Bulan Sebelumnya">
+        <div class="flex items-center space-x-1.5 bg-white dark:bg-slate-800 p-1 rounded-lg border border-slate-200 dark:border-slate-700 text-xs">
+          <button @click="prevMonth" class="p-1 rounded-md hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 transition" title="Bulan Sebelumnya">
             <ChevronLeft class="w-3.5 h-3.5" />
           </button>
           <span class="text-xs font-bold px-2 text-slate-800 dark:text-slate-200 min-w-[120px] text-center select-none">
             {{ currentMonthLabel }}
           </span>
-          <button @click="nextMonth" class="p-1 rounded-md hover:bg-white dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 transition" title="Bulan Berikutnya">
+          <button @click="nextMonth" class="p-1 rounded-md hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 transition" title="Bulan Berikutnya">
             <ChevronRight class="w-3.5 h-3.5" />
           </button>
         </div>
 
         <button
           @click="jumpToToday"
-          class="px-3 py-1.5 bg-slate-50 hover:bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 rounded-lg text-xs font-medium border border-slate-200 dark:border-slate-700 transition shadow-2xs cursor-pointer"
+          class="px-3 py-1.5 bg-white hover:bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-300 rounded-lg text-xs font-semibold border border-slate-200 dark:border-slate-700 transition shadow-xs cursor-pointer"
         >
           Hari Ini
         </button>
 
-        <router-link
-          to="/socmed/planning"
-          class="flex items-center space-x-1.5 bg-[#E30613] hover:bg-[#c90510] text-white px-3.5 py-1.5 rounded-lg text-xs font-medium shadow-2xs transition cursor-pointer"
+        <button
+          @click="loadCalendar"
+          class="inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 text-slate-700 dark:text-slate-200 text-xs font-semibold transition cursor-pointer"
+          title="Segarkan Data"
         >
-          <Plus class="w-3.5 h-3.5" />
-          <span>+ Buat Jadwal Lengkap</span>
-        </router-link>
-      </div>
-    </div>
+          <span>Segarkan</span>
+        </button>
+      </template>
+    </PageHeader>
 
     <!-- Filter Bar & Legend -->
     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs bg-white dark:bg-slate-900 p-4 rounded-xl border border-slate-200/80 dark:border-slate-800 shadow-2xs">

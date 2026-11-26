@@ -13,8 +13,12 @@ import {
   X,
   Trash2,
   Edit,
-  Eye
+  Eye,
+  Wallet,
+  RotateCcw,
+  Award
 } from 'lucide-vue-next'
+import PageHeader from '../../../components/common/PageHeader.vue'
 import { nmccService } from '../../../services/nmccService'
 
 const loading = ref(true)
@@ -212,73 +216,109 @@ onMounted(() => {
 <template>
   <div class="space-y-5 text-sm font-sans text-slate-800 dark:text-slate-100">
 
-    <!-- HEADER & ACTION -->
-    <div class="bg-white dark:bg-slate-900 rounded-lg border border-slate-200 dark:border-slate-800 p-5 shadow-2xs">
-      <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
-        <div>
-          <div class="flex items-center gap-2 text-xs text-slate-500 mb-1">
-            <span class="font-semibold text-slate-700 dark:text-slate-300">Hubungan Media &amp; PR</span>
-            <span>&bull;</span>
-            <span>Portal Berita Online</span>
-          </div>
-          <h1 class="text-xl font-bold text-slate-900 dark:text-white tracking-tight">
-            Monitoring Publikasi Portal Berita &amp; Artikel
-          </h1>
-          <p class="text-xs text-slate-500 mt-1">
-            Pantau artikel siaran pers (Press Release), advertorial, skor DA/DR portal, kualitas backlink SEO, dan bukti tayang media online.
-          </p>
-        </div>
-
+    <!-- Top Page Header -->
+    <PageHeader
+      title="Monitoring Publikasi Portal Berita & Artikel"
+      subtitle="Pantau artikel siaran pers (Press Release), advertorial, skor DA/DR portal, dan kualitas backlink SEO"
+      :totalCount="summary?.total_published"
+      totalLabel="Artikel Tayang"
+    >
+      <template #actions>
         <button
           @click="openCreateModal"
-          class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-medium bg-[#E30613] hover:bg-red-700 text-white shadow-2xs transition cursor-pointer self-start sm:self-auto"
+          class="inline-flex items-center space-x-1.5 px-3.5 py-1.5 rounded-lg bg-red-600 hover:bg-red-700 text-white text-xs font-bold shadow-xs transition-colors cursor-pointer"
         >
           <Plus class="w-4 h-4" />
           <span>Tambah Publikasi Portal</span>
         </button>
+      </template>
+
+      <template #right>
+        <button
+          @click="fetchData(1)"
+          :disabled="loading"
+          class="inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-750 text-slate-700 dark:text-slate-200 text-xs font-semibold transition-colors cursor-pointer disabled:opacity-50"
+          title="Segarkan data publikasi portal"
+        >
+          <RotateCcw class="w-3.5 h-3.5" :class="{ 'animate-spin': loading }" />
+          <span>Segarkan</span>
+        </button>
+      </template>
+    </PageHeader>
+
+    <!-- 4 KPI Metric Cards Grid -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div class="p-5 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs flex items-center space-x-4">
+        <div class="w-12 h-12 rounded-xl bg-red-50 dark:bg-red-950/40 text-red-600 dark:text-red-400 flex items-center justify-center shrink-0">
+          <Newspaper class="w-6 h-6" />
+        </div>
+        <div>
+          <div class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Artikel Tayang</div>
+          <div class="text-2xl font-extrabold text-slate-900 dark:text-white mt-0.5">{{ summary?.total_published || 0 }} <span class="text-xs font-normal text-slate-400">Publikasi</span></div>
+          <div class="text-[11px] text-slate-500 mt-1">Siaran pers &amp; advertorial</div>
+        </div>
       </div>
 
-      <!-- KPI Bar -->
-      <div v-if="summary" class="mt-4 pt-4 border-t border-slate-200 dark:border-slate-800 grid grid-cols-2 sm:grid-cols-4 gap-3">
-        <div class="p-3 rounded-lg bg-slate-50 dark:bg-slate-800/40 border border-slate-200 dark:border-slate-800">
-          <span class="text-[11px] font-semibold text-slate-500 uppercase tracking-wider block mb-1">Artikel Tayang</span>
-          <span class="text-lg font-bold text-slate-900 dark:text-white tabular-nums">{{ summary.total_published }} <span class="text-xs font-normal text-slate-500">Publikasi</span></span>
+      <div class="p-5 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs flex items-center space-x-4">
+        <div class="w-12 h-12 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
+          <Link2 class="w-6 h-6" />
         </div>
-        <div class="p-3 rounded-lg bg-slate-50 dark:bg-slate-800/40 border border-slate-200 dark:border-slate-800">
-          <span class="text-[11px] font-semibold text-slate-500 uppercase tracking-wider block mb-1">Memiliki Backlink</span>
-          <span class="text-lg font-bold text-emerald-600 dark:text-emerald-400 tabular-nums">{{ summary.total_with_backlink }} <span class="text-xs font-normal text-slate-500">Aktif</span></span>
+        <div>
+          <div class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Memiliki Backlink</div>
+          <div class="text-2xl font-extrabold text-emerald-600 dark:text-emerald-400 mt-0.5">{{ summary?.total_with_backlink || 0 }} <span class="text-xs font-normal text-emerald-600 font-bold">Aktif</span></div>
+          <div class="text-[11px] text-slate-500 mt-1">Tautan SEO ke web Kencana</div>
         </div>
-        <div class="p-3 rounded-lg bg-slate-50 dark:bg-slate-800/40 border border-slate-200 dark:border-slate-800">
-          <span class="text-[11px] font-semibold text-slate-500 uppercase tracking-wider block mb-1">Rata-rata Otoritas (DA)</span>
-          <span class="text-lg font-bold text-slate-900 dark:text-white tabular-nums">{{ summary.avg_domain_authority }} <span class="text-xs font-normal text-slate-500">/ 100</span></span>
+      </div>
+
+      <div class="p-5 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs flex items-center space-x-4">
+        <div class="w-12 h-12 rounded-xl bg-blue-50 dark:bg-blue-950/40 text-blue-600 dark:text-blue-400 flex items-center justify-center shrink-0">
+          <Award class="w-6 h-6" />
         </div>
-        <div class="p-3 rounded-lg bg-slate-50 dark:bg-slate-800/40 border border-slate-200 dark:border-slate-800">
-          <span class="text-[11px] font-semibold text-slate-500 uppercase tracking-wider block mb-1">Total Biaya Media Online</span>
-          <span class="text-lg font-bold text-slate-900 dark:text-white tabular-nums">{{ formatRupiah(summary.total_cost) }}</span>
+        <div>
+          <div class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Rata-rata Otoritas (DA)</div>
+          <div class="text-2xl font-extrabold text-slate-900 dark:text-white mt-0.5">{{ summary?.avg_domain_authority || 0 }} <span class="text-xs font-normal text-slate-400">/ 100</span></div>
+          <div class="text-[11px] text-slate-500 mt-1">Domain Authority media online</div>
+        </div>
+      </div>
+
+      <div class="p-5 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs flex items-center space-x-4">
+        <div class="w-12 h-12 rounded-xl bg-amber-50 dark:bg-amber-950/40 text-amber-600 dark:text-amber-400 flex items-center justify-center shrink-0">
+          <Wallet class="w-6 h-6" />
+        </div>
+        <div>
+          <div class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Biaya Media Online</div>
+          <div class="text-xl font-extrabold text-slate-900 dark:text-white mt-0.5 truncate">{{ formatRupiah(summary?.total_cost) }}</div>
+          <div class="text-[11px] text-slate-500 mt-1">Total investasi publikasi digital</div>
         </div>
       </div>
     </div>
 
-    <!-- FILTERS -->
-    <div class="bg-white dark:bg-slate-900 rounded-lg p-3.5 border border-slate-200 dark:border-slate-800 shadow-2xs flex flex-wrap items-center justify-between gap-3">
-      <div class="flex flex-wrap items-center gap-2.5 flex-1">
-        <div class="relative w-64">
-          <Search class="w-3.5 h-3.5 absolute left-3 top-2.5 text-slate-400" />
+    <!-- Filter & Toolbar Bar -->
+    <div class="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs space-y-3">
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-3">
+        <!-- Search Input -->
+        <div class="relative w-full sm:w-80">
+          <Search class="w-4 h-4 text-slate-400 absolute left-3.5 top-3" />
           <input
             v-model="search"
             @keyup.enter="fetchData(1)"
             type="text"
             placeholder="Cari portal atau judul artikel..."
-            class="w-full pl-8 pr-3 py-1.5 text-xs bg-white dark:bg-slate-800 rounded-lg border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white focus:outline-none focus:ring-1 focus:ring-[#E30613]"
+            class="w-full pl-9 pr-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800 focus:bg-white dark:focus:bg-slate-850 focus:border-red-500 outline-hidden text-xs text-slate-800 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500"
           />
         </div>
+      </div>
+
+      <!-- Secondary Filters -->
+      <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-slate-100 dark:border-slate-800 text-xs">
+        <span class="text-slate-400 font-semibold text-[11px] uppercase tracking-wider mr-1">Filter:</span>
 
         <select
           v-model="selectedType"
           @change="fetchData(1)"
-          class="px-2.5 py-1.5 text-xs bg-white dark:bg-slate-800 rounded-lg border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 cursor-pointer"
+          class="px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 font-medium outline-hidden focus:border-red-500"
         >
-          <option value="all">Semua Tipe</option>
+          <option value="all">Semua Tipe Publikasi</option>
           <option value="press_release">Press Release</option>
           <option value="advertorial">Advertorial</option>
           <option value="review">Review Produk</option>
@@ -286,17 +326,21 @@ onMounted(() => {
           <option value="berita">Berita Industri</option>
         </select>
       </div>
-
-      <button
-        @click="fetchData(1)"
-        class="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition cursor-pointer"
-      >
-        Terapkan
-      </button>
     </div>
 
     <!-- TABEL PORTAL -->
-    <div class="bg-white dark:bg-slate-900 rounded-lg border border-slate-200 dark:border-slate-800 shadow-2xs overflow-hidden">
+    <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs overflow-hidden">
+      <div class="p-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
+        <div class="flex items-center space-x-3">
+          <div class="w-8 h-8 rounded-lg bg-red-50 dark:bg-red-950/40 text-red-600 flex items-center justify-center">
+            <Newspaper class="w-4 h-4" />
+          </div>
+          <div>
+            <h3 class="font-bold text-sm text-slate-900 dark:text-white">Daftar Publikasi Portal Berita</h3>
+            <p class="text-xs text-slate-500">Monitoring artikel online, verifikasi tautan backlink, dan bukti siar pers</p>
+          </div>
+        </div>
+      </div>
       <div class="overflow-x-auto">
         <table class="w-full text-left text-xs">
           <thead class="bg-slate-50 dark:bg-slate-800/60 border-b border-slate-200 dark:border-slate-800 text-[11px] font-semibold text-slate-500 uppercase tracking-wider">

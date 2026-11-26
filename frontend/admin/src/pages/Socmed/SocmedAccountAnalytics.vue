@@ -12,9 +12,11 @@ import {
   CheckCircle2,
   ExternalLink,
   Award,
-  Sparkles
+  Sparkles,
+  RotateCcw
 } from 'lucide-vue-next'
 import { socmedApi } from '../../services/socmedApi'
+import PageHeader from '../../components/common/PageHeader.vue'
 
 const loading = ref(true)
 const activePlatform = ref('instagram')
@@ -108,31 +110,31 @@ onMounted(() => {
 
 <template>
   <div class="space-y-6 max-w-7xl mx-auto pb-12">
-    <!-- Top Header -->
-    <div class="bg-white dark:bg-slate-900 p-5 rounded-xl border border-slate-200/80 dark:border-slate-800 shadow-2xs flex flex-col md:flex-row md:items-center justify-between gap-4">
-      <div>
-        <div class="flex items-center space-x-2.5">
-          <div class="p-2 rounded-lg bg-red-50 dark:bg-red-950/40 text-red-600 dark:text-red-400">
-            <BarChart2 class="w-5 h-5" />
-          </div>
-          <div>
-            <h1 class="text-xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
-              <span>Analytics Akun Sosial Media</span>
-              <span v-if="analyticsData.account?.account_handle" class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-red-50 dark:bg-red-950/50 text-[#E30613] border border-red-200 dark:border-red-800">
-                {{ analyticsData.account.account_handle }}
-              </span>
-            </h1>
-            <p class="text-xs text-slate-500 dark:text-slate-400">
-              Pertumbuhan followers, perbandingan periode (hari/minggu/bulan), performa pillar &amp; format, serta evaluasi per akun
-            </p>
-          </div>
+    <!-- Top Page Header -->
+    <PageHeader
+      title="Analytics Akun Sosial Media"
+      subtitle="Pertumbuhan followers, perbandingan periode (hari/minggu/bulan), performa pillar &amp; format, serta evaluasi per akun"
+    >
+      <template #actions>
+        <!-- Platform Tabs -->
+        <div class="flex items-center p-1 bg-white dark:bg-slate-800 rounded-lg border border-slate-200 dark:border-slate-700">
+          <button
+            v-for="plat in ['instagram', 'tiktok', 'youtube']"
+            :key="plat"
+            @click="switchPlatform(plat)"
+            class="px-3 py-1 rounded-md text-xs font-semibold capitalize transition-all cursor-pointer"
+            :class="activePlatform === plat 
+              ? 'bg-red-50 text-[#E30613] dark:bg-red-950/40 dark:text-red-400 font-bold' 
+              : 'text-slate-600 dark:text-slate-400 hover:text-slate-900'"
+          >
+            {{ plat }}
+          </button>
         </div>
-      </div>
+      </template>
 
-      <!-- Controls: Account Selector & Platform Tabs -->
-      <div class="flex items-center gap-3 flex-wrap">
+      <template #right>
         <!-- Multi-Account Selector -->
-        <div class="flex items-center gap-2 bg-slate-50 dark:bg-slate-800 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-xs">
+        <div class="flex items-center gap-2 bg-white dark:bg-slate-800 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-xs">
           <span class="font-bold text-slate-400 uppercase text-[10px] tracking-wider">Pilih Akun:</span>
           <select
             v-model="selectedAccountId"
@@ -149,85 +151,82 @@ onMounted(() => {
           </select>
         </div>
 
-        <!-- Platform Tabs -->
-        <div class="flex items-center p-1 bg-slate-100 dark:bg-slate-800 rounded-lg border border-slate-200/60 dark:border-slate-700">
-          <button
-            v-for="plat in ['instagram', 'tiktok', 'youtube']"
-            :key="plat"
-            @click="switchPlatform(plat)"
-            class="px-3 py-1 rounded-md text-xs font-semibold capitalize transition-all"
-            :class="activePlatform === plat 
-              ? 'bg-white dark:bg-slate-900 text-red-600 dark:text-red-400 shadow-2xs font-bold' 
-              : 'text-slate-600 dark:text-slate-400 hover:text-slate-900'"
-          >
-            {{ plat }}
-          </button>
-        </div>
-      </div>
-    </div>
+        <button
+          @click="loadAnalytics"
+          class="inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 text-slate-700 dark:text-slate-200 text-xs font-semibold transition cursor-pointer"
+          title="Segarkan Data"
+        >
+          <RotateCcw class="w-3.5 h-3.5" :class="{ 'animate-spin': loading }" />
+          <span>Segarkan</span>
+        </button>
+      </template>
+    </PageHeader>
 
-    <!-- Summary Metrics Cards -->
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+    <!-- KPI Metric Cards Grid -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
       <!-- Followers / Subscribers -->
-      <div class="bg-white dark:bg-slate-900 p-4 rounded-lg border border-slate-200 dark:border-slate-800 shadow-2xs space-y-1.5">
-        <div class="flex items-center justify-between text-slate-400 text-xs">
-          <span class="text-[11px] uppercase font-semibold">Followers / Subscribers</span>
-          <Users class="w-4 h-4 text-red-600" />
+      <div class="p-5 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs flex items-center space-x-4">
+        <div class="w-12 h-12 rounded-xl bg-red-50 dark:bg-red-950/40 text-red-600 dark:text-red-400 flex items-center justify-center shrink-0">
+          <Users class="w-6 h-6" />
         </div>
-        <div class="text-2xl font-bold tabular-nums text-slate-900 dark:text-white">
-          {{ formatNumber(analyticsData.summary.followers) }}
-        </div>
-        <div class="pt-2 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-[11px]">
-          <span class="text-slate-400">Hari ini:</span>
-          <span
-            class="font-semibold tabular-nums flex items-center space-x-0.5"
-            :class="analyticsData.summary.diff_day >= 0 ? 'text-emerald-600' : 'text-red-600'"
-          >
-            <span>{{ analyticsData.summary.diff_day >= 0 ? '+' : '' }}{{ analyticsData.summary.diff_day }}</span>
-          </span>
-        </div>
-      </div>
-
-      <!-- Perbandingan Minggu Ini vs Minggu Lalu -->
-      <div class="bg-white dark:bg-slate-900 p-4 rounded-lg border border-slate-200 dark:border-slate-800 shadow-2xs space-y-1.5">
-        <div class="flex items-center justify-between text-slate-400 text-xs">
-          <span class="text-[11px] uppercase font-semibold">Pertumbuhan Minggu Ini</span>
-          <TrendingUp class="w-4 h-4 text-emerald-600" />
-        </div>
-        <div class="text-2xl font-bold tabular-nums text-emerald-600">
-          {{ analyticsData.summary.diff_week >= 0 ? '+' : '' }}{{ formatNumber(analyticsData.summary.diff_week) }}
-        </div>
-        <div class="pt-2 border-t border-slate-100 dark:border-slate-800 text-[11px] text-slate-400">
-          Dibanding 7 hari sebelumnya
+        <div>
+          <div class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Followers / Subscribers</div>
+          <div class="text-2xl font-extrabold text-slate-900 dark:text-white mt-0.5">{{ formatNumber(analyticsData.summary.followers) }}</div>
+          <div class="text-[11px] text-slate-500 mt-1 flex items-center space-x-1">
+            <span>Hari ini:</span>
+            <span
+              class="font-bold"
+              :class="analyticsData.summary.diff_day >= 0 ? 'text-emerald-600' : 'text-red-600'"
+            >
+              {{ analyticsData.summary.diff_day >= 0 ? '+' : '' }}{{ analyticsData.summary.diff_day }}
+            </span>
+          </div>
         </div>
       </div>
 
-      <!-- Perbandingan Bulan Ini vs Bulan Lalu -->
-      <div class="bg-white dark:bg-slate-900 p-4 rounded-lg border border-slate-200 dark:border-slate-800 shadow-2xs space-y-1.5">
-        <div class="flex items-center justify-between text-slate-400 text-xs">
-          <span class="text-[11px] uppercase font-semibold">Pertumbuhan Bulan Ini</span>
-          <Calendar class="w-4 h-4 text-blue-600" />
+      <!-- Pertumbuhan Minggu Ini -->
+      <div class="p-5 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs flex items-center space-x-4">
+        <div class="w-12 h-12 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
+          <TrendingUp class="w-6 h-6" />
         </div>
-        <div class="text-2xl font-bold tabular-nums text-blue-600">
-          {{ analyticsData.summary.diff_month >= 0 ? '+' : '' }}{{ formatNumber(analyticsData.summary.diff_month) }}
-        </div>
-        <div class="pt-2 border-t border-slate-100 dark:border-slate-800 text-[11px] text-slate-400">
-          Dibanding 30 hari sebelumnya
+        <div>
+          <div class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Tumbuh Minggu Ini</div>
+          <div class="text-2xl font-extrabold text-slate-900 dark:text-white mt-0.5 text-emerald-600">
+            {{ analyticsData.summary.diff_week >= 0 ? '+' : '' }}{{ formatNumber(analyticsData.summary.diff_week) }}
+          </div>
+          <div class="text-[11px] text-slate-500 mt-1">
+            <span>Dibanding 7 hari lalu</span>
+          </div>
         </div>
       </div>
 
-      <!-- Total Post & Total Views -->
-      <div class="bg-white dark:bg-slate-900 p-4 rounded-lg border border-slate-200 dark:border-slate-800 shadow-2xs space-y-1.5">
-        <div class="flex items-center justify-between text-slate-400 text-xs">
-          <span class="text-[11px] uppercase font-semibold">Total Views &amp; Postingan</span>
-          <Eye class="w-4 h-4 text-purple-600" />
+      <!-- Pertumbuhan Bulan Ini -->
+      <div class="p-5 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs flex items-center space-x-4">
+        <div class="w-12 h-12 rounded-xl bg-blue-50 dark:bg-blue-950/40 text-blue-600 dark:text-blue-400 flex items-center justify-center shrink-0">
+          <Calendar class="w-6 h-6" />
         </div>
-        <div class="text-xl font-bold tabular-nums text-slate-900 dark:text-white">
-          {{ formatNumber(analyticsData.summary.total_views) }} views
+        <div>
+          <div class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Tumbuh Bulan Ini</div>
+          <div class="text-2xl font-extrabold text-slate-900 dark:text-white mt-0.5 text-blue-600">
+            {{ analyticsData.summary.diff_month >= 0 ? '+' : '' }}{{ formatNumber(analyticsData.summary.diff_month) }}
+          </div>
+          <div class="text-[11px] text-slate-500 mt-1">
+            <span>Dibanding 30 hari lalu</span>
+          </div>
         </div>
-        <div class="pt-2 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-[11px] text-slate-400">
-          <span>Total Konten:</span>
-          <span class="font-bold text-slate-700 dark:text-slate-300">{{ analyticsData.summary.total_posts }} postingan</span>
+      </div>
+
+      <!-- Total Views & Postingan -->
+      <div class="p-5 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs flex items-center space-x-4">
+        <div class="w-12 h-12 rounded-xl bg-purple-50 dark:bg-purple-950/40 text-purple-600 dark:text-purple-400 flex items-center justify-center shrink-0">
+          <Eye class="w-6 h-6" />
+        </div>
+        <div>
+          <div class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Total Penayangan</div>
+          <div class="text-2xl font-extrabold text-slate-900 dark:text-white mt-0.5">{{ formatNumber(analyticsData.summary.total_views) }}</div>
+          <div class="text-[11px] text-slate-500 mt-1">
+            <span>Dari <strong>{{ analyticsData.summary.total_posts }}</strong> konten terbit</span>
+          </div>
         </div>
       </div>
     </div>

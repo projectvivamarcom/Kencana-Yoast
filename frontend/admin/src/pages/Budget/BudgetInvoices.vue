@@ -23,8 +23,10 @@ import {
   FileSpreadsheet,
   AlertTriangle,
   ChevronLeft,
-  ChevronRight
+  ChevronRight,
+  Wallet
 } from 'lucide-vue-next'
+import PageHeader from '../../components/common/PageHeader.vue'
 import { budgetApi } from '../../services/budgetApi'
 import type { BudgetInvoice, BudgetAnnualBudget, BudgetTaxRule, BudgetRequest } from '../../types/budget'
 import ExcelJS from 'exceljs'
@@ -567,135 +569,169 @@ async function exportInvoicesToExcel() {
   document.body.removeChild(a)
   window.URL.revokeObjectURL(url)
 }
+
+// KPI Stats
+const invoiceKpiStats = computed(() => {
+  const total = invoices.value.length
+  const totalDpp = invoices.value.reduce((sum, inv) => sum + (Number(inv.dpp) || 0), 0)
+  const paidCount = invoices.value.filter(inv => inv.status === 'Paid').length
+  const unpaidCount = invoices.value.filter(inv => inv.status !== 'Paid').length
+  const totalOutstanding = invoices.value.reduce((sum, inv) => sum + (Number(inv.remaining_due ?? (inv.bill_amount - inv.paid_amount)) || 0), 0)
+  return { total, totalDpp, paidCount, unpaidCount, totalOutstanding }
+})
 </script>
 
 <template>
   <div class="space-y-6 pb-12">
-    <!-- Header -->
-    <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 bg-white dark:bg-slate-900 p-5 rounded-xl border border-slate-200/80 dark:border-slate-800 shadow-2xs">
-      <div class="flex items-center gap-3">
-        <div class="p-2.5 bg-red-50 text-red-600 dark:bg-red-950/40 dark:text-red-400 rounded-lg">
-          <Receipt class="w-5 h-5" />
+    <!-- Top Page Header -->
+    <PageHeader
+      title="Invoice Vendor Marketing"
+      subtitle="Pencatatan tagihan vendor, perhitungan pajak otomatis, dan pemantauan jatuh tempo"
+      :totalCount="invoiceKpiStats.total"
+      totalLabel="Total Tagihan"
+    >
+      <template #actions>
+        <button
+          @click="openModal()"
+          class="inline-flex items-center space-x-1.5 px-3.5 py-1.5 rounded-lg bg-red-600 hover:bg-red-700 text-white text-xs font-bold shadow-xs transition-colors cursor-pointer"
+        >
+          <Plus class="w-4 h-4" />
+          <span>Tambah Invoice</span>
+        </button>
+      </template>
+
+      <template #right>
+        <button
+          type="button"
+          @click="exportInvoicesToExcel"
+          :disabled="loading || !filteredInvoices.length"
+          class="inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-750 text-slate-700 dark:text-slate-200 text-xs font-semibold transition-colors cursor-pointer disabled:opacity-50"
+          title="Export Daftar Invoice ke Excel (.xlsx)"
+        >
+          <FileSpreadsheet class="w-3.5 h-3.5 text-emerald-600" />
+          <span>Ekspor Excel</span>
+        </button>
+
+        <button
+          @click="loadData"
+          :disabled="loading"
+          class="inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-750 text-slate-700 dark:text-slate-200 text-xs font-semibold transition-colors cursor-pointer disabled:opacity-50"
+          title="Segarkan data"
+        >
+          <RefreshCw class="w-3.5 h-3.5" :class="{ 'animate-spin': loading }" />
+          <span>Segarkan</span>
+        </button>
+      </template>
+    </PageHeader>
+
+    <!-- Alert Messages -->
+    <div v-if="successMessage" class="p-4 bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 rounded-xl text-emerald-800 dark:text-emerald-300 text-xs flex items-center gap-2">
+      <CheckCircle2 class="w-4 h-4 shrink-0" />
+      <span>{{ successMessage }}</span>
+    </div>
+    <div v-if="errorMessage" class="p-4 bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800 rounded-xl text-rose-800 dark:text-rose-300 text-xs flex items-center gap-2">
+      <AlertCircle class="w-4 h-4 shrink-0" />
+      <span>{{ errorMessage }}</span>
+    </div>
+
+    <!-- 4 KPI Metric Cards Grid -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div class="p-5 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs flex items-center space-x-4">
+        <div class="w-12 h-12 rounded-xl bg-red-50 dark:bg-red-950/40 text-red-600 dark:text-red-400 flex items-center justify-center shrink-0">
+          <Receipt class="w-6 h-6" />
         </div>
         <div>
-          <h1 class="text-xl font-bold tracking-tight text-slate-900 dark:text-white">Invoice Vendor Marketing</h1>
-          <p class="text-xs text-slate-500 dark:text-slate-400">Pencatatan tagihan vendor, perhitungan pajak otomatis, dan pemantauan jatuh tempo</p>
+          <div class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Total Tagihan</div>
+          <div class="text-2xl font-extrabold text-slate-900 dark:text-white mt-0.5">{{ invoiceKpiStats.total }} <span class="text-xs font-normal text-slate-400">Invoice</span></div>
+          <div class="text-[11px] text-slate-500 mt-1">Tahun Anggaran {{ selectedYear }}</div>
         </div>
       </div>
 
-      <div class="flex flex-wrap items-center gap-2.5">
-        <!-- Year filter -->
-        <div class="relative">
-          <select
-            v-model="selectedYear"
-            class="appearance-none pl-3 pr-8 py-1.5 text-xs font-semibold rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-200 focus:outline-none focus:ring-1 focus:ring-[#E30613]"
-          >
-            <option v-for="y in yearOptions" :key="y" :value="y">Tahun {{ y }}</option>
-          </select>
-          <Calendar class="w-3.5 h-3.5 text-slate-400 absolute right-2.5 top-2 pointer-events-none" />
+      <div class="p-5 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs flex items-center space-x-4">
+        <div class="w-12 h-12 rounded-xl bg-blue-50 dark:bg-blue-950/40 text-blue-600 dark:text-blue-400 flex items-center justify-center shrink-0">
+          <Wallet class="w-6 h-6" />
         </div>
+        <div>
+          <div class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Total Nilai DPP</div>
+          <div class="text-xl font-extrabold text-slate-900 dark:text-white mt-0.5 truncate">{{ formatCurrency(invoiceKpiStats.totalDpp) }}</div>
+          <div class="text-[11px] text-slate-500 mt-1">Dasar Pengenaan Pajak</div>
+        </div>
+      </div>
+
+      <div class="p-5 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs flex items-center space-x-4">
+        <div class="w-12 h-12 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
+          <CheckCircle2 class="w-6 h-6" />
+        </div>
+        <div>
+          <div class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Status Lunas</div>
+          <div class="text-2xl font-extrabold text-slate-900 dark:text-white mt-0.5">{{ invoiceKpiStats.paidCount }} <span class="text-xs font-normal text-emerald-600 font-bold">Lunas</span></div>
+          <div class="text-[11px] text-slate-500 mt-1">Kas telah dibayarkan</div>
+        </div>
+      </div>
+
+      <div class="p-5 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs flex items-center space-x-4">
+        <div class="w-12 h-12 rounded-xl bg-rose-50 dark:bg-rose-950/40 text-rose-600 dark:text-rose-400 flex items-center justify-center shrink-0">
+          <AlertTriangle class="w-6 h-6" />
+        </div>
+        <div>
+          <div class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Outstanding Tagihan</div>
+          <div class="text-xl font-extrabold text-rose-600 dark:text-rose-400 mt-0.5 truncate">{{ formatCurrency(invoiceKpiStats.totalOutstanding) }}</div>
+          <div class="text-[11px] text-slate-500 mt-1">{{ invoiceKpiStats.unpaidCount }} invoice belum lunas</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Filter & Toolbar Bar -->
+    <div class="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs space-y-3">
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-3">
+        <!-- Search Input -->
+        <div class="relative w-full sm:w-80">
+          <Search class="w-4 h-4 text-slate-400 absolute left-3.5 top-3" />
+          <input
+            v-model="searchQuery"
+            type="text"
+            placeholder="Cari ID, No. Invoice, vendor, kegiatan..."
+            class="w-full pl-9 pr-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800 focus:bg-white dark:focus:bg-slate-850 focus:border-red-500 outline-hidden text-xs text-slate-800 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500"
+          />
+        </div>
+      </div>
+
+      <!-- Secondary Filters -->
+      <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-slate-100 dark:border-slate-800 text-xs">
+        <span class="text-slate-400 font-semibold text-[11px] uppercase tracking-wider mr-1">Filter:</span>
+
+        <!-- Year filter -->
+        <select
+          v-model="selectedYear"
+          class="px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 font-medium outline-hidden focus:border-red-500"
+        >
+          <option v-for="y in yearOptions" :key="y" :value="y">Tahun Anggaran {{ y }}</option>
+        </select>
 
         <!-- Status filter -->
         <select
           v-model="selectedStatus"
-          class="py-1.5 px-3 text-xs font-medium rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-200 focus:outline-none focus:ring-1 focus:ring-[#E30613]"
+          class="px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 font-medium outline-hidden focus:border-red-500"
         >
           <option value="">Semua Status Bayar</option>
           <option value="Unpaid">Belum Dibayar (Unpaid)</option>
           <option value="Partially Paid">Dibayar Sebagian</option>
           <option value="Paid">Lunas (Paid)</option>
         </select>
-
-        <button
-          type="button"
-          @click="exportInvoicesToExcel"
-          :disabled="loading || !filteredInvoices.length"
-          class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white transition-colors shadow-2xs disabled:opacity-50 cursor-pointer"
-          title="Export Daftar Invoice ke Excel (.xlsx)"
-        >
-          <FileSpreadsheet class="w-3.5 h-3.5" />
-          <span>Export Excel</span>
-        </button>
-
-        <button
-          @click="loadData"
-          :disabled="loading"
-          class="p-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-50 transition-colors shadow-2xs cursor-pointer"
-          title="Segarkan"
-        >
-          <RefreshCw :class="['w-3.5 h-3.5', { 'animate-spin': loading }]" />
-        </button>
-
-        <button
-          @click="openModal()"
-          class="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-medium rounded-lg bg-[#E30613] hover:bg-[#c90510] text-white transition-colors shadow-2xs cursor-pointer"
-        >
-          <Plus class="w-3.5 h-3.5" />
-          <span>Tambah Invoice</span>
-        </button>
       </div>
     </div>
 
-    <!-- Alert Messages -->
-    <div v-if="successMessage" class="p-3 bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 rounded-lg text-emerald-800 dark:text-emerald-300 text-xs flex items-center gap-2">
-      <CheckCircle2 class="w-4 h-4 shrink-0" />
-      <span>{{ successMessage }}</span>
-    </div>
-    <div v-if="errorMessage" class="p-3 bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800 rounded-lg text-rose-800 dark:text-rose-300 text-xs flex items-center gap-2">
-      <AlertCircle class="w-4 h-4 shrink-0" />
-      <span>{{ errorMessage }}</span>
-    </div>
-
-    <!-- Overdue & Due Soon Alerts Banner -->
-    <div v-if="overdueInvoices.length > 0 || nearDueInvoices.length > 0" class="grid grid-cols-1 md:grid-cols-2 gap-3">
-      <div v-if="overdueInvoices.length > 0" class="p-3.5 rounded-xl bg-rose-50/60 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-900/60 flex items-start gap-3 shadow-2xs">
-        <div class="p-2 rounded-lg bg-rose-100 text-rose-700 dark:bg-rose-900/50 dark:text-rose-300 shrink-0 mt-0.5">
-          <AlertTriangle class="w-4 h-4" />
-        </div>
-        <div class="flex-1">
-          <div class="flex items-center justify-between">
-            <h4 class="text-xs font-bold uppercase tracking-wider text-rose-900 dark:text-rose-200">
-              {{ overdueInvoices.length }} Invoice Lewat Jatuh Tempo
-            </h4>
-            <span class="text-xs font-bold text-rose-700 dark:text-rose-300 tabular-nums">
-              {{ formatCurrency(totalOverdueAmount) }}
-            </span>
+    <!-- Invoices Table Container -->
+    <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs overflow-hidden">
+      <div class="p-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
+        <div class="flex items-center space-x-3">
+          <div class="w-8 h-8 rounded-lg bg-red-50 dark:bg-red-950/40 text-red-600 flex items-center justify-center">
+            <Receipt class="w-4 h-4" />
           </div>
-          <p class="text-[11px] text-rose-700/80 dark:text-rose-300/80 mt-0.5">
-            Harap segera koordinasikan pelunasan kas tagihan vendor dengan tim Finance.
-          </p>
-        </div>
-      </div>
-
-      <div v-if="nearDueInvoices.length > 0" class="p-3.5 rounded-xl bg-amber-50/60 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-900/60 flex items-start gap-3 shadow-2xs">
-        <div class="p-2 rounded-lg bg-amber-100 text-amber-700 dark:bg-amber-900/50 dark:text-amber-300 shrink-0 mt-0.5">
-          <Clock class="w-4 h-4" />
-        </div>
-        <div class="flex-1">
-          <div class="flex items-center justify-between">
-            <h4 class="text-xs font-bold uppercase tracking-wider text-amber-900 dark:text-amber-200">
-              {{ nearDueInvoices.length }} Invoice Mendekati Jatuh Tempo (H-3)
-            </h4>
+          <div>
+            <h3 class="font-bold text-sm text-slate-900 dark:text-white">Daftar Invoice Vendor</h3>
+            <p class="text-xs text-slate-500">Pencatatan faktur tagihan dan verifikasi bukti faktur pajak</p>
           </div>
-          <p class="text-[11px] text-amber-700/80 dark:text-amber-300/80 mt-0.5">
-            Jatuh tempo pembayaran dalam rentang 3 hari ke depan.
-          </p>
-        </div>
-      </div>
-    </div>
-
-    <!-- Invoices Table -->
-    <div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 shadow-2xs overflow-hidden">
-      <!-- Search bar -->
-      <div class="p-4 border-b border-slate-200 dark:border-slate-800 flex items-center gap-3">
-        <div class="relative flex-1 sm:w-80">
-          <Search class="w-4 h-4 text-slate-400 absolute left-3 top-2.5" />
-          <input
-            v-model="searchQuery"
-            type="text"
-            placeholder="Cari ID, No. Invoice, vendor, kegiatan..."
-            class="w-full pl-9 pr-3 py-1.5 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-red-500"
-          />
         </div>
       </div>
 

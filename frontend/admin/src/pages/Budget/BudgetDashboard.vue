@@ -31,6 +31,7 @@ import {
   ArcElement,
   Tooltip as ChartTooltip
 } from 'chart.js'
+import PageHeader from '../../components/common/PageHeader.vue'
 import { budgetApi } from '../../services/budgetApi'
 import type { BudgetDashboardData } from '../../types/budget'
 import { useAuthStore } from '../../stores/authStore'
@@ -915,36 +916,26 @@ async function exportDashboardToExcel() {
 
 <template>
   <div class="space-y-6 pb-12">
-    <!-- Header -->
-    <div class="bg-white dark:bg-slate-900 rounded-lg border border-slate-200 dark:border-slate-800 p-5 shadow-2xs flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-      <div class="flex items-center gap-3">
-        <div class="p-2.5 bg-red-50 dark:bg-red-950/40 text-[#E30613] dark:text-red-400 rounded-lg border border-red-200/60 dark:border-red-900/60">
-          <Wallet class="w-5 h-5" />
-        </div>
-        <div>
-          <div class="flex items-center gap-2 text-xs text-slate-500 mb-0.5">
-            <span class="font-semibold text-slate-700 dark:text-slate-300">Eksekutif Budget Marketing</span>
-            <span>&bull;</span>
-            <span>Monitoring Anggaran Tahunan</span>
-          </div>
-          <h1 class="text-xl font-bold tracking-tight text-slate-900 dark:text-white">Dashboard Budget Marketing</h1>
-        </div>
-      </div>
-
-      <!-- Quick Actions & Export -->
-      <div class="flex flex-wrap items-center gap-2">
+    <!-- Top Page Header -->
+    <PageHeader
+      title="Dashboard Budget Marketing"
+      subtitle="Monitoring realisasi anggaran tahunan, invoice akrual, dan pembayaran kas marketing"
+      :totalCount="dashboardData?.kpis.budget_annual"
+      totalLabel="Total Pagu"
+    >
+      <template #actions>
         <template v-if="authStore.isAuthenticated">
           <router-link
             to="/budget/requests?action=new"
-            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#E30613] hover:bg-red-700 text-white text-xs font-medium transition shadow-2xs cursor-pointer"
+            class="inline-flex items-center space-x-1.5 px-3.5 py-1.5 rounded-lg bg-red-600 hover:bg-red-700 text-white text-xs font-bold shadow-xs transition-colors cursor-pointer"
           >
-            <Plus class="w-3.5 h-3.5" />
+            <Plus class="w-4 h-4" />
             <span>Buat Pengajuan</span>
           </router-link>
 
           <router-link
             to="/budget/invoices?action=new"
-            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700/60 text-slate-700 dark:text-slate-200 text-xs font-medium transition shadow-2xs cursor-pointer"
+            class="inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-750 text-slate-700 dark:text-slate-200 text-xs font-semibold transition-colors cursor-pointer"
           >
             <Receipt class="w-3.5 h-3.5" />
             <span>Input Invoice</span>
@@ -952,7 +943,7 @@ async function exportDashboardToExcel() {
 
           <router-link
             to="/budget/payments?action=new"
-            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700/60 text-slate-700 dark:text-slate-200 text-xs font-medium transition shadow-2xs cursor-pointer"
+            class="inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-750 text-slate-700 dark:text-slate-200 text-xs font-semibold transition-colors cursor-pointer"
           >
             <CreditCard class="w-3.5 h-3.5" />
             <span>Catat Bayar</span>
@@ -961,150 +952,185 @@ async function exportDashboardToExcel() {
         <template v-else>
           <router-link
             to="/login"
-            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 text-slate-700 dark:text-slate-200 text-xs font-medium transition shadow-2xs cursor-pointer"
+            class="inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 text-slate-700 dark:text-slate-200 text-xs font-semibold transition-colors cursor-pointer"
           >
             <span>Masuk Admin</span>
           </router-link>
         </template>
+      </template>
 
+      <template #right>
         <button
           type="button"
           @click="exportDashboardToExcel"
           :disabled="loading || !dashboardData"
-          class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-medium transition shadow-2xs disabled:opacity-50 cursor-pointer"
+          class="inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-750 text-slate-700 dark:text-slate-200 text-xs font-semibold transition-colors cursor-pointer disabled:opacity-50"
           title="Download Rekap Dashboard Budget ke File Excel (.xlsx)"
         >
-          <FileSpreadsheet class="w-3.5 h-3.5" />
-          <span>Export Excel</span>
+          <FileSpreadsheet class="w-3.5 h-3.5 text-emerald-600" />
+          <span>Ekspor Excel</span>
         </button>
-      </div>
-    </div>
 
-    <!-- Filter Bar — satu baris rapi -->
-    <div class="bg-white dark:bg-slate-900 rounded-lg p-3.5 border border-slate-200 dark:border-slate-800 shadow-2xs flex flex-wrap items-center justify-between gap-3">
-      <div class="flex flex-wrap items-center gap-2.5">
-        <!-- Tahun -->
-        <div class="relative">
-          <select
-            v-model="selectedYear"
-            class="appearance-none flex items-center gap-1.5 pl-3 pr-8 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs text-slate-700 dark:text-slate-200 focus:outline-none focus:ring-1 focus:ring-[#E30613] cursor-pointer"
-          >
-            <option v-for="y in yearOptions" :key="y" :value="y">Tahun {{ y }}</option>
-          </select>
-          <Calendar class="w-3.5 h-3.5 text-slate-400 absolute right-2.5 top-2 pointer-events-none" />
-        </div>
+        <button
+          type="button"
+          @click="fetchDashboard"
+          :disabled="loading"
+          class="inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-750 text-slate-700 dark:text-slate-200 text-xs font-semibold transition-colors cursor-pointer disabled:opacity-50"
+          title="Segarkan data dashboard"
+        >
+          <RefreshCw class="w-3.5 h-3.5" :class="{ 'animate-spin': loading }" />
+          <span>Segarkan</span>
+        </button>
+      </template>
+    </PageHeader>
 
-        <!-- Basis -->
-        <div class="relative">
-          <select
-            v-model="selectedBasis"
-            class="appearance-none flex items-center gap-1.5 pl-3 pr-8 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs text-slate-700 dark:text-slate-200 focus:outline-none focus:ring-1 focus:ring-[#E30613] cursor-pointer"
-          >
-            <option value="invoice">Invoice (Akrual)</option>
-            <option value="payment">Pembayaran (Kas)</option>
-          </select>
-          <BarChart3 class="w-3.5 h-3.5 text-slate-400 absolute right-2.5 top-2 pointer-events-none" />
-        </div>
-
-        <!-- Kategori/Divisi -->
-        <div class="relative">
-          <select
-            v-model="selectedCategory"
-            class="appearance-none flex items-center gap-1.5 pl-3 pr-8 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs text-slate-700 dark:text-slate-200 focus:outline-none focus:ring-1 focus:ring-[#E30613] cursor-pointer"
-          >
-            <option value="">Semua Divisi</option>
-            <option value="ATL">ATL (Above The Line)</option>
-            <option value="BTL">BTL (Below The Line)</option>
-            <option value="OTH">OTH (Others)</option>
-          </select>
-          <Filter class="w-3.5 h-3.5 text-slate-400 absolute right-2.5 top-2 pointer-events-none" />
-        </div>
-
-        <!-- Search -->
-        <div class="relative">
-          <Search class="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-2 pointer-events-none" />
-          <input
-            v-model="searchQuery"
-            type="text"
-            placeholder="Cari divisi atau program..."
-            class="pl-8 pr-3 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs text-slate-700 dark:text-slate-200 placeholder-slate-400 focus:outline-none focus:ring-1 focus:ring-[#E30613] w-52"
-          />
-        </div>
-      </div>
-
-      <!-- Refresh -->
-      <button
-        type="button"
-        @click="fetchDashboard"
-        :disabled="loading"
-        class="p-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors disabled:opacity-50 cursor-pointer"
-        title="Segarkan data"
-      >
-        <RefreshCw :class="['w-3.5 h-3.5', { 'animate-spin': loading }]" />
-      </button>
-    </div>
-
-    <!-- 6 KPI CARDS (Sesuai Flow Dokumen Budget Marketing) -->
-    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+    <!-- 6 KPI Metric Cards Grid -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-4">
       <!-- 1. Budget Tahunan -->
-      <div class="bg-white dark:bg-slate-900 rounded-lg border border-slate-200 dark:border-slate-800 p-4 shadow-2xs">
-        <p class="text-[11px] text-slate-500 uppercase tracking-wider font-semibold mb-1">Budget Tahunan</p>
-        <p class="text-xl font-bold tabular-nums text-slate-900 dark:text-white">{{ formatCompact(dashboardData?.kpis.budget_annual) }}</p>
-        <p class="text-[11px] text-slate-400 mt-1">Pagu Tahun {{ selectedYear }}</p>
+      <div class="p-5 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs flex items-center space-x-4">
+        <div class="w-12 h-12 rounded-xl bg-red-50 dark:bg-red-950/40 text-red-600 dark:text-red-400 flex items-center justify-center shrink-0">
+          <Wallet class="w-6 h-6" />
+        </div>
+        <div class="min-w-0 flex-1">
+          <div class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider truncate">Budget Tahunan</div>
+          <div class="text-xl font-extrabold text-slate-900 dark:text-white mt-0.5 truncate">{{ formatCompact(dashboardData?.kpis.budget_annual) }}</div>
+          <div class="text-[11px] text-slate-500 mt-1 truncate">Pagu Tahun {{ selectedYear }}</div>
+        </div>
       </div>
 
       <!-- 2. Realisasi s/d Saat Ini -->
-      <div class="bg-white dark:bg-slate-900 rounded-lg border border-slate-200 dark:border-slate-800 p-4 shadow-2xs">
-        <p class="text-[11px] text-slate-500 uppercase tracking-wider font-semibold mb-1">
-          Realisasi ({{ selectedBasis === 'invoice' ? 'Akrual' : 'Kas' }})
-        </p>
-        <p class="text-xl font-bold tabular-nums text-emerald-600 dark:text-emerald-400">{{ formatCompact(dashboardData?.kpis.realization) }}</p>
-        <p class="text-[11px] text-slate-400 mt-1">Dasar {{ selectedBasis === 'invoice' ? 'Invoice DPP' : 'Kas Keluar' }}</p>
+      <div class="p-5 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs flex items-center space-x-4">
+        <div class="w-12 h-12 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
+          <CheckCircle2 class="w-6 h-6" />
+        </div>
+        <div class="min-w-0 flex-1">
+          <div class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider truncate">
+            Realisasi ({{ selectedBasis === 'invoice' ? 'Akrual' : 'Kas' }})
+          </div>
+          <div class="text-xl font-extrabold text-emerald-600 dark:text-emerald-400 mt-0.5 truncate">{{ formatCompact(dashboardData?.kpis.realization) }}</div>
+          <div class="text-[11px] text-slate-500 mt-1 truncate">Dasar {{ selectedBasis === 'invoice' ? 'Invoice DPP' : 'Kas Keluar' }}</div>
+        </div>
       </div>
 
       <!-- 3. Tingkat Serapan % -->
-      <div class="bg-white dark:bg-slate-900 rounded-lg border border-slate-200 dark:border-slate-800 p-4 shadow-2xs">
-        <p class="text-[11px] text-slate-500 uppercase tracking-wider font-semibold mb-1">Tingkat Serapan</p>
-        <p class="text-xl font-bold tabular-nums text-slate-900 dark:text-white">{{ dashboardData?.kpis.absorption_rate ?? 0 }}%</p>
-        <div class="mt-1">
-          <span
-            class="text-[10px] font-semibold px-2 py-0.5 rounded"
-            :class="getSerapanBadgeClass(dashboardData?.kpis.absorption_rate ?? 0)"
-          >
-            {{ (dashboardData?.kpis.absorption_rate ?? 0) >= 95 ? 'Kritis' : (dashboardData?.kpis.absorption_rate ?? 0) >= 75 ? 'Perhatian' : 'Aman' }}
-          </span>
+      <div class="p-5 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs flex items-center space-x-4">
+        <div class="w-12 h-12 rounded-xl bg-blue-50 dark:bg-blue-950/40 text-blue-600 dark:text-blue-400 flex items-center justify-center shrink-0">
+          <TrendingUp class="w-6 h-6" />
+        </div>
+        <div class="min-w-0 flex-1">
+          <div class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider truncate">Tingkat Serapan</div>
+          <div class="text-xl font-extrabold text-slate-900 dark:text-white mt-0.5 truncate">{{ dashboardData?.kpis.absorption_rate ?? 0 }}%</div>
+          <div class="mt-1">
+            <span
+              class="text-[10px] font-bold px-2 py-0.5 rounded"
+              :class="getSerapanBadgeClass(dashboardData?.kpis.absorption_rate ?? 0)"
+            >
+              {{ (dashboardData?.kpis.absorption_rate ?? 0) >= 95 ? 'Kritis' : (dashboardData?.kpis.absorption_rate ?? 0) >= 75 ? 'Perhatian' : 'Aman' }}
+            </span>
+          </div>
         </div>
       </div>
 
       <!-- 4. Sisa Pagu Budget -->
-      <div class="bg-white dark:bg-slate-900 rounded-lg border border-slate-200 dark:border-slate-800 p-4 shadow-2xs">
-        <p class="text-[11px] text-slate-500 uppercase tracking-wider font-semibold mb-1">Sisa Budget</p>
-        <p
-          class="text-xl font-bold tabular-nums"
-          :class="(dashboardData?.kpis.remaining_budget ?? 0) < 0 ? 'text-red-600 dark:text-red-400' : 'text-slate-900 dark:text-white'"
-        >
-          {{ formatCompact(dashboardData?.kpis.remaining_budget) }}
-        </p>
-        <p class="text-[11px] text-slate-400 mt-1">Dari total disetujui</p>
+      <div class="p-5 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs flex items-center space-x-4">
+        <div class="w-12 h-12 rounded-xl bg-purple-50 dark:bg-purple-950/40 text-purple-600 dark:text-purple-400 flex items-center justify-center shrink-0">
+          <PieChart class="w-6 h-6" />
+        </div>
+        <div class="min-w-0 flex-1">
+          <div class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider truncate">Sisa Budget</div>
+          <div
+            class="text-xl font-extrabold mt-0.5 truncate"
+            :class="(dashboardData?.kpis.remaining_budget ?? 0) < 0 ? 'text-red-600 dark:text-red-400' : 'text-slate-900 dark:text-white'"
+          >
+            {{ formatCompact(dashboardData?.kpis.remaining_budget) }}
+          </div>
+          <div class="text-[11px] text-slate-500 mt-1 truncate">Dari total disetujui</div>
+        </div>
       </div>
 
       <!-- 5. Selisih vs Rencana -->
-      <div class="bg-white dark:bg-slate-900 rounded-lg border border-slate-200 dark:border-slate-800 p-4 shadow-2xs">
-        <p class="text-[11px] text-slate-500 uppercase tracking-wider font-semibold mb-1">Varian vs Rencana</p>
-        <p
-          class="text-xl font-bold tabular-nums"
-          :class="(dashboardData?.kpis.variance_vs_plan ?? 0) > 0 ? 'text-amber-600 dark:text-amber-400' : 'text-slate-900 dark:text-white'"
-        >
-          {{ (dashboardData?.kpis.variance_vs_plan ?? 0) > 0 ? '+' : '' }}{{ formatCompact(dashboardData?.kpis.variance_vs_plan) }}
-        </p>
-        <p class="text-[11px] text-slate-400 mt-1">Realisasi - Rencana</p>
+      <div class="p-5 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs flex items-center space-x-4">
+        <div class="w-12 h-12 rounded-xl bg-amber-50 dark:bg-amber-950/40 text-amber-600 dark:text-amber-400 flex items-center justify-center shrink-0">
+          <Layers class="w-6 h-6" />
+        </div>
+        <div class="min-w-0 flex-1">
+          <div class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider truncate">Varian vs Rencana</div>
+          <div
+            class="text-xl font-extrabold mt-0.5 truncate"
+            :class="(dashboardData?.kpis.variance_vs_plan ?? 0) > 0 ? 'text-amber-600 dark:text-amber-400' : 'text-slate-900 dark:text-white'"
+          >
+            {{ (dashboardData?.kpis.variance_vs_plan ?? 0) > 0 ? '+' : '' }}{{ formatCompact(dashboardData?.kpis.variance_vs_plan) }}
+          </div>
+          <div class="text-[11px] text-slate-500 mt-1 truncate">Realisasi - Rencana</div>
+        </div>
       </div>
 
       <!-- 6. Outstanding Tagihan -->
-      <div class="bg-white dark:bg-slate-900 rounded-lg border border-slate-200 dark:border-slate-800 p-4 shadow-2xs">
-        <p class="text-[11px] text-slate-500 uppercase tracking-wider font-semibold mb-1">Outstanding Tagihan</p>
-        <p class="text-xl font-bold tabular-nums text-rose-600 dark:text-rose-400">{{ formatCompact(dashboardData?.kpis.outstanding_invoice) }}</p>
-        <p class="text-[11px] text-slate-400 mt-1">Invoice belum lunas</p>
+      <div class="p-5 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs flex items-center space-x-4">
+        <div class="w-12 h-12 rounded-xl bg-rose-50 dark:bg-rose-950/40 text-rose-600 dark:text-rose-400 flex items-center justify-center shrink-0">
+          <Receipt class="w-6 h-6" />
+        </div>
+        <div class="min-w-0 flex-1">
+          <div class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider truncate">Outstanding Tagihan</div>
+          <div class="text-xl font-extrabold text-rose-600 dark:text-rose-400 mt-0.5 truncate">{{ formatCompact(dashboardData?.kpis.outstanding_invoice) }}</div>
+          <div class="text-[11px] text-slate-500 mt-1 truncate">Invoice belum lunas</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Filter & Toolbar Bar -->
+    <div class="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs space-y-3">
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-3">
+        <!-- Search Input -->
+        <div class="relative w-full sm:w-80">
+          <Search class="w-4 h-4 text-slate-400 absolute left-3.5 top-3" />
+          <input
+            v-model="searchQuery"
+            type="text"
+            placeholder="Cari divisi atau program kerja..."
+            class="w-full pl-9 pr-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800 focus:bg-white dark:focus:bg-slate-850 focus:border-red-500 outline-hidden text-xs text-slate-800 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500"
+          />
+        </div>
+
+        <div class="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
+          <span class="inline-flex items-center gap-1.5 font-medium text-slate-600 dark:text-slate-300">
+            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+            Basis: <strong class="text-slate-900 dark:text-white">{{ selectedBasis === 'invoice' ? 'Akrual (Invoice)' : 'Kas (Pembayaran)' }}</strong>
+          </span>
+        </div>
+      </div>
+
+      <!-- Secondary Filters -->
+      <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-slate-100 dark:border-slate-800 text-xs">
+        <span class="text-slate-400 font-semibold text-[11px] uppercase tracking-wider mr-1">Filter:</span>
+
+        <!-- Tahun -->
+        <select
+          v-model="selectedYear"
+          class="px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 font-medium outline-hidden focus:border-red-500"
+        >
+          <option v-for="y in yearOptions" :key="y" :value="y">Tahun Anggaran {{ y }}</option>
+        </select>
+
+        <!-- Basis -->
+        <select
+          v-model="selectedBasis"
+          class="px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 font-medium outline-hidden focus:border-red-500"
+        >
+          <option value="invoice">Dasar Realisasi: Invoice (Akrual)</option>
+          <option value="payment">Dasar Realisasi: Pembayaran (Kas)</option>
+        </select>
+
+        <!-- Kategori/Divisi -->
+        <select
+          v-model="selectedCategory"
+          class="px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 font-medium outline-hidden focus:border-red-500"
+        >
+          <option value="">Semua Divisi Anggaran</option>
+          <option value="ATL">ATL (Above The Line)</option>
+          <option value="BTL">BTL (Below The Line)</option>
+          <option value="OTH">OTH (Others)</option>
+        </select>
       </div>
     </div>
 

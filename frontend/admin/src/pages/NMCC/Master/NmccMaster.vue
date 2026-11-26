@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, onMounted } from 'vue'
+import { ref, onMounted, computed } from 'vue'
 import {
   Settings,
   Plus,
@@ -13,8 +13,11 @@ import {
   DollarSign,
   Phone,
   Mail,
-  MapPin
+  MapPin,
+  RotateCcw,
+  Sparkles
 } from 'lucide-vue-next'
+import PageHeader from '../../../components/common/PageHeader.vue'
 import { nmccService } from '../../../services/nmccService'
 
 const activeTab = ref<'vendors' | 'campaigns'>('vendors')
@@ -60,6 +63,14 @@ const campaignForm = ref<any>({
   budget: null,
   status: 'active',
   notes: ''
+})
+
+const masterStats = computed(() => {
+  const totalVendors = vendors.value.length
+  const activeVendors = vendors.value.filter(v => v.is_active).length
+  const totalCampaigns = campaigns.value.length
+  const activeCampaigns = campaigns.value.filter(c => c.status === 'active').length
+  return { totalVendors, activeVendors, totalCampaigns, activeCampaigns }
 })
 
 onMounted(async () => {
@@ -202,40 +213,94 @@ function formatRupiah(val: number) {
 </script>
 
 <template>
-  <div class="space-y-5 text-sm font-sans text-slate-800 dark:text-slate-100">
-    <!-- Header -->
-    <div class="bg-white dark:bg-slate-900 rounded-lg border border-slate-200 dark:border-slate-800 p-5 shadow-2xs">
-      <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
-        <div>
-          <div class="flex items-center gap-2 text-xs text-slate-500 mb-1">
-            <span class="font-semibold text-slate-700 dark:text-slate-300">Data Referensi</span>
-            <span>&bull;</span>
-            <span>Master Vendor Rekanan &amp; Program Campaign</span>
-          </div>
-          <h1 class="text-xl font-bold text-slate-900 dark:text-white tracking-tight">
-            Master Data Media &amp; Campaign
-          </h1>
-          <p class="text-xs text-slate-500 mt-1">
-            Master vendor rekanan media nasional, perizinan, kontak PIC, dan master program campaign Kencana.
-          </p>
+  <div class="space-y-6 text-sm font-sans text-slate-800 dark:text-slate-100">
+    <!-- Header PageHeader -->
+    <PageHeader
+      title="Master Data Media & Campaign"
+      subtitle="Master vendor rekanan media nasional, perizinan, kontak PIC, dan program campaign Kencana"
+      :totalCount="activeTab === 'vendors' ? masterStats.totalVendors : masterStats.totalCampaigns"
+      :totalLabel="activeTab === 'vendors' ? 'Total Vendor' : 'Total Campaign'"
+    >
+      <template #actions>
+        <button
+          v-if="activeTab === 'vendors'"
+          @click="openCreateVendor"
+          class="flex items-center gap-1.5 px-3.5 py-1.5 bg-red-600 hover:bg-red-700 text-white rounded-lg font-bold text-xs shadow-xs transition-colors cursor-pointer"
+        >
+          <Plus class="w-3.5 h-3.5" />
+          <span>Tambah Vendor Baru</span>
+        </button>
+        <button
+          v-else
+          @click="openCreateCampaign"
+          class="flex items-center gap-1.5 px-3.5 py-1.5 bg-red-600 hover:bg-red-700 text-white rounded-lg font-bold text-xs shadow-xs transition-colors cursor-pointer"
+        >
+          <Plus class="w-3.5 h-3.5" />
+          <span>Tambah Campaign Baru</span>
+        </button>
+      </template>
+      <template #right>
+        <button
+          @click="() => { fetchVendors(); fetchCampaigns(); }"
+          class="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-semibold text-slate-700 bg-white border border-slate-200 rounded-lg hover:bg-slate-50 transition shadow-xs cursor-pointer"
+        >
+          <RotateCcw class="w-3.5 h-3.5 text-slate-500" />
+          <span>Segarkan</span>
+        </button>
+      </template>
+    </PageHeader>
+
+    <!-- SIGNATURE KPI METRIC CARDS (48x48) -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div class="p-5 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs flex items-center space-x-4">
+        <div class="w-12 h-12 rounded-xl bg-red-50 dark:bg-red-950/40 text-red-600 flex items-center justify-center shrink-0">
+          <Building2 class="w-6 h-6" />
         </div>
-        <div class="flex items-center gap-2">
-          <button
-            v-if="activeTab === 'vendors'"
-            @click="openCreateVendor"
-            class="flex items-center gap-1.5 px-3.5 py-2 bg-[#E30613] hover:bg-red-700 text-white rounded-lg font-medium text-xs transition-colors shadow-2xs cursor-pointer"
-          >
-            <Plus class="w-4 h-4" />
-            <span>Tambah Vendor Baru</span>
-          </button>
-          <button
-            v-else
-            @click="openCreateCampaign"
-            class="flex items-center gap-1.5 px-3.5 py-2 bg-[#E30613] hover:bg-red-700 text-white rounded-lg font-medium text-xs transition-colors shadow-2xs cursor-pointer"
-          >
-            <Plus class="w-4 h-4" />
-            <span>Tambah Campaign Baru</span>
-          </button>
+        <div class="min-w-0 flex-1">
+          <p class="text-xs font-semibold uppercase tracking-wider text-slate-500 truncate">Total Vendor Media</p>
+          <h3 class="text-2xl font-extrabold text-slate-900 dark:text-white tabular-nums tracking-tight">
+            {{ masterStats.totalVendors }}
+          </h3>
+          <p class="text-[11px] text-slate-500 mt-1">Rekanan Terdaftar</p>
+        </div>
+      </div>
+
+      <div class="p-5 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs flex items-center space-x-4">
+        <div class="w-12 h-12 rounded-xl bg-emerald-50 dark:bg-emerald-950/30 text-emerald-600 flex items-center justify-center shrink-0">
+          <CheckCircle class="w-6 h-6" />
+        </div>
+        <div class="min-w-0 flex-1">
+          <p class="text-xs font-semibold uppercase tracking-wider text-slate-500 truncate">Vendor Aktif</p>
+          <h3 class="text-2xl font-extrabold text-emerald-600 dark:text-emerald-400 tabular-nums tracking-tight">
+            {{ masterStats.activeVendors }}
+          </h3>
+          <p class="text-[11px] text-emerald-600 mt-1 font-medium">Bekerjasama Aktif</p>
+        </div>
+      </div>
+
+      <div class="p-5 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs flex items-center space-x-4">
+        <div class="w-12 h-12 rounded-xl bg-blue-50 dark:bg-blue-900/30 text-blue-600 flex items-center justify-center shrink-0">
+          <Flag class="w-6 h-6" />
+        </div>
+        <div class="min-w-0 flex-1">
+          <p class="text-xs font-semibold uppercase tracking-wider text-slate-500 truncate">Total Campaign</p>
+          <h3 class="text-2xl font-extrabold text-slate-900 dark:text-white tabular-nums tracking-tight">
+            {{ masterStats.totalCampaigns }}
+          </h3>
+          <p class="text-[11px] text-slate-500 mt-1">Program Marketing Kencana</p>
+        </div>
+      </div>
+
+      <div class="p-5 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs flex items-center space-x-4">
+        <div class="w-12 h-12 rounded-xl bg-amber-50 dark:bg-amber-900/30 text-amber-600 flex items-center justify-center shrink-0">
+          <Sparkles class="w-6 h-6" />
+        </div>
+        <div class="min-w-0 flex-1">
+          <p class="text-xs font-semibold uppercase tracking-wider text-slate-500 truncate">Campaign Berjalan</p>
+          <h3 class="text-2xl font-extrabold text-amber-600 dark:text-amber-400 tabular-nums tracking-tight">
+            {{ masterStats.activeCampaigns }}
+          </h3>
+          <p class="text-[11px] text-slate-500 mt-1">Status Sedang Berlangsung</p>
         </div>
       </div>
     </div>
@@ -244,7 +309,7 @@ function formatRupiah(val: number) {
     <div class="flex border-b border-slate-200 dark:border-slate-800 gap-4 text-xs font-semibold">
       <button
         @click="activeTab = 'vendors'"
-        :class="activeTab === 'vendors' ? 'border-[#E30613] text-[#E30613]' : 'border-transparent text-slate-500 hover:text-slate-700 dark:hover:text-slate-300'"
+        :class="activeTab === 'vendors' ? 'border-red-600 text-red-600' : 'border-transparent text-slate-500 hover:text-slate-700 dark:hover:text-slate-300'"
         class="pb-2.5 px-1 border-b-2 flex items-center gap-2 cursor-pointer transition-colors"
       >
         <Building2 class="w-4 h-4" />
@@ -252,7 +317,7 @@ function formatRupiah(val: number) {
       </button>
       <button
         @click="activeTab = 'campaigns'"
-        :class="activeTab === 'campaigns' ? 'border-[#E30613] text-[#E30613]' : 'border-transparent text-slate-500 hover:text-slate-700 dark:hover:text-slate-300'"
+        :class="activeTab === 'campaigns' ? 'border-red-600 text-red-600' : 'border-transparent text-slate-500 hover:text-slate-700 dark:hover:text-slate-300'"
         class="pb-2.5 px-1 border-b-2 flex items-center gap-2 cursor-pointer transition-colors"
       >
         <Flag class="w-4 h-4" />
@@ -262,22 +327,32 @@ function formatRupiah(val: number) {
 
     <!-- TAB 1: VENDORS -->
     <div v-if="activeTab === 'vendors'" class="space-y-4">
-      <div class="bg-white dark:bg-slate-900 rounded-lg p-3.5 border border-slate-200 dark:border-slate-800 shadow-2xs flex flex-wrap gap-2.5 items-center justify-between">
-        <div class="flex flex-wrap items-center gap-2.5 flex-1 min-w-[280px]">
-          <div class="relative flex-1 min-w-[220px]">
-            <Search class="w-3.5 h-3.5 text-slate-400 absolute left-3 top-2.5" />
+      <!-- Filter Bar -->
+      <div class="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs space-y-3">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="relative w-full sm:w-80">
+            <Search class="w-4 h-4 text-slate-400 absolute left-3.5 top-3" />
             <input
               v-model="searchVendor"
               @keyup.enter="fetchVendors"
               type="text"
-              placeholder="Cari nama vendor, PIC, telepon, kota..."
-              class="w-full pl-8 pr-3 py-1.5 text-xs rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:outline-none focus:ring-1 focus:ring-[#E30613]"
+              placeholder="Cari nama vendor, PIC, telepon..."
+              class="w-full pl-9 pr-3.5 py-2 text-xs rounded-xl border border-slate-200 bg-slate-50/50 text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-1 focus:ring-red-600 transition"
             />
           </div>
+          <div class="flex items-center gap-2">
+            <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 bg-slate-50 px-2.5 py-1 rounded-lg border border-slate-200">
+              <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+              SLA Terverifikasi
+            </span>
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-slate-100 dark:border-slate-800">
+          <span class="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">FILTER:</span>
           <select
             v-model="selectedCategory"
             @change="fetchVendors"
-            class="px-2.5 py-1.5 text-xs rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 cursor-pointer"
+            class="px-3 py-1.5 text-xs rounded-lg border border-slate-200 bg-slate-50 text-slate-800 font-medium cursor-pointer focus:outline-none focus:ring-1 focus:ring-red-600"
           >
             <option value="all">Semua Kategori Media</option>
             <option value="ooh">OOH Billboard</option>
@@ -287,16 +362,27 @@ function formatRupiah(val: number) {
             <option value="pnt">PNT Signage</option>
             <option value="agency">Agency / Hijacking</option>
           </select>
+          <button
+            @click="fetchVendors"
+            class="px-3 py-1.5 text-xs font-semibold text-slate-700 bg-white border border-slate-200 rounded-lg hover:bg-slate-50 transition shadow-xs cursor-pointer"
+          >
+            Terapkan
+          </button>
         </div>
-        <button
-          @click="fetchVendors"
-          class="px-3 py-1.5 text-xs font-medium text-slate-700 dark:text-slate-300 bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 rounded-lg transition-colors cursor-pointer"
-        >
-          Cari
-        </button>
       </div>
 
-      <div class="bg-white dark:bg-slate-900 rounded-lg border border-slate-200 dark:border-slate-800 overflow-hidden shadow-2xs">
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 overflow-hidden shadow-xs">
+        <div class="p-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
+          <div class="flex items-center space-x-3">
+            <div class="w-8 h-8 rounded-lg bg-red-50 dark:bg-red-950/40 text-red-600 flex items-center justify-center">
+              <Building2 class="w-4 h-4" />
+            </div>
+            <div>
+              <h2 class="text-sm font-bold text-slate-900 dark:text-white">Daftar Vendor Rekanan Media</h2>
+              <p class="text-xs text-slate-500">Master vendor OOH, TV, Radio, Portal, PNT, dan agensi</p>
+            </div>
+          </div>
+        </div>
         <div v-if="loading" class="p-8 text-center text-slate-400 text-xs">
           Memuat vendor...
         </div>
@@ -307,12 +393,12 @@ function formatRupiah(val: number) {
           <table class="w-full text-left text-xs text-slate-700 dark:text-slate-300">
             <thead class="bg-slate-50 dark:bg-slate-800/60 text-[11px] uppercase font-semibold text-slate-500 dark:text-slate-400 border-b border-slate-200 dark:border-slate-800 tracking-wider">
               <tr>
-                <th class="px-3 py-2.5">Nama Vendor &amp; Kategori</th>
-                <th class="px-3 py-2.5">Kontak PIC</th>
-                <th class="px-3 py-2.5">Kota / Alamat</th>
-                <th class="px-3 py-2.5">Rekening &amp; NPWP</th>
-                <th class="px-3 py-2.5">Rating &amp; Status</th>
-                <th class="px-3 py-2.5 text-right">Aksi</th>
+                <th class="px-4 py-3">Nama Vendor &amp; Kategori</th>
+                <th class="px-4 py-3">Kontak PIC</th>
+                <th class="px-4 py-3">Kota / Alamat</th>
+                <th class="px-4 py-3">Rekening &amp; NPWP</th>
+                <th class="px-4 py-3">Rating &amp; Status</th>
+                <th class="px-4 py-3 text-right">Aksi</th>
               </tr>
             </thead>
             <tbody class="divide-y divide-neutral-200 dark:divide-neutral-800">
@@ -369,7 +455,18 @@ function formatRupiah(val: number) {
 
     <!-- TAB 2: CAMPAIGNS -->
     <div v-else class="space-y-4">
-      <div class="bg-white dark:bg-slate-900 rounded-lg border border-slate-200 dark:border-slate-800 overflow-hidden shadow-2xs">
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 overflow-hidden shadow-xs">
+        <div class="p-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
+          <div class="flex items-center space-x-3">
+            <div class="w-8 h-8 rounded-lg bg-red-50 dark:bg-red-950/40 text-red-600 flex items-center justify-center">
+              <Flag class="w-4 h-4" />
+            </div>
+            <div>
+              <h2 class="text-sm font-bold text-slate-900 dark:text-white">Daftar Campaign Marketing Kencana</h2>
+              <p class="text-xs text-slate-500">Program kampanye, sasaran komunikasi, dan alokasi pagu</p>
+            </div>
+          </div>
+        </div>
         <div v-if="campaigns.length === 0" class="p-8 text-center text-slate-400 text-xs">
           Belum ada campaign yang terdaftar.
         </div>
@@ -377,12 +474,12 @@ function formatRupiah(val: number) {
           <table class="w-full text-left text-xs text-slate-700 dark:text-slate-300">
             <thead class="bg-slate-50 dark:bg-slate-800/60 text-[11px] uppercase font-semibold text-slate-500 dark:text-slate-400 border-b border-slate-200 dark:border-slate-800 tracking-wider">
               <tr>
-                <th class="px-3 py-2.5">Nama Campaign &amp; Kode</th>
-                <th class="px-3 py-2.5">Tujuan / Sasaran</th>
-                <th class="px-3 py-2.5">Periode Waktu</th>
-                <th class="px-3 py-2.5">Pagu Anggaran</th>
-                <th class="px-3 py-2.5">Status</th>
-                <th class="px-3 py-2.5 text-right">Aksi</th>
+                <th class="px-4 py-3">Nama Campaign &amp; Kode</th>
+                <th class="px-4 py-3">Tujuan / Sasaran</th>
+                <th class="px-4 py-3">Periode Waktu</th>
+                <th class="px-4 py-3">Pagu Anggaran</th>
+                <th class="px-4 py-3">Status</th>
+                <th class="px-4 py-3 text-right">Aksi</th>
               </tr>
             </thead>
             <tbody class="divide-y divide-neutral-200 dark:divide-neutral-800">

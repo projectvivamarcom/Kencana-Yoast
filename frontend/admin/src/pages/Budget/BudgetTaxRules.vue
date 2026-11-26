@@ -17,6 +17,7 @@ import {
 } from 'lucide-vue-next'
 import { budgetApi } from '../../services/budgetApi'
 import type { BudgetTaxRule } from '../../types/budget'
+import PageHeader from '../../components/common/PageHeader.vue'
 
 const loading = ref(false)
 const actionLoading = ref(false)
@@ -238,35 +239,35 @@ function formatPercent(val: number): string {
 
 <template>
   <div class="space-y-6 pb-12">
-    <!-- Header -->
-    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 bg-white dark:bg-slate-900 p-5 rounded-xl border border-slate-200/80 dark:border-slate-800 shadow-2xs">
-      <div class="flex items-center gap-3">
-        <div class="p-2.5 bg-red-50 text-red-600 dark:bg-red-950/40 dark:text-red-400 rounded-lg">
-          <Percent class="w-5 h-5" />
-        </div>
-        <div>
-          <h1 class="text-xl font-bold tracking-tight text-slate-900 dark:text-white">Rumus Pajak Budget Marketing</h1>
-          <p class="text-xs text-slate-500 dark:text-slate-400">Master aturan perhitungan otomatis DPP, PPN, PPh, dan Tagihan Bersih vendor</p>
-        </div>
-      </div>
-      <div class="flex items-center gap-2">
+    <!-- Top Page Header -->
+    <PageHeader
+      title="Rumus Pajak Budget Marketing"
+      subtitle="Master aturan perhitungan otomatis DPP, PPN, PPh, dan Tagihan Bersih vendor"
+      :totalCount="taxRules.length"
+      totalLabel="Rumus Pajak"
+    >
+      <template #actions>
+        <button
+          @click="openModal()"
+          class="inline-flex items-center space-x-1.5 px-3.5 py-1.5 rounded-lg bg-red-600 hover:bg-red-700 text-white text-xs font-bold shadow-xs transition-colors cursor-pointer"
+        >
+          <Plus class="w-4 h-4" />
+          <span>Tambah Rumus Pajak</span>
+        </button>
+      </template>
+
+      <template #right>
         <button
           @click="loadRules"
           :disabled="loading"
-          class="inline-flex items-center gap-2 px-3 py-1.5 text-xs font-medium rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-50 transition-colors shadow-2xs cursor-pointer"
+          class="inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-750 text-slate-700 dark:text-slate-200 text-xs font-semibold transition-colors cursor-pointer disabled:opacity-50"
+          title="Segarkan data aturan pajak"
         >
-          <RefreshCw :class="['w-3.5 h-3.5', { 'animate-spin': loading }]" />
+          <RefreshCw class="w-3.5 h-3.5" :class="{ 'animate-spin': loading }" />
           <span>Segarkan</span>
         </button>
-        <button
-          @click="openModal()"
-          class="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-medium rounded-lg bg-[#E30613] hover:bg-[#c90510] text-white transition-colors shadow-2xs cursor-pointer"
-        >
-          <Plus class="w-3.5 h-3.5" />
-          <span>Tambah Rumus Pajak</span>
-        </button>
-      </div>
-    </div>
+      </template>
+    </PageHeader>
 
     <!-- Alert Messages -->
     <div v-if="successMessage" class="p-3 bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 rounded-lg text-emerald-800 dark:text-emerald-300 text-xs flex items-center gap-2">

@@ -10,14 +10,24 @@ import {
   CheckCircle2,
   X,
   Send,
-  ArrowRight
+  ArrowRight,
+  RotateCcw,
+  ExternalLink,
+  Clock,
+  Package
 } from 'lucide-vue-next'
 import { socmedApi } from '../../services/socmedApi'
+import PageHeader from '../../components/common/PageHeader.vue'
 
 const loading = ref(true)
 const ideas = ref<any[]>([])
 const pillars = ref<any[]>([])
 const accounts = ref<any[]>([])
+
+// Filter & Search
+const searchQuery = ref('')
+const selectedStatusFilter = ref('all')
+const selectedProductFilter = ref('all')
 
 // Modal Buat Ide
 const showCreateModal = ref(false)
@@ -44,6 +54,43 @@ const convertForm = reactive({
 const filteredAccounts = computed(() => {
   if (!convertForm.platform) return accounts.value
   return accounts.value.filter(a => a.platform?.toLowerCase() === convertForm.platform.toLowerCase())
+})
+
+const productOptions = computed(() => {
+  const set = new Set<string>()
+  ideas.value.forEach(i => {
+    if (i.target_product && i.target_product.trim()) set.add(i.target_product.trim())
+  })
+  return Array.from(set)
+})
+
+const filteredIdeas = computed(() => {
+  return ideas.value.filter(item => {
+    if (selectedStatusFilter.value !== 'all') {
+      if (selectedStatusFilter.value === 'baru' && item.status !== 'baru') return false
+      if (selectedStatusFilter.value === 'dipakai' && item.status === 'baru') return false
+    }
+    if (selectedProductFilter.value !== 'all' && item.target_product !== selectedProductFilter.value) {
+      return false
+    }
+    if (searchQuery.value) {
+      const q = searchQuery.value.toLowerCase()
+      const titleMatch = item.title?.toLowerCase().includes(q)
+      const ideaMatch = item.idea?.toLowerCase().includes(q)
+      const prodMatch = item.target_product?.toLowerCase().includes(q)
+      const refMatch = item.reference_urls?.toLowerCase().includes(q)
+      if (!titleMatch && !ideaMatch && !prodMatch && !refMatch) return false
+    }
+    return true
+  })
+})
+
+const ideaStats = computed(() => {
+  const total = ideas.value.length
+  const available = ideas.value.filter(i => i.status === 'baru').length
+  const used = ideas.value.filter(i => i.status !== 'baru').length
+  const products = productOptions.value.length
+  return { total, available, used, products }
 })
 
 async function loadData() {
@@ -128,101 +175,264 @@ onMounted(() => {
 
 <template>
   <div class="space-y-6 max-w-7xl mx-auto pb-12">
-    <!-- Header -->
-    <div class="bg-white dark:bg-slate-900 p-5 rounded-xl border border-slate-200/80 dark:border-slate-800 shadow-2xs flex flex-col md:flex-row md:items-center justify-between gap-4">
-      <div>
-        <div class="flex items-center space-x-2.5">
-          <div class="p-2 rounded-lg bg-amber-50 dark:bg-amber-950/40 text-amber-600 dark:text-amber-400">
-            <Lightbulb class="w-5 h-5" />
-          </div>
-          <div>
-            <h1 class="text-xl font-bold text-slate-900 dark:text-white">
-              Bank Ide Konten (Tips &amp; Trik)
-            </h1>
-            <p class="text-xs text-slate-500 dark:text-slate-400">
-              Koleksi ide kreatif, video viral referensi, dan tombol satu-klik "Jadikan Request" ke Content Planning
-            </p>
-          </div>
+    <!-- Top Page Header -->
+    <PageHeader
+      title="Bank Ide Konten (Tips &amp; Trik)"
+      subtitle="Koleksi ide kreatif, video viral referensi, dan tombol satu-klik 'Jadikan Request' ke Content Planning"
+      :totalCount="ideas.length"
+      totalLabel="Ide"
+    >
+      <template #actions>
+        <button
+          @click="openCreate"
+          class="inline-flex items-center space-x-1.5 px-3.5 py-1.5 rounded-lg bg-red-600 hover:bg-red-700 text-white text-xs font-bold shadow-xs transition cursor-pointer"
+        >
+          <Plus class="w-4 h-4" />
+          <span>Tambah Ide Baru</span>
+        </button>
+      </template>
+
+      <template #right>
+        <button
+          @click="loadData"
+          class="inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 text-slate-700 dark:text-slate-200 text-xs font-semibold transition cursor-pointer"
+          title="Segarkan Data"
+        >
+          <RotateCcw class="w-3.5 h-3.5" :class="{ 'animate-spin': loading }" />
+          <span>Segarkan</span>
+        </button>
+      </template>
+    </PageHeader>
+
+    <!-- Signature KPI Metric Cards (48x48) -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div class="p-5 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs flex items-center space-x-4">
+        <div class="w-12 h-12 rounded-xl bg-red-50 dark:bg-red-950/40 text-red-600 flex items-center justify-center shrink-0">
+          <Lightbulb class="w-6 h-6" />
+        </div>
+        <div class="min-w-0 flex-1">
+          <p class="text-xs font-semibold uppercase tracking-wider text-slate-500 truncate">Total Ide Konten</p>
+          <h3 class="text-2xl font-extrabold text-slate-900 dark:text-white tabular-nums tracking-tight">
+            {{ ideaStats.total }}
+          </h3>
+          <p class="text-[11px] text-slate-500 mt-1">Koleksi Bank Ide</p>
         </div>
       </div>
 
-      <button
-        @click="openCreate"
-        class="flex items-center space-x-1.5 bg-[#E30613] hover:bg-[#c90510] text-white px-3.5 py-2 rounded-lg text-xs font-medium shadow-2xs transition cursor-pointer"
-      >
-        <Plus class="w-3.5 h-3.5" />
-        <span>+ Tambah Ide Baru</span>
-      </button>
-    </div>
-
-    <!-- Ideas Grid -->
-    <div v-if="loading" class="p-12 text-center text-xs text-slate-400 bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800">
-      Memuat bank ide konten...
-    </div>
-
-    <div v-else-if="ideas.length === 0" class="p-12 text-center text-xs text-slate-400 bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800">
-      Belum ada ide yang disimpan di Bank Ide.
-    </div>
-
-    <div v-else class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-      <div
-        v-for="idea in ideas"
-        :key="idea.id"
-        class="bg-white dark:bg-slate-900 p-5 rounded-xl border border-slate-200/80 dark:border-slate-800 shadow-2xs flex flex-col justify-between space-y-4 hover:shadow-md transition-all"
-        :class="{ 'opacity-70 bg-slate-50/50': idea.status === 'dipakai' }"
-      >
-        <div class="space-y-3">
-          <div class="flex items-center justify-between">
-            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600">
-              {{ idea.target_product || 'Umum' }}
-            </span>
-            <span
-              class="text-[10px] font-bold px-2 py-0.5 rounded-full"
-              :class="idea.status === 'baru' ? 'bg-amber-100 text-amber-800' : 'bg-slate-200 text-slate-700'"
-            >
-              {{ idea.status === 'baru' ? 'Tersedia' : 'Sudah Digunakan' }}
-            </span>
-          </div>
-
-          <div>
-            <h3 class="font-bold text-sm text-slate-900 dark:text-white leading-snug">
-              {{ idea.title }}
-            </h3>
-            <p class="text-xs text-slate-600 dark:text-slate-300 mt-2 whitespace-pre-line leading-relaxed">
-              {{ idea.idea }}
-            </p>
-          </div>
-
-          <!-- Reference URLs -->
-          <div v-if="idea.reference_urls" class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 text-[11px] text-slate-500 space-y-1">
-            <span class="font-bold text-[10px] uppercase block tracking-wider">Referensi:</span>
-            <p class="truncate text-rose-600 font-medium">{{ idea.reference_urls }}</p>
-          </div>
+      <div class="p-5 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs flex items-center space-x-4">
+        <div class="w-12 h-12 rounded-xl bg-emerald-50 dark:bg-emerald-950/30 text-emerald-600 flex items-center justify-center shrink-0">
+          <CheckCircle2 class="w-6 h-6" />
         </div>
+        <div class="min-w-0 flex-1">
+          <p class="text-xs font-semibold uppercase tracking-wider text-slate-500 truncate">Ide Tersedia</p>
+          <h3 class="text-2xl font-extrabold text-emerald-600 dark:text-emerald-400 tabular-nums tracking-tight">
+            {{ ideaStats.available }}
+          </h3>
+          <p class="text-[11px] text-emerald-600 mt-1 font-medium">Siap dijadikan request</p>
+        </div>
+      </div>
 
-        <!-- Footer Actions -->
-        <div class="pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between">
-          <button
-            @click="deleteIdea(idea.id)"
-            class="p-1.5 text-slate-400 hover:text-rose-600"
-            title="Hapus Ide"
-          >
-            <Trash2 class="w-3.5 h-3.5" />
-          </button>
+      <div class="p-5 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs flex items-center space-x-4">
+        <div class="w-12 h-12 rounded-xl bg-blue-50 dark:bg-blue-900/30 text-blue-600 flex items-center justify-center shrink-0">
+          <Clock class="w-6 h-6" />
+        </div>
+        <div class="min-w-0 flex-1">
+          <p class="text-xs font-semibold uppercase tracking-wider text-slate-500 truncate">Sudah Digunakan</p>
+          <h3 class="text-2xl font-extrabold text-slate-900 dark:text-white tabular-nums tracking-tight">
+            {{ ideaStats.used }}
+          </h3>
+          <p class="text-[11px] text-slate-500 mt-1">Terkonversi ke workflow</p>
+        </div>
+      </div>
 
-          <!-- Button Jadikan Request -->
-          <button
-            v-if="idea.status === 'baru'"
-            @click="openConvert(idea)"
-            class="flex items-center space-x-1.5 bg-rose-50 hover:bg-rose-100 text-rose-700 dark:bg-rose-950/40 dark:text-rose-300 px-3.5 py-1.5 rounded-xl text-xs font-semibold border border-rose-200 transition-colors"
-          >
-            <Sparkles class="w-3.5 h-3.5" />
-            <span>Jadikan Request &rarr;</span>
-          </button>
-          <span v-else class="text-[10px] text-slate-400 font-medium italic">
-            Sudah dikonversi ke request
+      <div class="p-5 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs flex items-center space-x-4">
+        <div class="w-12 h-12 rounded-xl bg-amber-50 dark:bg-amber-900/30 text-amber-600 flex items-center justify-center shrink-0">
+          <Package class="w-6 h-6" />
+        </div>
+        <div class="min-w-0 flex-1">
+          <p class="text-xs font-semibold uppercase tracking-wider text-slate-500 truncate">Target Produk</p>
+          <h3 class="text-2xl font-extrabold text-amber-600 dark:text-amber-400 tabular-nums tracking-tight">
+            {{ ideaStats.products }}
+          </h3>
+          <p class="text-[11px] text-slate-500 mt-1">Lini produk SNI</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Two-Tier Filter & Toolbar -->
+    <div class="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs space-y-3">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="relative w-full sm:w-80">
+          <Search class="w-4 h-4 text-slate-400 absolute left-3.5 top-3" />
+          <input
+            v-model="searchQuery"
+            type="text"
+            placeholder="Cari judul ide, konsep, produk, URL..."
+            class="w-full pl-9 pr-3.5 py-2 text-xs rounded-xl border border-slate-200 bg-slate-50/50 text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-1 focus:ring-red-600 transition"
+          />
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 bg-slate-50 px-2.5 py-1 rounded-lg border border-slate-200">
+            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+            Bank Ide Aktif
           </span>
         </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-slate-100 dark:border-slate-800">
+        <span class="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">FILTER:</span>
+        <select
+          v-model="selectedStatusFilter"
+          class="px-3 py-1.5 text-xs rounded-lg border border-slate-200 bg-slate-50 text-slate-800 font-medium cursor-pointer focus:outline-none focus:ring-1 focus:ring-red-600"
+        >
+          <option value="all">Semua Status ({{ ideas.length }})</option>
+          <option value="baru">Tersedia ({{ ideaStats.available }})</option>
+          <option value="dipakai">Sudah Digunakan ({{ ideaStats.used }})</option>
+        </select>
+
+        <select
+          v-model="selectedProductFilter"
+          class="px-3 py-1.5 text-xs rounded-lg border border-slate-200 bg-slate-50 text-slate-800 font-medium cursor-pointer focus:outline-none focus:ring-1 focus:ring-red-600"
+        >
+          <option value="all">Semua Target Produk</option>
+          <option v-for="prod in productOptions" :key="prod" :value="prod">{{ prod }}</option>
+        </select>
+
+        <button
+          v-if="searchQuery || selectedStatusFilter !== 'all' || selectedProductFilter !== 'all'"
+          @click="() => { searchQuery = ''; selectedStatusFilter = 'all'; selectedProductFilter = 'all'; }"
+          class="px-2.5 py-1 text-xs text-red-600 hover:text-red-700 font-semibold cursor-pointer"
+        >
+          Reset Filter
+        </button>
+      </div>
+    </div>
+
+    <!-- Enterprise Data Table Container -->
+    <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 overflow-hidden shadow-xs">
+      <div class="p-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
+        <div class="flex items-center space-x-3">
+          <div class="w-8 h-8 rounded-lg bg-red-50 dark:bg-red-950/40 text-red-600 flex items-center justify-center">
+            <Lightbulb class="w-4 h-4" />
+          </div>
+          <div>
+            <h2 class="text-sm font-bold text-slate-900 dark:text-white">Daftar Bank Ide Konten</h2>
+            <p class="text-xs text-slate-500">Koleksi gagasan konten kreatif, konsep tips &amp; trik, serta referensi viral</p>
+          </div>
+        </div>
+        <span class="text-xs font-semibold text-slate-500 bg-slate-50 px-2.5 py-1 rounded-lg border border-slate-200 tabular-nums">
+          {{ filteredIdeas.length }} Baris Ide
+        </span>
+      </div>
+
+      <div v-if="loading" class="p-12 text-center text-xs text-slate-400">
+        Memuat bank ide konten...
+      </div>
+
+      <div v-else-if="filteredIdeas.length === 0" class="p-12 text-center text-xs text-slate-400">
+        {{ searchQuery || selectedStatusFilter !== 'all' || selectedProductFilter !== 'all' ? 'Tidak ada ide yang cocok dengan filter yang dipilih.' : 'Belum ada ide yang disimpan di Bank Ide.' }}
+      </div>
+
+      <div v-else class="overflow-x-auto">
+        <table class="w-full text-left text-xs text-slate-700 dark:text-slate-300">
+          <thead class="bg-slate-50 dark:bg-slate-800/60 text-[11px] uppercase font-semibold text-slate-500 dark:text-slate-400 border-b border-slate-200 dark:border-slate-800 tracking-wider">
+            <tr>
+              <th class="px-4 py-3.5 w-5/12">Judul &amp; Konsep Ide</th>
+              <th class="px-4 py-3.5 w-2/12">Target Produk</th>
+              <th class="px-4 py-3.5 w-2/12">Tautan Referensi</th>
+              <th class="px-4 py-3.5 w-1/12">Status</th>
+              <th class="px-4 py-3.5 text-right w-2/12">Aksi</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+            <tr
+              v-for="idea in filteredIdeas"
+              :key="idea.id"
+              class="hover:bg-slate-50/80 dark:hover:bg-slate-800/40 transition-colors"
+              :class="{ 'opacity-75 bg-slate-50/30': idea.status === 'dipakai' }"
+            >
+              <!-- Judul & Konsep -->
+              <td class="px-4 py-3.5 align-top">
+                <div class="font-bold text-slate-900 dark:text-white text-sm">
+                  {{ idea.title }}
+                </div>
+                <div class="text-xs text-slate-600 dark:text-slate-300 mt-1 whitespace-pre-line leading-relaxed line-clamp-3">
+                  {{ idea.idea }}
+                </div>
+              </td>
+
+              <!-- Target Produk -->
+              <td class="px-4 py-3.5 align-top">
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200/80">
+                  <Package class="w-3.5 h-3.5 text-slate-400" />
+                  <span>{{ idea.target_product || 'Umum' }}</span>
+                </span>
+              </td>
+
+              <!-- Referensi URL -->
+              <td class="px-4 py-3.5 align-top">
+                <div v-if="idea.reference_urls" class="space-y-1">
+                  <a
+                    :href="idea.reference_urls.startsWith('http') ? idea.reference_urls : 'https://' + idea.reference_urls"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center gap-1 text-xs font-semibold text-red-600 hover:text-red-700 hover:underline max-w-[200px] truncate"
+                    title="Buka Referensi di Tab Baru"
+                  >
+                    <ExternalLink class="w-3.5 h-3.5 shrink-0" />
+                    <span class="truncate">{{ idea.reference_urls }}</span>
+                  </a>
+                </div>
+                <span v-else class="text-[11px] text-slate-400 italic">
+                  Tidak ada tautan
+                </span>
+              </td>
+
+              <!-- Status -->
+              <td class="px-4 py-3.5 align-top whitespace-nowrap">
+                <span
+                  class="inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-bold border"
+                  :class="idea.status === 'baru'
+                    ? 'bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-950/40 dark:text-emerald-300 dark:border-emerald-800'
+                    : 'bg-slate-100 text-slate-600 border-slate-200 dark:bg-slate-800 dark:text-slate-400 dark:border-slate-700'"
+                >
+                  <span
+                    class="w-1.5 h-1.5 rounded-full mr-1.5"
+                    :class="idea.status === 'baru' ? 'bg-emerald-500 animate-pulse' : 'bg-slate-400'"
+                  ></span>
+                  {{ idea.status === 'baru' ? 'Tersedia' : 'Sudah Digunakan' }}
+                </span>
+              </td>
+
+              <!-- Aksi -->
+              <td class="px-4 py-3.5 align-top text-right">
+                <div class="flex items-center justify-end gap-2">
+                  <button
+                    v-if="idea.status === 'baru'"
+                    @click="openConvert(idea)"
+                    class="inline-flex items-center space-x-1.5 bg-red-50 hover:bg-red-100 text-red-700 dark:bg-red-950/40 dark:text-red-300 px-3 py-1.5 rounded-lg text-xs font-bold border border-red-200 transition-colors cursor-pointer"
+                    title="Jadikan Content Request"
+                  >
+                    <Sparkles class="w-3.5 h-3.5 text-red-600" />
+                    <span>Jadikan Request</span>
+                  </button>
+
+                  <span v-else class="text-[11px] text-slate-400 italic font-medium">
+                    Terkonversi
+                  </span>
+
+                  <button
+                    @click="deleteIdea(idea.id)"
+                    class="p-1.5 text-slate-400 hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-950/30 rounded-lg transition-colors cursor-pointer"
+                    title="Hapus Ide"
+                  >
+                    <Trash2 class="w-4 h-4" />
+                  </button>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
       </div>
     </div>
 

@@ -24,10 +24,12 @@ import {
   Users,
   UserPlus,
   Phone,
-  Mail
+  Mail,
+  RotateCcw
 } from 'lucide-vue-next'
 import { socmedApi } from '../../services/socmedApi'
 import { useAuthStore } from '../../stores/authStore'
+import PageHeader from '../../components/common/PageHeader.vue'
 
 const authStore = useAuthStore()
 
@@ -38,6 +40,21 @@ const pillars = ref<any[]>([])
 const accounts = ref<any[]>([])
 const productionTeam = ref<any[]>([])
 const pagination = ref({ current_page: 1, last_page: 1, total: 0 })
+
+const planningKpiStats = computed(() => {
+  const total = pagination.value.total || requests.value.length
+  let scheduled = 0
+  let draftOrProcess = 0
+  let published = 0
+
+  requests.value.forEach(r => {
+    if (r.status === 'ready_to_post') scheduled++
+    if (['request_baru', 'proses', 'revisi'].includes(r.status)) draftOrProcess++
+    if (['sudah_diposting', 'tracking_selesai'].includes(r.status)) published++
+  })
+
+  return { total, scheduled, draftOrProcess, published }
+})
 
 // Filter State
 const filters = reactive({
@@ -585,123 +602,207 @@ onMounted(() => {
 
 <template>
   <div class="space-y-6 max-w-7xl mx-auto pb-12">
-    <!-- Header -->
-    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white dark:bg-slate-900 p-5 rounded-xl border border-slate-200/80 dark:border-slate-800 shadow-2xs">
-      <div>
-        <h1 class="text-xl font-bold text-slate-900 dark:text-white flex items-center space-x-2.5">
-          <FileText class="w-5 h-5 text-red-600" />
-          <span>Content Planning Organik &amp; Paid</span>
-        </h1>
-        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">
-          Perencanaan konten per platform, target content pillar, penyusunan brief terstruktur, dan penugasan PIC
-        </p>
-      </div>
+    <!-- Top Page Header -->
+    <PageHeader
+      title="Content Planning Organik &amp; Paid"
+      subtitle="Perencanaan konten per platform, target content pillar, penyusunan brief terstruktur, dan penugasan PIC"
+      :totalCount="pagination.total || requests.length"
+      totalLabel="Jadwal"
+    >
+      <template #actions>
+        <button
+          @click="openCreateModal"
+          class="inline-flex items-center space-x-1.5 px-3.5 py-1.5 rounded-lg bg-red-600 hover:bg-red-700 text-white text-xs font-bold shadow-xs transition-colors cursor-pointer"
+        >
+          <Plus class="w-4 h-4" />
+          <span>Buat Content Plan Baru</span>
+        </button>
+      </template>
 
-      <div class="flex items-center space-x-2">
+      <template #right>
         <button
           @click="openManagePicModal"
-          class="flex items-center space-x-1.5 bg-slate-50 hover:bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 px-3 py-2 rounded-lg text-xs font-medium border border-slate-200 dark:border-slate-700 transition-all cursor-pointer shadow-2xs"
+          class="inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-50 text-xs font-semibold shadow-xs transition cursor-pointer"
         >
           <Users class="w-3.5 h-3.5 text-slate-500" />
           <span>Tim Produksi ({{ productionTeam.length }})</span>
         </button>
 
         <button
-          @click="openCreateModal"
-          class="flex items-center space-x-1.5 bg-[#E30613] hover:bg-[#c90510] text-white px-3.5 py-2 rounded-lg text-xs font-medium shadow-2xs transition-all cursor-pointer"
+          @click="loadRequests"
+          class="inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 text-slate-700 dark:text-slate-200 text-xs font-semibold transition cursor-pointer"
+          title="Segarkan Data"
         >
-          <Plus class="w-3.5 h-3.5" />
-          <span>Buat Content Plan Baru</span>
+          <RotateCcw class="w-3.5 h-3.5" :class="{ 'animate-spin': loading }" />
+          <span>Segarkan</span>
         </button>
+      </template>
+    </PageHeader>
+
+    <!-- KPI Metric Cards Grid -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <!-- Total Perencanaan -->
+      <div class="p-5 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs flex items-center space-x-4">
+        <div class="w-12 h-12 rounded-xl bg-red-50 dark:bg-red-950/40 text-red-600 dark:text-red-400 flex items-center justify-center shrink-0">
+          <FileText class="w-6 h-6" />
+        </div>
+        <div>
+          <div class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Total Perencanaan</div>
+          <div class="text-2xl font-extrabold text-slate-900 dark:text-white mt-0.5">{{ planningKpiStats.total }} <span class="text-xs font-normal text-slate-400">Konten</span></div>
+          <div class="text-[11px] text-slate-500 mt-1">
+            <span>Rencana publikasi aktif</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Terjadwal Tayang -->
+      <div class="p-5 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs flex items-center space-x-4">
+        <div class="w-12 h-12 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
+          <CheckCircle2 class="w-6 h-6" />
+        </div>
+        <div>
+          <div class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Terjadwal Tayang</div>
+          <div class="text-2xl font-extrabold text-slate-900 dark:text-white mt-0.5">{{ planningKpiStats.scheduled }} <span class="text-xs font-normal text-emerald-600 font-bold">Ready</span></div>
+          <div class="text-[11px] text-slate-500 mt-1">
+            <span>Siap diposting sesuai jadwal</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Draft & Proses -->
+      <div class="p-5 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs flex items-center space-x-4">
+        <div class="w-12 h-12 rounded-xl bg-blue-50 dark:bg-blue-950/40 text-blue-600 dark:text-blue-400 flex items-center justify-center shrink-0">
+          <Clock class="w-6 h-6" />
+        </div>
+        <div>
+          <div class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Draft &amp; Proses</div>
+          <div class="text-2xl font-extrabold text-slate-900 dark:text-white mt-0.5">{{ planningKpiStats.draftOrProcess }} <span class="text-xs font-normal text-slate-400">Item</span></div>
+          <div class="text-[11px] text-slate-500 mt-1">
+            <span>Penyusunan brief &amp; materi</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sudah Diposting -->
+      <div class="p-5 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs flex items-center space-x-4">
+        <div class="w-12 h-12 rounded-xl bg-amber-50 dark:bg-amber-950/40 text-amber-600 dark:text-amber-400 flex items-center justify-center shrink-0">
+          <Layers class="w-6 h-6" />
+        </div>
+        <div>
+          <div class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Konten Terbit</div>
+          <div class="text-2xl font-extrabold text-slate-900 dark:text-white mt-0.5">{{ planningKpiStats.published }} <span class="text-xs font-normal text-slate-400">Post</span></div>
+          <div class="text-[11px] text-slate-500 mt-1">
+            <span>Sudah tayang di media sosial</span>
+          </div>
+        </div>
       </div>
     </div>
 
-    <!-- Filters Bar -->
-    <div class="bg-white dark:bg-slate-900 p-4 rounded-xl border border-slate-200/80 dark:border-slate-800 shadow-2xs flex flex-wrap items-center gap-3">
-      <!-- Search Input -->
-      <div class="relative flex-1 min-w-[220px]">
-        <Search class="w-3.5 h-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
-        <input
-          v-model="filters.search"
-          @input="onSearchInput"
-          type="text"
-          placeholder="Cari judul, brief, atau target produk..."
-          class="w-full bg-slate-50 dark:bg-slate-800 text-xs pl-8 pr-8 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 focus:outline-hidden focus:border-red-500 text-slate-800 dark:text-slate-200"
-        />
-        <button
-          v-if="filters.search"
-          @click="filters.search = ''; onSearchInput()"
-          class="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 p-0.5"
-        >
-          <X class="w-3.5 h-3.5" />
-        </button>
+    <!-- Filter & Toolbar Bar -->
+    <div class="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs space-y-3">
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-3">
+        <!-- Search Input -->
+        <div class="relative w-full sm:w-80">
+          <Search class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+          <input
+            v-model="filters.search"
+            @input="onSearchInput"
+            type="text"
+            placeholder="Cari judul, brief, atau target produk..."
+            class="w-full bg-slate-50 dark:bg-slate-800 text-xs pl-9 pr-8 py-2 rounded-xl border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-1 focus:ring-red-500 text-slate-800 dark:text-slate-100 placeholder:text-slate-400"
+          />
+          <button
+            v-if="filters.search"
+            @click="filters.search = ''; onSearchInput()"
+            class="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 p-0.5"
+          >
+            <X class="w-3.5 h-3.5" />
+          </button>
+        </div>
       </div>
 
-      <!-- Tipe Konten Filter -->
-      <select
-        v-model="filters.content_type"
-        @change="onFilterChange"
-        class="bg-slate-50 dark:bg-slate-800 text-xs px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 focus:outline-hidden text-slate-700 dark:text-slate-200 cursor-pointer"
-      >
-        <option value="all">Semua Tipe Konten</option>
-        <option value="organik">Organik</option>
-        <option value="paid">Paid (Endorsement)</option>
-      </select>
+      <!-- Second Line: Dropdowns with "FILTER:" prefix -->
+      <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-slate-100 dark:border-slate-800 text-xs">
+        <span class="text-xs font-bold text-slate-400 uppercase tracking-wider mr-1">FILTER:</span>
 
-      <!-- Platform Filter -->
-      <select
-        v-model="filters.platform"
-        @change="onFilterChange"
-        class="bg-slate-50 dark:bg-slate-800 text-xs px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 focus:outline-hidden text-slate-700 dark:text-slate-200 cursor-pointer"
-      >
-        <option value="all">Semua Platform</option>
-        <option value="instagram">Instagram</option>
-        <option value="tiktok">TikTok</option>
-        <option value="youtube">YouTube</option>
-      </select>
+        <!-- Tipe Konten Filter -->
+        <select
+          v-model="filters.content_type"
+          @change="onFilterChange"
+          class="bg-slate-50 dark:bg-slate-800 text-xs px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 font-medium"
+        >
+          <option value="all">Semua Tipe Konten</option>
+          <option value="organik">Organik</option>
+          <option value="paid">Paid (Endorsement)</option>
+        </select>
 
-      <!-- Account Filter (Multi-Akun) -->
-      <select
-        v-model="filters.account_id"
-        @change="onFilterChange"
-        class="bg-slate-50 dark:bg-slate-800 text-xs px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 focus:outline-hidden text-slate-700 dark:text-slate-200 cursor-pointer font-medium"
-      >
-        <option value="all">Semua Akun Sosmed</option>
-        <option v-for="acc in accounts" :key="acc.id" :value="acc.id">
-          {{ acc.account_name }} ({{ acc.account_handle }})
-        </option>
-      </select>
+        <!-- Platform Filter -->
+        <select
+          v-model="filters.platform"
+          @change="onFilterChange"
+          class="bg-slate-50 dark:bg-slate-800 text-xs px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 font-medium"
+        >
+          <option value="all">Semua Platform</option>
+          <option value="instagram">Instagram</option>
+          <option value="tiktok">TikTok</option>
+          <option value="youtube">YouTube</option>
+        </select>
 
-      <!-- Content Pillar Filter -->
-      <select
-        v-model="filters.pillar_id"
-        @change="onFilterChange"
-        class="bg-slate-50 dark:bg-slate-800 text-xs px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 focus:outline-hidden text-slate-700 dark:text-slate-200 cursor-pointer"
-      >
-        <option value="all">Semua Content Pillar</option>
-        <option v-for="p in pillars" :key="p.id" :value="p.id">{{ p.name }}</option>
-      </select>
+        <!-- Account Filter (Multi-Akun) -->
+        <select
+          v-model="filters.account_id"
+          @change="onFilterChange"
+          class="bg-slate-50 dark:bg-slate-800 text-xs px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 font-medium"
+        >
+          <option value="all">Semua Akun Sosmed</option>
+          <option v-for="acc in accounts" :key="acc.id" :value="acc.id">
+            {{ acc.account_name }} ({{ acc.account_handle }})
+          </option>
+        </select>
 
-      <!-- Status Filter -->
-      <select
-        v-model="filters.status"
-        @change="onFilterChange"
-        class="bg-slate-50 dark:bg-slate-800 text-xs px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 focus:outline-hidden text-slate-700 dark:text-slate-200 cursor-pointer"
-      >
-        <option value="all">Semua Status</option>
-        <option value="request_baru">Request Baru</option>
-        <option value="proses">Proses Produksi</option>
-        <option value="selesai">Selesai</option>
-        <option value="revisi">Perlu Revisi</option>
-        <option value="ready_to_post">Ready to Post</option>
-        <option value="sudah_diposting">Sudah Diposting</option>
-        <option value="tracking_selesai">Tracking Selesai</option>
-        <option value="dibatalkan">Dibatalkan</option>
-      </select>
+        <!-- Content Pillar Filter -->
+        <select
+          v-model="filters.pillar_id"
+          @change="onFilterChange"
+          class="bg-slate-50 dark:bg-slate-800 text-xs px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 font-medium"
+        >
+          <option value="all">Semua Content Pillar</option>
+          <option v-for="p in pillars" :key="p.id" :value="p.id">{{ p.name }}</option>
+        </select>
+
+        <!-- Status Filter -->
+        <select
+          v-model="filters.status"
+          @change="onFilterChange"
+          class="bg-slate-50 dark:bg-slate-800 text-xs px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 font-medium"
+        >
+          <option value="all">Semua Status</option>
+          <option value="request_baru">Request Baru</option>
+          <option value="proses">Proses Produksi</option>
+          <option value="selesai">Selesai</option>
+          <option value="revisi">Perlu Revisi</option>
+          <option value="ready_to_post">Ready to Post</option>
+          <option value="sudah_diposting">Sudah Diposting</option>
+          <option value="tracking_selesai">Tracking Selesai</option>
+          <option value="dibatalkan">Dibatalkan</option>
+        </select>
+      </div>
     </div>
 
     <!-- Data Table Content Requests -->
-    <div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200/80 dark:border-slate-800 shadow-2xs overflow-hidden">
+    <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs overflow-hidden">
+      <!-- Card Header -->
+      <div class="p-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
+        <div class="flex items-center space-x-3">
+          <div class="w-8 h-8 rounded-lg bg-red-50 dark:bg-red-950/40 text-red-600 flex items-center justify-center shrink-0">
+            <FileText class="w-4 h-4" />
+          </div>
+          <div>
+            <h3 class="text-sm font-bold text-slate-900 dark:text-white">Daftar Jadwal Content Planning</h3>
+            <p class="text-[11px] text-slate-500">Perencanaan materi, brief visualitator, pilar marketing, dan status publikasi</p>
+          </div>
+        </div>
+      </div>
       <div v-if="loading" class="p-12 text-center text-xs text-slate-400">
         Memuat daftar content planning...
       </div>

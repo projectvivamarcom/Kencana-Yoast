@@ -23,6 +23,7 @@ import {
 } from 'lucide-vue-next'
 import { nmccService, type NmccDashboardData } from '../../services/nmccService'
 import { useAuthStore } from '../../stores/authStore'
+import PageHeader from '../../components/common/PageHeader.vue'
 
 const router = useRouter()
 const authStore = useAuthStore()
@@ -82,80 +83,62 @@ onMounted(() => {
 <template>
   <div class="space-y-6 text-sm font-sans text-slate-800 dark:text-slate-100 max-w-7xl mx-auto">
 
-    <!-- PAGE HEADER -->
-    <div class="bg-white dark:bg-slate-900 rounded-lg border border-slate-200 dark:border-slate-800 p-5 shadow-2xs">
-      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
-        <div>
-          <div class="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400 mb-1">
-            <span class="font-semibold text-slate-700 dark:text-slate-300">Kencana National Media Control Center</span>
-            <span>&bull;</span>
-            <span class="inline-flex items-center gap-1.5 font-medium text-slate-600 dark:text-slate-300">
-              <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
-              Sinkronisasi Realtime: {{ dashboardData?.coverage?.total_branches || 65 }} Jaringan Cabang
-            </span>
+    <!-- Top Page Header -->
+    <PageHeader
+      title="National Media Control Center"
+      subtitle="Monitoring persebaran media nasional, realisasi budget kontrak, dan kepatuhan penayangan"
+    >
+      <template #actions>
+        <button
+          @click="router.push('/nmcc/mapping')"
+          class="inline-flex items-center space-x-1.5 px-3.5 py-1.5 rounded-lg bg-red-600 hover:bg-red-700 text-white text-xs font-bold shadow-xs transition cursor-pointer whitespace-nowrap"
+          title="Buka Peta Persebaran Media Nasional"
+        >
+          <MapPin class="w-3.5 h-3.5" />
+          <span>Peta Persebaran</span>
+        </button>
+      </template>
+
+      <template #right>
+        <div class="flex items-center space-x-2">
+          <!-- Year Selector Dropdown -->
+          <div class="flex items-center space-x-1.5 bg-white dark:bg-slate-800 px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 shadow-xs">
+            <span class="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">Tahun:</span>
+            <select
+              v-model="selectedYear"
+              @change="fetchDashboard"
+              class="bg-transparent text-xs text-slate-800 dark:text-slate-100 font-bold cursor-pointer focus:outline-none"
+            >
+              <option :value="2024">2024</option>
+              <option :value="2025">2025</option>
+              <option :value="2026">2026</option>
+              <option :value="2027">2027</option>
+            </select>
           </div>
-          <h1 class="text-xl font-bold text-slate-900 dark:text-white tracking-tight">
-            Dashboard Pemantauan Media Nasional
-          </h1>
-        </div>
 
-        <!-- Toolbar & Filter -->
-        <div class="flex flex-wrap items-center gap-2">
-          <select
-            v-model="selectedYear"
-            @change="fetchDashboard"
-            class="px-3 py-1.5 text-xs font-medium rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-200 focus:outline-none focus:ring-1 focus:ring-[#E30613] cursor-pointer"
-          >
-            <option :value="2024">Tahun 2024</option>
-            <option :value="2025">Tahun 2025</option>
-            <option :value="2026">Tahun 2026</option>
-            <option :value="2027">Tahun 2027</option>
-          </select>
-
-          <button
-            @click="router.push('/admin/branches')"
-            class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700/60 text-slate-700 dark:text-slate-200 transition cursor-pointer"
-            title="Buka Manajemen Jaringan Cabang"
-          >
-            <Building2 class="w-3.5 h-3.5 text-slate-500" />
-            <span>Jaringan Cabang</span>
-          </button>
-
-          <button
-            @click="router.push('/nmcc/mapping')"
-            class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700/60 text-slate-700 dark:text-slate-200 transition cursor-pointer"
-          >
-            <MapPin class="w-3.5 h-3.5 text-slate-500" />
-            <span>Peta Nasional</span>
-          </button>
-
+          <!-- Audit Log Button -->
           <button
             @click="openAuditTrail"
-            class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700/60 text-slate-700 dark:text-slate-200 transition cursor-pointer"
+            class="inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 text-slate-700 dark:text-slate-200 text-xs font-semibold shadow-xs transition cursor-pointer whitespace-nowrap"
+            title="Riwayat Audit Trail & Rekonsiliasi Finansial"
           >
             <History class="w-3.5 h-3.5 text-slate-500" />
             <span>Audit Log</span>
           </button>
 
-          <button
-            @click="router.push('/nmcc/reports')"
-            class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700/60 text-slate-700 dark:text-slate-200 transition cursor-pointer"
-          >
-            <FileSpreadsheet class="w-3.5 h-3.5 text-slate-500" />
-            <span>Laporan</span>
-          </button>
-
+          <!-- Segarkan Button -->
           <button
             @click="fetchDashboard"
             :disabled="loading"
-            class="inline-flex items-center p-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 transition cursor-pointer"
-            title="Segarkan data"
+            class="inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 text-slate-700 dark:text-slate-200 text-xs font-semibold shadow-xs transition cursor-pointer whitespace-nowrap"
+            title="Segarkan data metrik dashboard"
           >
-            <RefreshCw class="w-4 h-4" :class="{ 'animate-spin': loading }" />
+            <RefreshCw class="w-3.5 h-3.5 text-slate-500" :class="{ 'animate-spin': loading }" />
+            <span>Segarkan</span>
           </button>
         </div>
-      </div>
-    </div>
+      </template>
+    </PageHeader>
 
     <!-- LOADING STATE -->
     <div v-if="loading" class="bg-white dark:bg-slate-900 rounded-lg p-12 text-center border border-slate-200 dark:border-slate-800">
@@ -202,81 +185,67 @@ onMounted(() => {
       <!-- 4 EXECUTIVE KEY PERFORMANCE INDICATORS -->
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <!-- 1. Total Media Aktif -->
-        <div class="bg-white dark:bg-slate-900 rounded-lg p-4 border border-slate-200 dark:border-slate-800 shadow-2xs">
-          <div class="flex items-center justify-between">
-            <span class="text-xs font-medium text-slate-500 dark:text-slate-400 uppercase tracking-wider">Total Media Aktif</span>
-            <Layers class="w-4 h-4 text-slate-400" />
+        <div class="p-5 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs flex items-center space-x-4">
+          <div class="w-12 h-12 rounded-xl bg-red-50 dark:bg-red-950/40 text-red-600 dark:text-red-400 flex items-center justify-center shrink-0">
+            <Layers class="w-6 h-6" />
           </div>
-          <div class="mt-2 flex items-baseline gap-2">
-            <span class="text-2xl font-bold text-slate-900 dark:text-white tabular-nums tracking-tight">
-              {{ dashboardData.active_media.total }}
-            </span>
-            <span class="text-xs text-slate-500">titik / unit</span>
-          </div>
-          <div class="mt-2.5 pt-2 border-t border-slate-100 dark:border-slate-800 text-[11px] text-slate-500 flex items-center justify-between">
-            <span>OOH: <strong class="text-slate-800 dark:text-slate-200 font-semibold">{{ dashboardData.active_media.ooh }}</strong></span>
-            <span>&bull;</span>
-            <span>PNT: <strong class="text-slate-800 dark:text-slate-200 font-semibold">{{ dashboardData.active_media.pnt }}</strong></span>
-            <span>&bull;</span>
-            <span>Broadcast: <strong class="text-slate-800 dark:text-slate-200 font-semibold">{{ dashboardData.active_media.tv + dashboardData.active_media.radio }}</strong></span>
+          <div>
+            <div class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Total Media Aktif</div>
+            <div class="text-2xl font-extrabold text-slate-900 dark:text-white mt-0.5">{{ dashboardData.active_media.total }} <span class="text-xs font-normal text-slate-400">Titik / Unit</span></div>
+            <div class="text-[11px] text-slate-500 mt-1 flex items-center gap-1.5">
+              <span>OOH: <strong>{{ dashboardData.active_media.ooh }}</strong></span>
+              <span>&bull;</span>
+              <span>PNT: <strong>{{ dashboardData.active_media.pnt }}</strong></span>
+              <span>&bull;</span>
+              <span>Broadcast: <strong>{{ dashboardData.active_media.tv + dashboardData.active_media.radio }}</strong></span>
+            </div>
           </div>
         </div>
 
-        <!-- 2. Cakupan 60 Cabang -->
-        <div class="bg-white dark:bg-slate-900 rounded-lg p-4 border border-slate-200 dark:border-slate-800 shadow-2xs">
-          <div class="flex items-center justify-between">
-            <span class="text-xs font-medium text-slate-500 dark:text-slate-400 uppercase tracking-wider">Cakupan Cabang</span>
-            <MapPin class="w-4 h-4 text-slate-400" />
+        <!-- 2. Cakupan Cabang -->
+        <div class="p-5 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs flex items-center space-x-4">
+          <div class="w-12 h-12 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
+            <MapPin class="w-6 h-6" />
           </div>
-          <div class="mt-2 flex items-baseline gap-2">
-            <span class="text-2xl font-bold text-slate-900 dark:text-white tabular-nums tracking-tight">
-              {{ dashboardData.coverage.coverage_rate }}%
-            </span>
-            <span class="text-xs text-slate-500">{{ dashboardData.coverage.covered_branches }}/{{ dashboardData.coverage.total_branches }} Cabang</span>
-          </div>
-          <div class="mt-2.5 pt-2 border-t border-slate-100 dark:border-slate-800 text-[11px] flex items-center justify-between">
-            <span class="text-slate-500">Status Pemerataan:</span>
-            <span v-if="dashboardData.coverage.uncovered_branches > 0" class="text-amber-600 font-semibold">
-              {{ dashboardData.coverage.uncovered_branches }} cabang tanpa media
-            </span>
-            <span v-else class="text-emerald-600 font-semibold">
-              100% Cabang Ter-cover
-            </span>
+          <div>
+            <div class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Cakupan Cabang</div>
+            <div class="text-2xl font-extrabold text-slate-900 dark:text-white mt-0.5">{{ dashboardData.coverage.coverage_rate }}% <span class="text-xs font-normal text-slate-400">({{ dashboardData.coverage.covered_branches }}/{{ dashboardData.coverage.total_branches }})</span></div>
+            <div class="text-[11px] mt-1">
+              <span v-if="dashboardData.coverage.uncovered_branches > 0" class="text-amber-600 font-semibold">{{ dashboardData.coverage.uncovered_branches }} cabang tanpa media</span>
+              <span v-else class="text-emerald-700 font-semibold">100% Cabang Ter-cover</span>
+            </div>
           </div>
         </div>
 
         <!-- 3. Realisasi Budget Kontrak -->
-        <div class="bg-white dark:bg-slate-900 rounded-lg p-4 border border-slate-200 dark:border-slate-800 shadow-2xs">
-          <div class="flex items-center justify-between">
-            <span class="text-xs font-medium text-slate-500 dark:text-slate-400 uppercase tracking-wider">Realisasi Kontrak</span>
-            <Wallet class="w-4 h-4 text-slate-400" />
+        <div class="p-5 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs flex items-center space-x-4">
+          <div class="w-12 h-12 rounded-xl bg-blue-50 dark:bg-blue-950/40 text-blue-600 dark:text-blue-400 flex items-center justify-center shrink-0">
+            <Wallet class="w-6 h-6" />
           </div>
-          <div class="mt-2 flex items-baseline gap-2">
-            <span class="text-2xl font-bold text-slate-900 dark:text-white tabular-nums tracking-tight">
-              {{ formatRupiahShort(dashboardData.budget.actual) }}
-            </span>
-          </div>
-          <div class="mt-2.5 pt-2 border-t border-slate-100 dark:border-slate-800 text-[11px] text-slate-500 flex items-center justify-between">
-            <span>Pagu: <strong class="text-slate-800 dark:text-slate-200 font-semibold">{{ formatRupiahShort(dashboardData.budget.approved) }}</strong></span>
-            <span class="font-semibold text-slate-700 dark:text-slate-300">Utilisasi: {{ dashboardData.budget.utilization }}%</span>
+          <div>
+            <div class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Realisasi Kontrak</div>
+            <div class="text-2xl font-extrabold text-slate-900 dark:text-white mt-0.5">{{ formatRupiahShort(dashboardData.budget.actual) }}</div>
+            <div class="text-[11px] text-slate-500 mt-1 flex items-center gap-1.5">
+              <span>Pagu: {{ formatRupiahShort(dashboardData.budget.approved) }}</span>
+              <span>&bull;</span>
+              <span class="font-bold text-slate-700 dark:text-slate-300">{{ dashboardData.budget.utilization }}% Serap</span>
+            </div>
           </div>
         </div>
 
         <!-- 4. Kepatuhan Penayangan (Delivery) -->
-        <div class="bg-white dark:bg-slate-900 rounded-lg p-4 border border-slate-200 dark:border-slate-800 shadow-2xs">
-          <div class="flex items-center justify-between">
-            <span class="text-xs font-medium text-slate-500 dark:text-slate-400 uppercase tracking-wider">Kepatuhan Broadcast</span>
-            <ShieldCheck class="w-4 h-4 text-slate-400" />
+        <div class="p-5 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs flex items-center space-x-4">
+          <div class="w-12 h-12 rounded-xl bg-amber-50 dark:bg-amber-950/40 text-amber-600 dark:text-amber-400 flex items-center justify-center shrink-0">
+            <ShieldCheck class="w-6 h-6" />
           </div>
-          <div class="mt-2 flex items-baseline gap-2">
-            <span class="text-2xl font-bold text-slate-900 dark:text-white tabular-nums tracking-tight">
-              {{ dashboardData.compliance.tv_delivery_rate }}%
-            </span>
-            <span class="text-xs text-slate-500">Spot TV</span>
-          </div>
-          <div class="mt-2.5 pt-2 border-t border-slate-100 dark:border-slate-800 text-[11px] text-slate-500 flex items-center justify-between">
-            <span>Radio Delivery:</span>
-            <strong class="text-slate-800 dark:text-slate-200 font-semibold">{{ dashboardData.compliance.radio_delivery_rate }}%</strong>
+          <div>
+            <div class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Kepatuhan Broadcast</div>
+            <div class="text-2xl font-extrabold text-slate-900 dark:text-white mt-0.5">{{ dashboardData.compliance.tv_delivery_rate }}% <span class="text-xs font-normal text-slate-400">TV</span></div>
+            <div class="text-[11px] text-slate-500 mt-1 flex items-center gap-1.5">
+              <span>Radio: <strong>{{ dashboardData.compliance.radio_delivery_rate }}%</strong></span>
+              <span>&bull;</span>
+              <span class="text-emerald-700 font-semibold">Tervalidasi BAP</span>
+            </div>
           </div>
         </div>
       </div>

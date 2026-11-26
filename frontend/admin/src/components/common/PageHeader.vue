@@ -8,17 +8,17 @@ defineProps<{
 </script>
 
 <template>
-  <div class="flex items-center justify-between pb-1 border-b border-gray-200 dark:border-slate-800">
-    <div class="flex items-center space-x-3">
-      <div>
-        <h1 class="text-2xl font-normal text-wp-text dark:text-slate-100">{{ title }}</h1>
-        <p v-if="subtitle" class="text-xs text-gray-500 dark:text-slate-400 mt-0.5">{{ subtitle }}</p>
+  <div class="flex flex-col sm:flex-row sm:items-center justify-between pb-3 border-b border-gray-200 dark:border-slate-800 gap-4">
+    <div class="min-w-0">
+      <div class="flex items-center space-x-3">
+        <h1 class="text-2xl font-normal text-wp-text dark:text-slate-100 whitespace-nowrap">{{ title }}</h1>
+        <slot name="actions" />
       </div>
-      <slot name="actions" />
+      <p v-if="subtitle" class="text-xs text-gray-500 dark:text-slate-400 mt-1">{{ subtitle }}</p>
     </div>
 
-    <div class="flex items-center space-x-2">
-      <div v-if="totalCount !== undefined" class="text-xs text-gray-500 dark:text-slate-400 font-mono">
+    <div class="flex items-center space-x-2 shrink-0">
+      <div v-if="totalCount !== undefined" class="text-xs text-gray-500 dark:text-slate-400 font-mono whitespace-nowrap">
         Total: {{ totalCount }} {{ totalLabel || 'Data' }}
       </div>
       <slot name="right" />

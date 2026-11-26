@@ -9,8 +9,10 @@ import {
   Building,
   CheckCircle,
   Layers,
-  FileText
+  FileText,
+  RotateCcw
 } from 'lucide-vue-next'
+import PageHeader from '../../../components/common/PageHeader.vue'
 import { nmccService } from '../../../services/nmccService'
 
 const reportTypes = [
@@ -114,98 +116,106 @@ function flattenObject(obj: any, prefix = ''): Record<string, any> {
 </script>
 
 <template>
-  <div class="space-y-5 text-sm font-sans text-slate-800 dark:text-slate-100">
-    <!-- Header -->
-    <div class="bg-white dark:bg-slate-900 rounded-lg border border-slate-200 dark:border-slate-800 p-5 shadow-2xs">
-      <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
-        <div>
-          <div class="flex items-center gap-2 text-xs text-slate-500 mb-1">
-            <span class="font-semibold text-slate-700 dark:text-slate-300">Dokumen Resmi</span>
-            <span>&bull;</span>
-            <span>Export Center &amp; Pelaporan Eksekutif</span>
-          </div>
-          <h1 class="text-xl font-bold text-slate-900 dark:text-white tracking-tight">
-            Pusat Unduhan &amp; 12 Laporan Eksekutif Nasional
-          </h1>
-          <p class="text-xs text-slate-500 mt-1">
-            Unduh dan tinjau 12 dokumen pelaporan komprehensif National Media Control Center dalam format Excel spreadsheet (.xlsx).
-          </p>
-        </div>
-        <div class="flex items-center gap-2">
-          <button
-            @click="handleExportExcel"
-            :disabled="!rawData || loading"
-            class="flex items-center gap-1.5 px-3.5 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg font-medium text-xs transition-colors shadow-2xs disabled:opacity-50 cursor-pointer"
-          >
-            <Download class="w-4 h-4" />
-            <span>Export ke Excel (.xlsx)</span>
-          </button>
-        </div>
-      </div>
-    </div>
+  <div class="space-y-6 text-sm font-sans text-slate-800 dark:text-slate-100">
+    <!-- Header PageHeader -->
+    <PageHeader
+      title="Pusat Unduhan & 12 Laporan Eksekutif Nasional"
+      subtitle="Pusat unduhan dan tinjauan 12 dokumen pelaporan komprehensif National Media Control Center dalam format Excel (.xlsx)"
+      :totalCount="12"
+      totalLabel="Total Jenis Laporan"
+    >
+      <template #actions>
+        <button
+          @click="handleExportExcel"
+          :disabled="!rawData || loading"
+          class="flex items-center gap-1.5 px-3.5 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg font-bold text-xs shadow-xs transition-colors disabled:opacity-50 cursor-pointer"
+        >
+          <Download class="w-4 h-4" />
+          <span>Export ke Excel (.xlsx)</span>
+        </button>
+      </template>
+      <template #right>
+        <button
+          @click="generateReport"
+          class="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-semibold text-slate-700 bg-white border border-slate-200 rounded-lg hover:bg-slate-50 transition shadow-xs cursor-pointer"
+        >
+          <RotateCcw class="w-3.5 h-3.5 text-slate-500" />
+          <span>Segarkan Data</span>
+        </button>
+      </template>
+    </PageHeader>
 
     <!-- Filter & Report Selection Bar -->
-    <div class="bg-white dark:bg-slate-900 rounded-lg p-4 border border-slate-200 dark:border-slate-800 shadow-2xs space-y-3">
+    <div class="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs space-y-4">
       <div>
-        <label class="block text-[11px] font-semibold text-slate-500 uppercase tracking-wider mb-1.5">PILIH JENIS LAPORAN EKSEKUTIF</label>
+        <label class="block text-[11px] font-semibold text-slate-400 uppercase tracking-wider mb-1.5">PILIH JENIS LAPORAN EKSEKUTIF</label>
         <select
           v-model="selectedReport"
           @change="generateReport"
-          class="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white font-medium cursor-pointer"
+          class="w-full px-3.5 py-2 text-xs rounded-xl border border-slate-200 bg-slate-50 text-slate-900 font-semibold cursor-pointer focus:outline-none focus:ring-1 focus:ring-red-600 transition"
         >
           <option v-for="r in reportTypes" :key="r.id" :value="r.id">
             {{ r.name }}
           </option>
         </select>
-        <p class="text-xs text-slate-500 mt-1">
+        <p class="text-xs text-slate-500 mt-1.5">
           {{ reportTypes.find(r => r.id === selectedReport)?.desc }}
         </p>
       </div>
 
-      <div class="flex flex-wrap gap-3 items-end pt-3 border-t border-slate-100 dark:border-slate-800">
-        <div>
-          <label class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">Tahun Laporan</label>
+      <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-slate-100 dark:border-slate-800">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">FILTER:</span>
           <select
             v-model="selectedYear"
             @change="generateReport"
-            class="px-2.5 py-1.5 text-xs rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white cursor-pointer"
+            class="px-3 py-1.5 text-xs rounded-lg border border-slate-200 bg-slate-50 text-slate-800 font-medium cursor-pointer focus:outline-none focus:ring-1 focus:ring-red-600"
           >
-            <option :value="2024">2024</option>
-            <option :value="2025">2025</option>
-            <option :value="2026">2026</option>
-            <option :value="2027">2027</option>
+            <option :value="2024">Tahun 2024</option>
+            <option :value="2025">Tahun 2025</option>
+            <option :value="2026">Tahun 2026</option>
+            <option :value="2027">Tahun 2027</option>
           </select>
-        </div>
 
-        <div>
-          <label class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">Filter Cabang</label>
           <select
             v-model="selectedBranch"
             @change="generateReport"
-            class="px-2.5 py-1.5 text-xs rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white cursor-pointer"
+            class="px-3 py-1.5 text-xs rounded-lg border border-slate-200 bg-slate-50 text-slate-800 font-medium cursor-pointer focus:outline-none focus:ring-1 focus:ring-red-600"
           >
             <option value="">Semua Cabang (Nasional)</option>
             <option v-for="b in branches" :key="b.id" :value="b.id">{{ b.name }} ({{ b.code }})</option>
           </select>
+
+          <button
+            @click="generateReport"
+            class="px-3.5 py-1.5 text-xs font-bold text-white bg-red-600 hover:bg-red-700 rounded-lg transition-colors cursor-pointer shadow-xs"
+          >
+            Tampilkan Data
+          </button>
         </div>
 
-        <button
-          @click="generateReport"
-          class="px-3.5 py-1.5 text-xs font-medium text-white bg-[#E30613] hover:bg-red-700 rounded-lg transition-colors cursor-pointer shadow-2xs"
-        >
-          Tampilkan Data
-        </button>
+        <div class="flex items-center gap-2">
+          <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 bg-slate-50 px-2.5 py-1 rounded-lg border border-slate-200">
+            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+            Siap Unduh
+          </span>
+        </div>
       </div>
     </div>
 
     <!-- Preview Table Data -->
-    <div class="bg-white dark:bg-slate-900 rounded-lg border border-slate-200 dark:border-slate-800 overflow-hidden shadow-2xs">
-      <div class="p-3.5 border-b border-slate-200 dark:border-slate-800 flex justify-between items-center">
-        <h2 class="text-xs font-bold text-slate-900 dark:text-white flex items-center gap-2">
-          <FileText class="w-4 h-4 text-[#E30613]" />
-          <span>Pratinjau Data Laporan</span>
-        </h2>
-        <span class="text-xs text-slate-400 tabular-nums">
+    <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 overflow-hidden shadow-xs">
+      <div class="p-4 border-b border-slate-100 dark:border-slate-800 flex justify-between items-center">
+        <div class="flex items-center space-x-3">
+          <div class="w-8 h-8 rounded-lg bg-red-50 dark:bg-red-950/40 text-red-600 flex items-center justify-center">
+            <FileSpreadsheet class="w-4 h-4" />
+          </div>
+          <div>
+            <h2 class="text-sm font-bold text-slate-900 dark:text-white">Pratinjau Data Laporan</h2>
+            <p class="text-xs text-slate-500">Struktur kolom dan data tabular yang akan diekspor</p>
+          </div>
+        </div>
+        <span class="text-xs font-semibold text-slate-500 bg-slate-50 px-2.5 py-1 rounded-lg border border-slate-200 tabular-nums">
           {{ Array.isArray(rawData) ? `${rawData.length} Baris Data` : rawData ? 'Dataset Multi-Kategori' : 'Tidak ada data' }}
         </span>
       </div>

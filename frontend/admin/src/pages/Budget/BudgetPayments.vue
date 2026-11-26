@@ -22,8 +22,11 @@ import {
   Printer,
   MessageSquare,
   ChevronLeft,
-  ChevronRight
+  ChevronRight,
+  Wallet,
+  Clock
 } from 'lucide-vue-next'
+import PageHeader from '../../components/common/PageHeader.vue'
 import { budgetApi } from '../../services/budgetApi'
 import type { BudgetPayment, BudgetInvoice } from '../../types/budget'
 
@@ -356,92 +359,124 @@ function sendVoucherWA(pay: BudgetPayment) {
 
 <template>
   <div class="space-y-6 pb-12">
-    <!-- Header -->
-    <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 bg-white dark:bg-slate-900 p-5 rounded-xl border border-slate-200/80 dark:border-slate-800 shadow-2xs">
-      <div class="flex items-center gap-3">
-        <div class="p-2.5 bg-red-50 text-red-600 dark:bg-red-950/40 dark:text-red-400 rounded-lg">
-          <CreditCard class="w-5 h-5" />
-        </div>
-        <div>
-          <h1 class="text-xl font-bold tracking-tight text-slate-900 dark:text-white">Pembayaran Vendor Marketing</h1>
-          <p class="text-xs text-slate-500 dark:text-slate-400">Pencatatan realisasi kas pembayaran invoice vendor, bukti bayar, dan bukti potong pajak (Bupot)</p>
-        </div>
-      </div>
+    <!-- Top Page Header -->
+    <PageHeader
+      title="Pembayaran Vendor Marketing"
+      subtitle="Pencatatan realisasi kas pembayaran invoice vendor, bukti bayar, dan bukti potong pajak (Bupot)"
+      :totalCount="payments.length"
+      totalLabel="Total Transaksi"
+    >
+      <template #actions>
+        <button
+          @click="openModal()"
+          class="inline-flex items-center space-x-1.5 px-3.5 py-1.5 rounded-lg bg-red-600 hover:bg-red-700 text-white text-xs font-bold shadow-xs transition-colors cursor-pointer"
+        >
+          <Plus class="w-4 h-4" />
+          <span>Catat Pembayaran</span>
+        </button>
+      </template>
 
-      <div class="flex flex-wrap items-center gap-2.5">
-        <!-- Year filter -->
-        <div class="relative">
-          <select
-            v-model="selectedYear"
-            class="appearance-none pl-3 pr-8 py-1.5 text-xs font-semibold rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-200 focus:outline-none focus:ring-1 focus:ring-[#E30613]"
-          >
-            <option v-for="y in yearOptions" :key="y" :value="y">Tahun {{ y }}</option>
-          </select>
-          <Calendar class="w-3.5 h-3.5 text-slate-400 absolute right-2.5 top-2 pointer-events-none" />
-        </div>
-
+      <template #right>
         <button
           @click="loadData"
           :disabled="loading"
-          class="p-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-50 transition-colors shadow-2xs cursor-pointer"
-          title="Segarkan"
+          class="inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-750 text-slate-700 dark:text-slate-200 text-xs font-semibold transition-colors cursor-pointer disabled:opacity-50"
+          title="Segarkan data"
         >
-          <RefreshCw :class="['w-3.5 h-3.5', { 'animate-spin': loading }]" />
+          <RefreshCw class="w-3.5 h-3.5" :class="{ 'animate-spin': loading }" />
+          <span>Segarkan</span>
         </button>
-
-        <button
-          @click="openModal()"
-          class="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-medium rounded-lg bg-[#E30613] hover:bg-[#c90510] text-white transition-colors shadow-2xs cursor-pointer"
-        >
-          <Plus class="w-3.5 h-3.5" />
-          <span>Catat Pembayaran</span>
-        </button>
-      </div>
-    </div>
+      </template>
+    </PageHeader>
 
     <!-- Alert Messages -->
-    <div v-if="successMessage" class="p-3 bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 rounded-lg text-emerald-800 dark:text-emerald-300 text-xs flex items-center gap-2">
+    <div v-if="successMessage" class="p-4 bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 rounded-xl text-emerald-800 dark:text-emerald-300 text-xs flex items-center gap-2">
       <CheckCircle2 class="w-4 h-4 shrink-0" />
       <span>{{ successMessage }}</span>
     </div>
-    <div v-if="errorMessage" class="p-3 bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800 rounded-lg text-rose-800 dark:text-rose-300 text-xs flex items-center gap-2">
+    <div v-if="errorMessage" class="p-4 bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800 rounded-xl text-rose-800 dark:text-rose-300 text-xs flex items-center gap-2">
       <AlertCircle class="w-4 h-4 shrink-0" />
       <span>{{ errorMessage }}</span>
     </div>
 
-    <!-- Summary KPI -->
-    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-      <div class="bg-white dark:bg-slate-900 rounded-lg p-4 border border-slate-200 dark:border-slate-800 shadow-2xs">
-        <span class="text-[11px] font-semibold text-slate-500 uppercase tracking-wider">Total Kas Terbayar {{ selectedYear }}</span>
-        <div class="text-xl font-bold tabular-nums text-emerald-600 dark:text-emerald-400 mt-1">{{ formatCurrency(totalPaid) }}</div>
-        <div class="text-[11px] text-slate-400 mt-0.5">Dasar Kas (Pembayaran Nyata)</div>
-      </div>
-      <div class="bg-white dark:bg-slate-900 rounded-lg p-4 border border-slate-200 dark:border-slate-800 shadow-2xs">
-        <span class="text-[11px] font-semibold text-slate-500 uppercase tracking-wider">Jumlah Transaksi Bayar</span>
-        <div class="text-xl font-bold tabular-nums text-slate-900 dark:text-white mt-1">{{ payments.length }} Transaksi</div>
-        <div class="text-[11px] text-slate-400 mt-0.5">Tercatat di sistem</div>
-      </div>
-      <div class="bg-white dark:bg-slate-900 rounded-lg p-4 border border-slate-200 dark:border-slate-800 shadow-2xs">
-        <span class="text-[11px] font-semibold text-slate-500 uppercase tracking-wider">Invoice Belum Lunas</span>
-        <div class="text-xl font-bold tabular-nums text-rose-600 dark:text-rose-400 mt-1">
-          {{ invoices.filter(i => i.status !== 'Paid').length }} Invoice
+    <!-- 3 KPI Metric Cards Grid -->
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+      <div class="p-5 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs flex items-center space-x-4">
+        <div class="w-12 h-12 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
+          <Wallet class="w-6 h-6" />
         </div>
-        <div class="text-[11px] text-slate-400 mt-0.5">Menunggu pelunasan kas</div>
+        <div>
+          <div class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Total Kas Terbayar {{ selectedYear }}</div>
+          <div class="text-2xl font-extrabold text-emerald-600 dark:text-emerald-400 mt-0.5">{{ formatCurrency(totalPaid) }}</div>
+          <div class="text-[11px] text-slate-500 mt-1">Dasar Kas (Pembayaran Nyata)</div>
+        </div>
+      </div>
+
+      <div class="p-5 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs flex items-center space-x-4">
+        <div class="w-12 h-12 rounded-xl bg-blue-50 dark:bg-blue-950/40 text-blue-600 dark:text-blue-400 flex items-center justify-center shrink-0">
+          <CreditCard class="w-6 h-6" />
+        </div>
+        <div>
+          <div class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Transaksi Bayar</div>
+          <div class="text-2xl font-extrabold text-slate-900 dark:text-white mt-0.5">{{ payments.length }} <span class="text-xs font-normal text-slate-400">Transaksi</span></div>
+          <div class="text-[11px] text-slate-500 mt-1">Tercatat di sistem kas</div>
+        </div>
+      </div>
+
+      <div class="p-5 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs flex items-center space-x-4">
+        <div class="w-12 h-12 rounded-xl bg-rose-50 dark:bg-rose-950/40 text-rose-600 dark:text-rose-400 flex items-center justify-center shrink-0">
+          <Clock class="w-6 h-6" />
+        </div>
+        <div>
+          <div class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Invoice Belum Lunas</div>
+          <div class="text-2xl font-extrabold text-rose-600 dark:text-rose-400 mt-0.5">
+            {{ invoices.filter(i => i.status !== 'Paid').length }} <span class="text-xs font-normal text-slate-400">Invoice</span>
+          </div>
+          <div class="text-[11px] text-slate-500 mt-1">Menunggu pelunasan kas</div>
+        </div>
       </div>
     </div>
 
-    <!-- Payments Table -->
-    <div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 shadow-2xs overflow-hidden">
-      <!-- Search bar -->
-      <div class="p-4 border-b border-slate-200 dark:border-slate-800 flex items-center gap-3">
-        <div class="relative flex-1 sm:w-80">
-          <Search class="w-4 h-4 text-slate-400 absolute left-3 top-2.5" />
+    <!-- Filter & Toolbar Bar -->
+    <div class="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs space-y-3">
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-3">
+        <!-- Search Input -->
+        <div class="relative w-full sm:w-80">
+          <Search class="w-4 h-4 text-slate-400 absolute left-3.5 top-3" />
           <input
             v-model="searchQuery"
             type="text"
             placeholder="Cari ID pembayaran, no. invoice, vendor..."
-            class="w-full pl-9 pr-3 py-1.5 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-red-500"
+            class="w-full pl-9 pr-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800 focus:bg-white dark:focus:bg-slate-850 focus:border-red-500 outline-hidden text-xs text-slate-800 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500"
           />
+        </div>
+      </div>
+
+      <!-- Secondary Filters -->
+      <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-slate-100 dark:border-slate-800 text-xs">
+        <span class="text-slate-400 font-semibold text-[11px] uppercase tracking-wider mr-1">Filter:</span>
+
+        <!-- Year filter -->
+        <select
+          v-model="selectedYear"
+          class="px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 font-medium outline-hidden focus:border-red-500"
+        >
+          <option v-for="y in yearOptions" :key="y" :value="y">Tahun Anggaran {{ y }}</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Payments Table Container -->
+    <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs overflow-hidden">
+      <div class="p-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
+        <div class="flex items-center space-x-3">
+          <div class="w-8 h-8 rounded-lg bg-red-50 dark:bg-red-950/40 text-red-600 flex items-center justify-center">
+            <CreditCard class="w-4 h-4" />
+          </div>
+          <div>
+            <h3 class="font-bold text-sm text-slate-900 dark:text-white">Daftar Transaksi Pembayaran</h3>
+            <p class="text-xs text-slate-500">Pencatatan realisasi kas pembayaran vendor dan bukti transfer</p>
+          </div>
         </div>
       </div>
 

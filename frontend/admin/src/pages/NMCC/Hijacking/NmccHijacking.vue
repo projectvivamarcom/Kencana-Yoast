@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, onMounted } from 'vue'
+import { ref, onMounted, computed } from 'vue'
 import {
   Flame,
   Plus,
@@ -15,8 +15,11 @@ import {
   CheckSquare,
   ArrowRight,
   Sparkles,
-  DollarSign
+  DollarSign,
+  RotateCcw,
+  FileText
 } from 'lucide-vue-next'
+import PageHeader from '../../../components/common/PageHeader.vue'
 import { nmccService } from '../../../services/nmccService'
 
 const loading = ref(true)
@@ -90,6 +93,14 @@ const statusBadges: Record<string, { label: string; class: string }> = {
   evaluation: { label: 'Tahap Evaluasi', class: 'bg-blue-50 text-blue-700 dark:bg-blue-950/40 dark:text-blue-300 border border-blue-200/60' },
   closed: { label: 'Ditutup (Closed)', class: 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-400 border border-slate-200 dark:border-slate-700' }
 }
+
+const hijackingStats = computed(() => {
+  const total = programs.value.length
+  const live = programs.value.filter(p => p.status === 'execution').length
+  const waitingApproval = programs.value.filter(p => p.status === 'approval' || p.status === 'proposal').length
+  const evaluation = programs.value.filter(p => p.status === 'evaluation').length
+  return { total, live, waitingApproval, evaluation }
+})
 
 onMounted(async () => {
   await Promise.all([loadVendors(), loadCampaigns(), fetchPrograms()])
@@ -302,44 +313,98 @@ function formatRupiah(val: number) {
 </script>
 
 <template>
-  <div class="space-y-5 text-sm font-sans text-slate-800 dark:text-slate-100">
-    <!-- Header -->
-    <div class="bg-white dark:bg-slate-900 rounded-lg border border-slate-200 dark:border-slate-800 p-5 shadow-2xs">
-      <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
-        <div>
-          <div class="flex items-center gap-2 text-xs text-slate-500 mb-1">
-            <span class="font-semibold text-slate-700 dark:text-slate-300">Aktivasi Media Taktis</span>
-            <span>&bull;</span>
-            <span>Hijacking Campaign &amp; Momentum</span>
-          </div>
-          <h1 class="text-xl font-bold text-slate-900 dark:text-white tracking-tight">
-            Aktivasi Media Taktis &amp; Hijacking Momentum
-          </h1>
-          <p class="text-xs text-slate-500 mt-1">
-            Pengelolaan aktivasi media taktis &amp; momentum: Idea &rarr; Assessment &rarr; Proposal &rarr; Approval &rarr; Execution &rarr; Evaluation &rarr; Closed.
-          </p>
+  <div class="space-y-6 text-sm font-sans text-slate-800 dark:text-slate-100">
+    <!-- Header PageHeader -->
+    <PageHeader
+      title="Aktivasi Media Taktis & Hijacking Momentum"
+      subtitle="Pengelolaan aktivasi media taktis & respon momentum kompetitor: Idea -> Assessment -> Proposal -> Approval -> Execution -> Evaluation -> Closed"
+      :totalCount="hijackingStats.total"
+      totalLabel="Total Program Taktikal"
+    >
+      <template #actions>
+        <button
+          @click="openCreateModal"
+          class="flex items-center gap-1.5 px-3.5 py-1.5 bg-red-600 hover:bg-red-700 text-white rounded-lg font-bold text-xs shadow-xs transition-colors cursor-pointer"
+        >
+          <Plus class="w-3.5 h-3.5" />
+          <span>Inisiasi Program Baru</span>
+        </button>
+      </template>
+      <template #right>
+        <button
+          @click="fetchPrograms(currentPage)"
+          class="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-semibold text-slate-700 bg-white border border-slate-200 rounded-lg hover:bg-slate-50 transition shadow-xs cursor-pointer"
+        >
+          <RotateCcw class="w-3.5 h-3.5 text-slate-500" />
+          <span>Segarkan</span>
+        </button>
+      </template>
+    </PageHeader>
+
+    <!-- SIGNATURE KPI METRIC CARDS (48x48) -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div class="p-5 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs flex items-center space-x-4">
+        <div class="w-12 h-12 rounded-xl bg-red-50 dark:bg-red-950/40 text-red-600 flex items-center justify-center shrink-0">
+          <Flame class="w-6 h-6" />
         </div>
-        <div class="flex items-center gap-2">
-          <button
-            @click="openCreateModal"
-            class="flex items-center gap-1.5 px-3.5 py-2 bg-[#E30613] hover:bg-red-700 text-white rounded-lg font-medium text-xs transition-colors shadow-2xs cursor-pointer"
-          >
-            <Plus class="w-4 h-4" />
-            <span>Inisiasi Program Baru</span>
-          </button>
+        <div class="min-w-0 flex-1">
+          <p class="text-xs font-semibold uppercase tracking-wider text-slate-500 truncate">Total Program</p>
+          <h3 class="text-2xl font-extrabold text-slate-900 dark:text-white tabular-nums tracking-tight">
+            {{ hijackingStats.total }}
+          </h3>
+          <p class="text-[11px] text-slate-500 mt-1">Lifecycle Program Taktis</p>
+        </div>
+      </div>
+
+      <div class="p-5 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs flex items-center space-x-4">
+        <div class="w-12 h-12 rounded-xl bg-emerald-50 dark:bg-emerald-950/30 text-emerald-600 flex items-center justify-center shrink-0">
+          <CheckCircle class="w-6 h-6" />
+        </div>
+        <div class="min-w-0 flex-1">
+          <p class="text-xs font-semibold uppercase tracking-wider text-slate-500 truncate">Sedang Live</p>
+          <h3 class="text-2xl font-extrabold text-emerald-600 dark:text-emerald-400 tabular-nums tracking-tight">
+            {{ hijackingStats.live }}
+          </h3>
+          <p class="text-[11px] text-emerald-600 mt-1 font-medium">Eksekusi Berjalan</p>
+        </div>
+      </div>
+
+      <div class="p-5 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs flex items-center space-x-4">
+        <div class="w-12 h-12 rounded-xl bg-amber-50 dark:bg-amber-900/30 text-amber-600 flex items-center justify-center shrink-0">
+          <Clock class="w-6 h-6" />
+        </div>
+        <div class="min-w-0 flex-1">
+          <p class="text-xs font-semibold uppercase tracking-wider text-slate-500 truncate">Menunggu Approval</p>
+          <h3 class="text-2xl font-extrabold text-amber-600 dark:text-amber-400 tabular-nums tracking-tight">
+            {{ hijackingStats.waitingApproval }}
+          </h3>
+          <p class="text-[11px] text-slate-500 mt-1">Proposal &amp; Persetujuan</p>
+        </div>
+      </div>
+
+      <div class="p-5 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs flex items-center space-x-4">
+        <div class="w-12 h-12 rounded-xl bg-blue-50 dark:bg-blue-900/30 text-blue-600 flex items-center justify-center shrink-0">
+          <Sparkles class="w-6 h-6" />
+        </div>
+        <div class="min-w-0 flex-1">
+          <p class="text-xs font-semibold uppercase tracking-wider text-slate-500 truncate">Tahap Evaluasi</p>
+          <h3 class="text-2xl font-extrabold text-slate-900 dark:text-white tabular-nums tracking-tight">
+            {{ hijackingStats.evaluation }}
+          </h3>
+          <p class="text-[11px] text-slate-500 mt-1">Dampak Terhadap Omzet</p>
         </div>
       </div>
     </div>
 
     <!-- Pipeline Visual Stepper Bar -->
-    <div class="bg-white dark:bg-slate-900 rounded-lg p-3 border border-slate-200 dark:border-slate-800 shadow-2xs overflow-x-auto">
+    <div class="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs overflow-x-auto">
       <div class="flex items-center justify-between min-w-[700px] gap-2">
         <div
           v-for="(st, idx) in stages"
           :key="st.key"
           class="flex items-center gap-2 text-xs font-medium"
         >
-          <span class="px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs">
+          <span class="px-3 py-1.5 rounded-lg border border-slate-200 bg-slate-50 text-slate-700 text-xs font-semibold">
             {{ st.label }}
           </span>
           <ArrowRight v-if="idx < stages.length - 1" class="w-3.5 h-3.5 text-slate-400 shrink-0" />
@@ -347,34 +412,43 @@ function formatRupiah(val: number) {
       </div>
     </div>
 
-    <!-- Filter Bar -->
-    <div class="bg-white dark:bg-slate-900 rounded-lg p-3.5 border border-slate-200 dark:border-slate-800 shadow-2xs flex flex-wrap gap-2.5 items-center justify-between">
-      <div class="flex flex-wrap items-center gap-2.5 flex-1 min-w-[280px]">
-        <div class="relative flex-1 min-w-[220px]">
-          <Search class="w-3.5 h-3.5 text-slate-400 absolute left-3 top-2.5" />
+    <!-- Two-Tier Filter & Toolbar -->
+    <div class="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs space-y-3">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="relative w-full sm:w-80">
+          <Search class="w-4 h-4 text-slate-400 absolute left-3.5 top-3" />
           <input
             v-model="search"
             @keyup.enter="fetchPrograms(1)"
             type="text"
             placeholder="Cari momentum, konsep kreatif, target audiens..."
-            class="w-full pl-8 pr-3 py-1.5 text-xs rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:outline-none focus:ring-1 focus:ring-[#E30613]"
+            class="w-full pl-9 pr-3.5 py-2 text-xs rounded-xl border border-slate-200 bg-slate-50/50 text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-1 focus:ring-red-600 transition"
           />
         </div>
+        <div class="flex items-center gap-2">
+          <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 bg-slate-50 px-2.5 py-1 rounded-lg border border-slate-200">
+            <span class="w-2 h-2 rounded-full bg-red-600 animate-pulse"></span>
+            Respon Cepat Aktif
+          </span>
+        </div>
+      </div>
+      <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-slate-100 dark:border-slate-800">
+        <span class="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">FILTER:</span>
         <select
           v-model="selectedStatus"
           @change="fetchPrograms(1)"
-          class="px-2.5 py-1.5 text-xs rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 cursor-pointer"
+          class="px-3 py-1.5 text-xs rounded-lg border border-slate-200 bg-slate-50 text-slate-800 font-medium cursor-pointer focus:outline-none focus:ring-1 focus:ring-red-600"
         >
           <option value="all">Semua Tahapan Lifecycle</option>
           <option v-for="st in stages" :key="st.key" :value="st.key">{{ st.label }}</option>
         </select>
+        <button
+          @click="fetchPrograms(1)"
+          class="px-3 py-1.5 text-xs font-semibold text-slate-700 bg-white border border-slate-200 rounded-lg hover:bg-slate-50 transition shadow-xs cursor-pointer"
+        >
+          Terapkan
+        </button>
       </div>
-      <button
-        @click="fetchPrograms(1)"
-        class="px-3 py-1.5 text-xs font-medium text-slate-700 dark:text-slate-300 bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 rounded-lg transition-colors cursor-pointer"
-      >
-        Terapkan
-      </button>
     </div>
 
     <!-- Cards Grid -->

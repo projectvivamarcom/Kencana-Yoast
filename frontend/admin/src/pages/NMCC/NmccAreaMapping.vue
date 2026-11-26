@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import { ref, onMounted, computed, nextTick } from 'vue'
-import { useRouter } from 'vue-router'
 import L from 'leaflet'
 import 'leaflet/dist/leaflet.css'
 import {
@@ -23,8 +22,8 @@ import {
   Info
 } from 'lucide-vue-next'
 import { nmccService, type NmccBranchMapping } from '../../services/nmccService'
+import PageHeader from '../../components/common/PageHeader.vue'
 
-const router = useRouter()
 const loading = ref(true)
 const branches = ref<NmccBranchMapping[]>([])
 const summary = ref<any>(null)
@@ -212,92 +211,134 @@ onMounted(() => {
 <template>
   <div class="space-y-5 text-sm font-sans text-slate-800 dark:text-slate-100">
 
-    <!-- HEADER AREA MAPPING -->
-    <div class="bg-white dark:bg-slate-900 rounded-lg border border-slate-200 dark:border-slate-800 p-5 shadow-2xs">
-      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-        <div>
-          <div class="flex items-center gap-2 text-xs text-slate-500 mb-1">
-            <span class="font-semibold text-slate-700 dark:text-slate-300">Cakupan Nasional</span>
-            <span>&bull;</span>
-            <span class="inline-flex items-center gap-1.5 font-medium text-slate-600 dark:text-slate-300">
-              <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
-              {{ branches.length || 65 }} Titik Jaringan Cabang Terintegrasi
-            </span>
-          </div>
-          <h1 class="text-xl font-bold text-slate-900 dark:text-white tracking-tight">
-            Pemetaan Media &amp; Analisis Media Gap Nasional
-          </h1>
-          <p class="text-xs text-slate-500 mt-1">
-            Visualisasi distribusi titik media marketing, coverage cabang, dan identifikasi wilayah yang belum terlayani media.
-          </p>
+    <!-- Top Page Header -->
+    <PageHeader
+      title="Pemetaan Media & Analisis Media Gap Nasional"
+      subtitle="Visualisasi distribusi titik media marketing terintegrasi jaringan cabang se-Indonesia"
+      :totalCount="branches.length || 65"
+      totalLabel="Titik Jaringan Terintegrasi"
+    >
+      <template #right>
+        <button
+          @click="loadData"
+          :disabled="loading"
+          class="inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-750 text-slate-700 dark:text-slate-200 text-xs font-semibold transition-colors cursor-pointer disabled:opacity-50"
+          title="Segarkan data pemetaan"
+        >
+          <RefreshCw class="w-3.5 h-3.5" :class="{ 'animate-spin': loading }" />
+          <span>Segarkan</span>
+        </button>
+      </template>
+    </PageHeader>
+
+    <!-- 4 KPI Metric Cards Grid -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <!-- Strong Coverage -->
+      <div class="p-5 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs flex items-center space-x-4">
+        <div class="w-12 h-12 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
+          <CheckCircle2 class="w-6 h-6" />
         </div>
-
-        <!-- Filter Controls -->
-        <div class="flex flex-wrap items-center gap-2">
-          <select
-            v-model="selectedRegion"
-            @change="renderMarkers"
-            class="px-2.5 py-1.5 rounded-lg text-xs bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 cursor-pointer"
-          >
-            <option value="all">Semua Pulau</option>
-            <option value="Jawa">Pulau Jawa</option>
-            <option value="Sumatera">Sumatera</option>
-            <option value="Kalimantan">Kalimantan</option>
-            <option value="Sulawesi">Sulawesi</option>
-            <option value="Bali">Bali &amp; Nusa Tenggara</option>
-          </select>
-
-          <select
-            v-model="selectedStatus"
-            @change="renderMarkers"
-            class="px-2.5 py-1.5 rounded-lg text-xs bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 cursor-pointer"
-          >
-            <option value="all">Semua Status Gap</option>
-            <option value="strong">Strong Coverage (>= 5)</option>
-            <option value="medium">Medium Coverage (2-4)</option>
-            <option value="low">Low Coverage (1)</option>
-            <option value="no_coverage">No Coverage (0)</option>
-          </select>
-
-          <button
-            @click="router.push('/admin/branches')"
-            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition cursor-pointer"
-            title="Kelola data master Jaringan Cabang"
-          >
-            <Building2 class="w-3.5 h-3.5 text-slate-500" />
-            <span>Kelola Cabang</span>
-          </button>
-
-          <button
-            @click="loadData"
-            :disabled="loading"
-            class="p-2 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 transition cursor-pointer"
-            title="Refresh map"
-          >
-            <RefreshCw class="w-4 h-4" :class="{ 'animate-spin': loading }" />
-          </button>
+        <div>
+          <div class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Strong Coverage</div>
+          <div class="text-2xl font-extrabold text-slate-900 dark:text-white mt-0.5">
+            {{ summary?.status_breakdown?.strong || 0 }} <span class="text-xs font-normal text-emerald-600 font-bold">Cabang</span>
+          </div>
+          <div class="text-[11px] text-slate-500 mt-1">&ge; 5 Media marketing aktif</div>
         </div>
       </div>
 
-      <!-- Quick Legend & Counter Bar -->
-      <div v-if="summary" class="mt-4 pt-3 border-t border-slate-200 dark:border-slate-800 flex flex-wrap items-center gap-4 text-xs">
-        <span class="text-slate-500 uppercase tracking-wider text-[11px] font-semibold">Media Gap Level:</span>
-        <div class="flex items-center gap-1.5 font-medium text-slate-700 dark:text-slate-300">
-          <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
-          <span>Strong: <strong class="tabular-nums">{{ summary.status_breakdown.strong }}</strong> Cabang</span>
+      <!-- Medium Coverage -->
+      <div class="p-5 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs flex items-center space-x-4">
+        <div class="w-12 h-12 rounded-xl bg-blue-50 dark:bg-blue-950/40 text-blue-600 dark:text-blue-400 flex items-center justify-center shrink-0">
+          <Building2 class="w-6 h-6" />
         </div>
-        <div class="flex items-center gap-1.5 font-medium text-slate-700 dark:text-slate-300">
-          <span class="w-2.5 h-2.5 rounded-full bg-blue-500"></span>
-          <span>Medium: <strong class="tabular-nums">{{ summary.status_breakdown.medium }}</strong> Cabang</span>
+        <div>
+          <div class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Medium Coverage</div>
+          <div class="text-2xl font-extrabold text-slate-900 dark:text-white mt-0.5">
+            {{ summary?.status_breakdown?.medium || 0 }} <span class="text-xs font-normal text-slate-400">Cabang</span>
+          </div>
+          <div class="text-[11px] text-slate-500 mt-1">2 - 4 Media marketing aktif</div>
         </div>
-        <div class="flex items-center gap-1.5 font-medium text-slate-700 dark:text-slate-300">
-          <span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>
-          <span>Low: <strong class="tabular-nums">{{ summary.status_breakdown.low }}</strong> Cabang</span>
+      </div>
+
+      <!-- Low Coverage -->
+      <div class="p-5 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs flex items-center space-x-4">
+        <div class="w-12 h-12 rounded-xl bg-amber-50 dark:bg-amber-950/40 text-amber-600 dark:text-amber-400 flex items-center justify-center shrink-0">
+          <AlertTriangle class="w-6 h-6" />
         </div>
-        <div class="flex items-center gap-1.5 font-medium text-slate-700 dark:text-slate-300">
-          <span class="w-2.5 h-2.5 rounded-full bg-[#E30613]"></span>
-          <span>No Coverage: <strong class="tabular-nums text-[#E30613]">{{ summary.status_breakdown.no_coverage }}</strong> Cabang</span>
+        <div>
+          <div class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Low Coverage</div>
+          <div class="text-2xl font-extrabold text-slate-900 dark:text-white mt-0.5">
+            {{ summary?.status_breakdown?.low || 0 }} <span class="text-xs font-normal text-amber-600 font-bold">Cabang</span>
+          </div>
+          <div class="text-[11px] text-slate-500 mt-1">Hanya 1 media marketing</div>
         </div>
+      </div>
+
+      <!-- No Coverage (Gap Kritis) -->
+      <div class="p-5 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs flex items-center space-x-4">
+        <div class="w-12 h-12 rounded-xl bg-red-50 dark:bg-red-950/40 text-red-600 dark:text-red-400 flex items-center justify-center shrink-0">
+          <MapPin class="w-6 h-6" />
+        </div>
+        <div>
+          <div class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">No Coverage (Gap)</div>
+          <div class="text-2xl font-extrabold text-red-600 dark:text-red-400 mt-0.5">
+            {{ summary?.status_breakdown?.no_coverage || 0 }} <span class="text-xs font-normal text-red-600 font-bold">Cabang</span>
+          </div>
+          <div class="text-[11px] text-slate-500 mt-1">Belum ada media marketing</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Filter & Toolbar Bar -->
+    <div class="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs space-y-3">
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-3">
+        <!-- Search Input -->
+        <div class="relative w-full sm:w-80">
+          <Search class="w-4 h-4 text-slate-400 absolute left-3.5 top-3" />
+          <input
+            v-model="searchQuery"
+            @input="renderMarkers"
+            type="text"
+            placeholder="Cari cabang, kota, coverage..."
+            class="w-full pl-9 pr-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800 focus:bg-white dark:focus:bg-slate-850 focus:border-red-500 outline-hidden text-xs text-slate-800 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500"
+          />
+        </div>
+
+        <div class="flex items-center gap-2 text-xs text-slate-600 dark:text-slate-300 bg-slate-50 dark:bg-slate-800 px-3.5 py-1.5 rounded-xl border border-slate-200/70 dark:border-slate-700">
+          <div class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></div>
+          <span class="font-semibold text-slate-700 dark:text-slate-200">Terintegrasi Real-Time dengan Jaringan Cabang ({{ branches.length || 65 }})</span>
+        </div>
+      </div>
+
+      <!-- Secondary Filters -->
+      <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-slate-100 dark:border-slate-800 text-xs">
+        <span class="text-slate-400 font-semibold text-[11px] uppercase tracking-wider mr-1">Filter:</span>
+
+        <select
+          v-model="selectedRegion"
+          @change="renderMarkers"
+          class="px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 font-medium outline-hidden focus:border-red-500"
+        >
+          <option value="all">Semua Pulau</option>
+          <option value="Jawa">Pulau Jawa</option>
+          <option value="Sumatera">Sumatera</option>
+          <option value="Kalimantan">Kalimantan</option>
+          <option value="Sulawesi">Sulawesi</option>
+          <option value="Bali">Bali &amp; Nusa Tenggara</option>
+        </select>
+
+        <select
+          v-model="selectedStatus"
+          @change="renderMarkers"
+          class="px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 font-medium outline-hidden focus:border-red-500"
+        >
+          <option value="all">Semua Status Coverage</option>
+          <option value="strong">Strong Coverage (&ge; 5)</option>
+          <option value="medium">Medium Coverage (2-4)</option>
+          <option value="low">Low Coverage (1)</option>
+          <option value="no_coverage">No Coverage (0)</option>
+        </select>
       </div>
     </div>
 
@@ -305,8 +346,8 @@ onMounted(() => {
     <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
 
       <!-- PETA INTERAKTIF LEAFLET (2 KOLOM) -->
-      <div class="lg:col-span-2 bg-white dark:bg-slate-900 rounded-lg p-3 border border-slate-200 dark:border-slate-800 shadow-2xs relative">
-        <div ref="mapContainer" class="w-full h-[620px] rounded-lg overflow-hidden z-10"></div>
+      <div class="lg:col-span-2 bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200/90 dark:border-slate-800 shadow-xs relative">
+        <div ref="mapContainer" class="w-full h-[620px] rounded-xl overflow-hidden z-10 border border-slate-100 dark:border-slate-850"></div>
       </div>
 
       <!-- DAFTAR CABANG & DETAIL COVERAGE (1 KOLOM) -->
