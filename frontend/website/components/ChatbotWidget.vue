@@ -304,9 +304,16 @@ const handleOpenLoginModal = (mode: 'login' | 'register' = 'login') => {
   })
 }
 
-// Sinkronkan percakapan ke backend (untuk member yang sedang login)
+// Sinkronkan percakapan ke backend (baik untuk pengunjung tamu maupun member yang sedang login)
 const syncChatToBackend = async () => {
-  if (!isLoggedIn.value || !authToken.value) return
+  if (!hasChatHistory.value) return
+  if (!chatSessionId.value && typeof window !== 'undefined') {
+    const sid = 'mican-' + Date.now() + '-' + Math.random().toString(36).substring(2, 8)
+    localStorage.setItem(CHAT_SESSION_ID_KEY, sid)
+    chatSessionId.value = sid
+  }
+  if (!chatSessionId.value) return
+
   try {
     const payloadMessages = messages.value.map(m => ({
       role: m.role,
@@ -316,14 +323,22 @@ const syncChatToBackend = async () => {
     }))
 
     const lastMsg = payloadMessages[payloadMessages.length - 1]?.content || ''
+    const isAuthenticated = Boolean(isLoggedIn.value && authToken.value)
+    const endpoint = isAuthenticated
+      ? `${apiBase}/api/v1/member/mican-chat/sync`
+      : `${apiBase}/api/v1/public/mican-chat/sync`
 
-    await fetch(`${apiBase}/api/v1/member/mican-chat/sync`, {
+    const headers: Record<string, string> = {
+      'Content-Type': 'application/json',
+      'Accept': 'application/json'
+    }
+    if (isAuthenticated) {
+      headers['Authorization'] = `Bearer ${authToken.value}`
+    }
+
+    await fetch(endpoint, {
       method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'Accept': 'application/json',
-        'Authorization': `Bearer ${authToken.value}`
-      },
+      headers,
       body: JSON.stringify({
         session_id: chatSessionId.value,
         messages: payloadMessages,
@@ -1074,11 +1089,6 @@ const sendMessage = async () => {
         handleOpenLoginModal('login')
       }, 700)
     }
-
-    // Jika member sudah login, otomatis sinkronkan ke database backend
-    if (isLoggedIn.value) {
-      syncChatToBackend()
-    }
   } catch (err: any) {
     console.error('Error sending message:', err)
     const errText = isEn.value
@@ -1093,6 +1103,8 @@ const sendMessage = async () => {
   } finally {
     isLoading.value = false
     scrollToBottom()
+    // Sinkronkan ke database backend baik untuk tamu maupun member yang sedang login
+    syncChatToBackend()
   }
 }
 

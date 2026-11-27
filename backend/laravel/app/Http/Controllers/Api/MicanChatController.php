@@ -11,15 +11,31 @@ use Illuminate\Support\Facades\Validator;
 class MicanChatController extends Controller
 {
     /**
+     * Public Guest: Sync unauthenticated visitor chat history to the database.
+     */
+    public function publicSync(Request $request): JsonResponse
+    {
+        return $this->persistSession($request, null);
+    }
+
+    /**
      * Member: Sync chat conversation history to the database.
      */
     public function sync(Request $request): JsonResponse
     {
+        return $this->persistSession($request, $request->user()->id);
+    }
+
+    /**
+     * Shared validation and persistence for both guest and member chat sync.
+     */
+    private function persistSession(Request $request, ?int $userId): JsonResponse
+    {
         $validator = Validator::make($request->all(), [
             'session_id' => ['required', 'string', 'max:100'],
-            'messages' => ['required', 'array'],
-            'messages.*.role' => ['required', 'string'],
-            'messages.*.content' => ['nullable', 'string'],
+            'messages' => ['required', 'array', 'min:1', 'max:100'],
+            'messages.*.role' => ['required', 'string', 'in:user,assistant,system'],
+            'messages.*.content' => ['nullable', 'string', 'max:10000'],
             'last_message' => ['nullable', 'string', 'max:1000'],
         ]);
 
@@ -31,13 +47,28 @@ class MicanChatController extends Controller
             ], 422);
         }
 
-        $userId = $request->user()->id;
-        $sessionId = $request->input('session_id');
+        $sessionId = trim((string) $request->input('session_id'));
         $messages = $request->input('messages');
-        $lastMessage = $request->input('last_message');
+        $hasUserMessage = collect($messages)->contains(fn ($m) => ($m['role'] ?? '') === 'user');
+        if (!$hasUserMessage) {
+            return response()->json([
+                'status' => 'ignored',
+                'message' => 'Belum ada pesan pengguna untuk disinkronkan.',
+            ]);
+        }
 
+        $existing = MicanChatSession::where('session_id', $sessionId)->first();
+        if ($existing && $existing->user_id !== null) {
+            if ($userId === null || (int) $existing->user_id !== $userId) {
+                return response()->json([
+                    'status' => 'error',
+                    'message' => 'Sesi percakapan ini terhubung ke akun member lain.',
+                ], 403);
+            }
+        }
+
+        $lastMessage = $request->input('last_message');
         if (!$lastMessage && !empty($messages)) {
-            // Find the last user or assistant message
             for ($i = count($messages) - 1; $i >= 0; $i--) {
                 if (!empty($messages[$i]['content'])) {
                     $lastMessage = mb_substr(strip_tags($messages[$i]['content']), 0, 250);
@@ -46,24 +77,35 @@ class MicanChatController extends Controller
             }
         }
 
+        $attributes = [
+            'messages' => $messages,
+            'message_count' => count($messages),
+            'last_message' => $lastMessage,
+            'ip_address' => $request->ip(),
+            'user_agent' => $request->userAgent(),
+        ];
+
+        // Link to authenticated member if logged in; keep existing null for guest
+        if ($userId !== null) {
+            $attributes['user_id'] = $userId;
+        } elseif (!$existing) {
+            $attributes['user_id'] = null;
+        }
+
         $chatSession = MicanChatSession::updateOrCreate(
-            [
-                'session_id' => $sessionId,
-            ],
-            [
-                'user_id' => $userId,
-                'messages' => $messages,
-                'message_count' => count($messages),
-                'last_message' => $lastMessage,
-                'ip_address' => $request->ip(),
-                'user_agent' => $request->userAgent(),
-            ]
+            ['session_id' => $sessionId],
+            $attributes
         );
 
         return response()->json([
             'status' => 'success',
             'message' => 'Percakapan MiCan berhasil disinkronkan.',
-            'data' => $chatSession
+            'data' => $userId !== null ? $chatSession : [
+                'id' => $chatSession->id,
+                'session_id' => $chatSession->session_id,
+                'message_count' => $chatSession->message_count,
+                'updated_at' => $chatSession->updated_at,
+            ],
         ]);
     }
 
@@ -84,7 +126,7 @@ class MicanChatController extends Controller
     }
 
     /**
-     * Admin: List all member chat sessions.
+     * Admin: List all member and guest chat sessions.
      */
     public function adminIndex(Request $request): JsonResponse
     {
@@ -159,8 +201,7 @@ class MicanChatController extends Controller
 
         return response()->json([
             'status' => 'success',
-            'message' => 'Percakapan berhasil dihapus.'
+            'message' => 'Riwayat percakapan berhasil dihapus.'
         ]);
     }
 }
-

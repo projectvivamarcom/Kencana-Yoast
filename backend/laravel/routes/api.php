@@ -179,6 +179,8 @@ Route::prefix('v1')->group(function () {
     });
     Route::post('/public/articles/{slug}/survey', [ArticleSurveyController::class, 'store'])
         ->middleware('throttle:30,1');
+    Route::post('/public/mican-chat/sync', [\App\Http\Controllers\Api\MicanChatController::class, 'publicSync'])
+        ->middleware('throttle:60,1');
     Route::get('/public/seo-settings', function () {
         $settings = \App\Models\SeoSetting::all()->pluck('value', 'key');
         return response()->json([
