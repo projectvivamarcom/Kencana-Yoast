@@ -761,14 +761,16 @@ onMounted(() => {
   }
 })
 
-// Live emit score updates only when modified by user action so database scores are preserved on initial load
+// Live emit score updates when modified by user action OR when DB scores are still missing (null/0) after async loadPost
 watch(
   [currentSeoScore, currentReadabilityScore],
   ([newSeo, newRead]) => {
-    if (isModifiedByAction.value) {
+    const hasSavedSeo = props.savedSeoScore !== null && props.savedSeoScore !== undefined && Number(props.savedSeoScore) > 0
+    const hasSavedRead = props.savedReadabilityScore !== null && props.savedReadabilityScore !== undefined && Number(props.savedReadabilityScore) > 0
+    if (isModifiedByAction.value || ((!hasSavedSeo || !hasSavedRead) && wordCount.value > 0)) {
       emit('scoresChanged', {
-        seoScore: newSeo,
-        readabilityScore: newRead
+        seoScore: isModifiedByAction.value || !hasSavedSeo ? newSeo : Number(props.savedSeoScore),
+        readabilityScore: isModifiedByAction.value || !hasSavedRead ? newRead : Number(props.savedReadabilityScore)
       })
     }
   }
