@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { ref, watch, onMounted, computed } from 'vue'
+import { trackPixelContact } from '~/composables/useMetaPixel'
 import { 
   X, 
   Calculator, 
@@ -236,6 +237,10 @@ const handleMarkCompleted = async () => {
 }
 
 const continueWhatsAppChat = (item: EstimationRecord) => {
+  trackPixelContact({
+    content_name: `Member History WhatsApp: ${item.title || 'Estimasi'}`,
+    content_category: 'WhatsApp Sales'
+  })
   const ticket = getTicketCode(item)
   const phone = '6281130189000'
   const text = encodeURIComponent(

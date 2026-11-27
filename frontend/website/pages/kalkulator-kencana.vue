@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { ref, computed, onMounted, watch, nextTick } from 'vue'
+import { trackPixelLead } from '~/composables/useMetaPixel'
 import {
   Building2,
   Sparkles,
@@ -844,6 +845,11 @@ Terima kasih.`
     ])
 
     saveSuccessToast.value = true
+    trackPixelLead({
+      content_name: `Kalkulator: ${categoryName}`,
+      content_category: 'Kalkulator Penawaran',
+      source: finalSource
+    })
     setTimeout(() => {
       saveSuccessToast.value = false
     }, 8000)

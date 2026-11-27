@@ -45,7 +45,12 @@ useHead(() => {
     })
   }
 
-  const noscriptList: Array<Record<string, any>> = []
+  const noscriptList: Array<Record<string, any>> = [
+    {
+      innerHTML: `<img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=623854014991132&ev=PageView&noscript=1" />`,
+      body: true
+    }
+  ]
   if (gtmId) {
     noscriptList.push({
       innerHTML: `<iframe src="https://www.googletagmanager.com/ns.html?id=${gtmId}" height="0" width="0" style="display:none;visibility:hidden"></iframe>`,

@@ -126,6 +126,10 @@ export default defineNuxtConfig({
         {
           innerHTML: `window.dataLayer = window.dataLayer || [];\nfunction gtag(){dataLayer.push(arguments);}\ngtag('js', new Date());`,
           type: 'text/javascript'
+        },
+        {
+          innerHTML: `!function(f,b,e,v,n,t,s)\n{if(f.fbq)return;n=f.fbq=function(){n.callMethod?\nn.callMethod.apply(n,arguments):n.queue.push(arguments)};\nif(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';\nn.queue=[];t=b.createElement(e);t.async=!0;\nt.src=v;s=b.getElementsByTagName(e)[0];\ns.parentNode.insertBefore(t,s)}(window, document,'script',\n'https://connect.facebook.net/en_US/fbevents.js');\nif(!window.__kencanaMetaPixelInitialized){\nwindow.__kencanaMetaPixelInitialized=true;\nwindow.__kencanaMetaPixelInitialPath=window.location.pathname+window.location.search;\nfbq('init','623854014991132');\nfbq('track','PageView');\n}`,
+          type: 'text/javascript'
         }
       ]
     }

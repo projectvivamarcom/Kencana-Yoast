@@ -34,6 +34,7 @@ import {
   CheckCircle2
 } from 'lucide-vue-next'
 import { useMemberAuth } from '~/composables/useMemberAuth'
+import { trackPixelContact } from '~/composables/useMetaPixel'
 
 interface ChatMessage {
   id: string
@@ -940,6 +941,10 @@ const getWhatsAppUrl = (): string => {
 
 // Redirect ke WhatsApp Kencana dengan pesan yang memuat riwayat percakapan
 const redirectToWhatsApp = () => {
+  trackPixelContact({
+    content_name: 'Chatbot MiCan WhatsApp Sales',
+    content_category: 'WhatsApp Sales'
+  })
   const waUrl = getWhatsAppUrl()
   if (typeof window !== 'undefined') {
     window.open(waUrl, '_blank', 'noopener,noreferrer')

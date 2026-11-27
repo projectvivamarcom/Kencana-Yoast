@@ -2,6 +2,7 @@
 import { ref } from 'vue'
 import { MapPin, Phone, Mail, Instagram, Facebook, Linkedin, Loader2, CheckCircle, AlertCircle } from 'lucide-vue-next'
 import { useI18n } from '~/composables/useI18n'
+import { trackPixelLead } from '~/composables/useMetaPixel'
 
 const { t, locale } = useI18n()
 const route = useRoute()
@@ -35,6 +36,10 @@ const subscribe = async () => {
     })
 
     if (res.status === 'success') {
+      trackPixelLead({
+        content_name: 'Footer Newsletter',
+        content_category: 'Newsletter Penawaran'
+      })
       feedbackType.value = 'success'
       feedbackMessage.value = res.message || t('footer.newsletter_thanks')
       email.value = ''

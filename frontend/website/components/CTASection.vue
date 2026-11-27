@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 import { MessageCircle, Mail, Send, CheckCircle2, PhoneCall } from 'lucide-vue-next'
+import { trackPixelLead } from '~/composables/useMetaPixel'
 
 const email = ref('')
 const isSubscribed = ref(false)
@@ -9,6 +10,10 @@ const waConsultationUrl = `https://api.whatsapp.com/send/?phone=6281131158000&te
 
 const handleSubscribe = () => {
   if (email.value && email.value.includes('@')) {
+    trackPixelLead({
+      content_name: 'CTA Penawaran Newsletter',
+      content_category: 'Newsletter Penawaran'
+    })
     isSubscribed.value = true
     email.value = ''
     setTimeout(() => {
