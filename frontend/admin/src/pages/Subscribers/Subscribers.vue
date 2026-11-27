@@ -17,7 +17,6 @@ import {
   Calendar,
   Sparkles,
   Globe,
-  Monitor,
   MapPin,
   Users,
   Clock,
@@ -628,7 +627,7 @@ onMounted(() => {
               <input
                 v-model="searchQuery"
                 type="text"
-                placeholder="Cari email, kota, URL sumber, atau IP..."
+                placeholder="Cari email, kota, atau URL sumber..."
                 class="w-full pl-9 pr-3 py-2 text-xs rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/60 text-slate-800 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#E30613]/20 focus:border-[#E30613]"
               />
             </div>
@@ -706,7 +705,7 @@ onMounted(() => {
                     class="rounded text-[#E30613] focus:ring-[#E30613]/20 border-slate-300 dark:border-slate-600 cursor-pointer"
                   />
                 </th>
-                <th class="px-3.5 py-3">Email &amp; Lokasi / IP</th>
+                <th class="px-3.5 py-3">Email &amp; Kota</th>
                 <th class="px-3 py-3">Halaman Asal</th>
                 <th class="px-3 py-3 text-center">Status</th>
                 <th class="px-3 py-3">Tanggal Subscribe</th>
@@ -746,7 +745,7 @@ onMounted(() => {
                     </button>
                   </div>
                   <div class="mt-1 flex flex-col gap-0.5">
-                    <!-- Lokasi Pengunjung (Kota & Provinsi) jika tersedia -->
+                    <!-- Lokasi Pengunjung (Kota) -->
                     <div
                       v-if="sub.city"
                       class="flex items-center gap-1.5 text-[11px] font-medium text-emerald-700 dark:text-emerald-400"
@@ -757,20 +756,12 @@ onMounted(() => {
                         {{ sub.city }}<span v-if="sub.region" class="font-normal text-slate-500 dark:text-slate-400">, {{ sub.region }}</span>
                       </span>
                     </div>
-
-                    <!-- IP Address & User Agent -->
                     <div
-                      class="flex items-center gap-1.5 text-[10.5px] text-slate-400 font-mono"
-                      :title="sub.user_agent ? `User-Agent: ${sub.user_agent}` : undefined"
+                      v-else
+                      class="flex items-center gap-1.5 text-[11px] text-slate-400"
                     >
-                      <Monitor class="w-3 h-3 text-slate-400 shrink-0" />
-                      <span class="truncate max-w-[170px]">{{ sub.ip_address || 'IP tidak tercatat' }}</span>
-                      <span
-                        v-if="sub.ip_address === '127.0.0.1' || sub.ip_address === '::1'"
-                        class="text-[9px] px-1 py-0.2 rounded bg-slate-100 dark:bg-slate-700/60 text-slate-500 font-sans"
-                      >
-                        Local
-                      </span>
+                      <MapPin class="w-3 h-3 text-slate-400 shrink-0" />
+                      <span>Kota tidak tercatat</span>
                     </div>
                   </div>
                 </td>

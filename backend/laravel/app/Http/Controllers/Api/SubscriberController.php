@@ -107,7 +107,6 @@ class SubscriberController extends Controller
             $query->where(function ($q) use ($search) {
                 $q->where('email', 'like', "%{$search}%")
                   ->orWhere('source_url', 'like', "%{$search}%")
-                  ->orWhere('ip_address', 'like', "%{$search}%")
                   ->orWhere('city', 'like', "%{$search}%")
                   ->orWhere('region', 'like', "%{$search}%")
                   ->orWhere('country', 'like', "%{$search}%");
@@ -142,9 +141,11 @@ class SubscriberController extends Controller
             'this_month' => Subscriber::where('created_at', '>=', now()->startOfMonth())->count(),
         ];
 
+        $items = collect($paginated->items())->map(fn ($s) => $s->makeHidden(['ip_address']));
+
         return response()->json([
             'status' => 'success',
-            'data' => $paginated->items(),
+            'data' => $items,
             'pagination' => [
                 'current_page' => $paginated->currentPage(),
                 'last_page' => $paginated->lastPage(),
@@ -239,7 +240,6 @@ class SubscriberController extends Controller
             $query->where(function ($q) use ($search) {
                 $q->where('email', 'like', "%{$search}%")
                   ->orWhere('source_url', 'like', "%{$search}%")
-                  ->orWhere('ip_address', 'like', "%{$search}%")
                   ->orWhere('city', 'like', "%{$search}%")
                   ->orWhere('region', 'like', "%{$search}%")
                   ->orWhere('country', 'like', "%{$search}%");
@@ -268,14 +268,11 @@ class SubscriberController extends Controller
             fwrite($handle, "sep=,\r\n");
 
             // Header row
-            fputcsv($handle, ['No', 'ID', 'Email', 'Status', 'Kota', 'Provinsi', 'Negara', 'Sumber URL', 'IP Address', 'User Agent', 'Tanggal Berlangganan', 'Tanggal Unsubscribe'], ',', '"', "\\", "\r\n");
+            fputcsv($handle, ['No', 'ID', 'Email', 'Status', 'Kota', 'Provinsi', 'Negara', 'Sumber URL', 'Tanggal Berlangganan', 'Tanggal Unsubscribe'], ',', '"', "\\", "\r\n");
 
             $no = 1;
             $query->chunk(200, function ($subscribers) use ($handle, &$no) {
                 foreach ($subscribers as $s) {
-                    // Sanitize user agent from linebreaks and semicolons so it never leaks across cells
-                    $userAgent = $s->user_agent ? str_replace(["\r", "\n", ';'], [' ', ' ', ' '], $s->user_agent) : '-';
-
                     fputcsv($handle, [
                         $no++,
                         $s->id,
@@ -285,8 +282,6 @@ class SubscriberController extends Controller
                         $s->region ?? '-',
                         $s->country ?? '-',
                         $s->source_url ?? '-',
-                        $s->ip_address ?? '-',
-                        $userAgent,
                         $s->created_at ? $s->created_at->format('Y-m-d H:i:s') : '-',
                         $s->unsubscribed_at ? $s->unsubscribed_at->format('Y-m-d H:i:s') : '-',
                     ], ',', '"', "\\", "\r\n");
