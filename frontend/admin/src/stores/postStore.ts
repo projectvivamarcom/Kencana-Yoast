@@ -4,6 +4,7 @@ import { seoService } from '../services/seoService'
 import { laravelClient } from '../services/http/laravelClient'
 import { INITIAL_CATEGORIES } from '../pages/Categories/composables/categoryData'
 import { INITIAL_TAGS } from '../pages/Tags/composables/tagData'
+import { analyzeYoastSeo } from '../pages/SEO/utils/yoastAnalyzer'
 
 export const usePostStore = defineStore('posts', {
   state: () => ({
@@ -326,6 +327,28 @@ export const usePostStore = defineStore('posts', {
         }
       }
 
+      const hasDbSeo = item.seo_score !== null && item.seo_score !== undefined && Number(item.seo_score) > 0
+      const hasDbRead = item.readability_score !== null && item.readability_score !== undefined && Number(item.readability_score) > 0
+
+      let resolvedSeoScore: number | null = item.seo_score !== null && item.seo_score !== undefined ? Number(item.seo_score) : null
+      let resolvedReadScore: number | null = item.readability_score !== null && item.readability_score !== undefined ? Number(item.readability_score) : null
+
+      if ((!hasDbSeo || !hasDbRead) && item.content && String(item.content).trim().length > 0) {
+        const fallback = analyzeYoastSeo({
+          title: item.title || '',
+          slug: item.slug || '',
+          content: item.content || '',
+          focusKeyphrase: item.focus_keyword || '',
+          seoTitle: item.seo_title || item.title || '',
+          metaDescription: item.meta_description || item.excerpt || '',
+          canonicalUrl: item.canonical_url || '',
+          savedSeoScore: hasDbSeo ? Number(item.seo_score) : null,
+          savedReadabilityScore: hasDbRead ? Number(item.readability_score) : null
+        })
+        if (!hasDbSeo) resolvedSeoScore = fallback.seoScore
+        if (!hasDbRead) resolvedReadScore = fallback.readabilityScore
+      }
+
       return {
         id: item.id,
         title: item.title || '',
@@ -334,8 +357,8 @@ export const usePostStore = defineStore('posts', {
         author: item.author || 'Redaksi Kencana',
         categories: [catName],
         tags: [catName, 'Baja Ringan', 'Kencana'],
-        seoScore: item.seo_score !== null && item.seo_score !== undefined ? Number(item.seo_score) : null,
-        readabilityScore: item.readability_score !== null && item.readability_score !== undefined ? Number(item.readability_score) : null,
+        seoScore: resolvedSeoScore,
+        readabilityScore: resolvedReadScore,
         seoTitle: item.seo_title || item.title || '',
         seoTitleEn: item.seo_title_en || '',
         metaDescription: item.meta_description || item.excerpt || '',
