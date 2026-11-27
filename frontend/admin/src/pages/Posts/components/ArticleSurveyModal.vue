@@ -96,7 +96,7 @@ const formatDateTime = (iso?: string) => {
         <template v-else-if="data">
           <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 flex items-center justify-between gap-3">
             <div class="text-xs font-semibold text-slate-800 dark:text-slate-100">
-              Bantu Kami Menghadirkan Konten yang Lebih Relevan
+              Bersama Menghadirkan Informasi Berkualitas
             </div>
             <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-[#E3000F] text-white shrink-0">
               {{ data.total_responses }} Respon

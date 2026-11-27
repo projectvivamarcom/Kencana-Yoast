@@ -191,7 +191,7 @@ const exportCsv = () => {
               </span>
             </div>
             <h2 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white mt-0.5">
-              Bantu Kami Menghadirkan Konten yang Lebih Relevan
+              Bersama Menghadirkan Informasi Berkualitas
             </h2>
           </div>
         </div>
