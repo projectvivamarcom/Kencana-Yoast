@@ -27,6 +27,17 @@ import EventsList from '../pages/Events/EventsList.vue'
 import EventsCalendar from '../pages/Events/EventsCalendar.vue'
 import EventMarketingLinks from '../pages/Events/EventMarketingLinks.vue'
 import EventPrint from '../pages/Events/EventPrint.vue'
+import EventsV2Dashboard from '../pages/EventsV2/EventsV2Dashboard.vue'
+import EventsV2List from '../pages/EventsV2/EventsV2List.vue'
+import EventsV2Calendar from '../pages/EventsV2/EventsV2Calendar.vue'
+import EventsV2Branches from '../pages/EventsV2/EventsV2Branches.vue'
+import EventsV2SurveyQr from '../pages/EventsV2/EventsV2SurveyQr.vue'
+import EventsV2Budget from '../pages/EventsV2/EventsV2Budget.vue'
+import EventsV2Tracker from '../pages/EventsV2/EventsV2Tracker.vue'
+import EventsV2Execution from '../pages/EventsV2/EventsV2Execution.vue'
+import EventsV2Leads from '../pages/EventsV2/EventsV2Leads.vue'
+import EventsV2Evaluation from '../pages/EventsV2/EventsV2Evaluation.vue'
+import EventsV2Reports from '../pages/EventsV2/EventsV2Reports.vue'
 import SocmedOverview from '../pages/Socmed/SocmedOverview.vue'
 import SocmedPlanning from '../pages/Socmed/SocmedPlanning.vue'
 import SocmedRequests from '../pages/Socmed/SocmedRequests.vue'
@@ -197,6 +208,72 @@ const routes = [
     name: 'EventPrint',
     component: EventPrint,
     meta: { requiresAuth: true, permission: 'events.view', title: 'Cetak Lembar Evaluasi Event ‹ Kencana Admin' }
+  },
+  {
+    path: '/events-v2/dashboard',
+    name: 'EventsV2Dashboard',
+    component: EventsV2Dashboard,
+    meta: { requiresAuth: true, permission: 'events.view', title: 'Event Marketing v2 (BRD v1.3) ‹ Kencana Admin' }
+  },
+  {
+    path: '/events-v2/events',
+    name: 'EventsV2List',
+    component: EventsV2List,
+    meta: { requiresAuth: true, permission: 'events.view', title: 'Pengajuan & Status Event v2 ‹ Kencana Admin' }
+  },
+  {
+    path: '/events-v2/calendar',
+    name: 'EventsV2Calendar',
+    component: EventsV2Calendar,
+    meta: { requiresAuth: true, permission: 'events.view', title: 'Kalender Area Event v2 ‹ Kencana Admin' }
+  },
+  {
+    path: '/events-v2/branches',
+    name: 'EventsV2Branches',
+    component: EventsV2Branches,
+    meta: { requiresAuth: true, permission: 'events.view', title: '59 Cabang & KPI Tier (v2) ‹ Kencana Admin' }
+  },
+  {
+    path: '/events-v2/survey-qr',
+    name: 'EventsV2SurveyQr',
+    component: EventsV2SurveyQr,
+    meta: { requiresAuth: true, permission: 'events.view', title: 'Tautan & QR Survei Event v2 ‹ Kencana Admin' }
+  },
+  {
+    path: '/events-v2/budget',
+    name: 'EventsV2Budget',
+    component: EventsV2Budget,
+    meta: { requiresAuth: true, permission: 'events.view', title: 'Budget Control Event ‹ Kencana Admin' }
+  },
+  {
+    path: '/events-v2/tracker',
+    name: 'EventsV2Tracker',
+    component: EventsV2Tracker,
+    meta: { requiresAuth: true, permission: 'events.view', title: 'Operational Tracker Event ‹ Kencana Admin' }
+  },
+  {
+    path: '/events-v2/execution',
+    name: 'EventsV2Execution',
+    component: EventsV2Execution,
+    meta: { requiresAuth: true, permission: 'events.view', title: 'Event Execution & QR ‹ Kencana Admin' }
+  },
+  {
+    path: '/events-v2/leads',
+    name: 'EventsV2Leads',
+    component: EventsV2Leads,
+    meta: { requiresAuth: true, permission: 'events.view', title: 'Lead & Sales Follow-up ‹ Kencana Admin' }
+  },
+  {
+    path: '/events-v2/evaluation',
+    name: 'EventsV2Evaluation',
+    component: EventsV2Evaluation,
+    meta: { requiresAuth: true, permission: 'events.view', title: 'Post-Event Evaluation ‹ Kencana Admin' }
+  },
+  {
+    path: '/events-v2/reports',
+    name: 'EventsV2Reports',
+    component: EventsV2Reports,
+    meta: { requiresAuth: true, permission: 'events.view', title: 'Reports & Export Event ‹ Kencana Admin' }
   },
   {
     path: '/categories',

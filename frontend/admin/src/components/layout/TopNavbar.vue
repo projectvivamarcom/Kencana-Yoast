@@ -276,14 +276,14 @@ function triggerQuickAction(action: 'article' | 'product' | 'career' | 'branch' 
 </script>
 
 <template>
-  <header class="h-16 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800 fixed top-0 left-0 right-0 z-50 select-none px-3 sm:px-6 transition-all shadow-[0_1px_3px_rgba(0,0,0,0.03)] dark:shadow-none print:hidden">
+  <header class="h-16 bg-white dark:bg-slate-900 border-b border-[#E0E5EB] dark:border-slate-800 fixed top-0 left-0 right-0 z-50 select-none px-3 sm:px-6 transition-colors print:hidden">
     <div class="h-full flex items-center justify-between">
       <!-- Left Section -->
       <div class="flex items-center space-x-3 sm:space-x-4">
         <!-- Mobile menu toggle -->
         <button 
           @click="emit('toggleSidebar')" 
-          class="md:hidden text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 p-2 rounded-lg transition-colors focus:outline-none"
+          class="md:hidden text-[#263445] dark:text-slate-300 hover:bg-[#F3F5F7] dark:hover:bg-slate-800 p-2 rounded-md transition-colors focus:outline-none"
           aria-label="Toggle navigation"
         >
           <Menu class="w-5 h-5" />
@@ -297,27 +297,27 @@ function triggerQuickAction(action: 'article' | 'product' | 'career' | 'branch' 
               :src="logoLight"
               @error="(e) => handleLogoError(e, false)" 
               alt="Kencana" 
-              class="h-7 sm:h-8 w-auto object-contain dark:hidden transition-transform group-hover:scale-[1.02]"
+              class="h-7 sm:h-8 w-auto object-contain dark:hidden"
             />
             <img 
               :src="logoDark"
               @error="(e) => handleLogoError(e, true)" 
               alt="Kencana" 
-              class="h-7 sm:h-8 w-auto object-contain hidden dark:block transition-transform group-hover:scale-[1.02]"
+              class="h-7 sm:h-8 w-auto object-contain hidden dark:block"
             />
           </div>
 
           <!-- Sub Judul "Admin Portal" -->
-          <div class="h-5 w-px bg-slate-200 dark:bg-slate-700 hidden sm:block"></div>
+          <div class="h-5 w-px bg-[#E0E5EB] dark:bg-slate-700 hidden sm:block"></div>
 
           <div class="hidden sm:flex flex-col">
-            <span class="inline-flex items-center text-[10px] font-bold tracking-wider uppercase px-2 py-0.5 rounded-md bg-red-50 dark:bg-red-950/60 text-[#E30613] dark:text-red-400 border border-red-200/60 dark:border-red-900/60">
+            <span class="inline-flex items-center text-[10px] font-semibold tracking-wider uppercase px-2 py-0.5 rounded bg-[#203B5B]/10 dark:bg-slate-800 text-[#203B5B] dark:text-slate-200 border border-[#203B5B]/15 dark:border-slate-700">
               Admin Portal
             </span>
           </div>
         </router-link>
 
-        <div class="h-5 w-px bg-slate-200 dark:bg-slate-800 hidden sm:block"></div>
+        <div class="h-5 w-px bg-[#E0E5EB] dark:bg-slate-800 hidden sm:block"></div>
 
         <!-- Quick "+ New" Dropdown (Permission-Aware) -->
         <div 
@@ -328,7 +328,7 @@ function triggerQuickAction(action: 'article' | 'product' | 'career' | 'branch' 
           <button 
             type="button"
             @click.stop="showNewDropdown = !showNewDropdown"
-            class="inline-flex items-center gap-1.5 bg-[#E30613] hover:bg-[#C90510] text-white text-xs font-semibold px-3 py-1.5 rounded-lg shadow-xs shadow-red-500/20 transition-all cursor-pointer"
+            class="inline-flex items-center gap-1.5 bg-[#E05A1E] hover:bg-[#C44D17] text-white text-xs font-semibold px-3 py-1.5 rounded-md transition-colors cursor-pointer"
           >
             <Plus class="w-3.5 h-3.5" />
             <span>Buat Baru</span>
@@ -585,7 +585,7 @@ function triggerQuickAction(action: 'article' | 'product' | 'career' | 'branch' 
             @click="showUserDropdown = !showUserDropdown"
             class="flex items-center space-x-2.5 p-1 sm:px-2 sm:py-1 rounded-xl text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer focus:outline-none"
           >
-            <div class="w-8 h-8 rounded-full bg-gradient-to-tr from-[#E30613] to-slate-800 text-white flex items-center justify-center text-xs font-bold shadow-xs">
+            <div class="w-8 h-8 rounded-md bg-[#203B5B] text-white flex items-center justify-center text-xs font-bold">
               {{ authStore.user?.name ? authStore.user.name.charAt(0).toUpperCase() : 'A' }}
             </div>
             <div class="hidden sm:flex flex-col text-left">

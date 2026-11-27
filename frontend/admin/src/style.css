@@ -139,6 +139,38 @@
            text-xs font-medium rounded-xl border border-slate-200 dark:border-slate-700
            hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors;
   }
+
+  /* ---- Enterprise Corporate Design System (Kencana Event Marketing) ---- */
+  .corp-surface {
+    @apply bg-white dark:bg-slate-900 border border-[#E0E5EB] dark:border-slate-800 rounded-lg;
+  }
+  .corp-panel-header {
+    @apply px-5 py-3.5 border-b border-[#E0E5EB] dark:border-slate-800 flex items-center justify-between gap-3;
+  }
+  .corp-btn-primary {
+    @apply inline-flex items-center justify-center gap-1.5 px-3.5 py-2 bg-[#E05A1E] hover:bg-[#C44D17] text-white text-xs font-semibold rounded-md transition-colors focus:outline-none focus:ring-2 focus:ring-[#E05A1E]/30 disabled:opacity-50 cursor-pointer;
+  }
+  .corp-btn-navy {
+    @apply inline-flex items-center justify-center gap-1.5 px-3.5 py-2 bg-[#203B5B] hover:bg-[#182E48] text-white text-xs font-semibold rounded-md transition-colors focus:outline-none focus:ring-2 focus:ring-[#203B5B]/30 disabled:opacity-50 cursor-pointer;
+  }
+  .corp-btn-secondary {
+    @apply inline-flex items-center justify-center gap-1.5 px-3 py-2 bg-white dark:bg-slate-800 hover:bg-[#F3F5F7] dark:hover:bg-slate-700 text-[#263445] dark:text-slate-200 text-xs font-medium rounded-md border border-[#E0E5EB] dark:border-slate-700 transition-colors focus:outline-none focus:ring-2 focus:ring-[#203B5B]/20 disabled:opacity-50 cursor-pointer;
+  }
+  .corp-input {
+    @apply w-full px-3 py-2 text-xs text-[#263445] dark:text-slate-100 bg-white dark:bg-slate-900 border border-[#E0E5EB] dark:border-slate-700 rounded-md focus:outline-none focus:border-[#203B5B] focus:ring-1 focus:ring-[#203B5B]/25 transition-colors;
+  }
+  .corp-select {
+    @apply px-3 py-2 text-xs font-medium text-[#263445] dark:text-slate-100 bg-white dark:bg-slate-900 border border-[#E0E5EB] dark:border-slate-700 rounded-md focus:outline-none focus:border-[#203B5B] focus:ring-1 focus:ring-[#203B5B]/25 transition-colors cursor-pointer;
+  }
+  .corp-table-head {
+    @apply bg-[#F3F5F7] dark:bg-slate-800/80 text-[#64748B] dark:text-slate-400 text-[11px] font-semibold uppercase tracking-wider border-b border-[#E0E5EB] dark:border-slate-800;
+  }
+  .corp-modal-backdrop {
+    @apply fixed inset-0 z-50 overflow-y-auto flex items-center justify-center p-4 bg-[#203B5B]/45;
+  }
+  .corp-modal-panel {
+    @apply bg-white dark:bg-slate-900 border border-[#E0E5EB] dark:border-slate-800 rounded-lg shadow-lg overflow-hidden;
+  }
 }
 
 :root {

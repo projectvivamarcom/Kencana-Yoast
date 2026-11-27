@@ -49,6 +49,8 @@ import {
   Newspaper,
   Zap,
   Megaphone,
+  ListChecks,
+  ClipboardCheck,
 } from 'lucide-vue-next'
 import { usePostStore } from '../../stores/postStore'
 import { useAuthStore } from '../../stores/authStore'
@@ -118,15 +120,15 @@ const isPostsActive = computed(() =>
 // ── Nav item class helper ──────────────────────────────────────────────────
 function navCls(isActive: boolean) {
   if (isActive) {
-    return 'flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer relative bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-white border-l-2 border-[#E30613]'
+    return 'flex items-center gap-2.5 px-3 py-2 rounded-md text-xs font-semibold transition-colors cursor-pointer relative bg-[#F3F5F7] dark:bg-slate-800 text-[#203B5B] dark:text-white border-l-[3px] border-[#E05A1E]'
   }
-  return 'flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-medium transition-all cursor-pointer relative text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800/60 hover:text-slate-900 dark:hover:text-slate-100'
+  return 'flex items-center gap-2.5 px-3 py-2 rounded-md text-xs font-medium transition-colors cursor-pointer relative text-[#64748B] dark:text-slate-400 hover:bg-[#F3F5F7]/70 dark:hover:bg-slate-800/60 hover:text-[#263445] dark:hover:text-slate-100'
 }
 
 function iconCls(isActive: boolean) {
   return isActive
-    ? 'w-4 h-4 text-[#E30613] dark:text-[#E30613] flex-shrink-0'
-    : 'w-4 h-4 text-slate-400 dark:text-slate-500 flex-shrink-0 group-hover:text-slate-600 dark:group-hover:text-slate-300'
+    ? 'w-4 h-4 text-[#E05A1E] flex-shrink-0'
+    : 'w-4 h-4 text-[#64748B] dark:text-slate-500 flex-shrink-0 group-hover:text-[#203B5B] dark:group-hover:text-slate-300'
 }
 
 // ── Role badge color (keep for footer) ────────────────────────────────────
@@ -157,7 +159,7 @@ const productsOpen = ref(true)
 <template>
   <aside
     :class="[
-      'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 select-none fixed top-16 bottom-0 left-0 z-40 transition-all duration-200 ease-in-out border-r border-slate-200/80 dark:border-slate-800 flex flex-col shadow-xl md:shadow-[2px_0_8px_rgba(0,0,0,0.02)] dark:shadow-none print:hidden',
+      'bg-white dark:bg-slate-900 text-[#263445] dark:text-slate-300 select-none fixed top-16 bottom-0 left-0 z-40 transition-all duration-200 ease-in-out border-r border-[#E0E5EB] dark:border-slate-800 flex flex-col print:hidden',
       collapsed ? 'w-14' : 'w-64 max-w-[85vw] md:max-w-none',
       isOpen ? 'translate-x-0' : '-translate-x-full md:translate-x-0'
     ]"
@@ -477,26 +479,99 @@ const productsOpen = ref(true)
       <!-- ══ EVENT MARKETING MENU ══════════════════════════════════════════ -->
       <div v-else-if="activeModule === 'event' && (!authStore.isSocmedOnlyUser && (authStore.hasPermission('events.view') || authStore.hasRole(['super_admin', 'admin', 'event_pic', 'event_marketing', 'event_direksi'])))">
         <ul class="space-y-0.5">
+          <li v-if="!collapsed">
+            <p class="nav-group-label mt-1">Event Marketing (BRD v1.3)</p>
+          </li>
           <li>
-            <router-link to="/events/dashboard" @click="emit('close')" :class="navCls(route.path === '/events/dashboard')" :title="collapsed ? 'Dashboard Evaluasi' : ''" class="group">
+            <router-link to="/events-v2/dashboard" @click="emit('close')" :class="navCls(route.path === '/events-v2/dashboard')" :title="collapsed ? 'Executive Dashboard' : ''" class="group">
+              <LayoutDashboard :class="iconCls(route.path === '/events-v2/dashboard')" />
+              <span v-if="!collapsed">Executive Dashboard</span>
+            </router-link>
+          </li>
+          <li>
+            <router-link to="/events-v2/calendar" @click="emit('close')" :class="navCls(route.path === '/events-v2/calendar')" :title="collapsed ? 'Event Planner & Calendar' : ''" class="group">
+              <Calendar :class="iconCls(route.path === '/events-v2/calendar')" />
+              <span v-if="!collapsed">Event Planner &amp; Calendar</span>
+            </router-link>
+          </li>
+          <li>
+            <router-link to="/events-v2/events" @click="emit('close')" :class="navCls(route.path === '/events-v2/events')" :title="collapsed ? 'Event Management' : ''" class="group">
+              <FileCheck2 :class="iconCls(route.path === '/events-v2/events')" />
+              <span v-if="!collapsed">Event Management</span>
+            </router-link>
+          </li>
+          <li>
+            <router-link to="/events-v2/budget" @click="emit('close')" :class="navCls(route.path === '/events-v2/budget')" :title="collapsed ? 'Budget Control' : ''" class="group">
+              <Wallet :class="iconCls(route.path === '/events-v2/budget')" />
+              <span v-if="!collapsed">Budget Control</span>
+            </router-link>
+          </li>
+          <li v-if="authStore.hasPermission('events.create') || authStore.hasPermission('events.manage') || authStore.hasRole(['super_admin', 'admin', 'event_pic', 'event_marketing'])">
+            <router-link to="/events-v2/tracker" @click="emit('close')" :class="navCls(route.path === '/events-v2/tracker')" :title="collapsed ? 'Operational Tracker' : ''" class="group">
+              <ListChecks :class="iconCls(route.path === '/events-v2/tracker')" />
+              <span v-if="!collapsed">Operational Tracker</span>
+            </router-link>
+          </li>
+          <li v-if="authStore.hasPermission('events.report') || authStore.hasPermission('events.manage') || authStore.hasRole(['super_admin', 'admin', 'event_pic', 'event_marketing'])">
+            <router-link to="/events-v2/execution" @click="emit('close')" :class="navCls(route.path === '/events-v2/execution')" :title="collapsed ? 'Event Execution & QR' : ''" class="group">
+              <ClipboardCheck :class="iconCls(route.path === '/events-v2/execution')" />
+              <span v-if="!collapsed">Event Execution</span>
+            </router-link>
+          </li>
+          <li v-if="authStore.hasPermission('events.sales_update') || authStore.hasPermission('events.manage') || authStore.hasRole(['super_admin', 'admin', 'event_pic', 'event_marketing'])">
+            <router-link to="/events-v2/leads" @click="emit('close')" :class="navCls(route.path === '/events-v2/leads')" :title="collapsed ? 'Lead & Sales Follow-up' : ''" class="group">
+              <TrendingUp :class="iconCls(route.path === '/events-v2/leads')" />
+              <span v-if="!collapsed">Lead &amp; Sales Follow-up</span>
+            </router-link>
+          </li>
+          <li>
+            <router-link to="/events-v2/evaluation" @click="emit('close')" :class="navCls(route.path === '/events-v2/evaluation')" :title="collapsed ? 'Post-Event Evaluation' : ''" class="group">
+              <Award :class="iconCls(route.path === '/events-v2/evaluation')" />
+              <span v-if="!collapsed">Post-Event Evaluation</span>
+            </router-link>
+          </li>
+          <li>
+            <router-link to="/events-v2/reports" @click="emit('close')" :class="navCls(route.path === '/events-v2/reports')" :title="collapsed ? 'Reports & Export' : ''" class="group">
+              <FileSpreadsheet :class="iconCls(route.path === '/events-v2/reports')" />
+              <span v-if="!collapsed">Reports &amp; Export</span>
+            </router-link>
+          </li>
+          <li>
+            <router-link to="/events-v2/survey-qr" @click="emit('close')" :class="navCls(route.path === '/events-v2/survey-qr')" :title="collapsed ? 'QR Survei Event' : ''" class="group">
+              <QrCode :class="iconCls(route.path === '/events-v2/survey-qr')" />
+              <span v-if="!collapsed">QR Survei Event</span>
+            </router-link>
+          </li>
+          <li v-if="authStore.hasPermission('events.manage') || authStore.hasPermission('users.view') || authStore.hasRole(['super_admin', 'admin', 'event_marketing', 'event_direksi'])">
+            <router-link to="/events-v2/branches" @click="emit('close')" :class="navCls(route.path === '/events-v2/branches')" :title="collapsed ? 'Master Data & Cabang' : ''" class="group">
+              <FolderTree :class="iconCls(route.path === '/events-v2/branches')" />
+              <span v-if="!collapsed">Master Data &amp; User</span>
+            </router-link>
+          </li>
+
+          <li v-if="!collapsed">
+            <p class="nav-group-label mt-3">Evaluasi H+90 (Sistem Live)</p>
+          </li>
+          <li>
+            <router-link to="/events/dashboard" @click="emit('close')" :class="navCls(route.path === '/events/dashboard')" :title="collapsed ? 'Dashboard Evaluasi V1' : ''" class="group">
               <Award :class="iconCls(route.path === '/events/dashboard')" />
               <span v-if="!collapsed">Dashboard Evaluasi</span>
             </router-link>
           </li>
           <li>
-            <router-link to="/events" @click="emit('close')" :class="navCls(route.path === '/events')" :title="collapsed ? 'Master Event' : ''" class="group">
+            <router-link to="/events" @click="emit('close')" :class="navCls(route.path === '/events')" :title="collapsed ? 'Master Event V1' : ''" class="group">
               <CalendarCheck :class="iconCls(route.path === '/events')" />
               <span v-if="!collapsed">Master Event</span>
             </router-link>
           </li>
           <li>
-            <router-link to="/events/calendar" @click="emit('close')" :class="navCls(route.path === '/events/calendar')" :title="collapsed ? 'Kalender Event' : ''" class="group">
+            <router-link to="/events/calendar" @click="emit('close')" :class="navCls(route.path === '/events/calendar')" :title="collapsed ? 'Kalender Event V1' : ''" class="group">
               <Calendar :class="iconCls(route.path === '/events/calendar')" />
               <span v-if="!collapsed">Kalender Event</span>
             </router-link>
           </li>
           <li v-if="authStore.hasPermission('events.manage') || authStore.hasRole(['super_admin', 'admin', 'event_marketing'])">
-            <router-link to="/events/links" @click="emit('close')" :class="navCls(route.path === '/events/links')" :title="collapsed ? 'Tautan & QR Survei' : ''" class="group">
+            <router-link to="/events/links" @click="emit('close')" :class="navCls(route.path === '/events/links')" :title="collapsed ? 'Tautan & QR Survei V1' : ''" class="group">
               <QrCode :class="iconCls(route.path === '/events/links')" />
               <span v-if="!collapsed">Tautan &amp; QR Survei</span>
             </router-link>

@@ -16,6 +16,10 @@ import {
 } from 'lucide-vue-next'
 import { eventService } from '../../services/eventService'
 import EventSurveyPreviewModal from './components/EventSurveyPreviewModal.vue'
+import CorpPageHeader from '../../components/corporate/CorpPageHeader.vue'
+import CorpStatusBadge from '../../components/corporate/CorpStatusBadge.vue'
+import CorpLoadingState from '../../components/corporate/CorpLoadingState.vue'
+import CorpEmptyState from '../../components/corporate/CorpEmptyState.vue'
 
 const loading = ref(true)
 const events = ref<any[]>([])
@@ -148,204 +152,127 @@ onMounted(() => {
 </script>
 
 <template>
-  <div class="space-y-6">
+  <div class="space-y-5 text-[#263445] dark:text-slate-100">
     <!-- Header -->
-    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
-      <div>
-        <div class="flex items-center space-x-2">
-          <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold tracking-wide uppercase bg-red-100 text-[#E30613]">
-            Event Marketing
-          </span>
-          <span class="text-xs text-slate-500">Tautan Form, Survei & QR Code</span>
-        </div>
-        <h1 class="text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100 mt-1">
-          Distribusi Survei Peserta & QR Code
-        </h1>
-        <p class="text-xs text-slate-500 dark:text-slate-400">
-          Unduh QR code resmi untuk meja registrasi dan bagikan link survei peserta per kode event.
-        </p>
-      </div>
-    </div>
-
-    <!-- Alert Message Toast -->
-    <transition
-      enter-active-class="transition duration-200 ease-out"
-      enter-from-class="transform -translate-y-2 opacity-0"
-      enter-to-class="transform translate-y-0 opacity-100"
-      leave-active-class="transition duration-150 ease-in"
-      leave-from-class="transform translate-y-0 opacity-100"
-      leave-to-class="transform -translate-y-2 opacity-0"
+    <CorpPageHeader
+      eyebrow="Sistem Evaluasi Event (H+90)"
+      title="Distribusi Survei Peserta & QR Code"
+      description="Unduh QR code resmi untuk meja registrasi dan bagikan tautan survei peserta per kode event."
+      :breadcrumbs="[
+        { label: 'Event Marketing', to: '/events/dashboard' },
+        { label: 'Tautan & QR Survei' },
+      ]"
     >
-      <div
-        v-if="alertMessage"
-        class="p-3.5 rounded-2xl text-xs font-medium flex items-center justify-between shadow-sm border"
-        :class="{
-          'bg-emerald-50 text-emerald-800 border-emerald-200 dark:bg-emerald-950/60 dark:text-emerald-200 dark:border-emerald-800': alertMessage.type === 'success',
-          'bg-rose-50 text-rose-800 border-rose-200 dark:bg-rose-950/60 dark:text-rose-200 dark:border-rose-800': alertMessage.type === 'error',
-          'bg-blue-50 text-blue-800 border-blue-200 dark:bg-blue-950/60 dark:text-blue-200 dark:border-blue-800': alertMessage.type === 'info',
-        }"
-      >
-        <div class="flex items-center space-x-2">
-          <Check v-if="alertMessage.type === 'success'" class="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
-          <span class="font-medium">{{ alertMessage.text }}</span>
+      <template #filters>
+        <div class="flex flex-col sm:flex-row items-center gap-3 text-xs">
+          <div class="relative flex-1 w-full">
+            <Search class="w-3.5 h-3.5 absolute left-3 top-2.5 text-[#64748B]" />
+            <input
+              v-model="search"
+              @keyup.enter="loadData"
+              type="text"
+              placeholder="Cari kode atau nama event..."
+              class="corp-input pl-8"
+            />
+          </div>
+          <div class="w-full sm:w-64">
+            <select v-model="selectedBranch" @change="loadData" class="corp-select w-full">
+              <option value="">Semua Cabang</option>
+              <option v-for="b in branches" :key="b.id" :value="b.id">{{ b.name }}</option>
+            </select>
+          </div>
         </div>
-        <button @click="alertMessage = null" class="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 font-bold ml-3 text-sm">×</button>
-      </div>
-    </transition>
+      </template>
+    </CorpPageHeader>
 
-    <!-- Instructions Banner -->
-    <div class="p-4 bg-slate-900 text-white rounded-2xl flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
-      <div class="space-y-1 text-xs">
-        <p class="font-bold text-sm text-red-400">Panduan Meja Registrasi Event Marketing (Manual Hal 6):</p>
-        <p class="text-slate-300">
-          • Unduh file gambar dengan penamaan standar: <code class="bg-slate-800 px-2 py-0.5 rounded text-amber-300">QR_SURVEI_[KODE].png</code>
-        </p>
-        <p class="text-slate-300">
-          • Cetak dan letakkan pada meja registrasi, layar presentasi, atau poster event.
-        </p>
-        <p class="text-slate-300">
-          • Setiap responden diverifikasi otomatis 1 email valid per kode event untuk mencegah anomali data.
-        </p>
+    <!-- Alert Toast -->
+    <div
+      v-if="alertMessage"
+      class="px-4 py-3 rounded-md text-xs font-medium flex items-center justify-between border"
+      :class="{
+        'bg-emerald-50 text-emerald-800 border-emerald-200': alertMessage.type === 'success',
+        'bg-red-50 text-red-800 border-red-200': alertMessage.type === 'error',
+        'bg-[#F3F5F7] text-[#203B5B] border-[#E0E5EB]': alertMessage.type === 'info',
+      }"
+    >
+      <div class="flex items-center gap-2">
+        <Check v-if="alertMessage.type === 'success'" class="w-4 h-4 text-emerald-600 shrink-0" />
+        <span>{{ alertMessage.text }}</span>
       </div>
+      <button @click="alertMessage = null" class="text-[#64748B] hover:text-[#263445] font-bold ml-3 cursor-pointer">×</button>
     </div>
 
-    <!-- Filters -->
-    <div class="bg-white dark:bg-slate-800/90 rounded-2xl p-4 border border-slate-200/80 dark:border-slate-800 shadow-sm flex flex-col sm:flex-row items-center gap-3 text-xs">
-      <div class="relative flex-1 w-full">
-        <Search class="w-3.5 h-3.5 absolute left-3 top-3 text-slate-400" />
-        <input
-          v-model="search"
-          @keyup.enter="loadData"
-          type="text"
-          placeholder="Cari kode atau nama event..."
-          class="w-full pl-9 pr-3 py-2 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl"
-        />
-      </div>
-
-      <div class="w-full sm:w-64">
-        <select
-          v-model="selectedBranch"
-          @change="loadData"
-          class="w-full px-3 py-2 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl"
-        >
-          <option value="">Semua Cabang</option>
-          <option v-for="b in branches" :key="b.id" :value="b.id">
-            {{ b.name }}
-          </option>
-        </select>
-      </div>
+    <!-- Guidelines Strip -->
+    <div class="bg-[#203B5B] text-white rounded-lg p-4 text-xs space-y-1">
+      <p class="font-semibold text-white">Panduan Meja Registrasi Event Marketing:</p>
+      <p class="text-slate-200">• Format file gambar standar: <code class="bg-white/15 px-1.5 py-0.5 rounded font-mono">QR_SURVEI_[KODE].png</code></p>
+      <p class="text-slate-200">• Cetak pada meja registrasi atau layar presentasi. Setiap responden diverifikasi 1 email valid per kode event.</p>
     </div>
 
     <!-- Table -->
-    <div class="bg-white dark:bg-slate-800/90 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-sm overflow-hidden">
-      <div v-if="loading" class="p-12 text-center text-slate-400">
-        <RefreshCw class="w-8 h-8 animate-spin mx-auto mb-2 text-[#E30613]" />
-        <p class="text-xs">Memuat tautan dan QR survei...</p>
-      </div>
+    <CorpLoadingState v-if="loading" message="Memuat tautan dan QR survei..." />
 
-      <div v-else-if="events.length === 0" class="p-12 text-center text-slate-400 text-xs">
-        Tidak ada event yang ditemukan.
-      </div>
+    <div v-else class="corp-surface overflow-hidden">
+      <CorpEmptyState v-if="events.length === 0" title="Tidak ada event ditemukan" description="Coba sesuaikan pencarian atau filter cabang." />
 
       <div v-else class="overflow-x-auto">
         <table class="w-full text-left text-xs">
-          <thead class="bg-slate-50 dark:bg-slate-900/60 text-slate-500 uppercase tracking-wider text-[10px]">
+          <thead class="corp-table-head">
             <tr>
-              <th class="p-3">Kode & Event</th>
-              <th class="p-3">Cabang & Tanggal</th>
-              <th class="p-3">Tautan Publik Survei</th>
-              <th class="p-3 text-center">Respon</th>
-              <th class="p-3 text-right">Aksi QR & Riset</th>
+              <th class="p-3.5">Kode &amp; Event</th>
+              <th class="p-3.5">Cabang &amp; Tanggal</th>
+              <th class="p-3.5">Tautan Publik Survei</th>
+              <th class="p-3.5 text-center">Respon</th>
+              <th class="p-3.5 text-right">Aksi QR &amp; Riset</th>
             </tr>
           </thead>
-          <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
-            <tr
-              v-for="evt in events"
-              :key="evt.id"
-              class="hover:bg-slate-50/70 dark:hover:bg-slate-800/50 transition"
-            >
-              <td class="p-3">
-                <span class="font-bold text-slate-900 dark:text-slate-100 font-mono">{{ evt.code }}</span>
-                <div class="font-medium text-slate-700 dark:text-slate-300 truncate max-w-xs mt-0.5">
-                  {{ evt.name }}
-                </div>
+          <tbody class="divide-y divide-[#E0E5EB] dark:divide-slate-800">
+            <tr v-for="evt in events" :key="evt.id" class="hover:bg-[#F3F5F7]/70 dark:hover:bg-slate-800/40 transition-colors">
+              <td class="p-3.5">
+                <span class="font-bold font-mono text-[#203B5B] dark:text-slate-200">{{ evt.code }}</span>
+                <div class="font-medium text-[#263445] dark:text-slate-300 truncate max-w-xs mt-0.5">{{ evt.name }}</div>
               </td>
 
-              <td class="p-3">
-                <div class="font-medium text-slate-800 dark:text-slate-200">{{ evt.branch_name }}</div>
-                <div class="text-[11px] text-slate-400">{{ evt.event_date_formatted }}</div>
+              <td class="p-3.5">
+                <div class="font-medium text-[#263445] dark:text-slate-200">{{ evt.branch_name }}</div>
+                <div class="text-[11px] text-[#64748B] tabular-nums">{{ evt.event_date_formatted }}</div>
               </td>
 
-              <td class="p-3">
-                <div class="flex items-center space-x-1.5 bg-slate-50 dark:bg-slate-900/70 px-2.5 py-1.5 rounded-xl border border-slate-200/80 max-w-xs">
-                  <span class="truncate text-[11px] font-mono text-slate-600 dark:text-slate-300">
-                    {{ evt.survey_url }}
-                  </span>
-                  <button
-                    @click="copyLink(evt.id, evt.survey_url)"
-                    class="p-1 rounded-lg hover:bg-white dark:hover:bg-slate-800 text-slate-500 shrink-0 transition"
-                    title="Salin Tautan Survei"
-                  >
+              <td class="p-3.5">
+                <div class="flex items-center gap-1.5 bg-[#F3F5F7] dark:bg-slate-800 px-2.5 py-1.5 rounded-md border border-[#E0E5EB] dark:border-slate-700 max-w-xs">
+                  <span class="truncate text-[11px] font-mono text-[#263445] dark:text-slate-300">{{ evt.survey_url }}</span>
+                  <button @click="copyLink(evt.id, evt.survey_url)" class="p-1 rounded hover:bg-white text-[#64748B] shrink-0 cursor-pointer" title="Salin Tautan">
                     <Check v-if="copiedId === evt.id" class="w-3.5 h-3.5 text-emerald-600" />
                     <Copy v-else class="w-3.5 h-3.5" />
                   </button>
-                  <a
-                    :href="evt.survey_url"
-                    target="_blank"
-                    class="p-1 rounded-lg hover:bg-white dark:hover:bg-slate-800 text-slate-500 shrink-0 transition"
-                    title="Buka Survei di Tab Baru"
-                  >
+                  <a :href="evt.survey_url" target="_blank" class="p-1 rounded hover:bg-white text-[#64748B] shrink-0" title="Buka di Tab Baru">
                     <ExternalLink class="w-3.5 h-3.5" />
                   </a>
                 </div>
               </td>
 
-              <td class="p-3 text-center">
-                <button
-                  @click="openSurveyPreview(evt)"
-                  class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-bold transition cursor-pointer"
-                  :class="evt.counted_responses_count > 0 
-                    ? 'bg-emerald-50 hover:bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800' 
-                    : 'bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-400'"
-                  title="Klik untuk melihat siapa yang mengisi survei"
-                >
-                  <Eye class="w-3 h-3 mr-1" />
-                  {{ evt.counted_responses_count }} valid
+              <td class="p-3.5 text-center">
+                <button @click="openSurveyPreview(evt)" class="cursor-pointer">
+                  <CorpStatusBadge :label="`${evt.counted_responses_count} valid`" :variant="evt.counted_responses_count > 0 ? 'success' : 'neutral'" />
                 </button>
-                <div v-if="evt.responses_count > evt.counted_responses_count" class="text-[10px] text-slate-400 mt-0.5">
+                <div v-if="evt.responses_count > evt.counted_responses_count" class="text-[10px] text-[#64748B] mt-0.5">
                   ({{ evt.responses_count }} total)
                 </div>
               </td>
 
-              <td class="p-3 text-right">
-                <div class="flex items-center justify-end space-x-1.5">
-                  <!-- Pratinjau QR -->
-                  <button
-                    @click="showQrModal(evt)"
-                    class="inline-flex items-center px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-50 transition cursor-pointer"
-                  >
-                    <QrIcon class="w-3.5 h-3.5 mr-1 text-[#E30613]" />
-                    Lihat QR
+              <td class="p-3.5 text-right">
+                <div class="flex items-center justify-end gap-1.5">
+                  <button @click="showQrModal(evt)" class="corp-btn-secondary py-1 px-2.5">
+                    <QrIcon class="w-3.5 h-3.5" />
+                    <span>QR</span>
                   </button>
-
-                  <!-- Unduh PNG Langsung -->
-                  <button
-                    @click="downloadQrImage(evt)"
-                    class="inline-flex items-center px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-[#E30613] hover:bg-red-700 text-white transition shadow-xs cursor-pointer"
-                    title="Unduh PNG Resolusi Tinggi"
-                  >
-                    <Download class="w-3.5 h-3.5 mr-1" />
-                    Unduh PNG
+                  <button @click="downloadQrImage(evt)" class="corp-btn-primary py-1 px-2.5">
+                    <Download class="w-3.5 h-3.5" />
+                    <span>PNG</span>
                   </button>
-
-                  <!-- Pratinjau & Unduh Hasil Survei -->
-                  <button
-                    @click="openSurveyPreview(evt)"
-                    class="inline-flex items-center px-3 py-1.5 rounded-xl text-xs font-semibold bg-emerald-600 hover:bg-emerald-700 text-white shadow-xs transition cursor-pointer"
-                    title="Lihat siapa yang mengisi dan unduh hasil survei jika sudah sesuai"
-                  >
-                    <Eye class="w-3.5 h-3.5 mr-1" />
-                    Hasil Survei
+                  <button @click="openSurveyPreview(evt)" class="corp-btn-navy py-1 px-2.5">
+                    <Eye class="w-3.5 h-3.5" />
+                    <span>Hasil</span>
                   </button>
                 </div>
               </td>
@@ -356,50 +283,32 @@ onMounted(() => {
     </div>
 
     <!-- Modal Pratinjau QR Code -->
-    <div
-      v-if="previewQrEvent"
-      class="fixed inset-0 z-50 overflow-y-auto flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs"
-    >
-      <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl w-full max-w-sm shadow-2xl p-6 text-center space-y-4">
+    <div v-if="previewQrEvent" class="corp-modal-backdrop">
+      <div class="corp-modal-panel w-full max-w-sm p-5 text-center space-y-4">
         <div>
-          <span class="text-[11px] font-bold uppercase tracking-wider text-[#E30613]">
-            QR Code Survei Peserta
-          </span>
-          <h2 class="text-base font-bold text-slate-900 dark:text-slate-100 mt-0.5">
-            {{ previewQrEvent.code }}
-          </h2>
-          <p class="text-xs text-slate-500 truncate mt-0.5">
-            {{ previewQrEvent.name }}
-          </p>
+          <span class="text-[11px] font-semibold uppercase tracking-wider text-[#64748B]">QR Code Survei Peserta</span>
+          <h2 class="text-sm font-bold text-[#263445] dark:text-white mt-0.5 font-mono">{{ previewQrEvent.code }}</h2>
+          <p class="text-xs text-[#64748B] truncate mt-0.5">{{ previewQrEvent.name }}</p>
         </div>
 
-        <div class="flex justify-center p-4 bg-white rounded-xl border border-slate-200 shadow-inner">
+        <div class="flex justify-center p-3 bg-white rounded-md border border-[#E0E5EB]">
           <canvas ref="qrCanvas" class="max-w-full h-auto"></canvas>
         </div>
 
-        <p class="text-[11px] text-slate-500">
-          Format unduhan otomatis: <strong class="text-slate-800 dark:text-slate-200">QR_SURVEI_{{ previewQrEvent.code }}.png</strong>
+        <p class="text-[11px] text-[#64748B]">
+          Format unduhan: <strong class="text-[#263445] dark:text-slate-200 font-mono">QR_SURVEI_{{ previewQrEvent.code }}.png</strong>
         </p>
 
-        <div class="flex items-center space-x-2 pt-2">
-          <button
-            @click="previewQrEvent = null"
-            class="flex-1 px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:bg-slate-100 transition"
-          >
-            Tutup
-          </button>
-          <button
-            @click="downloadQrImage(previewQrEvent)"
-            class="flex-1 inline-flex items-center justify-center px-4 py-2 rounded-xl text-xs font-semibold bg-[#E30613] hover:bg-red-700 text-white shadow-sm transition"
-          >
-            <Download class="w-3.5 h-3.5 mr-1.5" />
-            Unduh PNG
+        <div class="flex items-center gap-2 pt-1">
+          <button @click="previewQrEvent = null" class="corp-btn-secondary flex-1">Tutup</button>
+          <button @click="downloadQrImage(previewQrEvent)" class="corp-btn-primary flex-1">
+            <Download class="w-3.5 h-3.5" />
+            <span>Unduh PNG</span>
           </button>
         </div>
       </div>
     </div>
 
-    <!-- Modal Pratinjau Respon Survei (Preview Siapa yang Mengisi) -->
     <EventSurveyPreviewModal
       v-if="showSurveyPreview && selectedSurveyEvent"
       :is-open="showSurveyPreview"

@@ -292,321 +292,146 @@ onMounted(() => {
 </script>
 
 <template>
-  <div v-if="isOpen" class="fixed inset-0 z-50 overflow-y-auto flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs">
-    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl w-full max-w-2xl max-h-[92vh] overflow-y-auto shadow-2xl p-6">
+  <div v-if="isOpen" class="corp-modal-backdrop">
+    <div class="corp-modal-panel w-full max-w-2xl max-h-[92vh] overflow-y-auto p-5">
       <!-- Modal Header -->
-      <div class="flex items-start justify-between pb-4 border-b border-slate-100 dark:border-slate-800 mb-5">
+      <div class="flex items-start justify-between pb-3.5 border-b border-[#E0E5EB] dark:border-slate-800 mb-4">
         <div>
-          <span class="text-[11px] font-bold uppercase tracking-wider text-[#E30613]">
+          <span class="text-[11px] font-semibold uppercase tracking-wider text-[#203B5B] dark:text-slate-300">
             {{ isEditMode ? 'Manajemen Event' : 'Tahap 1: Sebelum Event' }}
           </span>
-          <h2 class="text-lg font-bold text-slate-900 dark:text-slate-100">
+          <h2 class="text-base font-bold text-[#263445] dark:text-white mt-0.5">
             {{ isEditMode ? 'Edit Pengajuan Event' : 'Pengajuan Event Baru' }}
           </h2>
-          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-            Diisi sebelum event dilaksanakan.
-          </p>
+          <p class="text-xs text-[#64748B] mt-0.5">Diisi sebelum event dilaksanakan.</p>
         </div>
-        <button
-          @click="emit('close')"
-          class="p-1 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition"
-        >
-          <X class="w-5 h-5" />
+        <button @click="emit('close')" class="p-1.5 rounded-md text-[#64748B] hover:bg-[#F3F5F7] cursor-pointer">
+          <X class="w-4 h-4" />
         </button>
       </div>
 
       <!-- Error Alert -->
-      <div v-if="errorMessage" class="mb-4 p-3 rounded-xl bg-rose-50 dark:bg-rose-950/40 text-rose-700 dark:text-rose-300 text-xs font-medium border border-rose-200 flex items-center space-x-2">
-        <AlertCircle class="w-4 h-4 shrink-0 text-rose-600" />
+      <div v-if="errorMessage" class="mb-4 p-3 rounded-md bg-red-50 dark:bg-red-950/40 text-red-700 dark:text-red-300 text-xs font-medium border border-red-200 flex items-center gap-2">
+        <AlertCircle class="w-4 h-4 shrink-0 text-red-600" />
         <span>{{ errorMessage }}</span>
       </div>
 
       <form @submit.prevent="handleSubmit" class="space-y-4 text-xs">
-        <!-- 1. Nama Event -->
         <div>
-          <label class="block font-semibold text-slate-700 dark:text-slate-300 mb-1">
-            Nama Event <span class="text-rose-500">*</span>
+          <label class="block font-semibold text-[#263445] dark:text-slate-300 mb-1">
+            Nama Event <span class="text-red-600">*</span>
           </label>
-          <input
-            v-model="form.name"
-            @input="handleNameInput"
-            type="text"
-            required
-            placeholder="Gathering Toko Rekanan Kencana Surabaya"
-            class="w-full px-3.5 py-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl focus:ring-1 focus:ring-[#E30613] text-xs font-medium"
-          />
+          <input v-model="form.name" @input="handleNameInput" type="text" required placeholder="Gathering Toko Rekanan Kencana Surabaya" class="corp-input font-medium" />
         </div>
 
-        <!-- Custom URL / Slug Input & Live URL Preview -->
-        <div class="p-3 bg-slate-50 dark:bg-slate-800/60 rounded-xl border border-slate-200/80 dark:border-slate-700/60 space-y-2">
+        <div class="p-3 bg-[#F3F5F7] dark:bg-slate-800/60 rounded-md border border-[#E0E5EB] dark:border-slate-700 space-y-2">
           <div class="flex items-center justify-between">
-            <label class="block font-semibold text-slate-700 dark:text-slate-300 text-[11px]">
-              Custom URL / Slug Survei
-            </label>
-            <span class="text-[10px] text-slate-400">
-              Otomatis dari nama event, dapat diubah manual
-            </span>
+            <label class="block font-semibold text-[#263445] dark:text-slate-300 text-[11px]">Custom URL / Slug Survei</label>
+            <span class="text-[11px] text-[#64748B]">Otomatis dari nama event, dapat diubah</span>
           </div>
-
           <div class="relative">
-            <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400 font-mono text-xs">
-              /event/survei/
-            </div>
+            <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-[#64748B] font-mono text-xs">/event/survei/</div>
             <input
               :value="form.slug"
               @input="handleSlugInput"
               type="text"
               placeholder="gathering-kencana-surabaya-2026"
-              class="w-full pl-28 pr-10 py-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl font-mono text-xs focus:ring-1 focus:ring-[#E30613]"
-              :class="{
-                'border-rose-400 focus:border-rose-500': slugStatus === 'unavailable',
-                'border-emerald-400 focus:border-emerald-500': slugStatus === 'available',
-              }"
+              class="corp-input pl-28 pr-9 font-mono"
+              :class="{ 'border-red-400': slugStatus === 'unavailable', 'border-emerald-500': slugStatus === 'available' }"
             />
             <div class="absolute inset-y-0 right-0 pr-3 flex items-center">
-              <RefreshCw v-if="slugStatus === 'checking'" class="w-3.5 h-3.5 animate-spin text-slate-400" />
+              <RefreshCw v-if="slugStatus === 'checking'" class="w-3.5 h-3.5 animate-spin text-[#64748B]" />
               <CheckCircle2 v-else-if="slugStatus === 'available'" class="w-3.5 h-3.5 text-emerald-600" />
-              <AlertCircle v-else-if="slugStatus === 'unavailable'" class="w-3.5 h-3.5 text-rose-500" />
+              <AlertCircle v-else-if="slugStatus === 'unavailable'" class="w-3.5 h-3.5 text-red-600" />
             </div>
           </div>
-
-          <!-- Preview URL Lengkap Secara Langsung -->
-          <div class="flex items-center justify-between px-3 py-2 bg-white dark:bg-slate-900 rounded-lg border border-slate-200/70 dark:border-slate-800 text-[11px]">
-            <div class="flex items-center space-x-1.5 min-w-0">
-              <span class="text-slate-400 shrink-0 font-medium">Preview URL:</span>
-              <span class="font-mono text-slate-700 dark:text-slate-300 truncate">
-                https://kencanaindonesia.co.id/event/survei/<strong>{{ form.slug || '[slug-event]' }}</strong>
-              </span>
-            </div>
-            <span
-              v-if="slugStatus === 'available'"
-              class="text-[10px] font-semibold text-emerald-600 shrink-0 ml-2"
-            >
-              ✓ Tersedia
-            </span>
-            <span
-              v-else-if="slugStatus === 'unavailable'"
-              class="text-[10px] font-semibold text-rose-600 shrink-0 ml-2"
-            >
-              ✗ Sudah digunakan
-            </span>
+          <div class="flex items-center justify-between px-3 py-1.5 bg-white dark:bg-slate-900 rounded border border-[#E0E5EB] dark:border-slate-800 text-[11px]">
+            <span class="font-mono text-[#64748B] truncate">https://kencanaindonesia.co.id/event/survei/<strong class="text-[#263445] dark:text-white">{{ form.slug || '[slug-event]' }}</strong></span>
+            <span v-if="slugStatus === 'available'" class="text-emerald-600 font-semibold shrink-0 ml-2">✓ Tersedia</span>
+            <span v-else-if="slugStatus === 'unavailable'" class="text-red-600 font-semibold shrink-0 ml-2">✗ Sudah digunakan</span>
           </div>
-
-          <p v-if="slugStatus === 'unavailable'" class="text-[11px] text-rose-600 dark:text-rose-400 font-medium">
-            {{ slugMessage }}
-          </p>
+          <p v-if="slugStatus === 'unavailable'" class="text-[11px] text-red-600 font-medium">{{ slugMessage }}</p>
         </div>
 
-        <!-- 2. Jenis Event & 3. Tanggal Event -->
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
-            <label class="block font-semibold text-slate-700 dark:text-slate-300 mb-1">
-              Jenis Event <span class="text-rose-500">*</span>
-            </label>
-            <select
-              v-model="form.type"
-              required
-              class="w-full px-3 py-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl focus:ring-1 focus:ring-[#E30613]"
-            >
+            <label class="block font-semibold text-[#263445] dark:text-slate-300 mb-1">Jenis Event <span class="text-red-600">*</span></label>
+            <select v-model="form.type" required class="corp-select w-full">
               <option value="gathering_internal">Gathering / Internal Event</option>
               <option value="join_external">Join Event / External Event</option>
             </select>
           </div>
           <div>
-            <label class="block font-semibold text-slate-700 dark:text-slate-300 mb-1">
-              Tanggal Event <span class="text-rose-500">*</span>
-            </label>
-            <input
-              v-model="form.event_date"
-              type="date"
-              required
-              class="w-full px-3 py-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl focus:ring-1 focus:ring-[#E30613]"
-            />
+            <label class="block font-semibold text-[#263445] dark:text-slate-300 mb-1">Tanggal Event <span class="text-red-600">*</span></label>
+            <input v-model="form.event_date" type="date" required class="corp-input" />
           </div>
         </div>
 
-        <!-- 4. Cabang, 5. Lokasi, 6. PIC -->
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
           <div>
-            <label class="block font-semibold text-slate-700 dark:text-slate-300 mb-1">
-              Cabang <span class="text-rose-500">*</span>
-            </label>
-            <select
-              v-model="form.branch_id"
-              required
-              class="w-full px-3 py-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl focus:ring-1 focus:ring-[#E30613]"
-            >
-              <option v-for="b in branches" :key="b.id" :value="b.id">
-                {{ b.name }}
-              </option>
+            <label class="block font-semibold text-[#263445] dark:text-slate-300 mb-1">Cabang <span class="text-red-600">*</span></label>
+            <select v-model="form.branch_id" required class="corp-select w-full">
+              <option v-for="b in branches" :key="b.id" :value="b.id">{{ b.name }}</option>
             </select>
           </div>
           <div>
-            <label class="block font-semibold text-slate-700 dark:text-slate-300 mb-1">
-              Lokasi <span class="text-rose-500">*</span>
-            </label>
-            <input
-              v-model="form.location"
-              type="text"
-              required
-              placeholder="Hotel Majapahit Surabaya"
-              class="w-full px-3 py-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl focus:ring-1 focus:ring-[#E30613]"
-            />
+            <label class="block font-semibold text-[#263445] dark:text-slate-300 mb-1">Lokasi <span class="text-red-600">*</span></label>
+            <input v-model="form.location" type="text" required placeholder="Hotel Majapahit Surabaya" class="corp-input" />
           </div>
           <div>
-            <label class="block font-semibold text-slate-700 dark:text-slate-300 mb-1">
-              PIC <span class="text-rose-500">*</span>
-            </label>
-            <input
-              v-model="form.pic_name"
-              type="text"
-              required
-              placeholder="Budi Santoso"
-              class="w-full px-3 py-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl focus:ring-1 focus:ring-[#E30613]"
-            />
+            <label class="block font-semibold text-[#263445] dark:text-slate-300 mb-1">PIC <span class="text-red-600">*</span></label>
+            <input v-model="form.pic_name" type="text" required placeholder="Budi Santoso" class="corp-input" />
           </div>
         </div>
 
-        <!-- 7. Tujuan Utama -->
         <div>
-          <label class="block font-semibold text-slate-700 dark:text-slate-300 mb-2">
-            Tujuan Utama <span class="text-rose-500">*</span>
-          </label>
+          <label class="block font-semibold text-[#263445] dark:text-slate-300 mb-1.5">Tujuan Utama <span class="text-red-600">*</span></label>
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-            <!-- Sales -->
             <label
-              class="cursor-pointer p-3 rounded-xl border transition flex flex-col items-start relative"
-              :class="form.goal === 'sales'
-                ? 'bg-blue-50/80 dark:bg-blue-950/30 border-blue-500 text-blue-900 dark:text-blue-100 ring-1 ring-blue-500'
-                : 'bg-slate-50 dark:bg-slate-800/70 border-slate-200 dark:border-slate-700 hover:bg-slate-100/60'"
+              v-for="g in [
+                { val: 'sales', title: 'Sales', desc: 'Fokus omzet penjualan (H+90)' },
+                { val: 'awareness', title: 'Awareness', desc: 'Pengenalan & recall merek via survei' },
+                { val: 'relationship', title: 'Relationship', desc: 'Kemitraan toko & kepuasan rekanan' },
+              ]"
+              :key="g.val"
+              class="cursor-pointer p-3 rounded-md border transition-colors"
+              :class="form.goal === g.val ? 'bg-[#F3F5F7] dark:bg-slate-800 border-[#203B5B] text-[#263445] dark:text-white' : 'bg-white dark:bg-slate-900 border-[#E0E5EB] dark:border-slate-700 hover:bg-[#F3F5F7]/60'"
             >
-              <input type="radio" v-model="form.goal" value="sales" class="sr-only" />
-              <div class="flex items-center justify-between w-full mb-1">
-                <span class="font-bold text-xs">Sales</span>
-                <span
-                  class="w-4 h-4 rounded-full border flex items-center justify-center text-[10px]"
-                  :class="form.goal === 'sales' ? 'bg-blue-600 text-white border-blue-600' : 'border-slate-300'"
-                >
-                  <Check v-if="form.goal === 'sales'" class="w-3 h-3" />
+              <input type="radio" v-model="form.goal" :value="g.val" class="sr-only" />
+              <div class="flex items-center justify-between mb-1">
+                <span class="font-bold text-xs">{{ g.title }}</span>
+                <span class="w-4 h-4 rounded-full border flex items-center justify-center" :class="form.goal === g.val ? 'bg-[#203B5B] text-white border-[#203B5B]' : 'border-[#E0E5EB]'">
+                  <Check v-if="form.goal === g.val" class="w-2.5 h-2.5" />
                 </span>
               </div>
-              <span class="text-[10px] text-slate-500 dark:text-slate-400 leading-snug">
-                Fokus omzet penjualan (Evaluasi target H+90)
-              </span>
-            </label>
-
-            <!-- Awareness -->
-            <label
-              class="cursor-pointer p-3 rounded-xl border transition flex flex-col items-start relative"
-              :class="form.goal === 'awareness'
-                ? 'bg-purple-50/80 dark:bg-purple-950/30 border-purple-500 text-purple-900 dark:text-purple-100 ring-1 ring-purple-500'
-                : 'bg-slate-50 dark:bg-slate-800/70 border-slate-200 dark:border-slate-700 hover:bg-slate-100/60'"
-            >
-              <input type="radio" v-model="form.goal" value="awareness" class="sr-only" />
-              <div class="flex items-center justify-between w-full mb-1">
-                <span class="font-bold text-xs">Awareness</span>
-                <span
-                  class="w-4 h-4 rounded-full border flex items-center justify-center text-[10px]"
-                  :class="form.goal === 'awareness' ? 'bg-purple-600 text-white border-purple-600' : 'border-slate-300'"
-                >
-                  <Check v-if="form.goal === 'awareness'" class="w-3 h-3" />
-                </span>
-              </div>
-              <span class="text-[10px] text-slate-500 dark:text-slate-400 leading-snug">
-                Pengenalan merek & recall merek via survei
-              </span>
-            </label>
-
-            <!-- Relationship -->
-            <label
-              class="cursor-pointer p-3 rounded-xl border transition flex flex-col items-start relative"
-              :class="form.goal === 'relationship'
-                ? 'bg-emerald-50/80 dark:bg-emerald-950/30 border-emerald-500 text-emerald-900 dark:text-emerald-100 ring-1 ring-emerald-500'
-                : 'bg-slate-50 dark:bg-slate-800/70 border-slate-200 dark:border-slate-700 hover:bg-slate-100/60'"
-            >
-              <input type="radio" v-model="form.goal" value="relationship" class="sr-only" />
-              <div class="flex items-center justify-between w-full mb-1">
-                <span class="font-bold text-xs">Relationship</span>
-                <span
-                  class="w-4 h-4 rounded-full border flex items-center justify-center text-[10px]"
-                  :class="form.goal === 'relationship' ? 'bg-emerald-600 text-white border-emerald-600' : 'border-slate-300'"
-                >
-                  <Check v-if="form.goal === 'relationship'" class="w-3 h-3" />
-                </span>
-              </div>
-              <span class="text-[10px] text-slate-500 dark:text-slate-400 leading-snug">
-                Kemitraan toko & kepuasan rekanan via survei
-              </span>
+              <span class="text-[11px] text-[#64748B] leading-snug block">{{ g.desc }}</span>
             </label>
           </div>
         </div>
 
-        <!-- 8. Target Peserta & 9. Target Lead Valid -->
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
-            <label class="block font-semibold text-slate-700 dark:text-slate-300 mb-1">
-              Target Peserta <span class="text-rose-500">*</span>
-            </label>
-            <input
-              v-model.number="form.target_participants"
-              type="number"
-              required
-              min="0"
-              placeholder="Masukkan jumlah peserta yang ditargetkan."
-              class="w-full px-3 py-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl focus:ring-1 focus:ring-[#E30613]"
-            />
-            <span class="text-[10px] text-slate-400 mt-1 block">
-              Masukkan jumlah peserta yang ditargetkan.
-            </span>
+            <label class="block font-semibold text-[#263445] dark:text-slate-300 mb-1">Target Peserta <span class="text-red-600">*</span></label>
+            <input v-model.number="form.target_participants" type="number" required min="0" class="corp-input" />
           </div>
           <div>
-            <label class="block font-semibold text-slate-700 dark:text-slate-300 mb-1">
-              Target Lead Valid <span class="text-rose-500">*</span>
-            </label>
-            <input
-              v-model.number="form.target_leads"
-              type="number"
-              required
-              min="0"
-              placeholder="Masukkan jumlah lead valid yang ditargetkan."
-              class="w-full px-3 py-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl focus:ring-1 focus:ring-[#E30613]"
-            />
-            <span class="text-[10px] text-slate-400 mt-1 block">
-              Masukkan jumlah lead valid yang ditargetkan.
-            </span>
+            <label class="block font-semibold text-[#263445] dark:text-slate-300 mb-1">Target Lead Valid <span class="text-red-600">*</span></label>
+            <input v-model.number="form.target_leads" type="number" required min="0" class="corp-input" />
           </div>
         </div>
 
-        <!-- 10. Tema Sesuai Industri? & 11. Produk Dapat Diperkenalkan? -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 p-3.5 bg-slate-50/80 dark:bg-slate-800/40 rounded-xl border border-slate-200/80 dark:border-slate-800">
-          <!-- 10. Tema Sesuai Industri? -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 p-3.5 bg-[#F3F5F7] dark:bg-slate-800/40 rounded-md border border-[#E0E5EB] dark:border-slate-700">
           <div>
-            <label class="block font-semibold text-slate-800 dark:text-slate-200 mb-2">
-              Tema Sesuai Industri? <span class="text-rose-500">*</span>
-            </label>
-            <div class="flex flex-col space-y-1.5">
+            <label class="block font-semibold text-[#263445] dark:text-slate-200 mb-1.5">Tema Sesuai Industri? <span class="text-red-600">*</span></label>
+            <div class="space-y-1.5">
               <label
-                v-for="opt in [
-                  { val: 'ya', label: 'Ya' },
-                  { val: 'tidak', label: 'Tidak' },
-                  { val: 'belum_diketahui', label: 'Belum Diketahui' }
-                ]"
+                v-for="opt in [{ val: 'ya', label: 'Ya' }, { val: 'tidak', label: 'Tidak' }, { val: 'belum_diketahui', label: 'Belum Diketahui' }]"
                 :key="opt.val"
-                class="flex items-center px-3 py-1.5 rounded-lg border cursor-pointer text-xs transition"
-                :class="form.theme_industry_fit === opt.val
-                  ? 'bg-red-50 dark:bg-red-950/40 border-red-500 text-red-900 dark:text-red-100 font-semibold'
-                  : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-50'"
+                class="flex items-center px-3 py-1.5 rounded border cursor-pointer text-xs"
+                :class="form.theme_industry_fit === opt.val ? 'bg-white dark:bg-slate-800 border-[#203B5B] font-semibold' : 'bg-white/60 dark:bg-slate-900 border-[#E0E5EB] dark:border-slate-700'"
               >
-                <input
-                  type="radio"
-                  v-model="form.theme_industry_fit"
-                  :value="opt.val"
-                  class="sr-only"
-                />
-                <span
-                  class="w-3.5 h-3.5 rounded-full border mr-2 flex items-center justify-center text-[9px]"
-                  :class="form.theme_industry_fit === opt.val ? 'bg-[#E30613] text-white border-[#E30613]' : 'border-slate-300'"
-                >
+                <input type="radio" v-model="form.theme_industry_fit" :value="opt.val" class="sr-only" />
+                <span class="w-3 h-3 rounded-full border mr-2 flex items-center justify-center" :class="form.theme_industry_fit === opt.val ? 'bg-[#203B5B] border-[#203B5B]' : 'border-[#64748B]'">
                   <span v-if="form.theme_industry_fit === opt.val" class="w-1.5 h-1.5 rounded-full bg-white"></span>
                 </span>
                 <span>{{ opt.label }}</span>
@@ -614,34 +439,17 @@ onMounted(() => {
             </div>
           </div>
 
-          <!-- 11. Produk Dapat Diperkenalkan? -->
           <div>
-            <label class="block font-semibold text-slate-800 dark:text-slate-200 mb-2">
-              Produk Dapat Diperkenalkan? <span class="text-rose-500">*</span>
-            </label>
-            <div class="flex flex-col space-y-1.5">
+            <label class="block font-semibold text-[#263445] dark:text-slate-200 mb-1.5">Produk Dapat Diperkenalkan? <span class="text-red-600">*</span></label>
+            <div class="space-y-1.5">
               <label
-                v-for="opt in [
-                  { val: 'ya', label: 'Ya' },
-                  { val: 'tidak', label: 'Tidak' },
-                  { val: 'belum_diketahui', label: 'Belum Diketahui' }
-                ]"
+                v-for="opt in [{ val: 'ya', label: 'Ya' }, { val: 'tidak', label: 'Tidak' }, { val: 'belum_diketahui', label: 'Belum Diketahui' }]"
                 :key="opt.val"
-                class="flex items-center px-3 py-1.5 rounded-lg border cursor-pointer text-xs transition"
-                :class="form.can_introduce_product === opt.val
-                  ? 'bg-red-50 dark:bg-red-950/40 border-red-500 text-red-900 dark:text-red-100 font-semibold'
-                  : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-50'"
+                class="flex items-center px-3 py-1.5 rounded border cursor-pointer text-xs"
+                :class="form.can_introduce_product === opt.val ? 'bg-white dark:bg-slate-800 border-[#203B5B] font-semibold' : 'bg-white/60 dark:bg-slate-900 border-[#E0E5EB] dark:border-slate-700'"
               >
-                <input
-                  type="radio"
-                  v-model="form.can_introduce_product"
-                  :value="opt.val"
-                  class="sr-only"
-                />
-                <span
-                  class="w-3.5 h-3.5 rounded-full border mr-2 flex items-center justify-center text-[9px]"
-                  :class="form.can_introduce_product === opt.val ? 'bg-[#E30613] text-white border-[#E30613]' : 'border-slate-300'"
-                >
+                <input type="radio" v-model="form.can_introduce_product" :value="opt.val" class="sr-only" />
+                <span class="w-3 h-3 rounded-full border mr-2 flex items-center justify-center" :class="form.can_introduce_product === opt.val ? 'bg-[#203B5B] border-[#203B5B]' : 'border-[#64748B]'">
                   <span v-if="form.can_introduce_product === opt.val" class="w-1.5 h-1.5 rounded-full bg-white"></span>
                 </span>
                 <span>{{ opt.label }}</span>
@@ -650,140 +458,57 @@ onMounted(() => {
           </div>
         </div>
 
-        <!-- 12. Estimasi Audiens Relevan (%) & 13. Dasar Estimasi -->
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
           <div>
-            <label class="block font-semibold text-slate-700 dark:text-slate-300 mb-1">
-              Estimasi Audiens Relevan (%) <span class="text-rose-500">*</span>
-            </label>
-            <input
-              v-model.number="form.estimated_relevance_pct"
-              type="number"
-              required
-              min="0"
-              max="100"
-              placeholder="Masukkan angka 0–100 tanpa tanda persen."
-              class="w-full px-3 py-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl focus:ring-1 focus:ring-[#E30613]"
-            />
-            <span class="text-[10px] text-slate-400 mt-1 block">
-              Masukkan angka 0–100 tanpa tanda persen.
-            </span>
+            <label class="block font-semibold text-[#263445] dark:text-slate-300 mb-1">Estimasi Audiens Relevan (%) <span class="text-red-600">*</span></label>
+            <input v-model.number="form.estimated_relevance_pct" type="number" required min="0" max="100" class="corp-input" />
+            <span class="text-[11px] text-[#64748B] mt-1 block">Angka 0–100 tanpa %.</span>
           </div>
           <div class="sm:col-span-2">
-            <label class="block font-semibold text-slate-700 dark:text-slate-300 mb-1">
-              Dasar Estimasi <span class="text-rose-500">*</span>
-            </label>
-            <textarea
-              v-model="form.estimated_relevance_basis"
-              required
-              rows="2"
-              placeholder="Contoh: Peserta terdiri dari pemilik toko bahan bangunan, pemborong, dan aplikator aktif baja ringan rekanan Kencana."
-              class="w-full px-3 py-2 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl focus:ring-1 focus:ring-[#E30613] text-xs"
-            ></textarea>
+            <label class="block font-semibold text-[#263445] dark:text-slate-300 mb-1">Dasar Estimasi <span class="text-red-600">*</span></label>
+            <textarea v-model="form.estimated_relevance_basis" required rows="2" placeholder="Contoh: Peserta terdiri dari pemilik toko bahan bangunan dan aplikator baja ringan." class="corp-input"></textarea>
           </div>
         </div>
 
-        <!-- 14. Biaya Proposal & 15. Budget Tim Event -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 p-3.5 bg-slate-50 dark:bg-slate-800/60 rounded-xl border border-slate-200/80 dark:border-slate-800">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 p-3.5 bg-[#F3F5F7] dark:bg-slate-800/60 rounded-md border border-[#E0E5EB] dark:border-slate-700">
           <div>
-            <label class="block font-semibold text-slate-700 dark:text-slate-300 mb-1">
-              Biaya Proposal <span class="text-rose-500">*</span>
-            </label>
-            <div class="relative">
-              <input
-                v-model="form.proposal_cost"
-                type="number"
-                required
-                min="0"
-                placeholder="10000000"
-                class="w-full px-3 py-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl font-bold focus:ring-1 focus:ring-[#E30613]"
-              />
-            </div>
-            <span class="text-[10px] text-slate-400 mt-1 block">
-              Masukkan angka rupiah tanpa Rp dan tanpa pemisah ribuan.
-            </span>
+            <label class="block font-semibold text-[#263445] dark:text-slate-300 mb-1">Biaya Proposal <span class="text-red-600">*</span></label>
+            <input v-model="form.proposal_cost" type="number" required min="0" placeholder="10000000" class="corp-input font-semibold" />
+            <span class="text-[11px] text-[#64748B] mt-1 block">Angka rupiah tanpa Rp dan pemisah ribuan.</span>
           </div>
           <div>
-            <label class="block font-semibold text-slate-700 dark:text-slate-300 mb-1">
-              Budget Tim Event <span class="text-rose-500">*</span>
-            </label>
-            <div class="relative">
-              <input
-                v-model="form.team_budget"
-                type="number"
-                required
-                min="0"
-                placeholder="2000000"
-                class="w-full px-3 py-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl font-bold focus:ring-1 focus:ring-[#E30613]"
-              />
-            </div>
-            <span class="text-[10px] text-slate-400 mt-1 block">
-              Masukkan angka rupiah tanpa Rp dan tanpa pemisah ribuan.
-            </span>
+            <label class="block font-semibold text-[#263445] dark:text-slate-300 mb-1">Budget Tim Event <span class="text-red-600">*</span></label>
+            <input v-model="form.team_budget" type="number" required min="0" placeholder="2000000" class="corp-input font-semibold" />
+            <span class="text-[11px] text-[#64748B] mt-1 block">Angka rupiah tanpa Rp dan pemisah ribuan.</span>
           </div>
         </div>
 
-        <!-- Pengaturan Tambahan: Kode Event & Dokumen Proposal -->
-        <details class="p-3 bg-slate-50/60 dark:bg-slate-800/30 rounded-xl border border-slate-200/60 dark:border-slate-800 group">
-          <summary class="font-semibold text-slate-600 dark:text-slate-400 cursor-pointer list-none flex items-center justify-between text-[11px]">
-            <span>Opsi Tambahan (Kode Khusus & Lampiran Dokumen Proposal)</span>
-            <span class="text-slate-400 text-xs transition group-open:rotate-180">▼</span>
+        <details class="p-3 bg-[#F3F5F7] dark:bg-slate-800/40 rounded-md border border-[#E0E5EB] dark:border-slate-700 group">
+          <summary class="font-semibold text-[#263445] dark:text-slate-300 cursor-pointer list-none flex items-center justify-between text-xs">
+            <span>Opsi Tambahan (Kode Khusus &amp; Dokumen Proposal)</span>
+            <span class="text-[#64748B] transition group-open:rotate-180">▼</span>
           </summary>
-          <div class="mt-3 pt-3 border-t border-slate-200/60 dark:border-slate-800 space-y-3">
+          <div class="mt-3 pt-3 border-t border-[#E0E5EB] dark:border-slate-700 space-y-3">
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <label class="block font-semibold text-slate-700 dark:text-slate-300 mb-1">
-                  Kode Event (Opsional)
-                </label>
-                <input
-                  v-model="form.code"
-                  type="text"
-                  placeholder="Otomatis jika dikosongkan (misal: SBY-GATH-01)"
-                  class="w-full px-3 py-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl uppercase font-mono text-xs"
-                />
-                <span class="text-[10px] text-slate-400">Dikosongkan akan dibuat otomatis oleh sistem</span>
+                <label class="block font-semibold text-[#263445] dark:text-slate-300 mb-1">Kode Event (Opsional)</label>
+                <input v-model="form.code" type="text" placeholder="Otomatis jika dikosongkan" class="corp-input uppercase font-mono" />
               </div>
               <div>
-                <label class="block font-semibold text-slate-700 dark:text-slate-300 mb-1">
-                  Tema / Produk Fokus (Opsional)
-                </label>
-                <input
-                  v-model="form.theme_product"
-                  type="text"
-                  placeholder="Misal: Kencana Truss & Spandek"
-                  class="w-full px-3 py-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl text-xs"
-                />
+                <label class="block font-semibold text-[#263445] dark:text-slate-300 mb-1">Tema / Produk Fokus (Opsional)</label>
+                <input v-model="form.theme_product" type="text" placeholder="Misal: Kencana Truss & Spandek" class="corp-input" />
               </div>
             </div>
-
             <div>
-              <label class="block font-semibold text-slate-700 dark:text-slate-300 mb-1">
-                Dokumen Proposal (PDF / Gambar)
-              </label>
-              <input
-                type="file"
-                accept=".pdf,.doc,.docx,.jpg,.png,.webp"
-                @change="handleFileChange"
-                class="w-full text-xs text-slate-500 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-slate-200 dark:file:bg-slate-700 file:text-slate-700 dark:file:text-slate-300 hover:file:bg-slate-300"
-              />
+              <label class="block font-semibold text-[#263445] dark:text-slate-300 mb-1">Dokumen Proposal (PDF / Gambar)</label>
+              <input type="file" accept=".pdf,.doc,.docx,.jpg,.png,.webp" @change="handleFileChange" class="w-full text-xs text-[#64748B] file:mr-2 file:py-1 file:px-2.5 file:rounded file:border file:border-[#E0E5EB] file:text-xs file:font-semibold file:bg-white file:text-[#263445]" />
             </div>
           </div>
         </details>
 
-        <!-- Buttons -->
-        <div class="flex items-center justify-end space-x-2 pt-4 border-t border-slate-100 dark:border-slate-800">
-          <button
-            type="button"
-            @click="emit('close')"
-            class="px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition"
-          >
-            Batal
-          </button>
-          <button
-            type="submit"
-            :disabled="submitting || slugStatus === 'unavailable'"
-            class="px-5 py-2.5 rounded-xl text-xs font-semibold bg-[#E30613] hover:bg-red-700 text-white shadow-sm transition disabled:opacity-50 flex items-center space-x-1.5"
-          >
+        <div class="flex items-center justify-end gap-2 pt-3 border-t border-[#E0E5EB] dark:border-slate-800">
+          <button type="button" @click="emit('close')" class="corp-btn-secondary">Batal</button>
+          <button type="submit" :disabled="submitting || slugStatus === 'unavailable'" class="corp-btn-primary">
             <RefreshCw v-if="submitting" class="w-3.5 h-3.5 animate-spin" />
             <span>{{ submitting ? 'Menyimpan...' : (isEditMode ? 'Simpan Perubahan' : 'Submit Pengajuan Event') }}</span>
           </button>

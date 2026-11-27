@@ -41,6 +41,10 @@ import { useAuthStore } from '../../stores/authStore'
 import { eventService, type DashboardData, type EventDetail, type EventEvaluation } from '../../services/eventService'
 import EventCreateModal from './components/EventCreateModal.vue'
 import EventSurveyPreviewModal from './components/EventSurveyPreviewModal.vue'
+import CorpPageHeader from '../../components/corporate/CorpPageHeader.vue'
+import CorpKpiCard from '../../components/corporate/CorpKpiCard.vue'
+import CorpStatusBadge from '../../components/corporate/CorpStatusBadge.vue'
+import CorpLoadingState from '../../components/corporate/CorpLoadingState.vue'
 
 const router = useRouter()
 const authStore = useAuthStore()
@@ -271,293 +275,177 @@ onMounted(() => {
 </script>
 
 <template>
-  <div class="space-y-6 text-sm font-sans text-slate-800 dark:text-slate-100">
-    
-    <!-- BUTUH TINDAKAN — prioritas tertinggi, tampil di atas -->
-    <div v-if="actionableEvents.length > 0">
-      <div class="flex items-center justify-between mb-2">
-        <div class="flex items-center gap-2">
-          <span class="w-2 h-2 rounded-full bg-red-500 animate-pulse"></span>
-          <h2 class="text-sm font-semibold text-slate-900 dark:text-white">Butuh Tindakan</h2>
-          <span class="text-xs text-red-600 dark:text-red-400 font-medium">{{ actionableEvents.length }} event</span>
+  <div class="space-y-5 text-sm text-[#263445] dark:text-slate-100">
+    <!-- HEADER HALAMAN -->
+    <CorpPageHeader
+      eyebrow="Sistem Evaluasi Event (H+90)"
+      title="Dashboard Evaluasi Event Kencana"
+      description="Pantau anggaran, hasil kegiatan, survei QR peserta, dan keputusan kelayakan event cabang."
+      :breadcrumbs="[
+        { label: 'Event Marketing', to: '/events/dashboard' },
+        { label: 'Dashboard Evaluasi' },
+      ]"
+    >
+      <template #actions>
+        <button
+          v-if="selectedEventId"
+          @click="router.push(`/events/print/${selectedEventId}`)"
+          class="corp-btn-secondary"
+          title="Cetak lembar evaluasi event format A4"
+        >
+          <Printer class="w-3.5 h-3.5" />
+          <span>Cetak A4</span>
+        </button>
+
+        <button
+          v-if="selectedEventId"
+          @click="showSurveyPreviewModal = true"
+          class="corp-btn-navy"
+          title="Pratinjau responden dan unduh berkas hasil survei"
+        >
+          <Eye class="w-3.5 h-3.5" />
+          <span>Hasil Survei</span>
+        </button>
+
+        <button
+          v-if="canCreate"
+          @click="showCreateModal = true"
+          class="corp-btn-primary"
+        >
+          <Plus class="w-3.5 h-3.5" />
+          <span>Pengajuan Event Baru</span>
+        </button>
+
+        <button
+          @click="fetchDashboard"
+          :disabled="loading"
+          class="corp-btn-secondary px-2.5"
+          title="Segarkan data terbaru"
+        >
+          <RefreshCw class="w-3.5 h-3.5" :class="{ 'animate-spin': loading }" />
+        </button>
+      </template>
+
+      <template #filters>
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="text-[11px] font-semibold text-[#64748B] uppercase tracking-wider mr-1">
+            Portofolio:
+          </span>
+          <button
+            v-for="p in [
+              { key: 'all', label: 'Semua Event' },
+              { key: 'operational', label: 'Operasional Resmi' },
+              { key: 'demo', label: 'Simulasi (DEMO)' },
+              { key: 'uat', label: 'Uji Sistem (UAT)' },
+            ]"
+            :key="p.key"
+            @click="setPortfolio(p.key)"
+            class="px-3 py-1.5 rounded-md text-xs font-semibold border transition-colors cursor-pointer"
+            :class="selectedPortfolio === p.key
+              ? 'bg-[#203B5B] text-white border-[#203B5B]'
+              : 'bg-white dark:bg-slate-800 text-[#64748B] dark:text-slate-300 border-[#E0E5EB] dark:border-slate-700 hover:bg-[#F3F5F7]'"
+          >
+            {{ p.label }}
+          </button>
         </div>
-        <router-link to="/events" class="text-xs text-slate-400 hover:text-slate-700 dark:hover:text-slate-200">Lihat semua →</router-link>
+      </template>
+    </CorpPageHeader>
+
+    <!-- BUTUH TINDAKAN -->
+    <div v-if="actionableEvents.length > 0" class="corp-surface overflow-hidden">
+      <div class="corp-panel-header">
+        <div class="flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-[#E05A1E]"></span>
+          <h2 class="text-sm font-bold text-[#263445] dark:text-white">Butuh Tindakan</h2>
+          <span class="text-xs font-semibold text-[#E05A1E]">{{ actionableEvents.length }} event</span>
+        </div>
+        <router-link to="/events" class="text-xs font-medium text-[#203B5B] hover:text-[#E05A1E]">Lihat semua →</router-link>
       </div>
-      <div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200/80 dark:border-slate-800 divide-y divide-slate-100 dark:divide-slate-800">
-        <div v-for="event in actionableEvents" :key="event.id" class="flex items-center gap-3 px-4 py-3">
-          <div class="flex-1 min-w-0">
-            <p class="text-sm font-medium text-slate-800 dark:text-slate-200 truncate">{{ event.name || event.code }}</p>
-            <p class="text-[11px] text-slate-400 mt-0.5">{{ event.lokasi || event.location || '-' }} · {{ event.code }}</p>
+      <div class="divide-y divide-[#E0E5EB] dark:divide-slate-800">
+        <div v-for="event in actionableEvents" :key="event.id" class="flex items-center justify-between gap-3 px-5 py-3">
+          <div class="min-w-0">
+            <p class="text-xs font-semibold text-[#263445] dark:text-slate-200 truncate">{{ event.name || event.code }}</p>
+            <p class="text-[11px] text-[#64748B] mt-0.5">{{ event.lokasi || event.location || '-' }} · {{ event.code }}</p>
           </div>
-          <span class="text-[10px] font-medium px-2 py-0.5 rounded-full border flex-shrink-0" :class="getActionBadgeClass(event)">
+          <span class="text-[11px] font-semibold px-2 py-0.5 rounded border shrink-0" :class="getActionBadgeClass(event)">
             {{ getActionLabel(event) }}
           </span>
         </div>
       </div>
     </div>
 
-    <!-- HEADER UTAMA -->
-    <div class="bg-white dark:bg-slate-800/90 rounded-2xl p-6 border border-slate-200/90 dark:border-slate-700 shadow-sm">
-      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
-        <div>
-          <div class="flex flex-wrap items-center gap-2 mb-2">
-            <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wide bg-red-100 dark:bg-red-900/50 text-[#E30613] dark:text-red-300">
-              <Building2 class="w-3.5 h-3.5 mr-1.5" />
-              Event Marketing Kencana
-            </span>
-            <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300">
-              Panel Evaluasi & Keputusan Resmi
-            </span>
-          </div>
-
-          <h1 class="text-2xl font-black tracking-tight text-slate-900 dark:text-slate-100">
-            Dashboard Evaluasi Event Kencana
-          </h1>
-          <p class="text-sm text-slate-500 dark:text-slate-400 mt-1 max-w-3xl leading-relaxed">
-            Pantau anggaran, hasil kegiatan, dan tentukan kelayakan event cabang secara mudah dan praktis.
-          </p>
-        </div>
-
-        <!-- Tombol Aksi Utama -->
-        <div class="flex flex-wrap items-center gap-2.5">
-          <!-- Cetak Lembar A4 (Print) -->
-          <button
-            v-if="selectedEventId"
-            @click="router.push(`/events/print/${selectedEventId}`)"
-            class="inline-flex items-center px-4 py-2.5 rounded-xl text-xs font-bold bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 border border-slate-300 dark:border-slate-600 hover:bg-slate-50 dark:hover:bg-slate-700 shadow-sm transition cursor-pointer"
-            title="Cetak lembar evaluasi event format A4"
-          >
-            <Printer class="w-4 h-4 mr-2 text-slate-600 dark:text-slate-300" />
-            <span>Cetak Lembar A4</span>
-          </button>
-
-          <!-- Pratinjau & Unduh Hasil Survei -->
-          <button
-            v-if="selectedEventId"
-            @click="showSurveyPreviewModal = true"
-            class="inline-flex items-center px-4 py-2.5 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm transition cursor-pointer"
-            title="Pratinjau responden dan unduh berkas hasil survei"
-          >
-            <Eye class="w-4 h-4 mr-2" />
-            <span>Hasil Survei</span>
-          </button>
-
-          <!-- Pengajuan Event Baru -->
-          <button
-            v-if="canCreate"
-            @click="showCreateModal = true"
-            class="inline-flex items-center px-4 py-2.5 rounded-xl text-xs font-bold bg-[#E30613] hover:bg-red-700 text-white shadow-md transition cursor-pointer"
-          >
-            <Plus class="w-4 h-4 mr-1.5" />
-            <span>Pengajuan Event Baru</span>
-          </button>
-
-          <!-- Segarkan / Refresh -->
-          <button
-            @click="fetchDashboard"
-            :disabled="loading"
-            class="inline-flex items-center p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-700 text-slate-600 dark:text-slate-300 transition cursor-pointer"
-            title="Segarkan data terbaru"
-          >
-            <RefreshCw class="w-4 h-4" :class="{ 'animate-spin': loading }" />
-          </button>
-        </div>
-      </div>
-
-      <!-- Pemilihan Kategori Portofolio (Tab yang Jelas & Ramah) -->
-      <div class="mt-5 pt-4 border-t border-slate-100 dark:border-slate-700/80 flex flex-wrap items-center gap-2">
-        <span class="text-xs font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider mr-1">
-          Kategori Event:
-        </span>
-        <button
-          @click="setPortfolio('all')"
-          class="px-4 py-1.5 rounded-xl text-xs font-bold transition"
-          :class="selectedPortfolio === 'all' 
-            ? 'bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 shadow-sm' 
-            : 'bg-slate-100 dark:bg-slate-700/60 text-slate-600 dark:text-slate-300 hover:bg-slate-200'"
-        >
-          Semua Event
-        </button>
-        <button
-          @click="setPortfolio('operational')"
-          class="px-4 py-1.5 rounded-xl text-xs font-bold transition"
-          :class="selectedPortfolio === 'operational' 
-            ? 'bg-[#E30613] text-white shadow-sm' 
-            : 'bg-slate-100 dark:bg-slate-700/60 text-slate-600 dark:text-slate-300 hover:bg-slate-200'"
-        >
-          Operasional Resmi Kencana
-        </button>
-        <button
-          @click="setPortfolio('demo')"
-          class="px-4 py-1.5 rounded-xl text-xs font-bold transition"
-          :class="selectedPortfolio === 'demo' 
-            ? 'bg-amber-500 text-white shadow-sm' 
-            : 'bg-slate-100 dark:bg-slate-700/60 text-slate-600 dark:text-slate-300 hover:bg-slate-200'"
-        >
-          Simulasi (DEMO)
-        </button>
-        <button
-          @click="setPortfolio('uat')"
-          class="px-4 py-1.5 rounded-xl text-xs font-bold transition"
-          :class="selectedPortfolio === 'uat' 
-            ? 'bg-purple-600 text-white shadow-sm' 
-            : 'bg-slate-100 dark:bg-slate-700/60 text-slate-600 dark:text-slate-300 hover:bg-slate-200'"
-        >
-          Uji Sistem (UAT)
-        </button>
-      </div>
-    </div>
-
-    <!-- ========================================================================= -->
     <!-- LOADING STATE -->
-    <!-- ========================================================================= -->
-    <div v-if="loading" class="bg-white dark:bg-slate-800 rounded-2xl p-16 text-center border border-slate-200 dark:border-slate-700">
-      <RefreshCw class="w-10 h-10 animate-spin mx-auto mb-3 text-[#E30613]" />
-      <h3 class="text-lg font-bold text-slate-800 dark:text-slate-200">Memuat Data Evaluasi Event...</h3>
-      <p class="text-sm text-slate-500 mt-1">Mohon tunggu sebentar, sistem sedang menyiapkan ringkasan untuk Anda.</p>
-    </div>
+    <CorpLoadingState v-if="loading" message="Memuat data evaluasi event..." />
 
-    <!-- ========================================================================= -->
-    <!-- KONTEN DASHBOARD UTAMA (JIKA SUDAH SELESAI MEMUAT) -->
-    <!-- ========================================================================= -->
+    <!-- KONTEN DASHBOARD UTAMA -->
     <template v-else-if="dashboardData">
-
-      <!-- 4 KARTU RINGKASAN UTAMA (KPI RESMI) -->
+      <!-- 4 KARTU KPI UTAMA -->
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        
-        <!-- Kartu 1: Event Selesai & Terverifikasi -->
-        <div class="bg-white dark:bg-slate-800 rounded-xl p-5 border border-slate-200/90 dark:border-slate-700 shadow-xs relative overflow-hidden">
-          <div class="flex items-center justify-between">
-            <span class="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
-              Event Terverifikasi
-            </span>
-            <div class="w-8 h-8 rounded-lg bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
-              <CheckCircle2 class="w-4 h-4" />
-            </div>
-          </div>
-          <div class="mt-3 flex items-baseline space-x-2">
-            <span class="text-3xl font-black text-slate-900 dark:text-slate-100">
-              {{ dashboardData.kpi.verified_events }}
-            </span>
-            <span class="text-xs font-semibold text-slate-500">
-              dari {{ dashboardData.kpi.total_events }} event
-            </span>
-          </div>
-          <p class="text-xs text-slate-500 dark:text-slate-400 mt-2">
-            Laporan kegiatan resmi divalidasi Marketing
-          </p>
-        </div>
-
-        <!-- Kartu 2: Menunggu Verifikasi -->
-        <div class="bg-white dark:bg-slate-800 rounded-xl p-5 border border-slate-200/90 dark:border-slate-700 shadow-xs relative overflow-hidden">
-          <div class="flex items-center justify-between">
-            <span class="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
-              Menunggu Verifikasi
-            </span>
-            <div class="w-8 h-8 rounded-lg bg-amber-50 dark:bg-amber-950/60 text-amber-600 dark:text-amber-400 flex items-center justify-center">
-              <Clock class="w-4 h-4" />
-            </div>
-          </div>
-          <div class="mt-3 flex items-baseline space-x-2">
-            <span class="text-3xl font-black text-slate-900 dark:text-slate-100">
-              {{ dashboardData.kpi.pending_verification }}
-            </span>
-            <span v-if="dashboardData.kpi.correction_needed > 0" class="text-xs text-rose-600 dark:text-rose-400 font-bold">
-              ({{ dashboardData.kpi.correction_needed }} revisi)
-            </span>
-          </div>
-          <p class="text-xs text-slate-500 dark:text-slate-400 mt-2">
-            Laporan cabang dalam antrean pemeriksaan
-          </p>
-        </div>
-
-        <!-- Kartu 3: Total Pengeluaran Nyata (Biaya Aktual) -->
-        <div class="bg-white dark:bg-slate-800 rounded-xl p-5 border border-slate-200/90 dark:border-slate-700 shadow-xs relative overflow-hidden">
-          <div class="flex items-center justify-between">
-            <span class="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
-              Total Realisasi Biaya
-            </span>
-            <div class="w-8 h-8 rounded-lg bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-300 flex items-center justify-center">
-              <DollarSign class="w-4 h-4" />
-            </div>
-          </div>
-          <div class="mt-3">
-            <span class="text-xl font-black text-slate-900 dark:text-slate-100 block truncate">
-              {{ formatRupiahShort(dashboardData.kpi.verified_actual_cost) }}
-            </span>
-          </div>
-          <p class="text-xs text-slate-500 dark:text-slate-400 mt-2">
-            Total rencana anggaran: <strong>{{ formatRupiahShort(dashboardData.kpi.total_budget) }}</strong>
-          </p>
-        </div>
-
-        <!-- Kartu 4: Omzet Penjualan yang Didapat -->
-        <div class="bg-white dark:bg-slate-800 rounded-xl p-5 border border-slate-200/90 dark:border-slate-700 shadow-xs relative overflow-hidden">
-          <div class="flex items-center justify-between">
-            <span class="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
-              Realisasi Omzet (H+90)
-            </span>
-            <div class="w-8 h-8 rounded-lg bg-red-50 dark:bg-red-950/60 text-[#E30613] flex items-center justify-center">
-              <TrendingUp class="w-4 h-4" />
-            </div>
-          </div>
-          <div class="mt-3">
-            <span class="text-xl font-black text-slate-900 dark:text-slate-100 block truncate">
-              {{ formatRupiahShort(dashboardData.kpi.verified_revenue) }}
-            </span>
-          </div>
-          <p class="text-xs text-slate-500 dark:text-slate-400 mt-2">
-            Penjualan terverifikasi berdasarkan bukti faktur
-          </p>
-        </div>
+        <CorpKpiCard
+          label="Event Terverifikasi"
+          :value="dashboardData.kpi.verified_events"
+          :unit="`dari ${dashboardData.kpi.total_events} event`"
+          context="Laporan kegiatan resmi divalidasi Marketing"
+          accent="success"
+        />
+        <CorpKpiCard
+          label="Menunggu Verifikasi"
+          :value="dashboardData.kpi.pending_verification"
+          :unit="dashboardData.kpi.correction_needed > 0 ? `(${dashboardData.kpi.correction_needed} revisi)` : 'antrean'"
+          context="Laporan cabang dalam antrean pemeriksaan"
+          accent="warning"
+        />
+        <CorpKpiCard
+          label="Total Realisasi Biaya"
+          :value="formatRupiahShort(dashboardData.kpi.verified_actual_cost)"
+          :context="`Total rencana anggaran: ${formatRupiahShort(dashboardData.kpi.total_budget)}`"
+          accent="navy"
+        />
+        <CorpKpiCard
+          label="Realisasi Omzet (H+90)"
+          :value="formatRupiahShort(dashboardData.kpi.verified_revenue)"
+          context="Penjualan terverifikasi berdasarkan bukti faktur"
+          accent="orange"
+        />
       </div>
 
-      <!-- ========================================================================= -->
-      <!-- KOTAK PEMILIHAN EVENT (DIBUAT SANGAT JELAS, BESAR, DAN GAMPANG DILIHAT) -->
-      <!-- ========================================================================= -->
-      <div class="bg-white dark:bg-slate-800/95 rounded-2xl p-6 border-2 border-slate-200 dark:border-slate-700 shadow-md">
+      <!-- PEMILIHAN EVENT -->
+      <div class="corp-surface p-5">
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
-          <div class="flex items-center space-x-3.5">
-            <div class="w-12 h-12 rounded-2xl bg-red-100 dark:bg-red-950/60 text-[#E30613] flex items-center justify-center font-black text-lg shrink-0">
-              <Calendar class="w-6 h-6" />
-            </div>
-            <div>
-              <p class="text-xs font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500">
-                Pilih Acara yang Ingin Ditinjau
-              </p>
-              <h2 class="text-lg font-black text-slate-900 dark:text-slate-100">
-                {{ dashboardData.selected_event ? `${dashboardData.selected_event.name}` : 'Silakan pilih salah satu event di bawah' }}
-              </h2>
-              <p v-if="dashboardData.selected_event" class="text-xs font-semibold text-[#E30613] dark:text-red-400 mt-0.5">
-                Kode Event: {{ dashboardData.selected_event.code }} &bull; Cabang: {{ dashboardData.selected_event.branch?.name || '-' }}
-              </p>
-            </div>
+          <div class="min-w-0">
+            <span class="text-[11px] font-semibold uppercase tracking-wider text-[#64748B] block">
+              Event Terpilih untuk Evaluasi
+            </span>
+            <h2 class="text-base font-bold text-[#263445] dark:text-white mt-0.5 truncate">
+              {{ dashboardData.selected_event ? dashboardData.selected_event.name : 'Silakan pilih salah satu event' }}
+            </h2>
+            <p v-if="dashboardData.selected_event" class="text-xs text-[#64748B] mt-0.5">
+              Kode: <strong class="font-mono text-[#203B5B] dark:text-slate-200">{{ dashboardData.selected_event.code }}</strong> &bull; Cabang: {{ dashboardData.selected_event.branch?.name || '-' }}
+            </p>
           </div>
 
-          <!-- Dropdown Pemilihan Event -->
           <div class="relative w-full md:w-96">
             <button
               @click="isEventDropdownOpen = !isEventDropdownOpen"
-              class="w-full flex items-center justify-between px-4 py-3 bg-slate-50 dark:bg-slate-900/80 border border-slate-300 dark:border-slate-600 rounded-xl text-sm font-bold text-slate-800 dark:text-slate-100 hover:border-red-500 transition cursor-pointer shadow-xs"
+              class="w-full flex items-center justify-between px-3.5 py-2.5 bg-white dark:bg-slate-900 border border-[#E0E5EB] dark:border-slate-700 rounded-md text-xs font-semibold text-[#263445] dark:text-slate-100 hover:border-[#203B5B] transition-colors cursor-pointer"
             >
               <span class="truncate text-left">
                 {{ dashboardData.selected_event ? `${dashboardData.selected_event.code} - ${dashboardData.selected_event.name}` : 'Pilih event yang akan ditinjau...' }}
               </span>
-              <ChevronDown class="w-5 h-5 text-slate-500 shrink-0 ml-2" />
+              <ChevronDown class="w-4 h-4 text-[#64748B] shrink-0 ml-2" />
             </button>
 
-            <!-- Menu Dropdown dengan Pencarian -->
             <div
               v-if="isEventDropdownOpen"
-              class="absolute right-0 mt-2 w-full bg-white dark:bg-slate-900 border-2 border-slate-300 dark:border-slate-700 rounded-2xl shadow-2xl z-50 p-3 max-h-96 overflow-y-auto"
+              class="absolute right-0 mt-1.5 w-full bg-white dark:bg-slate-900 border border-[#E0E5EB] dark:border-slate-700 rounded-lg shadow-lg z-50 p-2.5 max-h-80 overflow-y-auto"
             >
-              <div class="relative mb-2.5">
-                <Search class="w-4 h-4 absolute left-3 top-3 text-slate-400" />
+              <div class="relative mb-2">
+                <Search class="w-3.5 h-3.5 absolute left-2.5 top-2.5 text-[#64748B]" />
                 <input
                   v-model="searchEvent"
                   type="text"
                   placeholder="Ketik kode atau nama event..."
-                  class="w-full pl-9 pr-3 py-2 text-xs bg-slate-100 dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-[#E30613]"
+                  class="corp-input pl-8"
                 />
               </div>
 
@@ -566,751 +454,507 @@ onMounted(() => {
                   v-for="opt in filteredOptions"
                   :key="opt.id"
                   @click="selectEvent(opt.id)"
-                  class="w-full text-left px-3.5 py-2.5 rounded-xl text-xs hover:bg-slate-100 dark:hover:bg-slate-800 transition flex items-center justify-between cursor-pointer"
-                  :class="selectedEventId === opt.id ? 'bg-red-50 dark:bg-red-950/50 text-[#E30613] font-bold border border-red-200' : 'text-slate-700 dark:text-slate-300'"
+                  class="w-full text-left px-3 py-2 rounded-md text-xs hover:bg-[#F3F5F7] dark:hover:bg-slate-800 transition-colors flex items-center justify-between cursor-pointer"
+                  :class="selectedEventId === opt.id ? 'bg-[#F3F5F7] dark:bg-slate-800 text-[#203B5B] font-semibold border border-[#E0E5EB]' : 'text-[#263445] dark:text-slate-300'"
                 >
                   <div class="truncate pr-2">
-                    <span class="font-bold text-slate-900 dark:text-slate-100">{{ opt.code }}</span>
-                    <span class="text-slate-400 mx-1.5">&bull;</span>
+                    <span class="font-mono font-semibold">{{ opt.code }}</span>
+                    <span class="text-[#64748B] mx-1">&bull;</span>
                     <span>{{ opt.name }}</span>
-                    <div class="text-[11px] text-slate-400 mt-0.5">{{ opt.event_date_formatted }}</div>
+                    <div class="text-[11px] text-[#64748B] mt-0.5">{{ opt.event_date_formatted }}</div>
                   </div>
-                  <span
-                    class="px-2 py-0.5 rounded-md text-[10px] font-bold shrink-0"
-                    :class="opt.is_verified ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/80 dark:text-emerald-300' : 'bg-amber-100 text-amber-800 dark:bg-amber-950/80 dark:text-amber-300'"
-                  >
-                    {{ opt.goal_label }}
-                  </span>
+                  <CorpStatusBadge :label="opt.goal_label" :variant="opt.is_verified ? 'success' : 'warning'" />
                 </button>
 
-                <p v-if="filteredOptions.length === 0" class="text-center text-xs text-slate-400 py-4">
-                  Tidak ditemukan event yang cocok dengan kata kunci pencarian.
+                <p v-if="filteredOptions.length === 0" class="text-center text-xs text-[#64748B] py-4">
+                  Tidak ditemukan event yang cocok.
                 </p>
               </div>
             </div>
           </div>
         </div>
 
-        <!-- Tombol Pintas Event Terkini (Bapak-bapak bisa langsung klik tanpa cari di dropdown) -->
-        <div v-if="quickEventOptions.length > 0" class="mt-4 pt-3 border-t border-slate-100 dark:border-slate-700/60 flex flex-wrap items-center gap-2">
-          <span class="text-xs font-bold text-slate-500 dark:text-slate-400 mr-1">
-            Pilihan Cepat:
-          </span>
+        <div v-if="quickEventOptions.length > 0" class="mt-3.5 pt-3 border-t border-[#E0E5EB] dark:border-slate-800 flex flex-wrap items-center gap-1.5">
+          <span class="text-[11px] font-semibold text-[#64748B] mr-1">Akses Cepat:</span>
           <button
             v-for="q in quickEventOptions"
             :key="q.id"
             @click="selectEvent(q.id)"
-            class="px-3 py-1 rounded-lg text-xs font-semibold transition cursor-pointer border"
-            :class="selectedEventId === q.id 
-              ? 'bg-red-100 text-[#E30613] border-red-300 dark:bg-red-950/60 dark:text-red-300 font-bold' 
-              : 'bg-slate-50 hover:bg-slate-100 text-slate-700 border-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:border-slate-700'"
+            class="px-2.5 py-1 rounded text-[11px] font-medium transition-colors cursor-pointer border"
+            :class="selectedEventId === q.id
+              ? 'bg-[#203B5B] text-white border-[#203B5B]'
+              : 'bg-[#F3F5F7] hover:bg-[#E0E5EB]/60 text-[#263445] border-[#E0E5EB] dark:bg-slate-800 dark:text-slate-300 dark:border-slate-700'"
           >
-            {{ q.name }} ({{ q.code }})
+            {{ q.code }} · {{ q.name }}
           </button>
         </div>
       </div>
 
-      <!-- ========================================================================= -->
-      <!-- KONTEN DETAIL EVENT TERPILIH (JIKA ADA EVENT YANG DIPILIH) -->
-      <!-- ========================================================================= -->
+      <!-- KONTEN DETAIL EVENT TERPILIH -->
       <template v-if="dashboardData.selected_event && dashboardData.evaluation">
-
-        <!-- HIGHLIGHT UTAMA: APAKAH EVENT INI LAYAK DIIKUTI LAGI? -->
-        <div 
-          class="rounded-xl p-6 border shadow-xs transition-all"
-          :class="{
-            'bg-emerald-50 dark:bg-emerald-950/30 border-emerald-300 dark:border-emerald-800 text-emerald-950 dark:text-emerald-100': dashboardData.evaluation.recommendation === 'layak_diikuti_lagi',
-            'bg-amber-50 dark:bg-amber-950/30 border-amber-300 dark:border-amber-800 text-amber-950 dark:text-amber-100': dashboardData.evaluation.recommendation === 'perlu_evaluasi',
-            'bg-rose-50 dark:bg-rose-950/30 border-rose-300 dark:border-rose-800 text-rose-950 dark:text-rose-100': dashboardData.evaluation.recommendation === 'tidak_layak',
-            'bg-slate-50 dark:bg-slate-800/80 border-slate-300 dark:border-slate-700 text-slate-900 dark:text-slate-100': dashboardData.evaluation.recommendation === 'belum_final',
-          }"
-        >
-          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-black/10 dark:border-white/10">
+        <!-- REKOMENDASI EVALUASI -->
+        <div class="corp-surface p-5">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 pb-4 border-b border-[#E0E5EB] dark:border-slate-800">
             <div>
-              <div class="flex items-center space-x-2 text-xs font-bold uppercase tracking-wider mb-1">
-                <ShieldCheck class="w-4 h-4 text-[#E30613]" />
-                <span>Rekomendasi Sistem Evaluasi Event</span>
-              </div>
-              <h2 class="text-xl font-black tracking-tight">
-                Apakah Event Ini Layak Diikuti Kembali?
+              <span class="text-[11px] font-semibold uppercase tracking-wider text-[#64748B]">Rekomendasi Sistem Evaluasi Event</span>
+              <h2 class="text-base font-bold text-[#263445] dark:text-white mt-0.5">
+                Kelayakan Event untuk Diikuti Kembali
               </h2>
             </div>
+            <CorpStatusBadge
+              :label="dashboardData.evaluation.recommendation_label"
+              :variant="
+                dashboardData.evaluation.recommendation === 'layak_diikuti_lagi'
+                  ? 'success'
+                  : dashboardData.evaluation.recommendation === 'perlu_evaluasi'
+                  ? 'warning'
+                  : dashboardData.evaluation.recommendation === 'tidak_layak'
+                  ? 'danger'
+                  : 'neutral'
+              "
+            />
+          </div>
 
-            <!-- Lencana Status Kelayakan -->
-            <div class="shrink-0">
-              <span
-                :class="[
-                  'text-sm px-4 py-2',
-                  'inline-flex items-center rounded-xl font-bold uppercase tracking-wider shadow-xs',
-                  {
-                    'bg-emerald-600 text-white': dashboardData.evaluation.recommendation === 'layak_diikuti_lagi',
-                    'bg-amber-600 text-white': dashboardData.evaluation.recommendation === 'perlu_evaluasi',
-                    'bg-rose-600 text-white': dashboardData.evaluation.recommendation === 'tidak_layak',
-                    'bg-slate-700 text-white': dashboardData.evaluation.recommendation === 'belum_final',
-                  }
-                ]"
-              >
-                <CheckCircle2 v-if="dashboardData.evaluation.recommendation === 'layak_diikuti_lagi'" class="w-4 h-4 mr-2" />
-                <AlertTriangle v-else-if="dashboardData.evaluation.recommendation === 'perlu_evaluasi'" class="w-4 h-4 mr-2" />
-                <X v-else-if="dashboardData.evaluation.recommendation === 'tidak_layak'" class="w-4 h-4 mr-2" />
-                <Clock v-else class="w-4 h-4 mr-2" />
-                {{ dashboardData.evaluation.recommendation_label }}
+          <p class="text-xs text-[#263445] dark:text-slate-300 mt-3.5 leading-relaxed">
+            <strong>Ringkasan Sistem:</strong> {{ dashboardData.evaluation.recommendation_reason }}
+          </p>
+
+          <div class="mt-4 grid grid-cols-1 md:grid-cols-3 gap-3">
+            <div class="bg-[#F3F5F7] dark:bg-slate-800/60 p-3.5 rounded-md border border-[#E0E5EB] dark:border-slate-700">
+              <span class="text-[11px] font-semibold text-[#64748B] block">Status Anggaran</span>
+              <span class="text-xs font-bold mt-1 block" :class="dashboardData.evaluation.cost.status === 'hemat_atau_sesuai' ? 'text-emerald-700 dark:text-emerald-300' : 'text-red-600'">
+                {{ dashboardData.evaluation.cost.status_label }}
+              </span>
+              <span class="text-[11px] text-[#64748B] block mt-0.5 tabular-nums">
+                Realisasi: {{ formatRupiahShort(dashboardData.evaluation.cost.total_actual) }}
+              </span>
+            </div>
+
+            <div class="bg-[#F3F5F7] dark:bg-slate-800/60 p-3.5 rounded-md border border-[#E0E5EB] dark:border-slate-700">
+              <span class="text-[11px] font-semibold text-[#64748B] block">Respon Survei Pengunjung</span>
+              <span class="text-xs font-bold mt-1 block" :class="dashboardData.evaluation.survey.is_sufficient ? 'text-emerald-700 dark:text-emerald-300' : 'text-amber-700'">
+                {{ dashboardData.evaluation.survey.collected }} Responden ({{ dashboardData.evaluation.survey.is_sufficient ? 'Memadai' : 'Kurang' }})
+              </span>
+              <span class="text-[11px] text-[#64748B] block mt-0.5 tabular-nums">
+                Relevansi audiens: {{ dashboardData.evaluation.survey.relevance_pct ?? '-' }}%
+              </span>
+            </div>
+
+            <div class="bg-[#F3F5F7] dark:bg-slate-800/60 p-3.5 rounded-md border border-[#E0E5EB] dark:border-slate-700">
+              <span class="text-[11px] font-semibold text-[#64748B] block">Target {{ dashboardData.selected_event.goal_label }}</span>
+              <span class="text-xs font-bold mt-1 block" :class="dashboardData.evaluation.goal_result?.passed ? 'text-emerald-700 dark:text-emerald-300' : 'text-amber-700'">
+                {{ dashboardData.evaluation.goal_result?.passed ? 'Target Tercapai' : 'Belum Memenuhi Target' }}
+              </span>
+              <span class="text-[11px] text-[#64748B] block mt-0.5 truncate tabular-nums">
+                {{ dashboardData.selected_event.goal === 'sales' ? `Omzet: ${formatRupiahShort(dashboardData.evaluation.goal_result?.revenue)}` : 'Evaluasi survei & audiens' }}
               </span>
             </div>
           </div>
+        </div>
 
-          <!-- Alasan & Penjelasan Santun -->
-          <div class="mt-4">
-            <p class="text-sm font-medium leading-relaxed max-w-4xl opacity-90">
-              <strong>Penjelasan Sistem:</strong> {{ dashboardData.evaluation.recommendation_reason }}
-            </p>
+        <!-- TAB NAVIGASI RINCIAN -->
+        <div class="flex flex-wrap items-center gap-1 border-b border-[#E0E5EB] dark:border-slate-800">
+          <button
+            v-for="tab in [
+              { id: 'summary', label: '1. Ringkasan Acara', icon: FileText },
+              { id: 'finance', label: '2. Keuangan & Anggaran', icon: DollarSign },
+              { id: 'results', label: '3. Hasil & Survei QR', icon: Target },
+              { id: 'decision', label: '4. Keputusan & Verifikasi', icon: CheckCheck },
+            ]"
+            :key="tab.id"
+            @click="activeTab = tab.id as any"
+            class="px-4 py-2.5 text-xs font-semibold border-b-2 transition-colors flex items-center gap-2 cursor-pointer"
+            :class="activeTab === tab.id
+              ? 'border-[#E05A1E] text-[#203B5B] dark:text-white'
+              : 'border-transparent text-[#64748B] hover:text-[#263445] dark:hover:text-slate-200'"
+          >
+            <component :is="tab.icon" class="w-3.5 h-3.5" />
+            <span>{{ tab.label }}</span>
+          </button>
+        </div>
 
-            <!-- 3 Poin Cek Ringkas (Kondisi Anggaran, Audiens, Hasil Tujuan) -->
-            <div class="mt-4 grid grid-cols-1 md:grid-cols-3 gap-3">
-              <!-- Poin 1: Anggaran -->
-              <div class="bg-white/70 dark:bg-slate-900/50 backdrop-blur-xs p-3.5 rounded-xl border border-black/5 dark:border-white/5">
-                <span class="text-xs font-bold text-slate-500 dark:text-slate-400 block">Status Anggaran:</span>
-                <span class="text-sm font-bold mt-0.5 block" :class="dashboardData.evaluation.cost.status === 'hemat_atau_sesuai' ? 'text-emerald-700 dark:text-emerald-300' : 'text-rose-600'">
-                  {{ dashboardData.evaluation.cost.status_label }}
-                </span>
-                <span class="text-xs text-slate-500 block mt-0.5">
-                  Realisasi: {{ formatRupiahShort(dashboardData.evaluation.cost.total_actual) }}
-                </span>
+        <!-- TAB 1: RINGKASAN -->
+        <div v-if="activeTab === 'summary'" class="corp-surface p-5">
+          <h3 class="text-sm font-bold text-[#263445] dark:text-white mb-4 pb-3 border-b border-[#E0E5EB] dark:border-slate-800">
+            Informasi Lengkap Event: {{ dashboardData.selected_event.name }}
+          </h3>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 text-xs">
+            <div>
+              <span class="text-[11px] font-semibold text-[#64748B] uppercase block">Kode Resmi Event</span>
+              <span class="text-sm font-bold font-mono text-[#263445] dark:text-slate-100 mt-1 block">{{ dashboardData.selected_event.code }}</span>
+            </div>
+            <div>
+              <span class="text-[11px] font-semibold text-[#64748B] uppercase block">Cabang Pelaksana</span>
+              <span class="text-sm font-semibold text-[#263445] dark:text-slate-100 mt-1 block">{{ dashboardData.selected_event.branch?.name || '-' }} ({{ dashboardData.selected_event.branch?.city || '-' }})</span>
+            </div>
+            <div>
+              <span class="text-[11px] font-semibold text-[#64748B] uppercase block">Tanggal Acara</span>
+              <span class="text-sm font-semibold text-[#263445] dark:text-slate-100 mt-1 block tabular-nums">{{ dashboardData.selected_event.event_date_formatted }}</span>
+            </div>
+            <div>
+              <span class="text-[11px] font-semibold text-[#64748B] uppercase block">Penanggung Jawab (PIC)</span>
+              <span class="text-sm font-semibold text-[#263445] dark:text-slate-100 mt-1 block">{{ dashboardData.selected_event.pic_name || 'Tim Marketing Cabang' }}</span>
+            </div>
+            <div>
+              <span class="text-[11px] font-semibold text-[#64748B] uppercase block">Tujuan Pokok Kegiatan</span>
+              <div class="mt-1">
+                <CorpStatusBadge :label="dashboardData.selected_event.goal_label" variant="navy" />
               </div>
-
-              <!-- Poin 2: Respon Peserta -->
-              <div class="bg-white/70 dark:bg-slate-900/50 backdrop-blur-xs p-3.5 rounded-xl border border-black/5 dark:border-white/5">
-                <span class="text-xs font-bold text-slate-500 dark:text-slate-400 block">Respon Survei Pengunjung:</span>
-                <span class="text-sm font-bold mt-0.5 block" :class="dashboardData.evaluation.survey.is_sufficient ? 'text-emerald-700 dark:text-emerald-300' : 'text-amber-700'">
-                  {{ dashboardData.evaluation.survey.collected }} Responden Masuk
-                  <span class="text-xs font-normal">({{ dashboardData.evaluation.survey.is_sufficient ? 'Memadai' : 'Kurang' }})</span>
-                </span>
-                <span class="text-xs text-slate-500 block mt-0.5">
-                  Relevansi audiens: {{ dashboardData.evaluation.survey.relevance_pct ?? '-' }}%
-                </span>
-              </div>
-
-              <!-- Poin 3: Capaian Tujuan Utama -->
-              <div class="bg-white/70 dark:bg-slate-900/50 backdrop-blur-xs p-3.5 rounded-xl border border-black/5 dark:border-white/5">
-                <span class="text-xs font-bold text-slate-500 dark:text-slate-400 block">Target {{ dashboardData.selected_event.goal_label }}:</span>
-                <span class="text-sm font-bold mt-0.5 block" :class="dashboardData.evaluation.goal_result?.passed ? 'text-emerald-700 dark:text-emerald-300' : 'text-amber-700'">
-                  {{ dashboardData.evaluation.goal_result?.passed ? 'Target Berhasil Tercapai' : 'Belum Memenuhi Target' }}
-                </span>
-                <span class="text-xs text-slate-500 block mt-0.5 truncate">
-                  {{ dashboardData.selected_event.goal === 'sales' ? `Omzet: ${formatRupiahShort(dashboardData.evaluation.goal_result?.revenue)}` : 'Evaluasi survei & audiens' }}
-                </span>
+            </div>
+            <div>
+              <span class="text-[11px] font-semibold text-[#64748B] uppercase block">Status Verifikasi Marketing</span>
+              <div class="mt-1">
+                <CorpStatusBadge
+                  :label="dashboardData.selected_event.verification_status_label"
+                  :variant="
+                    dashboardData.selected_event.verification_status === 'terverifikasi'
+                      ? 'success'
+                      : dashboardData.selected_event.verification_status === 'belum_diperiksa'
+                      ? 'warning'
+                      : 'danger'
+                  "
+                />
               </div>
             </div>
           </div>
-        </div>
 
-        <!-- ===================================================================== -->
-        <!-- TAB NAVIGASI RINCIAN (RAMAH MATA, MUDAH DIKLIK, TIDAK BIKIN PUSING) -->
-        <!-- ===================================================================== -->
-        <div class="flex flex-wrap items-center gap-2 border-b-2 border-slate-200 dark:border-slate-700 pb-3">
-          <button
-            @click="activeTab = 'summary'"
-            :class="[
-              'text-sm px-4 py-2.5',
-              'rounded-xl font-bold transition flex items-center cursor-pointer',
-              activeTab === 'summary'
-                ? 'bg-[#E30613] text-white shadow-md'
-                : 'bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:bg-slate-50'
-            ]"
-          >
-            <FileText class="w-4 h-4 mr-2" />
-            <span>1. Ringkasan & Informasi Acara</span>
-          </button>
-
-          <button
-            @click="activeTab = 'finance'"
-            :class="[
-              'text-sm px-4 py-2.5',
-              'rounded-xl font-bold transition flex items-center cursor-pointer',
-              activeTab === 'finance'
-                ? 'bg-[#E30613] text-white shadow-md'
-                : 'bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:bg-slate-50'
-            ]"
-          >
-            <DollarSign class="w-4 h-4 mr-2" />
-            <span>2. Keuangan & Anggaran Biaya</span>
-          </button>
-
-          <button
-            @click="activeTab = 'results'"
-            :class="[
-              'text-sm px-4 py-2.5',
-              'rounded-xl font-bold transition flex items-center cursor-pointer',
-              activeTab === 'results'
-                ? 'bg-[#E30613] text-white shadow-md'
-                : 'bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:bg-slate-50'
-            ]"
-          >
-            <Target class="w-4 h-4 mr-2" />
-            <span>3. Hasil Acara & Survei Pengunjung</span>
-          </button>
-
-          <button
-            @click="activeTab = 'decision'"
-            :class="[
-              'text-sm px-4 py-2.5',
-              'rounded-xl font-bold transition flex items-center cursor-pointer',
-              activeTab === 'decision'
-                ? 'bg-[#E30613] text-white shadow-md'
-                : 'bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:bg-slate-50'
-            ]"
-          >
-            <CheckCheck class="w-4 h-4 mr-2" />
-            <span>4. Keputusan Direksi & Verifikasi</span>
-          </button>
-        </div>
-
-        <!-- ===================================================================== -->
-        <!-- TAB 1: RINGKASAN & INFORMASI ACARA -->
-        <!-- ===================================================================== -->
-        <div v-if="activeTab === 'summary'" class="space-y-5">
-          <!-- Card Informasi Profil Acara -->
-          <div class="bg-white dark:bg-slate-800 rounded-2xl p-6 border border-slate-200 dark:border-slate-700 shadow-sm">
-            <h3 class="text-base font-black text-slate-900 dark:text-slate-100 mb-4 pb-2 border-b border-slate-100 dark:border-slate-700">
-              Informasi Lengkap Event: {{ dashboardData.selected_event.name }}
-            </h3>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-              <div>
-                <span class="text-xs font-bold text-slate-400 block uppercase">Kode Resmi Event</span>
-                <span class="text-base font-bold text-slate-900 dark:text-slate-100 mt-1 block">
-                  {{ dashboardData.selected_event.code }}
-                </span>
-              </div>
-
-              <div>
-                <span class="text-xs font-bold text-slate-400 block uppercase">Cabang Pelaksana</span>
-                <span class="text-base font-bold text-slate-900 dark:text-slate-100 mt-1 block">
-                  {{ dashboardData.selected_event.branch?.name || '-' }} ({{ dashboardData.selected_event.branch?.city || '-' }})
-                </span>
-              </div>
-
-              <div>
-                <span class="text-xs font-bold text-slate-400 block uppercase">Tanggal Acara</span>
-                <span class="text-base font-bold text-slate-900 dark:text-slate-100 mt-1 block">
-                  {{ dashboardData.selected_event.event_date_formatted }}
-                </span>
-              </div>
-
-              <div>
-                <span class="text-xs font-bold text-slate-400 block uppercase">Penanggung Jawab (PIC)</span>
-                <span class="text-base font-bold text-slate-900 dark:text-slate-100 mt-1 block">
-                  {{ dashboardData.selected_event.pic_name || 'Tim Marketing Cabang' }}
-                </span>
-              </div>
-
-              <div>
-                <span class="text-xs font-bold text-slate-400 block uppercase">Tujuan Pokok Kegiatan</span>
-                <span class="inline-flex items-center px-3 py-1 rounded-lg text-xs font-bold bg-slate-100 dark:bg-slate-700 text-slate-800 dark:text-slate-200 mt-1">
-                  {{ dashboardData.selected_event.goal_label }}
-                </span>
-              </div>
-
-              <div>
-                <span class="text-xs font-bold text-slate-400 block uppercase">Status Verifikasi Marketing</span>
-                <span
-                  class="inline-flex items-center px-3 py-1 rounded-lg text-xs font-bold mt-1"
-                  :class="{
-                    'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300': dashboardData.selected_event.verification_status === 'terverifikasi',
-                    'bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300': dashboardData.selected_event.verification_status === 'belum_diperiksa',
-                    'bg-rose-100 text-rose-800 dark:bg-rose-950/60 dark:text-rose-300': dashboardData.selected_event.verification_status === 'perlu_koreksi',
-                  }"
-                >
-                  {{ dashboardData.selected_event.verification_status_label }}
-                </span>
-              </div>
-            </div>
-
-            <!-- Catatan Tindak Lanjut / Follow Ups Jika Ada -->
-            <div v-if="dashboardData.evaluation.flags.follow_ups?.length" class="mt-6 p-4 rounded-xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800 text-amber-900 dark:text-amber-200">
-              <h4 class="text-xs font-bold uppercase tracking-wider mb-2 flex items-center">
-                <AlertTriangle class="w-4 h-4 mr-1.5 text-amber-600" />
-                Catatan & Hal yang Perlu Diperhatikan:
-              </h4>
-              <ul class="space-y-1 text-xs">
-                <li v-for="(item, idx) in dashboardData.evaluation.flags.follow_ups" :key="idx" class="flex items-start space-x-2">
-                  <span class="font-bold">&bull;</span>
-                  <span>{{ item }}</span>
-                </li>
-              </ul>
-            </div>
+          <div v-if="dashboardData.evaluation.flags.follow_ups?.length" class="mt-5 p-4 rounded-md bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800 text-amber-900 dark:text-amber-200">
+            <h4 class="text-xs font-bold uppercase tracking-wider mb-1.5 flex items-center gap-1.5">
+              <AlertTriangle class="w-3.5 h-3.5 text-amber-600" />
+              Catatan &amp; Tindak Lanjut
+            </h4>
+            <ul class="space-y-1 text-xs list-disc list-inside">
+              <li v-for="(item, idx) in dashboardData.evaluation.flags.follow_ups" :key="idx">{{ item }}</li>
+            </ul>
           </div>
         </div>
 
-        <!-- ===================================================================== -->
-        <!-- TAB 2: KEUANGAN & ANGGARAN BIAYA (RENCANA VS NYATA) -->
-        <!-- ===================================================================== -->
-        <div v-if="activeTab === 'finance'" class="space-y-5">
-          <!-- Banner Perbandingan Besar: Budget Rencana vs Biaya Nyata -->
+        <!-- TAB 2: KEUANGAN -->
+        <div v-if="activeTab === 'finance'" class="space-y-4">
           <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-            <!-- Rencana Anggaran -->
-            <div class="bg-white dark:bg-slate-800 rounded-2xl p-5 border border-slate-200 dark:border-slate-700 shadow-sm">
-              <span class="text-xs font-bold text-slate-400 uppercase tracking-wider block">1. Total Rencana Anggaran</span>
-              <span class="text-2xl font-black text-slate-800 dark:text-slate-100 mt-2 block">
-                {{ formatRupiah(dashboardData.evaluation.cost.total_budget) }}
-              </span>
-              <p class="text-xs text-slate-500 mt-1">Gabungan proposal + anggaran tim cabang</p>
-            </div>
-
-            <!-- Realisasi Pengeluaran Nyata -->
-            <div class="bg-white dark:bg-slate-800 rounded-2xl p-5 border border-slate-200 dark:border-slate-700 shadow-sm">
-              <span class="text-xs font-bold text-slate-400 uppercase tracking-wider block">2. Total Pengeluaran Nyata</span>
-              <span class="text-2xl font-black text-blue-600 dark:text-blue-400 mt-2 block">
-                {{ formatRupiah(dashboardData.evaluation.cost.total_actual) }}
-              </span>
-              <p class="text-xs text-slate-500 mt-1">Biaya riil yang benar-benar dikeluarkan</p>
-            </div>
-
-            <!-- Selisih Hemat / Lebih -->
-            <div 
-              class="rounded-xl p-5 border shadow-xs"
-              :class="(dashboardData.evaluation.cost.budget_gap ?? 0) >= 0 
-                ? 'bg-emerald-50 dark:bg-emerald-950/30 border-emerald-300 dark:border-emerald-800' 
-                : 'bg-rose-50 dark:bg-rose-950/30 border-rose-300 dark:border-rose-800'"
-            >
-              <span class="text-xs font-bold uppercase tracking-wider block" :class="(dashboardData.evaluation.cost.budget_gap ?? 0) >= 0 ? 'text-emerald-800 dark:text-emerald-300' : 'text-rose-800 dark:text-rose-300'">
-                3. Selisih Anggaran
-              </span>
-              <span :class="['text-2xl font-black mt-2 block', (dashboardData.evaluation.cost.budget_gap ?? 0) >= 0 ? 'text-emerald-700 dark:text-emerald-300' : 'text-rose-700 dark:text-rose-300']">
-                {{ formatRupiah(dashboardData.evaluation.cost.budget_gap) }}
-              </span>
-              <p class="text-xs font-bold mt-1" :class="(dashboardData.evaluation.cost.budget_gap ?? 0) >= 0 ? 'text-emerald-700' : 'text-rose-700'">
-                {{ (dashboardData.evaluation.cost.budget_gap ?? 0) >= 0 ? 'Realisasi Anggaran Sesuai Rencana' : 'Realisasi Biaya Melebihi Anggaran' }}
-              </p>
-            </div>
+            <CorpKpiCard
+              label="Total Rencana Anggaran"
+              :value="formatRupiah(dashboardData.evaluation.cost.total_budget)"
+              context="Gabungan proposal + anggaran tim cabang"
+              accent="navy"
+            />
+            <CorpKpiCard
+              label="Total Pengeluaran Nyata"
+              :value="formatRupiah(dashboardData.evaluation.cost.total_actual)"
+              context="Biaya riil yang benar-benar dikeluarkan"
+              accent="orange"
+            />
+            <CorpKpiCard
+              label="Selisih Anggaran"
+              :value="formatRupiah(dashboardData.evaluation.cost.budget_gap)"
+              :context="(dashboardData.evaluation.cost.budget_gap ?? 0) >= 0 ? 'Realisasi sesuai rencana' : 'Realisasi melebihi anggaran'"
+              :accent="(dashboardData.evaluation.cost.budget_gap ?? 0) >= 0 ? 'success' : 'danger'"
+            />
           </div>
 
-          <!-- Tabel Rincian Biaya -->
-          <div class="bg-white dark:bg-slate-800 rounded-2xl p-6 border border-slate-200 dark:border-slate-700 shadow-sm">
-            <h3 class="text-base font-black text-slate-900 dark:text-slate-100 mb-4 pb-2 border-b border-slate-100 dark:border-slate-700">
+          <div class="corp-surface p-5">
+            <h3 class="text-sm font-bold text-[#263445] dark:text-white mb-4 pb-2.5 border-b border-[#E0E5EB] dark:border-slate-800">
               Rincian Pos Biaya Event
             </h3>
-
-            <div class="space-y-3">
-              <div class="flex justify-between items-center py-2.5 border-b border-slate-100 dark:border-slate-700/60">
+            <div class="divide-y divide-[#E0E5EB] dark:divide-slate-800 text-xs">
+              <div class="flex justify-between items-center py-3">
                 <div>
-                  <span class="font-bold text-slate-800 dark:text-slate-200 block">Biaya Proposal (Pihak Penyelenggara)</span>
-                  <span class="text-xs text-slate-400">Biaya sewa stan/booth, kepesertaan, dll. yang bersifat tetap</span>
+                  <span class="font-semibold text-[#263445] dark:text-slate-200 block">Biaya Proposal (Penyelenggara)</span>
+                  <span class="text-[#64748B]">Biaya sewa stan/booth atau kepesertaan tetap</span>
                 </div>
-                <span class="font-bold text-slate-900 dark:text-slate-100 text-sm">
-                  {{ formatRupiah(dashboardData.evaluation.cost.proposal_cost) }}
-                </span>
+                <span class="font-semibold tabular-nums">{{ formatRupiah(dashboardData.evaluation.cost.proposal_cost) }}</span>
               </div>
-
-              <div class="flex justify-between items-center py-2.5 border-b border-slate-100 dark:border-slate-700/60">
+              <div class="flex justify-between items-center py-3">
                 <div>
-                  <span class="font-bold text-slate-800 dark:text-slate-200 block">Rencana Budget Tim Cabang</span>
-                  <span class="text-xs text-slate-400">Rencana biaya akomodasi, konsumsi, dan operasional tim cabang</span>
+                  <span class="font-semibold text-[#263445] dark:text-slate-200 block">Rencana Budget Tim Cabang</span>
+                  <span class="text-[#64748B]">Rencana akomodasi, konsumsi, dan operasional</span>
                 </div>
-                <span class="font-bold text-slate-900 dark:text-slate-100 text-sm">
-                  {{ formatRupiah(dashboardData.evaluation.cost.team_budget) }}
-                </span>
+                <span class="font-semibold tabular-nums">{{ formatRupiah(dashboardData.evaluation.cost.team_budget) }}</span>
               </div>
-
-              <div class="flex justify-between items-center py-2.5 border-b border-slate-100 dark:border-slate-700/60">
+              <div class="flex justify-between items-center py-3">
                 <div>
-                  <span class="font-bold text-slate-800 dark:text-slate-200 block">Biaya Aktual Tim Cabang (Realisasi)</span>
-                  <span class="text-xs text-slate-400">Biaya riil di lapangan berdasarkan nota dan kuitansi laporan</span>
+                  <span class="font-semibold text-[#263445] dark:text-slate-200 block">Biaya Aktual Tim Cabang (Realisasi)</span>
+                  <span class="text-[#64748B]">Berdasarkan nota dan kuitansi laporan</span>
                 </div>
-                <span class="font-bold text-blue-600 dark:text-blue-400 text-sm">
-                  {{ formatRupiah(dashboardData.evaluation.cost.actual_team_cost) }}
-                </span>
+                <span class="font-semibold text-[#203B5B] dark:text-slate-200 tabular-nums">{{ formatRupiah(dashboardData.evaluation.cost.actual_team_cost) }}</span>
               </div>
-
-              <div class="flex justify-between items-center py-3 bg-slate-50 dark:bg-slate-900/50 px-4 rounded-xl mt-2">
-                <span class="font-black text-slate-900 dark:text-slate-100">
-                  Total Biaya Keseluruhan yang Dikeluarkan
-                </span>
-                <span class="font-black text-slate-900 dark:text-slate-100 text-base">
-                  {{ formatRupiah(dashboardData.evaluation.cost.total_actual) }}
-                </span>
+              <div class="flex justify-between items-center py-3 bg-[#F3F5F7] dark:bg-slate-800/60 px-3 rounded-md mt-2">
+                <span class="font-bold text-[#263445] dark:text-white">Total Biaya Keseluruhan</span>
+                <span class="font-bold text-sm tabular-nums">{{ formatRupiah(dashboardData.evaluation.cost.total_actual) }}</span>
               </div>
             </div>
           </div>
         </div>
 
-        <!-- ===================================================================== -->
-        <!-- TAB 3: HASIL ACARA, OMZET & SURVEI PENGUNJUNG -->
-        <!-- ===================================================================== -->
-        <div v-if="activeTab === 'results'" class="space-y-5">
-          <!-- Hasil Penjualan / Tujuan Acara -->
-          <div class="bg-white dark:bg-slate-800 rounded-2xl p-6 border border-slate-200 dark:border-slate-700 shadow-sm">
-            <div class="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-700 mb-4">
+        <!-- TAB 3: HASIL & QR SURVEI -->
+        <div v-if="activeTab === 'results'" class="space-y-4">
+          <div class="corp-surface p-5">
+            <div class="flex items-center justify-between pb-3 border-b border-[#E0E5EB] dark:border-slate-800 mb-4">
               <div>
-                <span class="text-xs font-bold text-slate-400 uppercase tracking-wider block">Tujuan Utama</span>
-                <h3 class="text-base font-black text-slate-900 dark:text-slate-100">
-                  Capaian Target: {{ dashboardData.selected_event.goal_label }}
-                </h3>
+                <span class="text-[11px] font-semibold text-[#64748B] uppercase block">Tujuan Utama</span>
+                <h3 class="text-sm font-bold text-[#263445] dark:text-white">Capaian Target: {{ dashboardData.selected_event.goal_label }}</h3>
               </div>
-              <span
+              <CorpStatusBadge
                 v-if="dashboardData.evaluation.goal_result?.passed !== undefined"
-                class="px-3 py-1 rounded-xl text-xs font-bold uppercase tracking-wide"
-                :class="dashboardData.evaluation.goal_result.passed ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300' : 'bg-rose-100 text-rose-800 dark:bg-rose-950/60 dark:text-rose-300'"
-              >
-                {{ dashboardData.evaluation.goal_result.passed ? 'Target Tercapai' : 'Target Belum Tercapai' }}
-              </span>
+                :label="dashboardData.evaluation.goal_result.passed ? 'Target Tercapai' : 'Target Belum Tercapai'"
+                :variant="dashboardData.evaluation.goal_result.passed ? 'success' : 'danger'"
+              />
             </div>
 
-            <!-- Jika Tujuannya: SALES / PENJUALAN -->
             <div v-if="dashboardData.selected_event.goal === 'sales'" class="grid grid-cols-1 md:grid-cols-3 gap-4">
-              <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-900/50 border border-slate-200 dark:border-slate-700">
-                <span class="text-xs font-bold text-slate-400 block">Omzet Penjualan (H+90)</span>
-                <span class="text-xl font-black text-slate-900 dark:text-slate-100 mt-1 block">
-                  {{ formatRupiah(dashboardData.evaluation.goal_result?.revenue) }}
-                </span>
-                <span class="text-xs text-slate-500 mt-0.5 block">Disertai bukti faktur sah</span>
-              </div>
-
-              <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-900/50 border border-slate-200 dark:border-slate-700">
-                <span class="text-xs font-bold text-slate-400 block">Rasio Omzet / Biaya Proposal</span>
-                <span class="text-xl font-black mt-1 block" :class="(dashboardData.evaluation.goal_result?.ratio ?? 0) >= 10 ? 'text-emerald-600' : 'text-amber-600'">
-                  {{ dashboardData.evaluation.goal_result?.ratio !== null && dashboardData.evaluation.goal_result?.ratio !== undefined ? `${dashboardData.evaluation.goal_result.ratio}x Lipat` : 'Menunggu H+90' }}
-                </span>
-                <span class="text-xs text-slate-500 mt-0.5 block">Standar target Kencana: Minimal 10.0x</span>
-              </div>
-
-              <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-900/50 border border-slate-200 dark:border-slate-700">
-                <span class="text-xs font-bold text-slate-400 block">Jumlah Kontak Calon Pembeli (Leads)</span>
-                <span class="text-xl font-black text-slate-900 dark:text-slate-100 mt-1 block">
-                  {{ dashboardData.selected_event.report?.valid_leads ?? '-' }} Kontak Valid
-                </span>
-                <span class="text-xs text-slate-500 mt-0.5 block">Data calon pembeli pasca-event</span>
-              </div>
+              <CorpKpiCard
+                label="Omzet Penjualan (H+90)"
+                :value="formatRupiah(dashboardData.evaluation.goal_result?.revenue)"
+                context="Disertai bukti faktur sah"
+                accent="navy"
+              />
+              <CorpKpiCard
+                label="Rasio Omzet / Biaya Proposal"
+                :value="dashboardData.evaluation.goal_result?.ratio !== null && dashboardData.evaluation.goal_result?.ratio !== undefined ? `${dashboardData.evaluation.goal_result.ratio}x` : 'Menunggu H+90'"
+                context="Standar target Kencana: minimal 10.0x"
+                :accent="(dashboardData.evaluation.goal_result?.ratio ?? 0) >= 10 ? 'success' : 'warning'"
+              />
+              <CorpKpiCard
+                label="Kontak Calon Pembeli (Leads)"
+                :value="dashboardData.selected_event.report?.valid_leads ?? '-'"
+                unit="kontak valid"
+                context="Data calon pembeli pasca-event"
+              />
             </div>
 
-            <!-- Jika Tujuannya: AWARENESS / BRANDING -->
             <div v-else-if="dashboardData.selected_event.goal === 'awareness'" class="grid grid-cols-1 md:grid-cols-3 gap-4">
-              <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-900/50 border border-slate-200 dark:border-slate-700">
-                <span class="text-xs font-bold text-slate-400 block">Tingkat Ingatan Merek Kencana</span>
-                <span class="text-xl font-black mt-1 block" :class="(dashboardData.evaluation.goal_result?.recall_pct ?? 0) >= 50 ? 'text-emerald-600' : 'text-amber-600'">
-                  {{ dashboardData.evaluation.goal_result?.recall_pct !== null && dashboardData.evaluation.goal_result?.recall_pct !== undefined ? `${dashboardData.evaluation.goal_result.recall_pct}%` : 'Data Belum Cukup' }}
-                </span>
-                <span class="text-xs text-slate-500 mt-0.5 block">Target minimal: 50% peserta ingat</span>
-              </div>
-
-              <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-900/50 border border-slate-200 dark:border-slate-700">
-                <span class="text-xs font-bold text-slate-400 block">Kenaikan Persepsi Kualitas</span>
-                <span class="text-xl font-black mt-1 block" :class="(dashboardData.evaluation.goal_result?.avg_uplift ?? 0) >= 0.5 ? 'text-emerald-600' : 'text-amber-600'">
-                  {{ dashboardData.evaluation.goal_result?.avg_uplift !== null && dashboardData.evaluation.goal_result?.avg_uplift !== undefined ? `+${dashboardData.evaluation.goal_result.avg_uplift} Poin` : 'Data Belum Cukup' }}
-                </span>
-                <span class="text-xs text-slate-500 mt-0.5 block">Target: Minimal naik +0.5 poin</span>
-              </div>
-
-              <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-900/50 border border-slate-200 dark:border-slate-700">
-                <span class="text-xs font-bold text-slate-400 block">Responden Menyebut Kencana</span>
-                <span class="text-xl font-black text-slate-900 dark:text-slate-100 mt-1 block">
-                  {{ dashboardData.evaluation.goal_result?.kencana_count ?? 0 }} Orang
-                </span>
-                <span class="text-xs text-slate-500 mt-0.5 block">Menyebut spontan tanpa dipandu</span>
-              </div>
+              <CorpKpiCard
+                label="Ingatan Merek Kencana"
+                :value="dashboardData.evaluation.goal_result?.recall_pct !== null && dashboardData.evaluation.goal_result?.recall_pct !== undefined ? `${dashboardData.evaluation.goal_result.recall_pct}%` : 'Belum Cukup'"
+                context="Target minimal: 50% peserta ingat"
+                :accent="(dashboardData.evaluation.goal_result?.recall_pct ?? 0) >= 50 ? 'success' : 'warning'"
+              />
+              <CorpKpiCard
+                label="Kenaikan Persepsi Kualitas"
+                :value="dashboardData.evaluation.goal_result?.avg_uplift !== null && dashboardData.evaluation.goal_result?.avg_uplift !== undefined ? `+${dashboardData.evaluation.goal_result.avg_uplift}` : 'Belum Cukup'"
+                unit="poin"
+                context="Target minimal naik +0.5 poin"
+                :accent="(dashboardData.evaluation.goal_result?.avg_uplift ?? 0) >= 0.5 ? 'success' : 'warning'"
+              />
+              <CorpKpiCard
+                label="Responden Menyebut Kencana"
+                :value="dashboardData.evaluation.goal_result?.kencana_count ?? 0"
+                unit="orang"
+                context="Menyebut spontan tanpa dipandu"
+              />
             </div>
 
-            <!-- Jika Tujuannya: RELATIONSHIP / KEMITRAAN -->
             <div v-else class="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-900/50 border border-slate-200 dark:border-slate-700">
-                <span class="text-xs font-bold text-slate-400 block">Jumlah Mitra/Pelanggan Hadir</span>
-                <span class="text-xl font-black mt-1 block" :class="(dashboardData.evaluation.goal_result?.partner_count ?? 0) >= 5 ? 'text-emerald-600' : 'text-amber-600'">
-                  {{ dashboardData.evaluation.goal_result?.partner_count ?? 0 }} Orang
-                </span>
-                <span class="text-xs text-slate-500 mt-0.5 block">Target minimal: 5 partner kunci</span>
-              </div>
-
-              <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-900/50 border border-slate-200 dark:border-slate-700">
-                <span class="text-xs font-bold text-slate-400 block">Rata-rata Skor Hubungan Kemitraan</span>
-                <span class="text-xl font-black mt-1 block" :class="(dashboardData.evaluation.goal_result?.avg_relationship_score ?? 0) >= 4.0 ? 'text-emerald-600' : 'text-amber-600'">
-                  {{ dashboardData.evaluation.goal_result?.avg_relationship_score !== null && dashboardData.evaluation.goal_result?.avg_relationship_score !== undefined ? `${dashboardData.evaluation.goal_result.avg_relationship_score} / 5.0` : 'Data Belum Cukup' }}
-                </span>
-                <span class="text-xs text-slate-500 mt-0.5 block">Target minimal: 4.0 dari 5.0</span>
-              </div>
+              <CorpKpiCard
+                label="Mitra / Pelanggan Hadir"
+                :value="dashboardData.evaluation.goal_result?.partner_count ?? 0"
+                unit="orang"
+                context="Target minimal: 5 partner kunci"
+                :accent="(dashboardData.evaluation.goal_result?.partner_count ?? 0) >= 5 ? 'success' : 'warning'"
+              />
+              <CorpKpiCard
+                label="Skor Hubungan Kemitraan"
+                :value="dashboardData.evaluation.goal_result?.avg_relationship_score !== null && dashboardData.evaluation.goal_result?.avg_relationship_score !== undefined ? `${dashboardData.evaluation.goal_result.avg_relationship_score} / 5.0` : 'Belum Cukup'"
+                context="Target minimal: 4.0 dari 5.0"
+                :accent="(dashboardData.evaluation.goal_result?.avg_relationship_score ?? 0) >= 4.0 ? 'success' : 'warning'"
+              />
             </div>
           </div>
 
-          <!-- Bagian Tautan & QR Code Survei Peserta (Bisa Dilihat & Diunduh Mudah) -->
-          <div class="bg-white dark:bg-slate-800 rounded-2xl p-6 border border-slate-200 dark:border-slate-700 shadow-sm">
-            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+          <div class="corp-surface p-5">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
               <div>
-                <span class="text-xs font-bold uppercase tracking-wider text-[#E30613] bg-red-50 dark:bg-red-950/40 px-3 py-1 rounded-lg">
-                  Tautan & QR Code Survei Peserta
+                <span class="text-[11px] font-semibold uppercase tracking-wider text-[#203B5B] dark:text-slate-300">
+                  Tautan &amp; QR Code Survei Peserta
                 </span>
-                <h4 class="text-base font-black text-slate-900 dark:text-slate-100 mt-2">
+                <h4 class="text-sm font-bold text-[#263445] dark:text-white mt-0.5">
                   Kuesioner Digital Pengunjung Event
                 </h4>
-                <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 max-w-xl">
-                  Gunakan QR code atau link ini untuk dipasang di meja registrasi, banner, atau dibagikan ke pengunjung agar mereka mengisi survei.
+                <p class="text-xs text-[#64748B] mt-1 max-w-xl">
+                  Pasang QR code pada meja registrasi atau materi acara untuk merekam respon peserta.
                 </p>
-                <div class="mt-2 text-xs font-mono font-bold text-slate-700 dark:text-slate-300 bg-slate-100 dark:bg-slate-900 p-2.5 rounded-xl break-all">
+                <div class="mt-2.5 text-xs font-mono text-[#263445] dark:text-slate-300 bg-[#F3F5F7] dark:bg-slate-800 px-3 py-2 rounded-md border border-[#E0E5EB] dark:border-slate-700 break-all">
                   {{ dashboardData.selected_event.survey_url || `https://kencanaindonesia.co.id/event/survei/${dashboardData.selected_event.slug || dashboardData.selected_event.survey_token}` }}
                 </div>
               </div>
 
-              <!-- Tombol-tombol Tautan & QR -->
-              <div class="flex flex-wrap items-center gap-2.5 shrink-0">
-                <button
-                  @click="showSurveyPreviewModal = true"
-                  class="px-4 py-2.5 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white shadow-xs transition flex items-center cursor-pointer"
-                  title="Lihat daftar responden survei yang sudah masuk"
-                >
-                  <Eye class="w-4 h-4 mr-2" />
-                  <span>Pratinjau Hasil Survei</span>
+              <div class="flex flex-wrap items-center gap-2 shrink-0">
+                <button @click="showSurveyPreviewModal = true" class="corp-btn-navy">
+                  <Eye class="w-3.5 h-3.5" />
+                  <span>Pratinjau Hasil</span>
                 </button>
-
                 <button
                   @click="copySurveyUrl(dashboardData.selected_event.survey_url || `https://kencanaindonesia.co.id/event/survei/${dashboardData.selected_event.slug || dashboardData.selected_event.survey_token}`)"
-                  class="px-4 py-2.5 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-700 text-slate-800 dark:text-slate-200 hover:bg-slate-200 transition flex items-center cursor-pointer"
+                  class="corp-btn-secondary"
                 >
-                  <Check v-if="copiedLink" class="w-4 h-4 mr-2 text-emerald-600" />
-                  <Copy v-else class="w-4 h-4 mr-2 text-slate-500" />
-                  <span>{{ copiedLink ? 'Tautan Tersalin!' : 'Salin Tautan' }}</span>
+                  <Check v-if="copiedLink" class="w-3.5 h-3.5 text-emerald-600" />
+                  <Copy v-else class="w-3.5 h-3.5" />
+                  <span>{{ copiedLink ? 'Tersalin' : 'Salin Link' }}</span>
                 </button>
-
                 <a
                   :href="dashboardData.selected_event.survey_url || `https://kencanaindonesia.co.id/event/survei/${dashboardData.selected_event.slug || dashboardData.selected_event.survey_token}`"
                   target="_blank"
-                  class="px-4 py-2.5 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-700 text-slate-800 dark:text-slate-200 hover:bg-slate-200 transition flex items-center"
+                  class="corp-btn-secondary"
                 >
-                  <ExternalLink class="w-4 h-4 mr-2 text-slate-500" />
-                  <span>Buka Form Survei</span>
+                  <ExternalLink class="w-3.5 h-3.5" />
+                  <span>Buka Form</span>
                 </a>
-
                 <button
                   @click="showQrModal(dashboardData.selected_event.survey_url || `https://kencanaindonesia.co.id/event/survei/${dashboardData.selected_event.slug || dashboardData.selected_event.survey_token}`)"
-                  class="px-4 py-2.5 rounded-xl text-xs font-bold bg-indigo-50 dark:bg-indigo-950/40 text-indigo-700 dark:text-indigo-300 border border-indigo-200 hover:bg-indigo-100 transition flex items-center cursor-pointer"
+                  class="corp-btn-secondary"
                 >
-                  <QrCode class="w-4 h-4 mr-2 text-indigo-600" />
-                  <span>Lihat Gambar QR</span>
+                  <QrCode class="w-3.5 h-3.5" />
+                  <span>Lihat QR</span>
                 </button>
-
                 <button
                   @click="downloadQrCode(dashboardData.selected_event.survey_url || `https://kencanaindonesia.co.id/event/survei/${dashboardData.selected_event.slug || dashboardData.selected_event.survey_token}`, dashboardData.selected_event.code)"
-                  class="px-4 py-2.5 rounded-xl text-xs font-bold bg-[#E30613] hover:bg-red-700 text-white shadow-xs transition flex items-center cursor-pointer"
+                  class="corp-btn-primary"
                 >
-                  <Download class="w-4 h-4 mr-2" />
-                  <span>Unduh Gambar QR</span>
+                  <Download class="w-3.5 h-3.5" />
+                  <span>Unduh QR</span>
                 </button>
               </div>
             </div>
           </div>
         </div>
 
-        <!-- ===================================================================== -->
-        <!-- TAB 4: KEPUTUSAN DIREKSI & VERIFIKASI MARKETING -->
-        <!-- ===================================================================== -->
-        <div v-if="activeTab === 'decision'" class="space-y-6">
-          
-          <!-- Formulir Keputusan Resmi Direksi -->
-          <div class="bg-white dark:bg-slate-800 rounded-2xl p-6 border-2 border-slate-200 dark:border-slate-700 shadow-sm">
-            <div class="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-700 mb-4">
+        <!-- TAB 4: KEPUTUSAN & VERIFIKASI -->
+        <div v-if="activeTab === 'decision'" class="space-y-4">
+          <div class="corp-surface p-5">
+            <div class="flex items-center justify-between pb-3 border-b border-[#E0E5EB] dark:border-slate-800 mb-4">
               <div>
-                <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Keputusan Manajemen Puncak</span>
-                <h3 class="text-base font-black text-slate-900 dark:text-slate-100">
-                  Persetujuan & Catatan Keputusan Direksi
-                </h3>
-                <p class="text-xs text-slate-500 mt-0.5">
-                  Keputusan resmi oleh pimpinan berwenang untuk menentukan keikutsertaan event cabang berikutnya.
-                </p>
+                <span class="text-[11px] font-semibold uppercase tracking-wider text-[#64748B]">Keputusan Manajemen Puncak</span>
+                <h3 class="text-sm font-bold text-[#263445] dark:text-white">Persetujuan &amp; Catatan Keputusan Direksi</h3>
               </div>
-              <span
-                v-if="!canDecide"
-                class="px-3 py-1.5 rounded-xl text-xs bg-slate-100 dark:bg-slate-700 text-slate-500 font-bold"
-              >
-                Mode Hanya Lihat (Hak Akses Direksi)
-              </span>
+              <CorpStatusBadge v-if="!canDecide" label="Hanya Lihat" variant="neutral" />
             </div>
 
-            <form @submit.prevent="handleSaveDecision" class="space-y-5">
-              <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+            <form @submit.prevent="handleSaveDecision" class="space-y-4 text-xs">
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
                 <div>
-                  <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-2">
-                    Keputusan Akhir Direksi
-                  </label>
-                  <select
-                    v-model="directorDecision"
-                    :disabled="!canDecide || savingDecision"
-                    class="w-full px-4 py-3 text-sm font-semibold bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl focus:ring-2 focus:ring-[#E30613] disabled:opacity-60 cursor-pointer"
-                  >
+                  <label class="block font-semibold text-[#263445] dark:text-slate-300 mb-1.5">Keputusan Akhir Direksi</label>
+                  <select v-model="directorDecision" :disabled="!canDecide || savingDecision" class="corp-select w-full disabled:opacity-60">
                     <option value="">Belum Ada Keputusan</option>
                     <option value="Disetujui untuk Diikuti Kembali">Disetujui untuk Diikuti Kembali</option>
                     <option value="Tidak Disetujui / Ditolak">Tidak Disetujui / Ditolak</option>
                     <option value="Dalam Pertimbangan / Evaluasi Lanjutan">Dalam Pertimbangan / Evaluasi Lanjutan</option>
                   </select>
                 </div>
-
                 <div class="md:col-span-2">
-                  <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-2">
-                    Catatan & Arahan Khusus Direksi
-                  </label>
+                  <label class="block font-semibold text-[#263445] dark:text-slate-300 mb-1.5">Catatan &amp; Arahan Khusus Direksi</label>
                   <input
                     v-model="directorNote"
                     type="text"
-                    placeholder="Contoh: 'Tahun depan perluas stan dan tambah brosur genteng metal...'"
+                    placeholder="Contoh: Tahun depan perluas stan dan tambah brosur produk..."
                     :disabled="!canDecide || savingDecision"
-                    class="w-full px-4 py-3 text-sm bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl focus:ring-2 focus:ring-[#E30613] disabled:opacity-60"
+                    class="corp-input disabled:opacity-60"
                   />
                 </div>
               </div>
-
-              <div v-if="canDecide" class="flex justify-end pt-2">
-                <button
-                  type="submit"
-                  :disabled="savingDecision || !directorDecision"
-                  class="px-6 py-3 rounded-xl text-sm font-bold bg-[#E30613] hover:bg-red-700 text-white shadow-md transition disabled:opacity-50 cursor-pointer"
-                >
-                  {{ savingDecision ? 'Sedang Menyimpan...' : 'Simpan Keputusan Direksi' }}
+              <div v-if="canDecide" class="flex justify-end">
+                <button type="submit" :disabled="savingDecision || !directorDecision" class="corp-btn-primary">
+                  {{ savingDecision ? 'Menyimpan...' : 'Simpan Keputusan Direksi' }}
                 </button>
               </div>
             </form>
           </div>
 
-          <!-- Formulir Verifikasi Tim Marketing -->
-          <div v-if="canVerify" class="bg-white dark:bg-slate-800 rounded-2xl p-6 border-2 border-slate-200 dark:border-slate-700 shadow-sm">
-            <div class="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-700 mb-4">
+          <div v-if="canVerify" class="corp-surface p-5">
+            <div class="flex items-center justify-between pb-3 border-b border-[#E0E5EB] dark:border-slate-800 mb-4">
               <div>
-                <span class="text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">Verifikasi Dokumen</span>
-                <h3 class="text-base font-black text-slate-900 dark:text-slate-100">
-                  Pemeriksaan Berkas & Verifikasi Data Marketing
-                </h3>
-                <p class="text-xs text-slate-500 mt-0.5">
-                  Validasi laporan kehadiran, bukti kuitansi tim cabang, dan nota penjualan.
-                </p>
+                <span class="text-[11px] font-semibold uppercase tracking-wider text-[#64748B]">Verifikasi Dokumen</span>
+                <h3 class="text-sm font-bold text-[#263445] dark:text-white">Pemeriksaan Berkas &amp; Verifikasi Marketing</h3>
               </div>
-              <span class="px-3 py-1.5 rounded-xl text-xs bg-indigo-100 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 font-bold">
-                Akses Marketing / Admin
-              </span>
+              <CorpStatusBadge label="Marketing / Admin" variant="navy" />
             </div>
 
-            <form @submit.prevent="handleSaveVerification" class="space-y-5">
-              <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+            <form @submit.prevent="handleSaveVerification" class="space-y-4 text-xs">
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
                 <div>
-                  <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-2">
-                    Status Verifikasi
-                  </label>
-                  <select
-                    v-model="verificationStatus"
-                    :disabled="savingVerification"
-                    class="w-full px-4 py-3 text-sm font-semibold bg-slate-50 dark:bg-slate-900 border-2 border-slate-300 dark:border-slate-700 rounded-xl focus:ring-2 focus:ring-[#E30613] cursor-pointer"
-                  >
+                  <label class="block font-semibold text-[#263445] dark:text-slate-300 mb-1.5">Status Verifikasi</label>
+                  <select v-model="verificationStatus" :disabled="savingVerification" class="corp-select w-full">
                     <option value="belum_diperiksa">Belum Diperiksa</option>
                     <option value="perlu_koreksi">Perlu Koreksi dari Cabang</option>
-                    <option value="terverifikasi">Sudah Lengkap & Terverifikasi</option>
+                    <option value="terverifikasi">Sudah Lengkap &amp; Terverifikasi</option>
                   </select>
                 </div>
-
                 <div class="md:col-span-2">
-                  <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-2">
-                    Catatan Verifikasi untuk Cabang
-                  </label>
+                  <label class="block font-semibold text-[#263445] dark:text-slate-300 mb-1.5">Catatan Verifikasi untuk Cabang</label>
                   <input
                     v-model="verificationNote"
                     type="text"
-                    placeholder="Contoh: 'Bukti faktur penjualan sudah sesuai, laporan disetujui...'"
+                    placeholder="Contoh: Bukti faktur penjualan sudah sesuai, laporan disetujui..."
                     :disabled="savingVerification"
-                    class="w-full px-4 py-3 text-sm bg-slate-50 dark:bg-slate-900 border-2 border-slate-300 dark:border-slate-700 rounded-xl focus:ring-2 focus:ring-[#E30613]"
+                    class="corp-input"
                   />
                 </div>
               </div>
-
-              <div class="flex justify-end pt-2">
-                <button
-                  type="submit"
-                  :disabled="savingVerification"
-                  class="px-6 py-3 rounded-xl text-sm font-bold bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 hover:bg-slate-800 transition disabled:opacity-50 cursor-pointer shadow-sm"
-                >
-                  {{ savingVerification ? 'Sedang Menyimpan...' : 'Perbarui Status Verifikasi' }}
+              <div class="flex justify-end">
+                <button type="submit" :disabled="savingVerification" class="corp-btn-navy">
+                  {{ savingVerification ? 'Menyimpan...' : 'Perbarui Status Verifikasi' }}
                 </button>
               </div>
             </form>
           </div>
         </div>
-
       </template>
 
-      <!-- ========================================================================= -->
-      <!-- TABEL DAFTAR 10 EVENT TERAKHIR (LEGA, BERSIH, RAMAH MATA) -->
-      <!-- ========================================================================= -->
-      <div class="bg-white dark:bg-slate-800 rounded-2xl p-6 border border-slate-200 dark:border-slate-700 shadow-sm">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
+      <!-- TABEL 10 EVENT TERBARU -->
+      <div class="corp-surface overflow-hidden">
+        <div class="corp-panel-header">
           <div>
-            <h3 class="text-lg font-black text-slate-900 dark:text-slate-100">
-              Daftar 10 Event Terbaru
-            </h3>
-            <p class="text-xs text-slate-500">Klik tombol "Tinjau Event" pada baris yang diinginkan untuk melihat evaluasi</p>
+            <h3 class="text-sm font-bold text-[#263445] dark:text-white">Daftar 10 Event Terbaru</h3>
+            <p class="text-[11px] text-[#64748B]">Klik baris atau tombol Tinjau untuk melihat evaluasi event.</p>
           </div>
-          <button
-            @click="router.push('/events')"
-            class="text-xs font-bold text-[#E30613] hover:underline flex items-center"
-          >
-            <span>Buka Seluruh Master Data Event</span>
-            <ChevronRight class="w-4 h-4 ml-1" />
+          <button @click="router.push('/events')" class="text-xs font-semibold text-[#203B5B] hover:text-[#E05A1E] flex items-center gap-1 cursor-pointer">
+            <span>Seluruh Master Data Event</span>
+            <ChevronRight class="w-3.5 h-3.5" />
           </button>
         </div>
 
         <div class="overflow-x-auto">
-          <table class="w-full text-left">
-            <thead class="bg-slate-100 dark:bg-slate-900/60 text-slate-600 dark:text-slate-400 uppercase tracking-wider text-xs font-bold">
+          <table class="w-full text-left text-xs">
+            <thead class="corp-table-head">
               <tr>
-                <th class="py-3 px-4">Kode Event</th>
+                <th class="py-3 px-4">Kode</th>
                 <th class="py-3 px-4">Nama Acara</th>
                 <th class="py-3 px-4">Tanggal</th>
                 <th class="py-3 px-4">Cabang</th>
                 <th class="py-3 px-4">Tujuan</th>
-                <th class="py-3 px-4">Status Verifikasi</th>
+                <th class="py-3 px-4">Verifikasi</th>
                 <th class="py-3 px-4">Kelayakan</th>
                 <th class="py-3 px-4 text-center">Aksi</th>
               </tr>
             </thead>
-            <tbody class="divide-y divide-slate-100 dark:divide-slate-800 text-xs">
+            <tbody class="divide-y divide-[#E0E5EB] dark:divide-slate-800">
               <tr
                 v-for="evt in dashboardData.recent_events"
                 :key="evt.id"
-                class="hover:bg-slate-50 dark:hover:bg-slate-700/50 transition cursor-pointer"
-                :class="selectedEventId === evt.id ? 'bg-red-50/70 dark:bg-red-950/30' : ''"
+                class="hover:bg-[#F3F5F7]/70 dark:hover:bg-slate-800/40 transition-colors cursor-pointer"
+                :class="selectedEventId === evt.id ? 'bg-[#F3F5F7] dark:bg-slate-800/60' : ''"
                 @click="selectEvent(evt.id)"
               >
-                <td class="py-3.5 px-4 font-bold text-slate-900 dark:text-slate-100">{{ evt.code }}</td>
-                <td class="py-3.5 px-4 font-bold text-slate-800 dark:text-slate-200">{{ evt.name }}</td>
-                <td class="py-3.5 px-4 text-slate-600 dark:text-slate-400 whitespace-nowrap">{{ evt.event_date_formatted }}</td>
-                <td class="py-3.5 px-4 text-slate-600 dark:text-slate-400">{{ evt.branch_name }}</td>
-                <td class="py-3.5 px-4">
-                  <span class="px-2.5 py-1 rounded-md text-[11px] font-bold bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-300">
-                    {{ evt.goal_label }}
-                  </span>
+                <td class="py-3 px-4 font-mono font-semibold text-[#203B5B] dark:text-slate-200">{{ evt.code }}</td>
+                <td class="py-3 px-4 font-semibold text-[#263445] dark:text-white">{{ evt.name }}</td>
+                <td class="py-3 px-4 text-[#64748B] whitespace-nowrap tabular-nums">{{ evt.event_date_formatted }}</td>
+                <td class="py-3 px-4 text-[#64748B]">{{ evt.branch_name }}</td>
+                <td class="py-3 px-4"><CorpStatusBadge :label="evt.goal_label" variant="neutral" /></td>
+                <td class="py-3 px-4">
+                  <CorpStatusBadge
+                    :label="evt.verification_status_label"
+                    :variant="evt.verification_status === 'terverifikasi' ? 'success' : evt.verification_status === 'belum_diperiksa' ? 'warning' : 'danger'"
+                  />
                 </td>
-                <td class="py-3.5 px-4">
-                  <span
-                    class="px-2.5 py-1 rounded-md text-[11px] font-bold"
-                    :class="{
-                      'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300': evt.verification_status === 'terverifikasi',
-                      'bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300': evt.verification_status === 'belum_diperiksa',
-                      'bg-rose-100 text-rose-800 dark:bg-rose-950/60 dark:text-rose-300': evt.verification_status === 'perlu_koreksi',
-                    }"
-                  >
-                    {{ evt.verification_status_label }}
-                  </span>
+                <td class="py-3 px-4">
+                  <CorpStatusBadge
+                    :label="evt.recommendation_label"
+                    :variant="evt.recommendation === 'layak_diikuti_lagi' ? 'success' : evt.recommendation === 'perlu_evaluasi' ? 'warning' : evt.recommendation === 'tidak_layak' ? 'danger' : 'neutral'"
+                  />
                 </td>
-                <td class="py-3.5 px-4">
-                  <span
-                    class="px-2.5 py-1 rounded-md text-[11px] font-bold"
-                    :class="{
-                      'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300': evt.recommendation === 'layak_diikuti_lagi',
-                      'bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300': evt.recommendation === 'perlu_evaluasi',
-                      'bg-rose-100 text-rose-800 dark:bg-rose-950/60 dark:text-rose-300': evt.recommendation === 'tidak_layak',
-                      'bg-slate-100 text-slate-700 dark:bg-slate-700 dark:text-slate-300': evt.recommendation === 'belum_final',
-                    }"
-                  >
-                    {{ evt.recommendation_label }}
-                  </span>
-                </td>
-                <td class="py-3.5 px-4 text-center">
-                  <button
-                    @click.stop="selectEvent(evt.id)"
-                    class="px-3 py-1.5 rounded-lg text-xs font-bold bg-[#E30613] text-white hover:bg-red-700 transition shadow-xs cursor-pointer"
-                  >
-                    Tinjau Event
+                <td class="py-3 px-4 text-center">
+                  <button @click.stop="selectEvent(evt.id)" class="corp-btn-secondary py-1 px-2.5">
+                    Tinjau
                   </button>
                 </td>
               </tr>
@@ -1320,9 +964,7 @@ onMounted(() => {
       </div>
     </template>
 
-    <!-- ========================================================================= -->
     <!-- MODAL PENGAJUAN EVENT BARU -->
-    <!-- ========================================================================= -->
     <EventCreateModal
       v-if="showCreateModal"
       :is-open="showCreateModal"
@@ -1330,61 +972,44 @@ onMounted(() => {
       @created="fetchDashboard"
     />
 
-    <!-- ========================================================================= -->
-    <!-- MODAL PREVIEW QR CODE SURVEI (LEGA & MUDAH DISIMPAN) -->
-    <!-- ========================================================================= -->
-    <div
-      v-if="showQrPreviewModal && dashboardData?.selected_event"
-      class="fixed inset-0 z-50 overflow-y-auto flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs"
-    >
-      <div class="bg-white dark:bg-slate-900 border-2 border-slate-300 dark:border-slate-700 rounded-3xl w-full max-w-sm shadow-2xl p-6 text-center space-y-4">
-        <div class="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800">
-          <div class="text-left">
-            <span class="text-xs font-bold uppercase tracking-wider text-[#E30613]">QR Code Survei Peserta</span>
-            <h3 class="text-base font-black text-slate-900 dark:text-slate-100 truncate max-w-[220px]">
-              {{ dashboardData.selected_event.name }}
-            </h3>
+    <!-- MODAL PREVIEW QR CODE SURVEI -->
+    <div v-if="showQrPreviewModal && dashboardData?.selected_event" class="corp-modal-backdrop">
+      <div class="corp-modal-panel w-full max-w-sm p-5 text-center space-y-4">
+        <div class="flex items-center justify-between pb-3 border-b border-[#E0E5EB] dark:border-slate-800">
+          <div class="text-left min-w-0">
+            <span class="text-[11px] font-semibold uppercase tracking-wider text-[#64748B]">QR Code Survei Peserta</span>
+            <h3 class="text-sm font-bold text-[#263445] dark:text-white truncate">{{ dashboardData.selected_event.name }}</h3>
           </div>
-          <button
-            @click="showQrPreviewModal = false"
-            class="p-2 rounded-xl text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 cursor-pointer"
-          >
-            <X class="w-6 h-6" />
+          <button @click="showQrPreviewModal = false" class="p-1.5 rounded-md text-[#64748B] hover:bg-[#F3F5F7] cursor-pointer">
+            <X class="w-4 h-4" />
           </button>
         </div>
 
-        <div class="bg-white p-4 rounded-2xl shadow-sm border-2 border-slate-200 inline-block">
-          <canvas ref="qrModalCanvas" class="w-56 h-56 block mx-auto"></canvas>
+        <div class="bg-white p-3 rounded-md border border-[#E0E5EB] inline-block">
+          <canvas ref="qrModalCanvas" class="w-52 h-52 block mx-auto"></canvas>
         </div>
 
         <div class="space-y-1">
-          <p class="font-mono text-sm font-bold text-slate-800 dark:text-slate-200">
-            {{ dashboardData.selected_event.code }}
-          </p>
-          <p class="text-xs font-mono text-slate-500 break-all px-2">
+          <p class="font-mono text-xs font-bold text-[#263445] dark:text-slate-200">{{ dashboardData.selected_event.code }}</p>
+          <p class="text-[11px] font-mono text-[#64748B] break-all px-2">
             {{ dashboardData.selected_event.survey_url || `https://kencanaindonesia.co.id/event/survei/${dashboardData.selected_event.slug || dashboardData.selected_event.survey_token}` }}
           </p>
         </div>
 
-        <div class="pt-3 flex items-center justify-center space-x-3">
+        <div class="pt-2 flex items-center justify-center gap-2">
           <button
             @click="downloadQrCode(dashboardData.selected_event.survey_url || `https://kencanaindonesia.co.id/event/survei/${dashboardData.selected_event.slug || dashboardData.selected_event.survey_token}`, dashboardData.selected_event.code)"
-            class="px-5 py-2.5 rounded-xl text-xs font-bold bg-[#E30613] hover:bg-red-700 text-white flex items-center space-x-2 shadow-sm transition cursor-pointer"
+            class="corp-btn-primary"
           >
-            <Download class="w-4 h-4" />
+            <Download class="w-3.5 h-3.5" />
             <span>Unduh Gambar QR</span>
           </button>
-          <button
-            @click="showQrPreviewModal = false"
-            class="px-4 py-2.5 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 text-slate-700 dark:text-slate-300 transition cursor-pointer"
-          >
-            Tutup
-          </button>
+          <button @click="showQrPreviewModal = false" class="corp-btn-secondary">Tutup</button>
         </div>
       </div>
     </div>
 
-    <!-- Modal Pratinjau Respon Survei (Preview Siapa yang Mengisi) -->
+    <!-- MODAL PRATINJAU RESPON SURVEI -->
     <EventSurveyPreviewModal
       v-if="showSurveyPreviewModal && dashboardData?.selected_event"
       :is-open="showSurveyPreviewModal"
@@ -1393,6 +1018,5 @@ onMounted(() => {
       :event-name="dashboardData.selected_event.name"
       @close="showSurveyPreviewModal = false"
     />
-
   </div>
 </template>

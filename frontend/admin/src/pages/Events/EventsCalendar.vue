@@ -26,6 +26,9 @@ import {
 import { eventService } from '../../services/eventService'
 import { useAuthStore } from '../../stores/authStore'
 import EventCreateModal from './components/EventCreateModal.vue'
+import CorpPageHeader from '../../components/corporate/CorpPageHeader.vue'
+import CorpStatusBadge from '../../components/corporate/CorpStatusBadge.vue'
+import CorpLoadingState from '../../components/corporate/CorpLoadingState.vue'
 
 const router = useRouter()
 const authStore = useAuthStore()
@@ -194,233 +197,131 @@ onMounted(() => {
 </script>
 
 <template>
-  <div class="space-y-6 max-w-7xl mx-auto pb-12">
-    <!-- Header Page (Ramah Bapak-bapak: Navigasi Bulan Besar, Tombol Berlabel Jelas) -->
-    <div class="bg-white dark:bg-slate-800/90 rounded-2xl p-6 border border-slate-200/80 dark:border-slate-700 shadow-sm">
-      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
-        <div>
-          <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wide bg-red-100 dark:bg-red-900/40 text-[#E30613] dark:text-red-400">
-            <Building2 class="w-3.5 h-3.5 mr-1.5" />
-            Kalender Event Marketing Kencana
+  <div class="space-y-5 text-[#263445] dark:text-slate-100 pb-8">
+    <!-- HEADER -->
+    <CorpPageHeader
+      eyebrow="Sistem Evaluasi Event (H+90)"
+      title="Kalender Event Cabang"
+      description="Pantau agenda pameran, gathering, dan aktivasi pemasaran seluruh cabang."
+      :breadcrumbs="[
+        { label: 'Event Marketing', to: '/events/dashboard' },
+        { label: 'Kalender Event' },
+      ]"
+    >
+      <template #actions>
+        <div class="flex items-center border border-[#E0E5EB] dark:border-slate-700 rounded-md overflow-hidden bg-white dark:bg-slate-800">
+          <button @click="prevMonth" class="px-2.5 py-2 hover:bg-[#F3F5F7] dark:hover:bg-slate-700 cursor-pointer" title="Bulan Sebelumnya">
+            <ChevronLeft class="w-4 h-4" />
+          </button>
+          <span class="text-xs font-bold px-3 min-w-[130px] text-center border-x border-[#E0E5EB] dark:border-slate-700">
+            {{ currentMonthLabel }}
           </span>
-          <h1 class="text-2xl font-black tracking-tight text-slate-900 dark:text-slate-100 mt-2">
-            Jadwal Agenda Bulanan Seluruh Cabang
-          </h1>
-          <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">
-            Pantau agenda pameran, gathering, seminar, dan aktivasi pemasaran seluruh cabang secara terpusat.
-          </p>
+          <button @click="nextMonth" class="px-2.5 py-2 hover:bg-[#F3F5F7] dark:hover:bg-slate-700 cursor-pointer" title="Bulan Berikutnya">
+            <ChevronRight class="w-4 h-4" />
+          </button>
         </div>
 
-        <div class="flex flex-wrap items-center gap-2.5">
-          <!-- Navigasi Bulan -->
-          <div class="flex items-center bg-white dark:bg-slate-800 border-2 border-slate-300 dark:border-slate-600 rounded-2xl overflow-hidden shadow-xs">
-            <button
-              @click="prevMonth"
-              class="px-4 py-3 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition font-bold cursor-pointer"
-              title="Bulan Sebelumnya"
-            >
-              <ChevronLeft class="w-5 h-5" />
-            </button>
-            <span class="text-base font-black px-4 text-slate-900 dark:text-slate-100 min-w-[160px] text-center border-x-2 border-slate-200 dark:border-slate-600">
-              {{ currentMonthLabel }}
-            </span>
-            <button
-              @click="nextMonth"
-              class="px-4 py-3 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition font-bold cursor-pointer"
-              title="Bulan Berikutnya"
-            >
-              <ChevronRight class="w-5 h-5" />
-            </button>
+        <button @click="goToToday" class="corp-btn-secondary">Bulan Ini</button>
+        <router-link to="/events" class="corp-btn-secondary">
+          <List class="w-3.5 h-3.5" />
+          <span>Daftar Tabel</span>
+        </router-link>
+        <button v-if="canCreate" @click="showCreateModal = true" class="corp-btn-primary">
+          <Plus class="w-3.5 h-3.5" />
+          <span>Ajukan Event</span>
+        </button>
+      </template>
+
+      <template #filters>
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-2.5">
+            <select v-model="selectedBranch" @change="loadCalendar" class="corp-select w-full sm:w-48">
+              <option value="">Semua Cabang</option>
+              <option v-for="b in branches" :key="b.id" :value="b.id">{{ b.name }}</option>
+            </select>
+            <select v-model="selectedPortfolio" @change="loadCalendar" class="corp-select w-full sm:w-44">
+              <option value="all">Semua Portofolio</option>
+              <option value="operational">Operasional Resmi</option>
+              <option value="demo">Simulasi (DEMO)</option>
+              <option value="uat">Uji Sistem (UAT)</option>
+            </select>
+            <select v-model="selectedGoal" @change="loadCalendar" class="corp-select w-full sm:w-44">
+              <option value="">Semua Tujuan</option>
+              <option value="sales">Penjualan (Sales)</option>
+              <option value="awareness">Brand Awareness</option>
+              <option value="relationship">Kemitraan</option>
+            </select>
           </div>
 
-          <!-- Kembali ke Bulan Ini -->
-          <button
-            @click="goToToday"
-            class="px-4 py-2.5 text-xs font-bold rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-700 dark:hover:bg-slate-600 text-slate-800 dark:text-slate-200 transition border border-slate-300 dark:border-slate-600 cursor-pointer"
-          >
-            Bulan Ini
-          </button>
-
-          <!-- Ke Daftar Master Event -->
-          <router-link
-            to="/events"
-            class="inline-flex items-center px-4 py-2.5 rounded-xl text-xs font-bold bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-300 dark:border-slate-600 hover:bg-slate-50 shadow-xs transition"
-          >
-            <List class="w-4 h-4 mr-2 text-slate-500" />
-            Daftar Tabel
-          </router-link>
-
-          <!-- Ajukan Event Baru -->
-          <button
-            v-if="canCreate"
-            @click="showCreateModal = true"
-            class="inline-flex items-center px-4 py-2.5 rounded-xl text-xs font-bold bg-[#E30613] hover:bg-red-700 text-white shadow-sm transition cursor-pointer"
-          >
-            <Plus class="w-4 h-4 mr-1.5" />
-            Ajukan Event Baru
-          </button>
+          <div class="flex flex-wrap items-center gap-2 text-xs">
+            <CorpStatusBadge :label="`Total ${monthStats.total} event`" variant="navy" />
+            <CorpStatusBadge :label="`${monthStats.verified} Terverifikasi`" variant="success" />
+            <CorpStatusBadge v-if="monthStats.pending > 0" :label="`${monthStats.pending} Menunggu`" variant="warning" />
+          </div>
         </div>
-      </div>
-    </div>
+      </template>
+    </CorpPageHeader>
 
-    <!-- Filter Bar (Berlabel, Ukuran Nyaman, Ramah Dibaca) -->
-    <div class="bg-white dark:bg-slate-800/90 rounded-2xl p-4 border border-slate-200/80 dark:border-slate-700 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
-      <div class="flex flex-wrap items-center gap-3 w-full md:w-auto">
-        <!-- Filter Cabang -->
-        <div class="w-full sm:w-52">
-          <select
-            v-model="selectedBranch"
-            @change="loadCalendar"
-            class="w-full px-3 py-2.5 text-sm font-semibold bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl cursor-pointer"
-          >
-            <option value="">Semua Cabang</option>
-            <option v-for="b in branches" :key="b.id" :value="b.id">
-              {{ b.name }}
-            </option>
-          </select>
-        </div>
-
-        <!-- Filter Portofolio -->
-        <div class="w-full sm:w-48">
-          <select
-            v-model="selectedPortfolio"
-            @change="loadCalendar"
-            class="w-full px-3 py-2.5 text-sm font-semibold bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl cursor-pointer"
-          >
-            <option value="all">Semua Jenis Event</option>
-            <option value="operational">Operasional Resmi</option>
-            <option value="demo">Simulasi (DEMO)</option>
-            <option value="uat">Uji Sistem (UAT)</option>
-          </select>
-        </div>
-
-        <!-- Filter Tujuan Event -->
-        <div class="w-full sm:w-52">
-          <select
-            v-model="selectedGoal"
-            @change="loadCalendar"
-            class="w-full px-3 py-2.5 text-sm font-semibold bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl cursor-pointer"
-          >
-            <option value="">Semua Tujuan</option>
-            <option value="sales">Penjualan (Sales)</option>
-            <option value="awareness">Branding / Brand Awareness</option>
-            <option value="relationship">Kemitraan / Relationship</option>
-          </select>
-        </div>
-      </div>
-
-      <!-- Statistik Ringkas Bulan Ini -->
-      <div class="flex flex-wrap items-center gap-2">
-        <span class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-900 font-bold text-slate-800 dark:text-slate-200 text-sm">
-          Total <strong class="text-[#E30613]">{{ monthStats.total }}</strong> event
-        </span>
-        <span class="px-3 py-1.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 text-emerald-800 dark:text-emerald-300 font-bold text-sm border border-emerald-200 dark:border-emerald-800">
-          {{ monthStats.verified }} Terverifikasi
-        </span>
-        <span v-if="monthStats.pending > 0" class="px-3 py-1.5 rounded-xl bg-amber-50 dark:bg-amber-950/40 text-amber-800 dark:text-amber-300 font-bold text-sm border border-amber-200 dark:border-amber-800">
-          {{ monthStats.pending }} Menunggu Verifikasi
-        </span>
-      </div>
-    </div>
-
-    <!-- Calendar Legend -->
-    <div class="flex flex-wrap items-center justify-between gap-4 text-xs bg-white dark:bg-slate-900 p-3.5 rounded-2xl border border-slate-200/80 dark:border-slate-800">
+    <!-- Legend -->
+    <div class="corp-surface px-4 py-2.5 flex flex-wrap items-center justify-between gap-3 text-xs">
       <div class="flex flex-wrap items-center gap-4">
-        <span class="font-bold text-slate-400 text-[11px] uppercase tracking-wider">Kategori Tujuan:</span>
-        <div class="flex items-center space-x-1.5">
-          <span class="w-2.5 h-2.5 rounded-full bg-blue-600"></span>
-          <span class="text-slate-600 dark:text-slate-300">Penjualan (Sales)</span>
-        </div>
-        <div class="flex items-center space-x-1.5">
-          <span class="w-2.5 h-2.5 rounded-full bg-purple-600"></span>
-          <span class="text-slate-600 dark:text-slate-300">Brand Awareness</span>
-        </div>
-        <div class="flex items-center space-x-1.5">
-          <span class="w-2.5 h-2.5 rounded-full bg-emerald-600"></span>
-          <span class="text-slate-600 dark:text-slate-300">Hubungan Kemitraan</span>
-        </div>
+        <span class="text-[11px] font-semibold uppercase tracking-wider text-[#64748B]">Tujuan:</span>
+        <span class="inline-flex items-center gap-1.5 text-[#263445] dark:text-slate-300"><span class="w-2 h-2 rounded-full bg-[#203B5B]"></span>Penjualan (Sales)</span>
+        <span class="inline-flex items-center gap-1.5 text-[#263445] dark:text-slate-300"><span class="w-2 h-2 rounded-full bg-[#E05A1E]"></span>Brand Awareness</span>
+        <span class="inline-flex items-center gap-1.5 text-[#263445] dark:text-slate-300"><span class="w-2 h-2 rounded-full bg-emerald-600"></span>Hubungan Kemitraan</span>
       </div>
-
-      <div class="flex items-center space-x-2 text-slate-400 text-[11px]">
-        <span>Klik pada kotak agenda event untuk melihat evaluasi dan detail</span>
-      </div>
+      <span class="text-[11px] text-[#64748B]">Klik agenda pada tanggal untuk melihat detail evaluasi.</span>
     </div>
 
     <!-- Calendar Grid -->
-    <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-sm overflow-hidden">
-      <!-- Days of Week Header -->
-      <div class="grid grid-cols-7 border-b border-slate-100 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/50 text-center text-xs font-bold text-slate-600 dark:text-slate-400 py-3">
-        <div v-for="(d, idx) in daysOfWeek" :key="d" :class="{ 'text-red-500': idx === 0 }">
-          {{ d }}
-        </div>
+    <CorpLoadingState v-if="loading" message="Memuat agenda kalender event..." />
+
+    <div v-else class="corp-surface overflow-hidden">
+      <div class="grid grid-cols-7 border-b border-[#E0E5EB] dark:border-slate-800 bg-[#F3F5F7] dark:bg-slate-800/60 text-center text-[11px] font-semibold uppercase tracking-wider text-[#64748B] py-2.5">
+        <div v-for="(d, idx) in daysOfWeek" :key="d" :class="{ 'text-red-600': idx === 0 }">{{ d }}</div>
       </div>
 
-      <!-- Loading State Overlay -->
-      <div v-if="loading" class="p-16 text-center text-slate-400">
-        <RefreshCw class="w-8 h-8 animate-spin mx-auto mb-2 text-[#E30613]" />
-        <p class="text-xs">Memuat agenda kalender event...</p>
-      </div>
-
-      <!-- Calendar Cells -->
-      <div v-else class="grid grid-cols-7 auto-rows-fr divide-x divide-y divide-slate-100 dark:divide-slate-800">
+      <div class="grid grid-cols-7 auto-rows-fr divide-x divide-y divide-[#E0E5EB] dark:divide-slate-800">
         <div
           v-for="(cell, idx) in calendarDays"
           :key="idx"
-          class="min-h-[130px] p-2 flex flex-col justify-between transition-colors relative group"
+          class="min-h-[120px] p-2 flex flex-col justify-between transition-colors"
           :class="[
-            cell.isCurrentMonth
-              ? 'bg-white dark:bg-slate-900 hover:bg-slate-50/60 dark:hover:bg-slate-800/40'
-              : 'bg-slate-50/40 dark:bg-slate-900/40 opacity-40',
-            cell.dateStr === new Date().toISOString().substring(0, 10) ? 'ring-1 ring-[#E30613]/30 bg-red-50/20' : ''
+            cell.isCurrentMonth ? 'bg-white dark:bg-slate-900' : 'bg-[#F3F5F7]/60 dark:bg-slate-900/40 opacity-50',
+            cell.dateStr === new Date().toISOString().substring(0, 10) ? 'bg-[#F3F5F7] ring-1 ring-inset ring-[#203B5B]/30' : ''
           ]"
         >
-          <!-- Cell Date Header -->
-          <div class="flex items-center justify-between mb-1.5">
+          <div class="flex items-center justify-between mb-1">
             <span
-              class="text-xs font-semibold px-2 py-0.5 rounded-lg transition"
-              :class="cell.dateStr === new Date().toISOString().substring(0, 10)
-                ? 'bg-[#E30613] text-white font-bold shadow-xs'
-                : 'text-slate-700 dark:text-slate-300'"
+              class="text-xs font-semibold px-1.5 py-0.5 rounded tabular-nums"
+              :class="cell.dateStr === new Date().toISOString().substring(0, 10) ? 'bg-[#203B5B] text-white' : 'text-[#263445] dark:text-slate-300'"
             >
               {{ cell.dayNumber }}
             </span>
-
-            <span v-if="cell.events.length > 0" class="text-[10px] text-slate-400 font-medium">
-              {{ cell.events.length }} event
-            </span>
+            <span v-if="cell.events.length > 0" class="text-[10px] text-[#64748B]">{{ cell.events.length }}</span>
           </div>
 
-          <!-- Cell Events List -->
-          <div class="space-y-1.5 overflow-y-auto max-h-[95px] pr-0.5">
+          <div class="space-y-1 overflow-y-auto max-h-[88px]">
             <div
               v-for="ev in cell.events.slice(0, 2)"
               :key="ev.id"
               @click="openEventDetail(ev)"
-              class="p-1.5 rounded-xl text-[10.5px] font-medium leading-tight border transition shadow-2xs hover:scale-[1.02] cursor-pointer"
-              :style="{
-                backgroundColor: `${ev.color}12`,
-                borderColor: `${ev.color}35`,
-                color: ev.color
-              }"
+              class="px-2 py-1 rounded text-[10.5px] leading-tight border-l-2 bg-[#F3F5F7] dark:bg-slate-800 hover:bg-[#E0E5EB]/60 transition-colors cursor-pointer"
+              :class="ev.goal === 'sales' ? 'border-[#203B5B]' : ev.goal === 'awareness' ? 'border-[#E05A1E]' : 'border-emerald-600'"
               :title="`${ev.code} - ${ev.name} (${ev.branch_name})`"
             >
-              <div class="flex items-center justify-between gap-1">
-                <span class="font-bold truncate font-mono text-[10px]">{{ ev.code }}</span>
-                <span v-if="ev.verification_status === 'terverifikasi'" class="text-[10px]" title="Terverifikasi">✓</span>
+              <div class="flex items-center justify-between gap-1 font-mono text-[10px] font-semibold text-[#203B5B] dark:text-slate-200">
+                <span class="truncate">{{ ev.code }}</span>
+                <span v-if="ev.verification_status === 'terverifikasi'" class="text-emerald-600">✓</span>
               </div>
-              <div class="truncate text-slate-700 dark:text-slate-200 mt-0.5 font-semibold">
-                {{ ev.name }}
-              </div>
-              <div class="text-[9.5px] opacity-75 truncate">
-                {{ ev.branch_name }}
-              </div>
+              <div class="truncate text-[#263445] dark:text-slate-200 font-medium">{{ ev.name }}</div>
+              <div class="text-[9.5px] text-[#64748B] truncate">{{ ev.branch_name }}</div>
             </div>
 
-            <!-- More Events Button -->
             <button
               v-if="cell.events.length > 2"
               @click="openDayModal(cell)"
-              class="w-full text-center py-0.5 text-[10px] font-bold text-slate-500 hover:text-[#E30613] transition bg-slate-100 dark:bg-slate-800 rounded"
+              class="w-full text-center py-0.5 text-[10px] font-semibold text-[#203B5B] hover:text-[#E05A1E] bg-[#F3F5F7] dark:bg-slate-800 rounded cursor-pointer"
             >
               +{{ cell.events.length - 2 }} lainnya
             </button>
@@ -429,203 +330,101 @@ onMounted(() => {
       </div>
     </div>
 
-    <!-- Modal Detail Event Saat Kartu Diklik -->
-    <div
-      v-if="selectedEvent"
-      class="fixed inset-0 z-50 overflow-y-auto flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs"
-    >
-      <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl w-full max-w-lg shadow-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-150">
-        <!-- Modal Header -->
-        <div class="p-6 pb-4 border-b border-slate-100 dark:border-slate-800 flex items-start justify-between">
+    <!-- Modal Detail Event -->
+    <div v-if="selectedEvent" class="corp-modal-backdrop">
+      <div class="corp-modal-panel w-full max-w-lg">
+        <div class="p-5 border-b border-[#E0E5EB] dark:border-slate-800 flex items-start justify-between">
           <div class="space-y-1">
-            <div class="flex items-center space-x-2">
-              <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider font-mono bg-red-100 dark:bg-red-900/40 text-[#E30613]">
-                {{ selectedEvent.code }}
-              </span>
-              <span
-                class="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider text-white"
-                :style="{ backgroundColor: selectedEvent.color }"
-              >
-                {{ selectedEvent.goal_label }}
-              </span>
+            <div class="flex items-center gap-2">
+              <span class="font-mono text-xs font-bold text-[#203B5B] dark:text-slate-200">{{ selectedEvent.code }}</span>
+              <CorpStatusBadge :label="selectedEvent.goal_label" variant="navy" />
             </div>
-            <h2 class="text-lg font-bold text-slate-900 dark:text-slate-100 mt-1">
-              {{ selectedEvent.name }}
-            </h2>
+            <h2 class="text-base font-bold text-[#263445] dark:text-white">{{ selectedEvent.name }}</h2>
           </div>
-          <button
-            @click="selectedEvent = null"
-            class="p-1 rounded-xl text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition"
-          >
-            <X class="w-5 h-5" />
+          <button @click="selectedEvent = null" class="p-1.5 rounded-md text-[#64748B] hover:bg-[#F3F5F7] cursor-pointer">
+            <X class="w-4 h-4" />
           </button>
         </div>
 
-        <!-- Modal Body Content -->
-        <div class="p-6 space-y-4 text-xs">
-          <div class="grid grid-cols-2 gap-3 p-3.5 bg-slate-50 dark:bg-slate-800/60 rounded-2xl border border-slate-100 dark:border-slate-800">
+        <div class="p-5 space-y-4 text-xs">
+          <div class="grid grid-cols-2 gap-3 p-3 bg-[#F3F5F7] dark:bg-slate-800/60 rounded-md border border-[#E0E5EB] dark:border-slate-700">
             <div>
-              <span class="text-slate-400 block text-[10px] uppercase font-bold">Tanggal Event</span>
-              <span class="font-semibold text-slate-800 dark:text-slate-200 text-sm mt-0.5 block">
-                {{ selectedEvent.event_date_formatted }}
-              </span>
+              <span class="text-[#64748B] block text-[10px] uppercase font-semibold">Tanggal Event</span>
+              <span class="font-semibold text-[#263445] dark:text-white mt-0.5 block tabular-nums">{{ selectedEvent.event_date_formatted }}</span>
             </div>
             <div>
-              <span class="text-slate-400 block text-[10px] uppercase font-bold">Cabang Penyelenggara</span>
-              <span class="font-semibold text-slate-800 dark:text-slate-200 text-sm mt-0.5 block truncate">
-                {{ selectedEvent.branch_name }}
-              </span>
+              <span class="text-[#64748B] block text-[10px] uppercase font-semibold">Cabang</span>
+              <span class="font-semibold text-[#263445] dark:text-white mt-0.5 block truncate">{{ selectedEvent.branch_name }}</span>
             </div>
           </div>
 
-          <div class="space-y-2.5">
-            <div class="flex items-start space-x-2.5 text-slate-600 dark:text-slate-300">
-              <MapPin class="w-4 h-4 text-slate-400 shrink-0 mt-0.5" />
-              <div>
-                <strong class="text-slate-700 dark:text-slate-200">Lokasi:</strong>
-                <span class="ml-1">{{ selectedEvent.location || '-' }}</span>
-              </div>
-            </div>
-
-            <div class="flex items-center space-x-2.5 text-slate-600 dark:text-slate-300">
-              <User class="w-4 h-4 text-slate-400 shrink-0" />
-              <div>
-                <strong class="text-slate-700 dark:text-slate-200">PIC Acara:</strong>
-                <span class="ml-1">{{ selectedEvent.pic_name || '-' }}</span>
-              </div>
-            </div>
-
-            <div class="flex items-center space-x-2.5 text-slate-600 dark:text-slate-300">
-              <Target class="w-4 h-4 text-slate-400 shrink-0" />
-              <div>
-                <strong class="text-slate-700 dark:text-slate-200">Tema Produk:</strong>
-                <span class="ml-1">{{ selectedEvent.theme_product || '-' }}</span>
-              </div>
-            </div>
-
-            <div class="flex items-center space-x-2.5 text-slate-600 dark:text-slate-300">
-              <DollarSign class="w-4 h-4 text-slate-400 shrink-0" />
-              <div>
-                <strong class="text-slate-700 dark:text-slate-200">Biaya Pengajuan:</strong>
-                <span class="ml-1 font-semibold text-slate-900 dark:text-white">{{ formatRupiah(selectedEvent.proposal_cost) }}</span>
-              </div>
-            </div>
+          <div class="space-y-2 text-[#263445] dark:text-slate-300">
+            <div><strong class="text-[#64748B]">Lokasi:</strong> {{ selectedEvent.location || '-' }}</div>
+            <div><strong class="text-[#64748B]">PIC Acara:</strong> {{ selectedEvent.pic_name || '-' }}</div>
+            <div><strong class="text-[#64748B]">Tema Produk:</strong> {{ selectedEvent.theme_product || '-' }}</div>
+            <div><strong class="text-[#64748B]">Biaya Pengajuan:</strong> <span class="font-semibold tabular-nums">{{ formatRupiah(selectedEvent.proposal_cost) }}</span></div>
           </div>
 
-          <!-- Status & Keputusan -->
-          <div class="pt-3 border-t border-slate-100 dark:border-slate-800 space-y-2">
+          <div class="pt-3 border-t border-[#E0E5EB] dark:border-slate-800 space-y-2">
             <div class="flex justify-between items-center">
-              <span class="text-slate-500">Status Verifikasi Marketing:</span>
-              <span
-                class="px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wider"
-                :class="{
-                  'bg-emerald-100 text-emerald-700': selectedEvent.verification_status === 'terverifikasi',
-                  'bg-amber-100 text-amber-700': selectedEvent.verification_status === 'belum_diperiksa',
-                  'bg-rose-100 text-rose-700': selectedEvent.verification_status === 'perlu_koreksi',
-                }"
-              >
-                {{ selectedEvent.verification_status_label }}
-              </span>
+              <span class="text-[#64748B]">Status Verifikasi:</span>
+              <CorpStatusBadge
+                :label="selectedEvent.verification_status_label"
+                :variant="selectedEvent.verification_status === 'terverifikasi' ? 'success' : selectedEvent.verification_status === 'belum_diperiksa' ? 'warning' : 'danger'"
+              />
             </div>
-
             <div v-if="selectedEvent.director_decision" class="flex justify-between items-center">
-              <span class="text-slate-500">Keputusan Direksi:</span>
-              <span class="font-bold text-slate-800 dark:text-slate-200 uppercase text-[11px]">
-                {{ selectedEvent.director_decision }}
-              </span>
+              <span class="text-[#64748B]">Keputusan Direksi:</span>
+              <span class="font-semibold text-[#263445] dark:text-white">{{ selectedEvent.director_decision }}</span>
             </div>
           </div>
         </div>
 
-        <!-- Modal Actions Footer -->
-        <div class="p-6 pt-3 bg-slate-50 dark:bg-slate-800/40 border-t border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2">
-          <button
-            @click="selectedEvent = null"
-            class="px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-200/60 dark:hover:bg-slate-700 transition"
-          >
-            Tutup
-          </button>
-
-          <div class="flex items-center space-x-2">
-            <router-link
-              :to="`/events/print/${selectedEvent.id}`"
-              class="inline-flex items-center px-3 py-2 rounded-xl text-xs font-semibold bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 hover:bg-slate-50 transition shadow-2xs"
-            >
-              Cetak A4
-            </router-link>
-
-            <button
-              @click="router.push(`/events/dashboard?event_id=${selectedEvent.id}`)"
-              class="inline-flex items-center px-3.5 py-2 rounded-xl text-xs font-semibold bg-[#E30613] hover:bg-red-700 text-white shadow-xs transition"
-            >
+        <div class="px-5 py-3.5 bg-[#F3F5F7] dark:bg-slate-800/40 border-t border-[#E0E5EB] dark:border-slate-800 flex flex-wrap items-center justify-between gap-2">
+          <button @click="selectedEvent = null" class="corp-btn-secondary">Tutup</button>
+          <div class="flex items-center gap-2">
+            <router-link :to="`/events/print/${selectedEvent.id}`" class="corp-btn-secondary">Cetak A4</router-link>
+            <button @click="router.push(`/events/dashboard?event_id=${selectedEvent.id}`)" class="corp-btn-primary">
               <span>Detail Evaluasi</span>
-              <ExternalLink class="w-3.5 h-3.5 ml-1.5" />
+              <ExternalLink class="w-3.5 h-3.5" />
             </button>
           </div>
         </div>
       </div>
     </div>
 
-    <!-- Modal Daftar Event Harian (Jika > 2 Event di Satu Tanggal) -->
-    <div
-      v-if="selectedDayEvents"
-      class="fixed inset-0 z-50 overflow-y-auto flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs"
-    >
-      <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl w-full max-w-md shadow-2xl p-6 space-y-4">
-        <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
+    <!-- Modal Daftar Event Harian -->
+    <div v-if="selectedDayEvents" class="corp-modal-backdrop">
+      <div class="corp-modal-panel w-full max-w-md p-5 space-y-4">
+        <div class="flex items-center justify-between border-b border-[#E0E5EB] dark:border-slate-800 pb-3">
           <div>
-            <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Daftar Agenda Event</span>
-            <h3 class="text-base font-bold text-slate-900 dark:text-slate-100">
-              {{ selectedDayEvents.dayNumber }} {{ currentMonthLabel }}
-            </h3>
+            <span class="text-[10px] font-semibold uppercase tracking-wider text-[#64748B]">Agenda Event</span>
+            <h3 class="text-sm font-bold text-[#263445] dark:text-white">{{ selectedDayEvents.dayNumber }} {{ currentMonthLabel }}</h3>
           </div>
-          <button
-            @click="selectedDayEvents = null"
-            class="p-1 rounded-xl text-slate-400 hover:text-slate-600"
-          >
-            <X class="w-5 h-5" />
-          </button>
+          <button @click="selectedDayEvents = null" class="p-1.5 rounded-md text-[#64748B] hover:bg-[#F3F5F7] cursor-pointer"><X class="w-4 h-4" /></button>
         </div>
-
         <div class="space-y-2 max-h-80 overflow-y-auto">
           <div
             v-for="ev in selectedDayEvents.events"
             :key="ev.id"
             @click="selectedDayEvents = null; openEventDetail(ev)"
-            class="p-3 rounded-2xl border border-slate-200/80 dark:border-slate-800 hover:border-[#E30613] transition cursor-pointer flex items-center justify-between"
+            class="p-3 rounded-md border border-[#E0E5EB] dark:border-slate-800 hover:border-[#203B5B] transition-colors cursor-pointer flex items-center justify-between"
           >
             <div>
-              <div class="flex items-center space-x-1.5">
-                <span class="font-mono text-xs font-bold text-slate-900 dark:text-slate-100">{{ ev.code }}</span>
-                <span class="text-[10px] px-2 py-0.2 rounded-full text-white" :style="{ backgroundColor: ev.color }">
-                  {{ ev.goal_label }}
-                </span>
+              <div class="flex items-center gap-2">
+                <span class="font-mono text-xs font-bold text-[#203B5B] dark:text-slate-200">{{ ev.code }}</span>
+                <CorpStatusBadge :label="ev.goal_label" variant="neutral" />
               </div>
-              <p class="text-xs font-semibold text-slate-700 dark:text-slate-300 mt-0.5 truncate max-w-xs">
-                {{ ev.name }}
-              </p>
-              <p class="text-[11px] text-slate-400">
-                {{ ev.branch_name }}
-              </p>
+              <p class="text-xs font-semibold text-[#263445] dark:text-slate-200 mt-0.5 truncate max-w-xs">{{ ev.name }}</p>
+              <p class="text-[11px] text-[#64748B]">{{ ev.branch_name }}</p>
             </div>
-            <ExternalLink class="w-4 h-4 text-slate-400" />
+            <ExternalLink class="w-4 h-4 text-[#64748B]" />
           </div>
         </div>
-
-        <button
-          @click="selectedDayEvents = null"
-          class="w-full py-2 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 text-slate-700 dark:text-slate-300 transition"
-        >
-          Tutup
-        </button>
+        <button @click="selectedDayEvents = null" class="corp-btn-secondary w-full">Tutup</button>
       </div>
     </div>
 
-    <!-- Modal Pengajuan Event Baru -->
-    <EventCreateModal
-      :is-open="showCreateModal"
-      @close="showCreateModal = false"
-      @created="onEventCreated"
-    />
+    <EventCreateModal :is-open="showCreateModal" @close="showCreateModal = false" @created="onEventCreated" />
   </div>
 </template>

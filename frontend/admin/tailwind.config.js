@@ -13,7 +13,19 @@ export default {
           darkred: '#C90510',
           lightred: '#FEF2F2',
           charcoal: '#17212B',
-          navy: '#0E1726',
+          navy: '#203B5B',
+          orange: '#E05A1E',
+        },
+        corp: {
+          navy: '#203B5B',
+          navyHover: '#182E48',
+          orange: '#E05A1E',
+          orangeHover: '#C44D17',
+          bg: '#F3F5F7',
+          surface: '#FFFFFF',
+          border: '#E0E5EB',
+          text: '#263445',
+          secondary: '#64748B',
         },
         // Design tokens: brand vs status colors
         // Brand CTA: use kencana.red — only for primary action buttons
