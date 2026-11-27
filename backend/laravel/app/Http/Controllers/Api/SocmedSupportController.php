@@ -119,6 +119,7 @@ class SocmedSupportController extends Controller
         try {
             $contentRequest = ContentRequest::create([
                 'content_type' => 'organik',
+                'source' => 'planning_internal',
                 'account_id' => $accountId,
                 'title' => $idea->title,
                 'platform' => $validated['platform'],
@@ -548,6 +549,9 @@ class SocmedSupportController extends Controller
 
     public function getCalendarEvents(Request $request): JsonResponse
     {
+        $user = $request->user();
+        $isRequester = $user && $user->hasRole('content_requester') && !$user->hasRole(['super_admin', 'admin', 'social_media_analyst']);
+
         $startStr = $request->input('start', Carbon::now()->startOfMonth()->format('Y-m-d'));
         $endStr = $request->input('end', Carbon::now()->endOfMonth()->addDays(7)->format('Y-m-d'));
 
@@ -557,6 +561,10 @@ class SocmedSupportController extends Controller
                 $q->whereBetween('planned_post_at', [$startStr, $endStr])
                   ->orWhereBetween('deadline_at', [$startStr, $endStr]);
             });
+
+        if ($isRequester) {
+            $query->where('created_by', $user->id);
+        }
 
         if ($request->filled('account_id') && $request->account_id !== 'all') {
             $query->where('account_id', $request->account_id);
@@ -579,6 +587,8 @@ class SocmedSupportController extends Controller
                     'date' => $r->planned_post_at->format('Y-m-d'),
                     'time' => $r->planned_post_at->format('H:i'),
                     'type' => 'planned_post',
+                    'source' => $r->source ?? 'planning_internal',
+                    'division' => $r->division,
                     'platform' => $r->platform,
                     'account_id' => $r->account_id,
                     'account_name' => $r->account?->account_name,
@@ -600,6 +610,8 @@ class SocmedSupportController extends Controller
                     'date' => $r->deadline_at->format('Y-m-d'),
                     'time' => $r->deadline_at->format('H:i'),
                     'type' => 'deadline',
+                    'source' => $r->source ?? 'planning_internal',
+                    'division' => $r->division,
                     'platform' => $r->platform,
                     'account_id' => $r->account_id,
                     'account_name' => $r->account?->account_name,
@@ -615,10 +627,12 @@ class SocmedSupportController extends Controller
             }
         }
 
-        // 2. Timetable & Collab Notes
-        $notes = MonthlyNote::whereNotNull('due_date')
-            ->whereBetween('due_date', [$startStr, $endStr])
-            ->get();
+        // 2. Timetable & Collab Notes (hanya untuk tim internal, bukan pemohon divisi)
+        $notes = $isRequester
+            ? collect()
+            : MonthlyNote::whereNotNull('due_date')
+                ->whereBetween('due_date', [$startStr, $endStr])
+                ->get();
 
         foreach ($notes as $n) {
             $events[] = [

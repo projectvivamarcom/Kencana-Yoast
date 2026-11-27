@@ -40,6 +40,24 @@ export const socmedApi = {
     return res.data
   },
 
+  async downloadResult(id: number | string, fallbackName = 'hasil-konten') {
+    const res = await laravelClient.get(`/admin/socmed/requests/${id}/download-result`, {
+      responseType: 'blob'
+    })
+    const disposition = res.headers['content-disposition'] || ''
+    const match = disposition.match(/filename="?([^"]+)"?/i)
+    const filename = match?.[1] || fallbackName
+    const blob = new Blob([res.data])
+    const url = window.URL.createObjectURL(blob)
+    const link = document.createElement('a')
+    link.href = url
+    link.setAttribute('download', filename)
+    document.body.appendChild(link)
+    link.click()
+    document.body.removeChild(link)
+    window.URL.revokeObjectURL(url)
+  },
+
   async duplicateRequest(id: number | string, target_platform: string, new_format: string) {
     const res = await laravelClient.post(`/admin/socmed/requests/${id}/duplicate`, { target_platform, new_format })
     return res.data

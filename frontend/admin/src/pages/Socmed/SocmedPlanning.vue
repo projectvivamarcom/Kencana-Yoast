@@ -56,9 +56,22 @@ const planningKpiStats = computed(() => {
   return { total, scheduled, draftOrProcess, published }
 })
 
+const divisionList = [
+  'HR & People',
+  'Sales & Marketing',
+  'Project & B2B',
+  'R&D & Produk',
+  'Operasional & Jaringan Cabang',
+  'Pabrik / Produksi',
+  'Corporate Secretary & Legal',
+  'Umum'
+]
+
 // Filter State
 const filters = reactive({
   content_type: 'all',
+  source: 'all',
+  division: 'all',
   account_id: 'all',
   platform: 'all',
   pillar_id: 'all',
@@ -316,6 +329,8 @@ async function loadRequests() {
   try {
     const res = await socmedApi.getRequests({
       content_type: filters.content_type,
+      source: filters.source !== 'all' ? filters.source : undefined,
+      division: filters.division !== 'all' ? filters.division : undefined,
       platform: filters.platform,
       account_id: filters.account_id !== 'all' ? filters.account_id : undefined,
       pillar_id: filters.pillar_id,
@@ -736,6 +751,27 @@ onMounted(() => {
           <option value="paid">Paid (Endorsement)</option>
         </select>
 
+        <!-- Sumber Filter -->
+        <select
+          v-model="filters.source"
+          @change="onFilterChange"
+          class="bg-slate-50 dark:bg-slate-800 text-xs px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 font-medium"
+        >
+          <option value="all">Semua Sumber</option>
+          <option value="planning_internal">Planning Sosmed</option>
+          <option value="request_divisi">Request Divisi</option>
+        </select>
+
+        <!-- Divisi Filter -->
+        <select
+          v-model="filters.division"
+          @change="onFilterChange"
+          class="bg-slate-50 dark:bg-slate-800 text-xs px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 font-medium"
+        >
+          <option value="all">Semua Divisi</option>
+          <option v-for="d in divisionList" :key="d" :value="d">{{ d }}</option>
+        </select>
+
         <!-- Platform Filter -->
         <select
           v-model="filters.platform"
@@ -856,6 +892,14 @@ onMounted(() => {
                       class="text-[9.5px] font-bold px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300"
                     >
                       PAID
+                    </span>
+                    <span
+                      class="text-[9.5px] font-bold px-1.5 py-0.5 rounded border"
+                      :class="(item.source === 'request_divisi' || item.division)
+                        ? 'bg-rose-50 text-rose-700 border-rose-200/70 dark:bg-rose-950/40 dark:text-rose-300 dark:border-rose-800/60'
+                        : 'bg-indigo-50 text-indigo-700 border-indigo-200/70 dark:bg-indigo-950/40 dark:text-indigo-300 dark:border-indigo-800/60'"
+                    >
+                      {{ (item.source === 'request_divisi' || item.division) ? `Request Divisi${item.division ? ' · ' + item.division : ''}` : 'Planning Sosmed' }}
                     </span>
                     <span v-if="item.priority === 'urgent'" class="text-[9.5px] font-bold px-1.5 py-0.5 rounded bg-red-600 text-white">
                       URGENT

@@ -35,7 +35,8 @@ import {
   Users,
   UserPlus,
   Trash2,
-  Loader2
+  Loader2,
+  Download
 } from 'lucide-vue-next'
 import { socmedApi } from '../../services/socmedApi'
 import { useAuthStore } from '../../stores/authStore'
@@ -82,13 +83,30 @@ const filters = reactive({
   account_id: 'all',
   platform: 'all',
   pillar_id: 'all',
+  source: 'all',
   division: 'all',
   status: 'all',
   overdue_only: false,
+  unassigned_only: false,
+  assigned_to_me: false,
+  has_result: false,
   search: '',
   page: 1,
   per_page: 15,
 })
+
+const quickTab = ref<'all' | 'unassigned' | 'mine' | 'division' | 'has_result' | 'in_progress'>('all')
+
+function selectQuickTab(tab: typeof quickTab.value) {
+  quickTab.value = tab
+  filters.unassigned_only = tab === 'unassigned'
+  filters.assigned_to_me = tab === 'mine'
+  filters.has_result = tab === 'has_result'
+  filters.source = tab === 'division' ? 'request_divisi' : 'all'
+  filters.status = tab === 'in_progress' ? 'proses' : 'all'
+  filters.page = 1
+  loadRequests()
+}
 
 const pagination = reactive({
   current_page: 1,
@@ -389,9 +407,13 @@ async function loadRequests(pageNumber?: number) {
       account_id: filters.account_id,
       platform: filters.platform,
       pillar_id: filters.pillar_id,
-      division: filters.division !== 'all' ? filters.division : undefined,
+      source: !authStore.isContentRequester && filters.source !== 'all' ? filters.source : undefined,
+      division: !authStore.isContentRequester && filters.division !== 'all' ? filters.division : undefined,
       status: filters.status,
       overdue_only: filters.overdue_only,
+      unassigned_only: !authStore.isContentRequester && filters.unassigned_only ? 1 : undefined,
+      assigned_to_me: !authStore.isContentRequester && filters.assigned_to_me ? 1 : undefined,
+      has_result: filters.has_result ? 1 : undefined,
       search: filters.search,
       page: filters.page,
       per_page: filters.per_page,
@@ -525,6 +547,19 @@ async function submitUploadResult() {
     alert('Gagal mengunggah hasil karya: ' + (e.response?.data?.message || e.message))
   } finally {
     uploadSubmitting.value = false
+  }
+}
+
+const downloadingId = ref<number | null>(null)
+async function handleDownloadResult(item: any) {
+  if (!item?.id || downloadingId.value === item.id) return
+  downloadingId.value = item.id
+  try {
+    await socmedApi.downloadResult(item.id, item.title || `hasil-konten-${item.id}`)
+  } catch (e: any) {
+    alert('Gagal mengunduh file hasil karya: ' + (e.response?.data?.message || e.message))
+  } finally {
+    downloadingId.value = null
   }
 }
 
@@ -783,9 +818,95 @@ onMounted(() => {
         </div>
       </div>
 
+      <!-- Quick Queue Tabs -->
+      <div class="flex flex-wrap items-center gap-1.5 pb-2 border-b border-slate-100 dark:border-slate-800 text-xs">
+        <template v-if="authStore.isContentRequester">
+          <button
+            type="button"
+            @click="selectQuickTab('all')"
+            :class="quickTab === 'all' ? 'bg-slate-900 dark:bg-slate-700 text-white' : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200'"
+            class="px-3 py-1.5 rounded-lg font-semibold transition cursor-pointer"
+          >
+            Semua Pengajuan Saya
+          </button>
+          <button
+            type="button"
+            @click="selectQuickTab('in_progress')"
+            :class="quickTab === 'in_progress' ? 'bg-blue-600 text-white' : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200'"
+            class="px-3 py-1.5 rounded-lg font-semibold transition cursor-pointer"
+          >
+            Sedang Dikerjakan
+          </button>
+          <button
+            type="button"
+            @click="selectQuickTab('has_result')"
+            :class="quickTab === 'has_result' ? 'bg-teal-600 text-white' : 'bg-teal-50 dark:bg-teal-950/30 text-teal-700 dark:text-teal-300 border border-teal-200/70 dark:border-teal-800/60 hover:bg-teal-100'"
+            class="px-3 py-1.5 rounded-lg font-semibold transition cursor-pointer flex items-center gap-1.5"
+          >
+            <Download class="w-3.5 h-3.5" />
+            <span>Hasil Siap Diambil</span>
+          </button>
+        </template>
+        <template v-else>
+          <button
+            type="button"
+            @click="selectQuickTab('all')"
+            :class="quickTab === 'all' ? 'bg-slate-900 dark:bg-slate-700 text-white' : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200'"
+            class="px-3 py-1.5 rounded-lg font-semibold transition cursor-pointer"
+          >
+            Semua Antrean
+          </button>
+          <button
+            type="button"
+            @click="selectQuickTab('unassigned')"
+            :class="quickTab === 'unassigned' ? 'bg-amber-600 text-white' : 'bg-amber-50 dark:bg-amber-950/30 text-amber-700 dark:text-amber-300 border border-amber-200/70 hover:bg-amber-100'"
+            class="px-3 py-1.5 rounded-lg font-semibold transition cursor-pointer"
+          >
+            Belum Ada PIC
+          </button>
+          <button
+            type="button"
+            @click="selectQuickTab('mine')"
+            :class="quickTab === 'mine' ? 'bg-blue-600 text-white' : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200'"
+            class="px-3 py-1.5 rounded-lg font-semibold transition cursor-pointer"
+          >
+            Tugas Saya
+          </button>
+          <button
+            type="button"
+            @click="selectQuickTab('division')"
+            :class="quickTab === 'division' ? 'bg-[#E30613] text-white' : 'bg-rose-50 dark:bg-rose-950/30 text-rose-700 dark:text-rose-300 border border-rose-200/70 hover:bg-rose-100'"
+            class="px-3 py-1.5 rounded-lg font-semibold transition cursor-pointer"
+          >
+            Request Divisi
+          </button>
+          <button
+            type="button"
+            @click="selectQuickTab('has_result')"
+            :class="quickTab === 'has_result' ? 'bg-teal-600 text-white' : 'bg-teal-50 dark:bg-teal-950/30 text-teal-700 dark:text-teal-300 border border-teal-200/70 hover:bg-teal-100'"
+            class="px-3 py-1.5 rounded-lg font-semibold transition cursor-pointer flex items-center gap-1.5"
+          >
+            <Download class="w-3.5 h-3.5" />
+            <span>Hasil Siap</span>
+          </button>
+        </template>
+      </div>
+
       <!-- Second Line: Dropdowns with "FILTER:" prefix -->
-      <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-slate-100 dark:border-slate-800 text-xs">
+      <div class="flex flex-wrap items-center gap-2 pt-1 text-xs">
         <span class="text-xs font-bold text-slate-400 uppercase tracking-wider mr-1">FILTER:</span>
+
+        <!-- Sumber Filter -->
+        <select
+          v-if="!authStore.isContentRequester"
+          v-model="filters.source"
+          @change="onFilterChange"
+          class="bg-slate-50 dark:bg-slate-800 text-xs px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 font-medium"
+        >
+          <option value="all">Semua Sumber</option>
+          <option value="planning_internal">Planning Sosmed</option>
+          <option value="request_divisi">Request Divisi</option>
+        </select>
 
         <!-- Divisi Filter -->
         <select
@@ -931,7 +1052,16 @@ onMounted(() => {
                   {{ item.objective || item.brief }}
                 </div>
                 <div class="flex items-center gap-1.5 mt-1 flex-wrap">
-                  <span v-if="item.division" class="inline-flex items-center text-[10px] font-bold text-rose-700 dark:text-rose-300 bg-rose-50 dark:bg-rose-950/40 border border-rose-200/60 dark:border-rose-900/60 px-1.5 py-0.5 rounded">
+                  <span
+                    v-if="!authStore.isContentRequester"
+                    class="inline-flex items-center text-[10px] font-bold px-1.5 py-0.5 rounded border"
+                    :class="(item.source === 'request_divisi' || item.division)
+                      ? 'text-rose-700 dark:text-rose-300 bg-rose-50 dark:bg-rose-950/40 border-rose-200/60 dark:border-rose-900/60'
+                      : 'text-indigo-700 dark:text-indigo-300 bg-indigo-50 dark:bg-indigo-950/40 border-indigo-200/60 dark:border-indigo-900/60'"
+                  >
+                    {{ (item.source === 'request_divisi' || item.division) ? `Request Divisi${item.division ? ' · ' + item.division : ''}` : 'Planning Sosmed' }}
+                  </span>
+                  <span v-else-if="item.division" class="inline-flex items-center text-[10px] font-bold text-rose-700 dark:text-rose-300 bg-rose-50 dark:bg-rose-950/40 border border-rose-200/60 dark:border-rose-900/60 px-1.5 py-0.5 rounded">
                     {{ item.division }}
                   </span>
                   <span v-if="item.target_product" class="inline-flex items-center gap-1 text-[10px] text-slate-500 dark:text-slate-400 bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 rounded font-medium">
@@ -1021,7 +1151,7 @@ onMounted(() => {
                         :value="member.id"
                         class="text-slate-800 dark:text-slate-200 bg-white dark:bg-slate-800 font-normal"
                       >
-                        {{ member.name }}
+                        {{ member.name }} ({{ member.active_tasks_count ?? 0 }} aktif)
                       </option>
                     </select>
                   </div>
@@ -1080,30 +1210,48 @@ onMounted(() => {
 
               <!-- Hasil Karya -->
               <td class="px-4 py-3.5 text-center whitespace-nowrap">
-                <div v-if="item.result_link || item.result_file_path" class="flex items-center justify-center space-x-1">
-                  <a
-                    :href="item.result_link || item.result_file_path"
-                    target="_blank"
-                    class="inline-flex items-center space-x-1 text-teal-600 dark:text-teal-400 hover:text-teal-700 font-bold text-[11px] bg-teal-50 dark:bg-teal-950/30 border border-teal-200 dark:border-teal-800/60 px-2 py-1 rounded-md transition hover:bg-teal-100"
-                    title="Buka File / URL Hasil Karya"
+                <div v-if="item.result_link || item.result_file_path" class="flex items-center justify-center flex-wrap gap-1">
+                  <button
+                    v-if="item.result_file_path"
+                    type="button"
+                    @click="handleDownloadResult(item)"
+                    :disabled="downloadingId === item.id"
+                    class="inline-flex items-center space-x-1 text-white bg-teal-600 hover:bg-teal-700 font-bold text-[11px] px-2.5 py-1 rounded-md transition cursor-pointer disabled:opacity-50"
+                    title="Unduh File Hasil Produksi"
                   >
-                    <CheckCircle2 class="w-3 h-3 text-teal-600" />
-                    <span>File</span>
+                    <Download class="w-3 h-3" />
+                    <span>{{ downloadingId === item.id ? 'Mengunduh...' : 'Unduh' }}</span>
+                  </button>
+                  <a
+                    v-if="item.result_link"
+                    :href="item.result_link"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center space-x-1 text-teal-700 dark:text-teal-300 hover:text-teal-800 font-bold text-[11px] bg-teal-50 dark:bg-teal-950/30 border border-teal-200 dark:border-teal-800/60 px-2 py-1 rounded-md transition hover:bg-teal-100"
+                    title="Buka Link Hasil Karya"
+                  >
+                    <span>Link</span>
                     <ExternalLink class="w-2.5 h-2.5" />
                   </a>
                   <button
                     v-if="!authStore.isContentRequester"
                     @click="openUploadResult(item)"
-                    class="p-1 text-slate-400 hover:text-slate-700 dark:hover:text-slate-200"
+                    class="p-1 text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 cursor-pointer"
                     title="Unggah Ulang Hasil Karya"
                   >
                     <Upload class="w-3 h-3" />
                   </button>
                 </div>
+                <span
+                  v-else-if="authStore.isContentRequester"
+                  class="inline-flex items-center px-2 py-1 rounded-md text-[10px] font-medium bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400"
+                >
+                  Menunggu Hasil
+                </span>
                 <button
                   v-else
                   @click="openUploadResult(item)"
-                  class="inline-flex items-center space-x-1 text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200 border border-dashed border-slate-300 dark:border-slate-700 px-2 py-1 rounded-md text-[11px] hover:bg-slate-50 dark:hover:bg-slate-800 transition"
+                  class="inline-flex items-center space-x-1 text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200 border border-dashed border-slate-300 dark:border-slate-700 px-2 py-1 rounded-md text-[11px] hover:bg-slate-50 dark:hover:bg-slate-800 transition cursor-pointer"
                   title="Upload Hasil Produksi"
                 >
                   <Upload class="w-3 h-3" />
@@ -1229,7 +1377,7 @@ onMounted(() => {
                 >
                   <option value="">Belum Ditugaskan</option>
                   <option v-for="member in productionTeam" :key="member.id" :value="member.id">
-                    {{ member.name }}
+                    {{ member.name }} ({{ member.active_tasks_count ?? 0 }} aktif)
                   </option>
                 </select>
               </div>
@@ -1246,20 +1394,38 @@ onMounted(() => {
             </div>
 
             <!-- Hasil link jika ada -->
-            <div v-if="item.result_link || item.result_file_path" class="p-2.5 rounded-xl bg-teal-50 dark:bg-teal-950/20 border border-teal-200 text-teal-700 dark:text-teal-300 text-[11px] flex items-center justify-between">
+            <div v-if="item.result_link || item.result_file_path" class="p-2.5 rounded-xl bg-teal-50 dark:bg-teal-950/20 border border-teal-200 text-teal-700 dark:text-teal-300 text-[11px] flex items-center justify-between gap-2 flex-wrap">
               <span class="font-semibold flex items-center space-x-1.5">
                 <CheckCircle2 class="w-3.5 h-3.5" />
                 <span>Hasil Produksi Tersedia</span>
               </span>
-              <a :href="item.result_link || item.result_file_path" target="_blank" class="font-bold underline hover:no-underline">
-                Buka File &rarr;
-              </a>
+              <div class="flex items-center gap-2">
+                <button
+                  v-if="item.result_file_path"
+                  type="button"
+                  @click="handleDownloadResult(item)"
+                  class="inline-flex items-center gap-1 font-bold bg-teal-600 hover:bg-teal-700 text-white px-2 py-1 rounded-md cursor-pointer"
+                >
+                  <Download class="w-3 h-3" />
+                  <span>Unduh File</span>
+                </button>
+                <a
+                  v-if="item.result_link"
+                  :href="item.result_link"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="font-bold underline hover:no-underline"
+                >
+                  Buka Link &rarr;
+                </a>
+              </div>
             </div>
           </div>
 
           <!-- Workflow Action Bar (Footer) -->
           <div class="p-3.5 bg-slate-50/70 dark:bg-slate-800/40 border-t border-slate-100 dark:border-slate-800 rounded-b-2xl flex items-center justify-between text-xs">
             <button
+              v-if="!authStore.isContentRequester"
               @click="openUploadResult(item)"
               class="flex items-center space-x-1 text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-200 font-medium p-1.5 rounded-lg hover:bg-slate-200/50"
               title="Unggah Hasil Produksi"
@@ -1267,6 +1433,9 @@ onMounted(() => {
               <Upload class="w-3.5 h-3.5" />
               <span>Upload</span>
             </button>
+            <span v-else class="text-[11px] text-slate-400 font-medium">
+              {{ (item.result_link || item.result_file_path) ? 'Siap diambil' : 'Menunggu proses produksi' }}
+            </span>
 
             <!-- Tombol Detail -->
             <button
@@ -1407,7 +1576,14 @@ onMounted(() => {
               <label class="block font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider text-[11px]">
                 Divisi Pemohon <span class="text-red-500">*</span>
               </label>
+              <div
+                v-if="authStore.isContentRequester && authStore.user?.division"
+                class="w-full bg-slate-100 dark:bg-slate-800/80 px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200"
+              >
+                {{ authStore.user.division }}
+              </div>
               <select
+                v-else
                 v-model="requestForm.division"
                 required
                 class="w-full bg-slate-50 dark:bg-slate-800 px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-xs focus:ring-1 focus:ring-red-500 font-medium"
@@ -2070,34 +2246,48 @@ onMounted(() => {
                 <span>Hasil Produksi / File Karya</span>
               </h3>
               <div v-if="selectedRequest.result_link || selectedRequest.result_file_path" class="p-3.5 rounded-xl bg-teal-50 dark:bg-teal-950/20 border border-teal-200 dark:border-teal-800 text-teal-800 dark:text-teal-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                <div class="flex items-center space-x-2">
+                <div class="flex items-center space-x-2 min-w-0">
                   <CheckCircle2 class="w-4 h-4 text-teal-600 shrink-0" />
                   <span class="font-medium text-xs truncate max-w-sm">
-                    {{ selectedRequest.result_link || selectedRequest.result_file_path }}
+                    {{ selectedRequest.result_file_path ? 'File hasil produksi tersedia' : selectedRequest.result_link }}
                   </span>
                 </div>
-                <div class="flex items-center space-x-2">
-                  <a
-                    :href="selectedRequest.result_link || selectedRequest.result_file_path"
-                    target="_blank"
-                    class="inline-flex items-center space-x-1 bg-teal-600 hover:bg-teal-700 text-white px-3 py-1.5 rounded-lg font-bold text-xs transition"
+                <div class="flex items-center flex-wrap gap-2">
+                  <button
+                    v-if="selectedRequest.result_file_path"
+                    type="button"
+                    @click="handleDownloadResult(selectedRequest)"
+                    :disabled="downloadingId === selectedRequest.id"
+                    class="inline-flex items-center space-x-1 bg-teal-600 hover:bg-teal-700 text-white px-3 py-1.5 rounded-lg font-bold text-xs transition cursor-pointer disabled:opacity-50"
                   >
-                    <span>Buka File</span>
+                    <Download class="w-3.5 h-3.5" />
+                    <span>{{ downloadingId === selectedRequest.id ? 'Mengunduh...' : 'Unduh File' }}</span>
+                  </button>
+                  <a
+                    v-if="selectedRequest.result_link"
+                    :href="selectedRequest.result_link"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center space-x-1 bg-white dark:bg-slate-800 border border-teal-300 dark:border-teal-700 text-teal-700 dark:text-teal-300 hover:bg-teal-100/60 px-3 py-1.5 rounded-lg font-bold text-xs transition"
+                  >
+                    <span>Buka Link</span>
                     <ExternalLink class="w-3 h-3" />
                   </a>
                   <button
+                    v-if="!authStore.isContentRequester"
                     @click="openUploadResult(selectedRequest)"
-                    class="px-2.5 py-1.5 rounded-lg border border-teal-300 dark:border-teal-700 bg-white dark:bg-slate-800 text-teal-700 dark:text-teal-300 font-semibold text-xs hover:bg-teal-50"
+                    class="px-2.5 py-1.5 rounded-lg border border-teal-300 dark:border-teal-700 bg-white dark:bg-slate-800 text-teal-700 dark:text-teal-300 font-semibold text-xs hover:bg-teal-50 cursor-pointer"
                   >
                     Ganti
                   </button>
                 </div>
               </div>
               <div v-else class="p-4 rounded-xl border border-dashed border-slate-300 dark:border-slate-700 text-center space-y-2 bg-slate-50/50 dark:bg-slate-800/30">
-                <p class="text-slate-400 text-xs">Belum ada file karya atau link Google Drive yang diunggah.</p>
+                <p class="text-slate-400 text-xs">Belum ada file karya atau link hasil produksi yang diunggah.</p>
                 <button
+                  v-if="!authStore.isContentRequester"
                   @click="openUploadResult(selectedRequest)"
-                  class="inline-flex items-center space-x-1.5 px-3 py-1.5 bg-[#E30613] hover:bg-red-700 text-white rounded-xl text-xs font-semibold transition"
+                  class="inline-flex items-center space-x-1.5 px-3 py-1.5 bg-[#E30613] hover:bg-red-700 text-white rounded-xl text-xs font-semibold transition cursor-pointer"
                 >
                   <Upload class="w-3.5 h-3.5" />
                   <span>Unggah Hasil Karya</span>

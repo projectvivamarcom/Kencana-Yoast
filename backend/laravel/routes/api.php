@@ -805,6 +805,7 @@ Route::prefix('v1')->group(function () {
         Route::post('/requests/{id}/assign', [\App\Http\Controllers\Api\ContentRequestController::class, 'assignPic']);
         Route::post('/requests/{id}/status', [\App\Http\Controllers\Api\ContentRequestController::class, 'updateStatus']);
         Route::post('/requests/{id}/upload-result', [\App\Http\Controllers\Api\ContentRequestController::class, 'uploadResult']);
+        Route::get('/requests/{id}/download-result', [\App\Http\Controllers\Api\ContentRequestController::class, 'downloadResult']);
         Route::post('/requests/{id}/duplicate', [\App\Http\Controllers\Api\ContentRequestController::class, 'duplicate']);
         Route::delete('/requests/{id}', [\App\Http\Controllers\Api\ContentRequestController::class, 'destroy']);
 

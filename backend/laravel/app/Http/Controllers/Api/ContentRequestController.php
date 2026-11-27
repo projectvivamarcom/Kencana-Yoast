@@ -15,33 +15,66 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
 
 class ContentRequestController extends Controller
 {
+    private function isRestrictedRequester(?User $user): bool
+    {
+        return (bool) ($user && $user->hasRole('content_requester') && !$user->hasRole(['super_admin', 'admin', 'social_media_analyst']));
+    }
+
     /**
      * List Content Requests with filters & pagination
      */
     public function index(Request $request): JsonResponse
     {
         $user = $request->user();
-        $isRequester = $user && $user->hasRole('content_requester') && !$user->hasRole(['super_admin', 'admin', 'social_media_analyst']);
+        $isRequester = $this->isRestrictedRequester($user);
 
         $query = ContentRequest::with(['pillar', 'creator', 'assignee', 'account', 'references', 'post.latestSnapshot']);
 
-        // Scope khusus Content Requester: Hanya melihat request miliknya atau satu divisi
+        // Isolasi ketat per akun untuk Content Requester: hanya melihat request miliknya sendiri
         if ($isRequester) {
-            $query->where(function ($q) use ($user) {
-                $q->where('created_by', $user->id);
-                if (!empty($user->division)) {
-                    $q->orWhere('division', $user->division);
-                }
-            });
+            $query->where('created_by', $user->id);
+        } else {
+            // Filter: Sumber (planning_internal / request_divisi)
+            if ($request->filled('source') && $request->source !== 'all') {
+                $query->where('source', $request->source);
+            }
+
+            // Filter: Divisi
+            if ($request->filled('division') && $request->division !== 'all') {
+                $query->where('division', $request->division);
+            }
+
+            // Filter: PIC (assigned_to)
+            if ($request->filled('assigned_to') && $request->assigned_to !== 'all') {
+                $query->where('assigned_to', $request->assigned_to);
+            }
+
+            // Filter: Belum Ada PIC
+            if ($request->boolean('unassigned_only')) {
+                $query->whereNull('assigned_to')
+                      ->whereNotIn('status', ['ready_to_post', 'sudah_diposting', 'tracking_selesai', 'dibatalkan']);
+            }
+
+            // Filter: Tugas Saya (khusus PIC produksi / internal)
+            if ($request->boolean('assigned_to_me') && $user) {
+                $query->where('assigned_to', $user->id);
+            }
         }
 
-        // Filter: Divisi
-        if ($request->filled('division') && $request->division !== 'all') {
-            $query->where('division', $request->division);
+        // Filter: Hasil Produksi Siap Diambil
+        if ($request->boolean('has_result')) {
+            $query->where(function ($q) {
+                $q->where(function ($sq) {
+                    $sq->whereNotNull('result_link')->where('result_link', '!=', '');
+                })->orWhere(function ($sq) {
+                    $sq->whereNotNull('result_file_path')->where('result_file_path', '!=', '');
+                });
+            });
         }
 
         // Filter: Tipe (organik / paid)
@@ -74,11 +107,6 @@ class ContentRequestController extends Controller
             $query->where('priority', $request->priority);
         }
 
-        // Filter: PIC (assigned_to)
-        if ($request->filled('assigned_to') && $request->assigned_to !== 'all') {
-            $query->where('assigned_to', $request->assigned_to);
-        }
-
         // Filter: Overdue
         if ($request->boolean('overdue_only')) {
             $query->whereNotIn('status', ['ready_to_post', 'sudah_diposting', 'tracking_selesai', 'dibatalkan'])
@@ -98,10 +126,14 @@ class ContentRequestController extends Controller
 
         // Sorting
         $sortBy = $request->input('sort_by', 'created_at');
-        $sortOrder = $request->input('sort_order', 'desc');
+        $allowedSorts = ['created_at', 'deadline_at', 'planned_post_at', 'priority', 'status'];
+        if (!in_array($sortBy, $allowedSorts, true)) {
+            $sortBy = 'created_at';
+        }
+        $sortOrder = strtolower($request->input('sort_order', 'desc')) === 'asc' ? 'asc' : 'desc';
         $query->orderBy($sortBy, $sortOrder);
 
-        $perPage = min((int)$request->input('per_page', 15), 100);
+        $perPage = min((int) $request->input('per_page', 15), 100);
         $requests = $query->paginate($perPage);
 
         return response()->json([
@@ -111,16 +143,17 @@ class ContentRequestController extends Controller
     }
 
     /**
-     * Store Content Request (Form 2-Tahap Organik)
+     * Store Content Request (Form 2-Tahap Organik & Request Divisi)
      */
     public function store(Request $request): JsonResponse
     {
         $user = $request->user();
-        $isRequester = $user && $user->hasRole('content_requester') && !$user->hasRole(['super_admin', 'admin', 'social_media_analyst']);
+        $isRequester = $this->isRestrictedRequester($user);
 
         $validated = $request->validate([
             // Tahap 1
             'content_type' => ['required', Rule::in(['organik', 'paid'])],
+            'source' => ['nullable', Rule::in(['planning_internal', 'request_divisi'])],
             'division' => ['nullable', 'string', 'max:100'],
             'platform' => ['required', Rule::in(['instagram', 'tiktok', 'youtube', 'linkedin'])],
             'account_id' => ['nullable', 'exists:platform_accounts,id'],
@@ -147,13 +180,18 @@ class ContentRequestController extends Controller
 
         if ($isRequester) {
             $validated['content_type'] = 'organik';
-            $validated['division'] = $validated['division'] ?? $user?->division ?? 'Umum';
+            $validated['source'] = 'request_divisi';
+            $validated['division'] = $user?->division ?: ($validated['division'] ?? 'Umum');
+            $validated['assigned_to'] = null;
+        } else {
+            $validated['source'] = $validated['source'] ?? (!empty($validated['division']) ? 'request_divisi' : 'planning_internal');
         }
 
         DB::beginTransaction();
         try {
             $contentRequest = ContentRequest::create([
                 'content_type' => $validated['content_type'],
+                'source' => $validated['source'],
                 'division' => $validated['division'] ?? $user?->division ?? null,
                 'platform' => $validated['platform'],
                 'account_id' => $validated['account_id'] ?? null,
@@ -205,7 +243,7 @@ class ContentRequestController extends Controller
                     'title' => 'Request Konten Baru Ditugaskan',
                     'message' => "Anda ditugaskan mengerjakan konten: {$contentRequest->title} (Deadline: {$contentRequest->deadline_at->format('d M Y')})",
                     'type' => 'info',
-                    'link' => "/socmed/requests/{$contentRequest->id}",
+                    'link' => "/socmed/requests",
                 ]);
             }
 
@@ -219,7 +257,7 @@ class ContentRequestController extends Controller
                         'title' => "Pengajuan Konten Baru ({$divName})",
                         'message' => "{$user->name} ({$divName}) mengajukan konten baru: {$contentRequest->title} (Deadline: {$contentRequest->deadline_at->format('d M Y')})",
                         'type' => 'info',
-                        'link' => "/socmed/requests/{$contentRequest->id}",
+                        'link' => "/socmed/requests",
                     ]);
                 }
             }
@@ -246,7 +284,7 @@ class ContentRequestController extends Controller
     public function show(Request $request, $id): JsonResponse
     {
         $user = $request->user();
-        $isRequester = $user && $user->hasRole('content_requester') && !$user->hasRole(['super_admin', 'admin', 'social_media_analyst']);
+        $isRequester = $this->isRestrictedRequester($user);
 
         $contentRequest = ContentRequest::with([
             'pillar',
@@ -260,14 +298,11 @@ class ContentRequestController extends Controller
             'endorsementPlan.kol',
         ])->findOrFail($id);
 
-        if ($isRequester) {
-            $canAccess = ($contentRequest->created_by === $user->id) || (!empty($user->division) && $contentRequest->division === $user->division);
-            if (!$canAccess) {
-                return response()->json([
-                    'status' => 'error',
-                    'message' => 'Anda tidak memiliki hak akses untuk melihat pengajuan divisi lain.',
-                ], 403);
-            }
+        if ($isRequester && (int) $contentRequest->created_by !== (int) $user->id) {
+            return response()->json([
+                'status' => 'error',
+                'message' => 'Anda tidak memiliki hak akses untuk melihat pengajuan milik akun lain.',
+            ], 403);
         }
 
         return response()->json([
@@ -283,14 +318,13 @@ class ContentRequestController extends Controller
     {
         $contentRequest = ContentRequest::findOrFail($id);
         $user = $request->user();
-        $isRequester = $user && $user->hasRole('content_requester') && !$user->hasRole(['super_admin', 'admin', 'social_media_analyst']);
+        $isRequester = $this->isRestrictedRequester($user);
 
         if ($isRequester) {
-            $canAccess = ($contentRequest->created_by === $user->id) || (!empty($user->division) && $contentRequest->division === $user->division);
-            if (!$canAccess) {
+            if ((int) $contentRequest->created_by !== (int) $user->id) {
                 return response()->json([
                     'status' => 'error',
-                    'message' => 'Anda tidak memiliki akses mengubah pengajuan divisi lain.',
+                    'message' => 'Anda tidak memiliki akses mengubah pengajuan milik akun lain.',
                 ], 403);
             }
 
@@ -304,6 +338,7 @@ class ContentRequestController extends Controller
 
         $validated = $request->validate([
             'content_type' => ['sometimes', Rule::in(['organik', 'paid'])],
+            'source' => ['sometimes', Rule::in(['planning_internal', 'request_divisi'])],
             'division' => ['nullable', 'string', 'max:100'],
             'platform' => ['sometimes', Rule::in(['instagram', 'tiktok', 'youtube', 'linkedin'])],
             'account_id' => ['nullable', 'exists:platform_accounts,id'],
@@ -325,6 +360,10 @@ class ContentRequestController extends Controller
             'cover_ref_url' => ['nullable', 'string'],
             'references' => ['nullable', 'array'],
         ]);
+
+        if ($isRequester) {
+            unset($validated['source'], $validated['division'], $validated['assigned_to'], $validated['status'], $validated['content_type']);
+        }
 
         if (array_key_exists('account_id', $validated)) {
             $validated['account_id'] = !empty($validated['account_id']) ? (int)$validated['account_id'] : null;
@@ -391,22 +430,18 @@ class ContentRequestController extends Controller
 
     /**
      * Workflow Status Transition
-     * Allowed: request_baru -> proses -> selesai -> revisi -> ready_to_post -> dibatalkan
      */
     public function updateStatus(Request $request, $id): JsonResponse
     {
         $contentRequest = ContentRequest::findOrFail($id);
         $user = $request->user();
-        $isRequester = $user && $user->hasRole('content_requester') && !$user->hasRole(['super_admin', 'admin', 'social_media_analyst']);
+        $isRequester = $this->isRestrictedRequester($user);
 
-        if ($isRequester) {
-            $canAccess = ($contentRequest->created_by === $user->id) || (!empty($user->division) && $contentRequest->division === $user->division);
-            if (!$canAccess) {
-                return response()->json([
-                    'status' => 'error',
-                    'message' => 'Anda tidak memiliki hak akses mengubah status pengajuan divisi lain.',
-                ], 403);
-            }
+        if ($isRequester && (int) $contentRequest->created_by !== (int) $user->id) {
+            return response()->json([
+                'status' => 'error',
+                'message' => 'Anda tidak memiliki hak akses mengubah status pengajuan milik akun lain.',
+            ], 403);
         }
 
         $validated = $request->validate([
@@ -420,11 +455,11 @@ class ContentRequestController extends Controller
         $newStatus = $validated['status'];
         $fromStatus = $contentRequest->status;
 
-        // Aturan khusus pemohon: hanya boleh meminta revisi draft, menyetujui (ready_to_post), atau membatalkan
+        // Aturan khusus pemohon: hanya boleh meminta revisi draft, menandai siap/diterima (ready_to_post), atau membatalkan
         if ($isRequester && !in_array($newStatus, ['revisi', 'ready_to_post', 'dibatalkan'])) {
             return response()->json([
                 'status' => 'error',
-                'message' => 'Sebagai pemohon, Anda hanya diperkenankan meminta revisi draft, menyetujui hasil (Ready to Post), atau membatalkan pengajuan.',
+                'message' => 'Sebagai pemohon, Anda hanya diperkenankan meminta revisi draft, menyetujui/menerima hasil (Ready to Post), atau membatalkan pengajuan.',
             ], 403);
         }
 
@@ -436,7 +471,6 @@ class ContentRequestController extends Controller
             ], 422);
         }
 
-        // Catat activity log
         $contentRequest->update(['status' => $newStatus]);
 
         ContentStatusLog::create([
@@ -448,9 +482,8 @@ class ContentRequestController extends Controller
             'changed_at' => now(),
         ]);
 
-        // Kirim in-app notifikasi jika ada perubahan penting
-        $recipientId = ($user?->id === $contentRequest->created_by) 
-            ? $contentRequest->assigned_to 
+        $recipientId = ($user?->id === $contentRequest->created_by)
+            ? $contentRequest->assigned_to
             : $contentRequest->created_by;
 
         if ($recipientId) {
@@ -466,9 +499,9 @@ class ContentRequestController extends Controller
             SocmedNotification::create([
                 'user_id' => $recipientId,
                 'title' => "Status Konten Diubah: {$label}",
-                'message' => "Konten '{$contentRequest->title}' diubah statusnya menjadi {$label} oleh {$user->name}." . ($validated['note'] ? " Catatan: {$validated['note']}" : ""),
+                'message' => "Konten '{$contentRequest->title}' diubah statusnya menjadi {$label} oleh {$user->name}." . (!empty($validated['note']) ? " Catatan: {$validated['note']}" : ""),
                 'type' => $newStatus === 'revisi' ? 'warning' : 'info',
-                'link' => "/socmed/requests/{$contentRequest->id}",
+                'link' => "/socmed/requests",
             ]);
         }
 
@@ -484,11 +517,19 @@ class ContentRequestController extends Controller
      */
     public function uploadResult(Request $request, $id): JsonResponse
     {
+        $user = $request->user();
+        if ($this->isRestrictedRequester($user)) {
+            return response()->json([
+                'status' => 'error',
+                'message' => 'Pemohon tidak diperkenankan mengunggah hasil produksi.',
+            ], 403);
+        }
+
         $contentRequest = ContentRequest::findOrFail($id);
 
         $request->validate([
             'result_link' => ['nullable', 'url'],
-            'result_file' => ['nullable', 'file', 'mimes:mp4,mov,avi,png,jpg,jpeg,pdf,zip', 'max:51200'], // max 50MB
+            'result_file' => ['nullable', 'file', 'mimes:mp4,mov,avi,png,jpg,jpeg,webp,pdf,zip', 'max:51200'], // max 50MB
         ]);
 
         if ($request->hasFile('result_file')) {
@@ -502,6 +543,17 @@ class ContentRequestController extends Controller
 
         $contentRequest->save();
 
+        // Notifikasi otomatis ke pemilik request bahwa hasil sudah tersedia untuk diambil
+        if ($contentRequest->created_by && (int) $contentRequest->created_by !== (int) $user?->id) {
+            SocmedNotification::create([
+                'user_id' => $contentRequest->created_by,
+                'title' => 'Hasil Konten Siap Diambil',
+                'message' => "Hasil produksi untuk request '{$contentRequest->title}' telah diunggah dan siap Anda unduh/tinjau.",
+                'type' => 'success',
+                'link' => "/socmed/requests",
+            ]);
+        }
+
         return response()->json([
             'status' => 'success',
             'message' => 'Hasil produksi berhasil diunggah.',
@@ -510,11 +562,56 @@ class ContentRequestController extends Controller
     }
 
     /**
+     * Download uploaded production result file securely (per-account isolated for requesters)
+     */
+    public function downloadResult(Request $request, $id)
+    {
+        $user = $request->user();
+        $contentRequest = ContentRequest::findOrFail($id);
+
+        if ($this->isRestrictedRequester($user) && (int) $contentRequest->created_by !== (int) $user->id) {
+            return response()->json([
+                'status' => 'error',
+                'message' => 'Anda tidak memiliki hak akses untuk mengunduh hasil pengajuan milik akun lain.',
+            ], 403);
+        }
+
+        if (empty($contentRequest->result_file_path)) {
+            return response()->json([
+                'status' => 'error',
+                'message' => 'File hasil produksi belum tersedia.',
+            ], 404);
+        }
+
+        $relativePath = ltrim(preg_replace('#^/storage/#', '', $contentRequest->result_file_path), '/');
+        $disk = Storage::disk('public');
+
+        if (!$disk->exists($relativePath)) {
+            return response()->json([
+                'status' => 'error',
+                'message' => 'File hasil produksi tidak ditemukan di penyimpanan.',
+            ], 404);
+        }
+
+        $ext = pathinfo($relativePath, PATHINFO_EXTENSION);
+        $safeTitle = Str::slug($contentRequest->title) ?: 'hasil-konten-' . $contentRequest->id;
+        $filename = $ext ? "{$safeTitle}.{$ext}" : $safeTitle;
+
+        return $disk->download($relativePath, $filename);
+    }
+
+    /**
      * Duplikasi Request ke Platform Lain
-     * Fitur usulan dokumen: memudahkan mirroring konten antar platform
      */
     public function duplicate(Request $request, $id): JsonResponse
     {
+        if ($this->isRestrictedRequester($request->user())) {
+            return response()->json([
+                'status' => 'error',
+                'message' => 'Aksi tidak diizinkan untuk akun pemohon.',
+            ], 403);
+        }
+
         $origin = ContentRequest::with('references')->findOrFail($id);
 
         $validated = $request->validate([
@@ -539,7 +636,6 @@ class ContentRequestController extends Controller
             $copy->created_by = $request->user()?->id;
             $copy->save();
 
-            // Salin references
             foreach ($origin->references as $ref) {
                 ContentReference::create([
                     'request_id' => $copy->id,
@@ -582,9 +678,9 @@ class ContentRequestController extends Controller
             $user = $request->user();
             $contentRequest = ContentRequest::findOrFail($id);
 
-            $isRequester = $user && $user->hasRole('content_requester') && !$user->hasRole(['super_admin', 'admin', 'social_media_analyst']);
+            $isRequester = $this->isRestrictedRequester($user);
             if ($isRequester) {
-                if ($contentRequest->created_by !== $user->id) {
+                if ((int) $contentRequest->created_by !== (int) $user->id) {
                     return response()->json([
                         'status' => 'error',
                         'message' => 'Anda hanya dapat menghapus pengajuan yang Anda buat sendiri.',
@@ -635,6 +731,13 @@ class ContentRequestController extends Controller
      */
     public function storeProductionTeam(Request $request): JsonResponse
     {
+        if ($this->isRestrictedRequester($request->user())) {
+            return response()->json([
+                'status' => 'error',
+                'message' => 'Aksi tidak diizinkan untuk akun pemohon.',
+            ], 403);
+        }
+
         $validated = $request->validate([
             'name' => ['required', 'string', 'max:150'],
             'email' => ['nullable', 'email', 'unique:users,email'],
@@ -645,7 +748,7 @@ class ContentRequestController extends Controller
 
         $base = strtolower(preg_replace('/[^a-zA-Z0-9]/', '', $validated['name']));
         if (empty($base)) $base = 'pic';
-        
+
         $username = !empty($validated['username']) ? $validated['username'] : $base;
         $counter = 1;
         while (User::where('username', $username)->exists()) {
@@ -685,11 +788,17 @@ class ContentRequestController extends Controller
     /**
      * Delete a Production Team Member (or revoke role if user has other roles)
      */
-    public function deleteProductionTeam($id): JsonResponse
+    public function deleteProductionTeam(Request $request, $id): JsonResponse
     {
+        if ($this->isRestrictedRequester($request->user())) {
+            return response()->json([
+                'status' => 'error',
+                'message' => 'Aksi tidak diizinkan untuk akun pemohon.',
+            ], 403);
+        }
+
         $user = User::findOrFail($id);
 
-        // Unassign any requests assigned to this user
         ContentRequest::where('assigned_to', $user->id)->update(['assigned_to' => null]);
 
         $hasOtherRoles = $user->roles()->where('name', '!=', 'production_team')->exists();
@@ -717,6 +826,13 @@ class ContentRequestController extends Controller
      */
     public function assignPic(Request $request, $id): JsonResponse
     {
+        if ($this->isRestrictedRequester($request->user())) {
+            return response()->json([
+                'status' => 'error',
+                'message' => 'Aksi penugasan PIC tidak diizinkan untuk akun pemohon.',
+            ], 403);
+        }
+
         $contentRequest = ContentRequest::findOrFail($id);
 
         $validated = $request->validate([
@@ -735,7 +851,6 @@ class ContentRequestController extends Controller
         $contentRequest->assigned_to = $newPicId;
         $contentRequest->save();
 
-        // Notification to new PIC if assigned
         if ($newPicId && $newPicId != $oldPicId) {
             SocmedNotification::create([
                 'user_id' => $newPicId,
