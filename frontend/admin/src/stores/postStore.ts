@@ -391,7 +391,8 @@ export const usePostStore = defineStore('posts', {
         twitterDescriptionEn: item.twitter_description_en || '',
         translatedAt: item.translated_at || null,
         twitterImage: item.twitter_image || '',
-        views: (item.views !== null && item.views !== undefined) ? Number(item.views) : 0
+        views: (item.views !== null && item.views !== undefined) ? Number(item.views) : 0,
+        surveyResponsesCount: (item.survey_responses_count !== null && item.survey_responses_count !== undefined) ? Number(item.survey_responses_count) : 0
       }
     },
 

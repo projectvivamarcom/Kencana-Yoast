@@ -163,6 +163,15 @@ const isFeaturedSlug = computed(() => {
   return Boolean(featuredArticles[slug])
 })
 
+const isPublishedArticle = computed(() => {
+  const art = currentArticle.value as any
+  const slug = (art?.slug || route.params.slug || '') as string
+  if (!slug) return false
+  if (art?.title === 'Article Not Found' || art?.title === 'Artikel Tidak Ditemukan') return false
+  const status = String(dynamicArticleDetail.value?.status || art?.status || 'published').toLowerCase()
+  return status !== 'draft' && status !== 'archived'
+})
+
 // Mengambil data artikel berdasarkan slug dari URL, fallback ke featuredArticles
 const currentArticle = computed(() => {
   const slug = (route.params.slug as string) || ''
@@ -883,6 +892,13 @@ useHead({
               {{ locale === 'en' ? 'Find Nearest Branch' : 'Cari Cabang Terdekat' }}
             </NuxtLink>
           </div>
+
+          <!-- WIDGET 4: KUISIONER PEMBACA ARTIKEL -->
+          <ArticleSurveyWidget
+            v-if="isPublishedArticle"
+            :slug="currentArticle.slug || (route.params.slug as string)"
+            :article-title="currentArticle.title"
+          />
 
         </aside>
 

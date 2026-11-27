@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Api\ArticleSurveyController;
 use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\DashboardController;
 use App\Http\Controllers\Api\VerificationController;
@@ -176,6 +177,8 @@ Route::prefix('v1')->group(function () {
             'views' => (int) $article->fresh()->views
         ]);
     });
+    Route::post('/public/articles/{slug}/survey', [ArticleSurveyController::class, 'store'])
+        ->middleware('throttle:30,1');
     Route::get('/public/seo-settings', function () {
         $settings = \App\Models\SeoSetting::all()->pluck('value', 'key');
         return response()->json([
@@ -261,7 +264,7 @@ Route::prefix('v1')->group(function () {
                 $query->latest('published_at');
             }
 
-            $articles = $query->get();
+            $articles = $query->withCount('surveyResponses')->get();
 
             return response()->json([
                 'status' => 'success',
@@ -269,6 +272,13 @@ Route::prefix('v1')->group(function () {
                 'data' => $articles
             ]);
         })->middleware('permission:articles.view');
+
+        Route::get('/articles-survey-stats', [ArticleSurveyController::class, 'index'])
+            ->middleware('permission:articles.view');
+
+        Route::get('/articles/{id}/surveys', [ArticleSurveyController::class, 'showByArticle'])
+            ->whereNumber('id')
+            ->middleware('permission:articles.view');
 
         Route::get('/articles/{id}', function ($id) {
             $article = \App\Models\Article::findOrFail($id);

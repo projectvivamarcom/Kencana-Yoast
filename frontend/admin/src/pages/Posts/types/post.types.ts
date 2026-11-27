@@ -42,6 +42,7 @@ export interface Post {
   twitterImageEn?: string
   translatedAt?: string | null
   views?: number
+  surveyResponsesCount?: number
 }
 
 export interface QuickEditData {

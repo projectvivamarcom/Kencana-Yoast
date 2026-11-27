@@ -18,12 +18,14 @@ import {
   Columns,
   Clock,
   CalendarX,
-  Send
+  Send,
+  ClipboardList
 } from 'lucide-vue-next'
 import { usePostStore } from '../../../stores/postStore'
 import type { Post } from '../types/post.types'
 import ScoreBadge from '../../../components/common/ScoreBadge.vue'
 import RescheduleModal from './RescheduleModal.vue'
+import ArticleSurveyModal from './ArticleSurveyModal.vue'
 
 const router = useRouter()
 const postStore = usePostStore()
@@ -176,6 +178,15 @@ const handlePublishNowDirect = async (post: Post) => {
     await postStore.publishNow(post.id)
   }
 }
+
+// Article Survey Modal state
+const selectedSurveyPost = ref<Post | null>(null)
+const isSurveyModalOpen = ref(false)
+
+const openSurveyModal = (post: Post) => {
+  selectedSurveyPost.value = post
+  isSurveyModalOpen.value = true
+}
 </script>
 
 <template>
@@ -296,6 +307,14 @@ const handlePublishNowDirect = async (post: Post) => {
                   {{ postStore.filters.sortOrder === 'desc' ? '▼' : '▲' }}
                 </span>
                 <ArrowUpDown v-else class="w-3 h-3 text-slate-400 opacity-60 group-hover/viewhdr:opacity-100" />
+              </div>
+            </th>
+
+            <!-- Kuisioner Pembaca -->
+            <th class="px-3 py-3 font-semibold text-slate-800 dark:text-slate-200 text-center" :class="viewMode === 'columns' ? 'min-w-[95px]' : 'w-24'" title="Jumlah jawaban kuisioner pembaca">
+              <div class="inline-flex items-center justify-center gap-1">
+                <ClipboardList class="w-3.5 h-3.5 text-[#E3000F]" />
+                <span>Kuisioner</span>
               </div>
             </th>
 
@@ -542,6 +561,22 @@ const handlePublishNowDirect = async (post: Post) => {
                 </div>
               </td>
 
+              <!-- Kuisioner Pembaca -->
+              <td class="px-3 py-3 align-top text-center whitespace-nowrap" :class="viewMode === 'columns' ? '' : 'w-24'">
+                <button
+                  type="button"
+                  @click="openSurveyModal(post)"
+                  class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold transition-all cursor-pointer"
+                  :class="post.surveyResponsesCount && post.surveyResponsesCount > 0
+                    ? 'bg-rose-50 dark:bg-rose-950/40 text-[#E3000F] border border-rose-200 dark:border-rose-800/60 hover:bg-rose-100 shadow-2xs'
+                    : 'bg-slate-50 dark:bg-slate-800 text-slate-400 dark:text-slate-500 border border-slate-200/60 dark:border-slate-700 hover:text-slate-600'"
+                  :title="`Lihat ${post.surveyResponsesCount || 0} respon kuisioner artikel ini`"
+                >
+                  <ClipboardList class="w-3 h-3" :class="post.surveyResponsesCount && post.surveyResponsesCount > 0 ? 'text-[#E3000F]' : 'text-slate-400'" />
+                  <span>{{ post.surveyResponsesCount || 0 }}</span>
+                </button>
+              </td>
+
               <!-- Skor SEO (Ringkas vs Kolom Penuh) -->
               <td class="px-3 py-3 align-top text-center" :class="viewMode === 'columns' ? 'w-24' : 'w-28'">
                 <!-- Mode Kolom Lengkap: Tampilkan ScoreBadge SEO saja (Keterbacaan punya kolom sendiri) -->
@@ -679,7 +714,7 @@ const handlePublishNowDirect = async (post: Post) => {
 
             <!-- Expandable SEO Detail Panel (Khusus Mode Card / saat klik tombol 'Detail SEO') -->
             <tr v-if="viewMode !== 'columns' && isRowExpanded(post.id)" class="bg-slate-50/70 dark:bg-slate-800/60 border-b border-slate-200/80 dark:border-slate-800">
-              <td colspan="8" class="px-4 py-3">
+              <td colspan="9" class="px-4 py-3">
                 <div class="bg-white dark:bg-slate-800 rounded-lg border border-slate-200 dark:border-slate-700 p-3 shadow-2xs grid grid-cols-1 md:grid-cols-12 gap-3 text-xs">
                   <!-- Left: Google Search Snippet Preview (7 cols) -->
                   <div class="md:col-span-7 space-y-1">
@@ -730,7 +765,7 @@ const handlePublishNowDirect = async (post: Post) => {
 
           <!-- Empty State -->
           <tr v-if="postStore.paginatedPosts.length === 0">
-            <td :colspan="viewMode === 'columns' ? 12 : 8" class="text-center py-12 text-slate-500 text-sm">
+            <td :colspan="viewMode === 'columns' ? 13 : 9" class="text-center py-12 text-slate-500 text-sm">
               <div class="flex flex-col items-center justify-center space-y-2">
                 <FileText class="w-8 h-8 text-slate-300" />
                 <p class="font-medium text-slate-600">Tidak ada artikel yang sesuai dengan filter.</p>
@@ -805,6 +840,14 @@ const handlePublishNowDirect = async (post: Post) => {
       :post="selectedReschedulePost"
       :is-open="isRescheduleModalOpen"
       @close="isRescheduleModalOpen = false; selectedReschedulePost = null"
+    />
+
+    <!-- Article Survey Detail Modal -->
+    <ArticleSurveyModal
+      :is-open="isSurveyModalOpen"
+      :article-id="selectedSurveyPost?.id ?? null"
+      :article-title="selectedSurveyPost?.title"
+      @close="isSurveyModalOpen = false; selectedSurveyPost = null"
     />
   </div>
 </template>

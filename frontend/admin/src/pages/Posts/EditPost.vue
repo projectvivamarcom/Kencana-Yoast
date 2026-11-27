@@ -6,6 +6,7 @@ import PublishBox from './components/PublishBox.vue'
 import CategoryBox from './components/CategoryBox.vue'
 import TagBox from './components/TagBox.vue'
 import FeaturedImageBox from './components/FeaturedImageBox.vue'
+import ArticleSurveySidebarBox from './components/ArticleSurveySidebarBox.vue'
 import PreviewModal from './components/PreviewModal.vue'
 import KencanaModernSeoPanel from '../SEO/components/KencanaModernSeoPanel.vue'
 import AdminNotice from '../../components/common/AdminNotice.vue'
@@ -194,6 +195,11 @@ const handlePublishClick = (id: number) => {
         <!-- 4. Featured Image Box -->
         <FeaturedImageBox 
           v-model:image-url="featuredImage"
+        />
+
+        <!-- 5. Reader Questionnaire Results -->
+        <ArticleSurveySidebarBox
+          :article-id="postId"
         />
       </div>
     </div>

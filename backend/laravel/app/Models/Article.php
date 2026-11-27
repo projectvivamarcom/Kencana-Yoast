@@ -68,6 +68,11 @@ class Article extends Model
         return $this->hasMany(ArticleViewLog::class);
     }
 
+    public function surveyResponses()
+    {
+        return $this->hasMany(ArticleSurveyResponse::class);
+    }
+
     public function setPublishedAtAttribute($value)
     {
         if (empty($value)) {
