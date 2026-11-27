@@ -77,7 +77,7 @@ const filteredInvoices = computed(() => {
   return invoices.value.filter(inv => {
     const matchSearch =
       inv.invoice_id.toLowerCase().includes(q) ||
-      inv.invoice_number.toLowerCase().includes(q) ||
+      (inv.invoice_number && inv.invoice_number.toLowerCase().includes(q)) ||
       inv.vendor_name.toLowerCase().includes(q) ||
       (inv.activity_name && inv.activity_name.toLowerCase().includes(q)) ||
       (inv.budget?.program?.name && inv.budget.program.name.toLowerCase().includes(q))
@@ -112,7 +112,7 @@ async function exportExcel() {
   titleRow.font = { name: 'Segoe UI', size: 13, bold: true, color: { argb: 'FFFFFFFF' } }
   titleRow.alignment = { vertical: 'middle', horizontal: 'center' }
   titleRow.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFE30613' } }
-  ws.mergeCells('A1:S1')
+  ws.mergeCells('A1:X1')
 
   const subTitle = ws.addRow([
     `Tahun Anggaran: ${selectedYear.value}  |  Divisi: ${selectedCategory.value || 'Semua Divisi'}  |  Status: ${selectedStatus.value || 'Semua Status'}  |  Total Data: ${filteredInvoices.value.length} Baris  |  Unduh: ${new Date().toLocaleString('id-ID')} WIB`
@@ -121,7 +121,7 @@ async function exportExcel() {
   subTitle.font = { name: 'Segoe UI', size: 9, italic: true, color: { argb: 'FF475569' } }
   subTitle.alignment = { vertical: 'middle', horizontal: 'center' }
   subTitle.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFF1F5F9' } }
-  ws.mergeCells('A2:S2')
+  ws.mergeCells('A2:X2')
 
   ws.addRow([]) // Row 3 empty
 
@@ -152,7 +152,12 @@ async function exportExcel() {
     'Tagihan Bersih (Rp)',
     'Sudah Dibayar (Rp)',
     'Sisa Tagihan (Rp)',
-    'Status'
+    'Status',
+    'Quartal',
+    'Nama Rekening',
+    'Nomor Rekening',
+    'Nama Bank',
+    'Tgl Penyerahan Purchasing'
   ]
 
   const thRow = ws.addRow(headers)
@@ -186,7 +191,12 @@ async function exportExcel() {
       Number(inv.bill_amount) || 0,
       Number(inv.paid_amount) || 0,
       rem,
-      inv.status === 'Paid' ? 'Lunas' : (inv.status === 'Partially Paid' ? 'Dibayar Sebagian' : 'Belum Dibayar')
+      inv.status === 'Paid' ? 'Lunas' : (inv.status === 'Partially Paid' ? 'Dibayar Sebagian' : 'Belum Dibayar'),
+      inv.quarter || '-',
+      inv.account_name || '-',
+      inv.account_number || '-',
+      inv.bank_name || '-',
+      inv.handover_date || '-'
     ])
     r.height = 22
 

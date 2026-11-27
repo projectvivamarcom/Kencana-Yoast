@@ -33,7 +33,7 @@ import {
 } from 'chart.js'
 import PageHeader from '../../components/common/PageHeader.vue'
 import { budgetApi } from '../../services/budgetApi'
-import type { BudgetDashboardData } from '../../types/budget'
+import type { BudgetDashboardData, BudgetProgramDetail } from '../../types/budget'
 import { useAuthStore } from '../../stores/authStore'
 import ExcelJS from 'exceljs'
 
@@ -55,6 +55,53 @@ const yearOptions = [currentYear - 2, currentYear - 1, currentYear, currentYear 
 const dashboardData = ref<BudgetDashboardData | null>(null)
 const expandedCategories = ref<Record<string, boolean>>({})
 const expandedSubcategories = ref<Record<string, boolean>>({})
+
+// Program Detail Modal (Publik - hanya agregat & kegiatan tanpa rekening/faktur/dokumen)
+const showProgramDetailModal = ref(false)
+const programDetailLoading = ref(false)
+const programDetailError = ref('')
+const programDetailData = ref<BudgetProgramDetail | null>(null)
+
+async function openProgramDetail(programId: string) {
+  showProgramDetailModal.value = true
+  programDetailLoading.value = true
+  programDetailError.value = ''
+  programDetailData.value = null
+  try {
+    programDetailData.value = await budgetApi.getProgramDetail(programId, selectedYear.value)
+  } catch (err: any) {
+    programDetailError.value = err?.response?.data?.message || 'Gagal memuat detail program'
+  } finally {
+    programDetailLoading.value = false
+  }
+}
+
+const programDetailTotals = computed(() => {
+  if (!programDetailData.value) return { budget: 0, approved: 0, payable: 0, paid: 0, remaining: 0 }
+  const budget = programDetailData.value.plan.reduce((s, v) => s + (Number(v) || 0), 0)
+  const approved = programDetailData.value.items.reduce((s, it) => s + (Number(it.disetujui) || 0), 0)
+  const payable = programDetailData.value.items.reduce((s, it) => s + (Number(it.terbayar) || 0), 0)
+  const paid = programDetailData.value.items.reduce((s, it) => s + (Number(it.dibayar) || 0), 0)
+  return { budget, approved, payable, paid, remaining: Math.max(0, payable - paid) }
+})
+
+const programDetailQuarters = computed(() => {
+  if (!programDetailData.value) return []
+  return [0, 1, 2, 3].map(q => {
+    let plan = 0
+    for (let m = q * 3; m < q * 3 + 3; m++) plan += Number(programDetailData.value!.plan[m] || 0)
+    let actual = 0
+    let count = 0
+    programDetailData.value!.items.forEach(it => {
+      const mo = Number((it.tanggal || '').slice(5, 7))
+      if (mo > q * 3 && mo <= q * 3 + 3) {
+        actual += Number(it.disetujui || 0)
+        count++
+      }
+    })
+    return { label: `Q${q + 1}`, plan, actual, count }
+  })
+})
 
 async function fetchDashboard() {
   loading.value = true
@@ -920,46 +967,53 @@ async function exportDashboardToExcel() {
     <PageHeader
       title="Dashboard Budget Marketing"
       subtitle="Monitoring realisasi anggaran tahunan, invoice akrual, dan pembayaran kas marketing"
-      :totalCount="dashboardData?.kpis.budget_annual"
-      totalLabel="Total Pagu"
     >
       <template #actions>
-        <template v-if="authStore.isAuthenticated">
-          <router-link
-            to="/budget/requests?action=new"
-            class="inline-flex items-center space-x-1.5 px-3.5 py-1.5 rounded-lg bg-red-600 hover:bg-red-700 text-white text-xs font-bold shadow-xs transition-colors cursor-pointer"
-          >
-            <Plus class="w-4 h-4" />
-            <span>Buat Pengajuan</span>
-          </router-link>
+        <div class="flex flex-wrap items-center gap-2">
+          <template v-if="authStore.isAuthenticated">
+            <router-link
+              to="/budget/requests?action=new"
+              class="inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-lg bg-red-600 hover:bg-red-700 text-white text-xs font-bold shadow-xs transition-colors cursor-pointer whitespace-nowrap"
+            >
+              <Plus class="w-4 h-4" />
+              <span>Buat Pengajuan</span>
+            </router-link>
 
-          <router-link
-            to="/budget/invoices?action=new"
-            class="inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-750 text-slate-700 dark:text-slate-200 text-xs font-semibold transition-colors cursor-pointer"
-          >
-            <Receipt class="w-3.5 h-3.5" />
-            <span>Input Invoice</span>
-          </router-link>
+            <router-link
+              to="/budget/invoices?action=new"
+              class="inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-750 text-slate-700 dark:text-slate-200 text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap"
+            >
+              <Receipt class="w-3.5 h-3.5" />
+              <span>Input Invoice</span>
+            </router-link>
 
-          <router-link
-            to="/budget/payments?action=new"
-            class="inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-750 text-slate-700 dark:text-slate-200 text-xs font-semibold transition-colors cursor-pointer"
-          >
-            <CreditCard class="w-3.5 h-3.5" />
-            <span>Catat Bayar</span>
-          </router-link>
-        </template>
-        <template v-else>
-          <router-link
-            to="/login"
-            class="inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 text-slate-700 dark:text-slate-200 text-xs font-semibold transition-colors cursor-pointer"
-          >
-            <span>Masuk Admin</span>
-          </router-link>
-        </template>
+            <router-link
+              to="/budget/payments?action=new"
+              class="inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-750 text-slate-700 dark:text-slate-200 text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap"
+            >
+              <CreditCard class="w-3.5 h-3.5" />
+              <span>Catat Bayar</span>
+            </router-link>
+          </template>
+          <template v-else>
+            <router-link
+              to="/login"
+              class="inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 text-slate-700 dark:text-slate-200 text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap"
+            >
+              <span>Masuk Admin</span>
+            </router-link>
+          </template>
+        </div>
       </template>
 
       <template #right>
+        <div
+          v-if="dashboardData?.kpis.budget_annual !== undefined"
+          class="hidden sm:inline-flex items-center px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs font-semibold text-slate-700 dark:text-slate-200 whitespace-nowrap"
+          :title="formatCurrency(dashboardData.kpis.budget_annual)"
+        >
+          Pagu {{ selectedYear }}: {{ formatCompact(dashboardData.kpis.budget_annual) }}
+        </div>
         <button
           type="button"
           @click="exportDashboardToExcel"
@@ -984,96 +1038,120 @@ async function exportDashboardToExcel() {
       </template>
     </PageHeader>
 
-    <!-- 6 KPI Metric Cards Grid -->
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-4">
+    <!-- 6 KPI Metric Cards Grid (3 kolom di desktop agar label & nominal terbaca utuh tanpa terpotong) -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
       <!-- 1. Budget Tahunan -->
-      <div class="p-5 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs flex items-center space-x-4">
-        <div class="w-12 h-12 rounded-xl bg-red-50 dark:bg-red-950/40 text-red-600 dark:text-red-400 flex items-center justify-center shrink-0">
-          <Wallet class="w-6 h-6" />
+      <div class="p-4 sm:p-5 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 border-t-[3px] border-t-red-500 shadow-xs flex items-start justify-between gap-3">
+        <div class="min-w-0">
+          <div class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Budget Tahunan</div>
+          <div class="text-2xl font-extrabold text-slate-900 dark:text-white mt-1 tabular-nums" :title="formatCurrency(dashboardData?.kpis.budget_annual)">
+            {{ formatCompact(dashboardData?.kpis.budget_annual) }}
+          </div>
+          <div class="text-xs text-slate-500 dark:text-slate-400 mt-1">
+            Pagu Tahun {{ selectedYear }} &middot; <span class="tabular-nums">{{ formatCurrency(dashboardData?.kpis.budget_annual) }}</span>
+          </div>
         </div>
-        <div class="min-w-0 flex-1">
-          <div class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider truncate">Budget Tahunan</div>
-          <div class="text-xl font-extrabold text-slate-900 dark:text-white mt-0.5 truncate">{{ formatCompact(dashboardData?.kpis.budget_annual) }}</div>
-          <div class="text-[11px] text-slate-500 mt-1 truncate">Pagu Tahun {{ selectedYear }}</div>
+        <div class="w-10 h-10 rounded-xl bg-red-50 dark:bg-red-950/40 text-red-600 dark:text-red-400 flex items-center justify-center shrink-0">
+          <Wallet class="w-5 h-5" />
         </div>
       </div>
 
       <!-- 2. Realisasi s/d Saat Ini -->
-      <div class="p-5 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs flex items-center space-x-4">
-        <div class="w-12 h-12 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
-          <CheckCircle2 class="w-6 h-6" />
-        </div>
-        <div class="min-w-0 flex-1">
-          <div class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider truncate">
+      <div class="p-4 sm:p-5 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 border-t-[3px] border-t-emerald-500 shadow-xs flex items-start justify-between gap-3">
+        <div class="min-w-0">
+          <div class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
             Realisasi ({{ selectedBasis === 'invoice' ? 'Akrual' : 'Kas' }})
           </div>
-          <div class="text-xl font-extrabold text-emerald-600 dark:text-emerald-400 mt-0.5 truncate">{{ formatCompact(dashboardData?.kpis.realization) }}</div>
-          <div class="text-[11px] text-slate-500 mt-1 truncate">Dasar {{ selectedBasis === 'invoice' ? 'Invoice DPP' : 'Kas Keluar' }}</div>
+          <div class="text-2xl font-extrabold text-emerald-600 dark:text-emerald-400 mt-1 tabular-nums" :title="formatCurrency(dashboardData?.kpis.realization)">
+            {{ formatCompact(dashboardData?.kpis.realization) }}
+          </div>
+          <div class="text-xs text-slate-500 dark:text-slate-400 mt-1">
+            Dasar {{ selectedBasis === 'invoice' ? 'Invoice Disetujui' : 'Kas Keluar' }} &middot; <span class="tabular-nums">{{ formatCurrency(dashboardData?.kpis.realization) }}</span>
+          </div>
+        </div>
+        <div class="w-10 h-10 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
+          <CheckCircle2 class="w-5 h-5" />
         </div>
       </div>
 
       <!-- 3. Tingkat Serapan % -->
-      <div class="p-5 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs flex items-center space-x-4">
-        <div class="w-12 h-12 rounded-xl bg-blue-50 dark:bg-blue-950/40 text-blue-600 dark:text-blue-400 flex items-center justify-center shrink-0">
-          <TrendingUp class="w-6 h-6" />
-        </div>
+      <div class="p-4 sm:p-5 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 border-t-[3px] border-t-blue-500 shadow-xs flex items-start justify-between gap-3">
         <div class="min-w-0 flex-1">
-          <div class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider truncate">Tingkat Serapan</div>
-          <div class="text-xl font-extrabold text-slate-900 dark:text-white mt-0.5 truncate">{{ dashboardData?.kpis.absorption_rate ?? 0 }}%</div>
-          <div class="mt-1">
+          <div class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Tingkat Serapan</div>
+          <div class="flex items-center gap-2 mt-1">
+            <span class="text-2xl font-extrabold text-slate-900 dark:text-white tabular-nums">{{ dashboardData?.kpis.absorption_rate ?? 0 }}%</span>
             <span
-              class="text-[10px] font-bold px-2 py-0.5 rounded"
+              class="text-[11px] font-bold px-2 py-0.5 rounded-full"
               :class="getSerapanBadgeClass(dashboardData?.kpis.absorption_rate ?? 0)"
             >
               {{ (dashboardData?.kpis.absorption_rate ?? 0) >= 95 ? 'Kritis' : (dashboardData?.kpis.absorption_rate ?? 0) >= 75 ? 'Perhatian' : 'Aman' }}
             </span>
           </div>
+          <div class="w-full h-1.5 bg-slate-100 dark:bg-slate-800 rounded-full mt-2.5 overflow-hidden">
+            <div
+              class="h-full bg-blue-500 rounded-full transition-all duration-300"
+              :style="{ width: `${Math.min(dashboardData?.kpis.absorption_rate ?? 0, 100)}%` }"
+            ></div>
+          </div>
+        </div>
+        <div class="w-10 h-10 rounded-xl bg-blue-50 dark:bg-blue-950/40 text-blue-600 dark:text-blue-400 flex items-center justify-center shrink-0">
+          <TrendingUp class="w-5 h-5" />
         </div>
       </div>
 
       <!-- 4. Sisa Pagu Budget -->
-      <div class="p-5 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs flex items-center space-x-4">
-        <div class="w-12 h-12 rounded-xl bg-purple-50 dark:bg-purple-950/40 text-purple-600 dark:text-purple-400 flex items-center justify-center shrink-0">
-          <PieChart class="w-6 h-6" />
-        </div>
-        <div class="min-w-0 flex-1">
-          <div class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider truncate">Sisa Budget</div>
+      <div class="p-4 sm:p-5 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 border-t-[3px] border-t-purple-500 shadow-xs flex items-start justify-between gap-3">
+        <div class="min-w-0">
+          <div class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Sisa Budget</div>
           <div
-            class="text-xl font-extrabold mt-0.5 truncate"
+            class="text-2xl font-extrabold mt-1 tabular-nums"
             :class="(dashboardData?.kpis.remaining_budget ?? 0) < 0 ? 'text-red-600 dark:text-red-400' : 'text-slate-900 dark:text-white'"
+            :title="formatCurrency(dashboardData?.kpis.remaining_budget)"
           >
             {{ formatCompact(dashboardData?.kpis.remaining_budget) }}
           </div>
-          <div class="text-[11px] text-slate-500 mt-1 truncate">Dari total disetujui</div>
+          <div class="text-xs text-slate-500 dark:text-slate-400 mt-1">
+            Dari total disetujui &middot; <span class="tabular-nums">{{ formatCurrency(dashboardData?.kpis.remaining_budget) }}</span>
+          </div>
+        </div>
+        <div class="w-10 h-10 rounded-xl bg-purple-50 dark:bg-purple-950/40 text-purple-600 dark:text-purple-400 flex items-center justify-center shrink-0">
+          <PieChart class="w-5 h-5" />
         </div>
       </div>
 
       <!-- 5. Selisih vs Rencana -->
-      <div class="p-5 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs flex items-center space-x-4">
-        <div class="w-12 h-12 rounded-xl bg-amber-50 dark:bg-amber-950/40 text-amber-600 dark:text-amber-400 flex items-center justify-center shrink-0">
-          <Layers class="w-6 h-6" />
-        </div>
-        <div class="min-w-0 flex-1">
-          <div class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider truncate">Varian vs Rencana</div>
+      <div class="p-4 sm:p-5 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 border-t-[3px] border-t-amber-500 shadow-xs flex items-start justify-between gap-3">
+        <div class="min-w-0">
+          <div class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Varian vs Rencana</div>
           <div
-            class="text-xl font-extrabold mt-0.5 truncate"
+            class="text-2xl font-extrabold mt-1 tabular-nums"
             :class="(dashboardData?.kpis.variance_vs_plan ?? 0) > 0 ? 'text-amber-600 dark:text-amber-400' : 'text-slate-900 dark:text-white'"
+            :title="formatCurrency(dashboardData?.kpis.variance_vs_plan)"
           >
             {{ (dashboardData?.kpis.variance_vs_plan ?? 0) > 0 ? '+' : '' }}{{ formatCompact(dashboardData?.kpis.variance_vs_plan) }}
           </div>
-          <div class="text-[11px] text-slate-500 mt-1 truncate">Realisasi - Rencana</div>
+          <div class="text-xs text-slate-500 dark:text-slate-400 mt-1">
+            Realisasi - Rencana &middot; <span class="tabular-nums">{{ formatCurrency(dashboardData?.kpis.variance_vs_plan) }}</span>
+          </div>
+        </div>
+        <div class="w-10 h-10 rounded-xl bg-amber-50 dark:bg-amber-950/40 text-amber-600 dark:text-amber-400 flex items-center justify-center shrink-0">
+          <Layers class="w-5 h-5" />
         </div>
       </div>
 
       <!-- 6. Outstanding Tagihan -->
-      <div class="p-5 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs flex items-center space-x-4">
-        <div class="w-12 h-12 rounded-xl bg-rose-50 dark:bg-rose-950/40 text-rose-600 dark:text-rose-400 flex items-center justify-center shrink-0">
-          <Receipt class="w-6 h-6" />
+      <div class="p-4 sm:p-5 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 border-t-[3px] border-t-rose-500 shadow-xs flex items-start justify-between gap-3">
+        <div class="min-w-0">
+          <div class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Outstanding Tagihan</div>
+          <div class="text-2xl font-extrabold text-rose-600 dark:text-rose-400 mt-1 tabular-nums" :title="formatCurrency(dashboardData?.kpis.outstanding_invoice)">
+            {{ formatCompact(dashboardData?.kpis.outstanding_invoice) }}
+          </div>
+          <div class="text-xs text-slate-500 dark:text-slate-400 mt-1">
+            Invoice belum lunas &middot; <span class="tabular-nums">{{ formatCurrency(dashboardData?.kpis.outstanding_invoice) }}</span>
+          </div>
         </div>
-        <div class="min-w-0 flex-1">
-          <div class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider truncate">Outstanding Tagihan</div>
-          <div class="text-xl font-extrabold text-rose-600 dark:text-rose-400 mt-0.5 truncate">{{ formatCompact(dashboardData?.kpis.outstanding_invoice) }}</div>
-          <div class="text-[11px] text-slate-500 mt-1 truncate">Invoice belum lunas</div>
+        <div class="w-10 h-10 rounded-xl bg-rose-50 dark:bg-rose-950/40 text-rose-600 dark:text-rose-400 flex items-center justify-center shrink-0">
+          <Receipt class="w-5 h-5" />
         </div>
       </div>
     </div>
@@ -1482,6 +1560,15 @@ async function exportDashboardToExcel() {
                             {{ prg.program_id }}
                           </span>
                           <span class="text-slate-700 dark:text-slate-300 font-medium">{{ prg.program_name }}</span>
+                          <button
+                            type="button"
+                            @click="openProgramDetail(prg.program_id)"
+                            class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-semibold border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
+                            title="Lihat detail kegiatan program"
+                          >
+                            <Eye class="w-3 h-3" />
+                            <span>Detail</span>
+                          </button>
                         </div>
                       </td>
                       <td class="py-2 px-4 text-slate-500 dark:text-slate-400 font-medium">{{ prg.pic || '-' }}</td>
@@ -1506,6 +1593,160 @@ async function exportDashboardToExcel() {
             </tr>
           </tbody>
         </table>
+      </div>
+    </div>
+
+    <!-- MODAL DETAIL PROGRAM (PUBLIK) -->
+    <div
+      v-if="showProgramDetailModal"
+      class="fixed inset-0 z-50 flex items-start justify-center p-4 pt-10 bg-slate-900/60 backdrop-blur-xs overflow-y-auto"
+      @click.self="showProgramDetailModal = false"
+    >
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xl max-w-5xl w-full p-5 sm:p-6 space-y-4">
+        <div class="flex items-start justify-between gap-4 pb-3 border-b border-slate-200 dark:border-slate-800">
+          <div>
+            <h3 class="text-base font-bold text-slate-900 dark:text-white">
+              {{ programDetailData?.name || 'Detail Program' }}
+            </h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400">
+              <span v-if="programDetailData">{{ programDetailData.sub }}<template v-if="programDetailData.div"> &middot; {{ programDetailData.div }}</template> &middot; Tahun {{ programDetailData.year }}</span>
+              <span v-else>Memuat data program...</span>
+            </p>
+          </div>
+          <button
+            type="button"
+            @click="showProgramDetailModal = false"
+            class="px-3 py-1.5 text-xs font-semibold rounded-lg border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer"
+          >
+            Tutup
+          </button>
+        </div>
+
+        <div v-if="programDetailLoading" class="py-10 text-center text-xs text-slate-500">
+          Memuat detail program...
+        </div>
+        <div v-else-if="programDetailError" class="p-4 rounded-xl bg-rose-50 dark:bg-rose-950/40 text-rose-700 dark:text-rose-300 text-xs">
+          {{ programDetailError }}
+        </div>
+        <template v-else-if="programDetailData">
+          <!-- 5 KPI Program -->
+          <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
+            <div class="p-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40">
+              <div class="text-[11px] text-slate-500">Budget {{ programDetailData.year }}</div>
+              <div class="text-sm font-bold text-slate-900 dark:text-white mt-0.5">{{ formatCurrency(programDetailTotals.budget) }}</div>
+            </div>
+            <div class="p-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40">
+              <div class="text-[11px] text-slate-500">Nominal Disetujui</div>
+              <div class="text-sm font-bold text-sky-600 dark:text-sky-400 mt-0.5">{{ formatCurrency(programDetailTotals.approved) }}</div>
+            </div>
+            <div class="p-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40">
+              <div class="text-[11px] text-slate-500">Nominal Terbayar</div>
+              <div class="text-sm font-bold text-emerald-600 dark:text-emerald-400 mt-0.5">{{ formatCurrency(programDetailTotals.payable) }}</div>
+            </div>
+            <div class="p-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40">
+              <div class="text-[11px] text-slate-500">Sudah Dibayar</div>
+              <div class="text-sm font-bold text-amber-600 dark:text-amber-400 mt-0.5">{{ formatCurrency(programDetailTotals.paid) }}</div>
+            </div>
+            <div class="p-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 col-span-2 sm:col-span-1">
+              <div class="text-[11px] text-slate-500">Sisa Tagihan</div>
+              <div class="text-sm font-bold text-rose-600 dark:text-rose-400 mt-0.5">{{ formatCurrency(programDetailTotals.remaining) }}</div>
+            </div>
+          </div>
+
+          <!-- Per Kuartal -->
+          <div>
+            <h4 class="text-xs font-bold text-slate-700 dark:text-slate-300 mb-2">Per Kuartal</h4>
+            <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800">
+              <table class="w-full text-xs text-left">
+                <thead class="bg-slate-50 dark:bg-slate-800/60 text-slate-500 font-semibold">
+                  <tr>
+                    <th class="py-2 px-3">Kuartal</th>
+                    <th class="py-2 px-3 text-right">Rencana</th>
+                    <th class="py-2 px-3 text-right">Realisasi (Disetujui)</th>
+                    <th class="py-2 px-3 text-right">Jumlah Kegiatan</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+                  <tr v-for="q in programDetailQuarters" :key="q.label">
+                    <td class="py-2 px-3 font-semibold">{{ q.label }}</td>
+                    <td class="py-2 px-3 text-right">{{ formatCurrency(q.plan) }}</td>
+                    <td class="py-2 px-3 text-right">{{ formatCurrency(q.actual) }}</td>
+                    <td class="py-2 px-3 text-right">{{ q.count }}</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Kegiatan & Pembayaran -->
+          <div>
+            <h4 class="text-xs font-bold text-slate-700 dark:text-slate-300 mb-2">Kegiatan dan Pembayaran</h4>
+            <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800">
+              <table class="w-full text-xs text-left">
+                <thead class="bg-slate-50 dark:bg-slate-800/60 text-slate-500 font-semibold">
+                  <tr>
+                    <th class="py-2 px-3">Tanggal</th>
+                    <th class="py-2 px-3">Kuartal</th>
+                    <th class="py-2 px-3">Kegiatan</th>
+                    <th class="py-2 px-3">Cabang</th>
+                    <th class="py-2 px-3">Lokasi</th>
+                    <th class="py-2 px-3 text-right">Disetujui</th>
+                    <th class="py-2 px-3 text-right">Terbayar</th>
+                    <th class="py-2 px-3 text-right">Dibayar</th>
+                    <th class="py-2 px-3 text-right">Sisa</th>
+                    <th class="py-2 px-3 text-center">Status</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+                  <tr v-for="(it, idx) in programDetailData.items" :key="idx">
+                    <td class="py-2 px-3 whitespace-nowrap">{{ it.tanggal || '-' }}</td>
+                    <td class="py-2 px-3">Q{{ Math.ceil(Number((it.tanggal || '').slice(5, 7) || 1) / 3) }}</td>
+                    <td class="py-2 px-3 min-w-[220px]">
+                      <div class="font-medium text-slate-800 dark:text-slate-200">{{ it.kegiatan }}</div>
+                      <div v-if="it.benefit" class="text-[11px] text-slate-500">{{ it.benefit }}</div>
+                      <div class="text-[11px] text-slate-400 mt-0.5">
+                        Pembayaran:
+                        <template v-if="it.bayar.length">
+                          {{ it.bayar.map(p => `${p.tanggal} ${p.jenis} ${formatCurrency(p.nilai)}`).join(' · ') }}
+                        </template>
+                        <template v-else>Belum ada pembayaran</template>
+                      </div>
+                    </td>
+                    <td class="py-2 px-3">{{ it.cabang || '-' }}</td>
+                    <td class="py-2 px-3">{{ it.lokasi || '-' }}</td>
+                    <td class="py-2 px-3 text-right whitespace-nowrap">{{ formatCurrency(it.disetujui) }}</td>
+                    <td class="py-2 px-3 text-right whitespace-nowrap">{{ formatCurrency(it.terbayar) }}</td>
+                    <td class="py-2 px-3 text-right whitespace-nowrap">{{ formatCurrency(it.dibayar) }}</td>
+                    <td class="py-2 px-3 text-right whitespace-nowrap">{{ formatCurrency(Math.max(0, it.terbayar - it.dibayar)) }}</td>
+                    <td class="py-2 px-3 text-center">
+                      <span
+                        :class="[
+                          'px-2 py-0.5 rounded-full text-[10px] font-semibold whitespace-nowrap',
+                          it.status === 'Paid'
+                            ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300'
+                            : it.status === 'Partially Paid'
+                              ? 'bg-amber-50 text-amber-700 dark:bg-amber-950/40 dark:text-amber-300'
+                              : 'bg-rose-50 text-rose-700 dark:bg-rose-950/40 dark:text-rose-300'
+                        ]"
+                      >
+                        {{ it.status === 'Paid' ? 'Lunas' : it.status === 'Partially Paid' ? 'Dibayar sebagian' : 'Belum dibayar' }}
+                      </span>
+                    </td>
+                  </tr>
+                  <tr v-if="!programDetailData.items.length">
+                    <td colspan="10" class="py-6 text-center text-slate-400">
+                      Belum ada invoice untuk program ini di tahun {{ programDetailData.year }}.
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <p class="text-[11px] text-slate-400">
+            Data rekening, faktur, dan dokumen hanya tersedia untuk admin.
+          </p>
+        </template>
       </div>
     </div>
   </div>

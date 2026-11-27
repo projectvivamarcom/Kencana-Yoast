@@ -58,8 +58,19 @@ export const useAuthStore = defineStore('auth', () => {
 
   const isBudgetAdmin = computed<boolean>(() => role.value === 'budget_admin')
   const isBranding = computed<boolean>(() => role.value === 'branding')
+  const hasAnyBudgetPermission = computed<boolean>(() =>
+    permissions.value.some((p) => p.startsWith('budget.'))
+  )
   const isBudgetOnlyUser = computed<boolean>(() => {
-    return (isBudgetAdmin.value || isBranding.value) && !isSuperAdmin.value && !isAdmin.value
+    if (isSuperAdmin.value || isAdmin.value) return false
+    if (isBudgetAdmin.value || isBranding.value) return true
+    return (
+      !hasPermission('dashboard.view') &&
+      hasAnyBudgetPermission.value &&
+      !hasPermission('events.view') &&
+      !hasPermission('socmed.view') &&
+      !hasPermission('nmcc.dashboard.view')
+    )
   })
 
   const isNmccMarketing = computed<boolean>(() => role.value === 'nmcc_marketing')
@@ -177,6 +188,7 @@ export const useAuthStore = defineStore('auth', () => {
     isSocmedOnlyUser,
     isBudgetAdmin,
     isBranding,
+    hasAnyBudgetPermission,
     isBudgetOnlyUser,
     isNmccMarketing,
     isNmccOnlyUser,

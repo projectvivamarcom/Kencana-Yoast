@@ -57,7 +57,10 @@ const form = ref({
   payment_type: 'Full Payment' as 'DP' | 'Termin' | 'Pelunasan' | 'Full Payment' | 'Pembayaran',
   amount: 0,
   receipt_number: '',
+  proof_link: '',
   withholding_tax_number: '',
+  withholding_tax_proof_link: '',
+  faktur_number: '',
   notes: ''
 })
 
@@ -173,7 +176,10 @@ function openModal(pay?: BudgetPayment, preselectedInvoice?: BudgetInvoice) {
       payment_type: pay.payment_type,
       amount: pay.amount,
       receipt_number: pay.receipt_number || '',
+      proof_link: pay.proof_link || '',
       withholding_tax_number: pay.withholding_tax_number || '',
+      withholding_tax_proof_link: pay.withholding_tax_proof_link || '',
+      faktur_number: pay.faktur_number || '',
       notes: pay.notes || ''
     }
   } else {
@@ -187,7 +193,10 @@ function openModal(pay?: BudgetPayment, preselectedInvoice?: BudgetInvoice) {
       payment_type: 'Full Payment',
       amount: remaining,
       receipt_number: '',
+      proof_link: '',
       withholding_tax_number: '',
+      withholding_tax_proof_link: '',
+      faktur_number: '',
       notes: ''
     }
   }
@@ -213,7 +222,10 @@ async function savePayment() {
     formData.append('payment_type', form.value.payment_type)
     formData.append('amount', String(form.value.amount))
     if (form.value.receipt_number) formData.append('receipt_number', form.value.receipt_number)
+    if (form.value.proof_link) formData.append('proof_link', form.value.proof_link)
     if (form.value.withholding_tax_number) formData.append('withholding_tax_number', form.value.withholding_tax_number)
+    if (form.value.withholding_tax_proof_link) formData.append('withholding_tax_proof_link', form.value.withholding_tax_proof_link)
+    if (form.value.faktur_number) formData.append('faktur_number', form.value.faktur_number)
     if (form.value.notes) formData.append('notes', form.value.notes)
 
     if (proofFile.value) formData.append('proof_file', proofFile.value)
@@ -723,12 +735,39 @@ function sendVoucherWA(pay: BudgetPayment) {
 
           <div class="grid grid-cols-2 gap-3">
             <div>
+              <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">No. Faktur (Opsional)</label>
+              <input
+                v-model="form.faktur_number"
+                type="text"
+                placeholder="Jika pembayaran ini punya faktur sendiri"
+                class="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-2 focus:ring-red-500"
+              />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Nomor Bukti Potong (Opsional)</label>
+              <input
+                v-model="form.withholding_tax_number"
+                type="text"
+                placeholder="No. Bupot PPh"
+                class="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-2 focus:ring-red-500"
+              />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
               <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Upload Bukti Bayar (Maks 8MB)</label>
               <input
                 type="file"
                 accept=".pdf,.jpg,.jpeg,.png"
                 @change="handleProofFile"
                 class="w-full px-3 py-2 text-xs rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white file:mr-2 file:py-1 file:px-2.5 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-red-50 file:text-red-700"
+              />
+              <input
+                v-model="form.proof_link"
+                type="url"
+                placeholder="atau tempel link bukti bayar (https://...)"
+                class="w-full mt-1.5 px-3 py-1.5 text-xs rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white"
               />
             </div>
             <div>
@@ -738,6 +777,12 @@ function sendVoucherWA(pay: BudgetPayment) {
                 accept=".pdf,.jpg,.jpeg,.png"
                 @change="handleBupotFile"
                 class="w-full px-3 py-2 text-xs rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white file:mr-2 file:py-1 file:px-2.5 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-amber-50 file:text-amber-700"
+              />
+              <input
+                v-model="form.withholding_tax_proof_link"
+                type="url"
+                placeholder="atau tempel link bukti potong (https://...)"
+                class="w-full mt-1.5 px-3 py-1.5 text-xs rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white"
               />
             </div>
           </div>

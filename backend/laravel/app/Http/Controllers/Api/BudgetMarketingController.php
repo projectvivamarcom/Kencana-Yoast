@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
 use App\Models\BudgetAnnualBudget;
+use App\Models\BudgetBillboard;
 use App\Models\BudgetCategory;
 use App\Models\BudgetInvoice;
 use App\Models\BudgetPayment;
@@ -38,6 +39,17 @@ class BudgetMarketingController extends Controller
         $categoryId = $request->input('category_id');
 
         $data = $this->service->getDashboardData($year, $basis, $categoryId);
+
+        return response()->json([
+            'status' => 'success',
+            'data' => $data,
+        ]);
+    }
+
+    public function programDetail(Request $request, string $programId): JsonResponse
+    {
+        $year = (int)$request->input('year', date('Y'));
+        $data = $this->service->getProgramDetail($programId, $year);
 
         return response()->json([
             'status' => 'success',
@@ -691,10 +703,13 @@ class BudgetMarketingController extends Controller
             'request_id' => ['nullable', 'exists:budget_requests,id'],
             'tax_rule_id' => ['nullable', 'exists:budget_tax_rules,id'],
             'vendor_name' => ['required', 'string', 'max:150'],
-            'invoice_number' => ['required', 'string', 'max:100'],
+            'invoice_number' => ['nullable', 'string', 'max:100'],
             'invoice_date' => ['required', 'date'],
             'due_date' => ['required', 'date'],
             'initial_amount' => ['required', 'numeric', 'min:0'],
+            'dpp' => ['nullable', 'numeric', 'min:0'],
+            'ppn' => ['nullable', 'numeric', 'min:0'],
+            'pph' => ['nullable', 'numeric', 'min:0'],
             'document_file' => ['nullable', 'file', 'mimes:pdf,jpg,jpeg,png,doc,docx,xls,xlsx', 'max:8192'],
             'faktur_number' => ['nullable', 'string', 'max:100'],
             'activity_name' => ['nullable', 'string', 'max:200'],
@@ -703,7 +718,21 @@ class BudgetMarketingController extends Controller
             'execution_location' => ['nullable', 'string', 'max:200'],
             'benefit_notes' => ['nullable', 'string'],
             'documentation_link' => ['nullable', 'url'],
+            'account_name' => ['nullable', 'string', 'max:150'],
+            'account_number' => ['nullable', 'string', 'max:50', 'regex:/^[0-9 .\-]{5,34}$/'],
+            'bank_name' => ['nullable', 'string', 'max:100'],
+            'handover_date' => ['nullable', 'date'],
+        ], [
+            'account_number.regex' => 'Nomor rekening hanya boleh berisi angka, spasi, titik, atau tanda - (5 sampai 34 karakter).',
         ]);
+
+        $invNo = trim((string)($validated['invoice_number'] ?? ''));
+        if ($invNo !== '' && BudgetInvoice::where('invoice_number', $invNo)->exists()) {
+            return response()->json([
+                'status' => 'error',
+                'message' => 'No. Invoice sudah terdaftar.',
+            ], 422);
+        }
 
         $nominal = (float)$validated['initial_amount'];
         $dpp = $nominal;
@@ -711,8 +740,19 @@ class BudgetMarketingController extends Controller
         $pph = 0;
         $billAmount = $nominal;
 
-        // Hitung Pajak Otomatis jika Rumus Dipilih
-        if (!empty($validated['tax_rule_id'])) {
+        // Jika DPP dikirim manual, gunakan nilai manual; jika tidak, hitung otomatis dari Rumus Pajak
+        if (isset($validated['dpp']) && $validated['dpp'] !== null && $validated['dpp'] !== '') {
+            $dpp = (float)$validated['dpp'];
+            $ppn = (float)($validated['ppn'] ?? 0);
+            $pph = (float)($validated['pph'] ?? 0);
+            $billAmount = round($dpp + $ppn - $pph, 2);
+            if ($billAmount < 0) {
+                return response()->json([
+                    'status' => 'error',
+                    'message' => 'PPH tidak boleh lebih besar dari DPP + PPN.',
+                ], 422);
+            }
+        } elseif (!empty($validated['tax_rule_id'])) {
             $rule = BudgetTaxRule::find($validated['tax_rule_id']);
             if ($rule) {
                 $calc = $this->service->calculateTax($rule, $nominal);
@@ -722,6 +762,9 @@ class BudgetMarketingController extends Controller
                 $billAmount = $calc['bill_amount'];
             }
         }
+
+        $invCarbon = Carbon::parse($validated['invoice_date']);
+        $quarter = 'Q' . (int)ceil($invCarbon->month / 3) . ' ' . $invCarbon->year;
 
         $year = date('Y');
         $count = BudgetInvoice::whereYear('created_at', $year)->count() + 1;
@@ -738,7 +781,7 @@ class BudgetMarketingController extends Controller
             'request_id' => $validated['request_id'] ?? null,
             'tax_rule_id' => $validated['tax_rule_id'] ?? null,
             'vendor_name' => $validated['vendor_name'],
-            'invoice_number' => $validated['invoice_number'],
+            'invoice_number' => $invNo !== '' ? $invNo : null,
             'invoice_date' => $validated['invoice_date'],
             'due_date' => $validated['due_date'],
             'initial_amount' => $nominal,
@@ -756,6 +799,11 @@ class BudgetMarketingController extends Controller
             'execution_location' => $validated['execution_location'] ?? null,
             'benefit_notes' => $validated['benefit_notes'] ?? null,
             'documentation_link' => $validated['documentation_link'] ?? null,
+            'account_name' => $validated['account_name'] ?? null,
+            'account_number' => $validated['account_number'] ?? null,
+            'bank_name' => $validated['bank_name'] ?? null,
+            'handover_date' => $validated['handover_date'] ?? null,
+            'quarter' => $quarter,
             'created_by' => $request->user()?->id,
         ]);
 
@@ -784,10 +832,13 @@ class BudgetMarketingController extends Controller
 
         $validated = $request->validate([
             'vendor_name' => ['sometimes', 'string', 'max:150'],
-            'invoice_number' => ['sometimes', 'string', 'max:100'],
+            'invoice_number' => ['nullable', 'string', 'max:100'],
             'invoice_date' => ['sometimes', 'date'],
             'due_date' => ['sometimes', 'date'],
             'initial_amount' => ['sometimes', 'numeric', 'min:0'],
+            'dpp' => ['nullable', 'numeric', 'min:0'],
+            'ppn' => ['nullable', 'numeric', 'min:0'],
+            'pph' => ['nullable', 'numeric', 'min:0'],
             'tax_rule_id' => ['nullable', 'exists:budget_tax_rules,id'],
             'document_file' => ['nullable', 'file', 'mimes:pdf,jpg,jpeg,png,doc,docx,xls,xlsx', 'max:8192'],
             'faktur_number' => ['nullable', 'string', 'max:100'],
@@ -797,7 +848,24 @@ class BudgetMarketingController extends Controller
             'execution_location' => ['nullable', 'string', 'max:200'],
             'benefit_notes' => ['nullable', 'string'],
             'documentation_link' => ['nullable', 'url'],
+            'account_name' => ['nullable', 'string', 'max:150'],
+            'account_number' => ['nullable', 'string', 'max:50', 'regex:/^[0-9 .\-]{5,34}$/'],
+            'bank_name' => ['nullable', 'string', 'max:100'],
+            'handover_date' => ['nullable', 'date'],
+        ], [
+            'account_number.regex' => 'Nomor rekening hanya boleh berisi angka, spasi, titik, atau tanda - (5 sampai 34 karakter).',
         ]);
+
+        if (array_key_exists('invoice_number', $validated)) {
+            $invNo = trim((string)($validated['invoice_number'] ?? ''));
+            if ($invNo !== '' && BudgetInvoice::where('id', '!=', $invoice->id)->where('invoice_number', $invNo)->exists()) {
+                return response()->json([
+                    'status' => 'error',
+                    'message' => 'No. Invoice sudah terdaftar.',
+                ], 422);
+            }
+            $validated['invoice_number'] = $invNo !== '' ? $invNo : null;
+        }
 
         $nominal = isset($validated['initial_amount']) ? (float)$validated['initial_amount'] : (float)$invoice->initial_amount;
         $ruleId = array_key_exists('tax_rule_id', $validated) ? $validated['tax_rule_id'] : $invoice->tax_rule_id;
@@ -807,7 +875,18 @@ class BudgetMarketingController extends Controller
         $pph = 0;
         $billAmount = $nominal;
 
-        if ($ruleId) {
+        if (isset($validated['dpp']) && $validated['dpp'] !== null && $validated['dpp'] !== '') {
+            $dpp = (float)$validated['dpp'];
+            $ppn = (float)($validated['ppn'] ?? 0);
+            $pph = (float)($validated['pph'] ?? 0);
+            $billAmount = round($dpp + $ppn - $pph, 2);
+            if ($billAmount < 0) {
+                return response()->json([
+                    'status' => 'error',
+                    'message' => 'PPH tidak boleh lebih besar dari DPP + PPN.',
+                ], 422);
+            }
+        } elseif ($ruleId) {
             $rule = BudgetTaxRule::find($ruleId);
             if ($rule) {
                 $calc = $this->service->calculateTax($rule, $nominal);
@@ -816,6 +895,11 @@ class BudgetMarketingController extends Controller
                 $pph = $calc['pph'];
                 $billAmount = $calc['bill_amount'];
             }
+        }
+
+        if (isset($validated['invoice_date'])) {
+            $invCarbon = Carbon::parse($validated['invoice_date']);
+            $validated['quarter'] = 'Q' . (int)ceil($invCarbon->month / 3) . ' ' . $invCarbon->year;
         }
 
         // Validasi: Edit invoice tidak boleh menyebabkan total pembayaran sebelumnya melebihi tagihan baru
@@ -910,8 +994,11 @@ class BudgetMarketingController extends Controller
             'amount' => ['required', 'numeric', 'min:1'],
             'receipt_number' => ['nullable', 'string', 'max:100'],
             'proof_file' => ['nullable', 'file', 'mimes:pdf,jpg,jpeg,png', 'max:8192'],
+            'proof_link' => ['nullable', 'url'],
             'withholding_tax_number' => ['nullable', 'string', 'max:100'],
             'withholding_tax_proof_file' => ['nullable', 'file', 'mimes:pdf,jpg,jpeg,png', 'max:8192'],
+            'withholding_tax_proof_link' => ['nullable', 'url'],
+            'faktur_number' => ['nullable', 'string', 'max:100'],
             'notes' => ['nullable', 'string'],
         ]);
 
@@ -960,8 +1047,11 @@ class BudgetMarketingController extends Controller
                 'amount' => $validated['amount'],
                 'receipt_number' => $validated['receipt_number'] ?? null,
                 'proof_path' => $proofPath,
+                'proof_link' => $validated['proof_link'] ?? null,
                 'withholding_tax_number' => $validated['withholding_tax_number'] ?? null,
                 'withholding_tax_proof_path' => $withholdingProofPath,
+                'withholding_tax_proof_link' => $validated['withholding_tax_proof_link'] ?? null,
+                'faktur_number' => $validated['faktur_number'] ?? null,
                 'notes' => $validated['notes'] ?? null,
                 'created_by' => $request->user()?->id,
             ]);
@@ -999,8 +1089,11 @@ class BudgetMarketingController extends Controller
             'amount' => ['sometimes', 'numeric', 'min:1'],
             'receipt_number' => ['nullable', 'string', 'max:100'],
             'proof_file' => ['nullable', 'file', 'mimes:pdf,jpg,jpeg,png', 'max:8192'],
+            'proof_link' => ['nullable', 'url'],
             'withholding_tax_number' => ['nullable', 'string', 'max:100'],
             'withholding_tax_proof_file' => ['nullable', 'file', 'mimes:pdf,jpg,jpeg,png', 'max:8192'],
+            'withholding_tax_proof_link' => ['nullable', 'url'],
+            'faktur_number' => ['nullable', 'string', 'max:100'],
             'notes' => ['nullable', 'string'],
         ]);
 
@@ -1138,6 +1231,56 @@ class BudgetMarketingController extends Controller
     }
 
     // ==========================================
+    // 7B. OUTSTANDING INVOICE
+    // ==========================================
+    public function listOutstandingInvoices(Request $request): JsonResponse
+    {
+        $query = BudgetInvoice::with(['budget.program.subcategory', 'taxRule', 'payments'])->latest('invoice_date');
+
+        if ($request->filled('year')) {
+            $query->whereYear('invoice_date', $request->year);
+        }
+
+        $invoices = $query->get();
+        $rows = [];
+
+        foreach ($invoices as $inv) {
+            $paid = (float)$inv->payments->sum('amount');
+            $bill = (float)$inv->bill_amount;
+            $sisa = max(0, $bill - $paid);
+            $pph = (float)$inv->pph;
+
+            $hasPayments = $inv->payments->count() > 0;
+            $missingProof = $hasPayments && $inv->payments->contains(fn($p) => empty($p->proof_path) && empty($p->proof_link));
+            $missingTaxProof = $pph > 0 && $paid > 0 && !$inv->payments->contains(fn($p) => !empty($p->withholding_tax_proof_path) || !empty($p->withholding_tax_proof_link));
+
+            $osStatus = null;
+            if ($sisa > 0.5) {
+                $osStatus = $paid > 0 ? 'Dibayar sebagian' : 'Belum dibayar';
+            } elseif ($missingProof) {
+                $osStatus = 'Menunggu bukti bayar';
+            } elseif ($missingTaxProof) {
+                $osStatus = 'Menunggu bukti potong';
+            }
+
+            if ($osStatus) {
+                $item = $inv->toArray();
+                $item['paid_amount'] = $paid;
+                $item['remaining_due'] = $sisa;
+                $item['outstanding_status'] = $osStatus;
+                $item['proof_complete'] = !$hasPayments ? null : !$missingProof;
+                $item['tax_proof_complete'] = ($pph <= 0 || !$hasPayments) ? null : !$missingTaxProof;
+                $rows[] = $item;
+            }
+        }
+
+        return response()->json([
+            'status' => 'success',
+            'data' => $rows,
+        ]);
+    }
+
+    // ==========================================
     // 9. LAPORAN & REKAP EXPORT
     // ==========================================
     public function getReportSummary(Request $request): JsonResponse
@@ -1174,8 +1317,16 @@ class BudgetMarketingController extends Controller
                 'remaining_due' => (float)$inv->remaining_due,
                 'status' => $inv->status,
                 'document_path' => $inv->document_path,
+                'documentation_link' => $inv->documentation_link,
                 'faktur_number' => $inv->faktur_number,
                 'activity_name' => $inv->activity_name,
+                'branch' => $inv->branch,
+                'execution_location' => $inv->execution_location,
+                'account_name' => $inv->account_name,
+                'account_number' => $inv->account_number,
+                'bank_name' => $inv->bank_name,
+                'handover_date' => $inv->handover_date?->format('Y-m-d'),
+                'quarter' => $inv->quarter,
             ];
         });
 
@@ -1193,6 +1344,164 @@ class BudgetMarketingController extends Controller
                 'total_remaining_due' => $rows->sum('remaining_due'),
                 'rows' => $rows,
             ],
+        ]);
+    }
+
+    // ==========================================
+    // 10. BILLBOARD & PERPANJANGAN KONTRAK
+    // ==========================================
+    public function listBillboards(Request $request): JsonResponse
+    {
+        $query = BudgetBillboard::with('program.subcategory')->orderBy('end_date');
+
+        if ($request->filled('renewal_status') && $request->renewal_status !== 'all') {
+            $query->where('renewal_status', $request->renewal_status);
+        }
+
+        if ($request->filled('search')) {
+            $s = trim($request->search);
+            $query->where(function ($q) use ($s) {
+                $q->where('name', 'like', "%{$s}%")
+                  ->orWhere('city', 'like', "%{$s}%")
+                  ->orWhere('vendor', 'like', "%{$s}%")
+                  ->orWhere('contract_no', 'like', "%{$s}%");
+            });
+        }
+
+        return response()->json([
+            'status' => 'success',
+            'data' => $query->get(),
+        ]);
+    }
+
+    public function storeBillboard(Request $request): JsonResponse
+    {
+        $validated = $request->validate([
+            'name' => ['required', 'string', 'max:200'],
+            'city' => ['required', 'string', 'max:120'],
+            'type' => ['nullable', 'string', 'max:100'],
+            'size' => ['nullable', 'string', 'max:100'],
+            'vendor' => ['nullable', 'string', 'max:150'],
+            'contract_no' => ['nullable', 'string', 'max:100'],
+            'start_date' => ['required', 'date'],
+            'end_date' => ['required', 'date', 'after_or_equal:start_date'],
+            'annual_value' => ['nullable', 'numeric', 'min:0'],
+            'renewal_status' => ['nullable', Rule::in(BudgetBillboard::RENEWAL_STATUSES)],
+            'program_id' => ['nullable', 'exists:budget_programs,id'],
+            'contract_file' => ['nullable', 'file', 'mimes:pdf,jpg,jpeg,png,doc,docx,xls,xlsx', 'max:8192'],
+            'contract_link' => ['nullable', 'url'],
+            'notes' => ['nullable', 'string'],
+        ], [
+            'end_date.after_or_equal' => 'Tanggal berakhir kontrak tidak boleh sebelum tanggal mulai kontrak.',
+        ]);
+
+        $billboardId = 'BB-' . strtoupper(Str::random(6));
+        $filePath = null;
+        if ($request->hasFile('contract_file')) {
+            $filePath = '/storage/' . $request->file('contract_file')->store("budget_billboards/{$billboardId}", 'public');
+        }
+
+        $bb = BudgetBillboard::create([
+            'billboard_id' => $billboardId,
+            'name' => trim($validated['name']),
+            'city' => trim($validated['city']),
+            'type' => $validated['type'] ?? null,
+            'size' => $validated['size'] ?? null,
+            'vendor' => $validated['vendor'] ?? null,
+            'contract_no' => $validated['contract_no'] ?? null,
+            'start_date' => $validated['start_date'],
+            'end_date' => $validated['end_date'],
+            'annual_value' => (float)($validated['annual_value'] ?? 0),
+            'renewal_status' => $validated['renewal_status'] ?? 'Belum diproses',
+            'program_id' => $validated['program_id'] ?? null,
+            'contract_file_path' => $filePath,
+            'contract_link' => $validated['contract_link'] ?? null,
+            'notes' => $validated['notes'] ?? null,
+            'created_by' => $request->user()?->id,
+        ]);
+
+        $this->service->logAudit('create', 'billboard', $bb->billboard_id, null, $bb->toArray());
+
+        return response()->json([
+            'status' => 'success',
+            'message' => 'Data billboard berhasil ditambahkan.',
+            'data' => $bb->load('program.subcategory'),
+        ], 201);
+    }
+
+    public function updateBillboard(Request $request, $id): JsonResponse
+    {
+        $bb = BudgetBillboard::findOrFail($id);
+
+        $validated = $request->validate([
+            'name' => ['sometimes', 'string', 'max:200'],
+            'city' => ['sometimes', 'string', 'max:120'],
+            'type' => ['nullable', 'string', 'max:100'],
+            'size' => ['nullable', 'string', 'max:100'],
+            'vendor' => ['nullable', 'string', 'max:150'],
+            'contract_no' => ['nullable', 'string', 'max:100'],
+            'start_date' => ['sometimes', 'date'],
+            'end_date' => ['sometimes', 'date'],
+            'annual_value' => ['nullable', 'numeric', 'min:0'],
+            'renewal_status' => ['nullable', Rule::in(BudgetBillboard::RENEWAL_STATUSES)],
+            'program_id' => ['nullable', 'exists:budget_programs,id'],
+            'contract_file' => ['nullable', 'file', 'mimes:pdf,jpg,jpeg,png,doc,docx,xls,xlsx', 'max:8192'],
+            'contract_link' => ['nullable', 'url'],
+            'notes' => ['nullable', 'string'],
+        ]);
+
+        $start = $validated['start_date'] ?? $bb->start_date->format('Y-m-d');
+        $end = $validated['end_date'] ?? $bb->end_date->format('Y-m-d');
+        if ($end < $start) {
+            return response()->json([
+                'status' => 'error',
+                'message' => 'Tanggal berakhir kontrak tidak boleh sebelum tanggal mulai kontrak.',
+            ], 422);
+        }
+
+        if ($request->hasFile('contract_file')) {
+            $validated['contract_file_path'] = '/storage/' . $request->file('contract_file')->store("budget_billboards/{$bb->billboard_id}", 'public');
+        }
+
+        $old = $bb->toArray();
+        $bb->update($validated);
+        $this->service->logAudit('update', 'billboard', $bb->billboard_id, $old, $bb->toArray());
+
+        return response()->json([
+            'status' => 'success',
+            'message' => 'Data billboard berhasil diperbarui.',
+            'data' => $bb->fresh('program.subcategory'),
+        ]);
+    }
+
+    public function updateBillboardStatus(Request $request, $id): JsonResponse
+    {
+        $bb = BudgetBillboard::findOrFail($id);
+
+        $validated = $request->validate([
+            'renewal_status' => ['required', Rule::in(BudgetBillboard::RENEWAL_STATUSES)],
+        ]);
+
+        $old = $bb->toArray();
+        $bb->update(['renewal_status' => $validated['renewal_status']]);
+        $this->service->logAudit('update_status', 'billboard', $bb->billboard_id, $old, $bb->toArray());
+
+        return response()->json([
+            'status' => 'success',
+            'message' => 'Status perpanjangan billboard diperbarui.',
+            'data' => $bb->fresh('program.subcategory'),
+        ]);
+    }
+
+    public function deleteBillboard($id): JsonResponse
+    {
+        $bb = BudgetBillboard::findOrFail($id);
+        $this->service->logAudit('delete', 'billboard', $bb->billboard_id, $bb->toArray(), null);
+        $bb->delete();
+
+        return response()->json([
+            'status' => 'success',
+            'message' => 'Data billboard berhasil dihapus.',
         ]);
     }
 }

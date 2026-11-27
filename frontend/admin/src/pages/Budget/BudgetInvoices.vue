@@ -70,7 +70,11 @@ const form = ref({
   branch: '',
   execution_location: '',
   benefit_notes: '',
-  documentation_link: ''
+  documentation_link: '',
+  account_name: '',
+  account_number: '',
+  bank_name: '',
+  handover_date: ''
 })
 
 // Calculated tax preview in form
@@ -237,7 +241,7 @@ function openModal(inv?: BudgetInvoice) {
       request_id: inv.request_id,
       tax_rule_id: inv.tax_rule_id,
       vendor_name: inv.vendor_name,
-      invoice_number: inv.invoice_number,
+      invoice_number: inv.invoice_number || '',
       invoice_date: inv.invoice_date,
       due_date: inv.due_date,
       initial_amount: inv.initial_amount,
@@ -247,7 +251,11 @@ function openModal(inv?: BudgetInvoice) {
       branch: inv.branch || '',
       execution_location: inv.execution_location || '',
       benefit_notes: inv.benefit_notes || '',
-      documentation_link: inv.documentation_link || ''
+      documentation_link: inv.documentation_link || '',
+      account_name: inv.account_name || '',
+      account_number: inv.account_number || '',
+      bank_name: inv.bank_name || '',
+      handover_date: inv.handover_date || ''
     }
   } else {
     editingInvoice.value = null
@@ -268,7 +276,11 @@ function openModal(inv?: BudgetInvoice) {
       branch: '',
       execution_location: '',
       benefit_notes: '',
-      documentation_link: ''
+      documentation_link: '',
+      account_name: '',
+      account_number: '',
+      bank_name: '',
+      handover_date: ''
     }
   }
   showModal.value = true
@@ -279,8 +291,8 @@ async function saveInvoice() {
     errorMessage.value = 'Program Budget wajib dipilih'
     return
   }
-  if (!form.value.vendor_name.trim() || !form.value.invoice_number.trim()) {
-    errorMessage.value = 'Nama vendor dan nomor invoice wajib diisi'
+  if (!form.value.vendor_name.trim()) {
+    errorMessage.value = 'Nama vendor wajib diisi'
     return
   }
   if (form.value.initial_amount <= 0) {
@@ -296,7 +308,7 @@ async function saveInvoice() {
     if (form.value.request_id) formData.append('request_id', String(form.value.request_id))
     if (form.value.tax_rule_id) formData.append('tax_rule_id', String(form.value.tax_rule_id))
     formData.append('vendor_name', form.value.vendor_name)
-    formData.append('invoice_number', form.value.invoice_number)
+    if (form.value.invoice_number.trim()) formData.append('invoice_number', form.value.invoice_number.trim())
     formData.append('invoice_date', form.value.invoice_date)
     formData.append('due_date', form.value.due_date)
     formData.append('initial_amount', String(form.value.initial_amount))
@@ -307,6 +319,10 @@ async function saveInvoice() {
     if (form.value.execution_location) formData.append('execution_location', form.value.execution_location)
     if (form.value.benefit_notes) formData.append('benefit_notes', form.value.benefit_notes)
     if (form.value.documentation_link) formData.append('documentation_link', form.value.documentation_link)
+    if (form.value.account_name) formData.append('account_name', form.value.account_name)
+    if (form.value.account_number) formData.append('account_number', form.value.account_number)
+    if (form.value.bank_name) formData.append('bank_name', form.value.bank_name)
+    if (form.value.handover_date) formData.append('handover_date', form.value.handover_date)
 
     if (invoiceFile.value) {
       formData.append('document_file', invoiceFile.value)
@@ -366,7 +382,7 @@ const filteredInvoices = computed(() => {
   return invoices.value.filter(inv => {
     const matchSearch =
       inv.invoice_id.toLowerCase().includes(q) ||
-      inv.invoice_number.toLowerCase().includes(q) ||
+      (inv.invoice_number && inv.invoice_number.toLowerCase().includes(q)) ||
       inv.vendor_name.toLowerCase().includes(q) ||
       (inv.activity_name && inv.activity_name.toLowerCase().includes(q)) ||
       (inv.budget?.program?.name && inv.budget.program.name.toLowerCase().includes(q))
@@ -927,11 +943,10 @@ const invoiceKpiStats = computed(() => {
               />
             </div>
             <div>
-              <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Nomor Invoice Vendor *</label>
+              <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Nomor Invoice Vendor (Opsional)</label>
               <input
                 v-model="form.invoice_number"
                 type="text"
-                required
                 placeholder="INV-2026/01/..."
                 class="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-2 focus:ring-red-500"
               />
@@ -1024,6 +1039,58 @@ const invoiceKpiStats = computed(() => {
                 v-model="form.activity_name"
                 type="text"
                 placeholder="Rincian kegiatan..."
+                class="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-2 focus:ring-red-500"
+              />
+            </div>
+          </div>
+
+          <!-- Rekening & Penyerahan ke Purchasing -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Nama Rekening</label>
+              <input
+                v-model="form.account_name"
+                type="text"
+                placeholder="Atas nama rekening"
+                class="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-2 focus:ring-red-500"
+              />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Nomor Rekening</label>
+              <input
+                v-model="form.account_number"
+                type="text"
+                inputmode="numeric"
+                placeholder="Angka saja"
+                class="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-2 focus:ring-red-500"
+              />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Nama Bank</label>
+              <input
+                v-model="form.bank_name"
+                type="text"
+                placeholder="BCA / Mandiri / ..."
+                class="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-2 focus:ring-red-500"
+              />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Tanggal Penyerahan ke Purchasing</label>
+              <input
+                v-model="form.handover_date"
+                type="date"
+                class="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-2 focus:ring-red-500"
+              />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Link Dokumentasi (Opsional)</label>
+              <input
+                v-model="form.documentation_link"
+                type="url"
+                placeholder="https://drive.google.com/..."
                 class="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-2 focus:ring-red-500"
               />
             </div>

@@ -35,12 +35,18 @@ class BudgetInvoice extends Model
         'execution_location',
         'benefit_notes',
         'documentation_link',
+        'account_name',
+        'account_number',
+        'bank_name',
+        'handover_date',
+        'quarter',
         'created_by',
     ];
 
     protected $casts = [
         'invoice_date' => 'date',
         'due_date' => 'date',
+        'handover_date' => 'date',
         'initial_amount' => 'decimal:2',
         'dpp' => 'decimal:2',
         'ppn' => 'decimal:2',

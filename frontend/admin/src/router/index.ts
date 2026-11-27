@@ -45,6 +45,8 @@ import BudgetAnnual from '../pages/Budget/BudgetAnnual.vue'
 import BudgetRequests from '../pages/Budget/BudgetRequests.vue'
 import BudgetInvoices from '../pages/Budget/BudgetInvoices.vue'
 import BudgetPayments from '../pages/Budget/BudgetPayments.vue'
+import BudgetOutstanding from '../pages/Budget/BudgetOutstanding.vue'
+import BudgetBillboards from '../pages/Budget/BudgetBillboards.vue'
 import BudgetReports from '../pages/Budget/BudgetReports.vue'
 import NmccDashboard from '../pages/NMCC/NmccDashboard.vue'
 import NmccAreaMapping from '../pages/NMCC/NmccAreaMapping.vue'
@@ -85,7 +87,7 @@ const routes = [
     redirect: () => {
       const authStore = useAuthStore()
       if (authStore.isNmccMarketing || authStore.isNmccOnlyUser) return '/nmcc/dashboard'
-      if (authStore.isBudgetAdmin || authStore.isBranding || authStore.isBudgetOnlyUser) return '/budget/dashboard'
+      if (authStore.isBudgetAdmin || authStore.isBranding || authStore.isBudgetOnlyUser || (!authStore.hasPermission('dashboard.view') && authStore.hasAnyBudgetPermission)) return '/budget/dashboard'
       if (authStore.isProductionTeam || authStore.isContentRequester) return '/socmed/requests'
       if (authStore.isSocialMediaAnalyst) return '/socmed/overview'
       if (authStore.isEventPic) return '/events'
@@ -356,6 +358,18 @@ const routes = [
     meta: { requiresAuth: true, title: 'Pembayaran Vendor Marketing ‹ Kencana Admin' }
   },
   {
+    path: '/budget/outstanding',
+    name: 'BudgetOutstanding',
+    component: BudgetOutstanding,
+    meta: { requiresAuth: true, title: 'Outstanding Invoice Marketing ‹ Kencana Admin' }
+  },
+  {
+    path: '/budget/billboards',
+    name: 'BudgetBillboards',
+    component: BudgetBillboards,
+    meta: { requiresAuth: true, title: 'Billboard & Perpanjangan Kontrak ‹ Kencana Admin' }
+  },
+  {
     path: '/budget/reports',
     name: 'BudgetReports',
     component: BudgetReports,
@@ -515,7 +529,7 @@ router.beforeEach(async (to, from, next) => {
     if (authStore.isBudgetOnlyUser) {
       return next('/budget/dashboard')
     }
-    if (authStore.isSocmedOnlyUser || authStore.isEventOnlyUser || (!authStore.hasPermission('dashboard.view') && (authStore.hasPermission('events.view') || authStore.hasPermission('socmed.view') || authStore.hasPermission('nmcc.dashboard.view')))) {
+    if (authStore.isSocmedOnlyUser || authStore.isEventOnlyUser || (!authStore.hasPermission('dashboard.view') && (authStore.hasPermission('events.view') || authStore.hasPermission('socmed.view') || authStore.hasPermission('nmcc.dashboard.view') || authStore.hasPermission('budget.view') || authStore.hasAnyBudgetPermission))) {
       return next(getHomePath())
     }
   }
@@ -523,7 +537,7 @@ router.beforeEach(async (to, from, next) => {
   // 4. Permission checks -> redirect to /unauthorized (403 Forbidden page) if unauthorized
   if (to.meta.permission && typeof to.meta.permission === 'string') {
     if (!authStore.hasPermission(to.meta.permission)) {
-      if (to.meta.permission === 'dashboard.view' && authStore.hasPermission('events.view')) {
+      if (to.meta.permission === 'dashboard.view' && (authStore.hasPermission('events.view') || authStore.hasPermission('budget.view') || authStore.hasAnyBudgetPermission)) {
         return next(getHomePath())
       }
       return next({

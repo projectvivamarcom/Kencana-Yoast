@@ -174,9 +174,9 @@ const productsOpen = ref(true)
         <template v-if="!collapsed">
           <p class="nav-group-label mt-0">Modul</p>
           <div class="flex gap-1 p-1 bg-slate-100 dark:bg-slate-800/80 rounded-xl">
-            <!-- Main (hanya untuk non-specialist) -->
+            <!-- Main (hanya untuk user yang punya akses dashboard website / non-specialist) -->
             <button
-              v-if="!authStore.isEventOnlyUser && !authStore.isSocmedOnlyUser && !authStore.isBudgetOnlyUser"
+              v-if="authStore.hasPermission('dashboard.view') && !authStore.isEventOnlyUser && !authStore.isSocmedOnlyUser && !authStore.isBudgetOnlyUser"
               @click="$router.push('/dashboard')"
               :class="[
                 'flex-1 text-[10px] font-semibold py-1.5 rounded-lg transition-all',
@@ -384,7 +384,7 @@ const productsOpen = ref(true)
       </div>
 
       <!-- ══ BUDGET MARKETING MENU ═════════════════════════════════════════ -->
-      <div v-else-if="activeModule === 'budget' && (!authStore.isSocmedOnlyUser && !authStore.isEventOnlyUser && (authStore.hasPermission('budget.view') || authStore.isSuperAdmin || authStore.isBudgetAdmin || authStore.isBranding))">
+      <div v-else-if="activeModule === 'budget' && (!authStore.isSocmedOnlyUser && !authStore.isEventOnlyUser && (authStore.hasPermission('budget.view') || authStore.hasAnyBudgetPermission || authStore.isSuperAdmin || authStore.isBudgetAdmin || authStore.isBranding))">
         <ul class="space-y-0.5">
 
           <li>
@@ -429,6 +429,20 @@ const productsOpen = ref(true)
             <router-link to="/budget/payments" @click="emit('close')" :class="navCls(route.path === '/budget/payments')" :title="collapsed ? 'Pembayaran' : ''" class="group">
               <CreditCard :class="iconCls(route.path === '/budget/payments')" />
               <span v-if="!collapsed">Pembayaran</span>
+            </router-link>
+          </li>
+
+          <li>
+            <router-link to="/budget/outstanding" @click="emit('close')" :class="navCls(route.path === '/budget/outstanding')" :title="collapsed ? 'Outstanding Invoice' : ''" class="group">
+              <CalendarCheck :class="iconCls(route.path === '/budget/outstanding')" />
+              <span v-if="!collapsed">Outstanding Invoice</span>
+            </router-link>
+          </li>
+
+          <li>
+            <router-link to="/budget/billboards" @click="emit('close')" :class="navCls(route.path === '/budget/billboards')" :title="collapsed ? 'Perpanjangan Billboard' : ''" class="group">
+              <MapPin :class="iconCls(route.path === '/budget/billboards')" />
+              <span v-if="!collapsed">Billboard</span>
             </router-link>
           </li>
 
@@ -615,7 +629,7 @@ const productsOpen = ref(true)
         <ul class="space-y-0.5">
 
           <!-- Dashboard -->
-          <li v-if="authStore.hasPermission('dashboard.view') && !authStore.isEventOnlyUser && !authStore.isSocmedOnlyUser">
+          <li v-if="authStore.hasPermission('dashboard.view') && !authStore.isEventOnlyUser && !authStore.isSocmedOnlyUser && !authStore.isBudgetOnlyUser">
             <router-link to="/dashboard" @click="emit('close')" :class="navCls(route.path === '/dashboard')" :title="collapsed ? 'Dashboard' : ''" class="group">
               <LayoutDashboard :class="iconCls(route.path === '/dashboard')" />
               <span v-if="!collapsed">Dashboard</span>

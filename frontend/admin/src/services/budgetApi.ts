@@ -12,6 +12,10 @@ export const budgetApi = {
     const res = await laravelClient.get('/admin/budget/dashboard', { params })
     return res.data.data
   },
+  async getProgramDetail(programId: string, year: number) {
+    const res = await laravelClient.get(`/public/budget/programs/${encodeURIComponent(programId)}/detail`, { params: { year } })
+    return res.data.data
+  },
 
   // 2. Master Categories (Divisi & Sub Divisi)
   async getCategories(params: any = {}) {
@@ -138,6 +142,10 @@ export const budgetApi = {
   },
 
   // 7. Invoices
+  async getOutstandingInvoices(params: { year?: number } = {}) {
+    const res = await laravelClient.get('/admin/budget/invoices/outstanding', { params })
+    return extractItems(res.data.data)
+  },
   async getInvoices(params: any = {}) {
     const res = await laravelClient.get('/admin/budget/invoices', { params })
     return extractItems(res.data.data)
@@ -193,5 +201,31 @@ export const budgetApi = {
   async getReportSummary(params: any = {}) {
     const res = await laravelClient.get('/admin/budget/reports/summary', { params })
     return res.data.data
+  },
+
+  // 10. Billboards
+  async getBillboards(params: any = {}) {
+    const res = await laravelClient.get('/admin/budget/billboards', { params })
+    return extractItems(res.data.data)
+  },
+  async createBillboard(formData: FormData) {
+    const res = await laravelClient.post('/admin/budget/billboards', formData, {
+      headers: { 'Content-Type': 'multipart/form-data' }
+    })
+    return res.data
+  },
+  async updateBillboard(id: number | string, formData: FormData) {
+    const res = await laravelClient.post(`/admin/budget/billboards/${id}`, formData, {
+      headers: { 'Content-Type': 'multipart/form-data', 'X-HTTP-Method-Override': 'PUT' }
+    })
+    return res.data
+  },
+  async updateBillboardStatus(id: number | string, renewal_status: string) {
+    const res = await laravelClient.patch(`/admin/budget/billboards/${id}/status`, { renewal_status })
+    return res.data
+  },
+  async deleteBillboard(id: number | string) {
+    const res = await laravelClient.delete(`/admin/budget/billboards/${id}`)
+    return res.data
   }
 }

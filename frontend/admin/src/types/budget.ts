@@ -95,7 +95,7 @@ export interface BudgetInvoice {
   request_id: number | null
   tax_rule_id: number | null
   vendor_name: string
-  invoice_number: string
+  invoice_number: string | null
   invoice_date: string
   due_date: string
   initial_amount: number
@@ -113,7 +113,15 @@ export interface BudgetInvoice {
   execution_location: string | null
   benefit_notes: string | null
   documentation_link: string | null
+  account_name?: string | null
+  account_number?: string | null
+  bank_name?: string | null
+  handover_date?: string | null
+  quarter?: string | null
   remaining_due?: number
+  outstanding_status?: string
+  proof_complete?: boolean | null
+  tax_proof_complete?: boolean | null
   budget?: BudgetAnnualBudget
   taxRule?: BudgetTaxRule
   request?: BudgetRequest
@@ -132,8 +140,11 @@ export interface BudgetPayment {
   amount: number
   receipt_number: string | null
   proof_path: string | null
+  proof_link?: string | null
   withholding_tax_number: string | null
   withholding_tax_proof_path: string | null
+  withholding_tax_proof_link?: string | null
+  faktur_number?: string | null
   notes: string | null
   invoice?: BudgetInvoice
   creator?: { id: number; name: string }
@@ -202,4 +213,58 @@ export interface BudgetDashboardData {
       }>
     }>
   }>
+}
+
+export interface BudgetProgramDetail {
+  program_id: string
+  name: string
+  sub: string
+  div: string
+  year: number
+  plan: number[]
+  items: Array<{
+    kegiatan: string
+    tanggal: string
+    cabang: string
+    lokasi: string
+    benefit: string
+    disetujui: number
+    terbayar: number
+    status: string
+    dibayar: number
+    bayar: Array<{
+      tanggal: string
+      jenis: string
+      nilai: number
+    }>
+  }>
+}
+
+export type BillboardRenewalStatus =
+  | 'Belum diproses'
+  | 'Negosiasi'
+  | 'Disetujui'
+  | 'Sudah diperpanjang'
+  | 'Tidak diperpanjang'
+
+export interface BudgetBillboard {
+  id: number
+  billboard_id: string
+  name: string
+  city: string
+  type: string | null
+  size: string | null
+  vendor: string | null
+  contract_no: string | null
+  start_date: string
+  end_date: string
+  annual_value: number
+  renewal_status: BillboardRenewalStatus
+  program_id: number | null
+  contract_file_path: string | null
+  contract_link: string | null
+  notes: string | null
+  program?: BudgetProgram
+  created_at?: string
+  updated_at?: string
 }

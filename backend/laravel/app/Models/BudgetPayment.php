@@ -18,8 +18,11 @@ class BudgetPayment extends Model
         'amount',
         'receipt_number',
         'proof_path',
+        'proof_link',
         'withholding_tax_number',
         'withholding_tax_proof_path',
+        'withholding_tax_proof_link',
+        'faktur_number',
         'notes',
         'created_by',
     ];

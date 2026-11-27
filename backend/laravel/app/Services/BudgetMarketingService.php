@@ -369,4 +369,63 @@ class BudgetMarketingService
             'table' => $hierarchicalTable,
         ];
     }
+
+    /**
+     * Detail Program Publik (hanya data kegiatan dan nominal; tanpa rekening, faktur, atau dokumen)
+     */
+    public function getProgramDetail(string $programId, int $year): array
+    {
+        $program = BudgetProgram::with('subcategory')->where('program_id', trim($programId))->firstOrFail();
+
+        $budgets = BudgetAnnualBudget::where('program_id', $program->id)
+            ->where('year', $year)
+            ->get();
+
+        $plan = array_fill(0, 12, 0.0);
+        foreach ($budgets as $b) {
+            for ($m = 1; $m <= 12; $m++) {
+                $col = sprintf('plan_m%02d', $m);
+                $plan[$m - 1] += (float)$b->$col;
+            }
+        }
+
+        $budgetIds = $budgets->pluck('id')->toArray();
+        $invoices = empty($budgetIds)
+            ? collect()
+            : BudgetInvoice::with('payments')
+                ->whereIn('budget_id', $budgetIds)
+                ->whereYear('invoice_date', $year)
+                ->orderBy('invoice_date')
+                ->get();
+
+        $items = $invoices->map(function (BudgetInvoice $inv) {
+            $dibayar = (float)$inv->payments->sum('amount');
+            return [
+                'kegiatan' => $inv->activity_name ?: $inv->vendor_name,
+                'tanggal' => $inv->invoice_date ? $inv->invoice_date->format('Y-m-d') : '',
+                'cabang' => $inv->branch ?? '',
+                'lokasi' => $inv->execution_location ?? '',
+                'benefit' => $inv->benefit_notes ?? '',
+                'disetujui' => (float)$inv->initial_amount,
+                'terbayar' => (float)$inv->bill_amount,
+                'status' => $inv->status,
+                'dibayar' => $dibayar,
+                'bayar' => $inv->payments->map(fn (BudgetPayment $p) => [
+                    'tanggal' => $p->payment_date ? $p->payment_date->format('Y-m-d') : '',
+                    'jenis' => $p->payment_type,
+                    'nilai' => (float)$p->amount,
+                ])->values()->toArray(),
+            ];
+        })->values()->toArray();
+
+        return [
+            'program_id' => $program->program_id,
+            'name' => $program->name,
+            'sub' => $program->subcategory?->subcategory_name ?? '',
+            'div' => $program->subcategory?->category_name ?? '',
+            'year' => $year,
+            'plan' => $plan,
+            'items' => $items,
+        ];
+    }
 }

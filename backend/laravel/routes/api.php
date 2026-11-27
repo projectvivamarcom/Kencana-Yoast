@@ -885,6 +885,8 @@ Route::prefix('v1')->group(function () {
     // 1. Dashboard Monitoring (Public Executive Aggregate & Admin View)
     Route::get('/admin/budget/dashboard', [\App\Http\Controllers\Api\BudgetMarketingController::class, 'dashboard']);
     Route::get('/public/budget/dashboard', [\App\Http\Controllers\Api\BudgetMarketingController::class, 'dashboard']);
+    Route::get('/public/budget/programs/{programId}/detail', [\App\Http\Controllers\Api\BudgetMarketingController::class, 'programDetail']);
+    Route::get('/admin/budget/programs/{programId}/detail', [\App\Http\Controllers\Api\BudgetMarketingController::class, 'programDetail']);
 
     Route::prefix('admin/budget')->middleware(['auth:sanctum'])->group(function () {
         // 2. Master Categories (Divisi & Sub Divisi)
@@ -925,6 +927,7 @@ Route::prefix('v1')->group(function () {
         Route::post('/requests/{id}/status', [\App\Http\Controllers\Api\BudgetMarketingController::class, 'updateRequestStatus']);
 
         // 7. Invoices
+        Route::get('/invoices/outstanding', [\App\Http\Controllers\Api\BudgetMarketingController::class, 'listOutstandingInvoices']);
         Route::get('/invoices', [\App\Http\Controllers\Api\BudgetMarketingController::class, 'listInvoices']);
         Route::post('/invoices', [\App\Http\Controllers\Api\BudgetMarketingController::class, 'storeInvoice']);
         Route::get('/invoices/{id}', [\App\Http\Controllers\Api\BudgetMarketingController::class, 'showInvoice']);
@@ -940,6 +943,13 @@ Route::prefix('v1')->group(function () {
 
         // 9. Reports & Summary
         Route::get('/reports/summary', [\App\Http\Controllers\Api\BudgetMarketingController::class, 'getReportSummary']);
+
+        // 10. Billboards & Perpanjangan
+        Route::get('/billboards', [\App\Http\Controllers\Api\BudgetMarketingController::class, 'listBillboards']);
+        Route::post('/billboards', [\App\Http\Controllers\Api\BudgetMarketingController::class, 'storeBillboard']);
+        Route::put('/billboards/{id}', [\App\Http\Controllers\Api\BudgetMarketingController::class, 'updateBillboard']);
+        Route::patch('/billboards/{id}/status', [\App\Http\Controllers\Api\BudgetMarketingController::class, 'updateBillboardStatus']);
+        Route::delete('/billboards/{id}', [\App\Http\Controllers\Api\BudgetMarketingController::class, 'deleteBillboard']);
     });
 
     // =========================================================================
