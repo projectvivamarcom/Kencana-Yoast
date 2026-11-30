@@ -52,7 +52,7 @@ const distBars = computed(() => {
   <div class="space-y-5">
     <!-- Loading skeleton -->
     <div v-if="isLoading" class="grid grid-cols-2 md:grid-cols-4 gap-4">
-      <div v-for="i in 4" :key="i" class="h-24 bg-gray-100 animate-pulse rounded-lg" />
+      <div v-for="i in 4" :key="i" class="h-24 bg-gray-100 animate-pulse rounded-lg dark:bg-slate-800" />
     </div>
 
     <template v-else-if="stats">
@@ -176,7 +176,7 @@ const distBars = computed(() => {
           </div>
           <div class="space-y-3">
             <div v-for="bar in distBars" :key="bar.label" class="flex items-center gap-3">
-              <div class="w-14 text-[11px] font-mono text-slate-500 text-right shrink-0">{{ bar.label }}</div>
+              <div class="w-14 text-[11px] font-mono text-slate-500 text-right shrink-0 dark:text-slate-400">{{ bar.label }}</div>
               <div class="flex-1 bg-slate-100 dark:bg-slate-800 rounded-full h-5 overflow-hidden">
                 <div
                   class="h-full rounded-full flex items-center justify-end pr-2 transition-all duration-700"
@@ -186,22 +186,22 @@ const distBars = computed(() => {
                   <span v-if="bar.count > 0" class="text-[10px] text-white font-semibold">{{ bar.count }}</span>
                 </div>
               </div>
-              <div class="w-8 text-[11px] text-slate-500 font-medium shrink-0">{{ bar.count }}</div>
+              <div class="w-8 text-[11px] text-slate-500 font-medium shrink-0 dark:text-slate-400">{{ bar.count }}</div>
             </div>
           </div>
 
           <!-- Legend -->
           <div class="flex flex-wrap items-center gap-x-4 gap-y-1 mt-4 pt-3 border-t border-slate-100 dark:border-slate-800">
-            <div class="flex items-center gap-1.5 text-[11px] text-slate-500">
+            <div class="flex items-center gap-1.5 text-[11px] text-slate-500 dark:text-slate-400">
               <span class="w-2.5 h-2.5 rounded bg-emerald-500 inline-block"></span> Sangat Baik (86-100)
             </div>
-            <div class="flex items-center gap-1.5 text-[11px] text-slate-500">
+            <div class="flex items-center gap-1.5 text-[11px] text-slate-500 dark:text-slate-400">
               <span class="w-2.5 h-2.5 rounded bg-emerald-400 inline-block"></span> Baik (71-85)
             </div>
-            <div class="flex items-center gap-1.5 text-[11px] text-slate-500">
+            <div class="flex items-center gap-1.5 text-[11px] text-slate-500 dark:text-slate-400">
               <span class="w-2.5 h-2.5 rounded bg-amber-400 inline-block"></span> Perlu Perbaikan (51-70)
             </div>
-            <div class="flex items-center gap-1.5 text-[11px] text-slate-500">
+            <div class="flex items-center gap-1.5 text-[11px] text-slate-500 dark:text-slate-400">
               <span class="w-2.5 h-2.5 rounded bg-rose-500 inline-block"></span> Kritis (0-50)
             </div>
           </div>
@@ -211,7 +211,7 @@ const distBars = computed(() => {
       <!-- Needs Work Table -->
       <div v-if="stats.needs_work?.length" class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg overflow-hidden">
         <div class="px-5 py-3.5 border-b border-slate-100 dark:border-slate-800 flex items-center gap-2">
-          <TrendingUp class="w-4 h-4 text-slate-500" />
+          <TrendingUp class="w-4 h-4 text-slate-500 dark:text-slate-400" />
           <h3 class="text-sm font-semibold text-slate-900 dark:text-slate-100">Artikel Prioritas Perbaikan (Skor Terendah)</h3>
         </div>
         <div class="divide-y divide-slate-100 dark:divide-slate-800">
@@ -228,10 +228,10 @@ const distBars = computed(() => {
               >
                 {{ item.title }}
               </router-link>
-              <div class="text-slate-500 text-[11px] mt-0.5 truncate">
+              <div class="text-slate-500 text-[11px] mt-0.5 truncate dark:text-slate-400">
                 /{{ item.slug }}/
-                <span v-if="!item.focus_keyword" class="text-slate-500 ml-2">&middot; Tanpa Keyword</span>
-                <span v-if="!item.og_image" class="text-slate-500 ml-2">&middot; Tanpa OG Image</span>
+                <span v-if="!item.focus_keyword" class="text-slate-500 ml-2 dark:text-slate-400">&middot; Tanpa Keyword</span>
+                <span v-if="!item.og_image" class="text-slate-500 ml-2 dark:text-slate-400">&middot; Tanpa OG Image</span>
               </div>
             </div>
             <!-- SEO Score Badge -->

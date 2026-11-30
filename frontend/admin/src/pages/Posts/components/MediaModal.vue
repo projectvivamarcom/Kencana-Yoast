@@ -395,7 +395,7 @@ const handleInsert = () => {
               type="file"
               multiple
               accept="image/*,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document,video/*,audio/*"
-              class="hidden"
+              class="hidden text-slate-800 dark:text-slate-100"
               @change="handleFileSelect"
             />
 
@@ -447,7 +447,7 @@ const handleInsert = () => {
                   >
                     <LayoutGrid class="w-3.5 h-3.5" />
                   </button>
-                  <div class="w-px h-3.5 bg-gray-200" />
+                  <div class="w-px h-3.5 bg-gray-200 dark:bg-slate-700" />
                   <button
                     type="button"
                     @click="viewMode = 'list'"
@@ -499,7 +499,7 @@ const handleInsert = () => {
                     v-if="searchQuery"
                     type="button"
                     @click="searchQuery = ''"
-                    class="absolute right-1.5 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 p-0.5"
+                    class="absolute right-1.5 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 p-0.5 dark:hover:text-white"
                   >
                     <X class="w-3 h-3" />
                   </button>
@@ -537,7 +537,7 @@ const handleInsert = () => {
                   </div>
 
                   <!-- Thumbnail / Document Preview -->
-                  <div class="aspect-square bg-gray-100 overflow-hidden relative flex items-center justify-center">
+                  <div class="aspect-square bg-gray-100 overflow-hidden relative flex items-center justify-center dark:bg-slate-800">
                     <img
                       v-if="item.fileType === 'image'"
                       :src="item.url"
@@ -548,13 +548,13 @@ const handleInsert = () => {
                     />
                     <div v-else class="flex flex-col items-center justify-center p-3 text-gray-400">
                       <FileText class="w-10 h-10 mb-1 text-gray-400 group-hover:text-[#2271b1] transition-colors" />
-                      <span class="text-[10px] font-semibold uppercase text-gray-500">{{ item.fileType || 'Doc' }}</span>
+                      <span class="text-[10px] font-semibold uppercase text-gray-500 dark:text-slate-400">{{ item.fileType || 'Doc' }}</span>
                     </div>
                   </div>
 
                   <!-- Card Metadata Info (Title, Date, Size) matching Media page -->
-                  <div class="p-2 text-xs bg-white border-t border-gray-100 flex-1 flex flex-col justify-between">
-                    <p class="font-medium text-gray-800 truncate" :title="item.title">{{ item.title }}</p>
+                  <div class="p-2 text-xs bg-white border-t border-gray-100 flex-1 flex flex-col justify-between dark:bg-slate-900 dark:border-slate-800">
+                    <p class="font-medium text-gray-800 truncate dark:text-slate-100" :title="item.title">{{ item.title }}</p>
                     <div class="flex justify-between text-[10px] text-gray-400 mt-1">
                       <span>{{ item.date }}</span>
                       <span>{{ item.size }}</span>
@@ -570,14 +570,14 @@ const handleInsert = () => {
               >
                 <table class="w-full text-left text-xs border-collapse">
                   <thead>
-                    <tr class="bg-gray-50 border-b border-wp-border text-gray-700 font-semibold select-none">
+                    <tr class="bg-gray-50 border-b border-wp-border text-gray-700 font-semibold select-none dark:bg-slate-800/60 dark:text-slate-300">
                       <th class="py-2 px-3">File</th>
                       <th class="py-2 px-3">Tipe</th>
                       <th class="py-2 px-3">Ukuran</th>
                       <th class="py-2 px-3">Tanggal Unggah</th>
                     </tr>
                   </thead>
-                  <tbody class="divide-y divide-gray-100">
+                  <tbody class="divide-y divide-gray-100 dark:divide-slate-800">
                     <tr
                       v-for="item in filteredItems"
                       :key="item.id"
@@ -589,7 +589,7 @@ const handleInsert = () => {
                     >
                       <td class="py-2 px-3">
                         <div class="flex items-center space-x-2.5">
-                          <div class="w-9 h-9 rounded border border-gray-200 overflow-hidden bg-gray-100 shrink-0 flex items-center justify-center">
+                          <div class="w-9 h-9 rounded border border-gray-200 overflow-hidden bg-gray-100 shrink-0 flex items-center justify-center dark:bg-slate-800 dark:border-slate-700/80">
                             <img
                               v-if="item.fileType === 'image'"
                               :src="item.url"
@@ -600,20 +600,20 @@ const handleInsert = () => {
                             <FileText v-else class="w-5 h-5 text-gray-400" />
                           </div>
                           <div class="min-w-0 max-w-[200px] sm:max-w-xs">
-                            <p class="text-xs truncate text-gray-800 group-hover:text-[#2271b1]">
+                            <p class="text-xs truncate text-gray-800 group-hover:text-[#2271b1] dark:text-slate-100">
                               {{ item.title }}
                             </p>
                             <p class="text-[10px] text-gray-400 truncate">{{ item.filename }}</p>
                           </div>
                         </div>
                       </td>
-                      <td class="py-2 px-3 uppercase text-[10px] text-gray-500 font-semibold">
+                      <td class="py-2 px-3 uppercase text-[10px] text-gray-500 font-semibold dark:text-slate-400">
                         {{ item.fileType || 'Doc' }}
                       </td>
-                      <td class="py-2 px-3 text-gray-600 whitespace-nowrap text-[11px]">
+                      <td class="py-2 px-3 text-gray-600 whitespace-nowrap text-[11px] dark:text-slate-300">
                         {{ item.size }}
                       </td>
-                      <td class="py-2 px-3 text-gray-500 whitespace-nowrap text-[11px]">
+                      <td class="py-2 px-3 text-gray-500 whitespace-nowrap text-[11px] dark:text-slate-400">
                         {{ item.date }}
                       </td>
                     </tr>
@@ -642,22 +642,22 @@ const handleInsert = () => {
                 <span v-if="saveMessage" class="text-[10px] text-emerald-600 font-medium animate-pulse">
                   {{ saveMessage }}
                 </span>
-                <div class="flex items-center space-x-0.5 border border-gray-300 rounded overflow-hidden bg-white">
+                <div class="flex items-center space-x-0.5 border border-gray-300 rounded overflow-hidden bg-white dark:bg-slate-900 dark:border-slate-700/80">
                   <button
                     type="button"
                     :disabled="!hasPrev"
                     @click="goPrev"
-                    class="p-1 hover:bg-gray-100 disabled:opacity-30 disabled:hover:bg-transparent transition-colors text-gray-600 cursor-pointer"
+                    class="p-1 hover:bg-gray-100 disabled:opacity-30 disabled:hover:bg-transparent transition-colors text-gray-600 cursor-pointer dark:hover:bg-slate-800 dark:text-slate-300"
                     title="Previous media (Left arrow)"
                   >
                     <ChevronLeft class="w-3.5 h-3.5" />
                   </button>
-                  <div class="w-px h-3.5 bg-gray-200" />
+                  <div class="w-px h-3.5 bg-gray-200 dark:bg-slate-700" />
                   <button
                     type="button"
                     :disabled="!hasNext"
                     @click="goNext"
-                    class="p-1 hover:bg-gray-100 disabled:opacity-30 disabled:hover:bg-transparent transition-colors text-gray-600 cursor-pointer"
+                    class="p-1 hover:bg-gray-100 disabled:opacity-30 disabled:hover:bg-transparent transition-colors text-gray-600 cursor-pointer dark:hover:bg-slate-800 dark:text-slate-300"
                     title="Next media (Right arrow)"
                   >
                     <ChevronRight class="w-3.5 h-3.5" />
@@ -667,10 +667,10 @@ const handleInsert = () => {
             </div>
 
             <!-- Thumbnail Preview & File Info Box -->
-            <div class="space-y-2.5 pb-3 border-b border-gray-200">
+            <div class="space-y-2.5 pb-3 border-b border-gray-200 dark:border-slate-700/80">
               <!-- Thumbnail Preview -->
               <div
-                class="relative rounded border border-gray-200 overflow-hidden bg-white shadow-2xs aspect-video flex items-center justify-center"
+                class="relative rounded border border-gray-200 overflow-hidden bg-white shadow-2xs aspect-video flex items-center justify-center dark:bg-slate-900 dark:border-slate-700/80"
               >
                 <img
                   v-if="selectedItem.fileType === 'image'"
@@ -679,20 +679,20 @@ const handleInsert = () => {
                   class="w-full h-full object-contain bg-gray-900/5"
                   @error="onImgError"
                 />
-                <div v-else class="w-full h-full flex items-center justify-center bg-gray-100">
+                <div v-else class="w-full h-full flex items-center justify-center bg-gray-100 dark:bg-slate-800">
                   <FileText class="w-8 h-8 text-rose-500" />
                 </div>
               </div>
 
               <!-- File Info Box (1:1 with MediaDetailsModal) -->
-              <div class="p-2.5 bg-white border border-gray-200 rounded text-[11px] text-gray-600 space-y-1 shadow-2xs">
+              <div class="p-2.5 bg-white border border-gray-200 rounded text-[11px] text-gray-600 space-y-1 shadow-2xs dark:bg-slate-900 dark:border-slate-700/80 dark:text-slate-300">
                 <p class="truncate" :title="selectedItem.filename || selectedItem.title">
-                  <strong class="text-gray-700">File name:</strong> {{ selectedItem.filename || selectedItem.title }}
+                  <strong class="text-gray-700 dark:text-slate-300">File name:</strong> {{ selectedItem.filename || selectedItem.title }}
                 </p>
-                <p><strong class="text-gray-700">File type:</strong> {{ selectedItem.mime_type || (selectedItem.fileType === 'image' ? 'image/jpeg' : 'document') }}</p>
-                <p><strong class="text-gray-700">Uploaded on:</strong> {{ selectedItem.date }}</p>
-                <p><strong class="text-gray-700">File size:</strong> {{ selectedItem.size }}</p>
-                <p v-if="selectedItem.dimensions"><strong class="text-gray-700">Dimensions:</strong> {{ selectedItem.dimensions }}</p>
+                <p><strong class="text-gray-700 dark:text-slate-300">File type:</strong> {{ selectedItem.mime_type || (selectedItem.fileType === 'image' ? 'image/jpeg' : 'document') }}</p>
+                <p><strong class="text-gray-700 dark:text-slate-300">Uploaded on:</strong> {{ selectedItem.date }}</p>
+                <p><strong class="text-gray-700 dark:text-slate-300">File size:</strong> {{ selectedItem.size }}</p>
+                <p v-if="selectedItem.dimensions"><strong class="text-gray-700 dark:text-slate-300">Dimensions:</strong> {{ selectedItem.dimensions }}</p>
               </div>
 
               <!-- Prominent Edit Image Button -->
@@ -700,7 +700,7 @@ const handleInsert = () => {
                 <button
                   type="button"
                   @click="showImageEditor = true"
-                  class="w-full py-1.5 px-3 bg-white border border-[#2271b1] text-[#2271b1] hover:bg-[#2271b1] hover:text-white rounded text-xs font-semibold flex items-center justify-center space-x-1.5 transition-colors cursor-pointer shadow-xs"
+                  class="w-full py-1.5 px-3 bg-white border border-[#2271b1] text-[#2271b1] hover:bg-[#2271b1] hover:text-white rounded text-xs font-semibold flex items-center justify-center space-x-1.5 transition-colors cursor-pointer shadow-xs dark:bg-slate-900"
                 >
                   <Crop class="w-3.5 h-3.5" />
                   <span>Edit Image</span>
@@ -769,7 +769,7 @@ const handleInsert = () => {
               </div>
 
               <!-- File URL with Copy -->
-              <div class="space-y-1 pt-1 border-t border-gray-200">
+              <div class="space-y-1 pt-1 border-t border-gray-200 dark:border-slate-700/80">
                 <label class="block font-semibold text-gray-700 dark:text-slate-300 text-xs">
                   File URL
                 </label>
@@ -794,7 +794,7 @@ const handleInsert = () => {
               </div>
 
               <!-- Quick Sidebar Actions: Delete & Download -->
-              <div class="pt-2 border-t border-gray-200 flex items-center justify-between text-[11px]">
+              <div class="pt-2 border-t border-gray-200 flex items-center justify-between text-[11px] dark:border-slate-700/80">
                 <button
                   type="button"
                   @click="confirmDelete(selectedItem)"
@@ -807,7 +807,7 @@ const handleInsert = () => {
                 <a
                   :href="selectedItem.url"
                   download
-                  class="text-gray-600 hover:text-gray-900 hover:underline flex items-center space-x-1"
+                  class="text-gray-600 hover:text-gray-900 hover:underline flex items-center space-x-1 dark:text-slate-300 dark:hover:text-white"
                 >
                   <Download class="w-3.5 h-3.5" />
                   <span>Download file</span>
@@ -817,7 +817,7 @@ const handleInsert = () => {
 
             <!-- ATTACHMENT DISPLAY SETTINGS -->
             <div class="pt-3 border-t border-gray-200 dark:border-slate-800 space-y-2.5 text-xs">
-              <h4 class="text-[10px] font-semibold uppercase tracking-wider text-gray-500">
+              <h4 class="text-[10px] font-semibold uppercase tracking-wider text-gray-500 dark:text-slate-400">
                 ATTACHMENT DISPLAY SETTINGS
               </h4>
 
@@ -854,7 +854,7 @@ const handleInsert = () => {
                   v-model="customLinkUrl"
                   type="text"
                   placeholder="https://..."
-                  class="wp-input text-xs w-full py-1 px-2 h-7"
+                  class="wp-input text-xs w-full py-1 px-2 h-7 text-slate-800 dark:text-slate-100"
                 />
               </div>
 
@@ -887,14 +887,14 @@ const handleInsert = () => {
         <!-- Left Selection Indicator -->
         <div class="flex items-center space-x-2">
           <div v-if="selectedItem" class="flex items-center space-x-2">
-            <div class="w-7 h-7 rounded border border-gray-300 overflow-hidden bg-white shrink-0">
+            <div class="w-7 h-7 rounded border border-gray-300 overflow-hidden bg-white shrink-0 dark:bg-slate-900 dark:border-slate-700/80">
               <img
                 v-if="selectedItem.fileType === 'image'"
                 :src="selectedItem.url"
                 :alt="selectedItem.title"
                 class="w-full h-full object-cover"
               />
-              <div v-else class="w-full h-full flex items-center justify-center bg-gray-100">
+              <div v-else class="w-full h-full flex items-center justify-center bg-gray-100 dark:bg-slate-800">
                 <FileText class="w-4 h-4 text-rose-500" />
               </div>
             </div>

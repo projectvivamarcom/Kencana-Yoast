@@ -95,7 +95,7 @@ async function handleSubmit() {
         </button>
       </div>
 
-      <div v-if="errorMessage" class="mb-4 p-3 rounded-md bg-red-50 dark:bg-red-950/40 text-red-700 dark:text-red-300 text-xs font-medium border border-red-200 flex items-center gap-2">
+      <div v-if="errorMessage" class="mb-4 p-3 rounded-md bg-red-50 dark:bg-red-950/40 text-red-700 dark:text-red-300 text-xs font-medium border border-red-200 flex items-center gap-2 dark:border-red-900/60">
         <AlertCircle class="w-4 h-4 shrink-0 text-red-600" />
         <span>{{ errorMessage }}</span>
       </div>
@@ -110,7 +110,7 @@ async function handleSubmit() {
           <label class="block font-semibold text-[#263445] dark:text-slate-300 mb-1">
             Omzet Aktual H+90 <span class="text-red-600">*</span>
           </label>
-          <input v-model="form.revenue" type="number" required min="0" placeholder="Nilai invoice sampai H+90 tanpa Rp" class="corp-input font-semibold" />
+          <input v-model="form.revenue" type="number" required min="0" placeholder="Nilai invoice sampai H+90 tanpa Rp" class="corp-input font-semibold text-slate-800 dark:text-slate-100" />
           <span class="text-[11px] text-[#64748B] mt-1 block">
             Masukkan nilai invoice tercatat sampai H+90 (tanpa Rp dan tanpa pemisah ribuan).
           </span>
@@ -122,7 +122,7 @@ async function handleSubmit() {
 
         <div>
           <label class="block font-semibold text-[#263445] dark:text-slate-300 mb-1">Catatan Omzet H+90 (Opsional)</label>
-          <textarea v-model="form.notes" rows="3" placeholder="Rincian nomor invoice, nota transaksi, atau catatan rekonsiliasi..." class="corp-input"></textarea>
+          <textarea v-model="form.notes" rows="3" placeholder="Rincian nomor invoice, nota transaksi, atau catatan rekonsiliasi..." class="corp-input text-slate-800 dark:text-slate-100"></textarea>
         </div>
 
         <div class="p-3 bg-[#F3F5F7] dark:bg-slate-800/40 rounded-md border border-[#E0E5EB] dark:border-slate-700">
@@ -131,7 +131,7 @@ async function handleSubmit() {
             Upload laporan Excel jika event menghasilkan SP/Invoice.
             <a href="/assets/Template_Laporan_SP_Invoice_H90.xlsx" download class="text-[#203B5B] dark:text-slate-200 underline font-semibold">Unduh template</a>
           </p>
-          <input type="file" accept=".xlsx,.xls,.csv" @change="handleInvoiceChange" class="w-full text-xs text-[#64748B] file:mr-2 file:py-1 file:px-2.5 file:rounded file:border file:border-[#E0E5EB] file:text-xs file:font-semibold file:bg-white file:text-[#263445]" />
+          <input type="file" accept=".xlsx,.xls,.csv" @change="handleInvoiceChange" class="w-full text-xs text-[#64748B] file:mr-2 file:py-1 file:px-2.5 file:rounded file:border file:border-[#E0E5EB] file:text-xs file:font-semibold file:bg-white file:text-[#263445] text-slate-800 dark:text-slate-100" />
           <span class="text-[11px] text-[#64748B] mt-1 block">Maksimal 10 MB (.xlsx, .xls, .csv).</span>
         </div>
 

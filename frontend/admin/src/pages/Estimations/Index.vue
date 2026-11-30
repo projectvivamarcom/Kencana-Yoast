@@ -821,16 +821,16 @@ onUnmounted(() => {
               <button
                 type="button"
                 @click="handleExportExcel(false)"
-                class="w-full text-left px-3 py-2 hover:bg-emerald-50 hover:text-emerald-900 flex items-center justify-between cursor-pointer"
+                class="w-full text-left px-3 py-2 hover:bg-emerald-50 hover:text-emerald-900 flex items-center justify-between cursor-pointer dark:hover:bg-emerald-950/60"
               >
                 <div class="flex items-center space-x-2">
                   <FileSpreadsheet class="w-4 h-4 text-emerald-600" />
                   <div>
                     <div class="font-semibold">Excel (.xlsx)</div>
-                    <div class="text-[10px] text-gray-500">Semua data terfilter ({{ totalRecords }})</div>
+                    <div class="text-[10px] text-gray-500 dark:text-slate-400">Semua data terfilter ({{ totalRecords }})</div>
                   </div>
                 </div>
-                <span class="text-[10px] font-mono bg-emerald-100 text-emerald-800 px-1.5 py-0.5 rounded font-semibold">XLSX</span>
+                <span class="text-[10px] font-mono bg-emerald-100 text-emerald-800 px-1.5 py-0.5 rounded font-semibold dark:bg-emerald-950/60 dark:text-emerald-300">XLSX</span>
               </button>
 
               <button
@@ -843,25 +843,25 @@ onUnmounted(() => {
                   <CheckSquare class="w-4 h-4 text-blue-600" />
                   <div>
                     <div class="font-semibold">Excel Terpilih (.xlsx)</div>
-                    <div class="text-[10px] text-gray-500">{{ selectedIds.length }} baris dicentang</div>
+                    <div class="text-[10px] text-gray-500 dark:text-slate-400">{{ selectedIds.length }} baris dicentang</div>
                   </div>
                 </div>
-                <span class="text-[10px] font-mono bg-blue-100 text-blue-800 px-1.5 py-0.5 rounded font-semibold">{{ selectedIds.length }}</span>
+                <span class="text-[10px] font-mono bg-blue-100 text-blue-800 px-1.5 py-0.5 rounded font-semibold dark:bg-blue-950/60 dark:text-blue-300">{{ selectedIds.length }}</span>
               </button>
 
               <button
                 type="button"
                 @click="handleExportCsv(false)"
-                class="w-full text-left px-3 py-2 hover:bg-gray-100 flex items-center justify-between cursor-pointer border-t border-gray-100"
+                class="w-full text-left px-3 py-2 hover:bg-gray-100 flex items-center justify-between cursor-pointer border-t border-gray-100 dark:hover:bg-slate-800 dark:border-slate-800"
               >
                 <div class="flex items-center space-x-2">
-                  <Download class="w-4 h-4 text-gray-600" />
+                  <Download class="w-4 h-4 text-gray-600 dark:text-slate-300" />
                   <div>
                     <div class="font-semibold">Format CSV (.csv)</div>
-                    <div class="text-[10px] text-gray-500">Streaming langsung (Excel ready)</div>
+                    <div class="text-[10px] text-gray-500 dark:text-slate-400">Streaming langsung (Excel ready)</div>
                   </div>
                 </div>
-                <span class="text-[10px] font-mono bg-gray-100 text-gray-700 px-1.5 py-0.5 rounded font-semibold">CSV</span>
+                <span class="text-[10px] font-mono bg-gray-100 text-gray-700 px-1.5 py-0.5 rounded font-semibold dark:bg-slate-800 dark:text-slate-300">CSV</span>
               </button>
             </div>
           </div>
@@ -991,14 +991,14 @@ onUnmounted(() => {
       <div class="flex items-center justify-between text-xs">
         <div class="flex items-center space-x-2">
           <span class="font-semibold text-slate-800 dark:text-slate-100 flex items-center gap-1.5">
-            <Layers class="w-4 h-4 text-slate-500" />
+            <Layers class="w-4 h-4 text-slate-500 dark:text-slate-400" />
             <span>Kategori Perhitungan Estimasi</span>
           </span>
           <span class="text-gray-400 text-[11px] hidden sm:inline">• Klik kartu untuk langsung memfilter tabel</span>
         </div>
         <div v-if="selectedType !== 'all'" class="flex items-center space-x-1.5">
-          <span class="text-[11px] text-gray-500">Filter Aktif:</span>
-          <span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-blue-100 text-blue-800">
+          <span class="text-[11px] text-gray-500 dark:text-slate-400">Filter Aktif:</span>
+          <span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-blue-100 text-blue-800 dark:bg-blue-950/60 dark:text-blue-300">
             {{ typeBadges[selectedType]?.label || selectedType }}
           </span>
           <button
@@ -1274,7 +1274,7 @@ onUnmounted(() => {
       <!-- Custom Date Range Row -->
       <div 
         v-if="selectedDatePreset === 'custom'" 
-        class="pt-2.5 border-t border-gray-100 flex flex-wrap items-center gap-3 bg-slate-50/70 p-2.5 rounded-md"
+        class="pt-2.5 border-t border-gray-100 flex flex-wrap items-center gap-3 bg-slate-50/70 p-2.5 rounded-md dark:bg-slate-800/60 dark:border-slate-800"
       >
         <div class="flex items-center space-x-1.5">
           <span class="text-gray-500 dark:text-slate-400 font-medium">Dari Tanggal:</span>
@@ -1310,7 +1310,7 @@ onUnmounted(() => {
         v-if="selectedIds.length > 0" 
         class="bg-blue-50 border-b border-blue-200 px-4 py-2.5 flex flex-wrap items-center justify-between gap-3 text-xs animate-in fade-in duration-150"
       >
-        <div class="flex items-center space-x-2 text-blue-900 font-semibold">
+        <div class="flex items-center space-x-2 text-blue-900 font-semibold dark:text-blue-300">
           <CheckSquare class="w-4 h-4 text-blue-600" />
           <span>{{ selectedIds.length }} data penawaran terpilih</span>
         </div>
@@ -1366,7 +1366,7 @@ onUnmounted(() => {
                   :checked="isAllSelected"
                   :indeterminate.prop="isSomeSelected"
                   @change="toggleSelectAll"
-                  class="rounded border-gray-300 text-[#2271b1] focus:ring-[#2271b1] cursor-pointer w-4 h-4"
+                  class="rounded border-gray-300 text-[#2271b1] focus:ring-[#2271b1] cursor-pointer w-4 h-4 bg-white dark:bg-slate-800 dark:border-slate-700 text-slate-800 dark:text-slate-100"
                   title="Pilih Semua di Halaman Ini"
                 />
               </th>
@@ -1382,7 +1382,7 @@ onUnmounted(() => {
           <tbody class="divide-y divide-gray-100 dark:divide-slate-800">
             <!-- Loading Row -->
             <tr v-if="isLoading">
-              <td colspan="8" class="px-4 py-12 text-center text-gray-500">
+              <td colspan="8" class="px-4 py-12 text-center text-gray-500 dark:text-slate-400">
                 <div class="inline-block w-6 h-6 border-2 border-[#2271b1] border-t-transparent rounded-full animate-spin mb-2"></div>
                 <div>Memuat data penawaran estimasi...</div>
               </td>
@@ -1392,7 +1392,7 @@ onUnmounted(() => {
             <tr v-else-if="estimations.length === 0">
               <td colspan="8" class="px-4 py-12 text-center text-gray-400 space-y-2">
                 <Calculator class="w-10 h-10 text-gray-300 mx-auto" />
-                <div class="font-medium text-gray-600">Belum ada penawaran estimasi yang sesuai.</div>
+                <div class="font-medium text-gray-600 dark:text-slate-300">Belum ada penawaran estimasi yang sesuai.</div>
                 <div class="text-[11px] text-gray-400">Data penawaran akan otomatis muncul di sini ketika member website mengirim penawaran via WhatsApp Halo Kencana.</div>
               </td>
             </tr>
@@ -1411,12 +1411,12 @@ onUnmounted(() => {
                   type="checkbox"
                   :value="item.id"
                   v-model="selectedIds"
-                  class="rounded border-gray-300 text-[#2271b1] focus:ring-[#2271b1] cursor-pointer w-4 h-4"
+                  class="rounded border-gray-300 text-[#2271b1] focus:ring-[#2271b1] cursor-pointer w-4 h-4 bg-white dark:bg-slate-800 dark:border-slate-700 text-slate-800 dark:text-slate-100"
                 />
               </td>
 
               <!-- Ticket & Date -->
-              <td class="px-3 py-3 whitespace-nowrap text-gray-500 font-mono text-[11px]">
+              <td class="px-3 py-3 whitespace-nowrap text-gray-500 font-mono text-[11px] dark:text-slate-400">
                 <div class="space-y-1">
                   <!-- Ticket Badge -->
                   <div class="inline-flex items-center px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 font-semibold border border-slate-200 dark:border-slate-700">
@@ -1661,10 +1661,10 @@ onUnmounted(() => {
                   {{ getStatusMeta(selectedEstimation.contact_status).label }}
                 </span>
               </div>
-              <p class="text-[11px] text-gray-600 max-w-md">
+              <p class="text-[11px] text-gray-600 max-w-md dark:text-slate-300">
                 {{ getStatusMeta(selectedEstimation.contact_status).hint }}
               </p>
-              <div v-if="selectedEstimation.contacted_at" class="text-[10px] text-gray-500 font-mono">
+              <div v-if="selectedEstimation.contacted_at" class="text-[10px] text-gray-500 font-mono dark:text-slate-400">
                 Waktu update: {{ formatDate(selectedEstimation.contacted_at) }}
                 <span v-if="selectedEstimation.contacted_by_user?.name" class="font-semibold"> (oleh {{ selectedEstimation.contacted_by_user.name }})</span>
               </div>
@@ -1672,7 +1672,7 @@ onUnmounted(() => {
 
             <!-- Status Dropdown Selector inside modal -->
             <div>
-              <label class="block text-[10px] font-semibold text-gray-500 uppercase mb-1">Ubah Status:</label>
+              <label class="block text-[10px] font-semibold text-gray-500 uppercase mb-1 dark:text-slate-400">Ubah Status:</label>
               <select
                 :value="selectedEstimation.contact_status || 'inbound_cs'"
                 @change="(e) => handleStatusChange(selectedEstimation!, e)"
@@ -1689,22 +1689,22 @@ onUnmounted(() => {
           <!-- Applicant Information Card -->
           <div class="bg-gray-50 dark:bg-slate-850 border border-gray-200 dark:border-slate-800 rounded-lg p-3.5 space-y-2">
             <h4 class="font-semibold text-gray-800 dark:text-slate-200 uppercase text-[11px] tracking-wider">Informasi Pemohon &amp; Kontak</h4>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-gray-700">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-gray-700 dark:text-slate-300">
               <div>
                 <span class="text-gray-400 block text-[10px]">No. Tiket Referensi:</span>
-                <span class="font-mono font-semibold text-blue-700">
+                <span class="font-mono font-semibold text-blue-700 dark:text-blue-300">
                   #{{ selectedEstimation.ticket_code || `EST-${String(selectedEstimation.id).padStart(5, '0')}` }}
                 </span>
               </div>
               <div>
                 <span class="text-gray-400 block text-[10px]">Nama Pemohon / Akun:</span>
-                <span class="font-semibold text-gray-900">
+                <span class="font-semibold text-gray-900 dark:text-white">
                   {{ selectedEstimation.inputs?.client_name || selectedEstimation.user?.name || selectedEstimation.user?.username || '-' }}
                 </span>
               </div>
               <div>
                 <span class="text-gray-400 block text-[10px]">Nomor WhatsApp / Telepon:</span>
-                <span class="font-semibold font-mono text-emerald-700">
+                <span class="font-semibold font-mono text-emerald-700 dark:text-emerald-300">
                   {{ selectedEstimation.inputs?.client_phone || selectedEstimation.user?.phone || '-' }}
                 </span>
               </div>
@@ -1714,7 +1714,7 @@ onUnmounted(() => {
               </div>
               <div>
                 <span class="text-gray-400 block text-[10px]">Sumber Informasi:</span>
-                <span class="font-medium text-blue-700">{{ selectedEstimation.inputs?.source || selectedEstimation.notes || 'Website' }}</span>
+                <span class="font-medium text-blue-700 dark:text-blue-300">{{ selectedEstimation.inputs?.source || selectedEstimation.notes || 'Website' }}</span>
               </div>
             </div>
           </div>
@@ -1725,7 +1725,7 @@ onUnmounted(() => {
             <div class="bg-gray-50 dark:bg-slate-850 border border-gray-200 dark:border-slate-800 rounded-lg p-3.5 grid grid-cols-2 sm:grid-cols-3 gap-3">
               <div v-for="(val, key) in selectedEstimation.inputs" :key="key" v-show="!['client_name', 'client_phone', 'source'].includes(key)">
                 <span class="text-gray-400 block text-[10px] capitalize">{{ key.replace(/([A-Z])/g, ' $1') }}:</span>
-                <span class="font-semibold text-gray-800 font-mono">{{ val }}</span>
+                <span class="font-semibold text-gray-800 font-mono dark:text-slate-100">{{ val }}</span>
               </div>
             </div>
           </div>
@@ -1760,9 +1760,9 @@ onUnmounted(() => {
           </div>
 
           <!-- HASIL AKHIR (DATA ORDER / SP) -->
-          <div class="space-y-2 pt-2 border-t border-gray-100">
+          <div class="space-y-2 pt-2 border-t border-gray-100 dark:border-slate-800">
             <div class="flex items-center justify-between">
-              <h4 class="font-semibold text-gray-800 uppercase text-[11px] tracking-wider flex items-center gap-1.5">
+              <h4 class="font-semibold text-gray-800 uppercase text-[11px] tracking-wider flex items-center gap-1.5 dark:text-slate-100">
                 <ShoppingCart class="w-4 h-4 text-emerald-600" />
                 <span>Hasil Akhir (Data Order)</span>
               </h4>
@@ -1780,10 +1780,10 @@ onUnmounted(() => {
             <!-- Jika data SP sudah ada atau status Order -->
             <div 
               v-if="selectedEstimation.sp_number || selectedEstimation.order_amount || selectedEstimation.contact_status === 'order'"
-              class="bg-emerald-50/70 border-2 border-emerald-300 rounded-lg p-4 shadow-xs space-y-3"
+              class="bg-emerald-50/70 border-2 border-emerald-300 rounded-lg p-4 shadow-xs space-y-3 dark:bg-emerald-950/40 dark:border-emerald-900/60"
             >
               <div class="flex items-center justify-between">
-                <span class="text-[11px] font-semibold text-emerald-900 flex items-center gap-1.5">
+                <span class="text-[11px] font-semibold text-emerald-900 flex items-center gap-1.5 dark:text-emerald-300">
                   <span class="w-2 h-2 rounded-full bg-emerald-600 animate-pulse"></span>
                   Status: Order Telah Diproses
                 </span>
@@ -1795,8 +1795,8 @@ onUnmounted(() => {
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <!-- Nomor SP -->
                 <div class="bg-white dark:bg-slate-800 p-3 rounded-lg border border-emerald-200 dark:border-emerald-800/60 shadow-2xs">
-                  <span class="text-[10px] font-semibold text-emerald-700 uppercase tracking-wider block">Nomor SP</span>
-                  <div class="text-base font-semibold font-mono text-gray-900 mt-0.5 flex items-center gap-1.5">
+                  <span class="text-[10px] font-semibold text-emerald-700 uppercase tracking-wider block dark:text-emerald-300">Nomor SP</span>
+                  <div class="text-base font-semibold font-mono text-gray-900 mt-0.5 flex items-center gap-1.5 dark:text-white">
                     <FileText class="w-4 h-4 text-emerald-600 shrink-0" />
                     <span>{{ selectedEstimation.sp_number || '-' }}</span>
                   </div>
@@ -1804,8 +1804,8 @@ onUnmounted(() => {
 
                 <!-- Angka -->
                 <div class="bg-white dark:bg-slate-800 p-3 rounded-lg border border-emerald-200 dark:border-emerald-800/60 shadow-2xs">
-                  <span class="text-[10px] font-semibold text-emerald-700 uppercase tracking-wider block">Angka</span>
-                  <div class="text-base font-semibold font-mono text-emerald-700 mt-0.5 flex items-center gap-1.5">
+                  <span class="text-[10px] font-semibold text-emerald-700 uppercase tracking-wider block dark:text-emerald-300">Angka</span>
+                  <div class="text-base font-semibold font-mono text-emerald-700 mt-0.5 flex items-center gap-1.5 dark:text-emerald-300">
                     <span class="text-xs font-semibold text-emerald-600">Rp</span>
                     <span>{{ formatPriceInput(selectedEstimation.order_amount) || '-' }}</span>
                   </div>
@@ -1816,9 +1816,9 @@ onUnmounted(() => {
             <!-- Jika belum ada data SP -->
             <div 
               v-else
-              class="bg-gray-50 border border-dashed border-gray-300 rounded-lg p-3.5 flex items-center justify-between text-xs"
+              class="bg-gray-50 border border-dashed border-gray-300 rounded-lg p-3.5 flex items-center justify-between text-xs dark:bg-slate-800/60 dark:border-slate-700/80"
             >
-              <span class="text-gray-500 text-[11px]">Belum ada Nomor SP dan Angka untuk penawaran ini.</span>
+              <span class="text-gray-500 text-[11px] dark:text-slate-400">Belum ada Nomor SP dan Angka untuk penawaran ini.</span>
               <button
                 type="button"
                 @click="openOrderModal(selectedEstimation)"
@@ -1832,7 +1832,7 @@ onUnmounted(() => {
         </div>
 
         <!-- Modal Footer -->
-        <div class="p-4 border-t border-gray-100 bg-gray-50 flex items-center justify-between rounded-b-xl">
+        <div class="p-4 border-t border-gray-100 bg-gray-50 flex items-center justify-between rounded-b-xl dark:bg-slate-800/60 dark:border-slate-800">
           <button 
             type="button" 
             @click="closeDetail"
@@ -1881,15 +1881,15 @@ onUnmounted(() => {
     >
       <div class="bg-white dark:bg-slate-900 rounded-lg shadow-2xl border border-gray-200 dark:border-slate-800 w-full max-w-md p-6 space-y-4">
         <div class="flex items-center space-x-3 text-rose-600">
-          <div class="w-10 h-10 rounded-full bg-rose-100 flex items-center justify-center shrink-0">
+          <div class="w-10 h-10 rounded-full bg-rose-100 flex items-center justify-center shrink-0 dark:bg-red-950/60">
             <Trash2 class="w-5 h-5 text-rose-600" />
           </div>
           <div>
-            <h3 class="text-base font-semibold text-gray-900">Hapus {{ selectedIds.length }} Data Penawaran</h3>
-            <p class="text-xs text-gray-500">Tindakan ini tidak dapat dibatalkan.</p>
+            <h3 class="text-base font-semibold text-gray-900 dark:text-white">Hapus {{ selectedIds.length }} Data Penawaran</h3>
+            <p class="text-xs text-gray-500 dark:text-slate-400">Tindakan ini tidak dapat dibatalkan.</p>
           </div>
         </div>
-        <p class="text-xs text-gray-600">
+        <p class="text-xs text-gray-600 dark:text-slate-300">
           Apakah Anda yakin ingin menghapus <strong>{{ selectedIds.length }} data penawaran</strong> yang dipilih secara permanen?
         </p>
         <div class="flex items-center justify-end space-x-2 pt-2">
@@ -1926,7 +1926,7 @@ onUnmounted(() => {
         <!-- Header -->
         <div class="px-5 py-4 bg-gradient-to-r from-emerald-600 to-teal-600 text-white flex items-center justify-between">
           <div class="flex items-center space-x-2.5">
-            <div class="w-9 h-9 rounded-lg bg-white/20 flex items-center justify-center shrink-0">
+            <div class="w-9 h-9 rounded-lg bg-white/20 flex items-center justify-center shrink-0 dark:bg-slate-900">
               <ShoppingCart class="w-5 h-5 text-white" />
             </div>
             <div>
@@ -1951,13 +1951,13 @@ onUnmounted(() => {
           <div class="bg-slate-50 dark:bg-slate-850 border border-slate-200 dark:border-slate-800 rounded-lg p-3 flex items-center justify-between text-gray-700 dark:text-slate-200">
             <div>
               <div class="text-[10px] text-gray-400 uppercase font-semibold">Pemohon:</div>
-              <div class="font-semibold text-gray-900 text-xs">
+              <div class="font-semibold text-gray-900 text-xs dark:text-white">
                 {{ orderModalItem.inputs?.client_name || orderModalItem.user?.name || 'Member' }}
               </div>
             </div>
             <div class="text-right">
               <div class="text-[10px] text-gray-400 uppercase font-semibold">Kategori:</div>
-              <div class="font-semibold text-gray-900 text-xs">
+              <div class="font-semibold text-gray-900 text-xs dark:text-white">
                 {{ typeBadges[orderModalItem.calculation_type]?.label || orderModalItem.calculation_type }}
               </div>
             </div>
@@ -1965,7 +1965,7 @@ onUnmounted(() => {
 
           <!-- Input 1: Nomor SP -->
           <div class="space-y-1.5">
-            <label class="block font-semibold text-gray-800 text-xs">
+            <label class="block font-semibold text-gray-800 text-xs dark:text-slate-100">
               Nomor SP <span class="text-rose-500">*</span>
             </label>
             <div class="relative">
@@ -1983,7 +1983,7 @@ onUnmounted(() => {
 
           <!-- Input 2: Angka -->
           <div class="space-y-1.5">
-            <label class="block font-semibold text-gray-800 text-xs">
+            <label class="block font-semibold text-gray-800 text-xs dark:text-slate-100">
               Angka <span class="text-rose-500">*</span>
             </label>
             <div class="relative">
@@ -2007,7 +2007,7 @@ onUnmounted(() => {
           </div>
 
           <!-- Footer Buttons -->
-          <div class="flex items-center justify-end space-x-2 pt-2 border-t border-gray-100">
+          <div class="flex items-center justify-end space-x-2 pt-2 border-t border-gray-100 dark:border-slate-800">
             <button
               type="button"
               @click="closeOrderModal"
@@ -2039,7 +2039,7 @@ onUnmounted(() => {
         <!-- Header -->
         <div class="px-5 py-4 bg-gradient-to-r from-red-600 via-rose-600 to-red-700 text-white flex items-center justify-between">
           <div class="flex items-center space-x-2.5">
-            <div class="w-9 h-9 rounded-lg bg-white/20 flex items-center justify-center shrink-0">
+            <div class="w-9 h-9 rounded-lg bg-white/20 flex items-center justify-center shrink-0 dark:bg-slate-900">
               <Mail class="w-5 h-5 text-white" />
             </div>
             <div>

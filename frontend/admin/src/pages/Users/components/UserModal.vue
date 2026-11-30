@@ -312,7 +312,7 @@ async function handleSubmit() {
                 name="user-role" 
                 :value="r.name" 
                 v-model="role" 
-                class="sr-only"
+                class="sr-only text-slate-800 dark:text-slate-100"
               />
               <div class="flex-1 min-w-0">
                 <div class="flex items-center justify-between mb-1">
@@ -321,7 +321,7 @@ async function handleSubmit() {
                     {{ r.name }}
                   </span>
                 </div>
-                <p class="text-[11px] text-slate-500 line-clamp-2 leading-relaxed">
+                <p class="text-[11px] text-slate-500 line-clamp-2 leading-relaxed dark:text-slate-400">
                   {{ r.description }}
                 </p>
               </div>

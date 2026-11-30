@@ -84,19 +84,19 @@ async function handleConfirmClose() {
             <input 
               v-model="rejectRemaining"
               type="checkbox"
-              class="w-4 h-4 text-red-600 rounded border-gray-300 focus:ring-red-500 mt-0.5 cursor-pointer"
+              class="w-4 h-4 text-red-600 rounded border-gray-300 focus:ring-red-500 mt-0.5 cursor-pointer bg-white dark:bg-slate-800 dark:border-slate-700 text-slate-800 dark:text-slate-100"
             />
             <div>
               <span class="font-semibold text-gray-900 dark:text-slate-100 block">
                 Otomatis tandai seluruh sisa pelamar sebagai "Ditolak / Belum Terpilih"
               </span>
-              <span class="text-[11px] text-gray-500 leading-tight block mt-0.5">
+              <span class="text-[11px] text-gray-500 leading-tight block mt-0.5 dark:text-slate-400">
                 Sistem akan langsung menyelesaikan seluruh pelamar tersisa yang berstatus pending/screening/interview dalam 1 detik tanpa perlu mengubah satu per satu.
               </span>
             </div>
           </label>
 
-          <div v-if="rejectRemaining" class="pt-2 border-t border-gray-200/80 space-y-1.5">
+          <div v-if="rejectRemaining" class="pt-2 border-t border-gray-200/80 dark:border-slate-700 space-y-1.5">
             <label class="block font-semibold text-gray-700 dark:text-slate-300 text-[11px]">
               Alasan Penolakan Standar:
             </label>
@@ -108,7 +108,7 @@ async function handleConfirmClose() {
           </div>
         </div>
 
-        <div class="flex items-center space-x-2 text-[11px] text-gray-500">
+        <div class="flex items-center space-x-2 text-[11px] text-gray-500 dark:text-slate-400">
           <CheckCircle2 class="w-4 h-4 text-emerald-600 shrink-0" />
           <span>Kandidat yang sudah berstatus <strong>Diterima (Hired)</strong> tidak akan terpengaruh.</span>
         </div>

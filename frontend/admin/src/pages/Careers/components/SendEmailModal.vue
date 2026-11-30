@@ -217,24 +217,24 @@ async function handleSendEmail() {
       <!-- Rincian Pengiriman -->
       <div class="w-full bg-gray-50/90 dark:bg-slate-800/80 rounded-lg border border-gray-200/90 dark:border-slate-700/80 p-4 my-4 text-left text-xs space-y-2.5 shadow-2xs">
         <div class="flex items-center justify-between pb-2 border-b border-gray-200/70 dark:border-slate-700/60">
-          <span class="text-gray-500 font-medium">Penerima:</span>
+          <span class="text-gray-500 font-medium dark:text-slate-400">Penerima:</span>
           <span class="font-semibold text-gray-900 dark:text-white">{{ candidate.full_name }}</span>
         </div>
         <div class="flex items-center justify-between pb-2 border-b border-gray-200/70 dark:border-slate-700/60">
-          <span class="text-gray-500 font-medium">Email Tujuan:</span>
-          <span class="font-mono text-emerald-700 font-semibold bg-emerald-50/80 px-2 py-0.5 rounded border border-emerald-200/60">{{ candidate.email }}</span>
+          <span class="text-gray-500 font-medium dark:text-slate-400">Email Tujuan:</span>
+          <span class="font-mono text-emerald-700 font-semibold bg-emerald-50/80 px-2 py-0.5 rounded border border-emerald-200/60 dark:bg-emerald-950/40 dark:border-emerald-900/60 dark:text-emerald-300">{{ candidate.email }}</span>
         </div>
         <div class="flex items-start justify-between pb-2 border-b border-gray-200/70 dark:border-slate-700/60 gap-2">
-          <span class="text-gray-500 font-medium shrink-0">Subjek:</span>
+          <span class="text-gray-500 font-medium shrink-0 dark:text-slate-400">Subjek:</span>
           <span class="font-medium text-gray-800 dark:text-slate-200 text-right line-clamp-2" :title="emailSubject">{{ emailSubject }}</span>
         </div>
         <div class="flex items-center justify-between pb-2 border-b border-gray-200/70 dark:border-slate-700/60">
-          <span class="text-gray-500 font-medium">Balas Ke (Reply-To):</span>
+          <span class="text-gray-500 font-medium dark:text-slate-400">Balas Ke (Reply-To):</span>
           <span class="font-medium text-gray-700 dark:text-slate-300 font-mono text-[11px]">{{ senderEmail }}</span>
         </div>
         <div class="flex items-center justify-between pt-0.5">
-          <span class="text-gray-500 font-medium">Status:</span>
-          <span class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-emerald-700 bg-emerald-100/80 border border-emerald-200 px-2.5 py-0.5 rounded-full">
+          <span class="text-gray-500 font-medium dark:text-slate-400">Status:</span>
+          <span class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-emerald-700 bg-emerald-100/80 border border-emerald-200 px-2.5 py-0.5 rounded-full dark:bg-emerald-950/60 dark:border-emerald-900/60 dark:text-emerald-300">
             <MailCheck class="w-3.5 h-3.5 text-emerald-600" />
             Terkirim &amp; Tercatat di Riwayat
           </span>
@@ -260,14 +260,14 @@ async function handleSendEmail() {
       <!-- Header -->
       <div class="px-6 py-4 border-b border-gray-200 dark:border-slate-800 bg-gray-50 dark:bg-slate-850 flex items-center justify-between">
         <div class="flex items-center space-x-3">
-          <div class="w-9 h-9 rounded-lg bg-red-100 text-red-600 flex items-center justify-center font-semibold">
+          <div class="w-9 h-9 rounded-lg bg-red-100 text-red-600 flex items-center justify-center font-semibold dark:bg-red-950/60">
             <Mail class="w-4 h-4" />
           </div>
           <div>
             <h3 class="font-semibold text-gray-900 dark:text-white text-sm sm:text-base">
               Kirim Email ke Kandidat
             </h3>
-            <p class="text-xs text-gray-500">
+            <p class="text-xs text-gray-500 dark:text-slate-400">
               Penerima: <span class="font-semibold text-gray-800 dark:text-slate-200">{{ candidate.full_name }}</span> ({{ candidate.email }})
             </p>
           </div>
@@ -310,10 +310,10 @@ async function handleSendEmail() {
 
       <!-- Body Container -->
       <div id="send-email-body" class="p-6 overflow-y-auto flex-1 space-y-4 text-xs">
-        <div v-if="errorMessage" class="p-3 bg-red-50 border border-red-200 rounded-lg text-red-700 font-medium">
+        <div v-if="errorMessage" class="p-3 bg-red-50 border border-red-200 rounded-lg text-red-700 font-medium dark:bg-red-950/40 dark:border-red-900/60 dark:text-red-300">
           {{ errorMessage }}
         </div>
-        <div v-if="successMessage" class="p-3 bg-emerald-50 border border-emerald-200 rounded-lg text-emerald-700 font-medium flex items-center space-x-2">
+        <div v-if="successMessage" class="p-3 bg-emerald-50 border border-emerald-200 rounded-lg text-emerald-700 font-medium flex items-center space-x-2 dark:bg-emerald-950/40 dark:border-emerald-900/60 dark:text-emerald-300">
           <CheckCircle class="w-4 h-4" />
           <span>{{ successMessage }}</span>
         </div>
@@ -390,7 +390,7 @@ async function handleSendEmail() {
           <div class="border border-gray-200 dark:border-slate-700 rounded-lg overflow-hidden shadow-xs">
             <!-- Email Mock Header -->
             <div class="bg-gradient-to-r from-red-800 via-red-600 to-red-800 text-white p-5">
-              <span class="inline-block bg-white/20 text-white text-[9px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full mb-1.5">KENCANA CAREER</span>
+              <span class="inline-block bg-white/20 text-white text-[9px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full mb-1.5 dark:bg-slate-900">KENCANA CAREER</span>
               <h4 class="font-semibold text-sm uppercase tracking-tight leading-tight">PT Kencana Maju Bersama</h4>
               <p class="text-[10px] text-red-100 font-medium">Divisi Rekrutmen &amp; SDM &bull; Portal Karir Resmi</p>
             </div>
@@ -439,7 +439,7 @@ async function handleSendEmail() {
           <button 
             type="button"
             @click="showConfirmDialog = false"
-            class="px-3 py-1.5 text-xs text-gray-600 hover:bg-amber-100 rounded-lg cursor-pointer"
+            class="px-3 py-1.5 text-xs text-gray-600 hover:bg-amber-100 rounded-lg cursor-pointer dark:hover:bg-amber-950/60 dark:text-slate-300"
           >
             Periksa Lagi
           </button>

@@ -35,14 +35,14 @@ const onImgError = (e: Event) => {
 </script>
 
 <template>
-  <div class="wp-postbox bg-white border border-wp-border rounded shadow-xs mb-4">
+  <div class="wp-postbox bg-white border border-wp-border rounded shadow-xs mb-4 dark:bg-slate-900">
     <!-- Header -->
     <div 
       @click="isOpen = !isOpen"
       class="wp-postbox-header flex items-center justify-between px-3.5 py-2.5 bg-gray-50 dark:bg-slate-800/80 border-b border-wp-border dark:border-slate-800 cursor-pointer select-none"
     >
       <span class="font-semibold text-xs text-gray-800 dark:text-slate-100">Featured Image</span>
-      <button type="button" class="text-gray-500 hover:text-gray-800">
+      <button type="button" class="text-gray-500 hover:text-gray-800 dark:text-slate-400 dark:hover:text-white">
         <ChevronUp v-if="isOpen" class="w-3.5 h-3.5" />
         <ChevronDown v-else class="w-3.5 h-3.5" />
       </button>
@@ -55,7 +55,7 @@ const onImgError = (e: Event) => {
         <!-- Clickable Image Preview -->
         <div 
           @click="openMediaModal"
-          class="relative aspect-video rounded border border-gray-200 overflow-hidden bg-gray-100 group cursor-pointer hover:border-[#2271b1] transition-all shadow-2xs"
+          class="relative aspect-video rounded border border-gray-200 overflow-hidden bg-gray-100 group cursor-pointer hover:border-[#2271b1] transition-all shadow-2xs dark:bg-slate-800 dark:border-slate-700/80"
           title="Click the image to edit or update"
         >
           <img 

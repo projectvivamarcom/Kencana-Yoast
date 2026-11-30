@@ -311,7 +311,7 @@ onMounted(() => {
       </div>
 
       <!-- Error Alert -->
-      <div v-if="errorMessage" class="mb-4 p-3 rounded-md bg-red-50 dark:bg-red-950/40 text-red-700 dark:text-red-300 text-xs font-medium border border-red-200 flex items-center gap-2">
+      <div v-if="errorMessage" class="mb-4 p-3 rounded-md bg-red-50 dark:bg-red-950/40 text-red-700 dark:text-red-300 text-xs font-medium border border-red-200 flex items-center gap-2 dark:border-red-900/60">
         <AlertCircle class="w-4 h-4 shrink-0 text-red-600" />
         <span>{{ errorMessage }}</span>
       </div>
@@ -321,7 +321,7 @@ onMounted(() => {
           <label class="block font-semibold text-[#263445] dark:text-slate-300 mb-1">
             Nama Event <span class="text-red-600">*</span>
           </label>
-          <input v-model="form.name" @input="handleNameInput" type="text" required placeholder="Gathering Toko Rekanan Kencana Surabaya" class="corp-input font-medium" />
+          <input v-model="form.name" @input="handleNameInput" type="text" required placeholder="Gathering Toko Rekanan Kencana Surabaya" class="corp-input font-medium text-slate-800 dark:text-slate-100" />
         </div>
 
         <div class="p-3 bg-[#F3F5F7] dark:bg-slate-800/60 rounded-md border border-[#E0E5EB] dark:border-slate-700 space-y-2">
@@ -336,7 +336,7 @@ onMounted(() => {
               @input="handleSlugInput"
               type="text"
               placeholder="gathering-kencana-surabaya-2026"
-              class="corp-input pl-28 pr-9 font-mono"
+              class="corp-input pl-28 pr-9 font-mono text-slate-800 dark:text-slate-100"
               :class="{ 'border-red-400': slugStatus === 'unavailable', 'border-emerald-500': slugStatus === 'available' }"
             />
             <div class="absolute inset-y-0 right-0 pr-3 flex items-center">
@@ -356,31 +356,31 @@ onMounted(() => {
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
             <label class="block font-semibold text-[#263445] dark:text-slate-300 mb-1">Jenis Event <span class="text-red-600">*</span></label>
-            <select v-model="form.type" required class="corp-select w-full">
+            <select v-model="form.type" required class="corp-select w-full text-slate-800 dark:text-slate-100">
               <option value="gathering_internal">Gathering / Internal Event</option>
               <option value="join_external">Join Event / External Event</option>
             </select>
           </div>
           <div>
             <label class="block font-semibold text-[#263445] dark:text-slate-300 mb-1">Tanggal Event <span class="text-red-600">*</span></label>
-            <input v-model="form.event_date" type="date" required class="corp-input" />
+            <input v-model="form.event_date" type="date" required class="corp-input text-slate-800 dark:text-slate-100" />
           </div>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
           <div>
             <label class="block font-semibold text-[#263445] dark:text-slate-300 mb-1">Cabang <span class="text-red-600">*</span></label>
-            <select v-model="form.branch_id" required class="corp-select w-full">
+            <select v-model="form.branch_id" required class="corp-select w-full text-slate-800 dark:text-slate-100">
               <option v-for="b in branches" :key="b.id" :value="b.id">{{ b.name }}</option>
             </select>
           </div>
           <div>
             <label class="block font-semibold text-[#263445] dark:text-slate-300 mb-1">Lokasi <span class="text-red-600">*</span></label>
-            <input v-model="form.location" type="text" required placeholder="Hotel Majapahit Surabaya" class="corp-input" />
+            <input v-model="form.location" type="text" required placeholder="Hotel Majapahit Surabaya" class="corp-input text-slate-800 dark:text-slate-100" />
           </div>
           <div>
             <label class="block font-semibold text-[#263445] dark:text-slate-300 mb-1">PIC <span class="text-red-600">*</span></label>
-            <input v-model="form.pic_name" type="text" required placeholder="Budi Santoso" class="corp-input" />
+            <input v-model="form.pic_name" type="text" required placeholder="Budi Santoso" class="corp-input text-slate-800 dark:text-slate-100" />
           </div>
         </div>
 
@@ -397,7 +397,7 @@ onMounted(() => {
               class="cursor-pointer p-3 rounded-md border transition-colors"
               :class="form.goal === g.val ? 'bg-[#F3F5F7] dark:bg-slate-800 border-[#203B5B] text-[#263445] dark:text-white' : 'bg-white dark:bg-slate-900 border-[#E0E5EB] dark:border-slate-700 hover:bg-[#F3F5F7]/60'"
             >
-              <input type="radio" v-model="form.goal" :value="g.val" class="sr-only" />
+              <input type="radio" v-model="form.goal" :value="g.val" class="sr-only text-slate-800 dark:text-slate-100" />
               <div class="flex items-center justify-between mb-1">
                 <span class="font-semibold text-xs">{{ g.title }}</span>
                 <span class="w-4 h-4 rounded-full border flex items-center justify-center" :class="form.goal === g.val ? 'bg-[#203B5B] text-white border-[#203B5B]' : 'border-[#E0E5EB]'">
@@ -412,11 +412,11 @@ onMounted(() => {
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
             <label class="block font-semibold text-[#263445] dark:text-slate-300 mb-1">Target Peserta <span class="text-red-600">*</span></label>
-            <input v-model.number="form.target_participants" type="number" required min="0" class="corp-input" />
+            <input v-model.number="form.target_participants" type="number" required min="0" class="corp-input text-slate-800 dark:text-slate-100" />
           </div>
           <div>
             <label class="block font-semibold text-[#263445] dark:text-slate-300 mb-1">Target Lead Valid <span class="text-red-600">*</span></label>
-            <input v-model.number="form.target_leads" type="number" required min="0" class="corp-input" />
+            <input v-model.number="form.target_leads" type="number" required min="0" class="corp-input text-slate-800 dark:text-slate-100" />
           </div>
         </div>
 
@@ -430,9 +430,9 @@ onMounted(() => {
                 class="flex items-center px-3 py-1.5 rounded border cursor-pointer text-xs"
                 :class="form.theme_industry_fit === opt.val ? 'bg-white dark:bg-slate-800 border-[#203B5B] font-semibold' : 'bg-white/60 dark:bg-slate-900 border-[#E0E5EB] dark:border-slate-700'"
               >
-                <input type="radio" v-model="form.theme_industry_fit" :value="opt.val" class="sr-only" />
+                <input type="radio" v-model="form.theme_industry_fit" :value="opt.val" class="sr-only text-slate-800 dark:text-slate-100" />
                 <span class="w-3 h-3 rounded-full border mr-2 flex items-center justify-center" :class="form.theme_industry_fit === opt.val ? 'bg-[#203B5B] border-[#203B5B]' : 'border-[#64748B]'">
-                  <span v-if="form.theme_industry_fit === opt.val" class="w-1.5 h-1.5 rounded-full bg-white"></span>
+                  <span v-if="form.theme_industry_fit === opt.val" class="w-1.5 h-1.5 rounded-full bg-white dark:bg-slate-900"></span>
                 </span>
                 <span>{{ opt.label }}</span>
               </label>
@@ -448,9 +448,9 @@ onMounted(() => {
                 class="flex items-center px-3 py-1.5 rounded border cursor-pointer text-xs"
                 :class="form.can_introduce_product === opt.val ? 'bg-white dark:bg-slate-800 border-[#203B5B] font-semibold' : 'bg-white/60 dark:bg-slate-900 border-[#E0E5EB] dark:border-slate-700'"
               >
-                <input type="radio" v-model="form.can_introduce_product" :value="opt.val" class="sr-only" />
+                <input type="radio" v-model="form.can_introduce_product" :value="opt.val" class="sr-only text-slate-800 dark:text-slate-100" />
                 <span class="w-3 h-3 rounded-full border mr-2 flex items-center justify-center" :class="form.can_introduce_product === opt.val ? 'bg-[#203B5B] border-[#203B5B]' : 'border-[#64748B]'">
-                  <span v-if="form.can_introduce_product === opt.val" class="w-1.5 h-1.5 rounded-full bg-white"></span>
+                  <span v-if="form.can_introduce_product === opt.val" class="w-1.5 h-1.5 rounded-full bg-white dark:bg-slate-900"></span>
                 </span>
                 <span>{{ opt.label }}</span>
               </label>
@@ -461,24 +461,24 @@ onMounted(() => {
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
           <div>
             <label class="block font-semibold text-[#263445] dark:text-slate-300 mb-1">Estimasi Audiens Relevan (%) <span class="text-red-600">*</span></label>
-            <input v-model.number="form.estimated_relevance_pct" type="number" required min="0" max="100" class="corp-input" />
+            <input v-model.number="form.estimated_relevance_pct" type="number" required min="0" max="100" class="corp-input text-slate-800 dark:text-slate-100" />
             <span class="text-[11px] text-[#64748B] mt-1 block">Angka 0–100 tanpa %.</span>
           </div>
           <div class="sm:col-span-2">
             <label class="block font-semibold text-[#263445] dark:text-slate-300 mb-1">Dasar Estimasi <span class="text-red-600">*</span></label>
-            <textarea v-model="form.estimated_relevance_basis" required rows="2" placeholder="Contoh: Peserta terdiri dari pemilik toko bahan bangunan dan aplikator baja ringan." class="corp-input"></textarea>
+            <textarea v-model="form.estimated_relevance_basis" required rows="2" placeholder="Contoh: Peserta terdiri dari pemilik toko bahan bangunan dan aplikator baja ringan." class="corp-input text-slate-800 dark:text-slate-100"></textarea>
           </div>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 p-3.5 bg-[#F3F5F7] dark:bg-slate-800/60 rounded-md border border-[#E0E5EB] dark:border-slate-700">
           <div>
             <label class="block font-semibold text-[#263445] dark:text-slate-300 mb-1">Biaya Proposal <span class="text-red-600">*</span></label>
-            <input v-model="form.proposal_cost" type="number" required min="0" placeholder="10000000" class="corp-input font-semibold" />
+            <input v-model="form.proposal_cost" type="number" required min="0" placeholder="10000000" class="corp-input font-semibold text-slate-800 dark:text-slate-100" />
             <span class="text-[11px] text-[#64748B] mt-1 block">Angka rupiah tanpa Rp dan pemisah ribuan.</span>
           </div>
           <div>
             <label class="block font-semibold text-[#263445] dark:text-slate-300 mb-1">Budget Tim Event <span class="text-red-600">*</span></label>
-            <input v-model="form.team_budget" type="number" required min="0" placeholder="2000000" class="corp-input font-semibold" />
+            <input v-model="form.team_budget" type="number" required min="0" placeholder="2000000" class="corp-input font-semibold text-slate-800 dark:text-slate-100" />
             <span class="text-[11px] text-[#64748B] mt-1 block">Angka rupiah tanpa Rp dan pemisah ribuan.</span>
           </div>
         </div>
@@ -492,16 +492,16 @@ onMounted(() => {
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
                 <label class="block font-semibold text-[#263445] dark:text-slate-300 mb-1">Kode Event (Opsional)</label>
-                <input v-model="form.code" type="text" placeholder="Otomatis jika dikosongkan" class="corp-input uppercase font-mono" />
+                <input v-model="form.code" type="text" placeholder="Otomatis jika dikosongkan" class="corp-input uppercase font-mono text-slate-800 dark:text-slate-100" />
               </div>
               <div>
                 <label class="block font-semibold text-[#263445] dark:text-slate-300 mb-1">Tema / Produk Fokus (Opsional)</label>
-                <input v-model="form.theme_product" type="text" placeholder="Misal: Kencana Truss & Spandek" class="corp-input" />
+                <input v-model="form.theme_product" type="text" placeholder="Misal: Kencana Truss & Spandek" class="corp-input text-slate-800 dark:text-slate-100" />
               </div>
             </div>
             <div>
               <label class="block font-semibold text-[#263445] dark:text-slate-300 mb-1">Dokumen Proposal (PDF / Gambar)</label>
-              <input type="file" accept=".pdf,.doc,.docx,.jpg,.png,.webp" @change="handleFileChange" class="w-full text-xs text-[#64748B] file:mr-2 file:py-1 file:px-2.5 file:rounded file:border file:border-[#E0E5EB] file:text-xs file:font-semibold file:bg-white file:text-[#263445]" />
+              <input type="file" accept=".pdf,.doc,.docx,.jpg,.png,.webp" @change="handleFileChange" class="w-full text-xs text-[#64748B] file:mr-2 file:py-1 file:px-2.5 file:rounded file:border file:border-[#E0E5EB] file:text-xs file:font-semibold file:bg-white file:text-[#263445] text-slate-800 dark:text-slate-100" />
             </div>
           </div>
         </details>

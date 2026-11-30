@@ -628,7 +628,7 @@ onMounted(() => {
                 v-model="searchQuery"
                 type="text"
                 placeholder="Cari email, kota, atau URL sumber..."
-                class="w-full pl-9 pr-3 py-2 text-xs rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/60 text-slate-800 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#C8102E]/20 focus:border-[#C8102E]"
+                class="w-full pl-9 pr-3 py-2 text-xs rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/60 text-slate-800 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#C8102E]/20 focus:border-[#C8102E] dark:placeholder-slate-500"
               />
             </div>
 
@@ -677,7 +677,7 @@ onMounted(() => {
         <!-- Loading Skeleton -->
         <div v-if="isLoading && subscribers.length === 0" class="p-8 text-center space-y-3">
           <RefreshCw class="w-6 h-6 text-slate-400 animate-spin mx-auto" />
-          <p class="text-xs text-slate-500">Memuat data subscriber...</p>
+          <p class="text-xs text-slate-500 dark:text-slate-400">Memuat data subscriber...</p>
         </div>
 
         <!-- Empty State -->
@@ -686,7 +686,7 @@ onMounted(() => {
             <Mail class="w-6 h-6" />
           </div>
           <p class="text-sm font-semibold text-slate-800 dark:text-slate-200">Tidak ada subscriber ditemukan</p>
-          <p class="text-xs text-slate-500 max-w-sm mx-auto">
+          <p class="text-xs text-slate-500 max-w-sm mx-auto dark:text-slate-400">
             Belum ada subscriber yang sesuai dengan pencarian atau filter yang dipilih.
           </p>
         </div>
@@ -702,7 +702,7 @@ onMounted(() => {
                     type="checkbox"
                     :checked="isAllSelected"
                     @change="toggleSelectAll"
-                    class="rounded text-[#C8102E] focus:ring-[#C8102E]/20 border-slate-300 dark:border-slate-600 cursor-pointer"
+                    class="rounded text-[#C8102E] focus:ring-[#C8102E]/20 border-slate-300 dark:border-slate-600 cursor-pointer bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100"
                   />
                 </th>
                 <th class="px-3.5 py-3">Email &amp; Kota</th>
@@ -725,7 +725,7 @@ onMounted(() => {
                     type="checkbox"
                     :checked="selectedIds.includes(sub.id)"
                     @change="toggleSelect(sub.id)"
-                    class="rounded text-[#C8102E] focus:ring-[#C8102E]/20 border-slate-300 dark:border-slate-600 cursor-pointer"
+                    class="rounded text-[#C8102E] focus:ring-[#C8102E]/20 border-slate-300 dark:border-slate-600 cursor-pointer bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100"
                   />
                 </td>
 
@@ -779,7 +779,7 @@ onMounted(() => {
                     >
                       {{ formatSourceUrl(sub.source_url) }}
                     </a>
-                    <span v-else class="truncate text-slate-500">
+                    <span v-else class="truncate text-slate-500 dark:text-slate-400">
                       {{ formatSourceUrl(sub.source_url) }}
                     </span>
                   </div>
@@ -937,7 +937,7 @@ onMounted(() => {
                 v-model="campaignSearchQuery"
                 type="text"
                 placeholder="Cari subjek email atau konten..."
-                class="w-full pl-9 pr-3 py-2 text-xs rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/60 text-slate-800 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#C8102E]/20 focus:border-[#C8102E]"
+                class="w-full pl-9 pr-3 py-2 text-xs rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/60 text-slate-800 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#C8102E]/20 focus:border-[#C8102E] dark:placeholder-slate-500"
               />
             </div>
 
@@ -973,7 +973,7 @@ onMounted(() => {
         <!-- Loading -->
         <div v-if="isCampaignsLoading && campaigns.length === 0" class="p-8 text-center space-y-3">
           <RefreshCw class="w-6 h-6 text-slate-400 animate-spin mx-auto" />
-          <p class="text-xs text-slate-500">Memuat riwayat email broadcast...</p>
+          <p class="text-xs text-slate-500 dark:text-slate-400">Memuat riwayat email broadcast...</p>
         </div>
 
         <!-- Empty State -->
@@ -982,7 +982,7 @@ onMounted(() => {
             <Mail class="w-6 h-6" />
           </div>
           <p class="text-sm font-semibold text-slate-800 dark:text-slate-200">Belum ada email broadcast dibuat</p>
-          <p class="text-xs text-slate-500 max-w-sm mx-auto">
+          <p class="text-xs text-slate-500 max-w-sm mx-auto dark:text-slate-400">
             Gunakan tombol "Kirim Broadcast / Promo" untuk mengirimkan email otomatis diskon atau event ke semua subscriber Kencana.
           </p>
           <button

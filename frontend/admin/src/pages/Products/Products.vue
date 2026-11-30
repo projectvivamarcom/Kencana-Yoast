@@ -212,7 +212,7 @@ const STATUS_BADGE: Record<string, { label: string; dot: string; cls: string }> 
           <button
             v-if="search"
             @click="search = ''"
-            class="absolute right-2.5 top-2.5 text-slate-400 hover:text-slate-600"
+            class="absolute right-2.5 top-2.5 text-slate-400 hover:text-slate-600 dark:hover:text-white"
           >
             <X class="w-3.5 h-3.5" />
           </button>
@@ -274,17 +274,17 @@ const STATUS_BADGE: Record<string, { label: string; dot: string; cls: string }> 
 
       <!-- Empty State -->
       <div v-else-if="filteredProducts.length === 0" class="flex flex-col items-center justify-center py-20 text-center px-4">
-        <div class="w-14 h-14 bg-slate-100 rounded-lg flex items-center justify-center text-slate-400 mb-3">
+        <div class="w-14 h-14 bg-slate-100 rounded-lg flex items-center justify-center text-slate-400 mb-3 dark:bg-slate-800">
           <Package class="w-7 h-7" />
         </div>
-        <h3 class="text-sm font-semibold text-slate-800">Tidak ada produk yang cocok</h3>
-        <p class="text-xs text-slate-500 max-w-sm mt-1 mb-4">
+        <h3 class="text-sm font-semibold text-slate-800 dark:text-slate-100">Tidak ada produk yang cocok</h3>
+        <p class="text-xs text-slate-500 max-w-sm mt-1 mb-4 dark:text-slate-400">
           Coba ubah kata kunci pencarian atau reset filter untuk menampilkan kembali semua produk.
         </p>
         <button
           v-if="isFilterActive"
           @click="resetFilters"
-          class="px-3.5 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-xs font-semibold text-slate-700 cursor-pointer"
+          class="px-3.5 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-xs font-semibold text-slate-700 cursor-pointer dark:bg-slate-900 dark:hover:bg-slate-800 dark:border-slate-700/80 dark:text-slate-300"
         >
           Reset Filter
         </button>

@@ -391,7 +391,7 @@ async function exportDigitalStores() {
         <div>
           <div class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Total Toko PNT</div>
           <div class="text-2xl font-semibold text-slate-900 dark:text-white mt-0.5">{{ summary?.total || 0 }} <span class="text-xs font-normal text-slate-400">Mitra</span></div>
-          <div class="text-[11px] text-slate-500 mt-1">Jaringan toko se-Indonesia</div>
+          <div class="text-[11px] text-slate-500 mt-1 dark:text-slate-400">Jaringan toko se-Indonesia</div>
         </div>
       </div>
 
@@ -402,7 +402,7 @@ async function exportDigitalStores() {
         <div>
           <div class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Dalam Produksi</div>
           <div class="text-2xl font-semibold text-slate-900 dark:text-white mt-0.5">{{ summary?.in_production || 0 }} <span class="text-xs font-normal text-slate-400">Unit</span></div>
-          <div class="text-[11px] text-slate-500 mt-1">Sedang difabrikasi vendor</div>
+          <div class="text-[11px] text-slate-500 mt-1 dark:text-slate-400">Sedang difabrikasi vendor</div>
         </div>
       </div>
 
@@ -413,7 +413,7 @@ async function exportDigitalStores() {
         <div>
           <div class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Terpasang &amp; QC</div>
           <div class="text-2xl font-semibold text-slate-900 dark:text-white mt-0.5">{{ summary?.installed || 0 }} <span class="text-xs font-normal text-slate-400">Unit</span></div>
-          <div class="text-[11px] text-slate-500 mt-1">Menunggu approval QC</div>
+          <div class="text-[11px] text-slate-500 mt-1 dark:text-slate-400">Menunggu approval QC</div>
         </div>
       </div>
 
@@ -424,7 +424,7 @@ async function exportDigitalStores() {
         <div>
           <div class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Aktif &amp; Lolos QC</div>
           <div class="text-2xl font-semibold text-emerald-600 dark:text-emerald-400 mt-0.5">{{ summary?.qc_passed || 0 }} <span class="text-xs font-normal text-emerald-600 font-semibold">Live</span></div>
-          <div class="text-[11px] text-slate-500 mt-1">Beroperasi penuh</div>
+          <div class="text-[11px] text-slate-500 mt-1 dark:text-slate-400">Beroperasi penuh</div>
         </div>
       </div>
 
@@ -435,7 +435,7 @@ async function exportDigitalStores() {
         <div>
           <div class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Defect / Rusak</div>
           <div class="text-2xl font-semibold text-rose-600 dark:text-rose-400 mt-0.5">{{ summary?.defect || 0 }} <span class="text-xs font-normal text-rose-600 font-semibold">Unit</span></div>
-          <div class="text-[11px] text-slate-500 mt-1">Klaim garansi vendor</div>
+          <div class="text-[11px] text-slate-500 mt-1 dark:text-slate-400">Klaim garansi vendor</div>
         </div>
       </div>
     </div>
@@ -499,7 +499,7 @@ async function exportDigitalStores() {
           </div>
           <div>
             <h3 class="font-semibold text-sm text-slate-900 dark:text-white">Daftar Titik Papan Nama Toko</h3>
-            <p class="text-xs text-slate-500">Monitoring status produksi, instalasi, dan sertifikasi QC retail</p>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Monitoring status produksi, instalasi, dan sertifikasi QC retail</p>
           </div>
         </div>
       </div>
@@ -651,7 +651,7 @@ async function exportDigitalStores() {
           <h2 class="text-sm font-semibold text-slate-900 dark:text-white uppercase tracking-wider">
             {{ isEditing ? 'Edit Data Papan Nama Toko' : 'Tambah Papan Nama Toko Baru' }}
           </h2>
-          <button @click="showFormModal = false" class="text-slate-400 hover:text-slate-600">
+          <button @click="showFormModal = false" class="text-slate-400 hover:text-slate-600 dark:hover:text-white">
             <X class="w-4 h-4" />
           </button>
         </div>
@@ -758,12 +758,12 @@ async function exportDigitalStores() {
             </div>
             <div v-if="formData.status === 'defect'" class="sm:col-span-2">
               <label class="block text-xs font-semibold text-red-600 mb-1">Catatan Kerusakan (Defect)</label>
-              <textarea v-model="formData.defect_notes" rows="2" placeholder="Jelaskan bagian yang rusak, lampu mati, robek, atau vendor yang bertanggung jawab..." class="w-full px-3 py-2 rounded-lg border border-red-300 bg-red-50 text-red-900 text-xs"></textarea>
+              <textarea v-model="formData.defect_notes" rows="2" placeholder="Jelaskan bagian yang rusak, lampu mati, robek, atau vendor yang bertanggung jawab..." class="w-full px-3 py-2 rounded-lg border border-red-300 bg-red-50 text-red-900 text-xs dark:bg-red-950/40 dark:border-red-900/60 dark:text-red-300 text-slate-800 dark:text-slate-100"></textarea>
             </div>
           </div>
 
           <div class="flex justify-end gap-2 pt-3 border-t border-slate-200 dark:border-slate-800">
-            <button type="button" @click="showFormModal = false" class="px-3.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-50 text-xs font-medium">
+            <button type="button" @click="showFormModal = false" class="px-3.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-50 text-xs font-medium dark:hover:bg-slate-800">
               Batal
             </button>
             <button type="submit" :disabled="saving" class="px-4 py-1.5 rounded-lg bg-[#C8102E] hover:bg-red-700 text-white font-medium text-xs disabled:opacity-50 shadow-2xs">
@@ -782,7 +782,7 @@ async function exportDigitalStores() {
             <CheckSquare class="w-4 h-4 text-blue-600" />
             <span>Proses Approval &amp; Tahap PNT</span>
           </h2>
-          <button @click="showApprovalModal = false" class="text-slate-400 hover:text-slate-600">
+          <button @click="showApprovalModal = false" class="text-slate-400 hover:text-slate-600 dark:hover:text-white">
             <X class="w-4 h-4" />
           </button>
         </div>
@@ -790,8 +790,8 @@ async function exportDigitalStores() {
         <div class="text-xs">
           <div class="p-3 bg-slate-50 dark:bg-slate-800/60 rounded-lg mb-3 border border-slate-200 dark:border-slate-700">
             <div class="font-semibold text-slate-900 dark:text-white">{{ targetPnt?.store_name }}</div>
-            <div class="text-[11px] text-slate-500 font-mono">{{ targetPnt?.item_code }}</div>
-            <div class="text-[11px] text-slate-500 mt-1">Status Saat Ini: <span class="font-semibold text-slate-700 dark:text-slate-300">{{ statusLabels[targetPnt?.status]?.label || targetPnt?.status }}</span></div>
+            <div class="text-[11px] text-slate-500 font-mono dark:text-slate-400">{{ targetPnt?.item_code }}</div>
+            <div class="text-[11px] text-slate-500 mt-1 dark:text-slate-400">Status Saat Ini: <span class="font-semibold text-slate-700 dark:text-slate-300">{{ statusLabels[targetPnt?.status]?.label || targetPnt?.status }}</span></div>
           </div>
 
           <div class="space-y-3">
@@ -826,7 +826,7 @@ async function exportDigitalStores() {
         </div>
 
         <div class="flex justify-end gap-2 pt-3 border-t border-slate-200 dark:border-slate-800">
-          <button @click="showApprovalModal = false" class="px-3.5 py-1.5 text-xs font-medium rounded-lg border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-50">
+          <button @click="showApprovalModal = false" class="px-3.5 py-1.5 text-xs font-medium rounded-lg border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800">
             Batal
           </button>
           <button @click="submitApproval" :disabled="approvalSaving" class="px-4 py-1.5 text-xs font-medium rounded-lg bg-[#C8102E] hover:bg-red-700 text-white disabled:opacity-50 shadow-2xs">
@@ -844,7 +844,7 @@ async function exportDigitalStores() {
             <Upload class="w-4 h-4 text-emerald-600" />
             <span>Upload Dokumen / Foto PNT</span>
           </h2>
-          <button @click="showDocModal = false" class="text-slate-400 hover:text-slate-600">
+          <button @click="showDocModal = false" class="text-slate-400 hover:text-slate-600 dark:hover:text-white">
             <X class="w-4 h-4" />
           </button>
         </div>
@@ -864,7 +864,7 @@ async function exportDigitalStores() {
 
           <div>
             <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">File Dokumen / Foto *</label>
-            <input type="file" required @change="onFileSelected" class="w-full text-xs text-slate-500 file:mr-3 file:py-1.5 file:px-3 file:rounded-md file:border-0 file:text-xs file:font-medium file:bg-slate-100 dark:file:bg-slate-800 file:text-slate-700 dark:file:text-slate-300 hover:file:bg-slate-200" />
+            <input type="file" required @change="onFileSelected" class="w-full text-xs text-slate-500 file:mr-3 file:py-1.5 file:px-3 file:rounded-md file:border-0 file:text-xs file:font-medium file:bg-slate-100 dark:file:bg-slate-800 file:text-slate-700 dark:file:text-slate-300 hover:file:bg-slate-200 dark:text-slate-400" />
           </div>
 
           <div>
@@ -873,7 +873,7 @@ async function exportDigitalStores() {
           </div>
 
           <div class="flex justify-end gap-2 pt-3 border-t border-slate-200 dark:border-slate-800">
-            <button type="button" @click="showDocModal = false" class="px-3.5 py-1.5 text-xs font-medium rounded-lg border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-50">
+            <button type="button" @click="showDocModal = false" class="px-3.5 py-1.5 text-xs font-medium rounded-lg border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800">
               Batal
             </button>
             <button type="submit" :disabled="uploadingDoc" class="px-4 py-1.5 text-xs font-medium rounded-lg bg-[#C8102E] hover:bg-red-700 text-white disabled:opacity-50 shadow-2xs">
@@ -893,9 +893,9 @@ async function exportDigitalStores() {
               <Store class="w-4 h-4 text-[#C8102E]" />
               <span>{{ detailData.store_name }}</span>
             </h2>
-            <div class="text-[11px] text-slate-500 font-mono">{{ detailData.item_code }}</div>
+            <div class="text-[11px] text-slate-500 font-mono dark:text-slate-400">{{ detailData.item_code }}</div>
           </div>
-          <button @click="showDetailModal = false" class="text-slate-400 hover:text-slate-600">
+          <button @click="showDetailModal = false" class="text-slate-400 hover:text-slate-600 dark:hover:text-white">
             <X class="w-4 h-4" />
           </button>
         </div>
@@ -938,7 +938,7 @@ async function exportDigitalStores() {
 
           <!-- Riwayat Approval -->
           <div>
-            <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-500 mb-2">Riwayat Persetujuan (Approval Trail)</h3>
+            <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-500 mb-2 dark:text-slate-400">Riwayat Persetujuan (Approval Trail)</h3>
             <div v-if="!detailData.approvals || detailData.approvals.length === 0" class="text-xs text-slate-400 italic">
               Belum ada riwayat persetujuan.
             </div>
@@ -946,7 +946,7 @@ async function exportDigitalStores() {
               <div v-for="app in detailData.approvals" :key="app.id" class="p-2.5 rounded-lg border border-slate-100 dark:border-slate-800 text-xs flex justify-between bg-white dark:bg-slate-900">
                 <div>
                   <div class="font-semibold text-slate-900 dark:text-white">{{ app.approver?.name || 'User' }} ({{ app.action }})</div>
-                  <div class="text-slate-500 text-[11px]">{{ app.notes || '-' }}</div>
+                  <div class="text-slate-500 text-[11px] dark:text-slate-400">{{ app.notes || '-' }}</div>
                 </div>
                 <div class="text-right text-slate-400 text-[11px]">
                   <div>{{ app.created_at?.slice(0, 16) }}</div>
@@ -958,7 +958,7 @@ async function exportDigitalStores() {
 
           <!-- Dokumen & Foto Terlampir -->
           <div>
-            <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-500 mb-2">Dokumen &amp; Foto Lapangan ({{ detailData.documents?.length || 0 }})</h3>
+            <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-500 mb-2 dark:text-slate-400">Dokumen &amp; Foto Lapangan ({{ detailData.documents?.length || 0 }})</h3>
             <div v-if="!detailData.documents || detailData.documents.length === 0" class="text-xs text-slate-400 italic">
               Belum ada dokumen atau foto yang diunggah.
             </div>
@@ -975,7 +975,7 @@ async function exportDigitalStores() {
         </div>
 
         <div class="flex justify-end pt-3 border-t border-slate-200 dark:border-slate-800">
-          <button @click="showDetailModal = false" class="px-3.5 py-1.5 text-xs font-medium rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200">
+          <button @click="showDetailModal = false" class="px-3.5 py-1.5 text-xs font-medium rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700">
             Tutup
           </button>
         </div>

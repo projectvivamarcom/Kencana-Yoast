@@ -188,34 +188,34 @@ onMounted(async () => {
         <div>
           <h2 class="text-sm font-semibold text-gray-800 dark:text-slate-100">Kencana SEO Interactive Tester</h2>
           <p class="text-xs text-gray-500 dark:text-slate-400 mt-0.5">
-            Uji coba analisis SEO dan Readability secara langsung menggunakan endpoint <code class="bg-gray-100 px-1 rounded">POST /analyze</code>.
+            Uji coba analisis SEO dan Readability secara langsung menggunakan endpoint <code class="bg-gray-100 px-1 rounded dark:bg-slate-800">POST /analyze</code>.
           </p>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
           <div class="space-y-1">
             <label class="font-semibold text-gray-700 dark:text-slate-300">Page Title</label>
-            <input type="text" v-model="testTitle" class="wp-input text-xs" />
+            <input type="text" v-model="testTitle" class="wp-input text-xs text-slate-800 dark:text-slate-100" />
           </div>
           <div class="space-y-1">
             <label class="font-semibold text-gray-700 dark:text-slate-300">Focus Keyphrase</label>
-            <input type="text" v-model="testFocusKeyphrase" class="wp-input text-xs" />
+            <input type="text" v-model="testFocusKeyphrase" class="wp-input text-xs text-slate-800 dark:text-slate-100" />
           </div>
           <div class="space-y-1">
             <label class="font-semibold text-gray-700 dark:text-slate-300">SEO Title</label>
-            <input type="text" v-model="testSeoTitle" class="wp-input text-xs" />
+            <input type="text" v-model="testSeoTitle" class="wp-input text-xs text-slate-800 dark:text-slate-100" />
           </div>
           <div class="space-y-1">
             <label class="font-semibold text-gray-700 dark:text-slate-300">URL Slug</label>
-            <input type="text" v-model="testSlug" class="wp-input text-xs font-mono" />
+            <input type="text" v-model="testSlug" class="wp-input text-xs font-mono text-slate-800 dark:text-slate-100" />
           </div>
           <div class="md:col-span-2 space-y-1">
             <label class="font-semibold text-gray-700 dark:text-slate-300">Meta Description</label>
-            <textarea v-model="testMetaDescription" rows="2" class="wp-input text-xs" />
+            <textarea v-model="testMetaDescription" rows="2" class="wp-input text-xs text-slate-800 dark:text-slate-100" />
           </div>
           <div class="md:col-span-2 space-y-1">
             <label class="font-semibold text-gray-700 dark:text-slate-300">Article Content</label>
-            <textarea v-model="testContent" rows="5" class="wp-input text-xs" />
+            <textarea v-model="testContent" rows="5" class="wp-input text-xs text-slate-800 dark:text-slate-100" />
           </div>
         </div>
 

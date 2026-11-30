@@ -308,7 +308,7 @@ function resetDrilldown() {
           optionLabel="label"
           optionValue="value"
           size="small"
-          class="w-full sm:w-60"
+          class="w-full sm:w-60 text-slate-800 dark:text-slate-100"
         />
         <Button
           label="Sistem Live (H+90)"
@@ -365,7 +365,7 @@ function resetDrilldown() {
         <div class="flex items-center justify-between gap-2">
           <div>
             <div class="text-sm font-semibold text-slate-900 dark:text-white">Perbandingan Indonesia Barat vs Indonesia Timur</div>
-            <div class="text-xs font-normal text-slate-500">Klik baris area untuk melakukan drill-down cabang pada tabel di bawah.</div>
+            <div class="text-xs font-normal text-slate-500 dark:text-slate-400">Klik baris area untuk melakukan drill-down cabang pada tabel di bawah.</div>
           </div>
           <Tag :value="periodLabel" severity="secondary" class="!text-[11px]" />
         </div>
@@ -389,23 +389,23 @@ function resetDrilldown() {
               <div class="flex items-center justify-between gap-2">
                 <div>
                   <div class="text-xs font-semibold text-slate-900 dark:text-white">{{ row.staff }}</div>
-                  <div class="text-[11px] text-slate-500">{{ row.branchesCount }} cabang · Target 2027: {{ row.totalEvent }} event</div>
+                  <div class="text-[11px] text-slate-500 dark:text-slate-400">{{ row.branchesCount }} cabang · Target 2027: {{ row.totalEvent }} event</div>
                 </div>
                 <Tag :value="`${row.executed}/${row.scheduled} event`" severity="secondary" class="!text-[11px] tabular-nums" />
               </div>
               <div class="grid grid-cols-3 gap-2 mt-3 pt-2.5 border-t border-slate-200 dark:border-slate-800 text-[11px]">
                 <div>
-                  <span class="text-slate-500 block">Peserta</span>
+                  <span class="text-slate-500 block dark:text-slate-400">Peserta</span>
                   <span class="font-medium text-slate-900 dark:text-white tabular-nums">{{ row.participants }}</span>
                   <span class="text-slate-400"> / {{ row.peserta.toLocaleString('id-ID') }}</span>
                 </div>
                 <div>
-                  <span class="text-slate-500 block">Leads</span>
+                  <span class="text-slate-500 block dark:text-slate-400">Leads</span>
                   <span class="font-medium text-slate-900 dark:text-white tabular-nums">{{ row.leads }}</span>
                   <span class="text-slate-400"> / {{ row.leads.toLocaleString('id-ID') }}</span>
                 </div>
                 <div>
-                  <span class="text-slate-500 block">Omzet 30h</span>
+                  <span class="text-slate-500 block dark:text-slate-400">Omzet 30h</span>
                   <span class="font-medium text-slate-900 dark:text-white tabular-nums">{{ formatRupiahCompact(row.revenue30d) }}</span>
                   <span class="text-slate-400"> ({{ row.ratio }})</span>
                 </div>
@@ -423,7 +423,7 @@ function resetDrilldown() {
           <div class="flex items-center justify-between gap-2">
             <div>
               <div class="text-sm font-semibold text-slate-900 dark:text-white">Monitoring Status Event</div>
-              <div class="text-xs font-normal text-slate-500">Klik status untuk menyaring daftar event.</div>
+              <div class="text-xs font-normal text-slate-500 dark:text-slate-400">Klik status untuk menyaring daftar event.</div>
             </div>
             <Button v-if="statusFilter" label="Reset" size="small" text @click="statusFilter = ''" />
           </div>
@@ -441,7 +441,7 @@ function resetDrilldown() {
             >
               <CorpStatusBadge :label="item.status" :variant="item.variant" />
               <div class="text-xl font-semibold text-slate-900 dark:text-white mt-2 tabular-nums">{{ item.count }}</div>
-              <div class="text-[11px] text-slate-500">event</div>
+              <div class="text-[11px] text-slate-500 dark:text-slate-400">event</div>
             </button>
           </div>
         </template>
@@ -450,7 +450,7 @@ function resetDrilldown() {
       <Card class="lg:col-span-7 h-full">
         <template #title>
           <div class="text-sm font-semibold text-slate-900 dark:text-white">Capaian KPI vs Target Tier (Lampiran B)</div>
-          <div class="text-xs font-normal text-slate-500">
+          <div class="text-xs font-normal text-slate-500 dark:text-slate-400">
             Rata-rata realisasi event terlaksana dibandingkan standar per Tier.
           </div>
         </template>
@@ -497,7 +497,7 @@ function resetDrilldown() {
           <div class="flex items-center justify-between gap-2">
             <div>
               <div class="text-sm font-semibold text-slate-900 dark:text-white">Ringkasan Anggaran</div>
-              <div class="text-xs font-normal text-slate-500">Perbandingan diajukan, disetujui, dan realisasi.</div>
+              <div class="text-xs font-normal text-slate-500 dark:text-slate-400">Perbandingan diajukan, disetujui, dan realisasi.</div>
             </div>
             <Button label="Detail Anggaran" icon="pi pi-arrow-right" iconPos="right" size="small" text @click="router.push('/events-v2/budget')" />
           </div>
@@ -506,22 +506,22 @@ function resetDrilldown() {
           <div class="space-y-4">
             <div class="space-y-2.5 text-xs">
               <div class="flex justify-between">
-                <span class="text-slate-500">Anggaran Diajukan</span>
+                <span class="text-slate-500 dark:text-slate-400">Anggaran Diajukan</span>
                 <span class="font-medium tabular-nums">{{ formatRupiahId(kpiStats.totalProposed) }}</span>
               </div>
               <div class="flex justify-between">
-                <span class="text-slate-500">Anggaran Disetujui</span>
+                <span class="text-slate-500 dark:text-slate-400">Anggaran Disetujui</span>
                 <span class="font-medium text-slate-800 dark:text-slate-200 tabular-nums">{{ formatRupiahId(kpiStats.totalApproved) }}</span>
               </div>
               <div class="flex justify-between">
-                <span class="text-slate-500">Realisasi Anggaran</span>
+                <span class="text-slate-500 dark:text-slate-400">Realisasi Anggaran</span>
                 <span class="font-semibold tabular-nums">{{ formatRupiahId(kpiStats.totalActual) }}</span>
               </div>
             </div>
 
             <div>
               <div class="flex justify-between text-xs mb-1.5">
-                <span class="font-medium text-slate-500">Budget Utilization</span>
+                <span class="font-medium text-slate-500 dark:text-slate-400">Budget Utilization</span>
                 <span class="font-semibold tabular-nums" :class="kpiStats.utilization > 100 ? 'text-red-600' : 'text-slate-900 dark:text-white'">
                   {{ kpiStats.utilization }}%
                 </span>
@@ -537,7 +537,7 @@ function resetDrilldown() {
           <div class="flex items-center justify-between gap-2">
             <div>
               <div class="text-sm font-semibold text-slate-900 dark:text-white">Ringkasan Hasil Event &amp; Konversi</div>
-              <div class="text-xs font-normal text-slate-500">Akumulasi peserta, leads, transaksi 30 hari, sales contribution, dan QR Survey.</div>
+              <div class="text-xs font-normal text-slate-500 dark:text-slate-400">Akumulasi peserta, leads, transaksi 30 hari, sales contribution, dan QR Survey.</div>
             </div>
             <Tag :value="`Omzet:Biaya ${outcomeStats.omzetBiaya}`" severity="secondary" class="!text-[11px]" />
           </div>
@@ -545,32 +545,32 @@ function resetDrilldown() {
         <template #content>
           <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 text-xs">
             <div class="p-3 rounded-md bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-800">
-              <span class="text-[11px] text-slate-500 block">Peserta Hadir</span>
+              <span class="text-[11px] text-slate-500 block dark:text-slate-400">Peserta Hadir</span>
               <span class="font-medium text-base font-semibold tabular-nums text-slate-900 dark:text-white">{{ outcomeStats.participants }} orang</span>
               <span class="text-[11px] text-slate-400 block">Baru: {{ outcomeStats.newParticipants }}</span>
             </div>
             <div class="p-3 rounded-md bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-800">
-              <span class="text-[11px] text-slate-500 block">Total Leads</span>
+              <span class="text-[11px] text-slate-500 block dark:text-slate-400">Total Leads</span>
               <span class="font-medium text-base font-semibold tabular-nums text-slate-900 dark:text-white">{{ outcomeStats.leads }}</span>
               <span class="text-[11px] text-slate-400 block">Qualified: {{ outcomeStats.qualifiedLeads }} · Hot: {{ outcomeStats.hotLeads }}</span>
             </div>
             <div class="p-3 rounded-md bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-800">
-              <span class="text-[11px] text-slate-500 block">Transaksi (SP 30h)</span>
+              <span class="text-[11px] text-slate-500 block dark:text-slate-400">Transaksi (SP 30h)</span>
               <span class="font-medium text-base font-semibold tabular-nums text-slate-900 dark:text-white">{{ outcomeStats.transactions }} SP</span>
               <span class="text-[11px] text-slate-400 block">Order Hari H: {{ outcomeStats.dayHOrders }}</span>
             </div>
             <div class="p-3 rounded-md bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-800">
-              <span class="text-[11px] text-slate-500 block">Conversion Rate</span>
+              <span class="text-[11px] text-slate-500 block dark:text-slate-400">Conversion Rate</span>
               <span class="font-medium text-base font-semibold tabular-nums text-slate-900 dark:text-white">{{ outcomeStats.conversionRate }}</span>
               <span class="text-[11px] text-slate-400 block">SP 30h / Total Leads</span>
             </div>
             <div class="p-3 rounded-md bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-800">
-              <span class="text-[11px] text-slate-500 block">Sales Contribution</span>
+              <span class="text-[11px] text-slate-500 block dark:text-slate-400">Sales Contribution</span>
               <span class="font-medium text-base font-semibold tabular-nums text-slate-900 dark:text-white">{{ formatRupiahCompact(outcomeStats.salesContribution) }}</span>
               <span class="text-[11px] text-slate-400 block">Omzet 30 hari pasca-event</span>
             </div>
             <div class="p-3 rounded-md bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-800">
-              <span class="text-[11px] text-slate-500 block">Responden QR Survey</span>
+              <span class="text-[11px] text-slate-500 block dark:text-slate-400">Responden QR Survey</span>
               <span class="font-medium text-base font-semibold tabular-nums text-slate-900 dark:text-white">{{ outcomeStats.surveyResponses }}</span>
               <span class="text-[11px] text-slate-400 block">Terkumpul dari tautan QR</span>
             </div>
@@ -587,7 +587,7 @@ function resetDrilldown() {
             <i class="pi pi-exclamation-triangle text-amber-600 text-sm" />
             <span class="text-sm font-semibold text-slate-900 dark:text-white">Event Membutuhkan Perhatian ({{ attentionList.length }})</span>
           </div>
-          <span class="text-xs font-normal text-slate-500">Menunggu review, bentrok jadwal area, checklist terlambat, atau overbudget</span>
+          <span class="text-xs font-normal text-slate-500 dark:text-slate-400">Menunggu review, bentrok jadwal area, checklist terlambat, atau overbudget</span>
         </div>
       </template>
       <template #content>
@@ -601,7 +601,7 @@ function resetDrilldown() {
             <div>
               <span class="font-mono font-medium text-slate-700 dark:text-slate-300 mr-2">{{ evt.code }}</span>
               <span class="font-medium text-slate-900 dark:text-white">{{ evt.name }}</span>
-              <span class="text-slate-500 ml-2">({{ evt.branchName }} · {{ evt.date }})</span>
+              <span class="text-slate-500 ml-2 dark:text-slate-400">({{ evt.branchName }} · {{ evt.date }})</span>
             </div>
             <div class="flex items-center gap-2 shrink-0 flex-wrap">
               <CorpStatusBadge v-if="store.hasAreaScheduleConflict(evt)" label="Bentrok Jadwal Area" variant="warning" />
@@ -675,7 +675,7 @@ function resetDrilldown() {
             <template #body="{ data }">
               <span class="font-mono text-[11px] text-slate-400 block">{{ data.code }}</span>
               <span class="font-medium text-slate-900 dark:text-white">{{ data.name }}</span>
-              <span class="text-[11px] text-slate-500 block">{{ data.eventType }}</span>
+              <span class="text-[11px] text-slate-500 block dark:text-slate-400">{{ data.eventType }}</span>
             </template>
           </Column>
           <Column header="Area & Cabang">
@@ -686,31 +686,31 @@ function resetDrilldown() {
               >
                 {{ data.branchName }}
               </button>
-              <span class="text-[11px] text-slate-500 block">{{ data.staffSlot }} · Tier {{ data.branchTier }}</span>
+              <span class="text-[11px] text-slate-500 block dark:text-slate-400">{{ data.staffSlot }} · Tier {{ data.branchTier }}</span>
             </template>
           </Column>
           <Column header="Tanggal & Format">
             <template #body="{ data }">
               <span class="font-medium block tabular-nums">{{ data.date }}</span>
-              <span class="text-[11px] text-slate-500">{{ data.format }} (KPI Tier {{ data.effectiveKpiTier }})</span>
+              <span class="text-[11px] text-slate-500 dark:text-slate-400">{{ data.format }} (KPI Tier {{ data.effectiveKpiTier }})</span>
             </template>
           </Column>
           <Column header="Disetujui / Realisasi" :pt="{ columnHeaderContent: { class: 'justify-end' } }" class="text-right tabular-nums">
             <template #body="{ data }">
               <span class="font-medium block">{{ formatRupiahCompact(sumBudgetApproved(data.budgets) || sumBudgetProposed(data.budgets)) }}</span>
-              <span class="text-[11px] text-slate-500">Real: {{ formatRupiahCompact(sumBudgetActual(data.budgets)) }}</span>
+              <span class="text-[11px] text-slate-500 dark:text-slate-400">Real: {{ formatRupiahCompact(sumBudgetActual(data.budgets)) }}</span>
             </template>
           </Column>
           <Column header="Peserta / Leads" :pt="{ columnHeaderContent: { class: 'justify-end' } }" class="text-right tabular-nums">
             <template #body="{ data }">
               <span class="font-medium block">{{ data.execution.actualParticipants }} / {{ data.targetParticipants }}</span>
-              <span class="text-[11px] text-slate-500">Leads: {{ data.execution.totalLeads }} / {{ data.targetLeads }}</span>
+              <span class="text-[11px] text-slate-500 dark:text-slate-400">Leads: {{ data.execution.totalLeads }} / {{ data.targetLeads }}</span>
             </template>
           </Column>
           <Column header="Capaian & QR">
             <template #body="{ data }">
               <span class="font-medium block">{{ computeKpiAchievementStatus(data).statusLabel }}</span>
-              <span class="inline-flex items-center gap-1 text-[11px] text-slate-500">
+              <span class="inline-flex items-center gap-1 text-[11px] text-slate-500 dark:text-slate-400">
                 <i class="pi pi-qrcode text-[10px]" /> {{ data.survey.responses.length }} respon
               </span>
             </template>

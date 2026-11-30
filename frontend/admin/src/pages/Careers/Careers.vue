@@ -444,7 +444,7 @@ watch(jobs, (newJobs) => {
               <button
                 type="button"
                 @click="markAllPendingReviewed(); isInboxOpen = false"
-                class="text-[11px] text-slate-500 hover:text-slate-800 dark:hover:text-slate-200 cursor-pointer font-medium"
+                class="text-[11px] text-slate-500 hover:text-slate-800 dark:hover:text-slate-200 cursor-pointer font-medium dark:text-slate-400"
               >
                 Tandai Semua Ditinjau
               </button>
@@ -520,7 +520,7 @@ watch(jobs, (newJobs) => {
       >
         <span class="text-[11px] font-medium text-slate-400 block mb-1">Diterima (Hired)</span>
         <div class="flex items-baseline gap-1.5">
-          <span class="text-2xl font-semibold font-mono text-emerald-700">{{ appStats.accepted ?? 0 }}</span>
+          <span class="text-2xl font-semibold font-mono text-emerald-700 dark:text-emerald-300">{{ appStats.accepted ?? 0 }}</span>
           <span class="text-xs text-slate-400 font-mono">kandidat</span>
         </div>
         <span class="text-[11px] text-slate-500 dark:text-slate-400 mt-1 block">Resmi bergabung di tim KMB</span>

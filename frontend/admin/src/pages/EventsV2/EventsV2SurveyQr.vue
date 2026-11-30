@@ -83,7 +83,7 @@ function openResponses(evt: EventV2) {
       <template #actions>
         <div class="relative w-full sm:w-64">
           <Search class="w-3.5 h-3.5 text-[#64748B] absolute left-3 top-2.5" />
-          <input v-model="search" type="text" placeholder="Cari event atau cabang..." class="corp-input pl-8" />
+          <input v-model="search" type="text" placeholder="Cari event atau cabang..." class="corp-input pl-8 text-slate-800 dark:text-slate-100" />
         </div>
       </template>
     </CorpPageHeader>
@@ -139,7 +139,7 @@ function openResponses(evt: EventV2) {
           <p class="text-xs text-[#64748B]">{{ qrEvent.branchName }} · {{ qrEvent.code }}</p>
         </div>
         <div class="flex justify-center">
-          <canvas ref="qrCanvas" class="rounded border border-[#E0E5EB] bg-white p-2"></canvas>
+          <canvas ref="qrCanvas" class="rounded border border-[#E0E5EB] bg-white p-2 dark:bg-slate-900 dark:border-slate-700/80"></canvas>
         </div>
         <p class="text-[11px] font-mono text-[#64748B] break-all">{{ qrEvent.survey.surveyUrl }}</p>
         <div class="flex justify-center gap-2">

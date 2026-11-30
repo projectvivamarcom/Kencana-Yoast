@@ -168,7 +168,7 @@ function onImported() {
               class="w-full"
             />
           </IconField>
-          <span class="text-xs font-normal text-slate-500 tabular-nums">
+          <span class="text-xs font-normal text-slate-500 tabular-nums dark:text-slate-400">
             Total {{ pagination.total }} PIC terdaftar
           </span>
         </div>

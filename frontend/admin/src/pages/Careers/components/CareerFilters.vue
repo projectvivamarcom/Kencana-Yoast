@@ -19,7 +19,7 @@ const emit = defineEmits<{
       <select 
         :value="selectedDepartment" 
         @change="emit('update:selectedDepartment', ($event.target as HTMLSelectElement).value)"
-        class="wp-select text-xs"
+        class="wp-select text-xs text-slate-800 dark:text-slate-100"
       >
         <option v-for="dept in departments" :key="dept" :value="dept">
           {{ dept === 'All' ? 'All Departments' : dept }}
@@ -33,7 +33,7 @@ const emit = defineEmits<{
         :value="search"
         @input="emit('update:search', ($event.target as HTMLInputElement).value)"
         placeholder="Search job title or location..." 
-        class="wp-input pl-8 text-xs py-1.5"
+        class="wp-input pl-8 text-xs py-1.5 text-slate-800 dark:text-slate-100"
       />
       <Search class="w-3.5 h-3.5 text-gray-400 absolute left-2.5 top-2.5 pointer-events-none" />
     </div>

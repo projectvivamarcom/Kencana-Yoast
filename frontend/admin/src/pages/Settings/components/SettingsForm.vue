@@ -468,7 +468,7 @@ const clearLogo = () => {
                   type="checkbox"
                   :checked="enableBreadcrumbs"
                   @change="emit('update:enableBreadcrumbs', ($event.target as HTMLInputElement).checked)"
-                  class="rounded text-[#C8102E] focus:ring-[#C8102E]/20 border-slate-300 dark:border-slate-600"
+                  class="rounded text-[#C8102E] focus:ring-[#C8102E]/20 border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100"
                 />
                 <span class="text-xs text-slate-800 dark:text-slate-200 font-medium">Sertakan struktur navigasi Breadcrumb Schema.org di hasil pencarian Google</span>
               </label>
@@ -610,7 +610,7 @@ const clearLogo = () => {
               <input
                 ref="logoFileInputRef"
                 type="file"
-                class="hidden"
+                class="hidden text-slate-800 dark:text-slate-100"
                 accept="image/png,image/jpeg,image/webp,image/svg+xml"
                 @change="onLogoFileChange"
               />
@@ -657,7 +657,7 @@ const clearLogo = () => {
                       class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 shadow-2xs transition-colors cursor-pointer disabled:opacity-50"
                     >
                       <Loader2 v-if="isUploadingLogo" class="w-3.5 h-3.5 animate-spin text-[#C8102E]" />
-                      <UploadCloud v-else class="w-3.5 h-3.5 text-slate-500" />
+                      <UploadCloud v-else class="w-3.5 h-3.5 text-slate-500 dark:text-slate-400" />
                       <span>{{ isUploadingLogo ? 'Mengunggah...' : 'Ganti File Logo' }}</span>
                     </button>
 
@@ -855,7 +855,7 @@ const clearLogo = () => {
                   type="checkbox"
                   :checked="enableAutoAnalysis"
                   @change="emit('update:enableAutoAnalysis', ($event.target as HTMLInputElement).checked)"
-                  class="rounded text-[#C8102E] focus:ring-[#C8102E]/20 border-slate-300 dark:border-slate-600"
+                  class="rounded text-[#C8102E] focus:ring-[#C8102E]/20 border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100"
                 />
                 <span class="text-xs text-slate-800 dark:text-slate-200 font-medium">Jalankan background debounced analysis saat penulis mengetik di editor artikel</span>
               </label>

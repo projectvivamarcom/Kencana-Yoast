@@ -301,21 +301,21 @@ onMounted(() => {
               @keyup.enter="loadData(1)"
               type="text"
               placeholder="Cari kode, nama event, atau PIC..."
-              class="corp-input pl-8"
+              class="corp-input pl-8 text-slate-800 dark:text-slate-100"
             />
           </div>
-          <select v-model="selectedBranch" @change="loadData(1)" class="corp-select w-full">
+          <select v-model="selectedBranch" @change="loadData(1)" class="corp-select w-full text-slate-800 dark:text-slate-100">
             <option value="">Semua Cabang</option>
             <option v-for="b in branches" :key="b.id" :value="b.id">{{ b.name }} ({{ b.city }})</option>
           </select>
-          <select v-model="selectedGoal" @change="loadData(1)" class="corp-select w-full">
+          <select v-model="selectedGoal" @change="loadData(1)" class="corp-select w-full text-slate-800 dark:text-slate-100">
             <option value="">Semua Tujuan</option>
             <option value="sales">Penjualan (Sales)</option>
             <option value="awareness">Branding / Kesadaran Merek</option>
             <option value="relationship">Kemitraan / Hubungan</option>
           </select>
           <div class="flex gap-2">
-            <select v-model="selectedVerification" @change="loadData(1)" class="corp-select flex-1">
+            <select v-model="selectedVerification" @change="loadData(1)" class="corp-select flex-1 text-slate-800 dark:text-slate-100">
               <option value="">Semua Status</option>
               <option value="belum_diperiksa">Belum Diperiksa</option>
               <option value="terverifikasi">Terverifikasi</option>
@@ -445,7 +445,7 @@ onMounted(() => {
                   <button
                     v-if="canDelete"
                     @click="handleDelete(evt)"
-                    class="p-1.5 rounded text-[#64748B] hover:text-red-600 hover:bg-red-50 transition-colors cursor-pointer"
+                    class="p-1.5 rounded text-[#64748B] hover:text-red-600 hover:bg-red-50 transition-colors cursor-pointer dark:hover:bg-red-950/60"
                     title="Hapus event"
                   >
                     <Trash2 class="w-3.5 h-3.5" />
@@ -514,7 +514,7 @@ onMounted(() => {
 
           <div class="bg-[#F3F5F7] dark:bg-slate-800/50 rounded-md p-5 border border-[#E0E5EB] dark:border-slate-700 flex flex-col items-center gap-3">
             <span class="text-[11px] font-semibold text-[#64748B] uppercase tracking-wider">QR Code Registrasi / Banner</span>
-            <div class="bg-white p-3 rounded-md border border-[#E0E5EB]">
+            <div class="bg-white p-3 rounded-md border border-[#E0E5EB] dark:bg-slate-900 dark:border-slate-700/80">
               <canvas ref="detailQrCanvas" class="w-48 h-48 block mx-auto"></canvas>
             </div>
             <button @click="downloadQrFromDetail(selectedEventForDetail)" class="corp-btn-primary w-full py-2.5">

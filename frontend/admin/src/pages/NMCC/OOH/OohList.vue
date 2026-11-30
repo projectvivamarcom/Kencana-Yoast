@@ -329,7 +329,7 @@ onMounted(() => {
         <div>
           <div class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Total Titik Aktif</div>
           <div class="text-2xl font-semibold text-slate-900 dark:text-white mt-0.5">{{ summary?.total_active || 0 }} <span class="text-xs font-normal text-slate-400">Titik</span></div>
-          <div class="text-[11px] text-slate-500 mt-1">Tersebar di jaringan cabang</div>
+          <div class="text-[11px] text-slate-500 mt-1 dark:text-slate-400">Tersebar di jaringan cabang</div>
         </div>
       </div>
 
@@ -343,7 +343,7 @@ onMounted(() => {
           <div class="text-xl font-semibold text-slate-900 dark:text-white mt-0.5">
             {{ summary?.billboard_count || 0 }} BB &bull; {{ summary?.shop_sign_count || 0 }} Sign
           </div>
-          <div class="text-[11px] text-slate-500 mt-1">Billboard &amp; Shop Sign Toko</div>
+          <div class="text-[11px] text-slate-500 mt-1 dark:text-slate-400">Billboard &amp; Shop Sign Toko</div>
         </div>
       </div>
 
@@ -355,7 +355,7 @@ onMounted(() => {
         <div>
           <div class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Mendekati Habis</div>
           <div class="text-2xl font-semibold text-amber-600 dark:text-amber-400 mt-0.5">{{ summary?.total_expiring || 0 }} <span class="text-xs font-normal text-amber-600 font-semibold">Titik</span></div>
-          <div class="text-[11px] text-slate-500 mt-1">Jatuh tempo &le; 30 hari</div>
+          <div class="text-[11px] text-slate-500 mt-1 dark:text-slate-400">Jatuh tempo &le; 30 hari</div>
         </div>
       </div>
 
@@ -367,7 +367,7 @@ onMounted(() => {
         <div>
           <div class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Nilai Kontrak OOH</div>
           <div class="text-xl font-semibold text-slate-900 dark:text-white mt-0.5 truncate">{{ formatRupiah(summary?.total_cost) }}</div>
-          <div class="text-[11px] text-slate-500 mt-1">Total komitmen sewa media</div>
+          <div class="text-[11px] text-slate-500 mt-1 dark:text-slate-400">Total komitmen sewa media</div>
         </div>
       </div>
     </div>
@@ -449,13 +449,13 @@ onMounted(() => {
           </div>
           <div>
             <h3 class="font-semibold text-sm text-slate-900 dark:text-white">Daftar Titik Penempatan OOH</h3>
-            <p class="text-xs text-slate-500">Monitoring status fisik, masa berlaku sewa, dan bukti foto lapangan</p>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Monitoring status fisik, masa berlaku sewa, dan bukti foto lapangan</p>
           </div>
         </div>
       </div>
       <div class="overflow-x-auto">
         <table class="w-full text-left text-xs">
-          <thead class="bg-slate-50 dark:bg-slate-800/60 border-b border-slate-200 dark:border-slate-800 text-[11px] font-semibold text-slate-500 uppercase tracking-wider">
+          <thead class="bg-slate-50 dark:bg-slate-800/60 border-b border-slate-200 dark:border-slate-800 text-[11px] font-semibold text-slate-500 uppercase tracking-wider dark:text-slate-400">
             <tr>
               <th class="py-2.5 px-3">Kode &amp; Foto</th>
               <th class="py-2.5 px-3">Lokasi &amp; Alamat</th>
@@ -483,7 +483,7 @@ onMounted(() => {
               <!-- Kode & Foto Thumbnail -->
               <td class="py-3 px-4">
                 <div class="flex items-center gap-2.5">
-                  <div class="w-10 h-10 rounded-lg bg-slate-100 dark:bg-slate-700 overflow-hidden shrink-0 border border-slate-200">
+                  <div class="w-10 h-10 rounded-lg bg-slate-100 dark:bg-slate-700 overflow-hidden shrink-0 border border-slate-200 dark:border-slate-700/80">
                     <img v-if="item.installation_photo" :src="item.installation_photo" class="w-full h-full object-cover" />
                     <div v-else class="w-full h-full flex items-center justify-center text-slate-400">
                       <Camera class="w-4 h-4" />
@@ -559,7 +559,7 @@ onMounted(() => {
                   <!-- Upload Foto/Dokumen -->
                   <button
                     @click="openUploadModal(item)"
-                    class="p-1.5 rounded-lg text-slate-500 hover:text-blue-600 hover:bg-slate-100 dark:hover:bg-slate-700"
+                    class="p-1.5 rounded-lg text-slate-500 hover:text-blue-600 hover:bg-slate-100 dark:hover:bg-slate-700 dark:text-slate-400"
                     title="Upload Foto / Dokumen"
                   >
                     <Upload class="w-3.5 h-3.5" />
@@ -568,7 +568,7 @@ onMounted(() => {
                   <!-- Catat Inspeksi -->
                   <button
                     @click="openInspectionModal(item)"
-                    class="p-1.5 rounded-lg text-slate-500 hover:text-emerald-600 hover:bg-slate-100 dark:hover:bg-slate-700"
+                    class="p-1.5 rounded-lg text-slate-500 hover:text-emerald-600 hover:bg-slate-100 dark:hover:bg-slate-700 dark:text-slate-400"
                     title="Catat Hasil Inspeksi Fisik"
                   >
                     <CheckCircle2 class="w-3.5 h-3.5" />
@@ -577,7 +577,7 @@ onMounted(() => {
                   <!-- Edit -->
                   <button
                     @click="openEditModal(item)"
-                    class="p-1.5 rounded-lg text-slate-500 hover:text-amber-600 hover:bg-slate-100 dark:hover:bg-slate-700"
+                    class="p-1.5 rounded-lg text-slate-500 hover:text-amber-600 hover:bg-slate-100 dark:hover:bg-slate-700 dark:text-slate-400"
                     title="Edit Titik OOH"
                   >
                     <Edit class="w-3.5 h-3.5" />
@@ -586,7 +586,7 @@ onMounted(() => {
                   <!-- Hapus -->
                   <button
                     @click="handleDelete(item.id)"
-                    class="p-1.5 rounded-lg text-slate-500 hover:text-red-600 hover:bg-slate-100 dark:hover:bg-slate-700"
+                    class="p-1.5 rounded-lg text-slate-500 hover:text-red-600 hover:bg-slate-100 dark:hover:bg-slate-700 dark:text-slate-400"
                     title="Hapus Titik OOH"
                   >
                     <Trash2 class="w-3.5 h-3.5" />
@@ -600,7 +600,7 @@ onMounted(() => {
 
       <!-- Pagination Bar -->
       <div v-if="totalPages > 1" class="p-4 border-t border-slate-100 dark:border-slate-800 flex justify-between items-center text-xs">
-        <span class="text-slate-500">Halaman {{ currentPage }} dari {{ totalPages }}</span>
+        <span class="text-slate-500 dark:text-slate-400">Halaman {{ currentPage }} dari {{ totalPages }}</span>
         <div class="flex gap-1">
           <button
             :disabled="currentPage <= 1"
@@ -628,10 +628,10 @@ onMounted(() => {
       <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg w-full max-w-2xl shadow-xl p-5 space-y-4">
         <div class="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800">
           <div>
-            <span class="text-[11px] font-semibold text-slate-500 uppercase tracking-wider">Form Titik OOH</span>
+            <span class="text-[11px] font-semibold text-slate-500 uppercase tracking-wider dark:text-slate-400">Form Titik OOH</span>
             <h3 class="text-sm font-semibold text-slate-900 dark:text-slate-100">{{ isEditing ? 'Edit Data OOH' : 'Tambah Titik OOH Baru' }}</h3>
           </div>
-          <button @click="showFormModal = false" class="text-slate-400 hover:text-slate-600 cursor-pointer">
+          <button @click="showFormModal = false" class="text-slate-400 hover:text-slate-600 cursor-pointer dark:hover:text-white">
             <X class="w-4 h-4" />
           </button>
         </div>
@@ -667,11 +667,11 @@ onMounted(() => {
               <label class="block text-xs font-semibold text-slate-800 dark:text-slate-200 mb-1">Klasifikasi Sub-Tipe OOH *</label>
               <div class="flex gap-4">
                 <label class="inline-flex items-center gap-1.5 text-xs font-medium cursor-pointer">
-                  <input type="radio" v-model="formData.ooh_sub_type" value="billboard" class="text-[#C8102E]" />
+                  <input type="radio" v-model="formData.ooh_sub_type" value="billboard" class="text-[#C8102E] text-slate-800 dark:text-slate-100" />
                   <span>Billboard / Baliho Reguler</span>
                 </label>
                 <label class="inline-flex items-center gap-1.5 text-xs font-medium cursor-pointer text-emerald-700 dark:text-emerald-400">
-                  <input type="radio" v-model="formData.ooh_sub_type" value="shop_sign" class="text-emerald-600" />
+                  <input type="radio" v-model="formData.ooh_sub_type" value="shop_sign" class="text-emerald-600 text-slate-800 dark:text-slate-100" />
                   <span>Shop Sign (Sewa Ruang Toko 1 Thn)</span>
                 </label>
               </div>
@@ -686,20 +686,20 @@ onMounted(() => {
               <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
                 <div>
                   <label class="block text-xs font-semibold mb-1">Biaya Sewa Toko 1 Thn (Rp) *</label>
-                  <input v-model.number="formData.shop_sign_rental_cost" type="number" placeholder="Rp" class="w-full px-3 py-2 text-xs bg-white dark:bg-slate-900 rounded-lg border border-slate-300 dark:border-slate-700 font-semibold tabular-nums" />
+                  <input v-model.number="formData.shop_sign_rental_cost" type="number" placeholder="Rp" class="w-full px-3 py-2 text-xs bg-white dark:bg-slate-900 rounded-lg border border-slate-300 dark:border-slate-700 font-semibold tabular-nums text-slate-800 dark:text-slate-100" />
                 </div>
                 <div>
                   <label class="block text-xs font-semibold mb-1">Mulai Sewa Toko</label>
-                  <input v-model="formData.shop_sign_start_date" type="date" class="w-full px-3 py-2 text-xs bg-white dark:bg-slate-900 rounded-lg border border-slate-300 dark:border-slate-700" />
+                  <input v-model="formData.shop_sign_start_date" type="date" class="w-full px-3 py-2 text-xs bg-white dark:bg-slate-900 rounded-lg border border-slate-300 dark:border-slate-700 text-slate-800 dark:text-slate-100" />
                 </div>
                 <div>
                   <label class="block text-xs font-semibold mb-1">Akhir Sewa Toko</label>
-                  <input v-model="formData.shop_sign_end_date" type="date" class="w-full px-3 py-2 text-xs bg-white dark:bg-slate-900 rounded-lg border border-slate-300 dark:border-slate-700" />
+                  <input v-model="formData.shop_sign_end_date" type="date" class="w-full px-3 py-2 text-xs bg-white dark:bg-slate-900 rounded-lg border border-slate-300 dark:border-slate-700 text-slate-800 dark:text-slate-100" />
                 </div>
               </div>
 
               <div class="flex items-center gap-2">
-                <input type="checkbox" id="tax_borne_by_store" v-model="formData.tax_borne_by_store" class="rounded text-emerald-600" />
+                <input type="checkbox" id="tax_borne_by_store" v-model="formData.tax_borne_by_store" class="rounded text-emerald-600 text-slate-800 dark:text-slate-100" />
                 <label for="tax_borne_by_store" class="text-xs font-medium text-slate-700 dark:text-slate-300 cursor-pointer">
                   Pajak reklame tahunan ditanggung oleh Toko (Klausul Perjanjian Standar)
                 </label>
@@ -714,7 +714,7 @@ onMounted(() => {
               type="text"
               required
               placeholder="Contoh: Jl. Ahmad Yani Simpang 4, Dekat Bandara"
-              class="w-full px-3 py-2 text-xs bg-white dark:bg-slate-800 rounded-lg border border-slate-300 dark:border-slate-700 focus:outline-none focus:ring-1 focus:ring-[#C8102E]"
+              class="w-full px-3 py-2 text-xs bg-white dark:bg-slate-800 rounded-lg border border-slate-300 dark:border-slate-700 focus:outline-none focus:ring-1 focus:ring-[#C8102E] text-slate-800 dark:text-slate-100"
             />
           </div>
 
@@ -724,7 +724,7 @@ onMounted(() => {
               v-model="formData.address"
               rows="2"
               placeholder="Alamat detail titik reklame"
-              class="w-full px-3 py-2 text-xs bg-white dark:bg-slate-800 rounded-lg border border-slate-300 dark:border-slate-700"
+              class="w-full px-3 py-2 text-xs bg-white dark:bg-slate-800 rounded-lg border border-slate-300 dark:border-slate-700 text-slate-800 dark:text-slate-100"
             ></textarea>
           </div>
 
@@ -745,41 +745,41 @@ onMounted(() => {
             </div>
             <div>
               <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Lebar (m)</label>
-              <input v-model.number="formData.width_m" type="number" step="0.1" placeholder="P" class="w-full px-3 py-2 text-xs bg-white dark:bg-slate-800 rounded-lg border border-slate-300 dark:border-slate-700 tabular-nums" />
+              <input v-model.number="formData.width_m" type="number" step="0.1" placeholder="P" class="w-full px-3 py-2 text-xs bg-white dark:bg-slate-800 rounded-lg border border-slate-300 dark:border-slate-700 tabular-nums text-slate-800 dark:text-slate-100" />
             </div>
             <div>
               <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Tinggi (m)</label>
-              <input v-model.number="formData.height_m" type="number" step="0.1" placeholder="L" class="w-full px-3 py-2 text-xs bg-white dark:bg-slate-800 rounded-lg border border-slate-300 dark:border-slate-700 tabular-nums" />
+              <input v-model.number="formData.height_m" type="number" step="0.1" placeholder="L" class="w-full px-3 py-2 text-xs bg-white dark:bg-slate-800 rounded-lg border border-slate-300 dark:border-slate-700 tabular-nums text-slate-800 dark:text-slate-100" />
             </div>
             <div>
               <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Jumlah Muka</label>
-              <input v-model.number="formData.side_count" type="number" min="1" max="4" class="w-full px-3 py-2 text-xs bg-white dark:bg-slate-800 rounded-lg border border-slate-300 dark:border-slate-700 tabular-nums" />
+              <input v-model.number="formData.side_count" type="number" min="1" max="4" class="w-full px-3 py-2 text-xs bg-white dark:bg-slate-800 rounded-lg border border-slate-300 dark:border-slate-700 tabular-nums text-slate-800 dark:text-slate-100" />
             </div>
           </div>
 
           <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
             <div>
               <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Mulai Kontrak</label>
-              <input v-model="formData.contract_start" type="date" class="w-full px-3 py-2 text-xs bg-white dark:bg-slate-800 rounded-lg border border-slate-300 dark:border-slate-700" />
+              <input v-model="formData.contract_start" type="date" class="w-full px-3 py-2 text-xs bg-white dark:bg-slate-800 rounded-lg border border-slate-300 dark:border-slate-700 text-slate-800 dark:text-slate-100" />
             </div>
             <div>
               <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Berakhir Kontrak</label>
-              <input v-model="formData.contract_end" type="date" class="w-full px-3 py-2 text-xs bg-white dark:bg-slate-800 rounded-lg border border-slate-300 dark:border-slate-700" />
+              <input v-model="formData.contract_end" type="date" class="w-full px-3 py-2 text-xs bg-white dark:bg-slate-800 rounded-lg border border-slate-300 dark:border-slate-700 text-slate-800 dark:text-slate-100" />
             </div>
             <div>
               <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Nomor PO</label>
-              <input v-model="formData.po_number" type="text" placeholder="PO-XXXX" class="w-full px-3 py-2 text-xs bg-white dark:bg-slate-800 rounded-lg border border-slate-300 dark:border-slate-700 font-mono" />
+              <input v-model="formData.po_number" type="text" placeholder="PO-XXXX" class="w-full px-3 py-2 text-xs bg-white dark:bg-slate-800 rounded-lg border border-slate-300 dark:border-slate-700 font-mono text-slate-800 dark:text-slate-100" />
             </div>
           </div>
 
           <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
             <div>
               <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Biaya Sewa / Bulan (Rp)</label>
-              <input v-model.number="formData.monthly_cost" type="number" placeholder="Rp" class="w-full px-3 py-2 text-xs bg-white dark:bg-slate-800 rounded-lg border border-slate-300 dark:border-slate-700 tabular-nums font-semibold" />
+              <input v-model.number="formData.monthly_cost" type="number" placeholder="Rp" class="w-full px-3 py-2 text-xs bg-white dark:bg-slate-800 rounded-lg border border-slate-300 dark:border-slate-700 tabular-nums font-semibold text-slate-800 dark:text-slate-100" />
             </div>
             <div>
               <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Total Nilai Kontrak (Rp)</label>
-              <input v-model.number="formData.total_cost" type="number" placeholder="Rp" class="w-full px-3 py-2 text-xs bg-white dark:bg-slate-800 rounded-lg border border-slate-300 dark:border-slate-700 tabular-nums font-semibold" />
+              <input v-model.number="formData.total_cost" type="number" placeholder="Rp" class="w-full px-3 py-2 text-xs bg-white dark:bg-slate-800 rounded-lg border border-slate-300 dark:border-slate-700 tabular-nums font-semibold text-slate-800 dark:text-slate-100" />
             </div>
             <div>
               <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Status Penempatan</label>
@@ -797,7 +797,7 @@ onMounted(() => {
             <button
               type="button"
               @click="showFormModal = false"
-              class="px-3.5 py-1.5 rounded-lg text-xs font-medium border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-50"
+              class="px-3.5 py-1.5 rounded-lg text-xs font-medium border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800"
             >
               Batal
             </button>
@@ -821,10 +821,10 @@ onMounted(() => {
       <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg w-full max-w-md shadow-xl p-5 space-y-4">
         <div class="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800">
           <div>
-            <span class="text-[11px] font-semibold text-slate-500 uppercase tracking-wider">Unggah Berkas OOH</span>
+            <span class="text-[11px] font-semibold text-slate-500 uppercase tracking-wider dark:text-slate-400">Unggah Berkas OOH</span>
             <h3 class="text-sm font-semibold text-slate-900 dark:text-slate-100 font-mono">{{ targetOoh.ooh_code }}</h3>
           </div>
-          <button @click="showUploadModal = false" class="text-slate-400 hover:text-slate-600 cursor-pointer">
+          <button @click="showUploadModal = false" class="text-slate-400 hover:text-slate-600 cursor-pointer dark:hover:text-white">
             <X class="w-4 h-4" />
           </button>
         </div>
@@ -851,7 +851,7 @@ onMounted(() => {
               type="file"
               required
               @change="handleFileSelect"
-              class="w-full text-xs text-slate-500 file:mr-3 file:py-1.5 file:px-3 file:rounded-md file:border-0 file:text-xs file:font-medium file:bg-[#C8102E] file:text-white hover:file:bg-red-700 cursor-pointer"
+              class="w-full text-xs text-slate-500 file:mr-3 file:py-1.5 file:px-3 file:rounded-md file:border-0 file:text-xs file:font-medium file:bg-[#C8102E] file:text-white hover:file:bg-red-700 cursor-pointer dark:text-slate-400"
             />
           </div>
 
@@ -869,7 +869,7 @@ onMounted(() => {
             <button
               type="button"
               @click="showUploadModal = false"
-              class="px-3.5 py-1.5 rounded-lg text-xs font-medium border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-50"
+              class="px-3.5 py-1.5 rounded-lg text-xs font-medium border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800"
             >
               Batal
             </button>
@@ -893,10 +893,10 @@ onMounted(() => {
       <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg w-full max-w-md shadow-xl p-5 space-y-4">
         <div class="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800">
           <div>
-            <span class="text-[11px] font-semibold text-slate-500 uppercase tracking-wider">Inspeksi Lapangan</span>
+            <span class="text-[11px] font-semibold text-slate-500 uppercase tracking-wider dark:text-slate-400">Inspeksi Lapangan</span>
             <h3 class="text-sm font-semibold text-slate-900 dark:text-slate-100 font-mono">{{ targetOoh.ooh_code }}</h3>
           </div>
-          <button @click="showInspectionModal = false" class="text-slate-400 hover:text-slate-600 cursor-pointer">
+          <button @click="showInspectionModal = false" class="text-slate-400 hover:text-slate-600 cursor-pointer dark:hover:text-white">
             <X class="w-4 h-4" />
           </button>
         </div>
@@ -939,7 +939,7 @@ onMounted(() => {
             <button
               type="button"
               @click="showInspectionModal = false"
-              class="px-3.5 py-1.5 rounded-lg text-xs font-medium border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-50"
+              class="px-3.5 py-1.5 rounded-lg text-xs font-medium border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800"
             >
               Batal
             </button>

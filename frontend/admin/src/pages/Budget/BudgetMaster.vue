@@ -318,7 +318,7 @@ const filteredPrograms = computed(() => {
               v-model="categorySearch"
               type="text"
               placeholder="Cari sub divisi..."
-              class="w-full pl-8 pr-3 py-1.5 text-xs rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-1 focus:ring-[#C8102E]"
+              class="w-full pl-8 pr-3 py-1.5 text-xs rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-1 focus:ring-[#C8102E] dark:placeholder-slate-500"
             />
           </div>
           <select
@@ -391,7 +391,7 @@ const filteredPrograms = computed(() => {
                   <div class="inline-flex items-center gap-1">
                     <button
                       @click="openCategoryModal(cat)"
-                      class="p-1.5 text-slate-500 hover:text-slate-900 dark:hover:text-white rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+                      class="p-1.5 text-slate-500 hover:text-slate-900 dark:hover:text-white rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors dark:text-slate-400"
                       title="Edit Sub Divisi"
                     >
                       <Edit2 class="w-4 h-4" />
@@ -428,7 +428,7 @@ const filteredPrograms = computed(() => {
               v-model="programSearch"
               type="text"
               placeholder="Cari program kerja / PIC..."
-              class="w-full pl-9 pr-3 py-1.5 text-sm rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-red-500"
+              class="w-full pl-9 pr-3 py-1.5 text-sm rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-red-500 dark:placeholder-slate-500"
             />
           </div>
           <select
@@ -478,11 +478,11 @@ const filteredPrograms = computed(() => {
                     <span class="px-1.5 py-0.5 text-xs font-mono rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
                       {{ prog.subcategory_id }}
                     </span>
-                    <span class="text-xs text-slate-500">{{ prog.subcategory?.subcategory_name }}</span>
+                    <span class="text-xs text-slate-500 dark:text-slate-400">{{ prog.subcategory?.subcategory_name }}</span>
                   </div>
                 </td>
                 <td class="py-3 px-4 text-slate-700 dark:text-slate-300 font-medium text-xs">{{ prog.pic || '-' }}</td>
-                <td class="py-3 px-4 text-slate-500 text-xs max-w-xs truncate">{{ prog.description || '-' }}</td>
+                <td class="py-3 px-4 text-slate-500 text-xs max-w-xs truncate dark:text-slate-400">{{ prog.description || '-' }}</td>
                 <td class="py-3 px-4 text-center">
                   <span
                     :class="[
@@ -499,7 +499,7 @@ const filteredPrograms = computed(() => {
                   <div class="inline-flex items-center gap-1">
                     <button
                       @click="openProgramModal(prog)"
-                      class="p-1.5 text-slate-500 hover:text-slate-900 dark:hover:text-white rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+                      class="p-1.5 text-slate-500 hover:text-slate-900 dark:hover:text-white rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors dark:text-slate-400"
                       title="Edit Program"
                     >
                       <Edit2 class="w-4 h-4" />
@@ -588,7 +588,7 @@ const filteredPrograms = computed(() => {
             <button
               type="button"
               @click="showCategoryModal = false"
-              class="px-4 py-2 text-sm font-medium rounded-lg border border-slate-200 dark:border-slate-700 text-slate-600 hover:bg-slate-50 transition-colors"
+              class="px-4 py-2 text-sm font-medium rounded-lg border border-slate-200 dark:border-slate-700 text-slate-600 hover:bg-slate-50 transition-colors dark:hover:bg-slate-800 dark:text-slate-300"
             >
               Batal
             </button>
@@ -689,7 +689,7 @@ const filteredPrograms = computed(() => {
             <button
               type="button"
               @click="showProgramModal = false"
-              class="px-4 py-2 text-sm font-medium rounded-lg border border-slate-200 dark:border-slate-700 text-slate-600 hover:bg-slate-50 transition-colors"
+              class="px-4 py-2 text-sm font-medium rounded-lg border border-slate-200 dark:border-slate-700 text-slate-600 hover:bg-slate-50 transition-colors dark:hover:bg-slate-800 dark:text-slate-300"
             >
               Batal
             </button>
@@ -721,7 +721,7 @@ const filteredPrograms = computed(() => {
           <button
             type="button"
             @click="showDeleteModal = false"
-            class="px-3.5 py-1.5 text-xs font-medium rounded-lg border border-slate-200 dark:border-slate-700 text-slate-600 hover:bg-slate-50 transition-colors shadow-2xs cursor-pointer"
+            class="px-3.5 py-1.5 text-xs font-medium rounded-lg border border-slate-200 dark:border-slate-700 text-slate-600 hover:bg-slate-50 transition-colors shadow-2xs cursor-pointer dark:hover:bg-slate-800 dark:text-slate-300"
           >
             Batal
           </button>

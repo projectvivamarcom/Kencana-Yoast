@@ -159,7 +159,7 @@ const schemaPreview = computed(() => {
                       type="checkbox"
                       :checked="setting.value === '1' || setting.value === 'true'"
                       @change="emit('update', setting.key, ($event.target as HTMLInputElement).checked ? '1' : '0')"
-                      class="sr-only peer"
+                      class="sr-only peer text-slate-800 dark:text-slate-100"
                     />
                     <div class="w-10 h-5 bg-gray-200 dark:bg-slate-700 rounded-full peer peer-checked:bg-[#2271b1] peer-focus:ring-2 peer-focus:ring-[#2271b1]/20 after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:after:translate-x-5"></div>
                   </div>

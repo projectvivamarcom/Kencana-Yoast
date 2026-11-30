@@ -373,7 +373,7 @@ onMounted(() => {
         <!-- Error Alert -->
         <div 
           v-if="errorMessage" 
-          class="p-3 rounded-lg bg-red-50 border border-red-200 text-red-700 text-xs flex items-start gap-2.5 animate-shake"
+          class="p-3 rounded-lg bg-red-50 border border-red-200 text-red-700 text-xs flex items-start gap-2.5 animate-shake dark:bg-red-950/40 dark:border-red-900/60 dark:text-red-300"
         >
           <AlertCircle class="w-4 h-4 text-[#C8102E] shrink-0 mt-0.5" />
           <span class="font-medium leading-relaxed">{{ errorMessage }}</span>
@@ -539,7 +539,7 @@ onMounted(() => {
                     type="checkbox" 
                     :value="p.id" 
                     v-model="selectedPermissionIds"
-                    class="mt-0.5 rounded text-[#C8102E] focus:ring-[#C8102E] border-slate-300"
+                    class="mt-0.5 rounded text-[#C8102E] focus:ring-[#C8102E] border-slate-300 bg-white dark:bg-slate-800 dark:border-slate-700 text-slate-800 dark:text-slate-100"
                   />
                   <div class="min-w-0 flex-1">
                     <span class="text-xs font-semibold text-slate-800 dark:text-slate-100 block">

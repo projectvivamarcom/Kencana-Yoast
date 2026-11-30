@@ -35,18 +35,18 @@ const emit = defineEmits<{
                 <span>{{ art.title }}</span>
               </div>
             </td>
-            <td class="px-4 py-3 text-gray-700">
+            <td class="px-4 py-3 text-gray-700 dark:text-slate-300">
               <span class="bg-gray-100 dark:bg-slate-800 text-gray-700 dark:text-slate-300 px-2 py-0.5 rounded text-[11px] font-medium border border-gray-200 dark:border-slate-700">
                 {{ art.category }}
               </span>
             </td>
-            <td class="px-4 py-3 text-gray-600">
+            <td class="px-4 py-3 text-gray-600 dark:text-slate-300">
               {{ art.author }}
             </td>
             <td class="px-4 py-3 text-center">
               <ScoreBadge :score="art.seoScore" size="sm" />
             </td>
-            <td class="px-4 py-3 text-center font-mono text-gray-600">
+            <td class="px-4 py-3 text-center font-mono text-gray-600 dark:text-slate-300">
               {{ art.views.toLocaleString() }}
             </td>
             <td class="px-4 py-3 text-center">

@@ -200,7 +200,7 @@ const typeChartOptions = {
           </div>
         </div>
 
-        <div class="mt-5 pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs text-slate-500">
+        <div class="mt-5 pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
           <span class="flex items-center gap-1.5 font-medium">
             <i class="pi pi-phone text-slate-400" />
             Hotline Halo KENCANA: 0811-3115-8000

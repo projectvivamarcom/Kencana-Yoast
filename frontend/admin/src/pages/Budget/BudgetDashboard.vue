@@ -1014,7 +1014,7 @@ async function exportDashboardToExcel() {
                 <i class="pi pi-wallet text-slate-600 dark:text-slate-300 text-sm" />
               </div>
             </div>
-            <div class="pt-2 border-t border-slate-100 dark:border-slate-800 text-xs text-slate-500 tabular-nums">
+            <div class="pt-2 border-t border-slate-100 dark:border-slate-800 text-xs text-slate-500 tabular-nums dark:text-slate-400">
               Pagu {{ selectedYear }} &middot; {{ formatCurrency(dashboardData?.kpis.budget_annual) }}
             </div>
           </div>
@@ -1037,7 +1037,7 @@ async function exportDashboardToExcel() {
                 <i class="pi pi-check-circle text-slate-600 dark:text-slate-300 text-sm" />
               </div>
             </div>
-            <div class="pt-2 border-t border-slate-100 dark:border-slate-800 text-xs text-slate-500 tabular-nums">
+            <div class="pt-2 border-t border-slate-100 dark:border-slate-800 text-xs text-slate-500 tabular-nums dark:text-slate-400">
               {{ selectedBasis === 'invoice' ? 'Invoice Disetujui' : 'Kas Keluar' }} &middot; {{ formatCurrency(dashboardData?.kpis.realization) }}
             </div>
           </div>
@@ -1090,7 +1090,7 @@ async function exportDashboardToExcel() {
                 <i class="pi pi-chart-pie text-slate-600 dark:text-slate-300 text-sm" />
               </div>
             </div>
-            <div class="pt-2 border-t border-slate-100 dark:border-slate-800 text-xs text-slate-500 tabular-nums">
+            <div class="pt-2 border-t border-slate-100 dark:border-slate-800 text-xs text-slate-500 tabular-nums dark:text-slate-400">
               Dari disetujui &middot; {{ formatCurrency(dashboardData?.kpis.remaining_budget) }}
             </div>
           </div>
@@ -1115,7 +1115,7 @@ async function exportDashboardToExcel() {
                 <i class="pi pi-sliders-h text-slate-600 dark:text-slate-300 text-sm" />
               </div>
             </div>
-            <div class="pt-2 border-t border-slate-100 dark:border-slate-800 text-xs text-slate-500 tabular-nums">
+            <div class="pt-2 border-t border-slate-100 dark:border-slate-800 text-xs text-slate-500 tabular-nums dark:text-slate-400">
               Realisasi - Rencana &middot; {{ formatCurrency(dashboardData?.kpis.variance_vs_plan) }}
             </div>
           </div>
@@ -1136,7 +1136,7 @@ async function exportDashboardToExcel() {
                 <i class="pi pi-file-check text-slate-600 dark:text-slate-300 text-sm" />
               </div>
             </div>
-            <div class="pt-2 border-t border-slate-100 dark:border-slate-800 text-xs text-slate-500 tabular-nums">
+            <div class="pt-2 border-t border-slate-100 dark:border-slate-800 text-xs text-slate-500 tabular-nums dark:text-slate-400">
               Invoice belum lunas &middot; {{ formatCurrency(dashboardData?.kpis.outstanding_invoice) }}
             </div>
           </div>
@@ -1165,7 +1165,7 @@ async function exportDashboardToExcel() {
               optionLabel="label"
               optionValue="value"
               size="small"
-              class="w-full sm:w-44"
+              class="w-full sm:w-44 text-slate-800 dark:text-slate-100"
             />
             <Select
               v-model="selectedBasis"
@@ -1173,7 +1173,7 @@ async function exportDashboardToExcel() {
               optionLabel="label"
               optionValue="value"
               size="small"
-              class="w-full sm:w-52"
+              class="w-full sm:w-52 text-slate-800 dark:text-slate-100"
             />
             <Select
               v-model="selectedCategory"
@@ -1181,7 +1181,7 @@ async function exportDashboardToExcel() {
               optionLabel="label"
               optionValue="value"
               size="small"
-              class="w-full sm:w-48"
+              class="w-full sm:w-48 text-slate-800 dark:text-slate-100"
             />
           </div>
 
@@ -1231,7 +1231,7 @@ async function exportDashboardToExcel() {
                 <div class="text-xs font-medium text-slate-900 dark:text-white line-clamp-1" :title="prg.program_name">
                   {{ prg.program_name }}
                 </div>
-                <div class="text-[11px] text-slate-500 line-clamp-1">
+                <div class="text-[11px] text-slate-500 line-clamp-1 dark:text-slate-400">
                   {{ prg.category_name }} &rsaquo; {{ prg.subcategory_name }}
                 </div>
                 <div class="pt-2 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs">
@@ -1292,11 +1292,11 @@ async function exportDashboardToExcel() {
               </div>
             </div>
             <div class="flex items-center gap-4 text-xs font-normal">
-              <span class="flex items-center gap-1.5 text-slate-500">
+              <span class="flex items-center gap-1.5 text-slate-500 dark:text-slate-400">
                 <span class="w-3 h-3 rounded bg-slate-300 dark:bg-slate-700 inline-block"></span>
                 Rencana
               </span>
-              <span class="flex items-center gap-1.5 text-slate-500">
+              <span class="flex items-center gap-1.5 text-slate-500 dark:text-slate-400">
                 <span class="w-3 h-3 rounded bg-[#C8102E] inline-block"></span>
                 Realisasi
               </span>
@@ -1406,7 +1406,7 @@ async function exportDashboardToExcel() {
         <div class="overflow-x-auto border border-slate-200 dark:border-slate-800 rounded-md">
           <table class="w-full text-left border-collapse text-xs">
             <thead>
-              <tr class="bg-slate-50 dark:bg-slate-800/70 border-b border-slate-200 dark:border-slate-800 text-[11px] uppercase tracking-wider text-slate-500">
+              <tr class="bg-slate-50 dark:bg-slate-800/70 border-b border-slate-200 dark:border-slate-800 text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400">
                 <th class="py-2.5 px-4 font-medium">Struktur / Nama Program</th>
                 <th class="py-2.5 px-4 font-medium">PIC</th>
                 <th class="py-2.5 px-4 text-right font-medium">Budget Disetujui</th>
@@ -1518,11 +1518,11 @@ async function exportDashboardToExcel() {
       :style="{ width: '64rem', maxWidth: '95vw' }"
     >
       <div class="space-y-4">
-        <div v-if="programDetailData" class="text-xs text-slate-500">
+        <div v-if="programDetailData" class="text-xs text-slate-500 dark:text-slate-400">
           {{ programDetailData.sub }}<template v-if="programDetailData.div"> &middot; {{ programDetailData.div }}</template> &middot; Tahun {{ programDetailData.year }}
         </div>
 
-        <div v-if="programDetailLoading" class="py-10 text-center text-xs text-slate-500">
+        <div v-if="programDetailLoading" class="py-10 text-center text-xs text-slate-500 dark:text-slate-400">
           Memuat detail program...
         </div>
         <Message v-else-if="programDetailError" severity="error">
@@ -1533,31 +1533,31 @@ async function exportDashboardToExcel() {
           <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
             <Card>
               <template #content>
-                <div class="text-[11px] text-slate-500">Budget {{ programDetailData.year }}</div>
+                <div class="text-[11px] text-slate-500 dark:text-slate-400">Budget {{ programDetailData.year }}</div>
                 <div class="text-sm font-semibold text-slate-900 dark:text-white mt-0.5 tabular-nums">{{ formatCurrency(programDetailTotals.budget) }}</div>
               </template>
             </Card>
             <Card>
               <template #content>
-                <div class="text-[11px] text-slate-500">Nominal Disetujui</div>
+                <div class="text-[11px] text-slate-500 dark:text-slate-400">Nominal Disetujui</div>
                 <div class="text-sm font-semibold text-slate-900 dark:text-white mt-0.5 tabular-nums">{{ formatCurrency(programDetailTotals.approved) }}</div>
               </template>
             </Card>
             <Card>
               <template #content>
-                <div class="text-[11px] text-slate-500">Nominal Terbayar</div>
+                <div class="text-[11px] text-slate-500 dark:text-slate-400">Nominal Terbayar</div>
                 <div class="text-sm font-semibold text-slate-900 dark:text-white mt-0.5 tabular-nums">{{ formatCurrency(programDetailTotals.payable) }}</div>
               </template>
             </Card>
             <Card>
               <template #content>
-                <div class="text-[11px] text-slate-500">Sudah Dibayar</div>
+                <div class="text-[11px] text-slate-500 dark:text-slate-400">Sudah Dibayar</div>
                 <div class="text-sm font-semibold text-slate-900 dark:text-white mt-0.5 tabular-nums">{{ formatCurrency(programDetailTotals.paid) }}</div>
               </template>
             </Card>
             <Card class="col-span-2 sm:col-span-1">
               <template #content>
-                <div class="text-[11px] text-slate-500">Sisa Tagihan</div>
+                <div class="text-[11px] text-slate-500 dark:text-slate-400">Sisa Tagihan</div>
                 <div class="text-sm font-semibold mt-0.5 tabular-nums" :class="programDetailTotals.remaining > 0 ? 'text-[#C8102E] dark:text-red-400' : 'text-slate-900 dark:text-white'">{{ formatCurrency(programDetailTotals.remaining) }}</div>
               </template>
             </Card>
@@ -1594,7 +1594,7 @@ async function exportDashboardToExcel() {
               <Column header="Kegiatan">
                 <template #body="{ data }">
                   <div class="font-medium text-slate-800 dark:text-slate-200">{{ data.kegiatan }}</div>
-                  <div v-if="data.benefit" class="text-[11px] text-slate-500">{{ data.benefit }}</div>
+                  <div v-if="data.benefit" class="text-[11px] text-slate-500 dark:text-slate-400">{{ data.benefit }}</div>
                   <div class="text-[11px] text-slate-400 mt-0.5">
                     Pembayaran:
                     <template v-if="data.bayar.length">

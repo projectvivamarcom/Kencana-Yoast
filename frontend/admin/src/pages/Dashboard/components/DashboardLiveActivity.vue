@@ -244,7 +244,7 @@ function openWhatsApp(est: any) {
               </Column>
               <Column field="created_at" header="Tanggal">
                 <template #body="{ data }">
-                  <span class="text-slate-500">{{ formatDate(data.created_at) }}</span>
+                  <span class="text-slate-500 dark:text-slate-400">{{ formatDate(data.created_at) }}</span>
                 </template>
               </Column>
               <Column header="Aksi" :pt="{ columnHeaderContent: { class: 'justify-end' } }" class="text-right">
@@ -260,7 +260,7 @@ function openWhatsApp(est: any) {
                 </template>
               </Column>
             </DataTable>
-            <div class="pt-3 flex items-center justify-between text-xs text-slate-500">
+            <div class="pt-3 flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
               <span>Menampilkan artikel edukasi terbaru</span>
               <Button label="Lihat Semua Artikel" icon="pi pi-arrow-right" iconPos="right" size="small" text @click="router.push('/posts')" />
             </div>
@@ -296,7 +296,7 @@ function openWhatsApp(est: any) {
               </Column>
               <Column field="created_at" header="Tanggal Rilis">
                 <template #body="{ data }">
-                  <span class="text-slate-500">{{ formatDate(data.created_at) }}</span>
+                  <span class="text-slate-500 dark:text-slate-400">{{ formatDate(data.created_at) }}</span>
                 </template>
               </Column>
               <Column header="Aksi" :pt="{ columnHeaderContent: { class: 'justify-end' } }" class="text-right">
@@ -305,7 +305,7 @@ function openWhatsApp(est: any) {
                 </template>
               </Column>
             </DataTable>
-            <div class="pt-3 flex items-center justify-between text-xs text-slate-500">
+            <div class="pt-3 flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
               <span>Menampilkan produk katalog pilihan Kencana</span>
               <Button label="Kelola Semua Produk SNI" icon="pi pi-arrow-right" iconPos="right" size="small" text @click="router.push('/products')" />
             </div>
@@ -340,7 +340,7 @@ function openWhatsApp(est: any) {
               </Column>
               <Column field="created_at" header="Tanggal Lamar">
                 <template #body="{ data }">
-                  <span class="text-slate-500">{{ formatDate(data.created_at) }}</span>
+                  <span class="text-slate-500 dark:text-slate-400">{{ formatDate(data.created_at) }}</span>
                 </template>
               </Column>
               <Column header="Aksi" :pt="{ columnHeaderContent: { class: 'justify-end' } }" class="text-right">
@@ -356,7 +356,7 @@ function openWhatsApp(est: any) {
                 </template>
               </Column>
             </DataTable>
-            <div class="pt-3 flex items-center justify-between text-xs text-slate-500">
+            <div class="pt-3 flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
               <span>Total {{ totalApplications ?? recentApplications.length }} berkas lamaran tersimpan</span>
               <Button label="Kelola Semua Pelamar" icon="pi pi-arrow-right" iconPos="right" size="small" text @click="router.push('/careers?tab=applicants')" />
             </div>
@@ -396,7 +396,7 @@ function openWhatsApp(est: any) {
               </Column>
               <Column field="created_at" header="Tanggal Dibuat">
                 <template #body="{ data }">
-                  <span class="text-slate-500">{{ formatDate(data.created_at) }}</span>
+                  <span class="text-slate-500 dark:text-slate-400">{{ formatDate(data.created_at) }}</span>
                 </template>
               </Column>
               <Column header="Aksi" :pt="{ columnHeaderContent: { class: 'justify-end' } }" class="text-right">
@@ -412,7 +412,7 @@ function openWhatsApp(est: any) {
                 </template>
               </Column>
             </DataTable>
-            <div class="pt-3 flex items-center justify-between text-xs text-slate-500">
+            <div class="pt-3 flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
               <span>Menampilkan lowongan karir aktif Kencana</span>
               <Button label="Kelola Semua Lowongan" icon="pi pi-arrow-right" iconPos="right" size="small" text @click="router.push('/careers?tab=jobs')" />
             </div>
@@ -440,7 +440,7 @@ function openWhatsApp(est: any) {
                   <div class="font-medium text-slate-900 dark:text-white capitalize">
                     {{ data.inputs?.client_name || data.user?.name || 'Tamu Website' }}
                   </div>
-                  <div class="text-[11px] text-slate-500 font-mono mt-0.5">
+                  <div class="text-[11px] text-slate-500 font-mono mt-0.5 dark:text-slate-400">
                     {{ data.inputs?.client_phone || data.user?.phone || 'Tanpa nomor telepon' }}
                   </div>
                 </template>
@@ -453,7 +453,7 @@ function openWhatsApp(est: any) {
                       :severity="typeMap[data.calculation_type]?.severity || 'secondary'"
                       class="!text-[10px]"
                     />
-                    <span v-if="data.inputs?.roofType" class="text-[10px] text-slate-500">
+                    <span v-if="data.inputs?.roofType" class="text-[10px] text-slate-500 dark:text-slate-400">
                       ({{ data.inputs.roofType }})
                     </span>
                   </div>
@@ -486,7 +486,7 @@ function openWhatsApp(est: any) {
               </Column>
               <Column field="created_at" header="Tanggal">
                 <template #body="{ data }">
-                  <span class="text-slate-500 whitespace-nowrap">{{ formatDate(data.created_at) }}</span>
+                  <span class="text-slate-500 whitespace-nowrap dark:text-slate-400">{{ formatDate(data.created_at) }}</span>
                 </template>
               </Column>
               <Column header="Aksi" :pt="{ columnHeaderContent: { class: 'justify-end' } }" class="text-right">
@@ -514,7 +514,7 @@ function openWhatsApp(est: any) {
                 </template>
               </Column>
             </DataTable>
-            <div class="pt-3 flex items-center justify-between text-xs text-slate-500">
+            <div class="pt-3 flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
               <span>Menampilkan data estimasi &amp; leads kalkulator Kencana terbaru</span>
               <Button label="Kelola Semua Estimasi & Leads" icon="pi pi-arrow-right" iconPos="right" size="small" text @click="router.push('/estimations')" />
             </div>

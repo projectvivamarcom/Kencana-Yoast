@@ -80,9 +80,9 @@ const addNewCategory = () => {
       class="flex items-center justify-between px-3.5 py-2.5 bg-white dark:bg-slate-900 border-b border-[#c3c4c7] dark:border-slate-800 cursor-pointer select-none"
     >
       <span class="font-semibold text-[13px] text-[#1d2327] dark:text-slate-100">Categories</span>
-      <button type="button" class="text-gray-500 hover:text-gray-800">
-        <ChevronUp v-if="isOpen" class="w-4 h-4 text-[#50575e]" />
-        <ChevronDown v-else class="w-4 h-4 text-[#50575e]" />
+      <button type="button" class="text-gray-500 hover:text-gray-800 dark:text-slate-400 dark:hover:text-white">
+        <ChevronUp v-if="isOpen" class="w-4 h-4 text-[#50575e] dark:text-slate-300" />
+        <ChevronDown v-else class="w-4 h-4 text-[#50575e] dark:text-slate-300" />
       </button>
     </div>
 
@@ -120,7 +120,7 @@ const addNewCategory = () => {
             :id="`cat-${cat.id}`"
             :checked="selectedCategories.includes(cat.name)"
             @change="toggleCategory(cat.name)"
-            class="rounded-xs border-[#8c8f94] text-[#2271b1] focus:ring-0 w-4 h-4 cursor-pointer"
+            class="rounded-xs border-[#8c8f94] text-[#2271b1] focus:ring-0 w-4 h-4 cursor-pointer bg-white dark:bg-slate-800 dark:border-slate-700 text-slate-800 dark:text-slate-100"
           />
           <label :for="`cat-${cat.id}`" class="cursor-pointer select-none text-[13px] flex-1 leading-snug">
             {{ cat.name }}
@@ -138,23 +138,23 @@ const addNewCategory = () => {
           <span>+ + Add New Category</span>
         </button>
 
-        <div v-if="showAddCategory" class="mt-2.5 space-y-2.5 p-3 bg-[#f6f7f7] border border-[#dcdcde] rounded-[3px]">
+        <div v-if="showAddCategory" class="mt-2.5 space-y-2.5 p-3 bg-[#f6f7f7] border border-[#dcdcde] rounded-[3px] dark:bg-slate-800/60">
           <div>
-            <label class="block text-xs font-medium text-[#1d2327] mb-1">New Category Name</label>
+            <label class="block text-xs font-medium text-[#1d2327] mb-1 dark:text-white">New Category Name</label>
             <input
               type="text"
               v-model="newCategoryName"
               placeholder="e.g. Inovasi Material"
-              class="w-full border border-[#8c8f94] rounded-[3px] px-2 py-1 text-xs bg-white text-[#2c3338] outline-none focus:border-[#2271b1]"
+              class="w-full border border-[#8c8f94] rounded-[3px] px-2 py-1 text-xs bg-white text-[#2c3338] outline-none focus:border-[#2271b1] dark:bg-slate-800 dark:border-slate-700 dark:text-slate-100 text-slate-800 dark:text-slate-100"
               @keyup.enter="addNewCategory"
             />
           </div>
 
           <div>
-            <label class="block text-xs font-medium text-[#1d2327] mb-1">Parent Category</label>
+            <label class="block text-xs font-medium text-[#1d2327] mb-1 dark:text-white">Parent Category</label>
             <select
               v-model="newCategoryParent"
-              class="w-full border border-[#8c8f94] rounded-[3px] px-2 py-1 text-xs bg-white text-[#2c3338] outline-none focus:border-[#2271b1]"
+              class="w-full border border-[#8c8f94] rounded-[3px] px-2 py-1 text-xs bg-white text-[#2c3338] outline-none focus:border-[#2271b1] dark:bg-slate-800 dark:border-slate-700 dark:text-slate-100 text-slate-800 dark:text-slate-100"
             >
               <option :value="null">— Parent Category —</option>
               <option v-for="c in postStore.categories" :key="c.id" :value="c.id">
@@ -166,7 +166,7 @@ const addNewCategory = () => {
           <button
             type="button"
             @click="addNewCategory"
-            class="bg-[#f6f7f7] hover:bg-[#f0f0f1] text-[#2271b1] border border-[#2271b1] text-xs px-3 py-1 rounded-[3px] cursor-pointer"
+            class="bg-[#f6f7f7] hover:bg-[#f0f0f1] text-[#2271b1] border border-[#2271b1] text-xs px-3 py-1 rounded-[3px] cursor-pointer dark:bg-slate-800/60 dark:hover:bg-slate-800"
           >
             Add New Category
           </button>

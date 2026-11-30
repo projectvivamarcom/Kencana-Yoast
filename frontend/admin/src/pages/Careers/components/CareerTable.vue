@@ -98,7 +98,7 @@ function getStatusBadge(job: JobPosting) {
             </td>
 
             <!-- Applicants -->
-            <td class="px-4 py-3.5 text-center font-mono font-semibold text-slate-900">
+            <td class="px-4 py-3.5 text-center font-mono font-semibold text-slate-900 dark:text-white">
               <span 
                 @click.stop="emit('view-applicants', job)"
                 class="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 hover:bg-red-50 dark:hover:bg-red-950/40 hover:text-red-700 dark:hover:text-red-400 text-slate-800 dark:text-slate-200 text-[11px] cursor-pointer transition-colors"
@@ -180,7 +180,7 @@ function getStatusBadge(job: JobPosting) {
           <tr v-if="jobs.length === 0">
             <td colspan="9" class="px-5 py-14 text-center text-slate-400">
               <div class="space-y-1.5">
-                <p class="font-semibold text-slate-700 text-sm">Tidak ada lowongan yang sesuai</p>
+                <p class="font-semibold text-slate-700 text-sm dark:text-slate-300">Tidak ada lowongan yang sesuai</p>
                 <p class="text-xs text-slate-400">Silakan ubah filter pencarian atau buat lowongan pekerjaan baru.</p>
               </div>
             </td>

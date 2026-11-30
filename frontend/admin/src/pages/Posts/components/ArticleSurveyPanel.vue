@@ -234,13 +234,13 @@ const exportCsv = () => {
           <span v-if="selectedArticleSlug" class="font-semibold text-blue-700 dark:text-blue-300 bg-blue-50 dark:bg-blue-950/40 px-2.5 py-0.5 rounded-full border border-blue-200 dark:border-blue-800/60">
             Artikel: {{ selectedArticleTitle || selectedArticleSlug }}
           </span>
-          <span v-if="selectedPurpose !== 'all'" class="font-semibold text-amber-700 bg-amber-50 px-2.5 py-0.5 rounded-full border border-amber-200">
+          <span v-if="selectedPurpose !== 'all'" class="font-semibold text-amber-700 bg-amber-50 px-2.5 py-0.5 rounded-full border border-amber-200 dark:bg-amber-950/40 dark:border-amber-900/60 dark:text-amber-300">
             Q1: {{ selectedPurpose }}
           </span>
-          <span v-if="selectedRelevance !== 'all'" class="font-semibold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">
+          <span v-if="selectedRelevance !== 'all'" class="font-semibold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200 dark:bg-emerald-950/40 dark:border-emerald-900/60 dark:text-emerald-300">
             Q2: {{ selectedRelevance }}
           </span>
-          <span v-if="selectedOption !== 'all'" class="font-semibold text-[#E3000F] bg-rose-50 px-2.5 py-0.5 rounded-full border border-rose-200">
+          <span v-if="selectedOption !== 'all'" class="font-semibold text-[#E3000F] bg-rose-50 px-2.5 py-0.5 rounded-full border border-rose-200 dark:bg-red-950/40 dark:border-red-900/60">
             Q3: {{ selectedOption }}
           </span>
         </div>
@@ -504,7 +504,7 @@ const exportCsv = () => {
                     :href="getArticleUrl(row.article_slug)"
                     target="_blank"
                     rel="noopener"
-                    class="text-slate-500 hover:text-slate-800 dark:hover:text-slate-200 inline-flex items-center gap-0.5"
+                    class="text-slate-500 hover:text-slate-800 dark:hover:text-slate-200 inline-flex items-center gap-0.5 dark:text-slate-400"
                   >
                     <span>Lihat</span>
                     <ExternalLink class="w-3 h-3" />

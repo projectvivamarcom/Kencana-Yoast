@@ -125,18 +125,18 @@ function openEvent(evt: EventV2) {
 
       <template #filters>
         <div class="flex flex-wrap items-center gap-2.5 text-xs">
-          <select v-model="filterArea" class="corp-select">
+          <select v-model="filterArea" class="corp-select text-slate-800 dark:text-slate-100">
             <option value="">Nasional (Barat &amp; Timur)</option>
             <option value="Indonesia Barat">Indonesia Barat (Staff 1)</option>
             <option value="Indonesia Timur">Indonesia Timur (Staff 2)</option>
           </select>
-          <select v-model="filterFormat" class="corp-select">
+          <select v-model="filterFormat" class="corp-select text-slate-800 dark:text-slate-100">
             <option value="">Semua Format</option>
             <option value="Hadir Staff">Hadir Staff</option>
             <option value="Event Kit">Event Kit</option>
           </select>
           <label class="inline-flex items-center gap-1.5 px-3 py-2 rounded-md border border-[#E0E5EB] dark:border-slate-700 cursor-pointer">
-            <input v-model="approvedOnly" type="checkbox" class="accent-[#203B5B]" />
+            <input v-model="approvedOnly" type="checkbox" class="accent-[#203B5B] text-slate-800 dark:text-slate-100" />
             <span>Hanya Approved+</span>
           </label>
         </div>
@@ -153,7 +153,7 @@ function openEvent(evt: EventV2) {
         <div class="flex items-center gap-4 text-[11px] text-[#64748B]">
           <span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-[#203B5B]"></span> Barat (Staff 1)</span>
           <span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-[#E05A1E]"></span> Timur (Staff 2)</span>
-          <span class="inline-flex items-center gap-1 text-amber-700 font-semibold"><AlertTriangle class="w-3.5 h-3.5" /> Bentrok Area</span>
+          <span class="inline-flex items-center gap-1 text-amber-700 font-semibold dark:text-amber-300"><AlertTriangle class="w-3.5 h-3.5" /> Bentrok Area</span>
         </div>
       </div>
 
@@ -175,7 +175,7 @@ function openEvent(evt: EventV2) {
         >
           <div v-if="cell.day" class="flex items-center justify-between mb-1">
             <span class="font-semibold text-[#263445] dark:text-slate-300 tabular-nums">{{ cell.day }}</span>
-            <span v-if="cell.conflicts.length" class="inline-flex items-center gap-0.5 text-[10px] font-semibold text-amber-800" :title="'Bentrok di ' + cell.conflicts.join(', ')">
+            <span v-if="cell.conflicts.length" class="inline-flex items-center gap-0.5 text-[10px] font-semibold text-amber-800 dark:text-amber-300" :title="'Bentrok di ' + cell.conflicts.join(', ')">
               <AlertTriangle class="w-3 h-3" /> Bentrok
             </span>
           </div>
@@ -214,9 +214,9 @@ function openEvent(evt: EventV2) {
       <div class="flex items-center justify-between">
         <div class="flex items-center gap-2">
           <CalendarIcon class="w-4 h-4 text-[#203B5B]" />
-          <input v-model="selectedDate" type="date" class="corp-input w-auto font-semibold" />
+          <input v-model="selectedDate" type="date" class="corp-input w-auto font-semibold text-slate-800 dark:text-slate-100" />
         </div>
-        <span v-if="dateHasAreaConflict(selectedDate).length" class="text-xs font-semibold text-amber-800 flex items-center gap-1">
+        <span v-if="dateHasAreaConflict(selectedDate).length" class="text-xs font-semibold text-amber-800 flex items-center gap-1 dark:text-amber-300">
           <AlertTriangle class="w-4 h-4" /> Bentrok jadwal di: {{ dateHasAreaConflict(selectedDate).join(', ') }}
         </span>
       </div>

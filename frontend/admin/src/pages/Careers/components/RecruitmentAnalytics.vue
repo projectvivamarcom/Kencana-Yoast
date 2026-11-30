@@ -176,7 +176,7 @@ const memberPct = computed(() => {
             class="relative p-3.5 rounded-lg border border-slate-200/90 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-850 hover:bg-white dark:hover:bg-slate-800 hover:border-slate-300 dark:hover:border-slate-700 transition-all group"
           >
             <!-- Step Number & Name -->
-            <div class="flex items-center justify-between text-xs text-slate-500 mb-1.5">
+            <div class="flex items-center justify-between text-xs text-slate-500 mb-1.5 dark:text-slate-400">
               <span class="font-mono text-[10px] text-slate-400">Tahap 0{{ idx + 1 }}</span>
               <span class="text-[11px] font-semibold" :class="stage.textColor">{{ stage.percentage }}%</span>
             </div>
@@ -293,7 +293,7 @@ const memberPct = computed(() => {
             >
               <div class="flex items-center justify-between text-xs">
                 <span class="font-medium text-slate-800 dark:text-slate-200 truncate max-w-[200px]">{{ dept.name }}</span>
-                <div class="flex items-center gap-2 text-[11px] font-mono text-slate-500">
+                <div class="flex items-center gap-2 text-[11px] font-mono text-slate-500 dark:text-slate-400">
                   <span class="text-slate-400">{{ dept.jobsCount }} lowongan</span>
                   <span class="font-semibold text-slate-900 dark:text-slate-100">{{ dept.applicantsCount }} pelamar</span>
                 </div>

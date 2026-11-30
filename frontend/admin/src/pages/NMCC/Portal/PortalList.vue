@@ -255,7 +255,7 @@ onMounted(() => {
         <div>
           <div class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Artikel Tayang</div>
           <div class="text-2xl font-semibold text-slate-900 dark:text-white mt-0.5">{{ summary?.total_published || 0 }} <span class="text-xs font-normal text-slate-400">Publikasi</span></div>
-          <div class="text-[11px] text-slate-500 mt-1">Siaran pers &amp; advertorial</div>
+          <div class="text-[11px] text-slate-500 mt-1 dark:text-slate-400">Siaran pers &amp; advertorial</div>
         </div>
       </div>
 
@@ -266,7 +266,7 @@ onMounted(() => {
         <div>
           <div class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Memiliki Backlink</div>
           <div class="text-2xl font-semibold text-emerald-600 dark:text-emerald-400 mt-0.5">{{ summary?.total_with_backlink || 0 }} <span class="text-xs font-normal text-emerald-600 font-semibold">Aktif</span></div>
-          <div class="text-[11px] text-slate-500 mt-1">Tautan SEO ke web Kencana</div>
+          <div class="text-[11px] text-slate-500 mt-1 dark:text-slate-400">Tautan SEO ke web Kencana</div>
         </div>
       </div>
 
@@ -277,7 +277,7 @@ onMounted(() => {
         <div>
           <div class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Rata-rata Otoritas (DA)</div>
           <div class="text-2xl font-semibold text-slate-900 dark:text-white mt-0.5">{{ summary?.avg_domain_authority || 0 }} <span class="text-xs font-normal text-slate-400">/ 100</span></div>
-          <div class="text-[11px] text-slate-500 mt-1">Domain Authority media online</div>
+          <div class="text-[11px] text-slate-500 mt-1 dark:text-slate-400">Domain Authority media online</div>
         </div>
       </div>
 
@@ -288,7 +288,7 @@ onMounted(() => {
         <div>
           <div class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Biaya Media Online</div>
           <div class="text-xl font-semibold text-slate-900 dark:text-white mt-0.5 truncate">{{ formatRupiah(summary?.total_cost) }}</div>
-          <div class="text-[11px] text-slate-500 mt-1">Total investasi publikasi digital</div>
+          <div class="text-[11px] text-slate-500 mt-1 dark:text-slate-400">Total investasi publikasi digital</div>
         </div>
       </div>
     </div>
@@ -337,13 +337,13 @@ onMounted(() => {
           </div>
           <div>
             <h3 class="font-semibold text-sm text-slate-900 dark:text-white">Daftar Publikasi Portal Berita</h3>
-            <p class="text-xs text-slate-500">Monitoring artikel online, verifikasi tautan backlink, dan bukti siar pers</p>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Monitoring artikel online, verifikasi tautan backlink, dan bukti siar pers</p>
           </div>
         </div>
       </div>
       <div class="overflow-x-auto">
         <table class="w-full text-left text-xs">
-          <thead class="bg-slate-50 dark:bg-slate-800/60 border-b border-slate-200 dark:border-slate-800 text-[11px] font-semibold text-slate-500 uppercase tracking-wider">
+          <thead class="bg-slate-50 dark:bg-slate-800/60 border-b border-slate-200 dark:border-slate-800 text-[11px] font-semibold text-slate-500 uppercase tracking-wider dark:text-slate-400">
             <tr>
               <th class="py-2.5 px-3">Kode &amp; Nama Portal</th>
               <th class="py-2.5 px-3">Judul Artikel</th>
@@ -412,7 +412,7 @@ onMounted(() => {
                 <div class="inline-flex items-center gap-1">
                   <button
                     @click="openProofModal(item)"
-                    class="p-1.5 rounded-lg text-slate-500 hover:text-cyan-600 hover:bg-slate-100"
+                    class="p-1.5 rounded-lg text-slate-500 hover:text-cyan-600 hover:bg-slate-100 dark:hover:bg-slate-800 dark:text-slate-400"
                     title="Upload Bukti Screenshot"
                   >
                     <Upload class="w-3.5 h-3.5" />
@@ -421,21 +421,21 @@ onMounted(() => {
                     v-if="item.proof_screenshot"
                     :href="item.proof_screenshot"
                     target="_blank"
-                    class="p-1.5 rounded-lg text-slate-500 hover:text-emerald-600 hover:bg-slate-100"
+                    class="p-1.5 rounded-lg text-slate-500 hover:text-emerald-600 hover:bg-slate-100 dark:hover:bg-slate-800 dark:text-slate-400"
                     title="Lihat Screenshot"
                   >
                     <Eye class="w-3.5 h-3.5" />
                   </a>
                   <button
                     @click="openEditModal(item)"
-                    class="p-1.5 rounded-lg text-slate-500 hover:text-amber-600 hover:bg-slate-100"
+                    class="p-1.5 rounded-lg text-slate-500 hover:text-amber-600 hover:bg-slate-100 dark:hover:bg-slate-800 dark:text-slate-400"
                     title="Edit"
                   >
                     <Edit class="w-3.5 h-3.5" />
                   </button>
                   <button
                     @click="handleDelete(item.id)"
-                    class="p-1.5 rounded-lg text-slate-500 hover:text-red-600 hover:bg-slate-100"
+                    class="p-1.5 rounded-lg text-slate-500 hover:text-red-600 hover:bg-slate-100 dark:hover:bg-slate-800 dark:text-slate-400"
                     title="Hapus"
                   >
                     <Trash2 class="w-3.5 h-3.5" />
@@ -456,10 +456,10 @@ onMounted(() => {
       <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg w-full max-w-xl shadow-xl p-5 space-y-4">
         <div class="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800">
           <div>
-            <span class="text-[11px] font-semibold text-slate-500 uppercase tracking-wider">Form Publikasi Portal</span>
+            <span class="text-[11px] font-semibold text-slate-500 uppercase tracking-wider dark:text-slate-400">Form Publikasi Portal</span>
             <h3 class="text-sm font-semibold text-slate-900 dark:text-slate-100">{{ isEditing ? 'Edit Publikasi' : 'Tambah Publikasi Portal' }}</h3>
           </div>
-          <button @click="showFormModal = false" class="text-slate-400 hover:text-slate-600">
+          <button @click="showFormModal = false" class="text-slate-400 hover:text-slate-600 dark:hover:text-white">
             <X class="w-4 h-4" />
           </button>
         </div>
@@ -522,7 +522,7 @@ onMounted(() => {
           </div>
 
           <div class="flex justify-end gap-2 pt-2 border-t border-slate-100 dark:border-slate-800">
-            <button type="button" @click="showFormModal = false" class="px-3.5 py-1.5 text-xs font-medium bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 rounded-lg cursor-pointer">Batal</button>
+            <button type="button" @click="showFormModal = false" class="px-3.5 py-1.5 text-xs font-medium bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 rounded-lg cursor-pointer dark:hover:bg-slate-700">Batal</button>
             <button type="submit" :disabled="saving" class="px-4 py-1.5 text-xs font-medium bg-[#C8102E] hover:bg-red-700 text-white rounded-lg disabled:opacity-50 cursor-pointer shadow-2xs">
               {{ saving ? 'Menyimpan...' : 'Simpan Publikasi' }}
             </button>
@@ -539,10 +539,10 @@ onMounted(() => {
       <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg w-full max-w-md shadow-xl p-5 space-y-4">
         <div class="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800">
           <div>
-            <span class="text-[11px] font-semibold text-slate-500 uppercase tracking-wider">Upload Screenshot Artikel</span>
+            <span class="text-[11px] font-semibold text-slate-500 uppercase tracking-wider dark:text-slate-400">Upload Screenshot Artikel</span>
             <h3 class="text-sm font-semibold text-slate-900 dark:text-slate-100">{{ targetPortal.portal_name }}</h3>
           </div>
-          <button @click="showProofModal = false" class="text-slate-400 hover:text-slate-600 cursor-pointer">
+          <button @click="showProofModal = false" class="text-slate-400 hover:text-slate-600 cursor-pointer dark:hover:text-white">
             <X class="w-4 h-4" />
           </button>
         </div>
@@ -550,11 +550,11 @@ onMounted(() => {
         <form @submit.prevent="handleUploadProof" class="space-y-3.5 text-xs">
           <div>
             <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Pilih Gambar Screenshot (JPG, PNG)</label>
-            <input type="file" accept="image/*" required @change="handleFileSelect" class="w-full text-xs text-slate-500 file:mr-3 file:py-1.5 file:px-3 file:rounded-md file:border-0 file:text-xs file:font-medium file:bg-slate-100 hover:file:bg-slate-200 file:text-slate-700 cursor-pointer" />
+            <input type="file" accept="image/*" required @change="handleFileSelect" class="w-full text-xs text-slate-500 file:mr-3 file:py-1.5 file:px-3 file:rounded-md file:border-0 file:text-xs file:font-medium file:bg-slate-100 hover:file:bg-slate-200 file:text-slate-700 cursor-pointer dark:text-slate-400" />
           </div>
 
           <div class="flex justify-end gap-2 pt-2 border-t border-slate-200 dark:border-slate-800">
-            <button type="button" @click="showProofModal = false" class="px-3.5 py-1.5 text-xs font-medium bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 rounded-lg cursor-pointer">Batal</button>
+            <button type="button" @click="showProofModal = false" class="px-3.5 py-1.5 text-xs font-medium bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 rounded-lg cursor-pointer dark:hover:bg-slate-700">Batal</button>
             <button type="submit" :disabled="uploadingProof || !selectedProofFile" class="px-4 py-1.5 text-xs font-medium bg-[#C8102E] hover:bg-red-700 text-white rounded-lg disabled:opacity-50 cursor-pointer shadow-2xs">
               {{ uploadingProof ? 'Mengunggah...' : 'Upload Screenshot' }}
             </button>

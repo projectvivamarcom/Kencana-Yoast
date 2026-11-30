@@ -60,7 +60,7 @@ const emitFiles = (files: File[]) => {
       ref="fileInputRef"
       type="file"
       multiple
-      class="hidden"
+      class="hidden text-slate-800 dark:text-slate-100"
       accept="image/*,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document,video/*,audio/*"
       @change="onFileSelect"
     />

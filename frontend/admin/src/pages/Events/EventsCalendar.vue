@@ -235,17 +235,17 @@ onMounted(() => {
       <template #filters>
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
           <div class="flex flex-wrap items-center gap-2.5">
-            <select v-model="selectedBranch" @change="loadCalendar" class="corp-select w-full sm:w-48">
+            <select v-model="selectedBranch" @change="loadCalendar" class="corp-select w-full sm:w-48 text-slate-800 dark:text-slate-100">
               <option value="">Semua Cabang</option>
               <option v-for="b in branches" :key="b.id" :value="b.id">{{ b.name }}</option>
             </select>
-            <select v-model="selectedPortfolio" @change="loadCalendar" class="corp-select w-full sm:w-44">
+            <select v-model="selectedPortfolio" @change="loadCalendar" class="corp-select w-full sm:w-44 text-slate-800 dark:text-slate-100">
               <option value="all">Semua Portofolio</option>
               <option value="operational">Operasional Resmi</option>
               <option value="demo">Simulasi (DEMO)</option>
               <option value="uat">Uji Sistem (UAT)</option>
             </select>
-            <select v-model="selectedGoal" @change="loadCalendar" class="corp-select w-full sm:w-44">
+            <select v-model="selectedGoal" @change="loadCalendar" class="corp-select w-full sm:w-44 text-slate-800 dark:text-slate-100">
               <option value="">Semua Tujuan</option>
               <option value="sales">Penjualan (Sales)</option>
               <option value="awareness">Brand Awareness</option>

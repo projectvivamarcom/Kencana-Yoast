@@ -95,9 +95,9 @@ function maskText(val: string): string {
         <div class="flex flex-wrap gap-2.5">
           <div class="relative flex-1 min-w-[220px]">
             <Search class="w-3.5 h-3.5 text-[#64748B] absolute left-3 top-2.5" />
-            <input v-model="search" type="text" placeholder="Cari ID lead, cabang, atau produk..." class="corp-input pl-8" />
+            <input v-model="search" type="text" placeholder="Cari ID lead, cabang, atau produk..." class="corp-input pl-8 text-slate-800 dark:text-slate-100" />
           </div>
-          <select v-model="filterStatus" class="corp-select">
+          <select v-model="filterStatus" class="corp-select text-slate-800 dark:text-slate-100">
             <option value="">Semua Status Pipeline</option>
             <option v-for="s in ['New Lead', 'Contacted', 'Follow-up', 'Quotation', 'Negotiation', 'Won', 'Lost']" :key="s" :value="s">{{ s }}</option>
           </select>
@@ -150,7 +150,7 @@ function maskText(val: string): string {
               </td>
               <td class="px-4 py-3 text-right tabular-nums">
                 <span class="font-semibold block">{{ formatRupiahId(l.spValue || l.potentialValue) }}</span>
-                <span v-if="l.spNumber" class="text-[11px] text-emerald-700 font-mono">{{ l.spNumber }}</span>
+                <span v-if="l.spNumber" class="text-[11px] text-emerald-700 font-mono dark:text-emerald-300">{{ l.spNumber }}</span>
               </td>
               <td class="px-4 py-3"><CorpStatusBadge :label="l.status" :variant="statusVariant(l.status)" /></td>
             </tr>

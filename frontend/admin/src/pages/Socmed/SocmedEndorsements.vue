@@ -2365,7 +2365,7 @@ onUnmounted(() => {
       <template #right>
         <button
           @click="loadData"
-          class="inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 text-slate-700 dark:text-slate-200 text-xs font-semibold transition cursor-pointer"
+          class="inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 text-slate-700 dark:text-slate-200 text-xs font-semibold transition cursor-pointer dark:hover:bg-slate-800"
           title="Segarkan Data"
         >
           <RotateCcw class="w-3.5 h-3.5" :class="{ 'animate-spin': loading }" />
@@ -2434,13 +2434,13 @@ onUnmounted(() => {
               <h3 class="text-sm font-semibold text-slate-900 dark:text-white">
                 Executive Endorsement Budget Tracker
               </h3>
-              <p class="text-[11px] text-slate-500">
+              <p class="text-[11px] text-slate-500 dark:text-slate-400">
                 Monitoring plafon pengeluaran endorsement &amp; realisasi bayar netto KOL periode {{ currentMonth }}
               </p>
             </div>
           </div>
           <div class="flex items-center space-x-2 text-xs">
-            <span class="text-slate-500 font-medium">Batas Plafon Bulanan:</span>
+            <span class="text-slate-500 font-medium dark:text-slate-400">Batas Plafon Bulanan:</span>
             <div class="relative flex items-center">
               <span class="absolute left-2.5 text-slate-400 font-semibold text-xs">Rp</span>
               <input
@@ -2481,7 +2481,7 @@ onUnmounted(() => {
 
         <!-- Budget Progress Bar -->
         <div class="space-y-1.5 pt-1">
-          <div class="flex items-center justify-between text-[11px] font-medium text-slate-500">
+          <div class="flex items-center justify-between text-[11px] font-medium text-slate-500 dark:text-slate-400">
             <span>Tingkat Penyerapan Plafon Anggaran</span>
             <span class="font-semibold text-slate-800 dark:text-slate-200">{{ budgetPercentUsed }}% Terpakai</span>
           </div>
@@ -2496,26 +2496,26 @@ onUnmounted(() => {
       </div>
 
       <!-- Funnel Status Guide Bar -->
-      <div class="p-4 bg-white dark:bg-slate-900 rounded-lg border border-slate-200/80 dark:border-slate-800 shadow-xs flex flex-wrap items-center justify-between gap-2 text-[11px] font-medium text-slate-500">
+      <div class="p-4 bg-white dark:bg-slate-900 rounded-lg border border-slate-200/80 dark:border-slate-800 shadow-xs flex flex-wrap items-center justify-between gap-2 text-[11px] font-medium text-slate-500 dark:text-slate-400">
         <div class="flex items-center space-x-1 text-slate-700 dark:text-slate-300 font-semibold">
           <span>Alur Status Endorsement:</span>
         </div>
         <div class="flex flex-wrap items-center gap-1.5">
-          <span class="px-2 py-0.5 rounded bg-slate-100">1. Rencana</span>
+          <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800">1. Rencana</span>
           <span>&rarr;</span>
-          <span class="px-2 py-0.5 rounded bg-blue-50 text-blue-700 font-semibold">2. Screening &amp; Skor</span>
+          <span class="px-2 py-0.5 rounded bg-blue-50 text-blue-700 font-semibold dark:bg-blue-950/40 dark:text-blue-300">2. Screening &amp; Skor</span>
           <span>&rarr;</span>
-          <span class="px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 font-semibold">3. Layak</span>
+          <span class="px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 font-semibold dark:bg-emerald-950/40 dark:text-emerald-300">3. Layak</span>
           <span>&rarr;</span>
-          <span class="px-2 py-0.5 rounded bg-purple-50 text-purple-700 font-semibold">4. SOW &amp; MOU</span>
+          <span class="px-2 py-0.5 rounded bg-purple-50 text-purple-700 font-semibold dark:bg-purple-950/40 dark:text-purple-300">4. SOW &amp; MOU</span>
           <span>&rarr;</span>
           <span class="px-2 py-0.5 rounded bg-teal-50 text-teal-700 font-semibold">5. ACC</span>
           <span>&rarr;</span>
-          <span class="px-2 py-0.5 rounded bg-amber-50 text-amber-700 font-semibold">6. Dibayar (PPh 2.5%)</span>
+          <span class="px-2 py-0.5 rounded bg-amber-50 text-amber-700 font-semibold dark:bg-amber-950/40 dark:text-amber-300">6. Dibayar (PPh 2.5%)</span>
           <span>&rarr;</span>
-          <span class="px-2 py-0.5 rounded bg-rose-50 text-rose-700 font-semibold">7. Tayang</span>
+          <span class="px-2 py-0.5 rounded bg-rose-50 text-rose-700 font-semibold dark:bg-red-950/40 dark:text-red-300">7. Tayang</span>
           <span>&rarr;</span>
-          <span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-semibold">8. Evaluasi Impact</span>
+          <span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-semibold dark:bg-emerald-950/60 dark:text-emerald-300">8. Evaluasi Impact</span>
         </div>
       </div>
 
@@ -2528,11 +2528,11 @@ onUnmounted(() => {
               v-model="planSearch"
               type="text"
               placeholder="Cari KOL, produk, campaign..."
-              class="w-full bg-slate-50 dark:bg-slate-800 pl-9 pr-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 focus:outline-hidden text-xs"
+              class="w-full bg-slate-50 dark:bg-slate-800 pl-9 pr-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 focus:outline-hidden text-xs text-slate-800 dark:text-slate-100"
             />
           </div>
 
-          <select v-model="planStatusFilter" class="bg-slate-50 dark:bg-slate-800 p-2 rounded-lg border border-slate-200 dark:border-slate-700 text-xs">
+          <select v-model="planStatusFilter" class="bg-slate-50 dark:bg-slate-800 p-2 rounded-lg border border-slate-200 dark:border-slate-700 text-xs text-slate-800 dark:text-slate-100">
             <option value="all">Semua Status ({{ plans.length }})</option>
             <option value="rencana">1. Rencana</option>
             <option value="screening">2. Screening</option>
@@ -2557,7 +2557,7 @@ onUnmounted(() => {
         </div>
 
         <div class="flex items-center space-x-2 text-xs">
-          <span class="text-slate-500 font-medium">Periode:</span>
+          <span class="text-slate-500 font-medium dark:text-slate-400">Periode:</span>
           <input
             v-model="currentMonth"
             type="month"
@@ -2579,7 +2579,7 @@ onUnmounted(() => {
 
         <div v-else class="overflow-x-auto">
           <table class="w-full text-left text-xs text-slate-600 dark:text-slate-300">
-            <thead class="bg-slate-50 dark:bg-slate-800 text-slate-500 font-semibold border-b">
+            <thead class="bg-slate-50 dark:bg-slate-800 text-slate-500 font-semibold border-b dark:text-slate-400">
               <tr>
                 <th class="p-3.5">KOL / Selebgram</th>
                 <th class="p-3.5">Timeline &amp; Produk</th>
@@ -2591,7 +2591,7 @@ onUnmounted(() => {
               </tr>
             </thead>
             <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
-              <tr v-for="plan in paginatedPlans" :key="plan.id" class="hover:bg-slate-50/60 transition-colors">
+              <tr v-for="plan in paginatedPlans" :key="plan.id" class="hover:bg-slate-50/60 transition-colors dark:hover:bg-slate-800">
                 <!-- KOL Info -->
                 <td class="p-3.5">
                   <div class="space-y-1">
@@ -2618,7 +2618,7 @@ onUnmounted(() => {
                     <span
                       v-for="d in plan.deliverables"
                       :key="d.id"
-                      class="block text-[10.5px] text-slate-600 font-medium"
+                      class="block text-[10.5px] text-slate-600 font-medium dark:text-slate-300"
                     >
                       &bull; {{ d.qty }}x {{ d.format }} ({{ d.platform }})
                     </span>
@@ -2646,7 +2646,7 @@ onUnmounted(() => {
                     </span>
                     <div
                       v-if="['acc', 'dibayar'].includes(plan.status)"
-                      class="px-2 py-1 rounded bg-amber-50 border border-amber-200 text-amber-800 font-semibold text-[10px] flex items-center justify-between space-x-1"
+                      class="px-2 py-1 rounded bg-amber-50 border border-amber-200 text-amber-800 font-semibold text-[10px] flex items-center justify-between space-x-1 dark:bg-amber-950/40 dark:border-amber-900/60 dark:text-amber-300"
                       title="SOW Klausul 3: Preview konten & draft video wajib diserahkan maksimal H-2 sebelum tanggal tayang"
                     >
                       <div class="flex items-center space-x-1 truncate">
@@ -2656,7 +2656,7 @@ onUnmounted(() => {
                       <button
                         @click="openWhatsAppH2(plan)"
                         title="Kirim Pengingat H-2 ke WhatsApp KOL"
-                        class="p-0.5 rounded hover:bg-emerald-100 text-emerald-700 font-semibold shrink-0 flex items-center space-x-0.5"
+                        class="p-0.5 rounded hover:bg-emerald-100 text-emerald-700 font-semibold shrink-0 flex items-center space-x-0.5 dark:hover:bg-emerald-950/60 dark:text-emerald-300"
                       >
                         <MessageSquare class="w-3 h-3 text-emerald-600" />
                         <span class="text-[9px]">WA</span>
@@ -2672,7 +2672,7 @@ onUnmounted(() => {
                     <button
                       @click="openCreateMeeting(plan.kol_id, plan.id)"
                       title="Atur Meeting dengan Selebgram ini"
-                      class="px-2 py-1 rounded-lg bg-amber-50 text-amber-700 border border-amber-200 hover:bg-amber-100 font-semibold text-[11px] flex items-center space-x-1"
+                      class="px-2 py-1 rounded-lg bg-amber-50 text-amber-700 border border-amber-200 hover:bg-amber-100 font-semibold text-[11px] flex items-center space-x-1 dark:bg-amber-950/40 dark:hover:bg-amber-950/60 dark:border-amber-900/60 dark:text-amber-300"
                     >
                       <Calendar class="w-3 h-3" />
                       <span>Meeting</span>
@@ -2682,7 +2682,7 @@ onUnmounted(() => {
                     <button
                       @click="openUtmModal(plan)"
                       title="Buat Link Promo UTM (Kalkulator Kencana / Website)"
-                      class="px-2 py-1 rounded-lg bg-indigo-50 text-indigo-700 border border-indigo-200 hover:bg-indigo-100 font-semibold text-[11px] flex items-center space-x-1"
+                      class="px-2 py-1 rounded-lg bg-indigo-50 text-indigo-700 border border-indigo-200 hover:bg-indigo-100 font-semibold text-[11px] flex items-center space-x-1 dark:bg-indigo-950/40 dark:border-indigo-900/60 dark:text-indigo-300"
                     >
                       <Link class="w-3 h-3" />
                       <span>UTM Link</span>
@@ -2692,7 +2692,7 @@ onUnmounted(() => {
                     <button
                       v-if="['rencana', 'screening'].includes(plan.status)"
                       @click="openScreening(plan)"
-                      class="px-2.5 py-1 rounded-lg bg-blue-50 text-blue-700 border border-blue-200 hover:bg-blue-100 font-semibold text-[11px]"
+                      class="px-2.5 py-1 rounded-lg bg-blue-50 text-blue-700 border border-blue-200 hover:bg-blue-100 font-semibold text-[11px] dark:bg-blue-950/40 dark:hover:bg-blue-950/60 dark:border-blue-900/60 dark:text-blue-300"
                     >
                       Screening
                     </button>
@@ -2701,7 +2701,7 @@ onUnmounted(() => {
                     <button
                       v-if="['layak', 'mou_sow'].includes(plan.status)"
                       @click="openCreateContract('MOU', plan)"
-                      class="px-2.5 py-1 rounded-lg bg-purple-50 text-purple-700 border border-purple-200 hover:bg-purple-100 font-semibold text-[11px]"
+                      class="px-2.5 py-1 rounded-lg bg-purple-50 text-purple-700 border border-purple-200 hover:bg-purple-100 font-semibold text-[11px] dark:bg-purple-950/40 dark:border-purple-900/60 dark:text-purple-300"
                     >
                       Buat MOU / SOW
                     </button>
@@ -2710,7 +2710,7 @@ onUnmounted(() => {
                     <button
                       v-if="['acc', 'dibayar'].includes(plan.status)"
                       @click="openPayment(plan)"
-                      class="px-2.5 py-1 rounded-lg bg-amber-50 text-amber-700 border border-amber-200 hover:bg-amber-100 font-semibold text-[11px]"
+                      class="px-2.5 py-1 rounded-lg bg-amber-50 text-amber-700 border border-amber-200 hover:bg-amber-100 font-semibold text-[11px] dark:bg-amber-950/40 dark:hover:bg-amber-950/60 dark:border-amber-900/60 dark:text-amber-300"
                     >
                       Catat Bayar
                     </button>
@@ -2730,7 +2730,7 @@ onUnmounted(() => {
                     <button
                       v-if="['dibayar', 'tayang'].includes(plan.status)"
                       @click="openPostInsight(plan)"
-                      class="px-2.5 py-1 rounded-lg bg-rose-50 text-rose-700 border border-rose-200 hover:bg-rose-100 font-semibold text-[11px]"
+                      class="px-2.5 py-1 rounded-lg bg-rose-50 text-rose-700 border border-rose-200 hover:bg-rose-100 font-semibold text-[11px] dark:bg-red-950/40 dark:hover:bg-red-950/60 dark:border-red-900/60 dark:text-red-300"
                     >
                       Input Tayang
                     </button>
@@ -2739,7 +2739,7 @@ onUnmounted(() => {
                     <button
                       v-if="['tayang', 'selesai'].includes(plan.status)"
                       @click="openImpact(plan)"
-                      class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100 font-semibold text-[11px]"
+                      class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100 font-semibold text-[11px] dark:bg-emerald-950/40 dark:hover:bg-emerald-950/60 dark:border-emerald-900/60 dark:text-emerald-300"
                     >
                       Evaluasi Dampak
                     </button>
@@ -2820,11 +2820,11 @@ onUnmounted(() => {
               v-model="meetingSearch"
               type="text"
               placeholder="Cari topik meeting / selebgram..."
-              class="w-full bg-slate-50 dark:bg-slate-800 pl-9 pr-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 focus:outline-hidden text-xs"
+              class="w-full bg-slate-50 dark:bg-slate-800 pl-9 pr-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 focus:outline-hidden text-xs text-slate-800 dark:text-slate-100"
             />
           </div>
 
-          <select v-model="meetingFilterStatus" class="bg-slate-50 dark:bg-slate-800 p-2 rounded-lg border border-slate-200 dark:border-slate-700 text-xs">
+          <select v-model="meetingFilterStatus" class="bg-slate-50 dark:bg-slate-800 p-2 rounded-lg border border-slate-200 dark:border-slate-700 text-xs text-slate-800 dark:text-slate-100">
             <option value="all">Semua Status</option>
             <option value="scheduled">Terjadwal</option>
             <option value="completed">Selesai</option>
@@ -2832,7 +2832,7 @@ onUnmounted(() => {
             <option value="cancelled">Dibatalkan</option>
           </select>
 
-          <select v-model="meetingFilterKol" class="bg-slate-50 dark:bg-slate-800 p-2 rounded-lg border border-slate-200 dark:border-slate-700 text-xs">
+          <select v-model="meetingFilterKol" class="bg-slate-50 dark:bg-slate-800 p-2 rounded-lg border border-slate-200 dark:border-slate-700 text-xs text-slate-800 dark:text-slate-100">
             <option value="all">Semua Selebgram</option>
             <option v-for="k in kols" :key="k.id" :value="k.id">{{ k.name }} ({{ k.username }})</option>
           </select>
@@ -2888,7 +2888,7 @@ onUnmounted(() => {
               <h3 class="text-sm font-semibold text-slate-900 dark:text-white leading-snug">
                 {{ m.title }}
               </h3>
-              <div class="flex items-center space-x-2 text-xs text-slate-500">
+              <div class="flex items-center space-x-2 text-xs text-slate-500 dark:text-slate-400">
                 <Users class="w-3.5 h-3.5 text-slate-400" />
                 <span class="font-semibold text-slate-700 dark:text-slate-200">{{ m.kol?.name }}</span>
                 <span>({{ m.kol?.username }} &bull; {{ m.kol?.platform }})</span>
@@ -2916,10 +2916,10 @@ onUnmounted(() => {
 
             <!-- Attendees & Minutes of Meeting -->
             <div class="mt-3 space-y-2 text-xs">
-              <div class="text-[11px] text-slate-500">
+              <div class="text-[11px] text-slate-500 dark:text-slate-400">
                 <span class="font-semibold text-slate-700 dark:text-slate-300">Tim Kencana:</span> {{ m.internal_attendees || '-' }}
               </div>
-              <div class="text-[11px] text-slate-500">
+              <div class="text-[11px] text-slate-500 dark:text-slate-400">
                 <span class="font-semibold text-slate-700 dark:text-slate-300">Peserta Eksternal:</span> {{ m.external_attendees || '-' }}
               </div>
 
@@ -2941,7 +2941,7 @@ onUnmounted(() => {
             <div class="flex items-center space-x-2">
               <button
                 @click="openMoM(m)"
-                class="px-3 py-1.5 rounded-lg bg-amber-50 text-amber-800 hover:bg-amber-100 font-semibold border border-amber-200 flex items-center space-x-1"
+                class="px-3 py-1.5 rounded-lg bg-amber-50 text-amber-800 hover:bg-amber-100 font-semibold border border-amber-200 flex items-center space-x-1 dark:bg-amber-950/40 dark:hover:bg-amber-950/60 dark:border-amber-900/60 dark:text-amber-300"
               >
                 <Check class="w-3.5 h-3.5" />
                 <span>{{ m.notes ? 'Edit Notulen / MoM' : '+ Isi Notulen (MoM)' }}</span>
@@ -2949,7 +2949,7 @@ onUnmounted(() => {
 
               <button
                 @click="addToGoogleCalendar(m)"
-                class="px-2.5 py-1.5 rounded-lg bg-blue-50 text-blue-700 hover:bg-blue-100 font-semibold border border-blue-200 flex items-center space-x-1"
+                class="px-2.5 py-1.5 rounded-lg bg-blue-50 text-blue-700 hover:bg-blue-100 font-semibold border border-blue-200 flex items-center space-x-1 dark:bg-blue-950/40 dark:hover:bg-blue-950/60 dark:border-blue-900/60 dark:text-blue-300"
                 title="Sinkronkan jadwal meeting ke Google Calendar"
               >
                 <Calendar class="w-3.5 h-3.5 text-blue-600" />
@@ -2958,7 +2958,7 @@ onUnmounted(() => {
 
               <button
                 @click="openWhatsAppMeeting(m)"
-                class="px-2.5 py-1.5 rounded-lg bg-emerald-50 text-emerald-700 hover:bg-emerald-100 font-semibold border border-emerald-200 flex items-center space-x-1"
+                class="px-2.5 py-1.5 rounded-lg bg-emerald-50 text-emerald-700 hover:bg-emerald-100 font-semibold border border-emerald-200 flex items-center space-x-1 dark:bg-emerald-950/40 dark:hover:bg-emerald-950/60 dark:border-emerald-900/60 dark:text-emerald-300"
                 title="Kirim Undangan Jadwal Meeting via WhatsApp"
               >
                 <MessageSquare class="w-3.5 h-3.5 text-emerald-600" />
@@ -3055,17 +3055,17 @@ onUnmounted(() => {
               v-model="contractSearch"
               type="text"
               placeholder="Cari nomor dokumen / selebgram..."
-              class="w-full bg-slate-50 dark:bg-slate-800 pl-9 pr-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 focus:outline-hidden text-xs"
+              class="w-full bg-slate-50 dark:bg-slate-800 pl-9 pr-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 focus:outline-hidden text-xs text-slate-800 dark:text-slate-100"
             />
           </div>
 
-          <select v-model="contractDocTypeFilter" class="bg-slate-50 dark:bg-slate-800 p-2 rounded-lg border border-slate-200 dark:border-slate-700 text-xs">
+          <select v-model="contractDocTypeFilter" class="bg-slate-50 dark:bg-slate-800 p-2 rounded-lg border border-slate-200 dark:border-slate-700 text-xs text-slate-800 dark:text-slate-100">
             <option value="all">Semua Tipe Dokumen</option>
             <option value="MOU">MOU (Nota Kesepahaman)</option>
             <option value="SOW">SOW (Scope of Work)</option>
           </select>
 
-          <select v-model="contractStatusFilter" class="bg-slate-50 dark:bg-slate-800 p-2 rounded-lg border border-slate-200 dark:border-slate-700 text-xs">
+          <select v-model="contractStatusFilter" class="bg-slate-50 dark:bg-slate-800 p-2 rounded-lg border border-slate-200 dark:border-slate-700 text-xs text-slate-800 dark:text-slate-100">
             <option value="all">Semua Status</option>
             <option value="draft">Draft</option>
             <option value="menunggu_ttd">Menunggu TTD</option>
@@ -3103,7 +3103,7 @@ onUnmounted(() => {
 
         <div v-else class="overflow-x-auto">
           <table class="w-full text-left text-xs text-slate-600 dark:text-slate-300">
-            <thead class="bg-slate-50 dark:bg-slate-800 text-slate-500 font-semibold border-b">
+            <thead class="bg-slate-50 dark:bg-slate-800 text-slate-500 font-semibold border-b dark:text-slate-400">
               <tr>
                 <th class="p-3.5">Nomor &amp; Tipe Dokumen</th>
                 <th class="p-3.5">Pihak Kedua (KOL / Selebgram)</th>
@@ -3114,7 +3114,7 @@ onUnmounted(() => {
               </tr>
             </thead>
             <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
-              <tr v-for="c in paginatedContracts" :key="c.id" class="hover:bg-slate-50/60 transition-colors">
+              <tr v-for="c in paginatedContracts" :key="c.id" class="hover:bg-slate-50/60 transition-colors dark:hover:bg-slate-800">
                 <!-- Doc Number & Type -->
                 <td class="p-3.5">
                   <div class="space-y-0.5">
@@ -3182,7 +3182,7 @@ onUnmounted(() => {
                     <button
                       @click="openPreviewContract(c, 'preview')"
                       title="Lihat Format Resmi & Cetak PDF"
-                      class="px-2.5 py-1 bg-purple-50 text-purple-700 hover:bg-purple-100 border border-purple-200 rounded-lg font-semibold text-[11px] flex items-center space-x-1"
+                      class="px-2.5 py-1 bg-purple-50 text-purple-700 hover:bg-purple-100 border border-purple-200 rounded-lg font-semibold text-[11px] flex items-center space-x-1 dark:bg-purple-950/40 dark:border-purple-900/60 dark:text-purple-300"
                     >
                       <Eye class="w-3 h-3" />
                       <span>Cetak PDF</span>
@@ -3192,7 +3192,7 @@ onUnmounted(() => {
                     <button
                       @click="downloadContractWord(c)"
                       title="Unduh Dokumen Word (.doc)"
-                      class="px-2.5 py-1 bg-blue-50 text-blue-700 hover:bg-blue-100 border border-blue-200 rounded-lg font-semibold text-[11px] flex items-center space-x-1"
+                      class="px-2.5 py-1 bg-blue-50 text-blue-700 hover:bg-blue-100 border border-blue-200 rounded-lg font-semibold text-[11px] flex items-center space-x-1 dark:bg-blue-950/40 dark:hover:bg-blue-950/60 dark:border-blue-900/60 dark:text-blue-300"
                     >
                       <FileDown class="w-3 h-3" />
                       <span>Unduh Word</span>
@@ -3202,7 +3202,7 @@ onUnmounted(() => {
                     <button
                       @click="openWhatsAppSOW(c)"
                       title="Kirim Ringkasan Dokumen ke WhatsApp KOL"
-                      class="px-2 py-1 bg-emerald-50 text-emerald-700 hover:bg-emerald-100 border border-emerald-200 rounded-lg font-semibold text-[11px] flex items-center space-x-1"
+                      class="px-2 py-1 bg-emerald-50 text-emerald-700 hover:bg-emerald-100 border border-emerald-200 rounded-lg font-semibold text-[11px] flex items-center space-x-1 dark:bg-emerald-950/40 dark:hover:bg-emerald-950/60 dark:border-emerald-900/60 dark:text-emerald-300"
                     >
                       <MessageSquare class="w-3 h-3 text-emerald-600" />
                       <span>Kirim WA</span>
@@ -3212,7 +3212,7 @@ onUnmounted(() => {
                     <button
                       @click="openPreviewContract(c, 'edit')"
                       title="Edit Isi Dokumen Langsung"
-                      class="p-1.5 rounded-lg text-amber-600 hover:text-amber-800 hover:bg-amber-50"
+                      class="p-1.5 rounded-lg text-amber-600 hover:text-amber-800 hover:bg-amber-50 dark:hover:bg-amber-950/60"
                     >
                       <Edit class="w-4 h-4" />
                     </button>
@@ -3221,7 +3221,7 @@ onUnmounted(() => {
                     <button
                       @click="deleteContract(c.id)"
                       title="Hapus Dokumen"
-                      class="p-1.5 rounded-lg text-rose-400 hover:text-rose-600 hover:bg-rose-50"
+                      class="p-1.5 rounded-lg text-rose-400 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-red-950/60"
                     >
                       <Trash2 class="w-4 h-4" />
                     </button>
@@ -3308,7 +3308,7 @@ onUnmounted(() => {
           <!-- Pilih KOL -->
           <div>
             <label class="block font-semibold mb-1">Selebgram / KOL yang Diendorse *</label>
-            <select v-model="meetingForm.kol_id" class="w-full bg-slate-50 dark:bg-slate-800 p-2.5 rounded-lg border text-xs">
+            <select v-model="meetingForm.kol_id" class="w-full bg-slate-50 dark:bg-slate-800 p-2.5 rounded-lg border text-xs text-slate-800 dark:text-slate-100">
               <option v-for="k in kols" :key="k.id" :value="k.id">
                 {{ k.name }} (@{{ k.username }}) — {{ k.platform }}
               </option>
@@ -3322,7 +3322,7 @@ onUnmounted(() => {
               v-model="meetingForm.title"
               type="text"
               placeholder="Contoh: Briefing Detail Script Video Reels Kencana & Negosiasi Rate"
-              class="w-full bg-slate-50 dark:bg-slate-800 p-2.5 rounded-lg border text-xs"
+              class="w-full bg-slate-50 dark:bg-slate-800 p-2.5 rounded-lg border text-xs text-slate-800 dark:text-slate-100"
             />
           </div>
 
@@ -3333,7 +3333,7 @@ onUnmounted(() => {
               <input
                 v-model="meetingForm.meeting_date"
                 type="datetime-local"
-                class="w-full bg-slate-50 dark:bg-slate-800 p-2.5 rounded-lg border text-xs"
+                class="w-full bg-slate-50 dark:bg-slate-800 p-2.5 rounded-lg border text-xs text-slate-800 dark:text-slate-100"
               />
             </div>
             <div>
@@ -3343,7 +3343,7 @@ onUnmounted(() => {
                 type="number"
                 min="15"
                 step="15"
-                class="w-full bg-slate-50 dark:bg-slate-800 p-2.5 rounded-lg border text-xs"
+                class="w-full bg-slate-50 dark:bg-slate-800 p-2.5 rounded-lg border text-xs text-slate-800 dark:text-slate-100"
               />
             </div>
           </div>
@@ -3352,14 +3352,14 @@ onUnmounted(() => {
           <div class="grid grid-cols-2 gap-3">
             <div>
               <label class="block font-semibold mb-1">Tipe Meeting</label>
-              <select v-model="meetingForm.platform_type" class="w-full bg-slate-50 dark:bg-slate-800 p-2.5 rounded-lg border text-xs">
+              <select v-model="meetingForm.platform_type" class="w-full bg-slate-50 dark:bg-slate-800 p-2.5 rounded-lg border text-xs text-slate-800 dark:text-slate-100">
                 <option value="online">Online (Google Meet / Zoom)</option>
                 <option value="offline">Offline (Tatap Muka / Kantor / Cafe)</option>
               </select>
             </div>
             <div>
               <label class="block font-semibold mb-1">Status Meeting</label>
-              <select v-model="meetingForm.status" class="w-full bg-slate-50 dark:bg-slate-800 p-2.5 rounded-lg border text-xs font-semibold">
+              <select v-model="meetingForm.status" class="w-full bg-slate-50 dark:bg-slate-800 p-2.5 rounded-lg border text-xs font-semibold text-slate-800 dark:text-slate-100">
                 <option value="scheduled">Dijadwalkan</option>
                 <option value="completed">Selesai</option>
                 <option value="rescheduled">Reschedule</option>
@@ -3377,7 +3377,7 @@ onUnmounted(() => {
               v-model="meetingForm.location_or_link"
               type="text"
               :placeholder="meetingForm.platform_type === 'online' ? 'https://meet.google.com/xyz-abcd-efg' : 'Head Office Kencana Lt. 2 / Cafe Titik Temu'"
-              class="w-full bg-slate-50 dark:bg-slate-800 p-2.5 rounded-lg border text-xs"
+              class="w-full bg-slate-50 dark:bg-slate-800 p-2.5 rounded-lg border text-xs text-slate-800 dark:text-slate-100"
             />
           </div>
 
@@ -3389,7 +3389,7 @@ onUnmounted(() => {
                 v-model="meetingForm.internal_attendees"
                 type="text"
                 placeholder="Citra Lestari, David Santoso"
-                class="w-full bg-slate-50 dark:bg-slate-800 p-2 rounded-lg border text-xs"
+                class="w-full bg-slate-50 dark:bg-slate-800 p-2 rounded-lg border text-xs text-slate-800 dark:text-slate-100"
               />
             </div>
             <div>
@@ -3398,7 +3398,7 @@ onUnmounted(() => {
                 v-model="meetingForm.external_attendees"
                 type="text"
                 placeholder="Nama Selebgram & Manajer"
-                class="w-full bg-slate-50 dark:bg-slate-800 p-2 rounded-lg border text-xs"
+                class="w-full bg-slate-50 dark:bg-slate-800 p-2 rounded-lg border text-xs text-slate-800 dark:text-slate-100"
               />
             </div>
           </div>
@@ -3410,13 +3410,13 @@ onUnmounted(() => {
               v-model="meetingForm.notes"
               rows="3"
               placeholder="Poin pembahasan meeting, bahan presentasi, dan hal yang perlu disepakati..."
-              class="w-full bg-slate-50 dark:bg-slate-800 p-2.5 rounded-lg border text-xs"
+              class="w-full bg-slate-50 dark:bg-slate-800 p-2.5 rounded-lg border text-xs text-slate-800 dark:text-slate-100"
             ></textarea>
           </div>
         </div>
 
         <div class="p-4 bg-slate-50 dark:bg-slate-800/40 border-t flex items-center justify-end space-x-2">
-          <button @click="showMeetingModal = false" class="px-4 py-2 rounded-lg text-slate-600 font-semibold text-xs">
+          <button @click="showMeetingModal = false" class="px-4 py-2 rounded-lg text-slate-600 font-semibold text-xs dark:text-slate-300">
             Batal
           </button>
           <button
@@ -3450,7 +3450,7 @@ onUnmounted(() => {
 
         <div>
           <label class="block font-semibold mb-1">Status Setelah Meeting</label>
-          <select v-model="momStatus" class="w-full bg-slate-50 dark:bg-slate-800 p-2.5 rounded-lg border text-xs font-semibold">
+          <select v-model="momStatus" class="w-full bg-slate-50 dark:bg-slate-800 p-2.5 rounded-lg border text-xs font-semibold text-slate-800 dark:text-slate-100">
             <option value="completed">Selesai (Sudah Terlaksana)</option>
             <option value="rescheduled">Perlu Reschedule / Lanjutan</option>
             <option value="cancelled">Dibatalkan</option>
@@ -3463,7 +3463,7 @@ onUnmounted(() => {
             v-model="momNotes"
             rows="4"
             placeholder="Tuliskan kesepakatan rate, arahan angle visual, pesan kunci produk, atau batasan revisi yang disetujui..."
-            class="w-full bg-slate-50 dark:bg-slate-800 p-2.5 rounded-lg border text-xs"
+            class="w-full bg-slate-50 dark:bg-slate-800 p-2.5 rounded-lg border text-xs text-slate-800 dark:text-slate-100"
           ></textarea>
         </div>
 
@@ -3473,12 +3473,12 @@ onUnmounted(() => {
             v-model="momActionItems"
             type="text"
             placeholder="Contoh: Kirim sampel genteng klasik ke studio KOL, Buat draft SOW"
-            class="w-full bg-slate-50 dark:bg-slate-800 p-2.5 rounded-lg border text-xs"
+            class="w-full bg-slate-50 dark:bg-slate-800 p-2.5 rounded-lg border text-xs text-slate-800 dark:text-slate-100"
           />
         </div>
 
         <div class="flex justify-end space-x-2 pt-2">
-          <button @click="showMoMModal = false" class="px-4 py-2 rounded-lg text-slate-600 font-semibold">Batal</button>
+          <button @click="showMoMModal = false" class="px-4 py-2 rounded-lg text-slate-600 font-semibold dark:text-slate-300">Batal</button>
           <button
             @click="submitMoM"
             :disabled="momSubmitting"
@@ -3541,7 +3541,7 @@ onUnmounted(() => {
                   v-model="contractForm.doc_number"
                   type="text"
                   placeholder="Auto-generate"
-                  class="w-full bg-white dark:bg-slate-800 p-2 rounded-lg border text-xs font-mono"
+                  class="w-full bg-white dark:bg-slate-800 p-2 rounded-lg border text-xs font-mono text-slate-800 dark:text-slate-100"
                 />
               </div>
               <div class="md:col-span-2">
@@ -3549,7 +3549,7 @@ onUnmounted(() => {
                 <input
                   v-model="contractForm.title"
                   type="text"
-                  class="w-full bg-white dark:bg-slate-800 p-2 rounded-lg border text-xs font-semibold"
+                  class="w-full bg-white dark:bg-slate-800 p-2 rounded-lg border text-xs font-semibold text-slate-800 dark:text-slate-100"
                 />
               </div>
               <div>
@@ -3572,7 +3572,7 @@ onUnmounted(() => {
                 <select
                   v-model="contractForm.kol_id"
                   @change="onKolChangedInContract"
-                  class="w-full bg-white dark:bg-slate-800 p-2 rounded-lg border text-xs font-semibold"
+                  class="w-full bg-white dark:bg-slate-800 p-2 rounded-lg border text-xs font-semibold text-slate-800 dark:text-slate-100"
                 >
                   <option v-for="k in kols" :key="k.id" :value="k.id">
                     {{ k.name }} (@{{ k.username }})
@@ -3581,11 +3581,11 @@ onUnmounted(() => {
               </div>
               <div>
                 <label class="block font-semibold mb-1">Tanggal Mulai (Efektif)</label>
-                <input v-model="contractForm.effective_date" type="date" class="w-full bg-white dark:bg-slate-800 p-2 rounded-lg border text-xs" />
+                <input v-model="contractForm.effective_date" type="date" class="w-full bg-white dark:bg-slate-800 p-2 rounded-lg border text-xs text-slate-800 dark:text-slate-100" />
               </div>
               <div>
                 <label class="block font-semibold mb-1">Tanggal Berakhir</label>
-                <input v-model="contractForm.end_date" type="date" class="w-full bg-white dark:bg-slate-800 p-2 rounded-lg border text-xs" />
+                <input v-model="contractForm.end_date" type="date" class="w-full bg-white dark:bg-slate-800 p-2 rounded-lg border text-xs text-slate-800 dark:text-slate-100" />
               </div>
             </div>
           </div>
@@ -3596,22 +3596,22 @@ onUnmounted(() => {
             <div class="p-4 bg-slate-50 dark:bg-slate-800/40 rounded-lg border space-y-2.5">
               <span class="font-semibold text-slate-800 dark:text-slate-200">Pihak Pertama (Perusahaan)</span>
               <div>
-                <label class="block text-[11px] font-semibold text-slate-500">Nama Badan Usaha</label>
-                <input v-model="contractForm.first_party.nama_pt" type="text" class="w-full bg-white dark:bg-slate-800 p-1.5 rounded-lg border text-xs" />
+                <label class="block text-[11px] font-semibold text-slate-500 dark:text-slate-400">Nama Badan Usaha</label>
+                <input v-model="contractForm.first_party.nama_pt" type="text" class="w-full bg-white dark:bg-slate-800 p-1.5 rounded-lg border text-xs text-slate-800 dark:text-slate-100" />
               </div>
               <div class="grid grid-cols-2 gap-2">
                 <div>
-                  <label class="block text-[11px] font-semibold text-slate-500">Nama Perwakilan</label>
-                  <input v-model="contractForm.first_party.perwakilan" type="text" class="w-full bg-white dark:bg-slate-800 p-1.5 rounded-lg border text-xs" />
+                  <label class="block text-[11px] font-semibold text-slate-500 dark:text-slate-400">Nama Perwakilan</label>
+                  <input v-model="contractForm.first_party.perwakilan" type="text" class="w-full bg-white dark:bg-slate-800 p-1.5 rounded-lg border text-xs text-slate-800 dark:text-slate-100" />
                 </div>
                 <div>
-                  <label class="block text-[11px] font-semibold text-slate-500">Jabatan</label>
-                  <input v-model="contractForm.first_party.jabatan" type="text" class="w-full bg-white dark:bg-slate-800 p-1.5 rounded-lg border text-xs" />
+                  <label class="block text-[11px] font-semibold text-slate-500 dark:text-slate-400">Jabatan</label>
+                  <input v-model="contractForm.first_party.jabatan" type="text" class="w-full bg-white dark:bg-slate-800 p-1.5 rounded-lg border text-xs text-slate-800 dark:text-slate-100" />
                 </div>
               </div>
               <div>
-                <label class="block text-[11px] font-semibold text-slate-500">Alamat Kantor</label>
-                <input v-model="contractForm.first_party.alamat" type="text" class="w-full bg-white dark:bg-slate-800 p-1.5 rounded-lg border text-xs" />
+                <label class="block text-[11px] font-semibold text-slate-500 dark:text-slate-400">Alamat Kantor</label>
+                <input v-model="contractForm.first_party.alamat" type="text" class="w-full bg-white dark:bg-slate-800 p-1.5 rounded-lg border text-xs text-slate-800 dark:text-slate-100" />
               </div>
             </div>
 
@@ -3620,27 +3620,27 @@ onUnmounted(() => {
               <span class="font-semibold text-slate-800 dark:text-slate-200">Pihak Kedua (Selebgram / KOL)</span>
               <div class="grid grid-cols-2 gap-2">
                 <div>
-                  <label class="block text-[11px] font-semibold text-slate-500">Nama Lengkap (KTP)</label>
-                  <input v-model="contractForm.second_party.nama" type="text" class="w-full bg-white dark:bg-slate-800 p-1.5 rounded-lg border text-xs" />
+                  <label class="block text-[11px] font-semibold text-slate-500 dark:text-slate-400">Nama Lengkap (KTP)</label>
+                  <input v-model="contractForm.second_party.nama" type="text" class="w-full bg-white dark:bg-slate-800 p-1.5 rounded-lg border text-xs text-slate-800 dark:text-slate-100" />
                 </div>
                 <div>
-                  <label class="block text-[11px] font-semibold text-slate-500">Username Akun</label>
-                  <input v-model="contractForm.second_party.username" type="text" class="w-full bg-white dark:bg-slate-800 p-1.5 rounded-lg border text-xs" />
+                  <label class="block text-[11px] font-semibold text-slate-500 dark:text-slate-400">Username Akun</label>
+                  <input v-model="contractForm.second_party.username" type="text" class="w-full bg-white dark:bg-slate-800 p-1.5 rounded-lg border text-xs text-slate-800 dark:text-slate-100" />
                 </div>
               </div>
               <div class="grid grid-cols-2 gap-2">
                 <div>
-                  <label class="block text-[11px] font-semibold text-slate-500">No. NIK / NPWP</label>
-                  <input v-model="contractForm.second_party.nik_npwp" type="text" class="w-full bg-white dark:bg-slate-800 p-1.5 rounded-lg border text-xs" />
+                  <label class="block text-[11px] font-semibold text-slate-500 dark:text-slate-400">No. NIK / NPWP</label>
+                  <input v-model="contractForm.second_party.nik_npwp" type="text" class="w-full bg-white dark:bg-slate-800 p-1.5 rounded-lg border text-xs text-slate-800 dark:text-slate-100" />
                 </div>
                 <div>
-                  <label class="block text-[11px] font-semibold text-slate-500">No. Kontak / WA</label>
-                  <input v-model="contractForm.second_party.kontak" type="text" class="w-full bg-white dark:bg-slate-800 p-1.5 rounded-lg border text-xs" />
+                  <label class="block text-[11px] font-semibold text-slate-500 dark:text-slate-400">No. Kontak / WA</label>
+                  <input v-model="contractForm.second_party.kontak" type="text" class="w-full bg-white dark:bg-slate-800 p-1.5 rounded-lg border text-xs text-slate-800 dark:text-slate-100" />
                 </div>
               </div>
               <div>
-                <label class="block text-[11px] font-semibold text-slate-500">Rekening Bank Pencairan</label>
-                <input v-model="contractForm.second_party.rekening" type="text" class="w-full bg-white dark:bg-slate-800 p-1.5 rounded-lg border text-xs font-mono" />
+                <label class="block text-[11px] font-semibold text-slate-500 dark:text-slate-400">Rekening Bank Pencairan</label>
+                <input v-model="contractForm.second_party.rekening" type="text" class="w-full bg-white dark:bg-slate-800 p-1.5 rounded-lg border text-xs font-mono text-slate-800 dark:text-slate-100" />
               </div>
             </div>
           </div>
@@ -3665,20 +3665,20 @@ onUnmounted(() => {
                 class="p-2.5 bg-white dark:bg-slate-800 rounded-lg border grid grid-cols-12 gap-2 items-center"
               >
                 <div class="col-span-3">
-                  <input v-model="d.format" type="text" placeholder="Format" class="w-full p-1.5 rounded border text-xs font-semibold" />
+                  <input v-model="d.format" type="text" placeholder="Format" class="w-full p-1.5 rounded border text-xs font-semibold bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100" />
                 </div>
                 <div class="col-span-2">
-                  <select v-model="d.platform" class="w-full p-1.5 rounded border text-xs">
+                  <select v-model="d.platform" class="w-full p-1.5 rounded border text-xs bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100">
                     <option value="Instagram">Instagram</option>
                     <option value="TikTok">TikTok</option>
                     <option value="YouTube">YouTube</option>
                   </select>
                 </div>
                 <div class="col-span-2">
-                  <input v-model.number="d.qty" @input="recalcContractValues" type="number" min="1" placeholder="Qty" class="w-full p-1.5 rounded border text-xs text-center" />
+                  <input v-model.number="d.qty" @input="recalcContractValues" type="number" min="1" placeholder="Qty" class="w-full p-1.5 rounded border text-xs text-center bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100" />
                 </div>
                 <div class="col-span-2">
-                  <input v-model.number="d.unit_price" @input="recalcContractValues" type="number" step="500000" placeholder="Harga" class="w-full p-1.5 rounded border text-xs text-right" />
+                  <input v-model.number="d.unit_price" @input="recalcContractValues" type="number" step="500000" placeholder="Harga" class="w-full p-1.5 rounded border text-xs text-right bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100" />
                 </div>
                 <div class="col-span-2">
                   <span class="text-xs font-semibold text-slate-800 dark:text-slate-200">{{ formatCurrency(d.qty * d.unit_price) }}</span>
@@ -3735,7 +3735,7 @@ onUnmounted(() => {
                   <input
                     v-model="pasal.judul"
                     type="text"
-                    class="font-semibold text-slate-900 dark:text-white p-1 rounded border text-xs w-2/3"
+                    class="font-semibold text-slate-900 dark:text-white p-1 rounded border text-xs w-2/3 bg-white dark:bg-slate-800"
                   />
                   <button type="button" @click="removePasal(pIdx)" class="text-rose-500 hover:text-rose-700 text-[11px] font-semibold">
                     Hapus Pasal
@@ -3753,7 +3753,7 @@ onUnmounted(() => {
                     <input
                       v-model="pasal.poin[poinIdx]"
                       type="text"
-                      class="flex-1 p-1 rounded border text-xs text-slate-700 dark:text-slate-300"
+                      class="flex-1 p-1 rounded border text-xs text-slate-700 dark:text-slate-300 bg-white dark:bg-slate-800"
                     />
                     <button type="button" @click="removePoin(pIdx, poinIdx)" class="text-slate-400 hover:text-rose-500">
                       <X class="w-3.5 h-3.5" />
@@ -3775,11 +3775,11 @@ onUnmounted(() => {
 
         <!-- Footer -->
         <div class="p-4 bg-slate-50 dark:bg-slate-800/40 border-t flex items-center justify-between">
-          <div class="text-[11px] text-slate-500">
+          <div class="text-[11px] text-slate-500 dark:text-slate-400">
             Klausul hukum dapat diedit langsung sebelum diterbitkan.
           </div>
           <div class="flex items-center space-x-2">
-            <button @click="showContractBuilderModal = false" class="px-4 py-2 rounded-lg text-slate-600 font-semibold text-xs">
+            <button @click="showContractBuilderModal = false" class="px-4 py-2 rounded-lg text-slate-600 font-semibold text-xs dark:text-slate-300">
               Batal
             </button>
             <button
@@ -3806,7 +3806,7 @@ onUnmounted(() => {
           <!-- ============================================== -->
           <!-- GOOGLE DOCS STYLE TOP HEADER BAR               -->
           <!-- ============================================== -->
-          <header class="print:hidden bg-white border-b border-slate-200/90 px-4 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-3 shrink-0">
+          <header class="print:hidden bg-white border-b border-slate-200/90 px-4 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-3 shrink-0 dark:bg-slate-900 dark:border-slate-700/80">
             <!-- Left: Docs Icon, Document Title, Doc Number & Inline Metadata -->
             <div class="flex items-center gap-3 min-w-0">
               <div
@@ -3821,10 +3821,10 @@ onUnmounted(() => {
 
               <div class="min-w-0">
                 <div class="flex items-center gap-2 flex-wrap">
-                  <h1 class="text-[15px] font-medium text-slate-900 tracking-tight leading-tight truncate">
+                  <h1 class="text-[15px] font-medium text-slate-900 tracking-tight leading-tight truncate dark:text-white">
                     {{ previewContract?.doc_type === 'SOW' ? 'Scope of Work (SOW)' : 'Perjanjian Kerjasama (MOU)' }}
                   </h1>
-                  <span class="px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 text-[10px] font-mono font-medium border border-slate-200/70">
+                  <span class="px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 text-[10px] font-mono font-medium border border-slate-200/70 dark:bg-slate-800 dark:border-slate-700/80 dark:text-slate-300">
                     {{ previewContract?.doc_type || 'MOU' }}
                   </span>
                   <span class="text-xs font-mono text-slate-400">
@@ -3832,7 +3832,7 @@ onUnmounted(() => {
                   </span>
                   <span
                     v-if="previewSaveSuccess"
-                    class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200/80 text-[11px] font-medium"
+                    class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200/80 text-[11px] font-medium dark:bg-emerald-950/40 dark:border-emerald-900/60 dark:text-emerald-300"
                   >
                     <CheckCircle2 class="w-3 h-3" />
                     Tersimpan
@@ -3840,13 +3840,13 @@ onUnmounted(() => {
                 </div>
 
                 <!-- Subtitle Metadata Row: Pihak Kedua & Status -->
-                <div class="flex items-center flex-wrap gap-x-3 gap-y-1 mt-0.5 text-xs text-slate-500">
+                <div class="flex items-center flex-wrap gap-x-3 gap-y-1 mt-0.5 text-xs text-slate-500 dark:text-slate-400">
                   <label class="inline-flex items-center gap-1.5">
                     <span class="text-slate-400">Pihak Kedua:</span>
                     <select
                       :value="previewContract?.kol_id || previewEditState.kol_id"
                       @change="onContractKolChanged(($event.target as HTMLSelectElement).value)"
-                      class="bg-transparent hover:bg-slate-100 focus:bg-slate-100 text-slate-800 font-medium px-1.5 py-0.5 rounded border border-transparent hover:border-slate-200 text-xs focus:outline-none cursor-pointer transition-colors"
+                      class="bg-transparent hover:bg-slate-100 focus:bg-slate-100 text-slate-800 font-medium px-1.5 py-0.5 rounded border border-transparent hover:border-slate-200 text-xs focus:outline-none cursor-pointer transition-colors dark:hover:bg-slate-800 dark:text-slate-100"
                     >
                       <option v-for="kol in kols" :key="kol.id" :value="kol.id">
                         {{ kol.name }} (@{{ kol.username }})
@@ -3861,7 +3861,7 @@ onUnmounted(() => {
                     <select
                       :value="previewContract?.status || 'menunggu_ttd'"
                       @change="previewContract.id ? onUpdateContractStatus(previewContract, ($event.target as HTMLSelectElement).value) : (previewContract.status = ($event.target as HTMLSelectElement).value)"
-                      class="bg-slate-50 hover:bg-slate-100 text-slate-700 font-medium px-2 py-0.5 rounded-full border border-slate-200/90 text-[11px] focus:outline-none focus:border-[#1A73E8] cursor-pointer transition-colors"
+                      class="bg-slate-50 hover:bg-slate-100 text-slate-700 font-medium px-2 py-0.5 rounded-full border border-slate-200/90 text-[11px] focus:outline-none focus:border-[#1A73E8] cursor-pointer transition-colors dark:bg-slate-800/60 dark:hover:bg-slate-800 dark:border-slate-700 dark:text-slate-300"
                     >
                       <option value="draft">Draft</option>
                       <option value="menunggu_ttd">Menunggu TTD</option>
@@ -3877,20 +3877,20 @@ onUnmounted(() => {
             <div class="flex items-center gap-2 flex-wrap">
               <button
                 @click="downloadContractWord(previewContract)"
-                class="inline-flex items-center gap-1.5 bg-white hover:bg-slate-50 text-slate-700 border border-slate-300/80 px-3.5 py-1.5 rounded-full text-xs font-medium transition-colors cursor-pointer"
+                class="inline-flex items-center gap-1.5 bg-white hover:bg-slate-50 text-slate-700 border border-slate-300/80 px-3.5 py-1.5 rounded-full text-xs font-medium transition-colors cursor-pointer dark:bg-slate-900 dark:hover:bg-slate-800 dark:border-slate-700/80 dark:text-slate-300"
                 title="Download Microsoft Word (.doc) lengkap"
               >
-                <FileDown class="w-3.5 h-3.5 text-slate-500" />
+                <FileDown class="w-3.5 h-3.5 text-slate-500 dark:text-slate-400" />
                 <span>Unduh Word</span>
               </button>
 
               <button
                 @click="printDocument"
                 :disabled="isPrintingDocument"
-                class="inline-flex items-center gap-1.5 bg-white hover:bg-slate-50 text-slate-700 border border-slate-300/80 px-3.5 py-1.5 rounded-full text-xs font-medium transition-colors disabled:opacity-50 cursor-pointer"
+                class="inline-flex items-center gap-1.5 bg-white hover:bg-slate-50 text-slate-700 border border-slate-300/80 px-3.5 py-1.5 rounded-full text-xs font-medium transition-colors disabled:opacity-50 cursor-pointer dark:bg-slate-900 dark:hover:bg-slate-800 dark:border-slate-700/80 dark:text-slate-300"
                 title="Cetak langsung atau simpan sebagai PDF A4"
               >
-                <Printer class="w-3.5 h-3.5 text-slate-500" />
+                <Printer class="w-3.5 h-3.5 text-slate-500 dark:text-slate-400" />
                 <span>{{ isPrintingDocument ? 'Menyiapkan...' : 'Cetak / PDF' }}</span>
               </button>
 
@@ -3904,11 +3904,11 @@ onUnmounted(() => {
                 <span>{{ isSavingPreviewContract ? 'Menyimpan...' : 'Simpan Dokumen' }}</span>
               </button>
 
-              <div class="h-5 w-px bg-slate-200 mx-0.5 hidden sm:block"></div>
+              <div class="h-5 w-px bg-slate-200 mx-0.5 hidden sm:block dark:bg-slate-700"></div>
 
               <button
                 @click="showContractPreviewModal = false"
-                class="p-2 rounded-full text-slate-500 hover:bg-slate-100 hover:text-slate-800 transition-colors cursor-pointer"
+                class="p-2 rounded-full text-slate-500 hover:bg-slate-100 hover:text-slate-800 transition-colors cursor-pointer dark:hover:bg-slate-800 dark:text-slate-400 dark:hover:text-white"
                 title="Tutup editor dokumen"
               >
                 <X class="w-4 h-4" />
@@ -3919,8 +3919,8 @@ onUnmounted(() => {
           <!-- ============================================== -->
           <!-- GOOGLE DOCS PILL UTILITY TOOLBAR               -->
           <!-- ============================================== -->
-          <div class="print:hidden px-4 sm:px-6 py-2 bg-[#F9FBFD] border-b border-slate-200/70 shrink-0">
-            <div class="max-w-[1160px] mx-auto bg-[#EDF2FA] border border-slate-200/80 rounded-full px-3 py-1 flex flex-wrap items-center justify-between gap-2">
+          <div class="print:hidden px-4 sm:px-6 py-2 bg-[#F9FBFD] border-b border-slate-200/70 shrink-0 dark:border-slate-700/80">
+            <div class="max-w-[1160px] mx-auto bg-[#EDF2FA] border border-slate-200/80 rounded-full px-3 py-1 flex flex-wrap items-center justify-between gap-2 dark:border-slate-700/80">
               <div class="flex items-center gap-1.5 flex-wrap">
                 <!-- Outline Toggle (Desktop) -->
                 <button
@@ -3930,15 +3930,15 @@ onUnmounted(() => {
                   class="hidden lg:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium transition-all cursor-pointer"
                   title="Tampilkan atau sembunyikan navigasi outline dokumen"
                 >
-                  <PanelLeftClose v-if="showDocOutline" class="w-3.5 h-3.5 text-slate-600" />
-                  <PanelLeftOpen v-else class="w-3.5 h-3.5 text-slate-600" />
+                  <PanelLeftClose v-if="showDocOutline" class="w-3.5 h-3.5 text-slate-600 dark:text-slate-300" />
+                  <PanelLeftOpen v-else class="w-3.5 h-3.5 text-slate-600 dark:text-slate-300" />
                   <span>Outline</span>
                 </button>
 
                 <div class="hidden lg:block h-4 w-px bg-slate-300/80 mx-1"></div>
 
                 <!-- Mode Switcher Segmented Control -->
-                <div class="inline-flex items-center bg-slate-200/70 p-0.5 rounded-full">
+                <div class="inline-flex items-center bg-slate-200/70 p-0.5 rounded-full dark:bg-slate-700">
                   <button
                     type="button"
                     @click="previewViewMode = 'edit'"
@@ -3968,18 +3968,18 @@ onUnmounted(() => {
                 <div class="hidden sm:block h-4 w-px bg-slate-300/80 mx-1"></div>
 
                 <!-- Zoom Control -->
-                <div class="hidden sm:inline-flex items-center gap-1 text-xs text-slate-600">
+                <div class="hidden sm:inline-flex items-center gap-1 text-xs text-slate-600 dark:text-slate-300">
                   <button
                     type="button"
                     @click="docZoom = Math.max(80, docZoom - 10)"
-                    class="p-1 rounded-full hover:bg-white/80 text-slate-600 hover:text-slate-900 transition-colors cursor-pointer"
+                    class="p-1 rounded-full hover:bg-white/80 text-slate-600 hover:text-slate-900 transition-colors cursor-pointer dark:text-slate-300 dark:hover:text-white"
                     title="Perkecil tampilan kertas"
                   >
                     <ZoomOut class="w-3.5 h-3.5" />
                   </button>
                   <select
                     v-model.number="docZoom"
-                    class="bg-transparent hover:bg-white/70 text-slate-700 font-medium text-xs px-1.5 py-0.5 rounded-full focus:outline-none cursor-pointer"
+                    class="bg-transparent hover:bg-white/70 text-slate-700 font-medium text-xs px-1.5 py-0.5 rounded-full focus:outline-none cursor-pointer dark:text-slate-300"
                     title="Skala tampilan halaman"
                   >
                     <option :value="80">80%</option>
@@ -3991,7 +3991,7 @@ onUnmounted(() => {
                   <button
                     type="button"
                     @click="docZoom = Math.min(120, docZoom + 10)"
-                    class="p-1 rounded-full hover:bg-white/80 text-slate-600 hover:text-slate-900 transition-colors cursor-pointer"
+                    class="p-1 rounded-full hover:bg-white/80 text-slate-600 hover:text-slate-900 transition-colors cursor-pointer dark:text-slate-300 dark:hover:text-white"
                     title="Perbesar tampilan kertas"
                   >
                     <ZoomIn class="w-3.5 h-3.5" />
@@ -4003,7 +4003,7 @@ onUnmounted(() => {
               <div class="flex items-center gap-1.5">
                 <span
                   v-if="previewViewMode === 'edit'"
-                  class="hidden xl:inline-flex items-center gap-1.5 text-[11px] text-slate-500 px-2"
+                  class="hidden xl:inline-flex items-center gap-1.5 text-[11px] text-slate-500 px-2 dark:text-slate-400"
                 >
                   <span class="w-1.5 h-1.5 rounded-full bg-[#1A73E8]"></span>
                   Klik teks atau tabel di kertas untuk mengedit langsung
@@ -4023,7 +4023,7 @@ onUnmounted(() => {
                 <button
                   type="button"
                   @click="resetPreviewToTemplate(previewContract?.doc_type || 'MOU')"
-                  class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium text-slate-600 hover:text-slate-900 hover:bg-white/80 transition-colors cursor-pointer"
+                  class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium text-slate-600 hover:text-slate-900 hover:bg-white/80 transition-colors cursor-pointer dark:text-slate-300 dark:hover:text-white"
                   title="Muat ulang teks template resmi standar Kencana"
                 >
                   <RotateCcw class="w-3.5 h-3.5" />
@@ -4034,12 +4034,12 @@ onUnmounted(() => {
           </div>
 
           <!-- Success Toast Notification Banner -->
-          <div v-if="previewSaveSuccess" class="print:hidden bg-emerald-50 border-b border-emerald-200/80 px-6 py-2 flex items-center justify-between text-xs text-emerald-800 shrink-0">
+          <div v-if="previewSaveSuccess" class="print:hidden bg-emerald-50 border-b border-emerald-200/80 px-6 py-2 flex items-center justify-between text-xs text-emerald-800 shrink-0 dark:bg-emerald-950/40 dark:border-emerald-900/60 dark:text-emerald-300">
             <div class="flex items-center space-x-2 font-medium">
               <CheckCircle2 class="w-4 h-4 text-emerald-600" />
               <span>Dokumen berhasil disimpan ke sistem. Anda dapat langsung mengunduh Word atau mencetak PDF.</span>
             </div>
-            <button @click="previewSaveSuccess = false" class="text-emerald-700 hover:text-emerald-900 font-semibold px-1">&times;</button>
+            <button @click="previewSaveSuccess = false" class="text-emerald-700 hover:text-emerald-900 font-semibold px-1 dark:text-emerald-300">&times;</button>
           </div>
 
           <!-- ============================================== -->
@@ -4049,7 +4049,7 @@ onUnmounted(() => {
             <!-- Left Document Outline Sidebar (Google Docs Style) -->
             <aside
               v-if="showDocOutline"
-              class="print:hidden hidden lg:flex flex-col w-60 shrink-0 border-r border-slate-200/70 bg-[#F9FBFD] px-3 py-6 overflow-y-auto select-none"
+              class="print:hidden hidden lg:flex flex-col w-60 shrink-0 border-r border-slate-200/70 bg-[#F9FBFD] px-3 py-6 overflow-y-auto select-none dark:border-slate-700/80"
             >
               <div class="px-3 mb-2 flex items-center justify-between">
                 <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
@@ -4075,7 +4075,7 @@ onUnmounted(() => {
                 </button>
               </nav>
 
-              <div class="mt-auto pt-6 px-3 text-[11px] text-slate-400 leading-relaxed border-t border-slate-200/60">
+              <div class="mt-auto pt-6 px-3 text-[11px] text-slate-400 leading-relaxed border-t border-slate-200/60 dark:border-slate-700/80">
                 Format standar A4 PT. Kencana Maju Bersama. Perubahan otomatis tersinkronisasi saat mencetak PDF atau mengunduh Word.
               </div>
             </aside>
@@ -4096,8 +4096,8 @@ onUnmounted(() => {
                 <!-- ============================================== -->
                 <div v-if="previewContract?.doc_type === 'SOW'" class="space-y-7 w-full max-w-[794px] print:space-y-0 print:max-w-none print:w-full">
                   <!-- SOW SHEET 1 -->
-                  <div class="contract-page-sheet bg-white text-slate-900 w-full min-h-[1123px] shadow-[0_1px_3px_rgba(60,64,67,0.14),0_6px_16px_rgba(60,64,67,0.06)] border border-slate-200/80 font-sans relative flex flex-col justify-between print:shadow-none print:border-none print:m-0 print:p-0 print:break-after-page">
-                    <div class="print:hidden absolute top-3 right-4 text-[10px] font-medium text-slate-400 bg-slate-50 border border-slate-200/70 px-2 py-0.5 rounded-full select-none">
+                  <div class="contract-page-sheet bg-white text-slate-900 w-full min-h-[1123px] shadow-[0_1px_3px_rgba(60,64,67,0.14),0_6px_16px_rgba(60,64,67,0.06)] border border-slate-200/80 font-sans relative flex flex-col justify-between print:shadow-none print:border-none print:m-0 print:p-0 print:break-after-page dark:bg-slate-900 dark:border-slate-700/80 dark:text-white">
+                    <div class="print:hidden absolute top-3 right-4 text-[10px] font-medium text-slate-400 bg-slate-50 border border-slate-200/70 px-2 py-0.5 rounded-full select-none dark:bg-slate-800/60 dark:border-slate-700/80">
                       Halaman 1 / 2
                     </div>
 
@@ -4109,15 +4109,15 @@ onUnmounted(() => {
 
                       <!-- SOW Document Title -->
                       <div class="text-center pt-2">
-                        <h1 v-if="previewViewMode === 'preview'" class="text-base sm:text-lg font-semibold text-slate-900 tracking-wide uppercase">
+                        <h1 v-if="previewViewMode === 'preview'" class="text-base sm:text-lg font-semibold text-slate-900 tracking-wide uppercase dark:text-white">
                           {{ previewEditState.title || 'Scope of Work' }}
                         </h1>
                         <input
                           v-else
                           v-model="previewEditState.title"
-                          class="doc-inline-field text-base sm:text-lg font-semibold text-slate-900 tracking-wide uppercase text-center w-full max-w-md mx-auto block"
+                          class="doc-inline-field text-base sm:text-lg font-semibold text-slate-900 tracking-wide uppercase text-center w-full max-w-md mx-auto block dark:text-white"
                         />
-                        <p class="text-[11px] font-mono text-slate-500 mt-1">
+                        <p class="text-[11px] font-mono text-slate-500 mt-1 dark:text-slate-400">
                           No: {{ previewEditState.doc_number || previewContract?.doc_number || 'DRAFT' }}
                         </p>
                       </div>
@@ -4128,7 +4128,7 @@ onUnmounted(() => {
                       <!-- Contact & Project Metadata Table -->
                       <table id="doc-sec-sow-meta" class="w-full border-collapse border border-slate-900 text-xs">
                         <thead>
-                          <tr class="bg-slate-50 border-b border-slate-900">
+                          <tr class="bg-slate-50 border-b border-slate-900 dark:bg-slate-800/60">
                             <th class="border-r border-slate-900 p-2 text-left font-semibold w-1/3">Contact Person - PIC</th>
                             <th class="border-r border-slate-900 p-2 text-left font-semibold w-1/3">Project</th>
                             <th class="p-2 text-left font-semibold w-1/3">Date Contract</th>
@@ -4141,8 +4141,8 @@ onUnmounted(() => {
                                 {{ previewEditState.pic_name }} {{ previewEditState.pic_phone }}
                               </div>
                               <div v-else class="space-y-1">
-                                <input v-model="previewEditState.pic_name" placeholder="Nama PIC" class="doc-inline-field w-full text-xs font-semibold" />
-                                <input v-model="previewEditState.pic_phone" placeholder="No. Telp PIC" class="doc-inline-field w-full text-xs" />
+                                <input v-model="previewEditState.pic_name" placeholder="Nama PIC" class="doc-inline-field w-full text-xs font-semibold text-slate-800 dark:text-slate-100" />
+                                <input v-model="previewEditState.pic_phone" placeholder="No. Telp PIC" class="doc-inline-field w-full text-xs text-slate-800 dark:text-slate-100" />
                               </div>
                             </td>
                             <td class="border-r border-slate-900 p-2 font-semibold">
@@ -4152,7 +4152,7 @@ onUnmounted(() => {
                               <input
                                 v-else
                                 v-model="previewEditState.project_name"
-                                class="doc-inline-field w-full text-xs font-semibold"
+                                class="doc-inline-field w-full text-xs font-semibold text-slate-800 dark:text-slate-100"
                               />
                             </td>
                             <td class="p-2">
@@ -4162,7 +4162,7 @@ onUnmounted(() => {
                               <input
                                 v-else
                                 v-model="previewEditState.contract_date_text"
-                                class="doc-inline-field w-full text-xs"
+                                class="doc-inline-field w-full text-xs text-slate-800 dark:text-slate-100"
                               />
                             </td>
                           </tr>
@@ -4171,8 +4171,8 @@ onUnmounted(() => {
 
                       <!-- Objective Section -->
                       <div id="doc-sec-sow-objective" class="space-y-1">
-                        <h3 class="font-semibold text-xs text-slate-900">Objective</h3>
-                        <p v-if="previewViewMode === 'preview'" class="text-slate-800 text-xs leading-normal">
+                        <h3 class="font-semibold text-xs text-slate-900 dark:text-white">Objective</h3>
+                        <p v-if="previewViewMode === 'preview'" class="text-slate-800 text-xs leading-normal dark:text-slate-100">
                           {{ previewEditState.objective || 'Edukasi produk' }}
                         </p>
                         <textarea
@@ -4180,7 +4180,7 @@ onUnmounted(() => {
                           v-model="previewEditState.objective"
                           rows="1"
                           @input="autoResizeTextarea"
-                          class="doc-inline-area w-full text-xs"
+                          class="doc-inline-area w-full text-xs text-slate-800 dark:text-slate-100"
                         ></textarea>
                       </div>
 
@@ -4188,7 +4188,7 @@ onUnmounted(() => {
                       <div id="doc-sec-sow-deliverables" class="space-y-2">
                         <table class="w-full border-collapse border border-slate-900 text-xs">
                           <thead>
-                            <tr class="bg-slate-50 border-b border-slate-900">
+                            <tr class="bg-slate-50 border-b border-slate-900 dark:bg-slate-800/60">
                               <th class="border-r border-slate-900 p-2 text-left font-semibold w-1/4">Item Request</th>
                               <th class="border-r border-slate-900 p-2 text-center font-semibold w-16">Qty</th>
                               <th class="p-2 text-left font-semibold">Brief in Details</th>
@@ -4196,10 +4196,10 @@ onUnmounted(() => {
                           </thead>
                           <tbody class="divide-y divide-slate-900">
                             <tr v-for="(item, idx) in (previewEditState.items || [])" :key="idx" class="align-top group/row">
-                              <td class="border-r border-slate-900 p-2.5 font-semibold text-slate-900">
+                              <td class="border-r border-slate-900 p-2.5 font-semibold text-slate-900 dark:text-white">
                                 <div v-if="previewViewMode === 'preview'">{{ item.item_request }}</div>
                                 <div v-else class="space-y-1">
-                                  <textarea v-model="item.item_request" rows="1" @input="autoResizeTextarea" class="doc-inline-area w-full text-xs font-semibold"></textarea>
+                                  <textarea v-model="item.item_request" rows="1" @input="autoResizeTextarea" class="doc-inline-area w-full text-xs font-semibold text-slate-800 dark:text-slate-100"></textarea>
                                   <button
                                     v-if="(previewEditState.items || []).length > 1"
                                     type="button"
@@ -4212,26 +4212,26 @@ onUnmounted(() => {
                               </td>
                               <td class="border-r border-slate-900 p-2.5 text-center font-semibold">
                                 <div v-if="previewViewMode === 'preview'">{{ item.qty }}</div>
-                                <input v-else v-model="item.qty" class="doc-inline-field w-12 text-center text-xs font-semibold" />
+                                <input v-else v-model="item.qty" class="doc-inline-field w-12 text-center text-xs font-semibold text-slate-800 dark:text-slate-100" />
                               </td>
                               <td class="p-2.5 space-y-2.5 leading-relaxed">
                                 <!-- Pendekatan -->
                                 <div>
-                                  <strong class="text-slate-900">Pendekatan:</strong>
+                                  <strong class="text-slate-900 dark:text-white">Pendekatan:</strong>
                                   <span v-if="previewViewMode === 'preview'"> {{ item.approach }}</span>
-                                  <textarea v-else v-model="item.approach" rows="2" @input="autoResizeTextarea" class="doc-inline-area w-full mt-1 text-xs"></textarea>
+                                  <textarea v-else v-model="item.approach" rows="2" @input="autoResizeTextarea" class="doc-inline-area w-full mt-1 text-xs text-slate-800 dark:text-slate-100"></textarea>
                                 </div>
 
                                 <!-- Storyline video utama -->
                                 <div class="space-y-1">
-                                  <p class="font-semibold text-slate-900">
+                                  <p class="font-semibold text-slate-900 dark:text-white">
                                     {{ item.storyline_title || 'Storyline video utama (Reels mirror TikTok, 30–60 detik):' }}
                                   </p>
-                                  <ol class="list-decimal list-inside space-y-1 text-slate-800 pl-1 text-justify">
+                                  <ol class="list-decimal list-inside space-y-1 text-slate-800 pl-1 text-justify dark:text-slate-100">
                                     <li v-for="(step, sIdx) in (item.storyline || [])" :key="sIdx" class="group/item">
                                       <span v-if="previewViewMode === 'preview'">{{ step }}</span>
                                       <div v-else class="inline-flex items-start gap-1 w-[calc(100%-1.4rem)] align-top">
-                                        <textarea v-model="item.storyline[sIdx]" rows="1" @input="autoResizeTextarea" class="doc-inline-area flex-1 text-xs"></textarea>
+                                        <textarea v-model="item.storyline[sIdx]" rows="1" @input="autoResizeTextarea" class="doc-inline-area flex-1 text-xs text-slate-800 dark:text-slate-100"></textarea>
                                         <button type="button" @click="item.storyline.splice(sIdx, 1)" class="opacity-40 group-hover/item:opacity-100 text-slate-400 hover:text-rose-600 font-semibold px-1 transition-opacity" title="Hapus poin">&times;</button>
                                       </div>
                                     </li>
@@ -4243,14 +4243,14 @@ onUnmounted(() => {
 
                                 <!-- Talking Points Wajib -->
                                 <div class="space-y-1 pt-1">
-                                  <p class="font-semibold text-slate-900">
+                                  <p class="font-semibold text-slate-900 dark:text-white">
                                     {{ item.talking_points_title || 'Talking Points Wajib' }}
                                   </p>
-                                  <ol class="list-decimal list-inside space-y-1 text-slate-800 pl-1 text-justify">
+                                  <ol class="list-decimal list-inside space-y-1 text-slate-800 pl-1 text-justify dark:text-slate-100">
                                     <li v-for="(tp, tpIdx) in (item.talking_points || [])" :key="tpIdx" class="group/item">
                                       <span v-if="previewViewMode === 'preview'">{{ tp }}</span>
                                       <div v-else class="inline-flex items-start gap-1 w-[calc(100%-1.4rem)] align-top">
-                                        <textarea v-model="item.talking_points[tpIdx]" rows="1" @input="autoResizeTextarea" class="doc-inline-area flex-1 text-xs"></textarea>
+                                        <textarea v-model="item.talking_points[tpIdx]" rows="1" @input="autoResizeTextarea" class="doc-inline-area flex-1 text-xs text-slate-800 dark:text-slate-100"></textarea>
                                         <button type="button" @click="item.talking_points.splice(tpIdx, 1)" class="opacity-40 group-hover/item:opacity-100 text-slate-400 hover:text-rose-600 font-semibold px-1 transition-opacity" title="Hapus poin">&times;</button>
                                       </div>
                                     </li>
@@ -4276,12 +4276,12 @@ onUnmounted(() => {
 
                       <!-- Catatan Khusus Section (Poin 1 - 3) -->
                       <div id="doc-sec-sow-notes" class="space-y-1.5 pt-2">
-                        <h3 class="font-semibold text-xs text-slate-900">Catatan Khusus</h3>
-                        <ol class="list-decimal list-inside space-y-1 text-slate-800 pl-1 text-justify text-xs">
+                        <h3 class="font-semibold text-xs text-slate-900 dark:text-white">Catatan Khusus</h3>
+                        <ol class="list-decimal list-inside space-y-1 text-slate-800 pl-1 text-justify text-xs dark:text-slate-100">
                           <li v-for="(cat, cIdx) in (previewEditState.catatan_khusus || []).slice(0, 3)" :key="cIdx" class="group/item">
                             <span v-if="previewViewMode === 'preview'">{{ cat }}</span>
                             <div v-else class="inline-flex items-start gap-1 w-[calc(100%-1.4rem)] align-top">
-                              <textarea v-model="previewEditState.catatan_khusus[cIdx]" rows="1" @input="autoResizeTextarea" class="doc-inline-area flex-1 text-xs"></textarea>
+                              <textarea v-model="previewEditState.catatan_khusus[cIdx]" rows="1" @input="autoResizeTextarea" class="doc-inline-area flex-1 text-xs text-slate-800 dark:text-slate-100"></textarea>
                               <button type="button" @click="previewEditState.catatan_khusus.splice(cIdx, 1)" class="opacity-40 group-hover/item:opacity-100 text-slate-400 hover:text-rose-600 font-semibold px-1 transition-opacity" title="Hapus catatan">&times;</button>
                             </div>
                           </li>
@@ -4296,8 +4296,8 @@ onUnmounted(() => {
                   </div>
 
                   <!-- SOW SHEET 2 -->
-                  <div class="contract-page-sheet last-sheet bg-white text-slate-900 w-full min-h-[1123px] shadow-[0_1px_3px_rgba(60,64,67,0.14),0_6px_16px_rgba(60,64,67,0.06)] border border-slate-200/80 font-sans relative flex flex-col justify-between print:shadow-none print:border-none print:m-0 print:p-0">
-                    <div class="print:hidden absolute top-3 right-4 text-[10px] font-medium text-slate-400 bg-slate-50 border border-slate-200/70 px-2 py-0.5 rounded-full select-none">
+                  <div class="contract-page-sheet last-sheet bg-white text-slate-900 w-full min-h-[1123px] shadow-[0_1px_3px_rgba(60,64,67,0.14),0_6px_16px_rgba(60,64,67,0.06)] border border-slate-200/80 font-sans relative flex flex-col justify-between print:shadow-none print:border-none print:m-0 print:p-0 dark:bg-slate-900 dark:border-slate-700/80 dark:text-white">
+                    <div class="print:hidden absolute top-3 right-4 text-[10px] font-medium text-slate-400 bg-slate-50 border border-slate-200/70 px-2 py-0.5 rounded-full select-none dark:bg-slate-800/60 dark:border-slate-700/80">
                       Halaman 2 / 2
                     </div>
 
@@ -4311,12 +4311,12 @@ onUnmounted(() => {
                     <!-- Middle Section: Catatan Khusus Poin 4 Lanjutan & Signatures Block -->
                     <div class="space-y-4 my-2 flex-1">
                       <div class="space-y-3 pt-2">
-                        <h3 class="font-semibold text-xs text-slate-900">Catatan Khusus (Lanjutan)</h3>
-                        <ol start="4" class="list-decimal list-inside space-y-2 text-slate-800 pl-1 text-justify text-xs">
+                        <h3 class="font-semibold text-xs text-slate-900 dark:text-white">Catatan Khusus (Lanjutan)</h3>
+                        <ol start="4" class="list-decimal list-inside space-y-2 text-slate-800 pl-1 text-justify text-xs dark:text-slate-100">
                           <li v-for="(cat, cIdx) in (previewEditState.catatan_khusus || []).slice(3)" :key="cIdx" class="group/item">
                             <span v-if="previewViewMode === 'preview'">{{ cat }}</span>
                             <div v-else class="inline-flex items-start gap-1 w-[calc(100%-1.4rem)] align-top">
-                              <textarea v-model="previewEditState.catatan_khusus[cIdx + 3]" rows="1" @input="autoResizeTextarea" class="doc-inline-area flex-1 text-xs"></textarea>
+                              <textarea v-model="previewEditState.catatan_khusus[cIdx + 3]" rows="1" @input="autoResizeTextarea" class="doc-inline-area flex-1 text-xs text-slate-800 dark:text-slate-100"></textarea>
                               <button type="button" @click="previewEditState.catatan_khusus.splice(cIdx + 3, 1)" class="opacity-40 group-hover/item:opacity-100 text-slate-400 hover:text-rose-600 font-semibold px-1 transition-opacity" title="Hapus catatan">&times;</button>
                             </div>
                           </li>
@@ -4334,14 +4334,14 @@ onUnmounted(() => {
                       <!-- SOW Signatures Block -->
                       <div id="doc-sec-sow-sign" class="pt-12 grid grid-cols-2 gap-8 text-center text-xs">
                         <div>
-                          <p class="font-semibold uppercase tracking-wider mb-20">PIHAK PERTAMA<br /><span class="font-normal text-slate-500 text-[10px]">PT. Kencana Maju Bersama</span></p>
+                          <p class="font-semibold uppercase tracking-wider mb-20">PIHAK PERTAMA<br /><span class="font-normal text-slate-500 text-[10px] dark:text-slate-400">PT. Kencana Maju Bersama</span></p>
                           <p class="font-semibold underline">( {{ previewEditState.pic_name || 'Citra Lestari' }} )</p>
-                          <p class="text-[11px] text-slate-500">Social Media &amp; KOL Specialist</p>
+                          <p class="text-[11px] text-slate-500 dark:text-slate-400">Social Media &amp; KOL Specialist</p>
                         </div>
                         <div>
-                          <p class="font-semibold uppercase tracking-wider mb-20">PIHAK KEDUA<br /><span class="font-normal text-slate-500 text-[10px]">KOL / Creator / Influencer</span></p>
+                          <p class="font-semibold uppercase tracking-wider mb-20">PIHAK KEDUA<br /><span class="font-normal text-slate-500 text-[10px] dark:text-slate-400">KOL / Creator / Influencer</span></p>
                           <p class="font-semibold underline">( {{ previewEditState.pihak_kedua?.nama || previewContract?.kol?.name || 'KOL' }} )</p>
-                          <p class="text-[11px] text-slate-500">@{{ previewEditState.pihak_kedua?.username || previewContract?.kol?.username || 'kol' }}</p>
+                          <p class="text-[11px] text-slate-500 dark:text-slate-400">@{{ previewEditState.pihak_kedua?.username || previewContract?.kol?.username || 'kol' }}</p>
                         </div>
                       </div>
                     </div>
@@ -4358,8 +4358,8 @@ onUnmounted(() => {
                 <!-- ============================================== -->
                 <div v-else class="space-y-7 w-full max-w-[794px] print:space-y-0 print:max-w-none print:w-full">
                   <!-- MOU SHEET 1 -->
-                  <div class="contract-page-sheet bg-white text-slate-900 w-full min-h-[1123px] shadow-[0_1px_3px_rgba(60,64,67,0.14),0_6px_16px_rgba(60,64,67,0.06)] border border-slate-200/80 font-sans relative flex flex-col justify-between print:shadow-none print:border-none print:m-0 print:p-0 print:break-after-page">
-                    <div class="print:hidden absolute top-3 right-4 text-[10px] font-medium text-slate-400 bg-slate-50 border border-slate-200/70 px-2 py-0.5 rounded-full select-none">
+                  <div class="contract-page-sheet bg-white text-slate-900 w-full min-h-[1123px] shadow-[0_1px_3px_rgba(60,64,67,0.14),0_6px_16px_rgba(60,64,67,0.06)] border border-slate-200/80 font-sans relative flex flex-col justify-between print:shadow-none print:border-none print:m-0 print:p-0 print:break-after-page dark:bg-slate-900 dark:border-slate-700/80 dark:text-white">
+                    <div class="print:hidden absolute top-3 right-4 text-[10px] font-medium text-slate-400 bg-slate-50 border border-slate-200/70 px-2 py-0.5 rounded-full select-none dark:bg-slate-800/60 dark:border-slate-700/80">
                       Halaman 1 / 4
                     </div>
 
@@ -4371,13 +4371,13 @@ onUnmounted(() => {
 
                       <!-- Title -->
                       <div class="text-center space-y-1 pb-2">
-                        <h1 class="text-sm sm:text-base font-semibold uppercase tracking-wider text-slate-900">
+                        <h1 class="text-sm sm:text-base font-semibold uppercase tracking-wider text-slate-900 dark:text-white">
                           PERJANJIAN KERJASAMA ENDORSEMENT
                         </h1>
-                        <h2 class="text-xs sm:text-sm font-semibold uppercase text-slate-800">
+                        <h2 class="text-xs sm:text-sm font-semibold uppercase text-slate-800 dark:text-slate-100">
                           ANTARA PT. KENCANA MAJU BERSAMA DAN {{ (previewEditState.pihak_kedua?.nama || 'KOL').toUpperCase() }}
                         </h2>
-                        <p class="text-[11px] font-mono text-slate-500 pt-1">
+                        <p class="text-[11px] font-mono text-slate-500 pt-1 dark:text-slate-400">
                           Nomor: {{ previewEditState.doc_number || previewContract?.doc_number || 'DRAFT' }}
                         </p>
                       </div>
@@ -4389,38 +4389,38 @@ onUnmounted(() => {
                       <p class="text-justify text-xs leading-relaxed">
                         Pada hari
                         <strong v-if="previewViewMode === 'preview'">{{ previewEditState.hari_perjanjian || 'Kamis' }}</strong>
-                        <input v-else v-model="previewEditState.hari_perjanjian" class="doc-inline-field font-semibold w-24 text-xs text-center" />
+                        <input v-else v-model="previewEditState.hari_perjanjian" class="doc-inline-field font-semibold w-24 text-xs text-center text-slate-800 dark:text-slate-100" />
                         tanggal
                         <strong v-if="previewViewMode === 'preview'">{{ previewEditState.tanggal_teks || '1 Oktober 2026' }}</strong>
-                        <input v-else v-model="previewEditState.tanggal_teks" class="doc-inline-field font-semibold w-36 text-xs text-center" />
+                        <input v-else v-model="previewEditState.tanggal_teks" class="doc-inline-field font-semibold w-36 text-xs text-center text-slate-800 dark:text-slate-100" />
                         , disepakati dan ditandatangani Perjanjian Kerjasama antara PT. Kencana Maju Bersama dan {{ previewEditState.pihak_kedua?.nama || 'KOL' }}. Kami yang bertandatangan di bawah ini:
                       </p>
 
                       <!-- Identitas Para Pihak -->
-                      <div id="doc-sec-mou-parties" class="space-y-3 text-xs pl-3 border-l-2 border-slate-200">
+                      <div id="doc-sec-mou-parties" class="space-y-3 text-xs pl-3 border-l-2 border-slate-200 dark:border-slate-700/80">
                         <!-- Pihak 1 -->
                         <div class="space-y-1">
                           <div class="grid grid-cols-12 gap-1 items-center">
                             <span class="col-span-3 sm:col-span-2 font-semibold">Nama</span>
                             <span v-if="previewViewMode === 'preview'" class="col-span-9 sm:col-span-10">: {{ previewEditState.pihak_pertama?.nama || 'Lely Damayanti Setiawan' }}</span>
-                            <input v-else v-model="previewEditState.pihak_pertama.nama" class="col-span-9 sm:col-span-10 doc-inline-field" />
+                            <input v-else v-model="previewEditState.pihak_pertama.nama" class="col-span-9 sm:col-span-10 doc-inline-field text-slate-800 dark:text-slate-100" />
                           </div>
                           <div class="grid grid-cols-12 gap-1 items-center">
                             <span class="col-span-3 sm:col-span-2 font-semibold">Instansi</span>
                             <span v-if="previewViewMode === 'preview'" class="col-span-9 sm:col-span-10">: {{ previewEditState.pihak_pertama?.instansi || 'PT. Kencana Maju Bersama' }}</span>
-                            <input v-else v-model="previewEditState.pihak_pertama.instansi" class="col-span-9 sm:col-span-10 doc-inline-field" />
+                            <input v-else v-model="previewEditState.pihak_pertama.instansi" class="col-span-9 sm:col-span-10 doc-inline-field text-slate-800 dark:text-slate-100" />
                           </div>
                           <div class="grid grid-cols-12 gap-1 items-center">
                             <span class="col-span-3 sm:col-span-2 font-semibold">Jabatan</span>
                             <span v-if="previewViewMode === 'preview'" class="col-span-9 sm:col-span-10">: {{ previewEditState.pihak_pertama?.jabatan || 'Direktur Utama' }}</span>
-                            <input v-else v-model="previewEditState.pihak_pertama.jabatan" class="col-span-9 sm:col-span-10 doc-inline-field" />
+                            <input v-else v-model="previewEditState.pihak_pertama.jabatan" class="col-span-9 sm:col-span-10 doc-inline-field text-slate-800 dark:text-slate-100" />
                           </div>
                           <div class="grid grid-cols-12 gap-1 items-center">
                             <span class="col-span-3 sm:col-span-2 font-semibold">Alamat</span>
                             <span v-if="previewViewMode === 'preview'" class="col-span-9 sm:col-span-10">: {{ previewEditState.pihak_pertama?.alamat || 'Jl. Bubutan No. 127-135' }}</span>
-                            <input v-else v-model="previewEditState.pihak_pertama.alamat" class="col-span-9 sm:col-span-10 doc-inline-field" />
+                            <input v-else v-model="previewEditState.pihak_pertama.alamat" class="col-span-9 sm:col-span-10 doc-inline-field text-slate-800 dark:text-slate-100" />
                           </div>
-                          <p class="pt-1 text-[11px] text-slate-600">
+                          <p class="pt-1 text-[11px] text-slate-600 dark:text-slate-300">
                             Pada hal ini bertindak untuk dan atas nama PT. Kencana Maju Bersama, selanjutnya disebut sebagai <strong>PIHAK PERTAMA</strong>.
                           </p>
                         </div>
@@ -4430,34 +4430,34 @@ onUnmounted(() => {
                           <div class="grid grid-cols-12 gap-1 items-center">
                             <span class="col-span-3 sm:col-span-2 font-semibold">Nama</span>
                             <span v-if="previewViewMode === 'preview'" class="col-span-9 sm:col-span-10 font-semibold">: {{ previewEditState.pihak_kedua?.nama || 'Agus Wahyuono' }}</span>
-                            <input v-else v-model="previewEditState.pihak_kedua.nama" class="col-span-9 sm:col-span-10 font-semibold doc-inline-field" />
+                            <input v-else v-model="previewEditState.pihak_kedua.nama" class="col-span-9 sm:col-span-10 font-semibold doc-inline-field text-slate-800 dark:text-slate-100" />
                           </div>
                           <div class="grid grid-cols-12 gap-1 items-center">
                             <span class="col-span-3 sm:col-span-2 font-semibold">Instansi</span>
                             <span v-if="previewViewMode === 'preview'" class="col-span-9 sm:col-span-10">: {{ previewEditState.pihak_kedua?.instansi || '-' }}</span>
-                            <input v-else v-model="previewEditState.pihak_kedua.instansi" class="col-span-9 sm:col-span-10 doc-inline-field" />
+                            <input v-else v-model="previewEditState.pihak_kedua.instansi" class="col-span-9 sm:col-span-10 doc-inline-field text-slate-800 dark:text-slate-100" />
                           </div>
                           <div class="grid grid-cols-12 gap-1 items-center">
                             <span class="col-span-3 sm:col-span-2 font-semibold">Jabatan</span>
                             <span v-if="previewViewMode === 'preview'" class="col-span-9 sm:col-span-10">: {{ previewEditState.pihak_kedua?.jabatan || 'Influencer' }}</span>
-                            <input v-else v-model="previewEditState.pihak_kedua.jabatan" class="col-span-9 sm:col-span-10 doc-inline-field" />
+                            <input v-else v-model="previewEditState.pihak_kedua.jabatan" class="col-span-9 sm:col-span-10 doc-inline-field text-slate-800 dark:text-slate-100" />
                           </div>
                           <div class="grid grid-cols-12 gap-1 items-center">
                             <span class="col-span-3 sm:col-span-2 font-semibold">NIK</span>
                             <span v-if="previewViewMode === 'preview'" class="col-span-9 sm:col-span-10 font-mono">: {{ previewEditState.pihak_kedua?.nik || '-' }}</span>
-                            <input v-else v-model="previewEditState.pihak_kedua.nik" class="col-span-9 sm:col-span-10 font-mono doc-inline-field" />
+                            <input v-else v-model="previewEditState.pihak_kedua.nik" class="col-span-9 sm:col-span-10 font-mono doc-inline-field text-slate-800 dark:text-slate-100" />
                           </div>
                           <div class="grid grid-cols-12 gap-1 items-center">
                             <span class="col-span-3 sm:col-span-2 font-semibold">Alamat</span>
                             <span v-if="previewViewMode === 'preview'" class="col-span-9 sm:col-span-10">: {{ previewEditState.pihak_kedua?.alamat || '-' }}</span>
-                            <input v-else v-model="previewEditState.pihak_kedua.alamat" class="col-span-9 sm:col-span-10 doc-inline-field" />
+                            <input v-else v-model="previewEditState.pihak_kedua.alamat" class="col-span-9 sm:col-span-10 doc-inline-field text-slate-800 dark:text-slate-100" />
                           </div>
                           <div class="grid grid-cols-12 gap-1 items-center">
                             <span class="col-span-3 sm:col-span-2 font-semibold">Nomor telepon</span>
                             <span v-if="previewViewMode === 'preview'" class="col-span-9 sm:col-span-10">: {{ previewEditState.pihak_kedua?.kontak || '-' }}</span>
-                            <input v-else v-model="previewEditState.pihak_kedua.kontak" class="col-span-9 sm:col-span-10 doc-inline-field" />
+                            <input v-else v-model="previewEditState.pihak_kedua.kontak" class="col-span-9 sm:col-span-10 doc-inline-field text-slate-800 dark:text-slate-100" />
                           </div>
-                          <p class="pt-1 text-[11px] text-slate-600">
+                          <p class="pt-1 text-[11px] text-slate-600 dark:text-slate-300">
                             Pada hal ini bertindak untuk dan atas {{ previewEditState.pihak_kedua?.nama || 'KOL' }} selanjutnya disebut sebagai <strong>PIHAK KEDUA</strong>.
                           </p>
                         </div>
@@ -4471,7 +4471,7 @@ onUnmounted(() => {
                       <div id="doc-sec-mou-pasal1" class="space-y-1.5 pt-1">
                         <h4 class="text-center font-semibold uppercase text-xs">PASAL 1<br />MAKSUD &amp; TUJUAN</h4>
                         <p v-if="previewViewMode === 'preview'" class="text-justify leading-relaxed">{{ previewEditState.pasal_1_maksud }}</p>
-                        <textarea v-else v-model="previewEditState.pasal_1_maksud" rows="3" @input="autoResizeTextarea" class="doc-inline-area w-full text-xs text-justify leading-relaxed"></textarea>
+                        <textarea v-else v-model="previewEditState.pasal_1_maksud" rows="3" @input="autoResizeTextarea" class="doc-inline-area w-full text-xs text-justify leading-relaxed text-slate-800 dark:text-slate-100"></textarea>
                       </div>
                     </div>
 
@@ -4482,8 +4482,8 @@ onUnmounted(() => {
                   </div>
 
                   <!-- MOU SHEET 2 -->
-                  <div class="contract-page-sheet bg-white text-slate-900 w-full min-h-[1123px] shadow-[0_1px_3px_rgba(60,64,67,0.14),0_6px_16px_rgba(60,64,67,0.06)] border border-slate-200/80 font-sans relative flex flex-col justify-between print:shadow-none print:border-none print:m-0 print:p-0 print:break-after-page">
-                    <div class="print:hidden absolute top-3 right-4 text-[10px] font-medium text-slate-400 bg-slate-50 border border-slate-200/70 px-2 py-0.5 rounded-full select-none">
+                  <div class="contract-page-sheet bg-white text-slate-900 w-full min-h-[1123px] shadow-[0_1px_3px_rgba(60,64,67,0.14),0_6px_16px_rgba(60,64,67,0.06)] border border-slate-200/80 font-sans relative flex flex-col justify-between print:shadow-none print:border-none print:m-0 print:p-0 print:break-after-page dark:bg-slate-900 dark:border-slate-700/80 dark:text-white">
+                    <div class="print:hidden absolute top-3 right-4 text-[10px] font-medium text-slate-400 bg-slate-50 border border-slate-200/70 px-2 py-0.5 rounded-full select-none dark:bg-slate-800/60 dark:border-slate-700/80">
                       Halaman 2 / 4
                     </div>
 
@@ -4505,7 +4505,7 @@ onUnmounted(() => {
                           <li v-for="(p1, p1Idx) in (previewEditState.pasal_2_hak_kewajiban_p1 || [])" :key="p1Idx" class="group/item">
                             <span v-if="previewViewMode === 'preview'">{{ p1 }}</span>
                             <div v-else class="inline-flex items-start gap-1 w-[calc(100%-1.5rem)] align-top">
-                              <textarea v-model="previewEditState.pasal_2_hak_kewajiban_p1[p1Idx]" rows="1" @input="autoResizeTextarea" class="doc-inline-area flex-1 text-xs"></textarea>
+                              <textarea v-model="previewEditState.pasal_2_hak_kewajiban_p1[p1Idx]" rows="1" @input="autoResizeTextarea" class="doc-inline-area flex-1 text-xs text-slate-800 dark:text-slate-100"></textarea>
                               <button type="button" @click="previewEditState.pasal_2_hak_kewajiban_p1.splice(p1Idx, 1)" class="opacity-40 group-hover/item:opacity-100 text-slate-400 hover:text-rose-600 font-semibold px-1 transition-opacity" title="Hapus poin">&times;</button>
                             </div>
                           </li>
@@ -4527,7 +4527,7 @@ onUnmounted(() => {
                           <li v-for="(p2, p2Idx) in (previewEditState.pasal_2_hak_kewajiban_p2 || []).slice(0, 7)" :key="p2Idx" class="group/item">
                             <span v-if="previewViewMode === 'preview'">{{ p2 }}</span>
                             <div v-else class="inline-flex items-start gap-1 w-[calc(100%-1.5rem)] align-top">
-                              <textarea v-model="previewEditState.pasal_2_hak_kewajiban_p2[p2Idx]" rows="1" @input="autoResizeTextarea" class="doc-inline-area flex-1 text-xs"></textarea>
+                              <textarea v-model="previewEditState.pasal_2_hak_kewajiban_p2[p2Idx]" rows="1" @input="autoResizeTextarea" class="doc-inline-area flex-1 text-xs text-slate-800 dark:text-slate-100"></textarea>
                               <button type="button" @click="previewEditState.pasal_2_hak_kewajiban_p2.splice(p2Idx, 1)" class="opacity-40 group-hover/item:opacity-100 text-slate-400 hover:text-rose-600 font-semibold px-1 transition-opacity" title="Hapus poin">&times;</button>
                             </div>
                           </li>
@@ -4542,8 +4542,8 @@ onUnmounted(() => {
                   </div>
 
                   <!-- MOU SHEET 3 -->
-                  <div class="contract-page-sheet bg-white text-slate-900 w-full min-h-[1123px] shadow-[0_1px_3px_rgba(60,64,67,0.14),0_6px_16px_rgba(60,64,67,0.06)] border border-slate-200/80 font-sans relative flex flex-col justify-between print:shadow-none print:border-none print:m-0 print:p-0 print:break-after-page">
-                    <div class="print:hidden absolute top-3 right-4 text-[10px] font-medium text-slate-400 bg-slate-50 border border-slate-200/70 px-2 py-0.5 rounded-full select-none">
+                  <div class="contract-page-sheet bg-white text-slate-900 w-full min-h-[1123px] shadow-[0_1px_3px_rgba(60,64,67,0.14),0_6px_16px_rgba(60,64,67,0.06)] border border-slate-200/80 font-sans relative flex flex-col justify-between print:shadow-none print:border-none print:m-0 print:p-0 print:break-after-page dark:bg-slate-900 dark:border-slate-700/80 dark:text-white">
+                    <div class="print:hidden absolute top-3 right-4 text-[10px] font-medium text-slate-400 bg-slate-50 border border-slate-200/70 px-2 py-0.5 rounded-full select-none dark:bg-slate-800/60 dark:border-slate-700/80">
                       Halaman 3 / 4
                     </div>
 
@@ -4562,7 +4562,7 @@ onUnmounted(() => {
                           <li v-for="(p2, p2Idx) in (previewEditState.pasal_2_hak_kewajiban_p2 || []).slice(7)" :key="p2Idx" class="group/item">
                             <span v-if="previewViewMode === 'preview'">{{ p2 }}</span>
                             <div v-else class="inline-flex items-start gap-1 w-[calc(100%-1.5rem)] align-top">
-                              <textarea v-model="previewEditState.pasal_2_hak_kewajiban_p2[p2Idx + 7]" rows="1" @input="autoResizeTextarea" class="doc-inline-area flex-1 text-xs"></textarea>
+                              <textarea v-model="previewEditState.pasal_2_hak_kewajiban_p2[p2Idx + 7]" rows="1" @input="autoResizeTextarea" class="doc-inline-area flex-1 text-xs text-slate-800 dark:text-slate-100"></textarea>
                               <button type="button" @click="previewEditState.pasal_2_hak_kewajiban_p2.splice(p2Idx + 7, 1)" class="opacity-40 group-hover/item:opacity-100 text-slate-400 hover:text-rose-600 font-semibold px-1 transition-opacity" title="Hapus poin">&times;</button>
                             </div>
                           </li>
@@ -4578,7 +4578,7 @@ onUnmounted(() => {
 
                         <p id="doc-sec-mou-deliverables" class="pt-1 font-semibold">Detail jumlah upload dan kanal media yang diupload disertakan pada tabel di bawah ini:</p>
                         <table class="w-full border-collapse border border-slate-900 text-xs my-1.5">
-                          <thead class="bg-slate-50 border-b border-slate-900 font-semibold">
+                          <thead class="bg-slate-50 border-b border-slate-900 font-semibold dark:bg-slate-800/60">
                             <tr>
                               <th class="border-r border-slate-900 p-2 text-left w-3/5">Item</th>
                               <th class="p-2 text-left w-2/5">Detail</th>
@@ -4588,12 +4588,12 @@ onUnmounted(() => {
                             <tr v-for="(deliv, dIdx) in (previewEditState.pasal_2_deliverables || [])" :key="dIdx" class="align-top group/row">
                               <td class="border-r border-slate-900 p-2 whitespace-pre-line font-medium">
                                 <div v-if="previewViewMode === 'preview'">{{ deliv.item }}</div>
-                                <textarea v-else v-model="deliv.item" rows="2" @input="autoResizeTextarea" class="doc-inline-area w-full text-xs"></textarea>
+                                <textarea v-else v-model="deliv.item" rows="2" @input="autoResizeTextarea" class="doc-inline-area w-full text-xs text-slate-800 dark:text-slate-100"></textarea>
                               </td>
                               <td class="p-2">
                                 <div v-if="previewViewMode === 'preview'">{{ deliv.detail }}</div>
                                 <div v-else class="flex items-start gap-1">
-                                  <textarea v-model="deliv.detail" rows="1" @input="autoResizeTextarea" class="doc-inline-area flex-1 text-xs"></textarea>
+                                  <textarea v-model="deliv.detail" rows="1" @input="autoResizeTextarea" class="doc-inline-area flex-1 text-xs text-slate-800 dark:text-slate-100"></textarea>
                                   <button type="button" @click="previewEditState.pasal_2_deliverables.splice(dIdx, 1)" class="opacity-40 group-hover/row:opacity-100 text-slate-400 hover:text-rose-600 font-semibold px-1 transition-opacity" title="Hapus baris">&times;</button>
                                 </div>
                               </td>
@@ -4612,11 +4612,11 @@ onUnmounted(() => {
                         <!-- Lainnya -->
                         <div class="space-y-1 pt-1">
                           <p class="font-semibold">Lainnya:</p>
-                          <ul class="list-disc list-inside space-y-0.5 pl-2 text-slate-800">
+                          <ul class="list-disc list-inside space-y-0.5 pl-2 text-slate-800 dark:text-slate-100">
                             <li v-for="(ln, lnIdx) in (previewEditState.pasal_2_lainnya || [])" :key="lnIdx" class="group/item">
                               <span v-if="previewViewMode === 'preview'">{{ ln }}</span>
                               <div v-else class="inline-flex items-start gap-1 w-[calc(100%-1.5rem)] align-top">
-                                <textarea v-model="previewEditState.pasal_2_lainnya[lnIdx]" rows="1" @input="autoResizeTextarea" class="doc-inline-area flex-1 text-xs"></textarea>
+                                <textarea v-model="previewEditState.pasal_2_lainnya[lnIdx]" rows="1" @input="autoResizeTextarea" class="doc-inline-area flex-1 text-xs text-slate-800 dark:text-slate-100"></textarea>
                                 <button type="button" @click="previewEditState.pasal_2_lainnya.splice(lnIdx, 1)" class="opacity-40 group-hover/item:opacity-100 text-slate-400 hover:text-rose-600 font-semibold px-1 transition-opacity" title="Hapus poin">&times;</button>
                               </div>
                             </li>
@@ -4639,12 +4639,12 @@ onUnmounted(() => {
                           <div class="flex items-start gap-1.5">
                             <span>a.</span>
                             <span v-if="previewViewMode === 'preview'">{{ previewEditState.pasal_3_proses }}</span>
-                            <textarea v-else v-model="previewEditState.pasal_3_proses" rows="1" @input="autoResizeTextarea" class="doc-inline-area flex-1 text-xs"></textarea>
+                            <textarea v-else v-model="previewEditState.pasal_3_proses" rows="1" @input="autoResizeTextarea" class="doc-inline-area flex-1 text-xs text-slate-800 dark:text-slate-100"></textarea>
                           </div>
                           <div class="flex items-start gap-1.5">
                             <span class="shrink-0">b. Lokasi pembuatan di</span>
                             <span v-if="previewViewMode === 'preview'">{{ previewEditState.pasal_3_lokasi }}</span>
-                            <input v-else v-model="previewEditState.pasal_3_lokasi" class="doc-inline-field flex-1 text-xs" />
+                            <input v-else v-model="previewEditState.pasal_3_lokasi" class="doc-inline-field flex-1 text-xs text-slate-800 dark:text-slate-100" />
                           </div>
                         </div>
                       </div>
@@ -4656,17 +4656,17 @@ onUnmounted(() => {
                           <div class="flex items-start gap-1.5">
                             <span>1.</span>
                             <span v-if="previewViewMode === 'preview'">{{ previewEditState.pasal_4_durasi }}</span>
-                            <textarea v-else v-model="previewEditState.pasal_4_durasi" rows="1" @input="autoResizeTextarea" class="doc-inline-area flex-1 text-xs font-semibold"></textarea>
+                            <textarea v-else v-model="previewEditState.pasal_4_durasi" rows="1" @input="autoResizeTextarea" class="doc-inline-area flex-1 text-xs font-semibold text-slate-800 dark:text-slate-100"></textarea>
                           </div>
                           <div class="flex items-start gap-1.5">
                             <span>2.</span>
                             <span v-if="previewViewMode === 'preview'">{{ previewEditState.pasal_4_perpanjangan }}</span>
-                            <textarea v-else v-model="previewEditState.pasal_4_perpanjangan" rows="1" @input="autoResizeTextarea" class="doc-inline-area flex-1 text-xs"></textarea>
+                            <textarea v-else v-model="previewEditState.pasal_4_perpanjangan" rows="1" @input="autoResizeTextarea" class="doc-inline-area flex-1 text-xs text-slate-800 dark:text-slate-100"></textarea>
                           </div>
                           <div class="flex items-start gap-1.5">
                             <span>3.</span>
                             <span v-if="previewViewMode === 'preview'">{{ previewEditState.pasal_4_pengakhiran }}</span>
-                            <textarea v-else v-model="previewEditState.pasal_4_pengakhiran" rows="1" @input="autoResizeTextarea" class="doc-inline-area flex-1 text-xs"></textarea>
+                            <textarea v-else v-model="previewEditState.pasal_4_pengakhiran" rows="1" @input="autoResizeTextarea" class="doc-inline-area flex-1 text-xs text-slate-800 dark:text-slate-100"></textarea>
                           </div>
                         </div>
                       </div>
@@ -4678,7 +4678,7 @@ onUnmounted(() => {
                           <ol class="list-decimal list-inside space-y-0.5 pl-1 text-justify leading-relaxed">
                             <li v-for="(ps, psIdx) in (previewEditState.pasal_5 || [])" :key="psIdx">
                               <span v-if="previewViewMode === 'preview'">{{ ps }}</span>
-                              <textarea v-else v-model="previewEditState.pasal_5[psIdx]" rows="1" @input="autoResizeTextarea" class="doc-inline-area w-[calc(100%-1.2rem)] align-top text-xs"></textarea>
+                              <textarea v-else v-model="previewEditState.pasal_5[psIdx]" rows="1" @input="autoResizeTextarea" class="doc-inline-area w-[calc(100%-1.2rem)] align-top text-xs text-slate-800 dark:text-slate-100"></textarea>
                             </li>
                           </ol>
                         </div>
@@ -4687,7 +4687,7 @@ onUnmounted(() => {
                           <ol class="list-decimal list-inside space-y-0.5 pl-1 text-justify leading-relaxed">
                             <li v-for="(ad, adIdx) in (previewEditState.pasal_6 || [])" :key="adIdx">
                               <span v-if="previewViewMode === 'preview'">{{ ad }}</span>
-                              <textarea v-else v-model="previewEditState.pasal_6[adIdx]" rows="1" @input="autoResizeTextarea" class="doc-inline-area w-[calc(100%-1.2rem)] align-top text-xs"></textarea>
+                              <textarea v-else v-model="previewEditState.pasal_6[adIdx]" rows="1" @input="autoResizeTextarea" class="doc-inline-area w-[calc(100%-1.2rem)] align-top text-xs text-slate-800 dark:text-slate-100"></textarea>
                             </li>
                           </ol>
                         </div>
@@ -4701,8 +4701,8 @@ onUnmounted(() => {
                   </div>
 
                   <!-- MOU SHEET 4 -->
-                  <div class="contract-page-sheet last-sheet bg-white text-slate-900 w-full min-h-[1123px] shadow-[0_1px_3px_rgba(60,64,67,0.14),0_6px_16px_rgba(60,64,67,0.06)] border border-slate-200/80 font-sans relative flex flex-col justify-between print:shadow-none print:border-none print:m-0 print:p-0">
-                    <div class="print:hidden absolute top-3 right-4 text-[10px] font-medium text-slate-400 bg-slate-50 border border-slate-200/70 px-2 py-0.5 rounded-full select-none">
+                  <div class="contract-page-sheet last-sheet bg-white text-slate-900 w-full min-h-[1123px] shadow-[0_1px_3px_rgba(60,64,67,0.14),0_6px_16px_rgba(60,64,67,0.06)] border border-slate-200/80 font-sans relative flex flex-col justify-between print:shadow-none print:border-none print:m-0 print:p-0 dark:bg-slate-900 dark:border-slate-700/80 dark:text-white">
+                    <div class="print:hidden absolute top-3 right-4 text-[10px] font-medium text-slate-400 bg-slate-50 border border-slate-200/70 px-2 py-0.5 rounded-full select-none dark:bg-slate-800/60 dark:border-slate-700/80">
                       Halaman 4 / 4
                     </div>
 
@@ -4726,12 +4726,12 @@ onUnmounted(() => {
                           v-model="previewEditState.pasal_7_deskripsi"
                           rows="2"
                           @input="autoResizeTextarea"
-                          class="doc-inline-area w-full text-xs text-justify"
+                          class="doc-inline-area w-full text-xs text-justify text-slate-800 dark:text-slate-100"
                         ></textarea>
 
                         <p class="font-semibold pt-1">2. Rincian pembayaran untuk setiap termin adalah sebagai berikut:</p>
                         <table class="w-full border-collapse border border-slate-900 text-xs my-2">
-                          <thead class="bg-slate-50 border-b border-slate-900 font-semibold">
+                          <thead class="bg-slate-50 border-b border-slate-900 font-semibold dark:bg-slate-800/60">
                             <tr>
                               <th class="border-r border-slate-900 p-2 text-center w-1/4">Termin</th>
                               <th class="border-r border-slate-900 p-2 text-right w-1/4">DPP</th>
@@ -4743,7 +4743,7 @@ onUnmounted(() => {
                             <tr v-for="(term, tIdx) in (previewEditState.pasal_7_termin || [])" :key="tIdx">
                               <td class="border-r border-slate-900 p-2 text-center font-semibold">
                                 <span v-if="previewViewMode === 'preview'">{{ term.termin }}</span>
-                                <input v-else v-model="term.termin" class="doc-inline-field w-full text-center text-xs font-semibold" />
+                                <input v-else v-model="term.termin" class="doc-inline-field w-full text-center text-xs font-semibold text-slate-800 dark:text-slate-100" />
                               </td>
                               <td class="border-r border-slate-900 p-2 text-right">
                                 <span v-if="previewViewMode === 'preview'">{{ formatCurrency(term.dpp) }}</span>
@@ -4752,7 +4752,7 @@ onUnmounted(() => {
                                   v-model.number="term.dpp"
                                   @input="term.pph = Math.round(term.dpp * 0.025); term.total = term.dpp - term.pph"
                                   type="number"
-                                  class="doc-inline-field w-full text-right text-xs"
+                                  class="doc-inline-field w-full text-right text-xs text-slate-800 dark:text-slate-100"
                                 />
                               </td>
                               <td class="border-r border-slate-900 p-2 text-right">
@@ -4762,11 +4762,11 @@ onUnmounted(() => {
                                 <span>{{ formatCurrency(term.total) }}</span>
                               </td>
                             </tr>
-                            <tr class="bg-slate-100 font-semibold border-t border-slate-900">
+                            <tr class="bg-slate-100 font-semibold border-t border-slate-900 dark:bg-slate-800">
                               <td class="border-r border-slate-900 p-2 text-center">Total</td>
                               <td class="border-r border-slate-900 p-2 text-right">{{ formatCurrency((previewEditState.pasal_7_termin || []).reduce((acc: number, cur: any) => acc + (cur.dpp || 0), 0)) }}</td>
                               <td class="border-r border-slate-900 p-2 text-right">{{ formatCurrency((previewEditState.pasal_7_termin || []).reduce((acc: number, cur: any) => acc + (cur.pph || 0), 0)) }}</td>
-                              <td class="p-2 text-right text-emerald-800 font-semibold">{{ formatCurrency((previewEditState.pasal_7_termin || []).reduce((acc: number, cur: any) => acc + (cur.total || 0), 0)) }}</td>
+                              <td class="p-2 text-right text-emerald-800 font-semibold dark:text-emerald-300">{{ formatCurrency((previewEditState.pasal_7_termin || []).reduce((acc: number, cur: any) => acc + (cur.total || 0), 0)) }}</td>
                             </tr>
                           </tbody>
                         </table>
@@ -4779,7 +4779,7 @@ onUnmounted(() => {
                           <li v-for="(fm, fmIdx) in (previewEditState.pasal_8 || [])" :key="fmIdx" class="group/item">
                             <span v-if="previewViewMode === 'preview'">{{ fm }}</span>
                             <div v-else class="inline-flex items-start gap-1 w-[calc(100%-1.5rem)] align-top">
-                              <textarea v-model="previewEditState.pasal_8[fmIdx]" rows="1" @input="autoResizeTextarea" class="doc-inline-area flex-1 text-xs"></textarea>
+                              <textarea v-model="previewEditState.pasal_8[fmIdx]" rows="1" @input="autoResizeTextarea" class="doc-inline-area flex-1 text-xs text-slate-800 dark:text-slate-100"></textarea>
                               <button type="button" @click="previewEditState.pasal_8.splice(fmIdx, 1)" class="opacity-40 group-hover/item:opacity-100 text-slate-400 hover:text-rose-600 font-semibold px-1 transition-opacity" title="Hapus poin">&times;</button>
                             </div>
                           </li>
@@ -4795,7 +4795,7 @@ onUnmounted(() => {
                         <div>
                           <p class="font-semibold uppercase tracking-wider mb-20">PIHAK PERTAMA</p>
                           <p class="font-semibold underline">( {{ previewEditState.pihak_pertama?.nama || 'Lely Damayanti Setiawan' }} )</p>
-                          <p class="text-[11px] text-slate-500">{{ previewEditState.pihak_pertama?.jabatan || 'Direktur Utama' }}</p>
+                          <p class="text-[11px] text-slate-500 dark:text-slate-400">{{ previewEditState.pihak_pertama?.jabatan || 'Direktur Utama' }}</p>
                         </div>
 
                         <div>
@@ -4804,7 +4804,7 @@ onUnmounted(() => {
                             [ Materai 10.000 ]
                           </div>
                           <p class="font-semibold underline">( {{ previewEditState.pihak_kedua?.nama || 'Agus Wahyuono' }} )</p>
-                          <p class="text-[11px] text-slate-500">{{ previewEditState.pihak_kedua?.jabatan || 'Influencer' }}</p>
+                          <p class="text-[11px] text-slate-500 dark:text-slate-400">{{ previewEditState.pihak_kedua?.jabatan || 'Influencer' }}</p>
                         </div>
                       </div>
                     </div>
@@ -4822,17 +4822,17 @@ onUnmounted(() => {
             <!-- Right Page & Template Setup Drawer (Google Docs Page Setup) -->
             <aside
               v-if="showLayoutPanel"
-              class="print:hidden w-72 sm:w-80 shrink-0 border-l border-slate-200/80 bg-white flex flex-col overflow-y-auto text-xs text-slate-700"
+              class="print:hidden w-72 sm:w-80 shrink-0 border-l border-slate-200/80 bg-white flex flex-col overflow-y-auto text-xs text-slate-700 dark:bg-slate-900 dark:border-slate-700/80 dark:text-slate-300"
             >
-              <div class="px-4 py-3 border-b border-slate-200/80 flex items-center justify-between sticky top-0 bg-white z-10">
+              <div class="px-4 py-3 border-b border-slate-200/80 flex items-center justify-between sticky top-0 bg-white z-10 dark:bg-slate-900 dark:border-slate-700/80">
                 <div class="flex items-center gap-2">
                   <SlidersHorizontal class="w-4 h-4 text-[#1A73E8]" />
-                  <h3 class="text-[13px] font-medium text-slate-900">Tata Letak &amp; Template Kop</h3>
+                  <h3 class="text-[13px] font-medium text-slate-900 dark:text-white">Tata Letak &amp; Template Kop</h3>
                 </div>
                 <button
                   type="button"
                   @click="showLayoutPanel = false"
-                  class="p-1 rounded-full text-slate-400 hover:bg-slate-100 hover:text-slate-700 cursor-pointer"
+                  class="p-1 rounded-full text-slate-400 hover:bg-slate-100 hover:text-slate-700 cursor-pointer dark:hover:bg-slate-800 dark:hover:text-white"
                   title="Tutup panel pengaturan"
                 >
                   <X class="w-3.5 h-3.5" />
@@ -4848,8 +4848,8 @@ onUnmounted(() => {
 
                   <div>
                     <div class="flex items-center justify-between mb-1">
-                      <label class="font-medium text-slate-700">Jarak Kop Surat ke Judul/Isi</label>
-                      <span class="font-mono text-[11px] text-[#1A73E8] bg-blue-50 px-1.5 py-0.5 rounded">{{ docLayout.headerGap }}px</span>
+                      <label class="font-medium text-slate-700 dark:text-slate-300">Jarak Kop Surat ke Judul/Isi</label>
+                      <span class="font-mono text-[11px] text-[#1A73E8] bg-blue-50 px-1.5 py-0.5 rounded dark:bg-blue-950/40">{{ docLayout.headerGap }}px</span>
                     </div>
                     <input
                       v-model.number="docLayout.headerGap"
@@ -4857,14 +4857,14 @@ onUnmounted(() => {
                       min="0"
                       max="72"
                       step="2"
-                      class="w-full accent-[#1A73E8] cursor-pointer"
+                      class="w-full accent-[#1A73E8] cursor-pointer text-slate-800 dark:text-slate-100"
                     />
                   </div>
 
                   <div>
                     <div class="flex items-center justify-between mb-1">
-                      <label class="font-medium text-slate-700">Jarak Isi ke Footer</label>
-                      <span class="font-mono text-[11px] text-slate-600 bg-slate-100 px-1.5 py-0.5 rounded">{{ docLayout.footerGap }}px</span>
+                      <label class="font-medium text-slate-700 dark:text-slate-300">Jarak Isi ke Footer</label>
+                      <span class="font-mono text-[11px] text-slate-600 bg-slate-100 px-1.5 py-0.5 rounded dark:bg-slate-800 dark:text-slate-300">{{ docLayout.footerGap }}px</span>
                     </div>
                     <input
                       v-model.number="docLayout.footerGap"
@@ -4872,15 +4872,15 @@ onUnmounted(() => {
                       min="0"
                       max="60"
                       step="2"
-                      class="w-full accent-[#1A73E8] cursor-pointer"
+                      class="w-full accent-[#1A73E8] cursor-pointer text-slate-800 dark:text-slate-100"
                     />
                   </div>
 
                   <div class="grid grid-cols-2 gap-3 pt-1">
                     <div>
                       <div class="flex items-center justify-between mb-1">
-                        <label class="text-[11px] text-slate-600">Margin Kiri/Kanan</label>
-                        <span class="font-mono text-[10px] text-slate-500">{{ docLayout.paddingX }}px</span>
+                        <label class="text-[11px] text-slate-600 dark:text-slate-300">Margin Kiri/Kanan</label>
+                        <span class="font-mono text-[10px] text-slate-500 dark:text-slate-400">{{ docLayout.paddingX }}px</span>
                       </div>
                       <input
                         v-model.number="docLayout.paddingX"
@@ -4888,13 +4888,13 @@ onUnmounted(() => {
                         min="24"
                         max="72"
                         step="2"
-                        class="w-full accent-[#1A73E8] cursor-pointer"
+                        class="w-full accent-[#1A73E8] cursor-pointer text-slate-800 dark:text-slate-100"
                       />
                     </div>
                     <div>
                       <div class="flex items-center justify-between mb-1">
-                        <label class="text-[11px] text-slate-600">Margin Atas/Bawah</label>
-                        <span class="font-mono text-[10px] text-slate-500">{{ docLayout.paddingY }}px</span>
+                        <label class="text-[11px] text-slate-600 dark:text-slate-300">Margin Atas/Bawah</label>
+                        <span class="font-mono text-[10px] text-slate-500 dark:text-slate-400">{{ docLayout.paddingY }}px</span>
                       </div>
                       <input
                         v-model.number="docLayout.paddingY"
@@ -4902,7 +4902,7 @@ onUnmounted(() => {
                         min="20"
                         max="64"
                         step="2"
-                        class="w-full accent-[#1A73E8] cursor-pointer"
+                        class="w-full accent-[#1A73E8] cursor-pointer text-slate-800 dark:text-slate-100"
                       />
                     </div>
                   </div>
@@ -4910,8 +4910,8 @@ onUnmounted(() => {
                   <div class="grid grid-cols-2 gap-3">
                     <div>
                       <div class="flex items-center justify-between mb-1">
-                        <label class="text-[11px] text-slate-600">Ukuran Teks</label>
-                        <span class="font-mono text-[10px] text-slate-500">{{ docLayout.fontSize }}px</span>
+                        <label class="text-[11px] text-slate-600 dark:text-slate-300">Ukuran Teks</label>
+                        <span class="font-mono text-[10px] text-slate-500 dark:text-slate-400">{{ docLayout.fontSize }}px</span>
                       </div>
                       <input
                         v-model.number="docLayout.fontSize"
@@ -4919,13 +4919,13 @@ onUnmounted(() => {
                         min="10"
                         max="14"
                         step="0.5"
-                        class="w-full accent-[#1A73E8] cursor-pointer"
+                        class="w-full accent-[#1A73E8] cursor-pointer text-slate-800 dark:text-slate-100"
                       />
                     </div>
                     <div>
                       <div class="flex items-center justify-between mb-1">
-                        <label class="text-[11px] text-slate-600">Spasi Baris</label>
-                        <span class="font-mono text-[10px] text-slate-500">{{ docLayout.lineHeight }}</span>
+                        <label class="text-[11px] text-slate-600 dark:text-slate-300">Spasi Baris</label>
+                        <span class="font-mono text-[10px] text-slate-500 dark:text-slate-400">{{ docLayout.lineHeight }}</span>
                       </div>
                       <input
                         v-model.number="docLayout.lineHeight"
@@ -4933,31 +4933,31 @@ onUnmounted(() => {
                         min="1.3"
                         max="1.8"
                         step="0.05"
-                        class="w-full accent-[#1A73E8] cursor-pointer"
+                        class="w-full accent-[#1A73E8] cursor-pointer text-slate-800 dark:text-slate-100"
                       />
                     </div>
                   </div>
                 </div>
 
-                <div class="border-t border-slate-200/80 pt-4 space-y-3">
+                <div class="border-t border-slate-200/80 pt-4 space-y-3 dark:border-slate-700/80">
                   <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
                     Template Kop Surat (Header)
                   </p>
 
                   <label class="flex items-center justify-between cursor-pointer select-none">
-                    <span class="font-medium text-slate-700">Tampilkan Kop Surat</span>
+                    <span class="font-medium text-slate-700 dark:text-slate-300">Tampilkan Kop Surat</span>
                     <input
                       v-model="docLayout.showHeader"
                       type="checkbox"
-                      class="w-4 h-4 rounded accent-[#1A73E8] cursor-pointer"
+                      class="w-4 h-4 rounded accent-[#1A73E8] cursor-pointer text-slate-800 dark:text-slate-100"
                     />
                   </label>
 
                   <div v-if="docLayout.showHeader" class="space-y-2.5">
                     <div>
                       <div class="flex items-center justify-between mb-1">
-                        <label class="text-[11px] text-slate-600">Tinggi Maks. Kop</label>
-                        <span class="font-mono text-[10px] text-slate-500">{{ docLayout.headerHeight }}px</span>
+                        <label class="text-[11px] text-slate-600 dark:text-slate-300">Tinggi Maks. Kop</label>
+                        <span class="font-mono text-[10px] text-slate-500 dark:text-slate-400">{{ docLayout.headerHeight }}px</span>
                       </div>
                       <input
                         v-model.number="docLayout.headerHeight"
@@ -4965,7 +4965,7 @@ onUnmounted(() => {
                         min="36"
                         max="120"
                         step="2"
-                        class="w-full accent-[#1A73E8] cursor-pointer"
+                        class="w-full accent-[#1A73E8] cursor-pointer text-slate-800 dark:text-slate-100"
                       />
                     </div>
 
@@ -4986,34 +4986,34 @@ onUnmounted(() => {
                       >
                         Logo Kencana Saja (Ringkas)
                       </button>
-                      <label class="flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-dashed border-slate-300 hover:border-[#1A73E8] hover:bg-blue-50/30 text-[11px] font-medium text-slate-600 cursor-pointer transition-colors">
+                      <label class="flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-dashed border-slate-300 hover:border-[#1A73E8] hover:bg-blue-50/30 text-[11px] font-medium text-slate-600 cursor-pointer transition-colors dark:hover:bg-blue-950/60 dark:border-slate-700/80 dark:text-slate-300">
                         <ImageIcon class="w-3.5 h-3.5" />
                         <span>Upload Kop Surat Baru...</span>
-                        <input type="file" accept="image/*" class="hidden" @change="onCustomLetterheadUpload($event, 'header')" />
+                        <input type="file" accept="image/*" class="hidden text-slate-800 dark:text-slate-100" @change="onCustomLetterheadUpload($event, 'header')" />
                       </label>
                     </div>
                   </div>
                 </div>
 
-                <div class="border-t border-slate-200/80 pt-4 space-y-3">
+                <div class="border-t border-slate-200/80 pt-4 space-y-3 dark:border-slate-700/80">
                   <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
                     Template Footer Dokumen
                   </p>
 
                   <label class="flex items-center justify-between cursor-pointer select-none">
-                    <span class="font-medium text-slate-700">Tampilkan Footer Resmi</span>
+                    <span class="font-medium text-slate-700 dark:text-slate-300">Tampilkan Footer Resmi</span>
                     <input
                       v-model="docLayout.showFooter"
                       type="checkbox"
-                      class="w-4 h-4 rounded accent-[#1A73E8] cursor-pointer"
+                      class="w-4 h-4 rounded accent-[#1A73E8] cursor-pointer text-slate-800 dark:text-slate-100"
                     />
                   </label>
 
                   <div v-if="docLayout.showFooter" class="space-y-2.5">
                     <div>
                       <div class="flex items-center justify-between mb-1">
-                        <label class="text-[11px] text-slate-600">Tinggi Maks. Footer</label>
-                        <span class="font-mono text-[10px] text-slate-500">{{ docLayout.footerHeight }}px</span>
+                        <label class="text-[11px] text-slate-600 dark:text-slate-300">Tinggi Maks. Footer</label>
+                        <span class="font-mono text-[10px] text-slate-500 dark:text-slate-400">{{ docLayout.footerHeight }}px</span>
                       </div>
                       <input
                         v-model.number="docLayout.footerHeight"
@@ -5021,7 +5021,7 @@ onUnmounted(() => {
                         min="36"
                         max="120"
                         step="2"
-                        class="w-full accent-[#1A73E8] cursor-pointer"
+                        class="w-full accent-[#1A73E8] cursor-pointer text-slate-800 dark:text-slate-100"
                       />
                     </div>
 
@@ -5034,10 +5034,10 @@ onUnmounted(() => {
                       >
                         Footer Resmi KMB (Default)
                       </button>
-                      <label class="flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-dashed border-slate-300 hover:border-[#1A73E8] hover:bg-blue-50/30 text-[11px] font-medium text-slate-600 cursor-pointer transition-colors">
+                      <label class="flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-dashed border-slate-300 hover:border-[#1A73E8] hover:bg-blue-50/30 text-[11px] font-medium text-slate-600 cursor-pointer transition-colors dark:hover:bg-blue-950/60 dark:border-slate-700/80 dark:text-slate-300">
                         <ImageIcon class="w-3.5 h-3.5" />
                         <span>Upload Footer Baru...</span>
-                        <input type="file" accept="image/*" class="hidden" @change="onCustomLetterheadUpload($event, 'footer')" />
+                        <input type="file" accept="image/*" class="hidden text-slate-800 dark:text-slate-100" @change="onCustomLetterheadUpload($event, 'footer')" />
                       </label>
                     </div>
                   </div>
@@ -5045,7 +5045,7 @@ onUnmounted(() => {
               </div>
 
               <!-- Drawer Footer Actions -->
-              <div class="p-4 border-t border-slate-200/80 bg-slate-50/70 space-y-2 sticky bottom-0">
+              <div class="p-4 border-t border-slate-200/80 bg-slate-50/70 space-y-2 sticky bottom-0 dark:bg-slate-800/60 dark:border-slate-700/80">
                 <button
                   type="button"
                   @click="saveDocLayoutAsDefault"
@@ -5057,7 +5057,7 @@ onUnmounted(() => {
                 <button
                   type="button"
                   @click="resetDocLayoutToStandard"
-                  class="w-full py-1.5 px-3 rounded-full bg-white hover:bg-slate-100 text-slate-600 border border-slate-200 font-medium text-[11px] transition-colors cursor-pointer"
+                  class="w-full py-1.5 px-3 rounded-full bg-white hover:bg-slate-100 text-slate-600 border border-slate-200 font-medium text-[11px] transition-colors cursor-pointer dark:bg-slate-900 dark:hover:bg-slate-800 dark:border-slate-700/80 dark:text-slate-300"
                 >
                   Kembalikan ke Standar
                 </button>
@@ -5083,7 +5083,7 @@ onUnmounted(() => {
 
         <div>
           <span class="font-semibold text-slate-800 dark:text-slate-200 font-mono">{{ uploadSignedTarget?.doc_number }}</span>
-          <p class="text-[11px] text-slate-500">Unggah file scan atau PDF dokumen yang telah ditandatangani basah / digital bermaterai.</p>
+          <p class="text-[11px] text-slate-500 dark:text-slate-400">Unggah file scan atau PDF dokumen yang telah ditandatangani basah / digital bermaterai.</p>
         </div>
 
         <div>
@@ -5097,7 +5097,7 @@ onUnmounted(() => {
         </div>
 
         <div class="flex justify-end space-x-2 pt-2">
-          <button @click="showUploadSignedModal = false" class="px-4 py-2 rounded-lg text-slate-600 font-semibold">Batal</button>
+          <button @click="showUploadSignedModal = false" class="px-4 py-2 rounded-lg text-slate-600 font-semibold dark:text-slate-300">Batal</button>
           <button
             @click="submitUploadSignedFile"
             :disabled="uploadSignedSubmitting"
@@ -5114,7 +5114,7 @@ onUnmounted(() => {
     <!-- ======================================================== -->
     <div v-if="showCreatePlanModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs">
       <div class="bg-white dark:bg-slate-900 w-full max-w-2xl rounded-lg border border-slate-200 dark:border-slate-800 shadow-xl overflow-hidden flex flex-col max-h-[90vh]">
-        <div class="p-5 border-b border-slate-100 flex items-center justify-between">
+        <div class="p-5 border-b border-slate-100 flex items-center justify-between dark:border-slate-800">
           <h2 class="text-sm font-semibold text-slate-900 dark:text-white">Form Rencana Endorsement KOL Baru</h2>
           <button @click="showCreatePlanModal = false"><X class="w-4 h-4 text-slate-400" /></button>
         </div>
@@ -5123,7 +5123,7 @@ onUnmounted(() => {
           <div class="grid grid-cols-2 gap-3">
             <div>
               <label class="block font-semibold mb-1">Pilih KOL / Selebgram *</label>
-              <select v-model="planForm.kol_id" class="w-full bg-slate-50 p-2.5 rounded-lg border text-xs">
+              <select v-model="planForm.kol_id" class="w-full bg-slate-50 p-2.5 rounded-lg border text-xs dark:bg-slate-800/60 text-slate-800 dark:text-slate-100">
                 <option v-for="k in kols" :key="k.id" :value="k.id">
                   {{ k.name }} (@{{ k.username }}) — {{ k.platform }}
                 </option>
@@ -5131,7 +5131,7 @@ onUnmounted(() => {
             </div>
             <div>
               <label class="block font-semibold mb-1">Target Akun Kencana *</label>
-              <select v-model="planForm.account_id" class="w-full bg-slate-50 p-2.5 rounded-lg border text-xs">
+              <select v-model="planForm.account_id" class="w-full bg-slate-50 p-2.5 rounded-lg border text-xs dark:bg-slate-800/60 text-slate-800 dark:text-slate-100">
                 <option value="">-- Multi-Akun / Umum --</option>
                 <option v-for="acc in accounts" :key="acc.id" :value="acc.id">
                   {{ acc.account_name }} ({{ acc.account_handle }}) &bull; {{ acc.platform }}
@@ -5143,15 +5143,15 @@ onUnmounted(() => {
           <div class="grid grid-cols-3 gap-3">
             <div>
               <label class="block font-semibold mb-1">Kategori Produk</label>
-              <input v-model="planForm.product_category" type="text" class="w-full bg-slate-50 p-2.5 rounded-lg border text-xs" />
+              <input v-model="planForm.product_category" type="text" class="w-full bg-slate-50 p-2.5 rounded-lg border text-xs dark:bg-slate-800/60 text-slate-800 dark:text-slate-100" />
             </div>
             <div>
               <label class="block font-semibold mb-1">Bulan</label>
-              <input v-model="planForm.month" type="month" class="w-full bg-slate-50 p-2 rounded-lg border text-xs" />
+              <input v-model="planForm.month" type="month" class="w-full bg-slate-50 p-2 rounded-lg border text-xs dark:bg-slate-800/60 text-slate-800 dark:text-slate-100" />
             </div>
             <div>
               <label class="block font-semibold mb-1">Minggu (Week)</label>
-              <select v-model="planForm.week" class="w-full bg-slate-50 p-2 rounded-lg border text-xs">
+              <select v-model="planForm.week" class="w-full bg-slate-50 p-2 rounded-lg border text-xs dark:bg-slate-800/60 text-slate-800 dark:text-slate-100">
                 <option value="Week 1">Week 1</option>
                 <option value="Week 2">Week 2</option>
                 <option value="Week 3">Week 3</option>
@@ -5162,7 +5162,7 @@ onUnmounted(() => {
 
           <div>
             <label class="block font-semibold mb-1">Objective / Target Kampanye *</label>
-            <input v-model="planForm.objective" type="text" placeholder="Contoh: Brand awareness produk genteng metal pasir untuk renovasi" class="w-full bg-slate-50 p-2.5 rounded-lg border text-xs" />
+            <input v-model="planForm.objective" type="text" placeholder="Contoh: Brand awareness produk genteng metal pasir untuk renovasi" class="w-full bg-slate-50 p-2.5 rounded-lg border text-xs dark:bg-slate-800/60 text-slate-800 dark:text-slate-100" />
           </div>
 
           <div>
@@ -5172,14 +5172,14 @@ onUnmounted(() => {
             </div>
             <div class="space-y-2">
               <div v-for="(d, idx) in planForm.deliverables" :key="idx" class="flex items-center space-x-2">
-                <select v-model="d.platform" class="bg-slate-50 p-2 rounded-lg border text-xs">
+                <select v-model="d.platform" class="bg-slate-50 p-2 rounded-lg border text-xs dark:bg-slate-800/60 text-slate-800 dark:text-slate-100">
                   <option value="instagram">Instagram</option>
                   <option value="tiktok">TikTok</option>
                   <option value="youtube">YouTube</option>
                 </select>
-                <input v-model="d.format" type="text" placeholder="Format (Reels, Story)" class="bg-slate-50 p-2 rounded-lg border text-xs flex-1" />
-                <input v-model.number="d.qty" @input="recalcRate" type="number" min="1" class="bg-slate-50 p-2 rounded-lg border text-xs w-16 text-center" />
-                <input v-model.number="d.unit_price" @input="recalcRate" type="number" step="500000" class="bg-slate-50 p-2 rounded-lg border text-xs w-32 text-right" />
+                <input v-model="d.format" type="text" placeholder="Format (Reels, Story)" class="bg-slate-50 p-2 rounded-lg border text-xs flex-1 dark:bg-slate-800/60 text-slate-800 dark:text-slate-100" />
+                <input v-model.number="d.qty" @input="recalcRate" type="number" min="1" class="bg-slate-50 p-2 rounded-lg border text-xs w-16 text-center dark:bg-slate-800/60 text-slate-800 dark:text-slate-100" />
+                <input v-model.number="d.unit_price" @input="recalcRate" type="number" step="500000" class="bg-slate-50 p-2 rounded-lg border text-xs w-32 text-right dark:bg-slate-800/60 text-slate-800 dark:text-slate-100" />
                 <button type="button" @click="removeDeliverable(idx)" class="text-rose-500 p-1"><X class="w-4 h-4" /></button>
               </div>
             </div>
@@ -5188,25 +5188,25 @@ onUnmounted(() => {
           <div class="grid grid-cols-2 gap-3 pt-2">
             <div>
               <label class="block font-semibold mb-1">Status Pajak PPh 2.5%</label>
-              <select v-model="planForm.tax_status" class="w-full bg-slate-50 p-2.5 rounded-lg border text-xs">
+              <select v-model="planForm.tax_status" class="w-full bg-slate-50 p-2.5 rounded-lg border text-xs dark:bg-slate-800/60 text-slate-800 dark:text-slate-100">
                 <option value="include">Include (Dipotong Fee)</option>
                 <option value="exclude">Exclude (Ditanggung PT)</option>
               </select>
             </div>
             <div>
               <label class="block font-semibold mb-1">Total Rate yang Disepakati</label>
-              <input v-model.number="planForm.rate" type="number" class="w-full bg-slate-50 p-2.5 rounded-lg border text-xs font-semibold" />
+              <input v-model.number="planForm.rate" type="number" class="w-full bg-slate-50 p-2.5 rounded-lg border text-xs font-semibold dark:bg-slate-800/60 text-slate-800 dark:text-slate-100" />
             </div>
           </div>
 
           <div>
             <label class="block font-semibold mb-1">Brief Singkat Konten</label>
-            <textarea v-model="planForm.brief" rows="3" placeholder="Pesan utama yang harus disampaikan KOL..." class="w-full bg-slate-50 p-2 rounded-lg border text-xs"></textarea>
+            <textarea v-model="planForm.brief" rows="3" placeholder="Pesan utama yang harus disampaikan KOL..." class="w-full bg-slate-50 p-2 rounded-lg border text-xs dark:bg-slate-800/60 text-slate-800 dark:text-slate-100"></textarea>
           </div>
         </div>
 
-        <div class="p-4 bg-slate-50 border-t flex justify-end space-x-2">
-          <button @click="showCreatePlanModal = false" class="px-4 py-2 rounded-lg text-slate-600 font-semibold">Batal</button>
+        <div class="p-4 bg-slate-50 border-t flex justify-end space-x-2 dark:bg-slate-800/60">
+          <button @click="showCreatePlanModal = false" class="px-4 py-2 rounded-lg text-slate-600 font-semibold dark:text-slate-300">Batal</button>
           <button @click="submitCreatePlan" :disabled="createPlanSubmitting" class="bg-[#C8102E] text-white px-5 py-2 rounded-lg font-semibold">
             {{ createPlanSubmitting ? 'Menyimpan...' : 'Simpan Rencana' }}
           </button>
@@ -5219,47 +5219,47 @@ onUnmounted(() => {
     <!-- ======================================================== -->
     <div v-if="showScreenModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs">
       <div class="bg-white dark:bg-slate-900 w-full max-w-lg rounded-lg border shadow-xl p-6 space-y-4 text-xs">
-        <h2 class="text-sm font-semibold text-slate-900 flex items-center space-x-2">
+        <h2 class="text-sm font-semibold text-slate-900 flex items-center space-x-2 dark:text-white">
           <Award class="w-4 h-4 text-blue-600" />
           <span>Screening &amp; Scoring Otomatis — {{ screenTarget?.kol?.name }}</span>
         </h2>
-        <p class="text-slate-500 text-[11px]">
+        <p class="text-slate-500 text-[11px] dark:text-slate-400">
           Sistem akan menghitung ER aktual, estimasi CPE terhadap benchmark Kencana (Rp 3.200), dan skor kelayakan (0-100).
         </p>
 
         <div class="grid grid-cols-2 gap-3">
           <div>
             <label class="block font-semibold mb-1">Followers Akun</label>
-            <input v-model.number="screenForm.followers" type="number" class="w-full bg-slate-50 p-2 rounded-lg border text-xs" />
+            <input v-model.number="screenForm.followers" type="number" class="w-full bg-slate-50 p-2 rounded-lg border text-xs dark:bg-slate-800/60 text-slate-800 dark:text-slate-100" />
           </div>
           <div>
             <label class="block font-semibold mb-1">Rata-rata Views / Post</label>
-            <input v-model.number="screenForm.avg_views" type="number" class="w-full bg-slate-50 p-2 rounded-lg border text-xs font-semibold" />
+            <input v-model.number="screenForm.avg_views" type="number" class="w-full bg-slate-50 p-2 rounded-lg border text-xs font-semibold dark:bg-slate-800/60 text-slate-800 dark:text-slate-100" />
           </div>
         </div>
 
         <div class="grid grid-cols-4 gap-2">
           <div>
             <label class="block text-[10px] font-semibold mb-1">Avg Likes</label>
-            <input v-model.number="screenForm.avg_likes" type="number" class="w-full bg-slate-50 p-1.5 rounded-lg border text-xs" />
+            <input v-model.number="screenForm.avg_likes" type="number" class="w-full bg-slate-50 p-1.5 rounded-lg border text-xs dark:bg-slate-800/60 text-slate-800 dark:text-slate-100" />
           </div>
           <div>
             <label class="block text-[10px] font-semibold mb-1">Avg Comments</label>
-            <input v-model.number="screenForm.avg_comments" type="number" class="w-full bg-slate-50 p-1.5 rounded-lg border text-xs" />
+            <input v-model.number="screenForm.avg_comments" type="number" class="w-full bg-slate-50 p-1.5 rounded-lg border text-xs dark:bg-slate-800/60 text-slate-800 dark:text-slate-100" />
           </div>
           <div>
             <label class="block text-[10px] font-semibold mb-1">Avg Shares</label>
-            <input v-model.number="screenForm.avg_shares" type="number" class="w-full bg-slate-50 p-1.5 rounded-lg border text-xs" />
+            <input v-model.number="screenForm.avg_shares" type="number" class="w-full bg-slate-50 p-1.5 rounded-lg border text-xs dark:bg-slate-800/60 text-slate-800 dark:text-slate-100" />
           </div>
           <div>
             <label class="block text-[10px] font-semibold mb-1">Avg Saves</label>
-            <input v-model.number="screenForm.avg_saves" type="number" class="w-full bg-slate-50 p-1.5 rounded-lg border text-xs" />
+            <input v-model.number="screenForm.avg_saves" type="number" class="w-full bg-slate-50 p-1.5 rounded-lg border text-xs dark:bg-slate-800/60 text-slate-800 dark:text-slate-100" />
           </div>
         </div>
 
         <div>
           <label class="block font-semibold mb-1">Keputusan Akhir Analyst</label>
-          <select v-model="screenForm.decision" class="w-full bg-slate-50 p-2.5 rounded-lg border text-xs font-semibold">
+          <select v-model="screenForm.decision" class="w-full bg-slate-50 p-2.5 rounded-lg border text-xs font-semibold dark:bg-slate-800/60 text-slate-800 dark:text-slate-100">
             <option value="layak">Layak Diendorse (Skor &ge; 70)</option>
             <option value="pertimbangkan">Pertimbangkan (Skor 50 - 69)</option>
             <option value="tidak_layak">Tidak Layak (Skor &lt; 50)</option>
@@ -5267,7 +5267,7 @@ onUnmounted(() => {
         </div>
 
         <div class="flex justify-end space-x-2 pt-2">
-          <button @click="showScreenModal = false" class="px-4 py-2 rounded-lg text-slate-600 font-semibold">Batal</button>
+          <button @click="showScreenModal = false" class="px-4 py-2 rounded-lg text-slate-600 font-semibold dark:text-slate-300">Batal</button>
           <button @click="submitScreening" :disabled="screenSubmitting" class="bg-blue-600 text-white px-5 py-2 rounded-lg font-semibold">
             {{ screenSubmitting ? 'Memproses...' : 'Jalankan Scoring' }}
           </button>
@@ -5280,19 +5280,19 @@ onUnmounted(() => {
     <!-- ======================================================== -->
     <div v-if="showPaymentModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs">
       <div class="bg-white dark:bg-slate-900 w-full max-w-md rounded-lg border shadow-xl p-6 space-y-4 text-xs">
-        <h2 class="text-sm font-semibold text-slate-900 flex items-center space-x-2">
+        <h2 class="text-sm font-semibold text-slate-900 flex items-center space-x-2 dark:text-white">
           <CreditCard class="w-4 h-4 text-amber-600" />
           <span>Catat Pembayaran Endorsement</span>
         </h2>
 
         <div>
           <label class="block font-semibold mb-1">Penerima &amp; Rekening</label>
-          <p class="font-semibold text-slate-800">{{ paymentTarget?.kol?.name }} ({{ paymentTarget?.kol?.payment_account || 'BCA' }})</p>
+          <p class="font-semibold text-slate-800 dark:text-slate-100">{{ paymentTarget?.kol?.name }} ({{ paymentTarget?.kol?.payment_account || 'BCA' }})</p>
         </div>
 
         <div>
           <label class="block font-semibold mb-1">Termin Pembayaran</label>
-          <select v-model="paymentForm.payment_term" class="w-full bg-slate-50 p-2 rounded-lg border text-xs">
+          <select v-model="paymentForm.payment_term" class="w-full bg-slate-50 p-2 rounded-lg border text-xs dark:bg-slate-800/60 text-slate-800 dark:text-slate-100">
             <option value="DP 50%">DP 50%</option>
             <option value="Pelunasan">Pelunasan</option>
             <option value="Full 100%">Full 100%</option>
@@ -5302,11 +5302,11 @@ onUnmounted(() => {
         <div class="grid grid-cols-2 gap-3">
           <div>
             <label class="block font-semibold mb-1">Nominal Bayar</label>
-            <input v-model.number="paymentForm.amount" type="number" class="w-full bg-slate-50 p-2 rounded-lg border text-xs font-semibold" />
+            <input v-model.number="paymentForm.amount" type="number" class="w-full bg-slate-50 p-2 rounded-lg border text-xs font-semibold dark:bg-slate-800/60 text-slate-800 dark:text-slate-100" />
           </div>
           <div>
             <label class="block font-semibold mb-1">Tanggal Transfer</label>
-            <input v-model="paymentForm.paid_at" type="date" class="w-full bg-slate-50 p-2 rounded-lg border text-xs" />
+            <input v-model="paymentForm.paid_at" type="date" class="w-full bg-slate-50 p-2 rounded-lg border text-xs dark:bg-slate-800/60 text-slate-800 dark:text-slate-100" />
           </div>
         </div>
 
@@ -5316,7 +5316,7 @@ onUnmounted(() => {
         </div>
 
         <div class="flex justify-end space-x-2 pt-2">
-          <button @click="showPaymentModal = false" class="px-4 py-2 rounded-lg text-slate-600 font-semibold">Batal</button>
+          <button @click="showPaymentModal = false" class="px-4 py-2 rounded-lg text-slate-600 font-semibold dark:text-slate-300">Batal</button>
           <button @click="submitPayment" :disabled="paymentSubmitting" class="bg-amber-600 text-white px-5 py-2 rounded-lg font-semibold">
             {{ paymentSubmitting ? 'Menyimpan...' : 'Konfirmasi Bayar' }}
           </button>
@@ -5329,48 +5329,48 @@ onUnmounted(() => {
     <!-- ======================================================== -->
     <div v-if="showInsightModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs">
       <div class="bg-white dark:bg-slate-900 w-full max-w-lg rounded-lg border shadow-xl p-6 space-y-4 text-xs">
-        <h2 class="text-sm font-semibold text-slate-900 flex items-center space-x-2">
+        <h2 class="text-sm font-semibold text-slate-900 flex items-center space-x-2 dark:text-white">
           <Flame class="w-4 h-4 text-rose-600" />
           <span>Input Insight Postingan Tayang — {{ insightTarget?.kol?.name }}</span>
         </h2>
 
         <div>
           <label class="block font-semibold mb-1">Link URL Postingan Tayang *</label>
-          <input v-model="insightForm.post_url" type="url" placeholder="https://instagram.com/reel/..." class="w-full bg-slate-50 p-2 rounded-lg border text-xs" />
+          <input v-model="insightForm.post_url" type="url" placeholder="https://instagram.com/reel/..." class="w-full bg-slate-50 p-2 rounded-lg border text-xs dark:bg-slate-800/60 text-slate-800 dark:text-slate-100" />
         </div>
 
         <div class="grid grid-cols-2 gap-3">
           <div>
             <label class="block font-semibold mb-1">Tanggal Tayang</label>
-            <input v-model="insightForm.posted_at" type="date" class="w-full bg-slate-50 p-2 rounded-lg border text-xs" />
+            <input v-model="insightForm.posted_at" type="date" class="w-full bg-slate-50 p-2 rounded-lg border text-xs dark:bg-slate-800/60 text-slate-800 dark:text-slate-100" />
           </div>
           <div>
             <label class="block font-semibold mb-1">Total Views Aktual *</label>
-            <input v-model.number="insightForm.views" type="number" class="w-full bg-slate-50 p-2 rounded-lg border text-xs font-semibold" />
+            <input v-model.number="insightForm.views" type="number" class="w-full bg-slate-50 p-2 rounded-lg border text-xs font-semibold dark:bg-slate-800/60 text-slate-800 dark:text-slate-100" />
           </div>
         </div>
 
         <div class="grid grid-cols-4 gap-2">
           <div>
             <label class="block text-[10px] font-semibold mb-1">Likes</label>
-            <input v-model.number="insightForm.likes" type="number" class="w-full bg-slate-50 p-1.5 rounded-lg border text-xs" />
+            <input v-model.number="insightForm.likes" type="number" class="w-full bg-slate-50 p-1.5 rounded-lg border text-xs dark:bg-slate-800/60 text-slate-800 dark:text-slate-100" />
           </div>
           <div>
             <label class="block text-[10px] font-semibold mb-1">Comments</label>
-            <input v-model.number="insightForm.comments" type="number" class="w-full bg-slate-50 p-1.5 rounded-lg border text-xs" />
+            <input v-model.number="insightForm.comments" type="number" class="w-full bg-slate-50 p-1.5 rounded-lg border text-xs dark:bg-slate-800/60 text-slate-800 dark:text-slate-100" />
           </div>
           <div>
             <label class="block text-[10px] font-semibold mb-1">Shares</label>
-            <input v-model.number="insightForm.shares" type="number" class="w-full bg-slate-50 p-1.5 rounded-lg border text-xs" />
+            <input v-model.number="insightForm.shares" type="number" class="w-full bg-slate-50 p-1.5 rounded-lg border text-xs dark:bg-slate-800/60 text-slate-800 dark:text-slate-100" />
           </div>
           <div>
             <label class="block text-[10px] font-semibold mb-1">Saves</label>
-            <input v-model.number="insightForm.saves" type="number" class="w-full bg-slate-50 p-1.5 rounded-lg border text-xs" />
+            <input v-model.number="insightForm.saves" type="number" class="w-full bg-slate-50 p-1.5 rounded-lg border text-xs dark:bg-slate-800/60 text-slate-800 dark:text-slate-100" />
           </div>
         </div>
 
         <div class="flex justify-end space-x-2 pt-2">
-          <button @click="showInsightModal = false" class="px-4 py-2 rounded-lg text-slate-600 font-semibold">Batal</button>
+          <button @click="showInsightModal = false" class="px-4 py-2 rounded-lg text-slate-600 font-semibold dark:text-slate-300">Batal</button>
           <button @click="submitPostInsight" class="bg-rose-600 text-white px-5 py-2 rounded-lg font-semibold">
             Simpan Insight &amp; Hitung CPE
           </button>
@@ -5388,7 +5388,7 @@ onUnmounted(() => {
             <CheckCircle2 class="w-4 h-4 text-emerald-600" />
             <span>Evaluasi Dampak &amp; Analisis ROI — {{ impactTarget?.kol?.name }}</span>
           </h2>
-          <span class="text-xs font-semibold text-slate-500">Rate: {{ formatCurrency(impactTarget?.rate) }}</span>
+          <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">Rate: {{ formatCurrency(impactTarget?.rate) }}</span>
         </div>
 
         <!-- Metrik Performa Riil Konten -->
@@ -5397,23 +5397,23 @@ onUnmounted(() => {
           <div class="grid grid-cols-2 sm:grid-cols-5 gap-2">
             <div>
               <label class="block text-[10px] font-semibold text-slate-400 mb-0.5">Total Views</label>
-              <input v-model.number="impactForm.views" type="number" class="w-full bg-slate-50 dark:bg-slate-800 p-2 rounded-lg border border-slate-200 dark:border-slate-700 text-xs font-semibold" />
+              <input v-model.number="impactForm.views" type="number" class="w-full bg-slate-50 dark:bg-slate-800 p-2 rounded-lg border border-slate-200 dark:border-slate-700 text-xs font-semibold text-slate-800 dark:text-slate-100" />
             </div>
             <div>
               <label class="block text-[10px] font-semibold text-slate-400 mb-0.5">Likes</label>
-              <input v-model.number="impactForm.likes" type="number" class="w-full bg-slate-50 dark:bg-slate-800 p-2 rounded-lg border border-slate-200 dark:border-slate-700 text-xs" />
+              <input v-model.number="impactForm.likes" type="number" class="w-full bg-slate-50 dark:bg-slate-800 p-2 rounded-lg border border-slate-200 dark:border-slate-700 text-xs text-slate-800 dark:text-slate-100" />
             </div>
             <div>
               <label class="block text-[10px] font-semibold text-slate-400 mb-0.5">Comments</label>
-              <input v-model.number="impactForm.comments" type="number" class="w-full bg-slate-50 dark:bg-slate-800 p-2 rounded-lg border border-slate-200 dark:border-slate-700 text-xs" />
+              <input v-model.number="impactForm.comments" type="number" class="w-full bg-slate-50 dark:bg-slate-800 p-2 rounded-lg border border-slate-200 dark:border-slate-700 text-xs text-slate-800 dark:text-slate-100" />
             </div>
             <div>
               <label class="block text-[10px] font-semibold text-slate-400 mb-0.5">Shares</label>
-              <input v-model.number="impactForm.shares" type="number" class="w-full bg-slate-50 dark:bg-slate-800 p-2 rounded-lg border border-slate-200 dark:border-slate-700 text-xs" />
+              <input v-model.number="impactForm.shares" type="number" class="w-full bg-slate-50 dark:bg-slate-800 p-2 rounded-lg border border-slate-200 dark:border-slate-700 text-xs text-slate-800 dark:text-slate-100" />
             </div>
             <div>
               <label class="block text-[10px] font-semibold text-slate-400 mb-0.5">Saves</label>
-              <input v-model.number="impactForm.saves" type="number" class="w-full bg-slate-50 dark:bg-slate-800 p-2 rounded-lg border border-slate-200 dark:border-slate-700 text-xs" />
+              <input v-model.number="impactForm.saves" type="number" class="w-full bg-slate-50 dark:bg-slate-800 p-2 rounded-lg border border-slate-200 dark:border-slate-700 text-xs text-slate-800 dark:text-slate-100" />
             </div>
           </div>
         </div>
@@ -5457,17 +5457,17 @@ onUnmounted(() => {
           <div class="grid grid-cols-2 gap-3">
             <div>
               <label class="block font-semibold mb-1">Followers Akun Sebelum Tayang</label>
-              <input v-model.number="impactForm.followers_before" type="number" class="w-full bg-slate-50 dark:bg-slate-800 p-2 rounded-lg border border-slate-200 dark:border-slate-700 text-xs" />
+              <input v-model.number="impactForm.followers_before" type="number" class="w-full bg-slate-50 dark:bg-slate-800 p-2 rounded-lg border border-slate-200 dark:border-slate-700 text-xs text-slate-800 dark:text-slate-100" />
             </div>
             <div>
               <label class="block font-semibold mb-1">Followers Akun Setelah Tayang</label>
-              <input v-model.number="impactForm.followers_after" type="number" class="w-full bg-slate-50 dark:bg-slate-800 p-2 rounded-lg border border-slate-200 dark:border-slate-700 text-xs" />
+              <input v-model.number="impactForm.followers_after" type="number" class="w-full bg-slate-50 dark:bg-slate-800 p-2 rounded-lg border border-slate-200 dark:border-slate-700 text-xs text-slate-800 dark:text-slate-100" />
             </div>
           </div>
 
           <div>
             <label class="block font-semibold mb-1">Kenaikan Kunjungan Profil (Profile Visit)</label>
-            <input v-model.number="impactForm.profile_visit_delta" type="number" class="w-full bg-slate-50 dark:bg-slate-800 p-2 rounded-lg border border-slate-200 dark:border-slate-700 text-xs" />
+            <input v-model.number="impactForm.profile_visit_delta" type="number" class="w-full bg-slate-50 dark:bg-slate-800 p-2 rounded-lg border border-slate-200 dark:border-slate-700 text-xs text-slate-800 dark:text-slate-100" />
           </div>
         </div>
 
@@ -5477,7 +5477,7 @@ onUnmounted(() => {
           <div class="grid grid-cols-2 gap-3">
             <div>
               <label class="block font-semibold mb-1">Tingkat Impact</label>
-              <select v-model="impactForm.impact_level" class="w-full bg-slate-50 dark:bg-slate-800 p-2.5 rounded-lg border border-slate-200 dark:border-slate-700 text-xs font-semibold">
+              <select v-model="impactForm.impact_level" class="w-full bg-slate-50 dark:bg-slate-800 p-2.5 rounded-lg border border-slate-200 dark:border-slate-700 text-xs font-semibold text-slate-800 dark:text-slate-100">
                 <option value="tinggi">Tinggi (Sangat Berdampak)</option>
                 <option value="sedang">Sedang (Standar)</option>
                 <option value="rendah">Rendah (Kurang Maksimal)</option>
@@ -5496,12 +5496,12 @@ onUnmounted(() => {
 
           <div>
             <label class="block font-semibold mb-1">Catatan Evaluasi Khusus (MoM / Insight Kualitatif)</label>
-            <textarea v-model="impactForm.notes" rows="2" placeholder="Catatan respons audiens, pertanyaan terbanyak tentang produk, dll." class="w-full bg-slate-50 dark:bg-slate-800 p-2 rounded-lg border border-slate-200 dark:border-slate-700 text-xs"></textarea>
+            <textarea v-model="impactForm.notes" rows="2" placeholder="Catatan respons audiens, pertanyaan terbanyak tentang produk, dll." class="w-full bg-slate-50 dark:bg-slate-800 p-2 rounded-lg border border-slate-200 dark:border-slate-700 text-xs text-slate-800 dark:text-slate-100"></textarea>
           </div>
         </div>
 
         <div class="flex justify-end space-x-2 pt-2 border-t border-slate-100 dark:border-slate-800">
-          <button @click="showImpactModal = false" class="px-4 py-2 rounded-lg text-slate-600 font-semibold hover:bg-slate-100">Batal</button>
+          <button @click="showImpactModal = false" class="px-4 py-2 rounded-lg text-slate-600 font-semibold hover:bg-slate-100 dark:hover:bg-slate-800 dark:text-slate-300">Batal</button>
           <button @click="submitImpact" class="bg-emerald-600 hover:bg-emerald-700 text-white px-5 py-2 rounded-lg font-semibold shadow-xs">
             Simpan Evaluasi Dampak
           </button>
@@ -5514,22 +5514,22 @@ onUnmounted(() => {
     <!-- ======================================================== -->
     <Teleport to="body">
       <div v-if="showPaymentVoucherModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs overflow-y-auto">
-        <div class="bg-white text-slate-900 w-full max-w-2xl rounded-lg shadow-2xl p-6 sm:p-8 space-y-5 text-xs my-8 border border-slate-200">
+        <div class="bg-white text-slate-900 w-full max-w-2xl rounded-lg shadow-2xl p-6 sm:p-8 space-y-5 text-xs my-8 border border-slate-200 dark:bg-slate-900 dark:border-slate-700/80 dark:text-white">
           <!-- Top Toolbar -->
-          <div class="flex items-center justify-between pb-3 border-b border-slate-200 no-print">
+          <div class="flex items-center justify-between pb-3 border-b border-slate-200 no-print dark:border-slate-700/80">
             <div class="flex items-center space-x-2">
               <div class="p-2 rounded-lg bg-teal-50 text-teal-700">
                 <FileText class="w-5 h-5" />
               </div>
               <div>
-                <h2 class="text-sm font-semibold text-slate-900">Payment Voucher &amp; Bukti Potong Pajak</h2>
-                <p class="text-[11px] text-slate-500">PT Kencana Maju Bersama — Dokumen Kas Keluar Honorarium KOL</p>
+                <h2 class="text-sm font-semibold text-slate-900 dark:text-white">Payment Voucher &amp; Bukti Potong Pajak</h2>
+                <p class="text-[11px] text-slate-500 dark:text-slate-400">PT Kencana Maju Bersama — Dokumen Kas Keluar Honorarium KOL</p>
               </div>
             </div>
             <div class="flex items-center space-x-2">
               <button
                 @click="sendVoucherWhatsApp"
-                class="px-3 py-1.5 rounded-lg bg-emerald-50 text-emerald-700 hover:bg-emerald-100 font-semibold border border-emerald-200 flex items-center space-x-1"
+                class="px-3 py-1.5 rounded-lg bg-emerald-50 text-emerald-700 hover:bg-emerald-100 font-semibold border border-emerald-200 flex items-center space-x-1 dark:bg-emerald-950/40 dark:hover:bg-emerald-950/60 dark:border-emerald-900/60 dark:text-emerald-300"
               >
                 <MessageSquare class="w-3.5 h-3.5" />
                 <span>Kirim WA</span>
@@ -5543,7 +5543,7 @@ onUnmounted(() => {
               </button>
               <button
                 @click="showPaymentVoucherModal = false"
-                class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100"
+                class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 dark:hover:text-white"
               >
                 <X class="w-5 h-5" />
               </button>
@@ -5551,15 +5551,15 @@ onUnmounted(() => {
           </div>
 
           <!-- Voucher Printable Body -->
-          <div class="p-6 border border-slate-300 rounded-lg space-y-4 bg-white" id="printable-voucher-card">
+          <div class="p-6 border border-slate-300 rounded-lg space-y-4 bg-white dark:bg-slate-900 dark:border-slate-700/80" id="printable-voucher-card">
             <!-- Kop Surat Mini -->
             <div class="flex items-center justify-between border-b-2 border-slate-800 pb-3">
               <div>
                 <h1 class="text-xl font-semibold text-[#C8102E] tracking-wider m-0">KENCANA&reg;</h1>
-                <p class="text-[10px] font-semibold text-slate-700 tracking-wide m-0">AHLINYA BAJA RINGAN</p>
+                <p class="text-[10px] font-semibold text-slate-700 tracking-wide m-0 dark:text-slate-300">AHLINYA BAJA RINGAN</p>
               </div>
-              <div class="text-right text-[10px] text-slate-600 leading-tight">
-                <p class="font-semibold text-slate-900">PT. KENCANA MAJU BERSAMA</p>
+              <div class="text-right text-[10px] text-slate-600 leading-tight dark:text-slate-300">
+                <p class="font-semibold text-slate-900 dark:text-white">PT. KENCANA MAJU BERSAMA</p>
                 <p>Kantor Pusat Penjualan: Jl. Bubutan No. 127-135 Surabaya</p>
                 <p>Telp. (031) 33601144 &bull; Halo Kencana 0811-3115-8000</p>
               </div>
@@ -5567,90 +5567,90 @@ onUnmounted(() => {
 
             <!-- Judul Dokumen -->
             <div class="text-center py-1">
-              <h2 class="text-sm font-semibold tracking-wide uppercase text-slate-900">PAYMENT VOUCHER &amp; BUKTI POTONG HONORARIUM KOL</h2>
-              <p class="text-[11px] font-mono text-slate-600 mt-0.5">
+              <h2 class="text-sm font-semibold tracking-wide uppercase text-slate-900 dark:text-white">PAYMENT VOUCHER &amp; BUKTI POTONG HONORARIUM KOL</h2>
+              <p class="text-[11px] font-mono text-slate-600 mt-0.5 dark:text-slate-300">
                 No. Voucher: PV-KMB/{{ String(voucherTarget?.id || 1).padStart(4, '0') }}/{{ (voucherTarget?.month || currentMonth).replace('-', '') }}
               </p>
             </div>
 
             <!-- Info Penerima & Tanggal -->
-            <div class="grid grid-cols-2 gap-4 p-3 bg-slate-50 rounded-lg border border-slate-200 text-xs">
+            <div class="grid grid-cols-2 gap-4 p-3 bg-slate-50 rounded-lg border border-slate-200 text-xs dark:bg-slate-800/60 dark:border-slate-700/80">
               <div class="space-y-1">
-                <div class="flex"><span class="w-28 text-slate-500">Nama Penerima</span><span class="font-semibold text-slate-900">: {{ voucherTarget?.kol?.name }}</span></div>
-                <div class="flex"><span class="w-28 text-slate-500">Akun Medsos</span><span class="text-slate-800">: @{{ voucherTarget?.kol?.username }} ({{ voucherTarget?.kol?.platform }})</span></div>
-                <div class="flex"><span class="w-28 text-slate-500">NIK / NPWP</span><span class="text-slate-800">: {{ voucherTarget?.kol?.nik_npwp || '-' }}</span></div>
+                <div class="flex"><span class="w-28 text-slate-500 dark:text-slate-400">Nama Penerima</span><span class="font-semibold text-slate-900 dark:text-white">: {{ voucherTarget?.kol?.name }}</span></div>
+                <div class="flex"><span class="w-28 text-slate-500 dark:text-slate-400">Akun Medsos</span><span class="text-slate-800 dark:text-slate-100">: @{{ voucherTarget?.kol?.username }} ({{ voucherTarget?.kol?.platform }})</span></div>
+                <div class="flex"><span class="w-28 text-slate-500 dark:text-slate-400">NIK / NPWP</span><span class="text-slate-800 dark:text-slate-100">: {{ voucherTarget?.kol?.nik_npwp || '-' }}</span></div>
               </div>
               <div class="space-y-1">
-                <div class="flex"><span class="w-28 text-slate-500">Tanggal Bayar</span><span class="font-semibold text-slate-900">: {{ new Date().toLocaleDateString('id-ID', { dateStyle: 'long' }) }}</span></div>
-                <div class="flex"><span class="w-28 text-slate-500">No. Rekening</span><span class="font-semibold text-slate-900">: {{ voucherTarget?.kol?.payment_account || 'BCA (Terkonfirmasi)' }}</span></div>
-                <div class="flex"><span class="w-28 text-slate-500">Metode Bayar</span><span class="text-slate-800">: Bank Transfer (BCA KMB)</span></div>
+                <div class="flex"><span class="w-28 text-slate-500 dark:text-slate-400">Tanggal Bayar</span><span class="font-semibold text-slate-900 dark:text-white">: {{ new Date().toLocaleDateString('id-ID', { dateStyle: 'long' }) }}</span></div>
+                <div class="flex"><span class="w-28 text-slate-500 dark:text-slate-400">No. Rekening</span><span class="font-semibold text-slate-900 dark:text-white">: {{ voucherTarget?.kol?.payment_account || 'BCA (Terkonfirmasi)' }}</span></div>
+                <div class="flex"><span class="w-28 text-slate-500 dark:text-slate-400">Metode Bayar</span><span class="text-slate-800 dark:text-slate-100">: Bank Transfer (BCA KMB)</span></div>
               </div>
             </div>
 
             <!-- Rincian Tabel Pembayaran -->
-            <table class="w-full text-left text-xs border border-slate-300 border-collapse">
-              <thead class="bg-slate-100 font-semibold border-b border-slate-300">
+            <table class="w-full text-left text-xs border border-slate-300 border-collapse dark:border-slate-700/80">
+              <thead class="bg-slate-100 font-semibold border-b border-slate-300 dark:bg-slate-800 dark:border-slate-700/80">
                 <tr>
-                  <th class="p-2 border-r border-slate-300">Keterangan / Keperluan</th>
+                  <th class="p-2 border-r border-slate-300 dark:border-slate-700/80">Keterangan / Keperluan</th>
                   <th class="p-2 text-right w-44">Jumlah (IDR)</th>
                 </tr>
               </thead>
-              <tbody class="divide-y divide-slate-200">
+              <tbody class="divide-y divide-slate-200 dark:divide-slate-800">
                 <tr>
-                  <td class="p-2 border-r border-slate-300">
-                    <p class="font-semibold text-slate-900">Honorarium Kerjasama Endorsement (DPP)</p>
-                    <p class="text-[10px] text-slate-500">{{ voucherTarget?.objective || 'Kampanye Edukasi Produk Kencana' }} &bull; {{ voucherTarget?.week }} ({{ voucherTarget?.month }})</p>
+                  <td class="p-2 border-r border-slate-300 dark:border-slate-700/80">
+                    <p class="font-semibold text-slate-900 dark:text-white">Honorarium Kerjasama Endorsement (DPP)</p>
+                    <p class="text-[10px] text-slate-500 dark:text-slate-400">{{ voucherTarget?.objective || 'Kampanye Edukasi Produk Kencana' }} &bull; {{ voucherTarget?.week }} ({{ voucherTarget?.month }})</p>
                   </td>
-                  <td class="p-2 text-right font-semibold text-slate-900">{{ formatCurrency(voucherTarget?.rate) }}</td>
+                  <td class="p-2 text-right font-semibold text-slate-900 dark:text-white">{{ formatCurrency(voucherTarget?.rate) }}</td>
                 </tr>
                 <tr>
-                  <td class="p-2 border-r border-slate-300">
-                    <p class="font-semibold text-rose-700">Potongan Pajak Penghasilan PPh Pasal 23 / 21 Final (2.5%)</p>
-                    <p class="text-[10px] text-slate-500">Dipungut dan disetorkan oleh PT Kencana Maju Bersama ke Kas Negara</p>
+                  <td class="p-2 border-r border-slate-300 dark:border-slate-700/80">
+                    <p class="font-semibold text-rose-700 dark:text-red-300">Potongan Pajak Penghasilan PPh Pasal 23 / 21 Final (2.5%)</p>
+                    <p class="text-[10px] text-slate-500 dark:text-slate-400">Dipungut dan disetorkan oleh PT Kencana Maju Bersama ke Kas Negara</p>
                   </td>
-                  <td class="p-2 text-right font-semibold text-rose-700">- {{ formatCurrency(voucherTarget?.pph_amount) }}</td>
+                  <td class="p-2 text-right font-semibold text-rose-700 dark:text-red-300">- {{ formatCurrency(voucherTarget?.pph_amount) }}</td>
                 </tr>
-                <tr class="bg-emerald-50/70 font-semibold">
-                  <td class="p-2.5 border-r border-slate-300 text-emerald-900 text-xs">TOTAL BERSIH DITRANSFER KE KOL (NETTO)</td>
-                  <td class="p-2.5 text-right text-emerald-800 text-sm font-semibold">{{ formatCurrency(voucherTarget?.net_to_kol) }}</td>
+                <tr class="bg-emerald-50/70 font-semibold dark:bg-emerald-950/40">
+                  <td class="p-2.5 border-r border-slate-300 text-emerald-900 text-xs dark:border-slate-700/80 dark:text-emerald-300">TOTAL BERSIH DITRANSFER KE KOL (NETTO)</td>
+                  <td class="p-2.5 text-right text-emerald-800 text-sm font-semibold dark:text-emerald-300">{{ formatCurrency(voucherTarget?.net_to_kol) }}</td>
                 </tr>
               </tbody>
             </table>
 
             <!-- Terbilang -->
-            <div class="p-2.5 bg-slate-50 border border-slate-200 rounded-lg text-xs">
-              <span class="font-semibold text-slate-500">Terbilang: </span>
-              <span class="font-semibold italic text-slate-800 capitalize">{{ angkaTerbilang(voucherTarget?.net_to_kol) }} Rupiah</span>
+            <div class="p-2.5 bg-slate-50 border border-slate-200 rounded-lg text-xs dark:bg-slate-800/60 dark:border-slate-700/80">
+              <span class="font-semibold text-slate-500 dark:text-slate-400">Terbilang: </span>
+              <span class="font-semibold italic text-slate-800 capitalize dark:text-slate-100">{{ angkaTerbilang(voucherTarget?.net_to_kol) }} Rupiah</span>
             </div>
 
             <!-- Tanda Tangan 3 Kolom -->
             <div class="grid grid-cols-3 gap-2 pt-4 text-center text-xs">
               <div class="space-y-12">
-                <p class="font-semibold text-slate-700">Disiapkan Oleh,</p>
+                <p class="font-semibold text-slate-700 dark:text-slate-300">Disiapkan Oleh,</p>
                 <div>
-                  <p class="font-semibold text-slate-900 underline">Citra Lestari</p>
-                  <p class="text-[10px] text-slate-500">Social Media Analyst</p>
+                  <p class="font-semibold text-slate-900 underline dark:text-white">Citra Lestari</p>
+                  <p class="text-[10px] text-slate-500 dark:text-slate-400">Social Media Analyst</p>
                 </div>
               </div>
               <div class="space-y-12">
-                <p class="font-semibold text-slate-700">Diverifikasi Oleh,</p>
+                <p class="font-semibold text-slate-700 dark:text-slate-300">Diverifikasi Oleh,</p>
                 <div>
-                  <p class="font-semibold text-slate-900 underline">Adam Prasetya</p>
-                  <p class="text-[10px] text-slate-500">Finance &amp; Tax Kencana</p>
+                  <p class="font-semibold text-slate-900 underline dark:text-white">Adam Prasetya</p>
+                  <p class="text-[10px] text-slate-500 dark:text-slate-400">Finance &amp; Tax Kencana</p>
                 </div>
               </div>
               <div class="space-y-12">
-                <p class="font-semibold text-slate-700">Disetujui Oleh,</p>
+                <p class="font-semibold text-slate-700 dark:text-slate-300">Disetujui Oleh,</p>
                 <div>
-                  <p class="font-semibold text-slate-900 underline">David Santoso</p>
-                  <p class="text-[10px] text-slate-500">Head of Marketing</p>
+                  <p class="font-semibold text-slate-900 underline dark:text-white">David Santoso</p>
+                  <p class="text-[10px] text-slate-500 dark:text-slate-400">Head of Marketing</p>
                 </div>
               </div>
             </div>
           </div>
 
           <div class="flex justify-end space-x-2 pt-2 no-print">
-            <button @click="showPaymentVoucherModal = false" class="px-4 py-2 rounded-lg text-slate-600 font-semibold hover:bg-slate-100">Tutup</button>
+            <button @click="showPaymentVoucherModal = false" class="px-4 py-2 rounded-lg text-slate-600 font-semibold hover:bg-slate-100 dark:hover:bg-slate-800 dark:text-slate-300">Tutup</button>
           </div>
         </div>
       </div>
@@ -5667,7 +5667,7 @@ onUnmounted(() => {
               <Link class="w-4 h-4 text-indigo-600" />
               <span>Generator Link Promosi UTM — {{ utmTarget?.kol?.name }}</span>
             </h2>
-            <button @click="showUtmModal = false" class="text-slate-400 hover:text-slate-600">
+            <button @click="showUtmModal = false" class="text-slate-400 hover:text-slate-600 dark:hover:text-white">
               <X class="w-4 h-4" />
             </button>
           </div>
@@ -5685,17 +5685,17 @@ onUnmounted(() => {
           <div class="grid grid-cols-2 gap-3">
             <div>
               <label class="block font-semibold mb-1 text-slate-700 dark:text-slate-300">UTM Source (Platform)</label>
-              <input :value="utmTarget?.kol?.platform || 'instagram'" readonly class="w-full bg-slate-100 dark:bg-slate-800 p-2 rounded-lg border border-slate-200 dark:border-slate-700 text-xs font-mono text-slate-500" />
+              <input :value="utmTarget?.kol?.platform || 'instagram'" readonly class="w-full bg-slate-100 dark:bg-slate-800 p-2 rounded-lg border border-slate-200 dark:border-slate-700 text-xs font-mono text-slate-500 dark:text-slate-400" />
             </div>
             <div>
               <label class="block font-semibold mb-1 text-slate-700 dark:text-slate-300">UTM Medium</label>
-              <input v-model="utmMedium" type="text" class="w-full bg-slate-50 dark:bg-slate-800 p-2 rounded-lg border border-slate-200 dark:border-slate-700 text-xs font-mono" />
+              <input v-model="utmMedium" type="text" class="w-full bg-slate-50 dark:bg-slate-800 p-2 rounded-lg border border-slate-200 dark:border-slate-700 text-xs font-mono text-slate-800 dark:text-slate-100" />
             </div>
           </div>
 
           <div>
             <label class="block font-semibold mb-1 text-slate-700 dark:text-slate-300">UTM Campaign Name</label>
-            <input v-model="utmCampaign" type="text" class="w-full bg-slate-50 dark:bg-slate-800 p-2 rounded-lg border border-slate-200 dark:border-slate-700 text-xs font-mono" />
+            <input v-model="utmCampaign" type="text" class="w-full bg-slate-50 dark:bg-slate-800 p-2 rounded-lg border border-slate-200 dark:border-slate-700 text-xs font-mono text-slate-800 dark:text-slate-100" />
           </div>
 
           <!-- Generated Result Box -->
@@ -5715,14 +5715,14 @@ onUnmounted(() => {
           <div class="flex items-center justify-between pt-2">
             <button
               @click="sendUtmWhatsApp"
-              class="px-3.5 py-2 rounded-lg bg-emerald-50 text-emerald-700 hover:bg-emerald-100 font-semibold border border-emerald-200 flex items-center space-x-1.5"
+              class="px-3.5 py-2 rounded-lg bg-emerald-50 text-emerald-700 hover:bg-emerald-100 font-semibold border border-emerald-200 flex items-center space-x-1.5 dark:bg-emerald-950/40 dark:hover:bg-emerald-950/60 dark:border-emerald-900/60 dark:text-emerald-300"
             >
               <MessageSquare class="w-3.5 h-3.5 text-emerald-600" />
               <span>Kirim Link ke WA KOL</span>
             </button>
 
             <div class="flex items-center space-x-2">
-              <button @click="showUtmModal = false" class="px-4 py-2 rounded-lg text-slate-600 font-semibold hover:bg-slate-100">Tutup</button>
+              <button @click="showUtmModal = false" class="px-4 py-2 rounded-lg text-slate-600 font-semibold hover:bg-slate-100 dark:hover:bg-slate-800 dark:text-slate-300">Tutup</button>
               <button @click="copyUtmLink" class="bg-indigo-600 hover:bg-indigo-700 text-white px-5 py-2 rounded-lg font-semibold flex items-center space-x-1.5 shadow-xs">
                 <Copy class="w-3.5 h-3.5" />
                 <span>Salin Link Promo</span>

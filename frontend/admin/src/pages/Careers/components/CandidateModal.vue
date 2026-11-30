@@ -406,7 +406,7 @@ defineExpose({
       <div v-if="isLoading" class="p-16 text-center space-y-4 my-auto">
         <div class="w-12 h-12 border-4 border-red-600 border-t-transparent rounded-full animate-spin mx-auto"></div>
         <div class="space-y-1">
-          <p class="text-sm font-semibold text-gray-800">Memuat Rekam Jejak Pelamar...</p>
+          <p class="text-sm font-semibold text-gray-800 dark:text-slate-100">Memuat Rekam Jejak Pelamar...</p>
           <p class="text-xs text-gray-400">Sinkronisasi data profil member dan riwayat rekrutmen</p>
         </div>
       </div>
@@ -447,7 +447,7 @@ defineExpose({
             <!-- Profile Overview Info -->
             <div class="space-y-1 min-w-0">
               <div class="flex flex-wrap items-center gap-2">
-                <h2 class="text-base sm:text-lg font-semibold text-gray-900 truncate">
+                <h2 class="text-base sm:text-lg font-semibold text-gray-900 truncate dark:text-white">
                   {{ candidateName }}
                 </h2>
 
@@ -463,8 +463,8 @@ defineExpose({
 
               <!-- Applied Job Role -->
               <div class="flex flex-wrap items-center gap-1.5 text-xs">
-                <span class="text-gray-500 font-medium">Melamar posisi:</span>
-                <span class="font-semibold text-red-700 bg-red-50 border border-red-200/80 px-2 py-0.5 rounded-md">
+                <span class="text-gray-500 font-medium dark:text-slate-400">Melamar posisi:</span>
+                <span class="font-semibold text-red-700 bg-red-50 border border-red-200/80 px-2 py-0.5 rounded-md dark:bg-red-950/40 dark:border-red-900/60 dark:text-red-300">
                   {{ application.job_title }}
                 </span>
                 <span v-if="application.job_posting?.location || profile?.personal_data?.city" class="text-gray-400 font-medium text-[11px] inline-flex items-center gap-0.5 ml-1">
@@ -478,7 +478,7 @@ defineExpose({
                 <a 
                   :href="formatWaUrl(candidatePhone)"
                   target="_blank"
-                  class="inline-flex items-center space-x-1 text-emerald-700 hover:text-emerald-800 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 px-2 py-0.5 rounded-lg font-semibold transition-all text-[11px] cursor-pointer"
+                  class="inline-flex items-center space-x-1 text-emerald-700 hover:text-emerald-800 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 px-2 py-0.5 rounded-lg font-semibold transition-all text-[11px] cursor-pointer dark:bg-emerald-950/40 dark:hover:bg-emerald-950/60 dark:border-emerald-900/60 dark:text-emerald-300"
                 >
                   <Phone class="w-3 h-3" />
                   <span>{{ candidatePhone }}</span>
@@ -486,7 +486,7 @@ defineExpose({
 
                 <a 
                   :href="'mailto:' + candidateEmail"
-                  class="inline-flex items-center space-x-1 text-gray-700 hover:text-gray-900 bg-gray-100 hover:bg-gray-200 border border-gray-200 px-2 py-0.5 rounded-lg font-medium transition-all text-[11px]"
+                  class="inline-flex items-center space-x-1 text-gray-700 hover:text-gray-900 bg-gray-100 hover:bg-gray-200 border border-gray-200 px-2 py-0.5 rounded-lg font-medium transition-all text-[11px] dark:bg-slate-800 dark:hover:bg-slate-700 dark:border-slate-700/80 dark:text-slate-300 dark:hover:text-white"
                 >
                   <Mail class="w-3 h-3 text-gray-400" />
                   <span class="truncate max-w-[160px] sm:max-w-none">{{ candidateEmail }}</span>
@@ -494,7 +494,7 @@ defineExpose({
 
                 <span class="text-gray-400 hidden sm:inline">&bull;</span>
                 
-                <span class="text-gray-500 text-[11px] inline-flex items-center gap-1">
+                <span class="text-gray-500 text-[11px] inline-flex items-center gap-1 dark:text-slate-400">
                   <Calendar class="w-3 h-3 text-gray-400" />
                   <span>{{ formatDateIndo(application.created_at) }}</span>
                 </span>
@@ -503,11 +503,11 @@ defineExpose({
           </div>
 
           <!-- Status Pipeline Changer & Close Button -->
-          <div class="flex sm:flex-col items-center sm:items-end justify-between gap-2.5 shrink-0 pt-2 sm:pt-0 border-t sm:border-t-0 border-gray-200">
+          <div class="flex sm:flex-col items-center sm:items-end justify-between gap-2.5 shrink-0 pt-2 sm:pt-0 border-t sm:border-t-0 border-gray-200 dark:border-slate-700/80">
             <button 
               type="button"
               @click="emit('close')"
-              class="order-2 sm:order-1 text-gray-400 hover:text-gray-600 p-1.5 rounded-lg hover:bg-gray-100 transition-colors cursor-pointer"
+              class="order-2 sm:order-1 text-gray-400 hover:text-gray-600 p-1.5 rounded-lg hover:bg-gray-100 transition-colors cursor-pointer dark:hover:bg-slate-800 dark:hover:text-white"
               title="Tutup Modal (Esc)"
             >
               <X class="w-5 h-5" />
@@ -526,13 +526,13 @@ defineExpose({
               </button>
 
               <div class="flex items-center space-x-2 bg-white dark:bg-slate-800 px-3 py-1.5 rounded-lg border border-gray-200 dark:border-slate-700 shadow-2xs">
-                <span class="text-[11px] font-semibold text-gray-500 uppercase tracking-wider">Status:</span>
+                <span class="text-[11px] font-semibold text-gray-500 uppercase tracking-wider dark:text-slate-400">Status:</span>
               <div class="relative">
                 <select 
                   :value="application.status"
                   :disabled="isUpdatingStatus"
                   @change="handleStatusChange(($event.target as HTMLSelectElement).value)"
-                  class="text-xs font-semibold py-1 pl-2 pr-7 rounded-lg border-0 bg-transparent outline-none cursor-pointer focus:ring-0"
+                  class="text-xs font-semibold py-1 pl-2 pr-7 rounded-lg border-0 bg-transparent outline-none cursor-pointer focus:ring-0 text-slate-800 dark:text-slate-100"
                   :class="getStatusBadgeClass(application.status)"
                 >
                   <option value="pending">Pending (Masuk)</option>
@@ -560,7 +560,7 @@ defineExpose({
         </div>
 
         <!-- ─── 2. TAB NAVIGATION (FULL-WIDTH GRID, ZERO HORIZONTAL SCROLL) ─── -->
-        <div class="grid grid-cols-4 lg:grid-cols-8 gap-1.5 p-2 sm:p-2.5 bg-gray-50/90 border-b border-gray-200 select-none shrink-0">
+        <div class="grid grid-cols-4 lg:grid-cols-8 gap-1.5 p-2 sm:p-2.5 bg-gray-50/90 border-b border-gray-200 select-none shrink-0 dark:bg-slate-800/60 dark:border-slate-700/80">
           <button 
             v-for="tab in tabList"
             :key="tab.id"
@@ -587,22 +587,22 @@ defineExpose({
         <div class="flex-1 min-h-0 overflow-y-auto p-4 sm:p-6 space-y-5 text-xs bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-200">
           
           <!-- ─── PESAN / PENGANTAR SINGKAT PELAMAR (COVER NOTE) ─── -->
-          <div class="p-4 rounded-lg bg-amber-50/70 border border-amber-200/90 shadow-2xs space-y-2.5">
+          <div class="p-4 rounded-lg bg-amber-50/70 border border-amber-200/90 shadow-2xs space-y-2.5 dark:bg-amber-950/40 dark:border-amber-900/60">
             <div class="flex items-center justify-between gap-2 flex-wrap">
-              <div class="flex items-center space-x-2 font-semibold text-amber-950 text-xs">
-                <div class="w-6 h-6 rounded-lg bg-amber-100 text-amber-700 flex items-center justify-center">
+              <div class="flex items-center space-x-2 font-semibold text-amber-950 text-xs dark:text-amber-300">
+                <div class="w-6 h-6 rounded-lg bg-amber-100 text-amber-700 flex items-center justify-center dark:bg-amber-950/60 dark:text-amber-300">
                   <MessageSquare class="w-3.5 h-3.5" />
                 </div>
                 <span>Pesan / Pengantar Singkat Pelamar</span>
               </div>
               <div class="flex items-center gap-2">
-                <span class="text-[10px] text-amber-800 bg-amber-100 font-semibold px-2 py-0.5 rounded-full border border-amber-200/60">
+                <span class="text-[10px] text-amber-800 bg-amber-100 font-semibold px-2 py-0.5 rounded-full border border-amber-200/60 dark:bg-amber-950/60 dark:border-amber-900/60 dark:text-amber-300">
                   Khusus Posisi: {{ application.job_title }}
                 </span>
                 <button
                   type="button"
                   @click="isEditingBio ? cancelEditBio() : startEditBio()"
-                  class="text-[10px] text-amber-800 hover:text-amber-950 font-semibold px-2 py-0.5 bg-amber-100 hover:bg-amber-200 rounded-md border border-amber-300/80 flex items-center gap-1 transition-colors cursor-pointer"
+                  class="text-[10px] text-amber-800 hover:text-amber-950 font-semibold px-2 py-0.5 bg-amber-100 hover:bg-amber-200 rounded-md border border-amber-300/80 flex items-center gap-1 transition-colors cursor-pointer dark:bg-amber-950/60 dark:border-amber-900/60 dark:text-amber-300"
                   title="Sesuaikan atau perbaiki pesan pengantar"
                 >
                   <Edit3 class="w-3 h-3" />
@@ -612,7 +612,7 @@ defineExpose({
             </div>
 
             <!-- Feedback Notification -->
-            <div v-if="bioFeedback" class="text-[11px] font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-lg animate-in fade-in">
+            <div v-if="bioFeedback" class="text-[11px] font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-lg animate-in fade-in dark:bg-emerald-950/40 dark:border-emerald-900/60 dark:text-emerald-300">
               {{ bioFeedback }}
             </div>
 
@@ -631,7 +631,7 @@ defineExpose({
                   <button
                     type="button"
                     @click="cancelEditBio"
-                    class="px-2.5 py-1 text-slate-600 hover:text-slate-800 font-medium text-xs rounded-lg cursor-pointer transition-colors"
+                    class="px-2.5 py-1 text-slate-600 hover:text-slate-800 font-medium text-xs rounded-lg cursor-pointer transition-colors dark:text-slate-300 dark:hover:text-white"
                   >
                     Batal
                   </button>
@@ -659,25 +659,25 @@ defineExpose({
           <!-- ═════════════════════════════════════════════════════════════ -->
           <div v-if="application.source === 'legacy_wordpress' && activeProfileTab !== 'communication'" class="space-y-4">
             
-            <div class="p-4 rounded-lg bg-blue-50/70 border border-blue-200 space-y-1.5">
-              <div class="flex items-center space-x-2 font-semibold text-blue-900 text-sm">
+            <div class="p-4 rounded-lg bg-blue-50/70 border border-blue-200 space-y-1.5 dark:bg-blue-950/40 dark:border-blue-900/60">
+              <div class="flex items-center space-x-2 font-semibold text-blue-900 text-sm dark:text-blue-300">
                 <FileText class="w-4 h-4 text-blue-600" />
                 <span>Arsip Lamaran dari Formulir WordPress Terdahulu</span>
               </div>
-              <p class="text-xs text-blue-800 leading-relaxed">
+              <p class="text-xs text-blue-800 leading-relaxed dark:text-blue-300">
                 Pelamar ini terdaftar melalui plugin karir WordPress terdahulu. Data yang tersedia meliputi data kontak, CV terlampir, dan pesan surat lamaran.
               </p>
             </div>
 
             <!-- CV Download Card -->
-            <div v-if="application.cv_path" class="p-4 rounded-lg bg-gray-50 border border-gray-200 flex items-center justify-between">
+            <div v-if="application.cv_path" class="p-4 rounded-lg bg-gray-50 border border-gray-200 flex items-center justify-between dark:bg-slate-800/60 dark:border-slate-700/80">
               <div class="flex items-center space-x-3.5">
-                <div class="w-11 h-11 rounded-lg bg-red-100 text-red-600 flex items-center justify-center font-semibold text-xs shadow-2xs">
+                <div class="w-11 h-11 rounded-lg bg-red-100 text-red-600 flex items-center justify-center font-semibold text-xs shadow-2xs dark:bg-red-950/60">
                   PDF
                 </div>
                 <div>
-                  <h4 class="font-semibold text-gray-900 text-xs">Curriculum Vitae (CV Pelamar)</h4>
-                  <p class="text-[11px] text-gray-500 font-mono mt-0.5 truncate max-w-xs sm:max-w-md">
+                  <h4 class="font-semibold text-gray-900 text-xs dark:text-white">Curriculum Vitae (CV Pelamar)</h4>
+                  <p class="text-[11px] text-gray-500 font-mono mt-0.5 truncate max-w-xs sm:max-w-md dark:text-slate-400">
                     {{ application.cv_filename || 'Dokumen_CV.pdf' }}
                   </p>
                 </div>
@@ -694,10 +694,10 @@ defineExpose({
 
             <!-- Cover Letter / Bio -->
             <div class="space-y-1.5">
-              <label class="font-semibold text-gray-800 block text-xs uppercase tracking-wider">
+              <label class="font-semibold text-gray-800 block text-xs uppercase tracking-wider dark:text-slate-100">
                 Surat Pengantar / Catatan Pelamar:
               </label>
-              <div class="p-4 rounded-lg bg-gray-50 border border-gray-200 text-gray-700 break-all break-words overflow-hidden whitespace-pre-line leading-relaxed font-sans">
+              <div class="p-4 rounded-lg bg-gray-50 border border-gray-200 text-gray-700 break-all break-words overflow-hidden whitespace-pre-line leading-relaxed font-sans dark:bg-slate-800/60 dark:border-slate-700/80 dark:text-slate-300">
                 {{ application.bio || 'Tidak ada catatan atau surat pengantar yang dilampirkan.' }}
               </div>
             </div>
@@ -712,12 +712,12 @@ defineExpose({
           <div v-else-if="activeProfileTab === 'personal'" class="space-y-4">
             
             <!-- Card 1: Foto Profil Resmi & Identitas Kependudukan (Sesuai Form Input) -->
-            <div class="p-4 sm:p-5 bg-gray-50/80 rounded-lg border border-gray-200">
+            <div class="p-4 sm:p-5 bg-gray-50/80 rounded-lg border border-gray-200 dark:bg-slate-800/60 dark:border-slate-700/80">
               <div class="flex flex-col md:flex-row gap-5">
                 
                 <!-- Foto Profil Pas Foto Formal -->
                 <div class="w-full md:w-44 shrink-0 flex flex-col items-center text-center p-4 bg-white dark:bg-slate-850 rounded-lg border border-gray-200 dark:border-slate-800 shadow-2xs">
-                  <div class="w-32 h-40 rounded-lg overflow-hidden border-2 border-gray-200 bg-gray-100 shadow-sm relative group mb-3">
+                  <div class="w-32 h-40 rounded-lg overflow-hidden border-2 border-gray-200 bg-gray-100 shadow-sm relative group mb-3 dark:bg-slate-800 dark:border-slate-700/80">
                     <img 
                       v-if="profile?.photo_path && !photoCardImgError" 
                       :src="formatStorageUrl(profile.photo_path)" 
@@ -725,16 +725,16 @@ defineExpose({
                       class="w-full h-full object-cover"
                       @error="photoCardImgError = true"
                     />
-                    <div v-else class="w-full h-full flex flex-col items-center justify-center text-gray-400 bg-gray-50">
+                    <div v-else class="w-full h-full flex flex-col items-center justify-center text-gray-400 bg-gray-50 dark:bg-slate-800/60">
                       <User class="w-12 h-12 text-gray-300 mb-1" />
                       <span class="text-[10px] font-medium">Tidak Ada Foto</span>
                     </div>
                   </div>
                   
-                  <span class="text-xs font-semibold text-gray-900 mb-1">Foto Profil Resmi</span>
+                  <span class="text-xs font-semibold text-gray-900 mb-1 dark:text-white">Foto Profil Resmi</span>
                   <span 
                     v-if="profile?.photo_path" 
-                    class="inline-flex items-center gap-1 text-[10px] font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-full mb-2"
+                    class="inline-flex items-center gap-1 text-[10px] font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-full mb-2 dark:bg-emerald-950/40 dark:border-emerald-900/60 dark:text-emerald-300"
                   >
                     <Check class="w-3 h-3 text-emerald-600" /> Terverifikasi
                   </span>
@@ -744,7 +744,7 @@ defineExpose({
                     v-if="profile?.photo_path"
                     :href="formatStorageUrl(profile.photo_path)"
                     target="_blank"
-                    class="w-full py-1.5 px-2 bg-gray-100 hover:bg-gray-200 text-gray-700 font-semibold text-[11px] rounded-lg transition-colors flex items-center justify-center gap-1 cursor-pointer"
+                    class="w-full py-1.5 px-2 bg-gray-100 hover:bg-gray-200 text-gray-700 font-semibold text-[11px] rounded-lg transition-colors flex items-center justify-center gap-1 cursor-pointer dark:bg-slate-800 dark:hover:bg-slate-700 dark:text-slate-300"
                   >
                     <Eye class="w-3.5 h-3.5" />
                     <span>Lihat Foto Penuh</span>
@@ -753,8 +753,8 @@ defineExpose({
 
                 <!-- Identitas Pokok KTP Sesuai Form Input -->
                 <div class="flex-1 space-y-3">
-                  <div class="flex items-center justify-between border-b border-gray-200 pb-2">
-                    <h4 class="font-semibold text-gray-900 text-xs flex items-center gap-1.5 uppercase tracking-wider">
+                  <div class="flex items-center justify-between border-b border-gray-200 pb-2 dark:border-slate-700/80">
+                    <h4 class="font-semibold text-gray-900 text-xs flex items-center gap-1.5 uppercase tracking-wider dark:text-white">
                       <User class="w-3.5 h-3.5 text-red-600" />
                       <span>Identitas &amp; Data Kependudukan</span>
                     </h4>
@@ -764,17 +764,17 @@ defineExpose({
                   <div class="grid grid-cols-2 sm:grid-cols-3 gap-y-3.5 gap-x-4">
                     <!-- Nama Lengkap -->
                     <div>
-                      <span class="text-gray-500 block text-[11px] font-medium">Nama Lengkap</span>
-                      <span class="font-semibold text-gray-900 text-xs sm:text-sm">
+                      <span class="text-gray-500 block text-[11px] font-medium dark:text-slate-400">Nama Lengkap</span>
+                      <span class="font-semibold text-gray-900 text-xs sm:text-sm dark:text-white">
                         {{ candidateName }}
                       </span>
                     </div>
 
                     <!-- NIK KTP -->
                     <div>
-                      <span class="text-gray-500 block text-[11px] font-medium">Nomor Induk Kependudukan (NIK)</span>
+                      <span class="text-gray-500 block text-[11px] font-medium dark:text-slate-400">Nomor Induk Kependudukan (NIK)</span>
                       <div class="flex items-center space-x-1.5 mt-0.5">
-                        <span class="font-mono font-semibold text-gray-900 text-xs">
+                        <span class="font-mono font-semibold text-gray-900 text-xs dark:text-white">
                           {{ profile?.personal_data?.nik || '-' }}
                         </span>
                         <button 
@@ -792,8 +792,8 @@ defineExpose({
 
                     <!-- Tempat, Tanggal Lahir & Usia -->
                     <div>
-                      <span class="text-gray-500 block text-[11px] font-medium">Tempat, Tanggal Lahir</span>
-                      <span class="font-semibold text-gray-900">
+                      <span class="text-gray-500 block text-[11px] font-medium dark:text-slate-400">Tempat, Tanggal Lahir</span>
+                      <span class="font-semibold text-gray-900 dark:text-white">
                         {{ profile?.personal_data?.birth_place || '-' }}, 
                         {{ formatDateIndo(profile?.personal_data?.birth_date) }}
                         <span class="text-red-600 font-semibold ml-1">
@@ -804,39 +804,39 @@ defineExpose({
 
                     <!-- Jenis Kelamin -->
                     <div>
-                      <span class="text-gray-500 block text-[11px] font-medium">Jenis Kelamin</span>
-                      <span class="font-semibold text-gray-900">
+                      <span class="text-gray-500 block text-[11px] font-medium dark:text-slate-400">Jenis Kelamin</span>
+                      <span class="font-semibold text-gray-900 dark:text-white">
                         {{ profile?.personal_data?.gender === 'female' ? 'Perempuan' : (profile?.personal_data?.gender === 'male' ? 'Laki-laki' : '-') }}
                       </span>
                     </div>
 
                     <!-- Status Pernikahan -->
                     <div>
-                      <span class="text-gray-500 block text-[11px] font-medium">Status Pernikahan</span>
-                      <span class="font-semibold text-gray-900">{{ profile?.personal_data?.marital_status || '-' }}</span>
+                      <span class="text-gray-500 block text-[11px] font-medium dark:text-slate-400">Status Pernikahan</span>
+                      <span class="font-semibold text-gray-900 dark:text-white">{{ profile?.personal_data?.marital_status || '-' }}</span>
                     </div>
 
                     <!-- Agama -->
                     <div>
-                      <span class="text-gray-500 block text-[11px] font-medium">Agama</span>
-                      <span class="font-semibold text-gray-900">{{ profile?.personal_data?.religion || '-' }}</span>
+                      <span class="text-gray-500 block text-[11px] font-medium dark:text-slate-400">Agama</span>
+                      <span class="font-semibold text-gray-900 dark:text-white">{{ profile?.personal_data?.religion || '-' }}</span>
                     </div>
 
                     <!-- Golongan Darah -->
                     <div>
-                      <span class="text-gray-500 block text-[11px] font-medium">Golongan Darah</span>
-                      <span class="inline-flex items-center gap-1 font-semibold text-red-700 bg-red-50 border border-red-200 px-2 py-0.5 rounded-md mt-0.5">
+                      <span class="text-gray-500 block text-[11px] font-medium dark:text-slate-400">Golongan Darah</span>
+                      <span class="inline-flex items-center gap-1 font-semibold text-red-700 bg-red-50 border border-red-200 px-2 py-0.5 rounded-md mt-0.5 dark:bg-red-950/40 dark:border-red-900/60 dark:text-red-300">
                         {{ profile?.personal_data?.blood_type || '-' }}
                       </span>
                     </div>
 
                     <!-- Tinggi / Berat Badan & BMI -->
                     <div>
-                      <span class="text-gray-500 block text-[11px] font-medium">Tinggi &amp; Berat Badan</span>
-                      <span class="font-semibold text-gray-900">
+                      <span class="text-gray-500 block text-[11px] font-medium dark:text-slate-400">Tinggi &amp; Berat Badan</span>
+                      <span class="font-semibold text-gray-900 dark:text-white">
                         {{ profile?.personal_data?.height_cm ? `${profile.personal_data.height_cm} cm` : '-' }} / 
                         {{ profile?.personal_data?.weight_kg ? `${profile.personal_data.weight_kg} kg` : '-' }}
-                        <span class="text-gray-500 font-normal ml-1 text-[11px]">
+                        <span class="text-gray-500 font-normal ml-1 text-[11px] dark:text-slate-400">
                           {{ calculateBmi(profile?.personal_data?.height_cm, profile?.personal_data?.weight_kg) }}
                         </span>
                       </span>
@@ -844,8 +844,8 @@ defineExpose({
 
                     <!-- Kewarganegaraan -->
                     <div>
-                      <span class="text-gray-500 block text-[11px] font-medium">Kewarganegaraan</span>
-                      <span class="font-semibold text-gray-900">{{ profile?.personal_data?.nationality || 'WNI' }}</span>
+                      <span class="text-gray-500 block text-[11px] font-medium dark:text-slate-400">Kewarganegaraan</span>
+                      <span class="font-semibold text-gray-900 dark:text-white">{{ profile?.personal_data?.nationality || 'WNI' }}</span>
                     </div>
                   </div>
                 </div>
@@ -854,23 +854,23 @@ defineExpose({
             </div>
 
             <!-- Card 2: Kontak & Alamat Domisili Lengkap -->
-            <div class="p-4 sm:p-5 bg-gray-50/80 rounded-lg border border-gray-200 space-y-3">
-              <h4 class="font-semibold text-gray-900 text-xs flex items-center gap-1.5 uppercase tracking-wider border-b border-gray-200 pb-2.5">
+            <div class="p-4 sm:p-5 bg-gray-50/80 rounded-lg border border-gray-200 space-y-3 dark:bg-slate-800/60 dark:border-slate-700/80">
+              <h4 class="font-semibold text-gray-900 text-xs flex items-center gap-1.5 uppercase tracking-wider border-b border-gray-200 pb-2.5 dark:border-slate-700/80 dark:text-white">
                 <MapPin class="w-3.5 h-3.5 text-red-600" />
                 <span>Kontak &amp; Alamat Domisili Lengkap</span>
               </h4>
 
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pb-2 border-b border-gray-200">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pb-2 border-b border-gray-200 dark:border-slate-700/80">
                 <div>
-                  <span class="text-gray-500 block text-[11px] font-medium">No. HP / WhatsApp</span>
-                  <a :href="formatWaUrl(candidatePhone)" target="_blank" class="font-semibold text-emerald-700 hover:underline inline-flex items-center gap-1 mt-0.5">
+                  <span class="text-gray-500 block text-[11px] font-medium dark:text-slate-400">No. HP / WhatsApp</span>
+                  <a :href="formatWaUrl(candidatePhone)" target="_blank" class="font-semibold text-emerald-700 hover:underline inline-flex items-center gap-1 mt-0.5 dark:text-emerald-300">
                     <Phone class="w-3.5 h-3.5" />
                     <span>{{ candidatePhone }}</span>
                   </a>
                 </div>
                 <div>
-                  <span class="text-gray-500 block text-[11px] font-medium">Email Terdaftar</span>
-                  <a :href="'mailto:' + candidateEmail" class="font-semibold text-gray-800 hover:text-red-600 hover:underline inline-flex items-center gap-1 mt-0.5">
+                  <span class="text-gray-500 block text-[11px] font-medium dark:text-slate-400">Email Terdaftar</span>
+                  <a :href="'mailto:' + candidateEmail" class="font-semibold text-gray-800 hover:text-red-600 hover:underline inline-flex items-center gap-1 mt-0.5 dark:text-slate-100">
                     <Mail class="w-3.5 h-3.5 text-gray-400" />
                     <span>{{ candidateEmail }}</span>
                   </a>
@@ -878,21 +878,21 @@ defineExpose({
               </div>
 
               <div class="space-y-1.5 text-xs">
-                <span class="text-gray-500 block text-[11px] font-medium">Alamat Tempat Tinggal Saat Ini:</span>
+                <span class="text-gray-500 block text-[11px] font-medium dark:text-slate-400">Alamat Tempat Tinggal Saat Ini:</span>
                 <p class="font-semibold text-gray-900 dark:text-slate-100 leading-relaxed whitespace-pre-line bg-white dark:bg-slate-800 p-3 rounded-lg border border-gray-200 dark:border-slate-700">
                   {{ profile?.personal_data?.address || '-' }}
                 </p>
-                <div class="flex flex-wrap items-center gap-1.5 pt-1 text-[11px] text-gray-600">
-                  <span v-if="profile?.personal_data?.city" class="bg-white dark:bg-slate-800 border border-gray-200 dark:border-slate-700 text-slate-800 dark:text-slate-200 px-2.5 py-1 rounded-md font-medium">Kota/Kabupaten: <strong class="text-gray-800">{{ profile.personal_data.city }}</strong></span>
-                  <span v-if="profile?.personal_data?.province" class="bg-white dark:bg-slate-800 border border-gray-200 dark:border-slate-700 text-slate-800 dark:text-slate-200 px-2.5 py-1 rounded-md font-medium">Provinsi: <strong class="text-gray-800">{{ profile.personal_data.province }}</strong></span>
-                  <span v-if="profile?.personal_data?.postal_code" class="bg-white dark:bg-slate-800 border border-gray-200 dark:border-slate-700 px-2.5 py-1 rounded-md font-mono text-slate-800 dark:text-slate-200">Kode Pos: <strong class="text-gray-800">{{ profile.personal_data.postal_code }}</strong></span>
+                <div class="flex flex-wrap items-center gap-1.5 pt-1 text-[11px] text-gray-600 dark:text-slate-300">
+                  <span v-if="profile?.personal_data?.city" class="bg-white dark:bg-slate-800 border border-gray-200 dark:border-slate-700 text-slate-800 dark:text-slate-200 px-2.5 py-1 rounded-md font-medium">Kota/Kabupaten: <strong class="text-gray-800 dark:text-slate-100">{{ profile.personal_data.city }}</strong></span>
+                  <span v-if="profile?.personal_data?.province" class="bg-white dark:bg-slate-800 border border-gray-200 dark:border-slate-700 text-slate-800 dark:text-slate-200 px-2.5 py-1 rounded-md font-medium">Provinsi: <strong class="text-gray-800 dark:text-slate-100">{{ profile.personal_data.province }}</strong></span>
+                  <span v-if="profile?.personal_data?.postal_code" class="bg-white dark:bg-slate-800 border border-gray-200 dark:border-slate-700 px-2.5 py-1 rounded-md font-mono text-slate-800 dark:text-slate-200">Kode Pos: <strong class="text-gray-800 dark:text-slate-100">{{ profile.personal_data.postal_code }}</strong></span>
                 </div>
               </div>
             </div>
 
             <!-- Card 3: Surat Izin Mengemudi (SIM) -->
-            <div v-if="cleanSimTypes.length" class="p-4 sm:p-5 bg-gray-50/80 rounded-lg border border-gray-200">
-              <span class="text-gray-500 block text-[11px] mb-2 font-medium flex items-center gap-1">
+            <div v-if="cleanSimTypes.length" class="p-4 sm:p-5 bg-gray-50/80 rounded-lg border border-gray-200 dark:bg-slate-800/60 dark:border-slate-700/80">
+              <span class="text-gray-500 block text-[11px] mb-2 font-medium flex items-center gap-1 dark:text-slate-400">
                 <CreditCard class="w-3.5 h-3.5 text-red-600" />
                 <span>Surat Izin Mengemudi (SIM yang Dimiliki):</span>
               </span>
@@ -900,7 +900,7 @@ defineExpose({
                 <span 
                   v-for="s in cleanSimTypes" 
                   :key="s" 
-                  class="px-2.5 py-1 bg-red-50 border border-red-200 text-red-700 rounded-lg font-semibold text-xs shadow-2xs"
+                  class="px-2.5 py-1 bg-red-50 border border-red-200 text-red-700 rounded-lg font-semibold text-xs shadow-2xs dark:bg-red-950/40 dark:border-red-900/60 dark:text-red-300"
                 >
                   {{ s }}
                 </span>
@@ -908,8 +908,8 @@ defineExpose({
             </div>
 
             <!-- Card 4: Deskripsi Diri Singkat (Data Profil Pelamar) -->
-            <div v-if="profile?.personal_data?.description" class="p-4 sm:p-5 bg-gray-50/80 rounded-lg border border-gray-200 space-y-2">
-              <span class="text-gray-500 block text-[11px] font-medium flex items-center gap-1">
+            <div v-if="profile?.personal_data?.description" class="p-4 sm:p-5 bg-gray-50/80 rounded-lg border border-gray-200 space-y-2 dark:bg-slate-800/60 dark:border-slate-700/80">
+              <span class="text-gray-500 block text-[11px] font-medium flex items-center gap-1 dark:text-slate-400">
                 <Info class="w-3.5 h-3.5 text-gray-400" />
                 <span>Deskripsi Diri Singkat (Data Profil Pelamar):</span>
               </span>
@@ -919,9 +919,9 @@ defineExpose({
             </div>
 
             <!-- Card 5: Akun Sosial Media -->
-            <div v-if="profile?.personal_data?.social_media || profile?.personal_data?.linkedin_url" class="p-4 bg-gray-50/80 rounded-lg border border-gray-200 flex flex-wrap items-center gap-3">
-              <span class="text-gray-600 font-semibold text-xs flex items-center gap-1">
-                <Globe class="w-3.5 h-3.5 text-gray-500" />
+            <div v-if="profile?.personal_data?.social_media || profile?.personal_data?.linkedin_url" class="p-4 bg-gray-50/80 rounded-lg border border-gray-200 flex flex-wrap items-center gap-3 dark:bg-slate-800/60 dark:border-slate-700/80">
+              <span class="text-gray-600 font-semibold text-xs flex items-center gap-1 dark:text-slate-300">
+                <Globe class="w-3.5 h-3.5 text-gray-500 dark:text-slate-400" />
                 <span>Akun Media Sosial:</span>
               </span>
               <span v-if="profile?.personal_data?.social_media?.instagram" class="px-2.5 py-1 bg-white dark:bg-slate-800 border border-gray-200 dark:border-slate-700 rounded-lg font-semibold text-[11px] text-slate-800 dark:text-slate-200">
@@ -931,7 +931,7 @@ defineExpose({
                 v-if="profile?.personal_data?.linkedin_url || profile?.personal_data?.social_media?.linkedin"
                 :href="formatExternalUrl(profile?.personal_data?.linkedin_url || profile?.personal_data?.social_media?.linkedin)"
                 target="_blank"
-                class="px-2.5 py-1 bg-blue-50 text-blue-700 border border-blue-200 rounded-lg font-semibold text-[11px] inline-flex items-center gap-1 hover:underline"
+                class="px-2.5 py-1 bg-blue-50 text-blue-700 border border-blue-200 rounded-lg font-semibold text-[11px] inline-flex items-center gap-1 hover:underline dark:bg-blue-950/40 dark:border-blue-900/60 dark:text-blue-300"
               >
                 <span>LinkedIn</span>
                 <ExternalLink class="w-3 h-3" />
@@ -951,44 +951,44 @@ defineExpose({
             <div 
               v-for="(edu, idx) in profile?.educations || []" 
               :key="idx" 
-              class="p-4 sm:p-5 bg-gray-50/80 rounded-lg border border-gray-200 space-y-2 hover:border-gray-300 transition-colors"
+              class="p-4 sm:p-5 bg-gray-50/80 rounded-lg border border-gray-200 space-y-2 hover:border-gray-300 transition-colors dark:bg-slate-800/60 dark:border-slate-700/80"
             >
               <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1.5">
                 <div class="flex items-center space-x-2.5">
-                  <div class="w-8 h-8 rounded-lg bg-red-100 text-red-600 flex items-center justify-center font-semibold shrink-0">
+                  <div class="w-8 h-8 rounded-lg bg-red-100 text-red-600 flex items-center justify-center font-semibold shrink-0 dark:bg-red-950/60">
                     <GraduationCap class="w-4 h-4" />
                   </div>
                   <div>
                     <div class="flex items-center gap-2">
-                      <span class="px-2 py-0.5 bg-red-50 border border-red-200 text-red-700 font-semibold rounded text-[10px]">
+                      <span class="px-2 py-0.5 bg-red-50 border border-red-200 text-red-700 font-semibold rounded text-[10px] dark:bg-red-950/40 dark:border-red-900/60 dark:text-red-300">
                         {{ edu.level?.toUpperCase() }}
                       </span>
-                      <h4 class="font-semibold text-gray-900 text-sm">
+                      <h4 class="font-semibold text-gray-900 text-sm dark:text-white">
                         {{ edu.institution_name }}
                       </h4>
                     </div>
-                    <p class="text-xs text-gray-600 font-medium mt-0.5">
-                      Jurusan / Program Studi: <span class="font-semibold text-gray-800">{{ edu.major || 'Semua Jurusan' }}</span>
+                    <p class="text-xs text-gray-600 font-medium mt-0.5 dark:text-slate-300">
+                      Jurusan / Program Studi: <span class="font-semibold text-gray-800 dark:text-slate-100">{{ edu.major || 'Semua Jurusan' }}</span>
                     </p>
                   </div>
                 </div>
 
                 <div class="flex items-center space-x-3 text-right">
-                  <span v-if="edu.gpa" class="px-2.5 py-1 bg-emerald-50 border border-emerald-200 text-emerald-700 rounded-lg font-semibold text-xs">
+                  <span v-if="edu.gpa" class="px-2.5 py-1 bg-emerald-50 border border-emerald-200 text-emerald-700 rounded-lg font-semibold text-xs dark:bg-emerald-950/40 dark:border-emerald-900/60 dark:text-emerald-300">
                     IPK / Nilai: {{ edu.gpa }} / {{ edu.gpa_max || '4.00' }}
                   </span>
-                  <span class="text-gray-500 font-medium text-xs">
+                  <span class="text-gray-500 font-medium text-xs dark:text-slate-400">
                     {{ edu.start_year }} &mdash; {{ edu.is_current ? 'Masih Belajar' : (edu.end_year || '-') }}
                   </span>
                 </div>
               </div>
 
-              <div v-if="edu.achievement" class="pt-2 border-t border-gray-200/80 text-xs text-gray-700">
-                <span class="font-semibold text-gray-900">Prestasi / Keterangan:</span> {{ edu.achievement }}
+              <div v-if="edu.achievement" class="pt-2 border-t border-gray-200/80 text-xs text-gray-700 dark:border-slate-700/80 dark:text-slate-300">
+                <span class="font-semibold text-gray-900 dark:text-white">Prestasi / Keterangan:</span> {{ edu.achievement }}
               </div>
             </div>
 
-            <div v-if="!profile?.educations?.length" class="text-center py-12 text-gray-400 bg-gray-50 rounded-lg border border-dashed border-gray-200 space-y-2">
+            <div v-if="!profile?.educations?.length" class="text-center py-12 text-gray-400 bg-gray-50 rounded-lg border border-dashed border-gray-200 space-y-2 dark:bg-slate-800/60 dark:border-slate-700/80">
               <GraduationCap class="w-8 h-8 mx-auto text-gray-300" />
               <p class="font-semibold text-xs">Belum ada riwayat pendidikan yang dicantumkan.</p>
             </div>
@@ -998,14 +998,14 @@ defineExpose({
           <div v-else-if="activeProfileTab === 'experience'" class="space-y-4">
             
             <!-- Fresh Graduate Banner -->
-            <div v-if="isFreshGraduate" class="p-3.5 rounded-lg bg-emerald-50 border border-emerald-200 flex items-center gap-2.5 text-emerald-900">
+            <div v-if="isFreshGraduate" class="p-3.5 rounded-lg bg-emerald-50 border border-emerald-200 flex items-center gap-2.5 text-emerald-900 dark:bg-emerald-950/40 dark:border-emerald-900/60 dark:text-emerald-300">
               <CheckCircle2 class="w-4 h-4 text-emerald-600 shrink-0" />
               <span class="text-xs font-semibold">Pelamar ini berstatus <strong>Fresh Graduate (Lulusan Baru)</strong>.</span>
             </div>
 
             <!-- Subsection 1: Pengalaman Kerja Formal -->
             <div class="space-y-3">
-              <h4 class="font-semibold text-gray-900 text-xs uppercase tracking-wider flex items-center gap-1.5 border-b border-gray-200 pb-2">
+              <h4 class="font-semibold text-gray-900 text-xs uppercase tracking-wider flex items-center gap-1.5 border-b border-gray-200 pb-2 dark:border-slate-700/80 dark:text-white">
                 <Briefcase class="w-3.5 h-3.5 text-red-600" />
                 <span>Pengalaman Kerja Profesional ({{ workExperiences.length }})</span>
               </h4>
@@ -1013,18 +1013,18 @@ defineExpose({
               <div 
                 v-for="(exp, idx) in workExperiences" 
                 :key="idx" 
-                class="p-4 sm:p-5 bg-gray-50/80 rounded-lg border border-gray-200 space-y-3 hover:border-gray-300 transition-colors"
+                class="p-4 sm:p-5 bg-gray-50/80 rounded-lg border border-gray-200 space-y-3 hover:border-gray-300 transition-colors dark:bg-slate-800/60 dark:border-slate-700/80"
               >
-                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 border-b border-gray-200 pb-2.5">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 border-b border-gray-200 pb-2.5 dark:border-slate-700/80">
                   <div class="flex items-center space-x-2.5">
-                    <div class="w-8 h-8 rounded-lg bg-blue-100 text-blue-600 flex items-center justify-center font-semibold shrink-0">
+                    <div class="w-8 h-8 rounded-lg bg-blue-100 text-blue-600 flex items-center justify-center font-semibold shrink-0 dark:bg-blue-950/60">
                       <Briefcase class="w-4 h-4" />
                     </div>
                     <div>
-                      <h4 class="font-semibold text-gray-900 text-sm">
+                      <h4 class="font-semibold text-gray-900 text-sm dark:text-white">
                         {{ exp.position }}
                       </h4>
-                      <p class="text-xs font-semibold text-gray-600 mt-0.5">
+                      <p class="text-xs font-semibold text-gray-600 mt-0.5 dark:text-slate-300">
                         {{ exp.company_name }}
                         <span v-if="exp.industry" class="text-gray-400 font-normal">
                           &bull; {{ exp.industry }}
@@ -1036,30 +1036,30 @@ defineExpose({
                     </div>
                   </div>
 
-                  <div class="text-xs text-gray-500 font-medium">
+                  <div class="text-xs text-gray-500 font-medium dark:text-slate-400">
                     {{ formatDateIndo(exp.start_date) }} &mdash; {{ exp.is_current ? 'Sekarang (Aktif)' : formatDateIndo(exp.end_date) }}
                   </div>
                 </div>
 
                 <!-- Job Responsibilities / Description -->
                 <div class="space-y-1 text-xs">
-                  <span class="text-gray-500 block text-[11px] font-medium">Deskripsi Pekerjaan &amp; Tanggung Jawab:</span>
+                  <span class="text-gray-500 block text-[11px] font-medium dark:text-slate-400">Deskripsi Pekerjaan &amp; Tanggung Jawab:</span>
                   <p class="text-gray-800 dark:text-slate-200 leading-relaxed whitespace-pre-line bg-white dark:bg-slate-800 p-3 rounded-lg border border-gray-200 dark:border-slate-700 break-all break-words">
                     {{ exp.description || 'Tidak ada deskripsi rinci.' }}
                   </p>
                 </div>
 
-                <div class="flex flex-wrap items-center gap-4 text-xs text-gray-600 pt-1">
+                <div class="flex flex-wrap items-center gap-4 text-xs text-gray-600 pt-1 dark:text-slate-300">
                   <div v-if="exp.last_salary">
                     <span class="text-gray-400 font-medium">Gaji Terakhir:</span> 
-                    <span class="font-semibold text-gray-800 ml-1">{{ formatRupiah(exp.last_salary) }}</span>
+                    <span class="font-semibold text-gray-800 ml-1 dark:text-slate-100">{{ formatRupiah(exp.last_salary) }}</span>
                   </div>
                   <div v-if="exp.leave_reason">
                     <span class="text-gray-400 font-medium">Alasan Berhenti:</span> 
-                    <span class="font-semibold text-gray-800 ml-1">{{ exp.leave_reason }}</span>
+                    <span class="font-semibold text-gray-800 ml-1 dark:text-slate-100">{{ exp.leave_reason }}</span>
                   </div>
-                  <div v-if="exp.reference?.name" class="w-full pt-1.5 border-t border-gray-100 flex items-center gap-2 text-[11px] text-gray-500">
-                    <span class="font-semibold text-gray-700">Referensi:</span>
+                  <div v-if="exp.reference?.name" class="w-full pt-1.5 border-t border-gray-100 flex items-center gap-2 text-[11px] text-gray-500 dark:border-slate-800 dark:text-slate-400">
+                    <span class="font-semibold text-gray-700 dark:text-slate-300">Referensi:</span>
                     <span>{{ exp.reference.name }}</span>
                     <span v-if="exp.reference.position">({{ exp.reference.position }})</span>
                     <span v-if="exp.reference.phone">&bull; {{ exp.reference.phone }}</span>
@@ -1067,14 +1067,14 @@ defineExpose({
                 </div>
               </div>
 
-              <div v-if="workExperiences.length === 0" class="text-center py-6 text-gray-400 bg-gray-50 rounded-lg border border-dashed border-gray-200">
+              <div v-if="workExperiences.length === 0" class="text-center py-6 text-gray-400 bg-gray-50 rounded-lg border border-dashed border-gray-200 dark:bg-slate-800/60 dark:border-slate-700/80">
                 <p class="text-xs">Tidak ada riwayat pekerjaan formal (Fresh Graduate).</p>
               </div>
             </div>
 
             <!-- Subsection 2: Pengalaman Organisasi -->
             <div class="space-y-3 pt-2">
-              <h4 class="font-semibold text-gray-900 text-xs uppercase tracking-wider flex items-center gap-1.5 border-b border-gray-200 pb-2">
+              <h4 class="font-semibold text-gray-900 text-xs uppercase tracking-wider flex items-center gap-1.5 border-b border-gray-200 pb-2 dark:border-slate-700/80 dark:text-white">
                 <Users class="w-3.5 h-3.5 text-blue-600" />
                 <span>Pengalaman Organisasi &amp; Kepanitiaan ({{ orgExperiences.length }})</span>
               </h4>
@@ -1082,12 +1082,12 @@ defineExpose({
               <div 
                 v-for="(org, idx) in orgExperiences" 
                 :key="idx" 
-                class="p-4 bg-gray-50/80 rounded-lg border border-gray-200 space-y-2 hover:border-gray-300 transition-colors"
+                class="p-4 bg-gray-50/80 rounded-lg border border-gray-200 space-y-2 hover:border-gray-300 transition-colors dark:bg-slate-800/60 dark:border-slate-700/80"
               >
-                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 border-b border-gray-200 pb-2">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 border-b border-gray-200 pb-2 dark:border-slate-700/80">
                   <div>
-                    <h5 class="font-semibold text-gray-900 text-xs">{{ org.position }}</h5>
-                    <p class="text-gray-600 text-[11px]">{{ org.company_name }}</p>
+                    <h5 class="font-semibold text-gray-900 text-xs dark:text-white">{{ org.position }}</h5>
+                    <p class="text-gray-600 text-[11px] dark:text-slate-300">{{ org.company_name }}</p>
                   </div>
                   <span class="text-gray-400 text-[11px]">
                     {{ formatDateIndo(org.start_date) }} &mdash; {{ org.is_current ? 'Sekarang' : formatDateIndo(org.end_date) }}
@@ -1098,7 +1098,7 @@ defineExpose({
                 </p>
               </div>
 
-              <div v-if="orgExperiences.length === 0" class="text-center py-4 text-gray-400 bg-gray-50 rounded-lg border border-dashed border-gray-200">
+              <div v-if="orgExperiences.length === 0" class="text-center py-4 text-gray-400 bg-gray-50 rounded-lg border border-dashed border-gray-200 dark:bg-slate-800/60 dark:border-slate-700/80">
                 <p class="text-[11px]">Tidak ada data organisasi yang dicantumkan.</p>
               </div>
             </div>
@@ -1110,7 +1110,7 @@ defineExpose({
             
             <!-- Keahlian & Software -->
             <div class="space-y-2">
-              <h4 class="font-semibold text-gray-900 text-xs uppercase tracking-wider border-b border-gray-200 pb-2 flex items-center gap-1.5">
+              <h4 class="font-semibold text-gray-900 text-xs uppercase tracking-wider border-b border-gray-200 pb-2 flex items-center gap-1.5 dark:border-slate-700/80 dark:text-white">
                 <Award class="w-3.5 h-3.5 text-red-600" />
                 <span>Keahlian Teknis &amp; Penguasaan Software ({{ skillAndSoftwareList.length }})</span>
               </h4>
@@ -1119,7 +1119,7 @@ defineExpose({
                 <div 
                   v-for="(comp, idx) in skillAndSoftwareList" 
                   :key="idx" 
-                  class="p-3.5 bg-gray-50/80 rounded-lg border border-gray-200 flex items-center justify-between"
+                  class="p-3.5 bg-gray-50/80 rounded-lg border border-gray-200 flex items-center justify-between dark:bg-slate-800/60 dark:border-slate-700/80"
                 >
                   <div class="space-y-1">
                     <div class="flex items-center gap-2">
@@ -1129,10 +1129,10 @@ defineExpose({
                       >
                         {{ comp.type === 'software' ? 'Software' : 'Keahlian' }}
                       </span>
-                      <span class="font-semibold text-gray-900 text-xs">{{ comp.name }}</span>
+                      <span class="font-semibold text-gray-900 text-xs dark:text-white">{{ comp.name }}</span>
                     </div>
-                    <div class="text-[11px] text-gray-500">
-                      Tingkat Penguasaan: <strong class="text-red-700 font-semibold">Level {{ comp.level || '5' }} / 5</strong>
+                    <div class="text-[11px] text-gray-500 dark:text-slate-400">
+                      Tingkat Penguasaan: <strong class="text-red-700 font-semibold dark:text-red-300">Level {{ comp.level || '5' }} / 5</strong>
                     </div>
                   </div>
 
@@ -1148,14 +1148,14 @@ defineExpose({
                 </div>
               </div>
 
-              <div v-if="skillAndSoftwareList.length === 0" class="text-center py-6 text-gray-400 bg-gray-50 rounded-lg border border-dashed border-gray-200">
+              <div v-if="skillAndSoftwareList.length === 0" class="text-center py-6 text-gray-400 bg-gray-50 rounded-lg border border-dashed border-gray-200 dark:bg-slate-800/60 dark:border-slate-700/80">
                 <p class="text-xs">Belum ada keahlian atau software yang dicantumkan.</p>
               </div>
             </div>
 
             <!-- Kemampuan Bahasa -->
             <div class="space-y-2 pt-2">
-              <h4 class="font-semibold text-gray-900 text-xs uppercase tracking-wider border-b border-gray-200 pb-2 flex items-center gap-1.5">
+              <h4 class="font-semibold text-gray-900 text-xs uppercase tracking-wider border-b border-gray-200 pb-2 flex items-center gap-1.5 dark:border-slate-700/80 dark:text-white">
                 <Globe class="w-3.5 h-3.5 text-purple-600" />
                 <span>Penguasaan Bahasa Asing ({{ languageList.length }})</span>
               </h4>
@@ -1164,29 +1164,29 @@ defineExpose({
                 <div 
                   v-for="(lang, idx) in languageList" 
                   :key="idx" 
-                  class="p-3.5 bg-gray-50/80 rounded-lg border border-gray-200 flex items-center justify-between"
+                  class="p-3.5 bg-gray-50/80 rounded-lg border border-gray-200 flex items-center justify-between dark:bg-slate-800/60 dark:border-slate-700/80"
                 >
                   <div class="space-y-1">
-                    <span class="font-semibold text-gray-900 text-xs">{{ lang.name }}</span>
-                    <div class="text-[11px] text-gray-600">
-                      Bicara: <strong class="text-purple-700 capitalize">{{ lang.speaking_level || 'Aktif' }}</strong> &bull; 
-                      Menulis: <strong class="text-purple-700 capitalize">{{ lang.writing_level || 'Aktif' }}</strong>
+                    <span class="font-semibold text-gray-900 text-xs dark:text-white">{{ lang.name }}</span>
+                    <div class="text-[11px] text-gray-600 dark:text-slate-300">
+                      Bicara: <strong class="text-purple-700 capitalize dark:text-purple-300">{{ lang.speaking_level || 'Aktif' }}</strong> &bull; 
+                      Menulis: <strong class="text-purple-700 capitalize dark:text-purple-300">{{ lang.writing_level || 'Aktif' }}</strong>
                     </div>
                   </div>
-                  <span class="px-2 py-0.5 bg-purple-50 text-purple-700 border border-purple-200 rounded text-[10px] font-semibold uppercase">
+                  <span class="px-2 py-0.5 bg-purple-50 text-purple-700 border border-purple-200 rounded text-[10px] font-semibold uppercase dark:bg-purple-950/40 dark:border-purple-900/60 dark:text-purple-300">
                     Bahasa
                   </span>
                 </div>
               </div>
 
-              <div v-if="languageList.length === 0" class="text-center py-4 text-gray-400 bg-gray-50 rounded-lg border border-dashed border-gray-200">
+              <div v-if="languageList.length === 0" class="text-center py-4 text-gray-400 bg-gray-50 rounded-lg border border-dashed border-gray-200 dark:bg-slate-800/60 dark:border-slate-700/80">
                 <p class="text-[11px]">Belum ada data penguasaan bahasa yang dicantumkan.</p>
               </div>
             </div>
 
             <!-- Sertifikasi & Pelatihan -->
             <div class="space-y-2 pt-2">
-              <h4 class="font-semibold text-gray-900 text-xs uppercase tracking-wider border-b border-gray-200 pb-2 flex items-center gap-1.5">
+              <h4 class="font-semibold text-gray-900 text-xs uppercase tracking-wider border-b border-gray-200 pb-2 flex items-center gap-1.5 dark:border-slate-700/80 dark:text-white">
                 <FileCheck class="w-3.5 h-3.5 text-emerald-600" />
                 <span>Sertifikasi &amp; Lisensi Profesional ({{ certificationList.length }})</span>
               </h4>
@@ -1195,11 +1195,11 @@ defineExpose({
                 <div 
                   v-for="(cert, idx) in certificationList" 
                   :key="idx" 
-                  class="p-3.5 bg-gray-50/80 rounded-lg border border-gray-200 flex items-center justify-between"
+                  class="p-3.5 bg-gray-50/80 rounded-lg border border-gray-200 flex items-center justify-between dark:bg-slate-800/60 dark:border-slate-700/80"
                 >
                   <div class="space-y-0.5">
-                    <span class="font-semibold text-gray-900 text-xs">{{ cert.name }}</span>
-                    <p class="text-gray-600 text-[11px]">
+                    <span class="font-semibold text-gray-900 text-xs dark:text-white">{{ cert.name }}</span>
+                    <p class="text-gray-600 text-[11px] dark:text-slate-300">
                       Penerbit: <strong>{{ cert.issuer || '-' }}</strong>
                       <span v-if="cert.certificate_no" class="font-mono ml-2 text-gray-400">#{{ cert.certificate_no }}</span>
                     </p>
@@ -1210,7 +1210,7 @@ defineExpose({
                 </div>
               </div>
 
-              <div v-if="certificationList.length === 0" class="text-center py-4 text-gray-400 bg-gray-50 rounded-lg border border-dashed border-gray-200">
+              <div v-if="certificationList.length === 0" class="text-center py-4 text-gray-400 bg-gray-50 rounded-lg border border-dashed border-gray-200 dark:bg-slate-800/60 dark:border-slate-700/80">
                 <p class="text-[11px]">Belum ada sertifikasi atau lisensi yang dicantumkan.</p>
               </div>
             </div>
@@ -1221,8 +1221,8 @@ defineExpose({
           <div v-else-if="activeProfileTab === 'family'" class="space-y-4">
             
             <!-- 1. Kerabat di Kencana -->
-            <div class="p-4 sm:p-5 bg-gray-50/80 rounded-lg border border-gray-200 space-y-3">
-              <h4 class="font-semibold text-gray-900 text-xs uppercase tracking-wider flex items-center gap-1.5 border-b border-gray-200 pb-2.5">
+            <div class="p-4 sm:p-5 bg-gray-50/80 rounded-lg border border-gray-200 space-y-3 dark:bg-slate-800/60 dark:border-slate-700/80">
+              <h4 class="font-semibold text-gray-900 text-xs uppercase tracking-wider flex items-center gap-1.5 border-b border-gray-200 pb-2.5 dark:border-slate-700/80 dark:text-white">
                 <Building2 class="w-3.5 h-3.5 text-red-600" />
                 <span>1. Kerabat di PT Kencana Maju Bersama</span>
               </h4>
@@ -1230,16 +1230,16 @@ defineExpose({
               <div v-if="kmbRelative" class="p-3.5 bg-white dark:bg-slate-800 rounded-lg border border-gray-200 dark:border-slate-700 flex items-center justify-between">
                 <div>
                   <div class="flex items-center gap-2">
-                    <span class="font-semibold text-gray-900 text-xs sm:text-sm">{{ kmbRelative.name }}</span>
-                    <span class="px-2 py-0.5 bg-red-50 text-red-700 border border-red-200 rounded text-[10px] font-semibold">
+                    <span class="font-semibold text-gray-900 text-xs sm:text-sm dark:text-white">{{ kmbRelative.name }}</span>
+                    <span class="px-2 py-0.5 bg-red-50 text-red-700 border border-red-200 rounded text-[10px] font-semibold dark:bg-red-950/40 dark:border-red-900/60 dark:text-red-300">
                       {{ kmbRelative.relation }}
                     </span>
                   </div>
-                  <p class="text-xs text-gray-600 mt-1">
-                    Jabatan / Departemen di KMB: <strong class="text-gray-900">{{ kmbRelative.kmb_position || '-' }}</strong>
+                  <p class="text-xs text-gray-600 mt-1 dark:text-slate-300">
+                    Jabatan / Departemen di KMB: <strong class="text-gray-900 dark:text-white">{{ kmbRelative.kmb_position || '-' }}</strong>
                   </p>
                 </div>
-                <span class="px-2.5 py-1 bg-red-100 text-red-800 rounded-md font-semibold text-[10px]">
+                <span class="px-2.5 py-1 bg-red-100 text-red-800 rounded-md font-semibold text-[10px] dark:bg-red-950/60 dark:text-red-300">
                   Ada Kerabat Internal
                 </span>
               </div>
@@ -1249,8 +1249,8 @@ defineExpose({
             </div>
 
             <!-- 2. Kontak Darurat -->
-            <div class="p-4 sm:p-5 bg-gray-50/80 rounded-lg border border-gray-200 space-y-3">
-              <h4 class="font-semibold text-gray-900 text-xs uppercase tracking-wider flex items-center gap-1.5 border-b border-gray-200 pb-2.5">
+            <div class="p-4 sm:p-5 bg-gray-50/80 rounded-lg border border-gray-200 space-y-3 dark:bg-slate-800/60 dark:border-slate-700/80">
+              <h4 class="font-semibold text-gray-900 text-xs uppercase tracking-wider flex items-center gap-1.5 border-b border-gray-200 pb-2.5 dark:border-slate-700/80 dark:text-white">
                 <Phone class="w-3.5 h-3.5 text-rose-600" />
                 <span>2. Kontak Darurat (Emergency Contact)</span>
               </h4>
@@ -1258,12 +1258,12 @@ defineExpose({
               <div v-if="emergencyContact" class="p-4 bg-white dark:bg-slate-800 rounded-lg border border-gray-200 dark:border-slate-700 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div class="space-y-1">
                   <div class="flex items-center gap-2">
-                    <span class="font-semibold text-gray-900 text-xs sm:text-sm">{{ emergencyContact.name }}</span>
-                    <span class="px-2 py-0.5 bg-rose-50 text-rose-700 border border-rose-200 rounded-md font-semibold text-[10px]">
+                    <span class="font-semibold text-gray-900 text-xs sm:text-sm dark:text-white">{{ emergencyContact.name }}</span>
+                    <span class="px-2 py-0.5 bg-rose-50 text-rose-700 border border-rose-200 rounded-md font-semibold text-[10px] dark:bg-red-950/40 dark:border-red-900/60 dark:text-red-300">
                       {{ emergencyContact.relation }}
                     </span>
                   </div>
-                  <p v-if="emergencyContact.occupation" class="text-xs text-gray-500">
+                  <p v-if="emergencyContact.occupation" class="text-xs text-gray-500 dark:text-slate-400">
                     Pekerjaan: {{ emergencyContact.occupation }}
                   </p>
                 </div>
@@ -1272,7 +1272,7 @@ defineExpose({
                   v-if="emergencyContact.phone"
                   :href="formatWaUrl(emergencyContact.phone)"
                   target="_blank"
-                  class="px-3 py-1.5 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-700 rounded-lg font-semibold flex items-center space-x-1.5 text-xs transition-colors shrink-0"
+                  class="px-3 py-1.5 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-700 rounded-lg font-semibold flex items-center space-x-1.5 text-xs transition-colors shrink-0 dark:bg-emerald-950/40 dark:hover:bg-emerald-950/60 dark:border-emerald-900/60 dark:text-emerald-300"
                 >
                   <Phone class="w-3.5 h-3.5" />
                   <span>{{ emergencyContact.phone }} (Hubungi Darurat)</span>
@@ -1285,7 +1285,7 @@ defineExpose({
 
             <!-- 3. Anggota Keluarga Lainnya -->
             <div v-if="otherFamilyMembers.length > 0" class="p-4 sm:p-5 bg-gray-50/80 rounded-lg border border-gray-200 space-y-3">
-              <h4 class="font-semibold text-gray-900 text-xs uppercase tracking-wider border-b border-gray-200 pb-2.5">
+              <h4 class="font-semibold text-gray-900 text-xs uppercase tracking-wider border-b border-gray-200 pb-2.5 dark:border-slate-700/80 dark:text-white">
                 3. Anggota Keluarga Lainnya ({{ otherFamilyMembers.length }})
               </h4>
 
@@ -1296,10 +1296,10 @@ defineExpose({
                   class="p-3 bg-white dark:bg-slate-800 rounded-lg border border-gray-200 dark:border-slate-700 flex items-center justify-between text-xs"
                 >
                   <div>
-                    <span class="font-semibold text-gray-900">{{ fam.name }}</span>
+                    <span class="font-semibold text-gray-900 dark:text-white">{{ fam.name }}</span>
                     <span class="text-gray-400 ml-2 capitalize">({{ fam.relation }})</span>
                   </div>
-                  <span class="text-gray-500">{{ fam.occupation || '-' }}</span>
+                  <span class="text-gray-500 dark:text-slate-400">{{ fam.occupation || '-' }}</span>
                 </div>
               </div>
             </div>
@@ -1309,22 +1309,22 @@ defineExpose({
           <!-- TAB 6: SKRINING KESEHATAN (FORMULIR INPUT 06) -->
           <div v-else-if="activeProfileTab === 'health'" class="space-y-4">
             
-            <div v-if="!profile?.health_screening" class="p-8 text-center bg-gray-50 rounded-lg border border-dashed border-gray-300">
+            <div v-if="!profile?.health_screening" class="p-8 text-center bg-gray-50 rounded-lg border border-dashed border-gray-300 dark:bg-slate-800/60 dark:border-slate-700/80">
               <HeartPulse class="w-10 h-10 text-gray-300 mx-auto mb-2" />
-              <p class="text-sm font-semibold text-gray-600">Data screening kesehatan belum diisi oleh kandidat.</p>
+              <p class="text-sm font-semibold text-gray-600 dark:text-slate-300">Data screening kesehatan belum diisi oleh kandidat.</p>
             </div>
 
             <template v-else>
               <!-- Kartu Kontainer Screening Kesehatan -->
               <div class="p-4 sm:p-5 bg-white dark:bg-slate-800 rounded-lg border border-gray-200 dark:border-slate-700 shadow-2xs space-y-4">
-                <div class="flex items-center justify-between pb-3 border-b border-gray-100">
+                <div class="flex items-center justify-between pb-3 border-b border-gray-100 dark:border-slate-800">
                   <div class="flex items-center gap-2">
-                    <div class="w-8 h-8 rounded-lg bg-red-50 text-red-600 flex items-center justify-center font-semibold">
+                    <div class="w-8 h-8 rounded-lg bg-red-50 text-red-600 flex items-center justify-center font-semibold dark:bg-red-950/40">
                       <HeartPulse class="w-4 h-4" />
                     </div>
                     <div>
-                      <h4 class="font-semibold text-gray-900 text-sm leading-tight">Screening Riwayat Kesehatan Pelamar</h4>
-                      <p class="text-xs text-gray-500">Hasil deklarasi kondisi medis, penglihatan, dan fisik sesuai formulir kandidat</p>
+                      <h4 class="font-semibold text-gray-900 text-sm leading-tight dark:text-white">Screening Riwayat Kesehatan Pelamar</h4>
+                      <p class="text-xs text-gray-500 dark:text-slate-400">Hasil deklarasi kondisi medis, penglihatan, dan fisik sesuai formulir kandidat</p>
                     </div>
                   </div>
                   <span 
@@ -1343,10 +1343,10 @@ defineExpose({
                   <!-- 1. Riwayat Penyakit Kronis / Rutin Berobat -->
                   <div 
                     class="p-4 rounded-lg border transition-all"
-                    :class="hasChronicIllness ? 'bg-red-50/60 border-red-200' : 'bg-gray-50/80 border-gray-200'"
+                    :class="hasChronicIllness ? 'bg-red-50/60 dark:bg-red-950/30 border-red-200 dark:border-red-900/60' : 'bg-gray-50/80 dark:bg-slate-800/60 border-gray-200 dark:border-slate-700'"
                   >
                     <div class="flex items-center justify-between gap-2 mb-2">
-                      <span class="text-xs font-semibold text-gray-700">Penyakit Kronis / Rutin Obat</span>
+                      <span class="text-xs font-semibold text-gray-700 dark:text-slate-300">Penyakit Kronis / Rutin Obat</span>
                       <span 
                         class="text-[11px] font-semibold px-2 py-0.5 rounded uppercase"
                         :class="hasChronicIllness ? 'bg-red-600 text-white' : 'bg-emerald-100 text-emerald-800'"
@@ -1354,45 +1354,45 @@ defineExpose({
                         {{ hasChronicIllness ? 'Ada Riwayat (Ya)' : 'Tidak Ada' }}
                       </span>
                     </div>
-                    <p class="text-[11px] text-gray-500 mb-2.5">Riwayat penyakit berat atau perawatan rutin berkelanjutan.</p>
+                    <p class="text-[11px] text-gray-500 mb-2.5 dark:text-slate-400">Riwayat penyakit berat atau perawatan rutin berkelanjutan.</p>
                     
                     <div v-if="profile?.health_screening?.treatment_notes" class="p-2.5 bg-white/90 dark:bg-red-950/40 rounded-lg border border-red-200/80 dark:border-red-900/60 text-xs text-red-900 dark:text-red-300 font-medium">
-                      <span class="text-[10px] uppercase font-semibold text-red-700 block mb-0.5">Rincian Obat / Penyakit:</span>
+                      <span class="text-[10px] uppercase font-semibold text-red-700 block mb-0.5 dark:text-red-300">Rincian Obat / Penyakit:</span>
                       {{ profile.health_screening.treatment_notes }}
                     </div>
                     <div v-else-if="hasChronicIllness" class="p-2.5 bg-white/90 dark:bg-red-950/40 rounded-lg border border-red-200/80 dark:border-red-900/60 text-xs text-red-800 dark:text-red-300 italic">
                       Pelamar menyatakan memiliki riwayat medis/pengobatan.
                     </div>
-                    <div v-else class="text-[11px] font-medium text-emerald-700 flex items-center gap-1">
+                    <div v-else class="text-[11px] font-medium text-emerald-700 flex items-center gap-1 dark:text-emerald-300">
                       <Check class="w-3.5 h-3.5" /> Bebas penyakit kronis &amp; pengobatan rutin
                     </div>
                   </div>
 
                   <!-- 2. Alat Bantu Penglihatan (Kacamata / Softlens) -->
-                  <div class="p-4 bg-gray-50/80 rounded-lg border border-gray-200">
+                  <div class="p-4 bg-gray-50/80 rounded-lg border border-gray-200 dark:bg-slate-800/60 dark:border-slate-700/80">
                     <div class="flex items-center justify-between gap-2 mb-2">
-                      <span class="text-xs font-semibold text-gray-700">Kacamata / Softlens</span>
+                      <span class="text-xs font-semibold text-gray-700 dark:text-slate-300">Kacamata / Softlens</span>
                       <span 
                         class="text-[11px] font-semibold px-2 py-0.5 rounded uppercase"
-                        :class="profile?.health_screening?.uses_glasses ? 'bg-indigo-100 text-indigo-800 border border-indigo-200' : 'bg-gray-200 text-gray-700'"
+                        :class="profile?.health_screening?.uses_glasses ? 'bg-indigo-100 dark:bg-indigo-950/60 text-indigo-800 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-900/60' : 'bg-gray-200 dark:bg-slate-700 text-gray-700 dark:text-slate-300'"
                       >
                         {{ profile?.health_screening?.uses_glasses ? 'Gunakan (Ya)' : 'Tidak' }}
                       </span>
                     </div>
-                    <p class="text-[11px] text-gray-500 mb-2.5">Alat bantu penglihatan untuk aktivitas kerja harian.</p>
+                    <p class="text-[11px] text-gray-500 mb-2.5 dark:text-slate-400">Alat bantu penglihatan untuk aktivitas kerja harian.</p>
                     <div class="text-[11px] font-medium" :class="profile?.health_screening?.uses_glasses ? 'text-indigo-700' : 'text-gray-600'">
                       <span v-if="profile?.health_screening?.uses_glasses">Menggunakan kacamata atau lensa kontak</span>
-                      <span v-else class="flex items-center gap-1 text-emerald-700"><Check class="w-3.5 h-3.5" /> Penglihatan normal tanpa kacamata</span>
+                      <span v-else class="flex items-center gap-1 text-emerald-700 dark:text-emerald-300"><Check class="w-3.5 h-3.5" /> Penglihatan normal tanpa kacamata</span>
                     </div>
                   </div>
 
                   <!-- 3. Riwayat Buta Warna -->
                   <div 
                     class="p-4 rounded-lg border"
-                    :class="profile?.health_screening?.color_blind ? 'bg-red-50/60 border-red-200' : 'bg-gray-50/80 border-gray-200'"
+                    :class="profile?.health_screening?.color_blind ? 'bg-red-50/60 dark:bg-red-950/30 border-red-200 dark:border-red-900/60' : 'bg-gray-50/80 dark:bg-slate-800/60 border-gray-200 dark:border-slate-700'"
                   >
                     <div class="flex items-center justify-between gap-2 mb-2">
-                      <span class="text-xs font-semibold text-gray-700">Riwayat Buta Warna</span>
+                      <span class="text-xs font-semibold text-gray-700 dark:text-slate-300">Riwayat Buta Warna</span>
                       <span 
                         class="text-[11px] font-semibold px-2 py-0.5 rounded uppercase"
                         :class="profile?.health_screening?.color_blind ? 'bg-red-600 text-white' : 'bg-emerald-100 text-emerald-800'"
@@ -1400,7 +1400,7 @@ defineExpose({
                         {{ profile?.health_screening?.color_blind ? 'Buta Warna (Ya)' : 'Normal (Tidak)' }}
                       </span>
                     </div>
-                    <p class="text-[11px] text-gray-500 mb-2.5">Kondisi persepsi warna parsial maupun total.</p>
+                    <p class="text-[11px] text-gray-500 mb-2.5 dark:text-slate-400">Kondisi persepsi warna parsial maupun total.</p>
                     <div class="text-[11px] font-medium" :class="profile?.health_screening?.color_blind ? 'text-red-700 font-semibold' : 'text-emerald-700 flex items-center gap-1'">
                       <span v-if="profile?.health_screening?.color_blind">Ada riwayat buta warna (parsial/total)</span>
                       <span v-else class="flex items-center gap-1"><Check class="w-3.5 h-3.5" /> Penglihatan warna normal (Bebas buta warna)</span>
@@ -1410,13 +1410,13 @@ defineExpose({
                 </div>
 
                 <!-- 4. Catatan Medis Tambahan (Opsional) -->
-                <div class="p-4 rounded-lg border border-gray-200 bg-gray-50/60 space-y-2">
+                <div class="p-4 rounded-lg border border-gray-200 bg-gray-50/60 space-y-2 dark:bg-slate-800/60 dark:border-slate-700/80">
                   <div class="flex items-center justify-between">
-                    <span class="text-xs font-semibold text-gray-800 flex items-center gap-1.5">
-                      <FileText class="w-3.5 h-3.5 text-gray-500" />
+                    <span class="text-xs font-semibold text-gray-800 flex items-center gap-1.5 dark:text-slate-100">
+                      <FileText class="w-3.5 h-3.5 text-gray-500 dark:text-slate-400" />
                       Catatan Medis Tambahan Pelamar (Opsional)
                     </span>
-                    <span v-if="profile?.health_screening?.additional_notes" class="text-[10px] font-semibold text-gray-600 bg-white px-2 py-0.5 rounded border border-gray-200">
+                    <span v-if="profile?.health_screening?.additional_notes" class="text-[10px] font-semibold text-gray-600 bg-white px-2 py-0.5 rounded border border-gray-200 dark:bg-slate-900 dark:border-slate-700/80 dark:text-slate-300">
                       Tersedia Catatan
                     </span>
                   </div>
@@ -1431,15 +1431,15 @@ defineExpose({
                   <!-- Legacy Fallback Info (bila ada riwayat lama) -->
                   <div 
                     v-if="profile?.health_screening?.surgery_detail || profile?.health_screening?.allergy_detail || profile?.health_screening?.disability_detail" 
-                    class="pt-2 border-t border-gray-200 grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs"
+                    class="pt-2 border-t border-gray-200 grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs dark:border-slate-700/80"
                   >
-                    <div v-if="profile?.health_screening?.surgery_detail" class="p-2 bg-amber-50 rounded border border-amber-200 text-amber-900 text-[11px]">
+                    <div v-if="profile?.health_screening?.surgery_detail" class="p-2 bg-amber-50 rounded border border-amber-200 text-amber-900 text-[11px] dark:bg-amber-950/40 dark:border-amber-900/60 dark:text-amber-300">
                       <strong>Riwayat Operasi:</strong> {{ profile.health_screening.surgery_detail }}
                     </div>
-                    <div v-if="profile?.health_screening?.allergy_detail" class="p-2 bg-amber-50 rounded border border-amber-200 text-amber-900 text-[11px]">
+                    <div v-if="profile?.health_screening?.allergy_detail" class="p-2 bg-amber-50 rounded border border-amber-200 text-amber-900 text-[11px] dark:bg-amber-950/40 dark:border-amber-900/60 dark:text-amber-300">
                       <strong>Riwayat Alergi:</strong> {{ profile.health_screening.allergy_detail }}
                     </div>
-                    <div v-if="profile?.health_screening?.disability_detail" class="p-2 bg-blue-50 rounded border border-blue-200 text-blue-900 text-[11px]">
+                    <div v-if="profile?.health_screening?.disability_detail" class="p-2 bg-blue-50 rounded border border-blue-200 text-blue-900 text-[11px] dark:bg-blue-950/40 dark:border-blue-900/60 dark:text-blue-300">
                       <strong>Disabilitas:</strong> {{ profile.health_screening.disability_detail }}
                     </div>
                   </div>
@@ -1454,8 +1454,8 @@ defineExpose({
           <div v-else-if="activeProfileTab === 'additional'" class="space-y-4">
             
             <!-- Dokumen Berkas Unduhan Resmi -->
-            <div class="p-4 sm:p-5 bg-gray-50/80 rounded-lg border border-gray-200 space-y-3">
-              <h4 class="font-semibold text-gray-900 text-xs flex items-center gap-1.5 uppercase tracking-wider border-b border-gray-200 pb-2.5">
+            <div class="p-4 sm:p-5 bg-gray-50/80 rounded-lg border border-gray-200 space-y-3 dark:bg-slate-800/60 dark:border-slate-700/80">
+              <h4 class="font-semibold text-gray-900 text-xs flex items-center gap-1.5 uppercase tracking-wider border-b border-gray-200 pb-2.5 dark:border-slate-700/80 dark:text-white">
                 <FileDown class="w-3.5 h-3.5 text-red-600" />
                 <span>Dokumen Berkas Lamaran Resmi (.PDF)</span>
               </h4>
@@ -1464,11 +1464,11 @@ defineExpose({
                 <!-- CV Document Card -->
                 <div class="p-4 bg-white dark:bg-slate-800 rounded-lg border border-gray-200 dark:border-slate-700 flex items-center justify-between shadow-2xs">
                   <div class="flex items-center space-x-3">
-                    <div class="w-10 h-10 rounded-lg bg-red-100 text-red-600 flex items-center justify-center font-semibold text-xs">
+                    <div class="w-10 h-10 rounded-lg bg-red-100 text-red-600 flex items-center justify-center font-semibold text-xs dark:bg-red-950/60">
                       PDF
                     </div>
                     <div>
-                      <span class="font-semibold text-gray-900 text-xs block">Curriculum Vitae (CV)</span>
+                      <span class="font-semibold text-gray-900 text-xs block dark:text-white">Curriculum Vitae (CV)</span>
                       <span class="text-[10px] text-gray-400 font-mono truncate max-w-[150px] block">
                         {{ profile?.additional_info?.cv_filename || application?.cv_filename || 'Dokumen_CV.pdf' }}
                       </span>
@@ -1489,11 +1489,11 @@ defineExpose({
                 <!-- Ijazah Document Card -->
                 <div class="p-4 bg-white dark:bg-slate-800 rounded-lg border border-gray-200 dark:border-slate-700 flex items-center justify-between shadow-2xs">
                   <div class="flex items-center space-x-3">
-                    <div class="w-10 h-10 rounded-lg bg-slate-100 text-slate-700 flex items-center justify-center font-semibold text-xs">
+                    <div class="w-10 h-10 rounded-lg bg-slate-100 text-slate-700 flex items-center justify-center font-semibold text-xs dark:bg-slate-800 dark:text-slate-300">
                       PDF
                     </div>
                     <div>
-                      <span class="font-semibold text-gray-900 text-xs block">Ijazah &amp; Transkrip</span>
+                      <span class="font-semibold text-gray-900 text-xs block dark:text-white">Ijazah &amp; Transkrip</span>
                       <span class="text-[10px] text-gray-400 font-mono truncate max-w-[150px] block">
                         {{ profile?.additional_info?.ijazah_filename || 'Dokumen_Ijazah.pdf' }}
                       </span>
@@ -1514,11 +1514,11 @@ defineExpose({
 <!-- Portfolio Card -->
                 <div v-if="profile?.additional_info?.portfolio_url" class="sm:col-span-2 p-4 bg-white dark:bg-slate-800 rounded-lg border border-gray-200 dark:border-slate-700 flex items-center justify-between shadow-2xs">
                   <div class="flex items-center space-x-3 min-w-0">
-                    <div class="w-10 h-10 rounded-lg bg-indigo-50 text-indigo-600 flex items-center justify-center shrink-0">
+                    <div class="w-10 h-10 rounded-lg bg-indigo-50 text-indigo-600 flex items-center justify-center shrink-0 dark:bg-indigo-950/40">
                       <Globe class="w-5 h-5" />
                     </div>
                     <div class="min-w-0 pr-2">
-                      <span class="font-semibold text-gray-900 text-xs block">Tautan Portofolio Pelamar</span>
+                      <span class="font-semibold text-gray-900 text-xs block dark:text-white">Tautan Portofolio Pelamar</span>
                       <a
                         :href="formatExternalUrl(profile.additional_info.portfolio_url)"
                         target="_blank"
@@ -1544,54 +1544,54 @@ defineExpose({
             </div>
 
             <!-- Preferensi Bekerja & Kesiapan Rekrutmen -->
-            <div class="p-4 sm:p-5 bg-gray-50/80 rounded-lg border border-gray-200 space-y-3">
-              <h4 class="font-semibold text-gray-900 text-xs flex items-center gap-1.5 uppercase tracking-wider border-b border-gray-200 pb-2.5">
+            <div class="p-4 sm:p-5 bg-gray-50/80 rounded-lg border border-gray-200 space-y-3 dark:bg-slate-800/60 dark:border-slate-700/80">
+              <h4 class="font-semibold text-gray-900 text-xs flex items-center gap-1.5 uppercase tracking-wider border-b border-gray-200 pb-2.5 dark:border-slate-700/80 dark:text-white">
                 <Briefcase class="w-3.5 h-3.5 text-red-600" />
                 <span>Preferensi Kerja &amp; Kesiapan Bergabung</span>
               </h4>
 
               <div class="grid grid-cols-2 sm:grid-cols-3 gap-3.5 text-xs">
                 <div>
-                  <span class="text-gray-500 block text-[11px] font-medium">Gaji yang Diharapkan</span>
-                  <span class="font-semibold text-gray-900 text-sm">
+                  <span class="text-gray-500 block text-[11px] font-medium dark:text-slate-400">Gaji yang Diharapkan</span>
+                  <span class="font-semibold text-gray-900 text-sm dark:text-white">
                     {{ formatRupiah(profile?.additional_info?.expected_salary) }}
                   </span>
                 </div>
                 <div>
-                  <span class="text-gray-500 block text-[11px] font-medium">Kesiapan Waktu Bergabung</span>
-                  <span class="font-semibold text-gray-900">
+                  <span class="text-gray-500 block text-[11px] font-medium dark:text-slate-400">Kesiapan Waktu Bergabung</span>
+                  <span class="font-semibold text-gray-900 dark:text-white">
                     {{ profile?.additional_info?.available_in || 'Segera' }}
                   </span>
                 </div>
                 <div>
-                  <span class="text-gray-500 block text-[11px] font-medium">Sumber Lowongan</span>
-                  <span class="font-semibold text-gray-900 capitalize">
+                  <span class="text-gray-500 block text-[11px] font-medium dark:text-slate-400">Sumber Lowongan</span>
+                  <span class="font-semibold text-gray-900 capitalize dark:text-white">
                     {{ profile?.additional_info?.info_source || 'Website Karir Kencana' }}
                   </span>
                 </div>
                 <div>
-                  <span class="text-gray-500 block text-[11px] font-medium mb-1">Bersedia Kerja Shift</span>
+                  <span class="text-gray-500 block text-[11px] font-medium mb-1 dark:text-slate-400">Bersedia Kerja Shift</span>
                   <span 
                     class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-semibold"
-                    :class="profile?.additional_info?.willing_shift ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : 'bg-gray-100 text-gray-600 border border-gray-200'"
+                    :class="profile?.additional_info?.willing_shift ? 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-900/60' : 'bg-gray-100 dark:bg-slate-800 text-gray-600 dark:text-slate-400 border border-gray-200 dark:border-slate-700'"
                   >
                     {{ profile?.additional_info?.willing_shift ? 'Bersedia' : 'Tidak' }}
                   </span>
                 </div>
                 <div>
-                  <span class="text-gray-500 block text-[11px] font-medium mb-1">Bersedia Relokasi</span>
+                  <span class="text-gray-500 block text-[11px] font-medium mb-1 dark:text-slate-400">Bersedia Relokasi</span>
                   <span 
                     class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-semibold"
-                    :class="profile?.additional_info?.willing_relocate ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : 'bg-gray-100 text-gray-600 border border-gray-200'"
+                    :class="profile?.additional_info?.willing_relocate ? 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-900/60' : 'bg-gray-100 dark:bg-slate-800 text-gray-600 dark:text-slate-400 border border-gray-200 dark:border-slate-700'"
                   >
                     {{ profile?.additional_info?.willing_relocate ? 'Bersedia' : 'Tidak' }}
                   </span>
                 </div>
                 <div>
-                  <span class="text-gray-500 block text-[11px] font-medium mb-1">Bersedia Lembur</span>
+                  <span class="text-gray-500 block text-[11px] font-medium mb-1 dark:text-slate-400">Bersedia Lembur</span>
                   <span 
                     class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-semibold"
-                    :class="profile?.additional_info?.willing_overtime ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : 'bg-gray-100 text-gray-600 border border-gray-200'"
+                    :class="profile?.additional_info?.willing_overtime ? 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-900/60' : 'bg-gray-100 dark:bg-slate-800 text-gray-600 dark:text-slate-400 border border-gray-200 dark:border-slate-700'"
                   >
                     {{ profile?.additional_info?.willing_overtime ? 'Bersedia' : 'Tidak' }}
                   </span>
@@ -1599,24 +1599,24 @@ defineExpose({
               </div>
 
               <!-- Riwayat KMB & Rekomendasi Karyawan -->
-              <div v-if="profile?.additional_info?.worked_at_kmb_before || profile?.additional_info?.recommended_by_employee" class="pt-2 border-t border-gray-200 space-y-1.5 text-xs">
-                <div v-if="profile?.additional_info?.worked_at_kmb_before" class="p-2.5 bg-amber-50 border border-amber-200 rounded-lg text-amber-900">
+              <div v-if="profile?.additional_info?.worked_at_kmb_before || profile?.additional_info?.recommended_by_employee" class="pt-2 border-t border-gray-200 space-y-1.5 text-xs dark:border-slate-700/80">
+                <div v-if="profile?.additional_info?.worked_at_kmb_before" class="p-2.5 bg-amber-50 border border-amber-200 rounded-lg text-amber-900 dark:bg-amber-950/40 dark:border-amber-900/60 dark:text-amber-300">
                   <strong>Pernah Bekerja di Kencana Sebelumnya:</strong> {{ profile?.additional_info?.kmb_history_detail || 'Ya' }}
                 </div>
-                <div v-if="profile?.additional_info?.recommended_by_employee" class="p-2.5 bg-emerald-50 border border-emerald-200 rounded-lg text-emerald-900">
+                <div v-if="profile?.additional_info?.recommended_by_employee" class="p-2.5 bg-emerald-50 border border-emerald-200 rounded-lg text-emerald-900 dark:bg-emerald-950/40 dark:border-emerald-900/60 dark:text-emerald-300">
                   <strong>Rekomendasi Karyawan Internal:</strong> {{ profile?.additional_info?.recommender_name || 'Ada rekomendasi karyawan' }}
                 </div>
               </div>
 
               <!-- Preferensi Minat Posisi & Langganan Email Alert (Dari Formulir Input 07) -->
-              <div class="pt-3 border-t border-gray-200 space-y-3">
+              <div class="pt-3 border-t border-gray-200 space-y-3 dark:border-slate-700/80">
                 <div v-if="profile?.additional_info?.job_interests && profile?.additional_info?.job_interests.length > 0">
-                  <span class="text-gray-500 block text-[11px] font-medium mb-1.5">Kategori Pekerjaan yang Diminati (Prioritas):</span>
+                  <span class="text-gray-500 block text-[11px] font-medium mb-1.5 dark:text-slate-400">Kategori Pekerjaan yang Diminati (Prioritas):</span>
                   <div class="flex flex-wrap gap-1.5">
                     <span 
                       v-for="(cat, idx) in profile.additional_info.job_interests" 
                       :key="idx"
-                      class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-semibold bg-red-50 text-red-700 border border-red-200/80"
+                      class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-semibold bg-red-50 text-red-700 border border-red-200/80 dark:bg-red-950/40 dark:border-red-900/60 dark:text-red-300"
                     >
                       <span class="w-3.5 h-3.5 rounded-full bg-red-600 text-white text-[9px] font-semibold flex items-center justify-center">
                         {{ idx + 1 }}
@@ -1627,17 +1627,17 @@ defineExpose({
                 </div>
 
                 <!-- Status Langganan Email Alert -->
-                <div class="p-3 rounded-lg border flex items-center justify-between" :class="profile?.additional_info?.subscribe_job_alert ? 'bg-emerald-50/60 border-emerald-200' : 'bg-gray-50 border-gray-200'">
+                <div class="p-3 rounded-lg border flex items-center justify-between" :class="profile?.additional_info?.subscribe_job_alert ? 'bg-emerald-50/60 dark:bg-emerald-950/30 border-emerald-200 dark:border-emerald-900/60' : 'bg-gray-50 dark:bg-slate-800/60 border-gray-200 dark:border-slate-700'">
                   <div class="flex items-center space-x-2">
                     <Mail class="w-4 h-4" :class="profile?.additional_info?.subscribe_job_alert ? 'text-emerald-600' : 'text-gray-400'" />
                     <div>
-                      <span class="font-semibold text-gray-900 text-xs block">Langganan Info Lowongan &amp; Karir via Email:</span>
-                      <span class="text-[11px] text-gray-500">Menerima pembaruan lowongan resmi dan info seleksi PT Kencana Maju Bersama</span>
+                      <span class="font-semibold text-gray-900 text-xs block dark:text-white">Langganan Info Lowongan &amp; Karir via Email:</span>
+                      <span class="text-[11px] text-gray-500 dark:text-slate-400">Menerima pembaruan lowongan resmi dan info seleksi PT Kencana Maju Bersama</span>
                     </div>
                   </div>
                   <span 
                     class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold border shrink-0"
-                    :class="profile?.additional_info?.subscribe_job_alert ? 'bg-emerald-100 text-emerald-800 border-emerald-300' : 'bg-gray-100 text-gray-600 border-gray-300'"
+                    :class="profile?.additional_info?.subscribe_job_alert ? 'bg-emerald-100 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 border-emerald-300 dark:border-emerald-800' : 'bg-gray-100 dark:bg-slate-800 text-gray-600 dark:text-slate-400 border-gray-300 dark:border-slate-700'"
                   >
                     {{ profile?.additional_info?.subscribe_job_alert ? '✓ Aktif Berlangganan' : 'Tidak Berlangganan' }}
                   </span>
@@ -1651,15 +1651,15 @@ defineExpose({
           <div v-else-if="activeProfileTab === 'communication'" class="space-y-4">
             
             <!-- 1. Internal HR Notes Card -->
-            <div class="p-4 sm:p-5 bg-amber-50/50 rounded-lg border border-amber-200 space-y-3">
+            <div class="p-4 sm:p-5 bg-amber-50/50 rounded-lg border border-amber-200 space-y-3 dark:bg-amber-950/40 dark:border-amber-900/60">
               <div class="flex items-center justify-between">
                 <div class="flex items-center space-x-2">
-                  <MessageSquare class="w-4 h-4 text-amber-700" />
-                  <h4 class="font-semibold text-amber-950 text-xs uppercase tracking-wider">
+                  <MessageSquare class="w-4 h-4 text-amber-700 dark:text-amber-300" />
+                  <h4 class="font-semibold text-amber-950 text-xs uppercase tracking-wider dark:text-amber-300">
                     Catatan Internal Rekruter (HR Notes)
                   </h4>
                 </div>
-                <span class="text-[10px] text-amber-700 font-medium bg-amber-100/80 px-2 py-0.5 rounded-full">
+                <span class="text-[10px] text-amber-700 font-medium bg-amber-100/80 px-2 py-0.5 rounded-full dark:bg-amber-950/60 dark:text-amber-300">
                   Privat &bull; Hanya Terlihat oleh HRD
                 </span>
               </div>
@@ -1672,7 +1672,7 @@ defineExpose({
               ></textarea>
 
               <div class="flex items-center justify-between">
-                <span v-if="notesFeedback" class="text-xs font-semibold text-emerald-700 animate-in fade-in">
+                <span v-if="notesFeedback" class="text-xs font-semibold text-emerald-700 animate-in fade-in dark:text-emerald-300">
                   {{ notesFeedback }}
                 </span>
                 <span v-else class="text-[11px] text-gray-400">
@@ -1692,11 +1692,11 @@ defineExpose({
             </div>
 
             <!-- 2. Email History List -->
-            <div class="p-4 sm:p-5 bg-gray-50/80 rounded-lg border border-gray-200 space-y-3">
-              <div class="flex items-center justify-between border-b border-gray-200 pb-3">
+            <div class="p-4 sm:p-5 bg-gray-50/80 rounded-lg border border-gray-200 space-y-3 dark:bg-slate-800/60 dark:border-slate-700/80">
+              <div class="flex items-center justify-between border-b border-gray-200 pb-3 dark:border-slate-700/80">
                 <div class="flex items-center space-x-2">
                   <Mail class="w-4 h-4 text-red-600" />
-                  <h4 class="font-semibold text-gray-900 text-xs uppercase tracking-wider">
+                  <h4 class="font-semibold text-gray-900 text-xs uppercase tracking-wider dark:text-white">
                     Log Komunikasi Email Pelamar ({{ emailLogs.length }})
                   </h4>
                 </div>
@@ -1719,7 +1719,7 @@ defineExpose({
                   class="p-4 bg-white dark:bg-slate-800 rounded-lg border border-gray-200 dark:border-slate-700 text-xs space-y-1.5 shadow-2xs"
                 >
                   <div class="flex items-center justify-between">
-                    <span class="font-semibold text-gray-900 text-xs text-red-700">
+                    <span class="font-semibold text-gray-900 text-xs text-red-700 dark:text-white">
                       {{ log.subject }}
                     </span>
                     <span class="text-gray-400 font-medium text-[11px]">
@@ -1728,13 +1728,13 @@ defineExpose({
                   </div>
 
                   <div 
-                    class="text-gray-700 text-[11px] leading-relaxed bg-gray-50 p-2.5 rounded-lg border border-gray-100 max-h-36 overflow-y-auto"
+                    class="text-gray-700 text-[11px] leading-relaxed bg-gray-50 p-2.5 rounded-lg border border-gray-100 max-h-36 overflow-y-auto dark:bg-slate-800/60 dark:border-slate-800 dark:text-slate-300"
                     v-html="log.body"
                   ></div>
 
                   <div class="flex items-center justify-between text-[10px] text-gray-400 pt-1">
                     <span>Pengirim: {{ log.sender_name || log.sender_email }} &rarr; {{ log.recipient_email }}</span>
-                    <span class="px-2 py-0.5 rounded-full bg-gray-100 font-semibold uppercase tracking-wider text-gray-600">
+                    <span class="px-2 py-0.5 rounded-full bg-gray-100 font-semibold uppercase tracking-wider text-gray-600 dark:bg-slate-800 dark:text-slate-300">
                       {{ log.template_type }}
                     </span>
                   </div>
@@ -1744,14 +1744,14 @@ defineExpose({
               <!-- Empty email state -->
               <div v-else class="p-8 text-center text-gray-400 dark:text-slate-500 space-y-2 bg-white dark:bg-slate-800/40 rounded-lg border border-dashed border-gray-200 dark:border-slate-700">
                 <Mail class="w-8 h-8 mx-auto text-gray-300" />
-                <p class="font-semibold text-xs text-gray-600">Belum ada email yang dikirim ke kandidat ini.</p>
+                <p class="font-semibold text-xs text-gray-600 dark:text-slate-300">Belum ada email yang dikirim ke kandidat ini.</p>
                 <p class="text-[11px] text-gray-400">
                   Gunakan tombol "Tulis Email Baru" untuk mengirim undangan wawancara, tes, atau penawaran kerja.
                 </p>
                 <button 
                   type="button"
                   @click="emit('open-email', application)"
-                  class="mt-2 px-3.5 py-1.5 bg-red-50 text-red-600 hover:bg-red-100 font-semibold rounded-lg border border-red-200 text-xs transition-colors cursor-pointer"
+                  class="mt-2 px-3.5 py-1.5 bg-red-50 text-red-600 hover:bg-red-100 font-semibold rounded-lg border border-red-200 text-xs transition-colors cursor-pointer dark:bg-red-950/40 dark:hover:bg-red-950/60 dark:border-red-900/60"
                 >
                   Kirim Undangan Sekarang
                 </button>
@@ -1763,9 +1763,9 @@ defineExpose({
         </div>
 
         <!-- ─── 4. EXECUTIVE MODAL FOOTER ─── -->
-        <div class="px-6 py-3.5 border-t border-gray-200 bg-gray-50 flex flex-col sm:flex-row items-center justify-between gap-3 shrink-0">
-          <div class="flex items-center space-x-2 text-[11px] text-gray-500">
-            <span>ID Pelamar: <strong class="font-mono text-gray-800">#{{ application.id }}</strong></span>
+        <div class="px-6 py-3.5 border-t border-gray-200 bg-gray-50 flex flex-col sm:flex-row items-center justify-between gap-3 shrink-0 dark:bg-slate-800/60 dark:border-slate-700/80">
+          <div class="flex items-center space-x-2 text-[11px] text-gray-500 dark:text-slate-400">
+            <span>ID Pelamar: <strong class="font-mono text-gray-800 dark:text-slate-100">#{{ application.id }}</strong></span>
             <span>&bull;</span>
             <span>Status Terkini: <strong class="font-semibold capitalize" :class="getStatusBadgeClass(application.status)">{{ getStatusLabel(application.status) }}</strong></span>
           </div>
@@ -1786,7 +1786,7 @@ defineExpose({
             <button 
               type="button"
               @click="emit('close')"
-              class="px-4 py-2 bg-gray-200 hover:bg-gray-300 text-gray-700 font-semibold rounded-lg cursor-pointer text-xs transition-colors"
+              class="px-4 py-2 bg-gray-200 hover:bg-gray-300 text-gray-700 font-semibold rounded-lg cursor-pointer text-xs transition-colors dark:bg-slate-700 dark:text-slate-300"
             >
               Tutup
             </button>

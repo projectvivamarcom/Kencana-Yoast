@@ -172,11 +172,11 @@ onMounted(() => {
               @keyup.enter="loadData"
               type="text"
               placeholder="Cari kode atau nama event..."
-              class="corp-input pl-8"
+              class="corp-input pl-8 text-slate-800 dark:text-slate-100"
             />
           </div>
           <div class="w-full sm:w-64">
-            <select v-model="selectedBranch" @change="loadData" class="corp-select w-full">
+            <select v-model="selectedBranch" @change="loadData" class="corp-select w-full text-slate-800 dark:text-slate-100">
               <option value="">Semua Cabang</option>
               <option v-for="b in branches" :key="b.id" :value="b.id">{{ b.name }}</option>
             </select>
@@ -205,7 +205,7 @@ onMounted(() => {
     <!-- Guidelines Strip -->
     <div class="bg-[#203B5B] text-white rounded-lg p-4 text-xs space-y-1">
       <p class="font-semibold text-white">Panduan Meja Registrasi Event Marketing:</p>
-      <p class="text-slate-200">• Format file gambar standar: <code class="bg-white/15 px-1.5 py-0.5 rounded font-mono">QR_SURVEI_[KODE].png</code></p>
+      <p class="text-slate-200">• Format file gambar standar: <code class="bg-white/15 px-1.5 py-0.5 rounded font-mono dark:bg-slate-900">QR_SURVEI_[KODE].png</code></p>
       <p class="text-slate-200">• Cetak pada meja registrasi atau layar presentasi. Setiap responden diverifikasi 1 email valid per kode event.</p>
     </div>
 
@@ -291,7 +291,7 @@ onMounted(() => {
           <p class="text-xs text-[#64748B] truncate mt-0.5">{{ previewQrEvent.name }}</p>
         </div>
 
-        <div class="flex justify-center p-3 bg-white rounded-md border border-[#E0E5EB]">
+        <div class="flex justify-center p-3 bg-white rounded-md border border-[#E0E5EB] dark:bg-slate-900 dark:border-slate-700/80">
           <canvas ref="qrCanvas" class="max-w-full h-auto"></canvas>
         </div>
 

@@ -271,7 +271,7 @@ async function deletePitch(id: number) {
           @click="() => { fetchContacts(); fetchPitches(); }"
           class="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-semibold text-slate-700 bg-white border border-slate-200 rounded-lg hover:bg-slate-50 transition shadow-xs cursor-pointer"
         >
-          <RotateCcw class="w-3.5 h-3.5 text-slate-500" />
+          <RotateCcw class="w-3.5 h-3.5 text-slate-500 dark:text-slate-400" />
           <span>Segarkan</span>
         </button>
       </template>
@@ -284,11 +284,11 @@ async function deletePitch(id: number) {
           <Users class="w-6 h-6" />
         </div>
         <div class="min-w-0 flex-1">
-          <p class="text-xs font-semibold uppercase tracking-wider text-slate-500 truncate">Total Kontak Media</p>
+          <p class="text-xs font-semibold uppercase tracking-wider text-slate-500 truncate dark:text-slate-400">Total Kontak Media</p>
           <h3 class="text-2xl font-semibold text-slate-900 dark:text-white tabular-nums tracking-tight">
             {{ prStats.totalContacts }}
           </h3>
-          <p class="text-[11px] text-slate-500 mt-1">Jurnalis &amp; Redaktur Aktif</p>
+          <p class="text-[11px] text-slate-500 mt-1 dark:text-slate-400">Jurnalis &amp; Redaktur Aktif</p>
         </div>
       </div>
 
@@ -297,11 +297,11 @@ async function deletePitch(id: number) {
           <Send class="w-6 h-6" />
         </div>
         <div class="min-w-0 flex-1">
-          <p class="text-xs font-semibold uppercase tracking-wider text-slate-500 truncate">Total Pitching</p>
+          <p class="text-xs font-semibold uppercase tracking-wider text-slate-500 truncate dark:text-slate-400">Total Pitching</p>
           <h3 class="text-2xl font-semibold text-slate-900 dark:text-white tabular-nums tracking-tight">
             {{ prStats.totalPitches }}
           </h3>
-          <p class="text-[11px] text-slate-500 mt-1">Distribusi Press Release</p>
+          <p class="text-[11px] text-slate-500 mt-1 dark:text-slate-400">Distribusi Press Release</p>
         </div>
       </div>
 
@@ -310,7 +310,7 @@ async function deletePitch(id: number) {
           <CheckCircle class="w-6 h-6" />
         </div>
         <div class="min-w-0 flex-1">
-          <p class="text-xs font-semibold uppercase tracking-wider text-slate-500 truncate">Terbit / Live</p>
+          <p class="text-xs font-semibold uppercase tracking-wider text-slate-500 truncate dark:text-slate-400">Terbit / Live</p>
           <h3 class="text-2xl font-semibold text-emerald-600 dark:text-emerald-400 tabular-nums tracking-tight">
             {{ prStats.publishedPitches }}
           </h3>
@@ -323,11 +323,11 @@ async function deletePitch(id: number) {
           <Sparkles class="w-6 h-6" />
         </div>
         <div class="min-w-0 flex-1">
-          <p class="text-xs font-semibold uppercase tracking-wider text-slate-500 truncate">Media Tier 1</p>
+          <p class="text-xs font-semibold uppercase tracking-wider text-slate-500 truncate dark:text-slate-400">Media Tier 1</p>
           <h3 class="text-2xl font-semibold text-slate-900 dark:text-white tabular-nums tracking-tight">
             {{ prStats.tier1Contacts }}
           </h3>
-          <p class="text-[11px] text-slate-500 mt-1">Portal Nasional Ternama</p>
+          <p class="text-[11px] text-slate-500 mt-1 dark:text-slate-400">Portal Nasional Ternama</p>
         </div>
       </div>
     </div>
@@ -364,11 +364,11 @@ async function deletePitch(id: number) {
               @keyup.enter="fetchContacts"
               type="text"
               placeholder="Cari nama media, jurnalis, email..."
-              class="w-full pl-9 pr-3.5 py-2 text-xs rounded-lg border border-slate-200 bg-slate-50/50 text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-1 focus:ring-red-600 transition"
+              class="w-full pl-9 pr-3.5 py-2 text-xs rounded-lg border border-slate-200 bg-slate-50/50 text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-1 focus:ring-red-600 transition dark:bg-slate-800/60 dark:border-slate-700 dark:text-slate-100 dark:placeholder-slate-500"
             />
           </div>
           <div class="flex items-center gap-2">
-            <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 bg-slate-50 px-2.5 py-1 rounded-lg border border-slate-200">
+            <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 bg-slate-50 px-2.5 py-1 rounded-lg border border-slate-200 dark:bg-slate-800/60 dark:border-slate-700/80 dark:text-slate-300">
               <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
               Proteksi PDP Aktif
             </span>
@@ -379,7 +379,7 @@ async function deletePitch(id: number) {
           <select
             v-model="selectedTier"
             @change="fetchContacts"
-            class="px-3 py-1.5 text-xs rounded-lg border border-slate-200 bg-slate-50 text-slate-800 font-medium cursor-pointer focus:outline-none focus:ring-1 focus:ring-red-600"
+            class="px-3 py-1.5 text-xs rounded-lg border border-slate-200 bg-slate-50 text-slate-800 font-medium cursor-pointer focus:outline-none focus:ring-1 focus:ring-red-600 dark:bg-slate-800/60 dark:border-slate-700 dark:text-slate-100"
           >
             <option value="all">Semua Tier Media</option>
             <option value="Tier 1">Tier 1 (Top National)</option>
@@ -388,7 +388,7 @@ async function deletePitch(id: number) {
           </select>
           <button
             @click="fetchContacts"
-            class="px-3 py-1.5 text-xs font-semibold text-slate-700 bg-white border border-slate-200 rounded-lg hover:bg-slate-50 transition shadow-xs cursor-pointer"
+            class="px-3 py-1.5 text-xs font-semibold text-slate-700 bg-white border border-slate-200 rounded-lg hover:bg-slate-50 transition shadow-xs cursor-pointer dark:bg-slate-900 dark:hover:bg-slate-800 dark:border-slate-700/80 dark:text-slate-300"
           >
             Terapkan
           </button>
@@ -404,7 +404,7 @@ async function deletePitch(id: number) {
             </div>
             <div>
               <h2 class="text-sm font-semibold text-slate-900 dark:text-white">Direktori Kontak Media Jurnalis</h2>
-              <p class="text-xs text-slate-500">Database media partner nasional, regional, serta PIC redaksi</p>
+              <p class="text-xs text-slate-500 dark:text-slate-400">Database media partner nasional, regional, serta PIC redaksi</p>
             </div>
           </div>
         </div>
@@ -502,11 +502,11 @@ async function deletePitch(id: number) {
               @keyup.enter="fetchPitches"
               type="text"
               placeholder="Cari judul press release, topik..."
-              class="w-full pl-9 pr-3.5 py-2 text-xs rounded-lg border border-slate-200 bg-slate-50/50 text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-1 focus:ring-red-600 transition"
+              class="w-full pl-9 pr-3.5 py-2 text-xs rounded-lg border border-slate-200 bg-slate-50/50 text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-1 focus:ring-red-600 transition dark:bg-slate-800/60 dark:border-slate-700 dark:text-slate-100 dark:placeholder-slate-500"
             />
           </div>
           <div class="flex items-center gap-2">
-            <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 bg-slate-50 px-2.5 py-1 rounded-lg border border-slate-200">
+            <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 bg-slate-50 px-2.5 py-1 rounded-lg border border-slate-200 dark:bg-slate-800/60 dark:border-slate-700/80 dark:text-slate-300">
               <span class="w-2 h-2 rounded-full bg-blue-500 animate-pulse"></span>
               Tracking Live
             </span>
@@ -517,7 +517,7 @@ async function deletePitch(id: number) {
           <select
             v-model="selectedPitchStatus"
             @change="fetchPitches"
-            class="px-3 py-1.5 text-xs rounded-lg border border-slate-200 bg-slate-50 text-slate-800 font-medium cursor-pointer focus:outline-none focus:ring-1 focus:ring-red-600"
+            class="px-3 py-1.5 text-xs rounded-lg border border-slate-200 bg-slate-50 text-slate-800 font-medium cursor-pointer focus:outline-none focus:ring-1 focus:ring-red-600 dark:bg-slate-800/60 dark:border-slate-700 dark:text-slate-100"
           >
             <option value="all">Semua Status Publikasi</option>
             <option value="draft">Draft Pitch</option>
@@ -529,7 +529,7 @@ async function deletePitch(id: number) {
           </select>
           <button
             @click="fetchPitches"
-            class="px-3 py-1.5 text-xs font-semibold text-slate-700 bg-white border border-slate-200 rounded-lg hover:bg-slate-50 transition shadow-xs cursor-pointer"
+            class="px-3 py-1.5 text-xs font-semibold text-slate-700 bg-white border border-slate-200 rounded-lg hover:bg-slate-50 transition shadow-xs cursor-pointer dark:bg-slate-900 dark:hover:bg-slate-800 dark:border-slate-700/80 dark:text-slate-300"
           >
             Terapkan
           </button>
@@ -545,7 +545,7 @@ async function deletePitch(id: number) {
             </div>
             <div>
               <h2 class="text-sm font-semibold text-slate-900 dark:text-white">Riwayat Pitching &amp; Publikasi</h2>
-              <p class="text-xs text-slate-500">Status rilis, approval redaksi, tautan artikel, dan backlink</p>
+              <p class="text-xs text-slate-500 dark:text-slate-400">Status rilis, approval redaksi, tautan artikel, dan backlink</p>
             </div>
           </div>
         </div>
@@ -636,7 +636,7 @@ async function deletePitch(id: number) {
               {{ isEditingContact ? 'Edit Kontak Media' : 'Tambah Kontak Media Partner' }}
             </h2>
           </div>
-          <button @click="showContactModal = false" class="text-slate-400 hover:text-slate-600 cursor-pointer">
+          <button @click="showContactModal = false" class="text-slate-400 hover:text-slate-600 cursor-pointer dark:hover:text-white">
             <X class="w-5 h-5" />
           </button>
         </div>
@@ -691,7 +691,7 @@ async function deletePitch(id: number) {
           </div>
 
           <div class="flex justify-end gap-2 pt-3 border-t border-slate-100 dark:border-slate-800">
-            <button type="button" @click="showContactModal = false" class="px-4 py-2 text-xs font-medium bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 rounded-lg cursor-pointer">
+            <button type="button" @click="showContactModal = false" class="px-4 py-2 text-xs font-medium bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 rounded-lg cursor-pointer dark:hover:bg-slate-700">
               Batal
             </button>
             <button type="submit" :disabled="savingContact" class="px-5 py-2 text-xs font-medium bg-[#C8102E] hover:bg-red-700 text-white rounded-lg disabled:opacity-50 cursor-pointer shadow-2xs">
@@ -712,7 +712,7 @@ async function deletePitch(id: number) {
               {{ isEditingPitch ? 'Edit Pitching Press Release' : 'Buat Pitching Baru' }}
             </h2>
           </div>
-          <button @click="showPitchModal = false" class="text-slate-400 hover:text-slate-600 cursor-pointer">
+          <button @click="showPitchModal = false" class="text-slate-400 hover:text-slate-600 cursor-pointer dark:hover:text-white">
             <X class="w-5 h-5" />
           </button>
         </div>
@@ -758,13 +758,13 @@ async function deletePitch(id: number) {
               <input v-model="pitchForm.published_url" type="url" placeholder="https://www.media.com/berita-kencana" class="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white" />
             </div>
             <div class="col-span-2 flex items-center gap-2">
-              <input v-model="pitchForm.has_backlink" type="checkbox" id="backlinkCheck" class="rounded border-slate-300 text-[#C8102E]" />
+              <input v-model="pitchForm.has_backlink" type="checkbox" id="backlinkCheck" class="rounded border-slate-300 text-[#C8102E] bg-white dark:bg-slate-800 dark:border-slate-700 text-slate-800 dark:text-slate-100" />
               <label for="backlinkCheck" class="text-xs font-semibold text-slate-700 dark:text-slate-300">Artikel Memuat Backlink ke Website Resmi Kencana</label>
             </div>
           </div>
 
           <div class="flex justify-end gap-2 pt-3 border-t border-slate-100 dark:border-slate-800">
-            <button type="button" @click="showPitchModal = false" class="px-4 py-2 text-xs font-medium bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 rounded-lg cursor-pointer">
+            <button type="button" @click="showPitchModal = false" class="px-4 py-2 text-xs font-medium bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 rounded-lg cursor-pointer dark:hover:bg-slate-700">
               Batal
             </button>
             <button type="submit" :disabled="savingPitch" class="px-5 py-2 text-xs font-medium bg-[#C8102E] hover:bg-red-700 text-white rounded-lg disabled:opacity-50 cursor-pointer shadow-2xs">

@@ -215,9 +215,9 @@ function formatRupiah(val: number) {
       <template #right>
         <button
           @click="fetchBudgetOverview"
-          class="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-semibold text-slate-700 bg-white border border-slate-200 rounded-lg hover:bg-slate-50 transition shadow-xs cursor-pointer"
+          class="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-semibold text-slate-700 bg-white border border-slate-200 rounded-lg hover:bg-slate-50 transition shadow-xs cursor-pointer dark:bg-slate-900 dark:hover:bg-slate-800 dark:border-slate-700/80 dark:text-slate-300"
         >
-          <RotateCcw class="w-3.5 h-3.5 text-slate-500" />
+          <RotateCcw class="w-3.5 h-3.5 text-slate-500 dark:text-slate-400" />
           <span>Segarkan Data</span>
         </button>
       </template>
@@ -231,11 +231,11 @@ function formatRupiah(val: number) {
           <DollarSign class="w-6 h-6" />
         </div>
         <div class="min-w-0 flex-1">
-          <p class="text-xs font-semibold uppercase tracking-wider text-slate-500 truncate">Pagu Disetujui</p>
+          <p class="text-xs font-semibold uppercase tracking-wider text-slate-500 truncate dark:text-slate-400">Pagu Disetujui</p>
           <h3 class="text-2xl font-semibold text-slate-900 dark:text-white tabular-nums tracking-tight">
             {{ formatRupiah(budgetData.total_approved ?? budgetData.approved_budget) }}
           </h3>
-          <p class="text-[11px] text-slate-500 mt-1">Pagu Tahunan Resmi 100%</p>
+          <p class="text-[11px] text-slate-500 mt-1 dark:text-slate-400">Pagu Tahunan Resmi 100%</p>
         </div>
       </div>
 
@@ -245,7 +245,7 @@ function formatRupiah(val: number) {
           <FileText class="w-6 h-6" />
         </div>
         <div class="min-w-0 flex-1">
-          <p class="text-xs font-semibold uppercase tracking-wider text-slate-500 truncate">Terikat Kontrak</p>
+          <p class="text-xs font-semibold uppercase tracking-wider text-slate-500 truncate dark:text-slate-400">Terikat Kontrak</p>
           <h3 class="text-2xl font-semibold text-amber-600 dark:text-amber-400 tabular-nums tracking-tight">
             {{ formatRupiah(budgetData.total_committed ?? budgetData.committed_budget) }}
           </h3>
@@ -261,11 +261,11 @@ function formatRupiah(val: number) {
           <TrendingUp class="w-6 h-6" />
         </div>
         <div class="min-w-0 flex-1">
-          <p class="text-xs font-semibold uppercase tracking-wider text-slate-500 truncate">Realisasi Kas (Actual)</p>
+          <p class="text-xs font-semibold uppercase tracking-wider text-slate-500 truncate dark:text-slate-400">Realisasi Kas (Actual)</p>
           <h3 class="text-2xl font-semibold text-slate-900 dark:text-white tabular-nums tracking-tight">
             {{ formatRupiah(budgetData.total_actual ?? budgetData.actual_spending) }}
           </h3>
-          <p class="text-[11px] text-slate-500 mt-1">Utilisasi: {{ budgetData.budget_utilization ?? budgetData.utilization_rate }}%</p>
+          <p class="text-[11px] text-slate-500 mt-1 dark:text-slate-400">Utilisasi: {{ budgetData.budget_utilization ?? budgetData.utilization_rate }}%</p>
         </div>
       </div>
 
@@ -275,7 +275,7 @@ function formatRupiah(val: number) {
           <Wallet class="w-6 h-6" />
         </div>
         <div class="min-w-0 flex-1">
-          <p class="text-xs font-semibold uppercase tracking-wider text-slate-500 truncate">Sisa Anggaran</p>
+          <p class="text-xs font-semibold uppercase tracking-wider text-slate-500 truncate dark:text-slate-400">Sisa Anggaran</p>
           <h3 class="text-2xl font-semibold text-emerald-700 dark:text-emerald-400 tabular-nums tracking-tight">
             {{ formatRupiah(budgetData.total_remaining ?? budgetData.remaining_budget) }}
           </h3>
@@ -306,7 +306,7 @@ function formatRupiah(val: number) {
           <select
             v-model="selectedYear"
             @change="fetchBudgetOverview"
-            class="px-3 py-1.5 text-xs rounded-lg border border-slate-200 bg-slate-50 text-slate-800 font-medium cursor-pointer focus:outline-none focus:ring-1 focus:ring-red-600"
+            class="px-3 py-1.5 text-xs rounded-lg border border-slate-200 bg-slate-50 text-slate-800 font-medium cursor-pointer focus:outline-none focus:ring-1 focus:ring-red-600 dark:bg-slate-800/60 dark:border-slate-700 dark:text-slate-100"
           >
             <option :value="2024">Tahun 2024</option>
             <option :value="2025">Tahun 2025</option>
@@ -316,7 +316,7 @@ function formatRupiah(val: number) {
           <select
             v-model="selectedMediaType"
             @change="fetchBudgetOverview"
-            class="px-3 py-1.5 text-xs rounded-lg border border-slate-200 bg-slate-50 text-slate-800 font-medium cursor-pointer focus:outline-none focus:ring-1 focus:ring-red-600"
+            class="px-3 py-1.5 text-xs rounded-lg border border-slate-200 bg-slate-50 text-slate-800 font-medium cursor-pointer focus:outline-none focus:ring-1 focus:ring-red-600 dark:bg-slate-800/60 dark:border-slate-700 dark:text-slate-100"
           >
             <option value="">Semua Kanal Media</option>
             <option v-for="m in mediaOptions" :key="m.value" :value="m.value">{{ m.label }}</option>
@@ -324,14 +324,14 @@ function formatRupiah(val: number) {
           <select
             v-model="selectedBranch"
             @change="fetchBudgetOverview"
-            class="px-3 py-1.5 text-xs rounded-lg border border-slate-200 bg-slate-50 text-slate-800 font-medium cursor-pointer focus:outline-none focus:ring-1 focus:ring-red-600"
+            class="px-3 py-1.5 text-xs rounded-lg border border-slate-200 bg-slate-50 text-slate-800 font-medium cursor-pointer focus:outline-none focus:ring-1 focus:ring-red-600 dark:bg-slate-800/60 dark:border-slate-700 dark:text-slate-100"
           >
             <option value="">Semua Cabang (Nasional)</option>
             <option v-for="b in branches" :key="b.id" :value="b.id">{{ b.name }} ({{ b.code }})</option>
           </select>
         </div>
         <div class="flex items-center gap-2">
-          <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 bg-slate-50 px-2.5 py-1 rounded-lg border border-slate-200">
+          <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 bg-slate-50 px-2.5 py-1 rounded-lg border border-slate-200 dark:bg-slate-800/60 dark:border-slate-700/80 dark:text-slate-300">
             <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
             Pagu Sinkron
           </span>
@@ -344,10 +344,10 @@ function formatRupiah(val: number) {
       <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 pb-3 border-b border-slate-100 dark:border-slate-800">
         <div>
           <h3 class="text-sm font-semibold text-slate-900 dark:text-white uppercase tracking-wider flex items-center gap-2">
-            <Lock class="w-4 h-4 text-slate-500" />
+            <Lock class="w-4 h-4 text-slate-500 dark:text-slate-400" />
             Status Penguncian Periode Bulanan (Finance Reconciliation)
           </h3>
-          <p class="text-xs text-slate-500 mt-0.5">
+          <p class="text-xs text-slate-500 mt-0.5 dark:text-slate-400">
             Setelah rekonsiliasi bulanan dengan Finance, periode dikunci oleh Manager Marketing agar integritas data historis terjaga.
           </p>
         </div>
@@ -392,7 +392,7 @@ function formatRupiah(val: number) {
             <button
               v-else
               @click="openLockPeriod(idx + 1)"
-              class="text-[11px] font-semibold text-slate-600 hover:text-red-600 hover:underline cursor-pointer"
+              class="text-[11px] font-semibold text-slate-600 hover:text-red-600 hover:underline cursor-pointer dark:text-slate-300"
             >
               Kunci Periode
             </button>
@@ -412,7 +412,7 @@ function formatRupiah(val: number) {
             <h2 class="text-sm font-semibold text-slate-900 dark:text-white">
               Rincian Alokasi Per Kanal Media (Tahun {{ selectedYear }})
             </h2>
-            <p class="text-xs text-slate-500">Pagu approved, komitmen kontrak, dan realisasi per kanal</p>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Pagu approved, komitmen kontrak, dan realisasi per kanal</p>
           </div>
         </div>
       </div>
@@ -478,7 +478,7 @@ function formatRupiah(val: number) {
             <Wallet class="w-4 h-4 text-[#C8102E]" />
             <span>Alokasi Pagu Anggaran</span>
           </h2>
-          <button @click="showPlanModal = false" class="text-slate-400 hover:text-slate-600">
+          <button @click="showPlanModal = false" class="text-slate-400 hover:text-slate-600 dark:hover:text-white">
             <X class="w-4 h-4" />
           </button>
         </div>
@@ -526,7 +526,7 @@ function formatRupiah(val: number) {
           </div>
 
           <div class="flex justify-end gap-2 pt-3 border-t border-slate-200 dark:border-slate-800">
-            <button type="button" @click="showPlanModal = false" class="px-3.5 py-1.5 text-xs font-medium rounded-lg border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-50">
+            <button type="button" @click="showPlanModal = false" class="px-3.5 py-1.5 text-xs font-medium rounded-lg border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800">
               Batal
             </button>
             <button type="submit" :disabled="savingPlan" class="px-4 py-1.5 text-xs font-medium rounded-lg bg-[#C8102E] hover:bg-red-700 text-white disabled:opacity-50 shadow-2xs">
@@ -544,7 +544,7 @@ function formatRupiah(val: number) {
           <Lock class="w-4 h-4 text-[#C8102E]" />
           <span>Kunci Periode Rekonsiliasi {{ monthNames[lockMonth - 1] }} {{ selectedYear }}</span>
         </div>
-        <p class="text-xs text-slate-500">
+        <p class="text-xs text-slate-500 dark:text-slate-400">
           Setelah dikunci, seluruh transaksi dan kontrak di bulan ini tidak dapat diubah atau dihapus tanpa persetujuan buka kunci yang tercatat dalam audit trail.
         </p>
 
@@ -554,7 +554,7 @@ function formatRupiah(val: number) {
         </div>
 
         <div class="flex justify-end gap-2 pt-3 border-t border-slate-200 dark:border-slate-800">
-          <button @click="showLockModal = false" class="px-3.5 py-1.5 text-xs font-medium rounded-lg border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-50">Batal</button>
+          <button @click="showLockModal = false" class="px-3.5 py-1.5 text-xs font-medium rounded-lg border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800">Batal</button>
           <button @click="submitLock" :disabled="processingLock" class="px-4 py-1.5 text-xs font-medium bg-[#C8102E] text-white rounded-lg hover:bg-red-700 shadow-2xs">
             {{ processingLock ? 'Memproses...' : 'Kunci Periode Sekarang' }}
           </button>
@@ -569,7 +569,7 @@ function formatRupiah(val: number) {
           <Unlock class="w-4 h-4" />
           <span>Buka Kunci Periode {{ monthNames[lockMonth - 1] }} {{ selectedYear }}</span>
         </div>
-        <p class="text-xs text-slate-500">
+        <p class="text-xs text-slate-500 dark:text-slate-400">
           PERHATIAN: Pembukaan kunci periode rekonsiliasi memerlukan alasan tertulis resmi yang akan dicatat permanen dalam Audit Trail Kepatuhan NMCC.
         </p>
 
@@ -579,7 +579,7 @@ function formatRupiah(val: number) {
         </div>
 
         <div class="flex justify-end gap-2 pt-3 border-t border-slate-200 dark:border-slate-800">
-          <button @click="showUnlockModal = false" class="px-3.5 py-1.5 text-xs font-medium rounded-lg border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-50">Batal</button>
+          <button @click="showUnlockModal = false" class="px-3.5 py-1.5 text-xs font-medium rounded-lg border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800">Batal</button>
           <button @click="submitUnlock" :disabled="processingLock" class="px-4 py-1.5 text-xs font-medium bg-amber-600 text-white rounded-lg hover:bg-amber-700 shadow-2xs">
             {{ processingLock ? 'Memproses...' : 'Buka Kunci &amp; Catat Audit Log' }}
           </button>

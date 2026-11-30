@@ -491,9 +491,9 @@ onMounted(() => {
 
         <button
           @click="openCreateTeamModal"
-          class="inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-50 text-xs font-semibold shadow-xs transition cursor-pointer"
+          class="inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-50 text-xs font-semibold shadow-xs transition cursor-pointer dark:hover:bg-slate-800"
         >
-          <UserPlus class="w-3.5 h-3.5 text-slate-500" />
+          <UserPlus class="w-3.5 h-3.5 text-slate-500 dark:text-slate-400" />
           <span>Tambah PIC Produksi</span>
         </button>
       </template>
@@ -501,7 +501,7 @@ onMounted(() => {
       <template #right>
         <button
           @click="loadData"
-          class="inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 text-slate-700 dark:text-slate-200 text-xs font-semibold transition cursor-pointer"
+          class="inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 text-slate-700 dark:text-slate-200 text-xs font-semibold transition cursor-pointer dark:hover:bg-slate-800"
           title="Segarkan Data"
         >
           <RefreshCw class="w-3.5 h-3.5" :class="{ 'animate-spin': loading }" />
@@ -540,13 +540,13 @@ onMounted(() => {
             v-model="accountSearch"
             type="text"
             placeholder="Cari nama akun / username..."
-            class="w-full bg-slate-50 dark:bg-slate-800/80 pl-8 pr-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 focus:outline-hidden text-xs"
+            class="w-full bg-slate-50 dark:bg-slate-800/80 pl-8 pr-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 focus:outline-hidden text-xs text-slate-800 dark:text-slate-100"
           />
         </div>
 
         <select
           v-model="accountPlatformFilter"
-          class="w-full sm:w-auto bg-slate-50 dark:bg-slate-800/80 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-xs"
+          class="w-full sm:w-auto bg-slate-50 dark:bg-slate-800/80 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-xs text-slate-800 dark:text-slate-100"
         >
           <option value="all">Semua Platform</option>
           <option value="instagram">Instagram</option>
@@ -701,7 +701,7 @@ onMounted(() => {
 
         <button
           @click="openCreatePillar"
-          class="flex items-center space-x-1.5 bg-blue-50 hover:bg-blue-100 dark:bg-blue-950/40 text-blue-700 dark:text-blue-300 py-2 px-3.5 rounded-lg font-semibold text-xs transition cursor-pointer"
+          class="flex items-center space-x-1.5 bg-blue-50 hover:bg-blue-100 dark:bg-blue-950/40 text-blue-700 dark:text-blue-300 py-2 px-3.5 rounded-lg font-semibold text-xs transition cursor-pointer dark:hover:bg-blue-950/60"
         >
           <Plus class="w-3.5 h-3.5" />
           <span>+ Tambah Content Pillar</span>
@@ -716,13 +716,13 @@ onMounted(() => {
             v-model="pillarSearch"
             type="text"
             placeholder="Cari nama pilar / kode / deskripsi..."
-            class="w-full bg-slate-50 dark:bg-slate-800/80 pl-8 pr-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 focus:outline-hidden text-xs"
+            class="w-full bg-slate-50 dark:bg-slate-800/80 pl-8 pr-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 focus:outline-hidden text-xs text-slate-800 dark:text-slate-100"
           />
         </div>
 
         <select
           v-model="pillarStatusFilter"
-          class="w-full sm:w-auto bg-slate-50 dark:bg-slate-800/80 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-xs"
+          class="w-full sm:w-auto bg-slate-50 dark:bg-slate-800/80 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-xs text-slate-800 dark:text-slate-100"
         >
           <option value="all">Semua Status ({{ pillars.length }})</option>
           <option value="active">Hanya Aktif</option>
@@ -732,7 +732,7 @@ onMounted(() => {
 
       <div class="overflow-x-auto">
         <table class="w-full text-left text-xs text-slate-600 dark:text-slate-300">
-          <thead class="bg-slate-50 dark:bg-slate-800 text-slate-500 font-semibold border-b border-slate-200 dark:border-slate-700">
+          <thead class="bg-slate-50 dark:bg-slate-800 text-slate-500 font-semibold border-b border-slate-200 dark:border-slate-700 dark:text-slate-400">
             <tr>
               <th class="p-3">Nama Pillar</th>
               <th class="p-3">Kode</th>
@@ -757,7 +757,7 @@ onMounted(() => {
                 {{ pil.target_quota }} konten
               </td>
               <td class="p-3 text-center">
-                <span class="inline-block w-4 h-4 rounded-full border border-slate-200 shadow-2xs" :style="{ backgroundColor: pil.color }"></span>
+                <span class="inline-block w-4 h-4 rounded-full border border-slate-200 shadow-2xs dark:border-slate-700/80" :style="{ backgroundColor: pil.color }"></span>
               </td>
               <td class="p-3 text-center">
                 <span
@@ -874,10 +874,10 @@ onMounted(() => {
             v-model="teamSearch"
             type="text"
             placeholder="Cari nama, email, username, no hp..."
-            class="w-full bg-slate-50 dark:bg-slate-800/80 pl-8 pr-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 focus:outline-hidden text-xs"
+            class="w-full bg-slate-50 dark:bg-slate-800/80 pl-8 pr-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 focus:outline-hidden text-xs text-slate-800 dark:text-slate-100"
           />
         </div>
-        <div class="text-xs text-slate-500">
+        <div class="text-xs text-slate-500 dark:text-slate-400">
           Total: <span class="font-semibold text-slate-800 dark:text-slate-200">{{ filteredTeam.length }}</span> anggota tim
         </div>
       </div>
@@ -889,7 +889,7 @@ onMounted(() => {
 
       <div v-else class="overflow-x-auto border border-slate-200/80 dark:border-slate-800 rounded-lg">
         <table class="w-full text-left text-xs text-slate-600 dark:text-slate-300">
-          <thead class="bg-slate-50 dark:bg-slate-800 text-slate-500 font-semibold border-b border-slate-200 dark:border-slate-700">
+          <thead class="bg-slate-50 dark:bg-slate-800 text-slate-500 font-semibold border-b border-slate-200 dark:border-slate-700 dark:text-slate-400">
             <tr>
               <th class="p-3">Anggota PIC Produksi</th>
               <th class="p-3">Username &amp; Role</th>
@@ -984,7 +984,7 @@ onMounted(() => {
               <h2 class="text-sm font-semibold text-slate-900 dark:text-white">
                 Tambah Anggota Tim Produksi (PIC)
               </h2>
-              <p class="text-xs text-slate-500">
+              <p class="text-xs text-slate-500 dark:text-slate-400">
                 Input nama desainer, video editor, atau tim kreatif internal
               </p>
             </div>
@@ -1079,7 +1079,7 @@ onMounted(() => {
               <h2 class="text-sm font-semibold text-slate-900 dark:text-white">
                 {{ isEditing ? 'Edit Akun & Konfigurasi Token' : 'Tambah Akun Sosial Media Baru' }}
               </h2>
-              <p class="text-xs text-slate-500">
+              <p class="text-xs text-slate-500 dark:text-slate-400">
                 Hubungkan akun platform resmi untuk pelacakan metrik insight di dashboard
               </p>
             </div>
@@ -1178,7 +1178,7 @@ onMounted(() => {
               <input
                 v-model="accountForm.is_active"
                 type="checkbox"
-                class="w-4 h-4 rounded text-rose-600 focus:ring-rose-500 border-slate-300 dark:border-slate-700"
+                class="w-4 h-4 rounded text-rose-600 focus:ring-rose-500 border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100"
               />
               <span class="text-xs font-semibold text-slate-700 dark:text-slate-300">
                 Aktifkan akun ini untuk pelacakan konten
@@ -1217,59 +1217,59 @@ onMounted(() => {
       <div class="bg-white dark:bg-slate-900 w-full max-w-md rounded-lg border border-slate-200 dark:border-slate-800 shadow-2xl p-6 space-y-4 text-xs animate-in fade-in zoom-in-95">
         <div class="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800">
           <div class="flex items-center space-x-2">
-            <div class="p-2 rounded-lg bg-blue-50 text-blue-600">
+            <div class="p-2 rounded-lg bg-blue-50 text-blue-600 dark:bg-blue-950/40">
               <Layers class="w-4 h-4" />
             </div>
             <div>
               <h2 class="text-sm font-semibold text-slate-900 dark:text-white">
                 {{ isEditingPillar ? 'Edit Content Pillar' : 'Tambah Content Pillar Baru' }}
               </h2>
-              <p class="text-[11px] text-slate-500">Konfigurasi kuota bulanan dan kategori konten pemasaran</p>
+              <p class="text-[11px] text-slate-500 dark:text-slate-400">Konfigurasi kuota bulanan dan kategori konten pemasaran</p>
             </div>
           </div>
-          <button @click="showPillarModal = false"><X class="w-4 h-4 text-slate-400 hover:text-slate-600" /></button>
+          <button @click="showPillarModal = false"><X class="w-4 h-4 text-slate-400 hover:text-slate-600 dark:hover:text-white" /></button>
         </div>
 
         <form @submit.prevent="savePillar" class="space-y-3">
           <div>
             <label class="block font-semibold text-slate-700 dark:text-slate-300 mb-1">Nama Pillar *</label>
-            <input v-model="pillarForm.name" type="text" placeholder="Mis. Edukasi Baja Ringan" required class="w-full bg-slate-50 dark:bg-slate-800 p-2.5 rounded-lg border text-xs focus:outline-none" />
+            <input v-model="pillarForm.name" type="text" placeholder="Mis. Edukasi Baja Ringan" required class="w-full bg-slate-50 dark:bg-slate-800 p-2.5 rounded-lg border text-xs focus:outline-none text-slate-800 dark:text-slate-100" />
           </div>
 
           <div class="grid grid-cols-2 gap-3">
             <div>
               <label class="block font-semibold text-slate-700 dark:text-slate-300 mb-1">Kode Singkatan *</label>
-              <input v-model="pillarForm.code" type="text" placeholder="EDU" required class="w-full bg-slate-50 dark:bg-slate-800 p-2.5 rounded-lg border text-xs font-mono uppercase focus:outline-none" />
+              <input v-model="pillarForm.code" type="text" placeholder="EDU" required class="w-full bg-slate-50 dark:bg-slate-800 p-2.5 rounded-lg border text-xs font-mono uppercase focus:outline-none text-slate-800 dark:text-slate-100" />
             </div>
 
             <div>
               <label class="block font-semibold text-slate-700 dark:text-slate-300 mb-1">Target Kuota / Bulan</label>
-              <input v-model.number="pillarForm.target_quota" type="number" min="1" required class="w-full bg-slate-50 dark:bg-slate-800 p-2.5 rounded-lg border text-xs font-semibold focus:outline-none" />
+              <input v-model.number="pillarForm.target_quota" type="number" min="1" required class="w-full bg-slate-50 dark:bg-slate-800 p-2.5 rounded-lg border text-xs font-semibold focus:outline-none text-slate-800 dark:text-slate-100" />
             </div>
           </div>
 
           <div>
             <label class="block font-semibold text-slate-700 dark:text-slate-300 mb-1">Warna Label</label>
             <div class="flex items-center space-x-2">
-              <input v-model="pillarForm.color" type="color" class="w-10 h-9 p-0.5 border rounded-lg cursor-pointer" />
-              <input v-model="pillarForm.color" type="text" class="flex-1 bg-slate-50 dark:bg-slate-800 p-2 rounded-lg border text-xs font-mono" />
+              <input v-model="pillarForm.color" type="color" class="w-10 h-9 p-0.5 border rounded-lg cursor-pointer bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100" />
+              <input v-model="pillarForm.color" type="text" class="flex-1 bg-slate-50 dark:bg-slate-800 p-2 rounded-lg border text-xs font-mono text-slate-800 dark:text-slate-100" />
             </div>
           </div>
 
           <div>
             <label class="block font-semibold text-slate-700 dark:text-slate-300 mb-1">Deskripsi Strategis</label>
-            <textarea v-model="pillarForm.description" rows="2" placeholder="Fokus konten, objektif, atau pedoman materi..." class="w-full bg-slate-50 dark:bg-slate-800 p-2 rounded-lg border text-xs focus:outline-none"></textarea>
+            <textarea v-model="pillarForm.description" rows="2" placeholder="Fokus konten, objektif, atau pedoman materi..." class="w-full bg-slate-50 dark:bg-slate-800 p-2 rounded-lg border text-xs focus:outline-none text-slate-800 dark:text-slate-100"></textarea>
           </div>
 
           <div>
             <label class="flex items-center space-x-2 cursor-pointer pt-1">
-              <input v-model="pillarForm.is_active" type="checkbox" class="w-4 h-4 rounded text-blue-600 focus:ring-blue-500" />
+              <input v-model="pillarForm.is_active" type="checkbox" class="w-4 h-4 rounded text-blue-600 focus:ring-blue-500 text-slate-800 dark:text-slate-100" />
               <span class="font-semibold text-slate-700 dark:text-slate-300">Pillar Aktif Digunakan</span>
             </label>
           </div>
 
           <div class="flex justify-end space-x-2 pt-3 border-t">
-            <button type="button" @click="showPillarModal = false" class="px-4 py-2 border rounded-lg text-slate-600 font-semibold">Batal</button>
+            <button type="button" @click="showPillarModal = false" class="px-4 py-2 border rounded-lg text-slate-600 font-semibold dark:text-slate-300">Batal</button>
             <button type="submit" :disabled="savingPillar" class="px-5 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg font-semibold shadow-xs">
               {{ savingPillar ? 'Menyimpan...' : 'Simpan Pillar' }}
             </button>

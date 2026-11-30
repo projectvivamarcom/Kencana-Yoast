@@ -244,7 +244,7 @@ function formatRupiah(val: number) {
           @click="() => { fetchVendors(); fetchCampaigns(); }"
           class="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-semibold text-slate-700 bg-white border border-slate-200 rounded-lg hover:bg-slate-50 transition shadow-xs cursor-pointer"
         >
-          <RotateCcw class="w-3.5 h-3.5 text-slate-500" />
+          <RotateCcw class="w-3.5 h-3.5 text-slate-500 dark:text-slate-400" />
           <span>Segarkan</span>
         </button>
       </template>
@@ -257,11 +257,11 @@ function formatRupiah(val: number) {
           <Building2 class="w-6 h-6" />
         </div>
         <div class="min-w-0 flex-1">
-          <p class="text-xs font-semibold uppercase tracking-wider text-slate-500 truncate">Total Vendor Media</p>
+          <p class="text-xs font-semibold uppercase tracking-wider text-slate-500 truncate dark:text-slate-400">Total Vendor Media</p>
           <h3 class="text-2xl font-semibold text-slate-900 dark:text-white tabular-nums tracking-tight">
             {{ masterStats.totalVendors }}
           </h3>
-          <p class="text-[11px] text-slate-500 mt-1">Rekanan Terdaftar</p>
+          <p class="text-[11px] text-slate-500 mt-1 dark:text-slate-400">Rekanan Terdaftar</p>
         </div>
       </div>
 
@@ -270,7 +270,7 @@ function formatRupiah(val: number) {
           <CheckCircle class="w-6 h-6" />
         </div>
         <div class="min-w-0 flex-1">
-          <p class="text-xs font-semibold uppercase tracking-wider text-slate-500 truncate">Vendor Aktif</p>
+          <p class="text-xs font-semibold uppercase tracking-wider text-slate-500 truncate dark:text-slate-400">Vendor Aktif</p>
           <h3 class="text-2xl font-semibold text-emerald-600 dark:text-emerald-400 tabular-nums tracking-tight">
             {{ masterStats.activeVendors }}
           </h3>
@@ -283,11 +283,11 @@ function formatRupiah(val: number) {
           <Flag class="w-6 h-6" />
         </div>
         <div class="min-w-0 flex-1">
-          <p class="text-xs font-semibold uppercase tracking-wider text-slate-500 truncate">Total Campaign</p>
+          <p class="text-xs font-semibold uppercase tracking-wider text-slate-500 truncate dark:text-slate-400">Total Campaign</p>
           <h3 class="text-2xl font-semibold text-slate-900 dark:text-white tabular-nums tracking-tight">
             {{ masterStats.totalCampaigns }}
           </h3>
-          <p class="text-[11px] text-slate-500 mt-1">Program Marketing Kencana</p>
+          <p class="text-[11px] text-slate-500 mt-1 dark:text-slate-400">Program Marketing Kencana</p>
         </div>
       </div>
 
@@ -296,11 +296,11 @@ function formatRupiah(val: number) {
           <Sparkles class="w-6 h-6" />
         </div>
         <div class="min-w-0 flex-1">
-          <p class="text-xs font-semibold uppercase tracking-wider text-slate-500 truncate">Campaign Berjalan</p>
+          <p class="text-xs font-semibold uppercase tracking-wider text-slate-500 truncate dark:text-slate-400">Campaign Berjalan</p>
           <h3 class="text-2xl font-semibold text-amber-600 dark:text-amber-400 tabular-nums tracking-tight">
             {{ masterStats.activeCampaigns }}
           </h3>
-          <p class="text-[11px] text-slate-500 mt-1">Status Sedang Berlangsung</p>
+          <p class="text-[11px] text-slate-500 mt-1 dark:text-slate-400">Status Sedang Berlangsung</p>
         </div>
       </div>
     </div>
@@ -337,11 +337,11 @@ function formatRupiah(val: number) {
               @keyup.enter="fetchVendors"
               type="text"
               placeholder="Cari nama vendor, PIC, telepon..."
-              class="w-full pl-9 pr-3.5 py-2 text-xs rounded-lg border border-slate-200 bg-slate-50/50 text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-1 focus:ring-red-600 transition"
+              class="w-full pl-9 pr-3.5 py-2 text-xs rounded-lg border border-slate-200 bg-slate-50/50 text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-1 focus:ring-red-600 transition dark:bg-slate-800/60 dark:border-slate-700 dark:text-slate-100 dark:placeholder-slate-500"
             />
           </div>
           <div class="flex items-center gap-2">
-            <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 bg-slate-50 px-2.5 py-1 rounded-lg border border-slate-200">
+            <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 bg-slate-50 px-2.5 py-1 rounded-lg border border-slate-200 dark:bg-slate-800/60 dark:border-slate-700/80 dark:text-slate-300">
               <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
               SLA Terverifikasi
             </span>
@@ -352,7 +352,7 @@ function formatRupiah(val: number) {
           <select
             v-model="selectedCategory"
             @change="fetchVendors"
-            class="px-3 py-1.5 text-xs rounded-lg border border-slate-200 bg-slate-50 text-slate-800 font-medium cursor-pointer focus:outline-none focus:ring-1 focus:ring-red-600"
+            class="px-3 py-1.5 text-xs rounded-lg border border-slate-200 bg-slate-50 text-slate-800 font-medium cursor-pointer focus:outline-none focus:ring-1 focus:ring-red-600 dark:bg-slate-800/60 dark:border-slate-700 dark:text-slate-100"
           >
             <option value="all">Semua Kategori Media</option>
             <option value="ooh">OOH Billboard</option>
@@ -364,7 +364,7 @@ function formatRupiah(val: number) {
           </select>
           <button
             @click="fetchVendors"
-            class="px-3 py-1.5 text-xs font-semibold text-slate-700 bg-white border border-slate-200 rounded-lg hover:bg-slate-50 transition shadow-xs cursor-pointer"
+            class="px-3 py-1.5 text-xs font-semibold text-slate-700 bg-white border border-slate-200 rounded-lg hover:bg-slate-50 transition shadow-xs cursor-pointer dark:bg-slate-900 dark:hover:bg-slate-800 dark:border-slate-700/80 dark:text-slate-300"
           >
             Terapkan
           </button>
@@ -379,7 +379,7 @@ function formatRupiah(val: number) {
             </div>
             <div>
               <h2 class="text-sm font-semibold text-slate-900 dark:text-white">Daftar Vendor Rekanan Media</h2>
-              <p class="text-xs text-slate-500">Master vendor OOH, TV, Radio, Portal, PNT, dan agensi</p>
+              <p class="text-xs text-slate-500 dark:text-slate-400">Master vendor OOH, TV, Radio, Portal, PNT, dan agensi</p>
             </div>
           </div>
         </div>
@@ -463,7 +463,7 @@ function formatRupiah(val: number) {
             </div>
             <div>
               <h2 class="text-sm font-semibold text-slate-900 dark:text-white">Daftar Campaign Marketing Kencana</h2>
-              <p class="text-xs text-slate-500">Program kampanye, sasaran komunikasi, dan alokasi pagu</p>
+              <p class="text-xs text-slate-500 dark:text-slate-400">Program kampanye, sasaran komunikasi, dan alokasi pagu</p>
             </div>
           </div>
         </div>
@@ -535,7 +535,7 @@ function formatRupiah(val: number) {
           <h2 class="text-sm font-semibold text-slate-900 dark:text-white uppercase tracking-wider">
             {{ isEditingVendor ? 'Edit Vendor Media' : 'Tambah Vendor Rekanan Baru' }}
           </h2>
-          <button @click="showVendorModal = false" class="text-slate-400 hover:text-slate-600">
+          <button @click="showVendorModal = false" class="text-slate-400 hover:text-slate-600 dark:hover:text-white">
             <X class="w-4 h-4" />
           </button>
         </div>
@@ -588,12 +588,12 @@ function formatRupiah(val: number) {
           </div>
 
           <div class="flex items-center gap-2 pt-1">
-            <input v-model="vendorForm.is_active" type="checkbox" id="vendorActive" class="rounded border-slate-300 text-[#C8102E]" />
+            <input v-model="vendorForm.is_active" type="checkbox" id="vendorActive" class="rounded border-slate-300 text-[#C8102E] bg-white dark:bg-slate-800 dark:border-slate-700 text-slate-800 dark:text-slate-100" />
             <label for="vendorActive" class="text-xs font-medium text-slate-700 dark:text-slate-300">Status Vendor Aktif & Dapat Digunakan</label>
           </div>
 
           <div class="flex justify-end gap-2 pt-3 border-t border-slate-200 dark:border-slate-800">
-            <button type="button" @click="showVendorModal = false" class="px-3.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-50 text-xs font-medium">
+            <button type="button" @click="showVendorModal = false" class="px-3.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-50 text-xs font-medium dark:hover:bg-slate-800">
               Batal
             </button>
             <button type="submit" :disabled="savingVendor" class="px-4 py-1.5 rounded-lg bg-[#C8102E] hover:bg-red-700 text-white font-medium text-xs disabled:opacity-50 shadow-2xs">
@@ -611,7 +611,7 @@ function formatRupiah(val: number) {
           <h2 class="text-sm font-semibold text-slate-900 dark:text-white uppercase tracking-wider">
             {{ isEditingCampaign ? 'Edit Master Campaign' : 'Tambah Campaign Baru' }}
           </h2>
-          <button @click="showCampaignModal = false" class="text-slate-400 hover:text-slate-600">
+          <button @click="showCampaignModal = false" class="text-slate-400 hover:text-slate-600 dark:hover:text-white">
             <X class="w-4 h-4" />
           </button>
         </div>
@@ -649,7 +649,7 @@ function formatRupiah(val: number) {
           </div>
 
           <div class="flex justify-end gap-2 pt-3 border-t border-slate-200 dark:border-slate-800">
-            <button type="button" @click="showCampaignModal = false" class="px-3.5 py-1.5 text-xs font-medium rounded-lg border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-50">
+            <button type="button" @click="showCampaignModal = false" class="px-3.5 py-1.5 text-xs font-medium rounded-lg border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800">
               Batal
             </button>
             <button type="submit" :disabled="savingCampaign" class="px-4 py-1.5 text-xs font-medium rounded-lg bg-[#C8102E] hover:bg-red-700 text-white disabled:opacity-50 shadow-2xs">

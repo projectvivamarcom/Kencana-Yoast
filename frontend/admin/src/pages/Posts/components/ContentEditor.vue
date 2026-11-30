@@ -1972,7 +1972,7 @@ const cleanHtmlFormatting = () => {
     <!-- Permalink (Slug) row -->
     <div class="flex items-center flex-wrap gap-1 text-xs text-wp-textMuted dark:text-slate-400 bg-gray-50/80 dark:bg-slate-800/60 px-3 py-1.5 rounded border border-gray-200 dark:border-slate-700">
       <span class="font-semibold text-gray-700 dark:text-slate-300">Permalink:</span>
-      <span class="text-gray-500">/articles/</span>
+      <span class="text-gray-500 dark:text-slate-400">/articles/</span>
 
       <!-- Display or Edit mode for slug -->
       <template v-if="!isEditingSlug">
@@ -1993,7 +1993,7 @@ const cleanHtmlFormatting = () => {
             type="text"
             v-model="tempSlug"
             @keyup.enter="saveSlug"
-            class="text-xs px-2 py-0.5 border border-wp-blue rounded focus:outline-none"
+            class="text-xs px-2 py-0.5 border border-wp-blue rounded focus:outline-none bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100"
           />
           <button @click="saveSlug" class="wp-btn-primary py-0.5 px-2 text-[11px]">
             OK
@@ -2316,7 +2316,7 @@ const cleanHtmlFormatting = () => {
                 <span class="font-semibold text-xs leading-none">A</span>
                 <span class="w-3.5 h-1 rounded-xs mt-0.5" :style="{ backgroundColor: selectedColor }"></span>
               </div>
-              <span class="text-[8px] text-gray-500">▼</span>
+              <span class="text-[8px] text-gray-500 dark:text-slate-400">▼</span>
             </button>
 
             <!-- Color Palette Dropdown -->
@@ -2350,7 +2350,7 @@ const cleanHtmlFormatting = () => {
                 <Highlighter class="w-3.5 h-3.5 text-gray-700 dark:text-slate-300" />
                 <span class="w-3.5 h-1 rounded-xs mt-0.5" :style="{ backgroundColor: selectedHighlightColor === 'transparent' ? '#cbd5e1' : selectedHighlightColor }"></span>
               </div>
-              <span class="text-[8px] text-gray-500">▼</span>
+              <span class="text-[8px] text-gray-500 dark:text-slate-400">▼</span>
             </button>
 
             <!-- Highlight Palette Dropdown -->
@@ -2400,7 +2400,7 @@ const cleanHtmlFormatting = () => {
             :class="pasteAsPlainText ? 'bg-blue-100 border-blue-400 text-blue-800' : 'border-transparent hover:bg-gray-200'"
           >
             <ClipboardPaste class="w-4 h-4" />
-            <span class="absolute text-[7px] font-semibold top-2 left-3 bg-white px-0.5 rounded text-gray-900 leading-none">T</span>
+            <span class="absolute text-[7px] font-semibold top-2 left-3 bg-white px-0.5 rounded text-gray-900 leading-none dark:bg-slate-900 dark:text-white">T</span>
           </button>
 
           <!-- 5. Clear Formatting (Eraser) -->
@@ -2409,9 +2409,9 @@ const cleanHtmlFormatting = () => {
             @mousedown.prevent
             @click="handleClearFormatting"
             title="Clear formatting"
-            class="w-7 h-7 flex items-center justify-center rounded hover:bg-gray-200 transition-colors"
+            class="w-7 h-7 flex items-center justify-center rounded hover:bg-gray-200 transition-colors dark:hover:bg-slate-700"
           >
-            <Eraser class="w-4 h-4 text-gray-700" />
+            <Eraser class="w-4 h-4 text-gray-700 dark:text-slate-300" />
           </button>
 
           <!-- 6. Special Character (Ω) -->
@@ -2420,7 +2420,7 @@ const cleanHtmlFormatting = () => {
               type="button"
               @click="showSpecialChars = !showSpecialChars"
               title="Special character"
-              class="w-7 h-7 flex items-center justify-center rounded hover:bg-gray-200 transition-colors"
+              class="w-7 h-7 flex items-center justify-center rounded hover:bg-gray-200 transition-colors dark:hover:bg-slate-700"
             >
               <span class="font-serif font-semibold text-sm leading-none">Ω</span>
             </button>
@@ -2428,7 +2428,7 @@ const cleanHtmlFormatting = () => {
             <!-- Special Characters Popover -->
             <div
               v-if="showSpecialChars"
-              class="absolute top-8 left-0 z-40 bg-white border border-gray-300 rounded shadow-xl p-2 w-56 grid grid-cols-8 gap-1 text-center select-none"
+              class="absolute top-8 left-0 z-40 bg-white border border-gray-300 rounded shadow-xl p-2 w-56 grid grid-cols-8 gap-1 text-center select-none dark:bg-slate-900 dark:border-slate-700/80"
               @click.stop
             >
               <button
@@ -2436,7 +2436,7 @@ const cleanHtmlFormatting = () => {
                 :key="char"
                 type="button"
                 @click="insertSpecialChar(char)"
-                class="w-6 h-6 flex items-center justify-center text-xs rounded hover:bg-blue-100 hover:text-blue-900 transition-colors font-medium"
+                class="w-6 h-6 flex items-center justify-center text-xs rounded hover:bg-blue-100 hover:text-blue-900 transition-colors font-medium dark:hover:bg-blue-950/60"
               >
                 {{ char }}
               </button>
@@ -2449,7 +2449,7 @@ const cleanHtmlFormatting = () => {
             @mousedown.prevent
             @click="handleOutdent"
             title="Decrease indent"
-            class="w-7 h-7 flex items-center justify-center rounded hover:bg-gray-200 transition-colors"
+            class="w-7 h-7 flex items-center justify-center rounded hover:bg-gray-200 transition-colors dark:hover:bg-slate-700"
           >
             <Outdent class="w-4 h-4" />
           </button>
@@ -2460,7 +2460,7 @@ const cleanHtmlFormatting = () => {
             @mousedown.prevent
             @click="handleIndent"
             title="Increase indent"
-            class="w-7 h-7 flex items-center justify-center rounded hover:bg-gray-200 transition-colors"
+            class="w-7 h-7 flex items-center justify-center rounded hover:bg-gray-200 transition-colors dark:hover:bg-slate-700"
           >
             <Indent class="w-4 h-4" />
           </button>
@@ -2471,7 +2471,7 @@ const cleanHtmlFormatting = () => {
             @mousedown.prevent
             @click="handleUndo"
             title="Undo (Ctrl+Z)"
-            class="w-7 h-7 flex items-center justify-center rounded hover:bg-gray-200 transition-colors"
+            class="w-7 h-7 flex items-center justify-center rounded hover:bg-gray-200 transition-colors dark:hover:bg-slate-700"
           >
             <Undo2 class="w-4 h-4" />
           </button>
@@ -2482,7 +2482,7 @@ const cleanHtmlFormatting = () => {
             @mousedown.prevent
             @click="handleRedo"
             title="Redo (Ctrl+Y)"
-            class="w-7 h-7 flex items-center justify-center rounded hover:bg-gray-200 transition-colors"
+            class="w-7 h-7 flex items-center justify-center rounded hover:bg-gray-200 transition-colors dark:hover:bg-slate-700"
           >
             <Redo2 class="w-4 h-4" />
           </button>
@@ -2492,7 +2492,7 @@ const cleanHtmlFormatting = () => {
             type="button"
             @click="showHelpModal = true"
             title="Keyboard Shortcuts (Shift+Alt+H)"
-            class="w-7 h-7 flex items-center justify-center rounded hover:bg-gray-200 transition-colors text-gray-500 hover:text-gray-900"
+            class="w-7 h-7 flex items-center justify-center rounded hover:bg-gray-200 transition-colors text-gray-500 hover:text-gray-900 dark:hover:bg-slate-700 dark:text-slate-400 dark:hover:text-white"
           >
             <HelpCircle class="w-4 h-4" />
           </button>
@@ -2504,7 +2504,7 @@ const cleanHtmlFormatting = () => {
             type="button"
             @click="cleanHtmlFormatting"
             title="Rapikan HTML (Hapus tag span sampah bawaan Elementor/WP)"
-            class="p-1 rounded text-amber-600 hover:bg-amber-100 flex items-center space-x-1 text-xs px-1.5 ml-auto"
+            class="p-1 rounded text-amber-600 hover:bg-amber-100 flex items-center space-x-1 text-xs px-1.5 ml-auto dark:hover:bg-amber-950/60"
           >
             <Sparkles class="w-3.5 h-3.5" />
             <span class="text-[11px] font-medium hidden sm:inline">Rapikan HTML</span>
@@ -2537,7 +2537,7 @@ const cleanHtmlFormatting = () => {
         <!-- ==================================================== -->
         <div
           v-if="inlineLinkMode === 'input' && inlineLinkPos && mode === 'visual'"
-          class="wp-inline-link-popup absolute z-30 bg-white border border-[#ccd0d4] rounded shadow-md p-2.5 flex flex-col gap-1.5 animate-in fade-in zoom-in-95 duration-100"
+          class="wp-inline-link-popup absolute z-30 bg-white border border-[#ccd0d4] rounded shadow-md p-2.5 flex flex-col gap-1.5 animate-in fade-in zoom-in-95 duration-100 dark:bg-slate-900"
           :style="{
             top: inlineLinkPos.top + 'px',
             left: inlineLinkPos.left + 'px',
@@ -2547,7 +2547,7 @@ const cleanHtmlFormatting = () => {
         >
           <!-- Upward pointing beak / arrow pointing to the highlighted word -->
           <div
-            class="wplink-arrow absolute -top-[6px] w-2.5 h-2.5 bg-white border-t border-l border-[#ccd0d4] transform rotate-45 pointer-events-none"
+            class="wplink-arrow absolute -top-[6px] w-2.5 h-2.5 bg-white border-t border-l border-[#ccd0d4] transform rotate-45 pointer-events-none dark:bg-slate-900"
             :style="{ left: (inlineLinkArrowPos || 24) + 'px' }"
           ></div>
 
@@ -2564,7 +2564,7 @@ const cleanHtmlFormatting = () => {
               @keydown.enter.prevent="applyInlineLink"
               @keydown.esc="closeInlineLink"
               type="text"
-              class="flex-1 text-[13px] px-2.5 py-1 bg-white border border-[#2271b1] ring-1 ring-[#2271b1] rounded text-[#2c3338] focus:outline-none h-7"
+              class="flex-1 text-[13px] px-2.5 py-1 bg-white border border-[#2271b1] ring-1 ring-[#2271b1] rounded text-[#2c3338] focus:outline-none h-7 dark:bg-slate-800 dark:text-slate-100 text-slate-800 dark:text-slate-100"
             />
 
             <button
@@ -2582,7 +2582,7 @@ const cleanHtmlFormatting = () => {
               @mousedown.prevent
               @click.stop="openLinkModalFromInline"
               title="Link options"
-              class="w-7 h-7 flex items-center justify-center text-[#50575e] hover:text-[#135e96] hover:bg-gray-100 rounded transition-colors shrink-0 cursor-pointer"
+              class="w-7 h-7 flex items-center justify-center text-[#50575e] hover:text-[#135e96] hover:bg-gray-100 rounded transition-colors shrink-0 cursor-pointer dark:hover:bg-slate-800 dark:text-slate-300"
             >
               <Settings class="w-4 h-4" />
             </button>
@@ -2594,7 +2594,7 @@ const cleanHtmlFormatting = () => {
         <!-- ==================================================== -->
         <div
           v-if="inlineLinkMode === 'preview' && inlineLinkPos && mode === 'visual'"
-          class="wp-inline-link-popup absolute z-30 bg-white border border-[#ccd0d4] rounded shadow-md px-3 py-1.5 flex items-center space-x-2 text-xs select-none animate-in fade-in zoom-in-95 duration-100"
+          class="wp-inline-link-popup absolute z-30 bg-white border border-[#ccd0d4] rounded shadow-md px-3 py-1.5 flex items-center space-x-2 text-xs select-none animate-in fade-in zoom-in-95 duration-100 dark:bg-slate-900"
           :style="{
             top: inlineLinkPos.top + 'px',
             left: inlineLinkPos.left + 'px'
@@ -2603,7 +2603,7 @@ const cleanHtmlFormatting = () => {
         >
           <!-- Upward pointing beak / arrow pointing to the active link -->
           <div
-            class="wplink-arrow absolute -top-[6px] w-2.5 h-2.5 bg-white border-t border-l border-[#ccd0d4] transform rotate-45 pointer-events-none"
+            class="wplink-arrow absolute -top-[6px] w-2.5 h-2.5 bg-white border-t border-l border-[#ccd0d4] transform rotate-45 pointer-events-none dark:bg-slate-900"
             :style="{ left: (inlineLinkArrowPos || 24) + 'px' }"
           ></div>
 
@@ -2618,13 +2618,13 @@ const cleanHtmlFormatting = () => {
             <ExternalLink class="w-3 h-3 inline-block shrink-0 opacity-70" />
           </a>
 
-          <div class="h-3.5 w-[1px] bg-gray-200 mx-0.5"></div>
+          <div class="h-3.5 w-[1px] bg-gray-200 mx-0.5 dark:bg-slate-700"></div>
 
           <button
             type="button"
             @click="startEditingInlineLink"
             title="Edit link"
-            class="text-[#50575e] hover:text-[#135e96] p-1 rounded hover:bg-gray-100 transition-colors"
+            class="text-[#50575e] hover:text-[#135e96] p-1 rounded hover:bg-gray-100 transition-colors dark:hover:bg-slate-800 dark:text-slate-300"
           >
             <Pencil class="w-3.5 h-3.5" />
           </button>
@@ -2633,7 +2633,7 @@ const cleanHtmlFormatting = () => {
             type="button"
             @click="removeActiveLink"
             title="Remove link (Shift+Alt+S)"
-            class="text-[#50575e] hover:text-red-600 p-1 rounded hover:bg-gray-100 transition-colors"
+            class="text-[#50575e] hover:text-red-600 p-1 rounded hover:bg-gray-100 transition-colors dark:hover:bg-slate-800 dark:text-slate-300"
           >
             <Link2Off class="w-3.5 h-3.5" />
           </button>
@@ -2742,25 +2742,25 @@ const cleanHtmlFormatting = () => {
           <div 
             @mousedown="startResize($event, 'nw')"
             title="Tarik untuk mengubah ukuran"
-            class="absolute -top-2 -left-2 w-4 h-4 bg-white border-2 border-[#2271b1] rounded-xs pointer-events-auto cursor-nwse-resize shadow-md hover:scale-125 transition-transform"
+            class="absolute -top-2 -left-2 w-4 h-4 bg-white border-2 border-[#2271b1] rounded-xs pointer-events-auto cursor-nwse-resize shadow-md hover:scale-125 transition-transform dark:bg-slate-900"
           ></div>
 
           <div 
             @mousedown="startResize($event, 'ne')"
             title="Tarik untuk mengubah ukuran"
-            class="absolute -top-2 -right-2 w-4 h-4 bg-white border-2 border-[#2271b1] rounded-xs pointer-events-auto cursor-nesw-resize shadow-md hover:scale-125 transition-transform"
+            class="absolute -top-2 -right-2 w-4 h-4 bg-white border-2 border-[#2271b1] rounded-xs pointer-events-auto cursor-nesw-resize shadow-md hover:scale-125 transition-transform dark:bg-slate-900"
           ></div>
 
           <div 
             @mousedown="startResize($event, 'sw')"
             title="Tarik untuk mengubah ukuran"
-            class="absolute -bottom-2 -left-2 w-4 h-4 bg-white border-2 border-[#2271b1] rounded-xs pointer-events-auto cursor-nesw-resize shadow-md hover:scale-125 transition-transform"
+            class="absolute -bottom-2 -left-2 w-4 h-4 bg-white border-2 border-[#2271b1] rounded-xs pointer-events-auto cursor-nesw-resize shadow-md hover:scale-125 transition-transform dark:bg-slate-900"
           ></div>
 
           <div 
             @mousedown="startResize($event, 'se')"
             title="Tarik untuk mengubah ukuran"
-            class="absolute -bottom-2 -right-2 w-4 h-4 bg-white border-2 border-[#2271b1] rounded-xs pointer-events-auto cursor-nwse-resize shadow-md hover:scale-125 transition-transform ring-2 ring-blue-400/50"
+            class="absolute -bottom-2 -right-2 w-4 h-4 bg-white border-2 border-[#2271b1] rounded-xs pointer-events-auto cursor-nwse-resize shadow-md hover:scale-125 transition-transform ring-2 ring-blue-400/50 dark:bg-slate-900"
           ></div>
         </div>
 
@@ -2782,8 +2782,8 @@ const cleanHtmlFormatting = () => {
           <span>Word count: <strong class="text-gray-800 dark:text-slate-200 font-semibold">{{ wordCount }}</strong></span>
           <span>Characters: <strong class="text-gray-800 dark:text-slate-200 font-semibold">{{ charCount }}</strong></span>
         </div>
-        <div class="text-gray-500 font-medium">
-          Reading time: <strong class="text-gray-700">{{ readingTime }}</strong>
+        <div class="text-gray-500 font-medium dark:text-slate-400">
+          Reading time: <strong class="text-gray-700 dark:text-slate-300">{{ readingTime }}</strong>
         </div>
       </div>
     </div>
@@ -2802,35 +2802,35 @@ const cleanHtmlFormatting = () => {
           <button 
             type="button"
             @click="showLinkModal = false" 
-            class="text-gray-400 hover:text-gray-700 p-1 rounded transition-colors"
+            class="text-gray-400 hover:text-gray-700 p-1 rounded transition-colors dark:hover:text-white"
           >
             <X class="w-4 h-4" />
           </button>
         </div>
 
         <div class="p-5 space-y-4 text-xs">
-          <div class="text-gray-600 font-medium">Enter the destination URL</div>
+          <div class="text-gray-600 font-medium dark:text-slate-300">Enter the destination URL</div>
 
           <div class="grid grid-cols-4 items-center gap-3">
-            <label class="col-span-1 text-right font-medium text-gray-600">URL</label>
+            <label class="col-span-1 text-right font-medium text-gray-600 dark:text-slate-300">URL</label>
             <div class="col-span-3">
               <input
                 v-model="linkModalData.url"
                 type="text"
                 placeholder="https://"
-                class="w-full text-xs px-2.5 py-1.5 bg-white border border-gray-300 rounded focus:outline-none focus:border-wp-blue"
+                class="w-full text-xs px-2.5 py-1.5 bg-white border border-gray-300 rounded focus:outline-none focus:border-wp-blue dark:bg-slate-800 dark:border-slate-700 text-slate-800 dark:text-slate-100"
               />
             </div>
           </div>
 
           <div class="grid grid-cols-4 items-center gap-3">
-            <label class="col-span-1 text-right font-medium text-gray-600">Link Text</label>
+            <label class="col-span-1 text-right font-medium text-gray-600 dark:text-slate-300">Link Text</label>
             <div class="col-span-3">
               <input
                 v-model="linkModalData.text"
                 type="text"
                 placeholder="material rangka atap"
-                class="w-full text-xs px-2.5 py-1.5 bg-white border border-gray-300 rounded focus:outline-none focus:border-wp-blue"
+                class="w-full text-xs px-2.5 py-1.5 bg-white border border-gray-300 rounded focus:outline-none focus:border-wp-blue dark:bg-slate-800 dark:border-slate-700 text-slate-800 dark:text-slate-100"
               />
             </div>
           </div>
@@ -2838,42 +2838,42 @@ const cleanHtmlFormatting = () => {
           <div class="grid grid-cols-4 items-center gap-3">
             <div class="col-span-1"></div>
             <div class="col-span-3">
-              <label class="inline-flex items-center space-x-2 text-gray-700 cursor-pointer">
+              <label class="inline-flex items-center space-x-2 text-gray-700 cursor-pointer dark:text-slate-300">
                 <input
                   v-model="linkModalData.openInNewTab"
                   type="checkbox"
-                  class="rounded border-gray-300 text-wp-blue focus:ring-wp-blue w-3.5 h-3.5"
+                  class="rounded border-gray-300 text-wp-blue focus:ring-wp-blue w-3.5 h-3.5 bg-white dark:bg-slate-800 dark:border-slate-700 text-slate-800 dark:text-slate-100"
                 />
                 <span class="text-xs">Open link in a new tab</span>
               </label>
             </div>
           </div>
 
-          <div class="pt-3 border-t border-gray-200">
-            <div class="font-medium text-gray-700 mb-2">Or link to existing content</div>
+          <div class="pt-3 border-t border-gray-200 dark:border-slate-700/80">
+            <div class="font-medium text-gray-700 mb-2 dark:text-slate-300">Or link to existing content</div>
 
             <div class="grid grid-cols-4 items-center gap-3 mb-2.5">
-              <label class="col-span-1 text-right font-medium text-gray-600">Search</label>
+              <label class="col-span-1 text-right font-medium text-gray-600 dark:text-slate-300">Search</label>
               <div class="col-span-3 relative">
                 <input
                   v-model="linkSearchQuery"
                   type="text"
                   placeholder="Search articles..."
-                  class="w-full text-xs px-2.5 py-1.5 pr-8 bg-white border border-gray-300 rounded focus:outline-none focus:border-wp-blue"
+                  class="w-full text-xs px-2.5 py-1.5 pr-8 bg-white border border-gray-300 rounded focus:outline-none focus:border-wp-blue dark:bg-slate-800 dark:border-slate-700 text-slate-800 dark:text-slate-100"
                 />
                 <Search class="w-3.5 h-3.5 text-gray-400 absolute right-2.5 top-2.5 pointer-events-none" />
               </div>
             </div>
 
-            <div class="border border-gray-300 rounded max-h-48 overflow-y-auto divide-y divide-gray-100 bg-white shadow-inner">
+            <div class="border border-gray-300 rounded max-h-48 overflow-y-auto divide-y divide-gray-100 bg-white shadow-inner dark:bg-slate-900 dark:border-slate-700/80 dark:divide-slate-800">
               <div
                 v-for="p in filteredExistingPosts"
                 :key="p.id"
                 @click="selectExistingPost(p)"
-                class="p-2 text-xs hover:bg-blue-50 cursor-pointer flex items-center justify-between transition-colors"
+                class="p-2 text-xs hover:bg-blue-50 cursor-pointer flex items-center justify-between transition-colors dark:hover:bg-blue-950/60"
                 :class="{ 'bg-blue-100/70 font-semibold text-blue-950': linkModalData.url.includes(p.slug) }"
               >
-                <span class="truncate pr-2 text-gray-800">{{ p.title }}</span>
+                <span class="truncate pr-2 text-gray-800 dark:text-slate-100">{{ p.title }}</span>
                 <span class="text-[10px] text-gray-400 shrink-0 font-mono">{{ (p.date || '').split(' at')[0] }}</span>
               </div>
               <div v-if="filteredExistingPosts.length === 0" class="p-3 text-center text-gray-400 text-xs italic">
@@ -2910,16 +2910,16 @@ const cleanHtmlFormatting = () => {
       class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-xs select-none"
       @click.self="showHelpModal = false"
     >
-      <div class="bg-white rounded-md shadow-2xl max-w-md w-full overflow-hidden border border-gray-300 animate-in fade-in zoom-in-95 duration-150">
+      <div class="bg-white rounded-md shadow-2xl max-w-md w-full overflow-hidden border border-gray-300 animate-in fade-in zoom-in-95 duration-150 dark:bg-slate-900 dark:border-slate-700/80">
         <div class="bg-gray-100/80 dark:bg-slate-800/80 px-4 py-2.5 border-b border-gray-200 dark:border-slate-800 flex items-center justify-between">
-          <h3 class="font-semibold text-gray-800 text-sm flex items-center space-x-1.5">
+          <h3 class="font-semibold text-gray-800 text-sm flex items-center space-x-1.5 dark:text-slate-100">
             <HelpCircle class="w-4 h-4 text-wp-blue" />
             <span>Keyboard Shortcuts</span>
           </h3>
           <button 
             type="button"
             @click="showHelpModal = false" 
-            class="text-gray-400 hover:text-gray-700 p-1 rounded transition-colors"
+            class="text-gray-400 hover:text-gray-700 p-1 rounded transition-colors dark:hover:text-white"
           >
             <X class="w-4 h-4" />
           </button>
@@ -2927,63 +2927,63 @@ const cleanHtmlFormatting = () => {
 
         <div class="p-4 text-xs max-h-[70vh] overflow-y-auto space-y-3">
           <div>
-            <h4 class="font-semibold text-gray-700 mb-1.5 text-[11px] uppercase tracking-wider">Default Shortcuts</h4>
+            <h4 class="font-semibold text-gray-700 mb-1.5 text-[11px] uppercase tracking-wider dark:text-slate-300">Default Shortcuts</h4>
             <div class="space-y-1">
-              <div class="flex justify-between py-1 border-b border-gray-100">
-                <span class="text-gray-600">Bold</span>
-                <kbd class="px-1.5 py-0.5 bg-gray-100 border border-gray-300 rounded text-[11px] font-mono">Ctrl + B</kbd>
+              <div class="flex justify-between py-1 border-b border-gray-100 dark:border-slate-800">
+                <span class="text-gray-600 dark:text-slate-300">Bold</span>
+                <kbd class="px-1.5 py-0.5 bg-gray-100 border border-gray-300 rounded text-[11px] font-mono dark:bg-slate-800 dark:border-slate-700/80">Ctrl + B</kbd>
               </div>
-              <div class="flex justify-between py-1 border-b border-gray-100">
-                <span class="text-gray-600">Italic</span>
-                <kbd class="px-1.5 py-0.5 bg-gray-100 border border-gray-300 rounded text-[11px] font-mono">Ctrl + I</kbd>
+              <div class="flex justify-between py-1 border-b border-gray-100 dark:border-slate-800">
+                <span class="text-gray-600 dark:text-slate-300">Italic</span>
+                <kbd class="px-1.5 py-0.5 bg-gray-100 border border-gray-300 rounded text-[11px] font-mono dark:bg-slate-800 dark:border-slate-700/80">Ctrl + I</kbd>
               </div>
-              <div class="flex justify-between py-1 border-b border-gray-100">
-                <span class="text-gray-600">Underline</span>
-                <kbd class="px-1.5 py-0.5 bg-gray-100 border border-gray-300 rounded text-[11px] font-mono">Ctrl + U</kbd>
+              <div class="flex justify-between py-1 border-b border-gray-100 dark:border-slate-800">
+                <span class="text-gray-600 dark:text-slate-300">Underline</span>
+                <kbd class="px-1.5 py-0.5 bg-gray-100 border border-gray-300 rounded text-[11px] font-mono dark:bg-slate-800 dark:border-slate-700/80">Ctrl + U</kbd>
               </div>
-              <div class="flex justify-between py-1 border-b border-gray-100">
-                <span class="text-gray-600">Besarkan / Kecilkan Font</span>
-                <kbd class="px-1.5 py-0.5 bg-gray-100 border border-gray-300 rounded text-[11px] font-mono">Ctrl + ] / [</kbd>
+              <div class="flex justify-between py-1 border-b border-gray-100 dark:border-slate-800">
+                <span class="text-gray-600 dark:text-slate-300">Besarkan / Kecilkan Font</span>
+                <kbd class="px-1.5 py-0.5 bg-gray-100 border border-gray-300 rounded text-[11px] font-mono dark:bg-slate-800 dark:border-slate-700/80">Ctrl + ] / [</kbd>
               </div>
-              <div class="flex justify-between py-1 border-b border-gray-100">
-                <span class="text-gray-600">Insert/edit link</span>
-                <kbd class="px-1.5 py-0.5 bg-gray-100 border border-gray-300 rounded text-[11px] font-mono">Ctrl + K</kbd>
+              <div class="flex justify-between py-1 border-b border-gray-100 dark:border-slate-800">
+                <span class="text-gray-600 dark:text-slate-300">Insert/edit link</span>
+                <kbd class="px-1.5 py-0.5 bg-gray-100 border border-gray-300 rounded text-[11px] font-mono dark:bg-slate-800 dark:border-slate-700/80">Ctrl + K</kbd>
               </div>
-              <div class="flex justify-between py-1 border-b border-gray-100">
-                <span class="text-gray-600">Undo</span>
-                <kbd class="px-1.5 py-0.5 bg-gray-100 border border-gray-300 rounded text-[11px] font-mono">Ctrl + Z</kbd>
+              <div class="flex justify-between py-1 border-b border-gray-100 dark:border-slate-800">
+                <span class="text-gray-600 dark:text-slate-300">Undo</span>
+                <kbd class="px-1.5 py-0.5 bg-gray-100 border border-gray-300 rounded text-[11px] font-mono dark:bg-slate-800 dark:border-slate-700/80">Ctrl + Z</kbd>
               </div>
-              <div class="flex justify-between py-1 border-b border-gray-100">
-                <span class="text-gray-600">Redo</span>
-                <kbd class="px-1.5 py-0.5 bg-gray-100 border border-gray-300 rounded text-[11px] font-mono">Ctrl + Y</kbd>
+              <div class="flex justify-between py-1 border-b border-gray-100 dark:border-slate-800">
+                <span class="text-gray-600 dark:text-slate-300">Redo</span>
+                <kbd class="px-1.5 py-0.5 bg-gray-100 border border-gray-300 rounded text-[11px] font-mono dark:bg-slate-800 dark:border-slate-700/80">Ctrl + Y</kbd>
               </div>
             </div>
           </div>
 
           <div>
-            <h4 class="font-semibold text-gray-700 mb-1.5 text-[11px] uppercase tracking-wider">Headings & Formatting</h4>
+            <h4 class="font-semibold text-gray-700 mb-1.5 text-[11px] uppercase tracking-wider dark:text-slate-300">Headings & Formatting</h4>
             <div class="space-y-1">
-              <div class="flex justify-between py-1 border-b border-gray-100">
-                <span class="text-gray-600">Heading 1 to 6</span>
-                <kbd class="px-1.5 py-0.5 bg-gray-100 border border-gray-300 rounded text-[11px] font-mono">Shift + Alt + 1-6</kbd>
+              <div class="flex justify-between py-1 border-b border-gray-100 dark:border-slate-800">
+                <span class="text-gray-600 dark:text-slate-300">Heading 1 to 6</span>
+                <kbd class="px-1.5 py-0.5 bg-gray-100 border border-gray-300 rounded text-[11px] font-mono dark:bg-slate-800 dark:border-slate-700/80">Shift + Alt + 1-6</kbd>
               </div>
-              <div class="flex justify-between py-1 border-b border-gray-100">
-                <span class="text-gray-600">Paragraph</span>
-                <kbd class="px-1.5 py-0.5 bg-gray-100 border border-gray-300 rounded text-[11px] font-mono">Shift + Alt + 7</kbd>
+              <div class="flex justify-between py-1 border-b border-gray-100 dark:border-slate-800">
+                <span class="text-gray-600 dark:text-slate-300">Paragraph</span>
+                <kbd class="px-1.5 py-0.5 bg-gray-100 border border-gray-300 rounded text-[11px] font-mono dark:bg-slate-800 dark:border-slate-700/80">Shift + Alt + 7</kbd>
               </div>
-              <div class="flex justify-between py-1 border-b border-gray-100">
-                <span class="text-gray-600">Align Left / Center / Right</span>
-                <kbd class="px-1.5 py-0.5 bg-gray-100 border border-gray-300 rounded text-[11px] font-mono">Shift + Alt + L/C/R</kbd>
+              <div class="flex justify-between py-1 border-b border-gray-100 dark:border-slate-800">
+                <span class="text-gray-600 dark:text-slate-300">Align Left / Center / Right</span>
+                <kbd class="px-1.5 py-0.5 bg-gray-100 border border-gray-300 rounded text-[11px] font-mono dark:bg-slate-800 dark:border-slate-700/80">Shift + Alt + L/C/R</kbd>
               </div>
-              <div class="flex justify-between py-1 border-b border-gray-100">
-                <span class="text-gray-600">Toolbar Toggle</span>
-                <kbd class="px-1.5 py-0.5 bg-gray-100 border border-gray-300 rounded text-[11px] font-mono">Shift + Alt + Z</kbd>
+              <div class="flex justify-between py-1 border-b border-gray-100 dark:border-slate-800">
+                <span class="text-gray-600 dark:text-slate-300">Toolbar Toggle</span>
+                <kbd class="px-1.5 py-0.5 bg-gray-100 border border-gray-300 rounded text-[11px] font-mono dark:bg-slate-800 dark:border-slate-700/80">Shift + Alt + Z</kbd>
               </div>
             </div>
           </div>
         </div>
 
-        <div class="bg-gray-50 px-4 py-2.5 border-t border-gray-200 text-right">
+        <div class="bg-gray-50 px-4 py-2.5 border-t border-gray-200 text-right dark:bg-slate-800/60 dark:border-slate-700/80">
           <button
             type="button"
             @click="showHelpModal = false"

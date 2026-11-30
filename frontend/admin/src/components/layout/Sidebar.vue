@@ -224,7 +224,7 @@ const productsOpen = ref(true)
               optionLabel="label"
               optionValue="value"
               size="small"
-              class="w-full text-xs"
+              class="w-full text-xs text-slate-800 dark:text-slate-100"
               @update:modelValue="onModuleSelect"
             >
               <template #value="{ value }">
@@ -235,7 +235,7 @@ const productsOpen = ref(true)
               </template>
               <template #option="{ option }">
                 <div class="flex items-center gap-2 text-xs">
-                  <i :class="option.icon" class="text-slate-500 text-xs" />
+                  <i :class="option.icon" class="text-slate-500 text-xs dark:text-slate-400" />
                   <span>{{ option.label }}</span>
                 </div>
               </template>
@@ -257,7 +257,7 @@ const productsOpen = ref(true)
               <Megaphone v-else-if="activeModule === 'nmcc'" class="w-3.5 h-3.5 text-blue-600" />
             </div>
             <div v-else class="w-7 h-7 rounded-lg flex items-center justify-center bg-slate-100 dark:bg-slate-800" title="Website Admin">
-              <LayoutDashboard class="w-3.5 h-3.5 text-slate-500" />
+              <LayoutDashboard class="w-3.5 h-3.5 text-slate-500 dark:text-slate-400" />
             </div>
           </div>
         </template>

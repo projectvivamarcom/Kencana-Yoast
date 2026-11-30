@@ -298,7 +298,7 @@ function openPublicMican() {
                   />
                   <span
                     v-if="!(session.is_member ?? Boolean(session.user_email)) && session.city"
-                    class="text-[11px] text-slate-500 flex items-center gap-1"
+                    class="text-[11px] text-slate-500 flex items-center gap-1 dark:text-slate-400"
                   >
                     <i class="pi pi-map-marker text-[10px]" />
                     {{ session.city }}

@@ -420,7 +420,7 @@ function sendVoucherWA(pay: BudgetPayment) {
         <div>
           <div class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Total Kas Terbayar {{ selectedYear }}</div>
           <div class="text-2xl font-semibold text-emerald-600 dark:text-emerald-400 mt-0.5">{{ formatCurrency(totalPaid) }}</div>
-          <div class="text-[11px] text-slate-500 mt-1">Dasar Kas (Pembayaran Nyata)</div>
+          <div class="text-[11px] text-slate-500 mt-1 dark:text-slate-400">Dasar Kas (Pembayaran Nyata)</div>
         </div>
       </div>
 
@@ -431,7 +431,7 @@ function sendVoucherWA(pay: BudgetPayment) {
         <div>
           <div class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Transaksi Bayar</div>
           <div class="text-2xl font-semibold text-slate-900 dark:text-white mt-0.5">{{ payments.length }} <span class="text-xs font-normal text-slate-400">Transaksi</span></div>
-          <div class="text-[11px] text-slate-500 mt-1">Tercatat di sistem kas</div>
+          <div class="text-[11px] text-slate-500 mt-1 dark:text-slate-400">Tercatat di sistem kas</div>
         </div>
       </div>
 
@@ -444,7 +444,7 @@ function sendVoucherWA(pay: BudgetPayment) {
           <div class="text-2xl font-semibold text-rose-600 dark:text-rose-400 mt-0.5">
             {{ invoices.filter(i => i.status !== 'Paid').length }} <span class="text-xs font-normal text-slate-400">Invoice</span>
           </div>
-          <div class="text-[11px] text-slate-500 mt-1">Menunggu pelunasan kas</div>
+          <div class="text-[11px] text-slate-500 mt-1 dark:text-slate-400">Menunggu pelunasan kas</div>
         </div>
       </div>
     </div>
@@ -487,7 +487,7 @@ function sendVoucherWA(pay: BudgetPayment) {
           </div>
           <div>
             <h3 class="font-semibold text-sm text-slate-900 dark:text-white">Daftar Transaksi Pembayaran</h3>
-            <p class="text-xs text-slate-500">Pencatatan realisasi kas pembayaran vendor dan bukti transfer</p>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Pencatatan realisasi kas pembayaran vendor dan bukti transfer</p>
           </div>
         </div>
       </div>
@@ -520,7 +520,7 @@ function sendVoucherWA(pay: BudgetPayment) {
               </td>
               <td class="py-3 px-4">
                 <div class="font-semibold text-slate-900 dark:text-white">{{ pay.invoice?.invoice_number }}</div>
-                <div class="text-xs text-slate-500">{{ pay.invoice?.vendor_name }}</div>
+                <div class="text-xs text-slate-500 dark:text-slate-400">{{ pay.invoice?.vendor_name }}</div>
               </td>
               <td class="py-3 px-4">
                 <span class="px-2 py-0.5 text-xs font-semibold rounded-full bg-blue-100 text-blue-800 dark:bg-blue-950/50 dark:text-blue-300">
@@ -576,14 +576,14 @@ function sendVoucherWA(pay: BudgetPayment) {
                   </button>
                   <button
                     @click="viewDetail(pay)"
-                    class="p-1.5 text-slate-500 hover:text-slate-900 dark:hover:text-white rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+                    class="p-1.5 text-slate-500 hover:text-slate-900 dark:hover:text-white rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors dark:text-slate-400"
                     title="Detail Pembayaran"
                   >
                     <Eye class="w-4 h-4" />
                   </button>
                   <button
                     @click="openModal(pay)"
-                    class="p-1.5 text-slate-500 hover:text-slate-900 dark:hover:text-white rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+                    class="p-1.5 text-slate-500 hover:text-slate-900 dark:hover:text-white rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors dark:text-slate-400"
                     title="Edit Pembayaran"
                   >
                     <Edit2 class="w-4 h-4" />
@@ -617,7 +617,7 @@ function sendVoucherWA(pay: BudgetPayment) {
           <button
             @click="prevPage"
             :disabled="currentPage === 1"
-            class="px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 disabled:opacity-40 hover:bg-slate-50 transition flex items-center gap-1 cursor-pointer disabled:cursor-not-allowed"
+            class="px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 disabled:opacity-40 hover:bg-slate-50 transition flex items-center gap-1 cursor-pointer disabled:cursor-not-allowed dark:hover:bg-slate-800"
           >
             <ChevronLeft class="w-3.5 h-3.5" />
             <span>Sebelumnya</span>
@@ -630,7 +630,7 @@ function sendVoucherWA(pay: BudgetPayment) {
           <button
             @click="nextPage"
             :disabled="currentPage === totalPages"
-            class="px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 disabled:opacity-40 hover:bg-slate-50 transition flex items-center gap-1 cursor-pointer disabled:cursor-not-allowed"
+            class="px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 disabled:opacity-40 hover:bg-slate-50 transition flex items-center gap-1 cursor-pointer disabled:cursor-not-allowed dark:hover:bg-slate-800"
           >
             <span>Selanjutnya</span>
             <ChevronRight class="w-3.5 h-3.5" />
@@ -671,15 +671,15 @@ function sendVoucherWA(pay: BudgetPayment) {
           <!-- Preview Info Invoice -->
           <div v-if="selectedInvoiceInfo" class="p-3 bg-slate-50 dark:bg-slate-800/60 rounded-lg border border-slate-200 dark:border-slate-700 text-xs space-y-1">
             <div class="flex justify-between">
-              <span class="text-slate-500">Total Tagihan Bersih:</span>
+              <span class="text-slate-500 dark:text-slate-400">Total Tagihan Bersih:</span>
               <span class="font-semibold text-slate-900 dark:text-white">{{ formatCurrency(selectedInvoiceInfo.bill_amount) }}</span>
             </div>
             <div class="flex justify-between">
-              <span class="text-slate-500">Sudah Pernah Dibayar:</span>
+              <span class="text-slate-500 dark:text-slate-400">Sudah Pernah Dibayar:</span>
               <span class="font-medium text-emerald-600">{{ formatCurrency(selectedInvoiceInfo.paid_amount) }}</span>
             </div>
             <div class="flex justify-between pt-1 border-t border-slate-200 dark:border-slate-700">
-              <span class="text-slate-700 font-semibold">Sisa Tagihan yang Harus Dilunasi:</span>
+              <span class="text-slate-700 font-semibold dark:text-slate-300">Sisa Tagihan yang Harus Dilunasi:</span>
               <span class="font-semibold text-rose-600">
                 {{ formatCurrency(selectedInvoiceInfo.remaining_due ?? (selectedInvoiceInfo.bill_amount - selectedInvoiceInfo.paid_amount)) }}
               </span>
@@ -801,7 +801,7 @@ function sendVoucherWA(pay: BudgetPayment) {
             <button
               type="button"
               @click="showModal = false"
-              class="px-4 py-2 text-sm font-medium rounded-lg border border-slate-200 dark:border-slate-700 text-slate-600 hover:bg-slate-50 transition-colors"
+              class="px-4 py-2 text-sm font-medium rounded-lg border border-slate-200 dark:border-slate-700 text-slate-600 hover:bg-slate-50 transition-colors dark:hover:bg-slate-800 dark:text-slate-300"
             >
               Batal
             </button>
@@ -823,7 +823,7 @@ function sendVoucherWA(pay: BudgetPayment) {
         <div class="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-slate-800">
           <div>
             <h3 class="text-sm font-semibold text-slate-900 dark:text-white">Detail Pembayaran</h3>
-            <p class="text-xs text-slate-500 font-mono">{{ detailPayment.payment_id }}</p>
+            <p class="text-xs text-slate-500 font-mono dark:text-slate-400">{{ detailPayment.payment_id }}</p>
           </div>
           <button @click="showDetailModal = false" class="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">
             <X class="w-5 h-5" />
@@ -833,19 +833,19 @@ function sendVoucherWA(pay: BudgetPayment) {
         <div class="space-y-2 text-xs">
           <div class="p-3 bg-slate-50 dark:bg-slate-800/60 rounded-lg space-y-1">
             <div class="flex justify-between">
-              <span class="text-slate-500">Invoice:</span>
+              <span class="text-slate-500 dark:text-slate-400">Invoice:</span>
               <strong class="text-slate-900 dark:text-white">{{ detailPayment.invoice?.invoice_number }}</strong>
             </div>
             <div class="flex justify-between">
-              <span class="text-slate-500">Vendor:</span>
+              <span class="text-slate-500 dark:text-slate-400">Vendor:</span>
               <strong class="text-slate-900 dark:text-white">{{ detailPayment.invoice?.vendor_name }}</strong>
             </div>
             <div class="flex justify-between">
-              <span class="text-slate-500">Tanggal Bayar:</span>
+              <span class="text-slate-500 dark:text-slate-400">Tanggal Bayar:</span>
               <strong class="text-slate-900 dark:text-white">{{ formatDate(detailPayment.payment_date) }}</strong>
             </div>
             <div class="flex justify-between">
-              <span class="text-slate-500">Tipe:</span>
+              <span class="text-slate-500 dark:text-slate-400">Tipe:</span>
               <span class="font-semibold text-blue-600">{{ detailPayment.payment_type }}</span>
             </div>
             <div class="flex justify-between pt-1 border-t border-slate-200 dark:border-slate-700 text-sm">
@@ -876,7 +876,7 @@ function sendVoucherWA(pay: BudgetPayment) {
         <div class="flex justify-end pt-3 border-t border-slate-200 dark:border-slate-800">
           <button
             @click="showDetailModal = false"
-            class="px-3.5 py-1.5 text-xs font-medium rounded-lg border border-slate-200 dark:border-slate-700 text-slate-600 hover:bg-slate-50 transition-colors shadow-2xs"
+            class="px-3.5 py-1.5 text-xs font-medium rounded-lg border border-slate-200 dark:border-slate-700 text-slate-600 hover:bg-slate-50 transition-colors shadow-2xs dark:hover:bg-slate-800 dark:text-slate-300"
           >
             Tutup
           </button>
@@ -900,7 +900,7 @@ function sendVoucherWA(pay: BudgetPayment) {
           <button
             type="button"
             @click="showDeleteModal = false"
-            class="px-3.5 py-1.5 text-xs font-medium rounded-lg border border-slate-200 dark:border-slate-700 text-slate-600 hover:bg-slate-50 transition-colors shadow-2xs cursor-pointer"
+            class="px-3.5 py-1.5 text-xs font-medium rounded-lg border border-slate-200 dark:border-slate-700 text-slate-600 hover:bg-slate-50 transition-colors shadow-2xs cursor-pointer dark:hover:bg-slate-800 dark:text-slate-300"
           >
             Batal
           </button>
@@ -918,9 +918,9 @@ function sendVoucherWA(pay: BudgetPayment) {
 
     <!-- ================= MODAL: CETAK BUKTI KAS KELUAR (BKK) ================= -->
     <div v-if="showVoucherModal && voucherTarget" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs overflow-y-auto">
-      <div class="bg-white rounded-lg border border-slate-300 shadow-2xl max-w-2xl w-full p-6 space-y-4 my-8 max-h-[92vh] overflow-y-auto text-slate-900">
+      <div class="bg-white rounded-lg border border-slate-300 shadow-2xl max-w-2xl w-full p-6 space-y-4 my-8 max-h-[92vh] overflow-y-auto text-slate-900 dark:bg-slate-900 dark:border-slate-700/80 dark:text-white">
         <!-- Toolbar Modal (Hidden on Print) -->
-        <div class="flex items-center justify-between pb-3 border-b border-slate-200 print:hidden">
+        <div class="flex items-center justify-between pb-3 border-b border-slate-200 print:hidden dark:border-slate-700/80">
           <div class="flex items-center gap-2">
             <span class="text-xs font-semibold uppercase tracking-wider text-teal-700 bg-teal-50 px-2.5 py-1 rounded-lg">
               Pratinjau Bukti Kas Keluar
@@ -944,7 +944,7 @@ function sendVoucherWA(pay: BudgetPayment) {
             </button>
             <button
               @click="showVoucherModal = false"
-              class="p-1.5 text-slate-400 hover:text-slate-600 rounded-lg hover:bg-slate-100 transition-colors"
+              class="p-1.5 text-slate-400 hover:text-slate-600 rounded-lg hover:bg-slate-100 transition-colors dark:hover:bg-slate-800 dark:hover:text-white"
             >
               <X class="w-5 h-5" />
             </button>
@@ -952,15 +952,15 @@ function sendVoucherWA(pay: BudgetPayment) {
         </div>
 
         <!-- Printable Document Body -->
-        <div class="p-6 border border-slate-300 rounded-lg space-y-5 bg-white text-slate-900">
+        <div class="p-6 border border-slate-300 rounded-lg space-y-5 bg-white text-slate-900 dark:bg-slate-900 dark:border-slate-700/80 dark:text-white">
           <!-- Kop Surat PT Kencana Maju Bersama -->
           <div class="flex items-center justify-between border-b-2 border-slate-900 pb-3">
             <div>
               <h1 class="text-2xl font-semibold text-[#C8102E] tracking-wider m-0">KENCANA&reg;</h1>
-              <p class="text-[10px] font-semibold text-slate-800 tracking-wider m-0">AHLINYA BAJA RINGAN</p>
+              <p class="text-[10px] font-semibold text-slate-800 tracking-wider m-0 dark:text-slate-100">AHLINYA BAJA RINGAN</p>
             </div>
-            <div class="text-right text-[10px] text-slate-600 leading-tight">
-              <p class="font-semibold text-slate-900 text-xs">PT. KENCANA MAJU BERSAMA</p>
+            <div class="text-right text-[10px] text-slate-600 leading-tight dark:text-slate-300">
+              <p class="font-semibold text-slate-900 text-xs dark:text-white">PT. KENCANA MAJU BERSAMA</p>
               <p>Kantor Pusat: Jl. Bubutan No. 127-135 Surabaya</p>
               <p>Telp. (031) 33601144 &bull; Email: finance@kencana.id</p>
             </div>
@@ -968,67 +968,67 @@ function sendVoucherWA(pay: BudgetPayment) {
 
           <!-- Judul Dokumen -->
           <div class="text-center py-1">
-            <h2 class="text-base font-semibold tracking-wide uppercase text-slate-900 underline">
+            <h2 class="text-base font-semibold tracking-wide uppercase text-slate-900 underline dark:text-white">
               BUKTI KAS KELUAR (BKK)
             </h2>
-            <p class="text-xs font-mono text-slate-600 mt-1">
+            <p class="text-xs font-mono text-slate-600 mt-1 dark:text-slate-300">
               No. Voucher: BKK-KMB/{{ String(voucherTarget.id).padStart(4, '0') }}/{{ voucherTarget.payment_date.substring(0, 7).replace('-', '') }} &bull; Tanggal: {{ formatDate(voucherTarget.payment_date) }}
             </p>
           </div>
 
           <!-- Informasi Penerima & Referensi -->
-          <div class="grid grid-cols-2 gap-4 p-3 bg-slate-50 rounded-lg border border-slate-200 text-xs">
+          <div class="grid grid-cols-2 gap-4 p-3 bg-slate-50 rounded-lg border border-slate-200 text-xs dark:bg-slate-800/60 dark:border-slate-700/80">
             <div class="space-y-1.5">
-              <div class="flex"><span class="w-32 text-slate-500">Dibayarkan Kepada</span><span class="font-semibold text-slate-900">: {{ voucherTarget.invoice?.vendor_name || '-' }}</span></div>
-              <div class="flex"><span class="w-32 text-slate-500">No. Invoice Vendor</span><span class="font-mono font-semibold text-slate-800">: {{ voucherTarget.invoice?.invoice_number || '-' }}</span></div>
-              <div class="flex"><span class="w-32 text-slate-500">Program Kerja</span><span class="font-semibold text-slate-800">: {{ voucherTarget.invoice?.budget?.program?.name || '-' }}</span></div>
+              <div class="flex"><span class="w-32 text-slate-500 dark:text-slate-400">Dibayarkan Kepada</span><span class="font-semibold text-slate-900 dark:text-white">: {{ voucherTarget.invoice?.vendor_name || '-' }}</span></div>
+              <div class="flex"><span class="w-32 text-slate-500 dark:text-slate-400">No. Invoice Vendor</span><span class="font-mono font-semibold text-slate-800 dark:text-slate-100">: {{ voucherTarget.invoice?.invoice_number || '-' }}</span></div>
+              <div class="flex"><span class="w-32 text-slate-500 dark:text-slate-400">Program Kerja</span><span class="font-semibold text-slate-800 dark:text-slate-100">: {{ voucherTarget.invoice?.budget?.program?.name || '-' }}</span></div>
             </div>
             <div class="space-y-1.5">
-              <div class="flex"><span class="w-32 text-slate-500">Jenis Pembayaran</span><span class="font-semibold text-blue-700">: {{ voucherTarget.payment_type }}</span></div>
-              <div class="flex"><span class="w-32 text-slate-500">No. Ref / Kwitansi</span><span class="font-mono text-slate-900">: {{ voucherTarget.receipt_number || '-' }}</span></div>
-              <div class="flex"><span class="w-32 text-slate-500">No. Bupot Pajak</span><span class="font-mono text-slate-900">: {{ voucherTarget.withholding_tax_number || '-' }}</span></div>
+              <div class="flex"><span class="w-32 text-slate-500 dark:text-slate-400">Jenis Pembayaran</span><span class="font-semibold text-blue-700 dark:text-blue-300">: {{ voucherTarget.payment_type }}</span></div>
+              <div class="flex"><span class="w-32 text-slate-500 dark:text-slate-400">No. Ref / Kwitansi</span><span class="font-mono text-slate-900 dark:text-white">: {{ voucherTarget.receipt_number || '-' }}</span></div>
+              <div class="flex"><span class="w-32 text-slate-500 dark:text-slate-400">No. Bupot Pajak</span><span class="font-mono text-slate-900 dark:text-white">: {{ voucherTarget.withholding_tax_number || '-' }}</span></div>
             </div>
           </div>
 
           <!-- Rincian Nilai Pembayaran -->
-          <table class="w-full text-left text-xs border border-slate-300 border-collapse">
-            <thead class="bg-slate-100 font-semibold border-b border-slate-300">
+          <table class="w-full text-left text-xs border border-slate-300 border-collapse dark:border-slate-700/80">
+            <thead class="bg-slate-100 font-semibold border-b border-slate-300 dark:bg-slate-800 dark:border-slate-700/80">
               <tr>
-                <th class="p-2.5 border-r border-slate-300">Keterangan / Pos Pembayaran</th>
+                <th class="p-2.5 border-r border-slate-300 dark:border-slate-700/80">Keterangan / Pos Pembayaran</th>
                 <th class="p-2.5 text-right w-44">Jumlah (Rp)</th>
               </tr>
             </thead>
-            <tbody class="divide-y divide-slate-200">
+            <tbody class="divide-y divide-slate-200 dark:divide-slate-800">
               <tr>
-                <td class="p-2.5 border-r border-slate-300">
-                  <span class="font-semibold text-slate-900">Dasar Pengenaan Pajak (DPP) Tagihan</span>
-                  <div class="text-[10px] text-slate-500">{{ voucherTarget.invoice?.activity_name || 'Pembayaran Kegiatan Marketing' }}</div>
+                <td class="p-2.5 border-r border-slate-300 dark:border-slate-700/80">
+                  <span class="font-semibold text-slate-900 dark:text-white">Dasar Pengenaan Pajak (DPP) Tagihan</span>
+                  <div class="text-[10px] text-slate-500 dark:text-slate-400">{{ voucherTarget.invoice?.activity_name || 'Pembayaran Kegiatan Marketing' }}</div>
                 </td>
-                <td class="p-2.5 text-right font-medium text-slate-800">
+                <td class="p-2.5 text-right font-medium text-slate-800 dark:text-slate-100">
                   {{ formatCurrency(voucherTarget.invoice?.dpp || voucherTarget.amount) }}
                 </td>
               </tr>
               <tr v-if="voucherTarget.invoice?.ppn && voucherTarget.invoice.ppn > 0">
-                <td class="p-2.5 border-r border-slate-300 text-emerald-700 font-medium">
+                <td class="p-2.5 border-r border-slate-300 text-emerald-700 font-medium dark:border-slate-700/80 dark:text-emerald-300">
                   PPN Ditambahkan
                 </td>
-                <td class="p-2.5 text-right font-medium text-emerald-700">
+                <td class="p-2.5 text-right font-medium text-emerald-700 dark:text-emerald-300">
                   + {{ formatCurrency(voucherTarget.invoice.ppn) }}
                 </td>
               </tr>
               <tr v-if="voucherTarget.invoice?.pph && voucherTarget.invoice.pph > 0">
-                <td class="p-2.5 border-r border-slate-300 text-amber-700 font-medium">
+                <td class="p-2.5 border-r border-slate-300 text-amber-700 font-medium dark:border-slate-700/80 dark:text-amber-300">
                   Potongan PPh (Bupot PPh)
                 </td>
-                <td class="p-2.5 text-right font-medium text-amber-700">
+                <td class="p-2.5 text-right font-medium text-amber-700 dark:text-amber-300">
                   - {{ formatCurrency(voucherTarget.invoice.pph) }}
                 </td>
               </tr>
-              <tr class="bg-slate-100 font-semibold text-sm">
-                <td class="p-2.5 border-r border-slate-300 text-slate-900">
+              <tr class="bg-slate-100 font-semibold text-sm dark:bg-slate-800">
+                <td class="p-2.5 border-r border-slate-300 text-slate-900 dark:border-slate-700/80 dark:text-white">
                   TOTAL REALISASI KAS DIBAYARKAN (NETTO)
                 </td>
-                <td class="p-2.5 text-right text-emerald-700">
+                <td class="p-2.5 text-right text-emerald-700 dark:text-emerald-300">
                   {{ formatCurrency(voucherTarget.amount) }}
                 </td>
               </tr>
@@ -1036,40 +1036,40 @@ function sendVoucherWA(pay: BudgetPayment) {
           </table>
 
           <!-- Terbilang -->
-          <div class="p-3 bg-emerald-50 rounded-lg border border-emerald-200 text-xs">
-            <span class="font-semibold text-emerald-900">Terbilang:</span>
-            <p class="text-emerald-800 font-semibold italic mt-0.5">
+          <div class="p-3 bg-emerald-50 rounded-lg border border-emerald-200 text-xs dark:bg-emerald-950/40 dark:border-emerald-900/60">
+            <span class="font-semibold text-emerald-900 dark:text-emerald-300">Terbilang:</span>
+            <p class="text-emerald-800 font-semibold italic mt-0.5 dark:text-emerald-300">
               # {{ angkaTerbilang(voucherTarget.amount) }} Rupiah #
             </p>
           </div>
 
           <!-- Catatan / Notes -->
-          <div v-if="voucherTarget.notes" class="p-3 bg-slate-50 rounded-lg border border-slate-200 text-xs">
-            <span class="font-semibold text-slate-700">Catatan Pembayaran:</span>
-            <p class="text-slate-600 mt-0.5 italic">{{ voucherTarget.notes }}</p>
+          <div v-if="voucherTarget.notes" class="p-3 bg-slate-50 rounded-lg border border-slate-200 text-xs dark:bg-slate-800/60 dark:border-slate-700/80">
+            <span class="font-semibold text-slate-700 dark:text-slate-300">Catatan Pembayaran:</span>
+            <p class="text-slate-600 mt-0.5 italic dark:text-slate-300">{{ voucherTarget.notes }}</p>
           </div>
 
           <!-- Otorisasi 3 Kolom Tanda Tangan -->
           <div class="grid grid-cols-3 gap-2 pt-6 text-center text-xs">
             <div class="space-y-14">
-              <p class="font-semibold text-slate-700">Dibayarkan Oleh,</p>
+              <p class="font-semibold text-slate-700 dark:text-slate-300">Dibayarkan Oleh,</p>
               <div>
-                <p class="font-semibold text-slate-900 underline">Kasir / Finance Dept</p>
-                <p class="text-[10px] text-slate-500">PT Kencana Maju Bersama</p>
+                <p class="font-semibold text-slate-900 underline dark:text-white">Kasir / Finance Dept</p>
+                <p class="text-[10px] text-slate-500 dark:text-slate-400">PT Kencana Maju Bersama</p>
               </div>
             </div>
             <div class="space-y-14">
-              <p class="font-semibold text-slate-700">Diverifikasi Oleh,</p>
+              <p class="font-semibold text-slate-700 dark:text-slate-300">Diverifikasi Oleh,</p>
               <div>
-                <p class="font-semibold text-slate-900 underline">Accounting / Tax</p>
-                <p class="text-[10px] text-slate-500">PT Kencana Maju Bersama</p>
+                <p class="font-semibold text-slate-900 underline dark:text-white">Accounting / Tax</p>
+                <p class="text-[10px] text-slate-500 dark:text-slate-400">PT Kencana Maju Bersama</p>
               </div>
             </div>
             <div class="space-y-14">
-              <p class="font-semibold text-slate-700">Disetujui Oleh,</p>
+              <p class="font-semibold text-slate-700 dark:text-slate-300">Disetujui Oleh,</p>
               <div>
-                <p class="font-semibold text-slate-900 underline">Finance Manager / Direksi</p>
-                <p class="text-[10px] text-slate-500">PT Kencana Maju Bersama</p>
+                <p class="font-semibold text-slate-900 underline dark:text-white">Finance Manager / Direksi</p>
+                <p class="text-[10px] text-slate-500 dark:text-slate-400">PT Kencana Maju Bersama</p>
               </div>
             </div>
           </div>
@@ -1079,7 +1079,7 @@ function sendVoucherWA(pay: BudgetPayment) {
           <button
             type="button"
             @click="showVoucherModal = false"
-            class="px-4 py-2 rounded-lg text-slate-600 font-semibold hover:bg-slate-100 cursor-pointer"
+            class="px-4 py-2 rounded-lg text-slate-600 font-semibold hover:bg-slate-100 cursor-pointer dark:hover:bg-slate-800 dark:text-slate-300"
           >
             Tutup
           </button>

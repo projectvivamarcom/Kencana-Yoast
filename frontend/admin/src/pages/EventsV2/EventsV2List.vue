@@ -129,9 +129,9 @@ function exportCsvPreview() {
           <div class="flex flex-wrap gap-2.5">
             <div class="relative flex-1 min-w-[220px]">
               <Search class="w-3.5 h-3.5 text-[#64748B] absolute left-3 top-2.5" />
-              <input v-model="search" type="text" placeholder="Cari kode event, nama, cabang, atau PIC..." class="corp-input pl-8" />
+              <input v-model="search" type="text" placeholder="Cari kode event, nama, cabang, atau PIC..." class="corp-input pl-8 text-slate-800 dark:text-slate-100" />
             </div>
-            <select v-model="selectedArea" class="corp-select">
+            <select v-model="selectedArea" class="corp-select text-slate-800 dark:text-slate-100">
               <option value="">Semua Area</option>
               <option value="Indonesia Barat">Indonesia Barat (Staff 1)</option>
               <option value="Indonesia Timur">Indonesia Timur (Staff 2)</option>
@@ -172,7 +172,7 @@ function exportCsvPreview() {
               <td class="px-4 py-3">
                 <span class="font-mono text-[11px] text-[#64748B] block">{{ evt.code }} · {{ evt.date }}</span>
                 <span class="font-semibold text-[#263445] dark:text-white">{{ evt.name }}</span>
-                <span v-if="store.hasAreaScheduleConflict(evt)" class="inline-flex items-center gap-1 ml-1.5 text-[10px] font-semibold text-amber-800 bg-amber-50 border border-amber-200 px-1.5 py-0.5 rounded">
+                <span v-if="store.hasAreaScheduleConflict(evt)" class="inline-flex items-center gap-1 ml-1.5 text-[10px] font-semibold text-amber-800 bg-amber-50 border border-amber-200 px-1.5 py-0.5 rounded dark:bg-amber-950/40 dark:border-amber-900/60 dark:text-amber-300">
                   <AlertTriangle class="w-3 h-3" /> Bentrok
                 </span>
               </td>

@@ -333,9 +333,9 @@ function formatRupiah(val: number) {
       <template #right>
         <button
           @click="fetchPrograms(currentPage)"
-          class="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-semibold text-slate-700 bg-white border border-slate-200 rounded-lg hover:bg-slate-50 transition shadow-xs cursor-pointer"
+          class="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-semibold text-slate-700 bg-white border border-slate-200 rounded-lg hover:bg-slate-50 transition shadow-xs cursor-pointer dark:bg-slate-900 dark:hover:bg-slate-800 dark:border-slate-700/80 dark:text-slate-300"
         >
-          <RotateCcw class="w-3.5 h-3.5 text-slate-500" />
+          <RotateCcw class="w-3.5 h-3.5 text-slate-500 dark:text-slate-400" />
           <span>Segarkan</span>
         </button>
       </template>
@@ -348,11 +348,11 @@ function formatRupiah(val: number) {
           <Flame class="w-6 h-6" />
         </div>
         <div class="min-w-0 flex-1">
-          <p class="text-xs font-semibold uppercase tracking-wider text-slate-500 truncate">Total Program</p>
+          <p class="text-xs font-semibold uppercase tracking-wider text-slate-500 truncate dark:text-slate-400">Total Program</p>
           <h3 class="text-2xl font-semibold text-slate-900 dark:text-white tabular-nums tracking-tight">
             {{ hijackingStats.total }}
           </h3>
-          <p class="text-[11px] text-slate-500 mt-1">Lifecycle Program Taktis</p>
+          <p class="text-[11px] text-slate-500 mt-1 dark:text-slate-400">Lifecycle Program Taktis</p>
         </div>
       </div>
 
@@ -361,7 +361,7 @@ function formatRupiah(val: number) {
           <CheckCircle class="w-6 h-6" />
         </div>
         <div class="min-w-0 flex-1">
-          <p class="text-xs font-semibold uppercase tracking-wider text-slate-500 truncate">Sedang Live</p>
+          <p class="text-xs font-semibold uppercase tracking-wider text-slate-500 truncate dark:text-slate-400">Sedang Live</p>
           <h3 class="text-2xl font-semibold text-emerald-600 dark:text-emerald-400 tabular-nums tracking-tight">
             {{ hijackingStats.live }}
           </h3>
@@ -374,11 +374,11 @@ function formatRupiah(val: number) {
           <Clock class="w-6 h-6" />
         </div>
         <div class="min-w-0 flex-1">
-          <p class="text-xs font-semibold uppercase tracking-wider text-slate-500 truncate">Menunggu Approval</p>
+          <p class="text-xs font-semibold uppercase tracking-wider text-slate-500 truncate dark:text-slate-400">Menunggu Approval</p>
           <h3 class="text-2xl font-semibold text-amber-600 dark:text-amber-400 tabular-nums tracking-tight">
             {{ hijackingStats.waitingApproval }}
           </h3>
-          <p class="text-[11px] text-slate-500 mt-1">Proposal &amp; Persetujuan</p>
+          <p class="text-[11px] text-slate-500 mt-1 dark:text-slate-400">Proposal &amp; Persetujuan</p>
         </div>
       </div>
 
@@ -387,11 +387,11 @@ function formatRupiah(val: number) {
           <Sparkles class="w-6 h-6" />
         </div>
         <div class="min-w-0 flex-1">
-          <p class="text-xs font-semibold uppercase tracking-wider text-slate-500 truncate">Tahap Evaluasi</p>
+          <p class="text-xs font-semibold uppercase tracking-wider text-slate-500 truncate dark:text-slate-400">Tahap Evaluasi</p>
           <h3 class="text-2xl font-semibold text-slate-900 dark:text-white tabular-nums tracking-tight">
             {{ hijackingStats.evaluation }}
           </h3>
-          <p class="text-[11px] text-slate-500 mt-1">Dampak Terhadap Omzet</p>
+          <p class="text-[11px] text-slate-500 mt-1 dark:text-slate-400">Dampak Terhadap Omzet</p>
         </div>
       </div>
     </div>
@@ -404,7 +404,7 @@ function formatRupiah(val: number) {
           :key="st.key"
           class="flex items-center gap-2 text-xs font-medium"
         >
-          <span class="px-3 py-1.5 rounded-lg border border-slate-200 bg-slate-50 text-slate-700 text-xs font-semibold">
+          <span class="px-3 py-1.5 rounded-lg border border-slate-200 bg-slate-50 text-slate-700 text-xs font-semibold dark:bg-slate-800/60 dark:border-slate-700/80 dark:text-slate-300">
             {{ st.label }}
           </span>
           <ArrowRight v-if="idx < stages.length - 1" class="w-3.5 h-3.5 text-slate-400 shrink-0" />
@@ -422,11 +422,11 @@ function formatRupiah(val: number) {
             @keyup.enter="fetchPrograms(1)"
             type="text"
             placeholder="Cari momentum, konsep kreatif, target audiens..."
-            class="w-full pl-9 pr-3.5 py-2 text-xs rounded-lg border border-slate-200 bg-slate-50/50 text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-1 focus:ring-red-600 transition"
+            class="w-full pl-9 pr-3.5 py-2 text-xs rounded-lg border border-slate-200 bg-slate-50/50 text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-1 focus:ring-red-600 transition dark:bg-slate-800/60 dark:border-slate-700 dark:text-slate-100 dark:placeholder-slate-500"
           />
         </div>
         <div class="flex items-center gap-2">
-          <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 bg-slate-50 px-2.5 py-1 rounded-lg border border-slate-200">
+          <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 bg-slate-50 px-2.5 py-1 rounded-lg border border-slate-200 dark:bg-slate-800/60 dark:border-slate-700/80 dark:text-slate-300">
             <span class="w-2 h-2 rounded-full bg-red-600 animate-pulse"></span>
             Respon Cepat Aktif
           </span>
@@ -437,14 +437,14 @@ function formatRupiah(val: number) {
         <select
           v-model="selectedStatus"
           @change="fetchPrograms(1)"
-          class="px-3 py-1.5 text-xs rounded-lg border border-slate-200 bg-slate-50 text-slate-800 font-medium cursor-pointer focus:outline-none focus:ring-1 focus:ring-red-600"
+          class="px-3 py-1.5 text-xs rounded-lg border border-slate-200 bg-slate-50 text-slate-800 font-medium cursor-pointer focus:outline-none focus:ring-1 focus:ring-red-600 dark:bg-slate-800/60 dark:border-slate-700 dark:text-slate-100"
         >
           <option value="all">Semua Tahapan Lifecycle</option>
           <option v-for="st in stages" :key="st.key" :value="st.key">{{ st.label }}</option>
         </select>
         <button
           @click="fetchPrograms(1)"
-          class="px-3 py-1.5 text-xs font-semibold text-slate-700 bg-white border border-slate-200 rounded-lg hover:bg-slate-50 transition shadow-xs cursor-pointer"
+          class="px-3 py-1.5 text-xs font-semibold text-slate-700 bg-white border border-slate-200 rounded-lg hover:bg-slate-50 transition shadow-xs cursor-pointer dark:bg-slate-900 dark:hover:bg-slate-800 dark:border-slate-700/80 dark:text-slate-300"
         >
           Terapkan
         </button>
@@ -500,7 +500,7 @@ function formatRupiah(val: number) {
         <div class="flex items-center justify-between gap-2 pt-4 mt-4 border-t border-neutral-100 dark:border-neutral-800">
           <button
             @click="openStatusModal(item)"
-            class="flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg bg-blue-50 hover:bg-blue-100 text-blue-700 dark:bg-blue-900/30 dark:text-blue-400"
+            class="flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg bg-blue-50 hover:bg-blue-100 text-blue-700 dark:bg-blue-900/30 dark:text-blue-400 dark:hover:bg-blue-950/60"
           >
             <CheckSquare class="w-3.5 h-3.5" />
             Update Tahap
@@ -539,7 +539,7 @@ function formatRupiah(val: number) {
           <h2 class="text-sm font-semibold text-slate-900 dark:text-white uppercase tracking-wider">
             {{ isEditing ? 'Edit Program Hijacking Taktikal' : 'Inisiasi Program Hijacking Baru' }}
           </h2>
-          <button @click="showFormModal = false" class="text-slate-400 hover:text-slate-600">
+          <button @click="showFormModal = false" class="text-slate-400 hover:text-slate-600 dark:hover:text-white">
             <X class="w-4 h-4" />
           </button>
         </div>
@@ -594,7 +594,7 @@ function formatRupiah(val: number) {
           </div>
 
           <div class="flex justify-end gap-2 pt-3 border-t border-slate-200 dark:border-slate-800">
-            <button type="button" @click="showFormModal = false" class="px-3.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-50 text-xs font-medium">
+            <button type="button" @click="showFormModal = false" class="px-3.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-50 text-xs font-medium dark:hover:bg-slate-800">
               Batal
             </button>
             <button type="submit" :disabled="saving" class="px-4 py-1.5 rounded-lg bg-[#C8102E] hover:bg-red-700 text-white font-medium text-xs disabled:opacity-50 shadow-2xs">
@@ -613,7 +613,7 @@ function formatRupiah(val: number) {
             <Zap class="w-4 h-4 text-[#C8102E]" />
             <span>Transisi Status &amp; Approval Program</span>
           </h2>
-          <button @click="showStatusModal = false" class="text-slate-400 hover:text-slate-600">
+          <button @click="showStatusModal = false" class="text-slate-400 hover:text-slate-600 dark:hover:text-white">
             <X class="w-4 h-4" />
           </button>
         </div>
@@ -621,7 +621,7 @@ function formatRupiah(val: number) {
         <form @submit.prevent="submitStatus" class="space-y-3.5 text-xs">
           <div class="p-3 bg-slate-50 dark:bg-slate-800/60 rounded-lg text-xs border border-slate-200 dark:border-slate-700">
             <div class="font-semibold text-slate-900 dark:text-white">{{ targetProgram?.momentum_name }}</div>
-            <div class="text-slate-500 mt-1">Status saat ini: <span class="font-semibold text-[#C8102E]">{{ targetProgram?.status }}</span></div>
+            <div class="text-slate-500 mt-1 dark:text-slate-400">Status saat ini: <span class="font-semibold text-[#C8102E]">{{ targetProgram?.status }}</span></div>
           </div>
 
           <div>
@@ -657,7 +657,7 @@ function formatRupiah(val: number) {
 
             <div>
               <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Upload Bukti Scan Memo Direksi/Finance (PDF / Gambar)</label>
-              <input type="file" @change="onApprovalFileSelected" class="w-full text-xs text-slate-500 file:mr-3 file:py-1.5 file:px-3 file:rounded-md file:border-0 file:text-xs file:font-medium file:bg-white dark:file:bg-slate-800 file:text-slate-700 dark:file:text-slate-300 hover:file:bg-slate-100" />
+              <input type="file" @change="onApprovalFileSelected" class="w-full text-xs text-slate-500 file:mr-3 file:py-1.5 file:px-3 file:rounded-md file:border-0 file:text-xs file:font-medium file:bg-white dark:file:bg-slate-800 file:text-slate-700 dark:file:text-slate-300 hover:file:bg-slate-100 dark:text-slate-400" />
             </div>
           </div>
 
@@ -667,7 +667,7 @@ function formatRupiah(val: number) {
           </div>
 
           <div class="flex justify-end gap-2 pt-3 border-t border-slate-200 dark:border-slate-800">
-            <button type="button" @click="showStatusModal = false" class="px-3.5 py-1.5 text-xs font-medium rounded-lg border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-50">
+            <button type="button" @click="showStatusModal = false" class="px-3.5 py-1.5 text-xs font-medium rounded-lg border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800">
               Batal
             </button>
             <button type="submit" :disabled="savingStatus" class="px-4 py-1.5 text-xs font-medium rounded-lg bg-[#C8102E] hover:bg-red-700 text-white disabled:opacity-50 shadow-2xs">
@@ -686,7 +686,7 @@ function formatRupiah(val: number) {
             <Upload class="w-4 h-4 text-emerald-600" />
             <span>Upload Berkas / Dokumentasi Taktikal</span>
           </h2>
-          <button @click="showDocModal = false" class="text-slate-400 hover:text-slate-600">
+          <button @click="showDocModal = false" class="text-slate-400 hover:text-slate-600 dark:hover:text-white">
             <X class="w-4 h-4" />
           </button>
         </div>
@@ -706,7 +706,7 @@ function formatRupiah(val: number) {
 
           <div>
             <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">File Berkas *</label>
-            <input type="file" required @change="onFileSelected" class="w-full text-xs text-slate-500 file:mr-3 file:py-1.5 file:px-3 file:rounded-md file:border-0 file:text-xs file:font-medium file:bg-slate-100 dark:file:bg-slate-800 file:text-slate-700 dark:file:text-slate-300 hover:file:bg-slate-200" />
+            <input type="file" required @change="onFileSelected" class="w-full text-xs text-slate-500 file:mr-3 file:py-1.5 file:px-3 file:rounded-md file:border-0 file:text-xs file:font-medium file:bg-slate-100 dark:file:bg-slate-800 file:text-slate-700 dark:file:text-slate-300 hover:file:bg-slate-200 dark:text-slate-400" />
           </div>
 
           <div>
@@ -715,7 +715,7 @@ function formatRupiah(val: number) {
           </div>
 
           <div class="flex justify-end gap-2 pt-3 border-t border-slate-200 dark:border-slate-800">
-            <button type="button" @click="showDocModal = false" class="px-3.5 py-1.5 text-xs font-medium rounded-lg border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-50">
+            <button type="button" @click="showDocModal = false" class="px-3.5 py-1.5 text-xs font-medium rounded-lg border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800">
               Batal
             </button>
             <button type="submit" :disabled="uploadingDoc" class="px-4 py-1.5 text-xs font-medium rounded-lg bg-[#C8102E] hover:bg-red-700 text-white disabled:opacity-50 shadow-2xs">

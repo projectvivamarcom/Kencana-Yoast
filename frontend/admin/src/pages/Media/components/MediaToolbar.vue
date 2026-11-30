@@ -71,7 +71,7 @@ const isAllSelected = computed(() => {
         >
           <LayoutGrid class="w-4 h-4" />
         </button>
-        <div class="w-px h-4 bg-gray-200" />
+        <div class="w-px h-4 bg-gray-200 dark:bg-slate-700" />
         <button
           type="button"
           @click="emit('update:viewMode', 'list')"
@@ -89,7 +89,7 @@ const isAllSelected = computed(() => {
       <select
         :value="filterType"
         @change="emit('update:filterType', ($event.target as HTMLSelectElement).value)"
-        class="border border-gray-300 rounded px-2.5 py-1.5 bg-white text-gray-700 outline-none focus:border-[#2271b1] cursor-pointer"
+        class="border border-gray-300 rounded px-2.5 py-1.5 bg-white text-gray-700 outline-none focus:border-[#2271b1] cursor-pointer dark:bg-slate-800 dark:border-slate-700 dark:text-slate-300"
       >
         <option value="all">All media items</option>
         <option value="image">Images</option>
@@ -102,7 +102,7 @@ const isAllSelected = computed(() => {
       <select
         :value="filterDate"
         @change="emit('update:filterDate', ($event.target as HTMLSelectElement).value)"
-        class="border border-gray-300 rounded px-2.5 py-1.5 bg-white text-gray-700 outline-none focus:border-[#2271b1] cursor-pointer"
+        class="border border-gray-300 rounded px-2.5 py-1.5 bg-white text-gray-700 outline-none focus:border-[#2271b1] cursor-pointer dark:bg-slate-800 dark:border-slate-700 dark:text-slate-300"
       >
         <option value="all">All dates</option>
         <option v-for="d in availableDates" :key="d" :value="d">
@@ -125,11 +125,11 @@ const isAllSelected = computed(() => {
       </button>
 
       <!-- Bulk Actions Bar when active -->
-      <div v-if="isBulkMode" class="flex items-center space-x-2 pl-2 border-l border-gray-200">
+      <div v-if="isBulkMode" class="flex items-center space-x-2 pl-2 border-l border-gray-200 dark:border-slate-700/80">
         <button
           type="button"
           @click="isAllSelected ? emit('deselectAll') : emit('selectAll')"
-          class="flex items-center space-x-1 text-gray-600 hover:text-gray-900 cursor-pointer text-xs"
+          class="flex items-center space-x-1 text-gray-600 hover:text-gray-900 cursor-pointer text-xs dark:text-slate-300 dark:hover:text-white"
         >
           <CheckSquare v-if="isAllSelected" class="w-3.5 h-3.5 text-[#2271b1]" />
           <Square v-else class="w-3.5 h-3.5 text-gray-400" />
@@ -157,14 +157,14 @@ const isAllSelected = computed(() => {
           @input="emit('update:searchQuery', ($event.target as HTMLInputElement).value)"
           type="text"
           placeholder="Search media items..."
-          class="w-full pl-8 pr-7 py-1.5 border border-gray-300 rounded text-xs outline-none focus:border-[#2271b1] focus:ring-1 focus:ring-[#2271b1]"
+          class="w-full pl-8 pr-7 py-1.5 border border-gray-300 rounded text-xs outline-none focus:border-[#2271b1] focus:ring-1 focus:ring-[#2271b1] bg-white dark:bg-slate-800 dark:border-slate-700 text-slate-800 dark:text-slate-100"
         />
         <Search class="w-3.5 h-3.5 text-gray-400 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
         <button
           v-if="searchQuery"
           type="button"
           @click="emit('update:searchQuery', '')"
-          class="absolute right-2 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 p-0.5"
+          class="absolute right-2 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 p-0.5 dark:hover:text-white"
         >
           <X class="w-3 h-3" />
         </button>

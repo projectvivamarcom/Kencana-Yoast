@@ -62,7 +62,7 @@ const roleMatrix = [
 
     <!-- Sync Alert -->
     <div class="p-3.5 rounded-lg bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800 flex items-start gap-2.5 text-xs text-amber-900 dark:text-amber-200">
-      <AlertCircle class="w-4 h-4 shrink-0 mt-0.5 text-amber-700" />
+      <AlertCircle class="w-4 h-4 shrink-0 mt-0.5 text-amber-700 dark:text-amber-300" />
       <div>
         <strong>Catatan Sinkronisasi Master Cabang (BRD Bagian 12 #1 vs DB Lama):</strong>
         Daftar resmi di dokumen berjumlah <strong>59 cabang</strong> (BRD menyebut 60). Dibandingkan <code>branches_source.json</code>: <strong>NGAWI</strong> belum terdaftar di DB lama, <strong>MOJOKERTO</strong> di DB lama terpecah dua (Cabang DC &amp; By Pass), serta <strong>Demak &amp; Pasuruan</strong> belum tercantum di daftar 59 cabang.
@@ -132,18 +132,18 @@ const roleMatrix = [
       <div class="p-4 border-b border-[#E0E5EB] dark:border-slate-800 flex flex-wrap gap-2.5 text-xs">
         <div class="relative flex-1 min-w-[200px]">
           <Search class="w-3.5 h-3.5 text-[#64748B] absolute left-3 top-2.5" />
-          <input v-model="search" type="text" placeholder="Cari nama cabang, kode, atau klaster..." class="corp-input pl-8" />
+          <input v-model="search" type="text" placeholder="Cari nama cabang, kode, atau klaster..." class="corp-input pl-8 text-slate-800 dark:text-slate-100" />
         </div>
-        <select v-model="filterArea" @change="filterCluster = ''" class="corp-select">
+        <select v-model="filterArea" @change="filterCluster = ''" class="corp-select text-slate-800 dark:text-slate-100">
           <option value="">Semua Area (59)</option>
           <option value="Indonesia Barat">Staff Event 1 – Barat (30)</option>
           <option value="Indonesia Timur">Staff Event 2 – Timur (29)</option>
         </select>
-        <select v-model="filterCluster" class="corp-select">
+        <select v-model="filterCluster" class="corp-select text-slate-800 dark:text-slate-100">
           <option value="">Semua Klaster</option>
           <option v-for="c in clusters" :key="c" :value="c">{{ c }}</option>
         </select>
-        <select v-model="filterTier" class="corp-select">
+        <select v-model="filterTier" class="corp-select text-slate-800 dark:text-slate-100">
           <option value="">Semua Tier</option>
           <option value="A">Tier A</option>
           <option value="B">Tier B</option>
@@ -186,8 +186,8 @@ const roleMatrix = [
               </td>
               <td class="px-4 py-2.5">
                 <span v-if="!b.inCurrentDb" class="text-red-600 font-semibold">{{ b.dbNote }}</span>
-                <span v-else-if="b.dbNote" class="text-amber-700">{{ b.dbNote }}</span>
-                <span v-else class="text-emerald-700">Tersedia di DB</span>
+                <span v-else-if="b.dbNote" class="text-amber-700 dark:text-amber-300">{{ b.dbNote }}</span>
+                <span v-else class="text-emerald-700 dark:text-emerald-300">Tersedia di DB</span>
               </td>
             </tr>
           </tbody>

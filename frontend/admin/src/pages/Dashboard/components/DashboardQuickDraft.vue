@@ -74,7 +74,7 @@ const emit = defineEmits<{
             @update:modelValue="emit('update:quickDraftContent', $event ?? '')"
             rows="4"
             placeholder="Tuliskan poin-poin gagasan artikel Anda..."
-            class="w-full text-xs"
+            class="w-full text-xs text-slate-800 dark:text-slate-100"
             autoResize
           />
         </div>

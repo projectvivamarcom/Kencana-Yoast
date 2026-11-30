@@ -110,12 +110,12 @@ function submitForm(submitImmediately: boolean) {
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
           <div class="sm:col-span-2">
             <label class="block font-semibold mb-1">Nama Event <span class="text-red-600">*</span></label>
-            <input v-model="name" type="text" placeholder="Contoh: Gathering Aplikator Baja Ringan Surabaya" class="corp-input" />
+            <input v-model="name" type="text" placeholder="Contoh: Gathering Aplikator Baja Ringan Surabaya" class="corp-input text-slate-800 dark:text-slate-100" />
           </div>
 
           <div>
             <label class="block font-semibold mb-1">Cabang Penyelenggara <span class="text-red-600">*</span></label>
-            <select v-model="branchNo" class="corp-select w-full">
+            <select v-model="branchNo" class="corp-select w-full text-slate-800 dark:text-slate-100">
               <option v-for="b in BRANCHES_V2" :key="b.no" :value="b.no">
                 {{ b.no }}. {{ b.name }} — Tier {{ b.tier }} ({{ b.staffSlot }})
               </option>
@@ -124,7 +124,7 @@ function submitForm(submitImmediately: boolean) {
 
           <div>
             <label class="block font-semibold mb-1">Format Event <span class="text-red-600">*</span></label>
-            <select v-model="format" class="corp-select w-full">
+            <select v-model="format" class="corp-select w-full text-slate-800 dark:text-slate-100">
               <option value="Hadir Staff">Hadir Staff (PIC Lapangan Area)</option>
               <option value="Event Kit">Event Kit (Mandiri Cabang — KPI Tier C)</option>
             </select>
@@ -132,24 +132,24 @@ function submitForm(submitImmediately: boolean) {
 
           <div>
             <label class="block font-semibold mb-1">Jenis Event <span class="text-red-600">*</span></label>
-            <select v-model="eventType" class="corp-select w-full">
+            <select v-model="eventType" class="corp-select w-full text-slate-800 dark:text-slate-100">
               <option v-for="t in EVENT_TYPES_V2" :key="t" :value="t">{{ t }}</option>
             </select>
           </div>
 
           <div>
             <label class="block font-semibold mb-1">Tanggal Pelaksanaan <span class="text-red-600">*</span></label>
-            <input v-model="date" type="date" class="corp-input" />
+            <input v-model="date" type="date" class="corp-input text-slate-800 dark:text-slate-100" />
           </div>
 
           <div>
             <label class="block font-semibold mb-1">Lokasi Event <span class="text-red-600">*</span></label>
-            <input v-model="location" type="text" placeholder="Nama Hotel / Gudang / Venue" class="corp-input" />
+            <input v-model="location" type="text" placeholder="Nama Hotel / Gudang / Venue" class="corp-input text-slate-800 dark:text-slate-100" />
           </div>
 
           <div>
             <label class="block font-semibold mb-1">PIC Event</label>
-            <input v-model="picName" type="text" :placeholder="selectedBranch.kacab" class="corp-input" />
+            <input v-model="picName" type="text" :placeholder="selectedBranch.kacab" class="corp-input text-slate-800 dark:text-slate-100" />
           </div>
         </div>
 
@@ -165,8 +165,8 @@ function submitForm(submitImmediately: boolean) {
 
         <div class="space-y-2">
           <label class="block font-semibold">Tujuan &amp; Produk Fokus</label>
-          <input v-model="goal" type="text" placeholder="Tujuan event (awareness, edukasi produk, akuisisi kontraktor...)" class="corp-input" />
-          <input v-model="productsInput" type="text" placeholder="Produk fokus (pisahkan dengan koma)" class="corp-input" />
+          <input v-model="goal" type="text" placeholder="Tujuan event (awareness, edukasi produk, akuisisi kontraktor...)" class="corp-input text-slate-800 dark:text-slate-100" />
+          <input v-model="productsInput" type="text" placeholder="Produk fokus (pisahkan dengan koma)" class="corp-input text-slate-800 dark:text-slate-100" />
         </div>
 
         <div>
@@ -177,7 +177,7 @@ function submitForm(submitImmediately: boolean) {
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
             <div v-for="cat in BUDGET_CATEGORIES" :key="cat.key" class="flex items-center justify-between gap-2 p-2 rounded-md border border-[#E0E5EB] dark:border-slate-700">
               <span class="text-[#263445] dark:text-slate-300">{{ cat.label }}</span>
-              <input v-model.number="budgetInputs[cat.key]" type="number" min="0" step="100000" class="corp-input w-32 text-right font-mono py-1" />
+              <input v-model.number="budgetInputs[cat.key]" type="number" min="0" step="100000" class="corp-input w-32 text-right font-mono py-1 text-slate-800 dark:text-slate-100" />
             </div>
           </div>
         </div>

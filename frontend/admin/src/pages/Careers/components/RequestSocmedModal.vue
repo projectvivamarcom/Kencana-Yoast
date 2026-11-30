@@ -219,7 +219,7 @@ async function submitRequest() {
         <!-- Error Notice -->
         <div
           v-if="errorMessage"
-          class="p-3 rounded-lg bg-rose-50 text-rose-700 border border-rose-200 flex items-center gap-2"
+          class="p-3 rounded-lg bg-rose-50 text-rose-700 border border-rose-200 flex items-center gap-2 dark:bg-red-950/40 dark:border-red-900/60 dark:text-red-300"
         >
           <AlertCircle class="w-4 h-4 shrink-0" />
           <span>{{ errorMessage }}</span>
@@ -380,7 +380,7 @@ async function submitRequest() {
 
       <!-- Footer Modal -->
       <div class="px-6 py-3.5 border-t border-slate-100 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/40 flex items-center justify-between">
-        <div class="text-[11px] text-slate-500">
+        <div class="text-[11px] text-slate-500 dark:text-slate-400">
           Status di tim desain otomatis: <strong class="text-blue-600">Request Baru</strong>
         </div>
 

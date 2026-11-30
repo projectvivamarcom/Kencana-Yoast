@@ -137,9 +137,9 @@ function flattenObject(obj: any, prefix = ''): Record<string, any> {
       <template #right>
         <button
           @click="generateReport"
-          class="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-semibold text-slate-700 bg-white border border-slate-200 rounded-lg hover:bg-slate-50 transition shadow-xs cursor-pointer"
+          class="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-semibold text-slate-700 bg-white border border-slate-200 rounded-lg hover:bg-slate-50 transition shadow-xs cursor-pointer dark:bg-slate-900 dark:hover:bg-slate-800 dark:border-slate-700/80 dark:text-slate-300"
         >
-          <RotateCcw class="w-3.5 h-3.5 text-slate-500" />
+          <RotateCcw class="w-3.5 h-3.5 text-slate-500 dark:text-slate-400" />
           <span>Segarkan Data</span>
         </button>
       </template>
@@ -152,13 +152,13 @@ function flattenObject(obj: any, prefix = ''): Record<string, any> {
         <select
           v-model="selectedReport"
           @change="generateReport"
-          class="w-full px-3.5 py-2 text-xs rounded-lg border border-slate-200 bg-slate-50 text-slate-900 font-semibold cursor-pointer focus:outline-none focus:ring-1 focus:ring-red-600 transition"
+          class="w-full px-3.5 py-2 text-xs rounded-lg border border-slate-200 bg-slate-50 text-slate-900 font-semibold cursor-pointer focus:outline-none focus:ring-1 focus:ring-red-600 transition dark:bg-slate-800/60 dark:border-slate-700 dark:text-white"
         >
           <option v-for="r in reportTypes" :key="r.id" :value="r.id">
             {{ r.name }}
           </option>
         </select>
-        <p class="text-xs text-slate-500 mt-1.5">
+        <p class="text-xs text-slate-500 mt-1.5 dark:text-slate-400">
           {{ reportTypes.find(r => r.id === selectedReport)?.desc }}
         </p>
       </div>
@@ -169,7 +169,7 @@ function flattenObject(obj: any, prefix = ''): Record<string, any> {
           <select
             v-model="selectedYear"
             @change="generateReport"
-            class="px-3 py-1.5 text-xs rounded-lg border border-slate-200 bg-slate-50 text-slate-800 font-medium cursor-pointer focus:outline-none focus:ring-1 focus:ring-red-600"
+            class="px-3 py-1.5 text-xs rounded-lg border border-slate-200 bg-slate-50 text-slate-800 font-medium cursor-pointer focus:outline-none focus:ring-1 focus:ring-red-600 dark:bg-slate-800/60 dark:border-slate-700 dark:text-slate-100"
           >
             <option :value="2024">Tahun 2024</option>
             <option :value="2025">Tahun 2025</option>
@@ -180,7 +180,7 @@ function flattenObject(obj: any, prefix = ''): Record<string, any> {
           <select
             v-model="selectedBranch"
             @change="generateReport"
-            class="px-3 py-1.5 text-xs rounded-lg border border-slate-200 bg-slate-50 text-slate-800 font-medium cursor-pointer focus:outline-none focus:ring-1 focus:ring-red-600"
+            class="px-3 py-1.5 text-xs rounded-lg border border-slate-200 bg-slate-50 text-slate-800 font-medium cursor-pointer focus:outline-none focus:ring-1 focus:ring-red-600 dark:bg-slate-800/60 dark:border-slate-700 dark:text-slate-100"
           >
             <option value="">Semua Cabang (Nasional)</option>
             <option v-for="b in branches" :key="b.id" :value="b.id">{{ b.name }} ({{ b.code }})</option>
@@ -195,7 +195,7 @@ function flattenObject(obj: any, prefix = ''): Record<string, any> {
         </div>
 
         <div class="flex items-center gap-2">
-          <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 bg-slate-50 px-2.5 py-1 rounded-lg border border-slate-200">
+          <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 bg-slate-50 px-2.5 py-1 rounded-lg border border-slate-200 dark:bg-slate-800/60 dark:border-slate-700/80 dark:text-slate-300">
             <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
             Siap Unduh
           </span>
@@ -212,10 +212,10 @@ function flattenObject(obj: any, prefix = ''): Record<string, any> {
           </div>
           <div>
             <h2 class="text-sm font-semibold text-slate-900 dark:text-white">Pratinjau Data Laporan</h2>
-            <p class="text-xs text-slate-500">Struktur kolom dan data tabular yang akan diekspor</p>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Struktur kolom dan data tabular yang akan diekspor</p>
           </div>
         </div>
-        <span class="text-xs font-semibold text-slate-500 bg-slate-50 px-2.5 py-1 rounded-lg border border-slate-200 tabular-nums">
+        <span class="text-xs font-semibold text-slate-500 bg-slate-50 px-2.5 py-1 rounded-lg border border-slate-200 tabular-nums dark:bg-slate-800/60 dark:border-slate-700/80 dark:text-slate-400">
           {{ Array.isArray(rawData) ? `${rawData.length} Baris Data` : rawData ? 'Dataset Multi-Kategori' : 'Tidak ada data' }}
         </span>
       </div>
@@ -230,7 +230,7 @@ function flattenObject(obj: any, prefix = ''): Record<string, any> {
         <!-- If array of records -->
         <div v-if="Array.isArray(rawData) && rawData.length > 0" class="overflow-x-auto max-h-[500px]">
           <table class="w-full text-left text-xs text-slate-700 dark:text-slate-300">
-            <thead class="bg-slate-50 dark:bg-slate-800/60 uppercase text-[11px] font-semibold text-slate-500 border-b border-slate-200 dark:border-slate-800 sticky top-0 tracking-wider">
+            <thead class="bg-slate-50 dark:bg-slate-800/60 uppercase text-[11px] font-semibold text-slate-500 border-b border-slate-200 dark:border-slate-800 sticky top-0 tracking-wider dark:text-slate-400">
               <tr>
                 <th v-for="key in Object.keys(flattenObject(rawData[0])).slice(0, 8)" :key="key" class="px-3 py-2.5">
                   {{ key.replace(/_/g, ' ') }}

@@ -46,7 +46,7 @@ function openDetail(evt: EventV2) {
     >
       <template #actions>
         <label class="inline-flex items-center gap-1.5 px-3 py-2 rounded-md border border-[#E0E5EB] dark:border-slate-700 bg-white dark:bg-slate-800 text-xs cursor-pointer">
-          <input v-model="onlyDelayed" type="checkbox" class="accent-[#E05A1E]" />
+          <input v-model="onlyDelayed" type="checkbox" class="accent-[#E05A1E] text-slate-800 dark:text-slate-100" />
           <span>Hanya yang Delayed</span>
         </label>
       </template>
@@ -81,12 +81,12 @@ function openDetail(evt: EventV2) {
                 type="checkbox"
                 :checked="item.status === 'Completed'"
                 @change="store.toggleChecklistItem(evt.id, item.id)"
-                class="mt-0.5 w-4 h-4 accent-[#203B5B] cursor-pointer"
+                class="mt-0.5 w-4 h-4 accent-[#203B5B] cursor-pointer text-slate-800 dark:text-slate-100"
               />
               <div>
                 <p class="font-medium" :class="{ 'line-through text-[#64748B]': item.status === 'Completed' }">{{ item.activity }}</p>
                 <p class="text-[11px] text-[#64748B]">PIC: {{ item.pic }} · Deadline: {{ item.deadline }}</p>
-                <p v-if="item.note" class="text-[11px] text-amber-700 mt-0.5">{{ item.note }}</p>
+                <p v-if="item.note" class="text-[11px] text-amber-700 mt-0.5 dark:text-amber-300">{{ item.note }}</p>
               </div>
             </div>
             <CorpStatusBadge

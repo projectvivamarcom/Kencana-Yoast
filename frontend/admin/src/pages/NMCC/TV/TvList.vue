@@ -267,7 +267,7 @@ onMounted(() => {
         <div>
           <div class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Stasiun TV Aktif</div>
           <div class="text-2xl font-semibold text-slate-900 dark:text-white mt-0.5">{{ summary?.total_active || 0 }} <span class="text-xs font-normal text-slate-400">Kontrak</span></div>
-          <div class="text-[11px] text-slate-500 mt-1">Stasiun TV mitra</div>
+          <div class="text-[11px] text-slate-500 mt-1 dark:text-slate-400">Stasiun TV mitra</div>
         </div>
       </div>
 
@@ -278,7 +278,7 @@ onMounted(() => {
         <div>
           <div class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Target Total Spot</div>
           <div class="text-2xl font-semibold text-slate-900 dark:text-white mt-0.5">{{ summary?.total_target_spots || 0 }} <span class="text-xs font-normal text-slate-400">Spot</span></div>
-          <div class="text-[11px] text-slate-500 mt-1">Komitmen jadwal penayangan</div>
+          <div class="text-[11px] text-slate-500 mt-1 dark:text-slate-400">Komitmen jadwal penayangan</div>
         </div>
       </div>
 
@@ -289,7 +289,7 @@ onMounted(() => {
         <div>
           <div class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Realisasi Tayang</div>
           <div class="text-2xl font-semibold text-emerald-600 dark:text-emerald-400 mt-0.5">{{ summary?.total_actual_spots || 0 }} <span class="text-xs font-normal text-emerald-600 font-semibold">Spot</span></div>
-          <div class="text-[11px] text-slate-500 mt-1">Delivery Rate: {{ summary?.delivery_rate || 0 }}%</div>
+          <div class="text-[11px] text-slate-500 mt-1 dark:text-slate-400">Delivery Rate: {{ summary?.delivery_rate || 0 }}%</div>
         </div>
       </div>
 
@@ -300,7 +300,7 @@ onMounted(() => {
         <div>
           <div class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Biaya Kontrak TV</div>
           <div class="text-xl font-semibold text-slate-900 dark:text-white mt-0.5 truncate">{{ formatRupiah(summary?.total_cost) }}</div>
-          <div class="text-[11px] text-slate-500 mt-1">Total nilai sewa penyiaran</div>
+          <div class="text-[11px] text-slate-500 mt-1 dark:text-slate-400">Total nilai sewa penyiaran</div>
         </div>
       </div>
     </div>
@@ -358,13 +358,13 @@ onMounted(() => {
           </div>
           <div>
             <h3 class="font-semibold text-sm text-slate-900 dark:text-white">Daftar Kontrak Iklan Televisi</h3>
-            <p class="text-xs text-slate-500">Monitoring realisasi spot tayang, rating slot program, dan arsip rekaman siar</p>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Monitoring realisasi spot tayang, rating slot program, dan arsip rekaman siar</p>
           </div>
         </div>
       </div>
       <div class="overflow-x-auto">
         <table class="w-full text-left text-xs">
-          <thead class="bg-slate-50 dark:bg-slate-800/60 border-b border-slate-200 dark:border-slate-800 text-[11px] font-semibold text-slate-500 uppercase tracking-wider">
+          <thead class="bg-slate-50 dark:bg-slate-800/60 border-b border-slate-200 dark:border-slate-800 text-[11px] font-semibold text-slate-500 uppercase tracking-wider dark:text-slate-400">
             <tr>
               <th class="py-2.5 px-3">Kode &amp; Stasiun TV</th>
               <th class="py-2.5 px-3">Program &amp; Slot</th>
@@ -432,21 +432,21 @@ onMounted(() => {
                 <div class="inline-flex items-center gap-1">
                   <button
                     @click="openProofModal(item)"
-                    class="p-1.5 rounded-lg text-slate-500 hover:text-blue-600 hover:bg-slate-100"
+                    class="p-1.5 rounded-lg text-slate-500 hover:text-blue-600 hover:bg-slate-100 dark:hover:bg-slate-800 dark:text-slate-400"
                     title="Catat Bukti Siaran"
                   >
                     <Upload class="w-3.5 h-3.5" />
                   </button>
                   <button
                     @click="openEditModal(item)"
-                    class="p-1.5 rounded-lg text-slate-500 hover:text-amber-600 hover:bg-slate-100"
+                    class="p-1.5 rounded-lg text-slate-500 hover:text-amber-600 hover:bg-slate-100 dark:hover:bg-slate-800 dark:text-slate-400"
                     title="Edit Record TV"
                   >
                     <Edit class="w-3.5 h-3.5" />
                   </button>
                   <button
                     @click="handleDelete(item.id)"
-                    class="p-1.5 rounded-lg text-slate-500 hover:text-red-600 hover:bg-slate-100"
+                    class="p-1.5 rounded-lg text-slate-500 hover:text-red-600 hover:bg-slate-100 dark:hover:bg-slate-800 dark:text-slate-400"
                     title="Hapus"
                   >
                     <Trash2 class="w-3.5 h-3.5" />
@@ -470,7 +470,7 @@ onMounted(() => {
             <span class="text-xs font-semibold text-[#C8102E] uppercase tracking-wider">Form Kontrak TV</span>
             <h3 class="text-base font-semibold text-slate-900 dark:text-slate-100">{{ isEditing ? 'Edit Siaran TV' : 'Tambah Siaran TV' }}</h3>
           </div>
-          <button @click="showFormModal = false" class="text-slate-400 hover:text-slate-600 cursor-pointer">
+          <button @click="showFormModal = false" class="text-slate-400 hover:text-slate-600 cursor-pointer dark:hover:text-white">
             <X class="w-5 h-5" />
           </button>
         </div>
@@ -529,7 +529,7 @@ onMounted(() => {
           </div>
 
           <div class="flex justify-end gap-2 pt-2 border-t border-slate-100 dark:border-slate-800">
-            <button type="button" @click="showFormModal = false" class="px-4 py-2 text-xs font-medium bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 rounded-lg cursor-pointer">Batal</button>
+            <button type="button" @click="showFormModal = false" class="px-4 py-2 text-xs font-medium bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 rounded-lg cursor-pointer dark:hover:bg-slate-700">Batal</button>
             <button type="submit" :disabled="saving" class="px-5 py-2 text-xs font-medium bg-[#C8102E] hover:bg-red-700 text-white rounded-lg disabled:opacity-50 cursor-pointer shadow-2xs">
               {{ saving ? 'Menyimpan...' : 'Simpan Kontrak TV' }}
             </button>
@@ -546,10 +546,10 @@ onMounted(() => {
       <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg w-full max-w-md shadow-xl p-6 space-y-4">
         <div class="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800">
           <div>
-            <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Catat Bukti Tayang</span>
+            <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider dark:text-slate-400">Catat Bukti Tayang</span>
             <h3 class="text-base font-semibold text-slate-900 dark:text-slate-100">{{ targetTv.station_name }}</h3>
           </div>
-          <button @click="showProofModal = false" class="text-slate-400 hover:text-slate-600 cursor-pointer">
+          <button @click="showProofModal = false" class="text-slate-400 hover:text-slate-600 cursor-pointer dark:hover:text-white">
             <X class="w-5 h-5" />
           </button>
         </div>
@@ -568,7 +568,7 @@ onMounted(() => {
 
           <div>
             <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">File Bukti Log Tayang / Video Clip</label>
-            <input type="file" @change="handleFileSelect" class="w-full text-xs text-slate-500 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-medium file:bg-slate-100 hover:file:bg-slate-200 file:text-slate-700 cursor-pointer" />
+            <input type="file" @change="handleFileSelect" class="w-full text-xs text-slate-500 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-medium file:bg-slate-100 hover:file:bg-slate-200 file:text-slate-700 cursor-pointer dark:text-slate-400" />
           </div>
 
           <div>
@@ -577,7 +577,7 @@ onMounted(() => {
           </div>
 
           <div class="flex justify-end gap-2 pt-2">
-            <button type="button" @click="showProofModal = false" class="px-4 py-2 text-xs font-medium bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 rounded-lg cursor-pointer">Batal</button>
+            <button type="button" @click="showProofModal = false" class="px-4 py-2 text-xs font-medium bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 rounded-lg cursor-pointer dark:hover:bg-slate-700">Batal</button>
             <button type="submit" :disabled="uploadingProof" class="px-5 py-2 text-xs font-medium bg-[#C8102E] hover:bg-red-700 text-white rounded-lg disabled:opacity-50 cursor-pointer shadow-2xs">
               {{ uploadingProof ? 'Menyimpan...' : 'Catat Bukti Tayang (+1 Spot)' }}
             </button>

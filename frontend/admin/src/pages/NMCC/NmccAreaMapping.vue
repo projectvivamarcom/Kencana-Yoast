@@ -243,7 +243,7 @@ onMounted(() => {
           <div class="text-2xl font-semibold text-slate-900 dark:text-white mt-0.5">
             {{ summary?.status_breakdown?.strong || 0 }} <span class="text-xs font-normal text-emerald-600 font-semibold">Cabang</span>
           </div>
-          <div class="text-[11px] text-slate-500 mt-1">&ge; 5 Media marketing aktif</div>
+          <div class="text-[11px] text-slate-500 mt-1 dark:text-slate-400">&ge; 5 Media marketing aktif</div>
         </div>
       </div>
 
@@ -257,7 +257,7 @@ onMounted(() => {
           <div class="text-2xl font-semibold text-slate-900 dark:text-white mt-0.5">
             {{ summary?.status_breakdown?.medium || 0 }} <span class="text-xs font-normal text-slate-400">Cabang</span>
           </div>
-          <div class="text-[11px] text-slate-500 mt-1">2 - 4 Media marketing aktif</div>
+          <div class="text-[11px] text-slate-500 mt-1 dark:text-slate-400">2 - 4 Media marketing aktif</div>
         </div>
       </div>
 
@@ -271,7 +271,7 @@ onMounted(() => {
           <div class="text-2xl font-semibold text-slate-900 dark:text-white mt-0.5">
             {{ summary?.status_breakdown?.low || 0 }} <span class="text-xs font-normal text-amber-600 font-semibold">Cabang</span>
           </div>
-          <div class="text-[11px] text-slate-500 mt-1">Hanya 1 media marketing</div>
+          <div class="text-[11px] text-slate-500 mt-1 dark:text-slate-400">Hanya 1 media marketing</div>
         </div>
       </div>
 
@@ -285,7 +285,7 @@ onMounted(() => {
           <div class="text-2xl font-semibold text-red-600 dark:text-red-400 mt-0.5">
             {{ summary?.status_breakdown?.no_coverage || 0 }} <span class="text-xs font-normal text-red-600 font-semibold">Cabang</span>
           </div>
-          <div class="text-[11px] text-slate-500 mt-1">Belum ada media marketing</div>
+          <div class="text-[11px] text-slate-500 mt-1 dark:text-slate-400">Belum ada media marketing</div>
         </div>
       </div>
     </div>
@@ -371,9 +371,9 @@ onMounted(() => {
             <div>
               <span class="text-[10px] font-semibold uppercase tracking-wider text-slate-400">Cabang Terpilih</span>
               <h3 class="text-sm font-semibold text-slate-900 dark:text-slate-100">{{ selectedBranch.name }}</h3>
-              <p class="text-xs text-slate-500">{{ selectedBranch.city }}, {{ selectedBranch.province }} &bull; {{ selectedBranch.code }}</p>
+              <p class="text-xs text-slate-500 dark:text-slate-400">{{ selectedBranch.city }}, {{ selectedBranch.province }} &bull; {{ selectedBranch.code }}</p>
             </div>
-            <button @click="selectedBranch = null" class="text-slate-400 hover:text-slate-600 cursor-pointer">
+            <button @click="selectedBranch = null" class="text-slate-400 hover:text-slate-600 cursor-pointer dark:hover:text-white">
               <X class="w-4 h-4" />
             </button>
           </div>
@@ -423,7 +423,7 @@ onMounted(() => {
             </div>
           </div>
 
-          <div class="text-[11px] text-slate-500 pt-2 border-t border-slate-100 dark:border-slate-800">
+          <div class="text-[11px] text-slate-500 pt-2 border-t border-slate-100 dark:border-slate-800 dark:text-slate-400">
             <span>PIC: <strong>{{ selectedBranch.pic_name || '-' }}</strong> ({{ selectedBranch.pic_phone || '-' }})</span>
           </div>
         </div>
@@ -431,7 +431,7 @@ onMounted(() => {
         <!-- Scrollable List of 60 Branches -->
         <div class="bg-white dark:bg-slate-900 rounded-lg p-3.5 border border-slate-200 dark:border-slate-800 shadow-2xs max-h-[500px] overflow-y-auto space-y-2">
           <div class="flex items-center justify-between pb-2 border-b border-slate-100 dark:border-slate-800">
-            <span class="text-xs font-semibold text-slate-500">Daftar Cabang Kencana</span>
+            <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">Daftar Cabang Kencana</span>
             <span class="text-xs font-semibold text-slate-400 tabular-nums">{{ filteredBranches.length }} Cabang</span>
           </div>
 
@@ -468,10 +468,10 @@ onMounted(() => {
       <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg w-full max-w-md shadow-xl p-5 space-y-4">
         <div class="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800">
           <div>
-            <span class="text-[11px] font-semibold text-slate-500 uppercase tracking-wider">Coverage Area</span>
+            <span class="text-[11px] font-semibold text-slate-500 uppercase tracking-wider dark:text-slate-400">Coverage Area</span>
             <h3 class="text-sm font-semibold text-slate-900 dark:text-slate-100">{{ targetBranch.name }}</h3>
           </div>
-          <button @click="showCoverageModal = false" class="text-slate-400 hover:text-slate-600 cursor-pointer">
+          <button @click="showCoverageModal = false" class="text-slate-400 hover:text-slate-600 cursor-pointer dark:hover:text-white">
             <X class="w-4 h-4" />
           </button>
         </div>
@@ -484,7 +484,7 @@ onMounted(() => {
               type="text"
               required
               placeholder="Contoh: Kab. Sidoarjo, Kota Batu, dll."
-              class="w-full px-3 py-2 text-xs bg-slate-50 dark:bg-slate-800 rounded-lg border border-slate-300 dark:border-slate-700 focus:outline-none focus:ring-1 focus:ring-[#C8102E]"
+              class="w-full px-3 py-2 text-xs bg-slate-50 dark:bg-slate-800 rounded-lg border border-slate-300 dark:border-slate-700 focus:outline-none focus:ring-1 focus:ring-[#C8102E] text-slate-800 dark:text-slate-100"
             />
           </div>
 
@@ -492,7 +492,7 @@ onMounted(() => {
             <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Tingkat Wilayah</label>
             <select
               v-model="newAreaType"
-              class="w-full px-3 py-2 text-xs bg-slate-50 dark:bg-slate-800 rounded-lg border border-slate-300 dark:border-slate-700 cursor-pointer"
+              class="w-full px-3 py-2 text-xs bg-slate-50 dark:bg-slate-800 rounded-lg border border-slate-300 dark:border-slate-700 cursor-pointer text-slate-800 dark:text-slate-100"
             >
               <option value="kota">Kota</option>
               <option value="kabupaten">Kabupaten</option>
@@ -504,7 +504,7 @@ onMounted(() => {
             <button
               type="button"
               @click="showCoverageModal = false"
-              class="px-3.5 py-1.5 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 cursor-pointer"
+              class="px-3.5 py-1.5 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 cursor-pointer dark:hover:bg-slate-700"
             >
               Batal
             </button>

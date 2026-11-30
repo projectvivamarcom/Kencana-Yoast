@@ -141,7 +141,7 @@ function getStatusBadge(status: string) {
                   type="checkbox"
                   :checked="allSelected"
                   @change="toggleSelectAll"
-                  class="w-4 h-4 text-red-600 rounded border-slate-300 focus:ring-red-500 cursor-pointer"
+                  class="w-4 h-4 text-red-600 rounded border-slate-300 focus:ring-red-500 cursor-pointer bg-white dark:bg-slate-800 dark:border-slate-700 text-slate-800 dark:text-slate-100"
                 />
               </th>
               <th class="px-4 py-3.5 font-semibold min-w-[200px]">Nama Pelamar &amp; Kontak</th>
@@ -171,7 +171,7 @@ function getStatusBadge(status: string) {
                   type="checkbox"
                   :checked="selectedIds.includes(app.id)"
                   @change="toggleSelectRow(app.id)"
-                  class="w-4 h-4 text-red-600 rounded border-slate-300 focus:ring-red-500 cursor-pointer"
+                  class="w-4 h-4 text-red-600 rounded border-slate-300 focus:ring-red-500 cursor-pointer bg-white dark:bg-slate-800 dark:border-slate-700 text-slate-800 dark:text-slate-100"
                 />
               </td>
 
@@ -213,7 +213,7 @@ function getStatusBadge(status: string) {
 
                     <div v-if="app.bio" class="mt-1">
                       <span 
-                        class="inline-flex items-center gap-1 text-[10px] text-amber-800 bg-amber-50 border border-amber-200/80 px-1.5 py-0.5 rounded font-medium max-w-[200px] truncate cursor-pointer hover:bg-amber-100 transition-colors" 
+                        class="inline-flex items-center gap-1 text-[10px] text-amber-800 bg-amber-50 border border-amber-200/80 px-1.5 py-0.5 rounded font-medium max-w-[200px] truncate cursor-pointer hover:bg-amber-100 transition-colors dark:bg-amber-950/40 dark:hover:bg-amber-950/60 dark:border-amber-900/60 dark:text-amber-300" 
                         :title="'Pesan pengantar: ' + app.bio"
                         @click="emit('view-candidate', app.id)"
                       >
@@ -293,7 +293,7 @@ function getStatusBadge(status: string) {
                   <select 
                     :value="app.status"
                     @change="emit('update-status', app.id, ($event.target as HTMLSelectElement).value)"
-                    class="px-2 py-1 text-[11px] border rounded-lg bg-white dark:bg-slate-800 font-medium outline-none transition-colors cursor-pointer shadow-2xs"
+                    class="px-2 py-1 text-[11px] border rounded-lg bg-white dark:bg-slate-800 font-medium outline-none transition-colors cursor-pointer shadow-2xs text-slate-800 dark:text-slate-100"
                     :class="isUnread(app) 
                       ? 'border-amber-400 text-amber-900 dark:text-amber-300 bg-amber-50/70 dark:bg-amber-950/40 font-semibold focus:ring-1 focus:ring-amber-500' 
                       : 'border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-50 focus:ring-1 focus:ring-red-500'"
@@ -323,7 +323,7 @@ function getStatusBadge(status: string) {
                     v-if="authStore.isSuperAdmin"
                     type="button"
                     @click.stop="emit('delete-applicant', app)"
-                    class="p-1.5 text-slate-400 hover:text-rose-600 hover:bg-rose-50 rounded-lg transition-colors inline-flex items-center cursor-pointer border border-slate-200/80 hover:border-rose-200"
+                    class="p-1.5 text-slate-400 hover:text-rose-600 hover:bg-rose-50 rounded-lg transition-colors inline-flex items-center cursor-pointer border border-slate-200/80 hover:border-rose-200 dark:hover:bg-red-950/60 dark:border-slate-700/80"
                     title="Hapus Lamaran Ini (Khusus Super Admin)"
                   >
                     <Trash2 class="w-3 h-3" />
@@ -336,7 +336,7 @@ function getStatusBadge(status: string) {
             <tr v-if="applications.length === 0">
               <td colspan="7" class="text-center py-14 text-slate-400">
                 <div class="space-y-1.5">
-                  <p class="font-semibold text-slate-700 text-sm">Tidak ada pelamar ditemukan</p>
+                  <p class="font-semibold text-slate-700 text-sm dark:text-slate-300">Tidak ada pelamar ditemukan</p>
                   <p class="text-xs text-slate-400">Coba sesuaikan filter pencarian atau posisi lowongan.</p>
                 </div>
               </td>

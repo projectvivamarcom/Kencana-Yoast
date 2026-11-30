@@ -41,10 +41,10 @@ const handleImgError = (e: Event) => {
     <!-- Empty state -->
     <div
       v-if="mediaItems.length === 0"
-      class="bg-white dark:bg-slate-900 border border-wp-border dark:border-slate-800 rounded p-12 text-center text-gray-500 shadow-xs"
+      class="bg-white dark:bg-slate-900 border border-wp-border dark:border-slate-800 rounded p-12 text-center text-gray-500 shadow-xs dark:text-slate-400"
     >
       <AlertCircle class="w-10 h-10 text-gray-300 mx-auto mb-2" />
-      <p class="font-medium text-sm text-gray-700">Tidak ada media yang ditemukan</p>
+      <p class="font-medium text-sm text-gray-700 dark:text-slate-300">Tidak ada media yang ditemukan</p>
       <p class="text-xs text-gray-400 mt-1">Coba sesuaikan kata kunci pencarian atau filter tipe file.</p>
     </div>
 
@@ -86,7 +86,7 @@ const handleImgError = (e: Event) => {
           />
           <div v-else class="flex flex-col items-center justify-center p-3 text-gray-400">
             <FileText class="w-10 h-10 mb-1 text-gray-400 group-hover:text-[#2271b1] transition-colors" />
-            <span class="text-[10px] font-semibold uppercase text-gray-500">{{ item.fileType || 'Doc' }}</span>
+            <span class="text-[10px] font-semibold uppercase text-gray-500 dark:text-slate-400">{{ item.fileType || 'Doc' }}</span>
           </div>
 
           <!-- Hover Overlay Hint -->

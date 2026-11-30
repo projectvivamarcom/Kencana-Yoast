@@ -191,7 +191,7 @@ const activeFiltersCount = computed(() => {
             <thead>
               <tr class="bg-[#f8fafc] dark:bg-slate-800/80 border-b border-[#e2e8f0] dark:border-slate-800 text-[#475569] dark:text-slate-300 uppercase tracking-wider text-[10px]">
                 <th class="px-4 py-3 text-left font-semibold">
-                  <button type="button" @click="emit('setSort', 'title')" class="flex items-center gap-1 cursor-pointer hover:text-[#0f172a]">
+                  <button type="button" @click="emit('setSort', 'title')" class="flex items-center gap-1 cursor-pointer hover:text-[#0f172a] dark:hover:text-white">
                     Judul Artikel
                     <ChevronsUpDown class="w-3 h-3 opacity-50" />
                   </button>
@@ -207,7 +207,7 @@ const activeFiltersCount = computed(() => {
                   </button>
                 </th>
                 <th class="px-3 py-3 text-center font-semibold">
-                  <button type="button" @click="emit('setSort', 'seo_score')" class="flex items-center gap-1 mx-auto cursor-pointer hover:text-[#0f172a]">
+                  <button type="button" @click="emit('setSort', 'seo_score')" class="flex items-center gap-1 mx-auto cursor-pointer hover:text-[#0f172a] dark:hover:text-white">
                     SEO
                     <ChevronUp v-if="sortBy === 'seo_score' && sortDir === 'asc'" class="w-3 h-3" />
                     <ChevronDown v-else-if="sortBy === 'seo_score' && sortDir === 'desc'" class="w-3 h-3" />
@@ -215,7 +215,7 @@ const activeFiltersCount = computed(() => {
                   </button>
                 </th>
                 <th class="px-3 py-3 text-center font-semibold hidden sm:table-cell">
-                  <button type="button" @click="emit('setSort', 'readability_score')" class="flex items-center gap-1 mx-auto cursor-pointer hover:text-[#0f172a]">
+                  <button type="button" @click="emit('setSort', 'readability_score')" class="flex items-center gap-1 mx-auto cursor-pointer hover:text-[#0f172a] dark:hover:text-white">
                     Read
                     <ChevronsUpDown class="w-3 h-3 opacity-50" />
                   </button>
@@ -316,7 +316,7 @@ const activeFiltersCount = computed(() => {
                     <a
                       :href="`https://kencanaindonesia.co.id/berita/${article.slug}`"
                       target="_blank"
-                      class="inline-flex items-center p-1.5 rounded-lg text-gray-400 hover:text-[#2271b1] hover:bg-blue-50 cursor-pointer transition-colors"
+                      class="inline-flex items-center p-1.5 rounded-lg text-gray-400 hover:text-[#2271b1] hover:bg-blue-50 cursor-pointer transition-colors dark:hover:bg-blue-950/60"
                       title="Lihat di website"
                     >
                       <ExternalLink class="w-3.5 h-3.5" />

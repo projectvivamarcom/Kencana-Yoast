@@ -252,7 +252,7 @@ function getCareerStatusBadge(status?: string) {
                     {{ item.contact_status || 'Belum Dihubungi' }}
                   </span>
                 </div>
-                <div class="text-[11px] text-slate-500 flex items-center gap-3">
+                <div class="text-[11px] text-slate-500 flex items-center gap-3 dark:text-slate-400">
                   <span>Luas: {{ item.building_area || item.roof_area || '-' }} m²</span>
                   <span>&bull;</span>
                   <span class="flex items-center gap-1 text-slate-400">

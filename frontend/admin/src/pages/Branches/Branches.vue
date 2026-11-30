@@ -689,7 +689,7 @@ onUnmounted(() => {
         <div>
           <div class="text-xs font-medium text-slate-500 dark:text-slate-400">Total Titik Jaringan</div>
           <div class="text-2xl font-semibold text-slate-900 dark:text-white mt-0.5 tabular-nums">{{ stats.total }} <span class="text-xs font-normal text-slate-400">Lokasi</span></div>
-          <div class="text-[11px] text-slate-500 mt-1">
+          <div class="text-[11px] text-slate-500 mt-1 dark:text-slate-400">
             {{ stats.regions.length }} Wilayah Pulau
           </div>
         </div>
@@ -703,7 +703,7 @@ onUnmounted(() => {
         <div>
           <div class="text-xs font-medium text-slate-500 dark:text-slate-400">Cabang Aktif</div>
           <div class="text-2xl font-semibold text-slate-900 dark:text-white mt-0.5 tabular-nums">{{ stats.active }} <span class="text-xs font-normal text-slate-400">Aktif</span></div>
-          <div class="text-[11px] text-slate-500 mt-1">
+          <div class="text-[11px] text-slate-500 mt-1 dark:text-slate-400">
             <span v-if="stats.inactive > 0" class="text-amber-600 font-medium">{{ stats.inactive }} nonaktif</span>
             <span v-else>100% Beroperasi</span>
           </div>
@@ -720,7 +720,7 @@ onUnmounted(() => {
           <div class="text-2xl font-semibold text-slate-900 dark:text-white mt-0.5 tabular-nums">
             {{ stats.headquarters }} <span class="text-xs font-normal text-slate-400">Head Office</span>
           </div>
-          <div class="text-[11px] text-slate-500 mt-1">
+          <div class="text-[11px] text-slate-500 mt-1 dark:text-slate-400">
             <span>{{ stats.provinces_count }} Provinsi Terjangkau</span>
           </div>
         </div>
@@ -736,7 +736,7 @@ onUnmounted(() => {
           <div class="text-xl font-semibold text-slate-900 dark:text-white mt-0.5 truncate">
             {{ stats.regions[0]?.region || 'Jawa' }} ({{ stats.regions[0]?.count || 0 }})
           </div>
-          <div class="text-[11px] text-slate-500 mt-1">
+          <div class="text-[11px] text-slate-500 mt-1 dark:text-slate-400">
             <span>{{ stats.regions[1]?.region || 'Sumatera' }}: {{ stats.regions[1]?.count || 0 }} titik</span>
           </div>
         </div>
@@ -760,7 +760,7 @@ onUnmounted(() => {
         <!-- Status indicator for unified view -->
         <div class="flex items-center gap-2 text-xs text-slate-600 dark:text-slate-300 bg-slate-50 dark:bg-slate-800 px-3.5 py-1.5 rounded-lg border border-slate-200/70 dark:border-slate-700">
           <div class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></div>
-          <span class="font-semibold text-slate-700">Tampilan Terpadu (Peta &amp; Tabel)</span>
+          <span class="font-semibold text-slate-700 dark:text-slate-300">Tampilan Terpadu (Peta &amp; Tabel)</span>
         </div>
       </div>
 
@@ -819,17 +819,17 @@ onUnmounted(() => {
       <!-- Map Header & Controls -->
       <div class="px-5 py-3.5 border-b border-slate-200 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-850 flex flex-wrap items-center justify-between gap-3">
         <div class="flex items-center space-x-2.5">
-          <div class="w-8 h-8 rounded-lg bg-red-50 text-red-600 flex items-center justify-center border border-red-100">
+          <div class="w-8 h-8 rounded-lg bg-red-50 text-red-600 flex items-center justify-center border border-red-100 dark:bg-red-950/40 dark:border-red-900/60">
             <MapPin class="w-4 h-4" />
           </div>
           <div>
             <div class="text-xs font-semibold text-slate-900 dark:text-white flex items-center gap-2">
               <span>Peta Persebaran Jaringan Kencana</span>
-              <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold bg-red-50 text-red-700 border border-red-200">
+              <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold bg-red-50 text-red-700 border border-red-200 dark:bg-red-950/40 dark:border-red-900/60 dark:text-red-300">
                 {{ filteredBranchesCount }} Titik Terpetakan
               </span>
             </div>
-            <div class="text-[11px] text-slate-500">
+            <div class="text-[11px] text-slate-500 dark:text-slate-400">
               Visualisasi geografis seluruh kantor cabang, pabrik, dan titik distribusi se-Indonesia
             </div>
           </div>
@@ -852,7 +852,7 @@ onUnmounted(() => {
             @click="isMapExpanded = !isMapExpanded; onMapResizeToggle()"
             type="button"
             class="px-3 py-1.5 rounded-lg border text-xs font-semibold transition-colors flex items-center gap-1.5 cursor-pointer shadow-2xs"
-            :class="isMapExpanded ? 'bg-red-50 text-red-700 border-red-200 hover:bg-red-100' : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-100'"
+            :class="isMapExpanded ? 'bg-red-50 dark:bg-red-950/40 text-red-700 dark:text-red-300 border-red-200 dark:border-red-900/60 hover:bg-red-100 dark:hover:bg-red-950/60' : 'bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-700'"
             :title="isMapExpanded ? 'Kecilkan tinggi peta' : 'Perbesar tinggi peta'"
           >
             <Maximize2 v-if="!isMapExpanded" class="w-3.5 h-3.5" />
@@ -865,12 +865,12 @@ onUnmounted(() => {
       <!-- Map Element -->
       <div
         ref="overviewMapEl"
-        class="w-full bg-slate-100 relative"
+        class="w-full bg-slate-100 relative dark:bg-slate-800"
         :style="{ height: isMapExpanded ? '540px' : '380px' }"
       ></div>
 
       <!-- Map Footer Legend & Guide -->
-      <div class="px-4 py-2.5 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between text-xs text-slate-600 gap-2 select-none">
+      <div class="px-4 py-2.5 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between text-xs text-slate-600 gap-2 select-none dark:bg-slate-800/60 dark:border-slate-700/80 dark:text-slate-300">
         <div class="flex items-center gap-4">
           <div class="flex items-center gap-1.5 font-medium">
             <span class="w-3 h-3 rounded-full bg-[#E3000F] inline-block shadow-xs"></span>
@@ -881,7 +881,7 @@ onUnmounted(() => {
             <span>Kantor Pusat KMB</span>
           </div>
         </div>
-        <div class="text-[11px] text-slate-500 flex items-center gap-1">
+        <div class="text-[11px] text-slate-500 flex items-center gap-1 dark:text-slate-400">
           <Sparkles class="w-3.5 h-3.5 text-amber-500" />
           <span>Klik tombol <strong>Lihat di Peta</strong> pada baris tabel di bawah untuk menyorot lokasi cabang secara otomatis.</span>
         </div>
@@ -895,27 +895,27 @@ onUnmounted(() => {
       <!-- Table Header Bar -->
       <div class="px-5 py-3.5 border-b border-slate-200 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-850 flex items-center justify-between">
         <div class="flex items-center space-x-2">
-          <Layers class="w-4 h-4 text-slate-500" />
+          <Layers class="w-4 h-4 text-slate-500 dark:text-slate-400" />
           <h3 class="text-xs font-semibold text-slate-900 dark:text-white">Daftar Rinci Cabang</h3>
-          <span class="text-[11px] text-slate-500 font-mono">({{ totalBranches }} Cabang)</span>
+          <span class="text-[11px] text-slate-500 font-mono dark:text-slate-400">({{ totalBranches }} Cabang)</span>
         </div>
-        <div class="text-xs text-slate-500">
-          Halaman <strong class="text-slate-800">{{ currentPage }}</strong> dari {{ lastPage }}
+        <div class="text-xs text-slate-500 dark:text-slate-400">
+          Halaman <strong class="text-slate-800 dark:text-slate-100">{{ currentPage }}</strong> dari {{ lastPage }}
         </div>
       </div>
       <!-- Loading indicator -->
-      <div v-if="isLoading" class="p-8 text-center text-slate-500 text-xs">
+      <div v-if="isLoading" class="p-8 text-center text-slate-500 text-xs dark:text-slate-400">
         <div class="inline-block animate-spin text-lg mb-2">🔄</div>
         <div>Memuat data cabang...</div>
       </div>
 
       <!-- Empty state -->
-      <div v-else-if="branches.length === 0" class="p-12 text-center text-slate-500 text-xs space-y-3">
-        <div class="w-12 h-12 bg-slate-100 rounded-full flex items-center justify-center mx-auto text-slate-400">
+      <div v-else-if="branches.length === 0" class="p-12 text-center text-slate-500 text-xs space-y-3 dark:text-slate-400">
+        <div class="w-12 h-12 bg-slate-100 rounded-full flex items-center justify-center mx-auto text-slate-400 dark:bg-slate-800">
           <MapPin class="w-6 h-6" />
         </div>
-        <div class="text-sm font-semibold text-slate-800">Tidak ada cabang ditemukan</div>
-        <p class="text-slate-500 max-w-sm mx-auto">
+        <div class="text-sm font-semibold text-slate-800 dark:text-slate-100">Tidak ada cabang ditemukan</div>
+        <p class="text-slate-500 max-w-sm mx-auto dark:text-slate-400">
           Coba ubah kata kunci pencarian atau reset filter untuk menampilkan cabang kembali.
         </p>
         <button
@@ -953,13 +953,13 @@ onUnmounted(() => {
 
               <!-- Nama & Tipe -->
               <td class="py-3 px-4">
-                <div class="font-semibold text-slate-900 text-sm leading-snug">
+                <div class="font-semibold text-slate-900 text-sm leading-snug dark:text-white">
                   {{ b.name }}
                 </div>
                 <div class="flex items-center gap-1.5 mt-1">
                   <span
                     class="px-2 py-0.5 rounded-full font-semibold text-[10px] uppercase tracking-wider"
-                    :class="b.is_headquarters ? 'bg-red-100 text-red-800 border border-red-200' : 'bg-slate-100 text-slate-700 border border-slate-200'"
+                    :class="b.is_headquarters ? 'bg-red-100 dark:bg-red-950/60 text-red-800 dark:text-red-300 border border-red-200 dark:border-red-900/60' : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700'"
                   >
                     {{ b.type }}
                   </span>
@@ -969,21 +969,21 @@ onUnmounted(() => {
 
               <!-- Wilayah & Kota -->
               <td class="py-3 px-4">
-                <div class="font-semibold text-slate-800">{{ b.city }}</div>
-                <div class="text-[11px] text-slate-500">{{ b.province ? `${b.province} • ` : '' }}{{ b.region }}</div>
+                <div class="font-semibold text-slate-800 dark:text-slate-100">{{ b.city }}</div>
+                <div class="text-[11px] text-slate-500 dark:text-slate-400">{{ b.province ? `${b.province} • ` : '' }}{{ b.region }}</div>
               </td>
 
               <!-- Alamat & Koordinat -->
               <td class="py-3 px-4 max-w-xs">
-                <div class="line-clamp-2 text-slate-600 leading-relaxed" :title="b.address">
+                <div class="line-clamp-2 text-slate-600 leading-relaxed dark:text-slate-300" :title="b.address">
                   {{ b.address }}
                 </div>
                 <div class="flex items-center flex-wrap gap-1.5 mt-1.5">
-                  <div class="inline-flex items-center gap-1 font-mono text-[10px] text-slate-500 bg-slate-100 px-2 py-0.5 rounded-md border border-slate-200/60">
+                  <div class="inline-flex items-center gap-1 font-mono text-[10px] text-slate-500 bg-slate-100 px-2 py-0.5 rounded-md border border-slate-200/60 dark:bg-slate-800 dark:border-slate-700/80 dark:text-slate-400">
                     <span>{{ b.latitude }}, {{ b.longitude }}</span>
                     <button
                       @click="copyCoordinates(b)"
-                      class="p-0.5 text-slate-400 hover:text-slate-700 transition-colors cursor-pointer"
+                      class="p-0.5 text-slate-400 hover:text-slate-700 transition-colors cursor-pointer dark:hover:text-white"
                       title="Salin Koordinat"
                     >
                       <Check v-if="copiedId === b.id" class="w-3 h-3 text-emerald-600" />
@@ -996,7 +996,7 @@ onUnmounted(() => {
                     v-if="b.latitude && b.longitude"
                     type="button"
                     @click="focusBranchOnMap(b)"
-                    class="inline-flex items-center gap-1 text-[10px] font-semibold text-red-600 hover:text-red-700 bg-red-50 hover:bg-red-100 px-2 py-0.5 rounded-md border border-red-200/60 transition-colors cursor-pointer"
+                    class="inline-flex items-center gap-1 text-[10px] font-semibold text-red-600 hover:text-red-700 bg-red-50 hover:bg-red-100 px-2 py-0.5 rounded-md border border-red-200/60 transition-colors cursor-pointer dark:bg-red-950/40 dark:hover:bg-red-950/60 dark:border-red-900/60"
                     title="Sorot titik ini pada peta di atas"
                   >
                     <MapPin class="w-3 h-3" />
@@ -1007,11 +1007,11 @@ onUnmounted(() => {
 
               <!-- Kontak Layanan -->
               <td class="py-3 px-4 whitespace-nowrap">
-                <div v-if="b.phone" class="font-medium text-slate-800 flex items-center gap-1">
+                <div v-if="b.phone" class="font-medium text-slate-800 flex items-center gap-1 dark:text-slate-100">
                   <Phone class="w-3 h-3 text-slate-400" />
                   <span>{{ b.phone }}</span>
                 </div>
-                <div v-if="getCleanWhatsApp(b.whatsapp, b.phone)" class="text-[11px] text-emerald-700 font-semibold mt-0.5">
+                <div v-if="getCleanWhatsApp(b.whatsapp, b.phone)" class="text-[11px] text-emerald-700 font-semibold mt-0.5 dark:text-emerald-300">
                   <a :href="`https://wa.me/${getCleanWhatsApp(b.whatsapp, b.phone).replace(/^0/, '62')}`" target="_blank" class="hover:underline flex items-center gap-1">
                     <span>WA: {{ getCleanWhatsApp(b.whatsapp, b.phone) }}</span>
                   </a>
@@ -1027,7 +1027,7 @@ onUnmounted(() => {
                   type="button"
                   @click="handleToggleStatus(b)"
                   class="inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-semibold transition-all cursor-pointer"
-                  :class="b.is_active ? 'bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100' : 'bg-slate-100 text-slate-500 border border-slate-200 hover:bg-slate-200'"
+                  :class="b.is_active ? 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-900/60 hover:bg-emerald-100 dark:hover:bg-emerald-950/60' : 'bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 border border-slate-200 dark:border-slate-700 hover:bg-slate-200 dark:hover:bg-slate-700'"
                 >
                   <span class="w-1.5 h-1.5 rounded-full mr-1.5" :class="b.is_active ? 'bg-emerald-600' : 'bg-slate-400'"></span>
                   <span>{{ b.is_active ? 'Aktif' : 'Nonaktif' }}</span>
@@ -1042,7 +1042,7 @@ onUnmounted(() => {
                     v-if="b.latitude && b.longitude"
                     type="button"
                     @click="focusBranchOnMap(b)"
-                    class="p-1.5 rounded-lg text-slate-400 hover:text-red-600 hover:bg-red-50 transition-colors cursor-pointer"
+                    class="p-1.5 rounded-lg text-slate-400 hover:text-red-600 hover:bg-red-50 transition-colors cursor-pointer dark:hover:bg-red-950/60"
                     title="Fokuskan & Buka Titik di Peta"
                   >
                     <Navigation class="w-4 h-4" />
@@ -1054,7 +1054,7 @@ onUnmounted(() => {
                     :href="b.google_maps_url"
                     target="_blank"
                     rel="noopener noreferrer"
-                    class="p-1.5 rounded-lg text-slate-400 hover:text-red-600 hover:bg-red-50 transition-colors"
+                    class="p-1.5 rounded-lg text-slate-400 hover:text-red-600 hover:bg-red-50 transition-colors dark:hover:bg-red-950/60"
                     title="Buka di Google Maps"
                   >
                     <ExternalLink class="w-4 h-4" />
@@ -1085,23 +1085,23 @@ onUnmounted(() => {
       </div>
 
       <!-- Pagination Footer -->
-      <div class="px-6 py-3 border-t border-slate-100 bg-slate-50/70 flex items-center justify-between text-xs text-slate-500">
+      <div class="px-6 py-3 border-t border-slate-100 bg-slate-50/70 flex items-center justify-between text-xs text-slate-500 dark:bg-slate-800/60 dark:border-slate-800 dark:text-slate-400">
         <div>
-          Menampilkan <span class="font-semibold text-slate-800">{{ branches.length }}</span> dari <span class="font-semibold text-slate-800">{{ totalBranches }}</span> cabang
+          Menampilkan <span class="font-semibold text-slate-800 dark:text-slate-100">{{ branches.length }}</span> dari <span class="font-semibold text-slate-800 dark:text-slate-100">{{ totalBranches }}</span> cabang
         </div>
         <div class="flex items-center space-x-2">
           <button
             @click="currentPage > 1 && (currentPage--, fetchBranches())"
             :disabled="currentPage === 1"
-            class="p-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-100 disabled:opacity-40 cursor-pointer"
+            class="p-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 disabled:opacity-40 cursor-pointer"
           >
             <ChevronLeft class="w-4 h-4" />
           </button>
-          <span class="font-mono text-slate-700">Halaman {{ currentPage }} dari {{ lastPage }}</span>
+          <span class="font-mono text-slate-700 dark:text-slate-300">Halaman {{ currentPage }} dari {{ lastPage }}</span>
           <button
             @click="currentPage < lastPage && (currentPage++, fetchBranches())"
             :disabled="currentPage >= lastPage"
-            class="p-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-100 disabled:opacity-40 cursor-pointer"
+            class="p-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 disabled:opacity-40 cursor-pointer"
           >
             <ChevronRight class="w-4 h-4" />
           </button>

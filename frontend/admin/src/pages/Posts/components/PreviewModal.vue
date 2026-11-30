@@ -102,7 +102,7 @@ const formattedContent = computed(() => {
 
         <!-- Article Content -->
         <div
-          class="article-content max-w-none text-gray-700 text-base leading-normal font-sans tracking-normal"
+          class="article-content max-w-none text-gray-700 text-base leading-normal font-sans tracking-normal dark:text-slate-300"
           v-html="formattedContent"
         ></div>
 

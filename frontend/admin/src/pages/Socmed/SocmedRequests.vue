@@ -673,10 +673,10 @@ onMounted(() => {
           v-if="!authStore.isProductionTeam && !authStore.isContentRequester"
           type="button"
           @click="openTeamModal"
-          class="inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-50 text-xs font-semibold shadow-xs transition cursor-pointer"
+          class="inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-50 text-xs font-semibold shadow-xs transition cursor-pointer dark:hover:bg-slate-800"
           title="Kelola Tim PIC Produksi"
         >
-          <Users class="w-3.5 h-3.5 text-slate-500" />
+          <Users class="w-3.5 h-3.5 text-slate-500 dark:text-slate-400" />
           <span>Kelola Tim PIC</span>
         </button>
       </template>
@@ -705,7 +705,7 @@ onMounted(() => {
             {{ authStore.isContentRequester ? 'Total Pengajuan' : 'Total Request' }}
           </div>
           <div class="text-2xl font-semibold text-slate-900 dark:text-white mt-0.5">{{ requestKpiStats.total }} <span class="text-xs font-normal text-slate-400">Item</span></div>
-          <div class="text-[11px] text-slate-500 mt-1">
+          <div class="text-[11px] text-slate-500 mt-1 dark:text-slate-400">
             <span>{{ authStore.isContentRequester ? 'Semua pengajuan dari divisi Anda' : 'Seluruh antrean produksi aktif' }}</span>
           </div>
         </div>
@@ -719,7 +719,7 @@ onMounted(() => {
         <div>
           <div class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Sedang Diproses</div>
           <div class="text-2xl font-semibold text-slate-900 dark:text-white mt-0.5">{{ requestKpiStats.inProgress }} <span class="text-xs font-normal text-blue-600 font-semibold">Proses</span></div>
-          <div class="text-[11px] text-slate-500 mt-1">
+          <div class="text-[11px] text-slate-500 mt-1 dark:text-slate-400">
             <span>Dikerjakan oleh Visualitator</span>
           </div>
         </div>
@@ -735,7 +735,7 @@ onMounted(() => {
             {{ authStore.isContentRequester ? 'Perlu Feedback' : 'Perlu Revisi' }}
           </div>
           <div class="text-2xl font-semibold text-slate-900 dark:text-white mt-0.5">{{ requestKpiStats.inRevision }} <span class="text-xs font-normal text-amber-600 font-semibold">Catatan</span></div>
-          <div class="text-[11px] text-slate-500 mt-1">
+          <div class="text-[11px] text-slate-500 mt-1 dark:text-slate-400">
             <span>{{ authStore.isContentRequester ? 'Perlu tindakan review dari pemohon' : 'Menunggu feedback tim kreatif' }}</span>
           </div>
         </div>
@@ -749,8 +749,8 @@ onMounted(() => {
         <div>
           <div class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Siap Tayang / Selesai</div>
           <div class="text-2xl font-semibold text-slate-900 dark:text-white mt-0.5 text-emerald-600">{{ requestKpiStats.readyToPost }} <span class="text-xs font-normal text-slate-400">Konten</span></div>
-          <div class="text-[11px] text-slate-500 mt-1">
-            <span class="text-emerald-700 font-semibold">Telah di-ACC & siap dipublikasi</span>
+          <div class="text-[11px] text-slate-500 mt-1 dark:text-slate-400">
+            <span class="text-emerald-700 font-semibold dark:text-emerald-300">Telah di-ACC & siap dipublikasi</span>
           </div>
         </div>
       </div>
@@ -762,9 +762,9 @@ onMounted(() => {
         <div>
           <div class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Lewat Deadline</div>
           <div class="text-2xl font-semibold text-slate-900 dark:text-white mt-0.5" :class="requestKpiStats.overdue > 0 ? 'text-rose-600' : ''">{{ requestKpiStats.overdue }} <span class="text-xs font-normal text-slate-400">Overdue</span></div>
-          <div class="text-[11px] text-slate-500 mt-1">
+          <div class="text-[11px] text-slate-500 mt-1 dark:text-slate-400">
             <span v-if="requestKpiStats.overdue > 0" class="text-rose-600 font-semibold">Perlu eskalasi prioritas</span>
-            <span v-else class="text-emerald-700 font-semibold">Semua SLA terpenuhi</span>
+            <span v-else class="text-emerald-700 font-semibold dark:text-emerald-300">Semua SLA terpenuhi</span>
           </div>
         </div>
       </div>
@@ -781,14 +781,14 @@ onMounted(() => {
             @input="handleSearchInput"
             type="text"
             placeholder="Cari brief, judul, atau target..."
-            class="w-full bg-slate-50 dark:bg-slate-800 text-xs pl-9 pr-4 py-2 rounded-lg border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-1 focus:ring-red-500 text-slate-800 dark:text-slate-100 placeholder:text-slate-400"
+            class="w-full bg-slate-50 dark:bg-slate-800 text-xs pl-9 pr-4 py-2 rounded-lg border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-1 focus:ring-red-500 text-slate-800 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder-slate-500"
           />
         </div>
 
         <div class="flex items-center space-x-2">
           <!-- Overdue Checkbox Pill -->
           <label class="flex items-center space-x-2 text-xs font-medium cursor-pointer px-3 py-1.5 rounded-lg border transition" :class="filters.overdue_only ? 'bg-red-50 dark:bg-red-950/40 text-red-700 dark:text-red-300 border-red-200 dark:border-red-800' : 'bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700'">
-            <input type="checkbox" v-model="filters.overdue_only" @change="onFilterChange" class="rounded text-red-600 focus:ring-red-500" />
+            <input type="checkbox" v-model="filters.overdue_only" @change="onFilterChange" class="rounded text-red-600 focus:ring-red-500 text-slate-800 dark:text-slate-100" />
             <span>Hanya Lewat Deadline</span>
           </label>
 
@@ -986,7 +986,7 @@ onMounted(() => {
           </div>
           <div>
             <h3 class="text-sm font-semibold text-slate-900 dark:text-white">Daftar Request Produksi Konten</h3>
-            <p class="text-[11px] text-slate-500">Antrean pengerjaan visual visualitator, brief kreatif, dan status approval</p>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400">Antrean pengerjaan visual visualitator, brief kreatif, dan status approval</p>
           </div>
         </div>
       </div>
@@ -1138,7 +1138,7 @@ onMounted(() => {
                       v-else
                       :value="item.assigned_to || ''"
                       @change="handlePicChange(item, $event)"
-                      class="text-xs bg-slate-50/80 dark:bg-slate-800/80 py-1 pl-1.5 pr-6 rounded-lg border border-slate-200/60 dark:border-slate-700/60 hover:border-slate-300 dark:hover:border-slate-600 focus:border-rose-400 focus:bg-white dark:focus:bg-slate-800 focus:outline-hidden transition-all truncate cursor-pointer font-medium max-w-[135px]"
+                      class="text-xs bg-slate-50/80 dark:bg-slate-800/80 py-1 pl-1.5 pr-6 rounded-lg border border-slate-200/60 dark:border-slate-700/60 hover:border-slate-300 dark:hover:border-slate-600 focus:border-rose-400 focus:bg-white dark:focus:bg-slate-800 focus:outline-hidden transition-all truncate cursor-pointer font-medium max-w-[135px] text-slate-800 dark:text-slate-100"
                       :class="item.assignee?.name ? 'text-slate-800 dark:text-slate-200' : 'text-slate-400 italic'"
                       :title="item.assignee?.name ? 'Ditugaskan: ' + item.assignee.name + ' (Klik untuk ubah)' : 'Belum ditugaskan (Klik untuk pilih PIC)'"
                     >
@@ -1187,7 +1187,7 @@ onMounted(() => {
                     :value="item.status"
                     @change="handleStatusDropdownChange(item, $event)"
                     :disabled="item.updatingStatus"
-                    class="text-[11px] font-semibold py-1.5 pl-3 pr-7 rounded-lg border cursor-pointer focus:outline-hidden transition-all appearance-none text-left tracking-wide"
+                    class="text-[11px] font-semibold py-1.5 pl-3 pr-7 rounded-lg border cursor-pointer focus:outline-hidden transition-all appearance-none text-left tracking-wide bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100"
                     :class="[
                       getStatusBadge(item.status).color,
                       item.updatingStatus ? 'opacity-50 cursor-wait' : 'hover:brightness-95 dark:hover:brightness-110 shadow-2xs'
@@ -1267,7 +1267,7 @@ onMounted(() => {
                     class="inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-semibold text-xs transition border border-slate-200/80 dark:border-slate-700 shadow-2xs"
                     title="Lihat Detail Lengkap"
                   >
-                    <Eye class="w-3.5 h-3.5 text-slate-500" />
+                    <Eye class="w-3.5 h-3.5 text-slate-500 dark:text-slate-400" />
                     <span>Detail</span>
                   </button>
                 </div>
@@ -1327,7 +1327,7 @@ onMounted(() => {
                   :value="item.status"
                   @change="handleStatusDropdownChange(item, $event)"
                   :disabled="item.updatingStatus"
-                  class="text-[10px] font-semibold py-1 pl-2 pr-6 rounded-lg border cursor-pointer focus:outline-hidden transition-all appearance-none"
+                  class="text-[10px] font-semibold py-1 pl-2 pr-6 rounded-lg border cursor-pointer focus:outline-hidden transition-all appearance-none bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100"
                   :class="[
                     getStatusBadge(item.status).color,
                     item.updatingStatus ? 'opacity-50 cursor-wait' : 'hover:brightness-95'
@@ -1358,12 +1358,12 @@ onMounted(() => {
 
             <!-- Brief Preview Snippet -->
             <div class="p-3 bg-slate-50 dark:bg-slate-800/60 rounded-lg text-xs text-slate-600 dark:text-slate-300 space-y-1.5">
-              <div class="font-semibold text-[11px] text-slate-500 uppercase tracking-wider">Brief Ringkas:</div>
+              <div class="font-semibold text-[11px] text-slate-500 uppercase tracking-wider dark:text-slate-400">Brief Ringkas:</div>
               <p class="line-clamp-3 italic">{{ item.brief }}</p>
             </div>
 
             <!-- Meta Info -->
-            <div class="grid grid-cols-2 gap-2 text-[11px] text-slate-500">
+            <div class="grid grid-cols-2 gap-2 text-[11px] text-slate-500 dark:text-slate-400">
               <div>
                 <span class="text-slate-400">Format:</span>
                 <p class="font-medium text-slate-700 dark:text-slate-300">{{ item.format }}</p>
@@ -1427,7 +1427,7 @@ onMounted(() => {
             <button
               v-if="!authStore.isContentRequester"
               @click="openUploadResult(item)"
-              class="flex items-center space-x-1 text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-200 font-medium p-1.5 rounded-lg hover:bg-slate-200/50"
+              class="flex items-center space-x-1 text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-200 font-medium p-1.5 rounded-lg hover:bg-slate-200/50 dark:hover:bg-slate-700"
               title="Unggah Hasil Produksi"
             >
               <Upload class="w-3.5 h-3.5" />
@@ -1443,7 +1443,7 @@ onMounted(() => {
               class="inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-semibold text-xs border border-slate-200 dark:border-slate-700"
               title="Lihat Detail Lengkap"
             >
-              <Eye class="w-3.5 h-3.5 text-slate-500" />
+              <Eye class="w-3.5 h-3.5 text-slate-500 dark:text-slate-400" />
               <span>Detail</span>
             </button>
           </div>
@@ -1565,7 +1565,7 @@ onMounted(() => {
         <!-- Modal Body (Scrollable) -->
         <form @submit.prevent="submitCreateRequest" class="p-6 space-y-5 overflow-y-auto text-xs">
           <!-- Error Alert -->
-          <div v-if="createError" class="p-3.5 rounded-lg bg-rose-50 text-rose-700 border border-rose-200 text-xs flex items-center space-x-2">
+          <div v-if="createError" class="p-3.5 rounded-lg bg-rose-50 text-rose-700 border border-rose-200 text-xs flex items-center space-x-2 dark:bg-red-950/40 dark:border-red-900/60 dark:text-red-300">
             <AlertCircle class="w-4 h-4 shrink-0" />
             <span>{{ createError }}</span>
           </div>
@@ -1586,7 +1586,7 @@ onMounted(() => {
                 v-else
                 v-model="requestForm.division"
                 required
-                class="w-full bg-slate-50 dark:bg-slate-800 px-3.5 py-2.5 rounded-lg border border-slate-200 dark:border-slate-700 text-xs focus:ring-1 focus:ring-red-500 font-medium"
+                class="w-full bg-slate-50 dark:bg-slate-800 px-3.5 py-2.5 rounded-lg border border-slate-200 dark:border-slate-700 text-xs focus:ring-1 focus:ring-red-500 font-medium text-slate-800 dark:text-slate-100"
               >
                 <option v-for="divItem in divisionList" :key="divItem" :value="divItem">
                   {{ divItem }}
@@ -1602,7 +1602,7 @@ onMounted(() => {
                 v-model="requestForm.target_product"
                 type="text"
                 placeholder="misal: Baja Ringan SNI, Genteng Metal Pasir, dll"
-                class="w-full bg-slate-50 dark:bg-slate-800 px-3.5 py-2.5 rounded-lg border border-slate-200 dark:border-slate-700 text-xs focus:ring-1 focus:ring-red-500 font-medium placeholder:text-slate-400"
+                class="w-full bg-slate-50 dark:bg-slate-800 px-3.5 py-2.5 rounded-lg border border-slate-200 dark:border-slate-700 text-xs focus:ring-1 focus:ring-red-500 font-medium placeholder:text-slate-400 text-slate-800 dark:text-slate-100 dark:placeholder-slate-500"
               />
             </div>
           </div>
@@ -1617,7 +1617,7 @@ onMounted(() => {
               type="text"
               required
               placeholder="contoh: Video Tutorial Pemasangan Baja Ringan untuk Pemula"
-              class="w-full bg-slate-50 dark:bg-slate-800 px-3.5 py-2.5 rounded-lg border border-slate-200 dark:border-slate-700 text-xs focus:ring-1 focus:ring-red-500 font-medium placeholder:text-slate-400"
+              class="w-full bg-slate-50 dark:bg-slate-800 px-3.5 py-2.5 rounded-lg border border-slate-200 dark:border-slate-700 text-xs focus:ring-1 focus:ring-red-500 font-medium placeholder:text-slate-400 text-slate-800 dark:text-slate-100 dark:placeholder-slate-500"
             />
           </div>
 
@@ -1630,7 +1630,7 @@ onMounted(() => {
               <select
                 v-model="requestForm.objective"
                 required
-                class="w-full bg-slate-50 dark:bg-slate-800 px-3.5 py-2.5 rounded-lg border border-slate-200 dark:border-slate-700 text-xs focus:ring-1 focus:ring-red-500 font-medium"
+                class="w-full bg-slate-50 dark:bg-slate-800 px-3.5 py-2.5 rounded-lg border border-slate-200 dark:border-slate-700 text-xs focus:ring-1 focus:ring-red-500 font-medium text-slate-800 dark:text-slate-100"
               >
                 <option value="Edukasi Produk">Edukasi Produk &amp; Teknis</option>
                 <option value="Promosi & Penjualan">Promosi Produk &amp; Promo Spesial</option>
@@ -1647,7 +1647,7 @@ onMounted(() => {
               </label>
               <select
                 v-model="requestForm.priority"
-                class="w-full bg-slate-50 dark:bg-slate-800 px-3.5 py-2.5 rounded-lg border border-slate-200 dark:border-slate-700 text-xs focus:ring-1 focus:ring-red-500 font-medium"
+                class="w-full bg-slate-50 dark:bg-slate-800 px-3.5 py-2.5 rounded-lg border border-slate-200 dark:border-slate-700 text-xs focus:ring-1 focus:ring-red-500 font-medium text-slate-800 dark:text-slate-100"
               >
                 <option value="low">Low (Jadwal Santai)</option>
                 <option value="normal">Normal (Sesuai Antrean Standar)</option>
@@ -1666,7 +1666,7 @@ onMounted(() => {
               <select
                 v-model="requestForm.platform"
                 required
-                class="w-full bg-slate-50 dark:bg-slate-800 px-3.5 py-2.5 rounded-lg border border-slate-200 dark:border-slate-700 text-xs focus:ring-1 focus:ring-red-500 font-medium"
+                class="w-full bg-slate-50 dark:bg-slate-800 px-3.5 py-2.5 rounded-lg border border-slate-200 dark:border-slate-700 text-xs focus:ring-1 focus:ring-red-500 font-medium text-slate-800 dark:text-slate-100"
               >
                 <option value="instagram">Instagram</option>
                 <option value="tiktok">TikTok</option>
@@ -1681,7 +1681,7 @@ onMounted(() => {
               <select
                 v-model="requestForm.format"
                 required
-                class="w-full bg-slate-50 dark:bg-slate-800 px-3.5 py-2.5 rounded-lg border border-slate-200 dark:border-slate-700 text-xs focus:ring-1 focus:ring-red-500 font-medium"
+                class="w-full bg-slate-50 dark:bg-slate-800 px-3.5 py-2.5 rounded-lg border border-slate-200 dark:border-slate-700 text-xs focus:ring-1 focus:ring-red-500 font-medium text-slate-800 dark:text-slate-100"
               >
                 <option value="Reels / Video Vertikal">Reels / Video Vertikal (9:16)</option>
                 <option value="Feed Carousel / Edukasi Multi-slide">Feed Carousel / Infografis</option>
@@ -1699,7 +1699,7 @@ onMounted(() => {
                 v-model="requestForm.deadline_at"
                 type="date"
                 required
-                class="w-full bg-slate-50 dark:bg-slate-800 px-3.5 py-2 rounded-lg border border-slate-200 dark:border-slate-700 text-xs focus:ring-1 focus:ring-red-500 font-medium"
+                class="w-full bg-slate-50 dark:bg-slate-800 px-3.5 py-2 rounded-lg border border-slate-200 dark:border-slate-700 text-xs focus:ring-1 focus:ring-red-500 font-medium text-slate-800 dark:text-slate-100"
               />
             </div>
           </div>
@@ -1714,7 +1714,7 @@ onMounted(() => {
               rows="4"
               required
               placeholder="Jelaskan kebutuhan konten Anda secara detail: konsep, poin penting yang harus disebutkan, nomor kontak/Call To Action, nama cabang, atau arahan visual..."
-              class="w-full bg-slate-50 dark:bg-slate-800 p-3 rounded-lg border border-slate-200 dark:border-slate-700 text-xs focus:ring-1 focus:ring-red-500 placeholder:text-slate-400 font-sans"
+              class="w-full bg-slate-50 dark:bg-slate-800 p-3 rounded-lg border border-slate-200 dark:border-slate-700 text-xs focus:ring-1 focus:ring-red-500 placeholder:text-slate-400 font-sans text-slate-800 dark:text-slate-100 dark:placeholder-slate-500"
             ></textarea>
           </div>
 
@@ -1741,7 +1741,7 @@ onMounted(() => {
                   v-model="requestForm.references[rIdx]"
                   type="url"
                   placeholder="https://drive.google.com/... atau https://..."
-                  class="w-full bg-slate-50 dark:bg-slate-800 text-xs pl-8 pr-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 focus:ring-1 focus:ring-red-500 placeholder:text-slate-400"
+                  class="w-full bg-slate-50 dark:bg-slate-800 text-xs pl-8 pr-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 focus:ring-1 focus:ring-red-500 placeholder:text-slate-400 text-slate-800 dark:text-slate-100 dark:placeholder-slate-500"
                 />
               </div>
               <button
@@ -1788,11 +1788,11 @@ onMounted(() => {
         <h2 class="text-sm font-semibold text-slate-900 dark:text-white">
           Ubah Status Menjadi: <span class="capitalize text-rose-600">{{ targetStatus.replace('_', ' ') }}</span>
         </h2>
-        <p class="text-xs text-slate-500">
+        <p class="text-xs text-slate-500 dark:text-slate-400">
           Konten: <strong>{{ selectedRequest?.title }}</strong>
         </p>
 
-        <div v-if="statusError" class="p-3 rounded-lg bg-rose-50 text-rose-700 border border-rose-200 text-xs">
+        <div v-if="statusError" class="p-3 rounded-lg bg-rose-50 text-rose-700 border border-rose-200 text-xs dark:bg-red-950/40 dark:border-red-900/60 dark:text-red-300">
           {{ statusError }}
         </div>
 
@@ -1804,12 +1804,12 @@ onMounted(() => {
             v-model="statusNote"
             rows="3"
             placeholder="Tuliskan catatan revisi atau instruksi pengerjaan..."
-            class="w-full bg-slate-50 dark:bg-slate-800 p-2.5 rounded-lg border border-slate-200 dark:border-slate-700 text-xs focus:outline-hidden"
+            class="w-full bg-slate-50 dark:bg-slate-800 p-2.5 rounded-lg border border-slate-200 dark:border-slate-700 text-xs focus:outline-hidden text-slate-800 dark:text-slate-100"
           ></textarea>
         </div>
 
         <div class="flex justify-end space-x-2 pt-2">
-          <button @click="showStatusModal = false" class="px-4 py-2 rounded-lg text-xs font-semibold text-slate-600">Batal</button>
+          <button @click="showStatusModal = false" class="px-4 py-2 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-300">Batal</button>
           <button
             @click="submitStatusChange"
             :disabled="statusSubmitting"
@@ -1830,7 +1830,7 @@ onMounted(() => {
           <Upload class="w-4 h-4 text-rose-600" />
           <span>Upload Hasil Karya / File Produksi</span>
         </h2>
-        <p class="text-xs text-slate-500">
+        <p class="text-xs text-slate-500 dark:text-slate-400">
           Konten: <strong>{{ uploadTarget?.title }}</strong>
         </p>
 
@@ -1841,7 +1841,7 @@ onMounted(() => {
               v-model="uploadLink"
               type="url"
               placeholder="https://drive.google.com/drive/folders/..."
-              class="w-full bg-slate-50 dark:bg-slate-800 p-2.5 rounded-lg border border-slate-200 dark:border-slate-700 text-xs"
+              class="w-full bg-slate-50 dark:bg-slate-800 p-2.5 rounded-lg border border-slate-200 dark:border-slate-700 text-xs text-slate-800 dark:text-slate-100"
             />
           </div>
 
@@ -1853,13 +1853,13 @@ onMounted(() => {
               type="file"
               @change="handleFileChange"
               accept="video/*,image/*,.pdf,.zip"
-              class="w-full bg-slate-50 dark:bg-slate-800 p-2 rounded-lg border border-slate-200 dark:border-slate-700 text-xs"
+              class="w-full bg-slate-50 dark:bg-slate-800 p-2 rounded-lg border border-slate-200 dark:border-slate-700 text-xs text-slate-800 dark:text-slate-100"
             />
           </div>
         </div>
 
         <div class="flex justify-end space-x-2 pt-3">
-          <button @click="showUploadModal = false" class="px-4 py-2 rounded-lg text-xs font-semibold text-slate-600">Batal</button>
+          <button @click="showUploadModal = false" class="px-4 py-2 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-300">Batal</button>
           <button
             @click="submitUploadResult"
             :disabled="uploadSubmitting"
@@ -1890,10 +1890,10 @@ onMounted(() => {
         </div>
 
         <!-- Alert Error / Success -->
-        <div v-if="teamError" class="p-3 rounded-lg bg-rose-50 dark:bg-rose-950/40 text-rose-700 dark:text-rose-300 border border-rose-200 text-xs">
+        <div v-if="teamError" class="p-3 rounded-lg bg-rose-50 dark:bg-rose-950/40 text-rose-700 dark:text-rose-300 border border-rose-200 text-xs dark:border-red-900/60">
           {{ teamError }}
         </div>
-        <div v-if="teamSuccess" class="p-3 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 border border-emerald-200 text-xs">
+        <div v-if="teamSuccess" class="p-3 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 border border-emerald-200 text-xs dark:border-emerald-900/60">
           {{ teamSuccess }}
         </div>
 
@@ -1912,7 +1912,7 @@ onMounted(() => {
                   v-model="newPicForm.name"
                   type="text"
                   placeholder="Mis. Rian (Editor Video)"
-                  class="w-full bg-white dark:bg-slate-900 px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 text-xs focus:outline-hidden focus:border-rose-500"
+                  class="w-full bg-white dark:bg-slate-900 px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 text-xs focus:outline-hidden focus:border-rose-500 text-slate-800 dark:text-slate-100"
                   required
                 />
               </div>
@@ -1923,7 +1923,7 @@ onMounted(() => {
                   v-model="newPicForm.username"
                   type="text"
                   placeholder="Mis. rian_editor"
-                  class="w-full bg-white dark:bg-slate-900 px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 text-xs focus:outline-hidden focus:border-rose-500"
+                  class="w-full bg-white dark:bg-slate-900 px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 text-xs focus:outline-hidden focus:border-rose-500 text-slate-800 dark:text-slate-100"
                 />
               </div>
 
@@ -1933,7 +1933,7 @@ onMounted(() => {
                   v-model="newPicForm.email"
                   type="email"
                   placeholder="Mis. rian@kencana.id"
-                  class="w-full bg-white dark:bg-slate-900 px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 text-xs focus:outline-hidden focus:border-rose-500"
+                  class="w-full bg-white dark:bg-slate-900 px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 text-xs focus:outline-hidden focus:border-rose-500 text-slate-800 dark:text-slate-100"
                 />
               </div>
 
@@ -1943,7 +1943,7 @@ onMounted(() => {
                   v-model="newPicForm.password"
                   type="text"
                   placeholder="Default: password123"
-                  class="w-full bg-white dark:bg-slate-900 px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 text-xs focus:outline-hidden focus:border-rose-500"
+                  class="w-full bg-white dark:bg-slate-900 px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 text-xs focus:outline-hidden focus:border-rose-500 text-slate-800 dark:text-slate-100"
                 />
               </div>
             </div>
@@ -2096,7 +2096,7 @@ onMounted(() => {
                     :value="selectedRequest.status"
                     @change="handleStatusDropdownChange(selectedRequest, $event)"
                     :disabled="selectedRequest.updatingStatus"
-                    class="text-xs font-semibold py-1.5 pl-3 pr-7 rounded-lg border cursor-pointer focus:outline-hidden transition-all appearance-none"
+                    class="text-xs font-semibold py-1.5 pl-3 pr-7 rounded-lg border cursor-pointer focus:outline-hidden transition-all appearance-none bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100"
                     :class="[
                       getStatusBadge(selectedRequest.status).color,
                       selectedRequest.updatingStatus ? 'opacity-50 cursor-wait' : 'hover:brightness-95 shadow-2xs'
@@ -2127,7 +2127,7 @@ onMounted(() => {
                 <button
                   type="button"
                   @click="openStatusChange(selectedRequest, 'revisi')"
-                  class="inline-flex items-center space-x-1 px-3 py-1.5 rounded-lg border border-amber-300 bg-amber-50 hover:bg-amber-100 text-amber-800 font-semibold text-xs transition cursor-pointer"
+                  class="inline-flex items-center space-x-1 px-3 py-1.5 rounded-lg border border-amber-300 bg-amber-50 hover:bg-amber-100 text-amber-800 font-semibold text-xs transition cursor-pointer dark:bg-amber-950/40 dark:hover:bg-amber-950/60 dark:border-amber-900/60 dark:text-amber-300"
                 >
                   <RotateCcw class="w-3.5 h-3.5 text-amber-600" />
                   <span>Minta Revisi Draft</span>
@@ -2146,9 +2146,9 @@ onMounted(() => {
               <button
                 v-if="!authStore.isContentRequester"
                 @click="openUploadResult(selectedRequest)"
-                class="inline-flex items-center space-x-1 px-3 py-1.5 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:bg-slate-100 text-slate-700 dark:text-slate-200 font-semibold text-xs transition cursor-pointer"
+                class="inline-flex items-center space-x-1 px-3 py-1.5 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:bg-slate-100 text-slate-700 dark:text-slate-200 font-semibold text-xs transition cursor-pointer dark:hover:bg-slate-800"
               >
-                <Upload class="w-3.5 h-3.5 text-slate-500" />
+                <Upload class="w-3.5 h-3.5 text-slate-500 dark:text-slate-400" />
                 <span>Upload File Hasil</span>
               </button>
             </div>
@@ -2320,7 +2320,7 @@ onMounted(() => {
             <div>
               <h3 class="font-semibold text-slate-900 dark:text-white mb-2 flex items-center justify-between">
                 <div class="flex items-center space-x-1.5">
-                  <Clock class="w-4 h-4 text-slate-500" />
+                  <Clock class="w-4 h-4 text-slate-500 dark:text-slate-400" />
                   <span>Riwayat Perubahan Status</span>
                 </div>
                 <span v-if="detailLoading" class="text-[10px] text-slate-400 font-normal">Memperbarui riwayat...</span>

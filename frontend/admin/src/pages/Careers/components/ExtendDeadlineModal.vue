@@ -52,14 +52,14 @@ async function handleConfirmExtend() {
       <!-- Header -->
       <div class="p-5 border-b border-gray-100 dark:border-slate-800 flex items-start justify-between bg-blue-50/50 dark:bg-blue-950/40">
         <div class="flex items-center space-x-3">
-          <div class="w-10 h-10 rounded-lg bg-blue-100 text-blue-700 flex items-center justify-center shrink-0">
+          <div class="w-10 h-10 rounded-lg bg-blue-100 dark:bg-blue-950/60 text-blue-700 dark:text-blue-400 flex items-center justify-center shrink-0">
             <Calendar class="w-5 h-5" />
           </div>
           <div>
             <h3 class="font-semibold text-gray-900 dark:text-white text-sm">
               Perpanjang Batas Waktu Lowongan
             </h3>
-            <p class="text-xs text-gray-500">
+            <p class="text-xs text-gray-500 dark:text-slate-400">
               {{ job.title }}
             </p>
           </div>
@@ -74,7 +74,7 @@ async function handleConfirmExtend() {
 
       <!-- Body -->
       <div class="p-6 space-y-4 text-xs">
-        <div v-if="errorMessage" class="p-3 bg-red-50 border border-red-200 rounded-lg text-red-700 font-medium">
+        <div v-if="errorMessage" class="p-3 bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-900/60 rounded-lg text-red-700 dark:text-red-300 font-medium">
           {{ errorMessage }}
         </div>
 
@@ -87,7 +87,7 @@ async function handleConfirmExtend() {
             type="date"
             class="w-full px-3 py-2 border border-gray-300 dark:border-slate-700 rounded-lg text-xs outline-none focus:ring-2 focus:ring-blue-500 bg-white dark:bg-slate-800 text-gray-900 dark:text-slate-100"
           />
-          <span class="text-[11px] text-gray-500 mt-1 block">
+          <span class="text-[11px] text-gray-500 mt-1 block dark:text-slate-400">
             Lowongan akan otomatis dibuka kembali (*Status: Open*) dan dapat menerima pelamar hingga tanggal ini.
           </span>
         </div>

@@ -145,7 +145,7 @@ watch(() => props.form.name, (name) => {
               @click="updateField('is_active', !form.is_active)"
             >
               <span
-                class="pointer-events-none inline-block h-4 w-4 transform rounded-full bg-white shadow transition-transform"
+                class="pointer-events-none inline-block h-4 w-4 transform rounded-full bg-white shadow transition-transform dark:bg-slate-900"
                 :class="form.is_active ? 'translate-x-4' : 'translate-x-0'"
               />
             </button>

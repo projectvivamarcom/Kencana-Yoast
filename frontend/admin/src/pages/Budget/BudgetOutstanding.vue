@@ -126,7 +126,7 @@ function goPay(invId: number) {
           <button
             @click="loadData"
             :disabled="loading"
-            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 text-slate-700 dark:text-slate-200 text-xs font-semibold cursor-pointer disabled:opacity-50"
+            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 text-slate-700 dark:text-slate-200 text-xs font-semibold cursor-pointer disabled:opacity-50 dark:hover:bg-slate-800"
           >
             <RefreshCw class="w-3.5 h-3.5" :class="{ 'animate-spin': loading }" />
             <span>Segarkan</span>
@@ -143,15 +143,15 @@ function goPay(invId: number) {
     <!-- 3 KPI Cards -->
     <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
       <div class="p-4 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 border-t-4 border-t-rose-500">
-        <div class="text-xs text-slate-500">Total Sisa Tagihan</div>
+        <div class="text-xs text-slate-500 dark:text-slate-400">Total Sisa Tagihan</div>
         <div class="text-xl font-semibold text-slate-900 dark:text-white mt-1">{{ formatCurrency(totalRemaining) }}</div>
       </div>
       <div class="p-4 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 border-t-4 border-t-amber-500">
-        <div class="text-xs text-slate-500">Invoice Outstanding</div>
+        <div class="text-xs text-slate-500 dark:text-slate-400">Invoice Outstanding</div>
         <div class="text-xl font-semibold text-slate-900 dark:text-white mt-1">{{ outstandingList.length }}</div>
       </div>
       <div class="p-4 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 border-t-4 border-t-sky-500">
-        <div class="text-xs text-slate-500">Sudah Dibayar, Menunggu Bukti</div>
+        <div class="text-xs text-slate-500 dark:text-slate-400">Sudah Dibayar, Menunggu Bukti</div>
         <div class="text-xl font-semibold text-slate-900 dark:text-white mt-1">{{ waitingProofCount }}</div>
       </div>
     </div>
@@ -201,7 +201,7 @@ function goPay(invId: number) {
     <div class="rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 overflow-hidden">
       <div class="overflow-x-auto">
         <table class="w-full text-xs text-left">
-          <thead class="bg-slate-50 dark:bg-slate-800/60 text-slate-500 font-semibold border-b border-slate-200 dark:border-slate-800">
+          <thead class="bg-slate-50 dark:bg-slate-800/60 text-slate-500 font-semibold border-b border-slate-200 dark:border-slate-800 dark:text-slate-400">
             <tr>
               <th class="py-3 px-3"></th>
               <th class="py-3 px-3">Invoice ID</th>
@@ -247,13 +247,13 @@ function goPay(invId: number) {
                 </td>
                 <td class="py-2.5 px-3 text-center">
                   <span v-if="inv.proof_complete === null" class="text-slate-400">-</span>
-                  <span v-else-if="inv.proof_complete" class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-50 text-emerald-700">Lengkap</span>
-                  <span v-else class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-amber-50 text-amber-700">Belum</span>
+                  <span v-else-if="inv.proof_complete" class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300">Lengkap</span>
+                  <span v-else class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-amber-50 text-amber-700 dark:bg-amber-950/40 dark:text-amber-300">Belum</span>
                 </td>
                 <td class="py-2.5 px-3 text-center">
                   <span v-if="inv.tax_proof_complete === null" class="text-slate-400">-</span>
-                  <span v-else-if="inv.tax_proof_complete" class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-50 text-emerald-700">Lengkap</span>
-                  <span v-else class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-amber-50 text-amber-700">Belum</span>
+                  <span v-else-if="inv.tax_proof_complete" class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300">Lengkap</span>
+                  <span v-else class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-amber-50 text-amber-700 dark:bg-amber-950/40 dark:text-amber-300">Belum</span>
                 </td>
                 <td class="py-2.5 px-3 text-right whitespace-nowrap">
                   <button
@@ -281,7 +281,7 @@ function goPay(invId: number) {
                       <div v-if="inv.payments && inv.payments.length" class="space-y-1 mt-1">
                         <div v-for="p in inv.payments" :key="p.id" class="flex flex-wrap items-center gap-2">
                           <span>{{ p.payment_date?.slice(0, 10) }} ({{ p.payment_type }}): <strong>{{ formatCurrency(p.amount) }}</strong></span>
-                          <span v-if="p.faktur_number" class="text-slate-500">· Faktur: {{ p.faktur_number }}</span>
+                          <span v-if="p.faktur_number" class="text-slate-500 dark:text-slate-400">· Faktur: {{ p.faktur_number }}</span>
                           <a v-if="p.proof_path || p.proof_link" :href="p.proof_path || p.proof_link || '#'" target="_blank" class="text-sky-600 hover:underline inline-flex items-center gap-0.5">
                             Bukti bayar <ExternalLink class="w-3 h-3" />
                           </a>

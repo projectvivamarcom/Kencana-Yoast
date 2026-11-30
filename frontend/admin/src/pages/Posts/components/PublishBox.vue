@@ -229,9 +229,9 @@ const formattedPreview = computed(() => {
       class="flex items-center justify-between px-3.5 py-2.5 bg-white dark:bg-slate-900 border-b border-[#c3c4c7] dark:border-slate-800 cursor-pointer select-none"
     >
       <span class="font-semibold text-[13px] text-[#1d2327] dark:text-slate-100">Publish</span>
-      <button type="button" class="text-gray-500 hover:text-gray-800">
-        <ChevronUp v-if="isOpen" class="w-4 h-4 text-[#50575e]" />
-        <ChevronDown v-else class="w-4 h-4 text-[#50575e]" />
+      <button type="button" class="text-gray-500 hover:text-gray-800 dark:text-slate-400 dark:hover:text-white">
+        <ChevronUp v-if="isOpen" class="w-4 h-4 text-[#50575e] dark:text-slate-300" />
+        <ChevronDown v-else class="w-4 h-4 text-[#50575e] dark:text-slate-300" />
       </button>
     </div>
 
@@ -252,7 +252,7 @@ const formattedPreview = computed(() => {
           @click="emit('preview')"
           class="border border-[#8c8f94] dark:border-slate-700 bg-[#f6f7f7] dark:bg-slate-800 hover:bg-[#f0f0f1] dark:hover:bg-slate-700 text-[#2c3338] dark:text-slate-200 px-3 py-1 text-[13px] rounded-[3px] font-normal flex items-center gap-1.5 cursor-pointer transition-colors shadow-2xs"
         >
-          <Eye class="w-4 h-4 text-[#50575e]" />
+          <Eye class="w-4 h-4 text-[#50575e] dark:text-slate-300" />
           <span>Preview</span>
         </button>
       </div>
@@ -277,10 +277,10 @@ const formattedPreview = computed(() => {
           </div>
 
           <!-- Status Editor Drawer -->
-          <div v-if="isEditingStatus" class="mt-2 p-2.5 bg-[#f6f7f7] border border-[#dcdcde] rounded-[3px] space-y-2">
+          <div v-if="isEditingStatus" class="mt-2 p-2.5 bg-[#f6f7f7] border border-[#dcdcde] rounded-[3px] space-y-2 dark:bg-slate-800/60">
             <select
               v-model="tempStatus"
-              class="w-full border border-[#8c8f94] rounded-[3px] px-2 py-1 text-[13px] bg-white text-[#2c3338] outline-none focus:border-[#2271b1]"
+              class="w-full border border-[#8c8f94] rounded-[3px] px-2 py-1 text-[13px] bg-white text-[#2c3338] outline-none focus:border-[#2271b1] dark:bg-slate-800 dark:border-slate-700 dark:text-slate-100 text-slate-800 dark:text-slate-100"
             >
               <option value="Published">Published (Terbit)</option>
               <option value="Scheduled">Scheduled (Terjadwal)</option>
@@ -292,7 +292,7 @@ const formattedPreview = computed(() => {
               <button
                 type="button"
                 @click="handleSaveStatus"
-                class="bg-[#f6f7f7] hover:bg-[#f0f0f1] text-[#2271b1] border border-[#2271b1] px-2.5 py-0.5 text-xs rounded-[3px] cursor-pointer"
+                class="bg-[#f6f7f7] hover:bg-[#f0f0f1] text-[#2271b1] border border-[#2271b1] px-2.5 py-0.5 text-xs rounded-[3px] cursor-pointer dark:bg-slate-800/60 dark:hover:bg-slate-800"
               >
                 OK
               </button>
@@ -326,12 +326,12 @@ const formattedPreview = computed(() => {
 
           <!-- Visibility Editor Drawer -->
           <div v-if="isEditingVisibility" class="mt-2 p-2.5 bg-[#f6f7f7] dark:bg-slate-800 border border-[#dcdcde] dark:border-slate-700 rounded-[3px] space-y-2 text-xs">
-            <label class="flex items-center gap-2 cursor-pointer text-[#2c3338]">
-              <input type="radio" v-model="tempVisibility" value="Public" class="text-[#2271b1]" />
+            <label class="flex items-center gap-2 cursor-pointer text-[#2c3338] dark:text-slate-100">
+              <input type="radio" v-model="tempVisibility" value="Public" class="text-[#2271b1] text-slate-800 dark:text-slate-100" />
               <span>Public</span>
             </label>
-            <label class="flex items-center gap-2 cursor-pointer text-[#2c3338]">
-              <input type="radio" v-model="tempVisibility" value="Password protected" class="text-[#2271b1]" />
+            <label class="flex items-center gap-2 cursor-pointer text-[#2c3338] dark:text-slate-100">
+              <input type="radio" v-model="tempVisibility" value="Password protected" class="text-[#2271b1] text-slate-800 dark:text-slate-100" />
               <span>Password protected</span>
             </label>
             <div v-if="tempVisibility === 'Password protected'" class="pl-5 pt-1">
@@ -339,11 +339,11 @@ const formattedPreview = computed(() => {
                 type="text"
                 v-model="passwordValue"
                 placeholder="Password"
-                class="border border-[#8c8f94] rounded-[3px] px-2 py-0.5 text-xs w-full bg-white"
+                class="border border-[#8c8f94] rounded-[3px] px-2 py-0.5 text-xs w-full bg-white dark:bg-slate-800 dark:border-slate-700 text-slate-800 dark:text-slate-100"
               />
             </div>
-            <label class="flex items-center gap-2 cursor-pointer text-[#2c3338]">
-              <input type="radio" v-model="tempVisibility" value="Private" class="text-[#2271b1]" />
+            <label class="flex items-center gap-2 cursor-pointer text-[#2c3338] dark:text-slate-100">
+              <input type="radio" v-model="tempVisibility" value="Private" class="text-[#2271b1] text-slate-800 dark:text-slate-100" />
               <span>Private</span>
             </label>
 
@@ -351,7 +351,7 @@ const formattedPreview = computed(() => {
               <button
                 type="button"
                 @click="handleSaveVisibility"
-                class="bg-[#f6f7f7] hover:bg-[#f0f0f1] text-[#2271b1] border border-[#2271b1] px-2.5 py-0.5 text-xs rounded-[3px] cursor-pointer"
+                class="bg-[#f6f7f7] hover:bg-[#f0f0f1] text-[#2271b1] border border-[#2271b1] px-2.5 py-0.5 text-xs rounded-[3px] cursor-pointer dark:bg-slate-800/60 dark:hover:bg-slate-800"
               >
                 OK
               </button>
@@ -486,7 +486,7 @@ const formattedPreview = computed(() => {
               <button
                 type="button"
                 @click="handleCancelDate"
-                class="text-[#50575e] hover:text-[#2c3338] hover:underline text-xs cursor-pointer px-1"
+                class="text-[#50575e] hover:text-[#2c3338] hover:underline text-xs cursor-pointer px-1 dark:text-slate-300"
               >
                 Batal
               </button>

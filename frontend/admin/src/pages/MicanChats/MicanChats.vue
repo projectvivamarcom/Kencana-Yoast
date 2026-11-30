@@ -326,7 +326,7 @@ onMounted(() => {
           class="px-3.5 py-2 rounded-md border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs font-medium flex items-center gap-2 transition-all cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
           title="Ekspor daftar ke CSV"
         >
-          <Download class="w-4 h-4 text-slate-500" />
+          <Download class="w-4 h-4 text-slate-500 dark:text-slate-400" />
           <span>Ekspor CSV</span>
         </button>
       </div>
@@ -450,7 +450,7 @@ onMounted(() => {
       <div class="overflow-x-auto">
         <table class="w-full text-left border-collapse">
           <thead>
-            <tr class="border-b border-slate-100 text-[11px] font-semibold text-slate-400 uppercase tracking-wider bg-slate-50/50">
+            <tr class="border-b border-slate-100 text-[11px] font-semibold text-slate-400 uppercase tracking-wider bg-slate-50/50 dark:bg-slate-800/60 dark:border-slate-800">
               <th class="py-3 px-4">Member / Pengguna</th>
               <th class="py-3 px-4">Pesan Terakhir</th>
               <th class="py-3 px-4">Jumlah Chat</th>
@@ -472,7 +472,7 @@ onMounted(() => {
               <td colspan="5" class="py-12 text-center text-slate-400">
                 <div class="flex flex-col items-center justify-center gap-2">
                   <Bot class="w-8 h-8 text-slate-300" />
-                  <span class="font-medium text-slate-500">Belum ada riwayat percakapan MiCan</span>
+                  <span class="font-medium text-slate-500 dark:text-slate-400">Belum ada riwayat percakapan MiCan</span>
                   <span class="text-[11px] text-slate-400">Percakapan otomatis tersimpan saat pengguna berkonsultasi dengan MiCan AI</span>
                 </div>
               </td>
@@ -713,7 +713,7 @@ onMounted(() => {
               title="Salin transkrip"
             >
               <Check v-if="isCopied" class="w-3.5 h-3.5 text-emerald-500" />
-              <Copy v-else class="w-3.5 h-3.5 text-slate-500" />
+              <Copy v-else class="w-3.5 h-3.5 text-slate-500 dark:text-slate-400" />
               <span>{{ isCopied ? 'Tersalin!' : 'Salin' }}</span>
             </button>
             <button 
@@ -796,14 +796,14 @@ onMounted(() => {
         role="dialog"
         aria-modal="true"
       >
-        <div class="w-12 h-12 rounded-lg bg-red-50 border border-red-100 text-[#C8102E] flex items-center justify-center mx-auto mb-4">
+        <div class="w-12 h-12 rounded-lg bg-red-50 border border-red-100 text-[#C8102E] flex items-center justify-center mx-auto mb-4 dark:bg-red-950/40 dark:border-red-900/60">
           <AlertTriangle class="w-6 h-6" />
         </div>
 
         <h3 class="text-base font-semibold text-slate-800 dark:text-slate-100 text-center">
           Hapus Sesi Percakapan?
         </h3>
-        <p class="text-xs text-slate-500 text-center mt-2 leading-relaxed">
+        <p class="text-xs text-slate-500 text-center mt-2 leading-relaxed dark:text-slate-400">
           Apakah Anda yakin ingin menghapus sesi percakapan dari 
           <strong class="text-slate-700 dark:text-slate-200">{{ chatToDelete.user?.name || 'Pengunjung Tamu' }}</strong> (ID: {{ chatToDelete.session_id }})?
           Data riwayat obrolan yang dihapus tidak dapat dipulihkan kembali.

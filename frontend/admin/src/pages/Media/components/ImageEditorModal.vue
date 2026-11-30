@@ -798,50 +798,50 @@ const handleSave = async () => {
                 <!-- 8 Interactive Resize Handles -->
                 <!-- Top-Left -->
                 <div
-                  class="w-3.5 h-3.5 bg-white border-2 border-[#0284c7] absolute -top-1.5 -left-1.5 cursor-nwse-resize rounded-xs shadow-xs"
+                  class="w-3.5 h-3.5 bg-white border-2 border-[#0284c7] absolute -top-1.5 -left-1.5 cursor-nwse-resize rounded-xs shadow-xs dark:bg-slate-900"
                   @mousedown.stop="onHandleMouseDown('nw', $event)"
                   @touchstart.stop="onHandleTouchStart('nw', $event)"
                 ></div>
                 <!-- Top-Right -->
                 <div
-                  class="w-3.5 h-3.5 bg-white border-2 border-[#0284c7] absolute -top-1.5 -right-1.5 cursor-nesw-resize rounded-xs shadow-xs"
+                  class="w-3.5 h-3.5 bg-white border-2 border-[#0284c7] absolute -top-1.5 -right-1.5 cursor-nesw-resize rounded-xs shadow-xs dark:bg-slate-900"
                   @mousedown.stop="onHandleMouseDown('ne', $event)"
                   @touchstart.stop="onHandleTouchStart('ne', $event)"
                 ></div>
                 <!-- Bottom-Right -->
                 <div
-                  class="w-3.5 h-3.5 bg-white border-2 border-[#0284c7] absolute -bottom-1.5 -right-1.5 cursor-nwse-resize rounded-xs shadow-xs"
+                  class="w-3.5 h-3.5 bg-white border-2 border-[#0284c7] absolute -bottom-1.5 -right-1.5 cursor-nwse-resize rounded-xs shadow-xs dark:bg-slate-900"
                   @mousedown.stop="onHandleMouseDown('se', $event)"
                   @touchstart.stop="onHandleTouchStart('se', $event)"
                 ></div>
                 <!-- Bottom-Left -->
                 <div
-                  class="w-3.5 h-3.5 bg-white border-2 border-[#0284c7] absolute -bottom-1.5 -left-1.5 cursor-nesw-resize rounded-xs shadow-xs"
+                  class="w-3.5 h-3.5 bg-white border-2 border-[#0284c7] absolute -bottom-1.5 -left-1.5 cursor-nesw-resize rounded-xs shadow-xs dark:bg-slate-900"
                   @mousedown.stop="onHandleMouseDown('sw', $event)"
                   @touchstart.stop="onHandleTouchStart('sw', $event)"
                 ></div>
 
                 <!-- Top Center -->
                 <div
-                  class="w-3.5 h-3.5 bg-white border-2 border-[#0284c7] absolute -top-1.5 left-1/2 -translate-x-1/2 cursor-ns-resize rounded-xs shadow-xs"
+                  class="w-3.5 h-3.5 bg-white border-2 border-[#0284c7] absolute -top-1.5 left-1/2 -translate-x-1/2 cursor-ns-resize rounded-xs shadow-xs dark:bg-slate-900"
                   @mousedown.stop="onHandleMouseDown('n', $event)"
                   @touchstart.stop="onHandleTouchStart('n', $event)"
                 ></div>
                 <!-- Bottom Center -->
                 <div
-                  class="w-3.5 h-3.5 bg-white border-2 border-[#0284c7] absolute -bottom-1.5 left-1/2 -translate-x-1/2 cursor-ns-resize rounded-xs shadow-xs"
+                  class="w-3.5 h-3.5 bg-white border-2 border-[#0284c7] absolute -bottom-1.5 left-1/2 -translate-x-1/2 cursor-ns-resize rounded-xs shadow-xs dark:bg-slate-900"
                   @mousedown.stop="onHandleMouseDown('s', $event)"
                   @touchstart.stop="onHandleTouchStart('s', $event)"
                 ></div>
                 <!-- Left Center -->
                 <div
-                  class="w-3.5 h-3.5 bg-white border-2 border-[#0284c7] absolute top-1/2 -translate-y-1/2 -left-1.5 cursor-ew-resize rounded-xs shadow-xs"
+                  class="w-3.5 h-3.5 bg-white border-2 border-[#0284c7] absolute top-1/2 -translate-y-1/2 -left-1.5 cursor-ew-resize rounded-xs shadow-xs dark:bg-slate-900"
                   @mousedown.stop="onHandleMouseDown('w', $event)"
                   @touchstart.stop="onHandleTouchStart('w', $event)"
                 ></div>
                 <!-- Right Center -->
                 <div
-                  class="w-3.5 h-3.5 bg-white border-2 border-[#0284c7] absolute top-1/2 -translate-y-1/2 -right-1.5 cursor-ew-resize rounded-xs shadow-xs"
+                  class="w-3.5 h-3.5 bg-white border-2 border-[#0284c7] absolute top-1/2 -translate-y-1/2 -right-1.5 cursor-ew-resize rounded-xs shadow-xs dark:bg-slate-900"
                   @mousedown.stop="onHandleMouseDown('e', $event)"
                   @touchstart.stop="onHandleTouchStart('e', $event)"
                 ></div>
@@ -1029,7 +1029,7 @@ const handleSave = async () => {
                 <input
                   v-model="state.keepAspectRatio"
                   type="checkbox"
-                  class="rounded bg-gray-800 border-gray-700 text-[#2271b1] focus:ring-0 cursor-pointer"
+                  class="rounded bg-gray-800 border-gray-700 text-[#2271b1] focus:ring-0 cursor-pointer text-slate-800 dark:text-slate-100"
                 />
                 <span>Kunci rasio proporsional (Maintain Aspect Ratio)</span>
               </label>
@@ -1130,7 +1130,7 @@ const handleSave = async () => {
                 min="30"
                 max="180"
                 @input="renderPreview"
-                class="w-full accent-[#2271b1] cursor-pointer"
+                class="w-full accent-[#2271b1] cursor-pointer text-slate-800 dark:text-slate-100"
               />
             </div>
 
@@ -1149,7 +1149,7 @@ const handleSave = async () => {
                 min="40"
                 max="180"
                 @input="renderPreview"
-                class="w-full accent-[#2271b1] cursor-pointer"
+                class="w-full accent-[#2271b1] cursor-pointer text-slate-800 dark:text-slate-100"
               />
             </div>
 
@@ -1168,7 +1168,7 @@ const handleSave = async () => {
                 min="0"
                 max="200"
                 @input="renderPreview"
-                class="w-full accent-[#2271b1] cursor-pointer"
+                class="w-full accent-[#2271b1] cursor-pointer text-slate-800 dark:text-slate-100"
               />
             </div>
           </div>

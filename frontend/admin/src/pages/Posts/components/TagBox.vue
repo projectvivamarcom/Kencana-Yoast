@@ -66,9 +66,9 @@ const removeTag = (name: string) => {
       class="flex items-center justify-between px-3.5 py-2.5 bg-white dark:bg-slate-900 border-b border-[#c3c4c7] dark:border-slate-800 cursor-pointer select-none"
     >
       <span class="font-semibold text-[13px] text-[#1d2327] dark:text-slate-100">Tags</span>
-      <button type="button" class="text-gray-500 hover:text-gray-800">
-        <ChevronUp v-if="isOpen" class="w-4 h-4 text-[#50575e]" />
-        <ChevronDown v-else class="w-4 h-4 text-[#50575e]" />
+      <button type="button" class="text-gray-500 hover:text-gray-800 dark:text-slate-400 dark:hover:text-white">
+        <ChevronUp v-if="isOpen" class="w-4 h-4 text-[#50575e] dark:text-slate-300" />
+        <ChevronDown v-else class="w-4 h-4 text-[#50575e] dark:text-slate-300" />
       </button>
     </div>
 
@@ -93,7 +93,7 @@ const removeTag = (name: string) => {
       </div>
 
       <!-- Hint -->
-      <p class="text-[12px] text-[#646970] italic">Separate tags with commas</p>
+      <p class="text-[12px] text-[#646970] italic dark:text-slate-300">Separate tags with commas</p>
 
       <!-- Selected Tags Chips (matching screenshot exactly) -->
       <div v-if="selectedTags.length > 0" class="flex flex-wrap gap-2 pt-1 pb-1">
@@ -116,7 +116,7 @@ const removeTag = (name: string) => {
 
       <!-- Most Used Tags Suggestion -->
       <div class="pt-2 border-t border-[#f0f0f1] dark:border-slate-800">
-        <span class="text-[12px] text-[#646970] block mb-1.5">Most used tags:</span>
+        <span class="text-[12px] text-[#646970] block mb-1.5 dark:text-slate-300">Most used tags:</span>
         <div class="flex flex-wrap gap-x-2 gap-y-1">
           <button
             v-for="t in popularTags"

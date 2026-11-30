@@ -95,7 +95,7 @@ onMounted(() => {
           optionLabel="label"
           optionValue="value"
           size="small"
-          class="w-full sm:w-36"
+          class="w-full sm:w-36 text-slate-800 dark:text-slate-100"
           @change="fetchDashboard"
         />
         <Button
@@ -172,7 +172,7 @@ onMounted(() => {
                   <i class="pi pi-layers text-slate-600 dark:text-slate-300 text-sm" />
                 </div>
               </div>
-              <div class="pt-2 border-t border-slate-100 dark:border-slate-800 text-[11px] text-slate-500 flex items-center gap-1.5 flex-wrap">
+              <div class="pt-2 border-t border-slate-100 dark:border-slate-800 text-[11px] text-slate-500 flex items-center gap-1.5 flex-wrap dark:text-slate-400">
                 <span>OOH: <span class="font-medium text-slate-800 dark:text-slate-200">{{ dashboardData.active_media.ooh }}</span></span>
                 <span>&bull;</span>
                 <span>PNT: <span class="font-medium text-slate-800 dark:text-slate-200">{{ dashboardData.active_media.pnt }}</span></span>
@@ -222,7 +222,7 @@ onMounted(() => {
                   <i class="pi pi-wallet text-slate-600 dark:text-slate-300 text-sm" />
                 </div>
               </div>
-              <div class="pt-2 border-t border-slate-100 dark:border-slate-800 text-[11px] text-slate-500 flex items-center gap-1.5">
+              <div class="pt-2 border-t border-slate-100 dark:border-slate-800 text-[11px] text-slate-500 flex items-center gap-1.5 dark:text-slate-400">
                 <span>Pagu: {{ formatRupiahShort(dashboardData.budget.approved) }}</span>
                 <span>&bull;</span>
                 <span class="font-medium text-slate-700 dark:text-slate-300">{{ dashboardData.budget.utilization }}% Serap</span>
@@ -246,7 +246,7 @@ onMounted(() => {
                   <i class="pi pi-shield text-slate-600 dark:text-slate-300 text-sm" />
                 </div>
               </div>
-              <div class="pt-2 border-t border-slate-100 dark:border-slate-800 text-[11px] text-slate-500 flex items-center gap-1.5">
+              <div class="pt-2 border-t border-slate-100 dark:border-slate-800 text-[11px] text-slate-500 flex items-center gap-1.5 dark:text-slate-400">
                 <span>Radio: <span class="font-medium text-slate-800 dark:text-slate-200">{{ dashboardData.compliance.radio_delivery_rate }}%</span></span>
                 <span>&bull;</span>
                 <span class="text-emerald-600 font-medium">Tervalidasi BAP</span>
@@ -261,12 +261,12 @@ onMounted(() => {
         <template #content>
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
             <div>
-              <span class="text-[11px] font-medium text-slate-500 uppercase tracking-wider block">Kelengkapan Bukti Fisik</span>
+              <span class="text-[11px] font-medium text-slate-500 uppercase tracking-wider block dark:text-slate-400">Kelengkapan Bukti Fisik</span>
               <div class="flex items-baseline gap-2 mt-1 mb-2">
                 <span class="text-lg font-semibold text-slate-900 dark:text-white tabular-nums">
                   {{ dashboardData.data_quality.evidence_completeness_pct }}%
                 </span>
-                <span class="text-xs text-slate-500">
+                <span class="text-xs text-slate-500 dark:text-slate-400">
                   ({{ dashboardData.data_quality.records_with_evidence }}/{{ dashboardData.data_quality.total_active_records }} berkas)
                 </span>
               </div>
@@ -274,14 +274,14 @@ onMounted(() => {
             </div>
 
             <div>
-              <span class="text-[11px] font-medium text-slate-500 uppercase tracking-wider block">Kesegaran Data Lapangan</span>
+              <span class="text-[11px] font-medium text-slate-500 uppercase tracking-wider block dark:text-slate-400">Kesegaran Data Lapangan</span>
               <div class="flex items-baseline gap-2 mt-1">
                 <span class="text-lg font-semibold tabular-nums" :class="dashboardData.data_quality.stale_records_count > 0 ? 'text-amber-600' : 'text-slate-900 dark:text-white'">
                   {{ dashboardData.data_quality.stale_records_count }} rekaman
                 </span>
-                <span class="text-xs text-slate-500">&gt; {{ dashboardData.data_quality.freshness_threshold_days }} hari tanpa update</span>
+                <span class="text-xs text-slate-500 dark:text-slate-400">&gt; {{ dashboardData.data_quality.freshness_threshold_days }} hari tanpa update</span>
               </div>
-              <div class="text-[11px] text-slate-500 mt-2">
+              <div class="text-[11px] text-slate-500 mt-2 dark:text-slate-400">
                 Status:
                 <Tag
                   :value="dashboardData.data_quality.stale_records_count > 0 ? 'Perlu Pembaruan' : 'Terverifikasi'"
@@ -292,7 +292,7 @@ onMounted(() => {
             </div>
 
             <div>
-              <span class="text-[11px] font-medium text-slate-500 uppercase tracking-wider block">Tingkat Komitmen Anggaran</span>
+              <span class="text-[11px] font-medium text-slate-500 uppercase tracking-wider block dark:text-slate-400">Tingkat Komitmen Anggaran</span>
               <div class="flex items-baseline gap-2 mt-1 mb-2">
                 <span class="text-lg font-semibold tabular-nums" :class="dashboardData.budget.is_commitment_rate_warning ? 'text-[#C8102E]' : 'text-slate-900 dark:text-white'">
                   {{ dashboardData.budget.commitment_rate }}%
@@ -319,7 +319,7 @@ onMounted(() => {
                 <div class="text-xs font-semibold text-slate-900 dark:text-white uppercase tracking-wider">
                   Matriks Pertumbuhan Cabang &amp; Scorecard Dampak Media
                 </div>
-                <div class="text-xs text-slate-500 mt-0.5 truncate">
+                <div class="text-xs text-slate-500 mt-0.5 truncate dark:text-slate-400">
                   Analisis korelasi investasi media terhadap pertumbuhan omzet 60 Cabang Kencana &amp; 4-Level Program Scorecard.
                 </div>
               </div>
@@ -344,7 +344,7 @@ onMounted(() => {
               <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
                 <div @click="router.push('/nmcc/ooh')" class="p-3.5 rounded-md border border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700 transition cursor-pointer">
                   <div class="flex items-center justify-between mb-2">
-                    <span class="text-xs font-medium text-slate-500">OOH &amp; Baliho</span>
+                    <span class="text-xs font-medium text-slate-500 dark:text-slate-400">OOH &amp; Baliho</span>
                     <i class="pi pi-layers text-slate-400 text-xs" />
                   </div>
                   <div class="text-xl font-semibold text-slate-900 dark:text-white tabular-nums">{{ dashboardData.active_media.ooh }}</div>
@@ -353,7 +353,7 @@ onMounted(() => {
 
                 <div @click="router.push('/nmcc/pnt')" class="p-3.5 rounded-md border border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700 transition cursor-pointer">
                   <div class="flex items-center justify-between mb-2">
-                    <span class="text-xs font-medium text-slate-500">Papan Nama Toko</span>
+                    <span class="text-xs font-medium text-slate-500 dark:text-slate-400">Papan Nama Toko</span>
                     <i class="pi pi-shop text-slate-400 text-xs" />
                   </div>
                   <div class="text-xl font-semibold text-slate-900 dark:text-white tabular-nums">{{ dashboardData.pnt_overview.qc_passed }}</div>
@@ -362,7 +362,7 @@ onMounted(() => {
 
                 <div @click="router.push('/nmcc/tv')" class="p-3.5 rounded-md border border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700 transition cursor-pointer">
                   <div class="flex items-center justify-between mb-2">
-                    <span class="text-xs font-medium text-slate-500">Televisi</span>
+                    <span class="text-xs font-medium text-slate-500 dark:text-slate-400">Televisi</span>
                     <i class="pi pi-desktop text-slate-400 text-xs" />
                   </div>
                   <div class="text-xl font-semibold text-slate-900 dark:text-white tabular-nums">{{ dashboardData.active_media.tv }}</div>
@@ -371,7 +371,7 @@ onMounted(() => {
 
                 <div @click="router.push('/nmcc/radio')" class="p-3.5 rounded-md border border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700 transition cursor-pointer">
                   <div class="flex items-center justify-between mb-2">
-                    <span class="text-xs font-medium text-slate-500">Radio Siaran</span>
+                    <span class="text-xs font-medium text-slate-500 dark:text-slate-400">Radio Siaran</span>
                     <i class="pi pi-volume-up text-slate-400 text-xs" />
                   </div>
                   <div class="text-xl font-semibold text-slate-900 dark:text-white tabular-nums">{{ dashboardData.active_media.radio }}</div>
@@ -380,7 +380,7 @@ onMounted(() => {
 
                 <div @click="router.push('/nmcc/portal')" class="p-3.5 rounded-md border border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700 transition cursor-pointer">
                   <div class="flex items-center justify-between mb-2">
-                    <span class="text-xs font-medium text-slate-500">Portal &amp; PR</span>
+                    <span class="text-xs font-medium text-slate-500 dark:text-slate-400">Portal &amp; PR</span>
                     <i class="pi pi-globe text-slate-400 text-xs" />
                   </div>
                   <div class="text-xl font-semibold text-slate-900 dark:text-white tabular-nums">{{ dashboardData.pr_overview.total }}</div>
@@ -389,7 +389,7 @@ onMounted(() => {
 
                 <div @click="router.push('/nmcc/hijacking')" class="p-3.5 rounded-md border border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700 transition cursor-pointer">
                   <div class="flex items-center justify-between mb-2">
-                    <span class="text-xs font-medium text-slate-500">Hijacking / Taktis</span>
+                    <span class="text-xs font-medium text-slate-500 dark:text-slate-400">Hijacking / Taktis</span>
                     <i class="pi pi-bolt text-slate-400 text-xs" />
                   </div>
                   <div class="text-xl font-semibold text-slate-900 dark:text-white tabular-nums">{{ dashboardData.active_media.hijacking }}</div>
@@ -404,7 +404,7 @@ onMounted(() => {
             <template #title>
               <div class="flex items-center justify-between gap-2">
                 <span class="text-sm font-semibold text-slate-900 dark:text-white">Pemerataan Media Per Wilayah Operasional</span>
-                <span class="text-xs font-normal text-slate-500">Agregasi OOH &amp; PNT</span>
+                <span class="text-xs font-normal text-slate-500 dark:text-slate-400">Agregasi OOH &amp; PNT</span>
               </div>
             </template>
             <template #content>
@@ -438,15 +438,15 @@ onMounted(() => {
             <template #content>
               <div class="space-y-3 text-xs">
                 <div class="flex justify-between items-center py-1">
-                  <span class="text-slate-500">Pagu Disetujui (Approved)</span>
+                  <span class="text-slate-500 dark:text-slate-400">Pagu Disetujui (Approved)</span>
                   <span class="font-semibold text-slate-900 dark:text-white tabular-nums">{{ formatRupiah(dashboardData.budget.approved) }}</span>
                 </div>
                 <div class="flex justify-between items-center py-1 border-t border-slate-100 dark:border-slate-800">
-                  <span class="text-slate-500">Terikat Kontrak (Committed)</span>
+                  <span class="text-slate-500 dark:text-slate-400">Terikat Kontrak (Committed)</span>
                   <span class="font-medium text-slate-700 dark:text-slate-300 tabular-nums">{{ formatRupiah(dashboardData.budget.committed) }}</span>
                 </div>
                 <div class="flex justify-between items-center py-1 border-t border-slate-100 dark:border-slate-800">
-                  <span class="text-slate-500">Realisasi Kas (Actual)</span>
+                  <span class="text-slate-500 dark:text-slate-400">Realisasi Kas (Actual)</span>
                   <span class="font-medium text-slate-700 dark:text-slate-300 tabular-nums">{{ formatRupiah(dashboardData.budget.actual) }}</span>
                 </div>
                 <div class="flex justify-between items-center py-2 bg-slate-50 dark:bg-slate-800/50 px-2.5 rounded">
@@ -455,7 +455,7 @@ onMounted(() => {
                 </div>
 
                 <div class="pt-1 space-y-1">
-                  <div class="flex justify-between text-[11px] text-slate-500">
+                  <div class="flex justify-between text-[11px] text-slate-500 dark:text-slate-400">
                     <span>Tingkat Utilisasi Pagu</span>
                     <span class="font-medium text-slate-700 dark:text-slate-300">{{ dashboardData.budget.utilization }}%</span>
                   </div>
@@ -524,11 +524,11 @@ onMounted(() => {
       :style="{ width: '48rem', maxWidth: '95vw' }"
     >
       <div class="space-y-3">
-        <div class="text-xs text-slate-500">
+        <div class="text-xs text-slate-500 dark:text-slate-400">
           Riwayat perubahan data, penguncian periode, dan persetujuan operasional.
         </div>
 
-        <div v-if="loadingAudit" class="p-8 text-center text-xs text-slate-500">
+        <div v-if="loadingAudit" class="p-8 text-center text-xs text-slate-500 dark:text-slate-400">
           Memuat log audit...
         </div>
         <div v-else-if="auditLogs.length === 0" class="p-8 text-center text-slate-400 text-xs">

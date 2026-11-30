@@ -135,7 +135,7 @@ const handleExport = () => {
       <!-- Period Selection -->
       <div class="space-y-2">
         <label class="text-xs font-semibold text-slate-800 dark:text-slate-200 flex items-center gap-1.5">
-          <i class="pi pi-calendar text-slate-500" />
+          <i class="pi pi-calendar text-slate-500 dark:text-slate-400" />
           <span>Rentang Periode Data</span>
         </label>
 
@@ -183,7 +183,7 @@ const handleExport = () => {
       <div class="space-y-2.5">
         <div class="flex items-center justify-between">
           <label class="text-xs font-semibold text-slate-800 dark:text-slate-200 flex items-center gap-1.5">
-            <i class="pi pi-table text-slate-500" />
+            <i class="pi pi-table text-slate-500 dark:text-slate-400" />
             <span>Pilih Lembar Kerja (Sheets)</span>
           </label>
           <div class="flex items-center gap-2 text-xs">
@@ -210,7 +210,7 @@ const handleExport = () => {
             />
             <div class="min-w-0">
               <div class="text-xs font-medium text-slate-800 dark:text-slate-100 flex items-center gap-1.5">
-                <i :class="sheet.icon" class="text-[11px] text-slate-500" />
+                <i :class="sheet.icon" class="text-[11px] text-slate-500 dark:text-slate-400" />
                 <span class="truncate">{{ sheet.name }}</span>
               </div>
               <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 line-clamp-1 m-0">
@@ -224,7 +224,7 @@ const handleExport = () => {
 
     <template #footer>
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 w-full pt-2">
-        <span class="text-xs text-slate-500">
+        <span class="text-xs text-slate-500 dark:text-slate-400">
           <span class="font-medium" :class="selectedSheets.length > 0 ? 'text-slate-900 dark:text-white' : 'text-red-500'">
             {{ selectedSheets.length }}
           </span>

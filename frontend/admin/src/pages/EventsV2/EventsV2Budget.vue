@@ -64,13 +64,13 @@ function openDetail(evt: EventV2) {
     >
       <template #filters>
         <div class="flex flex-wrap items-center gap-3 text-xs">
-          <select v-model="filterArea" class="corp-select">
+          <select v-model="filterArea" class="corp-select text-slate-800 dark:text-slate-100">
             <option value="">Semua Area</option>
             <option value="Indonesia Barat">Indonesia Barat (Staff 1)</option>
             <option value="Indonesia Timur">Indonesia Timur (Staff 2)</option>
           </select>
           <label class="inline-flex items-center gap-1.5 px-3 py-2 rounded-md border border-[#E0E5EB] dark:border-slate-700 cursor-pointer">
-            <input v-model="onlyOverbudget" type="checkbox" class="accent-[#E05A1E]" />
+            <input v-model="onlyOverbudget" type="checkbox" class="accent-[#E05A1E] text-slate-800 dark:text-slate-100" />
             <span>Hanya Overbudget</span>
           </label>
         </div>

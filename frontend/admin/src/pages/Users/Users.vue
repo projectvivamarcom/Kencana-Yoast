@@ -346,7 +346,7 @@ onMounted(() => {
                 <i class="pi pi-shield text-slate-600 dark:text-slate-300 text-sm" />
               </div>
             </div>
-            <div class="pt-2 border-t border-slate-100 dark:border-slate-800 text-[11px] text-slate-500">
+            <div class="pt-2 border-t border-slate-100 dark:border-slate-800 text-[11px] text-slate-500 dark:text-slate-400">
               Dengan hak akses khusus
             </div>
           </div>
@@ -367,7 +367,7 @@ onMounted(() => {
                 <i class="pi pi-users text-slate-600 dark:text-slate-300 text-sm" />
               </div>
             </div>
-            <div class="pt-2 border-t border-slate-100 dark:border-slate-800 text-[11px] text-slate-500 tabular-nums">
+            <div class="pt-2 border-t border-slate-100 dark:border-slate-800 text-[11px] text-slate-500 tabular-nums dark:text-slate-400">
               +{{ stats.new_members_this_month }} baru bulan ini
             </div>
           </div>
@@ -388,7 +388,7 @@ onMounted(() => {
                 <i class="pi pi-calculator text-slate-600 dark:text-slate-300 text-sm" />
               </div>
             </div>
-            <div class="pt-2 border-t border-slate-100 dark:border-slate-800 text-[11px] text-slate-500">
+            <div class="pt-2 border-t border-slate-100 dark:border-slate-800 text-[11px] text-slate-500 dark:text-slate-400">
               Diajukan pelanggan
             </div>
           </div>
@@ -409,7 +409,7 @@ onMounted(() => {
                 <i class="pi pi-briefcase text-slate-600 dark:text-slate-300 text-sm" />
               </div>
             </div>
-            <div class="pt-2 border-t border-slate-100 dark:border-slate-800 text-[11px] text-slate-500">
+            <div class="pt-2 border-t border-slate-100 dark:border-slate-800 text-[11px] text-slate-500 dark:text-slate-400">
               Berkas lamaran masuk
             </div>
           </div>
@@ -500,7 +500,7 @@ onMounted(() => {
             <template #empty>
               <div class="py-10 text-center text-slate-400">
                 <i class="pi pi-user-minus text-2xl mb-2 block text-slate-300" />
-                <div class="font-medium text-slate-500">Tidak ada data pengguna ditemukan</div>
+                <div class="font-medium text-slate-500 dark:text-slate-400">Tidak ada data pengguna ditemukan</div>
                 <div class="text-[11px] text-slate-400 mt-0.5">Coba ubah kata kunci pencarian atau filter peran</div>
               </div>
             </template>
@@ -667,7 +667,7 @@ onMounted(() => {
               <div>
                 <div class="flex items-center justify-between mb-3">
                   <Tag :value="r.name" :severity="getRoleMeta(r.name).severity" class="!font-mono !text-[11px]" />
-                  <span class="text-xs text-slate-500 font-medium tabular-nums">
+                  <span class="text-xs text-slate-500 font-medium tabular-nums dark:text-slate-400">
                     {{ r.users_count || 0 }} Pengguna
                   </span>
                 </div>

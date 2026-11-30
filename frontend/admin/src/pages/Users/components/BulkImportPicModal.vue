@@ -162,7 +162,7 @@ function handleDone() {
           <h3 class="text-base sm:text-lg font-semibold text-slate-800 dark:text-white">
             Import PIC Cabang via CSV
           </h3>
-          <p class="text-xs text-slate-500 mt-0.5">
+          <p class="text-xs text-slate-500 mt-0.5 dark:text-slate-400">
             <template v-if="step === 'select'">Unggah file CSV berisi daftar PIC yang akan diimport</template>
             <template v-else-if="step === 'preview'">Periksa data sebelum dikonfirmasi</template>
             <template v-else>Hasil proses import</template>
@@ -170,7 +170,7 @@ function handleDone() {
         </div>
         <button
           @click="emit('close')"
-          class="w-8 h-8 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-200/60 flex items-center justify-center transition-colors cursor-pointer"
+          class="w-8 h-8 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-200/60 flex items-center justify-center transition-colors cursor-pointer dark:hover:bg-slate-700 dark:hover:text-white"
         >
           <X class="w-4 h-4" />
         </button>
@@ -191,7 +191,7 @@ function handleDone() {
         <!-- Error Alert -->
         <div
           v-if="errorMessage"
-          class="p-3 rounded-lg bg-red-50 border border-red-200 text-red-700 text-xs flex items-start gap-2.5"
+          class="p-3 rounded-lg bg-red-50 border border-red-200 text-red-700 text-xs flex items-start gap-2.5 dark:bg-red-950/40 dark:border-red-900/60 dark:text-red-300"
         >
           <AlertCircle class="w-4 h-4 text-red-500 shrink-0 mt-0.5" />
           <span class="font-medium leading-relaxed">{{ errorMessage }}</span>
@@ -224,7 +224,7 @@ function handleDone() {
               ref="fileInput"
               type="file"
               accept=".csv"
-              class="hidden"
+              class="hidden text-slate-800 dark:text-slate-100"
               @change="onFileInput"
             />
           </div>
@@ -244,7 +244,7 @@ function handleDone() {
           <!-- Format Info -->
           <div class="text-xs text-slate-500 dark:text-slate-400 bg-slate-50 dark:bg-slate-800/50 rounded-lg p-3 border border-slate-100 dark:border-slate-700">
             <p class="font-semibold text-slate-600 dark:text-slate-300 mb-1">Format CSV yang diterima:</p>
-            <code class="block font-mono text-[11px] text-slate-500 leading-relaxed">
+            <code class="block font-mono text-[11px] text-slate-500 leading-relaxed dark:text-slate-400">
               nama,email,password,branch_id<br>
               Budi Santoso,budi@email.com,Pass123!,5
             </code>
@@ -261,11 +261,11 @@ function handleDone() {
             <table class="w-full text-xs">
               <thead class="bg-slate-50 dark:bg-slate-800">
                 <tr>
-                  <th class="px-3 py-2.5 text-left text-slate-500 font-semibold">#</th>
-                  <th class="px-3 py-2.5 text-left text-slate-500 font-semibold">Nama</th>
-                  <th class="px-3 py-2.5 text-left text-slate-500 font-semibold">Email</th>
-                  <th class="px-3 py-2.5 text-left text-slate-500 font-semibold">Password</th>
-                  <th class="px-3 py-2.5 text-left text-slate-500 font-semibold">Cabang ID</th>
+                  <th class="px-3 py-2.5 text-left text-slate-500 font-semibold dark:text-slate-400">#</th>
+                  <th class="px-3 py-2.5 text-left text-slate-500 font-semibold dark:text-slate-400">Nama</th>
+                  <th class="px-3 py-2.5 text-left text-slate-500 font-semibold dark:text-slate-400">Email</th>
+                  <th class="px-3 py-2.5 text-left text-slate-500 font-semibold dark:text-slate-400">Password</th>
+                  <th class="px-3 py-2.5 text-left text-slate-500 font-semibold dark:text-slate-400">Cabang ID</th>
                 </tr>
               </thead>
               <tbody class="divide-y divide-slate-100 dark:divide-slate-700">

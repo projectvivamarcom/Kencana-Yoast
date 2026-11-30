@@ -288,9 +288,9 @@ function formatRupiah(val: number) {
       <template #right>
         <button
           @click="fetchGrowthMatrix"
-          class="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-semibold text-slate-700 bg-white border border-slate-200 rounded-lg hover:bg-slate-50 transition shadow-xs cursor-pointer"
+          class="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-semibold text-slate-700 bg-white border border-slate-200 rounded-lg hover:bg-slate-50 transition shadow-xs cursor-pointer dark:bg-slate-900 dark:hover:bg-slate-800 dark:border-slate-700/80 dark:text-slate-300"
         >
-          <RotateCcw class="w-3.5 h-3.5 text-slate-500" />
+          <RotateCcw class="w-3.5 h-3.5 text-slate-500 dark:text-slate-400" />
           <span>Segarkan Data</span>
         </button>
       </template>
@@ -305,7 +305,7 @@ function formatRupiah(val: number) {
       >
         <Grid class="w-4 h-4" />
         <span>Matriks Pertumbuhan 2x2 &amp; Scorecard</span>
-        <span class="px-2 py-0.5 rounded-full text-[10px] bg-red-50 text-red-600 border border-red-200 font-semibold">60 Cabang</span>
+        <span class="px-2 py-0.5 rounded-full text-[10px] bg-red-50 text-red-600 border border-red-200 font-semibold dark:bg-red-950/40 dark:border-red-900/60">60 Cabang</span>
       </button>
 
       <button
@@ -337,11 +337,11 @@ function formatRupiah(val: number) {
             <CheckCircle class="w-6 h-6" />
           </div>
           <div class="min-w-0 flex-1">
-            <p class="text-xs font-semibold uppercase tracking-wider text-slate-500 truncate">Level 1: Delivery</p>
+            <p class="text-xs font-semibold uppercase tracking-wider text-slate-500 truncate dark:text-slate-400">Level 1: Delivery</p>
             <h3 class="text-2xl font-semibold text-slate-900 dark:text-white tabular-nums tracking-tight">
               {{ matrixData.scorecard_4_level.level_1_delivery.score }}%
             </h3>
-            <p class="text-[11px] text-slate-500 mt-1 truncate">{{ matrixData.scorecard_4_level.level_1_delivery.metric }}</p>
+            <p class="text-[11px] text-slate-500 mt-1 truncate dark:text-slate-400">{{ matrixData.scorecard_4_level.level_1_delivery.metric }}</p>
           </div>
         </div>
 
@@ -351,11 +351,11 @@ function formatRupiah(val: number) {
             <Eye class="w-6 h-6" />
           </div>
           <div class="min-w-0 flex-1">
-            <p class="text-xs font-semibold uppercase tracking-wider text-slate-500 truncate">Level 2: Exposure</p>
+            <p class="text-xs font-semibold uppercase tracking-wider text-slate-500 truncate dark:text-slate-400">Level 2: Exposure</p>
             <h3 class="text-2xl font-semibold text-slate-900 dark:text-white tabular-nums tracking-tight">
               1.85 Juta
             </h3>
-            <p class="text-[11px] text-slate-500 mt-1 truncate">{{ matrixData.scorecard_4_level.level_2_exposure.metric }}</p>
+            <p class="text-[11px] text-slate-500 mt-1 truncate dark:text-slate-400">{{ matrixData.scorecard_4_level.level_2_exposure.metric }}</p>
           </div>
         </div>
 
@@ -365,11 +365,11 @@ function formatRupiah(val: number) {
             <Radio class="w-6 h-6" />
           </div>
           <div class="min-w-0 flex-1">
-            <p class="text-xs font-semibold uppercase tracking-wider text-slate-500 truncate">Level 3: Response</p>
+            <p class="text-xs font-semibold uppercase tracking-wider text-slate-500 truncate dark:text-slate-400">Level 3: Response</p>
             <h3 class="text-2xl font-semibold text-slate-900 dark:text-white tabular-nums tracking-tight">
               {{ matrixData.scorecard_4_level.level_3_response.score.toLocaleString('id-ID') }}
             </h3>
-            <p class="text-[11px] text-slate-500 mt-1 truncate">{{ matrixData.scorecard_4_level.level_3_response.metric }}</p>
+            <p class="text-[11px] text-slate-500 mt-1 truncate dark:text-slate-400">{{ matrixData.scorecard_4_level.level_3_response.metric }}</p>
           </div>
         </div>
 
@@ -379,7 +379,7 @@ function formatRupiah(val: number) {
             <TrendingUp class="w-6 h-6" />
           </div>
           <div class="min-w-0 flex-1">
-            <p class="text-xs font-semibold uppercase tracking-wider text-slate-500 truncate">Level 4: Impact</p>
+            <p class="text-xs font-semibold uppercase tracking-wider text-slate-500 truncate dark:text-slate-400">Level 4: Impact</p>
             <h3 class="text-2xl font-semibold text-emerald-600 dark:text-emerald-400 tabular-nums tracking-tight">
               +{{ matrixData.scorecard_4_level.level_4_business.score }}%
             </h3>
@@ -399,7 +399,7 @@ function formatRupiah(val: number) {
               <h3 class="text-sm font-semibold text-slate-900 dark:text-white">
                 Matriks 2x2: Investasi Media vs Pertumbuhan Penjualan Cabang
               </h3>
-              <p class="text-xs text-slate-500 mt-0.5">
+              <p class="text-xs text-slate-500 mt-0.5 dark:text-slate-400">
                 Median Split Alokasi: Investasi Media <strong>{{ formatRupiah(matrixData?.median_investment || 0) }}</strong> &bull; Pertumbuhan Omzet Median: <strong>{{ matrixData?.median_growth_pct || 0 }}%</strong>
               </p>
             </div>
@@ -409,7 +409,7 @@ function formatRupiah(val: number) {
             <select
               v-model="selectedYear"
               @change="fetchGrowthMatrix"
-              class="px-3 py-1.5 text-xs font-semibold rounded-lg border border-slate-200 bg-slate-50 text-slate-800 cursor-pointer"
+              class="px-3 py-1.5 text-xs font-semibold rounded-lg border border-slate-200 bg-slate-50 text-slate-800 cursor-pointer dark:bg-slate-800/60 dark:border-slate-700 dark:text-slate-100"
             >
               <option :value="2024">Tahun 2024</option>
               <option :value="2025">Tahun 2025</option>
@@ -419,7 +419,7 @@ function formatRupiah(val: number) {
             <button
               @click="fetchGrowthMatrix"
               :disabled="loadingMatrix"
-              class="p-2 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-700 text-slate-600 transition cursor-pointer"
+              class="p-2 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-700 text-slate-600 transition cursor-pointer dark:hover:bg-slate-700 dark:text-slate-300"
               title="Refresh matrix"
             >
               <RefreshCw class="w-4 h-4" :class="{ 'animate-spin': loadingMatrix }" />
@@ -439,7 +439,7 @@ function formatRupiah(val: number) {
                 <h4 class="text-sm font-semibold text-slate-900 dark:text-white mt-1">
                   {{ matrixData.quadrants.expand.label }}
                 </h4>
-                <p class="text-xs text-slate-500 mt-0.5">
+                <p class="text-xs text-slate-500 mt-0.5 dark:text-slate-400">
                   {{ matrixData.quadrants.expand.description }}
                 </p>
               </div>
@@ -469,7 +469,7 @@ function formatRupiah(val: number) {
                 <h4 class="text-sm font-semibold text-slate-900 dark:text-white mt-1">
                   {{ matrixData.quadrants.maintain.label }}
                 </h4>
-                <p class="text-xs text-slate-500 mt-0.5">
+                <p class="text-xs text-slate-500 mt-0.5 dark:text-slate-400">
                   {{ matrixData.quadrants.maintain.description }}
                 </p>
               </div>
@@ -499,7 +499,7 @@ function formatRupiah(val: number) {
                 <h4 class="text-sm font-semibold text-slate-900 dark:text-white mt-1">
                   {{ matrixData.quadrants.optimize.label }}
                 </h4>
-                <p class="text-xs text-slate-500 mt-0.5">
+                <p class="text-xs text-slate-500 mt-0.5 dark:text-slate-400">
                   {{ matrixData.quadrants.optimize.description }}
                 </p>
               </div>
@@ -529,7 +529,7 @@ function formatRupiah(val: number) {
                 <h4 class="text-sm font-semibold text-slate-900 dark:text-white mt-1">
                   {{ matrixData.quadrants.evaluate.label }}
                 </h4>
-                <p class="text-xs text-slate-500 mt-0.5">
+                <p class="text-xs text-slate-500 mt-0.5 dark:text-slate-400">
                   {{ matrixData.quadrants.evaluate.description }}
                 </p>
               </div>
@@ -559,7 +559,7 @@ function formatRupiah(val: number) {
             </h4>
             <div class="rounded-lg border border-slate-200 dark:border-slate-700 overflow-hidden">
               <table class="w-full text-xs text-left">
-                <thead class="bg-slate-50 dark:bg-slate-800/80 text-slate-500 font-semibold text-[11px] uppercase tracking-wider">
+                <thead class="bg-slate-50 dark:bg-slate-800/80 text-slate-500 font-semibold text-[11px] uppercase tracking-wider dark:text-slate-400">
                   <tr>
                     <th class="p-2.5">Cabang</th>
                     <th class="p-2.5 text-right">Investasi Media</th>
@@ -584,7 +584,7 @@ function formatRupiah(val: number) {
             </h4>
             <div class="rounded-lg border border-slate-200 dark:border-slate-700 overflow-hidden">
               <table class="w-full text-xs text-left">
-                <thead class="bg-slate-50 dark:bg-slate-800/80 text-slate-500 font-semibold text-[11px] uppercase tracking-wider">
+                <thead class="bg-slate-50 dark:bg-slate-800/80 text-slate-500 font-semibold text-[11px] uppercase tracking-wider dark:text-slate-400">
                   <tr>
                     <th class="p-2.5">Cabang</th>
                     <th class="p-2.5 text-right">Investasi Media</th>
@@ -607,10 +607,10 @@ function formatRupiah(val: number) {
 
     <!-- TAB 2: KPI TARGETS -->
     <div v-else-if="activeTab === 'kpis'" class="space-y-4">
-      <div v-if="loading" class="p-8 text-center text-slate-500">
+      <div v-if="loading" class="p-8 text-center text-slate-500 dark:text-slate-400">
         Memuat data KPI...
       </div>
-      <div v-else-if="kpiTargets.length === 0" class="bg-white dark:bg-slate-900 rounded-lg p-8 text-center text-slate-500 border border-slate-200 dark:border-slate-800">
+      <div v-else-if="kpiTargets.length === 0" class="bg-white dark:bg-slate-900 rounded-lg p-8 text-center text-slate-500 border border-slate-200 dark:border-slate-800 dark:text-slate-400">
         Belum ada target KPI media yang dikonfigurasi.
       </div>
       <div v-else class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -629,7 +629,7 @@ function formatRupiah(val: number) {
           </div>
           <div>
             <h3 class="text-sm font-semibold text-slate-900 dark:text-white">{{ kpi.target_name }}</h3>
-            <p class="text-xs text-slate-500 mt-0.5">{{ kpi.description || 'Target standar performa media nasional' }}</p>
+            <p class="text-xs text-slate-500 mt-0.5 dark:text-slate-400">{{ kpi.description || 'Target standar performa media nasional' }}</p>
           </div>
           <div class="pt-2 border-t border-slate-100 dark:border-slate-800 flex justify-between items-baseline">
             <span class="text-xs text-slate-400">Target Sasaran</span>
@@ -641,7 +641,7 @@ function formatRupiah(val: number) {
 
     <!-- TAB 3: EVALUATION REVIEWS -->
     <div v-else-if="activeTab === 'reviews'" class="space-y-4">
-      <div v-if="reviews.length === 0" class="bg-white dark:bg-slate-900 rounded-lg p-8 text-center text-slate-500 border border-slate-200 dark:border-slate-800">
+      <div v-if="reviews.length === 0" class="bg-white dark:bg-slate-900 rounded-lg p-8 text-center text-slate-500 border border-slate-200 dark:border-slate-800 dark:text-slate-400">
         Belum ada review evaluasi performa yang dicatat.
       </div>
       <div v-else class="space-y-2.5">
@@ -684,7 +684,7 @@ function formatRupiah(val: number) {
             <Building2 class="w-4 h-4 text-[#C8102E]" />
             <span>Input Metrik Omzet Cabang</span>
           </h2>
-          <button @click="showBranchMetricModal = false" class="text-slate-400 hover:text-slate-600">
+          <button @click="showBranchMetricModal = false" class="text-slate-400 hover:text-slate-600 dark:hover:text-white">
             <X class="w-4 h-4" />
           </button>
         </div>
@@ -750,7 +750,7 @@ function formatRupiah(val: number) {
       <div class="bg-white dark:bg-slate-900 rounded-lg max-w-md w-full p-5 space-y-4 border border-slate-200 dark:border-slate-800 shadow-xl">
         <div class="flex justify-between items-center pb-3 border-b border-slate-100 dark:border-slate-800">
           <h2 class="text-sm font-semibold text-slate-900 dark:text-white">Target KPI Media Baru</h2>
-          <button @click="showKpiModal = false" class="text-slate-400 hover:text-slate-600"><X class="w-4 h-4" /></button>
+          <button @click="showKpiModal = false" class="text-slate-400 hover:text-slate-600 dark:hover:text-white"><X class="w-4 h-4" /></button>
         </div>
         <form @submit.prevent="submitKpi" class="space-y-3 text-xs">
           <div>
@@ -784,7 +784,7 @@ function formatRupiah(val: number) {
             <textarea v-model="kpiForm.notes" rows="2" class="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white"></textarea>
           </div>
           <div class="flex justify-end gap-2 pt-3 border-t border-slate-100 dark:border-slate-800">
-            <button type="button" @click="showKpiModal = false" class="px-3.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 text-xs font-medium hover:bg-slate-50">Batal</button>
+            <button type="button" @click="showKpiModal = false" class="px-3.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 text-xs font-medium hover:bg-slate-50 dark:hover:bg-slate-800">Batal</button>
             <button type="submit" :disabled="savingKpi" class="px-4 py-1.5 rounded-lg bg-[#C8102E] hover:bg-red-700 text-white font-medium text-xs shadow-2xs">Simpan</button>
           </div>
         </form>
@@ -796,7 +796,7 @@ function formatRupiah(val: number) {
       <div class="bg-white dark:bg-slate-900 rounded-lg max-w-md w-full p-5 space-y-4 border border-slate-200 dark:border-slate-800 shadow-xl">
         <div class="flex justify-between items-center pb-3 border-b border-slate-100 dark:border-slate-800">
           <h2 class="text-sm font-semibold text-slate-900 dark:text-white">Evaluasi &amp; Rekomendasi Media</h2>
-          <button @click="showReviewModal = false" class="text-slate-400 hover:text-slate-600"><X class="w-4 h-4" /></button>
+          <button @click="showReviewModal = false" class="text-slate-400 hover:text-slate-600 dark:hover:text-white"><X class="w-4 h-4" /></button>
         </div>
         <form @submit.prevent="submitReview" class="space-y-3 text-xs">
           <div>
@@ -837,7 +837,7 @@ function formatRupiah(val: number) {
             <textarea v-model="reviewForm.notes" rows="2" class="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white"></textarea>
           </div>
           <div class="flex justify-end gap-2 pt-3 border-t border-slate-100 dark:border-slate-800">
-            <button type="button" @click="showReviewModal = false" class="px-3.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 text-xs font-medium hover:bg-slate-50">Batal</button>
+            <button type="button" @click="showReviewModal = false" class="px-3.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 text-xs font-medium hover:bg-slate-50 dark:hover:bg-slate-800">Batal</button>
             <button type="submit" :disabled="savingReview" class="px-4 py-1.5 rounded-lg bg-[#C8102E] hover:bg-red-700 text-white font-medium text-xs shadow-2xs">Simpan Evaluasi</button>
           </div>
         </form>

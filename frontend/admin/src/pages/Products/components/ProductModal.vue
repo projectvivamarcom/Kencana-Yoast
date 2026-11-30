@@ -282,7 +282,7 @@ const STATUS_ITEMS = [
                     {{ cat.name }} (Template: {{ cat.template_type }})
                   </option>
                 </select>
-                <p class="text-[11px] text-slate-500 mt-1">
+                <p class="text-[11px] text-slate-500 mt-1 dark:text-slate-400">
                   Template layout di frontend akan otomatis mengikuti format kategori ini.
                 </p>
               </div>
@@ -323,7 +323,7 @@ const STATUS_ITEMS = [
                   :value="form.slug"
                   :readonly="isSlugLocked"
                   @input="updateField('slug', ($event.target as HTMLInputElement).value)"
-                  class="w-full border border-slate-200 dark:border-slate-700 rounded-lg pl-[4.5rem] pr-3.5 py-2.5 text-xs font-mono text-slate-700 dark:text-slate-200 transition-all outline-hidden"
+                  class="w-full border border-slate-200 dark:border-slate-700 rounded-lg pl-[4.5rem] pr-3.5 py-2.5 text-xs font-mono text-slate-700 dark:text-slate-200 transition-all outline-hidden bg-white dark:bg-slate-800"
                   :class="isSlugLocked ? 'bg-slate-50 dark:bg-slate-800/50 text-slate-500 dark:text-slate-400' : 'bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 focus:border-blue-500 focus:ring-2 focus:ring-blue-100 dark:focus:ring-blue-950/40'"
                 />
               </div>
@@ -480,7 +480,7 @@ const STATUS_ITEMS = [
                 :key="i"
                 class="p-4 bg-slate-50/80 dark:bg-slate-800/40 border border-slate-200/90 dark:border-slate-800 rounded-lg space-y-3"
               >
-                <div class="flex items-center justify-between text-xs font-semibold text-blue-700 border-b border-slate-200/70 pb-2">
+                <div class="flex items-center justify-between text-xs font-semibold text-blue-700 border-b border-slate-200/70 pb-2 dark:border-slate-700/80 dark:text-blue-300">
                   <span class="flex items-center gap-1.5">
                     <span class="w-4 h-4 rounded-full bg-blue-600 text-white text-[10px] flex items-center justify-center">{{ i + 1 }}</span>
                     <span>Kartu {{ i + 1 }} {{ i === 0 ? '(Format Besar di Kiri)' : '(Format Kanan)' }}</span>
@@ -489,7 +489,7 @@ const STATUS_ITEMS = [
 
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
                   <div>
-                    <label class="block text-[11px] font-semibold text-slate-600 mb-1">Badge Tag</label>
+                    <label class="block text-[11px] font-semibold text-slate-600 mb-1 dark:text-slate-300">Badge Tag</label>
                     <input
                       type="text"
                       :value="card.badge"
@@ -499,7 +499,7 @@ const STATUS_ITEMS = [
                     />
                   </div>
                   <div>
-                    <label class="block text-[11px] font-semibold text-slate-600 mb-1">Judul Kartu</label>
+                    <label class="block text-[11px] font-semibold text-slate-600 mb-1 dark:text-slate-300">Judul Kartu</label>
                     <input
                       type="text"
                       :value="card.title"
@@ -512,7 +512,7 @@ const STATUS_ITEMS = [
 
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
                   <div>
-                    <label class="block text-[11px] font-semibold text-slate-600 mb-1">Deskripsi Singkat</label>
+                    <label class="block text-[11px] font-semibold text-slate-600 mb-1 dark:text-slate-300">Deskripsi Singkat</label>
                     <textarea
                       :value="card.description"
                       @input="updateShowcase(i, 'description', ($event.target as HTMLTextAreaElement).value)"
@@ -522,7 +522,7 @@ const STATUS_ITEMS = [
                     />
                   </div>
                   <div>
-                    <label class="block text-[11px] font-semibold text-slate-600 mb-1">URL Gambar / Foto</label>
+                    <label class="block text-[11px] font-semibold text-slate-600 mb-1 dark:text-slate-300">URL Gambar / Foto</label>
                     <div class="flex items-center space-x-2">
                       <div class="w-10 h-10 rounded-lg bg-slate-200 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 overflow-hidden flex items-center justify-center shrink-0">
                         <img
@@ -708,7 +708,7 @@ const STATUS_ITEMS = [
                   :key="i"
                   class="p-3 bg-slate-50 dark:bg-slate-800/40 border border-slate-200 dark:border-slate-800 rounded-lg flex flex-col sm:flex-row gap-2.5 items-start sm:items-center"
                 >
-                  <div class="w-8 h-8 rounded-full border border-slate-300 overflow-hidden shrink-0 flex items-center justify-center bg-white">
+                  <div class="w-8 h-8 rounded-full border border-slate-300 overflow-hidden shrink-0 flex items-center justify-center bg-white dark:bg-slate-900 dark:border-slate-700/80">
                     <img v-if="sw.bgPattern" :src="sw.bgPattern" class="w-full h-full object-cover" />
                     <span v-else class="text-[9px] text-slate-400">#{{ i + 1 }}</span>
                   </div>
@@ -772,7 +772,7 @@ const STATUS_ITEMS = [
                   class="p-3.5 bg-slate-50 dark:bg-slate-800/40 border border-slate-200 dark:border-slate-800 rounded-lg space-y-2"
                 >
                   <div class="flex justify-between items-center">
-                    <span class="text-[11px] font-semibold text-slate-500 uppercase">Keunggulan {{ i + 1 }}</span>
+                    <span class="text-[11px] font-semibold text-slate-500 uppercase dark:text-slate-400">Keunggulan {{ i + 1 }}</span>
                     <button type="button" @click="removeFeature(i)" class="text-slate-400 hover:text-rose-600 cursor-pointer">
                       <Trash2 class="w-3.5 h-3.5" />
                     </button>
@@ -820,7 +820,7 @@ const STATUS_ITEMS = [
                   class="p-4 bg-slate-50 dark:bg-slate-800/40 border border-slate-200 dark:border-slate-800 rounded-lg space-y-2.5"
                 >
                   <div class="flex justify-between items-center">
-                    <span class="text-[11px] font-semibold text-slate-500 uppercase">Aksesori {{ i + 1 }}</span>
+                    <span class="text-[11px] font-semibold text-slate-500 uppercase dark:text-slate-400">Aksesori {{ i + 1 }}</span>
                     <button type="button" @click="removeAccessory(i)" class="text-slate-400 hover:text-rose-600 cursor-pointer">
                       <Trash2 class="w-3.5 h-3.5" />
                     </button>
@@ -864,13 +864,13 @@ const STATUS_ITEMS = [
                 type="text"
                 :value="getFields().video_url"
                 @input="updateSubField('video_url', ($event.target as HTMLInputElement).value)"
-                class="w-full border border-slate-200 rounded-lg px-3.5 py-2.5 text-xs font-mono text-slate-800 focus:border-blue-500 outline-hidden"
+                class="w-full border border-slate-200 rounded-lg px-3.5 py-2.5 text-xs font-mono text-slate-800 focus:border-blue-500 outline-hidden bg-white dark:bg-slate-800 dark:border-slate-700 dark:text-slate-100"
                 placeholder="https://www.youtube.com/watch?v=0h5G2cW3Npk"
               />
               <p class="text-[11px] text-slate-400 mt-1">Kosongkan jika produk ini tidak memiliki video tutorial.</p>
 
               <!-- Live Video Player Preview -->
-              <div v-if="youtubeEmbedUrl" class="mt-3 rounded-lg overflow-hidden border border-slate-200 aspect-video max-w-lg shadow-sm">
+              <div v-if="youtubeEmbedUrl" class="mt-3 rounded-lg overflow-hidden border border-slate-200 aspect-video max-w-lg shadow-sm dark:border-slate-700/80">
                 <iframe
                   :src="youtubeEmbedUrl"
                   class="w-full h-full"
@@ -933,7 +933,7 @@ const STATUS_ITEMS = [
 
               <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
                 <div>
-                  <label class="block text-[11px] font-semibold text-slate-700 mb-1">Nomor WhatsApp Resmi</label>
+                  <label class="block text-[11px] font-semibold text-slate-700 mb-1 dark:text-slate-300">Nomor WhatsApp Resmi</label>
                   <input
                     type="text"
                     :value="form.whatsapp_number"
@@ -944,7 +944,7 @@ const STATUS_ITEMS = [
                 </div>
 
                 <div>
-                  <label class="block text-[11px] font-semibold text-slate-700 mb-1">Pesan Pembuka Otomatis</label>
+                  <label class="block text-[11px] font-semibold text-slate-700 mb-1 dark:text-slate-300">Pesan Pembuka Otomatis</label>
                   <input
                     type="text"
                     :value="form.whatsapp_message"

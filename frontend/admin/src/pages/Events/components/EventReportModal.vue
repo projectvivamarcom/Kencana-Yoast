@@ -119,7 +119,7 @@ async function handleSubmit() {
       </div>
 
       <!-- Error Alert -->
-      <div v-if="errorMessage" class="mb-4 p-3 rounded-md bg-red-50 dark:bg-red-950/40 text-red-700 dark:text-red-300 text-xs font-medium border border-red-200 flex items-center gap-2">
+      <div v-if="errorMessage" class="mb-4 p-3 rounded-md bg-red-50 dark:bg-red-950/40 text-red-700 dark:text-red-300 text-xs font-medium border border-red-200 flex items-center gap-2 dark:border-red-900/60">
         <AlertCircle class="w-4 h-4 shrink-0 text-red-600" />
         <span>{{ errorMessage }}</span>
       </div>
@@ -130,7 +130,7 @@ async function handleSubmit() {
             <label class="block font-semibold text-[#263445] dark:text-slate-300 mb-1">
               Realisasi Peserta <span class="text-red-600">*</span>
             </label>
-            <input v-model.number="form.actual_participants" type="number" required min="0" placeholder="Jumlah peserta hadir" class="corp-input font-semibold" />
+            <input v-model.number="form.actual_participants" type="number" required min="0" placeholder="Jumlah peserta hadir" class="corp-input font-semibold text-slate-800 dark:text-slate-100" />
             <span class="text-[11px] text-[#64748B] mt-1 block">Jumlah peserta yang hadir di lokasi.</span>
           </div>
 
@@ -138,7 +138,7 @@ async function handleSubmit() {
             <label class="block font-semibold text-[#263445] dark:text-slate-300 mb-1">
               Realisasi Lead Valid <span class="text-red-600">*</span>
             </label>
-            <input v-model.number="form.valid_leads" type="number" required min="0" placeholder="Jumlah lead valid" class="corp-input font-semibold" />
+            <input v-model.number="form.valid_leads" type="number" required min="0" placeholder="Jumlah lead valid" class="corp-input font-semibold text-slate-800 dark:text-slate-100" />
             <span class="text-[11px] text-[#64748B] mt-1 block">Jumlah lead valid yang diperoleh.</span>
           </div>
         </div>
@@ -147,13 +147,13 @@ async function handleSubmit() {
           <label class="block font-semibold text-[#263445] dark:text-slate-300 mb-1">
             Biaya Aktual Tim <span class="text-red-600">*</span>
           </label>
-          <input v-model="form.actual_team_cost" type="number" required min="0" placeholder="Angka rupiah tanpa Rp dan pemisah ribuan" class="corp-input font-semibold" />
+          <input v-model="form.actual_team_cost" type="number" required min="0" placeholder="Angka rupiah tanpa Rp dan pemisah ribuan" class="corp-input font-semibold text-slate-800 dark:text-slate-100" />
           <span class="text-[11px] text-[#64748B] mt-1 block">Masukkan angka rupiah tanpa Rp dan tanpa pemisah ribuan.</span>
         </div>
 
         <div>
           <label class="block font-semibold text-[#263445] dark:text-slate-300 mb-1">Catatan Utama</label>
-          <textarea v-model="form.notes" rows="3" placeholder="Ringkasan antusiasme peserta, kendala teknis, atau catatan pengeluaran..." class="corp-input"></textarea>
+          <textarea v-model="form.notes" rows="3" placeholder="Ringkasan antusiasme peserta, kendala teknis, atau catatan pengeluaran..." class="corp-input text-slate-800 dark:text-slate-100"></textarea>
         </div>
 
         <details class="p-3 bg-[#F3F5F7] dark:bg-slate-800/40 rounded-md border border-[#E0E5EB] dark:border-slate-700 group">
@@ -164,11 +164,11 @@ async function handleSubmit() {
           <div class="mt-3 pt-3 border-t border-[#E0E5EB] dark:border-slate-700 grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
               <label class="block font-semibold text-[#263445] dark:text-slate-300 mb-1">Bukti Presensi / Daftar Hadir</label>
-              <input type="file" accept=".pdf,.jpg,.png,.webp,.xlsx,.csv" @change="handleAttendanceFile" class="w-full text-xs text-[#64748B] file:mr-2 file:py-1 file:px-2.5 file:rounded file:border file:border-[#E0E5EB] file:text-xs file:font-semibold file:bg-white file:text-[#263445]" />
+              <input type="file" accept=".pdf,.jpg,.png,.webp,.xlsx,.csv" @change="handleAttendanceFile" class="w-full text-xs text-[#64748B] file:mr-2 file:py-1 file:px-2.5 file:rounded file:border file:border-[#E0E5EB] file:text-xs file:font-semibold file:bg-white file:text-[#263445] text-slate-800 dark:text-slate-100" />
             </div>
             <div>
               <label class="block font-semibold text-[#263445] dark:text-slate-300 mb-1">Foto / Dokumentasi Acara</label>
-              <input type="file" accept=".pdf,.jpg,.png,.webp,.zip" @change="handleDocFile" class="w-full text-xs text-[#64748B] file:mr-2 file:py-1 file:px-2.5 file:rounded file:border file:border-[#E0E5EB] file:text-xs file:font-semibold file:bg-white file:text-[#263445]" />
+              <input type="file" accept=".pdf,.jpg,.png,.webp,.zip" @change="handleDocFile" class="w-full text-xs text-[#64748B] file:mr-2 file:py-1 file:px-2.5 file:rounded file:border file:border-[#E0E5EB] file:text-xs file:font-semibold file:bg-white file:text-[#263445] text-slate-800 dark:text-slate-100" />
             </div>
           </div>
         </details>

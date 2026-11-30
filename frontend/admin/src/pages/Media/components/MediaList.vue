@@ -59,10 +59,10 @@ const handleImgError = (e: Event) => {
     <!-- Empty state -->
     <div
       v-if="mediaItems.length === 0"
-      class="p-12 text-center text-gray-500"
+      class="p-12 text-center text-gray-500 dark:text-slate-400"
     >
       <AlertCircle class="w-10 h-10 text-gray-300 mx-auto mb-2" />
-      <p class="font-medium text-sm text-gray-700">Tidak ada media yang ditemukan</p>
+      <p class="font-medium text-sm text-gray-700 dark:text-slate-300">Tidak ada media yang ditemukan</p>
       <p class="text-xs text-gray-400 mt-1">Coba sesuaikan kata kunci pencarian atau filter tipe file.</p>
     </div>
 
@@ -101,7 +101,7 @@ const handleImgError = (e: Event) => {
             <!-- File Thumbnail + Details -->
             <td class="py-2.5 px-3">
               <div class="flex items-center space-x-3">
-                <div class="w-12 h-12 rounded border border-gray-200 overflow-hidden bg-gray-100 shrink-0 flex items-center justify-center">
+                <div class="w-12 h-12 rounded border border-gray-200 overflow-hidden bg-gray-100 shrink-0 flex items-center justify-center dark:bg-slate-800 dark:border-slate-700/80">
                   <img
                     v-if="item.fileType === 'image'"
                     :src="item.url"
@@ -112,7 +112,7 @@ const handleImgError = (e: Event) => {
                   <FileText v-else class="w-6 h-6 text-gray-400" />
                 </div>
                 <div class="min-w-0 max-w-xs sm:max-w-md">
-                  <p class="font-semibold text-gray-800 truncate group-hover:text-[#2271b1] transition-colors">
+                  <p class="font-semibold text-gray-800 truncate group-hover:text-[#2271b1] transition-colors dark:text-slate-100">
                     {{ item.title }}
                   </p>
                   <p class="text-[11px] text-gray-400 truncate">{{ item.filename }}</p>
@@ -121,22 +121,22 @@ const handleImgError = (e: Event) => {
             </td>
 
             <!-- File Type -->
-            <td class="py-2.5 px-3 text-gray-600 uppercase font-medium text-[11px]">
+            <td class="py-2.5 px-3 text-gray-600 uppercase font-medium text-[11px] dark:text-slate-300">
               {{ item.fileType || 'Doc' }}
             </td>
 
             <!-- Size -->
-            <td class="py-2.5 px-3 text-gray-600 whitespace-nowrap">
+            <td class="py-2.5 px-3 text-gray-600 whitespace-nowrap dark:text-slate-300">
               {{ item.size }}
             </td>
 
             <!-- Dimensions -->
-            <td class="py-2.5 px-3 text-gray-500 whitespace-nowrap text-[11px]">
+            <td class="py-2.5 px-3 text-gray-500 whitespace-nowrap text-[11px] dark:text-slate-400">
               {{ item.dimensions || '—' }}
             </td>
 
             <!-- Date -->
-            <td class="py-2.5 px-3 text-gray-500 whitespace-nowrap">
+            <td class="py-2.5 px-3 text-gray-500 whitespace-nowrap dark:text-slate-400">
               {{ item.date }}
             </td>
 
@@ -147,7 +147,7 @@ const handleImgError = (e: Event) => {
                 <button
                   type="button"
                   @click="copyUrl($event, item)"
-                  class="p-1 text-gray-500 hover:text-gray-800 hover:bg-gray-100 rounded transition-colors"
+                  class="p-1 text-gray-500 hover:text-gray-800 hover:bg-gray-100 rounded transition-colors dark:hover:bg-slate-800 dark:text-slate-400 dark:hover:text-white"
                   :title="copiedId === item.id ? 'URL Tersalin!' : 'Salin URL Media'"
                 >
                   <Check v-if="copiedId === item.id" class="w-3.5 h-3.5 text-emerald-600" />
@@ -159,7 +159,7 @@ const handleImgError = (e: Event) => {
                   :href="item.url"
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="p-1 text-gray-500 hover:text-[#2271b1] hover:bg-gray-100 rounded transition-colors"
+                  class="p-1 text-gray-500 hover:text-[#2271b1] hover:bg-gray-100 rounded transition-colors dark:hover:bg-slate-800 dark:text-slate-400"
                   title="Lihat file asli"
                 >
                   <ExternalLink class="w-3.5 h-3.5" />
@@ -169,7 +169,7 @@ const handleImgError = (e: Event) => {
                 <button
                   type="button"
                   @click="onRemove($event, item)"
-                  class="p-1 text-gray-400 hover:text-rose-600 hover:bg-rose-50 rounded transition-colors"
+                  class="p-1 text-gray-400 hover:text-rose-600 hover:bg-rose-50 rounded transition-colors dark:hover:bg-red-950/60"
                   title="Hapus media"
                 >
                   <Trash2 class="w-3.5 h-3.5" />

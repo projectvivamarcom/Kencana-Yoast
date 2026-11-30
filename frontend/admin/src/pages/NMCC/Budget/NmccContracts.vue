@@ -283,7 +283,7 @@ const contractStats = computed(() => {
         <div>
           <div class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Total Kontrak</div>
           <div class="text-2xl font-semibold text-slate-900 dark:text-white mt-0.5">{{ contractStats.total }} <span class="text-xs font-normal text-slate-400">Dokumen</span></div>
-          <div class="text-[11px] text-slate-500 mt-1">Vendor rekanan terdaftar</div>
+          <div class="text-[11px] text-slate-500 mt-1 dark:text-slate-400">Vendor rekanan terdaftar</div>
         </div>
       </div>
 
@@ -294,7 +294,7 @@ const contractStats = computed(() => {
         <div>
           <div class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Kontrak Aktif</div>
           <div class="text-2xl font-semibold text-slate-900 dark:text-white mt-0.5">{{ contractStats.active }} <span class="text-xs font-normal text-emerald-600 font-semibold">Aktif</span></div>
-          <div class="text-[11px] text-slate-500 mt-1">Sedang berjalan</div>
+          <div class="text-[11px] text-slate-500 mt-1 dark:text-slate-400">Sedang berjalan</div>
         </div>
       </div>
 
@@ -305,7 +305,7 @@ const contractStats = computed(() => {
         <div>
           <div class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Mendekati Expired</div>
           <div class="text-2xl font-semibold text-amber-600 dark:text-amber-400 mt-0.5">{{ contractStats.expiringSoon }} <span class="text-xs font-normal text-amber-600 font-semibold">Kontrak</span></div>
-          <div class="text-[11px] text-slate-500 mt-1">Jatuh tempo &le; 30 hari</div>
+          <div class="text-[11px] text-slate-500 mt-1 dark:text-slate-400">Jatuh tempo &le; 30 hari</div>
         </div>
       </div>
 
@@ -316,7 +316,7 @@ const contractStats = computed(() => {
         <div>
           <div class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Total Nilai Kontrak</div>
           <div class="text-xl font-semibold text-slate-900 dark:text-white mt-0.5 truncate">{{ formatRupiah(contractStats.totalValue) }}</div>
-          <div class="text-[11px] text-slate-500 mt-1">Komitmen pengadaan media</div>
+          <div class="text-[11px] text-slate-500 mt-1 dark:text-slate-400">Komitmen pengadaan media</div>
         </div>
       </div>
     </div>
@@ -378,7 +378,7 @@ const contractStats = computed(() => {
           </div>
           <div>
             <h3 class="font-semibold text-sm text-slate-900 dark:text-white">Daftar Kontrak &amp; Purchase Order</h3>
-            <p class="text-xs text-slate-500">Legalitas pengadaan media, masa berlaku sewa, dan termin pembayaran</p>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Legalitas pengadaan media, masa berlaku sewa, dan termin pembayaran</p>
           </div>
         </div>
       </div>
@@ -512,7 +512,7 @@ const contractStats = computed(() => {
           <h2 class="text-sm font-semibold text-slate-900 dark:text-white uppercase tracking-wider">
             {{ isEditing ? 'Edit Kontrak Media' : 'Tambah Kontrak Media Baru' }}
           </h2>
-          <button @click="showFormModal = false" class="text-slate-400 hover:text-slate-600">
+          <button @click="showFormModal = false" class="text-slate-400 hover:text-slate-600 dark:hover:text-white">
             <X class="w-4 h-4" />
           </button>
         </div>
@@ -605,7 +605,7 @@ const contractStats = computed(() => {
           </div>
 
           <div class="flex justify-end gap-2 pt-3 border-t border-slate-200 dark:border-slate-800">
-            <button type="button" @click="showFormModal = false" class="px-3.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-50 text-xs font-medium">
+            <button type="button" @click="showFormModal = false" class="px-3.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-50 text-xs font-medium dark:hover:bg-slate-800">
               Batal
             </button>
             <button type="submit" :disabled="saving" class="px-4 py-1.5 rounded-lg bg-[#C8102E] hover:bg-red-700 text-white font-medium text-xs disabled:opacity-50 shadow-2xs">
@@ -624,7 +624,7 @@ const contractStats = computed(() => {
             <Upload class="w-4 h-4 text-emerald-600" />
             <span>Upload Dokumen Kontrak &amp; Keuangan</span>
           </h2>
-          <button @click="showDocModal = false" class="text-slate-400 hover:text-slate-600">
+          <button @click="showDocModal = false" class="text-slate-400 hover:text-slate-600 dark:hover:text-white">
             <X class="w-4 h-4" />
           </button>
         </div>
@@ -632,7 +632,7 @@ const contractStats = computed(() => {
         <form @submit.prevent="submitDocument" class="space-y-3.5 text-xs">
           <div class="p-3 bg-slate-50 dark:bg-slate-800/60 rounded-lg text-xs border border-slate-200 dark:border-slate-700">
             <div class="font-semibold text-slate-900 dark:text-white">{{ targetContract?.title }}</div>
-            <div class="text-slate-500 font-mono text-[11px]">{{ targetContract?.contract_number }}</div>
+            <div class="text-slate-500 font-mono text-[11px] dark:text-slate-400">{{ targetContract?.contract_number }}</div>
           </div>
 
           <div>
@@ -649,7 +649,7 @@ const contractStats = computed(() => {
 
           <div>
             <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Pilih Berkas *</label>
-            <input type="file" required @change="onFileSelected" class="w-full text-xs text-slate-500 file:mr-3 file:py-1.5 file:px-3 file:rounded-md file:border-0 file:text-xs file:font-medium file:bg-slate-100 dark:file:bg-slate-800 file:text-slate-700 dark:file:text-slate-300 hover:file:bg-slate-200" />
+            <input type="file" required @change="onFileSelected" class="w-full text-xs text-slate-500 file:mr-3 file:py-1.5 file:px-3 file:rounded-md file:border-0 file:text-xs file:font-medium file:bg-slate-100 dark:file:bg-slate-800 file:text-slate-700 dark:file:text-slate-300 hover:file:bg-slate-200 dark:text-slate-400" />
           </div>
 
           <div>
@@ -658,7 +658,7 @@ const contractStats = computed(() => {
           </div>
 
           <div class="flex justify-end gap-2 pt-3 border-t border-slate-200 dark:border-slate-800">
-            <button type="button" @click="showDocModal = false" class="px-3.5 py-1.5 text-xs font-medium rounded-lg border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-50">
+            <button type="button" @click="showDocModal = false" class="px-3.5 py-1.5 text-xs font-medium rounded-lg border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800">
               Batal
             </button>
             <button type="submit" :disabled="uploadingDoc" class="px-4 py-1.5 text-xs font-medium rounded-lg bg-[#C8102E] hover:bg-red-700 text-white disabled:opacity-50 shadow-2xs">

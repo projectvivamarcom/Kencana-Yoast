@@ -466,7 +466,7 @@ function printReport() {
     <!-- Printable Header (Only appears on print) -->
     <div class="hidden print:block mb-6 border-b pb-4">
       <h1 class="text-xl font-semibold">PT Kencana Maju Bersama - Rekapitulasi Budget Marketing</h1>
-      <p class="text-xs text-slate-600">
+      <p class="text-xs text-slate-600 dark:text-slate-300">
         Tahun Anggaran: {{ selectedYear }} | Divisi: {{ selectedCategory || 'Semua Divisi' }} | Tanggal Cetak: {{ new Date().toLocaleDateString('id-ID') }}
       </p>
     </div>
@@ -480,11 +480,11 @@ function printReport() {
     <!-- Financial KPI Summary Cards -->
     <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-3">
       <div class="bg-white dark:bg-slate-900 rounded-lg p-3 border border-slate-200/80 dark:border-slate-800 shadow-sm">
-        <span class="text-[10px] font-semibold text-slate-500 uppercase tracking-wider block">Nominal Awal</span>
+        <span class="text-[10px] font-semibold text-slate-500 uppercase tracking-wider block dark:text-slate-400">Nominal Awal</span>
         <div class="text-sm font-semibold text-slate-900 dark:text-white mt-1">{{ formatCurrency(totalInitial) }}</div>
       </div>
       <div class="bg-white dark:bg-slate-900 rounded-lg p-3 border border-slate-200/80 dark:border-slate-800 shadow-sm">
-        <span class="text-[10px] font-semibold text-slate-500 uppercase tracking-wider block">Total DPP</span>
+        <span class="text-[10px] font-semibold text-slate-500 uppercase tracking-wider block dark:text-slate-400">Total DPP</span>
         <div class="text-sm font-semibold text-slate-900 dark:text-white mt-1">{{ formatCurrency(totalDpp) }}</div>
       </div>
       <div class="bg-white dark:bg-slate-900 rounded-lg p-3 border border-slate-200/80 dark:border-slate-800 shadow-sm">
@@ -518,10 +518,10 @@ function printReport() {
             v-model="searchQuery"
             type="text"
             placeholder="Cari dalam laporan..."
-            class="w-full pl-9 pr-3 py-1.5 text-sm rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-red-500"
+            class="w-full pl-9 pr-3 py-1.5 text-sm rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-red-500 dark:placeholder-slate-500"
           />
         </div>
-        <div class="text-xs text-slate-500">
+        <div class="text-xs text-slate-500 dark:text-slate-400">
           Menampilkan {{ filteredInvoices.length }} baris tagihan
         </div>
       </div>
@@ -549,10 +549,10 @@ function printReport() {
               :key="inv.id"
               class="hover:bg-slate-50 dark:hover:bg-slate-800/40 transition-colors"
             >
-              <td class="py-2 px-3 whitespace-nowrap text-slate-500">{{ formatDate(inv.invoice_date) }}</td>
+              <td class="py-2 px-3 whitespace-nowrap text-slate-500 dark:text-slate-400">{{ formatDate(inv.invoice_date) }}</td>
               <td class="py-2 px-3">
                 <div class="font-semibold text-slate-900 dark:text-white">{{ inv.invoice_number }}</div>
-                <div class="text-[10px] text-slate-500">{{ inv.vendor_name }}</div>
+                <div class="text-[10px] text-slate-500 dark:text-slate-400">{{ inv.vendor_name }}</div>
               </td>
               <td class="py-2 px-3">
                 <div class="font-medium text-slate-800 dark:text-slate-200">{{ inv.budget?.program?.name }}</div>

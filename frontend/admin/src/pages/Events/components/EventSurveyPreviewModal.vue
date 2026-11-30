@@ -143,7 +143,7 @@ async function handleDownloadCsv() {
 
         <div class="relative w-full sm:w-64">
           <Search class="w-3.5 h-3.5 absolute left-3 top-2.5 text-[#64748B]" />
-          <input v-model="searchQuery" type="text" placeholder="Cari nama, instansi, no hp..." class="corp-input pl-8" />
+          <input v-model="searchQuery" type="text" placeholder="Cari nama, instansi, no hp..." class="corp-input pl-8 text-slate-800 dark:text-slate-100" />
         </div>
       </div>
 
@@ -154,7 +154,7 @@ async function handleDownloadCsv() {
           <p class="text-xs font-medium">Memuat daftar responden...</p>
         </div>
 
-        <div v-else-if="errorMessage" class="p-5 text-center text-red-700 bg-red-50 rounded-md border border-red-200 text-xs">
+        <div v-else-if="errorMessage" class="p-5 text-center text-red-700 bg-red-50 rounded-md border border-red-200 text-xs dark:bg-red-950/40 dark:border-red-900/60 dark:text-red-300">
           <AlertCircle class="w-6 h-6 mx-auto mb-1.5" />
           <p class="font-semibold">{{ errorMessage }}</p>
           <button @click="fetchResponses" class="corp-btn-secondary mt-3">Coba Lagi</button>

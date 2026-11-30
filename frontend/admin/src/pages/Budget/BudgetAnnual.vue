@@ -356,7 +356,7 @@ function formatCompact(val: number | null | undefined): string {
         <div>
           <div class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Total Usulan (Plan) {{ selectedYear }}</div>
           <div class="text-2xl font-semibold text-slate-900 dark:text-white mt-0.5">{{ formatCompact(totalPlan) }}</div>
-          <div class="text-[11px] text-slate-500 mt-1">{{ formatCurrency(totalPlan) }}</div>
+          <div class="text-[11px] text-slate-500 mt-1 dark:text-slate-400">{{ formatCurrency(totalPlan) }}</div>
         </div>
       </div>
 
@@ -367,7 +367,7 @@ function formatCompact(val: number | null | undefined): string {
         <div>
           <div class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Total Disetujui (Approved) {{ selectedYear }}</div>
           <div class="text-2xl font-semibold text-red-600 dark:text-red-400 mt-0.5">{{ formatCompact(totalApproved) }}</div>
-          <div class="text-[11px] text-slate-500 mt-1">{{ formatCurrency(totalApproved) }}</div>
+          <div class="text-[11px] text-slate-500 mt-1 dark:text-slate-400">{{ formatCurrency(totalApproved) }}</div>
         </div>
       </div>
 
@@ -378,7 +378,7 @@ function formatCompact(val: number | null | undefined): string {
         <div>
           <div class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Program Kerja Terdaftar</div>
           <div class="text-2xl font-semibold text-slate-900 dark:text-white mt-0.5">{{ annualBudgets.length }} <span class="text-xs font-normal text-slate-400">Program</span></div>
-          <div class="text-[11px] text-slate-500 mt-1">Tahun anggaran {{ selectedYear }}</div>
+          <div class="text-[11px] text-slate-500 mt-1 dark:text-slate-400">Tahun anggaran {{ selectedYear }}</div>
         </div>
       </div>
     </div>
@@ -432,7 +432,7 @@ function formatCompact(val: number | null | undefined): string {
           </div>
           <div>
             <h3 class="font-semibold text-sm text-slate-900 dark:text-white">Daftar Pagu Anggaran Kerja</h3>
-            <p class="text-xs text-slate-500">Alokasi anggaran tahunan per divisi dan program kerja</p>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Alokasi anggaran tahunan per divisi dan program kerja</p>
           </div>
         </div>
       </div>
@@ -465,7 +465,7 @@ function formatCompact(val: number | null | undefined): string {
                   <span class="px-1.5 py-0.5 text-xs font-semibold rounded bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
                     {{ b.program?.subcategory?.category_id || '-' }}
                   </span>
-                  <span class="text-xs text-slate-500">{{ b.program?.subcategory_id }}</span>
+                  <span class="text-xs text-slate-500 dark:text-slate-400">{{ b.program?.subcategory_id }}</span>
                 </div>
               </td>
               <td class="py-3 px-4">
@@ -473,7 +473,7 @@ function formatCompact(val: number | null | undefined): string {
                 <div class="text-xs font-mono text-slate-400">{{ b.program?.program_id }}</div>
               </td>
               <td class="py-3 px-4 text-xs font-medium text-slate-600 dark:text-slate-300">{{ b.program?.pic || '-' }}</td>
-              <td class="py-3 px-4 text-right text-slate-500 text-xs">{{ formatCurrency(b.budget_plan) }}</td>
+              <td class="py-3 px-4 text-right text-slate-500 text-xs dark:text-slate-400">{{ formatCurrency(b.budget_plan) }}</td>
               <td class="py-3 px-4 text-right font-semibold text-slate-900 dark:text-white">{{ formatCurrency(b.budget_approved) }}</td>
               <td class="py-3 px-4 text-center">
                 <span
@@ -491,14 +491,14 @@ function formatCompact(val: number | null | undefined): string {
                 <div class="inline-flex items-center gap-1">
                   <button
                     @click="viewDetail(b)"
-                    class="p-1.5 text-slate-500 hover:text-slate-900 dark:hover:text-white rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+                    class="p-1.5 text-slate-500 hover:text-slate-900 dark:hover:text-white rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors dark:text-slate-400"
                     title="Lihat Alokasi Bulanan"
                   >
                     <Eye class="w-4 h-4" />
                   </button>
                   <button
                     @click="openModal(b)"
-                    class="p-1.5 text-slate-500 hover:text-slate-900 dark:hover:text-white rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+                    class="p-1.5 text-slate-500 hover:text-slate-900 dark:hover:text-white rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors dark:text-slate-400"
                     title="Edit Budget"
                   >
                     <Edit2 class="w-4 h-4" />
@@ -602,7 +602,7 @@ function formatCompact(val: number | null | undefined): string {
                   v-model="form.distribution_type"
                   value="flat"
                   @change="onDistributionTypeChange"
-                  class="text-red-600 focus:ring-red-500"
+                  class="text-red-600 focus:ring-red-500 text-slate-800 dark:text-slate-100"
                 />
                 <span class="text-xs">Distribusi Rata (Bagi 12)</span>
               </label>
@@ -619,7 +619,7 @@ function formatCompact(val: number | null | undefined): string {
                   type="radio"
                   v-model="form.distribution_type"
                   value="manual"
-                  class="text-red-600 focus:ring-red-500"
+                  class="text-red-600 focus:ring-red-500 text-slate-800 dark:text-slate-100"
                 />
                 <span class="text-xs">Distribusi Manual per Bulan</span>
               </label>
@@ -631,7 +631,7 @@ function formatCompact(val: number | null | undefined): string {
             <div class="flex items-center justify-between">
               <span class="text-xs font-semibold text-slate-800 dark:text-slate-200">Rencana Alokasi Bulanan (Jan - Des)</span>
               <div class="text-xs">
-                <span class="text-slate-500">Total Distribusi: </span>
+                <span class="text-slate-500 dark:text-slate-400">Total Distribusi: </span>
                 <span class="font-semibold text-slate-900 dark:text-white">{{ formatCurrency(manualMonthsSum) }}</span>
                 <span
                   v-if="form.distribution_type === 'manual'"
@@ -678,7 +678,7 @@ function formatCompact(val: number | null | undefined): string {
             <button
               type="button"
               @click="showModal = false"
-              class="px-4 py-2 text-sm font-medium rounded-lg border border-slate-200 dark:border-slate-700 text-slate-600 hover:bg-slate-50 transition-colors"
+              class="px-4 py-2 text-sm font-medium rounded-lg border border-slate-200 dark:border-slate-700 text-slate-600 hover:bg-slate-50 transition-colors dark:hover:bg-slate-800 dark:text-slate-300"
             >
               Batal
             </button>
@@ -700,7 +700,7 @@ function formatCompact(val: number | null | undefined): string {
         <div class="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-slate-800">
           <div>
             <h3 class="text-sm font-semibold text-slate-900 dark:text-white">Rincian Rencana Bulanan</h3>
-            <p class="text-xs text-slate-500 font-mono">{{ detailBudget.budget_id }} - {{ detailBudget.program?.name }}</p>
+            <p class="text-xs text-slate-500 font-mono dark:text-slate-400">{{ detailBudget.budget_id }} - {{ detailBudget.program?.name }}</p>
           </div>
           <button @click="showDetailModal = false" class="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">
             <X class="w-5 h-5" />
@@ -708,10 +708,10 @@ function formatCompact(val: number | null | undefined): string {
         </div>
 
         <div class="grid grid-cols-2 gap-3 text-xs p-3 bg-slate-50 dark:bg-slate-800/60 rounded-lg">
-          <div><span class="text-slate-500">Tahun:</span> <strong class="text-slate-900 dark:text-white">{{ detailBudget.year }}</strong></div>
-          <div><span class="text-slate-500">Tipe:</span> <strong class="text-slate-900 dark:text-white">{{ detailBudget.distribution_type === 'flat' ? 'Merata (12 Bln)' : 'Manual' }}</strong></div>
-          <div><span class="text-slate-500">Budget Plan:</span> <strong class="text-slate-900 dark:text-white">{{ formatCurrency(detailBudget.budget_plan) }}</strong></div>
-          <div><span class="text-slate-500">Budget Approved:</span> <strong class="text-red-600 dark:text-red-400">{{ formatCurrency(detailBudget.budget_approved) }}</strong></div>
+          <div><span class="text-slate-500 dark:text-slate-400">Tahun:</span> <strong class="text-slate-900 dark:text-white">{{ detailBudget.year }}</strong></div>
+          <div><span class="text-slate-500 dark:text-slate-400">Tipe:</span> <strong class="text-slate-900 dark:text-white">{{ detailBudget.distribution_type === 'flat' ? 'Merata (12 Bln)' : 'Manual' }}</strong></div>
+          <div><span class="text-slate-500 dark:text-slate-400">Budget Plan:</span> <strong class="text-slate-900 dark:text-white">{{ formatCurrency(detailBudget.budget_plan) }}</strong></div>
+          <div><span class="text-slate-500 dark:text-slate-400">Budget Approved:</span> <strong class="text-red-600 dark:text-red-400">{{ formatCurrency(detailBudget.budget_approved) }}</strong></div>
         </div>
 
         <!-- 12 Months breakdown table -->
@@ -737,7 +737,7 @@ function formatCompact(val: number | null | undefined): string {
         <div class="flex justify-end pt-2">
           <button
             @click="showDetailModal = false"
-            class="px-3.5 py-1.5 text-xs font-medium rounded-lg border border-slate-200 dark:border-slate-700 text-slate-600 hover:bg-slate-50 transition-colors shadow-2xs"
+            class="px-3.5 py-1.5 text-xs font-medium rounded-lg border border-slate-200 dark:border-slate-700 text-slate-600 hover:bg-slate-50 transition-colors shadow-2xs dark:hover:bg-slate-800 dark:text-slate-300"
           >
             Tutup
           </button>
@@ -761,7 +761,7 @@ function formatCompact(val: number | null | undefined): string {
           <button
             type="button"
             @click="showDeleteModal = false"
-            class="px-3.5 py-1.5 text-xs font-medium rounded-lg border border-slate-200 dark:border-slate-700 text-slate-600 hover:bg-slate-50 transition-colors shadow-2xs cursor-pointer"
+            class="px-3.5 py-1.5 text-xs font-medium rounded-lg border border-slate-200 dark:border-slate-700 text-slate-600 hover:bg-slate-50 transition-colors shadow-2xs cursor-pointer dark:hover:bg-slate-800 dark:text-slate-300"
           >
             Batal
           </button>

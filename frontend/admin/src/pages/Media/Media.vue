@@ -231,7 +231,7 @@ const deleteSelected = async () => {
     />
 
     <!-- 4. MEDIA VIEW (GRID OR LIST) -->
-    <div v-if="isLoading" class="p-12 text-center text-gray-500 bg-white rounded border border-wp-border">
+    <div v-if="isLoading" class="p-12 text-center text-gray-500 bg-white rounded border border-wp-border dark:bg-slate-900 dark:text-slate-400">
       <div class="inline-block w-6 h-6 border-2 border-[#2271b1] border-t-transparent rounded-full animate-spin mb-2" />
       <p class="text-xs">Memuat berkas media...</p>
     </div>

@@ -572,7 +572,7 @@ const handleSave = () => {
         <div class="flex items-center justify-between px-6 py-3.5 border-b border-slate-100 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-850 shrink-0">
           <div class="flex items-center space-x-3">
             <div
-              class="w-9 h-9 rounded-lg bg-red-100 text-red-600 flex items-center justify-center font-semibold shadow-xs shrink-0"
+              class="w-9 h-9 rounded-lg bg-red-100 text-red-600 flex items-center justify-center font-semibold shadow-xs shrink-0 dark:bg-red-950/60"
             >
               <MapPin class="w-5 h-5" />
             </div>
@@ -587,7 +587,7 @@ const handleSave = () => {
           </div>
           <button
             @click="emit('close')"
-            class="w-8 h-8 rounded-lg flex items-center justify-center text-slate-400 hover:text-slate-700 hover:bg-slate-200/60 transition-colors cursor-pointer"
+            class="w-8 h-8 rounded-lg flex items-center justify-center text-slate-400 hover:text-slate-700 hover:bg-slate-200/60 transition-colors cursor-pointer dark:hover:bg-slate-700 dark:hover:text-white"
           >
             <X class="w-5 h-5" />
           </button>
@@ -619,7 +619,7 @@ const handleSave = () => {
             <span>2. Kontak &amp; Operasional</span>
             <span
               v-if="form.phone || form.whatsapp"
-              class="px-1.5 py-0.5 rounded-full text-[9px] bg-emerald-100 text-emerald-700 font-semibold ml-0.5"
+              class="px-1.5 py-0.5 rounded-full text-[9px] bg-emerald-100 text-emerald-700 font-semibold ml-0.5 dark:bg-emerald-950/60 dark:text-emerald-300"
             >
               Terisi
             </span>
@@ -656,7 +656,7 @@ const handleSave = () => {
                   @keyup.enter="parseGoogleMapsUrl"
                   type="text"
                   placeholder="Tempel tautan Google Maps di sini (contoh: https://maps.app.goo.gl/...)"
-                  class="flex-1 px-3.5 py-2.5 rounded-lg border border-slate-200 bg-white focus:border-red-500 focus:ring-1 focus:ring-red-500 outline-hidden text-xs text-slate-800 font-mono shadow-2xs"
+                  class="flex-1 px-3.5 py-2.5 rounded-lg border border-slate-200 bg-white focus:border-red-500 focus:ring-1 focus:ring-red-500 outline-hidden text-xs text-slate-800 font-mono shadow-2xs dark:bg-slate-800 dark:border-slate-700 dark:text-slate-100"
                   :disabled="isExtractingUrl"
                 />
                 <button
@@ -682,19 +682,19 @@ const handleSave = () => {
                   <AlertCircle v-else class="w-4 h-4 text-amber-600 shrink-0" />
                   <span class="font-semibold">{{ parseUrlMessage.text }}</span>
                 </div>
-                <div v-if="parseUrlMessage.details" class="mt-1 pl-6 text-[10.5px] text-emerald-700 font-normal">
+                <div v-if="parseUrlMessage.details" class="mt-1 pl-6 text-[10.5px] text-emerald-700 font-normal dark:text-emerald-300">
                   ✨ {{ parseUrlMessage.details }}
                 </div>
                 <!-- Contact Preview Badge -->
                 <div
                   v-if="parseUrlMessage.type === 'success' && (form.phone || form.whatsapp)"
-                  class="mt-2.5 pt-2 border-t border-emerald-200/70 flex flex-wrap items-center gap-3 text-[11px]"
+                  class="mt-2.5 pt-2 border-t border-emerald-200/70 flex flex-wrap items-center gap-3 text-[11px] dark:border-emerald-900/60"
                 >
-                  <div v-if="form.phone" class="flex items-center gap-1.5 text-emerald-900 font-medium">
+                  <div v-if="form.phone" class="flex items-center gap-1.5 text-emerald-900 font-medium dark:text-emerald-300">
                     <Phone class="w-3.5 h-3.5 text-emerald-600" />
                     <span>Telepon: <strong class="font-semibold font-mono">{{ form.phone }}</strong></span>
                   </div>
-                  <div v-if="form.whatsapp" class="flex items-center gap-1.5 text-emerald-900 font-medium">
+                  <div v-if="form.whatsapp" class="flex items-center gap-1.5 text-emerald-900 font-medium dark:text-emerald-300">
                     <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
                     <span>WhatsApp: <strong class="font-semibold font-mono">{{ form.whatsapp }}</strong></span>
                   </div>
@@ -710,8 +710,8 @@ const handleSave = () => {
             </div>
 
             <!-- 2. IDENTITAS CABANG -->
-            <div class="p-4 bg-slate-50/70 border border-slate-200/80 rounded-lg space-y-3">
-              <div class="text-[11px] font-semibold text-slate-800 uppercase tracking-wider flex items-center gap-1.5">
+            <div class="p-4 bg-slate-50/70 border border-slate-200/80 rounded-lg space-y-3 dark:bg-slate-800/60 dark:border-slate-700/80">
+              <div class="text-[11px] font-semibold text-slate-800 uppercase tracking-wider flex items-center gap-1.5 dark:text-slate-100">
                 <Building2 class="w-3.5 h-3.5 text-red-600" />
                 <span>Identitas &amp; Profil Cabang</span>
               </div>
@@ -719,7 +719,7 @@ const handleSave = () => {
               <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5">
                 <!-- Nama Cabang -->
                 <div class="md:col-span-2">
-                  <label class="block font-semibold text-slate-800 mb-1">
+                  <label class="block font-semibold text-slate-800 mb-1 dark:text-slate-100">
                     Nama Cabang / Fasilitas <span class="text-red-500">*</span>
                   </label>
                   <input
@@ -735,7 +735,7 @@ const handleSave = () => {
 
                 <!-- Tipe Fasilitas -->
                 <div>
-                  <label class="block font-semibold text-slate-800 mb-1">
+                  <label class="block font-semibold text-slate-800 mb-1 dark:text-slate-100">
                     Tipe Fasilitas <span class="text-red-500">*</span>
                   </label>
                   <select
@@ -751,42 +751,42 @@ const handleSave = () => {
 
               <!-- Toggles: Status Aktif & Kantor Pusat -->
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
-                <label class="flex items-center space-x-3 p-2.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 cursor-pointer transition-colors">
+                <label class="flex items-center space-x-3 p-2.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 cursor-pointer transition-colors dark:bg-slate-900 dark:hover:bg-slate-800 dark:border-slate-700/80">
                   <input
                     v-model="form.is_active"
                     type="checkbox"
-                    class="w-4 h-4 rounded text-red-600 focus:ring-red-500 border-slate-300"
+                    class="w-4 h-4 rounded text-red-600 focus:ring-red-500 border-slate-300 bg-white dark:bg-slate-800 dark:border-slate-700 text-slate-800 dark:text-slate-100"
                   />
                   <div>
-                    <div class="font-semibold text-slate-900 text-xs">Status Cabang Aktif</div>
-                    <div class="text-[10px] text-slate-500">Tampilkan di website publik dan pencarian maps cabang.</div>
+                    <div class="font-semibold text-slate-900 text-xs dark:text-white">Status Cabang Aktif</div>
+                    <div class="text-[10px] text-slate-500 dark:text-slate-400">Tampilkan di website publik dan pencarian maps cabang.</div>
                   </div>
                 </label>
 
-                <label class="flex items-center space-x-3 p-2.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 cursor-pointer transition-colors">
+                <label class="flex items-center space-x-3 p-2.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 cursor-pointer transition-colors dark:bg-slate-900 dark:hover:bg-slate-800 dark:border-slate-700/80">
                   <input
                     v-model="form.is_headquarters"
                     type="checkbox"
-                    class="w-4 h-4 rounded text-red-600 focus:ring-red-500 border-slate-300"
+                    class="w-4 h-4 rounded text-red-600 focus:ring-red-500 border-slate-300 bg-white dark:bg-slate-800 dark:border-slate-700 text-slate-800 dark:text-slate-100"
                   />
                   <div>
-                    <div class="font-semibold text-slate-900 text-xs">Kantor Pusat (Head Office)</div>
-                    <div class="text-[10px] text-slate-500">Tandai pin khusus warna merah gelap sebagai kantor pusat KMB.</div>
+                    <div class="font-semibold text-slate-900 text-xs dark:text-white">Kantor Pusat (Head Office)</div>
+                    <div class="text-[10px] text-slate-500 dark:text-slate-400">Tandai pin khusus warna merah gelap sebagai kantor pusat KMB.</div>
                   </div>
                 </label>
               </div>
             </div>
 
             <!-- 3. DETAIL ALAMAT & WILAYAH (SATU KESATUAN) -->
-            <div class="p-4 bg-slate-50/70 border border-slate-200/80 rounded-lg space-y-3">
-              <div class="text-[11px] font-semibold text-slate-800 uppercase tracking-wider flex items-center gap-1.5">
+            <div class="p-4 bg-slate-50/70 border border-slate-200/80 rounded-lg space-y-3 dark:bg-slate-800/60 dark:border-slate-700/80">
+              <div class="text-[11px] font-semibold text-slate-800 uppercase tracking-wider flex items-center gap-1.5 dark:text-slate-100">
                 <MapPin class="w-3.5 h-3.5 text-red-600" />
                 <span>Alamat Lengkap &amp; Wilayah Distribusi</span>
               </div>
 
               <!-- Alamat Operasional Lengkap -->
               <div>
-                <label class="block font-semibold text-slate-800 mb-1">
+                <label class="block font-semibold text-slate-800 mb-1 dark:text-slate-100">
                   Alamat Operasional Lengkap <span class="text-red-500">*</span>
                 </label>
                 <textarea
@@ -803,7 +803,7 @@ const handleSave = () => {
               <!-- Kecamatan & Kota/Kabupaten -->
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                 <div>
-                  <label class="block font-semibold text-slate-800 mb-1">Kecamatan</label>
+                  <label class="block font-semibold text-slate-800 mb-1 dark:text-slate-100">Kecamatan</label>
                   <input
                     v-model="form.district"
                     type="text"
@@ -812,7 +812,7 @@ const handleSave = () => {
                   />
                 </div>
                 <div>
-                  <label class="block font-semibold text-slate-800 mb-1">
+                  <label class="block font-semibold text-slate-800 mb-1 dark:text-slate-100">
                     Kota / Kabupaten <span class="text-red-500">*</span>
                   </label>
                   <input
@@ -830,7 +830,7 @@ const handleSave = () => {
               <!-- Provinsi, Wilayah Pulau & Kode Pos -->
               <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
                 <div>
-                  <label class="block font-semibold text-slate-800 mb-1">Provinsi</label>
+                  <label class="block font-semibold text-slate-800 mb-1 dark:text-slate-100">Provinsi</label>
                   <input
                     v-model="form.province"
                     type="text"
@@ -840,7 +840,7 @@ const handleSave = () => {
                 </div>
 
                 <div>
-                  <label class="block font-semibold text-slate-800 mb-1">
+                  <label class="block font-semibold text-slate-800 mb-1 dark:text-slate-100">
                     Wilayah Pulau (Region) <span class="text-red-500">*</span>
                   </label>
                   <select
@@ -855,7 +855,7 @@ const handleSave = () => {
                 </div>
 
                 <div>
-                  <label class="block font-semibold text-slate-800 mb-1">Kode Pos</label>
+                  <label class="block font-semibold text-slate-800 mb-1 dark:text-slate-100">Kode Pos</label>
                   <input
                     v-model="form.postal_code"
                     type="text"
@@ -867,13 +867,13 @@ const handleSave = () => {
             </div>
 
             <!-- 4. TITIK KOORDINAT GPS & PETA INTERAKTIF -->
-            <div class="p-4 bg-slate-50/70 border border-slate-200/80 rounded-lg space-y-3">
-              <div class="text-[11px] font-semibold text-slate-800 uppercase tracking-wider flex items-center justify-between">
+            <div class="p-4 bg-slate-50/70 border border-slate-200/80 rounded-lg space-y-3 dark:bg-slate-800/60 dark:border-slate-700/80">
+              <div class="text-[11px] font-semibold text-slate-800 uppercase tracking-wider flex items-center justify-between dark:text-slate-100">
                 <span class="flex items-center gap-1.5">
                   <Navigation class="w-3.5 h-3.5 text-red-600" />
                   <span>Titik Koordinat GPS &amp; Pin Peta</span>
                 </span>
-                <span class="text-[10px] text-slate-500 font-mono font-normal">
+                <span class="text-[10px] text-slate-500 font-mono font-normal dark:text-slate-400">
                   {{ form.latitude }}, {{ form.longitude }}
                 </span>
               </div>
@@ -881,7 +881,7 @@ const handleSave = () => {
               <!-- Manual Lat & Long Coordinates -->
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                 <div>
-                  <label class="block font-semibold text-slate-800 mb-1">
+                  <label class="block font-semibold text-slate-800 mb-1 dark:text-slate-100">
                     Latitude (Lintang) <span class="text-red-500">*</span>
                   </label>
                   <input
@@ -897,7 +897,7 @@ const handleSave = () => {
                 </div>
 
                 <div>
-                  <label class="block font-semibold text-slate-800 mb-1">
+                  <label class="block font-semibold text-slate-800 mb-1 dark:text-slate-100">
                     Longitude (Bujur) <span class="text-red-500">*</span>
                   </label>
                   <input
@@ -915,27 +915,27 @@ const handleSave = () => {
 
               <!-- Interactive Leaflet Map Picker -->
               <div class="border border-slate-200 dark:border-slate-800 rounded-lg overflow-hidden shadow-xs bg-white dark:bg-slate-900">
-                <div class="bg-slate-100/90 px-4 py-2 border-b border-slate-200 flex items-center justify-between text-xs">
-                  <span class="text-[11px] text-slate-600 font-medium">
+                <div class="bg-slate-100/90 px-4 py-2 border-b border-slate-200 flex items-center justify-between text-xs dark:bg-slate-800 dark:border-slate-700/80">
+                  <span class="text-[11px] text-slate-600 font-medium dark:text-slate-300">
                     📍 Klik peta atau geser marker untuk menyempurnakan posisi gedung
                   </span>
                   <button
                     type="button"
                     @click="useCurrentLocation"
                     :disabled="isGettingGeolocation"
-                    class="text-[11px] text-slate-700 hover:text-red-600 flex items-center gap-1 font-semibold px-2 py-0.5 rounded-md bg-white border border-slate-200 hover:border-red-300 transition-colors cursor-pointer"
+                    class="text-[11px] text-slate-700 hover:text-red-600 flex items-center gap-1 font-semibold px-2 py-0.5 rounded-md bg-white border border-slate-200 hover:border-red-300 transition-colors cursor-pointer dark:bg-slate-900 dark:border-slate-700/80 dark:text-slate-300"
                     title="Gunakan lokasi GPS perangkat saat ini"
                   >
                     <Compass class="w-3 h-3 text-red-600" />
                     <span>{{ isGettingGeolocation ? 'Mencari...' : 'Lokasi Saya' }}</span>
                   </button>
                 </div>
-                <div ref="mapElement" class="w-full h-56 bg-slate-100 z-10"></div>
+                <div ref="mapElement" class="w-full h-56 bg-slate-100 z-10 dark:bg-slate-800"></div>
               </div>
 
               <!-- Link URL Google Maps -->
               <div>
-                <label class="block font-semibold text-slate-800 mb-1">
+                <label class="block font-semibold text-slate-800 mb-1 dark:text-slate-100">
                   Link URL Google Maps (Untuk Pengunjung Website)
                 </label>
                 <div class="flex gap-2">
@@ -948,7 +948,7 @@ const handleSave = () => {
                   <button
                     type="button"
                     @click="autoGenerateMapsUrl"
-                    class="px-3 py-2 bg-slate-200 hover:bg-slate-300 text-slate-700 rounded-lg font-semibold text-xs transition-colors shrink-0 cursor-pointer"
+                    class="px-3 py-2 bg-slate-200 hover:bg-slate-300 text-slate-700 rounded-lg font-semibold text-xs transition-colors shrink-0 cursor-pointer dark:bg-slate-700 dark:text-slate-300"
                     title="Generate URL otomatis dari koordinat"
                   >
                     Generate dari GPS
@@ -965,8 +965,8 @@ const handleSave = () => {
           <div v-show="activeTab === 'contact'" class="space-y-4">
 
             <!-- 1. KONTAK LAYANAN CABANG -->
-            <div class="p-4 bg-slate-50/70 border border-slate-200/80 rounded-lg space-y-3">
-              <div class="text-[11px] font-semibold text-slate-800 uppercase tracking-wider flex items-center gap-1.5">
+            <div class="p-4 bg-slate-50/70 border border-slate-200/80 rounded-lg space-y-3 dark:bg-slate-800/60 dark:border-slate-700/80">
+              <div class="text-[11px] font-semibold text-slate-800 uppercase tracking-wider flex items-center gap-1.5 dark:text-slate-100">
                 <Phone class="w-3.5 h-3.5 text-red-600" />
                 <span>Kontak Layanan Pelanggan</span>
               </div>
@@ -974,7 +974,7 @@ const handleSave = () => {
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                 <!-- WhatsApp Cabang -->
                 <div>
-                  <label class="block font-semibold text-slate-800 mb-1 flex items-center justify-between">
+                  <label class="block font-semibold text-slate-800 mb-1 flex items-center justify-between dark:text-slate-100">
                     <span>Nomor WhatsApp Layanan / Sales</span>
                     <span class="text-[10px] text-emerald-600 font-semibold">Tombol Chat Website</span>
                   </label>
@@ -989,7 +989,7 @@ const handleSave = () => {
 
                 <!-- Telepon Kantor -->
                 <div>
-                  <label class="block font-semibold text-slate-800 mb-1">
+                  <label class="block font-semibold text-slate-800 mb-1 dark:text-slate-100">
                     Telepon Kantor (Hunting / Landline)
                   </label>
                   <input
@@ -1002,7 +1002,7 @@ const handleSave = () => {
 
                 <!-- Email Cabang -->
                 <div class="sm:col-span-2">
-                  <label class="block font-semibold text-slate-800 mb-1">
+                  <label class="block font-semibold text-slate-800 mb-1 dark:text-slate-100">
                     Email Resmi Cabang (Opsional)
                   </label>
                   <input
@@ -1016,14 +1016,14 @@ const handleSave = () => {
             </div>
 
             <!-- 2. JAM OPERASIONAL -->
-            <div class="p-4 bg-slate-50/70 border border-slate-200/80 rounded-lg space-y-3">
-              <div class="text-[11px] font-semibold text-slate-800 uppercase tracking-wider flex items-center gap-1.5">
+            <div class="p-4 bg-slate-50/70 border border-slate-200/80 rounded-lg space-y-3 dark:bg-slate-800/60 dark:border-slate-700/80">
+              <div class="text-[11px] font-semibold text-slate-800 uppercase tracking-wider flex items-center gap-1.5 dark:text-slate-100">
                 <Clock class="w-3.5 h-3.5 text-red-600" />
                 <span>Jam Buka / Operasional</span>
               </div>
 
               <div>
-                <label class="block font-semibold text-slate-800 mb-1">
+                <label class="block font-semibold text-slate-800 mb-1 dark:text-slate-100">
                   Jadwal Operasional Cabang
                 </label>
                 <input
@@ -1037,8 +1037,8 @@ const handleSave = () => {
             </div>
 
             <!-- 3. FASILITAS LAYANAN -->
-            <div class="p-4 bg-slate-50/70 border border-slate-200/80 rounded-lg space-y-3">
-              <div class="text-[11px] font-semibold text-slate-800 uppercase tracking-wider flex items-center gap-1.5">
+            <div class="p-4 bg-slate-50/70 border border-slate-200/80 rounded-lg space-y-3 dark:bg-slate-800/60 dark:border-slate-700/80">
+              <div class="text-[11px] font-semibold text-slate-800 uppercase tracking-wider flex items-center gap-1.5 dark:text-slate-100">
                 <ShieldCheck class="w-3.5 h-3.5 text-red-600" />
                 <span>Fasilitas &amp; Layanan Cabang</span>
               </div>
@@ -1063,14 +1063,14 @@ const handleSave = () => {
             </div>
 
             <!-- 4. PENGATURAN LANJUTAN (OPSIONAL / INTERNAL) -->
-            <div class="border border-slate-200/80 rounded-lg overflow-hidden bg-slate-50/40">
+            <div class="border border-slate-200/80 rounded-lg overflow-hidden bg-slate-50/40 dark:bg-slate-800/60 dark:border-slate-700/80">
               <button
                 type="button"
                 @click="showAdvancedOptions = !showAdvancedOptions"
-                class="w-full px-4 py-3 bg-slate-50 hover:bg-slate-100 flex items-center justify-between text-xs font-semibold text-slate-700 transition-colors cursor-pointer"
+                class="w-full px-4 py-3 bg-slate-50 hover:bg-slate-100 flex items-center justify-between text-xs font-semibold text-slate-700 transition-colors cursor-pointer dark:bg-slate-800/60 dark:hover:bg-slate-800 dark:text-slate-300"
               >
                 <span class="flex items-center gap-2">
-                  <Settings2 class="w-3.5 h-3.5 text-slate-500" />
+                  <Settings2 class="w-3.5 h-3.5 text-slate-500 dark:text-slate-400" />
                   <span>Pengaturan Lanjutan &amp; Manajemen Internal (Opsional)</span>
                 </span>
                 <component :is="showAdvancedOptions ? ChevronUp : ChevronDown" class="w-4 h-4 text-slate-400" />
@@ -1080,7 +1080,7 @@ const handleSave = () => {
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                   <!-- Kode Cabang ERP -->
                   <div>
-                    <label class="block font-semibold text-slate-800 mb-1">
+                    <label class="block font-semibold text-slate-800 mb-1 dark:text-slate-100">
                       Kode Cabang (ERP / Internal)
                     </label>
                     <input
@@ -1094,7 +1094,7 @@ const handleSave = () => {
 
                   <!-- Urutan Prioritas Tampilan -->
                   <div>
-                    <label class="block font-semibold text-slate-800 mb-1">
+                    <label class="block font-semibold text-slate-800 mb-1 dark:text-slate-100">
                       Urutan Prioritas Tampilan
                     </label>
                     <input
@@ -1107,7 +1107,7 @@ const handleSave = () => {
 
                   <!-- Nama PIC / Kepala Cabang -->
                   <div>
-                    <label class="block font-semibold text-slate-800 mb-1">
+                    <label class="block font-semibold text-slate-800 mb-1 dark:text-slate-100">
                       Nama Kepala Cabang / PIC
                     </label>
                     <input
@@ -1120,7 +1120,7 @@ const handleSave = () => {
 
                   <!-- Kontak PIC -->
                   <div>
-                    <label class="block font-semibold text-slate-800 mb-1">
+                    <label class="block font-semibold text-slate-800 mb-1 dark:text-slate-100">
                       No. HP / WhatsApp Kepala Cabang
                     </label>
                     <input
@@ -1134,7 +1134,7 @@ const handleSave = () => {
 
                 <!-- Catatan Internal -->
                 <div>
-                  <label class="block font-semibold text-slate-800 mb-1">
+                  <label class="block font-semibold text-slate-800 mb-1 dark:text-slate-100">
                     Catatan Khusus Manajemen (Internal Only)
                   </label>
                   <textarea
@@ -1153,7 +1153,7 @@ const handleSave = () => {
 
         <!-- Modal Footer -->
         <div class="px-6 py-3.5 border-t border-slate-100 dark:border-slate-800 bg-slate-50 dark:bg-slate-850 flex items-center justify-between shrink-0">
-          <div class="text-[11px] text-slate-500">
+          <div class="text-[11px] text-slate-500 dark:text-slate-400">
             <span class="text-red-500 font-semibold">*</span> Kolom bertanda bintang wajib diisi
           </div>
           <div class="flex items-center space-x-2">

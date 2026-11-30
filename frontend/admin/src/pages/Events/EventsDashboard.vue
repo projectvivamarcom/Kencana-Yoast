@@ -298,7 +298,7 @@ onMounted(() => {
 
       <template #filters>
         <div class="flex flex-wrap items-center gap-3">
-          <span class="text-xs font-medium text-slate-500">Portofolio:</span>
+          <span class="text-xs font-medium text-slate-500 dark:text-slate-400">Portofolio:</span>
           <SelectButton
             :modelValue="selectedPortfolio"
             :options="portfolioOptions"
@@ -328,7 +328,7 @@ onMounted(() => {
           <div v-for="event in actionableEvents" :key="event.id" class="flex items-center justify-between gap-3 py-2.5 first:pt-0 last:pb-0">
             <div class="min-w-0">
               <div class="text-xs font-medium text-slate-800 dark:text-slate-200 truncate">{{ event.name || event.code }}</div>
-              <div class="text-[11px] text-slate-500 mt-0.5">{{ event.lokasi || event.location || '-' }} &middot; {{ event.code }}</div>
+              <div class="text-[11px] text-slate-500 mt-0.5 dark:text-slate-400">{{ event.lokasi || event.location || '-' }} &middot; {{ event.code }}</div>
             </div>
             <Tag :value="getActionLabel(event)" :severity="getActionSeverity(event)" class="!text-[10px] shrink-0" />
           </div>
@@ -382,7 +382,7 @@ onMounted(() => {
               <h2 class="text-base font-semibold text-slate-900 dark:text-white mt-0.5 truncate m-0">
                 {{ dashboardData.selected_event ? dashboardData.selected_event.name : 'Silakan pilih salah satu event' }}
               </h2>
-              <div v-if="dashboardData.selected_event" class="text-xs text-slate-500 mt-0.5">
+              <div v-if="dashboardData.selected_event" class="text-xs text-slate-500 mt-0.5 dark:text-slate-400">
                 Kode: <span class="font-medium font-mono text-slate-800 dark:text-slate-200">{{ dashboardData.selected_event.code }}</span> &bull; Cabang: {{ dashboardData.selected_event.branch?.name || '-' }}
               </div>
             </div>
@@ -396,7 +396,7 @@ onMounted(() => {
               filterPlaceholder="Ketik kode atau nama event..."
               placeholder="Pilih event yang akan ditinjau..."
               size="small"
-              class="w-full md:w-96"
+              class="w-full md:w-96 text-slate-800 dark:text-slate-100"
               @update:modelValue="(val) => val && selectEvent(val)"
             >
               <template #option="{ option }">
@@ -414,7 +414,7 @@ onMounted(() => {
           </div>
 
           <div v-if="quickEventOptions.length > 0" class="mt-3.5 pt-3 border-t border-slate-100 dark:border-slate-800 flex flex-wrap items-center gap-2">
-            <span class="text-[11px] font-medium text-slate-500 mr-1">Akses Cepat:</span>
+            <span class="text-[11px] font-medium text-slate-500 mr-1 dark:text-slate-400">Akses Cepat:</span>
             <Button
               v-for="q in quickEventOptions"
               :key="q.id"
@@ -436,7 +436,7 @@ onMounted(() => {
             <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
               <div>
                 <div class="text-sm font-semibold text-slate-900 dark:text-white">Kelayakan Event untuk Diikuti Kembali</div>
-                <div class="text-xs font-normal text-slate-500">Rekomendasi Sistem Evaluasi Event</div>
+                <div class="text-xs font-normal text-slate-500 dark:text-slate-400">Rekomendasi Sistem Evaluasi Event</div>
               </div>
               <CorpStatusBadge
                 :label="dashboardData.evaluation.recommendation_label"
@@ -459,31 +459,31 @@ onMounted(() => {
 
             <div class="mt-4 grid grid-cols-1 md:grid-cols-3 gap-3">
               <div class="bg-slate-50 dark:bg-slate-800/60 p-3.5 rounded-md border border-slate-200 dark:border-slate-700">
-                <span class="text-[11px] font-medium text-slate-500 block">Status Anggaran</span>
+                <span class="text-[11px] font-medium text-slate-500 block dark:text-slate-400">Status Anggaran</span>
                 <span class="text-xs font-semibold mt-1 block" :class="dashboardData.evaluation.cost.status === 'hemat_atau_sesuai' ? 'text-emerald-600' : 'text-red-600'">
                   {{ dashboardData.evaluation.cost.status_label }}
                 </span>
-                <span class="text-[11px] text-slate-500 block mt-0.5 tabular-nums">
+                <span class="text-[11px] text-slate-500 block mt-0.5 tabular-nums dark:text-slate-400">
                   Realisasi: {{ formatRupiahShort(dashboardData.evaluation.cost.total_actual) }}
                 </span>
               </div>
 
               <div class="bg-slate-50 dark:bg-slate-800/60 p-3.5 rounded-md border border-slate-200 dark:border-slate-700">
-                <span class="text-[11px] font-medium text-slate-500 block">Respon Survei Pengunjung</span>
+                <span class="text-[11px] font-medium text-slate-500 block dark:text-slate-400">Respon Survei Pengunjung</span>
                 <span class="text-xs font-semibold mt-1 block" :class="dashboardData.evaluation.survey.is_sufficient ? 'text-emerald-600' : 'text-amber-600'">
                   {{ dashboardData.evaluation.survey.collected }} Responden ({{ dashboardData.evaluation.survey.is_sufficient ? 'Memadai' : 'Kurang' }})
                 </span>
-                <span class="text-[11px] text-slate-500 block mt-0.5 tabular-nums">
+                <span class="text-[11px] text-slate-500 block mt-0.5 tabular-nums dark:text-slate-400">
                   Relevansi audiens: {{ dashboardData.evaluation.survey.relevance_pct ?? '-' }}%
                 </span>
               </div>
 
               <div class="bg-slate-50 dark:bg-slate-800/60 p-3.5 rounded-md border border-slate-200 dark:border-slate-700">
-                <span class="text-[11px] font-medium text-slate-500 block">Target {{ dashboardData.selected_event.goal_label }}</span>
+                <span class="text-[11px] font-medium text-slate-500 block dark:text-slate-400">Target {{ dashboardData.selected_event.goal_label }}</span>
                 <span class="text-xs font-semibold mt-1 block" :class="dashboardData.evaluation.goal_result?.passed ? 'text-emerald-600' : 'text-amber-600'">
                   {{ dashboardData.evaluation.goal_result?.passed ? 'Target Tercapai' : 'Belum Memenuhi Target' }}
                 </span>
-                <span class="text-[11px] text-slate-500 block mt-0.5 truncate tabular-nums">
+                <span class="text-[11px] text-slate-500 block mt-0.5 truncate tabular-nums dark:text-slate-400">
                   {{ dashboardData.selected_event.goal === 'sales' ? `Omzet: ${formatRupiahShort(dashboardData.evaluation.goal_result?.revenue)}` : 'Evaluasi survei & audiens' }}
                 </span>
               </div>
@@ -523,27 +523,27 @@ onMounted(() => {
 
                   <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 text-xs">
                     <div>
-                      <span class="text-[11px] font-medium text-slate-500 uppercase block">Kode Resmi Event</span>
+                      <span class="text-[11px] font-medium text-slate-500 uppercase block dark:text-slate-400">Kode Resmi Event</span>
                       <span class="text-sm font-semibold font-mono text-slate-900 dark:text-slate-100 mt-1 block">{{ dashboardData.selected_event.code }}</span>
                     </div>
                     <div>
-                      <span class="text-[11px] font-medium text-slate-500 uppercase block">Cabang Pelaksana</span>
+                      <span class="text-[11px] font-medium text-slate-500 uppercase block dark:text-slate-400">Cabang Pelaksana</span>
                       <span class="text-sm font-medium text-slate-900 dark:text-slate-100 mt-1 block">{{ dashboardData.selected_event.branch?.name || '-' }} ({{ dashboardData.selected_event.branch?.city || '-' }})</span>
                     </div>
                     <div>
-                      <span class="text-[11px] font-medium text-slate-500 uppercase block">Tanggal Acara</span>
+                      <span class="text-[11px] font-medium text-slate-500 uppercase block dark:text-slate-400">Tanggal Acara</span>
                       <span class="text-sm font-medium text-slate-900 dark:text-slate-100 mt-1 block tabular-nums">{{ dashboardData.selected_event.event_date_formatted }}</span>
                     </div>
                     <div>
-                      <span class="text-[11px] font-medium text-slate-500 uppercase block">Penanggung Jawab (PIC)</span>
+                      <span class="text-[11px] font-medium text-slate-500 uppercase block dark:text-slate-400">Penanggung Jawab (PIC)</span>
                       <span class="text-sm font-medium text-slate-900 dark:text-slate-100 mt-1 block">{{ dashboardData.selected_event.pic_name || 'Tim Marketing Cabang' }}</span>
                     </div>
                     <div>
-                      <span class="text-[11px] font-medium text-slate-500 uppercase block">Tujuan Pokok Kegiatan</span>
+                      <span class="text-[11px] font-medium text-slate-500 uppercase block dark:text-slate-400">Tujuan Pokok Kegiatan</span>
                       <div class="mt-1"><CorpStatusBadge :label="dashboardData.selected_event.goal_label" variant="navy" /></div>
                     </div>
                     <div>
-                      <span class="text-[11px] font-medium text-slate-500 uppercase block">Status Verifikasi Marketing</span>
+                      <span class="text-[11px] font-medium text-slate-500 uppercase block dark:text-slate-400">Status Verifikasi Marketing</span>
                       <div class="mt-1">
                         <CorpStatusBadge
                           :label="dashboardData.selected_event.verification_status_label"
@@ -592,21 +592,21 @@ onMounted(() => {
                     <div class="flex justify-between items-center py-3">
                       <div>
                         <span class="font-medium text-slate-800 dark:text-slate-200 block">Biaya Proposal (Penyelenggara)</span>
-                        <span class="text-slate-500">Biaya sewa stan/booth atau kepesertaan tetap</span>
+                        <span class="text-slate-500 dark:text-slate-400">Biaya sewa stan/booth atau kepesertaan tetap</span>
                       </div>
                       <span class="font-medium tabular-nums">{{ formatRupiah(dashboardData.evaluation.cost.proposal_cost) }}</span>
                     </div>
                     <div class="flex justify-between items-center py-3">
                       <div>
                         <span class="font-medium text-slate-800 dark:text-slate-200 block">Rencana Budget Tim Cabang</span>
-                        <span class="text-slate-500">Rencana akomodasi, konsumsi, dan operasional</span>
+                        <span class="text-slate-500 dark:text-slate-400">Rencana akomodasi, konsumsi, dan operasional</span>
                       </div>
                       <span class="font-medium tabular-nums">{{ formatRupiah(dashboardData.evaluation.cost.team_budget) }}</span>
                     </div>
                     <div class="flex justify-between items-center py-3">
                       <div>
                         <span class="font-medium text-slate-800 dark:text-slate-200 block">Biaya Aktual Tim Cabang (Realisasi)</span>
-                        <span class="text-slate-500">Berdasarkan nota dan kuitansi laporan</span>
+                        <span class="text-slate-500 dark:text-slate-400">Berdasarkan nota dan kuitansi laporan</span>
                       </div>
                       <span class="font-medium tabular-nums">{{ formatRupiah(dashboardData.evaluation.cost.actual_team_cost) }}</span>
                     </div>
@@ -623,7 +623,7 @@ onMounted(() => {
                 <div class="space-y-4">
                   <div class="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-slate-800">
                     <div>
-                      <span class="text-[11px] font-medium text-slate-500 uppercase block">Tujuan Utama</span>
+                      <span class="text-[11px] font-medium text-slate-500 uppercase block dark:text-slate-400">Tujuan Utama</span>
                       <div class="text-sm font-semibold text-slate-900 dark:text-white">Capaian Target: {{ dashboardData.selected_event.goal_label }}</div>
                     </div>
                     <CorpStatusBadge
@@ -679,7 +679,7 @@ onMounted(() => {
 
                   <div class="p-4 rounded-md border border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-800/40 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
                     <div class="min-w-0">
-                      <span class="text-[11px] font-medium uppercase tracking-wider text-slate-500">Tautan &amp; QR Code Survei Peserta</span>
+                      <span class="text-[11px] font-medium uppercase tracking-wider text-slate-500 dark:text-slate-400">Tautan &amp; QR Code Survei Peserta</span>
                       <div class="text-sm font-semibold text-slate-900 dark:text-white mt-0.5">Kuesioner Digital Pengunjung Event</div>
                       <div class="mt-2 text-xs font-mono text-slate-700 dark:text-slate-300 bg-white dark:bg-slate-900 px-3 py-2 rounded border border-slate-200 dark:border-slate-700 break-all">
                         {{ activeSurveyUrl(dashboardData.selected_event) }}
@@ -729,7 +729,7 @@ onMounted(() => {
                   <div class="p-4 rounded-md border border-slate-200 dark:border-slate-800 space-y-4">
                     <div class="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-slate-800">
                       <div>
-                        <span class="text-[11px] font-medium uppercase tracking-wider text-slate-500">Keputusan Manajemen Puncak</span>
+                        <span class="text-[11px] font-medium uppercase tracking-wider text-slate-500 dark:text-slate-400">Keputusan Manajemen Puncak</span>
                         <div class="text-sm font-semibold text-slate-900 dark:text-white">Persetujuan &amp; Catatan Keputusan Direksi</div>
                       </div>
                       <CorpStatusBadge v-if="!canDecide" label="Hanya Lihat" variant="neutral" />
@@ -746,7 +746,7 @@ onMounted(() => {
                             optionValue="value"
                             :disabled="!canDecide || savingDecision"
                             size="small"
-                            class="w-full"
+                            class="w-full text-slate-800 dark:text-slate-100"
                           />
                         </div>
                         <div class="md:col-span-2 flex flex-col gap-1.5">
@@ -776,7 +776,7 @@ onMounted(() => {
                   <div v-if="canVerify" class="p-4 rounded-md border border-slate-200 dark:border-slate-800 space-y-4">
                     <div class="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-slate-800">
                       <div>
-                        <span class="text-[11px] font-medium uppercase tracking-wider text-slate-500">Verifikasi Dokumen</span>
+                        <span class="text-[11px] font-medium uppercase tracking-wider text-slate-500 dark:text-slate-400">Verifikasi Dokumen</span>
                         <div class="text-sm font-semibold text-slate-900 dark:text-white">Pemeriksaan Berkas &amp; Verifikasi Marketing</div>
                       </div>
                       <CorpStatusBadge label="Marketing / Admin" variant="navy" />
@@ -793,7 +793,7 @@ onMounted(() => {
                             optionValue="value"
                             :disabled="savingVerification"
                             size="small"
-                            class="w-full"
+                            class="w-full text-slate-800 dark:text-slate-100"
                           />
                         </div>
                         <div class="md:col-span-2 flex flex-col gap-1.5">
@@ -832,7 +832,7 @@ onMounted(() => {
           <div class="flex items-center justify-between gap-2">
             <div>
               <div class="text-sm font-semibold text-slate-900 dark:text-white">Daftar 10 Event Terbaru</div>
-              <div class="text-xs font-normal text-slate-500">Klik baris atau tombol Tinjau untuk melihat evaluasi event.</div>
+              <div class="text-xs font-normal text-slate-500 dark:text-slate-400">Klik baris atau tombol Tinjau untuk melihat evaluasi event.</div>
             </div>
             <Button label="Seluruh Master Data Event" icon="pi pi-arrow-right" iconPos="right" size="small" text @click="router.push('/events')" />
           </div>
@@ -905,12 +905,12 @@ onMounted(() => {
       :style="{ width: '26rem', maxWidth: '95vw' }"
     >
       <div v-if="dashboardData?.selected_event" class="text-center space-y-4 py-2">
-        <div class="bg-white p-3 rounded-md border border-slate-200 inline-block">
+        <div class="bg-white p-3 rounded-md border border-slate-200 inline-block dark:bg-slate-900 dark:border-slate-700/80">
           <canvas ref="qrModalCanvas" class="w-52 h-52 block mx-auto"></canvas>
         </div>
         <div class="space-y-1">
           <div class="font-mono text-xs font-semibold text-slate-900 dark:text-slate-200">{{ dashboardData.selected_event.code }}</div>
-          <div class="text-[11px] font-mono text-slate-500 break-all px-2">
+          <div class="text-[11px] font-mono text-slate-500 break-all px-2 dark:text-slate-400">
             {{ activeSurveyUrl(dashboardData.selected_event) }}
           </div>
         </div>

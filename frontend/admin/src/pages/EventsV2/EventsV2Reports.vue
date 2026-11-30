@@ -89,18 +89,18 @@ function printReport() {
 
       <template #filters>
         <div class="flex flex-wrap gap-2.5">
-          <select v-model="filterArea" class="corp-select">
+          <select v-model="filterArea" class="corp-select text-slate-800 dark:text-slate-100">
             <option value="">Semua Area (Nasional)</option>
             <option value="Indonesia Barat">Indonesia Barat (Staff 1)</option>
             <option value="Indonesia Timur">Indonesia Timur (Staff 2)</option>
           </select>
-          <select v-model="filterTier" class="corp-select">
+          <select v-model="filterTier" class="corp-select text-slate-800 dark:text-slate-100">
             <option value="">Semua Tier KPI</option>
             <option value="A">Tier A</option>
             <option value="B">Tier B</option>
             <option value="C">Tier C / Event Kit</option>
           </select>
-          <select v-model="filterType" class="corp-select">
+          <select v-model="filterType" class="corp-select text-slate-800 dark:text-slate-100">
             <option value="">Semua Jenis Event</option>
             <option v-for="t in EVENT_TYPES_V2" :key="t" :value="t">{{ t }}</option>
           </select>

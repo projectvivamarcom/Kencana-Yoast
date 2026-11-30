@@ -40,7 +40,7 @@ const emit = defineEmits<{
         @input="emit('update:slug', ($event.target as HTMLInputElement).value)"
         class="w-full border border-[#8c8f94] dark:border-slate-700 rounded-[4px] px-2.5 py-1 text-[13px] bg-white dark:bg-slate-800 text-[#2c3338] dark:text-slate-100 focus:border-[#2271b1] dark:focus:border-blue-500 focus:ring-1 focus:ring-[#2271b1] outline-none"
       />
-      <p class="text-[12px] text-[#646970] mt-1 leading-relaxed">
+      <p class="text-[12px] text-[#646970] mt-1 leading-relaxed dark:text-slate-300">
         The “slug” is the URL-friendly version of the name. It is usually all lowercase and contains only letters, numbers, and hyphens.
       </p>
     </div>
@@ -55,7 +55,7 @@ const emit = defineEmits<{
         rows="5"
         class="w-full border border-[#8c8f94] dark:border-slate-700 rounded-[4px] px-2.5 py-1.5 text-[13px] bg-white dark:bg-slate-800 text-[#2c3338] dark:text-slate-100 focus:border-[#2271b1] dark:focus:border-blue-500 focus:ring-1 focus:ring-[#2271b1] outline-none"
       ></textarea>
-      <p class="text-[12px] text-[#646970] mt-1 leading-relaxed">
+      <p class="text-[12px] text-[#646970] mt-1 leading-relaxed dark:text-slate-300">
         The description is not prominent by default; however, some themes may show it.
       </p>
     </div>

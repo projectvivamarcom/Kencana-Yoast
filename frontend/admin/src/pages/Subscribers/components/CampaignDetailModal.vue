@@ -125,7 +125,7 @@ const getCategoryLabel = (cat: string) => {
       <!-- Header -->
       <div class="px-6 py-4 bg-slate-900 text-white flex items-center justify-between shrink-0">
         <div class="flex items-center gap-3">
-          <div class="w-10 h-10 rounded-lg bg-white/10 flex items-center justify-center">
+          <div class="w-10 h-10 rounded-lg bg-white/10 flex items-center justify-center dark:bg-slate-900">
             <Mail class="w-5 h-5 text-red-400" />
           </div>
           <div>
@@ -174,7 +174,7 @@ const getCategoryLabel = (cat: string) => {
         <!-- Loading -->
         <div v-if="isLoading" class="p-12 text-center space-y-3">
           <RefreshCw class="w-6 h-6 text-slate-400 animate-spin mx-auto" />
-          <p class="text-xs text-slate-500">Memuat rincian kampanye...</p>
+          <p class="text-xs text-slate-500 dark:text-slate-400">Memuat rincian kampanye...</p>
         </div>
 
         <!-- Error -->
@@ -264,14 +264,14 @@ const getCategoryLabel = (cat: string) => {
             </div>
 
             <!-- Error logs if any -->
-            <div v-if="campaign.error_log" class="p-3 bg-red-50 dark:bg-red-950/40 rounded-lg border border-red-200 text-xs text-red-700">
+            <div v-if="campaign.error_log" class="p-3 bg-red-50 dark:bg-red-950/40 rounded-lg border border-red-200 text-xs text-red-700 dark:border-red-900/60 dark:text-red-300">
               <strong>Error Log:</strong> {{ campaign.error_log }}
             </div>
           </div>
 
           <!-- TAB: LOGS -->
           <div v-show="activeTab === 'logs'" class="space-y-3">
-            <div v-if="!campaign.logs || campaign.logs.length === 0" class="p-8 text-center text-xs text-slate-500">
+            <div v-if="!campaign.logs || campaign.logs.length === 0" class="p-8 text-center text-xs text-slate-500 dark:text-slate-400">
               Belum ada log pengiriman untuk kampanye ini.
             </div>
 
@@ -298,7 +298,7 @@ const getCategoryLabel = (cat: string) => {
                         {{ log.status === 'sent' ? 'Terkirim' : 'Gagal' }}
                       </span>
                     </td>
-                    <td class="px-3 py-2 text-slate-500 text-[11px]">{{ formatDate(log.sent_at) }}</td>
+                    <td class="px-3 py-2 text-slate-500 text-[11px] dark:text-slate-400">{{ formatDate(log.sent_at) }}</td>
                     <td class="px-3 py-2 text-slate-400 text-[11px] max-w-[200px] truncate" :title="log.error_message || 'OK'">
                       {{ log.error_message || 'Berhasil' }}
                     </td>

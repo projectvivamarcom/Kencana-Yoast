@@ -182,7 +182,7 @@ function triggerStatus(status: EventStatusV2) {
       <!-- Body -->
       <div class="flex-1 overflow-y-auto p-5 space-y-5 text-xs">
         <div v-if="activeTab === 'overview'" class="space-y-4">
-          <div v-if="store.hasAreaScheduleConflict(event)" class="flex items-start gap-2.5 p-3 rounded-md bg-amber-50 border border-amber-200 text-amber-800">
+          <div v-if="store.hasAreaScheduleConflict(event)" class="flex items-start gap-2.5 p-3 rounded-md bg-amber-50 border border-amber-200 text-amber-800 dark:bg-amber-950/40 dark:border-amber-900/60 dark:text-amber-300">
             <AlertTriangle class="w-4 h-4 shrink-0 mt-0.5" />
             <div>
               <strong>Peringatan Bentrok Jadwal Area ({{ event.area }}):</strong>
@@ -206,13 +206,13 @@ function triggerStatus(status: EventStatusV2) {
 
             <div class="p-4 rounded-md border border-[#E0E5EB] dark:border-slate-800 space-y-3">
               <h3 class="font-semibold text-sm text-[#263445] dark:text-white">Aksi Workflow &amp; Approval</h3>
-              <textarea v-model="actionNote" rows="2" placeholder="Catatan / alasan (wajib untuk Rejected atau Cancelled)..." class="corp-input"></textarea>
+              <textarea v-model="actionNote" rows="2" placeholder="Catatan / alasan (wajib untuk Rejected atau Cancelled)..." class="corp-input text-slate-800 dark:text-slate-100"></textarea>
               <div class="flex flex-wrap gap-2">
                 <button v-if="event.status === 'Draft' || event.status === 'Revision Required'" @click="triggerStatus('Submitted')" class="corp-btn-navy">Kirim (Submitted)</button>
                 <button v-if="event.status === 'Submitted'" @click="triggerStatus('Review')" class="corp-btn-navy">Verifikasi Awal → Review</button>
                 <button v-if="event.status === 'Review'" @click="triggerStatus('Approved')" class="corp-btn-primary">Approve Final (Direktur)</button>
                 <button v-if="event.status === 'Review'" @click="triggerStatus('Revision Required')" class="corp-btn-secondary">Minta Revisi</button>
-                <button v-if="event.status === 'Review'" @click="triggerStatus('Rejected')" class="corp-btn-secondary text-red-600 border-red-200">Tolak</button>
+                <button v-if="event.status === 'Review'" @click="triggerStatus('Rejected')" class="corp-btn-secondary text-red-600 border-red-200 dark:border-red-900/60">Tolak</button>
                 <button v-if="event.status === 'Approved'" @click="triggerStatus('Preparation')" class="corp-btn-navy">Mulai Persiapan</button>
                 <button v-if="event.status === 'Ready' || event.status === 'Preparation'" @click="triggerStatus('In Progress')" class="corp-btn-navy">Mulai Event</button>
                 <button v-if="event.status === 'In Progress'" @click="triggerStatus('Completed')" class="corp-btn-navy">Selesai (Completed)</button>
@@ -221,7 +221,7 @@ function triggerStatus(status: EventStatusV2) {
                 <button
                   v-if="!['Completed', 'Evaluation', 'Closed', 'Cancelled', 'Rejected'].includes(event.status)"
                   @click="triggerStatus('Cancelled')"
-                  class="corp-btn-secondary text-red-600 border-red-200"
+                  class="corp-btn-secondary text-red-600 border-red-200 dark:border-red-900/60"
                 >
                   Batalkan (Manager)
                 </button>
@@ -234,7 +234,7 @@ function triggerStatus(status: EventStatusV2) {
               <Clock class="w-4 h-4 text-[#64748B]" /> Histori Perubahan Status
             </h3>
             <div class="space-y-2">
-              <div v-for="log in event.auditTrail" :key="log.id" class="flex items-start gap-3 border-l-2 border-[#E0E5EB] pl-3">
+              <div v-for="log in event.auditTrail" :key="log.id" class="flex items-start gap-3 border-l-2 border-[#E0E5EB] pl-3 dark:border-slate-700/80">
                 <span class="text-[#64748B] font-mono whitespace-nowrap">{{ log.timestamp }}</span>
                 <div>
                   <strong>{{ log.actor }}</strong>
@@ -247,7 +247,7 @@ function triggerStatus(status: EventStatusV2) {
         </div>
 
         <div v-else-if="activeTab === 'budget'" class="space-y-4">
-          <div v-if="isOverbudget" class="flex items-center gap-2.5 p-3 rounded-md bg-red-50 border border-red-200 text-red-700">
+          <div v-if="isOverbudget" class="flex items-center gap-2.5 p-3 rounded-md bg-red-50 border border-red-200 text-red-700 dark:bg-red-950/40 dark:border-red-900/60 dark:text-red-300">
             <ShieldAlert class="w-4 h-4 shrink-0" />
             <span><strong>Peringatan Overbudget:</strong> Realisasi melebihi anggaran disetujui sebesar {{ formatRupiahId(budgetVariance) }} ({{ budgetUtilization }}%).</span>
           </div>
@@ -305,18 +305,18 @@ function triggerStatus(status: EventStatusV2) {
             <CorpStatusBadge :label="`${event.checklist.filter((c) => c.status === 'Completed').length} / ${event.checklist.length} Selesai`" variant="navy" />
           </div>
 
-          <div v-if="event.checklist.length === 0" class="p-6 text-center text-[#64748B] border border-dashed border-[#E0E5EB] rounded-md">
+          <div v-if="event.checklist.length === 0" class="p-6 text-center text-[#64748B] border border-dashed border-[#E0E5EB] rounded-md dark:border-slate-700/80">
             Checklist persiapan dibuat setelah pengajuan disetujui.
           </div>
 
           <div v-else class="divide-y divide-[#E0E5EB] dark:divide-slate-800 rounded-md border border-[#E0E5EB] dark:border-slate-800">
             <div v-for="item in event.checklist" :key="item.id" class="flex items-center justify-between gap-4 p-3.5">
               <div class="flex items-start gap-3">
-                <input type="checkbox" :checked="item.status === 'Completed'" @change="store.toggleChecklistItem(event.id, item.id)" class="mt-0.5 w-4 h-4 rounded accent-[#203B5B] cursor-pointer" />
+                <input type="checkbox" :checked="item.status === 'Completed'" @change="store.toggleChecklistItem(event.id, item.id)" class="mt-0.5 w-4 h-4 rounded accent-[#203B5B] cursor-pointer text-slate-800 dark:text-slate-100" />
                 <div>
                   <p class="font-semibold" :class="{ 'line-through text-[#64748B]': item.status === 'Completed' }">{{ item.activity }}</p>
                   <p class="text-[#64748B] mt-0.5">PIC: {{ item.pic }} · Deadline: {{ item.deadline }}</p>
-                  <p v-if="item.note" class="text-amber-700 mt-0.5">{{ item.note }}</p>
+                  <p v-if="item.note" class="text-amber-700 mt-0.5 dark:text-amber-300">{{ item.note }}</p>
                 </div>
               </div>
               <CorpStatusBadge
@@ -362,7 +362,7 @@ function triggerStatus(status: EventStatusV2) {
 
         <div v-else-if="activeTab === 'qr'" class="grid grid-cols-1 md:grid-cols-3 gap-4">
           <div class="p-4 rounded-md border border-[#E0E5EB] dark:border-slate-800 flex flex-col items-center text-center bg-[#F3F5F7] dark:bg-slate-800/40">
-            <canvas ref="qrCanvas" class="rounded border border-[#E0E5EB] bg-white p-2"></canvas>
+            <canvas ref="qrCanvas" class="rounded border border-[#E0E5EB] bg-white p-2 dark:bg-slate-900 dark:border-slate-700/80"></canvas>
             <p class="text-[11px] font-mono text-[#64748B] mt-3 break-all">{{ event.survey.surveyUrl }}</p>
             <div class="flex flex-wrap justify-center gap-2 mt-3">
               <button @click="copySurveyLink" class="corp-btn-secondary">
@@ -388,7 +388,7 @@ function triggerStatus(status: EventStatusV2) {
               </div>
               <div class="p-3 rounded-md border border-[#E0E5EB] dark:border-slate-800">
                 <span class="text-[#64748B] block">Relationship Score</span>
-                <strong class="text-base text-emerald-700 tabular-nums">{{ avgRelationship }}</strong>
+                <strong class="text-base text-emerald-700 tabular-nums dark:text-emerald-300">{{ avgRelationship }}</strong>
               </div>
             </div>
 

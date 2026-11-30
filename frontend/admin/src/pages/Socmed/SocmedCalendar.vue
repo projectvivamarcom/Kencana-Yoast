@@ -243,14 +243,14 @@ onMounted(() => {
 
         <button
           @click="jumpToToday"
-          class="px-3 py-1.5 bg-white hover:bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-300 rounded-lg text-xs font-semibold border border-slate-200 dark:border-slate-700 transition shadow-xs cursor-pointer"
+          class="px-3 py-1.5 bg-white hover:bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-300 rounded-lg text-xs font-semibold border border-slate-200 dark:border-slate-700 transition shadow-xs cursor-pointer dark:hover:bg-slate-800"
         >
           Hari Ini
         </button>
 
         <button
           @click="loadCalendar"
-          class="inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 text-slate-700 dark:text-slate-200 text-xs font-semibold transition cursor-pointer"
+          class="inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 text-slate-700 dark:text-slate-200 text-xs font-semibold transition cursor-pointer dark:hover:bg-slate-800"
           title="Segarkan Data"
         >
           <span>Segarkan</span>
@@ -327,7 +327,7 @@ onMounted(() => {
     <!-- Calendar Grid -->
     <div class="bg-white dark:bg-slate-900 rounded-lg border border-slate-200/80 dark:border-slate-800 shadow-2xs overflow-hidden">
       <!-- Days of Week Header -->
-      <div class="grid grid-cols-7 border-b border-slate-100 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/40 text-center text-xs font-semibold text-slate-500 py-3">
+      <div class="grid grid-cols-7 border-b border-slate-100 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/40 text-center text-xs font-semibold text-slate-500 py-3 dark:text-slate-400">
         <div v-for="d in daysOfWeek" :key="d">{{ d }}</div>
       </div>
 
@@ -385,7 +385,7 @@ onMounted(() => {
             <div class="w-3 h-3 rounded-full" :style="{ backgroundColor: selectedEvent.color }"></div>
             <h3 class="text-sm font-semibold text-slate-900 dark:text-white">Detail Agenda Konten</h3>
           </div>
-          <button @click="showEventModal = false" class="text-slate-400 hover:text-slate-600"><X class="w-4 h-4" /></button>
+          <button @click="showEventModal = false" class="text-slate-400 hover:text-slate-600 dark:hover:text-white"><X class="w-4 h-4" /></button>
         </div>
 
         <div class="space-y-3">
@@ -434,13 +434,13 @@ onMounted(() => {
       <div class="bg-white dark:bg-slate-900 w-full max-w-lg rounded-lg border border-slate-200 dark:border-slate-800 shadow-2xl p-6 space-y-4 text-xs">
         <div class="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800">
           <div class="flex items-center space-x-2">
-            <div class="p-2 rounded-lg bg-rose-50 text-rose-600"><Plus class="w-4 h-4" /></div>
+            <div class="p-2 rounded-lg bg-rose-50 text-rose-600 dark:bg-red-950/40"><Plus class="w-4 h-4" /></div>
             <div>
               <h3 class="text-sm font-semibold text-slate-900 dark:text-white">Jadwalkan Konten Cepat</h3>
-              <p class="text-[11px] text-slate-500">Tanggal terpilih: <strong class="text-slate-800 dark:text-slate-200">{{ quickAddForm.date }}</strong></p>
+              <p class="text-[11px] text-slate-500 dark:text-slate-400">Tanggal terpilih: <strong class="text-slate-800 dark:text-slate-200">{{ quickAddForm.date }}</strong></p>
             </div>
           </div>
-          <button @click="showQuickAddModal = false" class="text-slate-400 hover:text-slate-600"><X class="w-4 h-4" /></button>
+          <button @click="showQuickAddModal = false" class="text-slate-400 hover:text-slate-600 dark:hover:text-white"><X class="w-4 h-4" /></button>
         </div>
 
         <form @submit.prevent="submitQuickAdd" class="space-y-3.5">
@@ -451,14 +451,14 @@ onMounted(() => {
               type="text"
               placeholder="Contoh: Tips Cek Ketebalan Kanal C Kencana Asli"
               required
-              class="w-full bg-slate-50 dark:bg-slate-800 p-2.5 rounded-lg border border-slate-200 dark:border-slate-700 text-xs focus:outline-none"
+              class="w-full bg-slate-50 dark:bg-slate-800 p-2.5 rounded-lg border border-slate-200 dark:border-slate-700 text-xs focus:outline-none text-slate-800 dark:text-slate-100"
             />
           </div>
 
           <div class="grid grid-cols-2 gap-3">
             <div>
               <label class="block text-slate-700 dark:text-slate-300 font-semibold mb-1">Platform</label>
-              <select v-model="quickAddForm.platform" class="w-full bg-slate-50 dark:bg-slate-800 p-2.5 rounded-lg border border-slate-200 dark:border-slate-700 text-xs focus:outline-none">
+              <select v-model="quickAddForm.platform" class="w-full bg-slate-50 dark:bg-slate-800 p-2.5 rounded-lg border border-slate-200 dark:border-slate-700 text-xs focus:outline-none text-slate-800 dark:text-slate-100">
                 <option value="instagram">Instagram</option>
                 <option value="tiktok">TikTok</option>
                 <option value="youtube">YouTube</option>
@@ -467,7 +467,7 @@ onMounted(() => {
 
             <div>
               <label class="block text-slate-700 dark:text-slate-300 font-semibold mb-1">Format Konten</label>
-              <select v-model="quickAddForm.format" class="w-full bg-slate-50 dark:bg-slate-800 p-2.5 rounded-lg border border-slate-200 dark:border-slate-700 text-xs focus:outline-none">
+              <select v-model="quickAddForm.format" class="w-full bg-slate-50 dark:bg-slate-800 p-2.5 rounded-lg border border-slate-200 dark:border-slate-700 text-xs focus:outline-none text-slate-800 dark:text-slate-100">
                 <option value="Reels">Reels / Video Pendek</option>
                 <option value="Carousel">Carousel Edukasi</option>
                 <option value="Feed Design">Feed Banner / Infografis</option>
@@ -480,7 +480,7 @@ onMounted(() => {
           <div class="grid grid-cols-2 gap-3">
             <div>
               <label class="block text-slate-700 dark:text-slate-300 font-semibold mb-1">Pillar Konten</label>
-              <select v-model="quickAddForm.pillar_id" class="w-full bg-slate-50 dark:bg-slate-800 p-2.5 rounded-lg border border-slate-200 dark:border-slate-700 text-xs focus:outline-none">
+              <select v-model="quickAddForm.pillar_id" class="w-full bg-slate-50 dark:bg-slate-800 p-2.5 rounded-lg border border-slate-200 dark:border-slate-700 text-xs focus:outline-none text-slate-800 dark:text-slate-100">
                 <option v-for="pil in pillars" :key="pil.id" :value="pil.id">{{ pil.name }} ({{ pil.code }})</option>
               </select>
             </div>
@@ -490,7 +490,7 @@ onMounted(() => {
               <input
                 v-model="quickAddForm.time"
                 type="time"
-                class="w-full bg-slate-50 dark:bg-slate-800 p-2.5 rounded-lg border border-slate-200 dark:border-slate-700 text-xs focus:outline-none"
+                class="w-full bg-slate-50 dark:bg-slate-800 p-2.5 rounded-lg border border-slate-200 dark:border-slate-700 text-xs focus:outline-none text-slate-800 dark:text-slate-100"
               />
             </div>
           </div>
@@ -501,12 +501,12 @@ onMounted(() => {
               v-model="quickAddForm.target_product"
               type="text"
               placeholder="Misal: Kencana Truss C75, Genteng Pasir"
-              class="w-full bg-slate-50 dark:bg-slate-800 p-2.5 rounded-lg border border-slate-200 dark:border-slate-700 text-xs focus:outline-none"
+              class="w-full bg-slate-50 dark:bg-slate-800 p-2.5 rounded-lg border border-slate-200 dark:border-slate-700 text-xs focus:outline-none text-slate-800 dark:text-slate-100"
             />
           </div>
 
           <div class="pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-end space-x-2">
-            <button type="button" @click="showQuickAddModal = false" class="px-4 py-2 border rounded-lg font-semibold text-slate-600 hover:bg-slate-50">Batal</button>
+            <button type="button" @click="showQuickAddModal = false" class="px-4 py-2 border rounded-lg font-semibold text-slate-600 hover:bg-slate-50 dark:hover:bg-slate-800 dark:text-slate-300">Batal</button>
             <button
               type="submit"
               :disabled="quickAddSubmitting"

@@ -343,13 +343,13 @@ const submitCampaign = async () => {
       <!-- Modal Header -->
       <div class="px-6 py-4 bg-gradient-to-r from-red-600 via-[#C8102E] to-red-700 text-white flex items-center justify-between shrink-0">
         <div class="flex items-center gap-3">
-          <div class="w-10 h-10 rounded-lg bg-white/15 backdrop-blur-xs flex items-center justify-center border border-white/20">
+          <div class="w-10 h-10 rounded-lg bg-white/15 backdrop-blur-xs flex items-center justify-center border border-white/20 dark:bg-slate-900">
             <Send class="w-5 h-5 text-white" />
           </div>
           <div>
             <h3 class="text-base font-semibold flex items-center gap-2">
               Kirim Email Broadcast &amp; Promo
-              <span class="text-[11px] font-medium bg-white/20 px-2 py-0.5 rounded-full uppercase tracking-wider">
+              <span class="text-[11px] font-medium bg-white/20 px-2 py-0.5 rounded-full uppercase tracking-wider dark:bg-slate-900">
                 Newsletter Kencana
               </span>
             </h3>
@@ -515,7 +515,7 @@ const submitCampaign = async () => {
                     type="radio"
                     v-model="targetType"
                     value="all_active"
-                    class="text-[#C8102E] focus:ring-[#C8102E]/20"
+                    class="text-[#C8102E] focus:ring-[#C8102E]/20 text-slate-800 dark:text-slate-100"
                   />
                   <span>Semua Subscriber Aktif ({{ totalActiveSubscribers }})</span>
                 </label>
@@ -528,7 +528,7 @@ const submitCampaign = async () => {
                     type="radio"
                     v-model="targetType"
                     value="selected"
-                    class="text-[#C8102E] focus:ring-[#C8102E]/20"
+                    class="text-[#C8102E] focus:ring-[#C8102E]/20 text-slate-800 dark:text-slate-100"
                   />
                   <span>Terpilih Saja ({{ selectedSubscribers.length }})</span>
                 </label>
@@ -799,7 +799,7 @@ const submitCampaign = async () => {
                   type="radio"
                   v-model="scheduleMode"
                   value="immediate"
-                  class="mt-0.5 text-[#C8102E] focus:ring-[#C8102E]/20"
+                  class="mt-0.5 text-[#C8102E] focus:ring-[#C8102E]/20 text-slate-800 dark:text-slate-100"
                 />
                 <div>
                   <p class="text-xs font-semibold text-slate-800 dark:text-slate-100 flex items-center gap-1.5">
@@ -821,7 +821,7 @@ const submitCampaign = async () => {
                   type="radio"
                   v-model="scheduleMode"
                   value="scheduled"
-                  class="mt-0.5 text-[#C8102E] focus:ring-[#C8102E]/20"
+                  class="mt-0.5 text-[#C8102E] focus:ring-[#C8102E]/20 text-slate-800 dark:text-slate-100"
                 />
                 <div>
                   <p class="text-xs font-semibold text-slate-800 dark:text-slate-100 flex items-center gap-1.5">
@@ -881,7 +881,7 @@ const submitCampaign = async () => {
           <div class="bg-slate-50 dark:bg-slate-800/60 p-4 rounded-lg border border-slate-200/80 dark:border-slate-700/80 space-y-2.5">
             <div class="flex items-center justify-between">
               <span class="text-xs font-semibold text-slate-700 dark:text-slate-200 flex items-center gap-1.5">
-                <Mail class="w-4 h-4 text-slate-500" />
+                <Mail class="w-4 h-4 text-slate-500 dark:text-slate-400" />
                 Kirim Uji Coba (Test Send) ke Email Anda
               </span>
               <span class="text-[11px] text-slate-400">Pastikan tampilan email sempurna sebelum diblast</span>
@@ -927,20 +927,20 @@ const submitCampaign = async () => {
           </div>
 
           <!-- Email Client Container Mockup -->
-          <div class="max-w-xl mx-auto bg-white rounded-lg shadow-lg border border-slate-200 overflow-hidden text-slate-800">
+          <div class="max-w-xl mx-auto bg-white rounded-lg shadow-lg border border-slate-200 overflow-hidden text-slate-800 dark:bg-slate-900 dark:border-slate-700/80 dark:text-slate-100">
             <!-- Simulated Client Header -->
-            <div class="px-5 py-3 bg-slate-100 border-b border-slate-200 text-xs text-slate-500 space-y-1">
-              <div><strong class="text-slate-700">Dari:</strong> {{ senderName }} &lt;{{ senderEmail }}&gt;</div>
-              <div><strong class="text-slate-700">Kepada:</strong> pelanggan@example.com</div>
-              <div><strong class="text-slate-700">Subjek:</strong> {{ title || '(Subjek belum diisi)' }}</div>
-              <div v-if="previewText"><strong class="text-slate-700">Preheader:</strong> {{ previewText }}</div>
+            <div class="px-5 py-3 bg-slate-100 border-b border-slate-200 text-xs text-slate-500 space-y-1 dark:bg-slate-800 dark:border-slate-700/80 dark:text-slate-400">
+              <div><strong class="text-slate-700 dark:text-slate-300">Dari:</strong> {{ senderName }} &lt;{{ senderEmail }}&gt;</div>
+              <div><strong class="text-slate-700 dark:text-slate-300">Kepada:</strong> pelanggan@example.com</div>
+              <div><strong class="text-slate-700 dark:text-slate-300">Subjek:</strong> {{ title || '(Subjek belum diisi)' }}</div>
+              <div v-if="previewText"><strong class="text-slate-700 dark:text-slate-300">Preheader:</strong> {{ previewText }}</div>
             </div>
 
             <!-- Email Body Content -->
             <div class="p-6 space-y-4">
               <!-- Banner Header -->
               <div style="background: linear-gradient(135deg, #991b1b 0%, #dc2626 55%, #b91c1c 100%);" class="p-6 rounded-lg text-white">
-                <span class="inline-block bg-white/20 text-white text-[10px] font-semibold uppercase tracking-wider px-2.5 py-1 rounded-full mb-2">
+                <span class="inline-block bg-white/20 text-white text-[10px] font-semibold uppercase tracking-wider px-2.5 py-1 rounded-full mb-2 dark:bg-slate-900">
                   {{ category === 'promo' ? '🏷️ PENAWARAN SPESIAL & PROMO DISKON' : (category === 'event' ? '🎪 UNDANGAN EVENT & KEGIATAN KENCANA' : (category === 'product' ? '🚀 INFO PRODUK BARU' : '📢 PENGUMUMAN RESMI')) }}
                 </span>
                 <h1 class="text-lg font-semibold leading-snug">{{ title || 'Judul Email Broadcast' }}</h1>
@@ -948,7 +948,7 @@ const submitCampaign = async () => {
               </div>
 
               <!-- Main Rich Text Body -->
-              <div class="prose prose-sm max-w-none text-slate-700 text-xs leading-relaxed" v-html="body"></div>
+              <div class="prose prose-sm max-w-none text-slate-700 text-xs leading-relaxed dark:text-slate-300" v-html="body"></div>
 
               <!-- CTA Button Preview -->
               <div v-if="ctaText" class="text-center pt-2 pb-2">
@@ -962,10 +962,10 @@ const submitCampaign = async () => {
               </div>
 
               <!-- Footer Preview -->
-              <div class="pt-6 border-t border-slate-200 text-center text-[10px] text-slate-400 space-y-1">
-                <p class="font-semibold text-slate-600">PT Kencana Maju Bersama &bull; Ahlinya Baja Ringan Indonesia</p>
+              <div class="pt-6 border-t border-slate-200 text-center text-[10px] text-slate-400 space-y-1 dark:border-slate-700/80">
+                <p class="font-semibold text-slate-600 dark:text-slate-300">PT Kencana Maju Bersama &bull; Ahlinya Baja Ringan Indonesia</p>
                 <p>
-                  <a href="https://www.google.com/maps/place/Gedung+KENCANA/@-7.2459844,112.7341673,17z/data=!4m15!1m8!3m7!1s0x2dd7f96f81e616a1:0x578107d6bd84db1!2sGedung+KENCANA!8m2!3d-7.2459844!4d112.7367422!10e1!16s%2Fg%2F11pb1rsskq!3m5!1s0x2dd7f96f81e616a1:0x578107d6bd84db1!8m2!3d-7.2459844!4d112.7367422!16s%2Fg%2F11pb1rsskq?entry=ttu&amp;g_ep=EgoyMDI2MDkwMi4wIKXMDSoASAFQAw%3D%3D" target="_blank" class="text-slate-400 hover:text-slate-600 underline">
+                  <a href="https://www.google.com/maps/place/Gedung+KENCANA/@-7.2459844,112.7341673,17z/data=!4m15!1m8!3m7!1s0x2dd7f96f81e616a1:0x578107d6bd84db1!2sGedung+KENCANA!8m2!3d-7.2459844!4d112.7367422!10e1!16s%2Fg%2F11pb1rsskq!3m5!1s0x2dd7f96f81e616a1:0x578107d6bd84db1!8m2!3d-7.2459844!4d112.7367422!16s%2Fg%2F11pb1rsskq?entry=ttu&amp;g_ep=EgoyMDI2MDkwMi4wIKXMDSoASAFQAw%3D%3D" target="_blank" class="text-slate-400 hover:text-slate-600 underline dark:hover:text-white">
                     Jl. Bubutan No. 127-135 Surabaya
                   </a>
                 </p>

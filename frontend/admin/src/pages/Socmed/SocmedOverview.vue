@@ -245,7 +245,7 @@ onMounted(() => {
           optionLabel="label"
           optionValue="value"
           size="small"
-          class="w-full sm:w-56"
+          class="w-full sm:w-56 text-slate-800 dark:text-slate-100"
           @change="loadData"
         />
         <InputText
@@ -298,7 +298,7 @@ onMounted(() => {
             class="py-3 first:pt-0 last:pb-0 flex flex-col sm:flex-row sm:items-center justify-between gap-2"
           >
             <div class="min-w-0">
-              <div class="flex items-center gap-2 text-[11px] text-slate-500">
+              <div class="flex items-center gap-2 text-[11px] text-slate-500 dark:text-slate-400">
                 <span class="font-medium uppercase">{{ item.platform }} &bull; {{ item.pillar }}</span>
                 <Tag v-if="item.is_overdue" value="Terlambat" severity="danger" class="!text-[10px] !py-0" />
               </div>
@@ -336,7 +336,7 @@ onMounted(() => {
                 <i class="pi pi-layers text-slate-600 dark:text-slate-300 text-sm" />
               </div>
             </div>
-            <div class="pt-2 border-t border-slate-100 dark:border-slate-800 text-[11px] text-slate-500 flex items-center gap-1.5 flex-wrap">
+            <div class="pt-2 border-t border-slate-100 dark:border-slate-800 text-[11px] text-slate-500 flex items-center gap-1.5 flex-wrap dark:text-slate-400">
               <span>Proses: <span class="font-medium text-slate-800 dark:text-slate-200">{{ stats.overview.in_progress }}</span></span>
               <span>&bull;</span>
               <span>Ready: <span class="font-medium text-slate-800 dark:text-slate-200">{{ stats.overview.ready_to_post }}</span></span>
@@ -361,7 +361,7 @@ onMounted(() => {
                 <i class="pi pi-chart-line text-slate-600 dark:text-slate-300 text-sm" />
               </div>
             </div>
-            <div class="pt-2 border-t border-slate-100 dark:border-slate-800 text-[11px] text-slate-500 flex items-center justify-between gap-2">
+            <div class="pt-2 border-t border-slate-100 dark:border-slate-800 text-[11px] text-slate-500 flex items-center justify-between gap-2 dark:text-slate-400">
               <span>ER Rata-rata: <span class="font-medium text-slate-900 dark:text-white">{{ stats.overview.avg_engagement_rate }}%</span></span>
               <Tag v-if="stats.overview.views_growth_pct > 0" :value="`+${stats.overview.views_growth_pct}%`" severity="success" class="!text-[10px]" />
             </div>
@@ -384,7 +384,7 @@ onMounted(() => {
                 <i class="pi pi-clock text-slate-600 dark:text-slate-300 text-sm" />
               </div>
             </div>
-            <div class="pt-2 border-t border-slate-100 dark:border-slate-800 text-[11px] text-slate-500">
+            <div class="pt-2 border-t border-slate-100 dark:border-slate-800 text-[11px] text-slate-500 dark:text-slate-400">
               Monitoring berkala 1–6 jam
             </div>
           </div>
@@ -405,7 +405,7 @@ onMounted(() => {
                 <i class="pi pi-wallet text-slate-600 dark:text-slate-300 text-sm" />
               </div>
             </div>
-            <div class="pt-2 border-t border-slate-100 dark:border-slate-800 text-[11px] text-slate-500 truncate">
+            <div class="pt-2 border-t border-slate-100 dark:border-slate-800 text-[11px] text-slate-500 truncate dark:text-slate-400">
               <span class="font-medium text-slate-800 dark:text-slate-200">{{ stats.overview.active_kols }} Influencer</span> &bull; Pagu: {{ formatCurrency(stats.overview.endorsement_budget) }}
             </div>
           </div>
@@ -474,7 +474,7 @@ onMounted(() => {
                 <span class="w-2.5 h-2.5 rounded-full" :style="{ backgroundColor: platformPalette[idx % platformPalette.length] }"></span>
                 <span class="font-medium text-slate-700 dark:text-slate-300">{{ p.name }}</span>
               </div>
-              <div class="tabular-nums text-slate-500">
+              <div class="tabular-nums text-slate-500 dark:text-slate-400">
                 <span class="font-medium text-slate-900 dark:text-white">{{ formatNumber(p.views) }}</span>
                 <span class="ml-1">({{ p.percentage }}%)</span>
               </div>
@@ -532,7 +532,7 @@ onMounted(() => {
           </Column>
           <Column field="posted_at" header="Tanggal Tayang">
             <template #body="{ data }">
-              <span class="font-mono text-[11px] text-slate-500">{{ data.posted_at }}</span>
+              <span class="font-mono text-[11px] text-slate-500 dark:text-slate-400">{{ data.posted_at }}</span>
             </template>
           </Column>
           <Column field="views" header="Total Views" sortable :pt="{ columnHeaderContent: { class: 'justify-end' } }" class="text-right">
@@ -582,10 +582,10 @@ onMounted(() => {
                 <span class="w-2 h-2 rounded-full shrink-0" :style="{ backgroundColor: pillar.color }"></span>
                 <span class="font-medium text-slate-800 dark:text-slate-200 truncate">{{ pillar.name }}</span>
               </div>
-              <span class="text-[11px] font-mono text-slate-500">{{ pillar.percentage }}%</span>
+              <span class="text-[11px] font-mono text-slate-500 dark:text-slate-400">{{ pillar.percentage }}%</span>
             </div>
             <ProgressBar :value="Math.min(pillar.percentage, 100)" :showValue="false" style="height: 6px" />
-            <div class="flex items-center justify-between text-[11px] text-slate-500">
+            <div class="flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400">
               <span>Target: {{ pillar.target_quota }}</span>
               <span class="font-medium text-slate-900 dark:text-white">{{ pillar.current_count }} konten</span>
             </div>

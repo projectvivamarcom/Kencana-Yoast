@@ -153,7 +153,7 @@ onMounted(() => {
 
         <button
           @click="loadAnalytics"
-          class="inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 text-slate-700 dark:text-slate-200 text-xs font-semibold transition cursor-pointer"
+          class="inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 text-slate-700 dark:text-slate-200 text-xs font-semibold transition cursor-pointer dark:hover:bg-slate-800"
           title="Segarkan Data"
         >
           <RotateCcw class="w-3.5 h-3.5" :class="{ 'animate-spin': loading }" />
@@ -172,7 +172,7 @@ onMounted(() => {
         <div>
           <div class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Followers / Subscribers</div>
           <div class="text-2xl font-semibold text-slate-900 dark:text-white mt-0.5">{{ formatNumber(analyticsData.summary.followers) }}</div>
-          <div class="text-[11px] text-slate-500 mt-1 flex items-center space-x-1">
+          <div class="text-[11px] text-slate-500 mt-1 flex items-center space-x-1 dark:text-slate-400">
             <span>Hari ini:</span>
             <span
               class="font-semibold"
@@ -194,7 +194,7 @@ onMounted(() => {
           <div class="text-2xl font-semibold text-slate-900 dark:text-white mt-0.5 text-emerald-600">
             {{ analyticsData.summary.diff_week >= 0 ? '+' : '' }}{{ formatNumber(analyticsData.summary.diff_week) }}
           </div>
-          <div class="text-[11px] text-slate-500 mt-1">
+          <div class="text-[11px] text-slate-500 mt-1 dark:text-slate-400">
             <span>Dibanding 7 hari lalu</span>
           </div>
         </div>
@@ -210,7 +210,7 @@ onMounted(() => {
           <div class="text-2xl font-semibold text-slate-900 dark:text-white mt-0.5 text-blue-600">
             {{ analyticsData.summary.diff_month >= 0 ? '+' : '' }}{{ formatNumber(analyticsData.summary.diff_month) }}
           </div>
-          <div class="text-[11px] text-slate-500 mt-1">
+          <div class="text-[11px] text-slate-500 mt-1 dark:text-slate-400">
             <span>Dibanding 30 hari lalu</span>
           </div>
         </div>
@@ -224,7 +224,7 @@ onMounted(() => {
         <div>
           <div class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Total Penayangan</div>
           <div class="text-2xl font-semibold text-slate-900 dark:text-white mt-0.5">{{ formatNumber(analyticsData.summary.total_views) }}</div>
-          <div class="text-[11px] text-slate-500 mt-1">
+          <div class="text-[11px] text-slate-500 mt-1 dark:text-slate-400">
             <span>Dari <strong>{{ analyticsData.summary.total_posts }}</strong> konten terbit</span>
           </div>
         </div>
@@ -280,7 +280,7 @@ onMounted(() => {
               </p>
             </div>
             <div class="text-right">
-              <span class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-rose-50 text-rose-600 border border-rose-100">
+              <span class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-rose-50 text-rose-600 border border-rose-100 dark:bg-red-950/40 dark:border-red-900/60">
                 ER {{ f.avg_er }}%
               </span>
             </div>
@@ -300,7 +300,7 @@ onMounted(() => {
 
       <div class="overflow-x-auto">
         <table class="w-full text-left text-xs">
-          <thead class="bg-slate-50 dark:bg-slate-800 text-slate-500 font-semibold border-b">
+          <thead class="bg-slate-50 dark:bg-slate-800 text-slate-500 font-semibold border-b dark:text-slate-400">
             <tr>
               <th class="p-3">Judul Konten</th>
               <th class="p-3">Format</th>
@@ -312,7 +312,7 @@ onMounted(() => {
             </tr>
           </thead>
           <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
-            <tr v-for="top in analyticsData.top_content" :key="top.id" class="hover:bg-slate-50">
+            <tr v-for="top in analyticsData.top_content" :key="top.id" class="hover:bg-slate-50 dark:hover:bg-slate-800">
               <td class="p-3 font-semibold text-slate-800 dark:text-slate-200 max-w-xs truncate">{{ top.title }}</td>
               <td class="p-3">{{ top.format }}</td>
               <td class="p-3 font-medium">{{ top.pillar }}</td>
@@ -354,7 +354,7 @@ onMounted(() => {
         </button>
       </div>
 
-      <div v-if="saveSuccess" class="p-3 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs flex items-center space-x-2">
+      <div v-if="saveSuccess" class="p-3 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs flex items-center space-x-2 dark:bg-emerald-950/40 dark:border-emerald-900/60 dark:text-emerald-300">
         <CheckCircle2 class="w-4 h-4" />
         <span>Evaluasi dan Action Plan berhasil disimpan untuk akun ini!</span>
       </div>
@@ -366,7 +366,7 @@ onMounted(() => {
             v-model="evalText"
             rows="4"
             placeholder="Analisis mengenai konten yang berhasil, respon audiens, lonjakan followers, serta kendala yang ditemukan..."
-            class="w-full bg-slate-50 dark:bg-slate-800 p-3 rounded-lg border border-slate-200 dark:border-slate-700 focus:outline-hidden"
+            class="w-full bg-slate-50 dark:bg-slate-800 p-3 rounded-lg border border-slate-200 dark:border-slate-700 focus:outline-hidden text-slate-800 dark:text-slate-100"
           ></textarea>
         </div>
 
@@ -376,7 +376,7 @@ onMounted(() => {
             v-model="actionPlanText"
             rows="4"
             placeholder="Rencana penyesuaian strategi, variasi format reels, jam posting optimal, atau tema konten prioritas minggu depan..."
-            class="w-full bg-slate-50 dark:bg-slate-800 p-3 rounded-lg border border-slate-200 dark:border-slate-700 focus:outline-hidden"
+            class="w-full bg-slate-50 dark:bg-slate-800 p-3 rounded-lg border border-slate-200 dark:border-slate-700 focus:outline-hidden text-slate-800 dark:text-slate-100"
           ></textarea>
         </div>
       </div>

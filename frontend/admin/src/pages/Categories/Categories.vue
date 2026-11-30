@@ -49,12 +49,12 @@ const {
         <div class="space-y-3">
           <div>
             <h5 class="text-[13px] font-semibold text-[#1d2327] dark:text-slate-100 mb-2">Columns</h5>
-            <div class="flex flex-wrap items-center gap-x-6 gap-y-2 text-[13px] text-[#2c3338]">
+            <div class="flex flex-wrap items-center gap-x-6 gap-y-2 text-[13px] text-[#2c3338] dark:text-slate-100">
               <label class="inline-flex items-center gap-1.5 cursor-pointer">
                 <input
                   type="checkbox"
                   v-model="columns.description"
-                  class="rounded-xs border-[#8c8f94] text-[#2271b1] focus:ring-0 w-4 h-4 cursor-pointer"
+                  class="rounded-xs border-[#8c8f94] text-[#2271b1] focus:ring-0 w-4 h-4 cursor-pointer bg-white dark:bg-slate-800 dark:border-slate-700 text-slate-800 dark:text-slate-100"
                 />
                 Description
               </label>
@@ -62,7 +62,7 @@ const {
                 <input
                   type="checkbox"
                   v-model="columns.seoScore"
-                  class="rounded-xs border-[#8c8f94] text-[#2271b1] focus:ring-0 w-4 h-4 cursor-pointer"
+                  class="rounded-xs border-[#8c8f94] text-[#2271b1] focus:ring-0 w-4 h-4 cursor-pointer bg-white dark:bg-slate-800 dark:border-slate-700 text-slate-800 dark:text-slate-100"
                 />
                 SEO score
               </label>
@@ -70,7 +70,7 @@ const {
                 <input
                   type="checkbox"
                   v-model="columns.readabilityScore"
-                  class="rounded-xs border-[#8c8f94] text-[#2271b1] focus:ring-0 w-4 h-4 cursor-pointer"
+                  class="rounded-xs border-[#8c8f94] text-[#2271b1] focus:ring-0 w-4 h-4 cursor-pointer bg-white dark:bg-slate-800 dark:border-slate-700 text-slate-800 dark:text-slate-100"
                 />
                 Readability score
               </label>
@@ -78,7 +78,7 @@ const {
                 <input
                   type="checkbox"
                   v-model="columns.slug"
-                  class="rounded-xs border-[#8c8f94] text-[#2271b1] focus:ring-0 w-4 h-4 cursor-pointer"
+                  class="rounded-xs border-[#8c8f94] text-[#2271b1] focus:ring-0 w-4 h-4 cursor-pointer bg-white dark:bg-slate-800 dark:border-slate-700 text-slate-800 dark:text-slate-100"
                 />
                 Slug
               </label>
@@ -86,7 +86,7 @@ const {
                 <input
                   type="checkbox"
                   v-model="columns.count"
-                  class="rounded-xs border-[#8c8f94] text-[#2271b1] focus:ring-0 w-4 h-4 cursor-pointer"
+                  class="rounded-xs border-[#8c8f94] text-[#2271b1] focus:ring-0 w-4 h-4 cursor-pointer bg-white dark:bg-slate-800 dark:border-slate-700 text-slate-800 dark:text-slate-100"
                 />
                 Count
               </label>
@@ -94,7 +94,7 @@ const {
                 <input
                   type="checkbox"
                   v-model="columns.cornerstone"
-                  class="rounded-xs border-[#8c8f94] text-[#2271b1] focus:ring-0 w-4 h-4 cursor-pointer"
+                  class="rounded-xs border-[#8c8f94] text-[#2271b1] focus:ring-0 w-4 h-4 cursor-pointer bg-white dark:bg-slate-800 dark:border-slate-700 text-slate-800 dark:text-slate-100"
                 />
                 Cornerstone content
               </label>
@@ -103,14 +103,14 @@ const {
 
           <div>
             <h5 class="text-[13px] font-semibold text-[#1d2327] dark:text-slate-100 mb-2">Pagination</h5>
-            <div class="flex items-center gap-2 text-[13px] text-[#2c3338]">
+            <div class="flex items-center gap-2 text-[13px] text-[#2c3338] dark:text-slate-100">
               <span>Number of items per page:</span>
               <input
                 type="number"
                 v-model.number="perPage"
                 min="1"
                 max="999"
-                class="w-16 border border-[#8c8f94] rounded-[3px] px-2 py-1 text-[13px] text-center bg-white outline-none focus:border-[#2271b1]"
+                class="w-16 border border-[#8c8f94] rounded-[3px] px-2 py-1 text-[13px] text-center bg-white outline-none focus:border-[#2271b1] dark:bg-slate-800 dark:border-slate-700 text-slate-800 dark:text-slate-100"
               />
             </div>
           </div>

@@ -73,7 +73,7 @@ const handleSave = () => {
             <input 
               type="text" 
               v-model="form.title" 
-              class="wp-input text-xs" 
+              class="wp-input text-xs text-slate-800 dark:text-slate-100" 
               placeholder="Post title"
             />
           </div>
@@ -84,7 +84,7 @@ const handleSave = () => {
             <input 
               type="text" 
               v-model="form.slug" 
-              class="wp-input text-xs font-mono" 
+              class="wp-input text-xs font-mono text-slate-800 dark:text-slate-100" 
               placeholder="post-slug"
             />
           </div>
@@ -104,7 +104,7 @@ const handleSave = () => {
               <input 
                 type="text" 
                 v-model="form.focusKeyword" 
-                class="wp-input text-xs" 
+                class="wp-input text-xs text-slate-800 dark:text-slate-100" 
                 placeholder="e.g. kencana hills"
               />
             </div>
@@ -114,7 +114,7 @@ const handleSave = () => {
               <input 
                 type="text" 
                 v-model="form.seoTitle" 
-                class="wp-input text-xs" 
+                class="wp-input text-xs text-slate-800 dark:text-slate-100" 
                 placeholder="Title as shown on Google"
               />
             </div>
@@ -126,7 +126,7 @@ const handleSave = () => {
             <textarea 
               v-model="form.metaDescription" 
               rows="2" 
-              class="wp-input text-xs" 
+              class="wp-input text-xs text-slate-800 dark:text-slate-100" 
               placeholder="Meta description snippet for search engines..."
             ></textarea>
           </div>
@@ -138,14 +138,14 @@ const handleSave = () => {
               <input 
                 type="text" 
                 v-model="form.canonicalUrl" 
-                class="wp-input text-xs font-mono" 
+                class="wp-input text-xs font-mono text-slate-800 dark:text-slate-100" 
                 placeholder="/articles/..."
               />
             </div>
 
             <div class="space-y-1">
               <label class="font-semibold text-gray-800 dark:text-slate-200">Robots Meta</label>
-              <select v-model="form.robotsMeta" class="wp-select w-full text-xs">
+              <select v-model="form.robotsMeta" class="wp-select w-full text-xs text-slate-800 dark:text-slate-100">
                 <option value="index, follow">index, follow (Default)</option>
                 <option value="noindex, follow">noindex, follow</option>
                 <option value="index, nofollow">index, nofollow</option>
@@ -159,7 +159,7 @@ const handleSave = () => {
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div class="space-y-1">
             <label class="font-semibold text-gray-800 dark:text-slate-200">Status</label>
-            <select v-model="form.status" class="wp-select w-full text-xs">
+            <select v-model="form.status" class="wp-select w-full text-xs text-slate-800 dark:text-slate-100">
               <option value="Published">Published</option>
               <option value="Scheduled">Scheduled (Terjadwal)</option>
               <option value="Draft">Draft</option>

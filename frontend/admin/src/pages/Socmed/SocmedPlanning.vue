@@ -637,15 +637,15 @@ onMounted(() => {
       <template #right>
         <button
           @click="openManagePicModal"
-          class="inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-50 text-xs font-semibold shadow-xs transition cursor-pointer"
+          class="inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-50 text-xs font-semibold shadow-xs transition cursor-pointer dark:hover:bg-slate-800"
         >
-          <Users class="w-3.5 h-3.5 text-slate-500" />
+          <Users class="w-3.5 h-3.5 text-slate-500 dark:text-slate-400" />
           <span>Tim Produksi ({{ productionTeam.length }})</span>
         </button>
 
         <button
           @click="loadRequests"
-          class="inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 text-slate-700 dark:text-slate-200 text-xs font-semibold transition cursor-pointer"
+          class="inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 text-slate-700 dark:text-slate-200 text-xs font-semibold transition cursor-pointer dark:hover:bg-slate-800"
           title="Segarkan Data"
         >
           <RotateCcw class="w-3.5 h-3.5" :class="{ 'animate-spin': loading }" />
@@ -664,7 +664,7 @@ onMounted(() => {
         <div>
           <div class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Total Perencanaan</div>
           <div class="text-2xl font-semibold text-slate-900 dark:text-white mt-0.5">{{ planningKpiStats.total }} <span class="text-xs font-normal text-slate-400">Konten</span></div>
-          <div class="text-[11px] text-slate-500 mt-1">
+          <div class="text-[11px] text-slate-500 mt-1 dark:text-slate-400">
             <span>Rencana publikasi aktif</span>
           </div>
         </div>
@@ -678,7 +678,7 @@ onMounted(() => {
         <div>
           <div class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Terjadwal Tayang</div>
           <div class="text-2xl font-semibold text-slate-900 dark:text-white mt-0.5">{{ planningKpiStats.scheduled }} <span class="text-xs font-normal text-emerald-600 font-semibold">Ready</span></div>
-          <div class="text-[11px] text-slate-500 mt-1">
+          <div class="text-[11px] text-slate-500 mt-1 dark:text-slate-400">
             <span>Siap diposting sesuai jadwal</span>
           </div>
         </div>
@@ -692,7 +692,7 @@ onMounted(() => {
         <div>
           <div class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Draft &amp; Proses</div>
           <div class="text-2xl font-semibold text-slate-900 dark:text-white mt-0.5">{{ planningKpiStats.draftOrProcess }} <span class="text-xs font-normal text-slate-400">Item</span></div>
-          <div class="text-[11px] text-slate-500 mt-1">
+          <div class="text-[11px] text-slate-500 mt-1 dark:text-slate-400">
             <span>Penyusunan brief &amp; materi</span>
           </div>
         </div>
@@ -706,7 +706,7 @@ onMounted(() => {
         <div>
           <div class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Konten Terbit</div>
           <div class="text-2xl font-semibold text-slate-900 dark:text-white mt-0.5">{{ planningKpiStats.published }} <span class="text-xs font-normal text-slate-400">Post</span></div>
-          <div class="text-[11px] text-slate-500 mt-1">
+          <div class="text-[11px] text-slate-500 mt-1 dark:text-slate-400">
             <span>Sudah tayang di media sosial</span>
           </div>
         </div>
@@ -724,12 +724,12 @@ onMounted(() => {
             @input="onSearchInput"
             type="text"
             placeholder="Cari judul, brief, atau target produk..."
-            class="w-full bg-slate-50 dark:bg-slate-800 text-xs pl-9 pr-8 py-2 rounded-lg border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-1 focus:ring-red-500 text-slate-800 dark:text-slate-100 placeholder:text-slate-400"
+            class="w-full bg-slate-50 dark:bg-slate-800 text-xs pl-9 pr-8 py-2 rounded-lg border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-1 focus:ring-red-500 text-slate-800 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder-slate-500"
           />
           <button
             v-if="filters.search"
             @click="filters.search = ''; onSearchInput()"
-            class="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 p-0.5"
+            class="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 p-0.5 dark:hover:text-white"
           >
             <X class="w-3.5 h-3.5" />
           </button>
@@ -835,7 +835,7 @@ onMounted(() => {
           </div>
           <div>
             <h3 class="text-sm font-semibold text-slate-900 dark:text-white">Daftar Jadwal Content Planning</h3>
-            <p class="text-[11px] text-slate-500">Perencanaan materi, brief visualitator, pilar marketing, dan status publikasi</p>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400">Perencanaan materi, brief visualitator, pilar marketing, dan status publikasi</p>
           </div>
         </div>
       </div>
@@ -856,7 +856,7 @@ onMounted(() => {
 
       <div v-else class="overflow-x-auto">
         <table class="w-full text-left text-xs text-slate-600 dark:text-slate-300">
-          <thead class="bg-slate-50 dark:bg-slate-800/60 text-slate-500 font-semibold border-b border-slate-200/80 dark:border-slate-800">
+          <thead class="bg-slate-50 dark:bg-slate-800/60 text-slate-500 font-semibold border-b border-slate-200/80 dark:border-slate-800 dark:text-slate-400">
             <tr>
               <th class="p-3.5">Konten &amp; Platform</th>
               <th class="p-3.5">Content Pillar</th>
@@ -878,7 +878,7 @@ onMounted(() => {
               <td class="p-3.5">
                 <div class="space-y-1 max-w-sm">
                   <div class="flex items-center space-x-1.5 flex-wrap gap-y-1">
-                    <span class="text-[9.5px] uppercase font-semibold px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600">
+                    <span class="text-[9.5px] uppercase font-semibold px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
                       {{ item.platform }}
                     </span>
                     <span
@@ -998,7 +998,7 @@ onMounted(() => {
                     v-if="item.status === 'ready_to_post' && (authStore.hasPermission('socmed.manage') || authStore.isSuperAdmin || authStore.isSocialMediaAnalyst)"
                     @click="openPostModal(item)"
                     title="Tandai Sudah Diposting (Mulai Tracking 7 Hari)"
-                    class="p-1.5 rounded-lg bg-emerald-50 text-emerald-600 hover:bg-emerald-100 border border-emerald-200 transition-colors"
+                    class="p-1.5 rounded-lg bg-emerald-50 text-emerald-600 hover:bg-emerald-100 border border-emerald-200 transition-colors dark:bg-emerald-950/40 dark:hover:bg-emerald-950/60 dark:border-emerald-900/60"
                   >
                     <Send class="w-3.5 h-3.5" />
                   </button>
@@ -1073,7 +1073,7 @@ onMounted(() => {
               {{ isEditing ? 'Perbarui data brief konten, platform, jadwal produksi, status, atau PIC.' : (modalStep === 1 ? 'Pilih Tipe Perencanaan, Platform Sosial Media, dan Content Pillar' : 'Isi Brief Konten, Referensi, Target Produk, dan Jadwal Produksi') }}
             </p>
           </div>
-          <button @click="showModal = false" class="p-1 text-slate-400 hover:text-slate-600 rounded-lg">
+          <button @click="showModal = false" class="p-1 text-slate-400 hover:text-slate-600 rounded-lg dark:hover:text-white">
             <X class="w-4 h-4" />
           </button>
         </div>
@@ -1100,7 +1100,7 @@ onMounted(() => {
 
         <!-- Modal Body -->
         <div class="p-6 overflow-y-auto space-y-4 text-xs">
-          <div v-if="formError" class="p-3 rounded-lg bg-rose-50 text-rose-700 border border-rose-200">
+          <div v-if="formError" class="p-3 rounded-lg bg-rose-50 text-rose-700 border border-rose-200 dark:bg-red-950/40 dark:border-red-900/60 dark:text-red-300">
             {{ formError }}
           </div>
 
@@ -1192,7 +1192,7 @@ onMounted(() => {
                     <div class="font-semibold" :style="{ color: p.color }">{{ p.name }}</div>
                     <div class="text-[10px] text-slate-400 line-clamp-1">{{ p.description }}</div>
                   </div>
-                  <span class="text-[10px] px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-500 font-mono">
+                  <span class="text-[10px] px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-500 font-mono dark:text-slate-400">
                     Target: {{ p.target_quota }}
                   </span>
                 </button>
@@ -1216,7 +1216,7 @@ onMounted(() => {
                   </button>
                   <router-link
                     to="/socmed/master"
-                    class="inline-flex items-center gap-1 px-3 py-1.5 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 rounded-lg text-xs font-semibold hover:bg-slate-50 cursor-pointer"
+                    class="inline-flex items-center gap-1 px-3 py-1.5 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 rounded-lg text-xs font-semibold hover:bg-slate-50 cursor-pointer dark:hover:bg-slate-800"
                   >
                     <span>Buka Master Data</span>
                   </router-link>
@@ -1506,14 +1506,14 @@ onMounted(() => {
           <Copy class="w-4 h-4 text-rose-600" />
           <span>Duplikasi ke Platform Lain</span>
         </h2>
-        <p class="text-xs text-slate-500">
+        <p class="text-xs text-slate-500 dark:text-slate-400">
           Menyalin brief konten "<strong>{{ duplicateTarget?.title }}</strong>" untuk ditayangkan ke platform berbeda.
         </p>
 
         <div class="space-y-3 text-xs">
           <div>
             <label class="block font-semibold mb-1">Target Platform Tujuan</label>
-            <select v-model="duplicateForm.target_platform" class="w-full bg-slate-50 dark:bg-slate-800 p-2.5 rounded-lg border border-slate-200 dark:border-slate-700 text-xs">
+            <select v-model="duplicateForm.target_platform" class="w-full bg-slate-50 dark:bg-slate-800 p-2.5 rounded-lg border border-slate-200 dark:border-slate-700 text-xs text-slate-800 dark:text-slate-100">
               <option value="instagram">Instagram</option>
               <option value="tiktok">TikTok</option>
               <option value="youtube">YouTube</option>
@@ -1521,7 +1521,7 @@ onMounted(() => {
           </div>
           <div>
             <label class="block font-semibold mb-1">Format Baru</label>
-            <input v-model="duplicateForm.new_format" type="text" class="w-full bg-slate-50 dark:bg-slate-800 p-2.5 rounded-lg border border-slate-200 dark:border-slate-700 text-xs" />
+            <input v-model="duplicateForm.new_format" type="text" class="w-full bg-slate-50 dark:bg-slate-800 p-2.5 rounded-lg border border-slate-200 dark:border-slate-700 text-xs text-slate-800 dark:text-slate-100" />
           </div>
         </div>
 
@@ -1539,14 +1539,14 @@ onMounted(() => {
           <Send class="w-5 h-5" />
           <h2 class="text-sm font-semibold text-slate-900 dark:text-white">Tandai Konten Sudah Diposting</h2>
         </div>
-        <p class="text-xs text-slate-500 leading-relaxed">
+        <p class="text-xs text-slate-500 leading-relaxed dark:text-slate-400">
           Sistem akan mencatat waktu tayang dan secara otomatis memulai pelacakan insight performa selama tepat <strong>7 × 24 jam</strong> sejak waktu posting.
         </p>
 
         <div class="space-y-3 text-xs">
           <div>
             <label class="block font-semibold mb-1">Pilih Akun Platform *</label>
-            <select v-model="postForm.account_id" class="w-full bg-slate-50 dark:bg-slate-800 p-2.5 rounded-lg border border-slate-200 dark:border-slate-700 text-xs">
+            <select v-model="postForm.account_id" class="w-full bg-slate-50 dark:bg-slate-800 p-2.5 rounded-lg border border-slate-200 dark:border-slate-700 text-xs text-slate-800 dark:text-slate-100">
               <option v-for="a in accounts" :key="a.id" :value="a.id">
                 {{ a.account_name }} ({{ a.account_handle }}) • {{ a.platform }}
               </option>
@@ -1559,7 +1559,7 @@ onMounted(() => {
               v-model="postForm.post_url"
               type="url"
               placeholder="https://www.instagram.com/reel/C.../"
-              class="w-full bg-slate-50 dark:bg-slate-800 p-2.5 rounded-lg border border-slate-200 dark:border-slate-700 text-xs"
+              class="w-full bg-slate-50 dark:bg-slate-800 p-2.5 rounded-lg border border-slate-200 dark:border-slate-700 text-xs text-slate-800 dark:text-slate-100"
             />
           </div>
 
@@ -1568,7 +1568,7 @@ onMounted(() => {
             <input
               v-model="postForm.posted_at"
               type="datetime-local"
-              class="w-full bg-slate-50 dark:bg-slate-800 p-2.5 rounded-lg border border-slate-200 dark:border-slate-700 text-xs"
+              class="w-full bg-slate-50 dark:bg-slate-800 p-2.5 rounded-lg border border-slate-200 dark:border-slate-700 text-xs text-slate-800 dark:text-slate-100"
             />
             <p class="text-[10px] text-slate-400 mt-1">Disimpan dalam UTC dan dihitung otomatis selama 7 hari (WIB).</p>
           </div>
@@ -1593,7 +1593,7 @@ onMounted(() => {
               <span class="text-[10px] font-semibold uppercase px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
                 {{ selectedDetail.platform }} • {{ selectedDetail.format }}
               </span>
-              <span v-if="selectedDetail.content_type === 'paid'" class="text-[10px] font-semibold uppercase px-2 py-0.5 rounded bg-amber-100 text-amber-800">
+              <span v-if="selectedDetail.content_type === 'paid'" class="text-[10px] font-semibold uppercase px-2 py-0.5 rounded bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300">
                 PAID
               </span>
             </div>
@@ -1622,7 +1622,7 @@ onMounted(() => {
             </button>
 
             <!-- Close Drawer -->
-            <button @click="showDetailDrawer = false" class="p-1.5 text-slate-400 hover:text-slate-600 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer">
+            <button @click="showDetailDrawer = false" class="p-1.5 text-slate-400 hover:text-slate-600 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer dark:hover:text-white">
               <X class="w-5 h-5" />
             </button>
           </div>
@@ -1715,7 +1715,7 @@ onMounted(() => {
                 <div class="mt-1">
                   Status: <strong>{{ log.from_status }}</strong> &rarr; <strong class="text-rose-600">{{ log.to_status }}</strong>
                 </div>
-                <div v-if="log.note" class="mt-1 text-slate-500 italic bg-slate-50 dark:bg-slate-900 p-1.5 rounded">
+                <div v-if="log.note" class="mt-1 text-slate-500 italic bg-slate-50 dark:bg-slate-900 p-1.5 rounded dark:text-slate-400">
                   "{{ log.note }}"
                 </div>
               </div>
@@ -1738,7 +1738,7 @@ onMounted(() => {
               <p class="text-[10px] text-slate-400">Tambahkan kategori pilar konten untuk perencanaan</p>
             </div>
           </div>
-          <button @click="showQuickPillarModal = false" class="text-slate-400 hover:text-slate-600 cursor-pointer">
+          <button @click="showQuickPillarModal = false" class="text-slate-400 hover:text-slate-600 cursor-pointer dark:hover:text-white">
             <X class="w-5 h-5" />
           </button>
         </div>
@@ -1781,7 +1781,7 @@ onMounted(() => {
           <div>
             <label class="block font-semibold mb-1 text-slate-700 dark:text-slate-300">Warna Label</label>
             <div class="flex items-center space-x-2">
-              <input v-model="quickPillarForm.color" type="color" class="w-10 h-9 p-0.5 border rounded-lg cursor-pointer" />
+              <input v-model="quickPillarForm.color" type="color" class="w-10 h-9 p-0.5 border rounded-lg cursor-pointer bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100" />
               <input v-model="quickPillarForm.color" type="text" class="flex-1 bg-slate-50 dark:bg-slate-800 p-2 rounded-lg border border-slate-200 dark:border-slate-700 text-xs font-mono text-slate-900 dark:text-white" />
             </div>
           </div>
@@ -1829,7 +1829,7 @@ onMounted(() => {
             </div>
             <div>
               <h2 class="text-sm font-semibold text-slate-900 dark:text-white">Tambah PIC Tim Produksi</h2>
-              <p class="text-xs text-slate-500">Input anggota tim kreatif internal untuk ditugaskan</p>
+              <p class="text-xs text-slate-500 dark:text-slate-400">Input anggota tim kreatif internal untuk ditugaskan</p>
             </div>
           </div>
           <button @click="showQuickPicModal = false" class="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 p-1">
@@ -1913,7 +1913,7 @@ onMounted(() => {
             </div>
             <div>
               <h2 class="text-sm font-semibold text-slate-900 dark:text-white">Daftar Tim Produksi &amp; PIC</h2>
-              <p class="text-xs text-slate-500">{{ productionTeam.length }} anggota tim kreatif terdaftar</p>
+              <p class="text-xs text-slate-500 dark:text-slate-400">{{ productionTeam.length }} anggota tim kreatif terdaftar</p>
             </div>
           </div>
           <button @click="showManagePicModal = false" class="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 p-1">
