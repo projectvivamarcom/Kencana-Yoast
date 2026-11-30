@@ -7,10 +7,10 @@ on:
 
 jobs:
   # ─────────────────────────────────────────
-  # JOB 1: Build Nuxt 3 Website
+  # Build Nuxt 3 + Vue 3 Admin + Deploy ke Niagahoster (tanpa GitHub Artifact)
   # ─────────────────────────────────────────
-  build-nuxt:
-    name: Build Nuxt 3 Website
+  build-and-deploy:
+    name: Build & Deploy ke Hosting
     runs-on: ubuntu-latest
 
     steps:
@@ -22,6 +22,7 @@ jobs:
         with:
           node-version: '20'
 
+      # ── Build Nuxt 3 Website ──
       - name: Install dependencies Nuxt
         working-directory: frontend/website
         run: npm ci
@@ -41,36 +42,7 @@ jobs:
           NUXT_PUBLIC_API_BASE: ''
         run: npm run build
 
-      - name: Upload artifact Nuxt Server
-        uses: actions/upload-artifact@v4
-        with:
-          name: nuxt-server
-          path: frontend/website/.output/server
-          retention-days: 1
-
-      - name: Upload artifact Nuxt Assets
-        uses: actions/upload-artifact@v4
-        with:
-          name: nuxt-assets
-          path: frontend/website/.output/public/_nuxt
-          retention-days: 1
-
-  # ─────────────────────────────────────────
-  # JOB 2: Build Vue 3 Admin Portal
-  # ─────────────────────────────────────────
-  build-admin:
-    name: Build Admin Portal Vue 3
-    runs-on: ubuntu-latest
-
-    steps:
-      - name: Checkout kode
-        uses: actions/checkout@v4
-
-      - name: Setup Node.js 20
-        uses: actions/setup-node@v4
-        with:
-          node-version: '20'
-
+      # ── Build Vue 3 Admin Portal ──
       - name: Install dependencies Admin
         working-directory: frontend/admin
         run: npm ci
@@ -83,43 +55,7 @@ jobs:
           VITE_LARAVEL_API_BASE_URL: ''
         run: npm run build
 
-      - name: Upload artifact Admin
-        uses: actions/upload-artifact@v4
-        with:
-          name: admin-dist
-          path: frontend/admin/dist
-          retention-days: 1
-
-  # ─────────────────────────────────────────
-  # JOB 3: Deploy ke Niagahoster via SSH
-  # ─────────────────────────────────────────
-  deploy:
-    name: Deploy ke Hosting
-    runs-on: ubuntu-latest
-    needs: [build-nuxt, build-admin]
-
-    steps:
-      - name: Checkout repository (untuk bridge, media & config)
-        uses: actions/checkout@v4
-
-      - name: Download Nuxt Server
-        uses: actions/download-artifact@v4
-        with:
-          name: nuxt-server
-          path: ./deploy/server
-
-      - name: Download Nuxt Assets
-        uses: actions/download-artifact@v4
-        with:
-          name: nuxt-assets
-          path: ./deploy/assets
-
-      - name: Download Admin Portal
-        uses: actions/download-artifact@v4
-        with:
-          name: admin-dist
-          path: ./deploy/admin
-
+      # ── Deploy ke Niagahoster via SSH ──
       - name: Setup SSH Agent
         uses: webfactory/ssh-agent@v0.9.0
         with:
@@ -149,7 +85,7 @@ jobs:
         run: |
           rsync -avz \
             -e "ssh -o StrictHostKeyChecking=no -p ${{ secrets.SSH_PORT }} -c aes256-gcm@openssh.com" \
-            ./deploy/server/ \
+            ./frontend/website/.output/server/ \
             ${{ secrets.SSH_USERNAME }}@${{ secrets.SSH_HOST }}:/home/${{ secrets.SSH_USERNAME }}/releases/${{ env.TIMESTAMP }}/server/
 
       - name: 🚀 Upload Nuxt Assets ke folder staging + public_html
@@ -157,20 +93,20 @@ jobs:
           # Upload ke staging release (akan diaktifkan atomically nanti)
           rsync -avz \
             -e "ssh -o StrictHostKeyChecking=no -p ${{ secrets.SSH_PORT }} -c aes256-gcm@openssh.com" \
-            ./deploy/assets/ \
+            ./frontend/website/.output/public/_nuxt/ \
             ${{ secrets.SSH_USERNAME }}@${{ secrets.SSH_HOST }}:/home/${{ secrets.SSH_USERNAME }}/releases/${{ env.TIMESTAMP }}/public/_nuxt/
 
           # Static assets ke public_html/_nuxt (aman, tidak butuh restart)
           rsync -avz \
             -e "ssh -o StrictHostKeyChecking=no -p ${{ secrets.SSH_PORT }} -c aes256-gcm@openssh.com" \
-            ./deploy/assets/ \
+            ./frontend/website/.output/public/_nuxt/ \
             ${{ secrets.SSH_USERNAME }}@${{ secrets.SSH_HOST }}:/home/${{ secrets.SSH_USERNAME }}/public_html/_nuxt/
 
       - name: Deploy Admin Portal ke public_html/admin
         run: |
           rsync -avz --delete \
             -e "ssh -o StrictHostKeyChecking=no -p ${{ secrets.SSH_PORT }} -c aes256-gcm@openssh.com" \
-            ./deploy/admin/ \
+            ./frontend/admin/dist/ \
             ${{ secrets.SSH_USERNAME }}@${{ secrets.SSH_HOST }}:/home/${{ secrets.SSH_USERNAME }}/public_html/admin/
 
       - name: Deploy Bridges dan .htaccess
