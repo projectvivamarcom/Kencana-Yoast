@@ -352,7 +352,7 @@ const memberPct = computed(() => {
             <div class="flex items-center justify-between text-[10px] font-mono text-slate-400 mb-1">
               <span>#0{{ i + 1 }}</span>
               <span 
-                class="px-1.5 py-0.2 rounded text-[10px] font-semibold"
+                class="px-1.5 py-0.5 rounded text-[10px] font-semibold"
                 :class="job.status === 'open' ? 'text-emerald-700 bg-emerald-50 dark:bg-emerald-950/60 dark:text-emerald-400' : 'text-slate-600 bg-slate-100 dark:bg-slate-800 dark:text-slate-400'"
               >
                 {{ job.status === 'open' ? 'Buka' : 'Tutup' }}

@@ -1399,7 +1399,7 @@ const copyToClipboard = async (msg: ChatMessage) => {
       <button
         @click="openChat('welcome')"
         @mouseenter="!isBannerVisible ? (isBannerVisible = true) : null"
-        class="relative z-10 w-16 h-16 sm:w-18 sm:h-18 rounded-full p-0.5 bg-gradient-to-tr from-red-600 via-[#E3000F] to-rose-500 ring-[3px] ring-white shadow-[0_6px_25px_rgba(227,0,15,0.45)] hover:shadow-[0_8px_30px_rgba(227,0,15,0.6)] hover:scale-105 active:scale-95 transition-all duration-300 group shrink-0 focus:outline-none flex items-center justify-center cursor-pointer"
+        class="relative z-10 w-16 h-16 sm:w-[4.5rem] sm:h-[4.5rem] rounded-full p-0.5 bg-gradient-to-tr from-red-600 via-[#E3000F] to-rose-500 ring-[3px] ring-white shadow-[0_6px_25px_rgba(227,0,15,0.45)] hover:shadow-[0_8px_30px_rgba(227,0,15,0.6)] hover:scale-105 active:scale-95 transition-all duration-300 group shrink-0 focus:outline-none flex items-center justify-center cursor-pointer"
         aria-label="Buka Chatbot MiCan"
       >
         <!-- Gambar MiCan 3D Karakter -->
@@ -1413,7 +1413,7 @@ const copyToClipboard = async (msg: ChatMessage) => {
         </div>
 
         <!-- Dot Hijau Besar dengan Ring Putih (Sesuai Gambar) -->
-        <span class="absolute bottom-0 right-0 w-5 h-5 sm:w-5.5 sm:h-5.5 rounded-full bg-[#52c41a] ring-[2.5px] ring-white shadow-md flex items-center justify-center">
+        <span class="absolute bottom-0 right-0 w-5 h-5 sm:w-[1.375rem] sm:h-[1.375rem] rounded-full bg-[#52c41a] ring-[2.5px] ring-white shadow-md flex items-center justify-center">
           <span class="w-2 h-2 rounded-full bg-white/60 animate-pulse"></span>
         </span>
       </button>
@@ -1477,7 +1477,7 @@ const copyToClipboard = async (msg: ChatMessage) => {
           <div class="flex flex-col">
             <div class="flex items-center gap-1.5">
               <span class="font-bold text-slate-900 text-sm tracking-tight">MiCan</span>
-              <span class="bg-red-50 text-red-600 text-[10px] font-semibold px-1.5 py-0.2 rounded-full border border-red-100">AI</span>
+              <span class="bg-red-50 text-red-600 text-[10px] font-semibold px-1.5 py-0.5 rounded-full border border-red-100">AI</span>
             </div>
             <div class="flex items-center gap-1.5 text-xs text-slate-500">
               <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 inline-block"></span>

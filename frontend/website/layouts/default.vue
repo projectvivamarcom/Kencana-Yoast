@@ -59,7 +59,7 @@ const isOverlayPage = computed(() => {
 <template>
   <div class="min-h-screen flex flex-col bg-white text-slate-800 font-sans antialiased selection:bg-red-600 selection:text-white w-full max-w-full">
     <Navigation />
-    <main class="flex-grow" :class="{ 'pt-16 sm:pt-18 lg:pt-20': !isOverlayPage }">
+    <main class="flex-grow" :class="{ 'pt-16 sm:pt-[4.5rem] lg:pt-20': !isOverlayPage }">
       <slot />
     </main>
     <Footer />

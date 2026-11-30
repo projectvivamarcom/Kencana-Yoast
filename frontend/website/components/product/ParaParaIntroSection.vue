@@ -82,7 +82,7 @@ defineProps<{
                 loading="lazy"
               />
             </div>
-            <div class="shrink-0 p-4 sm:p-4.5 lg:p-5 flex items-center justify-between border-t border-slate-100 bg-white">
+            <div class="shrink-0 p-4 sm:p-5 flex items-center justify-between border-t border-slate-100 bg-white">
               <h4 class="text-xs sm:text-[13px] lg:text-sm font-medium text-slate-800 leading-snug truncate">
                 {{ showcaseItems[0].title }}
               </h4>

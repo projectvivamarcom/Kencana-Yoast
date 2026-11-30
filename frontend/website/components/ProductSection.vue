@@ -272,7 +272,7 @@ const filteredProducts = computed(() => {
       <div ref="ctaRef" class="mt-10 sm:mt-16 text-center px-4 sm:px-0 flex justify-center">
         <NuxtLink
           to="/produk"
-          class="btn-figma btn-figma-white group !text-xs sm:!text-[0.9375rem] !py-2.5 sm:!py-3 !px-4 sm:!px-7.5 !gap-1.5 sm:!gap-2 max-w-full inline-flex items-center justify-center shadow-md hover:shadow-lg transition-all"
+          class="btn-figma btn-figma-white group !text-xs sm:!text-[0.9375rem] !py-2.5 sm:!py-3 !px-4 sm:!px-[1.875rem] !gap-1.5 sm:!gap-2 max-w-full inline-flex items-center justify-center shadow-md hover:shadow-lg transition-all"
         >
           <Layers class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#E60000] shrink-0 transition-colors" />
           <span class="whitespace-nowrap">{{ locale === 'en' ? 'View Entire Kencana Product Catalog' : 'Lihat Seluruh Katalog Produk KENCANA' }}</span>

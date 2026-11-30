@@ -1540,7 +1540,7 @@ onMounted(() => {
         aria-modal="true"
       >
         <!-- Modal Header -->
-        <div class="px-6 py-4.5 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between shrink-0 bg-slate-50/50 dark:bg-slate-800/50">
+        <div class="px-6 py-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between shrink-0 bg-slate-50/50 dark:bg-slate-800/50">
           <div class="flex items-center space-x-3">
             <div class="w-9 h-9 rounded-lg bg-red-50 dark:bg-red-950/40 text-red-600 dark:text-red-400 flex items-center justify-center shrink-0">
               <Plus class="w-5 h-5" />
@@ -1563,7 +1563,7 @@ onMounted(() => {
         </div>
 
         <!-- Modal Body (Scrollable) -->
-        <form @submit.prevent="submitCreateRequest" class="p-6 space-y-4.5 overflow-y-auto text-xs">
+        <form @submit.prevent="submitCreateRequest" class="p-6 space-y-5 overflow-y-auto text-xs">
           <!-- Error Alert -->
           <div v-if="createError" class="p-3.5 rounded-lg bg-rose-50 text-rose-700 border border-rose-200 text-xs flex items-center space-x-2">
             <AlertCircle class="w-4 h-4 shrink-0" />

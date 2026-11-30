@@ -245,7 +245,7 @@ defineExpose({
                   v-show="hoveredSwatch?.id === swatch.id"
                   class="absolute bottom-full left-1/2 -translate-x-1/2 mb-2.5 w-36 p-2 bg-white rounded-xl shadow-xl border border-slate-200/90 z-30 transition-all duration-150 pointer-events-none"
                 >
-                  <div class="w-full h-18 rounded-lg overflow-hidden bg-slate-50/80 flex items-center justify-center p-0.5">
+                  <div class="w-full h-[4.5rem] rounded-lg overflow-hidden bg-slate-50/80 flex items-center justify-center p-0.5">
                     <img
                       :src="swatch.previewImage"
                       :alt="swatch.name"

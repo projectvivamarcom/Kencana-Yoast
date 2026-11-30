@@ -437,7 +437,7 @@ defineExpose({
               <!-- Completion Badge if member -->
               <span 
                 v-if="profile?.completion_pct"
-                class="absolute -bottom-1 -right-1 px-1.5 py-0.2 rounded-full text-[9px] font-semibold bg-emerald-600 text-white border border-white shadow-xs"
+                class="absolute -bottom-1 -right-1 px-1.5 py-0.5 rounded-full text-[9px] font-semibold bg-emerald-600 text-white border border-white shadow-xs"
                 title="Kelengkapan Profil"
               >
                 {{ profile.completion_pct }}%
@@ -575,7 +575,7 @@ defineExpose({
             <span class="truncate">{{ tab.label }}</span>
             <span 
               v-if="tab.count !== undefined" 
-              class="text-[10px] font-semibold px-1.5 py-0.2 rounded-full shrink-0"
+              class="text-[10px] font-semibold px-1.5 py-0.5 rounded-full shrink-0"
               :class="activeProfileTab === tab.id ? 'bg-white/20 text-white' : 'bg-gray-100 dark:bg-slate-800 text-gray-700 dark:text-slate-300'"
             >
               {{ tab.count }}

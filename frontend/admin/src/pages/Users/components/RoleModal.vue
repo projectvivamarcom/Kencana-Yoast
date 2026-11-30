@@ -345,7 +345,7 @@ onMounted(() => {
       aria-modal="true"
     >
       <!-- Modal Header -->
-      <div class="px-6 py-4.5 bg-slate-50/90 dark:bg-slate-850 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between shrink-0">
+      <div class="px-6 py-4 bg-slate-50/90 dark:bg-slate-850 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between shrink-0">
         <div>
           <div class="flex items-center gap-2">
             <h3 class="text-base sm:text-lg font-semibold text-slate-800">

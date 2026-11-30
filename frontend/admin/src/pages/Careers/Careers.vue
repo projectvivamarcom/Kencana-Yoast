@@ -684,7 +684,7 @@ watch(jobs, (newJobs) => {
           <span>Pending (Belum Aksi)</span>
           <span 
             v-if="(appStats.pending || 0) > 0"
-            class="px-1.5 py-0.2 rounded-full text-[10px] font-semibold"
+            class="px-1.5 py-0.5 rounded-full text-[10px] font-semibold"
             :class="appFilters.status === 'pending' ? 'bg-amber-700 text-white' : 'bg-amber-200 text-amber-900'"
           >
             {{ appStats.pending }}

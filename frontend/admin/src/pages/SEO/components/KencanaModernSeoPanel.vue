@@ -1349,7 +1349,7 @@ const aiSuggestions = computed(() => {
                   <div class="flex items-center gap-2">
                     <span class="font-semibold text-[#1e293b] dark:text-slate-200">{{ item.name }}</span>
                     <span
-                      class="px-1.5 py-0.2 rounded text-[10px] font-semibold uppercase tracking-wider"
+                      class="px-1.5 py-0.5 rounded text-[10px] font-semibold uppercase tracking-wider"
                       :class="{
                         'bg-emerald-100 text-emerald-800': item.status === 'good',
                         'bg-amber-100 text-amber-800': item.status === 'improvement',
@@ -1484,7 +1484,7 @@ const aiSuggestions = computed(() => {
                   <div class="flex items-center gap-2">
                     <span class="font-semibold text-[#1e293b] dark:text-slate-200">{{ item.name }}</span>
                     <span
-                      class="px-1.5 py-0.2 rounded text-[10px] font-semibold uppercase tracking-wider"
+                      class="px-1.5 py-0.5 rounded text-[10px] font-semibold uppercase tracking-wider"
                       :class="{
                         'bg-emerald-100 text-emerald-800': item.status === 'good',
                         'bg-amber-100 text-amber-800': item.status === 'improvement',
@@ -1717,7 +1717,7 @@ const aiSuggestions = computed(() => {
               <img
                 :src="featuredImage || ogImage"
                 :alt="title"
-                class="w-18 h-18 sm:w-20 sm:h-20 object-cover rounded-md border border-gray-200 shadow-2xs"
+                class="w-[4.5rem] h-[4.5rem] sm:w-20 sm:h-20 object-cover rounded-md border border-gray-200 shadow-2xs"
               />
             </div>
           </div>
@@ -1734,7 +1734,7 @@ const aiSuggestions = computed(() => {
                 </label>
                 <span
                   v-if="titleLength > 65 || titleLength < 40"
-                  class="text-[10px] font-semibold px-1.5 py-0.2 rounded"
+                  class="text-[10px] font-semibold px-1.5 py-0.5 rounded"
                   :class="titleLength > 65 ? 'bg-rose-100 text-rose-800' : 'bg-amber-100 text-amber-800'"
                 >
                   {{ titleLength > 65 ? 'Terlalu Panjang (Maks 65)' : 'Terlalu Pendek (Min 40)' }}
@@ -1799,7 +1799,7 @@ const aiSuggestions = computed(() => {
                 </label>
                 <span
                   v-if="metaLength > 160 || metaLength < 110"
-                  class="text-[10px] font-semibold px-1.5 py-0.2 rounded"
+                  class="text-[10px] font-semibold px-1.5 py-0.5 rounded"
                   :class="metaLength > 160 ? 'bg-rose-100 text-rose-800' : 'bg-amber-100 text-amber-800'"
                 >
                   {{ metaLength > 160 ? 'Terlalu Panjang (Maks 160)' : 'Terlalu Pendek (Min 110)' }}

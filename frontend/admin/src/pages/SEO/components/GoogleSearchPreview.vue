@@ -105,7 +105,7 @@ const breadcrumb = computed(() => {
           <img 
             :src="featuredImage" 
             alt="Preview" 
-            class="w-18 h-18 sm:w-22 sm:h-22 object-cover rounded-lg border border-[#dadce0] dark:border-slate-700 shadow-2xs"
+            class="w-[4.5rem] h-[4.5rem] sm:w-[5.5rem] sm:h-[5.5rem] object-cover rounded-lg border border-[#dadce0] dark:border-slate-700 shadow-2xs"
           />
         </div>
       </div>

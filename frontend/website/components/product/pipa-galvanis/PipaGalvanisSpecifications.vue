@@ -135,7 +135,7 @@ const { specifications, productInfo } = usePipaGalvanisProduct()
           <div
             v-for="(spec, idx) in specifications"
             :key="idx"
-            class="grid grid-cols-1 sm:grid-cols-12 p-4 sm:px-8 sm:py-4.5 hover:bg-slate-50/80 transition-colors"
+            class="grid grid-cols-1 sm:grid-cols-12 p-4 sm:px-8 sm:py-4 hover:bg-slate-50/80 transition-colors"
             :class="idx % 2 === 0 ? 'bg-white' : 'bg-slate-50/40'"
           >
             <div class="sm:col-span-4 text-xs sm:text-sm font-bold text-slate-900 mb-1 sm:mb-0 flex items-center gap-2">

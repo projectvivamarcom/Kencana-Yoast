@@ -751,7 +751,7 @@ const openSurveyModal = (post: Post) => {
                     <div class="flex items-start justify-between gap-2">
                       <span class="text-slate-500 shrink-0">Tags:</span>
                       <div v-if="post.tags && post.tags.length" class="flex flex-wrap gap-1 justify-end">
-                        <span v-for="t in post.tags" :key="t" class="px-1.5 py-0.2 bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 rounded text-[10px]">
+                        <span v-for="t in post.tags" :key="t" class="px-1.5 py-0.5 bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 rounded text-[10px]">
                           #{{ t }}
                         </span>
                       </div>

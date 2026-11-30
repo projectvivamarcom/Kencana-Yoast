@@ -30,7 +30,7 @@ const showDetails = ref(false)
           <div class="flex items-center space-x-2">
             <span class="font-semibold text-gray-800 dark:text-slate-200">{{ name }}</span>
             <span 
-              class="px-1.5 py-0.2 rounded text-[10px] font-medium uppercase tracking-wider"
+              class="px-1.5 py-0.5 rounded text-[10px] font-medium uppercase tracking-wider"
               :class="{
                 'bg-emerald-100 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300': status === 'good',
                 'bg-amber-100 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300': status === 'improvement',

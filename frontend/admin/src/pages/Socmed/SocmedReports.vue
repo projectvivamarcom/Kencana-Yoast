@@ -24,6 +24,18 @@ import { socmedApi } from '../../services/socmedApi'
 import * as XLSX from 'xlsx'
 import PageHeader from '../../components/common/PageHeader.vue'
 
+const baseUrl = import.meta.env.BASE_URL || '/admin/'
+const kencanaLogoUrl = `${baseUrl}assets/img/Logo-Kencana-Ahlinya-Baja-Ringan.webp`
+
+function handleLogoError(e: Event) {
+  const target = e.target as HTMLImageElement
+  if (!target) return
+  const fallback = `${baseUrl}images/logo/logo-kencana.webp`
+  if (target.src && !target.src.includes('logo-kencana.webp')) {
+    target.src = fallback
+  }
+}
+
 const currentMonth = ref(new Date().toISOString().substring(0, 7))
 const selectedAccountId = ref<string | number>('all')
 const accounts = ref<any[]>([])
@@ -261,9 +273,13 @@ onMounted(() => {
       <!-- Corporate Header / Kop Surat Kencana -->
       <div class="pb-5 border-b-2 border-rose-600 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <div class="flex items-center space-x-2">
-            <span class="text-2xl font-semibold text-rose-600 tracking-tight">KENCANA®</span>
-            <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Ahlinya Baja Ringan</span>
+          <div class="mb-2">
+            <img
+              :src="kencanaLogoUrl"
+              @error="handleLogoError"
+              alt="KENCANA® Ahlinya Baja Ringan"
+              class="h-9 sm:h-10 w-auto object-contain"
+            />
           </div>
           <h2 class="text-lg font-semibold text-slate-900 uppercase tracking-wide mt-1">
             LAPORAN EKSEKUTIF KINERJA SOSIAL MEDIA &amp; INFLUENCER

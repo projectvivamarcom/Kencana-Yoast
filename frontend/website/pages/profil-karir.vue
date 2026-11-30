@@ -1317,7 +1317,7 @@ const educationLevels = ['SD', 'SMP', 'SMA', 'SMK', 'D1', 'D2', 'D3', 'D4', 'S1'
       </div>
     </Transition>
 
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 pt-20 sm:pt-22">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 pt-20 sm:pt-[5.5rem]">
 
       <!-- Breadcrumb Navigation -->
       <nav class="flex items-center gap-2 text-xs sm:text-sm mb-4" aria-label="Breadcrumb">
@@ -1556,7 +1556,7 @@ const educationLevels = ['SD', 'SMP', 'SMA', 'SMK', 'D1', 'D2', 'D3', 'D4', 'S1'
                 <span
                   :class="[
                     'absolute top-0.5 w-4 h-4 bg-white rounded-full shadow-sm transition-transform',
-                    profile?.is_open_to_work ? 'left-5.5' : 'left-0.5'
+                    profile?.is_open_to_work ? 'left-[1.375rem]' : 'left-0.5'
                   ]"
                 />
               </button>
@@ -2190,7 +2190,7 @@ const educationLevels = ['SD', 'SMP', 'SMA', 'SMK', 'D1', 'D2', 'D3', 'D4', 'S1'
                     <span
                       :class="[
                         'absolute top-0.5 w-5 h-5 bg-white rounded-full shadow-sm transition-transform',
-                        profile?.is_fresh_graduate ? 'left-5.5' : 'left-0.5'
+                        profile?.is_fresh_graduate ? 'left-[1.375rem]' : 'left-0.5'
                       ]"
                     />
                   </button>

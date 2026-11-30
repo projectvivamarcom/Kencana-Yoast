@@ -206,7 +206,7 @@ const STATUS_ITEMS = [
       <div class="bg-white dark:bg-slate-900 rounded-lg shadow-2xl w-full max-w-4xl max-h-[92vh] flex flex-col overflow-hidden border border-slate-200 dark:border-slate-800 animate-in fade-in zoom-in-95 duration-200">
         
         <!-- ═══ MODAL HEADER ═══ -->
-        <div class="px-6 py-4.5 border-b border-slate-100 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-850 flex items-center justify-between shrink-0">
+        <div class="px-6 py-4 border-b border-slate-100 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-850 flex items-center justify-between shrink-0">
           <div class="flex items-center space-x-3.5">
             <div class="w-10 h-10 rounded-lg bg-blue-600 text-white flex items-center justify-center shadow-md shadow-blue-500/25 shrink-0">
               <Package class="w-5 h-5" />
@@ -323,7 +323,7 @@ const STATUS_ITEMS = [
                   :value="form.slug"
                   :readonly="isSlugLocked"
                   @input="updateField('slug', ($event.target as HTMLInputElement).value)"
-                  class="w-full border border-slate-200 dark:border-slate-700 rounded-lg pl-18 pr-3.5 py-2.5 text-xs font-mono text-slate-700 dark:text-slate-200 transition-all outline-hidden"
+                  class="w-full border border-slate-200 dark:border-slate-700 rounded-lg pl-[4.5rem] pr-3.5 py-2.5 text-xs font-mono text-slate-700 dark:text-slate-200 transition-all outline-hidden"
                   :class="isSlugLocked ? 'bg-slate-50 dark:bg-slate-800/50 text-slate-500 dark:text-slate-400' : 'bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 focus:border-blue-500 focus:ring-2 focus:ring-blue-100 dark:focus:ring-blue-950/40'"
                 />
               </div>

@@ -43,7 +43,7 @@ withDefaults(
               @error="(e: any) => { if (e?.target) e.target.style.display = 'none' }"
             />
           </div>
-          <div class="shrink-0 p-4 sm:p-4.5 lg:p-5 flex items-center justify-between border-t border-slate-100 bg-white">
+          <div class="shrink-0 p-4 sm:p-5 flex items-center justify-between border-t border-slate-100 bg-white">
             <h4 class="text-xs sm:text-[13px] lg:text-sm font-medium text-slate-800 leading-snug truncate">
               {{ translateProductText(showcaseItems[0]?.title, locale) }}
             </h4>

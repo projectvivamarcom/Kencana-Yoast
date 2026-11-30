@@ -99,7 +99,7 @@ function getCareerStatusBadge(status?: string) {
       aria-modal="true"
     >
       <!-- Header -->
-      <div class="px-6 py-4.5 bg-slate-50/80 dark:bg-slate-850 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
+      <div class="px-6 py-4 bg-slate-50/80 dark:bg-slate-850 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
         <div class="flex items-center gap-3">
           <div class="w-10 h-10 rounded-full bg-red-100 text-[#C8102E] font-semibold text-sm flex items-center justify-center shrink-0">
             {{ user?.name ? user.name.charAt(0).toUpperCase() : 'M' }}

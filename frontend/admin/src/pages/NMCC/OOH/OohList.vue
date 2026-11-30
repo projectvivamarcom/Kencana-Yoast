@@ -495,14 +495,14 @@ onMounted(() => {
                     <div class="mt-0.5">
                       <span
                         v-if="item.ooh_sub_type === 'shop_sign'"
-                        class="inline-block px-1.5 py-0.2 rounded text-[9px] font-semibold uppercase tracking-wider bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300"
+                        class="inline-block px-1.5 py-0.5 rounded text-[9px] font-semibold uppercase tracking-wider bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300"
                         title="Shop Sign Toko: Pajak reklame tahunan ditanggung toko"
                       >
                         Shop Sign
                       </span>
                       <span
                         v-else
-                        class="inline-block px-1.5 py-0.2 rounded text-[9px] font-semibold uppercase tracking-wider bg-blue-100 text-blue-800 dark:bg-blue-950/60 dark:text-blue-300"
+                        class="inline-block px-1.5 py-0.5 rounded text-[9px] font-semibold uppercase tracking-wider bg-blue-100 text-blue-800 dark:bg-blue-950/60 dark:text-blue-300"
                       >
                         Billboard
                       </span>

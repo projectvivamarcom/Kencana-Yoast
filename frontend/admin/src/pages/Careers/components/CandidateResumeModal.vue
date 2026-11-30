@@ -726,7 +726,7 @@ onUnmounted(() => {
                     class="flex items-center justify-between py-1 border-b border-slate-100 last:border-none"
                   >
                     <span class="font-semibold text-slate-800">{{ lang.name }}</span>
-                    <span class="text-[9.5px] px-1.5 py-0.2 bg-blue-50 text-blue-700 border border-blue-200 rounded font-semibold capitalize">
+                    <span class="text-[9.5px] px-1.5 py-0.5 bg-blue-50 text-blue-700 border border-blue-200 rounded font-semibold capitalize">
                       {{ lang.speaking_level || 'Aktif' }}
                     </span>
                   </div>
@@ -750,7 +750,7 @@ onUnmounted(() => {
                   >
                     <div class="flex items-center justify-between">
                       <span class="font-semibold text-slate-900 truncate pr-1">{{ fam.name }}</span>
-                      <span class="text-[9px] px-1.5 py-0.2 rounded bg-slate-200 font-semibold text-slate-700 shrink-0">
+                      <span class="text-[9px] px-1.5 py-0.5 rounded bg-slate-200 font-semibold text-slate-700 shrink-0">
                         {{ getRelationLabel(fam.relation) }}
                       </span>
                     </div>
@@ -892,7 +892,7 @@ onUnmounted(() => {
                         <Building2 class="w-3 h-3 text-red-600" />
                         {{ exp.company_name }}
                       </span>
-                      <span v-if="exp.employment_type" class="px-1.5 py-0.2 bg-white dark:bg-slate-800 rounded border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 text-[9.5px] capitalize">{{ exp.employment_type }}</span>
+                      <span v-if="exp.employment_type" class="px-1.5 py-0.5 bg-white dark:bg-slate-800 rounded border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 text-[9.5px] capitalize">{{ exp.employment_type }}</span>
                       <span v-if="exp.last_salary" class="text-slate-500 font-mono">&bull; Gaji: {{ formatRupiah(exp.last_salary) }}</span>
                     </div>
 

@@ -787,10 +787,10 @@ const invoiceKpiStats = computed(() => {
                 <div :class="isOverdue(inv.due_date, inv.status) ? 'text-rose-600 font-semibold' : (isNearDue(inv.due_date, inv.status) ? 'text-amber-600 font-semibold' : 'text-slate-600 dark:text-slate-400')">
                   {{ formatDate(inv.due_date) }}
                 </div>
-                <span v-if="isOverdue(inv.due_date, inv.status)" class="inline-block mt-0.5 px-1.5 py-0.2 rounded text-[10px] font-semibold bg-rose-100 text-rose-700 dark:bg-rose-950/60 dark:text-rose-300">
+                <span v-if="isOverdue(inv.due_date, inv.status)" class="inline-block mt-0.5 px-1.5 py-0.5 rounded text-[10px] font-semibold bg-rose-100 text-rose-700 dark:bg-rose-950/60 dark:text-rose-300">
                   Lewat tempo
                 </span>
-                <span v-else-if="isNearDue(inv.due_date, inv.status)" class="inline-block mt-0.5 px-1.5 py-0.2 rounded text-[10px] font-semibold bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300">
+                <span v-else-if="isNearDue(inv.due_date, inv.status)" class="inline-block mt-0.5 px-1.5 py-0.5 rounded text-[10px] font-semibold bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300">
                   H-3 Tempo
                 </span>
               </td>

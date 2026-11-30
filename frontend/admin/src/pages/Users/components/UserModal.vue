@@ -165,7 +165,7 @@ async function handleSubmit() {
       aria-modal="true"
     >
       <!-- Modal Header -->
-      <div class="px-6 py-4.5 bg-slate-50/80 dark:bg-slate-850 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
+      <div class="px-6 py-4 bg-slate-50/80 dark:bg-slate-850 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
         <div>
           <h3 class="text-base sm:text-lg font-semibold text-slate-800 dark:text-white">
             {{ isEdit ? 'Edit Pengguna CMS' : 'Tambah Pengguna Baru' }}

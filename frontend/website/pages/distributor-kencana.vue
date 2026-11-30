@@ -479,7 +479,7 @@ const { heroFanRef: heroFan, isPlaying } = useHeroFan()
             v-model="searchQuery"
             type="text"
             :placeholder="t('branches.search_placeholder')"
-            class="w-full pl-11 sm:pl-13 pr-12 py-3.5 sm:py-4 rounded-xl sm:rounded-2xl border border-slate-200 bg-slate-50/70 text-slate-900 text-sm sm:text-base font-medium placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-kencana-red focus:border-transparent transition-all shadow-inner"
+            class="w-full pl-11 sm:pl-[3.25rem] pr-12 py-3.5 sm:py-4 rounded-xl sm:rounded-2xl border border-slate-200 bg-slate-50/70 text-slate-900 text-sm sm:text-base font-medium placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-kencana-red focus:border-transparent transition-all shadow-inner"
           />
           <button
             v-if="searchQuery"
@@ -518,7 +518,7 @@ const { heroFanRef: heroFan, isPlaying } = useHeroFan()
             >
               <span>{{ getRegionLabel(region) }}</span>
               <span 
-                class="px-1.5 py-0.2 rounded-full text-[11px] font-extrabold"
+                class="px-1.5 py-0.5 rounded-full text-[11px] font-extrabold"
                 :class="selectedRegion === region ? 'bg-white/25 text-white' : 'bg-slate-100 text-slate-600'"
               >
                 {{ regionCounts[region] || 0 }}

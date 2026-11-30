@@ -449,7 +449,7 @@ async function deletePitch(id: number) {
                     <span>{{ item.phone || item.contact_phone || item.email || item.contact_email || '-' }}</span>
                     <span
                       v-if="(item.phone || item.contact_phone || item.email || item.contact_email)?.includes('****')"
-                      class="inline-flex items-center text-[10px] font-semibold text-blue-600 bg-blue-50 dark:bg-blue-950/60 px-1.5 py-0.2 rounded"
+                      class="inline-flex items-center text-[10px] font-semibold text-blue-600 bg-blue-50 dark:bg-blue-950/60 px-1.5 py-0.5 rounded"
                       title="Nomor telepon/email jurnalis diproteksi sesuai UU No. 27/2022 PDP"
                     >
                       <ShieldCheck class="w-2.5 h-2.5 mr-0.5" /> Proteksi PDP

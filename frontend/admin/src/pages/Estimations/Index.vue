@@ -1240,7 +1240,7 @@ onUnmounted(() => {
         >
           <span>Semua Sumber</span>
           <span 
-            class="px-1.5 py-0.2 rounded-full text-[10px] font-mono font-semibold" 
+            class="px-1.5 py-0.5 rounded-full text-[10px] font-mono font-semibold" 
             :class="selectedSource === 'all' ? 'bg-gray-700 text-white' : 'bg-gray-200 dark:bg-slate-700 text-gray-700 dark:text-slate-300'"
           >
             {{ stats.total || 0 }}
@@ -1261,7 +1261,7 @@ onUnmounted(() => {
         >
           <span>{{ src }}</span>
           <span 
-            class="px-1.5 py-0.2 rounded-full text-[10px] font-mono"
+            class="px-1.5 py-0.5 rounded-full text-[10px] font-mono"
             :class="selectedSource === src 
               ? 'bg-blue-800 text-white font-semibold' 
               : ((stats.sources?.[src] ?? 0) > 0 ? 'bg-blue-200/80 dark:bg-blue-900/80 text-blue-950 dark:text-blue-200 font-semibold' : 'bg-gray-200/50 dark:bg-slate-700/80 text-gray-400 dark:text-slate-400')"

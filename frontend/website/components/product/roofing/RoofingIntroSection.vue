@@ -90,7 +90,7 @@ withDefaults(
               />
             </div>
             <div
-              class="shrink-0 p-4 sm:p-4.5 lg:p-5 flex items-center border-t border-slate-100 bg-white"
+              class="shrink-0 p-4 sm:p-5 flex items-center border-t border-slate-100 bg-white"
               :class="showcaseItems[0].align === 'left' ? 'text-left' : showcaseItems[0].align === 'right' ? 'text-right' : 'text-center sm:text-left'"
             >
               <h4 class="text-xs sm:text-[13px] lg:text-sm font-medium text-slate-800 leading-snug truncate">

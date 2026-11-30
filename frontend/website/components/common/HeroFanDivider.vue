@@ -13,7 +13,7 @@ withDefaults(defineProps<{
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
       preserveAspectRatio="none"
-      class="w-full h-12 sm:h-18 md:h-24 lg:h-32 block"
+      class="w-full h-12 sm:h-[4.5rem] md:h-24 lg:h-32 block"
     >
       <!-- Layer 1: Outermost gentle fan sweep (subtle transparent) -->
       <path

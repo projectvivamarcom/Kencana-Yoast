@@ -332,7 +332,7 @@ watch(isLoggedIn, async (val) => {
 <template>
   <div class="min-h-screen bg-[#f8fafc] text-slate-800 pb-16">
 
-    <div class="max-w-5xl mx-auto px-4 sm:px-6 pt-20 sm:pt-22 pb-16 space-y-6">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 pt-20 sm:pt-[5.5rem] pb-16 space-y-6">
 
       <!-- Breadcrumb Navigation -->
       <nav class="flex items-center gap-2 text-xs sm:text-sm mb-4" aria-label="Breadcrumb">
@@ -422,7 +422,7 @@ watch(isLoggedIn, async (val) => {
         >
           <span>{{ f.label }}</span>
           <span 
-            class="px-1.5 py-0.2 rounded-full text-[10px] font-bold"
+            class="px-1.5 py-0.5 rounded-full text-[10px] font-bold"
             :class="activeFilter === f.key ? 'bg-gray-800 text-gray-200' : 'bg-gray-100 text-gray-600'"
           >
             {{ f.count }}
@@ -508,7 +508,7 @@ watch(isLoggedIn, async (val) => {
                   </span>
                   <span v-if="app.job_posting?.location && app.job_posting?.type" class="text-gray-300">&bull;</span>
                   
-                  <span v-if="app.job_posting?.type" class="font-medium text-gray-700 bg-gray-100 px-2 py-0.2 rounded text-[11px]">
+                  <span v-if="app.job_posting?.type" class="font-medium text-gray-700 bg-gray-100 px-2 py-0.5 rounded text-[11px]">
                     {{ formatJobType(app.job_posting.type) }}
                   </span>
 
