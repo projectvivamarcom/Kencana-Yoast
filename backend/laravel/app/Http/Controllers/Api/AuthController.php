@@ -20,6 +20,9 @@ use OpenApi\Attributes as OA;
 
 class AuthController extends Controller
 {
+    private const MAX_ADMIN_SESSIONS = 3;
+    private const ADMIN_TOKEN_NAME = 'kencana-admin-auth';
+
     /**
      * Authenticate user and issue Sanctum token with role and permissions.
      */
@@ -92,11 +95,11 @@ class AuthController extends Controller
             $user->save();
         }
 
-        // Delete previous tokens for clean session (optional for SPA single session)
-        $user->tokens()->delete();
+        // Enforce maximum concurrent admin sessions (keep newest/most active up to limit)
+        $this->pruneExcessAdminTokens($user);
 
         // Create new Sanctum personal access token
-        $token = $user->createToken('kencana-admin-auth')->plainTextToken;
+        $token = $user->createToken(self::ADMIN_TOKEN_NAME)->plainTextToken;
 
         $primaryRole = $user->roles()->first();
         $permissions = $user->getAllPermissions();
@@ -115,6 +118,42 @@ class AuthController extends Controller
             ],
             'message' => 'Login berhasil. Selamat datang di Kencana Admin CMS.',
         ]);
+    }
+
+    /**
+     * Keep at most (MAX_ADMIN_SESSIONS - 1) existing admin tokens so the new login stays within the limit.
+     * Evicts the least recently active (or oldest) sessions first.
+     */
+    private function pruneExcessAdminTokens(User $user): void
+    {
+        $maxExistingTokens = max(0, self::MAX_ADMIN_SESSIONS - 1);
+
+        $existingTokens = $user->tokens()
+            ->where('name', self::ADMIN_TOKEN_NAME)
+            ->get(['id', 'last_used_at', 'created_at']);
+
+        if ($existingTokens->count() <= $maxExistingTokens) {
+            return;
+        }
+
+        $excessTokenIds = $existingTokens
+            ->sort(function ($a, $b) {
+                $aActivity = ($a->last_used_at ?? $a->created_at)?->getTimestamp() ?? 0;
+                $bActivity = ($b->last_used_at ?? $b->created_at)?->getTimestamp() ?? 0;
+
+                if ($aActivity !== $bActivity) {
+                    return $bActivity <=> $aActivity;
+                }
+
+                return $b->id <=> $a->id;
+            })
+            ->values()
+            ->slice($maxExistingTokens)
+            ->pluck('id');
+
+        if ($excessTokenIds->isNotEmpty()) {
+            $user->tokens()->whereIn('id', $excessTokenIds)->delete();
+        }
     }
 
     /**
