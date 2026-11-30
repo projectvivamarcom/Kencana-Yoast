@@ -170,13 +170,13 @@ async function handleSubmit() {
           <h3 class="text-base sm:text-lg font-semibold text-slate-800 dark:text-white">
             {{ isEdit ? 'Edit Pengguna CMS' : 'Tambah Pengguna Baru' }}
           </h3>
-          <p class="text-xs text-slate-500 mt-0.5">
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
             {{ isEdit ? 'Perbarui informasi profil dan hak akses pengguna ini' : 'Buat akun staf/admin baru dengan peran dan hak akses tertentu' }}
           </p>
         </div>
         <button 
           @click="emit('close')"
-          class="w-8 h-8 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-200/60 flex items-center justify-center transition-colors cursor-pointer"
+          class="w-8 h-8 rounded-lg text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-200/60 dark:hover:bg-slate-800 flex items-center justify-center transition-colors cursor-pointer"
         >
           <X class="w-4 h-4" />
         </button>
@@ -188,9 +188,9 @@ async function handleSubmit() {
         <!-- Error Alert -->
         <div 
           v-if="errorMessage" 
-          class="p-3 rounded-lg bg-red-50 border border-red-200 text-red-700 text-xs flex items-start gap-2.5 animate-shake"
+          class="p-3 rounded-lg bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-900/60 text-red-700 dark:text-red-300 text-xs flex items-start gap-2.5 animate-shake"
         >
-          <AlertCircle class="w-4 h-4 text-[#C8102E] shrink-0 mt-0.5" />
+          <AlertCircle class="w-4 h-4 text-[#C8102E] dark:text-red-400 shrink-0 mt-0.5" />
           <span class="font-medium leading-relaxed">{{ errorMessage }}</span>
         </div>
 
@@ -330,12 +330,12 @@ async function handleSubmit() {
         </div>
 
         <!-- Passwords (Encrypted strictly, no plain text reveal) -->
-        <div class="pt-2 border-t border-slate-100">
+        <div class="pt-2 border-t border-slate-100 dark:border-slate-800">
           <div class="mb-2 flex items-center justify-between">
             <span class="text-xs font-semibold text-slate-700 dark:text-slate-300 uppercase tracking-wider">
               {{ isEdit ? 'Ubah Kata Sandi (Opsional)' : 'Atur Kata Sandi' }}
             </span>
-            <span class="inline-flex items-center gap-1 text-[11px] text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-md font-medium border border-emerald-100">
+            <span class="inline-flex items-center gap-1 text-[11px] text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/40 px-2 py-0.5 rounded-md font-medium border border-emerald-100 dark:border-emerald-900/50">
               <Lock class="w-3 h-3" />
               Terenkripsi Bcrypt
             </span>
@@ -389,11 +389,11 @@ async function handleSubmit() {
         </div>
 
         <!-- Modal Footer Actions -->
-        <div class="pt-4 border-t border-slate-100 flex items-center justify-end gap-3">
+        <div class="pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-end gap-3">
           <button 
             type="button"
             @click="emit('close')"
-            class="px-4 py-2.5 rounded-lg border border-slate-200 text-slate-600 hover:bg-slate-50 text-xs font-semibold transition-colors cursor-pointer"
+            class="px-4 py-2.5 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 text-xs font-semibold transition-colors cursor-pointer"
           >
             Batal
           </button>

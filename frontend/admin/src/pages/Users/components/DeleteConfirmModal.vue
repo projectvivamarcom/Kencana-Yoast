@@ -44,7 +44,7 @@ async function handleConfirm() {
       role="dialog"
       aria-modal="true"
     >
-      <div class="w-12 h-12 rounded-lg bg-red-50 border border-red-100 text-[#C8102E] flex items-center justify-center mx-auto mb-4">
+      <div class="w-12 h-12 rounded-lg bg-red-50 dark:bg-red-950/50 border border-red-100 dark:border-red-900/50 text-[#C8102E] dark:text-red-400 flex items-center justify-center mx-auto mb-4">
         <AlertTriangle class="w-6 h-6" />
       </div>
 
@@ -53,10 +53,10 @@ async function handleConfirm() {
           Hapus Akun Pengguna?
         </h3>
         <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 leading-relaxed">
-          Apakah Anda yakin ingin menghapus akun <strong class="text-slate-800">{{ user.name }}</strong> ({{ user.email }})? Tindakan ini tidak dapat dibatalkan.
+          Apakah Anda yakin ingin menghapus akun <strong class="text-slate-800 dark:text-white">{{ user.name }}</strong> ({{ user.email }})? Tindakan ini tidak dapat dibatalkan.
         </p>
 
-        <div v-if="errorMessage" class="mt-3 p-2.5 rounded-lg bg-red-50 text-red-700 text-xs text-left">
+        <div v-if="errorMessage" class="mt-3 p-2.5 rounded-lg bg-red-50 dark:bg-red-950/40 text-red-700 dark:text-red-300 text-xs text-left">
           {{ errorMessage }}
         </div>
       </div>
@@ -66,7 +66,7 @@ async function handleConfirm() {
           type="button"
           @click="emit('close')"
           :disabled="isDeleting"
-          class="flex-1 px-4 py-2.5 rounded-lg border border-slate-200 text-slate-600 hover:bg-slate-50 text-xs font-semibold transition-colors cursor-pointer"
+          class="flex-1 px-4 py-2.5 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 text-xs font-semibold transition-colors cursor-pointer"
         >
           Batal
         </button>

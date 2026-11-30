@@ -101,28 +101,28 @@ function getCareerStatusBadge(status?: string) {
       <!-- Header -->
       <div class="px-6 py-4 bg-slate-50/80 dark:bg-slate-850 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
         <div class="flex items-center gap-3">
-          <div class="w-10 h-10 rounded-full bg-red-100 text-[#C8102E] font-semibold text-sm flex items-center justify-center shrink-0">
+          <div class="w-10 h-10 rounded-full bg-red-100 dark:bg-red-950/60 text-[#C8102E] dark:text-red-400 font-semibold text-sm flex items-center justify-center shrink-0">
             {{ user?.name ? user.name.charAt(0).toUpperCase() : 'M' }}
           </div>
           <div>
-            <h3 class="text-base font-semibold text-slate-800 leading-tight">
+            <h3 class="text-base font-semibold text-slate-800 dark:text-white leading-tight">
               Detail Member &amp; Pendaftar
             </h3>
-            <p class="text-xs text-slate-500 mt-0.5">
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
               Informasi registrasi akun dan catatan aktivitas di website Kencana
             </p>
           </div>
         </div>
         <button 
           @click="emit('close')"
-          class="w-8 h-8 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-200/60 flex items-center justify-center transition-colors cursor-pointer"
+          class="w-8 h-8 rounded-lg text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-200/60 dark:hover:bg-slate-800 flex items-center justify-center transition-colors cursor-pointer"
         >
           <X class="w-4 h-4" />
         </button>
       </div>
 
       <!-- Loading State -->
-      <div v-if="isLoading" class="p-12 text-center text-slate-400">
+      <div v-if="isLoading" class="p-12 text-center text-slate-400 dark:text-slate-500">
         <Loader2 class="w-8 h-8 animate-spin mx-auto text-[#C8102E] mb-2" />
         <span class="text-xs">Memuat data member...</span>
       </div>
@@ -131,11 +131,11 @@ function getCareerStatusBadge(status?: string) {
       <div v-else-if="user" class="p-6 max-h-[calc(85vh-120px)] overflow-y-auto space-y-6">
         
         <!-- Profile Overview Card -->
-        <div class="p-4 bg-slate-50/80 rounded-lg border border-slate-100 grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+        <div class="p-4 bg-slate-50/80 dark:bg-slate-800/60 rounded-lg border border-slate-100 dark:border-slate-800 grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
           <div class="flex items-center gap-2.5">
             <User class="w-4 h-4 text-slate-400 shrink-0" />
             <div>
-              <span class="text-[10.5px] text-slate-400 block">Nama Lengkap</span>
+              <span class="text-[10.5px] text-slate-400 dark:text-slate-500 block">Nama Lengkap</span>
               <span class="font-semibold text-slate-800 dark:text-slate-100">{{ user.name }}</span>
             </div>
           </div>
@@ -143,15 +143,15 @@ function getCareerStatusBadge(status?: string) {
           <div class="flex items-center gap-2.5">
             <Mail class="w-4 h-4 text-slate-400 shrink-0" />
             <div>
-              <span class="text-[10.5px] text-slate-400 block">Alamat Email</span>
-              <span class="font-semibold text-slate-800 break-all">{{ user.email }}</span>
+              <span class="text-[10.5px] text-slate-400 dark:text-slate-500 block">Alamat Email</span>
+              <span class="font-semibold text-slate-800 dark:text-slate-100 break-all">{{ user.email }}</span>
             </div>
           </div>
 
           <div class="flex items-center gap-2.5">
             <Phone class="w-4 h-4 text-slate-400 shrink-0" />
             <div>
-              <span class="text-[10.5px] text-slate-400 block">No. WhatsApp / HP</span>
+              <span class="text-[10.5px] text-slate-400 dark:text-slate-500 block">No. WhatsApp / HP</span>
               <span class="font-semibold text-slate-800 dark:text-slate-100">{{ user.phone || 'Belum diisi' }}</span>
             </div>
           </div>
@@ -159,7 +159,7 @@ function getCareerStatusBadge(status?: string) {
           <div class="flex items-center gap-2.5">
             <Calendar class="w-4 h-4 text-slate-400 shrink-0" />
             <div>
-              <span class="text-[10.5px] text-slate-400 block">Tanggal Terdaftar</span>
+              <span class="text-[10.5px] text-slate-400 dark:text-slate-500 block">Tanggal Terdaftar</span>
               <span class="font-semibold text-slate-800 dark:text-slate-100">{{ formatDate(user.created_at) }}</span>
             </div>
           </div>
@@ -172,17 +172,17 @@ function getCareerStatusBadge(status?: string) {
             @click="activeTab = 'estimations'"
             class="p-3.5 rounded-lg border text-left transition-all cursor-pointer"
             :class="activeTab === 'estimations' 
-              ? 'border-amber-300 bg-amber-50/60 ring-2 ring-amber-400/20' 
+              ? 'border-amber-300 dark:border-amber-700/70 bg-amber-50/60 dark:bg-amber-950/30 ring-2 ring-amber-400/20' 
               : 'border-slate-100 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-750'"
           >
             <div class="flex items-center justify-between mb-1">
-              <span class="text-xs font-semibold text-slate-600">Riwayat Estimasi</span>
+              <span class="text-xs font-semibold text-slate-600 dark:text-slate-300">Riwayat Estimasi</span>
               <Calculator class="w-4 h-4 text-amber-500" />
             </div>
             <div class="text-xl font-semibold text-slate-900 dark:text-white">
               {{ user.estimation_histories_count || user.estimation_histories?.length || 0 }}
             </div>
-            <span class="text-[10.5px] text-slate-400">Permintaan kalkulasi</span>
+            <span class="text-[10.5px] text-slate-400 dark:text-slate-500">Permintaan kalkulasi</span>
           </button>
 
           <button 
@@ -190,17 +190,17 @@ function getCareerStatusBadge(status?: string) {
             @click="activeTab = 'careers'"
             class="p-3.5 rounded-lg border text-left transition-all cursor-pointer"
             :class="activeTab === 'careers' 
-              ? 'border-blue-300 bg-blue-50/60 ring-2 ring-blue-400/20' 
+              ? 'border-blue-300 dark:border-blue-700/70 bg-blue-50/60 dark:bg-blue-950/30 ring-2 ring-blue-400/20' 
               : 'border-slate-100 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-750'"
           >
             <div class="flex items-center justify-between mb-1">
-              <span class="text-xs font-semibold text-slate-600">Lamaran Karir</span>
+              <span class="text-xs font-semibold text-slate-600 dark:text-slate-300">Lamaran Karir</span>
               <Briefcase class="w-4 h-4 text-blue-500" />
             </div>
             <div class="text-xl font-semibold text-slate-900 dark:text-white">
               {{ user.career_applications_count || user.career_applications?.length || 0 }}
             </div>
-            <span class="text-[10.5px] text-slate-400">Posisi kerja dilamar</span>
+            <span class="text-[10.5px] text-slate-400 dark:text-slate-500">Posisi kerja dilamar</span>
           </button>
 
           <button 
@@ -208,24 +208,24 @@ function getCareerStatusBadge(status?: string) {
             @click="activeTab = 'mican'"
             class="p-3.5 rounded-lg border text-left transition-all cursor-pointer"
             :class="activeTab === 'mican' 
-              ? 'border-red-300 bg-red-50/60 ring-2 ring-red-400/20' 
+              ? 'border-red-300 dark:border-red-700/70 bg-red-50/60 dark:bg-red-950/30 ring-2 ring-red-400/20' 
               : 'border-slate-100 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-750'"
           >
             <div class="flex items-center justify-between mb-1">
-              <span class="text-xs font-semibold text-slate-600">Chat MiCan AI</span>
-              <Bot class="w-4 h-4 text-[#C8102E]" />
+              <span class="text-xs font-semibold text-slate-600 dark:text-slate-300">Chat MiCan AI</span>
+              <Bot class="w-4 h-4 text-[#C8102E] dark:text-red-400" />
             </div>
             <div class="text-xl font-semibold text-slate-900 dark:text-white">
               {{ user.mican_chat_sessions_count || user.mican_chat_sessions?.length || 0 }}
             </div>
-            <span class="text-[10.5px] text-slate-400">Sesi konsultasi AI</span>
+            <span class="text-[10.5px] text-slate-400 dark:text-slate-500">Sesi konsultasi AI</span>
           </button>
         </div>
 
         <!-- Tab 1: Riwayat Estimasi -->
         <div v-if="activeTab === 'estimations'" class="space-y-3">
           <div class="flex items-center justify-between">
-            <h4 class="text-xs font-semibold text-slate-700 uppercase tracking-wider">
+            <h4 class="text-xs font-semibold text-slate-700 dark:text-slate-200 uppercase tracking-wider">
               Daftar Perhitungan Estimasi
             </h4>
             <span class="text-[11px] text-slate-400">
@@ -274,7 +274,7 @@ function getCareerStatusBadge(status?: string) {
         <!-- Tab 2: Lamaran Karir -->
         <div v-else-if="activeTab === 'careers'" class="space-y-3">
           <div class="flex items-center justify-between">
-            <h4 class="text-xs font-semibold text-slate-700 uppercase tracking-wider">
+            <h4 class="text-xs font-semibold text-slate-700 dark:text-slate-200 uppercase tracking-wider">
               Daftar Lamaran Karir
             </h4>
             <span class="text-[11px] text-slate-400">
@@ -301,7 +301,7 @@ function getCareerStatusBadge(status?: string) {
                     {{ app.status || 'Terkirim' }}
                   </span>
                 </div>
-                <div class="text-[11px] text-slate-500 flex items-center gap-3">
+                <div class="text-[11px] text-slate-500 dark:text-slate-400 flex items-center gap-3">
                   <span>{{ app.job_posting?.location || 'Indonesia' }}</span>
                   <span>&bull;</span>
                   <span class="flex items-center gap-1 text-slate-400">
@@ -317,7 +317,7 @@ function getCareerStatusBadge(status?: string) {
         <!-- Tab 3: Percakapan MiCan AI -->
         <div v-else-if="activeTab === 'mican'" class="space-y-3">
           <div class="flex items-center justify-between">
-            <h4 class="text-xs font-semibold text-slate-700 uppercase tracking-wider">
+            <h4 class="text-xs font-semibold text-slate-700 dark:text-slate-200 uppercase tracking-wider">
               Daftar Percakapan MiCan AI
             </h4>
             <span class="text-[11px] text-slate-400">
@@ -333,14 +333,14 @@ function getCareerStatusBadge(status?: string) {
             <div 
               v-for="chat in user.mican_chat_sessions" 
               :key="chat.id"
-              class="p-3.5 bg-white border border-slate-100 rounded-lg shadow-2xs hover:border-slate-200 transition-colors text-xs space-y-2"
+              class="p-3.5 bg-white dark:bg-slate-800 border border-slate-100 dark:border-slate-700 rounded-lg shadow-2xs hover:border-slate-200 dark:hover:border-slate-600 transition-colors text-xs space-y-2"
             >
               <div class="flex items-center justify-between">
                 <div class="flex items-center gap-2">
-                  <span class="font-mono font-semibold text-[11px] text-slate-600 bg-slate-100 px-2 py-0.5 rounded">
+                  <span class="font-mono font-semibold text-[11px] text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-700 px-2 py-0.5 rounded">
                     Sesi #{{ chat.id }}
                   </span>
-                  <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-red-50 text-[#C8102E] border border-red-200">
+                  <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-red-50 dark:bg-red-950/40 text-[#C8102E] dark:text-red-300 border border-red-200 dark:border-red-900/60">
                     {{ chat.message_count || (chat.messages ? chat.messages.length : 0) }} Pesan
                   </span>
                 </div>
@@ -351,8 +351,8 @@ function getCareerStatusBadge(status?: string) {
               </div>
 
               <!-- Preview Last Message -->
-              <div v-if="chat.last_message" class="text-slate-600 bg-slate-50 p-2.5 rounded-lg border border-slate-100 text-[11px] line-clamp-2">
-                <span class="font-semibold text-slate-700">Pesan Terakhir:</span> "{{ chat.last_message }}"
+              <div v-if="chat.last_message" class="text-slate-600 dark:text-slate-300 bg-slate-50 dark:bg-slate-900/60 p-2.5 rounded-lg border border-slate-100 dark:border-slate-700 text-[11px] line-clamp-2">
+                <span class="font-semibold text-slate-700 dark:text-slate-200">Pesan Terakhir:</span> "{{ chat.last_message }}"
               </div>
 
               <!-- Action to toggle transcript -->
@@ -360,7 +360,7 @@ function getCareerStatusBadge(status?: string) {
                 <button
                   type="button"
                   @click="toggleChatTranscript(chat.id)"
-                  class="inline-flex items-center gap-1.5 text-xs text-[#C8102E] hover:text-red-700 font-semibold px-2.5 py-1 rounded-lg hover:bg-red-50 transition-colors cursor-pointer"
+                  class="inline-flex items-center gap-1.5 text-xs text-[#C8102E] dark:text-red-400 hover:text-red-700 dark:hover:text-red-300 font-semibold px-2.5 py-1 rounded-lg hover:bg-red-50 dark:hover:bg-red-950/40 transition-colors cursor-pointer"
                 >
                   <MessageSquare class="w-3.5 h-3.5" />
                   <span>{{ expandedChatId === chat.id ? 'Tutup Transkrip' : 'Lihat Transkrip Lengkap' }}</span>
@@ -368,7 +368,7 @@ function getCareerStatusBadge(status?: string) {
               </div>
 
               <!-- Transcript Viewer (Accordion) -->
-              <div v-if="expandedChatId === chat.id" class="mt-3 pt-3 border-t border-slate-100 space-y-2.5 max-h-80 overflow-y-auto p-2.5 bg-slate-50/70 rounded-lg">
+              <div v-if="expandedChatId === chat.id" class="mt-3 pt-3 border-t border-slate-100 dark:border-slate-700 space-y-2.5 max-h-80 overflow-y-auto p-2.5 bg-slate-50/70 dark:bg-slate-900/60 rounded-lg">
                 <div 
                   v-for="(msg, mIdx) in (chat.messages || [])" 
                   :key="mIdx"
@@ -386,7 +386,7 @@ function getCareerStatusBadge(status?: string) {
                   >
                     <p class="whitespace-pre-wrap">{{ msg.content }}</p>
                     <div v-if="msg.image" class="mt-2">
-                      <img :src="msg.image" alt="Lampiran Foto" class="max-h-32 rounded-lg border object-cover" />
+                      <img :src="msg.image" alt="Lampiran Foto" class="max-h-32 rounded-lg border dark:border-slate-700 object-cover" />
                     </div>
                   </div>
                 </div>
@@ -398,11 +398,11 @@ function getCareerStatusBadge(status?: string) {
       </div>
 
       <!-- Footer -->
-      <div class="px-6 py-3.5 bg-slate-50/80 border-t border-slate-100 flex items-center justify-end">
+      <div class="px-6 py-3.5 bg-slate-50/80 dark:bg-slate-850 border-t border-slate-100 dark:border-slate-800 flex items-center justify-end">
         <button 
           type="button"
           @click="emit('close')"
-          class="px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-900 text-white text-xs font-semibold transition-colors cursor-pointer"
+          class="px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-900 dark:bg-slate-700 dark:hover:bg-slate-600 text-white text-xs font-semibold transition-colors cursor-pointer"
         >
           Tutup
         </button>

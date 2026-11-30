@@ -348,20 +348,20 @@ onMounted(() => {
       <div class="px-6 py-4 bg-slate-50/90 dark:bg-slate-850 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between shrink-0">
         <div>
           <div class="flex items-center gap-2">
-            <h3 class="text-base sm:text-lg font-semibold text-slate-800">
+            <h3 class="text-base sm:text-lg font-semibold text-slate-800 dark:text-white">
               {{ isEdit ? 'Edit Peran & Hak Akses Halaman' : 'Tambah Peran (Role) Baru' }}
             </h3>
-            <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-red-50 text-[#C8102E] border border-red-100">
+            <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-red-50 dark:bg-red-950/50 text-[#C8102E] dark:text-red-400 border border-red-100 dark:border-red-900/50">
               RBAC
             </span>
           </div>
-          <p class="text-xs text-slate-500 mt-0.5">
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
             Pilih halaman dan fitur apa saja yang dapat dibuka oleh staf dengan peran ini.
           </p>
         </div>
         <button 
           @click="emit('close')"
-          class="w-8 h-8 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-200/60 flex items-center justify-center transition-colors cursor-pointer"
+          class="w-8 h-8 rounded-lg text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-200/60 dark:hover:bg-slate-800 flex items-center justify-center transition-colors cursor-pointer"
         >
           <X class="w-4 h-4" />
         </button>
@@ -447,18 +447,18 @@ onMounted(() => {
         </div>
 
         <!-- Permissions Configuration Matrix -->
-        <div class="space-y-3 pt-3 border-t border-slate-100">
+        <div class="space-y-3 pt-3 border-t border-slate-100 dark:border-slate-800">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div>
               <div class="flex items-center gap-2">
                 <span class="text-xs font-semibold text-slate-800 dark:text-slate-200 uppercase tracking-wider">
                   Pilih Halaman &amp; Hak Akses Yang Diizinkan
                 </span>
-                <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-red-50 text-[#C8102E] border border-red-100">
+                <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-red-50 dark:bg-red-950/50 text-[#C8102E] dark:text-red-400 border border-red-100 dark:border-red-900/50">
                   {{ selectedPermissionIds.length }} izin dipilih
                 </span>
               </div>
-              <p class="text-[11px] text-slate-500 mt-0.5">
+              <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">
                 Centang halaman mana saja yang boleh dibuka oleh peran ini di menu navigasi.
               </p>
             </div>
@@ -466,15 +466,15 @@ onMounted(() => {
               <button 
                 type="button" 
                 @click="selectAllPermissions"
-                class="px-2.5 py-1 text-xs font-semibold text-[#C8102E] hover:bg-red-50 rounded-lg transition-colors cursor-pointer"
+                class="px-2.5 py-1 text-xs font-semibold text-[#C8102E] dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/40 rounded-lg transition-colors cursor-pointer"
               >
                 Pilih Semua
               </button>
-              <span class="text-slate-300">|</span>
+              <span class="text-slate-300 dark:text-slate-700">|</span>
               <button 
                 type="button" 
                 @click="deselectAllPermissions"
-                class="px-2.5 py-1 text-xs font-semibold text-slate-500 hover:text-slate-800 hover:bg-slate-100 rounded-lg transition-colors cursor-pointer"
+                class="px-2.5 py-1 text-xs font-semibold text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg transition-colors cursor-pointer"
               >
                 Batal Semua
               </button>
@@ -494,8 +494,8 @@ onMounted(() => {
               :key="groupKey"
               class="rounded-lg border transition-all overflow-hidden"
               :class="isGroupAllSelected(perms) 
-                ? 'border-[#C8102E]/50 bg-red-50/15' 
-                : (isGroupPartiallySelected(perms) ? 'border-amber-300 bg-amber-50/10' : 'border-slate-200/90 dark:border-slate-800 bg-slate-50/40 dark:bg-slate-850/40')"
+                ? 'border-[#C8102E]/50 bg-red-50/15 dark:bg-red-950/15' 
+                : (isGroupPartiallySelected(perms) ? 'border-amber-300 dark:border-amber-700/60 bg-amber-50/10 dark:bg-amber-950/15' : 'border-slate-200/90 dark:border-slate-800 bg-slate-50/40 dark:bg-slate-850/40')"
             >
               <!-- Group Header / Main Module Toggle -->
               <div class="flex items-center justify-between p-3.5 bg-white/80 dark:bg-slate-800/80 border-b border-slate-100 dark:border-slate-700">
@@ -516,23 +516,23 @@ onMounted(() => {
                   @click="toggleGroup(perms)"
                   class="px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 cursor-pointer transition-colors"
                   :class="isGroupAllSelected(perms)
-                    ? 'bg-red-50 text-[#C8102E] hover:bg-red-100'
-                    : 'bg-slate-100 text-slate-600 hover:bg-slate-200'"
+                    ? 'bg-red-50 dark:bg-red-950/50 text-[#C8102E] dark:text-red-400 hover:bg-red-100 dark:hover:bg-red-950/70'
+                    : 'bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-600'"
                 >
-                  <CheckSquare v-if="isGroupAllSelected(perms)" class="w-4 h-4 text-[#C8102E]" />
+                  <CheckSquare v-if="isGroupAllSelected(perms)" class="w-4 h-4 text-[#C8102E] dark:text-red-400" />
                   <Square v-else class="w-4 h-4 text-slate-400" />
                   <span>{{ isGroupAllSelected(perms) ? 'Akses Aktif' : 'Beri Akses' }}</span>
                 </button>
               </div>
 
               <!-- Permission checkboxes inside this group -->
-              <div class="p-3 grid grid-cols-1 sm:grid-cols-2 gap-2 bg-slate-50/30">
+              <div class="p-3 grid grid-cols-1 sm:grid-cols-2 gap-2 bg-slate-50/30 dark:bg-slate-900/40">
                 <label 
                   v-for="p in perms" 
                   :key="p.id"
                   class="flex items-start gap-2.5 p-2 rounded-lg bg-white dark:bg-slate-800 border cursor-pointer select-none transition-all shadow-2xs"
                   :class="selectedPermissionIds.includes(p.id) 
-                    ? 'border-[#C8102E]/40 bg-red-50/20 ring-1 ring-[#C8102E]/20' 
+                    ? 'border-[#C8102E]/40 bg-red-50/20 dark:bg-red-950/25 ring-1 ring-[#C8102E]/20' 
                     : 'border-slate-200/70 dark:border-slate-700 hover:border-slate-300 dark:hover:border-slate-600 hover:bg-slate-50 dark:hover:bg-slate-750'"
                 >
                   <input 
@@ -560,16 +560,16 @@ onMounted(() => {
       </form>
 
       <!-- Modal Footer Actions (Fixed at bottom) -->
-      <div class="p-4 px-6 bg-slate-50/90 border-t border-slate-100 flex items-center justify-between gap-3 shrink-0">
-        <div class="text-xs text-slate-500 hidden sm:block">
-          <span class="font-semibold text-slate-800">{{ selectedPermissionIds.length }}</span> izin halaman dipilih untuk peran ini.
+      <div class="p-4 px-6 bg-slate-50/90 dark:bg-slate-850 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-3 shrink-0">
+        <div class="text-xs text-slate-500 dark:text-slate-400 hidden sm:block">
+          <span class="font-semibold text-slate-800 dark:text-white">{{ selectedPermissionIds.length }}</span> izin halaman dipilih untuk peran ini.
         </div>
 
         <div class="flex items-center gap-3 ml-auto">
           <button 
             type="button"
             @click="emit('close')"
-            class="px-4 py-2.5 rounded-lg border border-slate-200 text-slate-600 hover:bg-slate-100 text-xs font-semibold transition-colors cursor-pointer"
+            class="px-4 py-2.5 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 text-xs font-semibold transition-colors cursor-pointer"
           >
             Batal
           </button>

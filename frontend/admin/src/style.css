@@ -243,6 +243,68 @@
 .dark-mode .p-card {
   border-color: #1e293b;
   background-color: #0f172a;
+  box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.35);
+}
+
+.dark .p-dialog,
+.dark-mode .p-dialog {
+  border: 1px solid #1e293b;
+  background-color: #0f172a;
+  box-shadow: 0 24px 48px -12px rgb(0 0 0 / 0.65);
+}
+
+.dark .p-dialog-header,
+.dark-mode .p-dialog-header {
+  background-color: #162032;
+  border-bottom: 1px solid #1e293b;
+}
+
+.dark .p-dialog-footer,
+.dark-mode .p-dialog-footer {
+  background-color: #162032;
+  border-top: 1px solid #1e293b;
+}
+
+.dark .p-tabs,
+.dark .p-tablist-tab-list,
+.dark-mode .p-tabs,
+.dark-mode .p-tablist-tab-list {
+  background-color: #0f172a;
+  border-color: #1e293b;
+}
+
+.dark .p-datatable-header-cell,
+.dark-mode .p-datatable-header-cell {
+  background-color: #162032 !important;
+  border-color: #1e293b !important;
+  color: #94a3b8 !important;
+}
+
+.dark .p-datatable-tbody > tr,
+.dark-mode .p-datatable-tbody > tr {
+  background-color: #0f172a;
+  border-color: #1e293b;
+}
+
+.dark .p-datatable.p-datatable-striped .p-datatable-tbody > tr.p-row-odd,
+.dark-mode .p-datatable.p-datatable-striped .p-datatable-tbody > tr.p-row-odd {
+  background-color: #131c2e;
+}
+
+.dark .p-datatable-tbody > tr > td,
+.dark-mode .p-datatable-tbody > tr > td {
+  border-color: #1e293b !important;
+}
+
+.dark .p-menu,
+.dark .p-popover,
+.dark .p-select-overlay,
+.dark-mode .p-menu,
+.dark-mode .p-popover,
+.dark-mode .p-select-overlay {
+  background-color: #0f172a;
+  border-color: #334155;
+  box-shadow: 0 16px 32px -8px rgb(0 0 0 / 0.6);
 }
 
 @layer base {

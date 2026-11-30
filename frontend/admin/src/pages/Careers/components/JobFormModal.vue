@@ -263,14 +263,14 @@ async function handleSubmit() {
       <!-- Header -->
       <div class="px-6 py-4 border-b border-gray-200 dark:border-slate-800 bg-gray-50 dark:bg-slate-850 flex items-center justify-between">
         <div class="flex items-center space-x-2.5">
-          <div class="w-8 h-8 rounded-lg bg-red-100 text-red-600 flex items-center justify-center font-semibold">
+          <div class="w-8 h-8 rounded-lg bg-red-100 dark:bg-red-950/60 text-red-600 dark:text-red-400 flex items-center justify-center font-semibold">
             <Briefcase class="w-4 h-4" />
           </div>
           <div>
             <h3 class="font-semibold text-gray-900 dark:text-white text-base">
               {{ jobToEdit ? 'Edit Lowongan Kerja' : 'Posting Lowongan Kerja Baru' }}
             </h3>
-            <p class="text-xs text-gray-500">
+            <p class="text-xs text-gray-500 dark:text-slate-400">
               Isi data posisi lowongan kerja standar PT Kencana Maju Bersama
             </p>
           </div>
@@ -285,27 +285,27 @@ async function handleSubmit() {
 
       <!-- Body / Form -->
       <form @submit.prevent="handleSubmit" class="flex-1 overflow-y-auto p-6 space-y-6 text-xs">
-        <div v-if="errorMessage" class="p-3 bg-red-50 border border-red-200 rounded-lg text-red-700 text-xs font-medium">
+        <div v-if="errorMessage" class="p-3 bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-900/60 rounded-lg text-red-700 dark:text-red-300 text-xs font-medium">
           {{ errorMessage }}
         </div>
 
         <!-- Section 1: Informasi Dasar -->
         <div class="space-y-4">
-          <div class="flex items-center space-x-2 pb-2 border-b border-gray-100">
+          <div class="flex items-center space-x-2 pb-2 border-b border-gray-100 dark:border-slate-800">
             <span class="w-2 h-2 rounded-full bg-red-600"></span>
-            <span class="font-semibold text-gray-800 uppercase tracking-wider text-[11px]">1. Informasi Posisi & Penempatan</span>
+            <span class="font-semibold text-gray-800 dark:text-slate-200 uppercase tracking-wider text-[11px]">1. Informasi Posisi & Penempatan</span>
           </div>
 
           <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
             <!-- Title -->
             <div class="md:col-span-2">
-              <label class="block font-semibold text-gray-700 mb-1">Judul Posisi Lowongan <span class="text-red-600">*</span></label>
+              <label class="block font-semibold text-gray-700 dark:text-slate-300 mb-1">Judul Posisi Lowongan <span class="text-red-600">*</span></label>
               <input 
                 v-model="form.title"
                 type="text"
                 placeholder="Contoh: BRANCH MANAGER AREA GORONTALO"
                 required
-                class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-red-500 focus:border-red-500 outline-none text-xs font-semibold"
+                class="w-full px-3 py-2 border border-gray-300 dark:border-slate-700 rounded-lg bg-white dark:bg-slate-800 text-gray-900 dark:text-slate-100 placeholder-gray-400 dark:placeholder-slate-500 focus:ring-2 focus:ring-red-500 focus:border-red-500 outline-none text-xs font-semibold"
               />
             </div>
 
@@ -344,54 +344,54 @@ async function handleSubmit() {
 
             <!-- Salary Range -->
             <div>
-              <label class="block font-semibold text-gray-700 mb-1">Kisaran Gaji (Opsional)</label>
+              <label class="block font-semibold text-gray-700 dark:text-slate-300 mb-1">Kisaran Gaji (Opsional)</label>
               <input 
                 v-model="form.salary_range"
                 type="text"
                 placeholder="Contoh: Kompetitif / 6 - 9 Juta"
-                class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-red-500 outline-none text-xs"
+                class="w-full px-3 py-2 border border-gray-300 dark:border-slate-700 rounded-lg bg-white dark:bg-slate-800 text-gray-900 dark:text-slate-100 placeholder-gray-400 dark:placeholder-slate-500 focus:ring-2 focus:ring-red-500 outline-none text-xs"
               />
             </div>
 
             <!-- Education -->
             <div>
-              <label class="block font-semibold text-gray-700 mb-1">Pendidikan Minimal</label>
+              <label class="block font-semibold text-gray-700 dark:text-slate-300 mb-1">Pendidikan Minimal</label>
               <input 
                 v-model="form.education_level"
                 type="text"
                 placeholder="Contoh: S1 Semua Jurusan / D3 / SMK"
-                class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-red-500 outline-none text-xs"
+                class="w-full px-3 py-2 border border-gray-300 dark:border-slate-700 rounded-lg bg-white dark:bg-slate-800 text-gray-900 dark:text-slate-100 placeholder-gray-400 dark:placeholder-slate-500 focus:ring-2 focus:ring-red-500 outline-none text-xs"
               />
             </div>
 
             <!-- Experience -->
             <div>
-              <label class="block font-semibold text-gray-700 mb-1">Pengalaman Minimal</label>
+              <label class="block font-semibold text-gray-700 dark:text-slate-300 mb-1">Pengalaman Minimal</label>
               <input 
                 v-model="form.experience_level"
                 type="text"
                 placeholder="Contoh: Minimal 3-5 Tahun / Fresh Graduate"
-                class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-red-500 outline-none text-xs"
+                class="w-full px-3 py-2 border border-gray-300 dark:border-slate-700 rounded-lg bg-white dark:bg-slate-800 text-gray-900 dark:text-slate-100 placeholder-gray-400 dark:placeholder-slate-500 focus:ring-2 focus:ring-red-500 outline-none text-xs"
               />
             </div>
 
             <!-- Deadline -->
             <div>
-              <label class="block font-semibold text-gray-700 mb-1">Batas Akhir Lamaran (Expired Date)</label>
+              <label class="block font-semibold text-gray-700 dark:text-slate-300 mb-1">Batas Akhir Lamaran (Expired Date)</label>
               <input 
                 v-model="form.deadline"
                 type="date"
-                class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-red-500 outline-none text-xs"
+                class="w-full px-3 py-2 border border-gray-300 dark:border-slate-700 rounded-lg bg-white dark:bg-slate-800 text-gray-900 dark:text-slate-100 focus:ring-2 focus:ring-red-500 outline-none text-xs"
               />
-              <span class="text-[10px] text-gray-400">Setelah tanggal ini, lowongan otomatis ditutup.</span>
+              <span class="text-[10px] text-gray-400 dark:text-slate-500">Setelah tanggal ini, lowongan otomatis ditutup.</span>
             </div>
 
             <!-- Status -->
             <div>
-              <label class="block font-semibold text-gray-700 mb-1">Status Publikasi</label>
+              <label class="block font-semibold text-gray-700 dark:text-slate-300 mb-1">Status Publikasi</label>
               <select 
                 v-model="form.status"
-                class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-red-500 outline-none text-xs bg-white font-medium"
+                class="w-full px-3 py-2 border border-gray-300 dark:border-slate-700 rounded-lg focus:ring-2 focus:ring-red-500 outline-none text-xs bg-white dark:bg-slate-800 text-gray-900 dark:text-slate-100 font-medium"
               >
                 <option value="open">🟢 Open / Published (Tayang)</option>
                 <option value="draft">🟡 Draft (Belum Tayang)</option>
@@ -403,12 +403,12 @@ async function handleSubmit() {
 
         <!-- Section 2: Ringkasan & Deskripsi -->
         <div class="space-y-3">
-          <div class="flex items-center justify-between pb-2 border-b border-gray-100">
+          <div class="flex items-center justify-between pb-2 border-b border-gray-100 dark:border-slate-800">
             <div class="flex items-center space-x-2">
               <span class="w-2 h-2 rounded-full bg-red-600"></span>
-              <span class="font-semibold text-gray-800 uppercase tracking-wider text-[11px]">2. Ringkasan & Gambaran Pekerjaan</span>
+              <span class="font-semibold text-gray-800 dark:text-slate-200 uppercase tracking-wider text-[11px]">2. Ringkasan & Gambaran Pekerjaan</span>
             </div>
-            <span class="text-[11px] text-gray-400">Mendukung format tebal, miring, garis bawah, list, dan heading.</span>
+            <span class="text-[11px] text-gray-400 dark:text-slate-500">Mendukung format tebal, miring, garis bawah, list, dan heading.</span>
           </div>
 
           <div>
@@ -421,12 +421,12 @@ async function handleSubmit() {
 
         <!-- Section 3: Kualifikasi & Persyaratan (Requirements) -->
         <div class="space-y-3">
-          <div class="flex items-center justify-between pb-2 border-b border-gray-100">
+          <div class="flex items-center justify-between pb-2 border-b border-gray-100 dark:border-slate-800">
             <div class="flex items-center space-x-2">
               <span class="w-2 h-2 rounded-full bg-red-600"></span>
-              <span class="font-semibold text-gray-800 uppercase tracking-wider text-[11px]">3. Kualifikasi & Persyaratan</span>
+              <span class="font-semibold text-gray-800 dark:text-slate-200 uppercase tracking-wider text-[11px]">3. Kualifikasi & Persyaratan</span>
             </div>
-            <span class="text-[11px] text-gray-400">{{ form.requirements.length }} butir</span>
+            <span class="text-[11px] text-gray-400 dark:text-slate-500">{{ form.requirements.length }} butir</span>
           </div>
 
           <div class="flex space-x-2">
@@ -435,12 +435,12 @@ async function handleSubmit() {
               @keydown.enter.prevent="addRequirement"
               type="text"
               placeholder="Ketik kualifikasi lalu tekan Enter atau tombol Tambah..."
-              class="flex-1 px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-red-500 outline-none text-xs"
+              class="flex-1 px-3 py-2 border border-gray-300 dark:border-slate-700 rounded-lg bg-white dark:bg-slate-800 text-gray-900 dark:text-slate-100 placeholder-gray-400 dark:placeholder-slate-500 focus:ring-2 focus:ring-red-500 outline-none text-xs"
             />
             <button 
               type="button"
               @click="addRequirement"
-              class="px-3 py-2 bg-gray-100 hover:bg-gray-200 text-gray-700 font-semibold rounded-lg flex items-center space-x-1 cursor-pointer"
+              class="px-3 py-2 bg-gray-100 dark:bg-slate-800 hover:bg-gray-200 dark:hover:bg-slate-700 text-gray-700 dark:text-slate-200 font-semibold rounded-lg border border-transparent dark:border-slate-700 flex items-center space-x-1 cursor-pointer transition-colors"
             >
               <Plus class="w-3.5 h-3.5" />
               <span>Tambah</span>
@@ -451,13 +451,13 @@ async function handleSubmit() {
             <li 
               v-for="(req, idx) in form.requirements" 
               :key="idx"
-              class="flex items-center justify-between p-2 rounded-lg bg-gray-50 border border-gray-200 text-xs"
+              class="flex items-center justify-between p-2 rounded-lg bg-gray-50 dark:bg-slate-800/70 border border-gray-200 dark:border-slate-700 text-xs"
             >
-              <span class="text-gray-700 flex-1 pr-2">• {{ req }}</span>
+              <span class="text-gray-700 dark:text-slate-200 flex-1 pr-2">• {{ req }}</span>
               <button 
                 type="button" 
                 @click="removeRequirement(idx)"
-                class="text-gray-400 hover:text-red-600 p-1 rounded transition-colors cursor-pointer"
+                class="text-gray-400 hover:text-red-600 dark:hover:text-red-400 p-1 rounded transition-colors cursor-pointer"
               >
                 <Trash2 class="w-3.5 h-3.5" />
               </button>
@@ -467,12 +467,12 @@ async function handleSubmit() {
 
         <!-- Section 4: Tanggung Jawab Utama (Responsibilities) -->
         <div class="space-y-3">
-          <div class="flex items-center justify-between pb-2 border-b border-gray-100">
+          <div class="flex items-center justify-between pb-2 border-b border-gray-100 dark:border-slate-800">
             <div class="flex items-center space-x-2">
               <span class="w-2 h-2 rounded-full bg-red-600"></span>
-              <span class="font-semibold text-gray-800 uppercase tracking-wider text-[11px]">4. Tanggung Jawab Utama</span>
+              <span class="font-semibold text-gray-800 dark:text-slate-200 uppercase tracking-wider text-[11px]">4. Tanggung Jawab Utama</span>
             </div>
-            <span class="text-[11px] text-gray-400">{{ form.responsibilities.length }} butir</span>
+            <span class="text-[11px] text-gray-400 dark:text-slate-500">{{ form.responsibilities.length }} butir</span>
           </div>
 
           <div class="flex space-x-2">
@@ -481,12 +481,12 @@ async function handleSubmit() {
               @keydown.enter.prevent="addResponsibility"
               type="text"
               placeholder="Ketik tanggung jawab lalu tekan Enter atau tombol Tambah..."
-              class="flex-1 px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-red-500 outline-none text-xs"
+              class="flex-1 px-3 py-2 border border-gray-300 dark:border-slate-700 rounded-lg bg-white dark:bg-slate-800 text-gray-900 dark:text-slate-100 placeholder-gray-400 dark:placeholder-slate-500 focus:ring-2 focus:ring-red-500 outline-none text-xs"
             />
             <button 
               type="button"
               @click="addResponsibility"
-              class="px-3 py-2 bg-gray-100 hover:bg-gray-200 text-gray-700 font-semibold rounded-lg flex items-center space-x-1 cursor-pointer"
+              class="px-3 py-2 bg-gray-100 dark:bg-slate-800 hover:bg-gray-200 dark:hover:bg-slate-700 text-gray-700 dark:text-slate-200 font-semibold rounded-lg border border-transparent dark:border-slate-700 flex items-center space-x-1 cursor-pointer transition-colors"
             >
               <Plus class="w-3.5 h-3.5" />
               <span>Tambah</span>
@@ -497,13 +497,13 @@ async function handleSubmit() {
             <li 
               v-for="(resp, idx) in form.responsibilities" 
               :key="idx"
-              class="flex items-center justify-between p-2 rounded-lg bg-gray-50 border border-gray-200 text-xs"
+              class="flex items-center justify-between p-2 rounded-lg bg-gray-50 dark:bg-slate-800/70 border border-gray-200 dark:border-slate-700 text-xs"
             >
-              <span class="text-gray-700 flex-1 pr-2">• {{ resp }}</span>
+              <span class="text-gray-700 dark:text-slate-200 flex-1 pr-2">• {{ resp }}</span>
               <button 
                 type="button" 
                 @click="removeResponsibility(idx)"
-                class="text-gray-400 hover:text-red-600 p-1 rounded transition-colors cursor-pointer"
+                class="text-gray-400 hover:text-red-600 dark:hover:text-red-400 p-1 rounded transition-colors cursor-pointer"
               >
                 <Trash2 class="w-3.5 h-3.5" />
               </button>
@@ -513,12 +513,12 @@ async function handleSubmit() {
 
         <!-- Section 5: Fasilitas & Benefit -->
         <div class="space-y-3">
-          <div class="flex items-center justify-between pb-2 border-b border-gray-100">
+          <div class="flex items-center justify-between pb-2 border-b border-gray-100 dark:border-slate-800">
             <div class="flex items-center space-x-2">
               <span class="w-2 h-2 rounded-full bg-red-600"></span>
-              <span class="font-semibold text-gray-800 uppercase tracking-wider text-[11px]">5. Fasilitas & Tunjangan (Benefits)</span>
+              <span class="font-semibold text-gray-800 dark:text-slate-200 uppercase tracking-wider text-[11px]">5. Fasilitas & Tunjangan (Benefits)</span>
             </div>
-            <span class="text-[11px] text-gray-400">{{ form.benefits.length }} butir</span>
+            <span class="text-[11px] text-gray-400 dark:text-slate-500">{{ form.benefits.length }} butir</span>
           </div>
 
           <div class="flex space-x-2">
@@ -527,12 +527,12 @@ async function handleSubmit() {
               @keydown.enter.prevent="addBenefit"
               type="text"
               placeholder="Contoh: BPJS Kesehatan & Ketenagakerjaan..."
-              class="flex-1 px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-red-500 outline-none text-xs"
+              class="flex-1 px-3 py-2 border border-gray-300 dark:border-slate-700 rounded-lg bg-white dark:bg-slate-800 text-gray-900 dark:text-slate-100 placeholder-gray-400 dark:placeholder-slate-500 focus:ring-2 focus:ring-red-500 outline-none text-xs"
             />
             <button 
               type="button"
               @click="addBenefit"
-              class="px-3 py-2 bg-gray-100 hover:bg-gray-200 text-gray-700 font-semibold rounded-lg flex items-center space-x-1 cursor-pointer"
+              class="px-3 py-2 bg-gray-100 dark:bg-slate-800 hover:bg-gray-200 dark:hover:bg-slate-700 text-gray-700 dark:text-slate-200 font-semibold rounded-lg border border-transparent dark:border-slate-700 flex items-center space-x-1 cursor-pointer transition-colors"
             >
               <Plus class="w-3.5 h-3.5" />
               <span>Tambah</span>
@@ -543,13 +543,13 @@ async function handleSubmit() {
             <li 
               v-for="(ben, idx) in form.benefits" 
               :key="idx"
-              class="flex items-center justify-between p-2 rounded-lg bg-gray-50 border border-gray-200 text-xs"
+              class="flex items-center justify-between p-2 rounded-lg bg-gray-50 dark:bg-slate-800/70 border border-gray-200 dark:border-slate-700 text-xs"
             >
-              <span class="text-gray-700 flex-1 pr-2">✓ {{ ben }}</span>
+              <span class="text-gray-700 dark:text-slate-200 flex-1 pr-2">✓ {{ ben }}</span>
               <button 
                 type="button" 
                 @click="removeBenefit(idx)"
-                class="text-gray-400 hover:text-red-600 p-1 rounded transition-colors cursor-pointer"
+                class="text-gray-400 hover:text-red-600 dark:hover:text-red-400 p-1 rounded transition-colors cursor-pointer"
               >
                 <Trash2 class="w-3.5 h-3.5" />
               </button>

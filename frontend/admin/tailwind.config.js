@@ -8,6 +8,14 @@ export default {
   theme: {
     extend: {
       colors: {
+        slate: {
+          750: '#253349',
+          850: '#162032',
+        },
+        gray: {
+          750: '#2d3748',
+          850: '#18202c',
+        },
         kencana: {
           red: '#E30613',
           darkred: '#C90510',
@@ -77,6 +85,19 @@ export default {
       boxShadow: {
         '2xs': '0 1px 2px 0 rgb(0 0 0 / 0.03)',
         'xs': '0 1px 2px 0 rgb(0 0 0 / 0.05)',
+      },
+      backdropBlur: {
+        'xs': '2px',
+      },
+      borderRadius: {
+        'xs': '0.125rem',
+      },
+      zIndex: {
+        '60': '60',
+        '70': '70',
+        '80': '80',
+        '90': '90',
+        '100': '100',
       }
     },
   },
