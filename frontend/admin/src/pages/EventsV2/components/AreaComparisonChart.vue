@@ -9,8 +9,11 @@ import {
   Tooltip,
   Legend,
 } from 'chart.js'
+import { useTheme } from '../../../composables/useTheme'
 
 Chart.register(BarController, BarElement, CategoryScale, LinearScale, Tooltip, Legend)
+
+const { isDark } = useTheme()
 
 const props = defineProps<{
   baratData: {
@@ -36,6 +39,8 @@ function renderChart() {
     chartInstance.destroy()
   }
 
+  const dark = isDark.value
+
   chartInstance = new Chart(canvasRef.value, {
     type: 'bar',
     data: {
@@ -49,7 +54,7 @@ function renderChart() {
             props.baratData.leads,
             props.baratData.orders30d,
           ],
-          backgroundColor: '#1E293B',
+          backgroundColor: dark ? '#38bdf8' : '#1E293B',
           borderRadius: 4,
           barPercentage: 0.72,
           categoryPercentage: 0.65,
@@ -62,7 +67,7 @@ function renderChart() {
             props.timurData.leads,
             props.timurData.orders30d,
           ],
-          backgroundColor: '#C8102E',
+          backgroundColor: dark ? '#ef4444' : '#C8102E',
           borderRadius: 4,
           barPercentage: 0.72,
           categoryPercentage: 0.65,
@@ -79,7 +84,7 @@ function renderChart() {
             boxWidth: 12,
             boxHeight: 12,
             padding: 16,
-            color: '#263445',
+            color: dark ? '#cbd5e1' : '#263445',
             font: {
               family: 'Figtree, sans-serif',
               size: 11,
@@ -88,7 +93,11 @@ function renderChart() {
           },
         },
         tooltip: {
-          backgroundColor: '#203B5B',
+          backgroundColor: dark ? '#1e293b' : '#203B5B',
+          borderColor: dark ? '#334155' : 'transparent',
+          borderWidth: dark ? 1 : 0,
+          titleColor: '#f8fafc',
+          bodyColor: '#e2e8f0',
           titleFont: { family: 'Figtree, sans-serif', size: 12, weight: 700 },
           bodyFont: { family: 'Figtree, sans-serif', size: 11 },
           padding: 10,
@@ -98,18 +107,18 @@ function renderChart() {
       scales: {
         x: {
           grid: { display: false },
-          border: { color: '#E0E5EB' },
+          border: { color: dark ? 'rgba(148, 163, 184, 0.16)' : '#E0E5EB' },
           ticks: {
-            color: '#64748B',
+            color: dark ? '#94a3b8' : '#64748B',
             font: { family: 'Figtree, sans-serif', size: 11, weight: 600 },
           },
         },
         y: {
           beginAtZero: true,
-          grid: { color: '#E0E5EB' },
+          grid: { color: dark ? 'rgba(148, 163, 184, 0.16)' : '#E0E5EB' },
           border: { display: false },
           ticks: {
-            color: '#64748B',
+            color: dark ? '#94a3b8' : '#64748B',
             font: { family: 'Figtree, sans-serif', size: 11 },
           },
         },
@@ -118,7 +127,7 @@ function renderChart() {
   })
 }
 
-watch(() => [props.baratData, props.timurData], renderChart, { deep: true })
+watch(() => [props.baratData, props.timurData, isDark.value], renderChart, { deep: true })
 onMounted(renderChart)
 onBeforeUnmount(() => {
   if (chartInstance) chartInstance.destroy()

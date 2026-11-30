@@ -5,6 +5,9 @@ import Card from 'primevue/card'
 import Chart from 'primevue/chart'
 import Tag from 'primevue/tag'
 import Button from 'primevue/button'
+import { useTheme } from '../../../composables/useTheme'
+
+const { isDark } = useTheme()
 
 const props = defineProps<{
   counts: {
@@ -43,7 +46,9 @@ const funnelChartData = computed(() => {
       {
         label: 'Jumlah Pelamar',
         data: [pending, reviewed, interview, offering, accepted],
-        backgroundColor: ['#1E293B', '#334155', '#475569', '#64748B', '#0F766E'],
+        backgroundColor: isDark.value
+          ? ['#38bdf8', '#818cf8', '#f59e0b', '#fb7185', '#10b981']
+          : ['#1E293B', '#334155', '#475569', '#64748B', '#0F766E'],
         borderRadius: 4,
         maxBarThickness: 24
       }
@@ -51,24 +56,36 @@ const funnelChartData = computed(() => {
   }
 })
 
-const funnelChartOptions = {
-  indexAxis: 'y',
-  responsive: true,
-  maintainAspectRatio: false,
-  plugins: {
-    legend: { display: false }
-  },
-  scales: {
-    x: {
-      grid: { color: 'rgba(148, 163, 184, 0.18)' },
-      ticks: { font: { size: 10 } }
+const funnelChartOptions = computed(() => {
+  const dark = isDark.value
+  return {
+    indexAxis: 'y',
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: {
+      legend: { display: false },
+      tooltip: {
+        backgroundColor: dark ? '#1e293b' : '#0f172a',
+        borderColor: dark ? '#334155' : 'transparent',
+        borderWidth: dark ? 1 : 0,
+        titleColor: '#f8fafc',
+        bodyColor: '#e2e8f0',
+        padding: 10,
+        cornerRadius: 6
+      }
     },
-    y: {
-      grid: { display: false },
-      ticks: { font: { size: 11, weight: '600' } }
+    scales: {
+      x: {
+        grid: { color: dark ? 'rgba(148, 163, 184, 0.14)' : 'rgba(148, 163, 184, 0.18)' },
+        ticks: { color: dark ? '#94a3b8' : '#64748b', font: { size: 10 } }
+      },
+      y: {
+        grid: { display: false },
+        ticks: { color: dark ? '#cbd5e1' : '#334155', font: { size: 11, weight: '600' } }
+      }
     }
   }
-}
+})
 
 const jobsChartData = computed(() => {
   const jobs = props.topJobs && props.topJobs.length > 0
@@ -87,7 +104,7 @@ const jobsChartData = computed(() => {
       {
         label: 'Total Peminat',
         data: jobs.map(j => j.applicants_count),
-        backgroundColor: '#C8102E',
+        backgroundColor: isDark.value ? '#ef4444' : '#C8102E',
         borderRadius: 4,
         maxBarThickness: 24
       }
@@ -95,24 +112,36 @@ const jobsChartData = computed(() => {
   }
 })
 
-const jobsChartOptions = {
-  responsive: true,
-  maintainAspectRatio: false,
-  plugins: {
-    legend: { display: false }
-  },
-  scales: {
-    x: {
-      grid: { display: false },
-      ticks: { font: { size: 10 } }
+const jobsChartOptions = computed(() => {
+  const dark = isDark.value
+  return {
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: {
+      legend: { display: false },
+      tooltip: {
+        backgroundColor: dark ? '#1e293b' : '#0f172a',
+        borderColor: dark ? '#334155' : 'transparent',
+        borderWidth: dark ? 1 : 0,
+        titleColor: '#f8fafc',
+        bodyColor: '#e2e8f0',
+        padding: 10,
+        cornerRadius: 6
+      }
     },
-    y: {
-      beginAtZero: true,
-      grid: { color: 'rgba(148, 163, 184, 0.18)' },
-      ticks: { font: { size: 10 } }
+    scales: {
+      x: {
+        grid: { display: false },
+        ticks: { color: dark ? '#94a3b8' : '#64748b', font: { size: 10 } }
+      },
+      y: {
+        beginAtZero: true,
+        grid: { color: dark ? 'rgba(148, 163, 184, 0.14)' : 'rgba(148, 163, 184, 0.18)' },
+        ticks: { color: dark ? '#94a3b8' : '#64748b', font: { size: 10 } }
+      }
     }
   }
-}
+})
 </script>
 
 <template>

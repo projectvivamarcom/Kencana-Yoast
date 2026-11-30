@@ -15,9 +15,11 @@ import Skeleton from 'primevue/skeleton'
 import { socmedApi } from '../../services/socmedApi'
 import { useAuthStore } from '../../stores/authStore'
 import PageHeader from '../../components/common/PageHeader.vue'
+import { useTheme } from '../../composables/useTheme'
 
 const router = useRouter()
 const authStore = useAuthStore()
+const { isDark } = useTheme()
 
 const loading = ref(true)
 const selectedMonth = ref(new Date().toISOString().substring(0, 7))
@@ -71,6 +73,7 @@ const grandTotalPlatformViews = computed(() => {
 })
 
 const trendChartData = computed(() => {
+  const dark = isDark.value
   const vt = stats.value.views_trend
   if (!vt?.labels?.length) return null
   return {
@@ -79,8 +82,8 @@ const trendChartData = computed(() => {
       {
         label: vt.current_month_name || 'Bulan Ini',
         data: vt.current_month,
-        borderColor: '#C8102E',
-        backgroundColor: 'rgba(200, 16, 46, 0.1)',
+        borderColor: dark ? '#ef4444' : '#C8102E',
+        backgroundColor: dark ? 'rgba(239, 68, 68, 0.16)' : 'rgba(200, 16, 46, 0.1)',
         borderWidth: 2,
         tension: 0.3,
         fill: true,
@@ -91,7 +94,7 @@ const trendChartData = computed(() => {
       {
         label: vt.last_month_name || 'Bulan Lalu',
         data: vt.last_month,
-        borderColor: '#94A3B8',
+        borderColor: dark ? '#38bdf8' : '#94A3B8',
         borderWidth: 1.5,
         borderDash: [4, 4],
         tension: 0.3,
@@ -103,44 +106,61 @@ const trendChartData = computed(() => {
   }
 })
 
-const trendChartOptions = {
-  responsive: true,
-  maintainAspectRatio: false,
-  interaction: { mode: 'index', intersect: false },
-  plugins: {
-    legend: { display: false },
-    tooltip: { backgroundColor: '#0f172a', padding: 10, cornerRadius: 6 }
-  },
-  scales: {
-    x: { grid: { display: false }, ticks: { font: { size: 10 }, color: '#94A3B8' } },
-    y: {
-      beginAtZero: true,
-      grid: { color: 'rgba(148, 163, 184, 0.18)' },
-      ticks: {
-        font: { size: 10 },
-        color: '#94A3B8',
-        callback: (val: any) => {
-          const num = Number(val)
-          if (num >= 1000000) return (num / 1000000).toFixed(1) + 'M'
-          if (num >= 1000) return (num / 1000).toFixed(0) + 'k'
-          return num
+const trendChartOptions = computed(() => {
+  const dark = isDark.value
+  return {
+    responsive: true,
+    maintainAspectRatio: false,
+    interaction: { mode: 'index', intersect: false },
+    plugins: {
+      legend: { display: false },
+      tooltip: {
+        backgroundColor: dark ? '#1e293b' : '#0f172a',
+        borderColor: dark ? '#334155' : 'transparent',
+        borderWidth: dark ? 1 : 0,
+        titleColor: '#f8fafc',
+        bodyColor: '#e2e8f0',
+        padding: 10,
+        cornerRadius: 6
+      }
+    },
+    scales: {
+      x: { grid: { display: false }, ticks: { font: { size: 10 }, color: dark ? '#94a3b8' : '#64748b' } },
+      y: {
+        beginAtZero: true,
+        grid: { color: dark ? 'rgba(148, 163, 184, 0.14)' : 'rgba(148, 163, 184, 0.18)' },
+        ticks: {
+          font: { size: 10 },
+          color: dark ? '#94a3b8' : '#64748b',
+          callback: (val: any) => {
+            const num = Number(val)
+            if (num >= 1000000) return (num / 1000000).toFixed(1) + 'M'
+            if (num >= 1000) return (num / 1000).toFixed(0) + 'k'
+            return num
+          }
         }
       }
     }
   }
-}
+})
 
-const platformPalette = ['#1E293B', '#C8102E', '#64748B', '#94A3B8', '#CBD5E1']
+const platformPalette = computed(() =>
+  isDark.value
+    ? ['#e2e8f0', '#ef4444', '#38bdf8', '#f59e0b', '#64748b']
+    : ['#1E293B', '#C8102E', '#64748B', '#94A3B8', '#CBD5E1']
+)
 
 const platformChartData = computed(() => {
   const dist = stats.value.platform_distribution
   if (!dist?.length) return null
+  const palette = platformPalette.value
   return {
     labels: dist.map((p: any) => p.name),
     datasets: [
       {
         data: dist.map((p: any) => p.views),
-        backgroundColor: dist.map((_: any, idx: number) => platformPalette[idx % platformPalette.length]),
+        backgroundColor: dist.map((_: any, idx: number) => palette[idx % palette.length]),
+        borderColor: isDark.value ? '#0f172a' : '#ffffff',
         borderWidth: 2,
         hoverOffset: 4
       }
@@ -148,14 +168,26 @@ const platformChartData = computed(() => {
   }
 })
 
-const platformChartOptions = {
-  responsive: true,
-  maintainAspectRatio: false,
-  cutout: '72%',
-  plugins: {
-    legend: { display: false }
+const platformChartOptions = computed(() => {
+  const dark = isDark.value
+  return {
+    responsive: true,
+    maintainAspectRatio: false,
+    cutout: '72%',
+    plugins: {
+      legend: { display: false },
+      tooltip: {
+        backgroundColor: dark ? '#1e293b' : '#0f172a',
+        borderColor: dark ? '#334155' : 'transparent',
+        borderWidth: dark ? 1 : 0,
+        titleColor: '#f8fafc',
+        bodyColor: '#e2e8f0',
+        padding: 10,
+        cornerRadius: 6
+      }
+    }
   }
-}
+})
 
 async function loadData() {
   loading.value = true

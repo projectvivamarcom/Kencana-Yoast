@@ -534,7 +534,7 @@ watch(jobs, (newJobs) => {
         type="button"
         @click="switchTab('overview')"
         class="pb-3 px-4 text-xs font-semibold border-b-2 transition-all cursor-pointer flex items-center space-x-2"
-        :class="activeTab === 'overview' ? 'border-red-600 text-red-600' : 'border-transparent text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100'"
+        :class="activeTab === 'overview' ? 'border-red-600 dark:border-red-500 text-red-600 dark:text-red-400' : 'border-transparent text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100'"
       >
         <span>Ringkasan &amp; Analisis</span>
       </button>
@@ -544,7 +544,7 @@ watch(jobs, (newJobs) => {
         type="button"
         @click="switchTab('jobs')"
         class="pb-3 px-4 text-xs font-semibold border-b-2 transition-all cursor-pointer flex items-center space-x-2"
-        :class="activeTab === 'jobs' ? 'border-red-600 text-red-600' : 'border-transparent text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100'"
+        :class="activeTab === 'jobs' ? 'border-red-600 dark:border-red-500 text-red-600 dark:text-red-400' : 'border-transparent text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100'"
       >
         <span>Daftar Lowongan</span>
         <span 
@@ -560,7 +560,7 @@ watch(jobs, (newJobs) => {
         type="button"
         @click="switchTab('applicants')"
         class="pb-3 px-4 text-xs font-semibold border-b-2 transition-all cursor-pointer flex items-center space-x-2"
-        :class="activeTab === 'applicants' ? 'border-red-600 text-red-600' : 'border-transparent text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100'"
+        :class="activeTab === 'applicants' ? 'border-red-600 dark:border-red-500 text-red-600 dark:text-red-400' : 'border-transparent text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100'"
       >
         <span>Daftar Pelamar</span>
         <span 
@@ -572,7 +572,7 @@ watch(jobs, (newJobs) => {
         <!-- Email Unread Badge: jika ada pelamar belum diberi aksi (pending) -->
         <span 
           v-if="(appStats.pending || 0) > 0"
-          class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-amber-500 text-white flex items-center gap-1 shadow-2xs animate-pulse"
+          class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-amber-500 dark:bg-amber-500/20 text-white dark:text-amber-300 border border-transparent dark:border-amber-500/40 flex items-center gap-1 shadow-2xs"
           title="Ada pelamar baru masuk belum diberi aksi"
         >
           <Mail class="w-3 h-3" />

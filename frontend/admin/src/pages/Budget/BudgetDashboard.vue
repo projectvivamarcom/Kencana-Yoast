@@ -24,9 +24,11 @@ import { budgetApi } from '../../services/budgetApi'
 import type { BudgetDashboardData, BudgetProgramDetail } from '../../types/budget'
 import { useAuthStore } from '../../stores/authStore'
 import ExcelJS from 'exceljs'
+import { useTheme } from '../../composables/useTheme'
 
 const router = useRouter()
 const authStore = useAuthStore()
+const { isDark } = useTheme()
 
 const loading = ref(true)
 const selectedYear = ref<number>(new Date().getFullYear())
@@ -275,28 +277,43 @@ function getSerapanSeverity(rate: number): 'danger' | 'warn' | 'success' | 'seco
 }
 
 // ── Palette Warna Corporate (Monochrome Slate + Crimson) ──
-const categoryColors = [
-  '#C8102E',
-  '#1E293B',
-  '#64748B',
-  '#475569',
-  '#94A3B8'
-]
+const categoryColors = computed(() =>
+  isDark.value
+    ? ['#ef4444', '#38bdf8', '#94a3b8', '#f59e0b', '#10b981']
+    : ['#C8102E', '#1E293B', '#64748B', '#475569', '#94A3B8']
+)
 
-const subdivisionColors = [
-  '#C8102E',
-  '#1E293B',
-  '#334155',
-  '#475569',
-  '#64748B',
-  '#94A3B8',
-  '#CBD5E1',
-  '#881337',
-  '#0F766E',
-  '#B45309',
-  '#52525B',
-  '#71717A'
-]
+const subdivisionColors = computed(() =>
+  isDark.value
+    ? [
+        '#ef4444',
+        '#38bdf8',
+        '#818cf8',
+        '#f59e0b',
+        '#10b981',
+        '#cbd5e1',
+        '#fb7185',
+        '#a78bfa',
+        '#2dd4bf',
+        '#fbbf24',
+        '#94a3b8',
+        '#64748b'
+      ]
+    : [
+        '#C8102E',
+        '#1E293B',
+        '#334155',
+        '#475569',
+        '#64748B',
+        '#94A3B8',
+        '#CBD5E1',
+        '#881337',
+        '#0F766E',
+        '#B45309',
+        '#52525B',
+        '#71717A'
+      ]
+)
 
 const rawSubdivisions = computed(() => {
   if (dashboardData.value?.charts?.subdivisions && dashboardData.value.charts.subdivisions.length > 0) {
@@ -340,20 +357,20 @@ const pieChartPayload = computed(() => {
     labels = cats.map(c => `${c.category_id} - ${c.category_name}`)
     data = cats.map(c => c.budget_approved || 0)
     realizations = cats.map(c => c.realization || 0)
-    bgColors = cats.map((_, i) => categoryColors[i % categoryColors.length])
+    bgColors = cats.map((_, i) => categoryColors.value[i % categoryColors.value.length])
   } else {
     const subs = [...rawSubdivisions.value].sort((a, b) => (b.budget_approved || 0) - (a.budget_approved || 0))
     labels = subs.map(s => `${s.subcategory_name} (${s.category_id})`)
     data = subs.map(s => s.budget_approved || 0)
     realizations = subs.map(s => s.realization || 0)
-    bgColors = subs.map((_, i) => subdivisionColors[i % subdivisionColors.length])
+    bgColors = subs.map((_, i) => subdivisionColors.value[i % subdivisionColors.value.length])
   }
 
   if (data.length === 0 || data.every(v => v === 0)) {
     labels = ['Belum ada alokasi']
     data = [1]
     realizations = [0]
-    bgColors = ['#94a3b8']
+    bgColors = [isDark.value ? '#475569' : '#94a3b8']
   }
 
   return {
@@ -364,6 +381,7 @@ const pieChartPayload = computed(() => {
         {
           data,
           backgroundColor: bgColors,
+          borderColor: isDark.value ? '#0f172a' : '#ffffff',
           borderWidth: 2,
           hoverOffset: 10
         }
@@ -372,34 +390,41 @@ const pieChartPayload = computed(() => {
   }
 })
 
-const pieChartOptions = computed(() => ({
-  responsive: true,
-  maintainAspectRatio: false,
-  layout: { padding: 12 },
-  plugins: {
-    legend: { display: false },
-    tooltip: {
-      backgroundColor: '#0f172a',
-      padding: 10,
-      cornerRadius: 8,
-      callbacks: {
-        label: (context: any) => {
-          const val = context.raw as number
-          const total = (context.dataset.data as number[]).reduce((a, b) => a + b, 0)
-          const pct = total > 0 ? ((val / total) * 100).toFixed(1) : '0'
-          return ` Pagu: ${formatCompact(val)} (${pct}%)`
-        },
-        afterLabel: (context: any) => {
-          const real = pieChartPayload.value.realizations[context.dataIndex]
-          if (real !== undefined && real !== null) {
-            return ` Realisasi: ${formatCompact(real)}`
+const pieChartOptions = computed(() => {
+  const dark = isDark.value
+  return {
+    responsive: true,
+    maintainAspectRatio: false,
+    layout: { padding: 12 },
+    plugins: {
+      legend: { display: false },
+      tooltip: {
+        backgroundColor: dark ? '#1e293b' : '#0f172a',
+        borderColor: dark ? '#334155' : 'transparent',
+        borderWidth: dark ? 1 : 0,
+        titleColor: '#f8fafc',
+        bodyColor: '#e2e8f0',
+        padding: 10,
+        cornerRadius: 8,
+        callbacks: {
+          label: (context: any) => {
+            const val = context.raw as number
+            const total = (context.dataset.data as number[]).reduce((a, b) => a + b, 0)
+            const pct = total > 0 ? ((val / total) * 100).toFixed(1) : '0'
+            return ` Pagu: ${formatCompact(val)} (${pct}%)`
+          },
+          afterLabel: (context: any) => {
+            const real = pieChartPayload.value.realizations[context.dataIndex]
+            if (real !== undefined && real !== null) {
+              return ` Realisasi: ${formatCompact(real)}`
+            }
+            return ''
           }
-          return ''
         }
       }
     }
   }
-}))
+})
 
 onMounted(() => {
   fetchDashboard()

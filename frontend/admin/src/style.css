@@ -307,6 +307,50 @@
   box-shadow: 0 16px 32px -8px rgb(0 0 0 / 0.6);
 }
 
+/* Ensure custom elevated slate tokens always render even before Vite config reload */
+.dark .dark\:bg-slate-850,
+.dark-mode .dark\:bg-slate-850 {
+  background-color: #162032 !important;
+}
+.dark .dark\:bg-slate-850\/40,
+.dark-mode .dark\:bg-slate-850\/40 {
+  background-color: rgba(22, 32, 50, 0.4) !important;
+}
+.dark .dark\:bg-slate-850\/50,
+.dark-mode .dark\:bg-slate-850\/50 {
+  background-color: rgba(22, 32, 50, 0.5) !important;
+}
+.dark .dark\:bg-slate-850\/60,
+.dark-mode .dark\:bg-slate-850\/60 {
+  background-color: rgba(22, 32, 50, 0.6) !important;
+}
+.dark .dark\:bg-slate-750,
+.dark-mode .dark\:bg-slate-750 {
+  background-color: #253349 !important;
+}
+.dark .dark\:hover\:bg-slate-750:hover,
+.dark-mode .dark\:hover\:bg-slate-750:hover {
+  background-color: #253349 !important;
+}
+.dark .dark\:border-slate-750,
+.dark-mode .dark\:border-slate-750 {
+  border-color: #253349 !important;
+}
+
+/* Crisp Kencana primary button in dark mode (prevent pastel pink Aura default) */
+.dark .p-button:not(.p-button-secondary):not(.p-button-text):not(.p-button-outlined):not(.p-button-contrast):not(.p-button-danger):not(.p-button-success):not(.p-button-warn):not(.p-button-info):not(.p-button-help),
+.dark-mode .p-button:not(.p-button-secondary):not(.p-button-text):not(.p-button-outlined):not(.p-button-contrast):not(.p-button-danger):not(.p-button-success):not(.p-button-warn):not(.p-button-info):not(.p-button-help) {
+  background-color: #c8102e;
+  border-color: #c8102e;
+  color: #ffffff;
+}
+.dark .p-button:not(.p-button-secondary):not(.p-button-text):not(.p-button-outlined):not(.p-button-contrast):not(.p-button-danger):not(.p-button-success):not(.p-button-warn):not(.p-button-info):not(.p-button-help):hover,
+.dark-mode .p-button:not(.p-button-secondary):not(.p-button-text):not(.p-button-outlined):not(.p-button-contrast):not(.p-button-danger):not(.p-button-success):not(.p-button-warn):not(.p-button-info):not(.p-button-help):hover {
+  background-color: #a80d26;
+  border-color: #a80d26;
+  color: #ffffff;
+}
+
 @layer base {
   html, body, button, input, select, textarea, h1, h2, h3, h4, h5, h6, p, a, span, label, table, th, td {
     font-family: 'Figtree', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;

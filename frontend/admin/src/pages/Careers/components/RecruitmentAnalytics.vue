@@ -45,7 +45,7 @@ const funnelStages = computed(() => {
       count: totalApplicants.value,
       percentage: 100,
       conversionFromPrev: 100,
-      color: 'bg-slate-700',
+      color: 'bg-slate-700 dark:bg-slate-300',
       textColor: 'text-slate-800 dark:text-slate-200',
       barColor: '#334155',
       note: 'Total berkas yang masuk'
@@ -173,11 +173,11 @@ const memberPct = computed(() => {
           <div 
             v-for="(stage, idx) in funnelStages" 
             :key="stage.id"
-            class="relative p-3.5 rounded-lg border border-slate-200/90 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-850 hover:bg-white dark:hover:bg-slate-800 hover:border-slate-300 dark:hover:border-slate-700 transition-all group"
+            class="relative p-3.5 rounded-lg border border-slate-200/90 dark:border-slate-700/70 bg-slate-50/70 dark:bg-slate-800/50 hover:bg-white dark:hover:bg-slate-800/80 hover:border-slate-300 dark:hover:border-slate-600 transition-all group"
           >
             <!-- Step Number & Name -->
             <div class="flex items-center justify-between text-xs text-slate-500 mb-1.5 dark:text-slate-400">
-              <span class="font-mono text-[10px] text-slate-400">Tahap 0{{ idx + 1 }}</span>
+              <span class="font-mono text-[10px] text-slate-400 dark:text-slate-500">Tahap 0{{ idx + 1 }}</span>
               <span class="text-[11px] font-semibold" :class="stage.textColor">{{ stage.percentage }}%</span>
             </div>
 
@@ -192,7 +192,7 @@ const memberPct = computed(() => {
             </div>
 
             <!-- Progress Bar -->
-            <div class="w-full bg-slate-200 dark:bg-slate-750 h-1.5 rounded-full overflow-hidden mt-3">
+            <div class="w-full bg-slate-200 dark:bg-slate-800 h-1.5 rounded-full overflow-hidden mt-3">
               <div 
                 class="h-full rounded-full transition-all duration-500" 
                 :class="stage.color"
@@ -254,7 +254,7 @@ const memberPct = computed(() => {
             <div 
               v-for="st in statusDistribution" 
               :key="st.key"
-              class="p-2.5 rounded-lg border border-slate-100 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-850"
+              class="p-2.5 rounded-lg border border-slate-200/70 dark:border-slate-700/70 bg-slate-50/70 dark:bg-slate-800/50"
             >
               <div class="flex items-center gap-1.5 mb-1">
                 <span class="w-2 h-2 rounded-full shrink-0" :class="st.color"></span>
@@ -300,7 +300,7 @@ const memberPct = computed(() => {
               </div>
               <div class="w-full bg-slate-100 dark:bg-slate-800 h-2 rounded-full overflow-hidden">
                 <div 
-                  class="bg-slate-700 dark:bg-blue-600 h-full rounded-full transition-all duration-500" 
+                  class="bg-slate-700 dark:bg-sky-500/85 h-full rounded-full transition-all duration-500" 
                   :style="{ width: `${dept.barPct}%` }"
                 ></div>
               </div>
@@ -346,7 +346,7 @@ const memberPct = computed(() => {
         <div 
           v-for="(job, i) in topJobs" 
           :key="job.id"
-          class="p-3 rounded-lg border border-slate-200/80 dark:border-slate-800 bg-slate-50/40 dark:bg-slate-850 hover:bg-white dark:hover:bg-slate-800 hover:border-slate-300 dark:hover:border-slate-700 transition-all flex flex-col justify-between"
+          class="p-3 rounded-lg border border-slate-200/80 dark:border-slate-700/70 bg-slate-50/50 dark:bg-slate-800/50 hover:bg-white dark:hover:bg-slate-800/80 hover:border-slate-300 dark:hover:border-slate-600 transition-all flex flex-col justify-between"
         >
           <div>
             <div class="flex items-center justify-between text-[10px] font-mono text-slate-400 mb-1">

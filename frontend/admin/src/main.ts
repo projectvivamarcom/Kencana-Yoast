@@ -57,6 +57,18 @@ const KencanaPreset = definePreset(Aura, {
         }
       },
       dark: {
+        primary: {
+          color: '#C8102E',
+          inverseColor: '#ffffff',
+          hoverColor: '#A80D26',
+          activeColor: '#8B0B20'
+        },
+        highlight: {
+          background: 'rgba(200, 16, 46, 0.16)',
+          focusBackground: 'rgba(200, 16, 46, 0.24)',
+          color: '#fda4af',
+          focusColor: '#ffffff'
+        },
         surface: {
           0: '#ffffff',
           50: '#f8fafc',

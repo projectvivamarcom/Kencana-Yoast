@@ -20,7 +20,7 @@ const onCollapsedChange = (val: boolean) => {
 </script>
 
 <template>
-  <div class="min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-100 flex flex-col antialiased font-sans transition-colors duration-200 print:bg-white print:min-h-0 print:p-0 print:m-0">
+  <div class="min-h-screen bg-slate-50 dark:bg-[#0b1120] text-slate-800 dark:text-slate-100 flex flex-col antialiased font-sans transition-colors duration-200 print:bg-white print:min-h-0 print:p-0 print:m-0">
     <!-- Fixed Top Admin Bar -->
     <TopNavbar
       :sidebar-open="sidebarOpen"

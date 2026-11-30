@@ -14,6 +14,9 @@ import InputText from 'primevue/inputtext'
 import Message from 'primevue/message'
 import Skeleton from 'primevue/skeleton'
 import { dashboardService } from '../services/dashboard.service'
+import { useTheme } from '../../../composables/useTheme'
+
+const { isDark } = useTheme()
 
 const activePeriod = ref<'7d' | '14d' | '30d'>('30d')
 const periodOptions = [
@@ -63,51 +66,78 @@ const filteredPages = computed(() => {
   )
 })
 
-const trendChartOptions = computed(() => ({
-  responsive: true,
-  maintainAspectRatio: false,
-  interaction: { mode: 'index', intersect: false },
-  plugins: {
-    legend: {
-      display: true,
-      position: 'top',
-      align: 'end',
-      labels: {
-        boxWidth: 10,
-        usePointStyle: true,
-        pointStyle: 'circle',
-        font: { size: 11, weight: '600' }
+const trendChartOptions = computed(() => {
+  const dark = isDark.value
+  return {
+    responsive: true,
+    maintainAspectRatio: false,
+    interaction: { mode: 'index', intersect: false },
+    plugins: {
+      legend: {
+        display: true,
+        position: 'top',
+        align: 'end',
+        labels: {
+          color: dark ? '#cbd5e1' : '#334155',
+          boxWidth: 10,
+          usePointStyle: true,
+          pointStyle: 'circle',
+          font: { size: 11, weight: '600' }
+        }
+      },
+      tooltip: {
+        backgroundColor: dark ? '#1e293b' : '#0f172a',
+        borderColor: dark ? '#334155' : 'transparent',
+        borderWidth: dark ? 1 : 0,
+        titleColor: '#f8fafc',
+        bodyColor: '#e2e8f0',
+        padding: 10,
+        cornerRadius: 6
       }
     },
-    tooltip: {
-      backgroundColor: '#0f172a',
-      padding: 10,
-      cornerRadius: 6
-    }
-  },
-  scales: {
-    x: {
-      grid: { display: false },
-      ticks: { font: { size: 10 } }
-    },
-    y: {
-      beginAtZero: true,
-      grid: { color: 'rgba(148, 163, 184, 0.18)' },
-      ticks: { font: { size: 10 } }
+    scales: {
+      x: {
+        grid: { display: false },
+        ticks: {
+          color: dark ? '#94a3b8' : '#64748b',
+          font: { size: 10 }
+        }
+      },
+      y: {
+        beginAtZero: true,
+        grid: { color: dark ? 'rgba(148, 163, 184, 0.14)' : 'rgba(148, 163, 184, 0.18)' },
+        ticks: {
+          color: dark ? '#94a3b8' : '#64748b',
+          font: { size: 10 }
+        }
+      }
     }
   }
-}))
+})
 
-const deviceChartOptions = computed(() => ({
-  responsive: true,
-  maintainAspectRatio: false,
-  cutout: '72%',
-  plugins: {
-    legend: { display: false }
+const deviceChartOptions = computed(() => {
+  const dark = isDark.value
+  return {
+    responsive: true,
+    maintainAspectRatio: false,
+    cutout: '72%',
+    plugins: {
+      legend: { display: false },
+      tooltip: {
+        backgroundColor: dark ? '#1e293b' : '#0f172a',
+        borderColor: dark ? '#334155' : 'transparent',
+        borderWidth: dark ? 1 : 0,
+        titleColor: '#f8fafc',
+        bodyColor: '#e2e8f0',
+        padding: 10,
+        cornerRadius: 6
+      }
+    }
   }
-}))
+})
 
 const syncChartData = () => {
+  const dark = isDark.value
   const trend = analyticsData.value?.daily_trend || []
   trendChartData.value = {
     labels: trend.map((t: any) => t.label),
@@ -115,8 +145,9 @@ const syncChartData = () => {
       {
         label: 'Tayangan (Pageviews)',
         data: trend.map((t: any) => t.pageviews),
-        borderColor: '#C8102E',
-        backgroundColor: 'rgba(200, 16, 46, 0.08)',
+        borderColor: dark ? '#ef4444' : '#C8102E',
+        backgroundColor: dark ? 'rgba(239, 68, 68, 0.16)' : 'rgba(200, 16, 46, 0.08)',
+        pointBackgroundColor: dark ? '#ef4444' : '#C8102E',
         fill: true,
         tension: 0.35,
         borderWidth: 2,
@@ -126,8 +157,9 @@ const syncChartData = () => {
       {
         label: 'Pengunjung (Users)',
         data: trend.map((t: any) => t.users),
-        borderColor: '#334155',
-        backgroundColor: 'rgba(51, 65, 85, 0.08)',
+        borderColor: dark ? '#38bdf8' : '#334155',
+        backgroundColor: dark ? 'rgba(56, 189, 248, 0.14)' : 'rgba(51, 65, 85, 0.08)',
+        pointBackgroundColor: dark ? '#38bdf8' : '#334155',
         fill: true,
         tension: 0.35,
         borderWidth: 2,
@@ -143,13 +175,22 @@ const syncChartData = () => {
     datasets: [
       {
         data: [devices.mobile ?? 72, devices.desktop ?? 24, devices.tablet ?? 4],
-        backgroundColor: ['#1E293B', '#C8102E', '#94A3B8'],
+        backgroundColor: dark
+          ? ['#e2e8f0', '#ef4444', '#64748b']
+          : ['#1E293B', '#C8102E', '#94A3B8'],
+        borderColor: dark ? '#0f172a' : '#ffffff',
         borderWidth: 2,
         hoverOffset: 4
       }
     ]
   }
 }
+
+watch(isDark, () => {
+  if (analyticsData.value) {
+    syncChartData()
+  }
+})
 
 const fetchReport = async (options?: any) => {
   const isSilent = options === true || (typeof options === 'object' && options !== null && !(options instanceof Event) && Boolean(options.silent))
@@ -265,7 +306,7 @@ onBeforeUnmount(() => {
     </div>
     <div
       v-else
-      class="grid grid-cols-2 lg:grid-cols-4 border border-slate-200 dark:border-slate-800 rounded-lg bg-slate-50/40 dark:bg-slate-800/30 divide-y sm:divide-y-0 sm:divide-x divide-slate-200 dark:divide-slate-800"
+      class="grid grid-cols-2 lg:grid-cols-4 border border-slate-200 dark:border-slate-800 rounded-lg bg-slate-50/40 dark:bg-slate-900 divide-y sm:divide-y-0 sm:divide-x divide-slate-200 dark:divide-slate-800"
     >
       <div class="px-4 py-3 flex items-center justify-between gap-2">
         <div>
@@ -274,7 +315,9 @@ onBeforeUnmount(() => {
             {{ analyticsData?.summary?.pageviews?.toLocaleString('id-ID') || 0 }}
           </div>
         </div>
-        <i class="pi pi-eye text-slate-400 text-sm" />
+        <div class="w-8 h-8 rounded-lg bg-red-50 dark:bg-red-950/50 text-[#C8102E] dark:text-red-400 flex items-center justify-center shrink-0">
+          <i class="pi pi-eye text-sm" />
+        </div>
       </div>
 
       <div class="px-4 py-3 flex items-center justify-between gap-2">
@@ -284,7 +327,9 @@ onBeforeUnmount(() => {
             {{ analyticsData?.summary?.total_users?.toLocaleString('id-ID') || 0 }}
           </div>
         </div>
-        <i class="pi pi-users text-slate-400 text-sm" />
+        <div class="w-8 h-8 rounded-lg bg-sky-50 dark:bg-sky-950/50 text-sky-600 dark:text-sky-400 flex items-center justify-center shrink-0">
+          <i class="pi pi-users text-sm" />
+        </div>
       </div>
 
       <div class="px-4 py-3 flex items-center justify-between gap-2">
@@ -294,7 +339,9 @@ onBeforeUnmount(() => {
             {{ analyticsData?.summary?.sessions?.toLocaleString('id-ID') || 0 }}
           </div>
         </div>
-        <i class="pi pi-chart-line text-slate-400 text-sm" />
+        <div class="w-8 h-8 rounded-lg bg-emerald-50 dark:bg-emerald-950/50 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
+          <i class="pi pi-chart-line text-sm" />
+        </div>
       </div>
 
       <div class="px-4 py-3 flex items-center justify-between gap-2">
@@ -305,7 +352,9 @@ onBeforeUnmount(() => {
             <span class="text-xs font-normal text-slate-400">hlm/sesi</span>
           </div>
         </div>
-        <i class="pi pi-clone text-slate-400 text-sm" />
+        <div class="w-8 h-8 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-300 flex items-center justify-center shrink-0">
+          <i class="pi pi-clone text-sm" />
+        </div>
       </div>
     </div>
 
@@ -375,7 +424,7 @@ onBeforeUnmount(() => {
             </div>
             <div class="py-2 flex items-center justify-between">
               <div class="flex items-center gap-2 text-slate-700 dark:text-slate-300">
-                <span class="w-2.5 h-2.5 rounded-sm bg-[#C8102E] inline-block"></span>
+                <span class="w-2.5 h-2.5 rounded-sm bg-[#C8102E] dark:bg-red-500 inline-block"></span>
                 <span>Desktop / Laptop</span>
               </div>
               <span class="font-semibold tabular-nums text-slate-900 dark:text-white">
@@ -384,7 +433,7 @@ onBeforeUnmount(() => {
             </div>
             <div class="py-2 flex items-center justify-between">
               <div class="flex items-center gap-2 text-slate-700 dark:text-slate-300">
-                <span class="w-2.5 h-2.5 rounded-sm bg-slate-400 inline-block"></span>
+                <span class="w-2.5 h-2.5 rounded-sm bg-slate-400 dark:bg-slate-500 inline-block"></span>
                 <span>Tablet</span>
               </div>
               <span class="font-semibold tabular-nums text-slate-900 dark:text-white">

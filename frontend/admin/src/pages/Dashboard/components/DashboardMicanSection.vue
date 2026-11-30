@@ -6,6 +6,9 @@ import ProgressBar from 'primevue/progressbar'
 import Tag from 'primevue/tag'
 import Avatar from 'primevue/avatar'
 import Button from 'primevue/button'
+import { useTheme } from '../../../composables/useTheme'
+
+const { isDark } = useTheme()
 
 interface MicanStats {
   total_sessions: number
@@ -75,6 +78,7 @@ const topTopics = computed(() => {
 const recentSessions = computed(() => props.micanStats?.recent_sessions || [])
 
 const trendChartData = computed(() => {
+  const dark = isDark.value
   const rawTrend = props.micanStats?.daily_trend || []
   const labels = rawTrend.map(t => t.date)
   const sessionData = rawTrend.map(t => t.sessions)
@@ -86,8 +90,8 @@ const trendChartData = computed(() => {
       {
         label: 'Sesi Chat',
         data: sessionData.length ? sessionData : [12, 15, 11, 18, 14, 16, 19],
-        borderColor: '#C8102E',
-        backgroundColor: 'rgba(200, 16, 46, 0.08)',
+        borderColor: dark ? '#ef4444' : '#C8102E',
+        backgroundColor: dark ? 'rgba(239, 68, 68, 0.16)' : 'rgba(200, 16, 46, 0.08)',
         borderWidth: 2,
         tension: 0.35,
         fill: true,
@@ -96,8 +100,8 @@ const trendChartData = computed(() => {
       {
         label: 'Total Pesan',
         data: messageData.length ? messageData : [72, 94, 68, 115, 88, 102, 126],
-        borderColor: '#475569',
-        backgroundColor: 'rgba(71, 85, 105, 0.08)',
+        borderColor: dark ? '#38bdf8' : '#475569',
+        backgroundColor: dark ? 'rgba(56, 189, 248, 0.14)' : 'rgba(71, 85, 105, 0.08)',
         borderWidth: 2,
         borderDash: [4, 4],
         tension: 0.35,
@@ -108,28 +112,51 @@ const trendChartData = computed(() => {
   }
 })
 
-const trendChartOptions = {
-  responsive: true,
-  maintainAspectRatio: false,
-  interaction: { mode: 'index', intersect: false },
-  plugins: {
-    legend: {
-      display: true,
-      position: 'top',
-      align: 'end',
-      labels: {
-        boxWidth: 10,
-        usePointStyle: true,
-        font: { size: 11 }
+const trendChartOptions = computed(() => {
+  const dark = isDark.value
+  return {
+    responsive: true,
+    maintainAspectRatio: false,
+    interaction: { mode: 'index', intersect: false },
+    plugins: {
+      legend: {
+        display: true,
+        position: 'top',
+        align: 'end',
+        labels: {
+          color: dark ? '#cbd5e1' : '#334155',
+          boxWidth: 10,
+          usePointStyle: true,
+          font: { size: 11 }
+        }
+      },
+      tooltip: {
+        backgroundColor: dark ? '#1e293b' : '#0f172a',
+        borderColor: dark ? '#334155' : 'transparent',
+        borderWidth: dark ? 1 : 0,
+        titleColor: '#f8fafc',
+        bodyColor: '#e2e8f0',
+        padding: 10,
+        cornerRadius: 6
+      }
+    },
+    scales: {
+      x: { grid: { display: false }, ticks: { color: dark ? '#94a3b8' : '#64748b', font: { size: 10 } } },
+      y: {
+        type: 'linear',
+        position: 'left',
+        grid: { color: dark ? 'rgba(148, 163, 184, 0.14)' : 'rgba(148, 163, 184, 0.18)' },
+        ticks: { color: dark ? '#94a3b8' : '#64748b', font: { size: 10 } }
+      },
+      y1: {
+        type: 'linear',
+        position: 'right',
+        grid: { drawOnChartArea: false },
+        ticks: { color: dark ? '#94a3b8' : '#64748b', font: { size: 10 } }
       }
     }
-  },
-  scales: {
-    x: { grid: { display: false }, ticks: { font: { size: 10 } } },
-    y: { type: 'linear', position: 'left', grid: { color: 'rgba(148, 163, 184, 0.18)' }, ticks: { font: { size: 10 } } },
-    y1: { type: 'linear', position: 'right', grid: { drawOnChartArea: false }, ticks: { font: { size: 10 } } }
   }
-}
+})
 
 function openPublicMican() {
   window.open(publicMicanUrl.value, '_blank', 'noopener')
