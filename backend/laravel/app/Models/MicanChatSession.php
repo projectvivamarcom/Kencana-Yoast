@@ -19,6 +19,10 @@ class MicanChatSession extends Model
         'message_count',
         'last_message',
         'ip_address',
+        'city',
+        'region',
+        'country',
+        'country_code',
         'user_agent',
     ];
 
@@ -35,6 +39,24 @@ class MicanChatSession extends Model
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);
+    }
+
+    /**
+     * Scope sessions belonging to authenticated members.
+     */
+    public function scopeMembers($query)
+    {
+        return $query->whereNotNull('user_id')->whereHas('user');
+    }
+
+    /**
+     * Scope sessions belonging to unauthenticated guest visitors.
+     */
+    public function scopeGuests($query)
+    {
+        return $query->where(function ($q) {
+            $q->whereNull('user_id')->orWhereDoesntHave('user');
+        });
     }
 }
 

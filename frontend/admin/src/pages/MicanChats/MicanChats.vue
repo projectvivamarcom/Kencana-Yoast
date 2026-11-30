@@ -24,11 +24,12 @@ import {
   Loader2,
   MessageCircle,
   ShieldCheck,
-  ExternalLink
+  ExternalLink,
+  MapPin
 } from 'lucide-vue-next'
 import micanService, {
   type MicanChatSessionItem,
-  type MicanChatMessage
+  type MicanStats
 } from '../../services/mican.service'
 
 // State
@@ -39,6 +40,12 @@ const pagination = ref({
   lastPage: 1,
   perPage: 15,
   total: 0
+})
+const stats = ref<MicanStats>({
+  total: 0,
+  member: 0,
+  guest: 0,
+  total_messages: 0
 })
 
 // Search & Filters
@@ -67,12 +74,17 @@ function showToast(msg: string) {
   }, 3500)
 }
 
+function isMemberChat(chat: MicanChatSessionItem): boolean {
+  return chat.user_id !== null && Boolean(chat.user)
+}
+
 // Fetch chats
 async function fetchChats(page = 1) {
   isLoading.value = true
   try {
     const res = await micanService.getChats({
       search: searchKeyword.value.trim() || undefined,
+      type: filterType.value !== 'all' ? filterType.value : undefined,
       page,
       per_page: pagination.value.perPage
     })
@@ -80,6 +92,17 @@ async function fetchChats(page = 1) {
     pagination.value.currentPage = res.meta.current_page
     pagination.value.lastPage = res.meta.last_page
     pagination.value.total = res.meta.total
+
+    if (res.stats) {
+      stats.value = res.stats
+    } else {
+      stats.value = {
+        total: res.meta.total,
+        member: chatsList.value.filter(isMemberChat).length,
+        guest: chatsList.value.filter(c => !isMemberChat(c)).length,
+        total_messages: chatsList.value.reduce((acc, c) => acc + (c.message_count || (c.messages?.length || 0)), 0)
+      }
+    }
   } catch (err) {
     console.error('Failed to fetch MiCan chats', err)
     showToast('Gagal memuat daftar percakapan MiCan.')
@@ -88,30 +111,25 @@ async function fetchChats(page = 1) {
   }
 }
 
-// Client-side filter for member vs guest
-const filteredChats = computed(() => {
-  if (filterType.value === 'member') {
-    return chatsList.value.filter(c => c.user_id !== null && c.user !== null)
-  }
-  if (filterType.value === 'guest') {
-    return chatsList.value.filter(c => c.user_id === null || !c.user)
-  }
-  return chatsList.value
-})
+const filteredChats = computed(() => chatsList.value)
 
-// Derived KPI Metrics
-const totalSessions = computed(() => pagination.value.total)
-const memberSessionsCount = computed(() => chatsList.value.filter(c => c.user_id !== null && c.user).length)
-const guestSessionsCount = computed(() => chatsList.value.filter(c => !c.user_id || !c.user).length)
-const totalMessagesInView = computed(() => chatsList.value.reduce((acc, c) => acc + (c.message_count || (c.messages?.length || 0)), 0))
+// Global KPI Metrics
+const totalSessions = computed(() => stats.value.total)
+const memberSessionsCount = computed(() => stats.value.member)
+const guestSessionsCount = computed(() => stats.value.guest)
+const totalMessagesCount = computed(() => stats.value.total_messages)
 
-// Debounced search watcher
+// Debounced search & filter watchers
 let searchDebounce: number | null = null
 watch(searchKeyword, () => {
   if (searchDebounce) clearTimeout(searchDebounce)
   searchDebounce = window.setTimeout(() => {
     fetchChats(1)
   }, 300)
+})
+
+watch(filterType, () => {
+  fetchChats(1)
 })
 
 // Modal Actions
@@ -148,17 +166,21 @@ async function confirmDelete() {
 function copyTranscript() {
   if (!selectedChat.value) return
   const chat = selectedChat.value
+  const isMember = isMemberChat(chat)
+  const locationText = [chat.city, chat.region, chat.country].filter(Boolean).join(', ')
   const lines: string[] = [
     `=== TRANSKRIP PERCAKAPAN MICAN AI ===`,
     `ID Sesi: ${chat.session_id}`,
-    `Pengguna: ${chat.user ? `${chat.user.name} (${chat.user.email})` : 'Pengunjung Tamu'}`,
+    `Tipe: ${isMember ? 'Member Terdaftar' : 'Pengunjung Tamu (Non-Login)'}`,
+    `Pengguna: ${isMember && chat.user ? `${chat.user.name} (${chat.user.email})` : 'Pengunjung Tamu'}`,
+    ...(locationText ? [`Kota/Lokasi: ${locationText}`] : []),
     `Waktu: ${formatDate(chat.updated_at || chat.created_at)}`,
     `--------------------------------------\n`
   ]
 
   const msgs = chat.messages || []
   msgs.forEach((m) => {
-    const sender = m.role === 'user' ? (chat.user?.name || 'User') : 'MiCan AI'
+    const sender = m.role === 'user' ? (chat.user?.name || 'Pengunjung Tamu') : 'MiCan AI'
     lines.push(`[${m.time || '-'}] ${sender}:`)
     lines.push(`${m.content}\n`)
   })
@@ -174,20 +196,22 @@ function copyTranscript() {
 function exportCSV() {
   if (chatsList.value.length === 0) return
 
-  const headers = ['ID', 'Session ID', 'Tipe Pengguna', 'Nama Member', 'Email', 'No Telepon', 'Jumlah Pesan', 'Pesan Terakhir', 'Waktu']
+  const headers = ['ID', 'Session ID', 'Tipe Pengguna', 'Nama Member', 'Email', 'No Telepon', 'Kota', 'Provinsi', 'Jumlah Pesan', 'Pesan Terakhir', 'Waktu']
   const rows = chatsList.value.map(c => [
     c.id,
     `"${c.session_id}"`,
-    c.user ? 'Member' : 'Pengunjung Tamu',
+    isMemberChat(c) ? 'Member' : 'Pengunjung Tamu (Non-Login)',
     `"${c.user?.name || '-'}"`,
     `"${c.user?.email || '-'}"`,
     `"${c.user?.phone || '-'}"`,
+    `"${c.city || '-'}"`,
+    `"${c.region || '-'}"`,
     c.message_count || (c.messages?.length || 0),
     `"${(c.last_message || '').replace(/"/g, '""')}"`,
     `"${c.updated_at || c.created_at}"`
   ])
 
-  const csvContent = 'data:text/csv;charset=utf-8,' + [headers.join(','), ...rows.map(e => e.join(','))].join('\n')
+  const csvContent = 'data:text/csv;charset=utf-8,\uFEFF' + [headers.join(','), ...rows.map(e => e.join(','))].join('\n')
   const encodedUri = encodeURI(csvContent)
   const link = document.createElement('a')
   link.setAttribute('href', encodedUri)
@@ -327,7 +351,7 @@ onMounted(() => {
         <span class="text-[11px] text-slate-400 mt-1 block">Tamu non-login</span>
       </div>
 
-      <!-- 4. Total Pesan (Di Halaman Ini) -->
+      <!-- 4. Total Pesan -->
       <div class="p-4 sm:p-5 bg-white dark:bg-slate-900 rounded-2xl border border-slate-100 dark:border-slate-800 shadow-2xs">
         <div class="flex items-center justify-between mb-2">
           <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">Pesan Konsultasi</span>
@@ -336,9 +360,9 @@ onMounted(() => {
           </div>
         </div>
         <div class="text-2xl sm:text-3xl font-extrabold text-slate-800 dark:text-white">
-          {{ totalMessagesInView }}
+          {{ totalMessagesCount }}
         </div>
-        <span class="text-[11px] text-slate-400 mt-1 block">Di halaman aktif</span>
+        <span class="text-[11px] text-slate-400 mt-1 block">Total pesan tercatat</span>
       </div>
     </div>
 
@@ -352,7 +376,7 @@ onMounted(() => {
         <input 
           v-model="searchKeyword"
           type="text" 
-          placeholder="Cari pesan, nama member, email, telepon, atau ID sesi..."
+          placeholder="Cari pesan, nama member, email, kota, atau ID sesi..."
           class="block w-full h-10 pl-10 pr-3 bg-slate-50 dark:bg-slate-800 text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 text-xs sm:text-sm rounded-xl border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-[#E30613]/25 focus:border-[#E30613] transition-all"
         />
       </div>
@@ -368,14 +392,14 @@ onMounted(() => {
               ? 'bg-white dark:bg-slate-700 text-slate-800 dark:text-slate-100 shadow-2xs font-bold' 
               : 'text-slate-500 hover:text-slate-800 dark:hover:text-slate-200'"
           >
-            Semua ({{ chatsList.length }})
+            Semua ({{ totalSessions }})
           </button>
           <button
             type="button"
             @click="filterType = 'member'"
             class="px-3 py-1.5 rounded-lg transition-all cursor-pointer"
             :class="filterType === 'member' 
-              ? 'bg-white dark:bg-slate-700 text-[#E30613] dark:text-red-400 shadow-2xs font-bold' 
+              ? 'bg-white dark:bg-slate-700 text-blue-600 dark:text-blue-400 shadow-2xs font-bold' 
               : 'text-slate-500 hover:text-slate-800 dark:hover:text-slate-200'"
           >
             Member ({{ memberSessionsCount }})
@@ -432,16 +456,17 @@ onMounted(() => {
               :key="chat.id" 
               class="hover:bg-slate-50/80 dark:hover:bg-slate-800/50 transition-colors group"
             >
-              <!-- Member column -->
+              <!-- Member / Guest column -->
               <td class="py-3.5 px-4">
-                <div v-if="chat.user" class="flex items-center gap-3">
-                  <div class="w-9 h-9 rounded-xl bg-red-50 text-[#E30613] font-bold text-xs flex items-center justify-center border border-red-100 uppercase shrink-0">
+                <div v-if="isMemberChat(chat) && chat.user" class="flex items-center gap-3">
+                  <div class="w-9 h-9 rounded-xl bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400 font-bold text-xs flex items-center justify-center border border-blue-200/80 dark:border-blue-800/70 uppercase shrink-0">
                     {{ chat.user.name.charAt(0) }}
                   </div>
                   <div class="min-w-0">
                     <div class="font-bold text-slate-800 dark:text-slate-100 text-xs sm:text-sm truncate flex items-center gap-1.5">
-                      <span>{{ chat.user.name }}</span>
-                      <span class="px-1.5 py-0.2 rounded-full text-[10px] font-bold bg-blue-50 text-blue-600 border border-blue-200">
+                      <span class="truncate">{{ chat.user.name }}</span>
+                      <span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full text-[10px] font-bold bg-blue-50 text-blue-600 dark:bg-blue-950/60 dark:text-blue-400 border border-blue-200 dark:border-blue-800 shrink-0">
+                        <ShieldCheck class="w-2.5 h-2.5" />
                         Member
                       </span>
                     </div>
@@ -454,15 +479,32 @@ onMounted(() => {
                   </div>
                 </div>
                 <div v-else class="flex items-center gap-3">
-                  <div class="w-9 h-9 rounded-xl bg-slate-100 text-slate-500 font-bold text-xs flex items-center justify-center border border-slate-200 shrink-0">
+                  <div class="w-9 h-9 rounded-xl bg-amber-50 dark:bg-amber-950/40 text-amber-600 dark:text-amber-400 font-bold text-xs flex items-center justify-center border border-amber-200/80 dark:border-amber-800/60 shrink-0">
                     <User class="w-4 h-4" />
                   </div>
-                  <div>
-                    <div class="font-semibold text-slate-700 dark:text-slate-300 text-xs">
-                      Pengunjung Tamu
+                  <div class="min-w-0">
+                    <div class="font-semibold text-slate-700 dark:text-slate-200 text-xs flex items-center gap-1.5 flex-wrap">
+                      <span>Pengunjung Tamu</span>
+                      <span class="px-1.5 py-0.5 rounded-full text-[10px] font-bold bg-amber-50 text-amber-700 dark:bg-amber-950/60 dark:text-amber-400 border border-amber-200 dark:border-amber-800/70">
+                        Non-Login
+                      </span>
                     </div>
-                    <div class="text-[10.5px] text-slate-400">
-                      {{ chat.ip_address ? `IP: ${chat.ip_address}` : 'Tamu Publik' }}
+                    <div
+                      v-if="chat.city"
+                      class="mt-1 flex items-center gap-1.5 text-[11px] font-medium text-emerald-700 dark:text-emerald-400"
+                      :title="[chat.city, chat.region, chat.country].filter(Boolean).join(', ')"
+                    >
+                      <MapPin class="w-3 h-3 text-emerald-600 dark:text-emerald-400 shrink-0" />
+                      <span class="truncate max-w-[210px]">
+                        {{ chat.city }}<span v-if="chat.region" class="font-normal text-slate-500 dark:text-slate-400">, {{ chat.region }}</span>
+                      </span>
+                    </div>
+                    <div
+                      v-else
+                      class="mt-1 flex items-center gap-1.5 text-[11px] text-slate-400"
+                    >
+                      <MapPin class="w-3 h-3 text-slate-400 shrink-0" />
+                      <span>Kota tidak tercatat</span>
                     </div>
                   </div>
                 </div>
@@ -580,10 +622,26 @@ onMounted(() => {
               <h3 class="text-sm sm:text-base font-bold text-slate-800 dark:text-slate-100 leading-tight">
                 Transkrip Percakapan MiCan AI
               </h3>
-              <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-                Pengguna: <strong class="text-slate-700 dark:text-slate-200">{{ selectedChat.user?.name || 'Pengunjung Tamu' }}</strong> 
-                &bull; {{ formatDate(selectedChat.updated_at || selectedChat.created_at) }}
-              </p>
+              <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5 flex items-center gap-1.5 flex-wrap">
+                <span>Pengguna:</span>
+                <strong class="text-slate-700 dark:text-slate-200">{{ selectedChat.user?.name || 'Pengunjung Tamu' }}</strong>
+                <span
+                  v-if="isMemberChat(selectedChat)"
+                  class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full text-[10px] font-bold bg-blue-50 text-blue-600 dark:bg-blue-950/60 dark:text-blue-400 border border-blue-200 dark:border-blue-800"
+                >
+                  Member
+                </span>
+                <span
+                  v-else
+                  class="px-1.5 py-0.5 rounded-full text-[10px] font-bold bg-amber-50 text-amber-700 dark:bg-amber-950/60 dark:text-amber-400 border border-amber-200 dark:border-amber-800/70"
+                >
+                  Non-Login
+                </span>
+                <span v-if="!isMemberChat(selectedChat) && selectedChat.city" class="inline-flex items-center gap-1 text-emerald-700 dark:text-emerald-400 font-medium">
+                  &bull; <MapPin class="w-3 h-3" /> {{ selectedChat.city }}
+                </span>
+                <span>&bull; {{ formatDate(selectedChat.updated_at || selectedChat.created_at) }}</span>
+              </div>
             </div>
           </div>
           <div class="flex items-center gap-1">

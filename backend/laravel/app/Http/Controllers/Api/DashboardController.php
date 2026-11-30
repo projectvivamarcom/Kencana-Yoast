@@ -180,8 +180,10 @@ class DashboardController extends Controller
             return [
                 'id' => $s->id,
                 'session_id' => $s->session_id,
-                'user_name' => $s->user?->name ?? 'Pengunjung Website (Tamu)',
+                'user_name' => $s->user?->name ?? 'Pengunjung Tamu',
                 'user_email' => $s->user?->email,
+                'is_member' => $s->user !== null,
+                'city' => $s->city,
                 'message_count' => $s->message_count,
                 'last_message' => $cleanSnippet,
                 'time_ago' => $s->updated_at ? $s->updated_at->diffForHumans() : 'Baru saja',

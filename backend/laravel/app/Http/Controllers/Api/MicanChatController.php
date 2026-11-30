@@ -4,8 +4,10 @@ namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
 use App\Models\MicanChatSession;
+use App\Services\GeoIpService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Validator;
 
 class MicanChatController extends Controller
@@ -77,13 +79,31 @@ class MicanChatController extends Controller
             }
         }
 
+        $geoIpService = app(GeoIpService::class);
+        $clientIp = $geoIpService->resolveClientIp($request);
+        $ipToStore = $clientIp ?? $request->ip();
+
         $attributes = [
             'messages' => $messages,
             'message_count' => count($messages),
             'last_message' => $lastMessage,
-            'ip_address' => $request->ip(),
+            'ip_address' => $ipToStore,
             'user_agent' => $request->userAgent(),
         ];
+
+        $shouldLookupGeo = !$existing
+            || (empty($existing->city) && empty($existing->country))
+            || $existing->ip_address !== $ipToStore;
+
+        if ($shouldLookupGeo && $clientIp && $geoIpService->isValidPublicIp($clientIp)) {
+            $location = $geoIpService->lookup($clientIp);
+            if (!empty($location['city']) || !empty($location['country'])) {
+                $attributes['city'] = $location['city'] ?? null;
+                $attributes['region'] = $location['region'] ?? null;
+                $attributes['country'] = $location['country'] ?? null;
+                $attributes['country_code'] = $location['country_code'] ?? null;
+            }
+        }
 
         // Link to authenticated member if logged in; keep existing null for guest
         if ($userId !== null) {
@@ -130,16 +150,26 @@ class MicanChatController extends Controller
      */
     public function adminIndex(Request $request): JsonResponse
     {
-        $search = $request->query('search');
-        $perPage = (int) $request->query('per_page', 15);
+        $search = trim((string) $request->query('search', ''));
+        $type = (string) $request->query('type', 'all');
+        $perPage = min(max((int) $request->query('per_page', 15), 5), 100);
 
         $query = MicanChatSession::with(['user:id,name,email,username,phone'])
             ->orderBy('updated_at', 'desc');
 
-        if (!empty($search)) {
+        if ($type === 'member') {
+            $query->members();
+        } elseif ($type === 'guest') {
+            $query->guests();
+        }
+
+        if ($search !== '') {
             $query->where(function ($q) use ($search) {
                 $q->where('last_message', 'like', "%{$search}%")
                   ->orWhere('session_id', 'like', "%{$search}%")
+                  ->orWhere('city', 'like', "%{$search}%")
+                  ->orWhere('region', 'like', "%{$search}%")
+                  ->orWhere('country', 'like', "%{$search}%")
                   ->orWhereHas('user', function ($uq) use ($search) {
                       $uq->where('name', 'like', "%{$search}%")
                         ->orWhere('email', 'like', "%{$search}%")
@@ -150,16 +180,30 @@ class MicanChatController extends Controller
         }
 
         $paginated = $query->paginate($perPage);
+        $items = $paginated->items();
+
+        // Lazily resolve city/location for legacy sessions that still only have ip_address
+        $this->backfillMissingLocations($items);
+
+        $sanitizedItems = collect($items)->map(fn ($s) => $s->makeHidden(['ip_address']));
+
+        $stats = [
+            'total' => MicanChatSession::count(),
+            'member' => MicanChatSession::members()->count(),
+            'guest' => MicanChatSession::guests()->count(),
+            'total_messages' => (int) MicanChatSession::sum('message_count'),
+        ];
 
         return response()->json([
             'status' => 'success',
-            'data' => $paginated->items(),
+            'data' => $sanitizedItems,
             'meta' => [
                 'current_page' => $paginated->currentPage(),
                 'last_page' => $paginated->lastPage(),
                 'per_page' => $paginated->perPage(),
                 'total' => $paginated->total(),
-            ]
+            ],
+            'stats' => $stats,
         ]);
     }
 
@@ -177,10 +221,59 @@ class MicanChatController extends Controller
             ], 404);
         }
 
+        $this->backfillMissingLocations([$session]);
+
         return response()->json([
             'status' => 'success',
-            'data' => $session
+            'data' => $session->makeHidden(['ip_address'])
         ]);
+    }
+
+    /**
+     * Populate city/region/country on-the-fly for existing sessions that have a public IP but no stored city.
+     *
+     * @param iterable<MicanChatSession> $sessions
+     */
+    private function backfillMissingLocations(iterable $sessions): void
+    {
+        $geoIpService = app(GeoIpService::class);
+        $uncachedLookups = 0;
+
+        foreach ($sessions as $session) {
+            if (!empty($session->city) || !empty($session->country) || empty($session->ip_address)) {
+                continue;
+            }
+
+            if (!$geoIpService->isValidPublicIp($session->ip_address)) {
+                continue;
+            }
+
+            $negativeKey = 'geoip_empty_' . md5($session->ip_address);
+            if (Cache::has($negativeKey)) {
+                continue;
+            }
+
+            $isCached = Cache::has('geoip_' . md5($session->ip_address));
+            if (!$isCached && $uncachedLookups >= 10) {
+                continue;
+            }
+
+            if (!$isCached) {
+                $uncachedLookups++;
+            }
+
+            $location = $geoIpService->lookup($session->ip_address);
+            if (!empty($location['city']) || !empty($location['country'])) {
+                $session->update([
+                    'city' => $location['city'] ?? null,
+                    'region' => $location['region'] ?? null,
+                    'country' => $location['country'] ?? null,
+                    'country_code' => $location['country_code'] ?? null,
+                ]);
+            } else {
+                Cache::put($negativeKey, true, now()->addHours(6));
+            }
+        }
     }
 
     /**

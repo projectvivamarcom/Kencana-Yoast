@@ -13,7 +13,8 @@ import {
   ArrowUpRight,
   HelpCircle,
   CheckCircle2,
-  PhoneCall
+  PhoneCall,
+  MapPin
 } from 'lucide-vue-next'
 import { Chart, registerables } from 'chart.js'
 
@@ -42,6 +43,8 @@ interface MicanStats {
     session_id: string
     user_name: string
     user_email?: string | null
+    is_member?: boolean
+    city?: string | null
     message_count: number
     last_message: string
     time_ago: string
@@ -434,6 +437,25 @@ onBeforeUnmount(() => {
               <div class="flex items-center space-x-2 flex-wrap">
                 <span class="text-xs font-bold text-slate-800 dark:text-slate-200">
                   {{ session.user_name }}
+                </span>
+                <span
+                  v-if="session.is_member ?? Boolean(session.user_email)"
+                  class="px-1.5 py-0.5 rounded-full text-[10px] font-bold bg-blue-50 dark:bg-blue-950/50 text-blue-600 dark:text-blue-400 border border-blue-200 dark:border-blue-800"
+                >
+                  Member
+                </span>
+                <span
+                  v-else
+                  class="px-1.5 py-0.5 rounded-full text-[10px] font-bold bg-amber-50 dark:bg-amber-950/50 text-amber-700 dark:text-amber-400 border border-amber-200 dark:border-amber-800"
+                >
+                  Tamu
+                </span>
+                <span
+                  v-if="!(session.is_member ?? Boolean(session.user_email)) && session.city"
+                  class="inline-flex items-center gap-0.5 text-[10px] font-medium text-emerald-700 dark:text-emerald-400"
+                >
+                  <MapPin class="w-3 h-3 shrink-0" />
+                  {{ session.city }}
                 </span>
                 <span class="text-[10px] text-slate-400 font-mono">
                   #{{ session.session_id.substring(0, 14) }}...

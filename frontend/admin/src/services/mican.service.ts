@@ -15,7 +15,10 @@ export interface MicanChatSessionItem {
   messages: MicanChatMessage[]
   message_count: number
   last_message?: string | null
-  ip_address?: string | null
+  city?: string | null
+  region?: string | null
+  country?: string | null
+  country_code?: string | null
   user_agent?: string | null
   created_at: string
   updated_at: string
@@ -25,7 +28,7 @@ export interface MicanChatSessionItem {
     email: string
     username?: string
     phone?: string | null
-  }
+  } | null
 }
 
 export interface MicanPagination {
@@ -35,8 +38,16 @@ export interface MicanPagination {
   total: number
 }
 
+export interface MicanStats {
+  total: number
+  member: number
+  guest: number
+  total_messages: number
+}
+
 export interface MicanListParams {
   search?: string
+  type?: 'all' | 'member' | 'guest'
   page?: number
   per_page?: number
 }
@@ -47,6 +58,7 @@ export const micanService = {
       status: string
       data: MicanChatSessionItem[]
       meta: MicanPagination
+      stats?: MicanStats
     }>('/admin/mican-chats', { params })
     return res.data
   },
