@@ -1,28 +1,18 @@
 <script setup lang="ts">
-import { ref, computed, onMounted, onUnmounted } from 'vue'
+import { ref, computed, onMounted } from 'vue'
 import { useRouter } from 'vue-router'
-import { 
-  Globe, 
-  Plus, 
-  Menu, 
-  BarChart2,
-  ExternalLink,
-  ChevronDown,
-  LogOut,
-  User,
-  Shield,
-  Briefcase,
-  Package,
-  FileText,
-  Image as ImageIcon,
-  MapPin,
-  Settings as SettingsIcon,
-  Bell,
-  CheckCheck,
-  Calendar,
-  Share2
-} from 'lucide-vue-next'
-import { usePostStore } from '../../stores/postStore'
+import Button from 'primevue/button'
+import Menu from 'primevue/menu'
+import Popover from 'primevue/popover'
+import Avatar from 'primevue/avatar'
+import Tag from 'primevue/tag'
+import Badge from 'primevue/badge'
+import OverlayBadge from 'primevue/overlaybadge'
+import Tabs from 'primevue/tabs'
+import TabList from 'primevue/tablist'
+import Tab from 'primevue/tab'
+import Divider from 'primevue/divider'
+import type { MenuItem } from 'primevue/menuitem'
 import { useAuthStore } from '../../stores/authStore'
 import { socmedApi } from '../../services/socmedApi'
 import eventService from '../../services/eventService'
@@ -37,7 +27,6 @@ const emit = defineEmits<{
 }>()
 
 const router = useRouter()
-const postStore = usePostStore()
 const authStore = useAuthStore()
 
 const logoLight = '/assets/img/Logo-Kencana-Ahlinya-Baja-Ringan.webp'
@@ -52,9 +41,10 @@ function handleLogoError(e: Event, isDark: boolean) {
   }
 }
 
-const showUserDropdown = ref(false)
-const showNewDropdown = ref(false)
-const showNotificationsDropdown = ref(false)
+const newMenuRef = ref()
+const userMenuRef = ref()
+const notifPopoverRef = ref()
+
 const socmedNotifications = ref<any[]>([])
 const eventNotifications = ref<any[]>([])
 const loadingNotifications = ref(false)
@@ -87,12 +77,8 @@ const currentTabUnreadCount = computed(() => {
 })
 
 const displayedNotifications = computed(() => {
-  if (activeNotifTab.value === 'socmed') {
-    return socmedNotifications.value
-  }
-  if (activeNotifTab.value === 'event') {
-    return eventNotifications.value
-  }
+  if (activeNotifTab.value === 'socmed') return socmedNotifications.value
+  if (activeNotifTab.value === 'event') return eventNotifications.value
   const list = []
   if (canViewSocmed.value) list.push(...socmedNotifications.value)
   if (canViewEvent.value) list.push(...eventNotifications.value)
@@ -165,9 +151,9 @@ async function handleNotificationClick(n: any) {
         await socmedApi.markNotificationRead(n.id)
       }
       n.is_read = true
-    } catch (e) {}
+    } catch {}
   }
-  showNotificationsDropdown.value = false
+  notifPopoverRef.value?.hide()
   const targetUrl = n.action_url || n.link
   if (targetUrl) {
     router.push(targetUrl)
@@ -184,66 +170,36 @@ const publicWebsiteUrl = computed(() => {
   return 'https://kencanaindonesia.co.id'
 })
 
-const roleBadgeClass = computed(() => {
+const roleTagSeverity = computed<'secondary' | 'info' | 'success' | 'warn' | 'danger' | 'contrast'>(() => {
   switch (authStore.role) {
-    case 'super_admin': return 'bg-purple-50 dark:bg-purple-950/40 text-purple-700 dark:text-purple-300 border-purple-200 dark:border-purple-800/60'
-    case 'admin': return 'bg-blue-50 dark:bg-blue-950/40 text-blue-700 dark:text-blue-300 border-blue-200 dark:border-blue-800/60'
-    case 'content_writer': return 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800/60'
-    case 'hr': return 'bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-300 border-amber-200 dark:border-amber-800/60'
-    case 'event_pic': return 'bg-orange-50 dark:bg-orange-950/40 text-orange-700 dark:text-orange-300 border-orange-200 dark:border-orange-800/60'
-    case 'event_marketing': return 'bg-indigo-50 dark:bg-indigo-950/40 text-indigo-700 dark:text-indigo-300 border-indigo-200 dark:border-indigo-800/60'
-    case 'event_direksi': return 'bg-red-50 dark:bg-red-950/40 text-[#E30613] dark:text-red-400 border-red-200 dark:border-red-800/60'
-    default: return 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700'
+    case 'super_admin': return 'contrast'
+    case 'admin': return 'info'
+    case 'content_writer': return 'success'
+    case 'hr': return 'warn'
+    case 'event_direksi': return 'danger'
+    default: return 'secondary'
   }
 })
 
 const brandHomeLink = computed(() => {
+  if (authStore.isNmccMarketing || authStore.isNmccOnlyUser) return '/nmcc/dashboard'
+  if (authStore.isBudgetAdmin || authStore.isBranding || authStore.isBudgetOnlyUser) return '/budget/dashboard'
+  if (authStore.isProductionTeam || authStore.isContentRequester) return '/socmed/requests'
+  if (authStore.isSocialMediaAnalyst) return '/socmed/overview'
   if (authStore.isEventPic) return '/events'
   if (authStore.isEventStaff || authStore.isEventDireksi) return '/events/dashboard'
   return '/dashboard'
 })
 
-async function handleLogout() {
-  showUserDropdown.value = false
-  await authStore.logout()
-}
-
-function handleGlobalClick(e: MouseEvent) {
-  const target = e.target as HTMLElement
-  if (!target.closest('[data-dropdown="quick-new"]')) {
-    showNewDropdown.value = false
-  }
-  if (!target.closest('[data-dropdown="user-menu"]')) {
-    showUserDropdown.value = false
-  }
-  if (!target.closest('[data-dropdown="notifications"]')) {
-    showNotificationsDropdown.value = false
-  }
-}
-
-onMounted(() => {
-  window.addEventListener('click', handleGlobalClick)
-  if (authStore.isEventOnlyUser) {
-    activeNotifTab.value = 'event'
-  } else if (authStore.isSocmedOnlyUser) {
-    activeNotifTab.value = 'socmed'
-  } else if (router.currentRoute.value.path.startsWith('/events')) {
-    activeNotifTab.value = 'event'
-  } else if (router.currentRoute.value.path.startsWith('/socmed')) {
-    activeNotifTab.value = 'socmed'
-  } else {
-    activeNotifTab.value = 'all'
-  }
-  fetchNotifications()
-})
-
-onUnmounted(() => {
-  window.removeEventListener('click', handleGlobalClick)
-})
+const hasQuickCreateAccess = computed(() =>
+  authStore.hasPermission('articles.create') ||
+  authStore.hasPermission('products.create') ||
+  authStore.hasPermission('careers.create') ||
+  authStore.hasPermission('branches.create') ||
+  authStore.hasPermission('media.create')
+)
 
 function triggerQuickAction(action: 'article' | 'product' | 'career' | 'branch' | 'media') {
-  showNewDropdown.value = false
-  
   if (action === 'article') {
     router.push('/posts/new')
   } else if (action === 'career') {
@@ -273,393 +229,284 @@ function triggerQuickAction(action: 'article' | 'product' | 'career' | 'branch' 
   }
 }
 
+const newMenuItems = computed<MenuItem[]>(() => {
+  const items: MenuItem[] = []
+  if (authStore.hasPermission('articles.create')) {
+    items.push({ label: 'Artikel Edukasi', icon: 'pi pi-file-edit', command: () => triggerQuickAction('article') })
+  }
+  if (authStore.hasPermission('products.create')) {
+    items.push({ label: 'Produk SNI', icon: 'pi pi-box', command: () => triggerQuickAction('product') })
+  }
+  if (authStore.hasPermission('careers.create')) {
+    items.push({ label: 'Lowongan Karir', icon: 'pi pi-briefcase', command: () => triggerQuickAction('career') })
+  }
+  if (authStore.hasPermission('branches.create')) {
+    items.push({ label: 'Cabang Baru', icon: 'pi pi-map-marker', command: () => triggerQuickAction('branch') })
+  }
+  if (authStore.hasPermission('media.create')) {
+    items.push({ label: 'Unggah Media', icon: 'pi pi-image', command: () => triggerQuickAction('media') })
+  }
+  return items
+})
+
+async function handleLogout() {
+  await authStore.logout()
+}
+
+const userMenuItems = computed<MenuItem[]>(() => {
+  const navItems: MenuItem[] = []
+  if (authStore.hasPermission('settings.view')) {
+    navItems.push({ label: 'Pengaturan Sistem', icon: 'pi pi-cog', command: () => router.push('/settings') })
+  }
+  navItems.push({
+    label: 'Lihat Website Publik',
+    icon: 'pi pi-external-link',
+    command: () => window.open(publicWebsiteUrl.value, '_blank', 'noopener')
+  })
+  if (authStore.hasPermission('seo.analyze')) {
+    navItems.push({ label: 'Kencana SEO Engine', icon: 'pi pi-chart-bar', command: () => router.push('/seo-audit') })
+  }
+  return [
+    ...navItems,
+    { separator: true },
+    { label: 'Keluar (Logout)', icon: 'pi pi-sign-out', command: handleLogout }
+  ]
+})
+
+const userInitial = computed(() =>
+  authStore.user?.name ? authStore.user.name.charAt(0).toUpperCase() : 'A'
+)
+
+function notifTypeLabel(type: string) {
+  switch (type) {
+    case 'event_reminder_report': return { text: 'Event H+7', severity: 'warn' as const }
+    case 'event_reminder_sales': return { text: 'Event H+90', severity: 'info' as const }
+    case 'socmed_reminder_post': return { text: 'Posting', severity: 'info' as const }
+    case 'socmed_reminder_deadline': return { text: 'Deadline', severity: 'danger' as const }
+    case 'socmed_reminder_kol_meeting': return { text: 'Meeting KOL', severity: 'success' as const }
+    default: return null
+  }
+}
+
+onMounted(() => {
+  if (authStore.isEventOnlyUser) {
+    activeNotifTab.value = 'event'
+  } else if (authStore.isSocmedOnlyUser) {
+    activeNotifTab.value = 'socmed'
+  } else if (router.currentRoute.value.path.startsWith('/events')) {
+    activeNotifTab.value = 'event'
+  } else if (router.currentRoute.value.path.startsWith('/socmed')) {
+    activeNotifTab.value = 'socmed'
+  } else {
+    activeNotifTab.value = 'all'
+  }
+  fetchNotifications()
+})
 </script>
 
 <template>
-  <header class="h-16 bg-white dark:bg-slate-900 border-b border-[#E0E5EB] dark:border-slate-800 fixed top-0 left-0 right-0 z-50 select-none px-3 sm:px-6 transition-colors print:hidden">
+  <header
+    id="top-navbar"
+    class="h-16 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 fixed top-0 left-0 right-0 z-50 select-none px-3 sm:px-6 transition-colors print:hidden"
+  >
     <div class="h-full flex items-center justify-between">
       <!-- Left Section -->
-      <div class="flex items-center space-x-3 sm:space-x-4">
-        <!-- Mobile menu toggle -->
-        <button 
-          @click="emit('toggleSidebar')" 
-          class="md:hidden text-[#263445] dark:text-slate-300 hover:bg-[#F3F5F7] dark:hover:bg-slate-800 p-2 rounded-md transition-colors focus:outline-none"
+      <div class="flex items-center gap-3 sm:gap-4">
+        <Button
+          icon="pi pi-bars"
+          severity="secondary"
+          text
+          rounded
+          class="md:hidden"
           aria-label="Toggle navigation"
-        >
-          <Menu class="w-5 h-5" />
-        </button>
+          @click="emit('toggleSidebar')"
+        />
 
         <!-- Brand / Logo -->
-        <router-link :to="brandHomeLink" class="flex items-center space-x-2.5 sm:space-x-3 group py-1">
-          <!-- Official Kencana Logo (Light & Dark Mode) -->
+        <router-link :to="brandHomeLink" class="flex items-center gap-3 py-1">
           <div class="h-8 sm:h-9 flex items-center">
-            <img 
+            <img
               :src="logoLight"
-              @error="(e) => handleLogoError(e, false)" 
-              alt="Kencana" 
+              @error="(e) => handleLogoError(e, false)"
+              alt="Kencana"
               class="h-7 sm:h-8 w-auto object-contain dark:hidden"
             />
-            <img 
+            <img
               :src="logoDark"
-              @error="(e) => handleLogoError(e, true)" 
-              alt="Kencana" 
+              @error="(e) => handleLogoError(e, true)"
+              alt="Kencana"
               class="h-7 sm:h-8 w-auto object-contain hidden dark:block"
             />
           </div>
 
-          <!-- Sub Judul "Admin Portal" -->
-          <div class="h-5 w-px bg-[#E0E5EB] dark:bg-slate-700 hidden sm:block"></div>
+          <Divider layout="vertical" class="hidden sm:flex !mx-0 !h-5" />
 
-          <div class="hidden sm:flex flex-col">
-            <span class="inline-flex items-center text-[10px] font-semibold tracking-wider uppercase px-2 py-0.5 rounded bg-[#203B5B]/10 dark:bg-slate-800 text-[#203B5B] dark:text-slate-200 border border-[#203B5B]/15 dark:border-slate-700">
-              Admin Portal
-            </span>
-          </div>
+          <Tag value="Admin Portal" severity="secondary" class="hidden sm:inline-flex !text-[10px] uppercase tracking-wider" />
         </router-link>
 
-        <div class="h-5 w-px bg-[#E0E5EB] dark:bg-slate-800 hidden sm:block"></div>
-
-        <!-- Quick "+ New" Dropdown (Permission-Aware) -->
-        <div 
-          v-if="authStore.hasPermission('articles.create') || authStore.hasPermission('products.create') || authStore.hasPermission('careers.create') || authStore.hasPermission('branches.create') || authStore.hasPermission('media.create')"
-          class="relative hidden md:block"
-          data-dropdown="quick-new"
-        >
-          <button 
-            type="button"
-            @click.stop="showNewDropdown = !showNewDropdown"
-            class="inline-flex items-center gap-1.5 bg-[#E05A1E] hover:bg-[#C44D17] text-white text-xs font-semibold px-3 py-1.5 rounded-md transition-colors cursor-pointer"
-          >
-            <Plus class="w-3.5 h-3.5" />
-            <span>Buat Baru</span>
-            <ChevronDown class="w-3 h-3 opacity-80" />
-          </button>
-
-          <!-- Dropdown Menu -->
-          <div 
-            v-if="showNewDropdown"
-            class="absolute top-full left-0 mt-2 w-52 bg-white dark:bg-slate-900 rounded-xl shadow-xl border border-slate-100 dark:border-slate-800 py-1.5 text-xs z-50 divide-y divide-slate-100 dark:divide-slate-800 animate-in fade-in slide-in-from-top-1 duration-150"
-          >
-            <div class="py-1">
-              <!-- Artikel -->
-              <button 
-                v-if="authStore.hasPermission('articles.create')" 
-                type="button"
-                @click="triggerQuickAction('article')" 
-                class="w-full text-left flex items-center space-x-2.5 px-3.5 py-2 text-slate-700 dark:text-slate-200 hover:bg-red-50 dark:hover:bg-red-950/30 hover:text-[#E30613] dark:hover:text-red-400 transition-colors cursor-pointer"
-              >
-                <div class="w-6 h-6 rounded-md bg-red-100/60 dark:bg-red-950/50 text-[#E30613] dark:text-red-400 flex items-center justify-center shrink-0">
-                  <FileText class="w-3.5 h-3.5" />
-                </div>
-                <div>
-                  <div class="font-medium">Artikel Edukasi</div>
-                  <div class="text-[10px] text-slate-400 dark:text-slate-500 font-normal">Tulis postingan baru</div>
-                </div>
-              </button>
-
-              <!-- Produk -->
-              <button 
-                v-if="authStore.hasPermission('products.create')" 
-                type="button"
-                @click="triggerQuickAction('product')" 
-                class="w-full text-left flex items-center space-x-2.5 px-3.5 py-2 text-slate-700 dark:text-slate-200 hover:bg-blue-50 dark:hover:bg-blue-950/30 hover:text-blue-600 dark:hover:text-blue-400 transition-colors cursor-pointer"
-              >
-                <div class="w-6 h-6 rounded-md bg-blue-100/60 dark:bg-blue-950/50 text-blue-600 dark:text-blue-400 flex items-center justify-center shrink-0">
-                  <Package class="w-3.5 h-3.5" />
-                </div>
-                <div>
-                  <div class="font-medium">Produk SNI</div>
-                  <div class="text-[10px] text-slate-400 dark:text-slate-500 font-normal">Tambah katalog produk</div>
-                </div>
-              </button>
-
-              <!-- Karir -->
-              <button 
-                v-if="authStore.hasPermission('careers.create')" 
-                type="button"
-                @click="triggerQuickAction('career')" 
-                class="w-full text-left flex items-center space-x-2.5 px-3.5 py-2 text-slate-700 dark:text-slate-200 hover:bg-amber-50 dark:hover:bg-amber-950/30 hover:text-amber-600 dark:hover:text-amber-400 transition-colors cursor-pointer"
-              >
-                <div class="w-6 h-6 rounded-md bg-amber-100/60 dark:bg-amber-950/50 text-amber-600 dark:text-amber-400 flex items-center justify-center shrink-0">
-                  <Briefcase class="w-3.5 h-3.5" />
-                </div>
-                <div>
-                  <div class="font-medium">Lowongan Karir</div>
-                  <div class="text-[10px] text-slate-400 dark:text-slate-500 font-normal">Buka lowongan kerja baru</div>
-                </div>
-              </button>
-
-              <!-- Cabang -->
-              <button 
-                v-if="authStore.hasPermission('branches.create')" 
-                type="button"
-                @click="triggerQuickAction('branch')" 
-                class="w-full text-left flex items-center space-x-2.5 px-3.5 py-2 text-slate-700 dark:text-slate-200 hover:bg-emerald-50 dark:hover:bg-emerald-950/30 hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors cursor-pointer"
-              >
-                <div class="w-6 h-6 rounded-md bg-emerald-100/60 dark:bg-emerald-950/50 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
-                  <MapPin class="w-3.5 h-3.5" />
-                </div>
-                <div>
-                  <div class="font-medium">Cabang Baru</div>
-                  <div class="text-[10px] text-slate-400 dark:text-slate-500 font-normal">Tambah titik cabang</div>
-                </div>
-              </button>
-
-              <!-- Media -->
-              <button 
-                v-if="authStore.hasPermission('media.create')" 
-                type="button"
-                @click="triggerQuickAction('media')" 
-                class="w-full text-left flex items-center space-x-2.5 px-3.5 py-2 text-slate-700 dark:text-slate-200 hover:bg-purple-50 dark:hover:bg-purple-950/30 hover:text-purple-600 dark:hover:text-purple-400 transition-colors cursor-pointer"
-              >
-                <div class="w-6 h-6 rounded-md bg-purple-100/60 dark:bg-purple-950/50 text-purple-600 dark:text-purple-400 flex items-center justify-center shrink-0">
-                  <ImageIcon class="w-3.5 h-3.5" />
-                </div>
-                <div>
-                  <div class="font-medium">Berkas Media</div>
-                  <div class="text-[10px] text-slate-400 dark:text-slate-500 font-normal">Unggah gambar/dokumen</div>
-                </div>
-              </button>
-            </div>
+        <template v-if="hasQuickCreateAccess">
+          <Divider layout="vertical" class="hidden md:flex !mx-0 !h-5" />
+          <div class="hidden md:block">
+            <Button
+              type="button"
+              label="Buat Baru"
+              icon="pi pi-plus"
+              size="small"
+              @click="(e) => newMenuRef?.toggle(e)"
+              aria-haspopup="true"
+              aria-controls="quick_create_menu"
+            />
+            <Menu ref="newMenuRef" id="quick_create_menu" :model="newMenuItems" :popup="true" />
           </div>
-        </div>
+        </template>
       </div>
 
-      <!-- Right Section: Theme Toggle, Role Tag & User Menu -->
-      <div class="flex items-center space-x-2 sm:space-x-3">
-        <!-- In-App Notification Bell -->
-        <div class="relative" data-dropdown="notifications">
-          <button
+      <!-- Right Section -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <!-- Notifications -->
+        <OverlayBadge
+          v-if="totalUnreadCount > 0"
+          :value="totalUnreadCount > 9 ? '9+' : String(totalUnreadCount)"
+          severity="danger"
+          size="small"
+        >
+          <Button
             type="button"
-            @click.stop="showNotificationsDropdown = !showNotificationsDropdown"
-            class="relative p-2 rounded-xl text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer flex items-center justify-center"
-            title="Notifikasi Sistem"
-          >
-            <Bell class="w-4 h-4" />
-            <span
-              v-if="totalUnreadCount > 0"
-              class="absolute -top-1 -right-1 min-w-[17px] h-[17px] px-1 rounded-full bg-[#E30613] text-white text-[10px] font-bold flex items-center justify-center leading-none border-2 border-white dark:border-slate-900 shadow-sm pointer-events-none"
-            >
-              {{ totalUnreadCount > 9 ? '9+' : totalUnreadCount }}
-            </span>
-          </button>
+            icon="pi pi-bell"
+            severity="secondary"
+            text
+            rounded
+            aria-label="Notifikasi Sistem"
+            @click="(e) => notifPopoverRef?.toggle(e)"
+          />
+        </OverlayBadge>
+        <Button
+          v-else
+          type="button"
+          icon="pi pi-bell"
+          severity="secondary"
+          text
+          rounded
+          aria-label="Notifikasi Sistem"
+          @click="(e) => notifPopoverRef?.toggle(e)"
+        />
 
-          <!-- Notifications Dropdown Menu -->
-          <div
-            v-if="showNotificationsDropdown"
-            class="fixed sm:absolute top-16 sm:top-full left-3 sm:left-auto right-3 sm:right-0 mt-2 w-auto sm:w-[420px] bg-white dark:bg-slate-900 rounded-2xl shadow-xl border border-slate-100 dark:border-slate-800 py-2 text-xs z-50 divide-y divide-slate-100 dark:divide-slate-800 animate-in fade-in slide-in-from-top-1 duration-150"
-          >
-            <!-- Dropdown Header -->
-            <div class="px-4 py-2.5 flex items-center justify-between">
-              <div class="flex items-center space-x-1.5">
-                <span class="font-bold text-slate-900 dark:text-white text-xs">Pemberitahuan</span>
-                <span v-if="totalUnreadCount > 0" class="px-1.5 py-0.2 bg-red-100 text-[#E30613] dark:bg-red-950/40 dark:text-red-400 rounded-full text-[10px] font-bold">
-                  {{ totalUnreadCount }} baru
-                </span>
+        <Popover ref="notifPopoverRef" class="w-[calc(100vw-1.5rem)] sm:w-[400px]">
+          <div class="flex flex-col">
+            <div class="flex items-center justify-between pb-2.5 border-b border-slate-200 dark:border-slate-700">
+              <div class="flex items-center gap-2">
+                <span class="font-medium text-sm text-slate-900 dark:text-white">Pemberitahuan</span>
+                <Badge v-if="totalUnreadCount > 0" :value="`${totalUnreadCount} baru`" severity="danger" />
               </div>
-              <button
+              <Button
                 v-if="currentTabUnreadCount > 0"
+                label="Tandai dibaca"
+                icon="pi pi-check"
+                size="small"
+                text
                 @click="markAllNotifications"
-                class="text-[10px] text-blue-600 dark:text-blue-400 font-semibold hover:underline flex items-center space-x-1 cursor-pointer"
-              >
-                <CheckCheck class="w-3 h-3" />
-                <span>Tandai dibaca</span>
-              </button>
+              />
             </div>
 
-            <!-- Tab Switcher (Segregated between Sosmed & Event) -->
-            <div v-if="canViewEvent && canViewSocmed" class="px-3 py-1.5 bg-slate-50/70 dark:bg-slate-800/40 border-b border-slate-100 dark:border-slate-800">
-              <div class="flex p-0.5 rounded-lg bg-slate-200/60 dark:bg-slate-800 gap-1 text-[11px]">
-                <button
-                  type="button"
-                  @click="activeNotifTab = 'all'"
-                  :class="[
-                    'flex-1 py-1 px-2 font-medium rounded-md transition-all flex items-center justify-center gap-1.5 cursor-pointer',
-                    activeNotifTab === 'all'
-                      ? 'bg-white dark:bg-slate-900 text-slate-900 dark:text-white font-bold shadow-xs'
-                      : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
-                  ]"
-                >
+            <Tabs v-if="canViewEvent && canViewSocmed" v-model:value="activeNotifTab" class="mt-2">
+              <TabList>
+                <Tab value="all" class="!py-2 !text-xs">
                   <span>Semua</span>
-                  <span v-if="totalUnreadCount > 0" class="min-w-[16px] h-4 px-1 rounded-full text-[9px] font-bold flex items-center justify-center bg-red-100 text-[#E30613] dark:bg-red-950 dark:text-red-400">
-                    {{ totalUnreadCount }}
-                  </span>
-                </button>
-                <button
-                  type="button"
-                  @click="activeNotifTab = 'socmed'"
-                  :class="[
-                    'flex-1 py-1 px-2 font-medium rounded-md transition-all flex items-center justify-center gap-1.5 cursor-pointer',
-                    activeNotifTab === 'socmed'
-                      ? 'bg-white dark:bg-slate-900 text-sky-600 dark:text-sky-400 font-bold shadow-xs'
-                      : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
-                  ]"
-                >
-                  <Share2 class="w-3 h-3 shrink-0" />
-                  <span>Sosmed & Produksi</span>
-                  <span v-if="unreadSocmedCount > 0" class="min-w-[16px] h-4 px-1 rounded-full text-[9px] font-bold flex items-center justify-center bg-sky-100 text-sky-700 dark:bg-sky-950 dark:text-sky-400">
-                    {{ unreadSocmedCount }}
-                  </span>
-                </button>
-                <button
-                  type="button"
-                  @click="activeNotifTab = 'event'"
-                  :class="[
-                    'flex-1 py-1 px-2 font-medium rounded-md transition-all flex items-center justify-center gap-1.5 cursor-pointer',
-                    activeNotifTab === 'event'
-                      ? 'bg-white dark:bg-slate-900 text-amber-600 dark:text-amber-400 font-bold shadow-xs'
-                      : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
-                  ]"
-                >
-                  <Calendar class="w-3 h-3 shrink-0" />
+                  <Badge v-if="totalUnreadCount > 0" :value="totalUnreadCount" severity="danger" class="ml-1.5" />
+                </Tab>
+                <Tab value="socmed" class="!py-2 !text-xs">
+                  <span>Sosmed</span>
+                  <Badge v-if="unreadSocmedCount > 0" :value="unreadSocmedCount" severity="info" class="ml-1.5" />
+                </Tab>
+                <Tab value="event" class="!py-2 !text-xs">
                   <span>Event</span>
-                  <span v-if="unreadEventCount > 0" class="min-w-[16px] h-4 px-1 rounded-full text-[9px] font-bold flex items-center justify-center bg-amber-100 text-amber-700 dark:bg-amber-950 dark:text-amber-400">
-                    {{ unreadEventCount }}
-                  </span>
-                </button>
-              </div>
-            </div>
+                  <Badge v-if="unreadEventCount > 0" :value="unreadEventCount" severity="warn" class="ml-1.5" />
+                </Tab>
+              </TabList>
+            </Tabs>
 
-            <!-- Notifications List -->
-            <div class="max-h-80 overflow-y-auto divide-y divide-slate-50 dark:divide-slate-800/60">
-              <div v-if="displayedNotifications.length === 0" class="p-8 text-center text-slate-400 text-xs">
-                Tidak ada notifikasi {{ activeNotifTab === 'socmed' ? 'sosmed & produksi' : activeNotifTab === 'event' ? 'event marketing' : '' }} saat ini.
+            <div class="max-h-80 overflow-y-auto divide-y divide-slate-100 dark:divide-slate-800 mt-1">
+              <div v-if="displayedNotifications.length === 0" class="py-8 text-center text-slate-400 text-xs">
+                Tidak ada notifikasi saat ini.
               </div>
               <div
                 v-for="n in displayedNotifications"
                 :key="`${n.module || 'item'}_${n.id}`"
                 @click="handleNotificationClick(n)"
-                :class="[
-                  'p-3.5 hover:bg-slate-50 dark:hover:bg-slate-800/60 transition-colors cursor-pointer space-y-1',
-                  !n.is_read ? 'bg-amber-50/40 dark:bg-amber-950/20' : ''
-                ]"
+                class="py-3 px-2 hover:bg-slate-50 dark:hover:bg-slate-800/60 transition-colors cursor-pointer space-y-1 rounded"
+                :class="{ 'bg-amber-50/40 dark:bg-amber-950/20': !n.is_read }"
               >
                 <div class="flex items-center justify-between gap-2">
                   <div class="flex items-center gap-1.5 min-w-0">
-                    <span
-                      v-if="n.type === 'event_reminder_report'"
-                      class="px-1.5 py-0.2 rounded text-[9px] font-bold bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300 shrink-0"
-                    >
-                      Event H+7
-                    </span>
-                    <span
-                      v-else-if="n.type === 'event_reminder_sales'"
-                      class="px-1.5 py-0.2 rounded text-[9px] font-bold bg-purple-100 text-purple-800 dark:bg-purple-950/60 dark:text-purple-300 shrink-0"
-                    >
-                      Event H+90
-                    </span>
-                    <span
-                      v-else-if="n.type === 'socmed_reminder_post'"
-                      class="px-1.5 py-0.2 rounded text-[9px] font-bold bg-sky-100 text-sky-800 dark:bg-sky-950/60 dark:text-sky-300 shrink-0"
-                    >
-                      Posting
-                    </span>
-                    <span
-                      v-else-if="n.type === 'socmed_reminder_deadline'"
-                      class="px-1.5 py-0.2 rounded text-[9px] font-bold bg-rose-100 text-rose-800 dark:bg-rose-950/60 dark:text-rose-300 shrink-0"
-                    >
-                      Deadline
-                    </span>
-                    <span
-                      v-else-if="n.type === 'socmed_reminder_kol_meeting'"
-                      class="px-1.5 py-0.2 rounded text-[9px] font-bold bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300 shrink-0"
-                    >
-                      Meeting KOL
-                    </span>
-                    <span class="font-bold text-slate-800 dark:text-slate-200 text-xs truncate">{{ n.title }}</span>
+                    <Tag
+                      v-if="notifTypeLabel(n.type)"
+                      :value="notifTypeLabel(n.type)!.text"
+                      :severity="notifTypeLabel(n.type)!.severity"
+                      class="!text-[10px] !py-0.5 !px-1.5 shrink-0"
+                    />
+                    <span class="font-medium text-slate-800 dark:text-slate-200 text-xs truncate">{{ n.title }}</span>
                   </div>
-                  <span class="text-[10px] text-slate-400 shrink-0">{{ new Date(n.created_at).toLocaleDateString('id-ID', { hour: '2-digit', minute: '2-digit' }) }}</span>
+                  <span class="text-[10px] text-slate-400 shrink-0">
+                    {{ new Date(n.created_at).toLocaleDateString('id-ID', { hour: '2-digit', minute: '2-digit' }) }}
+                  </span>
                 </div>
                 <p class="text-[11px] text-slate-500 dark:text-slate-400 leading-snug">{{ n.message }}</p>
               </div>
             </div>
           </div>
-        </div>
+        </Popover>
 
-        <!-- Theme Toggle (Dark/Light Mode) -->
+        <!-- Theme Toggle -->
         <ThemeToggle />
 
-        <!-- User Profile Dropdown -->
-        <div class="relative" data-dropdown="user-menu">
-          <button 
-            @click="showUserDropdown = !showUserDropdown"
-            class="flex items-center space-x-2.5 p-1 sm:px-2 sm:py-1 rounded-xl text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer focus:outline-none"
-          >
-            <div class="w-8 h-8 rounded-md bg-[#203B5B] text-white flex items-center justify-center text-xs font-bold">
-              {{ authStore.user?.name ? authStore.user.name.charAt(0).toUpperCase() : 'A' }}
-            </div>
+        <!-- User Profile Menu -->
+        <Button
+          type="button"
+          text
+          severity="secondary"
+          class="!px-2 !py-1"
+          @click="(e) => userMenuRef?.toggle(e)"
+          aria-haspopup="true"
+          aria-controls="user_profile_menu"
+        >
+          <div class="flex items-center gap-2.5">
+            <Avatar
+              :label="userInitial"
+              shape="square"
+              class="!bg-[#203B5B] !text-white !w-8 !h-8 !text-xs !font-semibold"
+            />
             <div class="hidden sm:flex flex-col text-left">
-              <span class="text-xs font-semibold text-slate-800 dark:text-slate-200 leading-tight truncate max-w-[120px]">
+              <span class="text-xs font-medium text-slate-800 dark:text-slate-200 leading-tight truncate max-w-[130px]">
                 {{ authStore.user?.name || 'Admin Kencana' }}
               </span>
-              <span class="text-[10px] text-slate-400 dark:text-slate-500 font-medium">
+              <span class="text-[10px] text-slate-400 dark:text-slate-500 font-normal leading-tight">
                 {{ authStore.user?.role_label || 'User' }}
               </span>
             </div>
-            <ChevronDown class="w-3.5 h-3.5 text-slate-400" />
-          </button>
+            <i class="pi pi-chevron-down text-[10px] text-slate-400" />
+          </div>
+        </Button>
 
-          <!-- User Dropdown Menu -->
-          <div 
-            v-if="showUserDropdown"
-            @click="showUserDropdown = false"
-            class="absolute top-full right-0 mt-2 w-60 max-w-[calc(100vw-1.5rem)] bg-white dark:bg-slate-900 rounded-2xl shadow-xl border border-slate-100 dark:border-slate-800 py-2 text-xs z-50 divide-y divide-slate-100 dark:divide-slate-800 animate-in fade-in slide-in-from-top-1 duration-150"
-          >
-            <div class="px-4 py-3">
-              <p class="font-bold text-slate-900 dark:text-white truncate text-sm">{{ authStore.user?.name || 'Admin Kencana' }}</p>
-              <p class="text-slate-500 dark:text-slate-400 text-[11px] truncate mt-0.5">{{ authStore.user?.email || 'admin@kencanaindonesia.co.id' }}</p>
+        <Menu ref="userMenuRef" id="user_profile_menu" :model="userMenuItems" :popup="true" class="w-60">
+          <template #start>
+            <div class="px-3 py-2.5 border-b border-slate-100 dark:border-slate-800">
+              <div class="font-semibold text-slate-900 dark:text-white truncate text-sm">
+                {{ authStore.user?.name || 'Admin Kencana' }}
+              </div>
+              <div class="text-slate-500 dark:text-slate-400 text-[11px] truncate mt-0.5">
+                {{ authStore.user?.email || 'admin@kencanaindonesia.co.id' }}
+              </div>
               <div class="mt-2">
-                <span class="text-[10px] px-2 py-0.5 rounded-full font-semibold border inline-flex items-center gap-1" :class="roleBadgeClass">
-                  <Shield class="w-2.5 h-2.5" />
-                  {{ authStore.user?.role_label || authStore.role }}
-                </span>
+                <Tag
+                  :value="authStore.user?.role_label || authStore.role"
+                  :severity="roleTagSeverity"
+                  icon="pi pi-shield"
+                  class="!text-[10px]"
+                />
               </div>
             </div>
-            
-            <div class="py-1">
-              <router-link 
-                v-if="authStore.hasPermission('settings.view')" 
-                to="/settings" 
-                class="flex items-center space-x-2.5 px-4 py-2.5 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-white transition-colors"
-              >
-                <SettingsIcon class="w-4 h-4 text-slate-400" />
-                <span class="font-medium">Pengaturan Sistem</span>
-              </router-link>
-
-              <!-- Lihat Website -->
-              <a
-                :href="publicWebsiteUrl"
-                target="_blank"
-                rel="noopener"
-                class="flex items-center space-x-2.5 px-4 py-2.5 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-white transition-colors"
-              >
-                <Globe class="w-4 h-4 text-slate-400" />
-                <span class="font-medium">Lihat Website</span>
-                <ExternalLink class="w-3 h-3 text-slate-400 ml-auto opacity-70" />
-              </a>
-
-              <!-- SEO Engine -->
-              <router-link
-                v-if="authStore.hasPermission('seo.analyze')"
-                to="/seo-audit"
-                class="flex items-center space-x-2.5 px-4 py-2.5 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-white transition-colors"
-              >
-                <BarChart2 class="w-4 h-4 text-blue-500" />
-                <span class="font-medium">SEO Engine</span>
-              </router-link>
-            </div>
-
-            <div class="py-1">
-              <button 
-                @click="handleLogout" 
-                class="w-full text-left px-4 py-2.5 text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/30 flex items-center space-x-2.5 font-medium cursor-pointer transition-colors"
-              >
-                <LogOut class="w-4 h-4 text-red-500 dark:text-red-400" />
-                <span>Keluar (Logout)</span>
-              </button>
-            </div>
-          </div>
-        </div>
+          </template>
+        </Menu>
       </div>
     </div>
   </header>

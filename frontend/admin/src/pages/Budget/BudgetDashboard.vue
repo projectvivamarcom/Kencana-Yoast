@@ -1,43 +1,29 @@
 <script setup lang="ts">
-import { ref, onMounted, onUnmounted, computed, watch, nextTick } from 'vue'
+import { ref, onMounted, computed, watch } from 'vue'
 import { useRouter } from 'vue-router'
 import {
-  Wallet,
-  TrendingUp,
-  Receipt,
-  CreditCard,
-  AlertTriangle,
-  CheckCircle2,
-  RefreshCw,
   ChevronDown,
-  ChevronRight,
-  Layers,
-  ArrowUpRight,
-  BarChart3,
-  Calendar,
-  Filter,
-  Search,
-  Percent,
-  CircleDollarSign,
-  PieChart,
-  Eye,
-  FileSpreadsheet,
-  FileText,
-  Plus
+  ChevronRight
 } from 'lucide-vue-next'
-import {
-  Chart as ChartJS,
-  PieController,
-  ArcElement,
-  Tooltip as ChartTooltip
-} from 'chart.js'
+import Card from 'primevue/card'
+import Button from 'primevue/button'
+import Tag from 'primevue/tag'
+import Select from 'primevue/select'
+import SelectButton from 'primevue/selectbutton'
+import IconField from 'primevue/iconfield'
+import InputIcon from 'primevue/inputicon'
+import InputText from 'primevue/inputtext'
+import ProgressBar from 'primevue/progressbar'
+import Chart from 'primevue/chart'
+import Dialog from 'primevue/dialog'
+import DataTable from 'primevue/datatable'
+import Column from 'primevue/column'
+import Message from 'primevue/message'
 import PageHeader from '../../components/common/PageHeader.vue'
 import { budgetApi } from '../../services/budgetApi'
 import type { BudgetDashboardData, BudgetProgramDetail } from '../../types/budget'
 import { useAuthStore } from '../../stores/authStore'
 import ExcelJS from 'exceljs'
-
-ChartJS.register(PieController, ArcElement, ChartTooltip)
 
 const router = useRouter()
 const authStore = useAuthStore()
@@ -264,35 +250,54 @@ const maxMonthlyVal = computed(() => {
 
 // ── Chart Switcher State: 'category' (Kategori Divisi) vs 'subdivision' (Nama Divisi) ──
 const chartView = ref<'category' | 'subdivision'>('category')
-const pieCanvasRef = ref<HTMLCanvasElement | null>(null)
-let chartInstance: ChartJS | null = null
+const chartViewOptions = [
+  { label: 'Kategori', value: 'category' },
+  { label: 'Nama Divisi', value: 'subdivision' }
+]
 
-// ── Palette Warna Elegan & Tenang (Modern Executive, Tidak Norak) ──
+const yearSelectOptions = yearOptions.map(y => ({ label: `Tahun Anggaran ${y}`, value: y }))
+const basisSelectOptions = [
+  { label: 'Dasar: Invoice (Akrual)', value: 'invoice' },
+  { label: 'Dasar: Pembayaran (Kas)', value: 'payment' }
+]
+const categorySelectOptions = [
+  { label: 'Semua Divisi Anggaran', value: '' },
+  { label: 'ATL (Above The Line)', value: 'ATL' },
+  { label: 'BTL (Below The Line)', value: 'BTL' },
+  { label: 'OTH (Others)', value: 'OTH' }
+]
+
+function getSerapanSeverity(rate: number): 'danger' | 'warn' | 'success' | 'secondary' {
+  if (rate >= 95) return 'danger'
+  if (rate >= 75) return 'warn'
+  if (rate >= 50) return 'success'
+  return 'secondary'
+}
+
+// ── Palette Warna Elegan & Tenang (Modern Executive) ──
 const categoryColors = [
-  '#e11d48', // Kencana Crimson (ATL)
-  '#38bdf8', // Soft Steel Sky (BTL)
-  '#94a3b8', // Muted Slate (OTH)
-  '#818cf8', // Soft Indigo
-  '#34d399'  // Soft Mint
+  '#e11d48',
+  '#38bdf8',
+  '#94a3b8',
+  '#818cf8',
+  '#34d399'
 ]
 
-// 12 Warna Harmonis untuk Nama Divisi (Tonal Seimbang, Soft & Kontras Jelas)
 const subdivisionColors = [
-  '#e11d48', // Crimson soft
-  '#38bdf8', // Sky soft
-  '#818cf8', // Indigo soft
-  '#34d399', // Mint soft
-  '#fbbf24', // Amber soft
-  '#a78bfa', // Lavender soft
-  '#f472b6', // Rose soft
-  '#2dd4bf', // Teal soft
-  '#fb923c', // Tangerine soft
-  '#94a3b8', // Slate soft
-  '#60a5fa', // Blue soft
-  '#c084fc'  // Purple soft
+  '#e11d48',
+  '#38bdf8',
+  '#818cf8',
+  '#34d399',
+  '#fbbf24',
+  '#a78bfa',
+  '#f472b6',
+  '#2dd4bf',
+  '#fb923c',
+  '#94a3b8',
+  '#60a5fa',
+  '#c084fc'
 ]
 
-// Raw Subdivisions Data
 const rawSubdivisions = computed(() => {
   if (dashboardData.value?.charts?.subdivisions && dashboardData.value.charts.subdivisions.length > 0) {
     return dashboardData.value.charts.subdivisions
@@ -323,14 +328,7 @@ const rawSubdivisions = computed(() => {
   return []
 })
 
-function renderPieChart() {
-  if (!pieCanvasRef.value) return
-
-  if (chartInstance) {
-    chartInstance.destroy()
-    chartInstance = null
-  }
-
+const pieChartPayload = computed(() => {
   const isCategory = chartView.value === 'category'
   let labels: string[] = []
   let data: number[] = []
@@ -358,88 +356,53 @@ function renderPieChart() {
     bgColors = ['#94a3b8']
   }
 
-  const isDarkMode = typeof document !== 'undefined' && document.documentElement.classList.contains('dark')
-
-  chartInstance = new ChartJS(pieCanvasRef.value, {
-    type: 'pie',
-    data: {
+  return {
+    realizations,
+    chartData: {
       labels,
       datasets: [
         {
           data,
           backgroundColor: bgColors,
-          borderColor: isDarkMode ? '#0f172a' : '#ffffff',
           borderWidth: 2,
-          hoverOffset: 12,
+          hoverOffset: 10
         }
       ]
-    },
-    options: {
-      responsive: true,
-      maintainAspectRatio: false,
-      layout: {
-        padding: 16
-      },
-      plugins: {
-        legend: {
-          display: false
+    }
+  }
+})
+
+const pieChartOptions = computed(() => ({
+  responsive: true,
+  maintainAspectRatio: false,
+  layout: { padding: 12 },
+  plugins: {
+    legend: { display: false },
+    tooltip: {
+      backgroundColor: '#0f172a',
+      padding: 10,
+      cornerRadius: 8,
+      callbacks: {
+        label: (context: any) => {
+          const val = context.raw as number
+          const total = (context.dataset.data as number[]).reduce((a, b) => a + b, 0)
+          const pct = total > 0 ? ((val / total) * 100).toFixed(1) : '0'
+          return ` Pagu: ${formatCompact(val)} (${pct}%)`
         },
-        tooltip: {
-          enabled: true,
-          backgroundColor: 'rgba(15, 23, 42, 0.95)',
-          titleColor: '#ffffff',
-          titleFont: { size: 12, weight: 'bold' },
-          bodyColor: '#e2e8f0',
-          bodyFont: { size: 11 },
-          padding: 12,
-          cornerRadius: 10,
-          boxPadding: 6,
-          displayColors: true,
-          borderColor: 'rgba(255, 255, 255, 0.1)',
-          borderWidth: 1,
-          callbacks: {
-            label: function(context) {
-              const val = context.raw as number
-              const total = (context.dataset.data as number[]).reduce((a, b) => a + b, 0)
-              const pct = total > 0 ? ((val / total) * 100).toFixed(1) : '0'
-              return ` Pagu: ${formatCompact(val)} (${pct}%)`
-            },
-            afterLabel: function(context) {
-              const real = realizations[context.dataIndex]
-              if (real !== undefined && real !== null) {
-                return ` Realisasi: ${formatCompact(real)}`
-              }
-              return ''
-            }
+        afterLabel: (context: any) => {
+          const real = pieChartPayload.value.realizations[context.dataIndex]
+          if (real !== undefined && real !== null) {
+            return ` Realisasi: ${formatCompact(real)}`
           }
+          return ''
         }
       }
     }
-  })
-}
-
-watch(chartView, async () => {
-  await nextTick()
-  renderPieChart()
-})
-
-watch(() => dashboardData.value, async () => {
-  await nextTick()
-  renderPieChart()
-})
+  }
+}))
 
 onMounted(() => {
   fetchDashboard()
-  nextTick(() => {
-    renderPieChart()
-  })
-})
-
-onUnmounted(() => {
-  if (chartInstance) {
-    chartInstance.destroy()
-    chartInstance = null
-  }
 })
 
 // ════════════════════════════════════════════════════════════════
@@ -962,7 +925,7 @@ async function exportDashboardToExcel() {
 </script>
 
 <template>
-  <div class="space-y-6 pb-12">
+  <div class="space-y-5 pb-12">
     <!-- Top Page Header -->
     <PageHeader
       title="Dashboard Budget Marketing"
@@ -971,783 +934,711 @@ async function exportDashboardToExcel() {
       <template #actions>
         <div class="flex flex-wrap items-center gap-2">
           <template v-if="authStore.isAuthenticated">
-            <router-link
-              to="/budget/requests?action=new"
-              class="inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-lg bg-red-600 hover:bg-red-700 text-white text-xs font-bold shadow-xs transition-colors cursor-pointer whitespace-nowrap"
-            >
-              <Plus class="w-4 h-4" />
-              <span>Buat Pengajuan</span>
-            </router-link>
-
-            <router-link
-              to="/budget/invoices?action=new"
-              class="inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-750 text-slate-700 dark:text-slate-200 text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap"
-            >
-              <Receipt class="w-3.5 h-3.5" />
-              <span>Input Invoice</span>
-            </router-link>
-
-            <router-link
-              to="/budget/payments?action=new"
-              class="inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-750 text-slate-700 dark:text-slate-200 text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap"
-            >
-              <CreditCard class="w-3.5 h-3.5" />
-              <span>Catat Bayar</span>
-            </router-link>
+            <Button
+              label="Buat Pengajuan"
+              icon="pi pi-plus"
+              size="small"
+              @click="router.push('/budget/requests?action=new')"
+            />
+            <Button
+              label="Input Invoice"
+              icon="pi pi-receipt"
+              severity="secondary"
+              outlined
+              size="small"
+              @click="router.push('/budget/invoices?action=new')"
+            />
+            <Button
+              label="Catat Bayar"
+              icon="pi pi-credit-card"
+              severity="secondary"
+              outlined
+              size="small"
+              @click="router.push('/budget/payments?action=new')"
+            />
           </template>
-          <template v-else>
-            <router-link
-              to="/login"
-              class="inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 text-slate-700 dark:text-slate-200 text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap"
-            >
-              <span>Masuk Admin</span>
-            </router-link>
-          </template>
+          <Button
+            v-else
+            label="Masuk Admin"
+            icon="pi pi-sign-in"
+            severity="secondary"
+            outlined
+            size="small"
+            @click="router.push('/login')"
+          />
         </div>
       </template>
 
       <template #right>
-        <div
+        <Tag
           v-if="dashboardData?.kpis.budget_annual !== undefined"
-          class="hidden sm:inline-flex items-center px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs font-semibold text-slate-700 dark:text-slate-200 whitespace-nowrap"
-          :title="formatCurrency(dashboardData.kpis.budget_annual)"
-        >
-          Pagu {{ selectedYear }}: {{ formatCompact(dashboardData.kpis.budget_annual) }}
-        </div>
-        <button
-          type="button"
-          @click="exportDashboardToExcel"
+          :value="`Pagu ${selectedYear}: ${formatCompact(dashboardData.kpis.budget_annual)}`"
+          severity="secondary"
+          class="hidden sm:inline-flex !text-[11px]"
+          v-tooltip.top="formatCurrency(dashboardData.kpis.budget_annual)"
+        />
+        <Button
+          label="Ekspor Excel"
+          icon="pi pi-file-excel"
+          severity="secondary"
+          outlined
+          size="small"
           :disabled="loading || !dashboardData"
-          class="inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-750 text-slate-700 dark:text-slate-200 text-xs font-semibold transition-colors cursor-pointer disabled:opacity-50"
-          title="Download Rekap Dashboard Budget ke File Excel (.xlsx)"
-        >
-          <FileSpreadsheet class="w-3.5 h-3.5 text-emerald-600" />
-          <span>Ekspor Excel</span>
-        </button>
-
-        <button
-          type="button"
+          @click="exportDashboardToExcel"
+        />
+        <Button
+          label="Segarkan"
+          icon="pi pi-refresh"
+          severity="secondary"
+          outlined
+          size="small"
+          :loading="loading"
           @click="fetchDashboard"
-          :disabled="loading"
-          class="inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-750 text-slate-700 dark:text-slate-200 text-xs font-semibold transition-colors cursor-pointer disabled:opacity-50"
-          title="Segarkan data dashboard"
-        >
-          <RefreshCw class="w-3.5 h-3.5" :class="{ 'animate-spin': loading }" />
-          <span>Segarkan</span>
-        </button>
+        />
       </template>
     </PageHeader>
 
-    <!-- 6 KPI Metric Cards Grid (3 kolom di desktop agar label & nominal terbaca utuh tanpa terpotong) -->
+    <!-- 6 KPI Metric Cards Grid -->
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-      <!-- 1. Budget Tahunan -->
-      <div class="p-4 sm:p-5 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 border-t-[3px] border-t-red-500 shadow-xs flex items-start justify-between gap-3">
-        <div class="min-w-0">
-          <div class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Budget Tahunan</div>
-          <div class="text-2xl font-extrabold text-slate-900 dark:text-white mt-1 tabular-nums" :title="formatCurrency(dashboardData?.kpis.budget_annual)">
-            {{ formatCompact(dashboardData?.kpis.budget_annual) }}
+      <Card class="h-full">
+        <template #content>
+          <div class="flex flex-col justify-between h-full gap-3">
+            <div class="flex items-start justify-between gap-2">
+              <div class="min-w-0">
+                <span class="block text-xs font-medium text-slate-500 dark:text-slate-400 mb-1">Budget Tahunan</span>
+                <div class="text-2xl font-semibold text-slate-900 dark:text-white tabular-nums" :title="formatCurrency(dashboardData?.kpis.budget_annual)">
+                  {{ formatCompact(dashboardData?.kpis.budget_annual) }}
+                </div>
+              </div>
+              <div class="w-9 h-9 rounded-md bg-slate-100 dark:bg-slate-800 flex items-center justify-center shrink-0">
+                <i class="pi pi-wallet text-[#E30613]" />
+              </div>
+            </div>
+            <div class="pt-2 border-t border-slate-100 dark:border-slate-800 text-xs text-slate-500 tabular-nums">
+              Pagu {{ selectedYear }} &middot; {{ formatCurrency(dashboardData?.kpis.budget_annual) }}
+            </div>
           </div>
-          <div class="text-xs text-slate-500 dark:text-slate-400 mt-1">
-            Pagu Tahun {{ selectedYear }} &middot; <span class="tabular-nums">{{ formatCurrency(dashboardData?.kpis.budget_annual) }}</span>
-          </div>
-        </div>
-        <div class="w-10 h-10 rounded-xl bg-red-50 dark:bg-red-950/40 text-red-600 dark:text-red-400 flex items-center justify-center shrink-0">
-          <Wallet class="w-5 h-5" />
-        </div>
-      </div>
+        </template>
+      </Card>
 
-      <!-- 2. Realisasi s/d Saat Ini -->
-      <div class="p-4 sm:p-5 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 border-t-[3px] border-t-emerald-500 shadow-xs flex items-start justify-between gap-3">
-        <div class="min-w-0">
-          <div class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
-            Realisasi ({{ selectedBasis === 'invoice' ? 'Akrual' : 'Kas' }})
+      <Card class="h-full">
+        <template #content>
+          <div class="flex flex-col justify-between h-full gap-3">
+            <div class="flex items-start justify-between gap-2">
+              <div class="min-w-0">
+                <span class="block text-xs font-medium text-slate-500 dark:text-slate-400 mb-1">
+                  Realisasi ({{ selectedBasis === 'invoice' ? 'Akrual' : 'Kas' }})
+                </span>
+                <div class="text-2xl font-semibold text-emerald-600 dark:text-emerald-400 tabular-nums" :title="formatCurrency(dashboardData?.kpis.realization)">
+                  {{ formatCompact(dashboardData?.kpis.realization) }}
+                </div>
+              </div>
+              <div class="w-9 h-9 rounded-md bg-slate-100 dark:bg-slate-800 flex items-center justify-center shrink-0">
+                <i class="pi pi-check-circle text-emerald-600" />
+              </div>
+            </div>
+            <div class="pt-2 border-t border-slate-100 dark:border-slate-800 text-xs text-slate-500 tabular-nums">
+              {{ selectedBasis === 'invoice' ? 'Invoice Disetujui' : 'Kas Keluar' }} &middot; {{ formatCurrency(dashboardData?.kpis.realization) }}
+            </div>
           </div>
-          <div class="text-2xl font-extrabold text-emerald-600 dark:text-emerald-400 mt-1 tabular-nums" :title="formatCurrency(dashboardData?.kpis.realization)">
-            {{ formatCompact(dashboardData?.kpis.realization) }}
-          </div>
-          <div class="text-xs text-slate-500 dark:text-slate-400 mt-1">
-            Dasar {{ selectedBasis === 'invoice' ? 'Invoice Disetujui' : 'Kas Keluar' }} &middot; <span class="tabular-nums">{{ formatCurrency(dashboardData?.kpis.realization) }}</span>
-          </div>
-        </div>
-        <div class="w-10 h-10 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
-          <CheckCircle2 class="w-5 h-5" />
-        </div>
-      </div>
+        </template>
+      </Card>
 
-      <!-- 3. Tingkat Serapan % -->
-      <div class="p-4 sm:p-5 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 border-t-[3px] border-t-blue-500 shadow-xs flex items-start justify-between gap-3">
-        <div class="min-w-0 flex-1">
-          <div class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Tingkat Serapan</div>
-          <div class="flex items-center gap-2 mt-1">
-            <span class="text-2xl font-extrabold text-slate-900 dark:text-white tabular-nums">{{ dashboardData?.kpis.absorption_rate ?? 0 }}%</span>
-            <span
-              class="text-[11px] font-bold px-2 py-0.5 rounded-full"
-              :class="getSerapanBadgeClass(dashboardData?.kpis.absorption_rate ?? 0)"
-            >
-              {{ (dashboardData?.kpis.absorption_rate ?? 0) >= 95 ? 'Kritis' : (dashboardData?.kpis.absorption_rate ?? 0) >= 75 ? 'Perhatian' : 'Aman' }}
-            </span>
+      <Card class="h-full">
+        <template #content>
+          <div class="flex flex-col justify-between h-full gap-3">
+            <div class="flex items-start justify-between gap-2">
+              <div class="min-w-0 flex-1">
+                <span class="block text-xs font-medium text-slate-500 dark:text-slate-400 mb-1">Tingkat Serapan</span>
+                <div class="flex items-center gap-2">
+                  <span class="text-2xl font-semibold text-slate-900 dark:text-white tabular-nums">
+                    {{ dashboardData?.kpis.absorption_rate ?? 0 }}%
+                  </span>
+                  <Tag
+                    :value="(dashboardData?.kpis.absorption_rate ?? 0) >= 95 ? 'Kritis' : (dashboardData?.kpis.absorption_rate ?? 0) >= 75 ? 'Perhatian' : 'Aman'"
+                    :severity="getSerapanSeverity(dashboardData?.kpis.absorption_rate ?? 0)"
+                    class="!text-[10px]"
+                  />
+                </div>
+              </div>
+              <div class="w-9 h-9 rounded-md bg-slate-100 dark:bg-slate-800 flex items-center justify-center shrink-0">
+                <i class="pi pi-chart-line text-blue-600" />
+              </div>
+            </div>
+            <div class="pt-2 border-t border-slate-100 dark:border-slate-800">
+              <ProgressBar :value="Math.min(dashboardData?.kpis.absorption_rate ?? 0, 100)" :showValue="false" style="height: 6px" />
+            </div>
           </div>
-          <div class="w-full h-1.5 bg-slate-100 dark:bg-slate-800 rounded-full mt-2.5 overflow-hidden">
-            <div
-              class="h-full bg-blue-500 rounded-full transition-all duration-300"
-              :style="{ width: `${Math.min(dashboardData?.kpis.absorption_rate ?? 0, 100)}%` }"
-            ></div>
-          </div>
-        </div>
-        <div class="w-10 h-10 rounded-xl bg-blue-50 dark:bg-blue-950/40 text-blue-600 dark:text-blue-400 flex items-center justify-center shrink-0">
-          <TrendingUp class="w-5 h-5" />
-        </div>
-      </div>
+        </template>
+      </Card>
 
-      <!-- 4. Sisa Pagu Budget -->
-      <div class="p-4 sm:p-5 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 border-t-[3px] border-t-purple-500 shadow-xs flex items-start justify-between gap-3">
-        <div class="min-w-0">
-          <div class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Sisa Budget</div>
-          <div
-            class="text-2xl font-extrabold mt-1 tabular-nums"
-            :class="(dashboardData?.kpis.remaining_budget ?? 0) < 0 ? 'text-red-600 dark:text-red-400' : 'text-slate-900 dark:text-white'"
-            :title="formatCurrency(dashboardData?.kpis.remaining_budget)"
-          >
-            {{ formatCompact(dashboardData?.kpis.remaining_budget) }}
+      <Card class="h-full">
+        <template #content>
+          <div class="flex flex-col justify-between h-full gap-3">
+            <div class="flex items-start justify-between gap-2">
+              <div class="min-w-0">
+                <span class="block text-xs font-medium text-slate-500 dark:text-slate-400 mb-1">Sisa Budget</span>
+                <div
+                  class="text-2xl font-semibold tabular-nums"
+                  :class="(dashboardData?.kpis.remaining_budget ?? 0) < 0 ? 'text-red-600 dark:text-red-400' : 'text-slate-900 dark:text-white'"
+                  :title="formatCurrency(dashboardData?.kpis.remaining_budget)"
+                >
+                  {{ formatCompact(dashboardData?.kpis.remaining_budget) }}
+                </div>
+              </div>
+              <div class="w-9 h-9 rounded-md bg-slate-100 dark:bg-slate-800 flex items-center justify-center shrink-0">
+                <i class="pi pi-chart-pie text-slate-600 dark:text-slate-300" />
+              </div>
+            </div>
+            <div class="pt-2 border-t border-slate-100 dark:border-slate-800 text-xs text-slate-500 tabular-nums">
+              Dari disetujui &middot; {{ formatCurrency(dashboardData?.kpis.remaining_budget) }}
+            </div>
           </div>
-          <div class="text-xs text-slate-500 dark:text-slate-400 mt-1">
-            Dari total disetujui &middot; <span class="tabular-nums">{{ formatCurrency(dashboardData?.kpis.remaining_budget) }}</span>
-          </div>
-        </div>
-        <div class="w-10 h-10 rounded-xl bg-purple-50 dark:bg-purple-950/40 text-purple-600 dark:text-purple-400 flex items-center justify-center shrink-0">
-          <PieChart class="w-5 h-5" />
-        </div>
-      </div>
+        </template>
+      </Card>
 
-      <!-- 5. Selisih vs Rencana -->
-      <div class="p-4 sm:p-5 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 border-t-[3px] border-t-amber-500 shadow-xs flex items-start justify-between gap-3">
-        <div class="min-w-0">
-          <div class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Varian vs Rencana</div>
-          <div
-            class="text-2xl font-extrabold mt-1 tabular-nums"
-            :class="(dashboardData?.kpis.variance_vs_plan ?? 0) > 0 ? 'text-amber-600 dark:text-amber-400' : 'text-slate-900 dark:text-white'"
-            :title="formatCurrency(dashboardData?.kpis.variance_vs_plan)"
-          >
-            {{ (dashboardData?.kpis.variance_vs_plan ?? 0) > 0 ? '+' : '' }}{{ formatCompact(dashboardData?.kpis.variance_vs_plan) }}
+      <Card class="h-full">
+        <template #content>
+          <div class="flex flex-col justify-between h-full gap-3">
+            <div class="flex items-start justify-between gap-2">
+              <div class="min-w-0">
+                <span class="block text-xs font-medium text-slate-500 dark:text-slate-400 mb-1">Varian vs Rencana</span>
+                <div
+                  class="text-2xl font-semibold tabular-nums"
+                  :class="(dashboardData?.kpis.variance_vs_plan ?? 0) > 0 ? 'text-amber-600 dark:text-amber-400' : 'text-slate-900 dark:text-white'"
+                  :title="formatCurrency(dashboardData?.kpis.variance_vs_plan)"
+                >
+                  {{ (dashboardData?.kpis.variance_vs_plan ?? 0) > 0 ? '+' : '' }}{{ formatCompact(dashboardData?.kpis.variance_vs_plan) }}
+                </div>
+              </div>
+              <div class="w-9 h-9 rounded-md bg-slate-100 dark:bg-slate-800 flex items-center justify-center shrink-0">
+                <i class="pi pi-sliders-h text-amber-600" />
+              </div>
+            </div>
+            <div class="pt-2 border-t border-slate-100 dark:border-slate-800 text-xs text-slate-500 tabular-nums">
+              Realisasi - Rencana &middot; {{ formatCurrency(dashboardData?.kpis.variance_vs_plan) }}
+            </div>
           </div>
-          <div class="text-xs text-slate-500 dark:text-slate-400 mt-1">
-            Realisasi - Rencana &middot; <span class="tabular-nums">{{ formatCurrency(dashboardData?.kpis.variance_vs_plan) }}</span>
-          </div>
-        </div>
-        <div class="w-10 h-10 rounded-xl bg-amber-50 dark:bg-amber-950/40 text-amber-600 dark:text-amber-400 flex items-center justify-center shrink-0">
-          <Layers class="w-5 h-5" />
-        </div>
-      </div>
+        </template>
+      </Card>
 
-      <!-- 6. Outstanding Tagihan -->
-      <div class="p-4 sm:p-5 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 border-t-[3px] border-t-rose-500 shadow-xs flex items-start justify-between gap-3">
-        <div class="min-w-0">
-          <div class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Outstanding Tagihan</div>
-          <div class="text-2xl font-extrabold text-rose-600 dark:text-rose-400 mt-1 tabular-nums" :title="formatCurrency(dashboardData?.kpis.outstanding_invoice)">
-            {{ formatCompact(dashboardData?.kpis.outstanding_invoice) }}
+      <Card class="h-full">
+        <template #content>
+          <div class="flex flex-col justify-between h-full gap-3">
+            <div class="flex items-start justify-between gap-2">
+              <div class="min-w-0">
+                <span class="block text-xs font-medium text-slate-500 dark:text-slate-400 mb-1">Outstanding Tagihan</span>
+                <div class="text-2xl font-semibold text-[#E30613] dark:text-red-400 tabular-nums" :title="formatCurrency(dashboardData?.kpis.outstanding_invoice)">
+                  {{ formatCompact(dashboardData?.kpis.outstanding_invoice) }}
+                </div>
+              </div>
+              <div class="w-9 h-9 rounded-md bg-slate-100 dark:bg-slate-800 flex items-center justify-center shrink-0">
+                <i class="pi pi-file-check text-[#E30613]" />
+              </div>
+            </div>
+            <div class="pt-2 border-t border-slate-100 dark:border-slate-800 text-xs text-slate-500 tabular-nums">
+              Invoice belum lunas &middot; {{ formatCurrency(dashboardData?.kpis.outstanding_invoice) }}
+            </div>
           </div>
-          <div class="text-xs text-slate-500 dark:text-slate-400 mt-1">
-            Invoice belum lunas &middot; <span class="tabular-nums">{{ formatCurrency(dashboardData?.kpis.outstanding_invoice) }}</span>
-          </div>
-        </div>
-        <div class="w-10 h-10 rounded-xl bg-rose-50 dark:bg-rose-950/40 text-rose-600 dark:text-rose-400 flex items-center justify-center shrink-0">
-          <Receipt class="w-5 h-5" />
-        </div>
-      </div>
+        </template>
+      </Card>
     </div>
 
-    <!-- Filter & Toolbar Bar -->
-    <div class="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs space-y-3">
-      <div class="flex flex-col sm:flex-row items-center justify-between gap-3">
-        <!-- Search Input -->
-        <div class="relative w-full sm:w-80">
-          <Search class="w-4 h-4 text-slate-400 absolute left-3.5 top-3" />
-          <input
-            v-model="searchQuery"
-            type="text"
-            placeholder="Cari divisi atau program kerja..."
-            class="w-full pl-9 pr-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800 focus:bg-white dark:focus:bg-slate-850 focus:border-red-500 outline-hidden text-xs text-slate-800 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500"
+    <!-- Filter & Search Bar -->
+    <Card>
+      <template #content>
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-2">
+            <IconField class="w-full sm:w-64">
+              <InputIcon class="pi pi-search" />
+              <InputText
+                v-model="searchQuery"
+                placeholder="Cari divisi atau program kerja..."
+                size="small"
+                class="w-full"
+              />
+            </IconField>
+
+            <Select
+              v-model="selectedYear"
+              :options="yearSelectOptions"
+              optionLabel="label"
+              optionValue="value"
+              size="small"
+              class="w-full sm:w-44"
+            />
+            <Select
+              v-model="selectedBasis"
+              :options="basisSelectOptions"
+              optionLabel="label"
+              optionValue="value"
+              size="small"
+              class="w-full sm:w-52"
+            />
+            <Select
+              v-model="selectedCategory"
+              :options="categorySelectOptions"
+              optionLabel="label"
+              optionValue="value"
+              size="small"
+              class="w-full sm:w-48"
+            />
+          </div>
+
+          <Tag
+            :value="`Basis: ${selectedBasis === 'invoice' ? 'Akrual (Invoice)' : 'Kas (Pembayaran)'}`"
+            severity="success"
+            class="!text-[11px] shrink-0 self-start lg:self-auto"
+          />
+        </div>
+      </template>
+    </Card>
+
+    <!-- Critical Programs Alert -->
+    <Message v-if="criticalPrograms.length > 0" severity="error">
+      <div class="w-full space-y-3">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <div class="font-semibold text-xs">
+              Peringatan Anggaran: {{ criticalPrograms.length }} Program Kerja Kritis (&ge; 90% atau Overbudget)
+            </div>
+            <div class="text-[11px] opacity-85 mt-0.5">
+              Terdapat program kerja dengan tingkat serapan tinggi atau mengalami defisit sisa anggaran.
+            </div>
+          </div>
+          <Button
+            :label="showCriticalList ? 'Sembunyikan Rincian' : `Lihat ${criticalPrograms.length} Program`"
+            :icon="showCriticalList ? 'pi pi-chevron-up' : 'pi pi-chevron-down'"
+            severity="danger"
+            outlined
+            size="small"
+            @click="showCriticalList = !showCriticalList"
           />
         </div>
 
-        <div class="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
-          <span class="inline-flex items-center gap-1.5 font-medium text-slate-600 dark:text-slate-300">
-            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-            Basis: <strong class="text-slate-900 dark:text-white">{{ selectedBasis === 'invoice' ? 'Akrual (Invoice)' : 'Kas (Pembayaran)' }}</strong>
-          </span>
+        <div v-if="showCriticalList" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 pt-2">
+          <Card v-for="prg in criticalPrograms" :key="prg.program_id">
+            <template #content>
+              <div class="space-y-2">
+                <div class="flex items-center justify-between gap-2">
+                  <Tag :value="prg.program_id" severity="secondary" class="!font-mono !text-[10px]" />
+                  <Tag
+                    :value="prg.is_overbudget ? 'OVERBUDGET' : `${prg.absorption_rate.toFixed(1)}%`"
+                    :severity="prg.is_overbudget ? 'danger' : 'warn'"
+                    class="!text-[10px]"
+                  />
+                </div>
+                <div class="text-xs font-medium text-slate-900 dark:text-white line-clamp-1" :title="prg.program_name">
+                  {{ prg.program_name }}
+                </div>
+                <div class="text-[11px] text-slate-500 line-clamp-1">
+                  {{ prg.category_name }} &rsaquo; {{ prg.subcategory_name }}
+                </div>
+                <div class="pt-2 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs">
+                  <span :class="prg.remaining < 0 ? 'text-red-600 font-medium' : 'text-slate-700 dark:text-slate-300 font-medium'">
+                    Sisa: {{ formatCurrency(prg.remaining) }}
+                  </span>
+                  <Button label="Cari" icon="pi pi-search" size="small" text @click="filterByProgram(prg.program_name)" />
+                </div>
+              </div>
+            </template>
+          </Card>
         </div>
       </div>
+    </Message>
 
-      <!-- Secondary Filters -->
-      <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-slate-100 dark:border-slate-800 text-xs">
-        <span class="text-slate-400 font-semibold text-[11px] uppercase tracking-wider mr-1">Filter:</span>
-
-        <!-- Tahun -->
-        <select
-          v-model="selectedYear"
-          class="px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 font-medium outline-hidden focus:border-red-500"
-        >
-          <option v-for="y in yearOptions" :key="y" :value="y">Tahun Anggaran {{ y }}</option>
-        </select>
-
-        <!-- Basis -->
-        <select
-          v-model="selectedBasis"
-          class="px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 font-medium outline-hidden focus:border-red-500"
-        >
-          <option value="invoice">Dasar Realisasi: Invoice (Akrual)</option>
-          <option value="payment">Dasar Realisasi: Pembayaran (Kas)</option>
-        </select>
-
-        <!-- Kategori/Divisi -->
-        <select
-          v-model="selectedCategory"
-          class="px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 font-medium outline-hidden focus:border-red-500"
-        >
-          <option value="">Semua Divisi Anggaran</option>
-          <option value="ATL">ATL (Above The Line)</option>
-          <option value="BTL">BTL (Below The Line)</option>
-          <option value="OTH">OTH (Others)</option>
-        </select>
-      </div>
+    <!-- Quarters Overview -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <Card v-for="(qData, qKey) in dashboardData?.charts.quarters" :key="qKey" class="h-full">
+        <template #content>
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between">
+              <span class="font-semibold text-sm text-slate-900 dark:text-white">{{ qKey }}</span>
+              <Tag
+                :value="`${qData.plan > 0 ? Math.round((qData.actual / qData.plan) * 100) : 0}% Serap`"
+                :severity="getSerapanSeverity(qData.plan > 0 ? Math.round((qData.actual / qData.plan) * 100) : 0)"
+                class="!text-[10px]"
+              />
+            </div>
+            <div class="space-y-1 text-xs">
+              <div class="flex justify-between text-slate-500 dark:text-slate-400">
+                <span>Rencana:</span>
+                <span class="font-medium text-slate-700 dark:text-slate-300 tabular-nums">{{ formatCompact(qData.plan) }}</span>
+              </div>
+              <div class="flex justify-between text-slate-500 dark:text-slate-400">
+                <span>Realisasi:</span>
+                <span class="font-medium text-emerald-600 dark:text-emerald-400 tabular-nums">{{ formatCompact(qData.actual) }}</span>
+              </div>
+            </div>
+            <ProgressBar
+              :value="Math.min(qData.plan > 0 ? Math.round((qData.actual / qData.plan) * 100) : 0, 100)"
+              :showValue="false"
+              style="height: 6px"
+            />
+          </div>
+        </template>
+      </Card>
     </div>
 
-    <!-- Alert Banner: Program Anggaran Kritis (>90% atau Overbudget) -->
-    <div
-      v-if="criticalPrograms.length > 0"
-      class="rounded-xl border border-red-200 dark:border-red-900/60 bg-red-50/50 dark:bg-red-950/20 p-4 shadow-2xs"
-    >
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div class="flex items-start sm:items-center gap-3">
-          <div class="p-2 rounded-lg bg-red-100 text-red-700 dark:bg-red-900/50 dark:text-red-300 shrink-0">
-            <AlertTriangle class="w-4 h-4" />
-          </div>
-          <div>
-            <div class="flex items-center gap-2">
-              <h3 class="text-xs font-bold text-red-900 dark:text-red-200">
-                Peringatan Anggaran: {{ criticalPrograms.length }} Program Kerja Kritis
-              </h3>
-              <span class="px-2 py-0.5 text-[10px] font-semibold uppercase rounded bg-red-600 text-white">
-                Perlu Perhatian
+    <!-- Visualizations Section -->
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+      <Card class="lg:col-span-2 h-full">
+        <template #title>
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <div class="text-sm font-semibold text-slate-900 dark:text-white">Rencana vs Realisasi Bulanan</div>
+              <div class="text-xs font-normal text-slate-500 dark:text-slate-400">
+                Perbandingan target rencana pengeluaran dengan realisasi {{ selectedBasis }}
+              </div>
+            </div>
+            <div class="flex items-center gap-4 text-xs font-normal">
+              <span class="flex items-center gap-1.5 text-slate-500">
+                <span class="w-3 h-3 rounded bg-slate-300 dark:bg-slate-700 inline-block"></span>
+                Rencana
+              </span>
+              <span class="flex items-center gap-1.5 text-slate-500">
+                <span class="w-3 h-3 rounded bg-[#E30613] inline-block"></span>
+                Realisasi
               </span>
             </div>
-            <p class="text-[11px] text-red-700/80 dark:text-red-300/80 mt-0.5">
-              Terdapat program kerja dengan tingkat serapan &ge; 90% atau mengalami defisit sisa anggaran (overbudget).
-            </p>
           </div>
-        </div>
-
-        <button
-          type="button"
-          @click="showCriticalList = !showCriticalList"
-          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-white dark:bg-slate-800 border border-red-200 dark:border-red-800 text-red-700 dark:text-red-300 hover:bg-red-50 dark:hover:bg-slate-700 transition shrink-0 cursor-pointer shadow-2xs"
-        >
-          <span>{{ showCriticalList ? 'Sembunyikan Rincian' : 'Lihat ' + criticalPrograms.length + ' Program Kritis' }}</span>
-          <ChevronDown :class="['w-3.5 h-3.5 transition-transform duration-200', { 'rotate-180': showCriticalList }]" />
-        </button>
-      </div>
-
-      <!-- Collapsible Critical Programs List -->
-      <div v-if="showCriticalList" class="mt-3 pt-3 border-t border-red-200/60 dark:border-red-800/50">
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
-          <div
-            v-for="prg in criticalPrograms"
-            :key="prg.program_id"
-            class="p-3 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xs flex flex-col justify-between"
-          >
-            <div>
-              <div class="flex items-center justify-between gap-2 mb-1">
-                <span class="text-[10px] font-mono font-semibold text-red-600 dark:text-red-400 bg-red-50 dark:bg-red-950/50 px-1.5 py-0.5 rounded">
-                  {{ prg.program_id }}
-                </span>
-                <span
-                  :class="[
-                    'text-[10px] font-semibold px-2 py-0.5 rounded',
-                    prg.is_overbudget
-                      ? 'bg-red-100 text-red-700 dark:bg-red-900/50 dark:text-red-300'
-                      : 'bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300'
-                  ]"
-                >
-                  {{ prg.is_overbudget ? 'OVERBUDGET' : prg.absorption_rate.toFixed(1) + '% Terpakai' }}
-                </span>
+        </template>
+        <template #content>
+          <div class="h-64 flex items-end justify-between gap-2 pt-6 pb-2 px-2 border-b border-slate-200 dark:border-slate-800">
+            <div
+              v-for="(label, idx) in dashboardData?.charts.month_labels"
+              :key="idx"
+              class="flex-1 flex flex-col items-center gap-1.5 group relative h-full justify-end"
+            >
+              <div class="absolute -top-12 left-1/2 -translate-x-1/2 hidden group-hover:flex flex-col items-center bg-slate-900 text-white text-[10px] py-1 px-2 rounded whitespace-nowrap z-20 shadow-lg pointer-events-none">
+                <span class="font-semibold">{{ label }}</span>
+                <span>Rencana: {{ formatCurrency(dashboardData?.charts.monthly_plan[idx]) }}</span>
+                <span>Realisasi: {{ formatCurrency(dashboardData?.charts.monthly_actual[idx]) }}</span>
               </div>
-              <h4 class="text-xs font-semibold text-slate-900 dark:text-white line-clamp-1" :title="prg.program_name">
-                {{ prg.program_name }}
-              </h4>
-              <p class="text-[11px] text-slate-500 line-clamp-1">
-                {{ prg.category_name }} &rsaquo; {{ prg.subcategory_name }}
-              </p>
-            </div>
 
-            <div class="mt-2.5 pt-2 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-[11px]">
+              <div class="w-full flex items-end justify-center gap-1 h-48">
+                <div
+                  class="w-1/2 bg-slate-200 dark:bg-slate-700 rounded-t transition-all duration-300 group-hover:bg-slate-300"
+                  :style="{ height: `${Math.max(((dashboardData?.charts.monthly_plan[idx] || 0) / maxMonthlyVal) * 100, 4)}%` }"
+                ></div>
+                <div
+                  class="w-1/2 bg-[#E30613] rounded-t transition-all duration-300 group-hover:bg-[#C90510]"
+                  :style="{ height: `${Math.max(((dashboardData?.charts.monthly_actual[idx] || 0) / maxMonthlyVal) * 100, (dashboardData?.charts.monthly_actual[idx] || 0) > 0 ? 6 : 0)}%` }"
+                ></div>
+              </div>
+
+              <span class="text-[11px] font-medium text-slate-500 dark:text-slate-400">{{ label }}</span>
+            </div>
+          </div>
+        </template>
+      </Card>
+
+      <Card class="h-full">
+        <template #title>
+          <div class="flex flex-col gap-2">
+            <div class="flex items-center justify-between gap-2">
               <div>
-                <span class="text-slate-400">Sisa: </span>
-                <span :class="['font-semibold tabular-nums', prg.remaining < 0 ? 'text-red-600 dark:text-red-400' : 'text-slate-800 dark:text-slate-200']">
-                  {{ formatCurrency(prg.remaining) }}
-                </span>
+                <div class="text-sm font-semibold text-slate-900 dark:text-white">
+                  {{ chartView === 'category' ? 'Chart Kategori Divisi' : 'Chart Nama Divisi' }}
+                </div>
+                <div class="text-xs font-normal text-slate-500 dark:text-slate-400">
+                  {{ chartView === 'category' ? 'Alokasi pagu per kategori' : 'Porsi pagu per sub-divisi' }}
+                </div>
               </div>
-              <button
-                type="button"
-                @click="filterByProgram(prg.program_name)"
-                class="text-red-600 dark:text-red-400 hover:underline font-semibold flex items-center gap-0.5 cursor-pointer"
-              >
-                <span>Cari</span>
-                <ArrowUpRight class="w-3 h-3" />
-              </button>
+              <SelectButton
+                v-model="chartView"
+                :options="chartViewOptions"
+                optionLabel="label"
+                optionValue="value"
+                :allowEmpty="false"
+                size="small"
+              />
             </div>
           </div>
-        </div>
-      </div>
+        </template>
+        <template #content>
+          <div class="flex flex-col justify-between h-full">
+            <div class="h-64 sm:h-72 relative flex items-center justify-center">
+              <Chart type="pie" :data="pieChartPayload.chartData" :options="pieChartOptions" />
+            </div>
+
+            <div class="mt-3 pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs">
+              <span class="text-slate-400">
+                {{ chartView === 'category' ? `${dashboardData?.charts.categories?.length || 0} Kategori` : `${rawSubdivisions.length} Divisi` }}
+              </span>
+              <Button
+                label="Kelola Budget Tahunan"
+                icon="pi pi-arrow-right"
+                iconPos="right"
+                size="small"
+                text
+                @click="router.push('/budget/annual')"
+              />
+            </div>
+          </div>
+        </template>
+      </Card>
     </div>
 
-    <!-- QUARTERS OVERVIEW CARDS -->
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-      <div
-        v-for="(qData, qKey) in dashboardData?.charts.quarters"
-        :key="qKey"
-        class="bg-white dark:bg-slate-900 rounded-xl p-4 border border-slate-200/80 dark:border-slate-800"
-      >
-        <div class="flex items-center justify-between mb-2">
-          <span class="font-bold text-sm text-slate-900 dark:text-white">{{ qKey }}</span>
-          <span
-            :class="[
-              'text-[10px] font-medium px-2 py-0.5 rounded-full',
-              getSerapanBadgeClass(qData.plan > 0 ? Math.round((qData.actual / qData.plan) * 100) : 0)
-            ]"
-          >
-            {{ qData.plan > 0 ? Math.round((qData.actual / qData.plan) * 100) : 0 }}% Serap
-          </span>
-        </div>
-        <div class="space-y-1 text-xs">
-          <div class="flex justify-between text-slate-500 dark:text-slate-400">
-            <span>Rencana:</span>
-            <span class="font-medium text-slate-700 dark:text-slate-300">{{ formatCompact(qData.plan) }}</span>
-          </div>
-          <div class="flex justify-between text-slate-500 dark:text-slate-400">
-            <span>Realisasi:</span>
-            <span class="font-semibold text-emerald-600 dark:text-emerald-400">{{ formatCompact(qData.actual) }}</span>
-          </div>
-        </div>
-        <div class="mt-3 w-full bg-slate-100 dark:bg-slate-800 h-1.5 rounded-full overflow-hidden">
-          <div
-            class="h-full bg-red-600 rounded-full"
-            :style="{ width: `${Math.min(qData.plan > 0 ? (qData.actual / qData.plan) * 100 : 0, 100)}%` }"
-          ></div>
-        </div>
-      </div>
-    </div>
-
-    <!-- CHARTS / VISUALIZATIONS SECTION -->
-    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-      <!-- Monthly Plan vs Realization Bar Visualization -->
-      <div class="lg:col-span-2 bg-white dark:bg-slate-900 rounded-xl p-5 border border-slate-200/80 dark:border-slate-800">
-        <div class="flex items-center justify-between mb-6">
+    <!-- Hierarchical Table -->
+    <Card>
+      <template #title>
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
-            <h2 class="text-sm font-bold text-slate-900 dark:text-white">Rencana vs Realisasi Bulanan</h2>
-            <p class="text-[11px] text-slate-400">Perbandingan target rencana pengeluaran dengan realisasi {{ selectedBasis }}</p>
-          </div>
-          <div class="flex items-center gap-4 text-xs">
-            <div class="flex items-center gap-1.5">
-              <span class="w-3 h-3 rounded bg-slate-300 dark:bg-slate-700 inline-block"></span>
-              <span class="text-slate-500 dark:text-slate-400">Rencana</span>
-            </div>
-            <div class="flex items-center gap-1.5">
-              <span class="w-3 h-3 rounded bg-red-600 inline-block"></span>
-              <span class="text-slate-500 dark:text-slate-400">Realisasi</span>
+            <div class="text-sm font-semibold text-slate-900 dark:text-white">Rincian Hirarki Budget Marketing</div>
+            <div class="text-xs font-normal text-slate-500 dark:text-slate-400">
+              Klik baris Divisi atau Sub Divisi untuk melihat program kerja di bawahnya
             </div>
           </div>
+          <Button
+            label="Export Excel"
+            icon="pi pi-file-excel"
+            severity="secondary"
+            outlined
+            size="small"
+            :disabled="loading || !dashboardData"
+            @click="exportDashboardToExcel"
+          />
         </div>
+      </template>
 
-        <!-- 12 Month Bars Chart Container -->
-        <div class="h-64 flex items-end justify-between gap-2 pt-6 pb-2 px-2 border-b border-slate-200 dark:border-slate-800">
-          <div
-            v-for="(label, idx) in dashboardData?.charts.month_labels"
-            :key="idx"
-            class="flex-1 flex flex-col items-center gap-1.5 group relative h-full justify-end"
-          >
-            <!-- Tooltip -->
-            <div class="absolute -top-12 left-1/2 -translate-x-1/2 hidden group-hover:flex flex-col items-center bg-slate-900 text-white text-[10px] py-1 px-2 rounded-lg whitespace-nowrap z-20 shadow-lg pointer-events-none">
-              <span class="font-bold">{{ label }}</span>
-              <span>Rencana: {{ formatCurrency(dashboardData?.charts.monthly_plan[idx]) }}</span>
-              <span>Realisasi: {{ formatCurrency(dashboardData?.charts.monthly_actual[idx]) }}</span>
-            </div>
-
-            <!-- Double bar columns -->
-            <div class="w-full flex items-end justify-center gap-1 h-48">
-              <!-- Plan bar -->
-              <div
-                class="w-1/2 bg-slate-200 dark:bg-slate-700 rounded-t transition-all duration-300 group-hover:bg-slate-300"
-                :style="{ height: `${Math.max(((dashboardData?.charts.monthly_plan[idx] || 0) / maxMonthlyVal) * 100, 4)}%` }"
-              ></div>
-              <!-- Actual bar -->
-              <div
-                class="w-1/2 bg-red-600 dark:bg-red-500 rounded-t transition-all duration-300 group-hover:bg-red-700"
-                :style="{ height: `${Math.max(((dashboardData?.charts.monthly_actual[idx] || 0) / maxMonthlyVal) * 100, (dashboardData?.charts.monthly_actual[idx] || 0) > 0 ? 6 : 0)}%` }"
-              ></div>
-            </div>
-
-            <span class="text-[11px] font-medium text-slate-500 dark:text-slate-400">{{ label }}</span>
-          </div>
-        </div>
-      </div>
-
-      <!-- Switchable Chart Card (Kategori Divisi vs Nama Divisi) -->
-      <div class="bg-white dark:bg-slate-900 rounded-xl p-5 border border-slate-200/80 dark:border-slate-800 flex flex-col justify-between min-h-[380px]">
-        <div>
-          <!-- Card Header with Switcher -->
-          <div class="flex items-center justify-between gap-2 mb-2">
-            <div>
-              <h2 class="text-sm font-bold text-slate-900 dark:text-white">
-                {{ chartView === 'category' ? 'Chart Kategori Divisi' : 'Chart Nama Divisi' }}
-              </h2>
-              <p class="text-[11px] text-slate-400">
-                {{ chartView === 'category' ? 'Distribusi alokasi pagu per kategori' : 'Porsi pagu per nama divisi program' }}
-              </p>
-            </div>
-
-            <!-- Switcher Segmented Control -->
-            <div class="inline-flex p-0.5 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200/60 dark:border-slate-700 text-xs shrink-0">
-              <button
-                type="button"
-                @click="chartView = 'category'"
-                class="flex items-center gap-1.5 px-2.5 py-1 rounded-md text-[11px] font-medium transition-all cursor-pointer"
-                :class="chartView === 'category'
-                  ? 'bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-xs font-semibold'
-                  : 'text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white'"
-              >
-                <PieChart class="w-3.5 h-3.5" />
-                <span>Kategori</span>
-              </button>
-              <button
-                type="button"
-                @click="chartView = 'subdivision'"
-                class="flex items-center gap-1.5 px-2.5 py-1 rounded-md text-[11px] font-medium transition-all cursor-pointer"
-                :class="chartView === 'subdivision'
-                  ? 'bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-xs font-semibold'
-                  : 'text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white'"
-              >
-                <PieChart class="w-3.5 h-3.5" />
-                <span>Nama Divisi</span>
-              </button>
-            </div>
-          </div>
-
-          <!-- ══════ SOLID PIE CHART BULAT PENUH (BESAR, TANPA KETERANGAN DI BAWAHNYA) ══════ -->
-          <div class="flex items-center justify-center py-2 h-72 sm:h-80 relative">
-            <canvas ref="pieCanvasRef" class="w-full h-full max-h-[320px]"></canvas>
-          </div>
-        </div>
-
-        <!-- Footer Link (Minimal, Bersih) -->
-        <div class="mt-2 pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs">
-          <span class="text-[11px] text-slate-400">
-            {{ chartView === 'category' ? `${dashboardData?.charts.categories?.length || 0} Kategori Divisi` : `${rawSubdivisions.length} Nama Divisi` }}
-          </span>
-          <router-link
-            to="/budget/annual"
-            class="inline-flex items-center gap-1 font-semibold text-red-600 dark:text-red-400 hover:underline"
-          >
-            Kelola Budget Tahunan
-            <ArrowUpRight class="w-3.5 h-3.5" />
-          </router-link>
-        </div>
-      </div>
-    </div>
-
-    <!-- HIERARCHICAL TABLE -->
-    <div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200/80 dark:border-slate-800 overflow-hidden">
-      <!-- Table Header & Search -->
-      <div class="p-5 border-b border-slate-100 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-        <div>
-          <h2 class="text-sm font-bold text-slate-900 dark:text-white">Rincian Hirarki Budget Marketing</h2>
-          <p class="text-[11px] text-slate-400">Klik baris Divisi atau Sub Divisi untuk melihat program kerja di bawahnya</p>
-        </div>
-
-        <button
-          type="button"
-          @click="exportDashboardToExcel"
-          :disabled="loading || !dashboardData"
-          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 text-xs font-semibold border border-emerald-200 dark:border-emerald-800 transition shadow-2xs disabled:opacity-50 cursor-pointer self-start sm:self-auto"
-          title="Export Rincian Hirarki ke Excel (.xlsx)"
-        >
-          <FileSpreadsheet class="w-3.5 h-3.5" />
-          <span>Export Excel</span>
-        </button>
-      </div>
-
-      <!-- Table Content -->
-      <div class="overflow-x-auto">
-        <table class="w-full text-left border-collapse text-sm">
-          <thead>
-            <tr class="bg-slate-50 dark:bg-slate-800/60 border-b border-slate-100 dark:border-slate-800">
-              <th class="py-2.5 px-4 text-[11px] uppercase tracking-wider text-slate-400">Struktur / Nama Program</th>
-              <th class="py-2.5 px-4 text-[11px] uppercase tracking-wider text-slate-400">PIC</th>
-              <th class="py-2.5 px-4 text-right text-[11px] uppercase tracking-wider text-slate-400">Budget Disetujui</th>
-              <th class="py-2.5 px-4 text-right text-[11px] uppercase tracking-wider text-slate-400">Realisasi ({{ selectedBasis }})</th>
-              <th class="py-2.5 px-4 text-right text-[11px] uppercase tracking-wider text-slate-400">Sisa Budget</th>
-              <th class="py-2.5 px-4 text-center text-[11px] uppercase tracking-wider text-slate-400">Serapan</th>
-            </tr>
-          </thead>
-          <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
-            <template v-for="cat in filteredTable" :key="cat.category_id">
-              <!-- LEVEL 1: Category / Divisi Row -->
-              <tr
-                @click="toggleCategory(cat.category_id)"
-                class="bg-slate-100/60 dark:bg-slate-800/60 hover:bg-slate-50/60 dark:hover:bg-slate-800/40 cursor-pointer font-bold text-slate-900 dark:text-white transition-colors"
-              >
-                <td class="py-3 px-4">
-                  <div class="flex items-center gap-2">
-                    <component
-                      :is="expandedCategories[cat.category_id] ? ChevronDown : ChevronRight"
-                      class="w-4 h-4 text-slate-400"
-                    />
-                    <span class="px-2 py-0.5 text-xs rounded bg-red-600 text-white font-bold">{{ cat.category_id }}</span>
-                    <span>{{ cat.category_name }}</span>
-                    <span class="text-xs font-normal text-slate-400">({{ cat.subcategories.length }} Sub)</span>
-                  </div>
-                </td>
-                <td class="py-3 px-4 text-slate-400 text-xs">-</td>
-                <td class="py-3 px-4 text-right font-bold">{{ formatCurrency(cat.budget_approved) }}</td>
-                <td class="py-3 px-4 text-right font-bold text-emerald-600 dark:text-emerald-400">{{ formatCurrency(cat.realization) }}</td>
-                <td class="py-3 px-4 text-right font-bold" :class="cat.remaining < 0 ? 'text-rose-600' : 'text-slate-800 dark:text-slate-200'">{{ formatCurrency(cat.remaining) }}</td>
-                <td class="py-3 px-4 text-center">
-                  <span :class="['text-[10px] font-medium px-2 py-0.5 rounded-full', getSerapanBadgeClass(cat.absorption_rate)]">
-                    {{ cat.absorption_rate }}%
-                  </span>
-                </td>
+      <template #content>
+        <div class="overflow-x-auto border border-slate-200 dark:border-slate-800 rounded-md">
+          <table class="w-full text-left border-collapse text-xs">
+            <thead>
+              <tr class="bg-slate-50 dark:bg-slate-800/70 border-b border-slate-200 dark:border-slate-800 text-[11px] uppercase tracking-wider text-slate-500">
+                <th class="py-2.5 px-4 font-medium">Struktur / Nama Program</th>
+                <th class="py-2.5 px-4 font-medium">PIC</th>
+                <th class="py-2.5 px-4 text-right font-medium">Budget Disetujui</th>
+                <th class="py-2.5 px-4 text-right font-medium">Realisasi ({{ selectedBasis }})</th>
+                <th class="py-2.5 px-4 text-right font-medium">Sisa Budget</th>
+                <th class="py-2.5 px-4 text-center font-medium">Serapan</th>
               </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+              <template v-for="cat in filteredTable" :key="cat.category_id">
+                <tr
+                  @click="toggleCategory(cat.category_id)"
+                  class="bg-slate-100/70 dark:bg-slate-800/60 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer font-semibold text-slate-900 dark:text-white transition-colors"
+                >
+                  <td class="py-3 px-4">
+                    <div class="flex items-center gap-2">
+                      <component
+                        :is="expandedCategories[cat.category_id] ? ChevronDown : ChevronRight"
+                        class="w-4 h-4 text-slate-400"
+                      />
+                      <Tag :value="cat.category_id" severity="danger" class="!text-[10px]" />
+                      <span>{{ cat.category_name }}</span>
+                      <span class="text-xs font-normal text-slate-400">({{ cat.subcategories.length }} Sub)</span>
+                    </div>
+                  </td>
+                  <td class="py-3 px-4 text-slate-400">-</td>
+                  <td class="py-3 px-4 text-right tabular-nums">{{ formatCurrency(cat.budget_approved) }}</td>
+                  <td class="py-3 px-4 text-right text-emerald-600 dark:text-emerald-400 tabular-nums">{{ formatCurrency(cat.realization) }}</td>
+                  <td class="py-3 px-4 text-right tabular-nums" :class="cat.remaining < 0 ? 'text-red-600' : ''">{{ formatCurrency(cat.remaining) }}</td>
+                  <td class="py-3 px-4 text-center">
+                    <Tag :value="`${cat.absorption_rate}%`" :severity="getSerapanSeverity(cat.absorption_rate)" class="!text-[10px]" />
+                  </td>
+                </tr>
 
-              <!-- LEVEL 2 & 3: Subcategories and Programs (shown if expanded) -->
-              <template v-if="expandedCategories[cat.category_id]">
-                <template v-for="sub in cat.subcategories" :key="sub.subcategory_id">
-                  <!-- LEVEL 2: Subcategory Row -->
-                  <tr
-                    @click="toggleSubcategory(sub.subcategory_id)"
-                    class="hover:bg-slate-50/60 dark:hover:bg-slate-800/40 cursor-pointer text-slate-800 dark:text-slate-200 font-semibold transition-colors"
-                  >
-                    <td class="py-2.5 px-4 pl-9">
-                      <div class="flex items-center gap-2">
-                        <component
-                          :is="expandedSubcategories[sub.subcategory_id] ? ChevronDown : ChevronRight"
-                          class="w-3.5 h-3.5 text-slate-400"
-                        />
-                        <span class="font-mono text-xs text-slate-400">{{ sub.subcategory_id }}</span>
-                        <span>{{ sub.subcategory_name }}</span>
-                        <span class="text-xs font-normal text-slate-400">({{ sub.programs.length }})</span>
-                      </div>
-                    </td>
-                    <td class="py-2.5 px-4 text-slate-400 text-xs">-</td>
-                    <td class="py-2.5 px-4 text-right text-sm">{{ formatCurrency(sub.budget_approved) }}</td>
-                    <td class="py-2.5 px-4 text-right text-sm text-emerald-600 dark:text-emerald-400 font-medium">{{ formatCurrency(sub.realization) }}</td>
-                    <td class="py-2.5 px-4 text-right text-sm" :class="sub.remaining < 0 ? 'text-rose-600' : 'text-slate-700 dark:text-slate-300'">{{ formatCurrency(sub.remaining) }}</td>
-                    <td class="py-2.5 px-4 text-center">
-                      <span :class="['text-[10px] font-medium px-2 py-0.5 rounded-full', getSerapanBadgeClass(sub.absorption_rate)]">
-                        {{ sub.absorption_rate }}%
-                      </span>
-                    </td>
-                  </tr>
-
-                  <!-- LEVEL 3: Program Rows -->
-                  <template v-if="expandedSubcategories[sub.subcategory_id]">
+                <template v-if="expandedCategories[cat.category_id]">
+                  <template v-for="sub in cat.subcategories" :key="sub.subcategory_id">
                     <tr
-                      v-for="prg in sub.programs"
-                      :key="prg.program_id"
-                      class="hover:bg-slate-50/60 dark:hover:bg-slate-800/40 text-xs text-slate-600 dark:text-slate-400 transition-colors"
+                      @click="toggleSubcategory(sub.subcategory_id)"
+                      class="hover:bg-slate-50 dark:hover:bg-slate-800/40 cursor-pointer text-slate-800 dark:text-slate-200 font-medium transition-colors"
                     >
-                      <td class="py-2 px-4 pl-16">
+                      <td class="py-2.5 px-4 pl-9">
                         <div class="flex items-center gap-2">
-                          <span class="font-mono text-[11px] px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 border border-slate-200/60 dark:border-slate-700">
-                            {{ prg.program_id }}
-                          </span>
-                          <span class="text-slate-700 dark:text-slate-300 font-medium">{{ prg.program_name }}</span>
-                          <button
-                            type="button"
-                            @click="openProgramDetail(prg.program_id)"
-                            class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-semibold border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
-                            title="Lihat detail kegiatan program"
-                          >
-                            <Eye class="w-3 h-3" />
-                            <span>Detail</span>
-                          </button>
+                          <component
+                            :is="expandedSubcategories[sub.subcategory_id] ? ChevronDown : ChevronRight"
+                            class="w-3.5 h-3.5 text-slate-400"
+                          />
+                          <span class="font-mono text-slate-400">{{ sub.subcategory_id }}</span>
+                          <span>{{ sub.subcategory_name }}</span>
+                          <span class="font-normal text-slate-400">({{ sub.programs.length }})</span>
                         </div>
                       </td>
-                      <td class="py-2 px-4 text-slate-500 dark:text-slate-400 font-medium">{{ prg.pic || '-' }}</td>
-                      <td class="py-2 px-4 text-right">{{ formatCurrency(prg.budget_approved) }}</td>
-                      <td class="py-2 px-4 text-right text-emerald-600 dark:text-emerald-400">{{ formatCurrency(prg.realization) }}</td>
-                      <td class="py-2 px-4 text-right" :class="prg.remaining < 0 ? 'text-rose-600' : ''">{{ formatCurrency(prg.remaining) }}</td>
-                      <td class="py-2 px-4 text-center">
-                        <span :class="['text-[10px] font-medium px-2 py-0.5 rounded-full', getSerapanBadgeClass(prg.absorption_rate)]">
-                          {{ prg.absorption_rate }}%
-                        </span>
+                      <td class="py-2.5 px-4 text-slate-400">-</td>
+                      <td class="py-2.5 px-4 text-right tabular-nums">{{ formatCurrency(sub.budget_approved) }}</td>
+                      <td class="py-2.5 px-4 text-right text-emerald-600 dark:text-emerald-400 tabular-nums">{{ formatCurrency(sub.realization) }}</td>
+                      <td class="py-2.5 px-4 text-right tabular-nums" :class="sub.remaining < 0 ? 'text-red-600' : ''">{{ formatCurrency(sub.remaining) }}</td>
+                      <td class="py-2.5 px-4 text-center">
+                        <Tag :value="`${sub.absorption_rate}%`" :severity="getSerapanSeverity(sub.absorption_rate)" class="!text-[10px]" />
                       </td>
                     </tr>
+
+                    <template v-if="expandedSubcategories[sub.subcategory_id]">
+                      <tr
+                        v-for="prg in sub.programs"
+                        :key="prg.program_id"
+                        class="hover:bg-slate-50 dark:hover:bg-slate-800/40 text-slate-600 dark:text-slate-400 transition-colors"
+                      >
+                        <td class="py-2 px-4 pl-16">
+                          <div class="flex items-center gap-2">
+                            <Tag :value="prg.program_id" severity="secondary" class="!font-mono !text-[10px]" />
+                            <span class="text-slate-700 dark:text-slate-300 font-medium">{{ prg.program_name }}</span>
+                            <Button
+                              label="Detail"
+                              icon="pi pi-eye"
+                              size="small"
+                              text
+                              @click.stop="openProgramDetail(prg.program_id)"
+                            />
+                          </div>
+                        </td>
+                        <td class="py-2 px-4 font-medium">{{ prg.pic || '-' }}</td>
+                        <td class="py-2 px-4 text-right tabular-nums">{{ formatCurrency(prg.budget_approved) }}</td>
+                        <td class="py-2 px-4 text-right text-emerald-600 dark:text-emerald-400 tabular-nums">{{ formatCurrency(prg.realization) }}</td>
+                        <td class="py-2 px-4 text-right tabular-nums" :class="prg.remaining < 0 ? 'text-red-600 font-medium' : ''">{{ formatCurrency(prg.remaining) }}</td>
+                        <td class="py-2 px-4 text-center">
+                          <Tag :value="`${prg.absorption_rate}%`" :severity="getSerapanSeverity(prg.absorption_rate)" class="!text-[10px]" />
+                        </td>
+                      </tr>
+                    </template>
                   </template>
                 </template>
               </template>
-            </template>
 
-            <tr v-if="!filteredTable.length">
-              <td colspan="6" class="py-12 text-center text-slate-400 text-xs">
-                {{ (dashboardData?.table?.length || 0) === 0 ? 'Belum ada data budget untuk tahun ' + selectedYear : 'Tidak ada data struktur budget yang sesuai kriteria pencarian.' }}
-              </td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
+              <tr v-if="!filteredTable.length">
+                <td colspan="6" class="py-12 text-center text-slate-400">
+                  {{ (dashboardData?.table?.length || 0) === 0 ? 'Belum ada data budget untuk tahun ' + selectedYear : 'Tidak ada data struktur budget yang sesuai kriteria pencarian.' }}
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </template>
+    </Card>
 
-    <!-- MODAL DETAIL PROGRAM (PUBLIK) -->
-    <div
-      v-if="showProgramDetailModal"
-      class="fixed inset-0 z-50 flex items-start justify-center p-4 pt-10 bg-slate-900/60 backdrop-blur-xs overflow-y-auto"
-      @click.self="showProgramDetailModal = false"
+    <!-- MODAL DETAIL PROGRAM (PrimeVue Dialog) -->
+    <Dialog
+      v-model:visible="showProgramDetailModal"
+      modal
+      :header="programDetailData?.name || 'Detail Program'"
+      :style="{ width: '64rem', maxWidth: '95vw' }"
     >
-      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xl max-w-5xl w-full p-5 sm:p-6 space-y-4">
-        <div class="flex items-start justify-between gap-4 pb-3 border-b border-slate-200 dark:border-slate-800">
-          <div>
-            <h3 class="text-base font-bold text-slate-900 dark:text-white">
-              {{ programDetailData?.name || 'Detail Program' }}
-            </h3>
-            <p class="text-xs text-slate-500 dark:text-slate-400">
-              <span v-if="programDetailData">{{ programDetailData.sub }}<template v-if="programDetailData.div"> &middot; {{ programDetailData.div }}</template> &middot; Tahun {{ programDetailData.year }}</span>
-              <span v-else>Memuat data program...</span>
-            </p>
-          </div>
-          <button
-            type="button"
-            @click="showProgramDetailModal = false"
-            class="px-3 py-1.5 text-xs font-semibold rounded-lg border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer"
-          >
-            Tutup
-          </button>
+      <div class="space-y-4">
+        <div v-if="programDetailData" class="text-xs text-slate-500">
+          {{ programDetailData.sub }}<template v-if="programDetailData.div"> &middot; {{ programDetailData.div }}</template> &middot; Tahun {{ programDetailData.year }}
         </div>
 
         <div v-if="programDetailLoading" class="py-10 text-center text-xs text-slate-500">
           Memuat detail program...
         </div>
-        <div v-else-if="programDetailError" class="p-4 rounded-xl bg-rose-50 dark:bg-rose-950/40 text-rose-700 dark:text-rose-300 text-xs">
+        <Message v-else-if="programDetailError" severity="error">
           {{ programDetailError }}
-        </div>
+        </Message>
+
         <template v-else-if="programDetailData">
-          <!-- 5 KPI Program -->
           <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
-            <div class="p-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40">
-              <div class="text-[11px] text-slate-500">Budget {{ programDetailData.year }}</div>
-              <div class="text-sm font-bold text-slate-900 dark:text-white mt-0.5">{{ formatCurrency(programDetailTotals.budget) }}</div>
-            </div>
-            <div class="p-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40">
-              <div class="text-[11px] text-slate-500">Nominal Disetujui</div>
-              <div class="text-sm font-bold text-sky-600 dark:text-sky-400 mt-0.5">{{ formatCurrency(programDetailTotals.approved) }}</div>
-            </div>
-            <div class="p-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40">
-              <div class="text-[11px] text-slate-500">Nominal Terbayar</div>
-              <div class="text-sm font-bold text-emerald-600 dark:text-emerald-400 mt-0.5">{{ formatCurrency(programDetailTotals.payable) }}</div>
-            </div>
-            <div class="p-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40">
-              <div class="text-[11px] text-slate-500">Sudah Dibayar</div>
-              <div class="text-sm font-bold text-amber-600 dark:text-amber-400 mt-0.5">{{ formatCurrency(programDetailTotals.paid) }}</div>
-            </div>
-            <div class="p-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 col-span-2 sm:col-span-1">
-              <div class="text-[11px] text-slate-500">Sisa Tagihan</div>
-              <div class="text-sm font-bold text-rose-600 dark:text-rose-400 mt-0.5">{{ formatCurrency(programDetailTotals.remaining) }}</div>
-            </div>
+            <Card>
+              <template #content>
+                <div class="text-[11px] text-slate-500">Budget {{ programDetailData.year }}</div>
+                <div class="text-sm font-semibold text-slate-900 dark:text-white mt-0.5 tabular-nums">{{ formatCurrency(programDetailTotals.budget) }}</div>
+              </template>
+            </Card>
+            <Card>
+              <template #content>
+                <div class="text-[11px] text-slate-500">Nominal Disetujui</div>
+                <div class="text-sm font-semibold text-sky-600 dark:text-sky-400 mt-0.5 tabular-nums">{{ formatCurrency(programDetailTotals.approved) }}</div>
+              </template>
+            </Card>
+            <Card>
+              <template #content>
+                <div class="text-[11px] text-slate-500">Nominal Terbayar</div>
+                <div class="text-sm font-semibold text-emerald-600 dark:text-emerald-400 mt-0.5 tabular-nums">{{ formatCurrency(programDetailTotals.payable) }}</div>
+              </template>
+            </Card>
+            <Card>
+              <template #content>
+                <div class="text-[11px] text-slate-500">Sudah Dibayar</div>
+                <div class="text-sm font-semibold text-amber-600 dark:text-amber-400 mt-0.5 tabular-nums">{{ formatCurrency(programDetailTotals.paid) }}</div>
+              </template>
+            </Card>
+            <Card class="col-span-2 sm:col-span-1">
+              <template #content>
+                <div class="text-[11px] text-slate-500">Sisa Tagihan</div>
+                <div class="text-sm font-semibold text-red-600 dark:text-red-400 mt-0.5 tabular-nums">{{ formatCurrency(programDetailTotals.remaining) }}</div>
+              </template>
+            </Card>
           </div>
 
-          <!-- Per Kuartal -->
           <div>
-            <h4 class="text-xs font-bold text-slate-700 dark:text-slate-300 mb-2">Per Kuartal</h4>
-            <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800">
-              <table class="w-full text-xs text-left">
-                <thead class="bg-slate-50 dark:bg-slate-800/60 text-slate-500 font-semibold">
-                  <tr>
-                    <th class="py-2 px-3">Kuartal</th>
-                    <th class="py-2 px-3 text-right">Rencana</th>
-                    <th class="py-2 px-3 text-right">Realisasi (Disetujui)</th>
-                    <th class="py-2 px-3 text-right">Jumlah Kegiatan</th>
-                  </tr>
-                </thead>
-                <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
-                  <tr v-for="q in programDetailQuarters" :key="q.label">
-                    <td class="py-2 px-3 font-semibold">{{ q.label }}</td>
-                    <td class="py-2 px-3 text-right">{{ formatCurrency(q.plan) }}</td>
-                    <td class="py-2 px-3 text-right">{{ formatCurrency(q.actual) }}</td>
-                    <td class="py-2 px-3 text-right">{{ q.count }}</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
+            <h4 class="text-xs font-semibold text-slate-700 dark:text-slate-300 mb-2">Per Kuartal</h4>
+            <DataTable :value="programDetailQuarters" size="small" stripedRows class="text-xs">
+              <Column field="label" header="Kuartal" />
+              <Column header="Rencana" :pt="{ columnHeaderContent: { class: 'justify-end' } }" class="text-right">
+                <template #body="{ data }">{{ formatCurrency(data.plan) }}</template>
+              </Column>
+              <Column header="Realisasi (Disetujui)" :pt="{ columnHeaderContent: { class: 'justify-end' } }" class="text-right">
+                <template #body="{ data }">{{ formatCurrency(data.actual) }}</template>
+              </Column>
+              <Column field="count" header="Jumlah Kegiatan" :pt="{ columnHeaderContent: { class: 'justify-end' } }" class="text-right" />
+            </DataTable>
           </div>
 
-          <!-- Kegiatan & Pembayaran -->
           <div>
-            <h4 class="text-xs font-bold text-slate-700 dark:text-slate-300 mb-2">Kegiatan dan Pembayaran</h4>
-            <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800">
-              <table class="w-full text-xs text-left">
-                <thead class="bg-slate-50 dark:bg-slate-800/60 text-slate-500 font-semibold">
-                  <tr>
-                    <th class="py-2 px-3">Tanggal</th>
-                    <th class="py-2 px-3">Kuartal</th>
-                    <th class="py-2 px-3">Kegiatan</th>
-                    <th class="py-2 px-3">Cabang</th>
-                    <th class="py-2 px-3">Lokasi</th>
-                    <th class="py-2 px-3 text-right">Disetujui</th>
-                    <th class="py-2 px-3 text-right">Terbayar</th>
-                    <th class="py-2 px-3 text-right">Dibayar</th>
-                    <th class="py-2 px-3 text-right">Sisa</th>
-                    <th class="py-2 px-3 text-center">Status</th>
-                  </tr>
-                </thead>
-                <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
-                  <tr v-for="(it, idx) in programDetailData.items" :key="idx">
-                    <td class="py-2 px-3 whitespace-nowrap">{{ it.tanggal || '-' }}</td>
-                    <td class="py-2 px-3">Q{{ Math.ceil(Number((it.tanggal || '').slice(5, 7) || 1) / 3) }}</td>
-                    <td class="py-2 px-3 min-w-[220px]">
-                      <div class="font-medium text-slate-800 dark:text-slate-200">{{ it.kegiatan }}</div>
-                      <div v-if="it.benefit" class="text-[11px] text-slate-500">{{ it.benefit }}</div>
-                      <div class="text-[11px] text-slate-400 mt-0.5">
-                        Pembayaran:
-                        <template v-if="it.bayar.length">
-                          {{ it.bayar.map(p => `${p.tanggal} ${p.jenis} ${formatCurrency(p.nilai)}`).join(' · ') }}
-                        </template>
-                        <template v-else>Belum ada pembayaran</template>
-                      </div>
-                    </td>
-                    <td class="py-2 px-3">{{ it.cabang || '-' }}</td>
-                    <td class="py-2 px-3">{{ it.lokasi || '-' }}</td>
-                    <td class="py-2 px-3 text-right whitespace-nowrap">{{ formatCurrency(it.disetujui) }}</td>
-                    <td class="py-2 px-3 text-right whitespace-nowrap">{{ formatCurrency(it.terbayar) }}</td>
-                    <td class="py-2 px-3 text-right whitespace-nowrap">{{ formatCurrency(it.dibayar) }}</td>
-                    <td class="py-2 px-3 text-right whitespace-nowrap">{{ formatCurrency(Math.max(0, it.terbayar - it.dibayar)) }}</td>
-                    <td class="py-2 px-3 text-center">
-                      <span
-                        :class="[
-                          'px-2 py-0.5 rounded-full text-[10px] font-semibold whitespace-nowrap',
-                          it.status === 'Paid'
-                            ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300'
-                            : it.status === 'Partially Paid'
-                              ? 'bg-amber-50 text-amber-700 dark:bg-amber-950/40 dark:text-amber-300'
-                              : 'bg-rose-50 text-rose-700 dark:bg-rose-950/40 dark:text-rose-300'
-                        ]"
-                      >
-                        {{ it.status === 'Paid' ? 'Lunas' : it.status === 'Partially Paid' ? 'Dibayar sebagian' : 'Belum dibayar' }}
-                      </span>
-                    </td>
-                  </tr>
-                  <tr v-if="!programDetailData.items.length">
-                    <td colspan="10" class="py-6 text-center text-slate-400">
-                      Belum ada invoice untuk program ini di tahun {{ programDetailData.year }}.
-                    </td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
+            <h4 class="text-xs font-semibold text-slate-700 dark:text-slate-300 mb-2">Kegiatan dan Pembayaran</h4>
+            <DataTable :value="programDetailData.items" size="small" stripedRows class="text-xs">
+              <template #empty>
+                <div class="py-6 text-center text-slate-400">
+                  Belum ada invoice untuk program ini di tahun {{ programDetailData.year }}.
+                </div>
+              </template>
+              <Column header="Tanggal">
+                <template #body="{ data }">{{ data.tanggal || '-' }}</template>
+              </Column>
+              <Column header="Kuartal">
+                <template #body="{ data }">Q{{ Math.ceil(Number((data.tanggal || '').slice(5, 7) || 1) / 3) }}</template>
+              </Column>
+              <Column header="Kegiatan">
+                <template #body="{ data }">
+                  <div class="font-medium text-slate-800 dark:text-slate-200">{{ data.kegiatan }}</div>
+                  <div v-if="data.benefit" class="text-[11px] text-slate-500">{{ data.benefit }}</div>
+                  <div class="text-[11px] text-slate-400 mt-0.5">
+                    Pembayaran:
+                    <template v-if="data.bayar.length">
+                      {{ data.bayar.map((p: any) => `${p.tanggal} ${p.jenis} ${formatCurrency(p.nilai)}`).join(' · ') }}
+                    </template>
+                    <template v-else>Belum ada pembayaran</template>
+                  </div>
+                </template>
+              </Column>
+              <Column header="Cabang">
+                <template #body="{ data }">{{ data.cabang || '-' }}</template>
+              </Column>
+              <Column header="Disetujui" :pt="{ columnHeaderContent: { class: 'justify-end' } }" class="text-right">
+                <template #body="{ data }">{{ formatCurrency(data.disetujui) }}</template>
+              </Column>
+              <Column header="Terbayar" :pt="{ columnHeaderContent: { class: 'justify-end' } }" class="text-right">
+                <template #body="{ data }">{{ formatCurrency(data.terbayar) }}</template>
+              </Column>
+              <Column header="Dibayar" :pt="{ columnHeaderContent: { class: 'justify-end' } }" class="text-right">
+                <template #body="{ data }">{{ formatCurrency(data.dibayar) }}</template>
+              </Column>
+              <Column header="Sisa" :pt="{ columnHeaderContent: { class: 'justify-end' } }" class="text-right">
+                <template #body="{ data }">{{ formatCurrency(Math.max(0, data.terbayar - data.dibayar)) }}</template>
+              </Column>
+              <Column header="Status">
+                <template #body="{ data }">
+                  <Tag
+                    :value="data.status === 'Paid' ? 'Lunas' : data.status === 'Partially Paid' ? 'Dibayar sebagian' : 'Belum dibayar'"
+                    :severity="data.status === 'Paid' ? 'success' : data.status === 'Partially Paid' ? 'warn' : 'danger'"
+                    class="!text-[10px]"
+                  />
+                </template>
+              </Column>
+            </DataTable>
           </div>
 
-          <p class="text-[11px] text-slate-400">
+          <div class="text-[11px] text-slate-400">
             Data rekening, faktur, dan dokumen hanya tersedia untuk admin.
-          </p>
+          </div>
         </template>
       </div>
-    </div>
+      <template #footer>
+        <Button label="Tutup" severity="secondary" outlined size="small" @click="showProgramDetailModal = false" />
+      </template>
+    </Dialog>
   </div>
 </template>

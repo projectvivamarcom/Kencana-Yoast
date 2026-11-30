@@ -1,14 +1,16 @@
 <script setup lang="ts">
 import { ref, computed } from 'vue'
 import { useRouter } from 'vue-router'
-import {
-  ChevronRight,
-  Plus,
-  Search,
-  AlertTriangle,
-  QrCode,
-  ArrowUpRight,
-} from 'lucide-vue-next'
+import Card from 'primevue/card'
+import Button from 'primevue/button'
+import Select from 'primevue/select'
+import ProgressBar from 'primevue/progressbar'
+import DataTable from 'primevue/datatable'
+import Column from 'primevue/column'
+import IconField from 'primevue/iconfield'
+import InputIcon from 'primevue/inputicon'
+import InputText from 'primevue/inputtext'
+import Tag from 'primevue/tag'
 import { useAuthStore } from '../../stores/authStore'
 import {
   ANNUAL_STAFF_TARGETS_2027,
@@ -40,6 +42,13 @@ const store = useEventsV2Store()
 
 // 1. Filter Periode (utama di Executive Dashboard) + Drill-down state
 const selectedPeriod = ref<'all_2027' | 'q1_2027' | 'q2_2027' | 'q3_2027' | 'q4_2027'>('all_2027')
+const periodSelectOptions = [
+  { label: 'Tahun 2027 (Semua Periode)', value: 'all_2027' },
+  { label: 'Kuartal 1 · Jan–Mar 2027', value: 'q1_2027' },
+  { label: 'Kuartal 2 · Apr–Jun 2027', value: 'q2_2027' },
+  { label: 'Kuartal 3 · Jul–Sep 2027', value: 'q3_2027' },
+  { label: 'Kuartal 4 · Okt–Des 2027', value: 'q4_2027' }
+]
 const drillArea = ref<'' | EventArea>('')
 const drillBranch = ref<string>('')
 const statusFilter = ref<'' | EventStatusV2>('')
@@ -281,7 +290,7 @@ function resetDrilldown() {
 </script>
 
 <template>
-  <div class="space-y-5 text-[#263445] dark:text-slate-100">
+  <div class="space-y-5">
     <!-- 1. HEADER HALAMAN & FILTER PERIODE -->
     <CorpPageHeader
       eyebrow="Event Marketing Nasional · BRD v1.3 (Data Pratinjau)"
@@ -289,34 +298,34 @@ function resetDrilldown() {
       description="Ringkasan aktivitas event, penyerapan anggaran, capaian KPI per Tier, dan perbandingan performa Indonesia Barat vs Indonesia Timur."
       :breadcrumbs="[
         { label: 'Event Marketing', to: '/events-v2/dashboard' },
-        { label: 'Executive Dashboard' },
+        { label: 'Executive Dashboard' }
       ]"
     >
       <template #actions>
-        <select v-model="selectedPeriod" class="corp-select" aria-label="Filter Periode">
-          <option value="all_2027">Tahun 2027 (Semua Periode)</option>
-          <option value="q1_2027">Kuartal 1 · Jan–Mar 2027</option>
-          <option value="q2_2027">Kuartal 2 · Apr–Jun 2027</option>
-          <option value="q3_2027">Kuartal 3 · Jul–Sep 2027</option>
-          <option value="q4_2027">Kuartal 4 · Okt–Des 2027</option>
-        </select>
-
-        <button
+        <Select
+          v-model="selectedPeriod"
+          :options="periodSelectOptions"
+          optionLabel="label"
+          optionValue="value"
+          size="small"
+          class="w-full sm:w-60"
+        />
+        <Button
+          label="Sistem Live (H+90)"
+          icon="pi pi-external-link"
+          iconPos="right"
+          severity="secondary"
+          outlined
+          size="small"
           @click="router.push('/events/dashboard')"
-          class="corp-btn-secondary"
-        >
-          Sistem Live (H+90)
-          <ArrowUpRight class="w-3.5 h-3.5" />
-        </button>
-
-        <button
+        />
+        <Button
           v-if="canCreate"
+          label="Ajukan Event"
+          icon="pi pi-plus"
+          size="small"
           @click="showCreateModal = true"
-          class="corp-btn-primary"
-        >
-          <Plus class="w-3.5 h-3.5" />
-          Ajukan Event
-        </button>
+        />
       </template>
     </CorpPageHeader>
 
@@ -351,362 +360,369 @@ function resetDrilldown() {
     </div>
 
     <!-- 3. PERBANDINGAN INDONESIA BARAT VS INDONESIA TIMUR -->
-    <div class="corp-surface">
-      <div class="corp-panel-header">
-        <div>
-          <h2 class="text-sm font-bold text-[#263445] dark:text-white">Perbandingan Indonesia Barat vs Indonesia Timur</h2>
-          <p class="text-[11px] text-[#64748B] mt-0.5">Klik baris area untuk melakukan drill-down cabang pada tabel di bawah.</p>
+    <Card>
+      <template #title>
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <div class="text-sm font-semibold text-slate-900 dark:text-white">Perbandingan Indonesia Barat vs Indonesia Timur</div>
+            <div class="text-xs font-normal text-slate-500">Klik baris area untuk melakukan drill-down cabang pada tabel di bawah.</div>
+          </div>
+          <Tag :value="periodLabel" severity="secondary" class="!text-[11px]" />
         </div>
-        <span class="text-[11px] font-medium text-[#64748B]">{{ periodLabel }}</span>
-      </div>
+      </template>
+      <template #content>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <div class="lg:col-span-7">
+            <AreaComparisonChart :barat-data="baratChartMetrics" :timur-data="timurChartMetrics" />
+          </div>
 
-      <div class="p-5 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-        <div class="lg:col-span-7">
-          <AreaComparisonChart :barat-data="baratChartMetrics" :timur-data="timurChartMetrics" />
-        </div>
-
-        <div class="lg:col-span-5 space-y-3">
-          <div
-            v-for="row in areaSummaryRows"
-            :key="row.area"
-            @click="drillArea = drillArea === row.area ? '' : row.area; drillBranch = ''"
-            class="p-3.5 rounded-md border transition-colors cursor-pointer"
-            :class="
-              drillArea === row.area
-                ? 'border-[#203B5B] bg-[#F3F5F7] dark:bg-slate-800'
-                : 'border-[#E0E5EB] dark:border-slate-800 hover:bg-[#F3F5F7]/60 dark:hover:bg-slate-800/40'
-            "
-          >
-            <div class="flex items-center justify-between gap-2">
-              <div>
-                <p class="text-xs font-bold text-[#263445] dark:text-white">{{ row.staff }}</p>
-                <p class="text-[11px] text-[#64748B]">{{ row.branchesCount }} cabang · Target 2027: {{ row.totalEvent }} event</p>
+          <div class="lg:col-span-5 space-y-3">
+            <div
+              v-for="row in areaSummaryRows"
+              :key="row.area"
+              @click="drillArea = drillArea === row.area ? '' : row.area; drillBranch = ''"
+              class="p-3.5 rounded-md border transition-colors cursor-pointer"
+              :class="drillArea === row.area
+                ? 'border-[#E30613] bg-slate-50 dark:bg-slate-800'
+                : 'border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800/40'"
+            >
+              <div class="flex items-center justify-between gap-2">
+                <div>
+                  <div class="text-xs font-semibold text-slate-900 dark:text-white">{{ row.staff }}</div>
+                  <div class="text-[11px] text-slate-500">{{ row.branchesCount }} cabang · Target 2027: {{ row.totalEvent }} event</div>
+                </div>
+                <Tag :value="`${row.executed}/${row.scheduled} event`" severity="secondary" class="!text-[11px] tabular-nums" />
               </div>
-              <span class="text-xs font-semibold text-[#203B5B] dark:text-slate-200 tabular-nums">
-                {{ row.executed }}/{{ row.scheduled }} event
-              </span>
-            </div>
-            <div class="grid grid-cols-3 gap-2 mt-3 pt-2.5 border-t border-[#E0E5EB] dark:border-slate-800 text-[11px]">
-              <div>
-                <span class="text-[#64748B] block">Peserta</span>
-                <strong class="text-[#263445] dark:text-white tabular-nums">{{ row.participants }}</strong>
-                <span class="text-[#64748B]"> / {{ row.peserta.toLocaleString('id-ID') }}</span>
-              </div>
-              <div>
-                <span class="text-[#64748B] block">Leads</span>
-                <strong class="text-[#263445] dark:text-white tabular-nums">{{ row.leads }}</strong>
-                <span class="text-[#64748B]"> / {{ row.leads.toLocaleString('id-ID') }}</span>
-              </div>
-              <div>
-                <span class="text-[#64748B] block">Omzet 30h</span>
-                <strong class="text-[#263445] dark:text-white tabular-nums">{{ formatRupiahCompact(row.revenue30d) }}</strong>
-                <span class="text-[#64748B]"> ({{ row.ratio }})</span>
+              <div class="grid grid-cols-3 gap-2 mt-3 pt-2.5 border-t border-slate-200 dark:border-slate-800 text-[11px]">
+                <div>
+                  <span class="text-slate-500 block">Peserta</span>
+                  <span class="font-medium text-slate-900 dark:text-white tabular-nums">{{ row.participants }}</span>
+                  <span class="text-slate-400"> / {{ row.peserta.toLocaleString('id-ID') }}</span>
+                </div>
+                <div>
+                  <span class="text-slate-500 block">Leads</span>
+                  <span class="font-medium text-slate-900 dark:text-white tabular-nums">{{ row.leads }}</span>
+                  <span class="text-slate-400"> / {{ row.leads.toLocaleString('id-ID') }}</span>
+                </div>
+                <div>
+                  <span class="text-slate-500 block">Omzet 30h</span>
+                  <span class="font-medium text-slate-900 dark:text-white tabular-nums">{{ formatRupiahCompact(row.revenue30d) }}</span>
+                  <span class="text-slate-400"> ({{ row.ratio }})</span>
+                </div>
               </div>
             </div>
           </div>
         </div>
-      </div>
-    </div>
+      </template>
+    </Card>
 
     <!-- 4. MONITORING STATUS EVENT & 5. CAPAIAN KPI TIER A/B/C -->
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
-      <!-- Status Monitoring -->
-      <div class="lg:col-span-5 corp-surface">
-        <div class="corp-panel-header">
-          <div>
-            <h2 class="text-sm font-bold text-[#263445] dark:text-white">Monitoring Status Event</h2>
-            <p class="text-[11px] text-[#64748B] mt-0.5">Klik status untuk menyaring daftar event.</p>
+      <Card class="lg:col-span-5 h-full">
+        <template #title>
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <div class="text-sm font-semibold text-slate-900 dark:text-white">Monitoring Status Event</div>
+              <div class="text-xs font-normal text-slate-500">Klik status untuk menyaring daftar event.</div>
+            </div>
+            <Button v-if="statusFilter" label="Reset" size="small" text @click="statusFilter = ''" />
           </div>
-          <button
-            v-if="statusFilter"
-            @click="statusFilter = ''"
-            class="text-[11px] font-semibold text-[#E05A1E] hover:underline cursor-pointer"
-          >
-            Reset
-          </button>
-        </div>
-        <div class="p-4 grid grid-cols-2 sm:grid-cols-3 gap-2.5">
-          <button
-            v-for="item in statusCounts"
-            :key="item.status"
-            @click="statusFilter = statusFilter === item.status ? '' : item.status"
-            class="p-3 rounded-md border text-left transition-colors cursor-pointer"
-            :class="
-              statusFilter === item.status
-                ? 'border-[#203B5B] bg-[#F3F5F7] dark:bg-slate-800'
-                : 'border-[#E0E5EB] dark:border-slate-800 hover:bg-[#F3F5F7]/60'
-            "
-          >
-            <CorpStatusBadge :label="item.status" :variant="item.variant" />
-            <p class="text-xl font-bold text-[#263445] dark:text-white mt-2 tabular-nums">{{ item.count }}</p>
-            <p class="text-[11px] text-[#64748B]">event</p>
-          </button>
-        </div>
-      </div>
+        </template>
+        <template #content>
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+            <button
+              v-for="item in statusCounts"
+              :key="item.status"
+              @click="statusFilter = statusFilter === item.status ? '' : item.status"
+              class="p-3 rounded-md border text-left transition-colors cursor-pointer"
+              :class="statusFilter === item.status
+                ? 'border-[#E30613] bg-slate-50 dark:bg-slate-800'
+                : 'border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800/40'"
+            >
+              <CorpStatusBadge :label="item.status" :variant="item.variant" />
+              <div class="text-xl font-semibold text-slate-900 dark:text-white mt-2 tabular-nums">{{ item.count }}</div>
+              <div class="text-[11px] text-slate-500">event</div>
+            </button>
+          </div>
+        </template>
+      </Card>
 
-      <!-- Capaian KPI Tier A / B / C -->
-      <div class="lg:col-span-7 corp-surface overflow-hidden">
-        <div class="corp-panel-header">
-          <div>
-            <h2 class="text-sm font-bold text-[#263445] dark:text-white">Capaian KPI vs Target Tier (Lampiran B)</h2>
-            <p class="text-[11px] text-[#64748B] mt-0.5">Rata-rata realisasi event terlaksana dibandingkan standar per Tier.</p>
+      <Card class="lg:col-span-7 h-full">
+        <template #title>
+          <div class="text-sm font-semibold text-slate-900 dark:text-white">Capaian KPI vs Target Tier (Lampiran B)</div>
+          <div class="text-xs font-normal text-slate-500">
+            Rata-rata realisasi event terlaksana dibandingkan standar per Tier.
           </div>
-        </div>
-        <div class="overflow-x-auto">
-          <table class="w-full text-xs text-left">
-            <thead class="corp-table-head">
-              <tr>
-                <th class="px-4 py-2.5">Tier</th>
-                <th class="px-4 py-2.5 text-right">Event Selesai</th>
-                <th class="px-4 py-2.5 text-right">Rata-rata Peserta / Target</th>
-                <th class="px-4 py-2.5 text-right">Rata-rata Leads / Target</th>
-                <th class="px-4 py-2.5 text-right">SP 30h / Target</th>
-                <th class="px-4 py-2.5">Status</th>
-              </tr>
-            </thead>
-            <tbody class="divide-y divide-[#E0E5EB] dark:divide-slate-800">
-              <tr v-for="t in tierPerformance" :key="t.tier" class="hover:bg-[#F3F5F7]/50 dark:hover:bg-slate-800/40">
-                <td class="px-4 py-3 font-semibold text-[#263445] dark:text-white">{{ t.label }}</td>
-                <td class="px-4 py-3 text-right tabular-nums">{{ t.executedCount }}</td>
-                <td class="px-4 py-3 text-right tabular-nums">
-                  <strong>{{ t.avgParticipants }}</strong>
-                  <span class="text-[#64748B]"> / {{ t.targetParticipants }}</span>
-                </td>
-                <td class="px-4 py-3 text-right tabular-nums">
-                  <strong>{{ t.avgLeads }}</strong>
-                  <span class="text-[#64748B]"> / {{ t.targetLeads }}</span>
-                </td>
-                <td class="px-4 py-3 text-right tabular-nums">
-                  <strong>{{ t.avgOrders30 }}</strong>
-                  <span class="text-[#64748B]"> / {{ t.targetOrders30 }}</span>
-                </td>
-                <td class="px-4 py-3">
-                  <CorpStatusBadge :label="t.badgeLabel" :variant="t.badgeVariant" />
-                </td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
+        </template>
+        <template #content>
+          <DataTable :value="tierPerformance" size="small" stripedRows class="text-xs">
+            <Column field="label" header="Tier">
+              <template #body="{ data }">
+                <span class="font-medium text-slate-900 dark:text-white">{{ data.label }}</span>
+              </template>
+            </Column>
+            <Column field="executedCount" header="Selesai" :pt="{ columnHeaderContent: { class: 'justify-end' } }" class="text-right tabular-nums" />
+            <Column header="Peserta / Target" :pt="{ columnHeaderContent: { class: 'justify-end' } }" class="text-right tabular-nums">
+              <template #body="{ data }">
+                <span class="font-medium text-slate-800 dark:text-slate-200">{{ data.avgParticipants }}</span>
+                <span class="text-slate-400"> / {{ data.targetParticipants }}</span>
+              </template>
+            </Column>
+            <Column header="Leads / Target" :pt="{ columnHeaderContent: { class: 'justify-end' } }" class="text-right tabular-nums">
+              <template #body="{ data }">
+                <span class="font-medium text-slate-800 dark:text-slate-200">{{ data.avgLeads }}</span>
+                <span class="text-slate-400"> / {{ data.targetLeads }}</span>
+              </template>
+            </Column>
+            <Column header="SP 30h / Target" :pt="{ columnHeaderContent: { class: 'justify-end' } }" class="text-right tabular-nums">
+              <template #body="{ data }">
+                <span class="font-medium text-slate-800 dark:text-slate-200">{{ data.avgOrders30 }}</span>
+                <span class="text-slate-400"> / {{ data.targetOrders30 }}</span>
+              </template>
+            </Column>
+            <Column header="Status">
+              <template #body="{ data }">
+                <CorpStatusBadge :label="data.badgeLabel" :variant="data.badgeVariant" />
+              </template>
+            </Column>
+          </DataTable>
+        </template>
+      </Card>
     </div>
 
     <!-- 6. RINGKASAN ANGGARAN & 7. RINGKASAN HASIL EVENT -->
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
-      <!-- Ringkasan Anggaran -->
-      <div class="lg:col-span-5 corp-surface p-5 space-y-4">
-        <div class="flex items-center justify-between border-b border-[#E0E5EB] dark:border-slate-800 pb-3">
-          <div>
-            <h2 class="text-sm font-bold text-[#263445] dark:text-white">Ringkasan Anggaran</h2>
-            <p class="text-[11px] text-[#64748B]">Perbandingan diajukan, disetujui, dan realisasi.</p>
+      <Card class="lg:col-span-5 h-full">
+        <template #title>
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <div class="text-sm font-semibold text-slate-900 dark:text-white">Ringkasan Anggaran</div>
+              <div class="text-xs font-normal text-slate-500">Perbandingan diajukan, disetujui, dan realisasi.</div>
+            </div>
+            <Button label="Detail Anggaran" icon="pi pi-arrow-right" iconPos="right" size="small" text @click="router.push('/events-v2/budget')" />
           </div>
-          <router-link to="/events-v2/budget" class="text-[11px] font-semibold text-[#203B5B] hover:text-[#E05A1E]">
-            Detail Anggaran →
-          </router-link>
-        </div>
-
-        <div class="space-y-2.5 text-xs">
-          <div class="flex justify-between">
-            <span class="text-[#64748B]">Anggaran Diajukan</span>
-            <span class="font-semibold tabular-nums">{{ formatRupiahId(kpiStats.totalProposed) }}</span>
-          </div>
-          <div class="flex justify-between">
-            <span class="text-[#64748B]">Anggaran Disetujui</span>
-            <span class="font-semibold text-[#203B5B] dark:text-slate-200 tabular-nums">{{ formatRupiahId(kpiStats.totalApproved) }}</span>
-          </div>
-          <div class="flex justify-between">
-            <span class="text-[#64748B]">Realisasi Anggaran</span>
-            <span class="font-bold tabular-nums">{{ formatRupiahId(kpiStats.totalActual) }}</span>
-          </div>
-        </div>
-
-        <div class="pt-2">
-          <div class="flex justify-between text-[11px] mb-1.5">
-            <span class="font-semibold text-[#64748B]">Budget Utilization</span>
-            <span class="font-bold tabular-nums" :class="kpiStats.utilization > 100 ? 'text-red-600' : 'text-[#203B5B] dark:text-white'">
-              {{ kpiStats.utilization }}%
-            </span>
-          </div>
-          <div class="h-2 w-full bg-[#F3F5F7] dark:bg-slate-800 rounded overflow-hidden border border-[#E0E5EB] dark:border-slate-700">
-            <div
-              class="h-full transition-all"
-              :class="kpiStats.utilization > 100 ? 'bg-red-600' : 'bg-[#203B5B]'"
-              :style="{ width: `${Math.min(100, kpiStats.utilization)}%` }"
-            ></div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Ringkasan Hasil Event -->
-      <div class="lg:col-span-7 corp-surface p-5 space-y-4">
-        <div class="flex items-center justify-between border-b border-[#E0E5EB] dark:border-slate-800 pb-3">
-          <div>
-            <h2 class="text-sm font-bold text-[#263445] dark:text-white">Ringkasan Hasil Event &amp; Konversi</h2>
-            <p class="text-[11px] text-[#64748B]">Akumulasi peserta, leads, transaksi 30 hari, sales contribution, dan QR Survey.</p>
-          </div>
-          <span class="text-[11px] font-semibold text-[#64748B]">Rasio Omzet:Biaya {{ outcomeStats.omzetBiaya }}</span>
-        </div>
-
-        <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 text-xs">
-          <div class="p-3 rounded-md bg-[#F3F5F7] dark:bg-slate-800/60 border border-[#E0E5EB] dark:border-slate-800">
-            <span class="text-[11px] text-[#64748B] block">Peserta Hadir</span>
-            <strong class="text-base font-bold tabular-nums">{{ outcomeStats.participants }} orang</strong>
-            <span class="text-[11px] text-[#64748B] block">Baru: {{ outcomeStats.newParticipants }}</span>
-          </div>
-          <div class="p-3 rounded-md bg-[#F3F5F7] dark:bg-slate-800/60 border border-[#E0E5EB] dark:border-slate-800">
-            <span class="text-[11px] text-[#64748B] block">Total Leads</span>
-            <strong class="text-base font-bold tabular-nums">{{ outcomeStats.leads }}</strong>
-            <span class="text-[11px] text-[#64748B] block">Qualified: {{ outcomeStats.qualifiedLeads }} · Hot: {{ outcomeStats.hotLeads }}</span>
-          </div>
-          <div class="p-3 rounded-md bg-[#F3F5F7] dark:bg-slate-800/60 border border-[#E0E5EB] dark:border-slate-800">
-            <span class="text-[11px] text-[#64748B] block">Transaksi (SP 30h)</span>
-            <strong class="text-base font-bold tabular-nums">{{ outcomeStats.transactions }} SP</strong>
-            <span class="text-[11px] text-[#64748B] block">Order Hari H: {{ outcomeStats.dayHOrders }}</span>
-          </div>
-          <div class="p-3 rounded-md bg-[#F3F5F7] dark:bg-slate-800/60 border border-[#E0E5EB] dark:border-slate-800">
-            <span class="text-[11px] text-[#64748B] block">Conversion Rate</span>
-            <strong class="text-base font-bold tabular-nums">{{ outcomeStats.conversionRate }}</strong>
-            <span class="text-[11px] text-[#64748B] block">SP 30h / Total Leads</span>
-          </div>
-          <div class="p-3 rounded-md bg-[#F3F5F7] dark:bg-slate-800/60 border border-[#E0E5EB] dark:border-slate-800">
-            <span class="text-[11px] text-[#64748B] block">Sales Contribution</span>
-            <strong class="text-base font-bold tabular-nums text-[#203B5B] dark:text-white">{{ formatRupiahCompact(outcomeStats.salesContribution) }}</strong>
-            <span class="text-[11px] text-[#64748B] block">Omzet 30 hari pasca-event</span>
-          </div>
-          <div class="p-3 rounded-md bg-[#F3F5F7] dark:bg-slate-800/60 border border-[#E0E5EB] dark:border-slate-800">
-            <span class="text-[11px] text-[#64748B] block">Responden QR Survey</span>
-            <strong class="text-base font-bold tabular-nums">{{ outcomeStats.surveyResponses }}</strong>
-            <span class="text-[11px] text-[#64748B] block">Terkumpul dari tautan QR</span>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- 8. TABEL EVENT MEMBUTUHKAN PERHATIAN & 9. DRILL-DOWN MONITORING -->
-    <div v-if="attentionList.length > 0" class="corp-surface">
-      <div class="corp-panel-header">
-        <div class="flex items-center gap-2">
-          <AlertTriangle class="w-4 h-4 text-[#E05A1E]" />
-          <h2 class="text-sm font-bold text-[#263445] dark:text-white">Event Membutuhkan Perhatian ({{ attentionList.length }})</h2>
-        </div>
-        <span class="text-[11px] text-[#64748B]">Menunggu review, bentrok jadwal area, checklist terlambat, atau overbudget</span>
-      </div>
-      <div class="divide-y divide-[#E0E5EB] dark:divide-slate-800">
-        <div
-          v-for="evt in attentionList"
-          :key="evt.id"
-          @click="openDetail(evt)"
-          class="px-5 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2 hover:bg-[#F3F5F7]/60 dark:hover:bg-slate-800/40 cursor-pointer text-xs"
-        >
-          <div>
-            <span class="font-mono font-semibold text-[#203B5B] dark:text-slate-300 mr-2">{{ evt.code }}</span>
-            <span class="font-semibold text-[#263445] dark:text-white">{{ evt.name }}</span>
-            <span class="text-[#64748B] ml-2">({{ evt.branchName }} · {{ evt.date }})</span>
-          </div>
-          <div class="flex items-center gap-2 shrink-0">
-            <CorpStatusBadge v-if="store.hasAreaScheduleConflict(evt)" label="Bentrok Jadwal Area" variant="warning" />
-            <CorpStatusBadge v-if="sumBudgetApproved(evt.budgets) > 0 && sumBudgetActual(evt.budgets) > sumBudgetApproved(evt.budgets)" label="Overbudget" variant="danger" />
-            <CorpStatusBadge v-if="evt.checklist.some(c => c.status === 'Delayed')" label="Checklist Delayed" variant="warning" />
-            <CorpStatusBadge :label="evt.status" :variant="statusBadgeVariant(evt.status)" />
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- DRILL-DOWN: Nasional > Area > Cabang > Detail Event -->
-    <div class="corp-surface overflow-hidden">
-      <div class="corp-panel-header flex-wrap">
-        <div class="flex items-center gap-1.5 text-xs">
-          <button @click="resetDrilldown" class="font-semibold hover:text-[#E05A1E] cursor-pointer" :class="!drillArea ? 'text-[#203B5B] dark:text-white' : 'text-[#64748B]'">
-            Nasional ({{ BRANCHES_V2.length }} Cabang)
-          </button>
-          <template v-if="drillArea">
-            <ChevronRight class="w-3.5 h-3.5 text-[#64748B]" />
-            <button @click="drillBranch = ''" class="font-semibold hover:text-[#E05A1E] cursor-pointer" :class="!drillBranch ? 'text-[#203B5B] dark:text-white' : 'text-[#64748B]'">
-              {{ drillArea }}
-            </button>
-          </template>
-          <template v-if="drillBranch">
-            <ChevronRight class="w-3.5 h-3.5 text-[#64748B]" />
-            <span class="font-bold text-[#E05A1E]">{{ drillBranch }}</span>
-          </template>
-        </div>
-
-        <div class="relative w-full sm:w-64">
-          <Search class="w-3.5 h-3.5 text-[#64748B] absolute left-3 top-2.5" />
-          <input v-model="tableSearch" type="text" placeholder="Cari kode, event, atau cabang..." class="corp-input pl-8" />
-        </div>
-      </div>
-
-      <CorpEmptyState
-        v-if="tableEvents.length === 0"
-        title="Tidak ada event pada filter terpilih"
-        description="Sesuaikan filter periode, status, atau drill-down area/cabang untuk menampilkan data."
-      >
-        <template #action>
-          <button @click="resetDrilldown(); tableSearch = ''" class="corp-btn-secondary">Reset Filter</button>
         </template>
-      </CorpEmptyState>
+        <template #content>
+          <div class="space-y-4">
+            <div class="space-y-2.5 text-xs">
+              <div class="flex justify-between">
+                <span class="text-slate-500">Anggaran Diajukan</span>
+                <span class="font-medium tabular-nums">{{ formatRupiahId(kpiStats.totalProposed) }}</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-slate-500">Anggaran Disetujui</span>
+                <span class="font-medium text-slate-800 dark:text-slate-200 tabular-nums">{{ formatRupiahId(kpiStats.totalApproved) }}</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-slate-500">Realisasi Anggaran</span>
+                <span class="font-semibold tabular-nums">{{ formatRupiahId(kpiStats.totalActual) }}</span>
+              </div>
+            </div>
 
-      <div v-else class="overflow-x-auto">
-        <table class="w-full text-xs text-left">
-          <thead class="corp-table-head">
-            <tr>
-              <th class="px-4 py-3">Kode &amp; Nama Event</th>
-              <th class="px-4 py-3">Area &amp; Cabang</th>
-              <th class="px-4 py-3">Tanggal &amp; Format</th>
-              <th class="px-4 py-3 text-right">Disetujui / Realisasi</th>
-              <th class="px-4 py-3 text-right">Peserta / Leads</th>
-              <th class="px-4 py-3">Capaian &amp; QR</th>
-              <th class="px-4 py-3">Status</th>
-            </tr>
-          </thead>
-          <tbody class="divide-y divide-[#E0E5EB] dark:divide-slate-800">
-            <tr
-              v-for="evt in tableEvents"
-              :key="evt.id"
-              @click="openDetail(evt)"
-              class="hover:bg-[#F3F5F7]/70 dark:hover:bg-slate-800/40 transition-colors cursor-pointer"
-            >
-              <td class="px-4 py-3">
-                <span class="font-mono text-[11px] text-[#64748B] block">{{ evt.code }}</span>
-                <span class="font-semibold text-[#263445] dark:text-white">{{ evt.name }}</span>
-                <span class="text-[11px] text-[#64748B] block">{{ evt.eventType }}</span>
-              </td>
-              <td class="px-4 py-3">
-                <button
-                  @click.stop="drillArea = evt.area; drillBranch = evt.branchName"
-                  class="font-semibold text-[#203B5B] dark:text-slate-200 hover:text-[#E05A1E] cursor-pointer"
-                >
-                  {{ evt.branchName }}
-                </button>
-                <span class="text-[11px] text-[#64748B] block">{{ evt.staffSlot }} · Tier {{ evt.branchTier }}</span>
-              </td>
-              <td class="px-4 py-3">
-                <span class="font-medium block tabular-nums">{{ evt.date }}</span>
-                <span class="text-[11px] text-[#64748B]">{{ evt.format }} (KPI Tier {{ evt.effectiveKpiTier }})</span>
-              </td>
-              <td class="px-4 py-3 text-right tabular-nums">
-                <span class="font-medium block">{{ formatRupiahCompact(sumBudgetApproved(evt.budgets) || sumBudgetProposed(evt.budgets)) }}</span>
-                <span class="text-[11px] text-[#64748B]">Real: {{ formatRupiahCompact(sumBudgetActual(evt.budgets)) }}</span>
-              </td>
-              <td class="px-4 py-3 text-right tabular-nums">
-                <span class="font-medium block">{{ evt.execution.actualParticipants }} / {{ evt.targetParticipants }}</span>
-                <span class="text-[11px] text-[#64748B]">Leads: {{ evt.execution.totalLeads }} / {{ evt.targetLeads }}</span>
-              </td>
-              <td class="px-4 py-3">
-                <span class="font-medium block">{{ computeKpiAchievementStatus(evt).statusLabel }}</span>
-                <span class="inline-flex items-center gap-1 text-[11px] text-[#64748B]">
-                  <QrCode class="w-3 h-3" /> {{ evt.survey.responses.length }} respon
+            <div>
+              <div class="flex justify-between text-xs mb-1.5">
+                <span class="font-medium text-slate-500">Budget Utilization</span>
+                <span class="font-semibold tabular-nums" :class="kpiStats.utilization > 100 ? 'text-red-600' : 'text-slate-900 dark:text-white'">
+                  {{ kpiStats.utilization }}%
                 </span>
-              </td>
-              <td class="px-4 py-3">
-                <CorpStatusBadge :label="evt.status" :variant="statusBadgeVariant(evt.status)" />
-              </td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
+              </div>
+              <ProgressBar :value="Math.min(100, kpiStats.utilization)" :showValue="false" style="height: 8px" />
+            </div>
+          </div>
+        </template>
+      </Card>
+
+      <Card class="lg:col-span-7 h-full">
+        <template #title>
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <div class="text-sm font-semibold text-slate-900 dark:text-white">Ringkasan Hasil Event &amp; Konversi</div>
+              <div class="text-xs font-normal text-slate-500">Akumulasi peserta, leads, transaksi 30 hari, sales contribution, dan QR Survey.</div>
+            </div>
+            <Tag :value="`Omzet:Biaya ${outcomeStats.omzetBiaya}`" severity="secondary" class="!text-[11px]" />
+          </div>
+        </template>
+        <template #content>
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 text-xs">
+            <div class="p-3 rounded-md bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-800">
+              <span class="text-[11px] text-slate-500 block">Peserta Hadir</span>
+              <span class="font-medium text-base font-semibold tabular-nums text-slate-900 dark:text-white">{{ outcomeStats.participants }} orang</span>
+              <span class="text-[11px] text-slate-400 block">Baru: {{ outcomeStats.newParticipants }}</span>
+            </div>
+            <div class="p-3 rounded-md bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-800">
+              <span class="text-[11px] text-slate-500 block">Total Leads</span>
+              <span class="font-medium text-base font-semibold tabular-nums text-slate-900 dark:text-white">{{ outcomeStats.leads }}</span>
+              <span class="text-[11px] text-slate-400 block">Qualified: {{ outcomeStats.qualifiedLeads }} · Hot: {{ outcomeStats.hotLeads }}</span>
+            </div>
+            <div class="p-3 rounded-md bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-800">
+              <span class="text-[11px] text-slate-500 block">Transaksi (SP 30h)</span>
+              <span class="font-medium text-base font-semibold tabular-nums text-slate-900 dark:text-white">{{ outcomeStats.transactions }} SP</span>
+              <span class="text-[11px] text-slate-400 block">Order Hari H: {{ outcomeStats.dayHOrders }}</span>
+            </div>
+            <div class="p-3 rounded-md bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-800">
+              <span class="text-[11px] text-slate-500 block">Conversion Rate</span>
+              <span class="font-medium text-base font-semibold tabular-nums text-slate-900 dark:text-white">{{ outcomeStats.conversionRate }}</span>
+              <span class="text-[11px] text-slate-400 block">SP 30h / Total Leads</span>
+            </div>
+            <div class="p-3 rounded-md bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-800">
+              <span class="text-[11px] text-slate-500 block">Sales Contribution</span>
+              <span class="font-medium text-base font-semibold tabular-nums text-slate-900 dark:text-white">{{ formatRupiahCompact(outcomeStats.salesContribution) }}</span>
+              <span class="text-[11px] text-slate-400 block">Omzet 30 hari pasca-event</span>
+            </div>
+            <div class="p-3 rounded-md bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-800">
+              <span class="text-[11px] text-slate-500 block">Responden QR Survey</span>
+              <span class="font-medium text-base font-semibold tabular-nums text-slate-900 dark:text-white">{{ outcomeStats.surveyResponses }}</span>
+              <span class="text-[11px] text-slate-400 block">Terkumpul dari tautan QR</span>
+            </div>
+          </div>
+        </template>
+      </Card>
     </div>
+
+    <!-- 8. TABEL EVENT MEMBUTUHKAN PERHATIAN -->
+    <Card v-if="attentionList.length > 0">
+      <template #title>
+        <div class="flex items-center justify-between gap-2 flex-wrap">
+          <div class="flex items-center gap-2">
+            <i class="pi pi-exclamation-triangle text-amber-600 text-sm" />
+            <span class="text-sm font-semibold text-slate-900 dark:text-white">Event Membutuhkan Perhatian ({{ attentionList.length }})</span>
+          </div>
+          <span class="text-xs font-normal text-slate-500">Menunggu review, bentrok jadwal area, checklist terlambat, atau overbudget</span>
+        </div>
+      </template>
+      <template #content>
+        <div class="divide-y divide-slate-100 dark:divide-slate-800">
+          <div
+            v-for="evt in attentionList"
+            :key="evt.id"
+            @click="openDetail(evt)"
+            class="py-3 first:pt-0 last:pb-0 flex flex-col sm:flex-row sm:items-center justify-between gap-2 hover:bg-slate-50 dark:hover:bg-slate-800/40 px-2 rounded cursor-pointer text-xs"
+          >
+            <div>
+              <span class="font-mono font-medium text-slate-700 dark:text-slate-300 mr-2">{{ evt.code }}</span>
+              <span class="font-medium text-slate-900 dark:text-white">{{ evt.name }}</span>
+              <span class="text-slate-500 ml-2">({{ evt.branchName }} · {{ evt.date }})</span>
+            </div>
+            <div class="flex items-center gap-2 shrink-0 flex-wrap">
+              <CorpStatusBadge v-if="store.hasAreaScheduleConflict(evt)" label="Bentrok Jadwal Area" variant="warning" />
+              <CorpStatusBadge v-if="sumBudgetApproved(evt.budgets) > 0 && sumBudgetActual(evt.budgets) > sumBudgetApproved(evt.budgets)" label="Overbudget" variant="danger" />
+              <CorpStatusBadge v-if="evt.checklist.some(c => c.status === 'Delayed')" label="Checklist Delayed" variant="warning" />
+              <CorpStatusBadge :label="evt.status" :variant="statusBadgeVariant(evt.status)" />
+            </div>
+          </div>
+        </div>
+      </template>
+    </Card>
+
+    <!-- 9. DRILL-DOWN MONITORING -->
+    <Card>
+      <template #title>
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="flex items-center gap-1.5 text-xs flex-wrap">
+            <Button
+              :label="`Nasional (${BRANCHES_V2.length} Cabang)`"
+              size="small"
+              text
+              :severity="!drillArea ? 'primary' : 'secondary'"
+              class="!px-1.5 !py-0.5"
+              @click="resetDrilldown"
+            />
+            <template v-if="drillArea">
+              <i class="pi pi-chevron-right text-[10px] text-slate-400" />
+              <Button
+                :label="drillArea"
+                size="small"
+                text
+                :severity="!drillBranch ? 'primary' : 'secondary'"
+                class="!px-1.5 !py-0.5"
+                @click="drillBranch = ''"
+              />
+            </template>
+            <template v-if="drillBranch">
+              <i class="pi pi-chevron-right text-[10px] text-slate-400" />
+              <Tag :value="drillBranch" severity="danger" class="!text-[11px]" />
+            </template>
+          </div>
+
+          <IconField class="w-full sm:w-64">
+            <InputIcon class="pi pi-search" />
+            <InputText v-model="tableSearch" placeholder="Cari kode, event, atau cabang..." size="small" class="w-full" />
+          </IconField>
+        </div>
+      </template>
+
+      <template #content>
+        <CorpEmptyState
+          v-if="tableEvents.length === 0"
+          title="Tidak ada event pada filter terpilih"
+          description="Sesuaikan filter periode, status, atau drill-down area/cabang untuk menampilkan data."
+        >
+          <template #action>
+            <Button label="Reset Filter" severity="secondary" outlined size="small" @click="resetDrilldown(); tableSearch = ''" />
+          </template>
+        </CorpEmptyState>
+
+        <DataTable
+          v-else
+          :value="tableEvents"
+          size="small"
+          stripedRows
+          selectionMode="single"
+          class="text-xs cursor-pointer"
+          @row-click="(e) => openDetail(e.data)"
+        >
+          <Column header="Kode & Nama Event">
+            <template #body="{ data }">
+              <span class="font-mono text-[11px] text-slate-400 block">{{ data.code }}</span>
+              <span class="font-medium text-slate-900 dark:text-white">{{ data.name }}</span>
+              <span class="text-[11px] text-slate-500 block">{{ data.eventType }}</span>
+            </template>
+          </Column>
+          <Column header="Area & Cabang">
+            <template #body="{ data }">
+              <button
+                @click.stop="drillArea = data.area; drillBranch = data.branchName"
+                class="font-medium text-slate-800 dark:text-slate-200 hover:text-[#E30613] cursor-pointer text-left"
+              >
+                {{ data.branchName }}
+              </button>
+              <span class="text-[11px] text-slate-500 block">{{ data.staffSlot }} · Tier {{ data.branchTier }}</span>
+            </template>
+          </Column>
+          <Column header="Tanggal & Format">
+            <template #body="{ data }">
+              <span class="font-medium block tabular-nums">{{ data.date }}</span>
+              <span class="text-[11px] text-slate-500">{{ data.format }} (KPI Tier {{ data.effectiveKpiTier }})</span>
+            </template>
+          </Column>
+          <Column header="Disetujui / Realisasi" :pt="{ columnHeaderContent: { class: 'justify-end' } }" class="text-right tabular-nums">
+            <template #body="{ data }">
+              <span class="font-medium block">{{ formatRupiahCompact(sumBudgetApproved(data.budgets) || sumBudgetProposed(data.budgets)) }}</span>
+              <span class="text-[11px] text-slate-500">Real: {{ formatRupiahCompact(sumBudgetActual(data.budgets)) }}</span>
+            </template>
+          </Column>
+          <Column header="Peserta / Leads" :pt="{ columnHeaderContent: { class: 'justify-end' } }" class="text-right tabular-nums">
+            <template #body="{ data }">
+              <span class="font-medium block">{{ data.execution.actualParticipants }} / {{ data.targetParticipants }}</span>
+              <span class="text-[11px] text-slate-500">Leads: {{ data.execution.totalLeads }} / {{ data.targetLeads }}</span>
+            </template>
+          </Column>
+          <Column header="Capaian & QR">
+            <template #body="{ data }">
+              <span class="font-medium block">{{ computeKpiAchievementStatus(data).statusLabel }}</span>
+              <span class="inline-flex items-center gap-1 text-[11px] text-slate-500">
+                <i class="pi pi-qrcode text-[10px]" /> {{ data.survey.responses.length }} respon
+              </span>
+            </template>
+          </Column>
+          <Column header="Status">
+            <template #body="{ data }">
+              <CorpStatusBadge :label="data.status" :variant="statusBadgeVariant(data.status)" />
+            </template>
+          </Column>
+        </DataTable>
+      </template>
+    </Card>
 
     <EventV2DetailModal :is-open="showDetailModal" :event="selectedEvent" @close="showDetailModal = false" />
     <EventV2CreateModal

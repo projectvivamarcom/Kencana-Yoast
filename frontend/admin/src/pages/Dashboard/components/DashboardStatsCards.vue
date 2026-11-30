@@ -1,28 +1,10 @@
 <script setup lang="ts">
-import { 
-  Package, 
-  FileText, 
-  Briefcase, 
-  MapPin, 
-  BarChart2, 
-  HelpCircle, 
-  FolderDown, 
-  CheckCircle2, 
-  Users, 
-  Layers, 
-  Sparkles,
-  Calculator,
-  ArrowUpRight,
-  UserCheck,
-  Clock,
-  Award,
-  PhoneForwarded,
-  ShoppingCart,
-  ArrowRightCircle,
-  AlertCircle
-} from 'lucide-vue-next'
+import { computed } from 'vue'
+import { useRouter } from 'vue-router'
+import Card from 'primevue/card'
+import Tag from 'primevue/tag'
 
-defineProps<{
+const props = defineProps<{
   hasPermission: (perm: string) => boolean
   isSuperAdmin: boolean
   isHR?: boolean
@@ -57,398 +39,266 @@ defineProps<{
   }
   seoStats: { averageScore: number }
 }>()
+
+const router = useRouter()
+
+interface KpiCardItem {
+  key: string
+  label: string
+  value: string | number
+  suffix?: string
+  icon: string
+  iconColorClass: string
+  subtext: string
+  tagValue?: string
+  tagSeverity?: 'success' | 'info' | 'warn' | 'danger' | 'secondary' | 'contrast'
+  to: string
+}
+
+const kpiCards = computed<KpiCardItem[]>(() => {
+  if (props.isHR) {
+    return [
+      {
+        key: 'hr-jobs',
+        label: 'Lowongan Karir',
+        value: props.counts.jobs,
+        icon: 'pi pi-briefcase',
+        iconColorClass: 'text-amber-600 dark:text-amber-400',
+        tagValue: `${props.counts.jobs_active} Aktif`,
+        tagSeverity: 'warn',
+        subtext: 'Kelola posisi karir',
+        to: '/careers?tab=jobs'
+      },
+      {
+        key: 'hr-apps',
+        label: 'Total Berkas Pelamar',
+        value: props.counts.applications,
+        icon: 'pi pi-users',
+        iconColorClass: 'text-blue-600 dark:text-blue-400',
+        tagValue: `+${props.counts.applications_recent}`,
+        tagSeverity: 'info',
+        subtext: 'Pelamar baru bulan ini',
+        to: '/careers?tab=applicants'
+      },
+      {
+        key: 'hr-process',
+        label: 'Kandidat Diproses',
+        value: props.counts.applications_in_process || props.counts.applications,
+        icon: 'pi pi-clock',
+        iconColorClass: 'text-slate-600 dark:text-slate-300',
+        subtext: 'Review, wawancara & offering',
+        to: '/careers?tab=applicants&status=in_process'
+      },
+      {
+        key: 'hr-accepted',
+        label: 'Diterima (Hired)',
+        value: props.counts.applications_accepted ?? 0,
+        icon: 'pi pi-check-circle',
+        iconColorClass: 'text-emerald-600 dark:text-emerald-400',
+        tagValue: 'Aktif',
+        tagSeverity: 'success',
+        subtext: 'Bergabung di tim KMB',
+        to: '/careers?tab=applicants&status=accepted'
+      }
+    ]
+  }
+
+  if (props.isTelemarketing) {
+    return [
+      {
+        key: 'tm-total',
+        label: 'Total Leads & Estimasi',
+        value: props.counts.estimations,
+        icon: 'pi pi-calculator',
+        iconColorClass: 'text-cyan-600 dark:text-cyan-400',
+        tagValue: `${props.counts.estimations_recent || props.counts.estimations} bulan ini`,
+        tagSeverity: 'info',
+        subtext: 'Semua penawaran masuk',
+        to: '/estimations'
+      },
+      {
+        key: 'tm-pending',
+        label: 'Belum Dihubungi',
+        value: props.counts.estimations_pending ?? 0,
+        icon: 'pi pi-clock',
+        iconColorClass: 'text-amber-600 dark:text-amber-400',
+        tagValue: 'Pending',
+        tagSeverity: 'warn',
+        subtext: 'Prospek menunggu respon',
+        to: '/estimations?contact_status=pending'
+      },
+      {
+        key: 'tm-followup',
+        label: 'Halo Kencana & Follow-Up',
+        value: (props.counts.estimations_inbound_cs ?? 0) + (props.counts.estimations_follow_up ?? 0),
+        icon: 'pi pi-phone',
+        iconColorClass: 'text-blue-600 dark:text-blue-400',
+        subtext: `${props.counts.estimations_inbound_cs ?? 0} dialihkan, ${props.counts.estimations_follow_up ?? 0} follow-up`,
+        to: '/estimations?contact_status=follow_up'
+      },
+      {
+        key: 'tm-order',
+        label: 'Closing Order (SP)',
+        value: (props.counts.estimations_order ?? 0) + (props.counts.estimations_completed ?? 0),
+        icon: 'pi pi-shopping-cart',
+        iconColorClass: 'text-emerald-600 dark:text-emerald-400',
+        tagValue: `${props.counts.estimations_order ?? 0} SP`,
+        tagSeverity: 'success',
+        subtext: `${props.counts.estimations_completed ?? 0} selesai deal`,
+        to: '/estimations?contact_status=order'
+      }
+    ]
+  }
+
+  const list: KpiCardItem[] = []
+
+  if (props.hasPermission('products.view')) {
+    list.push({
+      key: 'products',
+      label: 'Produk SNI',
+      value: props.counts.products,
+      icon: 'pi pi-box',
+      iconColorClass: 'text-blue-600 dark:text-blue-400',
+      tagValue: 'Katalog',
+      tagSeverity: 'info',
+      subtext: 'Tampil di website publik',
+      to: '/products'
+    })
+  }
+
+  if (props.hasPermission('articles.view')) {
+    list.push({
+      key: 'articles',
+      label: 'Artikel Edukasi',
+      value: props.counts.articles,
+      icon: 'pi pi-file-edit',
+      iconColorClass: 'text-emerald-600 dark:text-emerald-400',
+      tagValue: `${props.counts.articles_published} Live`,
+      tagSeverity: 'success',
+      subtext: `${props.counts.articles_draft} draft tersimpan`,
+      to: '/posts'
+    })
+  }
+
+  if (props.hasPermission('careers.view')) {
+    list.push({
+      key: 'jobs',
+      label: 'Lowongan Karir',
+      value: props.counts.jobs,
+      icon: 'pi pi-briefcase',
+      iconColorClass: 'text-amber-600 dark:text-amber-400',
+      tagValue: `${props.counts.jobs_active} Aktif`,
+      tagSeverity: 'warn',
+      subtext: `${props.counts.applications} total pelamar`,
+      to: '/careers'
+    })
+  }
+
+  if (props.hasPermission('branches.view') || props.isSuperAdmin) {
+    list.push({
+      key: 'branches',
+      label: 'Jaringan Cabang',
+      value: props.counts.branches,
+      icon: 'pi pi-map-marker',
+      iconColorClass: 'text-slate-600 dark:text-slate-300',
+      subtext: 'Distribusi nasional',
+      to: '/branches'
+    })
+  }
+
+  if (props.hasPermission('seo.analyze')) {
+    list.push({
+      key: 'seo',
+      label: 'Rata-rata Skor SEO',
+      value: props.counts.seo_avg,
+      suffix: '/ 100',
+      icon: 'pi pi-chart-bar',
+      iconColorClass: 'text-[#E30613] dark:text-red-400',
+      tagValue: props.counts.seo_avg >= 76 ? 'Optimal' : 'Perlu Audit',
+      tagSeverity: props.counts.seo_avg >= 76 ? 'success' : 'warn',
+      subtext: 'Kencana SEO Engine',
+      to: '/seo-audit'
+    })
+  }
+
+  if (props.isSuperAdmin || props.hasPermission('estimations.view')) {
+    list.push({
+      key: 'estimations',
+      label: 'Estimasi & Leads',
+      value: props.counts.estimations,
+      icon: 'pi pi-calculator',
+      iconColorClass: 'text-cyan-600 dark:text-cyan-400',
+      subtext: 'Simulasi kalkulator proyek',
+      to: '/estimations'
+    })
+  }
+
+  if (props.isSuperAdmin || props.hasPermission('careers.view')) {
+    list.push({
+      key: 'applications',
+      label: 'Berkas Pelamar',
+      value: props.counts.applications,
+      icon: 'pi pi-id-card',
+      iconColorClass: 'text-emerald-600 dark:text-emerald-400',
+      tagValue: `+${props.counts.applications_recent}`,
+      tagSeverity: 'success',
+      subtext: 'Pelamar baru bulan ini',
+      to: '/careers'
+    })
+  }
+
+  if (props.isSuperAdmin || props.hasPermission('settings.view')) {
+    list.push({
+      key: 'users',
+      label: 'Pengguna & Member',
+      value: props.counts.users,
+      icon: 'pi pi-users',
+      iconColorClass: 'text-slate-600 dark:text-slate-300',
+      subtext: 'Akun & staf RBAC aktif',
+      to: '/users'
+    })
+  }
+
+  return list
+})
 </script>
 
 <template>
   <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-    <!-- HR ROLE SPECIALIZED 4-CARD ATS SUITE -->
-    <template v-if="isHR">
-      <!-- 1. Lowongan Karir -->
-      <router-link 
-        to="/careers?tab=jobs"
-        class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-4 sm:p-5 shadow-xs hover:shadow-md hover:border-amber-300 dark:hover:border-amber-700 transition-all duration-200 group block relative cursor-pointer"
-      >
-        <div class="flex items-center justify-between text-slate-500 mb-3">
-          <span class="text-xs font-semibold uppercase tracking-wider text-slate-400 group-hover:text-amber-600 transition-colors truncate">
-            Lowongan Karir
-          </span>
-          <div class="w-10 h-10 rounded-xl bg-amber-50 dark:bg-amber-950/50 text-amber-600 dark:text-amber-400 flex items-center justify-center group-hover:scale-105 transition-transform">
-            <Briefcase class="w-5 h-5" />
-          </div>
-        </div>
-        <div class="flex items-baseline justify-between">
-          <div class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">{{ counts.jobs }}</div>
-          <ArrowUpRight class="w-4 h-4 text-slate-300 group-hover:text-amber-500 transition-colors" />
-        </div>
-        <div class="text-xs text-amber-600 dark:text-amber-400 font-medium mt-2 flex items-center space-x-1.5 truncate">
-          <CheckCircle2 class="w-3.5 h-3.5 shrink-0" />
-          <span class="truncate">{{ counts.jobs_active }} Posisi Aktif &bull; Kelola</span>
-        </div>
-      </router-link>
-
-      <!-- 2. Berkas Pelamar Masuk -->
-      <router-link 
-        to="/careers?tab=applicants"
-        class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-4 sm:p-5 shadow-xs hover:shadow-md hover:border-blue-300 dark:hover:border-blue-700 transition-all duration-200 group block relative cursor-pointer"
-      >
-        <div class="flex items-center justify-between text-slate-500 mb-3">
-          <span class="text-xs font-semibold uppercase tracking-wider text-slate-400 group-hover:text-blue-600 transition-colors truncate">
-            Total Berkas Pelamar
-          </span>
-          <div class="w-10 h-10 rounded-xl bg-blue-50 dark:bg-blue-950/50 text-blue-600 dark:text-blue-400 flex items-center justify-center group-hover:scale-105 transition-transform">
-            <Users class="w-5 h-5" />
-          </div>
-        </div>
-        <div class="flex items-baseline justify-between">
-          <div class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">{{ counts.applications }}</div>
-          <ArrowUpRight class="w-4 h-4 text-slate-300 group-hover:text-blue-500 transition-colors" />
-        </div>
-        <div class="text-xs text-blue-600 dark:text-blue-400 font-medium mt-2 flex items-center space-x-1.5 truncate">
-          <UserCheck class="w-3.5 h-3.5 shrink-0" />
-          <span class="truncate">+{{ counts.applications_recent }} Pelamar Baru Bulan Ini</span>
-        </div>
-      </router-link>
-
-      <!-- 3. Kandidat Sedang Diproses (In-Process) -->
-      <router-link 
-        to="/careers?tab=applicants&status=in_process"
-        class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-4 sm:p-5 shadow-xs hover:shadow-md hover:border-purple-300 dark:hover:border-purple-700 transition-all duration-200 group block relative cursor-pointer"
-      >
-        <div class="flex items-center justify-between text-slate-500 mb-3">
-          <span class="text-xs font-semibold uppercase tracking-wider text-slate-400 group-hover:text-purple-600 transition-colors truncate">
-            Kandidat Diproses
-          </span>
-          <div class="w-10 h-10 rounded-xl bg-purple-50 dark:bg-purple-950/50 text-purple-600 dark:text-purple-400 flex items-center justify-center group-hover:scale-105 transition-transform">
-            <Clock class="w-5 h-5" />
-          </div>
-        </div>
-        <div class="flex items-baseline justify-between">
-          <div class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">{{ counts.applications_in_process || counts.applications }}</div>
-          <ArrowUpRight class="w-4 h-4 text-slate-300 group-hover:text-purple-500 transition-colors" />
-        </div>
-        <div class="text-xs text-purple-600 dark:text-purple-400 font-medium mt-2 flex items-center space-x-1.5 truncate">
-          <Sparkles class="w-3.5 h-3.5 shrink-0" />
-          <span class="truncate">Review, Wawancara &amp; Offering</span>
-        </div>
-      </router-link>
-
-      <!-- 4. Kandidat Diterima (Hired) -->
-      <router-link 
-        to="/careers?tab=applicants&status=accepted"
-        class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-4 sm:p-5 shadow-xs hover:shadow-md hover:border-emerald-300 dark:hover:border-emerald-700 transition-all duration-200 group block relative cursor-pointer"
-      >
-        <div class="flex items-center justify-between text-slate-500 mb-3">
-          <span class="text-xs font-semibold uppercase tracking-wider text-slate-400 group-hover:text-emerald-600 transition-colors truncate">
-            Diterima (Hired)
-          </span>
-          <div class="w-10 h-10 rounded-xl bg-emerald-50 dark:bg-emerald-950/50 text-emerald-600 dark:text-emerald-400 flex items-center justify-center group-hover:scale-105 transition-transform">
-            <CheckCircle2 class="w-5 h-5" />
-          </div>
-        </div>
-        <div class="flex items-baseline justify-between">
-          <div class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">{{ counts.applications_accepted ?? 0 }}</div>
-          <ArrowUpRight class="w-4 h-4 text-slate-300 group-hover:text-emerald-500 transition-colors" />
-        </div>
-        <div class="text-xs text-emerald-600 dark:text-emerald-400 font-medium mt-2 flex items-center space-x-1.5 truncate">
-          <Award class="w-3.5 h-3.5 shrink-0" />
-          <span class="truncate">Resmi Bergabung di Tim KMB</span>
-        </div>
-      </router-link>
-    </template>
-
-    <!-- TELEMARKETING ROLE SPECIALIZED 4-CARD CRM & LEADS SUITE -->
-    <template v-else-if="isTelemarketing">
-      <!-- 1. Total Leads & Estimasi Masuk -->
-      <router-link 
-        to="/estimations"
-        class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-4 sm:p-5 shadow-xs hover:shadow-md hover:border-cyan-300 dark:hover:border-cyan-700 transition-all duration-200 group block relative cursor-pointer"
-      >
-        <div class="flex items-center justify-between text-slate-500 mb-3">
-          <span class="text-xs font-semibold uppercase tracking-wider text-slate-400 group-hover:text-cyan-600 transition-colors truncate">
-            Total Leads &amp; Estimasi
-          </span>
-          <div class="w-10 h-10 rounded-xl bg-cyan-50 dark:bg-cyan-950/50 text-cyan-600 dark:text-cyan-400 flex items-center justify-center group-hover:scale-105 transition-transform">
-            <Calculator class="w-5 h-5" />
-          </div>
-        </div>
-        <div class="flex items-baseline justify-between">
-          <div class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">{{ counts.estimations }}</div>
-          <ArrowUpRight class="w-4 h-4 text-slate-300 group-hover:text-cyan-500 transition-colors" />
-        </div>
-        <div class="text-xs text-cyan-600 dark:text-cyan-400 font-medium mt-2 flex items-center space-x-1.5 truncate">
-          <CheckCircle2 class="w-3.5 h-3.5 shrink-0" />
-          <span class="truncate">{{ counts.estimations_recent || counts.estimations }} Leads Bulan Ini &bull; Kelola</span>
-        </div>
-      </router-link>
-
-      <!-- 2. Belum Dihubungi (Pending) -->
-      <router-link 
-        to="/estimations?contact_status=pending"
-        class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-4 sm:p-5 shadow-xs hover:shadow-md hover:border-amber-300 dark:hover:border-amber-700 transition-all duration-200 group block relative cursor-pointer"
-      >
-        <div class="flex items-center justify-between text-slate-500 mb-3">
-          <span class="text-xs font-semibold uppercase tracking-wider text-slate-400 group-hover:text-amber-600 transition-colors truncate">
-            Belum Dihubungi (Pending)
-          </span>
-          <div class="w-10 h-10 rounded-xl bg-amber-50 dark:bg-amber-950/50 text-amber-600 dark:text-amber-400 flex items-center justify-center group-hover:scale-105 transition-transform">
-            <Clock class="w-5 h-5" />
-          </div>
-        </div>
-        <div class="flex items-baseline justify-between">
-          <div class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">{{ counts.estimations_pending ?? 0 }}</div>
-          <ArrowUpRight class="w-4 h-4 text-slate-300 group-hover:text-amber-500 transition-colors" />
-        </div>
-        <div class="text-xs text-amber-600 dark:text-amber-400 font-medium mt-2 flex items-center space-x-1.5 truncate">
-          <Clock class="w-3.5 h-3.5 shrink-0" />
-          <span class="truncate">Prospek Baru Menunggu Respon</span>
-        </div>
-      </router-link>
-
-      <!-- 3. Dalam Follow-up & Dialihkan -->
-      <router-link 
-        to="/estimations?contact_status=follow_up"
-        class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-4 sm:p-5 shadow-xs hover:shadow-md hover:border-sky-300 dark:hover:border-sky-700 transition-all duration-200 group block relative cursor-pointer"
-      >
-        <div class="flex items-center justify-between text-slate-500 mb-3">
-          <span class="text-xs font-semibold uppercase tracking-wider text-slate-400 group-hover:text-sky-600 transition-colors truncate">
-            Halo Kencana &amp; Follow-Up
-          </span>
-          <div class="w-10 h-10 rounded-xl bg-sky-50 dark:bg-sky-950/50 text-sky-600 dark:text-sky-400 flex items-center justify-center group-hover:scale-105 transition-transform">
-            <PhoneForwarded class="w-5 h-5" />
-          </div>
-        </div>
-        <div class="flex items-baseline justify-between">
-          <div class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">
-            {{ (counts.estimations_inbound_cs ?? 0) + (counts.estimations_follow_up ?? 0) }}
-          </div>
-          <ArrowUpRight class="w-4 h-4 text-slate-300 group-hover:text-sky-500 transition-colors" />
-        </div>
-        <div class="text-xs text-sky-600 dark:text-sky-400 font-medium mt-2 flex items-center space-x-1.5 truncate">
-          <Sparkles class="w-3.5 h-3.5 shrink-0" />
-          <span class="truncate">{{ counts.estimations_inbound_cs ?? 0 }} Dialihkan &bull; {{ counts.estimations_follow_up ?? 0 }} Follow-up</span>
-        </div>
-      </router-link>
-
-      <!-- 4. Closing Order (SP) & Selesai -->
-      <router-link 
-        to="/estimations?contact_status=order"
-        class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-4 sm:p-5 shadow-xs hover:shadow-md hover:border-emerald-300 dark:hover:border-emerald-700 transition-all duration-200 group block relative cursor-pointer"
-      >
-        <div class="flex items-center justify-between text-slate-500 mb-3">
-          <span class="text-xs font-semibold uppercase tracking-wider text-slate-400 group-hover:text-emerald-600 transition-colors truncate">
-            Closing Order (SP)
-          </span>
-          <div class="w-10 h-10 rounded-xl bg-emerald-50 dark:bg-emerald-950/50 text-emerald-600 dark:text-emerald-400 flex items-center justify-center group-hover:scale-105 transition-transform">
-            <ShoppingCart class="w-5 h-5" />
-          </div>
-        </div>
-        <div class="flex items-baseline justify-between">
-          <div class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">
-            {{ (counts.estimations_order ?? 0) + (counts.estimations_completed ?? 0) }}
-          </div>
-          <ArrowUpRight class="w-4 h-4 text-slate-300 group-hover:text-emerald-500 transition-colors" />
-        </div>
-        <div class="text-xs text-emerald-600 dark:text-emerald-400 font-medium mt-2 flex items-center space-x-1.5 truncate">
-          <CheckCircle2 class="w-3.5 h-3.5 shrink-0" />
-          <span class="truncate">{{ counts.estimations_order ?? 0 }} SP Terbit &bull; {{ counts.estimations_completed ?? 0 }} Selesai Deal</span>
-        </div>
-      </router-link>
-    </template>
-
-    <template v-else>
-    <!-- 1. Products Metric (Clickable to /products) -->
-    <router-link 
-      v-if="hasPermission('products.view')" 
-      to="/products"
-      class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-4 sm:p-5 shadow-xs hover:shadow-md hover:border-blue-300 dark:hover:border-blue-700 transition-all duration-200 group block relative cursor-pointer"
+    <Card
+      v-for="item in kpiCards"
+      :key="item.key"
+      class="h-full cursor-pointer transition-colors hover:border-slate-300 dark:hover:border-slate-700"
+      @click="router.push(item.to)"
     >
-      <div class="flex items-center justify-between text-slate-500 mb-3">
-        <span class="text-xs font-semibold uppercase tracking-wider text-slate-400 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors truncate">
-          Produk SNI
-        </span>
-        <div class="w-10 h-10 rounded-xl bg-blue-50 dark:bg-blue-950/50 text-blue-600 dark:text-blue-400 flex items-center justify-center group-hover:scale-105 transition-transform">
-          <Package class="w-5 h-5" />
-        </div>
-      </div>
-      <div class="flex items-baseline justify-between">
-        <div class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">{{ counts.products }}</div>
-        <ArrowUpRight class="w-4 h-4 text-slate-300 group-hover:text-blue-500 transition-colors" />
-      </div>
-      <div class="text-xs text-blue-600 dark:text-blue-400 font-medium mt-2 flex items-center space-x-1.5 truncate">
-        <CheckCircle2 class="w-3.5 h-3.5 shrink-0" />
-        <span class="truncate">Katalog Siap Website &bull; Kelola</span>
-      </div>
-    </router-link>
+      <template #content>
+        <div class="flex flex-col justify-between h-full gap-3">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <span class="block text-xs font-medium text-slate-500 dark:text-slate-400 mb-1.5">
+                {{ item.label }}
+              </span>
+              <div class="text-2xl font-semibold text-slate-900 dark:text-white tabular-nums tracking-tight">
+                {{ typeof item.value === 'number' ? item.value.toLocaleString('id-ID') : item.value }}
+                <span v-if="item.suffix" class="text-xs font-normal text-slate-400 ml-0.5">{{ item.suffix }}</span>
+              </div>
+            </div>
+            <div class="w-9 h-9 rounded-md bg-slate-100 dark:bg-slate-800 flex items-center justify-center shrink-0">
+              <i :class="[item.icon, item.iconColorClass]" class="text-base" />
+            </div>
+          </div>
 
-    <!-- 2. Articles Metric (Clickable to /posts) -->
-    <router-link 
-      v-if="hasPermission('articles.view')" 
-      to="/posts"
-      class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-4 sm:p-5 shadow-xs hover:shadow-md hover:border-emerald-300 dark:hover:border-emerald-700 transition-all duration-200 group block relative cursor-pointer"
-    >
-      <div class="flex items-center justify-between text-slate-500 mb-3">
-        <span class="text-xs font-semibold uppercase tracking-wider text-slate-400 group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors truncate">
-          Artikel Edukasi
-        </span>
-        <div class="w-10 h-10 rounded-xl bg-emerald-50 dark:bg-emerald-950/50 text-emerald-600 dark:text-emerald-400 flex items-center justify-center group-hover:scale-105 transition-transform">
-          <FileText class="w-5 h-5" />
+          <div class="flex items-center justify-between gap-2 pt-2.5 border-t border-slate-100 dark:border-slate-800 text-xs min-h-[28px]">
+            <span class="text-slate-500 dark:text-slate-400 truncate">{{ item.subtext }}</span>
+            <Tag
+              v-if="item.tagValue"
+              :value="item.tagValue"
+              :severity="item.tagSeverity"
+              class="!text-[10px] !py-0.5 !px-1.5 shrink-0"
+            />
+          </div>
         </div>
-      </div>
-      <div class="flex items-baseline justify-between">
-        <div class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">{{ counts.articles }}</div>
-        <ArrowUpRight class="w-4 h-4 text-slate-300 group-hover:text-emerald-500 transition-colors" />
-      </div>
-      <div class="text-xs text-emerald-600 dark:text-emerald-400 font-medium mt-2 flex items-center space-x-1.5 truncate">
-        <CheckCircle2 class="w-3.5 h-3.5 shrink-0" />
-        <span class="truncate">{{ counts.articles_published }} Live &bull; {{ counts.articles_draft }} Draft</span>
-      </div>
-    </router-link>
-
-    <!-- 3. Careers Metric (Clickable to /careers) -->
-    <router-link 
-      v-if="hasPermission('careers.view')" 
-      to="/careers"
-      class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-4 sm:p-5 shadow-xs hover:shadow-md hover:border-amber-300 dark:hover:border-amber-700 transition-all duration-200 group block relative cursor-pointer"
-    >
-      <div class="flex items-center justify-between text-slate-500 mb-3">
-        <span class="text-xs font-semibold uppercase tracking-wider text-slate-400 group-hover:text-amber-600 dark:group-hover:text-amber-400 transition-colors truncate">
-          Lowongan Karir
-        </span>
-        <div class="w-10 h-10 rounded-xl bg-amber-50 dark:bg-amber-950/50 text-amber-600 dark:text-amber-400 flex items-center justify-center group-hover:scale-105 transition-transform">
-          <Briefcase class="w-5 h-5" />
-        </div>
-      </div>
-      <div class="flex items-baseline justify-between">
-        <div class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">{{ counts.jobs }}</div>
-        <ArrowUpRight class="w-4 h-4 text-slate-300 group-hover:text-amber-500 transition-colors" />
-      </div>
-      <div class="text-xs text-amber-600 dark:text-amber-400 font-medium mt-2 flex items-center space-x-1.5 truncate">
-        <Users class="w-3.5 h-3.5 shrink-0" />
-        <span class="truncate">{{ counts.applications }} Total Pelamar &bull; Kelola</span>
-      </div>
-    </router-link>
-
-    <!-- 4. Cabang Metric (Clickable to /branches) -->
-    <router-link 
-      v-if="hasPermission('branches.view') || isSuperAdmin" 
-      to="/branches"
-      class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-4 sm:p-5 shadow-xs hover:shadow-md hover:border-purple-300 dark:hover:border-purple-700 transition-all duration-200 group block relative cursor-pointer"
-    >
-      <div class="flex items-center justify-between text-slate-500 mb-3">
-        <span class="text-xs font-semibold uppercase tracking-wider text-slate-400 group-hover:text-purple-600 dark:group-hover:text-purple-400 transition-colors truncate">
-          Jaringan Cabang
-        </span>
-        <div class="w-10 h-10 rounded-xl bg-purple-50 dark:bg-purple-950/50 text-purple-600 dark:text-purple-400 flex items-center justify-center group-hover:scale-105 transition-transform">
-          <MapPin class="w-5 h-5" />
-        </div>
-      </div>
-      <div class="flex items-baseline justify-between">
-        <div class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">{{ counts.branches }}</div>
-        <ArrowUpRight class="w-4 h-4 text-slate-300 group-hover:text-purple-500 transition-colors" />
-      </div>
-      <div class="text-xs text-purple-600 dark:text-purple-400 font-medium mt-2 flex items-center space-x-1.5 truncate">
-        <Layers class="w-3.5 h-3.5 shrink-0" />
-        <span class="truncate">Jaringan Distribusi Nasional</span>
-      </div>
-    </router-link>
-
-    <!-- 5. Kencana SEO Avg Score (Clickable to /seo-audit) -->
-    <router-link 
-      v-if="hasPermission('seo.analyze')" 
-      to="/seo-audit"
-      class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-4 sm:p-5 shadow-xs hover:shadow-md hover:border-red-300 dark:hover:border-red-700 transition-all duration-200 group block relative cursor-pointer"
-    >
-      <div class="flex items-center justify-between text-slate-500 mb-3">
-        <span class="text-xs font-semibold uppercase tracking-wider text-slate-400 group-hover:text-[#E30613] dark:group-hover:text-red-400 transition-colors truncate">
-          Rata-rata SEO
-        </span>
-        <div class="w-10 h-10 rounded-xl bg-red-50 dark:bg-red-950/50 text-[#E30613] dark:text-red-400 flex items-center justify-center group-hover:scale-105 transition-transform">
-          <BarChart2 class="w-5 h-5" />
-        </div>
-      </div>
-      <div class="flex items-baseline justify-between">
-        <div class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">
-          {{ counts.seo_avg }} <span class="text-sm font-normal text-slate-400">/ 100</span>
-        </div>
-        <ArrowUpRight class="w-4 h-4 text-slate-300 group-hover:text-[#E30613] transition-colors" />
-      </div>
-      <div class="text-xs text-[#E30613] dark:text-red-400 font-medium mt-2 flex items-center space-x-1.5 truncate">
-        <Sparkles class="w-3.5 h-3.5 shrink-0" />
-        <span class="truncate">FastAPI Engine Online &bull; Audit</span>
-      </div>
-    </router-link>
-
-    <!-- 6. Estimasi & Leads Metric (Clickable to /estimations) -->
-    <router-link 
-      v-if="isSuperAdmin || hasPermission('estimations.view')" 
-      to="/estimations"
-      class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-4 sm:p-5 shadow-xs hover:shadow-md hover:border-cyan-300 dark:hover:border-cyan-700 transition-all duration-200 group block relative cursor-pointer"
-    >
-      <div class="flex items-center justify-between text-slate-500 mb-3">
-        <span class="text-xs font-semibold uppercase tracking-wider text-slate-400 group-hover:text-cyan-600 dark:group-hover:text-cyan-400 transition-colors truncate">
-          Estimasi &amp; Leads
-        </span>
-        <div class="w-10 h-10 rounded-xl bg-cyan-50 dark:bg-cyan-950/50 text-cyan-600 dark:text-cyan-400 flex items-center justify-center group-hover:scale-105 transition-transform">
-          <Calculator class="w-5 h-5" />
-        </div>
-      </div>
-      <div class="flex items-baseline justify-between">
-        <div class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">{{ counts.estimations }}</div>
-        <ArrowUpRight class="w-4 h-4 text-slate-300 group-hover:text-cyan-500 transition-colors" />
-      </div>
-      <div class="text-xs text-cyan-600 dark:text-cyan-400 font-medium mt-2 flex items-center space-x-1.5 truncate">
-        <CheckCircle2 class="w-3.5 h-3.5 shrink-0" />
-        <span class="truncate">Kalkulasi Proyek &bull; Cek Leads</span>
-      </div>
-    </router-link>
-
-    <!-- 7. Pelamar Masuk Metric (Clickable to /careers) -->
-    <router-link 
-      v-if="isSuperAdmin || hasPermission('careers.view')" 
-      to="/careers"
-      class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-4 sm:p-5 shadow-xs hover:shadow-md hover:border-emerald-300 dark:hover:border-emerald-700 transition-all duration-200 group block relative cursor-pointer"
-    >
-      <div class="flex items-center justify-between text-slate-500 mb-3">
-        <span class="text-xs font-semibold uppercase tracking-wider text-slate-400 group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors truncate">
-          Berkas Pelamar
-        </span>
-        <div class="w-10 h-10 rounded-xl bg-emerald-50 dark:bg-emerald-950/50 text-emerald-600 dark:text-emerald-400 flex items-center justify-center group-hover:scale-105 transition-transform">
-          <UserCheck class="w-5 h-5" />
-        </div>
-      </div>
-      <div class="flex items-baseline justify-between">
-        <div class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">{{ counts.applications }}</div>
-        <ArrowUpRight class="w-4 h-4 text-slate-300 group-hover:text-emerald-500 transition-colors" />
-      </div>
-      <div class="text-xs text-emerald-600 dark:text-emerald-400 font-medium mt-2 flex items-center space-x-1.5 truncate">
-        <CheckCircle2 class="w-3.5 h-3.5 shrink-0" />
-        <span class="truncate">{{ counts.applications_recent }} Pelamar Baru Bulan Ini</span>
-      </div>
-    </router-link>
-
-    <!-- 8. Pengguna & Member Metric (Clickable to /users) -->
-    <router-link 
-      v-if="isSuperAdmin || hasPermission('settings.view')" 
-      to="/users"
-      class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-4 sm:p-5 shadow-xs hover:shadow-md hover:border-purple-300 dark:hover:border-purple-700 transition-all duration-200 group block relative cursor-pointer"
-    >
-      <div class="flex items-center justify-between text-slate-500 mb-3">
-        <span class="text-xs font-semibold uppercase tracking-wider text-slate-400 group-hover:text-purple-600 dark:group-hover:text-purple-400 transition-colors truncate">
-          Pengguna &amp; Member
-        </span>
-        <div class="w-10 h-10 rounded-xl bg-purple-50 dark:bg-purple-950/50 text-purple-600 dark:text-purple-400 flex items-center justify-center group-hover:scale-105 transition-transform">
-          <Users class="w-5 h-5" />
-        </div>
-      </div>
-      <div class="flex items-baseline justify-between">
-        <div class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">{{ counts.users }}</div>
-        <ArrowUpRight class="w-4 h-4 text-slate-300 group-hover:text-purple-500 transition-colors" />
-      </div>
-      <div class="text-xs text-purple-600 dark:text-purple-400 font-medium mt-2 flex items-center space-x-1.5 truncate">
-        <CheckCircle2 class="w-3.5 h-3.5 shrink-0" />
-        <span class="truncate">Member &amp; Staf RBAC Terdaftar</span>
-      </div>
-    </router-link>
-    </template>
+      </template>
+    </Card>
   </div>
 </template>

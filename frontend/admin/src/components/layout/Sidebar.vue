@@ -1,6 +1,9 @@
 <script setup lang="ts">
 import { ref, computed, watch, onMounted, onUnmounted } from 'vue'
-import { useRoute } from 'vue-router'
+import { useRoute, useRouter } from 'vue-router'
+import Select from 'primevue/select'
+import Button from 'primevue/button'
+import Avatar from 'primevue/avatar'
 import {
   LayoutDashboard,
   Pin,
@@ -65,6 +68,7 @@ const emit = defineEmits<{
 }>()
 
 const route = useRoute()
+const router = useRouter()
 const postStore = usePostStore()
 const authStore = useAuthStore()
 
@@ -120,15 +124,53 @@ const isPostsActive = computed(() =>
 // ── Nav item class helper ──────────────────────────────────────────────────
 function navCls(isActive: boolean) {
   if (isActive) {
-    return 'flex items-center gap-2.5 px-3 py-2 rounded-md text-xs font-semibold transition-colors cursor-pointer relative bg-[#F3F5F7] dark:bg-slate-800 text-[#203B5B] dark:text-white border-l-[3px] border-[#E05A1E]'
+    return 'flex items-center gap-2.5 px-3 py-2 rounded-md text-xs font-medium transition-colors cursor-pointer relative bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-white border-l-[3px] border-[#E30613]'
   }
-  return 'flex items-center gap-2.5 px-3 py-2 rounded-md text-xs font-medium transition-colors cursor-pointer relative text-[#64748B] dark:text-slate-400 hover:bg-[#F3F5F7]/70 dark:hover:bg-slate-800/60 hover:text-[#263445] dark:hover:text-slate-100'
+  return 'flex items-center gap-2.5 px-3 py-2 rounded-md text-xs font-normal transition-colors cursor-pointer relative text-slate-600 dark:text-slate-400 hover:bg-slate-100/70 dark:hover:bg-slate-800/60 hover:text-slate-900 dark:hover:text-slate-100'
 }
 
 function iconCls(isActive: boolean) {
   return isActive
-    ? 'w-4 h-4 text-[#E05A1E] flex-shrink-0'
-    : 'w-4 h-4 text-[#64748B] dark:text-slate-500 flex-shrink-0 group-hover:text-[#203B5B] dark:group-hover:text-slate-300'
+    ? 'w-4 h-4 text-[#E30613] flex-shrink-0'
+    : 'w-4 h-4 text-slate-500 dark:text-slate-400 flex-shrink-0 group-hover:text-slate-800 dark:group-hover:text-slate-200'
+}
+
+const moduleOptions = computed(() => {
+  const opts: Array<{ label: string; value: 'main' | 'socmed' | 'budget' | 'event' | 'nmcc'; icon: string; path: string }> = []
+  if (authStore.hasPermission('dashboard.view') && !authStore.isEventOnlyUser && !authStore.isSocmedOnlyUser && !authStore.isBudgetOnlyUser) {
+    opts.push({ label: 'Website & Konten', value: 'main', icon: 'pi pi-globe', path: '/dashboard' })
+  }
+  if (authStore.hasPermission('socmed.view') || authStore.isSocmedOnlyUser || authStore.isSuperAdmin || authStore.isAdmin) {
+    opts.push({
+      label: 'Sosial Media',
+      value: 'socmed',
+      icon: 'pi pi-share-alt',
+      path: authStore.isProductionTeam ? '/socmed/requests' : '/socmed/overview'
+    })
+  }
+  if (!authStore.isSocmedOnlyUser && (authStore.hasPermission('budget.view') || authStore.isBudgetOnlyUser || authStore.isSuperAdmin)) {
+    opts.push({ label: 'Budget Marketing', value: 'budget', icon: 'pi pi-wallet', path: '/budget/dashboard' })
+  }
+  if (!authStore.isSocmedOnlyUser && (authStore.hasPermission('events.view') || authStore.isEventOnlyUser || authStore.isSuperAdmin)) {
+    opts.push({
+      label: 'Event Marketing',
+      value: 'event',
+      icon: 'pi pi-calendar',
+      path: authStore.isEventPic ? '/events' : '/events/dashboard'
+    })
+  }
+  if (!authStore.isSocmedOnlyUser && (authStore.hasPermission('nmcc.dashboard.view') || authStore.isNmccMarketing || authStore.isSuperAdmin)) {
+    opts.push({ label: 'Media NMCC', value: 'nmcc', icon: 'pi pi-megaphone', path: '/nmcc/dashboard' })
+  }
+  return opts
+})
+
+function onModuleSelect(val: 'main' | 'socmed' | 'budget' | 'event' | 'nmcc') {
+  const found = moduleOptions.value.find(m => m.value === val)
+  if (found) {
+    router.push(found.path)
+    emit('close')
+  }
 }
 
 // ── Role badge color (keep for footer) ────────────────────────────────────
@@ -174,63 +216,30 @@ const productsOpen = ref(true)
         class="mb-3"
       >
         <template v-if="!collapsed">
-          <p class="nav-group-label mt-0">Modul</p>
-          <div class="flex gap-1 p-1 bg-slate-100 dark:bg-slate-800/80 rounded-xl">
-            <!-- Main (hanya untuk user yang punya akses dashboard website / non-specialist) -->
-            <button
-              v-if="authStore.hasPermission('dashboard.view') && !authStore.isEventOnlyUser && !authStore.isSocmedOnlyUser && !authStore.isBudgetOnlyUser"
-              @click="$router.push('/dashboard')"
-              :class="[
-                'flex-1 text-[10px] font-semibold py-1.5 rounded-lg transition-all',
-                activeModule === 'main'
-                  ? 'bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-xs'
-                  : 'text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200'
-              ]"
-            >Website</button>
-
-            <button
-              v-if="authStore.hasPermission('socmed.view') || authStore.isSocmedOnlyUser || authStore.isSuperAdmin || authStore.isAdmin"
-              @click="$router.push(authStore.isProductionTeam ? '/socmed/requests' : '/socmed/overview')"
-              :class="[
-                'flex-1 text-[10px] font-semibold py-1.5 rounded-lg transition-all',
-                activeModule === 'socmed'
-                  ? 'bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-xs'
-                  : 'text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200'
-              ]"
-            >Sosmed</button>
-
-            <button
-              v-if="!authStore.isSocmedOnlyUser && (authStore.hasPermission('budget.view') || authStore.isBudgetOnlyUser || authStore.isSuperAdmin)"
-              @click="$router.push('/budget/dashboard')"
-              :class="[
-                'flex-1 text-[10px] font-semibold py-1.5 rounded-lg transition-all',
-                activeModule === 'budget'
-                  ? 'bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-xs'
-                  : 'text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200'
-              ]"
-            >Budget</button>
-
-            <button
-              v-if="!authStore.isSocmedOnlyUser && (authStore.hasPermission('events.view') || authStore.isEventOnlyUser || authStore.isSuperAdmin)"
-              @click="$router.push(authStore.isEventPic ? '/events' : '/events/dashboard')"
-              :class="[
-                'flex-1 text-[10px] font-semibold py-1.5 rounded-lg transition-all',
-                activeModule === 'event'
-                  ? 'bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-xs'
-                  : 'text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200'
-              ]"
-            >Event</button>
-
-            <button
-              v-if="!authStore.isSocmedOnlyUser && (authStore.hasPermission('nmcc.dashboard.view') || authStore.isNmccMarketing || authStore.isSuperAdmin)"
-              @click="$router.push('/nmcc/dashboard')"
-              :class="[
-                'flex-1 text-[10px] font-semibold py-1.5 rounded-lg transition-all',
-                activeModule === 'nmcc'
-                  ? 'bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-xs'
-                  : 'text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200'
-              ]"
-            >Media</button>
+          <p class="nav-group-label mt-0">Modul Aktif</p>
+          <div class="px-1">
+            <Select
+              :modelValue="activeModule"
+              :options="moduleOptions"
+              optionLabel="label"
+              optionValue="value"
+              size="small"
+              class="w-full text-xs"
+              @update:modelValue="onModuleSelect"
+            >
+              <template #value="{ value }">
+                <div class="flex items-center gap-2 text-xs font-medium">
+                  <i :class="moduleOptions.find(m => m.value === value)?.icon || 'pi pi-th-large'" class="text-[#E30613] text-xs" />
+                  <span>{{ moduleOptions.find(m => m.value === value)?.label || 'Pilih Modul' }}</span>
+                </div>
+              </template>
+              <template #option="{ option }">
+                <div class="flex items-center gap-2 text-xs">
+                  <i :class="option.icon" class="text-slate-500 text-xs" />
+                  <span>{{ option.label }}</span>
+                </div>
+              </template>
+            </Select>
           </div>
         </template>
 
@@ -738,25 +747,25 @@ const productsOpen = ref(true)
                 <li>
                   <router-link to="/posts" @click="emit('close')"
                     class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors"
-                    :class="route.path === '/posts' ? 'text-slate-900 dark:text-white font-semibold' : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-800/60'"
+                    :class="route.path === '/posts' ? 'text-slate-900 dark:text-white font-medium' : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-800/60'"
                   >Semua Artikel</router-link>
                 </li>
                 <li v-if="authStore.hasPermission('articles.create')">
                   <router-link to="/posts/new" @click="emit('close')"
                     class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors"
-                    :class="route.path === '/posts/new' ? 'text-slate-900 dark:text-white font-semibold' : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-800/60'"
+                    :class="route.path === '/posts/new' ? 'text-slate-900 dark:text-white font-medium' : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-800/60'"
                   >+ Tulis Artikel Baru</router-link>
                 </li>
                 <li v-if="authStore.hasPermission('articles.view')">
                   <router-link to="/categories" @click="emit('close')"
                     class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors"
-                    :class="route.path === '/categories' ? 'text-slate-900 dark:text-white font-semibold' : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-800/60'"
+                    :class="route.path === '/categories' ? 'text-slate-900 dark:text-white font-medium' : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-800/60'"
                   >Kategori</router-link>
                 </li>
                 <li v-if="authStore.hasPermission('articles.view')">
                   <router-link to="/tags" @click="emit('close')"
                     class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors"
-                    :class="route.path === '/tags' ? 'text-slate-900 dark:text-white font-semibold' : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-800/60'"
+                    :class="route.path === '/tags' ? 'text-slate-900 dark:text-white font-medium' : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-800/60'"
                   >Tag</router-link>
                 </li>
               </ul>
@@ -782,13 +791,13 @@ const productsOpen = ref(true)
                 <li>
                   <router-link to="/products" @click="emit('close')"
                     class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors"
-                    :class="route.path === '/products' ? 'text-slate-900 dark:text-white font-semibold' : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-800/60'"
+                    :class="route.path === '/products' ? 'text-slate-900 dark:text-white font-medium' : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-800/60'"
                   >Semua Produk</router-link>
                 </li>
                 <li>
                   <router-link to="/products/categories" @click="emit('close')"
                     class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors"
-                    :class="route.path === '/products/categories' ? 'text-slate-900 dark:text-white font-semibold' : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-800/60'"
+                    :class="route.path === '/products/categories' ? 'text-slate-900 dark:text-white font-medium' : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-800/60'"
                   >Kategori Produk</router-link>
                 </li>
               </ul>
@@ -880,35 +889,43 @@ const productsOpen = ref(true)
     </nav>
 
     <!-- ── FOOTER: role info + collapse button ─────────────────────────── -->
-    <div class="p-2 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2">
+    <div class="p-2.5 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between gap-2">
       <!-- Role info (compact 1-line) -->
-      <div v-if="!collapsed" class="flex items-center gap-2 px-1 min-w-0">
-        <UserCircle2 class="w-4 h-4 flex-shrink-0" :class="roleBadgeColor" />
+      <div v-if="!collapsed" class="flex items-center gap-2 min-w-0">
+        <Avatar
+          :label="authStore.user?.name ? authStore.user.name.charAt(0).toUpperCase() : 'A'"
+          shape="square"
+          class="!bg-slate-200 dark:!bg-slate-800 !text-slate-700 dark:!text-slate-200 !w-7 !h-7 !text-[11px] !font-semibold shrink-0"
+        />
         <div class="min-w-0">
-          <p class="text-[11px] font-semibold text-slate-700 dark:text-slate-300 truncate leading-tight">
+          <div class="text-[11px] font-medium text-slate-700 dark:text-slate-200 truncate leading-tight">
             {{ authStore.user?.name || 'Admin' }}
-          </p>
-          <p class="text-[10px] text-slate-400 dark:text-slate-500 truncate leading-tight">
+          </div>
+          <div class="text-[10px] text-slate-400 dark:text-slate-500 truncate leading-tight">
             {{ authStore.user?.role_label || authStore.role || 'Super Admin' }}
-          </p>
+          </div>
         </div>
       </div>
       <div v-else class="flex justify-center w-full">
-        <div class="w-7 h-7 rounded-full flex items-center justify-center" :class="roleBadgeColor" :title="authStore.user?.role_label || authStore.role || 'Admin'">
-          <UserCircle2 class="w-4 h-4" />
-        </div>
+        <Avatar
+          :label="authStore.user?.name ? authStore.user.name.charAt(0).toUpperCase() : 'A'"
+          shape="square"
+          class="!bg-slate-200 dark:!bg-slate-800 !text-slate-700 dark:!text-slate-200 !w-7 !h-7 !text-[11px] !font-semibold"
+          v-tooltip.right="authStore.user?.role_label || authStore.role || 'Admin'"
+        />
       </div>
 
       <!-- Collapse toggle -->
-      <button
-        @click="toggleCollapse"
-        class="hidden md:flex flex-shrink-0 w-7 h-7 items-center justify-center rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+      <Button
+        :icon="collapsed ? 'pi pi-angle-double-right' : 'pi pi-angle-double-left'"
+        severity="secondary"
+        text
+        size="small"
+        class="hidden md:inline-flex shrink-0 !w-7 !h-7"
         :aria-label="collapsed ? 'Perluas sidebar' : 'Kerucutkan sidebar'"
-        :title="collapsed ? 'Perluas sidebar' : 'Kerucutkan sidebar'"
-      >
-        <PanelLeftOpen v-if="collapsed" class="w-4 h-4" />
-        <PanelLeftClose v-else class="w-4 h-4" />
-      </button>
+        v-tooltip.top="collapsed ? 'Perluas sidebar' : 'Kerucutkan sidebar'"
+        @click="toggleCollapse"
+      />
     </div>
   </aside>
 </template>

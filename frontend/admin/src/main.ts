@@ -81,7 +81,7 @@ app.use(PrimeVue, {
       darkModeSelector: '.dark-mode',
       cssLayer: {
         name: 'primevue',
-        order: 'base, primevue, components, utilities'
+        order: 'tailwind-base, primevue, tailwind-utilities'
       }
     }
   }

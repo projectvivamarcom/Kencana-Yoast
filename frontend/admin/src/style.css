@@ -53,9 +53,14 @@
        url('/fonts/Figtree-Variable.woff2') format('woff2');
 }
 
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@layer tailwind-base {
+  @tailwind base;
+}
+
+@layer tailwind-utilities {
+  @tailwind components;
+  @tailwind utilities;
+}
 
 /* ==========================================================================
    KENCANA ADMIN — DESIGN SYSTEM TOKENS (v2)
@@ -82,7 +87,7 @@
   }
   /* Nav group label (section header) */
   .nav-group-label {
-    @apply text-[10px] font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500 px-3 py-1 mt-3 mb-0.5 select-none;
+    @apply text-[10px] font-medium uppercase tracking-wider text-slate-400 dark:text-slate-500 px-3 py-1 mt-3 mb-0.5 select-none;
   }
 
   /* ---- KPI Card ---- */
@@ -93,7 +98,7 @@
     @apply text-[11px] text-slate-400 uppercase tracking-wide mb-1;
   }
   .kpi-value {
-    @apply text-2xl font-extrabold text-slate-900 dark:text-white;
+    @apply text-2xl font-semibold text-slate-900 dark:text-white;
   }
   .kpi-context {
     @apply text-[11px] text-slate-400 mt-1;
@@ -140,36 +145,36 @@
            hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors;
   }
 
-  /* ---- Enterprise Corporate Design System (Kencana Event Marketing) ---- */
+  /* ---- Enterprise Corporate Design System (Unified Kencana + PrimeVue) ---- */
   .corp-surface {
-    @apply bg-white dark:bg-slate-900 border border-[#E0E5EB] dark:border-slate-800 rounded-lg;
+    @apply bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg shadow-2xs;
   }
   .corp-panel-header {
-    @apply px-5 py-3.5 border-b border-[#E0E5EB] dark:border-slate-800 flex items-center justify-between gap-3;
+    @apply px-5 py-3.5 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-3;
   }
   .corp-btn-primary {
-    @apply inline-flex items-center justify-center gap-1.5 px-3.5 py-2 bg-[#E05A1E] hover:bg-[#C44D17] text-white text-xs font-semibold rounded-md transition-colors focus:outline-none focus:ring-2 focus:ring-[#E05A1E]/30 disabled:opacity-50 cursor-pointer;
+    @apply inline-flex items-center justify-center gap-1.5 px-3.5 py-2 bg-[#E30613] hover:bg-[#C90510] text-white text-xs font-medium rounded-md transition-colors focus:outline-none focus:ring-2 focus:ring-[#E30613]/30 disabled:opacity-50 cursor-pointer;
   }
   .corp-btn-navy {
-    @apply inline-flex items-center justify-center gap-1.5 px-3.5 py-2 bg-[#203B5B] hover:bg-[#182E48] text-white text-xs font-semibold rounded-md transition-colors focus:outline-none focus:ring-2 focus:ring-[#203B5B]/30 disabled:opacity-50 cursor-pointer;
+    @apply inline-flex items-center justify-center gap-1.5 px-3.5 py-2 bg-slate-800 hover:bg-slate-900 dark:bg-slate-700 dark:hover:bg-slate-600 text-white text-xs font-medium rounded-md transition-colors focus:outline-none focus:ring-2 focus:ring-slate-500/30 disabled:opacity-50 cursor-pointer;
   }
   .corp-btn-secondary {
-    @apply inline-flex items-center justify-center gap-1.5 px-3 py-2 bg-white dark:bg-slate-800 hover:bg-[#F3F5F7] dark:hover:bg-slate-700 text-[#263445] dark:text-slate-200 text-xs font-medium rounded-md border border-[#E0E5EB] dark:border-slate-700 transition-colors focus:outline-none focus:ring-2 focus:ring-[#203B5B]/20 disabled:opacity-50 cursor-pointer;
+    @apply inline-flex items-center justify-center gap-1.5 px-3 py-2 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-normal rounded-md border border-slate-300 dark:border-slate-700 transition-colors focus:outline-none focus:ring-2 focus:ring-slate-400/20 disabled:opacity-50 cursor-pointer;
   }
   .corp-input {
-    @apply w-full px-3 py-2 text-xs text-[#263445] dark:text-slate-100 bg-white dark:bg-slate-900 border border-[#E0E5EB] dark:border-slate-700 rounded-md focus:outline-none focus:border-[#203B5B] focus:ring-1 focus:ring-[#203B5B]/25 transition-colors;
+    @apply w-full px-3 py-2 text-xs text-slate-800 dark:text-slate-100 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-md focus:outline-none focus:border-[#E30613] focus:ring-1 focus:ring-[#E30613]/25 transition-colors;
   }
   .corp-select {
-    @apply px-3 py-2 text-xs font-medium text-[#263445] dark:text-slate-100 bg-white dark:bg-slate-900 border border-[#E0E5EB] dark:border-slate-700 rounded-md focus:outline-none focus:border-[#203B5B] focus:ring-1 focus:ring-[#203B5B]/25 transition-colors cursor-pointer;
+    @apply px-3 py-2 text-xs font-normal text-slate-800 dark:text-slate-100 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-md focus:outline-none focus:border-[#E30613] focus:ring-1 focus:ring-[#E30613]/25 transition-colors cursor-pointer;
   }
   .corp-table-head {
-    @apply bg-[#F3F5F7] dark:bg-slate-800/80 text-[#64748B] dark:text-slate-400 text-[11px] font-semibold uppercase tracking-wider border-b border-[#E0E5EB] dark:border-slate-800;
+    @apply bg-slate-50 dark:bg-slate-800/80 text-slate-500 dark:text-slate-400 text-[11px] font-medium uppercase tracking-wider border-b border-slate-200 dark:border-slate-800;
   }
   .corp-modal-backdrop {
-    @apply fixed inset-0 z-50 overflow-y-auto flex items-center justify-center p-4 bg-[#203B5B]/45;
+    @apply fixed inset-0 z-50 overflow-y-auto flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-[1px];
   }
   .corp-modal-panel {
-    @apply bg-white dark:bg-slate-900 border border-[#E0E5EB] dark:border-slate-800 rounded-lg shadow-lg overflow-hidden;
+    @apply bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg shadow-lg overflow-hidden;
   }
 }
 
@@ -183,6 +188,55 @@
 .p-card {
   border: 1px solid #e2e8f0;
   box-shadow: 0 1px 2px 0 rgb(15 23 42 / 0.04);
+  display: flex;
+  flex-direction: column;
+}
+
+.p-card-body {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+}
+
+.p-card-content {
+  flex: 1 1 auto;
+}
+
+.p-card-title {
+  font-size: inherit;
+  line-height: inherit;
+  font-weight: 600;
+}
+
+.p-tag-label,
+.p-badge {
+  font-weight: 500 !important;
+}
+
+.p-button-label {
+  font-weight: 500;
+}
+
+.p-tab {
+  font-weight: 500;
+}
+
+.p-tab-active {
+  font-weight: 600;
+}
+
+.p-datatable-column-title {
+  font-weight: 500 !important;
+}
+
+.p-dialog-title,
+.p-panel-title {
+  font-weight: 600;
+}
+
+.p-chart {
+  width: 100%;
+  height: 100%;
 }
 
 .dark .p-card,
@@ -195,6 +249,8 @@
   html, body, button, input, select, textarea, h1, h2, h3, h4, h5, h6, p, a, span, label, table, th, td {
     font-family: 'Figtree', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     font-optical-sizing: auto;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
 
   h1, h2, h3, h4, h5, h6 {
