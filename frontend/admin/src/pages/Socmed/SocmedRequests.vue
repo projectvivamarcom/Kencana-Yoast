@@ -662,7 +662,7 @@ onMounted(() => {
           v-if="!authStore.isProductionTeam"
           type="button"
           @click="openCreateModal"
-          class="inline-flex items-center space-x-1.5 px-3.5 py-1.5 rounded-lg bg-red-600 hover:bg-red-700 text-white text-xs font-bold shadow-xs transition-colors cursor-pointer"
+          class="inline-flex items-center space-x-1.5 px-3.5 py-1.5 rounded-lg bg-red-600 hover:bg-red-700 text-white text-xs font-semibold shadow-xs transition-colors cursor-pointer"
         >
           <Plus class="w-4 h-4" />
           <span>Buat Request Baru</span>
@@ -696,15 +696,15 @@ onMounted(() => {
     <!-- KPI Metric Cards Grid -->
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
       <!-- Total Antrean Request -->
-      <div class="p-5 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs flex items-center space-x-4">
-        <div class="w-12 h-12 rounded-xl bg-red-50 dark:bg-red-950/40 text-red-600 dark:text-red-400 flex items-center justify-center shrink-0">
+      <div class="p-5 bg-white dark:bg-slate-900 rounded-lg border border-slate-200/90 dark:border-slate-800 shadow-xs flex items-center space-x-4">
+        <div class="w-12 h-12 rounded-lg bg-red-50 dark:bg-red-950/40 text-red-600 dark:text-red-400 flex items-center justify-center shrink-0">
           <Layers class="w-6 h-6" />
         </div>
         <div>
           <div class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
             {{ authStore.isContentRequester ? 'Total Pengajuan' : 'Total Request' }}
           </div>
-          <div class="text-2xl font-extrabold text-slate-900 dark:text-white mt-0.5">{{ requestKpiStats.total }} <span class="text-xs font-normal text-slate-400">Item</span></div>
+          <div class="text-2xl font-semibold text-slate-900 dark:text-white mt-0.5">{{ requestKpiStats.total }} <span class="text-xs font-normal text-slate-400">Item</span></div>
           <div class="text-[11px] text-slate-500 mt-1">
             <span>{{ authStore.isContentRequester ? 'Semua pengajuan dari divisi Anda' : 'Seluruh antrean produksi aktif' }}</span>
           </div>
@@ -712,13 +712,13 @@ onMounted(() => {
       </div>
 
       <!-- Sedang Diproses -->
-      <div class="p-5 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs flex items-center space-x-4">
-        <div class="w-12 h-12 rounded-xl bg-blue-50 dark:bg-blue-950/40 text-blue-600 dark:text-blue-400 flex items-center justify-center shrink-0">
+      <div class="p-5 bg-white dark:bg-slate-900 rounded-lg border border-slate-200/90 dark:border-slate-800 shadow-xs flex items-center space-x-4">
+        <div class="w-12 h-12 rounded-lg bg-blue-50 dark:bg-blue-950/40 text-blue-600 dark:text-blue-400 flex items-center justify-center shrink-0">
           <Clock class="w-6 h-6" />
         </div>
         <div>
           <div class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Sedang Diproses</div>
-          <div class="text-2xl font-extrabold text-slate-900 dark:text-white mt-0.5">{{ requestKpiStats.inProgress }} <span class="text-xs font-normal text-blue-600 font-bold">Proses</span></div>
+          <div class="text-2xl font-semibold text-slate-900 dark:text-white mt-0.5">{{ requestKpiStats.inProgress }} <span class="text-xs font-normal text-blue-600 font-semibold">Proses</span></div>
           <div class="text-[11px] text-slate-500 mt-1">
             <span>Dikerjakan oleh Visualitator</span>
           </div>
@@ -726,15 +726,15 @@ onMounted(() => {
       </div>
 
       <!-- Perlu Revisi / Feedback -->
-      <div class="p-5 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs flex items-center space-x-4">
-        <div class="w-12 h-12 rounded-xl bg-amber-50 dark:bg-amber-950/40 text-amber-600 dark:text-amber-400 flex items-center justify-center shrink-0">
+      <div class="p-5 bg-white dark:bg-slate-900 rounded-lg border border-slate-200/90 dark:border-slate-800 shadow-xs flex items-center space-x-4">
+        <div class="w-12 h-12 rounded-lg bg-amber-50 dark:bg-amber-950/40 text-amber-600 dark:text-amber-400 flex items-center justify-center shrink-0">
           <RotateCcw class="w-6 h-6" />
         </div>
         <div>
           <div class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
             {{ authStore.isContentRequester ? 'Perlu Feedback' : 'Perlu Revisi' }}
           </div>
-          <div class="text-2xl font-extrabold text-slate-900 dark:text-white mt-0.5">{{ requestKpiStats.inRevision }} <span class="text-xs font-normal text-amber-600 font-bold">Catatan</span></div>
+          <div class="text-2xl font-semibold text-slate-900 dark:text-white mt-0.5">{{ requestKpiStats.inRevision }} <span class="text-xs font-normal text-amber-600 font-semibold">Catatan</span></div>
           <div class="text-[11px] text-slate-500 mt-1">
             <span>{{ authStore.isContentRequester ? 'Perlu tindakan review dari pemohon' : 'Menunggu feedback tim kreatif' }}</span>
           </div>
@@ -742,28 +742,28 @@ onMounted(() => {
       </div>
 
       <!-- Card 4: Siap Tayang / Overdue -->
-      <div v-if="authStore.isContentRequester" class="p-5 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs flex items-center space-x-4">
-        <div class="w-12 h-12 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
+      <div v-if="authStore.isContentRequester" class="p-5 bg-white dark:bg-slate-900 rounded-lg border border-slate-200/90 dark:border-slate-800 shadow-xs flex items-center space-x-4">
+        <div class="w-12 h-12 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
           <CheckCircle2 class="w-6 h-6" />
         </div>
         <div>
           <div class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Siap Tayang / Selesai</div>
-          <div class="text-2xl font-extrabold text-slate-900 dark:text-white mt-0.5 text-emerald-600">{{ requestKpiStats.readyToPost }} <span class="text-xs font-normal text-slate-400">Konten</span></div>
+          <div class="text-2xl font-semibold text-slate-900 dark:text-white mt-0.5 text-emerald-600">{{ requestKpiStats.readyToPost }} <span class="text-xs font-normal text-slate-400">Konten</span></div>
           <div class="text-[11px] text-slate-500 mt-1">
             <span class="text-emerald-700 font-semibold">Telah di-ACC & siap dipublikasi</span>
           </div>
         </div>
       </div>
 
-      <div v-else class="p-5 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs flex items-center space-x-4">
-        <div class="w-12 h-12 rounded-xl bg-rose-50 dark:bg-rose-950/40 text-rose-600 dark:text-rose-400 flex items-center justify-center shrink-0">
+      <div v-else class="p-5 bg-white dark:bg-slate-900 rounded-lg border border-slate-200/90 dark:border-slate-800 shadow-xs flex items-center space-x-4">
+        <div class="w-12 h-12 rounded-lg bg-rose-50 dark:bg-rose-950/40 text-rose-600 dark:text-rose-400 flex items-center justify-center shrink-0">
           <AlertTriangle class="w-6 h-6" />
         </div>
         <div>
           <div class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Lewat Deadline</div>
-          <div class="text-2xl font-extrabold text-slate-900 dark:text-white mt-0.5" :class="requestKpiStats.overdue > 0 ? 'text-rose-600' : ''">{{ requestKpiStats.overdue }} <span class="text-xs font-normal text-slate-400">Overdue</span></div>
+          <div class="text-2xl font-semibold text-slate-900 dark:text-white mt-0.5" :class="requestKpiStats.overdue > 0 ? 'text-rose-600' : ''">{{ requestKpiStats.overdue }} <span class="text-xs font-normal text-slate-400">Overdue</span></div>
           <div class="text-[11px] text-slate-500 mt-1">
-            <span v-if="requestKpiStats.overdue > 0" class="text-rose-600 font-bold">Perlu eskalasi prioritas</span>
+            <span v-if="requestKpiStats.overdue > 0" class="text-rose-600 font-semibold">Perlu eskalasi prioritas</span>
             <span v-else class="text-emerald-700 font-semibold">Semua SLA terpenuhi</span>
           </div>
         </div>
@@ -771,7 +771,7 @@ onMounted(() => {
     </div>
 
     <!-- Filter & Toolbar Bar -->
-    <div class="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs space-y-3">
+    <div class="bg-white dark:bg-slate-900 p-4 rounded-lg border border-slate-200/90 dark:border-slate-800 shadow-xs space-y-3">
       <div class="flex flex-col sm:flex-row items-center justify-between gap-3">
         <!-- Search Input -->
         <div class="relative w-full sm:w-80">
@@ -781,7 +781,7 @@ onMounted(() => {
             @input="handleSearchInput"
             type="text"
             placeholder="Cari brief, judul, atau target..."
-            class="w-full bg-slate-50 dark:bg-slate-800 text-xs pl-9 pr-4 py-2 rounded-xl border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-1 focus:ring-red-500 text-slate-800 dark:text-slate-100 placeholder:text-slate-400"
+            class="w-full bg-slate-50 dark:bg-slate-800 text-xs pl-9 pr-4 py-2 rounded-lg border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-1 focus:ring-red-500 text-slate-800 dark:text-slate-100 placeholder:text-slate-400"
           />
         </div>
 
@@ -793,11 +793,11 @@ onMounted(() => {
           </label>
 
           <!-- View Switcher (Table vs Grid) -->
-          <div class="flex items-center bg-slate-100 dark:bg-slate-800 p-1 rounded-xl border border-slate-200/80 dark:border-slate-700">
+          <div class="flex items-center bg-slate-100 dark:bg-slate-800 p-1 rounded-lg border border-slate-200/80 dark:border-slate-700">
             <button
               type="button"
               @click="viewMode = 'table'"
-              :class="viewMode === 'table' ? 'bg-white dark:bg-slate-700 text-[#E30613] shadow-xs' : 'text-slate-500 hover:text-slate-800 dark:hover:text-slate-200'"
+              :class="viewMode === 'table' ? 'bg-white dark:bg-slate-700 text-[#C8102E] shadow-xs' : 'text-slate-500 hover:text-slate-800 dark:hover:text-slate-200'"
               class="px-2.5 py-1.5 rounded-lg text-xs font-semibold flex items-center space-x-1.5 transition cursor-pointer"
               title="Tampilan Tabel"
             >
@@ -807,7 +807,7 @@ onMounted(() => {
             <button
               type="button"
               @click="viewMode = 'grid'"
-              :class="viewMode === 'grid' ? 'bg-white dark:bg-slate-700 text-[#E30613] shadow-xs' : 'text-slate-500 hover:text-slate-800 dark:hover:text-slate-200'"
+              :class="viewMode === 'grid' ? 'bg-white dark:bg-slate-700 text-[#C8102E] shadow-xs' : 'text-slate-500 hover:text-slate-800 dark:hover:text-slate-200'"
               class="px-2.5 py-1.5 rounded-lg text-xs font-semibold flex items-center space-x-1.5 transition cursor-pointer"
               title="Tampilan Kartu / Grid"
             >
@@ -875,7 +875,7 @@ onMounted(() => {
           <button
             type="button"
             @click="selectQuickTab('division')"
-            :class="quickTab === 'division' ? 'bg-[#E30613] text-white' : 'bg-rose-50 dark:bg-rose-950/30 text-rose-700 dark:text-rose-300 border border-rose-200/70 hover:bg-rose-100'"
+            :class="quickTab === 'division' ? 'bg-[#C8102E] text-white' : 'bg-rose-50 dark:bg-rose-950/30 text-rose-700 dark:text-rose-300 border border-rose-200/70 hover:bg-rose-100'"
             class="px-3 py-1.5 rounded-lg font-semibold transition cursor-pointer"
           >
             Request Divisi
@@ -894,7 +894,7 @@ onMounted(() => {
 
       <!-- Second Line: Dropdowns with "FILTER:" prefix -->
       <div class="flex flex-wrap items-center gap-2 pt-1 text-xs">
-        <span class="text-xs font-bold text-slate-400 uppercase tracking-wider mr-1">FILTER:</span>
+        <span class="text-xs font-semibold text-slate-400 uppercase tracking-wider mr-1">FILTER:</span>
 
         <!-- Sumber Filter -->
         <select
@@ -977,7 +977,7 @@ onMounted(() => {
     <!-- ============================================================= -->
     <!-- 1. TAMPILAN TABEL (PRIMARY VIEW DENGAN STATUS DROPDOWN) -->
     <!-- ============================================================= -->
-    <div v-if="viewMode === 'table'" class="bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 rounded-2xl shadow-xs overflow-hidden">
+    <div v-if="viewMode === 'table'" class="bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 rounded-lg shadow-xs overflow-hidden">
       <!-- Card Header -->
       <div class="p-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
         <div class="flex items-center space-x-3">
@@ -985,7 +985,7 @@ onMounted(() => {
             <Layers class="w-4 h-4" />
           </div>
           <div>
-            <h3 class="text-sm font-bold text-slate-900 dark:text-white">Daftar Request Produksi Konten</h3>
+            <h3 class="text-sm font-semibold text-slate-900 dark:text-white">Daftar Request Produksi Konten</h3>
             <p class="text-[11px] text-slate-500">Antrean pengerjaan visual visualitator, brief kreatif, dan status approval</p>
           </div>
         </div>
@@ -994,15 +994,15 @@ onMounted(() => {
         <table class="w-full text-left border-collapse text-xs">
           <thead class="bg-slate-50/80 dark:bg-slate-800/80 border-b border-slate-200/80 dark:border-slate-800 text-slate-600 dark:text-slate-300 select-none">
             <tr>
-              <th class="px-4 py-3.5 font-bold w-12 text-center">#</th>
-              <th class="px-4 py-3.5 font-bold min-w-[240px]">Konten / Judul Request</th>
-              <th class="px-4 py-3.5 font-bold min-w-[140px]">Platform &amp; Pilar</th>
-              <th class="px-3 py-3.5 font-bold text-center">Format</th>
-              <th class="px-4 py-3.5 font-bold min-w-[130px]">PIC (Assignee)</th>
-              <th class="px-4 py-3.5 font-bold text-center min-w-[120px]">Deadline</th>
-              <th class="px-4 py-3.5 font-bold text-center min-w-[150px]">Status Workflow</th>
-              <th class="px-4 py-3.5 font-bold text-center min-w-[110px]">Hasil Karya</th>
-              <th class="px-4 py-3.5 font-bold text-right min-w-[100px]">Aksi</th>
+              <th class="px-4 py-3.5 font-semibold w-12 text-center">#</th>
+              <th class="px-4 py-3.5 font-semibold min-w-[240px]">Konten / Judul Request</th>
+              <th class="px-4 py-3.5 font-semibold min-w-[140px]">Platform &amp; Pilar</th>
+              <th class="px-3 py-3.5 font-semibold text-center">Format</th>
+              <th class="px-4 py-3.5 font-semibold min-w-[130px]">PIC (Assignee)</th>
+              <th class="px-4 py-3.5 font-semibold text-center min-w-[120px]">Deadline</th>
+              <th class="px-4 py-3.5 font-semibold text-center min-w-[150px]">Status Workflow</th>
+              <th class="px-4 py-3.5 font-semibold text-center min-w-[110px]">Hasil Karya</th>
+              <th class="px-4 py-3.5 font-semibold text-right min-w-[100px]">Aksi</th>
             </tr>
           </thead>
           <tbody class="divide-y divide-slate-100 dark:divide-slate-800/60">
@@ -1054,14 +1054,14 @@ onMounted(() => {
                 <div class="flex items-center gap-1.5 mt-1 flex-wrap">
                   <span
                     v-if="!authStore.isContentRequester"
-                    class="inline-flex items-center text-[10px] font-bold px-1.5 py-0.5 rounded border"
+                    class="inline-flex items-center text-[10px] font-semibold px-1.5 py-0.5 rounded border"
                     :class="(item.source === 'request_divisi' || item.division)
                       ? 'text-rose-700 dark:text-rose-300 bg-rose-50 dark:bg-rose-950/40 border-rose-200/60 dark:border-rose-900/60'
                       : 'text-indigo-700 dark:text-indigo-300 bg-indigo-50 dark:bg-indigo-950/40 border-indigo-200/60 dark:border-indigo-900/60'"
                   >
                     {{ (item.source === 'request_divisi' || item.division) ? `Request Divisi${item.division ? ' · ' + item.division : ''}` : 'Planning Sosmed' }}
                   </span>
-                  <span v-else-if="item.division" class="inline-flex items-center text-[10px] font-bold text-rose-700 dark:text-rose-300 bg-rose-50 dark:bg-rose-950/40 border border-rose-200/60 dark:border-rose-900/60 px-1.5 py-0.5 rounded">
+                  <span v-else-if="item.division" class="inline-flex items-center text-[10px] font-semibold text-rose-700 dark:text-rose-300 bg-rose-50 dark:bg-rose-950/40 border border-rose-200/60 dark:border-rose-900/60 px-1.5 py-0.5 rounded">
                     {{ item.division }}
                   </span>
                   <span v-if="item.target_product" class="inline-flex items-center gap-1 text-[10px] text-slate-500 dark:text-slate-400 bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 rounded font-medium">
@@ -1078,12 +1078,12 @@ onMounted(() => {
               <td class="px-4 py-3.5">
                 <div class="flex flex-col gap-1 items-start">
                   <div class="flex items-center gap-1 flex-wrap">
-                    <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-md border" :class="getPlatformBadge(item.platform).class">
+                    <span class="text-[10px] font-semibold uppercase px-2 py-0.5 rounded-md border" :class="getPlatformBadge(item.platform).class">
                       {{ item.platform }}
                     </span>
                     <span
                       v-if="item.account"
-                      class="text-[10px] font-bold px-1.5 py-0.5 rounded-md bg-blue-50 text-blue-700 dark:bg-blue-950/40 dark:text-blue-300 border border-blue-200/60 dark:border-blue-800"
+                      class="text-[10px] font-semibold px-1.5 py-0.5 rounded-md bg-blue-50 text-blue-700 dark:bg-blue-950/40 dark:text-blue-300 border border-blue-200/60 dark:border-blue-800"
                       :title="item.account.account_name"
                     >
                       {{ item.account.account_handle }}
@@ -1117,7 +1117,7 @@ onMounted(() => {
                   <div v-else class="flex items-center space-x-1.5">
                     <div
                       v-if="item.assignee?.name"
-                      class="w-6 h-6 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 flex items-center justify-center font-bold text-[10px] shrink-0"
+                      class="w-6 h-6 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 flex items-center justify-center font-semibold text-[10px] shrink-0"
                     >
                       {{ item.assignee.name.charAt(0).toUpperCase() }}
                     </div>
@@ -1160,10 +1160,10 @@ onMounted(() => {
 
               <!-- Deadline -->
               <td class="px-4 py-3.5 text-center whitespace-nowrap">
-                <div class="text-[11px] font-medium" :class="isOverdue(item) ? 'text-rose-600 font-bold' : 'text-slate-700 dark:text-slate-300'">
+                <div class="text-[11px] font-medium" :class="isOverdue(item) ? 'text-rose-600 font-semibold' : 'text-slate-700 dark:text-slate-300'">
                   {{ formatDate(item.deadline_at) }}
                 </div>
-                <span v-if="isOverdue(item)" class="inline-block text-[9px] font-black px-1.5 py-0.5 rounded bg-rose-600 text-white mt-0.5 tracking-wider">
+                <span v-if="isOverdue(item)" class="inline-block text-[9px] font-semibold px-1.5 py-0.5 rounded bg-rose-600 text-white mt-0.5 tracking-wider">
                   LEWAT DEADLINE
                 </span>
               </td>
@@ -1175,7 +1175,7 @@ onMounted(() => {
                 <!-- Badge Statis untuk Pemohon Divisi -->
                 <span
                   v-if="authStore.isContentRequester"
-                  class="text-[11px] font-bold py-1.5 px-3 rounded-xl border tracking-wide inline-block shadow-2xs"
+                  class="text-[11px] font-semibold py-1.5 px-3 rounded-lg border tracking-wide inline-block shadow-2xs"
                   :class="getStatusBadge(item.status).color"
                 >
                   {{ getStatusBadge(item.status).text }}
@@ -1187,7 +1187,7 @@ onMounted(() => {
                     :value="item.status"
                     @change="handleStatusDropdownChange(item, $event)"
                     :disabled="item.updatingStatus"
-                    class="text-[11px] font-bold py-1.5 pl-3 pr-7 rounded-xl border cursor-pointer focus:outline-hidden transition-all appearance-none text-left tracking-wide"
+                    class="text-[11px] font-semibold py-1.5 pl-3 pr-7 rounded-lg border cursor-pointer focus:outline-hidden transition-all appearance-none text-left tracking-wide"
                     :class="[
                       getStatusBadge(item.status).color,
                       item.updatingStatus ? 'opacity-50 cursor-wait' : 'hover:brightness-95 dark:hover:brightness-110 shadow-2xs'
@@ -1216,7 +1216,7 @@ onMounted(() => {
                     type="button"
                     @click="handleDownloadResult(item)"
                     :disabled="downloadingId === item.id"
-                    class="inline-flex items-center space-x-1 text-white bg-teal-600 hover:bg-teal-700 font-bold text-[11px] px-2.5 py-1 rounded-md transition cursor-pointer disabled:opacity-50"
+                    class="inline-flex items-center space-x-1 text-white bg-teal-600 hover:bg-teal-700 font-semibold text-[11px] px-2.5 py-1 rounded-md transition cursor-pointer disabled:opacity-50"
                     title="Unduh File Hasil Produksi"
                   >
                     <Download class="w-3 h-3" />
@@ -1227,7 +1227,7 @@ onMounted(() => {
                     :href="item.result_link"
                     target="_blank"
                     rel="noopener noreferrer"
-                    class="inline-flex items-center space-x-1 text-teal-700 dark:text-teal-300 hover:text-teal-800 font-bold text-[11px] bg-teal-50 dark:bg-teal-950/30 border border-teal-200 dark:border-teal-800/60 px-2 py-1 rounded-md transition hover:bg-teal-100"
+                    class="inline-flex items-center space-x-1 text-teal-700 dark:text-teal-300 hover:text-teal-800 font-semibold text-[11px] bg-teal-50 dark:bg-teal-950/30 border border-teal-200 dark:border-teal-800/60 px-2 py-1 rounded-md transition hover:bg-teal-100"
                     title="Buka Link Hasil Karya"
                   >
                     <span>Link</span>
@@ -1264,7 +1264,7 @@ onMounted(() => {
                 <div class="flex items-center justify-end space-x-1.5">
                   <button
                     @click="openDetail(item)"
-                    class="inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-bold text-xs transition border border-slate-200/80 dark:border-slate-700 shadow-2xs"
+                    class="inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-semibold text-xs transition border border-slate-200/80 dark:border-slate-700 shadow-2xs"
                     title="Lihat Detail Lengkap"
                   >
                     <Eye class="w-3.5 h-3.5 text-slate-500" />
@@ -1282,11 +1282,11 @@ onMounted(() => {
     <!-- 2. TAMPILAN KARTU (GRID VIEW ALTERNATE DENGAN DROPDOWN STATUS) -->
     <!-- ============================================================= -->
     <div v-else-if="viewMode === 'grid'">
-      <div v-if="loading" class="p-12 text-center text-xs text-slate-400 bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800">
+      <div v-if="loading" class="p-12 text-center text-xs text-slate-400 bg-white dark:bg-slate-900 rounded-lg border border-slate-200 dark:border-slate-800">
         Memuat daftar pengerjaan konten...
       </div>
 
-      <div v-else-if="requests.length === 0" class="p-12 text-center text-xs text-slate-400 bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800">
+      <div v-else-if="requests.length === 0" class="p-12 text-center text-xs text-slate-400 bg-white dark:bg-slate-900 rounded-lg border border-slate-200 dark:border-slate-800">
         Tidak ada request produksi yang ditemukan.
       </div>
 
@@ -1294,7 +1294,7 @@ onMounted(() => {
         <div
           v-for="item in requests"
           :key="item.id"
-          class="bg-white dark:bg-slate-900 rounded-xl border transition-all shadow-2xs hover:shadow-md flex flex-col justify-between"
+          class="bg-white dark:bg-slate-900 rounded-lg border transition-all shadow-2xs hover:shadow-md flex flex-col justify-between"
           :class="isOverdue(item) 
             ? 'border-red-300 dark:border-red-900/60 bg-red-50/10' 
             : 'border-slate-200/80 dark:border-slate-800'"
@@ -1303,13 +1303,13 @@ onMounted(() => {
           <div class="p-5 space-y-3">
             <div class="flex items-center justify-between">
               <div class="flex items-center gap-1.5 flex-wrap">
-                <span v-if="item.division" class="text-[9px] font-bold px-1.5 py-0.5 rounded-full bg-rose-50 text-rose-700 dark:bg-rose-950/40 dark:text-rose-300 border border-rose-200/60 dark:border-rose-900/60">
+                <span v-if="item.division" class="text-[9px] font-semibold px-1.5 py-0.5 rounded-full bg-rose-50 text-rose-700 dark:bg-rose-950/40 dark:text-rose-300 border border-rose-200/60 dark:border-rose-900/60">
                   {{ item.division }}
                 </span>
-                <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full" :style="{ backgroundColor: `${item.pillar?.color}15`, color: item.pillar?.color }">
+                <span class="text-[10px] font-semibold uppercase px-2 py-0.5 rounded-full" :style="{ backgroundColor: `${item.pillar?.color}15`, color: item.pillar?.color }">
                   {{ item.platform }} • {{ item.pillar?.name }}
                 </span>
-                <span v-if="item.account" class="text-[9px] font-bold px-1.5 py-0.5 rounded-full bg-blue-50 text-blue-700 dark:bg-blue-950/40 dark:text-blue-300 border border-blue-200/60 dark:border-blue-800">
+                <span v-if="item.account" class="text-[9px] font-semibold px-1.5 py-0.5 rounded-full bg-blue-50 text-blue-700 dark:bg-blue-950/40 dark:text-blue-300 border border-blue-200/60 dark:border-blue-800">
                   {{ item.account.account_handle }}
                 </span>
               </div>
@@ -1317,7 +1317,7 @@ onMounted(() => {
               <!-- Status di Kartu: Statis untuk Requester, Dropdown untuk Staff -->
               <span
                 v-if="authStore.isContentRequester"
-                class="text-[10px] font-bold py-1 px-2.5 rounded-lg border shadow-2xs"
+                class="text-[10px] font-semibold py-1 px-2.5 rounded-lg border shadow-2xs"
                 :class="getStatusBadge(item.status).color"
               >
                 {{ getStatusBadge(item.status).text }}
@@ -1327,7 +1327,7 @@ onMounted(() => {
                   :value="item.status"
                   @change="handleStatusDropdownChange(item, $event)"
                   :disabled="item.updatingStatus"
-                  class="text-[10px] font-bold py-1 pl-2 pr-6 rounded-lg border cursor-pointer focus:outline-hidden transition-all appearance-none"
+                  class="text-[10px] font-semibold py-1 pl-2 pr-6 rounded-lg border cursor-pointer focus:outline-hidden transition-all appearance-none"
                   :class="[
                     getStatusBadge(item.status).color,
                     item.updatingStatus ? 'opacity-50 cursor-wait' : 'hover:brightness-95'
@@ -1348,7 +1348,7 @@ onMounted(() => {
             </div>
 
             <div>
-              <h3 @click="openDetail(item)" class="font-bold text-sm text-slate-900 dark:text-white hover:text-rose-600 cursor-pointer line-clamp-2">
+              <h3 @click="openDetail(item)" class="font-semibold text-sm text-slate-900 dark:text-white hover:text-rose-600 cursor-pointer line-clamp-2">
                 {{ item.title }}
               </h3>
               <p class="text-[11px] text-slate-400 mt-1 line-clamp-2">
@@ -1357,7 +1357,7 @@ onMounted(() => {
             </div>
 
             <!-- Brief Preview Snippet -->
-            <div class="p-3 bg-slate-50 dark:bg-slate-800/60 rounded-xl text-xs text-slate-600 dark:text-slate-300 space-y-1.5">
+            <div class="p-3 bg-slate-50 dark:bg-slate-800/60 rounded-lg text-xs text-slate-600 dark:text-slate-300 space-y-1.5">
               <div class="font-semibold text-[11px] text-slate-500 uppercase tracking-wider">Brief Ringkas:</div>
               <p class="line-clamp-3 italic">{{ item.brief }}</p>
             </div>
@@ -1383,7 +1383,7 @@ onMounted(() => {
               </div>
               <div>
                 <span class="text-slate-400">Deadline:</span>
-                <p class="font-semibold" :class="isOverdue(item) ? 'text-rose-600 font-bold' : 'text-slate-700 dark:text-slate-300'">
+                <p class="font-semibold" :class="isOverdue(item) ? 'text-rose-600 font-semibold' : 'text-slate-700 dark:text-slate-300'">
                   {{ formatDate(item.deadline_at) }}
                 </p>
               </div>
@@ -1394,7 +1394,7 @@ onMounted(() => {
             </div>
 
             <!-- Hasil link jika ada -->
-            <div v-if="item.result_link || item.result_file_path" class="p-2.5 rounded-xl bg-teal-50 dark:bg-teal-950/20 border border-teal-200 text-teal-700 dark:text-teal-300 text-[11px] flex items-center justify-between gap-2 flex-wrap">
+            <div v-if="item.result_link || item.result_file_path" class="p-2.5 rounded-lg bg-teal-50 dark:bg-teal-950/20 border border-teal-200 text-teal-700 dark:text-teal-300 text-[11px] flex items-center justify-between gap-2 flex-wrap">
               <span class="font-semibold flex items-center space-x-1.5">
                 <CheckCircle2 class="w-3.5 h-3.5" />
                 <span>Hasil Produksi Tersedia</span>
@@ -1404,7 +1404,7 @@ onMounted(() => {
                   v-if="item.result_file_path"
                   type="button"
                   @click="handleDownloadResult(item)"
-                  class="inline-flex items-center gap-1 font-bold bg-teal-600 hover:bg-teal-700 text-white px-2 py-1 rounded-md cursor-pointer"
+                  class="inline-flex items-center gap-1 font-semibold bg-teal-600 hover:bg-teal-700 text-white px-2 py-1 rounded-md cursor-pointer"
                 >
                   <Download class="w-3 h-3" />
                   <span>Unduh File</span>
@@ -1414,7 +1414,7 @@ onMounted(() => {
                   :href="item.result_link"
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="font-bold underline hover:no-underline"
+                  class="font-semibold underline hover:no-underline"
                 >
                   Buka Link &rarr;
                 </a>
@@ -1456,15 +1456,15 @@ onMounted(() => {
     <!-- ============================================================= -->
     <div
       v-if="pagination.total > 0"
-      class="bg-white dark:bg-slate-900 px-5 py-3.5 rounded-xl border border-slate-200/80 dark:border-slate-800 shadow-2xs flex flex-col sm:flex-row items-center justify-between gap-3 text-xs"
+      class="bg-white dark:bg-slate-900 px-5 py-3.5 rounded-lg border border-slate-200/80 dark:border-slate-800 shadow-2xs flex flex-col sm:flex-row items-center justify-between gap-3 text-xs"
     >
       <div class="text-slate-500 dark:text-slate-400">
         Menampilkan
-        <span class="font-bold text-slate-800 dark:text-slate-200">{{ pagination.from }}</span>
+        <span class="font-semibold text-slate-800 dark:text-slate-200">{{ pagination.from }}</span>
         -
-        <span class="font-bold text-slate-800 dark:text-slate-200">{{ pagination.to }}</span>
+        <span class="font-semibold text-slate-800 dark:text-slate-200">{{ pagination.to }}</span>
         dari
-        <span class="font-bold text-slate-800 dark:text-slate-200">{{ pagination.total }}</span>
+        <span class="font-semibold text-slate-800 dark:text-slate-200">{{ pagination.total }}</span>
         request konten
       </div>
 
@@ -1494,14 +1494,14 @@ onMounted(() => {
           <button
             v-if="typeof pageNum === 'number'"
             @click="goToPage(pageNum)"
-            class="min-w-[32px] h-8 px-2 rounded-lg font-bold transition flex items-center justify-center text-xs"
+            class="min-w-[32px] h-8 px-2 rounded-lg font-semibold transition flex items-center justify-center text-xs"
             :class="pageNum === pagination.current_page
-              ? 'bg-[#E30613] text-white shadow-xs'
+              ? 'bg-[#C8102E] text-white shadow-xs'
               : 'border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-700'"
           >
             {{ pageNum }}
           </button>
-          <span v-else class="px-1 text-slate-400 font-bold select-none">...</span>
+          <span v-else class="px-1 text-slate-400 font-semibold select-none">...</span>
         </template>
 
         <!-- Next Page -->
@@ -1535,18 +1535,18 @@ onMounted(() => {
       @click.self="showCreateModal = false"
     >
       <div
-        class="relative w-full max-w-2xl bg-white dark:bg-slate-900 rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-800 overflow-hidden transform transition-all animate-scale-in flex flex-col max-h-[90vh]"
+        class="relative w-full max-w-2xl bg-white dark:bg-slate-900 rounded-lg shadow-2xl border border-slate-200 dark:border-slate-800 overflow-hidden transform transition-all animate-scale-in flex flex-col max-h-[90vh]"
         role="dialog"
         aria-modal="true"
       >
         <!-- Modal Header -->
         <div class="px-6 py-4.5 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between shrink-0 bg-slate-50/50 dark:bg-slate-800/50">
           <div class="flex items-center space-x-3">
-            <div class="w-9 h-9 rounded-xl bg-red-50 dark:bg-red-950/40 text-red-600 dark:text-red-400 flex items-center justify-center shrink-0">
+            <div class="w-9 h-9 rounded-lg bg-red-50 dark:bg-red-950/40 text-red-600 dark:text-red-400 flex items-center justify-center shrink-0">
               <Plus class="w-5 h-5" />
             </div>
             <div>
-              <h2 class="text-sm font-bold text-slate-900 dark:text-white">
+              <h2 class="text-sm font-semibold text-slate-900 dark:text-white">
                 Pengajuan Kebutuhan Konten Media Sosial
               </h2>
               <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
@@ -1565,7 +1565,7 @@ onMounted(() => {
         <!-- Modal Body (Scrollable) -->
         <form @submit.prevent="submitCreateRequest" class="p-6 space-y-4.5 overflow-y-auto text-xs">
           <!-- Error Alert -->
-          <div v-if="createError" class="p-3.5 rounded-xl bg-rose-50 text-rose-700 border border-rose-200 text-xs flex items-center space-x-2">
+          <div v-if="createError" class="p-3.5 rounded-lg bg-rose-50 text-rose-700 border border-rose-200 text-xs flex items-center space-x-2">
             <AlertCircle class="w-4 h-4 shrink-0" />
             <span>{{ createError }}</span>
           </div>
@@ -1573,12 +1573,12 @@ onMounted(() => {
           <!-- Row 1: Divisi Pemohon & Target Produk -->
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div class="space-y-1.5">
-              <label class="block font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider text-[11px]">
+              <label class="block font-semibold text-slate-700 dark:text-slate-300 uppercase tracking-wider text-[11px]">
                 Divisi Pemohon <span class="text-red-500">*</span>
               </label>
               <div
                 v-if="authStore.isContentRequester && authStore.user?.division"
-                class="w-full bg-slate-100 dark:bg-slate-800/80 px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200"
+                class="w-full bg-slate-100 dark:bg-slate-800/80 px-3.5 py-2.5 rounded-lg border border-slate-200 dark:border-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200"
               >
                 {{ authStore.user.division }}
               </div>
@@ -1586,7 +1586,7 @@ onMounted(() => {
                 v-else
                 v-model="requestForm.division"
                 required
-                class="w-full bg-slate-50 dark:bg-slate-800 px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-xs focus:ring-1 focus:ring-red-500 font-medium"
+                class="w-full bg-slate-50 dark:bg-slate-800 px-3.5 py-2.5 rounded-lg border border-slate-200 dark:border-slate-700 text-xs focus:ring-1 focus:ring-red-500 font-medium"
               >
                 <option v-for="divItem in divisionList" :key="divItem" :value="divItem">
                   {{ divItem }}
@@ -1595,21 +1595,21 @@ onMounted(() => {
             </div>
 
             <div class="space-y-1.5">
-              <label class="block font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider text-[11px]">
+              <label class="block font-semibold text-slate-700 dark:text-slate-300 uppercase tracking-wider text-[11px]">
                 Target Produk / Kategori
               </label>
               <input
                 v-model="requestForm.target_product"
                 type="text"
                 placeholder="misal: Baja Ringan SNI, Genteng Metal Pasir, dll"
-                class="w-full bg-slate-50 dark:bg-slate-800 px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-xs focus:ring-1 focus:ring-red-500 font-medium placeholder:text-slate-400"
+                class="w-full bg-slate-50 dark:bg-slate-800 px-3.5 py-2.5 rounded-lg border border-slate-200 dark:border-slate-700 text-xs focus:ring-1 focus:ring-red-500 font-medium placeholder:text-slate-400"
               />
             </div>
           </div>
 
           <!-- Row 2: Topik / Judul Kebutuhan -->
           <div class="space-y-1.5">
-            <label class="block font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider text-[11px]">
+            <label class="block font-semibold text-slate-700 dark:text-slate-300 uppercase tracking-wider text-[11px]">
               Topik / Judul Kebutuhan Konten <span class="text-red-500">*</span>
             </label>
             <input
@@ -1617,20 +1617,20 @@ onMounted(() => {
               type="text"
               required
               placeholder="contoh: Video Tutorial Pemasangan Baja Ringan untuk Pemula"
-              class="w-full bg-slate-50 dark:bg-slate-800 px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-xs focus:ring-1 focus:ring-red-500 font-medium placeholder:text-slate-400"
+              class="w-full bg-slate-50 dark:bg-slate-800 px-3.5 py-2.5 rounded-lg border border-slate-200 dark:border-slate-700 text-xs focus:ring-1 focus:ring-red-500 font-medium placeholder:text-slate-400"
             />
           </div>
 
           <!-- Row 3: Tujuan Konten & Prioritas -->
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div class="space-y-1.5">
-              <label class="block font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider text-[11px]">
+              <label class="block font-semibold text-slate-700 dark:text-slate-300 uppercase tracking-wider text-[11px]">
                 Tujuan / Objective Konten <span class="text-red-500">*</span>
               </label>
               <select
                 v-model="requestForm.objective"
                 required
-                class="w-full bg-slate-50 dark:bg-slate-800 px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-xs focus:ring-1 focus:ring-red-500 font-medium"
+                class="w-full bg-slate-50 dark:bg-slate-800 px-3.5 py-2.5 rounded-lg border border-slate-200 dark:border-slate-700 text-xs focus:ring-1 focus:ring-red-500 font-medium"
               >
                 <option value="Edukasi Produk">Edukasi Produk &amp; Teknis</option>
                 <option value="Promosi & Penjualan">Promosi Produk &amp; Promo Spesial</option>
@@ -1642,12 +1642,12 @@ onMounted(() => {
             </div>
 
             <div class="space-y-1.5">
-              <label class="block font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider text-[11px]">
+              <label class="block font-semibold text-slate-700 dark:text-slate-300 uppercase tracking-wider text-[11px]">
                 Tingkat Urgensi (Prioritas)
               </label>
               <select
                 v-model="requestForm.priority"
-                class="w-full bg-slate-50 dark:bg-slate-800 px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-xs focus:ring-1 focus:ring-red-500 font-medium"
+                class="w-full bg-slate-50 dark:bg-slate-800 px-3.5 py-2.5 rounded-lg border border-slate-200 dark:border-slate-700 text-xs focus:ring-1 focus:ring-red-500 font-medium"
               >
                 <option value="low">Low (Jadwal Santai)</option>
                 <option value="normal">Normal (Sesuai Antrean Standar)</option>
@@ -1660,13 +1660,13 @@ onMounted(() => {
           <!-- Row 4: Platform, Format, & Deadline -->
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <div class="space-y-1.5">
-              <label class="block font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider text-[11px]">
+              <label class="block font-semibold text-slate-700 dark:text-slate-300 uppercase tracking-wider text-[11px]">
                 Platform Harapan <span class="text-red-500">*</span>
               </label>
               <select
                 v-model="requestForm.platform"
                 required
-                class="w-full bg-slate-50 dark:bg-slate-800 px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-xs focus:ring-1 focus:ring-red-500 font-medium"
+                class="w-full bg-slate-50 dark:bg-slate-800 px-3.5 py-2.5 rounded-lg border border-slate-200 dark:border-slate-700 text-xs focus:ring-1 focus:ring-red-500 font-medium"
               >
                 <option value="instagram">Instagram</option>
                 <option value="tiktok">TikTok</option>
@@ -1675,13 +1675,13 @@ onMounted(() => {
             </div>
 
             <div class="space-y-1.5">
-              <label class="block font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider text-[11px]">
+              <label class="block font-semibold text-slate-700 dark:text-slate-300 uppercase tracking-wider text-[11px]">
                 Format Harapan <span class="text-red-500">*</span>
               </label>
               <select
                 v-model="requestForm.format"
                 required
-                class="w-full bg-slate-50 dark:bg-slate-800 px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-xs focus:ring-1 focus:ring-red-500 font-medium"
+                class="w-full bg-slate-50 dark:bg-slate-800 px-3.5 py-2.5 rounded-lg border border-slate-200 dark:border-slate-700 text-xs focus:ring-1 focus:ring-red-500 font-medium"
               >
                 <option value="Reels / Video Vertikal">Reels / Video Vertikal (9:16)</option>
                 <option value="Feed Carousel / Edukasi Multi-slide">Feed Carousel / Infografis</option>
@@ -1692,21 +1692,21 @@ onMounted(() => {
             </div>
 
             <div class="space-y-1.5">
-              <label class="block font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider text-[11px]">
+              <label class="block font-semibold text-slate-700 dark:text-slate-300 uppercase tracking-wider text-[11px]">
                 Tenggat Waktu Selesai <span class="text-red-500">*</span>
               </label>
               <input
                 v-model="requestForm.deadline_at"
                 type="date"
                 required
-                class="w-full bg-slate-50 dark:bg-slate-800 px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-xs focus:ring-1 focus:ring-red-500 font-medium"
+                class="w-full bg-slate-50 dark:bg-slate-800 px-3.5 py-2 rounded-lg border border-slate-200 dark:border-slate-700 text-xs focus:ring-1 focus:ring-red-500 font-medium"
               />
             </div>
           </div>
 
           <!-- Row 5: Rincian Brief & Poin Penting -->
           <div class="space-y-1.5">
-            <label class="block font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider text-[11px]">
+            <label class="block font-semibold text-slate-700 dark:text-slate-300 uppercase tracking-wider text-[11px]">
               Rincian Brief &amp; Poin Pesan Wajib <span class="text-red-500">*</span>
             </label>
             <textarea
@@ -1714,20 +1714,20 @@ onMounted(() => {
               rows="4"
               required
               placeholder="Jelaskan kebutuhan konten Anda secara detail: konsep, poin penting yang harus disebutkan, nomor kontak/Call To Action, nama cabang, atau arahan visual..."
-              class="w-full bg-slate-50 dark:bg-slate-800 p-3 rounded-xl border border-slate-200 dark:border-slate-700 text-xs focus:ring-1 focus:ring-red-500 placeholder:text-slate-400 font-sans"
+              class="w-full bg-slate-50 dark:bg-slate-800 p-3 rounded-lg border border-slate-200 dark:border-slate-700 text-xs focus:ring-1 focus:ring-red-500 placeholder:text-slate-400 font-sans"
             ></textarea>
           </div>
 
           <!-- Row 6: Tautan Materi Mentah / Referensi (Multi URL) -->
           <div class="space-y-2">
             <div class="flex items-center justify-between">
-              <label class="block font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider text-[11px]">
+              <label class="block font-semibold text-slate-700 dark:text-slate-300 uppercase tracking-wider text-[11px]">
                 Tautan Materi Mentah / Google Drive / Referensi Video
               </label>
               <button
                 type="button"
                 @click="addReferenceField"
-                class="inline-flex items-center space-x-1 text-[11px] font-bold text-rose-600 hover:text-rose-700 cursor-pointer"
+                class="inline-flex items-center space-x-1 text-[11px] font-semibold text-rose-600 hover:text-rose-700 cursor-pointer"
               >
                 <Plus class="w-3.5 h-3.5" />
                 <span>Tambah Link</span>
@@ -1741,7 +1741,7 @@ onMounted(() => {
                   v-model="requestForm.references[rIdx]"
                   type="url"
                   placeholder="https://drive.google.com/... atau https://..."
-                  class="w-full bg-slate-50 dark:bg-slate-800 text-xs pl-8 pr-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 focus:ring-1 focus:ring-red-500 placeholder:text-slate-400"
+                  class="w-full bg-slate-50 dark:bg-slate-800 text-xs pl-8 pr-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 focus:ring-1 focus:ring-red-500 placeholder:text-slate-400"
                 />
               </div>
               <button
@@ -1763,14 +1763,14 @@ onMounted(() => {
             <button
               type="button"
               @click="showCreateModal = false"
-              class="px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition cursor-pointer"
+              class="px-4 py-2 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition cursor-pointer"
             >
               Batal
             </button>
             <button
               type="submit"
               :disabled="createLoading"
-              class="inline-flex items-center space-x-2 bg-red-600 hover:bg-red-700 text-white px-5 py-2.5 rounded-xl text-xs font-bold shadow-xs transition-colors cursor-pointer disabled:opacity-50"
+              class="inline-flex items-center space-x-2 bg-red-600 hover:bg-red-700 text-white px-5 py-2.5 rounded-lg text-xs font-semibold shadow-xs transition-colors cursor-pointer disabled:opacity-50"
             >
               <Loader2 v-if="createLoading" class="w-4 h-4 animate-spin" />
               <span>{{ createLoading ? 'Mengirim Pengajuan...' : 'Kirim Pengajuan Konten' }}</span>
@@ -1784,15 +1784,15 @@ onMounted(() => {
     <!-- 4. MODAL STATUS CHANGE & REVISION NOTE -->
     <!-- ============================================================= -->
     <div v-if="showStatusModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs">
-      <div class="bg-white dark:bg-slate-900 w-full max-w-md rounded-xl border border-slate-200 dark:border-slate-800 shadow-xl p-6 space-y-4">
-        <h2 class="text-sm font-bold text-slate-900 dark:text-white">
+      <div class="bg-white dark:bg-slate-900 w-full max-w-md rounded-lg border border-slate-200 dark:border-slate-800 shadow-xl p-6 space-y-4">
+        <h2 class="text-sm font-semibold text-slate-900 dark:text-white">
           Ubah Status Menjadi: <span class="capitalize text-rose-600">{{ targetStatus.replace('_', ' ') }}</span>
         </h2>
         <p class="text-xs text-slate-500">
           Konten: <strong>{{ selectedRequest?.title }}</strong>
         </p>
 
-        <div v-if="statusError" class="p-3 rounded-xl bg-rose-50 text-rose-700 border border-rose-200 text-xs">
+        <div v-if="statusError" class="p-3 rounded-lg bg-rose-50 text-rose-700 border border-rose-200 text-xs">
           {{ statusError }}
         </div>
 
@@ -1804,16 +1804,16 @@ onMounted(() => {
             v-model="statusNote"
             rows="3"
             placeholder="Tuliskan catatan revisi atau instruksi pengerjaan..."
-            class="w-full bg-slate-50 dark:bg-slate-800 p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-xs focus:outline-hidden"
+            class="w-full bg-slate-50 dark:bg-slate-800 p-2.5 rounded-lg border border-slate-200 dark:border-slate-700 text-xs focus:outline-hidden"
           ></textarea>
         </div>
 
         <div class="flex justify-end space-x-2 pt-2">
-          <button @click="showStatusModal = false" class="px-4 py-2 rounded-xl text-xs font-semibold text-slate-600">Batal</button>
+          <button @click="showStatusModal = false" class="px-4 py-2 rounded-lg text-xs font-semibold text-slate-600">Batal</button>
           <button
             @click="submitStatusChange"
             :disabled="statusSubmitting"
-            class="bg-[#E30613] hover:bg-red-700 text-white px-5 py-2 rounded-xl text-xs font-semibold transition"
+            class="bg-[#C8102E] hover:bg-red-700 text-white px-5 py-2 rounded-lg text-xs font-semibold transition"
           >
             {{ statusSubmitting ? 'Memproses...' : 'Konfirmasi Ubah Status' }}
           </button>
@@ -1825,8 +1825,8 @@ onMounted(() => {
     <!-- 5. MODAL UPLOAD HASIL PRODUKSI -->
     <!-- ============================================================= -->
     <div v-if="showUploadModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs">
-      <div class="bg-white dark:bg-slate-900 w-full max-w-lg rounded-xl border border-slate-200 dark:border-slate-800 shadow-xl p-6 space-y-4">
-        <h2 class="text-sm font-bold text-slate-900 dark:text-white flex items-center space-x-2">
+      <div class="bg-white dark:bg-slate-900 w-full max-w-lg rounded-lg border border-slate-200 dark:border-slate-800 shadow-xl p-6 space-y-4">
+        <h2 class="text-sm font-semibold text-slate-900 dark:text-white flex items-center space-x-2">
           <Upload class="w-4 h-4 text-rose-600" />
           <span>Upload Hasil Karya / File Produksi</span>
         </h2>
@@ -1841,11 +1841,11 @@ onMounted(() => {
               v-model="uploadLink"
               type="url"
               placeholder="https://drive.google.com/drive/folders/..."
-              class="w-full bg-slate-50 dark:bg-slate-800 p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-xs"
+              class="w-full bg-slate-50 dark:bg-slate-800 p-2.5 rounded-lg border border-slate-200 dark:border-slate-700 text-xs"
             />
           </div>
 
-          <div class="text-center font-bold text-slate-400 py-1">— ATAU —</div>
+          <div class="text-center font-semibold text-slate-400 py-1">— ATAU —</div>
 
           <div>
             <label class="block font-semibold mb-1 text-slate-700 dark:text-slate-300">Unggah Berkas Langsung (Video/Gambar max 50MB)</label>
@@ -1853,17 +1853,17 @@ onMounted(() => {
               type="file"
               @change="handleFileChange"
               accept="video/*,image/*,.pdf,.zip"
-              class="w-full bg-slate-50 dark:bg-slate-800 p-2 rounded-xl border border-slate-200 dark:border-slate-700 text-xs"
+              class="w-full bg-slate-50 dark:bg-slate-800 p-2 rounded-lg border border-slate-200 dark:border-slate-700 text-xs"
             />
           </div>
         </div>
 
         <div class="flex justify-end space-x-2 pt-3">
-          <button @click="showUploadModal = false" class="px-4 py-2 rounded-xl text-xs font-semibold text-slate-600">Batal</button>
+          <button @click="showUploadModal = false" class="px-4 py-2 rounded-lg text-xs font-semibold text-slate-600">Batal</button>
           <button
             @click="submitUploadResult"
             :disabled="uploadSubmitting"
-            class="bg-[#E30613] hover:bg-red-700 text-white px-5 py-2 rounded-xl text-xs font-semibold transition"
+            class="bg-[#C8102E] hover:bg-red-700 text-white px-5 py-2 rounded-lg text-xs font-semibold transition"
           >
             {{ uploadSubmitting ? 'Mengunggah...' : 'Simpan Hasil Produksi' }}
           </button>
@@ -1873,10 +1873,10 @@ onMounted(() => {
 
     <!-- Modal Kelola Tim Produksi (PIC) -->
     <div v-if="showTeamModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs">
-      <div class="bg-white dark:bg-slate-900 w-full max-w-xl rounded-xl border border-slate-200 dark:border-slate-800 shadow-xl p-6 space-y-5">
+      <div class="bg-white dark:bg-slate-900 w-full max-w-xl rounded-lg border border-slate-200 dark:border-slate-800 shadow-xl p-6 space-y-5">
         <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
           <div>
-            <h2 class="text-sm font-bold text-slate-900 dark:text-white flex items-center space-x-2">
+            <h2 class="text-sm font-semibold text-slate-900 dark:text-white flex items-center space-x-2">
               <Users class="w-4 h-4 text-rose-500" />
               <span>Kelola Tim Produksi &amp; PIC</span>
             </h2>
@@ -1890,16 +1890,16 @@ onMounted(() => {
         </div>
 
         <!-- Alert Error / Success -->
-        <div v-if="teamError" class="p-3 rounded-xl bg-rose-50 dark:bg-rose-950/40 text-rose-700 dark:text-rose-300 border border-rose-200 text-xs">
+        <div v-if="teamError" class="p-3 rounded-lg bg-rose-50 dark:bg-rose-950/40 text-rose-700 dark:text-rose-300 border border-rose-200 text-xs">
           {{ teamError }}
         </div>
-        <div v-if="teamSuccess" class="p-3 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 border border-emerald-200 text-xs">
+        <div v-if="teamSuccess" class="p-3 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 border border-emerald-200 text-xs">
           {{ teamSuccess }}
         </div>
 
         <!-- Form Tambah PIC Baru -->
-        <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700 space-y-3">
-          <div class="text-xs font-bold text-slate-800 dark:text-slate-200 flex items-center space-x-1.5">
+        <div class="p-4 rounded-lg bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700 space-y-3">
+          <div class="text-xs font-semibold text-slate-800 dark:text-slate-200 flex items-center space-x-1.5">
             <UserPlus class="w-3.5 h-3.5 text-rose-500" />
             <span>Tambah Anggota PIC Baru</span>
           </div>
@@ -1912,7 +1912,7 @@ onMounted(() => {
                   v-model="newPicForm.name"
                   type="text"
                   placeholder="Mis. Rian (Editor Video)"
-                  class="w-full bg-white dark:bg-slate-900 px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-xs focus:outline-hidden focus:border-rose-500"
+                  class="w-full bg-white dark:bg-slate-900 px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 text-xs focus:outline-hidden focus:border-rose-500"
                   required
                 />
               </div>
@@ -1923,7 +1923,7 @@ onMounted(() => {
                   v-model="newPicForm.username"
                   type="text"
                   placeholder="Mis. rian_editor"
-                  class="w-full bg-white dark:bg-slate-900 px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-xs focus:outline-hidden focus:border-rose-500"
+                  class="w-full bg-white dark:bg-slate-900 px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 text-xs focus:outline-hidden focus:border-rose-500"
                 />
               </div>
 
@@ -1933,7 +1933,7 @@ onMounted(() => {
                   v-model="newPicForm.email"
                   type="email"
                   placeholder="Mis. rian@kencana.id"
-                  class="w-full bg-white dark:bg-slate-900 px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-xs focus:outline-hidden focus:border-rose-500"
+                  class="w-full bg-white dark:bg-slate-900 px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 text-xs focus:outline-hidden focus:border-rose-500"
                 />
               </div>
 
@@ -1943,7 +1943,7 @@ onMounted(() => {
                   v-model="newPicForm.password"
                   type="text"
                   placeholder="Default: password123"
-                  class="w-full bg-white dark:bg-slate-900 px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-xs focus:outline-hidden focus:border-rose-500"
+                  class="w-full bg-white dark:bg-slate-900 px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 text-xs focus:outline-hidden focus:border-rose-500"
                 />
               </div>
             </div>
@@ -1952,7 +1952,7 @@ onMounted(() => {
               <button
                 type="submit"
                 :disabled="teamSubmitting"
-                class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-semibold text-xs transition flex items-center space-x-1.5 shadow-xs"
+                class="px-4 py-2 rounded-lg bg-rose-600 hover:bg-rose-700 text-white font-semibold text-xs transition flex items-center space-x-1.5 shadow-xs"
               >
                 <Loader2 v-if="teamSubmitting" class="w-3.5 h-3.5 animate-spin" />
                 <UserPlus v-else class="w-3.5 h-3.5" />
@@ -1964,7 +1964,7 @@ onMounted(() => {
 
         <!-- Daftar Anggota Tim Produksi Aktif -->
         <div class="space-y-2">
-          <div class="text-xs font-bold text-slate-800 dark:text-slate-200 flex items-center justify-between">
+          <div class="text-xs font-semibold text-slate-800 dark:text-slate-200 flex items-center justify-between">
             <span>Daftar Anggota Tim PIC Saat Ini ({{ productionTeam.length }})</span>
             <span v-if="teamLoading" class="text-[11px] text-slate-400 font-normal flex items-center space-x-1">
               <Loader2 class="w-3 h-3 animate-spin" />
@@ -1976,10 +1976,10 @@ onMounted(() => {
             <div
               v-for="member in productionTeam"
               :key="member.id"
-              class="flex items-center justify-between p-2.5 rounded-xl border border-slate-100 dark:border-slate-800 hover:border-slate-200 dark:hover:border-slate-700 bg-white dark:bg-slate-800/80 transition"
+              class="flex items-center justify-between p-2.5 rounded-lg border border-slate-100 dark:border-slate-800 hover:border-slate-200 dark:hover:border-slate-700 bg-white dark:bg-slate-800/80 transition"
             >
               <div class="flex items-center space-x-2.5 min-w-0">
-                <div class="w-7 h-7 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 flex items-center justify-center font-bold text-xs shrink-0">
+                <div class="w-7 h-7 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 flex items-center justify-center font-semibold text-xs shrink-0">
                   {{ member.name.charAt(0).toUpperCase() }}
                 </div>
                 <div class="min-w-0">
@@ -2021,7 +2021,7 @@ onMounted(() => {
           <button
             type="button"
             @click="showTeamModal = false"
-            class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-semibold text-xs transition"
+            class="px-4 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-semibold text-xs transition"
           >
             Selesai
           </button>
@@ -2043,10 +2043,10 @@ onMounted(() => {
           <div class="flex items-start justify-between pb-4 border-b border-slate-100 dark:border-slate-800 gap-3">
             <div>
               <div class="flex flex-wrap items-center gap-2 mb-1.5">
-                <span v-if="selectedRequest.division" class="text-[10px] font-bold px-2 py-0.5 rounded-md bg-rose-50 text-rose-700 dark:bg-rose-950/40 dark:text-rose-300 border border-rose-200/60 dark:border-rose-900/60">
+                <span v-if="selectedRequest.division" class="text-[10px] font-semibold px-2 py-0.5 rounded-md bg-rose-50 text-rose-700 dark:bg-rose-950/40 dark:text-rose-300 border border-rose-200/60 dark:border-rose-900/60">
                   Divisi: {{ selectedRequest.division }}
                 </span>
-                <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-md border" :class="getPlatformBadge(selectedRequest.platform).class">
+                <span class="text-[10px] font-semibold uppercase px-2 py-0.5 rounded-md border" :class="getPlatformBadge(selectedRequest.platform).class">
                   {{ selectedRequest.platform }}
                 </span>
                 <span
@@ -2059,11 +2059,11 @@ onMounted(() => {
                 <span class="text-[10px] font-medium bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 px-2 py-0.5 rounded-md">
                   {{ selectedRequest.format }}
                 </span>
-                <span v-if="selectedRequest.priority && selectedRequest.priority !== 'normal'" class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-md border" :class="getPriorityBadge(selectedRequest.priority).color">
+                <span v-if="selectedRequest.priority && selectedRequest.priority !== 'normal'" class="text-[10px] font-semibold uppercase px-2 py-0.5 rounded-md border" :class="getPriorityBadge(selectedRequest.priority).color">
                   Prioritas {{ selectedRequest.priority }}
                 </span>
               </div>
-              <h2 class="text-base font-bold text-slate-900 dark:text-white leading-snug">
+              <h2 class="text-base font-semibold text-slate-900 dark:text-white leading-snug">
                 {{ selectedRequest.title }}
               </h2>
             </div>
@@ -2077,14 +2077,14 @@ onMounted(() => {
           </div>
 
           <!-- Workflow Status Banner & Status Dropdown inside Detail -->
-          <div class="p-4 rounded-xl border flex flex-col sm:flex-row sm:items-center justify-between gap-3" :class="isOverdue(selectedRequest) ? 'bg-red-50/50 dark:bg-red-950/20 border-red-200 dark:border-red-800/80' : 'bg-slate-50/70 dark:bg-slate-800/50 border-slate-200/80 dark:border-slate-700/80'">
+          <div class="p-4 rounded-lg border flex flex-col sm:flex-row sm:items-center justify-between gap-3" :class="isOverdue(selectedRequest) ? 'bg-red-50/50 dark:bg-red-950/20 border-red-200 dark:border-red-800/80' : 'bg-slate-50/70 dark:bg-slate-800/50 border-slate-200/80 dark:border-slate-700/80'">
             <div>
               <div class="text-[11px] font-medium text-slate-500 dark:text-slate-400">Status Workflow Saat Ini:</div>
               <div class="flex items-center space-x-2 mt-1">
                 <!-- Status Badge untuk Pemohon Divisi -->
                 <span
                   v-if="authStore.isContentRequester"
-                  class="text-xs font-bold py-1.5 px-3 rounded-lg border shadow-2xs inline-block"
+                  class="text-xs font-semibold py-1.5 px-3 rounded-lg border shadow-2xs inline-block"
                   :class="getStatusBadge(selectedRequest.status).color"
                 >
                   {{ getStatusBadge(selectedRequest.status).text }}
@@ -2096,7 +2096,7 @@ onMounted(() => {
                     :value="selectedRequest.status"
                     @change="handleStatusDropdownChange(selectedRequest, $event)"
                     :disabled="selectedRequest.updatingStatus"
-                    class="text-xs font-bold py-1.5 pl-3 pr-7 rounded-lg border cursor-pointer focus:outline-hidden transition-all appearance-none"
+                    class="text-xs font-semibold py-1.5 pl-3 pr-7 rounded-lg border cursor-pointer focus:outline-hidden transition-all appearance-none"
                     :class="[
                       getStatusBadge(selectedRequest.status).color,
                       selectedRequest.updatingStatus ? 'opacity-50 cursor-wait' : 'hover:brightness-95 shadow-2xs'
@@ -2114,7 +2114,7 @@ onMounted(() => {
                   <ChevronDown class="w-3.5 h-3.5 absolute right-2 pointer-events-none opacity-60" />
                 </div>
 
-                <span v-if="isOverdue(selectedRequest)" class="text-[10px] font-bold px-2 py-0.5 rounded bg-red-600 text-white">
+                <span v-if="isOverdue(selectedRequest)" class="text-[10px] font-semibold px-2 py-0.5 rounded bg-red-600 text-white">
                   LEWAT DEADLINE
                 </span>
               </div>
@@ -2127,7 +2127,7 @@ onMounted(() => {
                 <button
                   type="button"
                   @click="openStatusChange(selectedRequest, 'revisi')"
-                  class="inline-flex items-center space-x-1 px-3 py-1.5 rounded-xl border border-amber-300 bg-amber-50 hover:bg-amber-100 text-amber-800 font-bold text-xs transition cursor-pointer"
+                  class="inline-flex items-center space-x-1 px-3 py-1.5 rounded-lg border border-amber-300 bg-amber-50 hover:bg-amber-100 text-amber-800 font-semibold text-xs transition cursor-pointer"
                 >
                   <RotateCcw class="w-3.5 h-3.5 text-amber-600" />
                   <span>Minta Revisi Draft</span>
@@ -2135,7 +2135,7 @@ onMounted(() => {
                 <button
                   type="button"
                   @click="openStatusChange(selectedRequest, 'ready_to_post')"
-                  class="inline-flex items-center space-x-1 px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow-xs transition cursor-pointer"
+                  class="inline-flex items-center space-x-1 px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-xs shadow-xs transition cursor-pointer"
                 >
                   <CheckCircle2 class="w-3.5 h-3.5 text-white" />
                   <span>Setujui Draft (ACC)</span>
@@ -2146,7 +2146,7 @@ onMounted(() => {
               <button
                 v-if="!authStore.isContentRequester"
                 @click="openUploadResult(selectedRequest)"
-                class="inline-flex items-center space-x-1 px-3 py-1.5 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:bg-slate-100 text-slate-700 dark:text-slate-200 font-semibold text-xs transition cursor-pointer"
+                class="inline-flex items-center space-x-1 px-3 py-1.5 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:bg-slate-100 text-slate-700 dark:text-slate-200 font-semibold text-xs transition cursor-pointer"
               >
                 <Upload class="w-3.5 h-3.5 text-slate-500" />
                 <span>Upload File Hasil</span>
@@ -2156,8 +2156,8 @@ onMounted(() => {
 
           <!-- Metadata 4-Box Grid -->
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
-            <div class="p-3 bg-slate-50/70 dark:bg-slate-800/40 rounded-xl border border-slate-100 dark:border-slate-800">
-              <div class="text-[10px] uppercase font-bold text-slate-400 mb-0.5">PIC (Assignee)</div>
+            <div class="p-3 bg-slate-50/70 dark:bg-slate-800/40 rounded-lg border border-slate-100 dark:border-slate-800">
+              <div class="text-[10px] uppercase font-semibold text-slate-400 mb-0.5">PIC (Assignee)</div>
               <select
                 :value="selectedRequest.assigned_to || ''"
                 @change="handlePicChange(selectedRequest, $event)"
@@ -2170,22 +2170,22 @@ onMounted(() => {
               </select>
             </div>
 
-            <div class="p-3 bg-slate-50/70 dark:bg-slate-800/40 rounded-xl border border-slate-100 dark:border-slate-800">
-              <div class="text-[10px] uppercase font-bold text-slate-400 mb-0.5">Deadline</div>
-              <div class="font-semibold" :class="isOverdue(selectedRequest) ? 'text-rose-600 font-bold' : 'text-slate-800 dark:text-slate-200'">
+            <div class="p-3 bg-slate-50/70 dark:bg-slate-800/40 rounded-lg border border-slate-100 dark:border-slate-800">
+              <div class="text-[10px] uppercase font-semibold text-slate-400 mb-0.5">Deadline</div>
+              <div class="font-semibold" :class="isOverdue(selectedRequest) ? 'text-rose-600 font-semibold' : 'text-slate-800 dark:text-slate-200'">
                 {{ formatDate(selectedRequest.deadline_at) }}
               </div>
             </div>
 
-            <div class="p-3 bg-slate-50/70 dark:bg-slate-800/40 rounded-xl border border-slate-100 dark:border-slate-800">
-              <div class="text-[10px] uppercase font-bold text-slate-400 mb-0.5">Produk Target</div>
+            <div class="p-3 bg-slate-50/70 dark:bg-slate-800/40 rounded-lg border border-slate-100 dark:border-slate-800">
+              <div class="text-[10px] uppercase font-semibold text-slate-400 mb-0.5">Produk Target</div>
               <div class="font-semibold text-slate-800 dark:text-slate-200 truncate" :title="selectedRequest.target_product">
                 {{ selectedRequest.target_product || '-' }}
               </div>
             </div>
 
-            <div class="p-3 bg-slate-50/70 dark:bg-slate-800/40 rounded-xl border border-slate-100 dark:border-slate-800">
-              <div class="text-[10px] uppercase font-bold text-slate-400 mb-0.5">Rencana Tayang</div>
+            <div class="p-3 bg-slate-50/70 dark:bg-slate-800/40 rounded-lg border border-slate-100 dark:border-slate-800">
+              <div class="text-[10px] uppercase font-semibold text-slate-400 mb-0.5">Rencana Tayang</div>
               <div class="font-semibold text-slate-800 dark:text-slate-200">
                 {{ formatDate(selectedRequest.planned_post_at) }}
               </div>
@@ -2196,56 +2196,56 @@ onMounted(() => {
           <div class="space-y-4 text-xs">
             <!-- Objective / Sasaran -->
             <div v-if="selectedRequest.objective">
-              <h3 class="font-bold text-slate-900 dark:text-white mb-1.5 flex items-center space-x-1.5">
+              <h3 class="font-semibold text-slate-900 dark:text-white mb-1.5 flex items-center space-x-1.5">
                 <Sparkles class="w-4 h-4 text-amber-500" />
                 <span>Sasaran / Objektif Konten</span>
               </h3>
-              <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 text-slate-700 dark:text-slate-300 border border-slate-100 dark:border-slate-800 leading-relaxed">
+              <div class="p-3 rounded-lg bg-slate-50 dark:bg-slate-800/70 text-slate-700 dark:text-slate-300 border border-slate-100 dark:border-slate-800 leading-relaxed">
                 {{ selectedRequest.objective }}
               </div>
             </div>
 
             <!-- Headline / Subheadline if any -->
             <div v-if="selectedRequest.headline || selectedRequest.subheadline" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <div v-if="selectedRequest.headline" class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-100 dark:border-slate-800">
-                <span class="text-[10px] font-bold text-slate-400 uppercase">Headline Visual</span>
-                <p class="font-bold text-slate-900 dark:text-white mt-0.5">{{ selectedRequest.headline }}</p>
+              <div v-if="selectedRequest.headline" class="p-3 rounded-lg bg-slate-50 dark:bg-slate-800/70 border border-slate-100 dark:border-slate-800">
+                <span class="text-[10px] font-semibold text-slate-400 uppercase">Headline Visual</span>
+                <p class="font-semibold text-slate-900 dark:text-white mt-0.5">{{ selectedRequest.headline }}</p>
               </div>
-              <div v-if="selectedRequest.subheadline" class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-100 dark:border-slate-800">
-                <span class="text-[10px] font-bold text-slate-400 uppercase">Subheadline Visual</span>
+              <div v-if="selectedRequest.subheadline" class="p-3 rounded-lg bg-slate-50 dark:bg-slate-800/70 border border-slate-100 dark:border-slate-800">
+                <span class="text-[10px] font-semibold text-slate-400 uppercase">Subheadline Visual</span>
                 <p class="font-medium text-slate-800 dark:text-slate-200 mt-0.5">{{ selectedRequest.subheadline }}</p>
               </div>
             </div>
 
             <!-- Brief Lengkap -->
             <div>
-              <h3 class="font-bold text-slate-900 dark:text-white mb-1.5 flex items-center space-x-1.5">
+              <h3 class="font-semibold text-slate-900 dark:text-white mb-1.5 flex items-center space-x-1.5">
                 <FileText class="w-4 h-4 text-rose-600" />
                 <span>Brief Lengkap</span>
               </h3>
-              <div class="bg-slate-50 dark:bg-slate-800 p-4 rounded-xl text-slate-700 dark:text-slate-200 whitespace-pre-line leading-relaxed border border-slate-200/80 dark:border-slate-700/80 font-mono text-[11px]">
+              <div class="bg-slate-50 dark:bg-slate-800 p-4 rounded-lg text-slate-700 dark:text-slate-200 whitespace-pre-line leading-relaxed border border-slate-200/80 dark:border-slate-700/80 font-mono text-[11px]">
                 {{ selectedRequest.brief }}
               </div>
             </div>
 
             <!-- Draft Caption if any -->
             <div v-if="selectedRequest.caption">
-              <h3 class="font-bold text-slate-900 dark:text-white mb-1.5 flex items-center space-x-1.5">
+              <h3 class="font-semibold text-slate-900 dark:text-white mb-1.5 flex items-center space-x-1.5">
                 <MessageSquare class="w-4 h-4 text-blue-500" />
                 <span>Draf Caption</span>
               </h3>
-              <div class="bg-slate-50 dark:bg-slate-800/70 p-3.5 rounded-xl text-slate-700 dark:text-slate-200 whitespace-pre-line leading-relaxed border border-slate-100 dark:border-slate-800">
+              <div class="bg-slate-50 dark:bg-slate-800/70 p-3.5 rounded-lg text-slate-700 dark:text-slate-200 whitespace-pre-line leading-relaxed border border-slate-100 dark:border-slate-800">
                 {{ selectedRequest.caption }}
               </div>
             </div>
 
             <!-- Hasil Karya / File Upload Link -->
             <div>
-              <h3 class="font-bold text-slate-900 dark:text-white mb-1.5 flex items-center space-x-1.5">
+              <h3 class="font-semibold text-slate-900 dark:text-white mb-1.5 flex items-center space-x-1.5">
                 <Upload class="w-4 h-4 text-teal-600" />
                 <span>Hasil Produksi / File Karya</span>
               </h3>
-              <div v-if="selectedRequest.result_link || selectedRequest.result_file_path" class="p-3.5 rounded-xl bg-teal-50 dark:bg-teal-950/20 border border-teal-200 dark:border-teal-800 text-teal-800 dark:text-teal-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div v-if="selectedRequest.result_link || selectedRequest.result_file_path" class="p-3.5 rounded-lg bg-teal-50 dark:bg-teal-950/20 border border-teal-200 dark:border-teal-800 text-teal-800 dark:text-teal-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div class="flex items-center space-x-2 min-w-0">
                   <CheckCircle2 class="w-4 h-4 text-teal-600 shrink-0" />
                   <span class="font-medium text-xs truncate max-w-sm">
@@ -2258,7 +2258,7 @@ onMounted(() => {
                     type="button"
                     @click="handleDownloadResult(selectedRequest)"
                     :disabled="downloadingId === selectedRequest.id"
-                    class="inline-flex items-center space-x-1 bg-teal-600 hover:bg-teal-700 text-white px-3 py-1.5 rounded-lg font-bold text-xs transition cursor-pointer disabled:opacity-50"
+                    class="inline-flex items-center space-x-1 bg-teal-600 hover:bg-teal-700 text-white px-3 py-1.5 rounded-lg font-semibold text-xs transition cursor-pointer disabled:opacity-50"
                   >
                     <Download class="w-3.5 h-3.5" />
                     <span>{{ downloadingId === selectedRequest.id ? 'Mengunduh...' : 'Unduh File' }}</span>
@@ -2268,7 +2268,7 @@ onMounted(() => {
                     :href="selectedRequest.result_link"
                     target="_blank"
                     rel="noopener noreferrer"
-                    class="inline-flex items-center space-x-1 bg-white dark:bg-slate-800 border border-teal-300 dark:border-teal-700 text-teal-700 dark:text-teal-300 hover:bg-teal-100/60 px-3 py-1.5 rounded-lg font-bold text-xs transition"
+                    class="inline-flex items-center space-x-1 bg-white dark:bg-slate-800 border border-teal-300 dark:border-teal-700 text-teal-700 dark:text-teal-300 hover:bg-teal-100/60 px-3 py-1.5 rounded-lg font-semibold text-xs transition"
                   >
                     <span>Buka Link</span>
                     <ExternalLink class="w-3 h-3" />
@@ -2282,12 +2282,12 @@ onMounted(() => {
                   </button>
                 </div>
               </div>
-              <div v-else class="p-4 rounded-xl border border-dashed border-slate-300 dark:border-slate-700 text-center space-y-2 bg-slate-50/50 dark:bg-slate-800/30">
+              <div v-else class="p-4 rounded-lg border border-dashed border-slate-300 dark:border-slate-700 text-center space-y-2 bg-slate-50/50 dark:bg-slate-800/30">
                 <p class="text-slate-400 text-xs">Belum ada file karya atau link hasil produksi yang diunggah.</p>
                 <button
                   v-if="!authStore.isContentRequester"
                   @click="openUploadResult(selectedRequest)"
-                  class="inline-flex items-center space-x-1.5 px-3 py-1.5 bg-[#E30613] hover:bg-red-700 text-white rounded-xl text-xs font-semibold transition cursor-pointer"
+                  class="inline-flex items-center space-x-1.5 px-3 py-1.5 bg-[#C8102E] hover:bg-red-700 text-white rounded-lg text-xs font-semibold transition cursor-pointer"
                 >
                   <Upload class="w-3.5 h-3.5" />
                   <span>Unggah Hasil Karya</span>
@@ -2297,7 +2297,7 @@ onMounted(() => {
 
             <!-- Link Referensi -->
             <div v-if="selectedRequest.references?.length > 0">
-              <h3 class="font-bold text-slate-900 dark:text-white mb-1.5 flex items-center space-x-1.5">
+              <h3 class="font-semibold text-slate-900 dark:text-white mb-1.5 flex items-center space-x-1.5">
                 <LinkIcon class="w-4 h-4 text-rose-600" />
                 <span>Link Referensi</span>
               </h3>
@@ -2307,7 +2307,7 @@ onMounted(() => {
                   :key="refItem.id"
                   :href="refItem.url"
                   target="_blank"
-                  class="flex items-center space-x-2 text-rose-600 hover:underline bg-rose-50 dark:bg-rose-950/20 p-2.5 rounded-xl font-medium border border-rose-100 dark:border-rose-900/40"
+                  class="flex items-center space-x-2 text-rose-600 hover:underline bg-rose-50 dark:bg-rose-950/20 p-2.5 rounded-lg font-medium border border-rose-100 dark:border-rose-900/40"
                 >
                   <LinkIcon class="w-3.5 h-3.5 shrink-0" />
                   <span class="truncate">{{ refItem.url }}</span>
@@ -2318,7 +2318,7 @@ onMounted(() => {
 
             <!-- Activity Audit Log / Riwayat Status -->
             <div>
-              <h3 class="font-bold text-slate-900 dark:text-white mb-2 flex items-center justify-between">
+              <h3 class="font-semibold text-slate-900 dark:text-white mb-2 flex items-center justify-between">
                 <div class="flex items-center space-x-1.5">
                   <Clock class="w-4 h-4 text-slate-500" />
                   <span>Riwayat Perubahan Status</span>
@@ -2330,10 +2330,10 @@ onMounted(() => {
                 <div
                   v-for="log in selectedRequest.status_logs"
                   :key="log.id"
-                  class="p-3 rounded-xl border border-slate-100 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-800/40 text-[11px]"
+                  class="p-3 rounded-lg border border-slate-100 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-800/40 text-[11px]"
                 >
                   <div class="flex justify-between text-slate-400">
-                    <span class="font-bold text-slate-700 dark:text-slate-300">{{ log.user?.name || 'Sistem' }}</span>
+                    <span class="font-semibold text-slate-700 dark:text-slate-300">{{ log.user?.name || 'Sistem' }}</span>
                     <span>{{ new Date(log.changed_at).toLocaleString('id-ID') }}</span>
                   </div>
                   <div class="mt-1">
@@ -2344,7 +2344,7 @@ onMounted(() => {
                   </div>
                 </div>
               </div>
-              <div v-else class="text-slate-400 text-xs italic p-3 bg-slate-50 dark:bg-slate-800/40 rounded-xl border border-slate-100 dark:border-slate-800">
+              <div v-else class="text-slate-400 text-xs italic p-3 bg-slate-50 dark:bg-slate-800/40 rounded-lg border border-slate-100 dark:border-slate-800">
                 Belum ada riwayat perubahan status.
               </div>
             </div>
@@ -2355,7 +2355,7 @@ onMounted(() => {
         <div class="pt-4 border-t border-slate-100 dark:border-slate-800 flex justify-end">
           <button
             @click="showDetailDrawer = false"
-            class="px-5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-semibold text-xs transition"
+            class="px-5 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-semibold text-xs transition"
           >
             Tutup
           </button>

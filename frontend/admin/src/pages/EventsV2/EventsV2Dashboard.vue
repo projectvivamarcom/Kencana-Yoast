@@ -383,7 +383,7 @@ function resetDrilldown() {
               @click="drillArea = drillArea === row.area ? '' : row.area; drillBranch = ''"
               class="p-3.5 rounded-md border transition-colors cursor-pointer"
               :class="drillArea === row.area
-                ? 'border-[#E30613] bg-slate-50 dark:bg-slate-800'
+                ? 'border-[#C8102E] bg-slate-50 dark:bg-slate-800'
                 : 'border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800/40'"
             >
               <div class="flex items-center justify-between gap-2">
@@ -436,7 +436,7 @@ function resetDrilldown() {
               @click="statusFilter = statusFilter === item.status ? '' : item.status"
               class="p-3 rounded-md border text-left transition-colors cursor-pointer"
               :class="statusFilter === item.status
-                ? 'border-[#E30613] bg-slate-50 dark:bg-slate-800'
+                ? 'border-[#C8102E] bg-slate-50 dark:bg-slate-800'
                 : 'border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800/40'"
             >
               <CorpStatusBadge :label="item.status" :variant="item.variant" />
@@ -682,7 +682,7 @@ function resetDrilldown() {
             <template #body="{ data }">
               <button
                 @click.stop="drillArea = data.area; drillBranch = data.branchName"
-                class="font-medium text-slate-800 dark:text-slate-200 hover:text-[#E30613] cursor-pointer text-left"
+                class="font-medium text-slate-800 dark:text-slate-200 hover:text-[#C8102E] cursor-pointer text-left"
               >
                 {{ data.branchName }}
               </button>

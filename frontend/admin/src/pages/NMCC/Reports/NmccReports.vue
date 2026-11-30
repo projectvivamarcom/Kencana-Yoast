@@ -128,7 +128,7 @@ function flattenObject(obj: any, prefix = ''): Record<string, any> {
         <button
           @click="handleExportExcel"
           :disabled="!rawData || loading"
-          class="flex items-center gap-1.5 px-3.5 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg font-bold text-xs shadow-xs transition-colors disabled:opacity-50 cursor-pointer"
+          class="flex items-center gap-1.5 px-3.5 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg font-semibold text-xs shadow-xs transition-colors disabled:opacity-50 cursor-pointer"
         >
           <Download class="w-4 h-4" />
           <span>Export ke Excel (.xlsx)</span>
@@ -146,13 +146,13 @@ function flattenObject(obj: any, prefix = ''): Record<string, any> {
     </PageHeader>
 
     <!-- Filter & Report Selection Bar -->
-    <div class="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs space-y-4">
+    <div class="bg-white dark:bg-slate-900 p-4 rounded-lg border border-slate-200/90 dark:border-slate-800 shadow-xs space-y-4">
       <div>
         <label class="block text-[11px] font-semibold text-slate-400 uppercase tracking-wider mb-1.5">PILIH JENIS LAPORAN EKSEKUTIF</label>
         <select
           v-model="selectedReport"
           @change="generateReport"
-          class="w-full px-3.5 py-2 text-xs rounded-xl border border-slate-200 bg-slate-50 text-slate-900 font-semibold cursor-pointer focus:outline-none focus:ring-1 focus:ring-red-600 transition"
+          class="w-full px-3.5 py-2 text-xs rounded-lg border border-slate-200 bg-slate-50 text-slate-900 font-semibold cursor-pointer focus:outline-none focus:ring-1 focus:ring-red-600 transition"
         >
           <option v-for="r in reportTypes" :key="r.id" :value="r.id">
             {{ r.name }}
@@ -188,7 +188,7 @@ function flattenObject(obj: any, prefix = ''): Record<string, any> {
 
           <button
             @click="generateReport"
-            class="px-3.5 py-1.5 text-xs font-bold text-white bg-red-600 hover:bg-red-700 rounded-lg transition-colors cursor-pointer shadow-xs"
+            class="px-3.5 py-1.5 text-xs font-semibold text-white bg-red-600 hover:bg-red-700 rounded-lg transition-colors cursor-pointer shadow-xs"
           >
             Tampilkan Data
           </button>
@@ -204,14 +204,14 @@ function flattenObject(obj: any, prefix = ''): Record<string, any> {
     </div>
 
     <!-- Preview Table Data -->
-    <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 overflow-hidden shadow-xs">
+    <div class="bg-white dark:bg-slate-900 rounded-lg border border-slate-200/90 dark:border-slate-800 overflow-hidden shadow-xs">
       <div class="p-4 border-b border-slate-100 dark:border-slate-800 flex justify-between items-center">
         <div class="flex items-center space-x-3">
           <div class="w-8 h-8 rounded-lg bg-red-50 dark:bg-red-950/40 text-red-600 flex items-center justify-center">
             <FileSpreadsheet class="w-4 h-4" />
           </div>
           <div>
-            <h2 class="text-sm font-bold text-slate-900 dark:text-white">Pratinjau Data Laporan</h2>
+            <h2 class="text-sm font-semibold text-slate-900 dark:text-white">Pratinjau Data Laporan</h2>
             <p class="text-xs text-slate-500">Struktur kolom dan data tabular yang akan diekspor</p>
           </div>
         </div>
@@ -253,7 +253,7 @@ function flattenObject(obj: any, prefix = ''): Record<string, any> {
         <!-- If object of multi-categories -->
         <div v-else-if="typeof rawData === 'object'" class="space-y-3">
           <div v-for="(group, gKey) in rawData" :key="gKey" class="p-3 bg-slate-50 dark:bg-slate-800/40 rounded-lg border border-slate-200 dark:border-slate-800">
-            <div class="font-bold text-xs uppercase text-[#E30613] mb-1">
+            <div class="font-semibold text-xs uppercase text-[#C8102E] mb-1">
               Kanal: {{ gKey }} ({{ Array.isArray(group) ? `${group.length} Rekord Aktif` : 'Data' }})
             </div>
             <div v-if="Array.isArray(group) && group.length > 0" class="text-xs text-slate-600 dark:text-slate-300">

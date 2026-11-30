@@ -1,18 +1,16 @@
 <script setup lang="ts">
 import { ref, onMounted, watch } from 'vue'
-import {
-  Users,
-  Search,
-  Download,
-  Upload,
-  Trash2,
-  ChevronLeft,
-  ChevronRight,
-  Loader2,
-  UserCheck,
-  RefreshCw,
-  AlertTriangle
-} from 'lucide-vue-next'
+import Card from 'primevue/card'
+import Button from 'primevue/button'
+import Tag from 'primevue/tag'
+import InputText from 'primevue/inputtext'
+import IconField from 'primevue/iconfield'
+import InputIcon from 'primevue/inputicon'
+import DataTable from 'primevue/datatable'
+import Column from 'primevue/column'
+import Avatar from 'primevue/avatar'
+
+import PageHeader from '../../components/common/PageHeader.vue'
 import userService, { type PicItem } from '../../services/user.service'
 import eventService from '../../services/eventService'
 import BulkImportPicModal from './components/BulkImportPicModal.vue'
@@ -96,13 +94,11 @@ async function downloadTemplate() {
 
   let csvContent = ''
   if (branches && branches.length > 0) {
-    // Siapkan template lengkap 65 cabang resmi Kencana
     csvContent = 'branch_id,nama_cabang,nama_pic,email_pic,password\n'
     branches.forEach(b => {
       csvContent += `${b.id},"${b.name}",,,\n`
     })
   } else {
-    // Fallback format ringkas
     csvContent = 'nama,email,password,cabang\nContoh PIC Surabaya,pic.surabaya@kencana.id,Password123!,Surabaya\nContoh PIC Bandung,pic.bandung@kencana.id,Password123!,Bandung\n'
   }
 
@@ -121,206 +117,166 @@ function onImported() {
 </script>
 
 <template>
-  <div class="min-h-screen bg-slate-50 dark:bg-slate-950">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
+  <div class="space-y-5 pb-10">
+    <!-- Page Header -->
+    <PageHeader
+      title="Kelola PIC Cabang"
+      subtitle="Manajemen Person In Charge (PIC) operasional dan event untuk setiap cabang Kencana"
+      :totalCount="pagination.total"
+      totalLabel="PIC"
+    >
+      <template #actions>
+        <Button
+          label="Import CSV"
+          icon="pi pi-upload"
+          size="small"
+          @click="isImportModalOpen = true"
+        />
+      </template>
 
-      <!-- Page Header -->
-      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-        <div>
-          <div class="flex items-center gap-2 mb-1">
-            <div class="w-8 h-8 rounded-xl bg-blue-100 dark:bg-blue-950/60 flex items-center justify-center">
-              <UserCheck class="w-4 h-4 text-blue-600 dark:text-blue-400" />
-            </div>
-            <h1 class="text-xl font-bold text-slate-800 dark:text-white">Kelola PIC Cabang</h1>
-          </div>
-          <p class="text-xs text-slate-500 dark:text-slate-400 ml-10">
-            Manajemen Person In Charge (PIC) untuk setiap cabang
-          </p>
-        </div>
+      <template #right>
+        <Button
+          label="Unduh Template"
+          icon="pi pi-download"
+          severity="secondary"
+          outlined
+          size="small"
+          @click="downloadTemplate"
+        />
+        <Button
+          label="Segarkan"
+          icon="pi pi-refresh"
+          severity="secondary"
+          outlined
+          size="small"
+          :loading="isLoading"
+          @click="loadPicList(pagination.currentPage)"
+        />
+      </template>
+    </PageHeader>
 
-        <div class="flex items-center gap-2 flex-shrink-0">
-          <button
-            @click="downloadTemplate"
-            class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 text-xs font-semibold transition-all cursor-pointer"
-          >
-            <Download class="w-4 h-4" />
-            <span class="hidden sm:inline">Download Template</span>
-          </button>
-
-          <button
-            @click="isImportModalOpen = true"
-            class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold shadow-sm transition-all cursor-pointer"
-          >
-            <Upload class="w-4 h-4" />
-            <span>Import CSV</span>
-          </button>
-        </div>
-      </div>
-
-      <!-- Main Card -->
-      <div class="bg-white dark:bg-slate-900 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800 overflow-hidden">
-
-        <!-- Toolbar -->
-        <div class="px-5 py-4 border-b border-slate-100 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center gap-3">
-          <!-- Search -->
-          <div class="relative flex-1">
-            <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
-              <Search class="w-4 h-4" />
-            </div>
-            <input
+    <!-- Main Card -->
+    <Card>
+      <template #title>
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <IconField class="w-full sm:w-80">
+            <InputIcon class="pi pi-search" />
+            <InputText
               v-model="searchKeyword"
-              type="text"
               placeholder="Cari nama atau email PIC..."
-              class="block w-full h-9 pl-10 pr-3 bg-slate-50 dark:bg-slate-800 text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 text-xs rounded-xl border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-500/25 focus:border-blue-500 transition-all"
+              size="small"
+              class="w-full"
             />
-          </div>
-
-          <!-- Refresh + Count -->
-          <div class="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
-            <span v-if="!isLoading" class="hidden sm:inline">{{ pagination.total }} PIC</span>
-            <button
-              @click="loadPicList(pagination.currentPage)"
-              :disabled="isLoading"
-              class="w-8 h-8 rounded-lg flex items-center justify-center hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-400 hover:text-slate-600 transition-colors cursor-pointer disabled:opacity-50"
-            >
-              <RefreshCw class="w-3.5 h-3.5" :class="{ 'animate-spin': isLoading }" />
-            </button>
-          </div>
+          </IconField>
+          <span class="text-xs font-normal text-slate-500 tabular-nums">
+            Total {{ pagination.total }} PIC terdaftar
+          </span>
         </div>
+      </template>
 
-        <!-- Table -->
-        <div class="overflow-x-auto">
-          <table class="w-full text-sm">
-            <thead class="bg-slate-50/80 dark:bg-slate-800/60">
-              <tr>
-                <th class="px-5 py-3 text-left text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Nama</th>
-                <th class="px-5 py-3 text-left text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Email</th>
-                <th class="px-5 py-3 text-left text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Cabang</th>
-                <th class="px-5 py-3 text-left text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Aksi</th>
-              </tr>
-            </thead>
-            <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+      <template #content>
+        <DataTable
+          :value="picList"
+          :loading="isLoading"
+          size="small"
+          stripedRows
+          class="text-xs"
+        >
+          <template #empty>
+            <div class="py-12 text-center space-y-2">
+              <i class="pi pi-users text-2xl text-slate-300 block" />
+              <div class="font-medium text-slate-600 dark:text-slate-300">Belum ada PIC</div>
+              <div class="text-[11px] text-slate-400">
+                {{ searchKeyword ? 'Tidak ditemukan PIC dengan kata kunci tersebut.' : 'Mulai dengan mengimport PIC dari file CSV.' }}
+              </div>
+              <Button
+                v-if="!searchKeyword"
+                label="Import CSV"
+                icon="pi pi-upload"
+                size="small"
+                class="mt-2"
+                @click="isImportModalOpen = true"
+              />
+            </div>
+          </template>
 
-              <!-- Loading -->
-              <tr v-if="isLoading">
-                <td colspan="4" class="py-16 text-center">
-                  <Loader2 class="w-7 h-7 animate-spin text-blue-500 mx-auto mb-2" />
-                  <p class="text-xs text-slate-400">Memuat data PIC...</p>
-                </td>
-              </tr>
+          <Column header="Nama">
+            <template #body="{ data }">
+              <div class="flex items-center gap-3">
+                <Avatar
+                  :label="(data.name || '?').charAt(0).toUpperCase()"
+                  shape="square"
+                  class="!bg-slate-100 dark:!bg-slate-800 !text-slate-700 dark:!text-slate-200 border border-slate-200/70 dark:border-slate-700 !w-7 !h-7 !text-xs !font-semibold shrink-0"
+                />
+                <span class="font-medium text-slate-800 dark:text-slate-200">{{ data.name }}</span>
+              </div>
+            </template>
+          </Column>
 
-              <!-- Empty State -->
-              <tr v-else-if="picList.length === 0">
-                <td colspan="4" class="py-16 text-center">
-                  <div class="flex flex-col items-center gap-3">
-                    <div class="w-14 h-14 rounded-2xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center">
-                      <Users class="w-7 h-7 text-slate-300 dark:text-slate-600" />
-                    </div>
-                    <div>
-                      <p class="text-sm font-semibold text-slate-600 dark:text-slate-300">Belum ada PIC</p>
-                      <p class="text-xs text-slate-400 mt-1">
-                        {{ searchKeyword ? 'Tidak ditemukan PIC dengan kata kunci tersebut.' : 'Mulai dengan mengimport PIC dari file CSV.' }}
-                      </p>
-                    </div>
-                    <button
-                      v-if="!searchKeyword"
-                      @click="isImportModalOpen = true"
-                      class="mt-1 inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold transition-all cursor-pointer"
-                    >
-                      <Upload class="w-3.5 h-3.5" />
-                      Import CSV
-                    </button>
-                  </div>
-                </td>
-              </tr>
+          <Column field="email" header="Email">
+            <template #body="{ data }">
+              <span class="text-slate-500 dark:text-slate-400">{{ data.email }}</span>
+            </template>
+          </Column>
 
-              <!-- Data Rows -->
-              <tr
-                v-else
-                v-for="pic in picList"
-                :key="pic.id"
-                class="hover:bg-slate-50/60 dark:hover:bg-slate-800/40 transition-colors"
-              >
-                <!-- Nama -->
-                <td class="px-5 py-3.5">
-                  <div class="flex items-center gap-3">
-                    <div class="w-8 h-8 rounded-full bg-blue-100 dark:bg-blue-950/50 flex items-center justify-center shrink-0">
-                      <span class="text-xs font-bold text-blue-600 dark:text-blue-400">
-                        {{ (pic.name || '?').charAt(0).toUpperCase() }}
-                      </span>
-                    </div>
-                    <span class="text-xs font-semibold text-slate-700 dark:text-slate-200">{{ pic.name }}</span>
-                  </div>
-                </td>
+          <Column header="Cabang">
+            <template #body="{ data }">
+              <Tag v-if="data.branch?.name" :value="data.branch.name" severity="secondary" class="!text-[11px]" />
+              <span v-else class="text-slate-400">—</span>
+            </template>
+          </Column>
 
-                <!-- Email -->
-                <td class="px-5 py-3.5">
-                  <span class="text-xs text-slate-500 dark:text-slate-400">{{ pic.email }}</span>
-                </td>
-
-                <!-- Cabang -->
-                <td class="px-5 py-3.5">
-                  <span
-                    v-if="pic.branch?.name"
-                    class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-medium bg-blue-50 dark:bg-blue-950/40 text-blue-700 dark:text-blue-300 border border-blue-100 dark:border-blue-800/50"
-                  >
-                    {{ pic.branch.name }}
-                  </span>
-                  <span v-else class="text-xs text-slate-400">—</span>
-                </td>
-
-                <!-- Aksi -->
-                <td class="px-5 py-3.5">
-                  <button
-                    @click="handleDelete(pic)"
-                    :disabled="deletingId === pic.id"
-                    class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/30 border border-transparent hover:border-red-200 dark:hover:border-red-800/50 transition-all cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
-                  >
-                    <Loader2 v-if="deletingId === pic.id" class="w-3.5 h-3.5 animate-spin" />
-                    <Trash2 v-else class="w-3.5 h-3.5" />
-                    <span>Hapus</span>
-                  </button>
-                </td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
+          <Column header="Aksi" :pt="{ columnHeaderContent: { class: 'justify-end' } }" class="text-right">
+            <template #body="{ data }">
+              <Button
+                label="Hapus"
+                icon="pi pi-trash"
+                severity="danger"
+                text
+                size="small"
+                :loading="deletingId === data.id"
+                @click="handleDelete(data)"
+              />
+            </template>
+          </Column>
+        </DataTable>
 
         <!-- Pagination -->
         <div
           v-if="!isLoading && pagination.lastPage > 1"
-          class="px-5 py-3.5 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between"
+          class="pt-4 mt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs text-slate-500 dark:text-slate-400"
         >
-          <p class="text-xs text-slate-500 dark:text-slate-400">
+          <span>
             Halaman {{ pagination.currentPage }} dari {{ pagination.lastPage }}
-            <span class="hidden sm:inline">&nbsp;·&nbsp;Total {{ pagination.total }} PIC</span>
-          </p>
+            <span class="hidden sm:inline">&middot; Total {{ pagination.total }} PIC</span>
+          </span>
           <div class="flex items-center gap-1.5">
-            <button
-              @click="goToPage(pagination.currentPage - 1)"
+            <Button
+              icon="pi pi-chevron-left"
+              severity="secondary"
+              outlined
+              size="small"
               :disabled="pagination.currentPage <= 1"
-              class="w-8 h-8 rounded-lg flex items-center justify-center hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500 transition-colors cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
-            >
-              <ChevronLeft class="w-4 h-4" />
-            </button>
-            <button
-              @click="goToPage(pagination.currentPage + 1)"
+              @click="goToPage(pagination.currentPage - 1)"
+            />
+            <Button
+              icon="pi pi-chevron-right"
+              severity="secondary"
+              outlined
+              size="small"
               :disabled="pagination.currentPage >= pagination.lastPage"
-              class="w-8 h-8 rounded-lg flex items-center justify-center hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500 transition-colors cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
-            >
-              <ChevronRight class="w-4 h-4" />
-            </button>
+              @click="goToPage(pagination.currentPage + 1)"
+            />
           </div>
         </div>
-      </div>
+      </template>
+    </Card>
 
-    </div>
+    <!-- Bulk Import Modal -->
+    <BulkImportPicModal
+      :is-open="isImportModalOpen"
+      @close="isImportModalOpen = false"
+      @imported="onImported"
+    />
   </div>
-
-  <!-- Bulk Import Modal -->
-  <BulkImportPicModal
-    :is-open="isImportModalOpen"
-    @close="isImportModalOpen = false"
-    @imported="onImported"
-  />
 </template>

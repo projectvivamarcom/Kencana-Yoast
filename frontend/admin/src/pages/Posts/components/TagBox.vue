@@ -106,7 +106,7 @@ const removeTag = (name: string) => {
           <button
             type="button"
             @click="removeTag(tag)"
-            class="text-[#8c8f94] hover:text-[#b32d2e] cursor-pointer font-bold leading-none ml-0.5"
+            class="text-[#8c8f94] hover:text-[#b32d2e] cursor-pointer font-semibold leading-none ml-0.5"
             title="Remove tag"
           >
             ✕

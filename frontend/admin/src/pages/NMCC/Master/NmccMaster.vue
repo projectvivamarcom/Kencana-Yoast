@@ -225,7 +225,7 @@ function formatRupiah(val: number) {
         <button
           v-if="activeTab === 'vendors'"
           @click="openCreateVendor"
-          class="flex items-center gap-1.5 px-3.5 py-1.5 bg-red-600 hover:bg-red-700 text-white rounded-lg font-bold text-xs shadow-xs transition-colors cursor-pointer"
+          class="flex items-center gap-1.5 px-3.5 py-1.5 bg-red-600 hover:bg-red-700 text-white rounded-lg font-semibold text-xs shadow-xs transition-colors cursor-pointer"
         >
           <Plus class="w-3.5 h-3.5" />
           <span>Tambah Vendor Baru</span>
@@ -233,7 +233,7 @@ function formatRupiah(val: number) {
         <button
           v-else
           @click="openCreateCampaign"
-          class="flex items-center gap-1.5 px-3.5 py-1.5 bg-red-600 hover:bg-red-700 text-white rounded-lg font-bold text-xs shadow-xs transition-colors cursor-pointer"
+          class="flex items-center gap-1.5 px-3.5 py-1.5 bg-red-600 hover:bg-red-700 text-white rounded-lg font-semibold text-xs shadow-xs transition-colors cursor-pointer"
         >
           <Plus class="w-3.5 h-3.5" />
           <span>Tambah Campaign Baru</span>
@@ -252,52 +252,52 @@ function formatRupiah(val: number) {
 
     <!-- SIGNATURE KPI METRIC CARDS (48x48) -->
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-      <div class="p-5 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs flex items-center space-x-4">
-        <div class="w-12 h-12 rounded-xl bg-red-50 dark:bg-red-950/40 text-red-600 flex items-center justify-center shrink-0">
+      <div class="p-5 bg-white dark:bg-slate-900 rounded-lg border border-slate-200/90 dark:border-slate-800 shadow-xs flex items-center space-x-4">
+        <div class="w-12 h-12 rounded-lg bg-red-50 dark:bg-red-950/40 text-red-600 flex items-center justify-center shrink-0">
           <Building2 class="w-6 h-6" />
         </div>
         <div class="min-w-0 flex-1">
           <p class="text-xs font-semibold uppercase tracking-wider text-slate-500 truncate">Total Vendor Media</p>
-          <h3 class="text-2xl font-extrabold text-slate-900 dark:text-white tabular-nums tracking-tight">
+          <h3 class="text-2xl font-semibold text-slate-900 dark:text-white tabular-nums tracking-tight">
             {{ masterStats.totalVendors }}
           </h3>
           <p class="text-[11px] text-slate-500 mt-1">Rekanan Terdaftar</p>
         </div>
       </div>
 
-      <div class="p-5 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs flex items-center space-x-4">
-        <div class="w-12 h-12 rounded-xl bg-emerald-50 dark:bg-emerald-950/30 text-emerald-600 flex items-center justify-center shrink-0">
+      <div class="p-5 bg-white dark:bg-slate-900 rounded-lg border border-slate-200/90 dark:border-slate-800 shadow-xs flex items-center space-x-4">
+        <div class="w-12 h-12 rounded-lg bg-emerald-50 dark:bg-emerald-950/30 text-emerald-600 flex items-center justify-center shrink-0">
           <CheckCircle class="w-6 h-6" />
         </div>
         <div class="min-w-0 flex-1">
           <p class="text-xs font-semibold uppercase tracking-wider text-slate-500 truncate">Vendor Aktif</p>
-          <h3 class="text-2xl font-extrabold text-emerald-600 dark:text-emerald-400 tabular-nums tracking-tight">
+          <h3 class="text-2xl font-semibold text-emerald-600 dark:text-emerald-400 tabular-nums tracking-tight">
             {{ masterStats.activeVendors }}
           </h3>
           <p class="text-[11px] text-emerald-600 mt-1 font-medium">Bekerjasama Aktif</p>
         </div>
       </div>
 
-      <div class="p-5 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs flex items-center space-x-4">
-        <div class="w-12 h-12 rounded-xl bg-blue-50 dark:bg-blue-900/30 text-blue-600 flex items-center justify-center shrink-0">
+      <div class="p-5 bg-white dark:bg-slate-900 rounded-lg border border-slate-200/90 dark:border-slate-800 shadow-xs flex items-center space-x-4">
+        <div class="w-12 h-12 rounded-lg bg-blue-50 dark:bg-blue-900/30 text-blue-600 flex items-center justify-center shrink-0">
           <Flag class="w-6 h-6" />
         </div>
         <div class="min-w-0 flex-1">
           <p class="text-xs font-semibold uppercase tracking-wider text-slate-500 truncate">Total Campaign</p>
-          <h3 class="text-2xl font-extrabold text-slate-900 dark:text-white tabular-nums tracking-tight">
+          <h3 class="text-2xl font-semibold text-slate-900 dark:text-white tabular-nums tracking-tight">
             {{ masterStats.totalCampaigns }}
           </h3>
           <p class="text-[11px] text-slate-500 mt-1">Program Marketing Kencana</p>
         </div>
       </div>
 
-      <div class="p-5 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs flex items-center space-x-4">
-        <div class="w-12 h-12 rounded-xl bg-amber-50 dark:bg-amber-900/30 text-amber-600 flex items-center justify-center shrink-0">
+      <div class="p-5 bg-white dark:bg-slate-900 rounded-lg border border-slate-200/90 dark:border-slate-800 shadow-xs flex items-center space-x-4">
+        <div class="w-12 h-12 rounded-lg bg-amber-50 dark:bg-amber-900/30 text-amber-600 flex items-center justify-center shrink-0">
           <Sparkles class="w-6 h-6" />
         </div>
         <div class="min-w-0 flex-1">
           <p class="text-xs font-semibold uppercase tracking-wider text-slate-500 truncate">Campaign Berjalan</p>
-          <h3 class="text-2xl font-extrabold text-amber-600 dark:text-amber-400 tabular-nums tracking-tight">
+          <h3 class="text-2xl font-semibold text-amber-600 dark:text-amber-400 tabular-nums tracking-tight">
             {{ masterStats.activeCampaigns }}
           </h3>
           <p class="text-[11px] text-slate-500 mt-1">Status Sedang Berlangsung</p>
@@ -328,7 +328,7 @@ function formatRupiah(val: number) {
     <!-- TAB 1: VENDORS -->
     <div v-if="activeTab === 'vendors'" class="space-y-4">
       <!-- Filter Bar -->
-      <div class="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs space-y-3">
+      <div class="bg-white dark:bg-slate-900 p-4 rounded-lg border border-slate-200/90 dark:border-slate-800 shadow-xs space-y-3">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div class="relative w-full sm:w-80">
             <Search class="w-4 h-4 text-slate-400 absolute left-3.5 top-3" />
@@ -337,7 +337,7 @@ function formatRupiah(val: number) {
               @keyup.enter="fetchVendors"
               type="text"
               placeholder="Cari nama vendor, PIC, telepon..."
-              class="w-full pl-9 pr-3.5 py-2 text-xs rounded-xl border border-slate-200 bg-slate-50/50 text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-1 focus:ring-red-600 transition"
+              class="w-full pl-9 pr-3.5 py-2 text-xs rounded-lg border border-slate-200 bg-slate-50/50 text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-1 focus:ring-red-600 transition"
             />
           </div>
           <div class="flex items-center gap-2">
@@ -371,14 +371,14 @@ function formatRupiah(val: number) {
         </div>
       </div>
 
-      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 overflow-hidden shadow-xs">
+      <div class="bg-white dark:bg-slate-900 rounded-lg border border-slate-200/90 dark:border-slate-800 overflow-hidden shadow-xs">
         <div class="p-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
           <div class="flex items-center space-x-3">
             <div class="w-8 h-8 rounded-lg bg-red-50 dark:bg-red-950/40 text-red-600 flex items-center justify-center">
               <Building2 class="w-4 h-4" />
             </div>
             <div>
-              <h2 class="text-sm font-bold text-slate-900 dark:text-white">Daftar Vendor Rekanan Media</h2>
+              <h2 class="text-sm font-semibold text-slate-900 dark:text-white">Daftar Vendor Rekanan Media</h2>
               <p class="text-xs text-slate-500">Master vendor OOH, TV, Radio, Portal, PNT, dan agensi</p>
             </div>
           </div>
@@ -404,8 +404,8 @@ function formatRupiah(val: number) {
             <tbody class="divide-y divide-neutral-200 dark:divide-neutral-800">
               <tr v-for="item in vendors" :key="item.id" class="hover:bg-neutral-50 dark:hover:bg-neutral-800/40">
                 <td class="px-4 py-3">
-                  <div class="font-bold text-neutral-900 dark:text-white">{{ item.name }}</div>
-                  <span class="px-2 py-0.5 text-[11px] font-bold rounded-full bg-neutral-100 dark:bg-neutral-800 uppercase inline-block mt-0.5">
+                  <div class="font-semibold text-neutral-900 dark:text-white">{{ item.name }}</div>
+                  <span class="px-2 py-0.5 text-[11px] font-semibold rounded-full bg-neutral-100 dark:bg-neutral-800 uppercase inline-block mt-0.5">
                     {{ item.category }}
                   </span>
                 </td>
@@ -455,14 +455,14 @@ function formatRupiah(val: number) {
 
     <!-- TAB 2: CAMPAIGNS -->
     <div v-else class="space-y-4">
-      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 overflow-hidden shadow-xs">
+      <div class="bg-white dark:bg-slate-900 rounded-lg border border-slate-200/90 dark:border-slate-800 overflow-hidden shadow-xs">
         <div class="p-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
           <div class="flex items-center space-x-3">
             <div class="w-8 h-8 rounded-lg bg-red-50 dark:bg-red-950/40 text-red-600 flex items-center justify-center">
               <Flag class="w-4 h-4" />
             </div>
             <div>
-              <h2 class="text-sm font-bold text-slate-900 dark:text-white">Daftar Campaign Marketing Kencana</h2>
+              <h2 class="text-sm font-semibold text-slate-900 dark:text-white">Daftar Campaign Marketing Kencana</h2>
               <p class="text-xs text-slate-500">Program kampanye, sasaran komunikasi, dan alokasi pagu</p>
             </div>
           </div>
@@ -485,7 +485,7 @@ function formatRupiah(val: number) {
             <tbody class="divide-y divide-neutral-200 dark:divide-neutral-800">
               <tr v-for="item in campaigns" :key="item.id" class="hover:bg-neutral-50 dark:hover:bg-neutral-800/40">
                 <td class="px-4 py-3">
-                  <div class="font-bold text-neutral-900 dark:text-white">{{ item.name }}</div>
+                  <div class="font-semibold text-neutral-900 dark:text-white">{{ item.name }}</div>
                   <div class="text-xs font-mono text-neutral-500">{{ item.code }}</div>
                 </td>
                 <td class="px-4 py-3 text-xs text-neutral-600 dark:text-neutral-300 max-w-xs truncate">
@@ -494,7 +494,7 @@ function formatRupiah(val: number) {
                 <td class="px-4 py-3 text-xs">
                   {{ item.start_date }} s/d {{ item.end_date || 'Berlanjut' }}
                 </td>
-                <td class="px-4 py-3 font-semibold text-[#E30613]">
+                <td class="px-4 py-3 font-semibold text-[#C8102E]">
                   {{ formatRupiah(item.budget) }}
                 </td>
                 <td class="px-4 py-3">
@@ -532,7 +532,7 @@ function formatRupiah(val: number) {
     <div v-if="showVendorModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-xs overflow-y-auto">
       <div class="bg-white dark:bg-slate-900 rounded-lg max-w-2xl w-full p-5 space-y-4 my-8 border border-slate-200 dark:border-slate-800 shadow-xl max-h-[90vh] overflow-y-auto">
         <div class="flex justify-between items-center border-b pb-3 border-slate-200 dark:border-slate-800">
-          <h2 class="text-sm font-bold text-slate-900 dark:text-white uppercase tracking-wider">
+          <h2 class="text-sm font-semibold text-slate-900 dark:text-white uppercase tracking-wider">
             {{ isEditingVendor ? 'Edit Vendor Media' : 'Tambah Vendor Rekanan Baru' }}
           </h2>
           <button @click="showVendorModal = false" class="text-slate-400 hover:text-slate-600">
@@ -588,7 +588,7 @@ function formatRupiah(val: number) {
           </div>
 
           <div class="flex items-center gap-2 pt-1">
-            <input v-model="vendorForm.is_active" type="checkbox" id="vendorActive" class="rounded border-slate-300 text-[#E30613]" />
+            <input v-model="vendorForm.is_active" type="checkbox" id="vendorActive" class="rounded border-slate-300 text-[#C8102E]" />
             <label for="vendorActive" class="text-xs font-medium text-slate-700 dark:text-slate-300">Status Vendor Aktif & Dapat Digunakan</label>
           </div>
 
@@ -596,7 +596,7 @@ function formatRupiah(val: number) {
             <button type="button" @click="showVendorModal = false" class="px-3.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-50 text-xs font-medium">
               Batal
             </button>
-            <button type="submit" :disabled="savingVendor" class="px-4 py-1.5 rounded-lg bg-[#E30613] hover:bg-red-700 text-white font-medium text-xs disabled:opacity-50 shadow-2xs">
+            <button type="submit" :disabled="savingVendor" class="px-4 py-1.5 rounded-lg bg-[#C8102E] hover:bg-red-700 text-white font-medium text-xs disabled:opacity-50 shadow-2xs">
               {{ savingVendor ? 'Menyimpan...' : 'Simpan Vendor' }}
             </button>
           </div>
@@ -608,7 +608,7 @@ function formatRupiah(val: number) {
     <div v-if="showCampaignModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-xs">
       <div class="bg-white dark:bg-slate-900 rounded-lg max-w-md w-full p-5 space-y-4 border border-slate-200 dark:border-slate-800 shadow-xl">
         <div class="flex justify-between items-center border-b pb-3 border-slate-200 dark:border-slate-800">
-          <h2 class="text-sm font-bold text-slate-900 dark:text-white uppercase tracking-wider">
+          <h2 class="text-sm font-semibold text-slate-900 dark:text-white uppercase tracking-wider">
             {{ isEditingCampaign ? 'Edit Master Campaign' : 'Tambah Campaign Baru' }}
           </h2>
           <button @click="showCampaignModal = false" class="text-slate-400 hover:text-slate-600">
@@ -652,7 +652,7 @@ function formatRupiah(val: number) {
             <button type="button" @click="showCampaignModal = false" class="px-3.5 py-1.5 text-xs font-medium rounded-lg border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-50">
               Batal
             </button>
-            <button type="submit" :disabled="savingCampaign" class="px-4 py-1.5 text-xs font-medium rounded-lg bg-[#E30613] hover:bg-red-700 text-white disabled:opacity-50 shadow-2xs">
+            <button type="submit" :disabled="savingCampaign" class="px-4 py-1.5 text-xs font-medium rounded-lg bg-[#C8102E] hover:bg-red-700 text-white disabled:opacity-50 shadow-2xs">
               {{ savingCampaign ? 'Menyimpan...' : 'Simpan Campaign' }}
             </button>
           </div>

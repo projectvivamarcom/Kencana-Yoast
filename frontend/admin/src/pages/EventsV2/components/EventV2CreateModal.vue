@@ -98,7 +98,7 @@ function submitForm(submitImmediately: boolean) {
     <div class="corp-modal-panel w-full max-w-3xl max-h-[92vh] flex flex-col">
       <div class="px-5 py-4 border-b border-[#E0E5EB] dark:border-slate-800 flex items-center justify-between bg-[#F3F5F7] dark:bg-slate-900">
         <div>
-          <h2 class="text-base font-bold text-[#263445] dark:text-white">Ajukan Event Baru (BRD v1.3)</h2>
+          <h2 class="text-base font-semibold text-[#263445] dark:text-white">Ajukan Event Baru (BRD v1.3)</h2>
           <p class="text-xs text-[#64748B]">Area, Staff Event, Tier, dan Target KPI dipetakan otomatis dari cabang &amp; format event.</p>
         </div>
         <button @click="emit('close')" class="p-1.5 rounded-md text-[#64748B] hover:bg-white cursor-pointer">
@@ -154,7 +154,7 @@ function submitForm(submitImmediately: boolean) {
         </div>
 
         <div class="p-3.5 rounded-md bg-[#F3F5F7] dark:bg-slate-800/60 border border-[#E0E5EB] dark:border-slate-700 space-y-1">
-          <p class="font-bold text-[#203B5B] dark:text-white">
+          <p class="font-semibold text-[#203B5B] dark:text-white">
             Pemetaan Area &amp; Target KPI: {{ selectedBranch.area }} · {{ selectedBranch.staffSlot }} · {{ selectedBranch.cluster }}
           </p>
           <p class="text-[#64748B]">
@@ -171,8 +171,8 @@ function submitForm(submitImmediately: boolean) {
 
         <div>
           <div class="flex items-center justify-between mb-2">
-            <label class="font-bold text-sm">Estimasi Anggaran 8 Kategori</label>
-            <span class="font-bold text-[#203B5B] dark:text-white tabular-nums">Total: {{ formatRupiahId(totalBudgetProposed) }}</span>
+            <label class="font-semibold text-sm">Estimasi Anggaran 8 Kategori</label>
+            <span class="font-semibold text-[#203B5B] dark:text-white tabular-nums">Total: {{ formatRupiahId(totalBudgetProposed) }}</span>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
             <div v-for="cat in BUDGET_CATEGORIES" :key="cat.key" class="flex items-center justify-between gap-2 p-2 rounded-md border border-[#E0E5EB] dark:border-slate-700">

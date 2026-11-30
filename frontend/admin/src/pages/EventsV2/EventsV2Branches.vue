@@ -72,7 +72,7 @@ const roleMatrix = [
     <!-- Target KPI Per Tier (Lampiran B) -->
     <div class="corp-surface overflow-hidden">
       <div class="corp-panel-header">
-        <h2 class="text-sm font-bold text-[#263445] dark:text-white">Target KPI per Event &amp; per Tier (Lampiran B)</h2>
+        <h2 class="text-sm font-semibold text-[#263445] dark:text-white">Target KPI per Event &amp; per Tier (Lampiran B)</h2>
       </div>
       <div class="overflow-x-auto">
         <table class="w-full text-xs text-left">
@@ -102,7 +102,7 @@ const roleMatrix = [
               <td class="px-4 py-3 text-right tabular-nums">{{ t.pesertaBaru }}</td>
               <td class="px-4 py-3 text-right tabular-nums">{{ t.orderHariH }}</td>
               <td class="px-4 py-3 text-right tabular-nums">{{ t.transaksi30Hari }}</td>
-              <td class="px-4 py-3 text-right font-bold text-[#203B5B] dark:text-white tabular-nums">{{ t.omzetBiayaRatio }}x</td>
+              <td class="px-4 py-3 text-right font-semibold text-[#203B5B] dark:text-white tabular-nums">{{ t.omzetBiayaRatio }}x</td>
             </tr>
           </tbody>
         </table>
@@ -113,7 +113,7 @@ const roleMatrix = [
     <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
       <div v-for="s in ANNUAL_STAFF_TARGETS_2027" :key="s.staff" class="corp-surface p-4 text-xs">
         <div class="flex items-center justify-between mb-3">
-          <h3 class="font-bold text-sm text-[#263445] dark:text-white">{{ s.staff }}</h3>
+          <h3 class="font-semibold text-sm text-[#263445] dark:text-white">{{ s.staff }}</h3>
           <CorpStatusBadge :label="`${s.branchesCount} Cabang`" variant="navy" />
         </div>
         <div class="grid grid-cols-3 sm:grid-cols-6 gap-2 tabular-nums">
@@ -198,7 +198,7 @@ const roleMatrix = [
     <!-- Role & Access Matrix (BRD 4.3) -->
     <div class="corp-surface overflow-hidden">
       <div class="corp-panel-header">
-        <h2 class="text-sm font-bold text-[#263445] dark:text-white">Matriks Peran &amp; Hak Akses (BRD Bagian 4.3)</h2>
+        <h2 class="text-sm font-semibold text-[#263445] dark:text-white">Matriks Peran &amp; Hak Akses (BRD Bagian 4.3)</h2>
       </div>
       <div class="overflow-x-auto">
         <table class="w-full text-xs text-left">

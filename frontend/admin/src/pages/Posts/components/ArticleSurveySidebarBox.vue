@@ -30,13 +30,13 @@ watch(() => props.articleId, (newId) => fetchSurvey(newId))
 </script>
 
 <template>
-  <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl shadow-xs overflow-hidden">
+  <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg shadow-xs overflow-hidden">
     <div class="px-4 py-3 bg-slate-50 dark:bg-slate-800/70 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
       <div class="flex items-center gap-2">
         <ClipboardList class="w-4 h-4 text-[#E3000F]" />
-        <h3 class="text-xs font-bold text-slate-800 dark:text-slate-100">Kuisioner Pembaca</h3>
+        <h3 class="text-xs font-semibold text-slate-800 dark:text-slate-100">Kuisioner Pembaca</h3>
       </div>
-      <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-50 dark:bg-rose-950/40 text-[#E3000F] border border-rose-200/80 dark:border-rose-800/60">
+      <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-rose-50 dark:bg-rose-950/40 text-[#E3000F] border border-rose-200/80 dark:border-rose-800/60">
         {{ data?.total_responses ?? 0 }} Respon
       </span>
     </div>
@@ -47,13 +47,13 @@ watch(() => props.articleId, (newId) => fetchSurvey(newId))
       <template v-else-if="data">
         <!-- Q2 Relevance -->
         <div class="space-y-1.5">
-          <p class="text-[11px] font-bold text-slate-700 dark:text-slate-200 leading-snug">
+          <p class="text-[11px] font-semibold text-slate-700 dark:text-slate-200 leading-snug">
             Relevansi Artikel
           </p>
           <div v-for="item in data.relevance_breakdown" :key="item.option" class="space-y-0.5">
             <div class="flex items-center justify-between gap-2 text-[11px]">
               <span class="text-slate-600 dark:text-slate-300 truncate">{{ item.option }}</span>
-              <span class="font-mono font-bold text-slate-800 dark:text-slate-100 shrink-0">
+              <span class="font-mono font-semibold text-slate-800 dark:text-slate-100 shrink-0">
                 {{ item.count }} ({{ item.percentage }}%)
               </span>
             </div>
@@ -65,13 +65,13 @@ watch(() => props.articleId, (newId) => fetchSurvey(newId))
 
         <!-- Q3 Topics -->
         <div class="space-y-1.5 pt-3 border-t border-slate-100 dark:border-slate-800">
-          <p class="text-[11px] font-bold text-slate-700 dark:text-slate-200 leading-snug">
+          <p class="text-[11px] font-semibold text-slate-700 dark:text-slate-200 leading-snug">
             {{ data.question }}
           </p>
           <div v-for="item in data.breakdown" :key="item.option" class="space-y-0.5">
             <div class="flex items-center justify-between gap-2 text-[11px]">
               <span class="text-slate-600 dark:text-slate-300 truncate" :title="item.option">{{ item.option }}</span>
-              <span class="font-mono font-bold text-slate-800 dark:text-slate-100 shrink-0">
+              <span class="font-mono font-semibold text-slate-800 dark:text-slate-100 shrink-0">
                 {{ item.count }} ({{ item.percentage }}%)
               </span>
             </div>

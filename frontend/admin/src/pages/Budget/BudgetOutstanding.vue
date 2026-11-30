@@ -135,34 +135,34 @@ function goPay(invId: number) {
       </template>
     </PageHeader>
 
-    <div v-if="errorMessage" class="p-4 bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800 rounded-xl text-rose-700 dark:text-rose-300 text-xs flex items-center gap-2">
+    <div v-if="errorMessage" class="p-4 bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800 rounded-lg text-rose-700 dark:text-rose-300 text-xs flex items-center gap-2">
       <AlertCircle class="w-4 h-4 shrink-0" />
       <span>{{ errorMessage }}</span>
     </div>
 
     <!-- 3 KPI Cards -->
     <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-      <div class="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 border-t-4 border-t-rose-500">
+      <div class="p-4 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 border-t-4 border-t-rose-500">
         <div class="text-xs text-slate-500">Total Sisa Tagihan</div>
-        <div class="text-xl font-bold text-slate-900 dark:text-white mt-1">{{ formatCurrency(totalRemaining) }}</div>
+        <div class="text-xl font-semibold text-slate-900 dark:text-white mt-1">{{ formatCurrency(totalRemaining) }}</div>
       </div>
-      <div class="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 border-t-4 border-t-amber-500">
+      <div class="p-4 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 border-t-4 border-t-amber-500">
         <div class="text-xs text-slate-500">Invoice Outstanding</div>
-        <div class="text-xl font-bold text-slate-900 dark:text-white mt-1">{{ outstandingList.length }}</div>
+        <div class="text-xl font-semibold text-slate-900 dark:text-white mt-1">{{ outstandingList.length }}</div>
       </div>
-      <div class="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 border-t-4 border-t-sky-500">
+      <div class="p-4 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 border-t-4 border-t-sky-500">
         <div class="text-xs text-slate-500">Sudah Dibayar, Menunggu Bukti</div>
-        <div class="text-xl font-bold text-slate-900 dark:text-white mt-1">{{ waitingProofCount }}</div>
+        <div class="text-xl font-semibold text-slate-900 dark:text-white mt-1">{{ waitingProofCount }}</div>
       </div>
     </div>
 
     <!-- Filter Controls -->
-    <div class="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 grid grid-cols-1 md:grid-cols-3 gap-3">
+    <div class="p-4 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 grid grid-cols-1 md:grid-cols-3 gap-3">
       <div>
         <label class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">Program</label>
         <select
           v-model="selectedProgramId"
-          class="w-full px-3 py-2 text-xs rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white"
+          class="w-full px-3 py-2 text-xs rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white"
         >
           <option value="">Semua Program</option>
           <option v-for="p in programs" :key="p.id" :value="String(p.id)">
@@ -178,7 +178,7 @@ function goPay(invId: number) {
             v-model="searchQuery"
             type="text"
             placeholder="Cari nomor invoice atau kegiatan..."
-            class="w-full pl-8 pr-3 py-2 text-xs rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white"
+            class="w-full pl-8 pr-3 py-2 text-xs rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white"
           />
         </div>
       </div>
@@ -186,7 +186,7 @@ function goPay(invId: number) {
         <label class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">Status</label>
         <select
           v-model="selectedStatus"
-          class="w-full px-3 py-2 text-xs rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white"
+          class="w-full px-3 py-2 text-xs rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white"
         >
           <option value="">Semua Status</option>
           <option value="Belum dibayar">Belum dibayar</option>
@@ -198,7 +198,7 @@ function goPay(invId: number) {
     </div>
 
     <!-- Table -->
-    <div class="rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 overflow-hidden">
+    <div class="rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 overflow-hidden">
       <div class="overflow-x-auto">
         <table class="w-full text-xs text-left">
           <thead class="bg-slate-50 dark:bg-slate-800/60 text-slate-500 font-semibold border-b border-slate-200 dark:border-slate-800">
@@ -239,7 +239,7 @@ function goPay(invId: number) {
                 <td class="py-2.5 px-3">{{ inv.invoice_number || '-' }}</td>
                 <td class="py-2.5 px-3 text-right whitespace-nowrap">{{ formatCurrency(inv.bill_amount) }}</td>
                 <td class="py-2.5 px-3 text-right whitespace-nowrap text-emerald-600">{{ formatCurrency(inv.paid_amount) }}</td>
-                <td class="py-2.5 px-3 text-right whitespace-nowrap font-bold text-rose-600">{{ formatCurrency(inv.remaining_due) }}</td>
+                <td class="py-2.5 px-3 text-right whitespace-nowrap font-semibold text-rose-600">{{ formatCurrency(inv.remaining_due) }}</td>
                 <td class="py-2.5 px-3 text-center whitespace-nowrap">
                   <span :class="['px-2 py-0.5 rounded-full text-[10px] font-semibold', statusBadgeClass(inv.outstanding_status)]">
                     {{ inv.outstanding_status }}
@@ -258,7 +258,7 @@ function goPay(invId: number) {
                 <td class="py-2.5 px-3 text-right whitespace-nowrap">
                   <button
                     @click="goPay(inv.id)"
-                    class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#E30613] hover:bg-red-700 text-white text-[11px] font-semibold cursor-pointer"
+                    class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#C8102E] hover:bg-red-700 text-white text-[11px] font-semibold cursor-pointer"
                   >
                     <CreditCard class="w-3 h-3" />
                     <span>{{ (inv.remaining_due ?? 0) > 0.5 ? 'Bayar' : 'Lengkapi' }}</span>

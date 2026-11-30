@@ -1,36 +1,25 @@
 <script setup lang="ts">
 import { ref, onMounted, computed, watch } from 'vue'
-import { 
-  Users, 
-  UserCheck, 
-  UserPlus, 
-  Shield, 
-  Search, 
-  Filter, 
-  Edit, 
-  Trash2, 
-  Eye, 
-  Clock, 
-  Mail, 
-  Phone, 
-  Calculator, 
-  Briefcase, 
-  ChevronLeft, 
-  ChevronRight, 
-  CheckCircle2, 
-  RefreshCw,
-  Sparkles,
-  Download,
-  Plus,
-  Edit2,
-  AlertTriangle,
-  Loader2,
-  MessageSquare,
-  X
-} from 'lucide-vue-next'
-import userService, { 
-  type UserItem, 
-  type RoleItem, 
+import { useToast } from 'primevue/usetoast'
+import Card from 'primevue/card'
+import Button from 'primevue/button'
+import Tag from 'primevue/tag'
+import Tabs from 'primevue/tabs'
+import TabList from 'primevue/tablist'
+import Tab from 'primevue/tab'
+import Select from 'primevue/select'
+import InputText from 'primevue/inputtext'
+import IconField from 'primevue/iconfield'
+import InputIcon from 'primevue/inputicon'
+import DataTable from 'primevue/datatable'
+import Column from 'primevue/column'
+import Avatar from 'primevue/avatar'
+import Dialog from 'primevue/dialog'
+
+import PageHeader from '../../components/common/PageHeader.vue'
+import userService, {
+  type UserItem,
+  type RoleItem,
   type RolePermission,
   type UserStats
 } from '../../services/user.service'
@@ -38,9 +27,8 @@ import UserModal from './components/UserModal.vue'
 import RoleModal from './components/RoleModal.vue'
 import MemberDetailModal from './components/MemberDetailModal.vue'
 import DeleteConfirmModal from './components/DeleteConfirmModal.vue'
-import { useAuthStore } from '../../stores/authStore'
 
-const authStore = useAuthStore()
+const toast = useToast()
 
 // State
 const activeTab = ref<'staff' | 'members' | 'roles'>('staff')
@@ -67,6 +55,11 @@ const pagination = ref({
 const searchKeyword = ref('')
 const selectedRole = ref('all')
 
+const roleFilterOptions = computed(() => [
+  { label: 'Semua Role', value: 'all' },
+  ...roles.value.filter(x => x.name !== 'member').map(r => ({ label: r.label, value: r.name }))
+])
+
 // Modals: User
 const isUserModalOpen = ref(false)
 const userToEdit = ref<UserItem | null>(null)
@@ -84,19 +77,15 @@ const isRoleDeleteModalOpen = ref(false)
 const roleToDelete = ref<RoleItem | null>(null)
 const isDeletingRole = ref(false)
 
-// Toast
-const toastMessage = ref<string | null>(null)
-let toastTimer: number | null = null
-
-function showToast(msg: string) {
-  toastMessage.value = msg
-  if (toastTimer) clearTimeout(toastTimer)
-  toastTimer = window.setTimeout(() => {
-    toastMessage.value = null
-  }, 3500)
+function notify(detail: string, severity: 'success' | 'error' | 'info' = 'success') {
+  toast.add({
+    severity,
+    summary: severity === 'error' ? 'Gagal' : 'Berhasil',
+    detail,
+    life: 3200
+  })
 }
 
-// Fetch Initial Data
 async function fetchStatsAndRoles() {
   try {
     const [statsData, rolesData] = await Promise.all([
@@ -118,7 +107,6 @@ async function fetchPermissions() {
   }
 }
 
-// Fetch Users List based on active tab and filters
 async function fetchUsers(page = 1) {
   isLoading.value = true
   try {
@@ -143,7 +131,6 @@ async function fetchUsers(page = 1) {
   }
 }
 
-// Watchers
 watch(activeTab, (newTab) => {
   searchKeyword.value = ''
   selectedRole.value = 'all'
@@ -167,7 +154,6 @@ watch(selectedRole, () => {
   fetchUsers(1)
 })
 
-// Actions: User
 function openAddUser() {
   userToEdit.value = null
   isUserModalOpen.value = true
@@ -189,18 +175,17 @@ function openMemberDetail(user: UserItem) {
 }
 
 function onUserSaved() {
-  showToast(userToEdit.value ? 'Data pengguna berhasil diperbarui!' : 'Pengguna baru berhasil ditambahkan!')
+  notify(userToEdit.value ? 'Data pengguna berhasil diperbarui!' : 'Pengguna baru berhasil ditambahkan!')
   fetchStatsAndRoles()
   fetchUsers(pagination.value.currentPage)
 }
 
 function onUserDeleted() {
-  showToast('Pengguna telah berhasil dihapus.')
+  notify('Pengguna telah berhasil dihapus.')
   fetchStatsAndRoles()
   fetchUsers(pagination.value.currentPage)
 }
 
-// Actions: Role
 async function openAddRole() {
   roleToEdit.value = null
   isRoleModalOpen.value = true
@@ -223,19 +208,19 @@ async function confirmDeleteRole() {
   isDeletingRole.value = true
   try {
     await userService.deleteRole(roleToDelete.value.id)
-    showToast(`Peran '${roleToDelete.value.label}' berhasil dihapus.`)
+    notify(`Peran '${roleToDelete.value.label}' berhasil dihapus.`)
     isRoleDeleteModalOpen.value = false
     roleToDelete.value = null
     fetchStatsAndRoles()
   } catch (err: any) {
-    showToast(err.response?.data?.message || 'Gagal menghapus peran.')
+    notify(err.response?.data?.message || 'Gagal menghapus peran.', 'error')
   } finally {
     isDeletingRole.value = false
   }
 }
 
 function onRoleSaved() {
-  showToast(roleToEdit.value ? 'Peran berhasil diperbarui!' : 'Peran baru berhasil dibuat!')
+  notify(roleToEdit.value ? 'Peran berhasil diperbarui!' : 'Peran baru berhasil dibuat!')
   fetchStatsAndRoles()
 }
 
@@ -249,36 +234,25 @@ function formatDate(dateStr?: string) {
   }).format(d)
 }
 
-function getRoleBadge(roleName?: string) {
+function getRoleMeta(roleName?: string): { label: string; severity: 'contrast' | 'secondary' } {
   switch (roleName) {
-    case 'super_admin':
-      return { label: 'Super Admin', color: 'bg-purple-50 text-purple-700 border-purple-200 dark:bg-purple-950/60 dark:text-purple-300 dark:border-purple-800' }
-    case 'event_marketing':
-      return { label: 'Staf Event Marketing', color: 'bg-indigo-50 text-indigo-700 border-indigo-200 dark:bg-indigo-950/60 dark:text-indigo-300 dark:border-indigo-800' }
-    case 'event_direksi':
-      return { label: 'Direksi', color: 'bg-red-50 text-[#E30613] border-red-200 dark:bg-red-950/60 dark:text-red-400 dark:border-red-800' }
-    case 'event_pic':
-      return { label: 'PIC Cabang', color: 'bg-orange-50 text-orange-700 border-orange-200 dark:bg-orange-950/60 dark:text-orange-300 dark:border-orange-800' }
-    case 'admin':
-      return { label: 'Admin Web', color: 'bg-blue-50 text-blue-700 border-blue-200 dark:bg-blue-950/60 dark:text-blue-300 dark:border-blue-800' }
-    case 'content_writer':
-      return { label: 'Content Writer', color: 'bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-950/60 dark:text-emerald-300 dark:border-emerald-800' }
-    case 'content_requester':
-      return { label: 'Pemohon Konten (Divisi)', color: 'bg-rose-50 text-rose-700 border-rose-200 dark:bg-rose-950/60 dark:text-rose-300 dark:border-rose-800' }
-    case 'hr':
-      return { label: 'HR Officer', color: 'bg-amber-50 text-amber-700 border-amber-200 dark:bg-amber-950/60 dark:text-amber-300 dark:border-amber-800' }
-    case 'telemarketing':
-      return { label: 'Telemarketing', color: 'bg-cyan-50 text-cyan-700 border-cyan-200 dark:bg-cyan-950/60 dark:text-cyan-300 dark:border-cyan-800' }
-    case 'member':
-      return { label: 'Member User', color: 'bg-slate-100 text-slate-700 border-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:border-slate-700' }
-    default:
-      return { label: roleName || 'User', color: 'bg-indigo-50 text-indigo-700 border-indigo-200 dark:bg-indigo-950/60 dark:text-indigo-300 dark:border-indigo-800' }
+    case 'super_admin': return { label: 'Super Admin', severity: 'contrast' }
+    case 'event_direksi': return { label: 'Direksi', severity: 'contrast' }
+    case 'event_marketing': return { label: 'Staf Event Marketing', severity: 'secondary' }
+    case 'event_pic': return { label: 'PIC Cabang', severity: 'secondary' }
+    case 'admin': return { label: 'Admin Web', severity: 'secondary' }
+    case 'content_writer': return { label: 'Content Writer', severity: 'secondary' }
+    case 'content_requester': return { label: 'Pemohon Konten (Divisi)', severity: 'secondary' }
+    case 'hr': return { label: 'HR Officer', severity: 'secondary' }
+    case 'telemarketing': return { label: 'Telemarketing', severity: 'secondary' }
+    case 'member': return { label: 'Member User', severity: 'secondary' }
+    default: return { label: roleName || 'User', severity: 'secondary' }
   }
 }
 
 function exportMembersCSV() {
   if (usersList.value.length === 0) return
-  
+
   const headers = ['ID', 'Nama', 'Email', 'Username', 'Telepon', 'Jumlah Estimasi', 'Jumlah Lamaran', 'Tanggal Daftar']
   const rows = usersList.value.map(u => [
     u.id,
@@ -319,531 +293,443 @@ onMounted(() => {
 </script>
 
 <template>
-  <div class="space-y-6">
-
-    <!-- Toast Notification -->
-    <Transition
-      enter-active-class="transform ease-out duration-200 transition"
-      enter-from-class="translate-y-2 opacity-0"
-      enter-to-class="translate-y-0 opacity-100"
-      leave-active-class="transition ease-in duration-150"
-      leave-from-class="opacity-100"
-      leave-to-class="opacity-0"
-    >
-      <div 
-        v-if="toastMessage" 
-        class="fixed bottom-6 right-6 z-50 bg-slate-900 text-white px-4 py-3 rounded-xl shadow-xl flex items-center gap-3 text-xs"
-      >
-        <CheckCircle2 class="w-4 h-4 text-emerald-400 shrink-0" />
-        <span class="font-medium">{{ toastMessage }}</span>
-      </div>
-    </Transition>
-
+  <div class="space-y-5 pb-10">
     <!-- Page Header -->
-    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-      <div>
-        <div class="flex items-center gap-2">
-          <h1 class="text-xl sm:text-2xl font-bold text-slate-800 dark:text-white tracking-tight">
-            Manajemen Pengguna &amp; Hak Akses
-          </h1>
-          <span class="text-xs font-semibold px-2 py-0.5 rounded-full bg-red-50 text-[#E30613] border border-red-100">
-            RBAC
-          </span>
-        </div>
-        <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">
-          Kelola peran staf internal CMS, atur izin halaman apa saja yang bisa diakses, dan pantau seluruh member Kencana.
-        </p>
-      </div>
-
-      <!-- Quick Action Buttons -->
-      <div class="flex items-center gap-2.5">
-        <button
-          type="button"
-          @click="onRefresh"
-          class="p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 transition-colors cursor-pointer"
-          title="Segarkan data"
-        >
-          <RefreshCw class="w-4 h-4" :class="{ 'animate-spin': isLoading }" />
-        </button>
-
-        <!-- Dynamic Primary Button based on Active Tab -->
-        <button
+    <PageHeader
+      title="Manajemen Pengguna & Hak Akses"
+      subtitle="Kelola peran staf internal CMS, atur izin modul yang dapat diakses, dan pantau seluruh member Kencana"
+    >
+      <template #actions>
+        <Button
           v-if="activeTab === 'roles'"
-          type="button"
+          label="Tambah Peran Baru"
+          icon="pi pi-plus"
+          size="small"
           @click="openAddRole"
-          class="px-4 py-2.5 rounded-xl bg-[#E30613] hover:bg-[#C90510] text-white text-xs sm:text-sm font-semibold flex items-center gap-2 shadow-[0_2px_8px_rgba(227,6,19,0.25)] transition-all cursor-pointer"
-        >
-          <Plus class="w-4 h-4" />
-          <span>Tambah Peran (Role) Baru</span>
-        </button>
-
-        <button
+        />
+        <Button
           v-else
-          type="button"
+          label="Tambah Pengguna Baru"
+          icon="pi pi-user-plus"
+          size="small"
           @click="openAddUser"
-          class="px-4 py-2.5 rounded-xl bg-[#E30613] hover:bg-[#C90510] text-white text-xs sm:text-sm font-semibold flex items-center gap-2 shadow-[0_2px_8px_rgba(227,6,19,0.25)] transition-all cursor-pointer"
-        >
-          <UserPlus class="w-4 h-4" />
-          <span>Tambah Pengguna Baru</span>
-        </button>
-      </div>
-    </div>
+        />
+      </template>
 
-    <!-- KPI Metric Cards -->
-    <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-      <!-- 1. Total Staff -->
-      <div class="p-4 sm:p-5 bg-white dark:bg-slate-900 rounded-2xl border border-slate-100 dark:border-slate-800 shadow-2xs">
-        <div class="flex items-center justify-between mb-2">
-          <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">Staf &amp; Admin CMS</span>
-          <div class="w-8 h-8 rounded-xl bg-purple-50 dark:bg-purple-950/60 text-purple-600 dark:text-purple-400 flex items-center justify-center">
-            <Shield class="w-4 h-4" />
-          </div>
-        </div>
-        <div class="text-2xl sm:text-3xl font-extrabold text-slate-800 dark:text-white">
-          {{ stats.total_staff }}
-        </div>
-        <span class="text-[11px] text-slate-400 mt-1 block">Dengan hak akses khusus</span>
-      </div>
+      <template #right>
+        <Tag value="RBAC" severity="secondary" class="!text-[11px]" />
+        <Button
+          label="Segarkan"
+          icon="pi pi-refresh"
+          severity="secondary"
+          outlined
+          size="small"
+          :loading="isLoading"
+          @click="onRefresh"
+        />
+      </template>
+    </PageHeader>
 
-      <!-- 2. Total Members -->
-      <div class="p-4 sm:p-5 bg-white dark:bg-slate-900 rounded-2xl border border-slate-100 dark:border-slate-800 shadow-2xs">
-        <div class="flex items-center justify-between mb-2">
-          <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">Member Terdaftar</span>
-          <div class="w-8 h-8 rounded-xl bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400 flex items-center justify-center">
-            <Users class="w-4 h-4" />
+    <!-- 4 KPI Metric Cards -->
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+      <Card class="h-full">
+        <template #content>
+          <div class="flex flex-col justify-between h-full gap-3">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <span class="block text-xs font-medium text-slate-500 dark:text-slate-400 mb-1">Staf &amp; Admin CMS</span>
+                <div class="text-2xl font-semibold text-slate-900 dark:text-white tabular-nums">
+                  {{ stats.total_staff }}
+                </div>
+              </div>
+              <div class="w-9 h-9 rounded-md bg-slate-100 dark:bg-slate-800 border border-slate-200/70 dark:border-slate-700/60 flex items-center justify-center shrink-0">
+                <i class="pi pi-shield text-slate-600 dark:text-slate-300 text-sm" />
+              </div>
+            </div>
+            <div class="pt-2 border-t border-slate-100 dark:border-slate-800 text-[11px] text-slate-500">
+              Dengan hak akses khusus
+            </div>
           </div>
-        </div>
-        <div class="text-2xl sm:text-3xl font-extrabold text-slate-800 dark:text-white">
-          {{ stats.total_members }}
-        </div>
-        <span class="text-[11px] text-emerald-600 font-semibold mt-1 block">
-          +{{ stats.new_members_this_month }} baru bulan ini
-        </span>
-      </div>
+        </template>
+      </Card>
 
-      <!-- 3. Total Estimations -->
-      <div class="p-4 sm:p-5 bg-white dark:bg-slate-900 rounded-2xl border border-slate-100 dark:border-slate-800 shadow-2xs">
-        <div class="flex items-center justify-between mb-2">
-          <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">Kalkulasi Estimasi</span>
-          <div class="w-8 h-8 rounded-xl bg-amber-50 dark:bg-amber-950/60 text-amber-600 dark:text-amber-400 flex items-center justify-center">
-            <Calculator class="w-4 h-4" />
+      <Card class="h-full">
+        <template #content>
+          <div class="flex flex-col justify-between h-full gap-3">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <span class="block text-xs font-medium text-slate-500 dark:text-slate-400 mb-1">Member Terdaftar</span>
+                <div class="text-2xl font-semibold text-slate-900 dark:text-white tabular-nums">
+                  {{ stats.total_members }}
+                </div>
+              </div>
+              <div class="w-9 h-9 rounded-md bg-slate-100 dark:bg-slate-800 border border-slate-200/70 dark:border-slate-700/60 flex items-center justify-center shrink-0">
+                <i class="pi pi-users text-slate-600 dark:text-slate-300 text-sm" />
+              </div>
+            </div>
+            <div class="pt-2 border-t border-slate-100 dark:border-slate-800 text-[11px] text-slate-500 tabular-nums">
+              +{{ stats.new_members_this_month }} baru bulan ini
+            </div>
           </div>
-        </div>
-        <div class="text-2xl sm:text-3xl font-extrabold text-slate-800 dark:text-white">
-          {{ stats.total_estimations }}
-        </div>
-        <span class="text-[11px] text-slate-400 mt-1 block">Diajukan pelanggan</span>
-      </div>
+        </template>
+      </Card>
 
-      <!-- 4. Total Applications -->
-      <div class="p-4 sm:p-5 bg-white dark:bg-slate-900 rounded-2xl border border-slate-100 dark:border-slate-800 shadow-2xs">
-        <div class="flex items-center justify-between mb-2">
-          <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">Lamaran Karir</span>
-          <div class="w-8 h-8 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
-            <Briefcase class="w-4 h-4" />
+      <Card class="h-full">
+        <template #content>
+          <div class="flex flex-col justify-between h-full gap-3">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <span class="block text-xs font-medium text-slate-500 dark:text-slate-400 mb-1">Kalkulasi Estimasi</span>
+                <div class="text-2xl font-semibold text-slate-900 dark:text-white tabular-nums">
+                  {{ stats.total_estimations }}
+                </div>
+              </div>
+              <div class="w-9 h-9 rounded-md bg-slate-100 dark:bg-slate-800 border border-slate-200/70 dark:border-slate-700/60 flex items-center justify-center shrink-0">
+                <i class="pi pi-calculator text-slate-600 dark:text-slate-300 text-sm" />
+              </div>
+            </div>
+            <div class="pt-2 border-t border-slate-100 dark:border-slate-800 text-[11px] text-slate-500">
+              Diajukan pelanggan
+            </div>
           </div>
-        </div>
-        <div class="text-2xl sm:text-3xl font-extrabold text-slate-800 dark:text-white">
-          {{ stats.total_applications }}
-        </div>
-        <span class="text-[11px] text-slate-400 mt-1 block">Berkas lamaran masuk</span>
-      </div>
+        </template>
+      </Card>
+
+      <Card class="h-full">
+        <template #content>
+          <div class="flex flex-col justify-between h-full gap-3">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <span class="block text-xs font-medium text-slate-500 dark:text-slate-400 mb-1">Lamaran Karir</span>
+                <div class="text-2xl font-semibold text-slate-900 dark:text-white tabular-nums">
+                  {{ stats.total_applications }}
+                </div>
+              </div>
+              <div class="w-9 h-9 rounded-md bg-slate-100 dark:bg-slate-800 border border-slate-200/70 dark:border-slate-700/60 flex items-center justify-center shrink-0">
+                <i class="pi pi-briefcase text-slate-600 dark:text-slate-300 text-sm" />
+              </div>
+            </div>
+            <div class="pt-2 border-t border-slate-100 dark:border-slate-800 text-[11px] text-slate-500">
+              Berkas lamaran masuk
+            </div>
+          </div>
+        </template>
+      </Card>
     </div>
 
     <!-- Navigation Tabs -->
-    <div class="flex items-center gap-2 border-b border-slate-200 dark:border-slate-800 overflow-x-auto">
-      <button
-        type="button"
-        @click="activeTab = 'staff'"
-        class="px-4 py-3 text-xs sm:text-sm font-bold border-b-2 transition-colors flex items-center gap-2 cursor-pointer whitespace-nowrap"
-        :class="activeTab === 'staff' 
-          ? 'border-[#E30613] text-[#E30613]' 
-          : 'border-transparent text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200'"
-      >
-        <Shield class="w-4 h-4" />
-        <span>Staf &amp; Admin CMS</span>
-        <span class="ml-1 text-[11px] px-2 py-0.2 rounded-full" :class="activeTab === 'staff' ? 'bg-red-50 text-[#E30613] dark:bg-red-950/60 dark:text-red-400' : 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-400'">
-          {{ stats.total_staff }}
-        </span>
-      </button>
-
-      <button
-        type="button"
-        @click="activeTab = 'members'"
-        class="px-4 py-3 text-xs sm:text-sm font-bold border-b-2 transition-colors flex items-center gap-2 cursor-pointer whitespace-nowrap"
-        :class="activeTab === 'members' 
-          ? 'border-[#E30613] text-[#E30613]' 
-          : 'border-transparent text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200'"
-      >
-        <Users class="w-4 h-4" />
-        <span>Member &amp; Pendaftar</span>
-        <span class="ml-1 text-[11px] px-2 py-0.2 rounded-full" :class="activeTab === 'members' ? 'bg-red-50 text-[#E30613] dark:bg-red-950/60 dark:text-red-400' : 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-400'">
-          {{ stats.total_members }}
-        </span>
-      </button>
-
-      <button
-        type="button"
-        @click="activeTab = 'roles'"
-        class="px-4 py-3 text-xs sm:text-sm font-bold border-b-2 transition-colors flex items-center gap-2 cursor-pointer whitespace-nowrap"
-        :class="activeTab === 'roles' 
-          ? 'border-[#E30613] text-[#E30613]' 
-          : 'border-transparent text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200'"
-      >
-        <Sparkles class="w-4 h-4" />
-        <span>Hak Akses &amp; Peran</span>
-        <span class="ml-1 text-[11px] px-2 py-0.2 rounded-full" :class="activeTab === 'roles' ? 'bg-red-50 text-[#E30613] dark:bg-red-950/60 dark:text-red-400' : 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-400'">
-          {{ roles.length }}
-        </span>
-      </button>
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg overflow-hidden">
+      <Tabs v-model:value="activeTab">
+        <TabList>
+          <Tab value="staff">
+            <div class="flex items-center gap-2 text-xs">
+              <i class="pi pi-shield text-xs" />
+              <span>Staf &amp; Admin CMS</span>
+              <Tag :value="String(stats.total_staff)" severity="secondary" class="!text-[10px]" />
+            </div>
+          </Tab>
+          <Tab value="members">
+            <div class="flex items-center gap-2 text-xs">
+              <i class="pi pi-users text-xs" />
+              <span>Member &amp; Pendaftar</span>
+              <Tag :value="String(stats.total_members)" severity="secondary" class="!text-[10px]" />
+            </div>
+          </Tab>
+          <Tab value="roles">
+            <div class="flex items-center gap-2 text-xs">
+              <i class="pi pi-key text-xs" />
+              <span>Hak Akses &amp; Peran</span>
+              <Tag :value="String(roles.length)" severity="secondary" class="!text-[10px]" />
+            </div>
+          </Tab>
+        </TabList>
+      </Tabs>
     </div>
 
-    <!-- ============================================================== -->
-    <!-- TAB 1 & 2: STAFF & MEMBERS TABLE VIEW                           -->
-    <!-- ============================================================== -->
+    <!-- TAB 1 & 2: STAFF & MEMBERS TABLE VIEW -->
     <div v-if="activeTab === 'staff' || activeTab === 'members'" class="space-y-4">
-      
-      <!-- Filter and Search Bar -->
-      <div class="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-100 dark:border-slate-800 shadow-2xs flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
-        <!-- Search Input -->
-        <div class="relative flex-1 max-w-md">
-          <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
-            <Search class="w-4 h-4" />
-          </div>
-          <input 
-            v-model="searchKeyword"
-            type="text" 
-            :placeholder="activeTab === 'staff' ? 'Cari nama, email, atau username staf...' : 'Cari nama, email, no HP member...'"
-            class="block w-full h-10 pl-10 pr-3 bg-slate-50 dark:bg-slate-800 text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 text-xs sm:text-sm rounded-xl border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-[#E30613]/25 focus:border-[#E30613] transition-all"
-          />
-        </div>
+      <!-- Filter Bar -->
+      <Card>
+        <template #content>
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+            <IconField class="flex-1 max-w-md">
+              <InputIcon class="pi pi-search" />
+              <InputText
+                v-model="searchKeyword"
+                :placeholder="activeTab === 'staff' ? 'Cari nama, email, atau username staf...' : 'Cari nama, email, no HP member...'"
+                size="small"
+                class="w-full"
+              />
+            </IconField>
 
-        <div class="flex items-center gap-2.5">
-          <!-- Role Filter (Only for Staff Tab) -->
-          <div v-if="activeTab === 'staff'" class="relative min-w-36">
-            <select
-              v-model="selectedRole"
-              class="w-full h-10 pl-3 pr-8 bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-xs sm:text-sm font-medium rounded-xl border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-[#E30613]/25 focus:border-[#E30613] transition-all cursor-pointer appearance-none"
-            >
-              <option value="all">Semua Role</option>
-              <option v-for="r in roles.filter(x => x.name !== 'member')" :key="r.name" :value="r.name">
-                {{ r.label }}
-              </option>
-            </select>
-            <div class="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none text-slate-400">
-              <Filter class="w-3.5 h-3.5" />
+            <div class="flex items-center gap-2">
+              <Select
+                v-if="activeTab === 'staff'"
+                v-model="selectedRole"
+                :options="roleFilterOptions"
+                optionLabel="label"
+                optionValue="value"
+                size="small"
+                class="w-full sm:w-52"
+              />
+
+              <Button
+                v-if="activeTab === 'members'"
+                label="Ekspor CSV"
+                icon="pi pi-download"
+                severity="secondary"
+                outlined
+                size="small"
+                @click="exportMembersCSV"
+              />
             </div>
           </div>
+        </template>
+      </Card>
 
-          <!-- Export CSV (Only for Members Tab) -->
-          <button
-            v-if="activeTab === 'members'"
-            type="button"
-            @click="exportMembersCSV"
-            class="px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-750 text-slate-700 dark:text-slate-200 text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer"
+      <!-- Users DataTable -->
+      <Card>
+        <template #content>
+          <DataTable
+            :value="usersList"
+            :loading="isLoading"
+            size="small"
+            stripedRows
+            class="text-xs"
           >
-            <Download class="w-3.5 h-3.5" />
-            <span>Ekspor CSV</span>
-          </button>
-        </div>
-      </div>
+            <template #empty>
+              <div class="py-10 text-center text-slate-400">
+                <i class="pi pi-user-minus text-2xl mb-2 block text-slate-300" />
+                <div class="font-medium text-slate-500">Tidak ada data pengguna ditemukan</div>
+                <div class="text-[11px] text-slate-400 mt-0.5">Coba ubah kata kunci pencarian atau filter peran</div>
+              </div>
+            </template>
 
-      <!-- Users Table -->
-      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-100 dark:border-slate-800 shadow-2xs overflow-hidden">
-        <div class="overflow-x-auto">
-          <table class="w-full text-left border-collapse">
-            <thead>
-              <tr class="border-b border-slate-100 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-900/80 text-[10px] sm:text-xs font-bold text-slate-400 dark:text-slate-400 uppercase tracking-wider">
-                <th class="py-3 px-4">Pengguna</th>
-                <th class="py-3 px-4">Kontak</th>
-                <th v-if="activeTab === 'staff'" class="py-3 px-4">Peran (Role)</th>
-                <th v-if="activeTab === 'members'" class="py-3 px-4">Aktivitas</th>
-                <th class="py-3 px-4">Terdaftar</th>
-                <th class="py-3 px-4 text-right">Aksi</th>
-              </tr>
-            </thead>
-            <tbody class="divide-y divide-slate-100 dark:divide-slate-800/60 text-xs">
-              <tr v-if="isLoading">
-                <td :colspan="activeTab === 'staff' ? 5 : 5" class="py-12 text-center text-slate-400">
-                  <div class="flex flex-col items-center justify-center gap-2">
-                    <RefreshCw class="w-6 h-6 animate-spin text-[#E30613]" />
-                    <span>Memuat data pengguna...</span>
+            <Column header="Pengguna">
+              <template #body="{ data }">
+                <div class="flex items-center gap-3">
+                  <Avatar
+                    :label="data.name.charAt(0).toUpperCase()"
+                    shape="square"
+                    class="!bg-slate-100 dark:!bg-slate-800 !text-slate-700 dark:!text-slate-200 border border-slate-200/70 dark:border-slate-700 !w-8 !h-8 !text-xs !font-semibold shrink-0"
+                  />
+                  <div class="min-w-0">
+                    <div class="font-medium text-slate-900 dark:text-slate-100 truncate">{{ data.name }}</div>
+                    <div class="text-[11px] text-slate-400 font-mono truncate">@{{ data.username || 'user' }}</div>
                   </div>
-                </td>
-              </tr>
+                </div>
+              </template>
+            </Column>
 
-              <tr v-else-if="usersList.length === 0">
-                <td :colspan="activeTab === 'staff' ? 5 : 5" class="py-12 text-center text-slate-400">
-                  <div class="flex flex-col items-center justify-center gap-2">
-                    <UserCheck class="w-8 h-8 text-slate-300" />
-                    <span class="font-medium text-slate-500">Tidak ada data pengguna ditemukan</span>
-                    <span class="text-[11px] text-slate-400">Coba ubah kata kunci pencarian atau filter peran</span>
-                  </div>
-                </td>
-              </tr>
+            <Column header="Kontak">
+              <template #body="{ data }">
+                <div class="space-y-0.5">
+                  <div class="text-slate-700 dark:text-slate-300">{{ data.email }}</div>
+                  <div v-if="data.phone" class="text-[11px] text-slate-400">{{ data.phone }}</div>
+                </div>
+              </template>
+            </Column>
 
-              <tr 
-                v-for="u in usersList" 
-                :key="u.id" 
-                class="hover:bg-slate-50/80 dark:hover:bg-slate-800/50 transition-colors group"
-              >
-                <!-- Column: Pengguna (Name & Username) -->
-                <td class="py-3.5 px-4">
-                  <div class="flex items-center gap-3">
-                    <div class="w-9 h-9 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-bold text-xs flex items-center justify-center border border-slate-200/60 dark:border-slate-700 uppercase shrink-0">
-                      {{ u.name.charAt(0) }}
-                    </div>
-                    <div class="min-w-0">
-                      <div class="font-bold text-slate-800 dark:text-slate-100 text-xs sm:text-sm truncate">
-                        {{ u.name }}
-                      </div>
-                      <div class="text-[11px] text-slate-400 font-mono truncate">
-                        @{{ u.username || 'user' }}
-                      </div>
-                    </div>
-                  </div>
-                </td>
+            <Column v-if="activeTab === 'staff'" header="Peran (Role)">
+              <template #body="{ data }">
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  <Tag
+                    v-for="r in data.roles"
+                    :key="r.name"
+                    :value="r.label || getRoleMeta(r.name).label"
+                    :severity="getRoleMeta(r.name).severity"
+                    class="!text-[11px]"
+                  />
+                  <span v-if="!data.roles || data.roles.length === 0" class="text-[11px] text-slate-400 italic">
+                    Tidak ada peran
+                  </span>
+                </div>
+              </template>
+            </Column>
 
-                <!-- Column: Kontak -->
-                <td class="py-3.5 px-4">
-                  <div class="space-y-0.5">
-                    <div class="flex items-center gap-1.5 text-slate-600 dark:text-slate-300 text-xs">
-                      <Mail class="w-3.5 h-3.5 text-slate-400 shrink-0" />
-                      <span class="truncate">{{ u.email }}</span>
-                    </div>
-                    <div v-if="u.phone" class="flex items-center gap-1.5 text-slate-500 dark:text-slate-400 text-[11px]">
-                      <Phone class="w-3.5 h-3.5 text-slate-400 shrink-0" />
-                      <span>{{ u.phone }}</span>
-                    </div>
-                  </div>
-                </td>
+            <Column v-if="activeTab === 'members'" header="Aktivitas">
+              <template #body="{ data }">
+                <div class="flex items-center gap-1.5">
+                  <Tag :value="`${data.estimation_histories_count || 0} Est`" severity="secondary" class="!text-[11px] tabular-nums" v-tooltip.top="'Estimasi diajukan'" />
+                  <Tag :value="`${data.career_applications_count || 0} Lmr`" severity="secondary" class="!text-[11px] tabular-nums" v-tooltip.top="'Lamaran karir'" />
+                  <Tag :value="`${data.mican_chat_sessions_count || 0} Chat`" severity="secondary" class="!text-[11px] tabular-nums" v-tooltip.top="'Percakapan MiCan AI'" />
+                </div>
+              </template>
+            </Column>
 
-                <!-- Column: Role (Only Staff) -->
-                <td v-if="activeTab === 'staff'" class="py-3.5 px-4">
-                  <div class="flex items-center gap-1.5 flex-wrap">
-                    <span 
-                      v-for="r in u.roles" 
-                      :key="r.name" 
-                      class="text-[11px] font-bold px-2.5 py-0.5 rounded-full border shadow-2xs"
-                      :class="getRoleBadge(r.name).color"
-                    >
-                      {{ r.label || getRoleBadge(r.name).label }}
-                    </span>
-                    <span v-if="!u.roles || u.roles.length === 0" class="text-[11px] text-slate-400 italic">
-                      Tidak ada peran
-                    </span>
-                  </div>
-                </td>
+            <Column header="Terdaftar">
+              <template #body="{ data }">
+                <span class="text-slate-500 dark:text-slate-400">{{ formatDate(data.created_at) }}</span>
+              </template>
+            </Column>
 
-                <!-- Column: Aktivitas (Only Members) -->
-                <td v-if="activeTab === 'members'" class="py-3.5 px-4">
-                  <div class="flex items-center gap-2">
-                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-amber-50 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300 text-[11px] font-semibold" title="Estimasi diajukan">
-                      <Calculator class="w-3 h-3" />
-                      {{ u.estimation_histories_count || 0 }}
-                    </span>
-                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 text-[11px] font-semibold" title="Lamaran karir">
-                      <Briefcase class="w-3 h-3" />
-                      {{ u.career_applications_count || 0 }}
-                    </span>
-                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-red-50 dark:bg-red-950/60 text-[#E30613] dark:text-red-400 text-[11px] font-semibold" title="Percakapan MiCan AI">
-                      <Bot class="w-3 h-3" />
-                      {{ u.mican_chat_sessions_count || 0 }}
-                    </span>
-                  </div>
-                </td>
+            <Column header="Aksi" :pt="{ columnHeaderContent: { class: 'justify-end' } }" class="text-right">
+              <template #body="{ data }">
+                <div class="flex items-center justify-end gap-1">
+                  <Button
+                    v-if="activeTab === 'members'"
+                    icon="pi pi-eye"
+                    severity="secondary"
+                    text
+                    size="small"
+                    v-tooltip.top="'Lihat Rincian Member'"
+                    @click="openMemberDetail(data)"
+                  />
+                  <Button
+                    v-if="activeTab === 'staff'"
+                    icon="pi pi-pencil"
+                    severity="secondary"
+                    text
+                    size="small"
+                    v-tooltip.top="'Ubah Pengguna & Hak Akses'"
+                    @click="openEditUser(data)"
+                  />
+                  <Button
+                    icon="pi pi-trash"
+                    severity="danger"
+                    text
+                    size="small"
+                    v-tooltip.top="'Hapus Pengguna'"
+                    @click="openDeleteUser(data)"
+                  />
+                </div>
+              </template>
+            </Column>
+          </DataTable>
 
-                <!-- Column: Terdaftar -->
-                <td class="py-3.5 px-4 text-slate-500 dark:text-slate-400 text-xs">
-                  {{ formatDate(u.created_at) }}
-                </td>
+          <!-- Pagination -->
+          <div class="pt-4 mt-3 border-t border-slate-100 dark:border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500 dark:text-slate-400">
+            <div>
+              Menampilkan data
+              <span class="font-medium text-slate-800 dark:text-slate-200">{{ usersList.length > 0 ? (pagination.currentPage - 1) * pagination.perPage + 1 : 0 }}</span>
+              sampai
+              <span class="font-medium text-slate-800 dark:text-slate-200">{{ (pagination.currentPage - 1) * pagination.perPage + usersList.length }}</span>
+              dari total
+              <span class="font-medium text-slate-800 dark:text-slate-200">{{ pagination.total }}</span> pengguna
+            </div>
 
-                <!-- Column: Aksi -->
-                <td class="py-3.5 px-4 text-right">
-                  <div class="flex items-center justify-end gap-1.5">
-                    <!-- Detail Member Button -->
-                    <button
-                      v-if="activeTab === 'members'"
-                      type="button"
-                      @click="openMemberDetail(u)"
-                      class="p-1.5 text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg transition-colors cursor-pointer"
-                      title="Lihat Rincian Member"
-                    >
-                      <Eye class="w-4 h-4" />
-                    </button>
-
-                    <!-- Edit Staff Button -->
-                    <button
-                      v-if="activeTab === 'staff'"
-                      type="button"
-                      @click="openEditUser(u)"
-                      class="p-1.5 text-slate-400 hover:text-[#E30613] dark:hover:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/40 rounded-lg transition-colors cursor-pointer"
-                      title="Ubah Pengguna & Hak Akses"
-                    >
-                      <Edit class="w-4 h-4" />
-                    </button>
-
-                    <!-- Delete Button -->
-                    <button
-                      type="button"
-                      @click="openDeleteUser(u)"
-                      class="p-1.5 text-slate-400 hover:text-red-600 dark:hover:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/40 rounded-lg transition-colors cursor-pointer"
-                      title="Hapus Pengguna"
-                    >
-                      <Trash2 class="w-4 h-4" />
-                    </button>
-                  </div>
-                </td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-
-        <!-- Table Footer / Pagination -->
-        <div class="p-4 border-t border-slate-100 dark:border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500 dark:text-slate-400">
-          <div>
-            Menampilkan data 
-            <span class="font-bold text-slate-800 dark:text-slate-200">{{ usersList.length > 0 ? (pagination.currentPage - 1) * pagination.perPage + 1 : 0 }}</span> 
-            sampai 
-            <span class="font-bold text-slate-800 dark:text-slate-200">{{ (pagination.currentPage - 1) * pagination.perPage + usersList.length }}</span> 
-            dari total 
-            <span class="font-bold text-slate-800 dark:text-slate-200">{{ pagination.total }}</span> pengguna
+            <div class="flex items-center gap-1.5">
+              <Button
+                label="Sebelumnya"
+                icon="pi pi-chevron-left"
+                severity="secondary"
+                outlined
+                size="small"
+                :disabled="pagination.currentPage <= 1 || isLoading"
+                @click="fetchUsers(pagination.currentPage - 1)"
+              />
+              <span class="px-3 py-1 font-medium text-slate-700 dark:text-slate-300 tabular-nums">
+                Hal. {{ pagination.currentPage }} / {{ pagination.lastPage || 1 }}
+              </span>
+              <Button
+                label="Berikutnya"
+                icon="pi pi-chevron-right"
+                iconPos="right"
+                severity="secondary"
+                outlined
+                size="small"
+                :disabled="pagination.currentPage >= pagination.lastPage || isLoading"
+                @click="fetchUsers(pagination.currentPage + 1)"
+              />
+            </div>
           </div>
-
-          <div class="flex items-center gap-1.5">
-            <button
-              type="button"
-              :disabled="pagination.currentPage <= 1 || isLoading"
-              @click="fetchUsers(pagination.currentPage - 1)"
-              class="p-2 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer flex items-center gap-1 text-xs"
-            >
-              <ChevronLeft class="w-3.5 h-3.5" />
-              <span>Sebelumnya</span>
-            </button>
-
-            <span class="px-3 py-1 font-semibold text-slate-700 dark:text-slate-300">
-              Hal. {{ pagination.currentPage }} / {{ pagination.lastPage || 1 }}
-            </span>
-
-            <button
-              type="button"
-              :disabled="pagination.currentPage >= pagination.lastPage || isLoading"
-              @click="fetchUsers(pagination.currentPage + 1)"
-              class="p-2 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer flex items-center gap-1 text-xs"
-            >
-              <span>Berikutnya</span>
-              <ChevronRight class="w-3.5 h-3.5" />
-            </button>
-          </div>
-        </div>
-      </div>
-
+        </template>
+      </Card>
     </div>
 
-    <!-- ============================================================== -->
-    <!-- TAB 3: ROLES & PERMISSIONS MATRIX                               -->
-    <!-- ============================================================== -->
-    <div v-else-if="activeTab === 'roles'" class="space-y-6">
-      
-      <!-- Roles Action Header Banner -->
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white dark:bg-slate-900 p-4 sm:p-5 rounded-2xl border border-slate-100 dark:border-slate-800 shadow-2xs">
-        <div>
-          <h3 class="text-sm sm:text-base font-bold text-slate-800 dark:text-slate-100">
-            Daftar Peran &amp; Matriks Hak Akses
-          </h3>
-          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-            Buat peran baru atau sesuaikan izin halaman dan modul yang boleh diakses oleh staf CMS.
-          </p>
-        </div>
-        <button
-          type="button"
-          @click="openAddRole"
-          class="px-4 py-2.5 rounded-xl bg-[#E30613] hover:bg-[#C90510] text-white text-xs font-semibold flex items-center gap-2 shadow-sm transition-all cursor-pointer shrink-0 self-start sm:self-auto"
-        >
-          <Plus class="w-4 h-4" />
-          <span>+ Tambah Peran Baru</span>
-        </button>
-      </div>
+    <!-- TAB 3: ROLES & PERMISSIONS MATRIX -->
+    <div v-else-if="activeTab === 'roles'" class="space-y-4">
+      <Card>
+        <template #content>
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h3 class="text-sm font-semibold text-slate-900 dark:text-white">
+                Daftar Peran &amp; Matriks Hak Akses
+              </h3>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+                Buat peran baru atau sesuaikan izin halaman dan modul yang boleh diakses oleh staf CMS.
+              </p>
+            </div>
+            <Button
+              label="Tambah Peran Baru"
+              icon="pi pi-plus"
+              size="small"
+              @click="openAddRole"
+            />
+          </div>
+        </template>
+      </Card>
 
-      <!-- Roles Cards Grid -->
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-        <div 
-          v-for="r in roles" 
-          :key="r.name"
-          class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-100 dark:border-slate-800 shadow-2xs p-5 flex flex-col justify-between transition-all hover:shadow-xs"
-        >
-          <div>
-            <div class="flex items-center justify-between mb-3">
-              <span class="text-xs font-bold px-2.5 py-0.5 rounded-full border shadow-2xs" :class="getRoleBadge(r.name).color">
-                {{ r.name }}
-              </span>
-              <span class="text-xs text-slate-400 font-semibold">
-                {{ r.users_count || 0 }} Pengguna
-              </span>
+        <Card v-for="r in roles" :key="r.name" class="h-full">
+          <template #content>
+            <div class="flex flex-col justify-between h-full gap-4">
+              <div>
+                <div class="flex items-center justify-between mb-3">
+                  <Tag :value="r.name" :severity="getRoleMeta(r.name).severity" class="!font-mono !text-[11px]" />
+                  <span class="text-xs text-slate-500 font-medium tabular-nums">
+                    {{ r.users_count || 0 }} Pengguna
+                  </span>
+                </div>
+
+                <h3 class="text-sm font-semibold text-slate-900 dark:text-white">
+                  {{ r.label }}
+                </h3>
+                <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 leading-relaxed">
+                  {{ r.description || 'Tidak ada deskripsi khusus.' }}
+                </p>
+              </div>
+
+              <div class="pt-3 border-t border-slate-100 dark:border-slate-800">
+                <span class="text-[10px] uppercase font-medium text-slate-400 tracking-wider block mb-2">
+                  Hak Akses Terdaftar ({{ r.permissions?.length || 0 }} Izin)
+                </span>
+                <div class="flex flex-wrap gap-1 max-h-24 overflow-y-auto pr-1">
+                  <Tag
+                    v-for="p in r.permissions?.slice(0, 8)"
+                    :key="p.name"
+                    :value="p.name"
+                    severity="secondary"
+                    class="!text-[10px]"
+                  />
+                  <span v-if="(r.permissions?.length || 0) > 8" class="text-[10px] text-slate-400 self-center">
+                    +{{ (r.permissions?.length || 0) - 8 }} lainnya
+                  </span>
+                </div>
+              </div>
+
+              <div class="pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between">
+                <span class="text-[11px] text-slate-400">
+                  {{ r.users_count || 0 }} Pengguna Aktif
+                </span>
+                <div class="flex items-center gap-1">
+                  <Button
+                    label="Atur Hak Akses"
+                    icon="pi pi-pencil"
+                    severity="secondary"
+                    outlined
+                    size="small"
+                    @click="openEditRole(r)"
+                  />
+                  <Button
+                    v-if="!['super_admin', 'admin', 'member'].includes(r.name)"
+                    icon="pi pi-trash"
+                    severity="danger"
+                    text
+                    size="small"
+                    v-tooltip.top="'Hapus peran custom'"
+                    @click="openDeleteRole(r)"
+                  />
+                </div>
+              </div>
             </div>
-
-            <h3 class="text-base font-bold text-slate-800 dark:text-slate-100">
-              {{ r.label }}
-            </h3>
-            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 leading-relaxed">
-              {{ r.description || 'Tidak ada deskripsi khusus.' }}
-            </p>
-          </div>
-
-          <!-- Permissions list preview -->
-          <div class="mt-4 pt-4 border-t border-slate-100 dark:border-slate-800">
-            <span class="text-[10px] uppercase font-bold text-slate-400 tracking-wider block mb-2">
-              Hak Akses Terdaftar ({{ r.permissions?.length || 0 }} Izin)
-            </span>
-            <div class="flex flex-wrap gap-1 max-h-28 overflow-y-auto pr-1">
-              <span 
-                v-for="p in r.permissions?.slice(0, 8)" 
-                :key="p.name"
-                class="text-[10px] bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300 px-2 py-0.5 rounded-md border border-slate-100 dark:border-slate-700"
-              >
-                {{ p.name }}
-              </span>
-              <span v-if="(r.permissions?.length || 0) > 8" class="text-[10px] text-slate-400 self-center">
-                +{{ (r.permissions?.length || 0) - 8 }} lainnya
-              </span>
-            </div>
-          </div>
-
-          <!-- Role Actions Footer -->
-          <div class="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between">
-            <span class="text-[10px] text-slate-400 font-medium">
-              {{ r.users_count || 0 }} Pengguna Aktif
-            </span>
-            <div class="flex items-center gap-1.5">
-              <button
-                type="button"
-                @click="openEditRole(r)"
-                class="px-2.5 py-1 text-xs font-semibold rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors flex items-center gap-1 cursor-pointer"
-                title="Sesuaikan hak akses peran ini"
-              >
-                <Edit2 class="w-3 h-3" />
-                <span>Atur Hak Akses</span>
-              </button>
-
-              <button
-                v-if="!['super_admin', 'admin', 'member'].includes(r.name)"
-                type="button"
-                @click="openDeleteRole(r)"
-                class="p-1 text-xs rounded-lg text-slate-400 hover:text-red-600 hover:bg-red-50 transition-colors cursor-pointer"
-                title="Hapus peran custom"
-              >
-                <Trash2 class="w-3.5 h-3.5" />
-              </button>
-            </div>
-          </div>
-
-        </div>
+          </template>
+        </Card>
       </div>
-
     </div>
 
     <!-- Modals -->
-    <UserModal 
+    <UserModal
       :is-open="isUserModalOpen"
       :user-to-edit="userToEdit"
       :roles="roles"
@@ -851,7 +737,7 @@ onMounted(() => {
       @saved="onUserSaved"
     />
 
-    <RoleModal 
+    <RoleModal
       :is-open="isRoleModalOpen"
       :role-to-edit="roleToEdit"
       :available-permissions="availablePermissions"
@@ -859,71 +745,34 @@ onMounted(() => {
       @saved="onRoleSaved"
     />
 
-    <MemberDetailModal 
+    <MemberDetailModal
       :is-open="isDetailModalOpen"
       :user-id="selectedMemberId"
       @close="isDetailModalOpen = false"
     />
 
-    <DeleteConfirmModal 
+    <DeleteConfirmModal
       :is-open="isDeleteModalOpen"
       :user="userToDelete"
       @close="isDeleteModalOpen = false"
       @deleted="onUserDeleted"
     />
 
-    <!-- Modal: Delete Role Confirmation -->
-    <div 
-      v-if="isRoleDeleteModalOpen && roleToDelete" 
-      class="fixed inset-0 z-50 overflow-y-auto bg-black/60 backdrop-blur-xs flex items-center justify-center p-4 sm:p-6"
-      @click.self="isRoleDeleteModalOpen = false"
+    <!-- Dialog: Delete Role Confirmation -->
+    <Dialog
+      v-model:visible="isRoleDeleteModalOpen"
+      modal
+      header="Hapus Peran"
+      :style="{ width: '26rem', maxWidth: '95vw' }"
     >
-      <div 
-        class="relative w-full max-w-md bg-white dark:bg-slate-900 rounded-2xl shadow-2xl border border-slate-100 dark:border-slate-800 overflow-hidden transform transition-all animate-scale-in p-6"
-        role="dialog"
-        aria-modal="true"
-      >
-        <div class="w-12 h-12 rounded-2xl bg-red-50 border border-red-100 text-[#E30613] flex items-center justify-center mx-auto mb-4">
-          <AlertTriangle class="w-6 h-6" />
-        </div>
-
-        <h3 class="text-base font-bold text-slate-800 dark:text-slate-100 text-center">
-          Hapus Peran '{{ roleToDelete.label }}'?
-        </h3>
-        <p class="text-xs text-slate-500 text-center mt-2 leading-relaxed">
-          Apakah Anda yakin ingin menghapus peran ini? Peran yang sudah dihapus tidak dapat dipulihkan kembali.
-        </p>
-
-        <div class="mt-6 flex items-center justify-center gap-3">
-          <button 
-            type="button" 
-            @click="isRoleDeleteModalOpen = false"
-            class="px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 text-xs font-semibold transition-colors cursor-pointer"
-          >
-            Batal
-          </button>
-          <button 
-            type="button" 
-            @click="confirmDeleteRole"
-            :disabled="isDeletingRole"
-            class="px-5 py-2.5 rounded-xl bg-[#E30613] hover:bg-[#C90510] text-white text-xs font-semibold flex items-center gap-2 shadow-sm transition-all cursor-pointer disabled:opacity-60"
-          >
-            <Loader2 v-if="isDeletingRole" class="w-4 h-4 animate-spin" />
-            <span>Ya, Hapus Peran</span>
-          </button>
-        </div>
+      <div v-if="roleToDelete" class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+        Apakah Anda yakin ingin menghapus peran <span class="font-semibold text-slate-900 dark:text-white">'{{ roleToDelete.label }}'</span>?
+        Peran yang sudah dihapus tidak dapat dipulihkan kembali.
       </div>
-    </div>
-
+      <template #footer>
+        <Button label="Batal" severity="secondary" outlined size="small" @click="isRoleDeleteModalOpen = false" />
+        <Button label="Ya, Hapus Peran" severity="danger" size="small" :loading="isDeletingRole" @click="confirmDeleteRole" />
+      </template>
+    </Dialog>
   </div>
 </template>
-
-<style scoped>
-@keyframes scaleIn {
-  from { opacity: 0; transform: scale(0.96); }
-  to { opacity: 1; transform: scale(1); }
-}
-.animate-scale-in {
-  animation: scaleIn 0.15s ease-out;
-}
-</style>

@@ -1075,7 +1075,7 @@ const aiSuggestions = computed(() => {
     <div class="flex flex-wrap items-center justify-between px-4 py-3 bg-[#f8fafc] dark:bg-slate-850 border-b border-[#e2e8f0] dark:border-slate-800 gap-3">
       <div class="flex items-center gap-3">
         <BarChart2 class="w-5 h-5 text-[#2271b1]" />
-        <span class="font-bold text-[15px] text-[#1e293b] dark:text-slate-100">Kencana SEO Analysis</span>
+        <span class="font-semibold text-[15px] text-[#1e293b] dark:text-slate-100">Kencana SEO Analysis</span>
         <span class="text-[11px] bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-800 font-semibold px-2.5 py-0.5 rounded-full flex items-center gap-1.5">
           <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
           <span>Kencana SEO Engine Active</span>
@@ -1127,7 +1127,7 @@ const aiSuggestions = computed(() => {
       </div>
       <button
         @click="aiAppliedNotification = false"
-        class="text-purple-600 hover:text-purple-900 font-bold px-2 py-1 cursor-pointer"
+        class="text-purple-600 hover:text-purple-900 font-semibold px-2 py-1 cursor-pointer"
       >
         ✕
       </button>
@@ -1145,7 +1145,7 @@ const aiSuggestions = computed(() => {
             <div class="text-[11px] uppercase tracking-wider text-[#64748b] dark:text-slate-400 font-semibold">
               Kencana SEO Score
             </div>
-            <div class="text-2xl font-bold tabular-nums" :class="scoreStatusBadge.textColor">
+            <div class="text-2xl font-semibold tabular-nums" :class="scoreStatusBadge.textColor">
               {{ activeSeoScore }} / 100
             </div>
             <div>
@@ -1169,7 +1169,7 @@ const aiSuggestions = computed(() => {
             <div class="text-[11px] uppercase tracking-wider text-[#64748b] dark:text-slate-400 font-semibold">
               Readability Score
             </div>
-            <div class="text-2xl font-bold tabular-nums" :class="readabilityStatusBadge.textColor">
+            <div class="text-2xl font-semibold tabular-nums" :class="readabilityStatusBadge.textColor">
               {{ activeReadabilityScore }} / 100
             </div>
             <div>
@@ -1274,7 +1274,7 @@ const aiSuggestions = computed(() => {
           type="button"
           @click="activeTab = 'ai'"
           class="flex items-center gap-1.5 py-2 px-2.5 sm:px-3 border-b-2 text-[11px] sm:text-xs transition-colors cursor-pointer text-purple-700 hover:text-purple-900 ml-auto"
-          :class="activeTab === 'ai' ? 'border-purple-600 font-bold' : 'border-transparent font-medium'"
+          :class="activeTab === 'ai' ? 'border-purple-600 font-semibold' : 'border-transparent font-medium'"
         >
           <Sparkles class="w-3.5 h-3.5 text-purple-600 shrink-0" />
           <span>AI Assistant</span>
@@ -1285,7 +1285,7 @@ const aiSuggestions = computed(() => {
       <div v-show="activeTab === 'content'" class="space-y-4">
         <!-- Filter Bar (All / Good / Needs Improvement / Problems) -->
         <div class="flex flex-wrap items-center justify-between pb-2 border-b border-gray-100 dark:border-slate-800 gap-2">
-          <span class="font-bold text-xs uppercase tracking-wider text-[#475569] dark:text-slate-300">
+          <span class="font-semibold text-xs uppercase tracking-wider text-[#475569] dark:text-slate-300">
             HASIL AUDIT SEO KONTEN ({{ contentSeoChecks.length }} KRITERIA)
           </span>
           <div class="flex items-center gap-1 text-xs">
@@ -1349,7 +1349,7 @@ const aiSuggestions = computed(() => {
                   <div class="flex items-center gap-2">
                     <span class="font-semibold text-[#1e293b] dark:text-slate-200">{{ item.name }}</span>
                     <span
-                      class="px-1.5 py-0.2 rounded text-[10px] font-bold uppercase tracking-wider"
+                      class="px-1.5 py-0.2 rounded text-[10px] font-semibold uppercase tracking-wider"
                       :class="{
                         'bg-emerald-100 text-emerald-800': item.status === 'good',
                         'bg-amber-100 text-amber-800': item.status === 'improvement',
@@ -1395,7 +1395,7 @@ const aiSuggestions = computed(() => {
             >
               <div v-for="(val, key) in item.details" :key="key" class="flex justify-between items-center">
                 <span class="text-[#64748b]">{{ key }}:</span>
-                <span class="font-bold">{{ val }}</span>
+                <span class="font-semibold">{{ val }}</span>
               </div>
             </div>
           </div>
@@ -1406,7 +1406,7 @@ const aiSuggestions = computed(() => {
       <div v-show="activeTab === 'readability'" class="space-y-4">
         <!-- Filter Bar & Header -->
         <div class="flex flex-wrap items-center justify-between pb-2 border-b border-gray-100 dark:border-slate-800 gap-2">
-          <span class="font-bold text-xs uppercase tracking-wider text-[#475569] dark:text-slate-300">
+          <span class="font-semibold text-xs uppercase tracking-wider text-[#475569] dark:text-slate-300">
             ANALISIS KETERBACAAN ARTIKEL (READABILITY SCORE: {{ currentReadabilityScore }} / 100)
           </span>
           <div class="flex items-center gap-2">
@@ -1484,7 +1484,7 @@ const aiSuggestions = computed(() => {
                   <div class="flex items-center gap-2">
                     <span class="font-semibold text-[#1e293b] dark:text-slate-200">{{ item.name }}</span>
                     <span
-                      class="px-1.5 py-0.2 rounded text-[10px] font-bold uppercase tracking-wider"
+                      class="px-1.5 py-0.2 rounded text-[10px] font-semibold uppercase tracking-wider"
                       :class="{
                         'bg-emerald-100 text-emerald-800': item.status === 'good',
                         'bg-amber-100 text-amber-800': item.status === 'improvement',
@@ -1517,7 +1517,7 @@ const aiSuggestions = computed(() => {
             >
               <div v-for="(val, key) in item.details" :key="key" class="flex justify-between items-center">
                 <span class="text-[#64748b]">{{ key }}:</span>
-                <span class="font-bold text-gray-800">{{ val }}</span>
+                <span class="font-semibold text-gray-800">{{ val }}</span>
               </div>
             </div>
           </div>
@@ -1540,7 +1540,7 @@ const aiSuggestions = computed(() => {
 
         <!-- Advanced Form Settings -->
         <div class="border border-[#e2e8f0] rounded-md p-4 bg-white space-y-4 text-xs">
-          <h4 class="font-bold text-[13px] text-[#1e293b] pb-2 border-b border-gray-100 flex items-center gap-1.5">
+          <h4 class="font-semibold text-[13px] text-[#1e293b] pb-2 border-b border-gray-100 flex items-center gap-1.5">
             <ShieldCheck class="w-4 h-4 text-[#2271b1]" />
             <span>Pengaturan Robots, Schema & Canonical (Yoast Database)</span>
           </h4>
@@ -1691,7 +1691,7 @@ const aiSuggestions = computed(() => {
         >
           <!-- Site Name & URL -->
           <div class="flex items-center gap-2 mb-1.5">
-            <div class="w-4 h-4 rounded-full bg-red-600 text-white flex items-center justify-center text-[9px] font-bold shrink-0">
+            <div class="w-4 h-4 rounded-full bg-red-600 text-white flex items-center justify-center text-[9px] font-semibold shrink-0">
               K
             </div>
             <div class="text-[12px] text-[#202124] dark:text-slate-300 leading-tight">
@@ -1734,7 +1734,7 @@ const aiSuggestions = computed(() => {
                 </label>
                 <span
                   v-if="titleLength > 65 || titleLength < 40"
-                  class="text-[10px] font-bold px-1.5 py-0.2 rounded"
+                  class="text-[10px] font-semibold px-1.5 py-0.2 rounded"
                   :class="titleLength > 65 ? 'bg-rose-100 text-rose-800' : 'bg-amber-100 text-amber-800'"
                 >
                   {{ titleLength > 65 ? 'Terlalu Panjang (Maks 65)' : 'Terlalu Pendek (Min 40)' }}
@@ -1799,7 +1799,7 @@ const aiSuggestions = computed(() => {
                 </label>
                 <span
                   v-if="metaLength > 160 || metaLength < 110"
-                  class="text-[10px] font-bold px-1.5 py-0.2 rounded"
+                  class="text-[10px] font-semibold px-1.5 py-0.2 rounded"
                   :class="metaLength > 160 ? 'bg-rose-100 text-rose-800' : 'bg-amber-100 text-amber-800'"
                 >
                   {{ metaLength > 160 ? 'Terlalu Panjang (Maks 160)' : 'Terlalu Pendek (Min 110)' }}
@@ -1851,8 +1851,8 @@ const aiSuggestions = computed(() => {
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
           <!-- Facebook Preview & Inputs -->
           <div class="p-4 bg-slate-50 dark:bg-slate-850 border border-[#e2e8f0] dark:border-slate-800 rounded space-y-3">
-            <div class="flex items-center gap-2 font-bold text-xs text-[#1e293b] dark:text-slate-200">
-              <span class="w-5 h-5 rounded bg-[#1877f2] text-white flex items-center justify-center font-bold text-xs">f</span>
+            <div class="flex items-center gap-2 font-semibold text-xs text-[#1e293b] dark:text-slate-200">
+              <span class="w-5 h-5 rounded bg-[#1877f2] text-white flex items-center justify-center font-semibold text-xs">f</span>
               <span>Facebook / Open Graph</span>
             </div>
             <!-- Card -->
@@ -1863,7 +1863,7 @@ const aiSuggestions = computed(() => {
               </div>
               <div class="p-3 space-y-1 bg-white dark:bg-slate-900">
                 <span class="text-[10px] text-gray-400 uppercase tracking-wider font-mono">kencana</span>
-                <h5 class="text-xs font-bold text-gray-900 dark:text-slate-100 line-clamp-1">{{ ogTitle || effectiveTitle || 'Judul Facebook' }}</h5>
+                <h5 class="text-xs font-semibold text-gray-900 dark:text-slate-100 line-clamp-1">{{ ogTitle || effectiveTitle || 'Judul Facebook' }}</h5>
                 <p class="text-[11px] text-gray-600 dark:text-slate-400 line-clamp-2">{{ ogDescription || metaDescription || 'Deskripsi ulasan artikel Facebook...' }}</p>
               </div>
             </div>
@@ -1905,8 +1905,8 @@ const aiSuggestions = computed(() => {
 
           <!-- Twitter Preview & Inputs -->
           <div class="p-4 bg-slate-50 dark:bg-slate-850 border border-[#e2e8f0] dark:border-slate-800 rounded space-y-3">
-            <div class="flex items-center gap-2 font-bold text-xs text-[#1e293b] dark:text-slate-200">
-              <span class="w-5 h-5 rounded bg-black text-white flex items-center justify-center font-bold text-xs">𝕏</span>
+            <div class="flex items-center gap-2 font-semibold text-xs text-[#1e293b] dark:text-slate-200">
+              <span class="w-5 h-5 rounded bg-black text-white flex items-center justify-center font-semibold text-xs">𝕏</span>
               <span>Twitter / X Card</span>
             </div>
             <!-- Card -->
@@ -1917,7 +1917,7 @@ const aiSuggestions = computed(() => {
               </div>
               <div class="p-3 space-y-1 bg-white dark:bg-slate-900">
                 <span class="text-[10px] text-gray-400 uppercase tracking-wider font-mono">kencana</span>
-                <h5 class="text-xs font-bold text-gray-900 dark:text-slate-100 line-clamp-1">{{ twitterTitle || effectiveTitle || 'Judul Twitter / X' }}</h5>
+                <h5 class="text-xs font-semibold text-gray-900 dark:text-slate-100 line-clamp-1">{{ twitterTitle || effectiveTitle || 'Judul Twitter / X' }}</h5>
                 <p class="text-[11px] text-gray-600 dark:text-slate-400 line-clamp-2">{{ twitterDescription || metaDescription || 'Deskripsi postingan Twitter / X...' }}</p>
               </div>
             </div>
@@ -1964,7 +1964,7 @@ const aiSuggestions = computed(() => {
         <div class="flex items-center justify-between">
           <div class="flex items-center gap-2">
             <Sparkles class="w-5 h-5 text-purple-700" />
-            <h4 class="font-bold text-sm text-purple-950 dark:text-purple-200">AI SEO Recommendations & Automation</h4>
+            <h4 class="font-semibold text-sm text-purple-950 dark:text-purple-200">AI SEO Recommendations & Automation</h4>
           </div>
           <button
             type="button"
@@ -1986,7 +1986,7 @@ const aiSuggestions = computed(() => {
           <div class="bg-white dark:bg-slate-850 p-3 rounded border border-purple-200 dark:border-purple-900/60 flex items-center justify-between">
             <div>
               <span class="text-[11px] font-semibold text-gray-500 uppercase">Target Keyphrase Terbaik</span>
-              <div class="text-xs font-bold text-purple-900 dark:text-purple-300 mt-0.5">{{ aiSuggestions.focusKeyphrase }}</div>
+              <div class="text-xs font-semibold text-purple-900 dark:text-purple-300 mt-0.5">{{ aiSuggestions.focusKeyphrase }}</div>
             </div>
             <button
               type="button"
@@ -2001,7 +2001,7 @@ const aiSuggestions = computed(() => {
           <div class="bg-white dark:bg-slate-850 p-3 rounded border border-purple-200 dark:border-purple-900/60 flex items-center justify-between">
             <div class="pr-3">
               <span class="text-[11px] font-semibold text-gray-500 uppercase">SEO Title Optimal (Panjang: {{ aiSuggestions.seoTitle.length }} karakter)</span>
-              <div class="text-xs font-bold text-purple-900 dark:text-purple-300 mt-0.5">{{ aiSuggestions.seoTitle }}</div>
+              <div class="text-xs font-semibold text-purple-900 dark:text-purple-300 mt-0.5">{{ aiSuggestions.seoTitle }}</div>
             </div>
             <button
               type="button"

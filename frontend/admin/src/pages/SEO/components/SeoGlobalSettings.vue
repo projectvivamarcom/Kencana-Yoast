@@ -84,7 +84,7 @@ const schemaPreview = computed(() => {
     <!-- Header Action Bar -->
     <div class="flex items-center justify-between">
       <div>
-        <h3 class="text-sm font-bold text-[#1e293b] dark:text-slate-100">Pengaturan Global SEO</h3>
+        <h3 class="text-sm font-semibold text-[#1e293b] dark:text-slate-100">Pengaturan Global SEO</h3>
         <p class="text-[11px] text-[#64748b] dark:text-slate-400 mt-0.5">Pengaturan ini berlaku untuk seluruh website dan tersimpan di database.</p>
       </div>
       <div class="flex items-center gap-2">
@@ -114,7 +114,7 @@ const schemaPreview = computed(() => {
 
     <!-- Loading -->
     <div v-if="isLoading" class="space-y-4">
-      <div v-for="i in 3" :key="i" class="h-48 bg-gray-100 dark:bg-slate-800 animate-pulse rounded-xl" />
+      <div v-for="i in 3" :key="i" class="h-48 bg-gray-100 dark:bg-slate-800 animate-pulse rounded-lg" />
     </div>
 
     <template v-else>
@@ -122,7 +122,7 @@ const schemaPreview = computed(() => {
       <div
         v-for="groupKey in orderedGroups"
         :key="groupKey"
-        class="bg-white dark:bg-slate-900 border border-[#e2e8f0] dark:border-slate-800 rounded-xl shadow-xs overflow-hidden"
+        class="bg-white dark:bg-slate-900 border border-[#e2e8f0] dark:border-slate-800 rounded-lg shadow-xs overflow-hidden"
       >
         <!-- Group Header -->
         <div class="flex items-center gap-3 px-5 py-4 border-b border-gray-100 dark:border-slate-800">
@@ -130,7 +130,7 @@ const schemaPreview = computed(() => {
             <component :is="groupMeta[groupKey]?.icon" class="w-4 h-4" />
           </div>
           <div>
-            <h4 class="text-sm font-bold text-[#1e293b] dark:text-slate-100">{{ groupMeta[groupKey]?.label }}</h4>
+            <h4 class="text-sm font-semibold text-[#1e293b] dark:text-slate-100">{{ groupMeta[groupKey]?.label }}</h4>
             <p class="text-[11px] text-[#64748b] dark:text-slate-400 mt-0.5">{{ groupMeta[groupKey]?.desc }}</p>
           </div>
         </div>
@@ -252,10 +252,10 @@ const schemaPreview = computed(() => {
       </div>
 
       <!-- Schema.org JSON-LD Preview -->
-      <div v-if="schemaPreview" class="bg-white dark:bg-slate-900 border border-[#e2e8f0] dark:border-slate-800 rounded-xl shadow-xs overflow-hidden">
+      <div v-if="schemaPreview" class="bg-white dark:bg-slate-900 border border-[#e2e8f0] dark:border-slate-800 rounded-lg shadow-xs overflow-hidden">
         <div class="flex items-center gap-2 px-5 py-3.5 border-b border-gray-100 dark:border-slate-800">
           <Info class="w-4 h-4 text-[#2271b1]" />
-          <h4 class="text-xs font-bold text-[#1e293b] dark:text-slate-100">Preview Schema.org JSON-LD (Auto-generated)</h4>
+          <h4 class="text-xs font-semibold text-[#1e293b] dark:text-slate-100">Preview Schema.org JSON-LD (Auto-generated)</h4>
         </div>
         <div class="p-5">
           <pre class="text-[11px] bg-[#0f172a] text-[#e2e8f0] p-4 rounded-lg overflow-x-auto leading-relaxed font-mono">{{ schemaPreview }}</pre>
@@ -265,7 +265,7 @@ const schemaPreview = computed(() => {
 
       <!-- Save Bottom Bar (sticky) -->
       <div v-if="isDirty" class="sticky bottom-4 flex justify-end">
-        <div class="bg-amber-50 dark:bg-amber-950/70 border border-amber-200 dark:border-amber-800/60 rounded-xl px-5 py-3 flex items-center gap-4 shadow-lg">
+        <div class="bg-amber-50 dark:bg-amber-950/70 border border-amber-200 dark:border-amber-800/60 rounded-lg px-5 py-3 flex items-center gap-4 shadow-lg">
           <div class="flex items-center gap-2 text-xs text-amber-800 dark:text-amber-200">
             <AlertTriangle class="w-4 h-4 text-amber-600" />
             Ada perubahan yang belum disimpan

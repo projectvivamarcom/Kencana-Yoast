@@ -43,16 +43,16 @@ async function handleConfirmClose() {
 
 <template>
   <div v-if="isOpen && job" class="fixed inset-0 z-50 overflow-y-auto bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
-    <div class="bg-white dark:bg-slate-900 rounded-2xl shadow-2xl border border-gray-200 dark:border-slate-800 max-w-lg w-full overflow-hidden animate-in fade-in zoom-in-95 duration-200">
+    <div class="bg-white dark:bg-slate-900 rounded-lg shadow-2xl border border-gray-200 dark:border-slate-800 max-w-lg w-full overflow-hidden animate-in fade-in zoom-in-95 duration-200">
       
       <!-- Header -->
       <div class="p-5 border-b border-gray-100 dark:border-slate-800 flex items-start justify-between bg-amber-50/50 dark:bg-amber-950/40">
         <div class="flex items-center space-x-3">
-          <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center shrink-0">
+          <div class="w-10 h-10 rounded-lg bg-amber-100 text-amber-700 flex items-center justify-center shrink-0">
             <AlertTriangle class="w-5 h-5" />
           </div>
           <div>
-            <h3 class="font-bold text-gray-900 dark:text-white text-sm sm:text-base">
+            <h3 class="font-semibold text-gray-900 dark:text-white text-sm sm:text-base">
               Tutup Lowongan & Selesaikan Pelamar
             </h3>
             <p class="text-xs text-gray-500">
@@ -70,7 +70,7 @@ async function handleConfirmClose() {
 
       <!-- Body -->
       <div class="p-6 space-y-5 text-xs text-gray-600 dark:text-slate-300">
-        <div v-if="errorMessage" class="p-3 bg-red-50 border border-red-200 rounded-xl text-red-700 font-medium">
+        <div v-if="errorMessage" class="p-3 bg-red-50 border border-red-200 rounded-lg text-red-700 font-medium">
           {{ errorMessage }}
         </div>
 
@@ -79,7 +79,7 @@ async function handleConfirmClose() {
         </p>
 
         <!-- Smart Auto-Reject Card -->
-        <div class="p-4 rounded-xl bg-gray-50 dark:bg-slate-850 border border-gray-200 dark:border-slate-750 space-y-3">
+        <div class="p-4 rounded-lg bg-gray-50 dark:bg-slate-850 border border-gray-200 dark:border-slate-750 space-y-3">
           <label class="flex items-start space-x-2.5 cursor-pointer select-none">
             <input 
               v-model="rejectRemaining"
@@ -87,7 +87,7 @@ async function handleConfirmClose() {
               class="w-4 h-4 text-red-600 rounded border-gray-300 focus:ring-red-500 mt-0.5 cursor-pointer"
             />
             <div>
-              <span class="font-bold text-gray-900 dark:text-slate-100 block">
+              <span class="font-semibold text-gray-900 dark:text-slate-100 block">
                 Otomatis tandai seluruh sisa pelamar sebagai "Ditolak / Belum Terpilih"
               </span>
               <span class="text-[11px] text-gray-500 leading-tight block mt-0.5">
@@ -127,7 +127,7 @@ async function handleConfirmClose() {
           type="button"
           :disabled="isSubmitting"
           @click="handleConfirmClose"
-          class="px-5 py-2 text-xs font-bold text-white bg-amber-600 hover:bg-amber-700 disabled:opacity-50 rounded-lg shadow-sm hover:shadow transition-all cursor-pointer"
+          class="px-5 py-2 text-xs font-semibold text-white bg-amber-600 hover:bg-amber-700 disabled:opacity-50 rounded-lg shadow-sm hover:shadow transition-all cursor-pointer"
         >
           <span v-if="isSubmitting">Memproses...</span>
           <span v-else>Ya, Tutup Lowongan Ini</span>

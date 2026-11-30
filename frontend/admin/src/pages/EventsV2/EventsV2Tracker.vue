@@ -64,11 +64,11 @@ function openDetail(evt: EventV2) {
         <div class="corp-panel-header bg-[#F3F5F7]/60 dark:bg-slate-800/40">
           <div class="min-w-0">
             <div class="flex items-center gap-2">
-              <span class="font-mono text-xs font-bold text-[#203B5B] dark:text-slate-200">{{ evt.code }}</span>
+              <span class="font-mono text-xs font-semibold text-[#203B5B] dark:text-slate-200">{{ evt.code }}</span>
               <EventV2StatusBadge :status="evt.status" />
               <CorpStatusBadge :label="evt.format" variant="neutral" />
             </div>
-            <h3 class="text-sm font-bold text-[#263445] dark:text-white mt-0.5 truncate">{{ evt.name }}</h3>
+            <h3 class="text-sm font-semibold text-[#263445] dark:text-white mt-0.5 truncate">{{ evt.name }}</h3>
             <p class="text-[11px] text-[#64748B]">{{ evt.branchName }} ({{ evt.staffSlot }}) · Tanggal Event: {{ evt.date }}</p>
           </div>
           <button @click="openDetail(evt)" class="corp-btn-secondary shrink-0">Detail Event</button>

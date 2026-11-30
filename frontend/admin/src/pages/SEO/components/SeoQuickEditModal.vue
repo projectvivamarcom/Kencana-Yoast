@@ -63,7 +63,7 @@ function scoreBadge(score: number | null) {
       <!-- Header -->
       <div class="flex items-center justify-between px-5 py-4 border-b border-[#e2e8f0] dark:border-slate-800 bg-[#f8fafc] dark:bg-slate-800/60">
         <div>
-          <h2 class="text-sm font-bold text-[#1e293b] dark:text-slate-100">Edit SEO — Quick Edit</h2>
+          <h2 class="text-sm font-semibold text-[#1e293b] dark:text-slate-100">Edit SEO — Quick Edit</h2>
           <p class="text-[11px] text-[#64748b] dark:text-slate-400 mt-0.5 truncate max-w-80">{{ article.title }}</p>
         </div>
         <button type="button" @click="emit('close')" class="p-2 rounded-lg hover:bg-gray-200 dark:hover:bg-slate-700 text-gray-500 dark:text-slate-400 cursor-pointer transition-colors">
@@ -99,7 +99,7 @@ function scoreBadge(score: number | null) {
         <!-- ====== SECTION: SEO Title ====== -->
         <div class="space-y-2">
           <div class="flex items-center justify-between">
-            <label class="font-bold text-[#1e293b] dark:text-slate-200 flex items-center gap-1.5">
+            <label class="font-semibold text-[#1e293b] dark:text-slate-200 flex items-center gap-1.5">
               <span class="w-1.5 h-4 bg-[#2271b1] rounded inline-block"></span>
               SEO Title
             </label>
@@ -130,7 +130,7 @@ function scoreBadge(score: number | null) {
         <!-- ====== SECTION: Meta Description ====== -->
         <div class="space-y-2">
           <div class="flex items-center justify-between">
-            <label class="font-bold text-[#1e293b] dark:text-slate-200 flex items-center gap-1.5">
+            <label class="font-semibold text-[#1e293b] dark:text-slate-200 flex items-center gap-1.5">
               <span class="w-1.5 h-4 bg-violet-500 rounded inline-block"></span>
               Meta Description
             </label>
@@ -159,7 +159,7 @@ function scoreBadge(score: number | null) {
 
         <!-- ====== SECTION: Focus Keyword ====== -->
         <div class="space-y-2">
-          <label class="font-bold text-[#1e293b] dark:text-slate-200 flex items-center gap-1.5">
+          <label class="font-semibold text-[#1e293b] dark:text-slate-200 flex items-center gap-1.5">
             <span class="w-1.5 h-4 bg-amber-500 rounded inline-block"></span>
             Focus Keyphrase
           </label>
@@ -175,7 +175,7 @@ function scoreBadge(score: number | null) {
 
         <!-- ====== SECTION: Robots ====== -->
         <div class="space-y-2">
-          <label class="font-bold text-[#1e293b] dark:text-slate-200 flex items-center gap-1.5">
+          <label class="font-semibold text-[#1e293b] dark:text-slate-200 flex items-center gap-1.5">
             <span class="w-1.5 h-4 bg-slate-500 rounded inline-block"></span>
             Robots Index
           </label>
@@ -213,7 +213,7 @@ function scoreBadge(score: number | null) {
 
         <!-- ====== SECTION: Canonical URL ====== -->
         <div class="space-y-2">
-          <label class="font-bold text-[#1e293b] dark:text-slate-200 flex items-center gap-1.5">
+          <label class="font-semibold text-[#1e293b] dark:text-slate-200 flex items-center gap-1.5">
             <span class="w-1.5 h-4 bg-teal-500 rounded inline-block"></span>
             Canonical URL
           </label>
@@ -229,7 +229,7 @@ function scoreBadge(score: number | null) {
 
         <!-- ====== SECTION: OG Image ====== -->
         <div class="space-y-2">
-          <label class="font-bold text-[#1e293b] dark:text-slate-200 flex items-center gap-1.5">
+          <label class="font-semibold text-[#1e293b] dark:text-slate-200 flex items-center gap-1.5">
             <span class="w-1.5 h-4 bg-orange-500 rounded inline-block"></span>
             OG Image URL
           </label>
@@ -247,8 +247,8 @@ function scoreBadge(score: number | null) {
         </div>
 
         <!-- ====== SECTION: Open Graph ====== -->
-        <div class="space-y-3 p-4 bg-[#f8fafc] dark:bg-slate-800/40 rounded-xl border border-[#e2e8f0] dark:border-slate-800">
-          <h4 class="font-bold text-[#1e293b] dark:text-slate-100 text-xs flex items-center gap-1.5">
+        <div class="space-y-3 p-4 bg-[#f8fafc] dark:bg-slate-800/40 rounded-lg border border-[#e2e8f0] dark:border-slate-800">
+          <h4 class="font-semibold text-[#1e293b] dark:text-slate-100 text-xs flex items-center gap-1.5">
             <span class="w-1.5 h-4 bg-blue-500 rounded inline-block"></span>
             Open Graph (Facebook / WhatsApp)
           </h4>

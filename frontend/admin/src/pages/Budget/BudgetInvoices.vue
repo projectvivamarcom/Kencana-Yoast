@@ -609,7 +609,7 @@ const invoiceKpiStats = computed(() => {
       <template #actions>
         <button
           @click="openModal()"
-          class="inline-flex items-center space-x-1.5 px-3.5 py-1.5 rounded-lg bg-red-600 hover:bg-red-700 text-white text-xs font-bold shadow-xs transition-colors cursor-pointer"
+          class="inline-flex items-center space-x-1.5 px-3.5 py-1.5 rounded-lg bg-red-600 hover:bg-red-700 text-white text-xs font-semibold shadow-xs transition-colors cursor-pointer"
         >
           <Plus class="w-4 h-4" />
           <span>Tambah Invoice</span>
@@ -641,64 +641,64 @@ const invoiceKpiStats = computed(() => {
     </PageHeader>
 
     <!-- Alert Messages -->
-    <div v-if="successMessage" class="p-4 bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 rounded-xl text-emerald-800 dark:text-emerald-300 text-xs flex items-center gap-2">
+    <div v-if="successMessage" class="p-4 bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 rounded-lg text-emerald-800 dark:text-emerald-300 text-xs flex items-center gap-2">
       <CheckCircle2 class="w-4 h-4 shrink-0" />
       <span>{{ successMessage }}</span>
     </div>
-    <div v-if="errorMessage" class="p-4 bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800 rounded-xl text-rose-800 dark:text-rose-300 text-xs flex items-center gap-2">
+    <div v-if="errorMessage" class="p-4 bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800 rounded-lg text-rose-800 dark:text-rose-300 text-xs flex items-center gap-2">
       <AlertCircle class="w-4 h-4 shrink-0" />
       <span>{{ errorMessage }}</span>
     </div>
 
     <!-- 4 KPI Metric Cards Grid -->
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-      <div class="p-5 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs flex items-center space-x-4">
-        <div class="w-12 h-12 rounded-xl bg-red-50 dark:bg-red-950/40 text-red-600 dark:text-red-400 flex items-center justify-center shrink-0">
+      <div class="p-5 bg-white dark:bg-slate-900 rounded-lg border border-slate-200/90 dark:border-slate-800 shadow-xs flex items-center space-x-4">
+        <div class="w-12 h-12 rounded-lg bg-red-50 dark:bg-red-950/40 text-red-600 dark:text-red-400 flex items-center justify-center shrink-0">
           <Receipt class="w-6 h-6" />
         </div>
         <div>
           <div class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Total Tagihan</div>
-          <div class="text-2xl font-extrabold text-slate-900 dark:text-white mt-0.5">{{ invoiceKpiStats.total }} <span class="text-xs font-normal text-slate-400">Invoice</span></div>
+          <div class="text-2xl font-semibold text-slate-900 dark:text-white mt-0.5">{{ invoiceKpiStats.total }} <span class="text-xs font-normal text-slate-400">Invoice</span></div>
           <div class="text-[11px] text-slate-500 mt-1">Tahun Anggaran {{ selectedYear }}</div>
         </div>
       </div>
 
-      <div class="p-5 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs flex items-center space-x-4">
-        <div class="w-12 h-12 rounded-xl bg-blue-50 dark:bg-blue-950/40 text-blue-600 dark:text-blue-400 flex items-center justify-center shrink-0">
+      <div class="p-5 bg-white dark:bg-slate-900 rounded-lg border border-slate-200/90 dark:border-slate-800 shadow-xs flex items-center space-x-4">
+        <div class="w-12 h-12 rounded-lg bg-blue-50 dark:bg-blue-950/40 text-blue-600 dark:text-blue-400 flex items-center justify-center shrink-0">
           <Wallet class="w-6 h-6" />
         </div>
         <div>
           <div class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Total Nilai DPP</div>
-          <div class="text-xl font-extrabold text-slate-900 dark:text-white mt-0.5 truncate">{{ formatCurrency(invoiceKpiStats.totalDpp) }}</div>
+          <div class="text-xl font-semibold text-slate-900 dark:text-white mt-0.5 truncate">{{ formatCurrency(invoiceKpiStats.totalDpp) }}</div>
           <div class="text-[11px] text-slate-500 mt-1">Dasar Pengenaan Pajak</div>
         </div>
       </div>
 
-      <div class="p-5 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs flex items-center space-x-4">
-        <div class="w-12 h-12 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
+      <div class="p-5 bg-white dark:bg-slate-900 rounded-lg border border-slate-200/90 dark:border-slate-800 shadow-xs flex items-center space-x-4">
+        <div class="w-12 h-12 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
           <CheckCircle2 class="w-6 h-6" />
         </div>
         <div>
           <div class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Status Lunas</div>
-          <div class="text-2xl font-extrabold text-slate-900 dark:text-white mt-0.5">{{ invoiceKpiStats.paidCount }} <span class="text-xs font-normal text-emerald-600 font-bold">Lunas</span></div>
+          <div class="text-2xl font-semibold text-slate-900 dark:text-white mt-0.5">{{ invoiceKpiStats.paidCount }} <span class="text-xs font-normal text-emerald-600 font-semibold">Lunas</span></div>
           <div class="text-[11px] text-slate-500 mt-1">Kas telah dibayarkan</div>
         </div>
       </div>
 
-      <div class="p-5 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs flex items-center space-x-4">
-        <div class="w-12 h-12 rounded-xl bg-rose-50 dark:bg-rose-950/40 text-rose-600 dark:text-rose-400 flex items-center justify-center shrink-0">
+      <div class="p-5 bg-white dark:bg-slate-900 rounded-lg border border-slate-200/90 dark:border-slate-800 shadow-xs flex items-center space-x-4">
+        <div class="w-12 h-12 rounded-lg bg-rose-50 dark:bg-rose-950/40 text-rose-600 dark:text-rose-400 flex items-center justify-center shrink-0">
           <AlertTriangle class="w-6 h-6" />
         </div>
         <div>
           <div class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Outstanding Tagihan</div>
-          <div class="text-xl font-extrabold text-rose-600 dark:text-rose-400 mt-0.5 truncate">{{ formatCurrency(invoiceKpiStats.totalOutstanding) }}</div>
+          <div class="text-xl font-semibold text-rose-600 dark:text-rose-400 mt-0.5 truncate">{{ formatCurrency(invoiceKpiStats.totalOutstanding) }}</div>
           <div class="text-[11px] text-slate-500 mt-1">{{ invoiceKpiStats.unpaidCount }} invoice belum lunas</div>
         </div>
       </div>
     </div>
 
     <!-- Filter & Toolbar Bar -->
-    <div class="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs space-y-3">
+    <div class="bg-white dark:bg-slate-900 p-4 rounded-lg border border-slate-200/90 dark:border-slate-800 shadow-xs space-y-3">
       <div class="flex flex-col sm:flex-row items-center justify-between gap-3">
         <!-- Search Input -->
         <div class="relative w-full sm:w-80">
@@ -707,7 +707,7 @@ const invoiceKpiStats = computed(() => {
             v-model="searchQuery"
             type="text"
             placeholder="Cari ID, No. Invoice, vendor, kegiatan..."
-            class="w-full pl-9 pr-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800 focus:bg-white dark:focus:bg-slate-850 focus:border-red-500 outline-hidden text-xs text-slate-800 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500"
+            class="w-full pl-9 pr-3.5 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800 focus:bg-white dark:focus:bg-slate-850 focus:border-red-500 outline-hidden text-xs text-slate-800 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500"
           />
         </div>
       </div>
@@ -738,14 +738,14 @@ const invoiceKpiStats = computed(() => {
     </div>
 
     <!-- Invoices Table Container -->
-    <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs overflow-hidden">
+    <div class="bg-white dark:bg-slate-900 rounded-lg border border-slate-200/90 dark:border-slate-800 shadow-xs overflow-hidden">
       <div class="p-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
         <div class="flex items-center space-x-3">
           <div class="w-8 h-8 rounded-lg bg-red-50 dark:bg-red-950/40 text-red-600 flex items-center justify-center">
             <Receipt class="w-4 h-4" />
           </div>
           <div>
-            <h3 class="font-bold text-sm text-slate-900 dark:text-white">Daftar Invoice Vendor</h3>
+            <h3 class="font-semibold text-sm text-slate-900 dark:text-white">Daftar Invoice Vendor</h3>
             <p class="text-xs text-slate-500">Pencatatan faktur tagihan dan verifikasi bukti faktur pajak</p>
           </div>
         </div>
@@ -772,7 +772,7 @@ const invoiceKpiStats = computed(() => {
               :key="inv.id"
               class="hover:bg-slate-50 dark:hover:bg-slate-800/40 transition-colors"
             >
-              <td class="py-3 px-4 font-mono font-bold text-xs text-red-600 dark:text-red-400">
+              <td class="py-3 px-4 font-mono font-semibold text-xs text-red-600 dark:text-red-400">
                 {{ inv.invoice_id }}
               </td>
               <td class="py-3 px-4">
@@ -784,20 +784,20 @@ const invoiceKpiStats = computed(() => {
                 <div v-if="inv.activity_name" class="text-xs text-slate-400 truncate max-w-xs">{{ inv.activity_name }}</div>
               </td>
               <td class="py-3 px-4 text-xs">
-                <div :class="isOverdue(inv.due_date, inv.status) ? 'text-rose-600 font-bold' : (isNearDue(inv.due_date, inv.status) ? 'text-amber-600 font-bold' : 'text-slate-600 dark:text-slate-400')">
+                <div :class="isOverdue(inv.due_date, inv.status) ? 'text-rose-600 font-semibold' : (isNearDue(inv.due_date, inv.status) ? 'text-amber-600 font-semibold' : 'text-slate-600 dark:text-slate-400')">
                   {{ formatDate(inv.due_date) }}
                 </div>
-                <span v-if="isOverdue(inv.due_date, inv.status)" class="inline-block mt-0.5 px-1.5 py-0.2 rounded text-[10px] font-bold bg-rose-100 text-rose-700 dark:bg-rose-950/60 dark:text-rose-300">
+                <span v-if="isOverdue(inv.due_date, inv.status)" class="inline-block mt-0.5 px-1.5 py-0.2 rounded text-[10px] font-semibold bg-rose-100 text-rose-700 dark:bg-rose-950/60 dark:text-rose-300">
                   Lewat tempo
                 </span>
-                <span v-else-if="isNearDue(inv.due_date, inv.status)" class="inline-block mt-0.5 px-1.5 py-0.2 rounded text-[10px] font-bold bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300">
+                <span v-else-if="isNearDue(inv.due_date, inv.status)" class="inline-block mt-0.5 px-1.5 py-0.2 rounded text-[10px] font-semibold bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300">
                   H-3 Tempo
                 </span>
               </td>
               <td class="py-3 px-4 text-right text-xs font-medium text-slate-700 dark:text-slate-300">
                 {{ formatCurrency(inv.dpp) }}
               </td>
-              <td class="py-3 px-4 text-right font-bold text-slate-900 dark:text-white">
+              <td class="py-3 px-4 text-right font-semibold text-slate-900 dark:text-white">
                 {{ formatCurrency(inv.bill_amount) }}
               </td>
               <td class="py-3 px-4 text-right font-semibold" :class="(inv.remaining_due ?? 0) > 0 ? 'text-rose-600' : 'text-emerald-600'">
@@ -858,7 +858,7 @@ const invoiceKpiStats = computed(() => {
       <!-- Pagination Bar -->
       <div v-if="filteredInvoices.length > 0" class="p-4 border-t border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500 dark:text-slate-400">
         <div>
-          Menampilkan <span class="font-bold text-slate-800 dark:text-slate-200">{{ ((currentPage - 1) * pageSize) + 1 }}</span> - <span class="font-bold text-slate-800 dark:text-slate-200">{{ Math.min(currentPage * pageSize, filteredInvoices.length) }}</span> dari <span class="font-bold text-slate-800 dark:text-slate-200">{{ filteredInvoices.length }}</span> invoice
+          Menampilkan <span class="font-semibold text-slate-800 dark:text-slate-200">{{ ((currentPage - 1) * pageSize) + 1 }}</span> - <span class="font-semibold text-slate-800 dark:text-slate-200">{{ Math.min(currentPage * pageSize, filteredInvoices.length) }}</span> dari <span class="font-semibold text-slate-800 dark:text-slate-200">{{ filteredInvoices.length }}</span> invoice
         </div>
 
         <div class="flex items-center gap-1.5">
@@ -889,9 +889,9 @@ const invoiceKpiStats = computed(() => {
 
     <!-- ================= MODAL: CREATE / EDIT INVOICE ================= -->
     <div v-if="showModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs overflow-y-auto">
-      <div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 shadow-xl max-w-2xl w-full p-6 space-y-4 my-8 max-h-[90vh] overflow-y-auto">
+      <div class="bg-white dark:bg-slate-900 rounded-lg border border-slate-200 dark:border-slate-800 shadow-xl max-w-2xl w-full p-6 space-y-4 my-8 max-h-[90vh] overflow-y-auto">
         <div class="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-slate-800">
-          <h3 class="text-base font-bold text-slate-900 dark:text-white">
+          <h3 class="text-base font-semibold text-slate-900 dark:text-white">
             {{ editingInvoice ? 'Edit Invoice Vendor' : 'Tambah Invoice Vendor Baru' }}
           </h3>
           <button @click="showModal = false" class="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">
@@ -908,7 +908,7 @@ const invoiceKpiStats = computed(() => {
             <select
               v-model="form.request_id"
               @change="onRequestSelect"
-              class="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-2 focus:ring-red-500"
+              class="w-full px-3 py-2 text-sm rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-2 focus:ring-red-500"
             >
               <option :value="null">-- Tidak Menggunakan Referensi Pengajuan --</option>
               <option v-for="req in approvedRequests" :key="req.id" :value="req.id">
@@ -922,7 +922,7 @@ const invoiceKpiStats = computed(() => {
             <select
               v-model.number="form.budget_id"
               required
-              class="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-2 focus:ring-red-500"
+              class="w-full px-3 py-2 text-sm rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-2 focus:ring-red-500"
             >
               <option value="0" disabled>Pilih Budget Program</option>
               <option v-for="b in annualBudgets" :key="b.id" :value="b.id">
@@ -939,7 +939,7 @@ const invoiceKpiStats = computed(() => {
                 type="text"
                 required
                 placeholder="PT / CV Vendor"
-                class="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-2 focus:ring-red-500"
+                class="w-full px-3 py-2 text-sm rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-2 focus:ring-red-500"
               />
             </div>
             <div>
@@ -948,7 +948,7 @@ const invoiceKpiStats = computed(() => {
                 v-model="form.invoice_number"
                 type="text"
                 placeholder="INV-2026/01/..."
-                class="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-2 focus:ring-red-500"
+                class="w-full px-3 py-2 text-sm rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-2 focus:ring-red-500"
               />
             </div>
           </div>
@@ -960,7 +960,7 @@ const invoiceKpiStats = computed(() => {
                 v-model="form.invoice_date"
                 type="date"
                 required
-                class="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-2 focus:ring-red-500"
+                class="w-full px-3 py-2 text-sm rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-2 focus:ring-red-500"
               />
             </div>
             <div>
@@ -969,14 +969,14 @@ const invoiceKpiStats = computed(() => {
                 v-model="form.due_date"
                 type="date"
                 required
-                class="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-2 focus:ring-red-500"
+                class="w-full px-3 py-2 text-sm rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-2 focus:ring-red-500"
               />
             </div>
           </div>
 
           <!-- Tax Calculation Section -->
-          <div class="p-4 bg-slate-50 dark:bg-slate-800/60 rounded-xl border border-slate-200 dark:border-slate-700 space-y-3">
-            <span class="text-xs font-bold text-slate-900 dark:text-white block">Perhitungan Pajak & Tagihan</span>
+          <div class="p-4 bg-slate-50 dark:bg-slate-800/60 rounded-lg border border-slate-200 dark:border-slate-700 space-y-3">
+            <span class="text-xs font-semibold text-slate-900 dark:text-white block">Perhitungan Pajak & Tagihan</span>
             <div class="grid grid-cols-2 gap-3">
               <div>
                 <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Nominal Awal Invoice Rp *</label>
@@ -985,14 +985,14 @@ const invoiceKpiStats = computed(() => {
                   type="number"
                   step="100000"
                   required
-                  class="w-full px-3 py-2 text-sm font-bold rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-2 focus:ring-red-500"
+                  class="w-full px-3 py-2 text-sm font-semibold rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-2 focus:ring-red-500"
                 />
               </div>
               <div>
                 <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Pilih Rumus Pajak</label>
                 <select
                   v-model.number="form.tax_rule_id"
-                  class="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-2 focus:ring-red-500"
+                  class="w-full px-3 py-2 text-sm rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-2 focus:ring-red-500"
                 >
                   <option :value="null">Tanpa Pajak (Normal)</option>
                   <option v-for="r in taxRules" :key="r.id" :value="r.id">
@@ -1006,19 +1006,19 @@ const invoiceKpiStats = computed(() => {
             <div class="grid grid-cols-4 gap-2 pt-2 border-t border-slate-200 dark:border-slate-700 text-xs">
               <div class="p-2 bg-white dark:bg-slate-900 rounded-lg">
                 <span class="text-slate-500 block text-[10px]">DPP</span>
-                <span class="font-bold text-slate-900 dark:text-white">{{ formatCurrency(calculatedTax.dpp) }}</span>
+                <span class="font-semibold text-slate-900 dark:text-white">{{ formatCurrency(calculatedTax.dpp) }}</span>
               </div>
               <div class="p-2 bg-white dark:bg-slate-900 rounded-lg">
                 <span class="text-emerald-600 block text-[10px]">(+) PPN</span>
-                <span class="font-bold text-emerald-600">+ {{ formatCurrency(calculatedTax.ppn) }}</span>
+                <span class="font-semibold text-emerald-600">+ {{ formatCurrency(calculatedTax.ppn) }}</span>
               </div>
               <div class="p-2 bg-white dark:bg-slate-900 rounded-lg">
                 <span class="text-amber-600 block text-[10px]">(-) PPh</span>
-                <span class="font-bold text-amber-600">- {{ formatCurrency(calculatedTax.pph) }}</span>
+                <span class="font-semibold text-amber-600">- {{ formatCurrency(calculatedTax.pph) }}</span>
               </div>
               <div class="p-2 bg-red-50 dark:bg-red-950/40 rounded-lg">
-                <span class="text-red-600 block text-[10px] font-bold">Tagihan Bersih</span>
-                <span class="font-bold text-red-600">{{ formatCurrency(calculatedTax.bill_amount) }}</span>
+                <span class="text-red-600 block text-[10px] font-semibold">Tagihan Bersih</span>
+                <span class="font-semibold text-red-600">{{ formatCurrency(calculatedTax.bill_amount) }}</span>
               </div>
             </div>
           </div>
@@ -1030,7 +1030,7 @@ const invoiceKpiStats = computed(() => {
                 v-model="form.faktur_number"
                 type="text"
                 placeholder="010.000-24.12345678"
-                class="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-2 focus:ring-red-500"
+                class="w-full px-3 py-2 text-sm rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-2 focus:ring-red-500"
               />
             </div>
             <div>
@@ -1039,7 +1039,7 @@ const invoiceKpiStats = computed(() => {
                 v-model="form.activity_name"
                 type="text"
                 placeholder="Rincian kegiatan..."
-                class="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-2 focus:ring-red-500"
+                class="w-full px-3 py-2 text-sm rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-2 focus:ring-red-500"
               />
             </div>
           </div>
@@ -1052,7 +1052,7 @@ const invoiceKpiStats = computed(() => {
                 v-model="form.account_name"
                 type="text"
                 placeholder="Atas nama rekening"
-                class="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-2 focus:ring-red-500"
+                class="w-full px-3 py-2 text-sm rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-2 focus:ring-red-500"
               />
             </div>
             <div>
@@ -1062,7 +1062,7 @@ const invoiceKpiStats = computed(() => {
                 type="text"
                 inputmode="numeric"
                 placeholder="Angka saja"
-                class="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-2 focus:ring-red-500"
+                class="w-full px-3 py-2 text-sm rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-2 focus:ring-red-500"
               />
             </div>
             <div>
@@ -1071,7 +1071,7 @@ const invoiceKpiStats = computed(() => {
                 v-model="form.bank_name"
                 type="text"
                 placeholder="BCA / Mandiri / ..."
-                class="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-2 focus:ring-red-500"
+                class="w-full px-3 py-2 text-sm rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-2 focus:ring-red-500"
               />
             </div>
           </div>
@@ -1082,7 +1082,7 @@ const invoiceKpiStats = computed(() => {
               <input
                 v-model="form.handover_date"
                 type="date"
-                class="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-2 focus:ring-red-500"
+                class="w-full px-3 py-2 text-sm rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-2 focus:ring-red-500"
               />
             </div>
             <div>
@@ -1091,7 +1091,7 @@ const invoiceKpiStats = computed(() => {
                 v-model="form.documentation_link"
                 type="url"
                 placeholder="https://drive.google.com/..."
-                class="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-2 focus:ring-red-500"
+                class="w-full px-3 py-2 text-sm rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-2 focus:ring-red-500"
               />
             </div>
           </div>
@@ -1103,7 +1103,7 @@ const invoiceKpiStats = computed(() => {
               type="file"
               accept=".pdf,.jpg,.jpeg,.png"
               @change="handleFileChange"
-              class="w-full px-3 py-2 text-xs rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white file:mr-3 file:py-1 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-red-50 file:text-red-700 dark:file:bg-red-950/40 dark:file:text-red-400"
+              class="w-full px-3 py-2 text-xs rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white file:mr-3 file:py-1 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-red-50 file:text-red-700 dark:file:bg-red-950/40 dark:file:text-red-400"
             />
           </div>
 
@@ -1111,14 +1111,14 @@ const invoiceKpiStats = computed(() => {
             <button
               type="button"
               @click="showModal = false"
-              class="px-4 py-2 text-sm font-medium rounded-xl border border-slate-200 dark:border-slate-700 text-slate-600 hover:bg-slate-50 transition-colors"
+              class="px-4 py-2 text-sm font-medium rounded-lg border border-slate-200 dark:border-slate-700 text-slate-600 hover:bg-slate-50 transition-colors"
             >
               Batal
             </button>
             <button
               type="submit"
               :disabled="actionLoading"
-              class="px-4 py-2 text-sm font-semibold rounded-xl bg-red-600 hover:bg-red-700 text-white transition-colors disabled:opacity-50"
+              class="px-4 py-2 text-sm font-semibold rounded-lg bg-red-600 hover:bg-red-700 text-white transition-colors disabled:opacity-50"
             >
               {{ actionLoading ? 'Menyimpan...' : 'Simpan Invoice' }}
             </button>
@@ -1129,10 +1129,10 @@ const invoiceKpiStats = computed(() => {
 
     <!-- ================= MODAL: DETAIL INVOICE & TAX ================= -->
     <div v-if="showDetailModal && detailInvoice" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs">
-      <div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 shadow-xl max-w-lg w-full p-6 space-y-4 max-h-[90vh] overflow-y-auto">
+      <div class="bg-white dark:bg-slate-900 rounded-lg border border-slate-200 dark:border-slate-800 shadow-xl max-w-lg w-full p-6 space-y-4 max-h-[90vh] overflow-y-auto">
         <div class="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-slate-800">
           <div>
-            <h3 class="text-sm font-bold text-slate-900 dark:text-white">Detail Invoice Vendor</h3>
+            <h3 class="text-sm font-semibold text-slate-900 dark:text-white">Detail Invoice Vendor</h3>
             <p class="text-xs text-slate-500 font-mono">{{ detailInvoice.invoice_id }} - {{ detailInvoice.invoice_number }}</p>
           </div>
           <button @click="showDetailModal = false" class="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">
@@ -1141,7 +1141,7 @@ const invoiceKpiStats = computed(() => {
         </div>
 
         <div class="space-y-3 text-xs">
-          <div class="grid grid-cols-2 gap-3 p-3 bg-slate-50 dark:bg-slate-800/60 rounded-xl">
+          <div class="grid grid-cols-2 gap-3 p-3 bg-slate-50 dark:bg-slate-800/60 rounded-lg">
             <div><span class="text-slate-500">Vendor:</span> <strong class="text-slate-900 dark:text-white">{{ detailInvoice.vendor_name }}</strong></div>
             <div>
               <span class="text-slate-500">Status: </span>
@@ -1150,39 +1150,39 @@ const invoiceKpiStats = computed(() => {
               </span>
             </div>
             <div><span class="text-slate-500">Tgl Invoice:</span> <strong class="text-slate-900 dark:text-white">{{ formatDate(detailInvoice.invoice_date) }}</strong></div>
-            <div><span class="text-slate-500">Jatuh Tempo:</span> <strong :class="isOverdue(detailInvoice.due_date, detailInvoice.status) ? 'text-rose-600 font-bold' : 'text-slate-900 dark:text-white'">{{ formatDate(detailInvoice.due_date) }}</strong></div>
+            <div><span class="text-slate-500">Jatuh Tempo:</span> <strong :class="isOverdue(detailInvoice.due_date, detailInvoice.status) ? 'text-rose-600 font-semibold' : 'text-slate-900 dark:text-white'">{{ formatDate(detailInvoice.due_date) }}</strong></div>
           </div>
 
           <!-- Rincian Pajak -->
-          <div class="p-3.5 bg-slate-50 dark:bg-slate-800/40 rounded-xl border border-slate-200 dark:border-slate-700 space-y-1.5">
-            <div class="font-bold text-slate-900 dark:text-white text-xs mb-2">Rincian Perhitungan Pajak</div>
+          <div class="p-3.5 bg-slate-50 dark:bg-slate-800/40 rounded-lg border border-slate-200 dark:border-slate-700 space-y-1.5">
+            <div class="font-semibold text-slate-900 dark:text-white text-xs mb-2">Rincian Perhitungan Pajak</div>
             <div class="flex justify-between text-slate-600 dark:text-slate-400">
               <span>Nominal Awal:</span>
               <span class="font-medium text-slate-900 dark:text-white">{{ formatCurrency(detailInvoice.initial_amount) }}</span>
             </div>
             <div class="flex justify-between text-slate-600 dark:text-slate-400">
               <span>DPP (Dasar Pengenaan Pajak):</span>
-              <span class="font-bold text-slate-900 dark:text-white">{{ formatCurrency(detailInvoice.dpp) }}</span>
+              <span class="font-semibold text-slate-900 dark:text-white">{{ formatCurrency(detailInvoice.dpp) }}</span>
             </div>
             <div class="flex justify-between text-emerald-600 dark:text-emerald-400">
               <span>(+) PPN:</span>
-              <span class="font-bold">+ {{ formatCurrency(detailInvoice.ppn) }}</span>
+              <span class="font-semibold">+ {{ formatCurrency(detailInvoice.ppn) }}</span>
             </div>
             <div class="flex justify-between text-amber-600 dark:text-amber-400">
               <span>(-) PPh:</span>
-              <span class="font-bold">- {{ formatCurrency(detailInvoice.pph) }}</span>
+              <span class="font-semibold">- {{ formatCurrency(detailInvoice.pph) }}</span>
             </div>
-            <div class="pt-2 border-t border-slate-200 dark:border-slate-700 flex justify-between font-bold text-sm">
+            <div class="pt-2 border-t border-slate-200 dark:border-slate-700 flex justify-between font-semibold text-sm">
               <span class="text-slate-900 dark:text-white">Nominal Tagihan Bersih:</span>
               <span class="text-red-600 dark:text-red-400">{{ formatCurrency(detailInvoice.bill_amount) }}</span>
             </div>
             <div class="flex justify-between text-xs pt-1">
               <span class="text-slate-500">Sudah Dibayar:</span>
-              <span class="font-bold text-emerald-600">{{ formatCurrency(detailInvoice.paid_amount) }}</span>
+              <span class="font-semibold text-emerald-600">{{ formatCurrency(detailInvoice.paid_amount) }}</span>
             </div>
             <div class="flex justify-between text-xs">
               <span class="text-slate-500">Sisa Tagihan:</span>
-              <span class="font-bold text-rose-600">{{ formatCurrency(detailInvoice.remaining_due ?? (detailInvoice.bill_amount - detailInvoice.paid_amount)) }}</span>
+              <span class="font-semibold text-rose-600">{{ formatCurrency(detailInvoice.remaining_due ?? (detailInvoice.bill_amount - detailInvoice.paid_amount)) }}</span>
             </div>
           </div>
 
@@ -1199,7 +1199,7 @@ const invoiceKpiStats = computed(() => {
         <div class="flex justify-end pt-3 border-t border-slate-200 dark:border-slate-800">
           <button
             @click="showDetailModal = false"
-            class="px-4 py-2 text-sm font-medium rounded-xl border border-slate-200 dark:border-slate-700 text-slate-600 hover:bg-slate-50 transition-colors"
+            class="px-4 py-2 text-sm font-medium rounded-lg border border-slate-200 dark:border-slate-700 text-slate-600 hover:bg-slate-50 transition-colors"
           >
             Tutup
           </button>
@@ -1209,12 +1209,12 @@ const invoiceKpiStats = computed(() => {
 
     <!-- ================= MODAL: DELETE CONFIRMATION ================= -->
     <div v-if="showDeleteModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs">
-      <div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 shadow-xl max-w-sm w-full p-6 text-center space-y-4">
+      <div class="bg-white dark:bg-slate-900 rounded-lg border border-slate-200 dark:border-slate-800 shadow-xl max-w-sm w-full p-6 text-center space-y-4">
         <div class="w-10 h-10 bg-rose-50 text-rose-600 dark:bg-rose-950/40 dark:text-rose-400 rounded-lg flex items-center justify-center mx-auto">
           <Trash2 class="w-5 h-5" />
         </div>
         <div>
-          <h3 class="text-sm font-bold text-slate-900 dark:text-white">Hapus Invoice Ini?</h3>
+          <h3 class="text-sm font-semibold text-slate-900 dark:text-white">Hapus Invoice Ini?</h3>
           <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">
             Invoice <strong>{{ invoiceToDelete?.invoice_id }} - {{ invoiceToDelete?.invoice_number }}</strong> akan dihapus permanen jika belum ada riwayat pembayaran.
           </p>

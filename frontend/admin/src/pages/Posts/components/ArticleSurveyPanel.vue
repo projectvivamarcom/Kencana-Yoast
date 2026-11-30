@@ -177,29 +177,29 @@ const exportCsv = () => {
 <template>
   <div class="space-y-4">
     <!-- Top Summary Header -->
-    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5 shadow-xs">
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg p-5 shadow-xs">
       <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div class="flex items-start gap-3">
-          <div class="w-10 h-10 rounded-xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200/80 dark:border-rose-800/60 text-[#E3000F] flex items-center justify-center shrink-0">
+          <div class="w-10 h-10 rounded-lg bg-rose-50 dark:bg-rose-950/40 border border-rose-200/80 dark:border-rose-800/60 text-[#E3000F] flex items-center justify-center shrink-0">
             <ClipboardList class="w-5 h-5" />
           </div>
           <div>
             <div class="flex items-center gap-2 flex-wrap">
-              <span class="text-[11px] font-bold uppercase tracking-wider text-[#E3000F]">Kuisioner Pembaca Artikel</span>
+              <span class="text-[11px] font-semibold uppercase tracking-wider text-[#E3000F]">Kuisioner Pembaca Artikel</span>
               <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700">
                 4 Pertanyaan Survei
               </span>
             </div>
-            <h2 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white mt-0.5">
+            <h2 class="text-sm sm:text-base font-semibold text-slate-900 dark:text-white mt-0.5">
               Bersama Menghadirkan Informasi Berkualitas
             </h2>
           </div>
         </div>
 
         <div class="flex items-center gap-2 shrink-0">
-          <div class="px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-center">
+          <div class="px-3.5 py-2 rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-center">
             <span class="block text-[10px] text-slate-500 dark:text-slate-400 font-medium">Total Responden</span>
-            <span class="text-lg font-extrabold text-slate-900 dark:text-white">{{ stats?.total_responses ?? 0 }}</span>
+            <span class="text-lg font-semibold text-slate-900 dark:text-white">{{ stats?.total_responses ?? 0 }}</span>
           </div>
 
           <button
@@ -258,8 +258,8 @@ const exportCsv = () => {
     <!-- Breakdown Cards: Q1, Q2, Q3 + Top Articles -->
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
       <!-- Q1: Tujuan Membaca -->
-      <div class="lg:col-span-6 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5 shadow-xs">
-        <h3 class="text-xs font-bold text-slate-800 dark:text-slate-100 flex items-center gap-2 mb-3">
+      <div class="lg:col-span-6 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg p-5 shadow-xs">
+        <h3 class="text-xs font-semibold text-slate-800 dark:text-slate-100 flex items-center gap-2 mb-3">
           <Target class="w-4 h-4 text-[#E3000F] shrink-0" />
           <span>1. {{ stats?.questions?.q1 || 'Apa tujuan utama Anda membaca artikel KENCANA?' }}</span>
         </h3>
@@ -276,7 +276,7 @@ const exportCsv = () => {
           >
             <div class="flex items-center justify-between gap-2 text-xs mb-1">
               <span class="font-medium text-slate-800 dark:text-slate-100">{{ item.option }}</span>
-              <span class="font-mono text-[11px] font-bold text-slate-700 dark:text-slate-200 shrink-0">
+              <span class="font-mono text-[11px] font-semibold text-slate-700 dark:text-slate-200 shrink-0">
                 {{ item.count }} <span class="text-slate-400 font-normal">({{ item.percentage }}%)</span>
               </span>
             </div>
@@ -291,8 +291,8 @@ const exportCsv = () => {
       </div>
 
       <!-- Q2: Relevansi Artikel -->
-      <div class="lg:col-span-6 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5 shadow-xs">
-        <h3 class="text-xs font-bold text-slate-800 dark:text-slate-100 flex items-center gap-2 mb-3">
+      <div class="lg:col-span-6 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg p-5 shadow-xs">
+        <h3 class="text-xs font-semibold text-slate-800 dark:text-slate-100 flex items-center gap-2 mb-3">
           <CheckCircle2 class="w-4 h-4 text-emerald-600 shrink-0" />
           <span>2. {{ stats?.questions?.q2 || 'Seberapa relevan informasi dalam artikel ini dengan kebutuhan Anda?' }}</span>
         </h3>
@@ -309,7 +309,7 @@ const exportCsv = () => {
           >
             <div class="flex items-center justify-between gap-2 text-xs mb-1">
               <span class="font-medium text-slate-800 dark:text-slate-100">{{ item.option }}</span>
-              <span class="font-mono text-[11px] font-bold text-slate-700 dark:text-slate-200 shrink-0">
+              <span class="font-mono text-[11px] font-semibold text-slate-700 dark:text-slate-200 shrink-0">
                 {{ item.count }} <span class="text-slate-400 font-normal">({{ item.percentage }}%)</span>
               </span>
             </div>
@@ -324,9 +324,9 @@ const exportCsv = () => {
       </div>
 
       <!-- Q3: Topik yang ingin ditemukan lebih banyak -->
-      <div class="lg:col-span-7 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5 shadow-xs">
+      <div class="lg:col-span-7 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg p-5 shadow-xs">
         <div class="flex items-center justify-between mb-3">
-          <h3 class="text-xs font-bold text-slate-800 dark:text-slate-100 flex items-center gap-2">
+          <h3 class="text-xs font-semibold text-slate-800 dark:text-slate-100 flex items-center gap-2">
             <BarChart3 class="w-4 h-4 text-[#E3000F] shrink-0" />
             <span>3. {{ stats?.question || 'Informasi apa yang ingin Anda temukan lebih banyak di website KENCANA?' }}</span>
           </h3>
@@ -345,7 +345,7 @@ const exportCsv = () => {
           >
             <div class="flex items-center justify-between gap-2 text-xs mb-1.5">
               <span class="font-semibold text-slate-800 dark:text-slate-100">{{ item.option }}</span>
-              <span class="font-mono text-[11px] font-bold text-slate-700 dark:text-slate-200 shrink-0">
+              <span class="font-mono text-[11px] font-semibold text-slate-700 dark:text-slate-200 shrink-0">
                 {{ item.count }} <span class="text-slate-400 font-normal">({{ item.percentage }}%)</span>
               </span>
             </div>
@@ -360,9 +360,9 @@ const exportCsv = () => {
       </div>
 
       <!-- Top Articles by Responses -->
-      <div class="lg:col-span-5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5 shadow-xs">
+      <div class="lg:col-span-5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg p-5 shadow-xs">
         <div class="flex items-center justify-between mb-3">
-          <h3 class="text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 flex items-center gap-1.5">
+          <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-300 flex items-center gap-1.5">
             <FileText class="w-4 h-4 text-blue-600" />
             <span>Artikel dengan Respon Terbanyak</span>
           </h3>
@@ -387,7 +387,7 @@ const exportCsv = () => {
                 Terbanyak: {{ art.top_option }}
               </p>
             </div>
-            <span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-rose-50 dark:bg-rose-950/40 text-[#E3000F] border border-rose-200/80 dark:border-rose-800/60 shrink-0">
+            <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-rose-50 dark:bg-rose-950/40 text-[#E3000F] border border-rose-200/80 dark:border-rose-800/60 shrink-0">
               {{ art.total_responses }}
             </span>
           </button>
@@ -399,9 +399,9 @@ const exportCsv = () => {
     </div>
 
     <!-- Incoming Responses Table -->
-    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl shadow-xs overflow-hidden">
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg shadow-xs overflow-hidden">
       <div class="p-4 border-b border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <h3 class="text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-200">
+        <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-700 dark:text-slate-200">
           Riwayat Jawaban Masuk (4 Pertanyaan)
         </h3>
 

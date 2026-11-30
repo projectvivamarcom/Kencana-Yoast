@@ -249,7 +249,7 @@ function formatPercent(val: number): string {
       <template #actions>
         <button
           @click="openModal()"
-          class="inline-flex items-center space-x-1.5 px-3.5 py-1.5 rounded-lg bg-red-600 hover:bg-red-700 text-white text-xs font-bold shadow-xs transition-colors cursor-pointer"
+          class="inline-flex items-center space-x-1.5 px-3.5 py-1.5 rounded-lg bg-red-600 hover:bg-red-700 text-white text-xs font-semibold shadow-xs transition-colors cursor-pointer"
         >
           <Plus class="w-4 h-4" />
           <span>Tambah Rumus Pajak</span>
@@ -284,20 +284,20 @@ function formatPercent(val: number): string {
       <!-- TAX RULES TABLE (2 Cols) -->
       <div class="xl:col-span-2 space-y-4">
         <!-- Search bar -->
-        <div class="bg-white dark:bg-slate-900 p-4 rounded-xl border border-slate-200/80 dark:border-slate-800 shadow-sm flex items-center gap-3">
+        <div class="bg-white dark:bg-slate-900 p-4 rounded-lg border border-slate-200/80 dark:border-slate-800 shadow-sm flex items-center gap-3">
           <div class="relative flex-1">
             <Search class="w-4 h-4 text-slate-400 absolute left-3 top-2.5" />
             <input
               v-model="searchQuery"
               type="text"
               placeholder="Cari kode atau nama rumus pajak..."
-              class="w-full pl-9 pr-3 py-1.5 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-red-500"
+              class="w-full pl-9 pr-3 py-1.5 text-sm rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-red-500"
             />
           </div>
           <span class="text-xs text-slate-500">Total: {{ filteredRules.length }} Rumus</span>
         </div>
 
-        <div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 shadow-2xs overflow-hidden">
+        <div class="bg-white dark:bg-slate-900 rounded-lg border border-slate-200 dark:border-slate-800 shadow-2xs overflow-hidden">
           <div class="overflow-x-auto">
             <table class="w-full text-left border-collapse text-sm">
               <thead>
@@ -318,7 +318,7 @@ function formatPercent(val: number): string {
                   :key="rule.id"
                   class="hover:bg-slate-50 dark:hover:bg-slate-800/40 transition-colors"
                 >
-                  <td class="py-3 px-4 font-mono font-bold text-xs text-red-600 dark:text-red-400">
+                  <td class="py-3 px-4 font-mono font-semibold text-xs text-red-600 dark:text-red-400">
                     {{ rule.rule_id }}
                   </td>
                   <td class="py-3 px-4">
@@ -388,13 +388,13 @@ function formatPercent(val: number): string {
 
       <!-- INTERACTIVE TAX SIMULATOR (1 Col) -->
       <div class="space-y-4">
-        <div class="bg-white dark:bg-slate-900 rounded-xl p-5 border border-slate-200 dark:border-slate-800 shadow-2xs space-y-4">
+        <div class="bg-white dark:bg-slate-900 rounded-lg p-5 border border-slate-200 dark:border-slate-800 shadow-2xs space-y-4">
           <div class="flex items-center gap-2 pb-3 border-b border-slate-200 dark:border-slate-800">
             <div class="p-2 bg-red-50 text-red-600 dark:bg-red-950/40 dark:text-red-400 rounded-lg">
               <Calculator class="w-4 h-4" />
             </div>
             <div>
-              <h2 class="text-sm font-bold text-slate-900 dark:text-white">Simulator Pajak Interaktif</h2>
+              <h2 class="text-sm font-semibold text-slate-900 dark:text-white">Simulator Pajak Interaktif</h2>
               <p class="text-[11px] text-slate-500">Uji hitung otomatis rumus pajak secara langsung</p>
             </div>
           </div>
@@ -409,7 +409,7 @@ function formatPercent(val: number): string {
                 type="number"
                 step="100000"
                 placeholder="10000000"
-                class="w-full pl-10 pr-3 py-2 text-sm font-bold rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-red-500"
+                class="w-full pl-10 pr-3 py-2 text-sm font-semibold rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-red-500"
               />
             </div>
           </div>
@@ -419,7 +419,7 @@ function formatPercent(val: number): string {
             <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Pilih Rumus Pajak</label>
             <select
               v-model="simRuleId"
-              class="w-full px-3 py-2 text-sm font-medium rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-red-500"
+              class="w-full px-3 py-2 text-sm font-medium rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-red-500"
             >
               <option v-for="rule in taxRules" :key="rule.id" :value="rule.id">
                 [{{ rule.rule_id }}] {{ rule.name }}
@@ -428,10 +428,10 @@ function formatPercent(val: number): string {
           </div>
 
           <!-- Real-Time Calculation Results -->
-          <div v-if="simResult" class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700 space-y-2.5">
+          <div v-if="simResult" class="p-4 rounded-lg bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700 space-y-2.5">
             <div class="flex items-center justify-between text-xs pb-2 border-b border-slate-200 dark:border-slate-700">
               <span class="text-slate-500">Tipe Pajak:</span>
-              <span class="font-bold text-slate-800 dark:text-slate-200">
+              <span class="font-semibold text-slate-800 dark:text-slate-200">
                 {{ simResult.is_ppn_included ? 'Termasuk PPN (Include)' : 'Tidak Termasuk PPN (Exclude)' }}
               </span>
             </div>
@@ -443,33 +443,33 @@ function formatPercent(val: number): string {
 
             <div class="flex items-center justify-between text-xs">
               <span class="text-slate-600 dark:text-slate-400">DPP (Dasar Pengenaan Pajak):</span>
-              <span class="font-bold text-slate-900 dark:text-white">{{ formatCurrency(simResult.dpp) }}</span>
+              <span class="font-semibold text-slate-900 dark:text-white">{{ formatCurrency(simResult.dpp) }}</span>
             </div>
 
             <div class="flex items-center justify-between text-xs">
               <span class="text-emerald-600 dark:text-emerald-400 font-medium">(+) PPN:</span>
-              <span class="font-bold text-emerald-600 dark:text-emerald-400">+ {{ formatCurrency(simResult.ppn) }}</span>
+              <span class="font-semibold text-emerald-600 dark:text-emerald-400">+ {{ formatCurrency(simResult.ppn) }}</span>
             </div>
 
             <div class="flex items-center justify-between text-xs">
               <span class="text-amber-600 dark:text-amber-400 font-medium">(-) PPh (Potongan):</span>
-              <span class="font-bold text-amber-600 dark:text-amber-400">- {{ formatCurrency(simResult.pph) }}</span>
+              <span class="font-semibold text-amber-600 dark:text-amber-400">- {{ formatCurrency(simResult.pph) }}</span>
             </div>
 
             <div class="pt-2 border-t border-slate-200 dark:border-slate-700 flex items-center justify-between">
               <div>
-                <div class="text-xs font-bold text-slate-900 dark:text-white">Nominal Tagihan Bersih</div>
+                <div class="text-xs font-semibold text-slate-900 dark:text-white">Nominal Tagihan Bersih</div>
                 <div class="text-[10px] text-slate-400">(Wajib dibayar ke vendor)</div>
               </div>
-              <div class="text-lg font-black text-red-600 dark:text-red-400">
+              <div class="text-lg font-semibold text-red-600 dark:text-red-400">
                 {{ formatCurrency(simResult.bill_amount) }}
               </div>
             </div>
           </div>
 
           <!-- Documentation note -->
-          <div class="p-3 bg-blue-50/60 dark:bg-blue-950/30 rounded-xl border border-blue-200/60 dark:border-blue-900/40 text-xs text-blue-900 dark:text-blue-300 space-y-1">
-            <div class="font-bold flex items-center gap-1">
+          <div class="p-3 bg-blue-50/60 dark:bg-blue-950/30 rounded-lg border border-blue-200/60 dark:border-blue-900/40 text-xs text-blue-900 dark:text-blue-300 space-y-1">
+            <div class="font-semibold flex items-center gap-1">
               <HelpCircle class="w-3.5 h-3.5" />
               <span>Ketentuan Formula Resmi:</span>
             </div>
@@ -483,9 +483,9 @@ function formatPercent(val: number): string {
 
     <!-- ================= MODAL: CREATE / EDIT TAX RULE ================= -->
     <div v-if="showModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs">
-      <div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 shadow-xl max-w-lg w-full p-6 space-y-4">
+      <div class="bg-white dark:bg-slate-900 rounded-lg border border-slate-200 dark:border-slate-800 shadow-xl max-w-lg w-full p-6 space-y-4">
         <div class="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-slate-800">
-          <h3 class="text-base font-bold text-slate-900 dark:text-white">
+          <h3 class="text-base font-semibold text-slate-900 dark:text-white">
             {{ editingRule ? 'Edit Rumus Pajak' : 'Tambah Rumus Pajak Baru' }}
           </h3>
           <button @click="showModal = false" class="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">
@@ -502,7 +502,7 @@ function formatPercent(val: number): string {
                 type="text"
                 required
                 placeholder="R1"
-                class="w-full px-3 py-2 text-sm font-mono rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-2 focus:ring-red-500 uppercase"
+                class="w-full px-3 py-2 text-sm font-mono rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-2 focus:ring-red-500 uppercase"
               />
             </div>
             <div class="col-span-2">
@@ -512,15 +512,15 @@ function formatPercent(val: number): string {
                 type="text"
                 required
                 placeholder="Contoh: Exclude PPN 11% + PPh 23 (2%)"
-                class="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-2 focus:ring-red-500"
+                class="w-full px-3 py-2 text-sm rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-2 focus:ring-red-500"
               />
             </div>
           </div>
 
           <!-- Include PPN toggle -->
-          <div class="p-3 bg-slate-50 dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 flex items-center justify-between">
+          <div class="p-3 bg-slate-50 dark:bg-slate-800 rounded-lg border border-slate-200 dark:border-slate-700 flex items-center justify-between">
             <div>
-              <div class="text-xs font-bold text-slate-900 dark:text-white">Nominal Sudah Termasuk PPN (Include)</div>
+              <div class="text-xs font-semibold text-slate-900 dark:text-white">Nominal Sudah Termasuk PPN (Include)</div>
               <div class="text-[11px] text-slate-500">Centang jika invoice vendor mencantumkan harga total termasuk PPN</div>
             </div>
             <input
@@ -538,7 +538,7 @@ function formatPercent(val: number): string {
                 type="number"
                 step="0.01"
                 min="0"
-                class="w-full px-3 py-2 text-sm font-mono rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-2 focus:ring-red-500"
+                class="w-full px-3 py-2 text-sm font-mono rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-2 focus:ring-red-500"
               />
             </div>
             <div>
@@ -548,7 +548,7 @@ function formatPercent(val: number): string {
                 type="number"
                 step="0.01"
                 min="0"
-                class="w-full px-3 py-2 text-sm font-mono rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-2 focus:ring-red-500"
+                class="w-full px-3 py-2 text-sm font-mono rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-2 focus:ring-red-500"
               />
             </div>
             <div>
@@ -558,7 +558,7 @@ function formatPercent(val: number): string {
                 type="number"
                 step="0.005"
                 min="0"
-                class="w-full px-3 py-2 text-sm font-mono rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-2 focus:ring-red-500"
+                class="w-full px-3 py-2 text-sm font-mono rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-2 focus:ring-red-500"
               />
             </div>
           </div>
@@ -567,7 +567,7 @@ function formatPercent(val: number): string {
             <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Status</label>
             <select
               v-model="form.status"
-              class="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-2 focus:ring-red-500"
+              class="w-full px-3 py-2 text-sm rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-2 focus:ring-red-500"
             >
               <option value="Aktif">Aktif</option>
               <option value="Nonaktif">Nonaktif</option>
@@ -580,7 +580,7 @@ function formatPercent(val: number): string {
               v-model="form.description"
               rows="2"
               placeholder="Catatan penggunaan rumus..."
-              class="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-2 focus:ring-red-500"
+              class="w-full px-3 py-2 text-sm rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-2 focus:ring-red-500"
             ></textarea>
           </div>
 
@@ -588,14 +588,14 @@ function formatPercent(val: number): string {
             <button
               type="button"
               @click="showModal = false"
-              class="px-4 py-2 text-sm font-medium rounded-xl border border-slate-200 dark:border-slate-700 text-slate-600 hover:bg-slate-50 transition-colors"
+              class="px-4 py-2 text-sm font-medium rounded-lg border border-slate-200 dark:border-slate-700 text-slate-600 hover:bg-slate-50 transition-colors"
             >
               Batal
             </button>
             <button
               type="submit"
               :disabled="actionLoading"
-              class="px-4 py-2 text-sm font-semibold rounded-xl bg-red-600 hover:bg-red-700 text-white transition-colors disabled:opacity-50"
+              class="px-4 py-2 text-sm font-semibold rounded-lg bg-red-600 hover:bg-red-700 text-white transition-colors disabled:opacity-50"
             >
               {{ actionLoading ? 'Menyimpan...' : 'Simpan Rumus' }}
             </button>
@@ -606,12 +606,12 @@ function formatPercent(val: number): string {
 
     <!-- ================= MODAL: DELETE CONFIRMATION ================= -->
     <div v-if="showDeleteModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs">
-      <div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 shadow-xl max-w-sm w-full p-6 text-center space-y-4">
+      <div class="bg-white dark:bg-slate-900 rounded-lg border border-slate-200 dark:border-slate-800 shadow-xl max-w-sm w-full p-6 text-center space-y-4">
         <div class="w-10 h-10 bg-rose-50 text-rose-600 dark:bg-rose-950/40 dark:text-rose-400 rounded-lg flex items-center justify-center mx-auto">
           <Trash2 class="w-5 h-5" />
         </div>
         <div>
-          <h3 class="text-sm font-bold text-slate-900 dark:text-white">Hapus Rumus Pajak?</h3>
+          <h3 class="text-sm font-semibold text-slate-900 dark:text-white">Hapus Rumus Pajak?</h3>
           <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">
             Rumus <strong>{{ ruleToDelete?.rule_id }} - {{ ruleToDelete?.name }}</strong> akan dihapus permanen jika belum digunakan pada invoice vendor.
           </p>

@@ -340,7 +340,7 @@ onMounted(() => {
     @click.self="emit('close')"
   >
     <div 
-      class="relative w-full max-w-3xl bg-white dark:bg-slate-900 rounded-2xl shadow-2xl border border-slate-100 dark:border-slate-800 overflow-hidden transform transition-all animate-scale-in flex flex-col max-h-[92vh]"
+      class="relative w-full max-w-3xl bg-white dark:bg-slate-900 rounded-lg shadow-2xl border border-slate-100 dark:border-slate-800 overflow-hidden transform transition-all animate-scale-in flex flex-col max-h-[92vh]"
       role="dialog"
       aria-modal="true"
     >
@@ -348,10 +348,10 @@ onMounted(() => {
       <div class="px-6 py-4.5 bg-slate-50/90 dark:bg-slate-850 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between shrink-0">
         <div>
           <div class="flex items-center gap-2">
-            <h3 class="text-base sm:text-lg font-bold text-slate-800">
+            <h3 class="text-base sm:text-lg font-semibold text-slate-800">
               {{ isEdit ? 'Edit Peran & Hak Akses Halaman' : 'Tambah Peran (Role) Baru' }}
             </h3>
-            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-red-50 text-[#E30613] border border-red-100">
+            <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-red-50 text-[#C8102E] border border-red-100">
               RBAC
             </span>
           </div>
@@ -373,9 +373,9 @@ onMounted(() => {
         <!-- Error Alert -->
         <div 
           v-if="errorMessage" 
-          class="p-3 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs flex items-start gap-2.5 animate-shake"
+          class="p-3 rounded-lg bg-red-50 border border-red-200 text-red-700 text-xs flex items-start gap-2.5 animate-shake"
         >
-          <AlertCircle class="w-4 h-4 text-[#E30613] shrink-0 mt-0.5" />
+          <AlertCircle class="w-4 h-4 text-[#C8102E] shrink-0 mt-0.5" />
           <span class="font-medium leading-relaxed">{{ errorMessage }}</span>
         </div>
 
@@ -383,10 +383,10 @@ onMounted(() => {
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <!-- Label Peran -->
           <div class="space-y-1.5">
-            <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider" for="role-label">
+            <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 uppercase tracking-wider" for="role-label">
               Nama Label Peran <span class="text-red-500">*</span>
             </label>
-            <div class="relative rounded-xl shadow-xs">
+            <div class="relative rounded-lg shadow-xs">
               <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
                 <ShieldCheck class="w-4 h-4" />
               </div>
@@ -397,17 +397,17 @@ onMounted(() => {
                 required
                 @input="onLabelInput"
                 placeholder="Contoh: Telemarketing"
-                class="block w-full h-11 pl-10 pr-3 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 text-sm rounded-xl border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-[#E30613]/25 focus:border-[#E30613] transition-all"
+                class="block w-full h-11 pl-10 pr-3 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 text-sm rounded-lg border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-[#C8102E]/25 focus:border-[#C8102E] transition-all"
               />
             </div>
           </div>
 
           <!-- Kode Identifier (Name) -->
           <div class="space-y-1.5">
-            <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider" for="role-name">
+            <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 uppercase tracking-wider" for="role-name">
               Kode Peran (System ID) <span class="text-red-500">*</span>
             </label>
-            <div class="relative rounded-xl shadow-xs">
+            <div class="relative rounded-lg shadow-xs">
               <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
                 <Tag class="w-4 h-4" />
               </div>
@@ -418,7 +418,7 @@ onMounted(() => {
                 :disabled="isCoreRole"
                 required
                 placeholder="telemarketing"
-                class="block w-full h-11 pl-10 pr-3 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 text-sm rounded-xl border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-[#E30613]/25 focus:border-[#E30613] transition-all disabled:bg-slate-100 disabled:text-slate-500 disabled:cursor-not-allowed"
+                class="block w-full h-11 pl-10 pr-3 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 text-sm rounded-lg border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-[#C8102E]/25 focus:border-[#C8102E] transition-all disabled:bg-slate-100 disabled:text-slate-500 disabled:cursor-not-allowed"
               />
             </div>
             <p class="text-[10.5px] text-slate-400">
@@ -429,10 +429,10 @@ onMounted(() => {
 
         <!-- Deskripsi Peran -->
         <div class="space-y-1.5">
-          <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider" for="role-desc">
+          <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 uppercase tracking-wider" for="role-desc">
             Deskripsi Tugas &amp; Tanggung Jawab
           </label>
-          <div class="relative rounded-xl shadow-xs">
+          <div class="relative rounded-lg shadow-xs">
             <div class="absolute inset-y-0 left-0 pl-3.5 pt-3 pointer-events-none text-slate-400">
               <FileText class="w-4 h-4" />
             </div>
@@ -441,7 +441,7 @@ onMounted(() => {
               id="role-desc"
               rows="2"
               placeholder="Contoh: Mengelola leads masuk dari kalkulator atap dan menindaklanjuti calon pembeli."
-              class="block w-full pl-10 pr-3 py-2.5 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 text-sm rounded-xl border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-[#E30613]/25 focus:border-[#E30613] transition-all resize-none"
+              class="block w-full pl-10 pr-3 py-2.5 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 text-sm rounded-lg border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-[#C8102E]/25 focus:border-[#C8102E] transition-all resize-none"
             ></textarea>
           </div>
         </div>
@@ -451,10 +451,10 @@ onMounted(() => {
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div>
               <div class="flex items-center gap-2">
-                <span class="text-xs font-bold text-slate-800 dark:text-slate-200 uppercase tracking-wider">
+                <span class="text-xs font-semibold text-slate-800 dark:text-slate-200 uppercase tracking-wider">
                   Pilih Halaman &amp; Hak Akses Yang Diizinkan
                 </span>
-                <span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-red-50 text-[#E30613] border border-red-100">
+                <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-red-50 text-[#C8102E] border border-red-100">
                   {{ selectedPermissionIds.length }} izin dipilih
                 </span>
               </div>
@@ -466,7 +466,7 @@ onMounted(() => {
               <button 
                 type="button" 
                 @click="selectAllPermissions"
-                class="px-2.5 py-1 text-xs font-bold text-[#E30613] hover:bg-red-50 rounded-lg transition-colors cursor-pointer"
+                class="px-2.5 py-1 text-xs font-semibold text-[#C8102E] hover:bg-red-50 rounded-lg transition-colors cursor-pointer"
               >
                 Pilih Semua
               </button>
@@ -483,7 +483,7 @@ onMounted(() => {
 
           <!-- Loading state -->
           <div v-if="isLoadingPermissions" class="py-8 text-center text-slate-400">
-            <Loader2 class="w-6 h-6 animate-spin text-[#E30613] mx-auto mb-2" />
+            <Loader2 class="w-6 h-6 animate-spin text-[#C8102E] mx-auto mb-2" />
             <span class="text-xs">Memuat daftar modul dan halaman...</span>
           </div>
 
@@ -492,9 +492,9 @@ onMounted(() => {
             <div 
               v-for="(perms, groupKey) in groupedPermissions" 
               :key="groupKey"
-              class="rounded-xl border transition-all overflow-hidden"
+              class="rounded-lg border transition-all overflow-hidden"
               :class="isGroupAllSelected(perms) 
-                ? 'border-[#E30613]/50 bg-red-50/15' 
+                ? 'border-[#C8102E]/50 bg-red-50/15' 
                 : (isGroupPartiallySelected(perms) ? 'border-amber-300 bg-amber-50/10' : 'border-slate-200/90 dark:border-slate-800 bg-slate-50/40 dark:bg-slate-850/40')"
             >
               <!-- Group Header / Main Module Toggle -->
@@ -502,7 +502,7 @@ onMounted(() => {
                 <div class="flex items-center gap-2.5">
                   <span class="text-xl leading-none">{{ groupMetadata[groupKey]?.icon || '📁' }}</span>
                   <div>
-                    <span class="text-xs sm:text-sm font-bold text-slate-800 dark:text-slate-100 block">
+                    <span class="text-xs sm:text-sm font-semibold text-slate-800 dark:text-slate-100 block">
                       {{ groupMetadata[groupKey]?.label || groupKey.toUpperCase() }}
                     </span>
                     <span class="text-[11px] text-slate-400 block">
@@ -514,12 +514,12 @@ onMounted(() => {
                 <button 
                   type="button"
                   @click="toggleGroup(perms)"
-                  class="px-3 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1.5 cursor-pointer transition-colors"
+                  class="px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 cursor-pointer transition-colors"
                   :class="isGroupAllSelected(perms)
-                    ? 'bg-red-50 text-[#E30613] hover:bg-red-100'
+                    ? 'bg-red-50 text-[#C8102E] hover:bg-red-100'
                     : 'bg-slate-100 text-slate-600 hover:bg-slate-200'"
                 >
-                  <CheckSquare v-if="isGroupAllSelected(perms)" class="w-4 h-4 text-[#E30613]" />
+                  <CheckSquare v-if="isGroupAllSelected(perms)" class="w-4 h-4 text-[#C8102E]" />
                   <Square v-else class="w-4 h-4 text-slate-400" />
                   <span>{{ isGroupAllSelected(perms) ? 'Akses Aktif' : 'Beri Akses' }}</span>
                 </button>
@@ -532,14 +532,14 @@ onMounted(() => {
                   :key="p.id"
                   class="flex items-start gap-2.5 p-2 rounded-lg bg-white dark:bg-slate-800 border cursor-pointer select-none transition-all shadow-2xs"
                   :class="selectedPermissionIds.includes(p.id) 
-                    ? 'border-[#E30613]/40 bg-red-50/20 ring-1 ring-[#E30613]/20' 
+                    ? 'border-[#C8102E]/40 bg-red-50/20 ring-1 ring-[#C8102E]/20' 
                     : 'border-slate-200/70 dark:border-slate-700 hover:border-slate-300 dark:hover:border-slate-600 hover:bg-slate-50 dark:hover:bg-slate-750'"
                 >
                   <input 
                     type="checkbox" 
                     :value="p.id" 
                     v-model="selectedPermissionIds"
-                    class="mt-0.5 rounded text-[#E30613] focus:ring-[#E30613] border-slate-300"
+                    class="mt-0.5 rounded text-[#C8102E] focus:ring-[#C8102E] border-slate-300"
                   />
                   <div class="min-w-0 flex-1">
                     <span class="text-xs font-semibold text-slate-800 dark:text-slate-100 block">
@@ -562,14 +562,14 @@ onMounted(() => {
       <!-- Modal Footer Actions (Fixed at bottom) -->
       <div class="p-4 px-6 bg-slate-50/90 border-t border-slate-100 flex items-center justify-between gap-3 shrink-0">
         <div class="text-xs text-slate-500 hidden sm:block">
-          <span class="font-bold text-slate-800">{{ selectedPermissionIds.length }}</span> izin halaman dipilih untuk peran ini.
+          <span class="font-semibold text-slate-800">{{ selectedPermissionIds.length }}</span> izin halaman dipilih untuk peran ini.
         </div>
 
         <div class="flex items-center gap-3 ml-auto">
           <button 
             type="button"
             @click="emit('close')"
-            class="px-4 py-2.5 rounded-xl border border-slate-200 text-slate-600 hover:bg-slate-100 text-xs font-semibold transition-colors cursor-pointer"
+            class="px-4 py-2.5 rounded-lg border border-slate-200 text-slate-600 hover:bg-slate-100 text-xs font-semibold transition-colors cursor-pointer"
           >
             Batal
           </button>
@@ -578,7 +578,7 @@ onMounted(() => {
             type="button"
             @click="handleSubmit"
             :disabled="isSubmitting"
-            class="px-5 py-2.5 rounded-xl bg-[#E30613] hover:bg-[#C90510] text-white text-xs font-semibold flex items-center gap-2 shadow-sm transition-all cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
+            class="px-5 py-2.5 rounded-lg bg-[#C8102E] hover:bg-[#C90510] text-white text-xs font-semibold flex items-center gap-2 shadow-sm transition-all cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
           >
             <Loader2 v-if="isSubmitting" class="w-4 h-4 animate-spin" />
             <span>{{ isEdit ? 'Simpan Perubahan Peran' : 'Buat Peran Baru' }}</span>

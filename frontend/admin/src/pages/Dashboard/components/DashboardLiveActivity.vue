@@ -82,11 +82,11 @@ function getWhatsAppUrl(est: any): string | undefined {
   return `https://api.whatsapp.com/send/?phone=${phoneFormatted}&text=${encodeURIComponent(text)}`
 }
 
-const typeMap: Record<string, { label: string; severity: 'info' | 'success' | 'warn' | 'secondary' }> = {
-  rangkaAtap: { label: 'Rangka Atap', severity: 'info' },
-  kebutuhanAtap: { label: 'Penutup Atap', severity: 'success' },
+const typeMap: Record<string, { label: string; severity: 'secondary' }> = {
+  rangkaAtap: { label: 'Rangka Atap', severity: 'secondary' },
+  kebutuhanAtap: { label: 'Penutup Atap', severity: 'secondary' },
   paraPara: { label: 'Para-Para', severity: 'secondary' },
-  furing: { label: 'Furing Plafon', severity: 'warn' }
+  furing: { label: 'Furing Plafon', severity: 'secondary' }
 }
 
 const statusMap: Record<string, { label: string; severity: 'info' | 'success' | 'warn' | 'secondary' | 'danger' }> = {

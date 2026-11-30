@@ -120,16 +120,16 @@ const getCategoryLabel = (cat: string) => {
 
 <template>
   <div v-if="isOpen" class="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 overflow-y-auto bg-black/60 backdrop-blur-xs">
-    <div class="relative w-full max-w-3xl bg-white dark:bg-slate-900 rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-800 overflow-hidden flex flex-col max-h-[90vh]">
+    <div class="relative w-full max-w-3xl bg-white dark:bg-slate-900 rounded-lg shadow-2xl border border-slate-200 dark:border-slate-800 overflow-hidden flex flex-col max-h-[90vh]">
       
       <!-- Header -->
       <div class="px-6 py-4 bg-slate-900 text-white flex items-center justify-between shrink-0">
         <div class="flex items-center gap-3">
-          <div class="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center">
+          <div class="w-10 h-10 rounded-lg bg-white/10 flex items-center justify-center">
             <Mail class="w-5 h-5 text-red-400" />
           </div>
           <div>
-            <h3 class="text-base font-bold text-white flex items-center gap-2">
+            <h3 class="text-base font-semibold text-white flex items-center gap-2">
               Rincian Kampanye Broadcast
             </h3>
             <p class="text-xs text-slate-300">
@@ -140,7 +140,7 @@ const getCategoryLabel = (cat: string) => {
 
         <button
           @click="emit('close')"
-          class="p-2 rounded-xl text-slate-400 hover:text-white hover:bg-slate-800 transition cursor-pointer"
+          class="p-2 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition cursor-pointer"
         >
           <X class="w-5 h-5" />
         </button>
@@ -152,7 +152,7 @@ const getCategoryLabel = (cat: string) => {
           @click="activeTab = 'overview'"
           class="px-4 py-2 text-xs font-semibold rounded-t-xl transition-colors cursor-pointer border-b-2"
           :class="activeTab === 'overview'
-            ? 'border-[#E30613] text-[#E30613] bg-white dark:bg-slate-800'
+            ? 'border-[#C8102E] text-[#C8102E] bg-white dark:bg-slate-800'
             : 'border-transparent text-slate-500 hover:text-slate-800 dark:hover:text-slate-200'"
         >
           <span>Ringkasan &amp; Konten</span>
@@ -162,7 +162,7 @@ const getCategoryLabel = (cat: string) => {
           @click="activeTab = 'logs'"
           class="px-4 py-2 text-xs font-semibold rounded-t-xl transition-colors cursor-pointer border-b-2"
           :class="activeTab === 'logs'
-            ? 'border-[#E30613] text-[#E30613] bg-white dark:bg-slate-800'
+            ? 'border-[#C8102E] text-[#C8102E] bg-white dark:bg-slate-800'
             : 'border-transparent text-slate-500 hover:text-slate-800 dark:hover:text-slate-200'"
         >
           <span>Daftar Log Penerima ({{ campaign?.logs?.length || 0 }})</span>
@@ -178,7 +178,7 @@ const getCategoryLabel = (cat: string) => {
         </div>
 
         <!-- Error -->
-        <div v-else-if="errorMessage" class="p-4 bg-red-50 dark:bg-red-950/40 rounded-xl text-xs text-red-600">
+        <div v-else-if="errorMessage" class="p-4 bg-red-50 dark:bg-red-950/40 rounded-lg text-xs text-red-600">
           {{ errorMessage }}
         </div>
 
@@ -189,11 +189,11 @@ const getCategoryLabel = (cat: string) => {
             
             <!-- Quick Stats Header Grid -->
             <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-              <div class="p-3 bg-slate-50 dark:bg-slate-800/60 rounded-xl border border-slate-200/80 dark:border-slate-700/80">
+              <div class="p-3 bg-slate-50 dark:bg-slate-800/60 rounded-lg border border-slate-200/80 dark:border-slate-700/80">
                 <span class="text-[11px] text-slate-400">Status</span>
                 <div class="mt-1">
                   <span
-                    class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold"
+                    class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold"
                     :class="{
                       'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/50 dark:text-emerald-300 border border-emerald-200': campaign.status === 'sent',
                       'bg-blue-50 text-blue-700 dark:bg-blue-950/50 dark:text-blue-300 border border-blue-200': campaign.status === 'scheduled',
@@ -208,33 +208,33 @@ const getCategoryLabel = (cat: string) => {
                 </div>
               </div>
 
-              <div class="p-3 bg-slate-50 dark:bg-slate-800/60 rounded-xl border border-slate-200/80 dark:border-slate-700/80">
+              <div class="p-3 bg-slate-50 dark:bg-slate-800/60 rounded-lg border border-slate-200/80 dark:border-slate-700/80">
                 <span class="text-[11px] text-slate-400">Total Target</span>
-                <p class="text-lg font-bold text-slate-800 dark:text-white mt-0.5">
+                <p class="text-lg font-semibold text-slate-800 dark:text-white mt-0.5">
                   {{ campaign.total_recipients }} <span class="text-xs font-normal text-slate-400">penerima</span>
                 </p>
               </div>
 
-              <div class="p-3 bg-slate-50 dark:bg-slate-800/60 rounded-xl border border-slate-200/80 dark:border-slate-700/80">
+              <div class="p-3 bg-slate-50 dark:bg-slate-800/60 rounded-lg border border-slate-200/80 dark:border-slate-700/80">
                 <span class="text-[11px] text-slate-400">Berhasil Terkirim</span>
-                <p class="text-lg font-bold text-emerald-600 dark:text-emerald-400 mt-0.5">
+                <p class="text-lg font-semibold text-emerald-600 dark:text-emerald-400 mt-0.5">
                   {{ campaign.total_sent }}
                 </p>
               </div>
 
-              <div class="p-3 bg-slate-50 dark:bg-slate-800/60 rounded-xl border border-slate-200/80 dark:border-slate-700/80">
+              <div class="p-3 bg-slate-50 dark:bg-slate-800/60 rounded-lg border border-slate-200/80 dark:border-slate-700/80">
                 <span class="text-[11px] text-slate-400">Waktu Kirim / Jadwal</span>
-                <p class="text-xs font-bold text-slate-700 dark:text-slate-200 mt-1 truncate" :title="formatDate(campaign.scheduled_at || campaign.completed_at)">
+                <p class="text-xs font-semibold text-slate-700 dark:text-slate-200 mt-1 truncate" :title="formatDate(campaign.scheduled_at || campaign.completed_at)">
                   {{ formatDate(campaign.scheduled_at || campaign.completed_at) }}
                 </p>
               </div>
             </div>
 
             <!-- Meta details -->
-            <div class="bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 p-4 space-y-2 text-xs">
+            <div class="bg-white dark:bg-slate-800 rounded-lg border border-slate-200 dark:border-slate-700 p-4 space-y-2 text-xs">
               <div class="flex items-center justify-between pb-2 border-b border-slate-100 dark:border-slate-700">
                 <span class="text-slate-400">Kategori:</span>
-                <span class="font-bold text-slate-700 dark:text-slate-200">{{ getCategoryLabel(campaign.category) }}</span>
+                <span class="font-semibold text-slate-700 dark:text-slate-200">{{ getCategoryLabel(campaign.category) }}</span>
               </div>
               <div class="flex items-center justify-between pb-2 border-b border-slate-100 dark:border-slate-700">
                 <span class="text-slate-400">Pengirim:</span>
@@ -242,7 +242,7 @@ const getCategoryLabel = (cat: string) => {
               </div>
               <div class="flex items-center justify-between pb-2 border-b border-slate-100 dark:border-slate-700">
                 <span class="text-slate-400">Subjek:</span>
-                <span class="font-bold text-slate-900 dark:text-white">{{ campaign.title }}</span>
+                <span class="font-semibold text-slate-900 dark:text-white">{{ campaign.title }}</span>
               </div>
               <div v-if="campaign.preview_text" class="flex items-center justify-between pb-2 border-b border-slate-100 dark:border-slate-700">
                 <span class="text-slate-400">Preheader:</span>
@@ -250,7 +250,7 @@ const getCategoryLabel = (cat: string) => {
               </div>
               <div v-if="campaign.cta_text && campaign.cta_url" class="flex items-center justify-between">
                 <span class="text-slate-400">Tombol Aksi (CTA):</span>
-                <a :href="campaign.cta_url" target="_blank" class="text-[#E30613] hover:underline flex items-center gap-1 font-semibold">
+                <a :href="campaign.cta_url" target="_blank" class="text-[#C8102E] hover:underline flex items-center gap-1 font-semibold">
                   <span>{{ campaign.cta_text }}</span>
                   <ExternalLink class="w-3 h-3" />
                 </a>
@@ -259,12 +259,12 @@ const getCategoryLabel = (cat: string) => {
 
             <!-- Content preview -->
             <div class="space-y-2">
-              <h4 class="text-xs font-bold text-slate-700 dark:text-slate-300">Isi Konten Email:</h4>
-              <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/50 text-xs text-slate-700 dark:text-slate-300 prose prose-sm dark:prose-invert max-w-none" v-html="campaign.body"></div>
+              <h4 class="text-xs font-semibold text-slate-700 dark:text-slate-300">Isi Konten Email:</h4>
+              <div class="p-4 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/50 text-xs text-slate-700 dark:text-slate-300 prose prose-sm dark:prose-invert max-w-none" v-html="campaign.body"></div>
             </div>
 
             <!-- Error logs if any -->
-            <div v-if="campaign.error_log" class="p-3 bg-red-50 dark:bg-red-950/40 rounded-xl border border-red-200 text-xs text-red-700">
+            <div v-if="campaign.error_log" class="p-3 bg-red-50 dark:bg-red-950/40 rounded-lg border border-red-200 text-xs text-red-700">
               <strong>Error Log:</strong> {{ campaign.error_log }}
             </div>
           </div>
@@ -275,7 +275,7 @@ const getCategoryLabel = (cat: string) => {
               Belum ada log pengiriman untuk kampanye ini.
             </div>
 
-            <div v-else class="border border-slate-200 dark:border-slate-700 rounded-xl overflow-hidden">
+            <div v-else class="border border-slate-200 dark:border-slate-700 rounded-lg overflow-hidden">
               <table class="w-full text-left text-xs border-collapse">
                 <thead class="bg-slate-50 dark:bg-slate-800/70 text-slate-500 dark:text-slate-400 font-semibold border-b border-slate-200 dark:border-slate-700">
                   <tr>
@@ -290,7 +290,7 @@ const getCategoryLabel = (cat: string) => {
                     <td class="px-3.5 py-2 font-medium font-mono text-[11px]">{{ log.email }}</td>
                     <td class="px-3 py-2 text-center">
                       <span
-                        class="inline-block px-2 py-0.5 rounded-full text-[10px] font-bold"
+                        class="inline-block px-2 py-0.5 rounded-full text-[10px] font-semibold"
                         :class="log.status === 'sent'
                           ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/50 dark:text-emerald-300'
                           : 'bg-red-50 text-red-700 dark:bg-red-950/50 dark:text-red-300'"
@@ -315,7 +315,7 @@ const getCategoryLabel = (cat: string) => {
         <button
           type="button"
           @click="emit('close')"
-          class="px-4 py-2 text-xs font-semibold rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 transition cursor-pointer"
+          class="px-4 py-2 text-xs font-semibold rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 transition cursor-pointer"
         >
           Tutup
         </button>
@@ -327,7 +327,7 @@ const getCategoryLabel = (cat: string) => {
             type="button"
             @click="cancelSchedule"
             :disabled="isActionLoading"
-            class="px-3 py-2 text-xs font-semibold rounded-xl border border-amber-300 dark:border-amber-800 text-amber-700 dark:text-amber-400 hover:bg-amber-50 dark:hover:bg-amber-950/40 transition flex items-center gap-1.5 cursor-pointer disabled:opacity-60"
+            class="px-3 py-2 text-xs font-semibold rounded-lg border border-amber-300 dark:border-amber-800 text-amber-700 dark:text-amber-400 hover:bg-amber-50 dark:hover:bg-amber-950/40 transition flex items-center gap-1.5 cursor-pointer disabled:opacity-60"
           >
             <Ban class="w-3.5 h-3.5" />
             <span>Batalkan Jadwal</span>
@@ -339,7 +339,7 @@ const getCategoryLabel = (cat: string) => {
             type="button"
             @click="sendNow"
             :disabled="isActionLoading"
-            class="px-4 py-2 text-xs font-bold rounded-xl bg-[#E30613] hover:bg-red-700 text-white transition flex items-center gap-1.5 cursor-pointer disabled:opacity-60 shadow-xs"
+            class="px-4 py-2 text-xs font-semibold rounded-lg bg-[#C8102E] hover:bg-red-700 text-white transition flex items-center gap-1.5 cursor-pointer disabled:opacity-60 shadow-xs"
           >
             <Send class="w-3.5 h-3.5" />
             <span>Kirim Sekarang Juga</span>

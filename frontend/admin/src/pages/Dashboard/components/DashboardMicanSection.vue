@@ -86,8 +86,8 @@ const trendChartData = computed(() => {
       {
         label: 'Sesi Chat',
         data: sessionData.length ? sessionData : [12, 15, 11, 18, 14, 16, 19],
-        borderColor: '#E30613',
-        backgroundColor: 'rgba(227, 6, 19, 0.10)',
+        borderColor: '#C8102E',
+        backgroundColor: 'rgba(200, 16, 46, 0.08)',
         borderWidth: 2,
         tension: 0.35,
         fill: true,
@@ -96,8 +96,8 @@ const trendChartData = computed(() => {
       {
         label: 'Total Pesan',
         data: messageData.length ? messageData : [72, 94, 68, 115, 88, 102, 126],
-        borderColor: '#2563EB',
-        backgroundColor: 'rgba(37, 99, 235, 0.08)',
+        borderColor: '#475569',
+        backgroundColor: 'rgba(71, 85, 105, 0.08)',
         borderWidth: 2,
         borderDash: [4, 4],
         tension: 0.35,

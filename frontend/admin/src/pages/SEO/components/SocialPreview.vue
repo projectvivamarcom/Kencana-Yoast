@@ -25,7 +25,7 @@ const currentHost = typeof window !== 'undefined' ? window.location.host : 'kenc
 </script>
 
 <template>
-  <div class="bg-white dark:bg-slate-900 border border-gray-200 dark:border-slate-800 rounded-xl p-4 shadow-sm">
+  <div class="bg-white dark:bg-slate-900 border border-gray-200 dark:border-slate-800 rounded-lg p-4 shadow-sm">
     <!-- Header -->
     <div class="flex items-center justify-between pb-3 border-b border-gray-100 dark:border-slate-800 mb-4">
       <div class="flex items-center space-x-2">
@@ -57,7 +57,7 @@ const currentHost = typeof window !== 'undefined' ? window.location.host : 'kenc
         <span class="text-[11px] font-semibold text-gray-500 dark:text-slate-400 uppercase tracking-wider block">
           {{ domain || currentHost }}
         </span>
-        <h4 class="font-bold text-sm text-gray-900 dark:text-slate-100 leading-snug line-clamp-2 hover:underline cursor-pointer">
+        <h4 class="font-semibold text-sm text-gray-900 dark:text-slate-100 leading-snug line-clamp-2 hover:underline cursor-pointer">
           {{ title || 'Judul Konten untuk Pratinjau Media Sosial' }}
         </h4>
         <p class="text-xs text-gray-600 dark:text-slate-300 line-clamp-2 leading-relaxed">

@@ -101,15 +101,15 @@ function goToLogin() {
       <section aria-label="Informasi Perusahaan" class="hidden lg:flex w-full lg:w-[50%] xl:w-[48%] flex-col justify-center pb-8 lg:pb-0 shrink-0">
         
         <div class="flex items-center gap-3 mb-4 sm:mb-5">
-          <div class="w-8 h-1 bg-[#E30613] rounded-full"></div>
-          <span class="text-xs font-bold uppercase tracking-[0.2em] text-slate-600">
+          <div class="w-8 h-1 bg-[#C8102E] rounded-full"></div>
+          <span class="text-xs font-semibold uppercase tracking-[0.2em] text-slate-600">
             PT Kencana Maju Bersama
           </span>
         </div>
 
-        <h1 class="text-3xl sm:text-4xl md:text-5xl xl:text-[52px] font-extrabold text-slate-900 tracking-tight leading-[1.15] mb-4 max-w-xl">
+        <h1 class="text-3xl sm:text-4xl md:text-5xl xl:text-[52px] font-semibold text-slate-900 tracking-tight leading-[1.15] mb-4 max-w-xl">
           Keamanan & Integritas <br class="hidden sm:inline" />
-          <span class="text-[#E30613]">Portal Admin</span>
+          <span class="text-[#C8102E]">Portal Admin</span>
         </h1>
 
         <p class="text-base sm:text-lg text-slate-600 font-normal leading-relaxed max-w-lg mb-8">
@@ -127,7 +127,7 @@ function goToLogin() {
       <!-- Right Section: Clean Executive Reset Card -->
       <section aria-label="Form Reset Kata Sandi" class="w-full lg:w-[46%] xl:w-[42%] flex flex-col items-center lg:items-end justify-center my-auto">
         
-        <div class="w-full max-w-[420px] sm:max-w-[440px] bg-white rounded-2xl sm:rounded-3xl shadow-[0_10px_35px_-10px_rgba(0,0,0,0.08),0_1px_3px_rgba(0,0,0,0.04)] border border-slate-200/90 p-6 sm:p-9 lg:p-10 transition-all duration-200">
+        <div class="w-full max-w-[420px] sm:max-w-[440px] bg-white rounded-lg sm:rounded-lg shadow-[0_10px_35px_-10px_rgba(0,0,0,0.08),0_1px_3px_rgba(0,0,0,0.04)] border border-slate-200/90 p-6 sm:p-9 lg:p-10 transition-all duration-200">
           
           <header class="flex flex-col items-center text-center mb-6 sm:mb-7">
             <div class="mb-4 sm:mb-5">
@@ -138,7 +138,7 @@ function goToLogin() {
               />
             </div>
 
-            <h2 class="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">
+            <h2 class="text-xl sm:text-2xl font-semibold text-slate-900 tracking-tight">
               Atur Ulang Kata Sandi
             </h2>
             <p class="text-xs sm:text-sm text-slate-500 mt-1 sm:mt-1.5 font-normal">
@@ -153,7 +153,7 @@ function goToLogin() {
             </div>
 
             <div class="space-y-1">
-              <h3 class="text-lg font-bold text-slate-900 tracking-tight">
+              <h3 class="text-lg font-semibold text-slate-900 tracking-tight">
                 Kata Sandi Diperbarui
               </h3>
               <p class="text-xs sm:text-sm text-slate-600 leading-relaxed max-w-sm mx-auto">
@@ -165,7 +165,7 @@ function goToLogin() {
               <button
                 type="button"
                 @click="goToLogin"
-                class="w-full h-11 sm:h-12 bg-[#E30613] hover:bg-[#C90510] text-white text-sm sm:text-base font-semibold rounded-lg flex items-center justify-center gap-2 transition-colors cursor-pointer"
+                class="w-full h-11 sm:h-12 bg-[#C8102E] hover:bg-[#C90510] text-white text-sm sm:text-base font-semibold rounded-lg flex items-center justify-center gap-2 transition-colors cursor-pointer"
               >
                 <span>Masuk Sekarang</span>
                 <ArrowRight class="w-4 h-4" />
@@ -175,12 +175,12 @@ function goToLogin() {
 
           <!-- INVALID URL STATE -->
           <div v-else-if="invalidTokenUrl" class="space-y-4 text-center py-1">
-            <div class="mx-auto w-12 h-12 rounded-full bg-red-50 border border-red-200 flex items-center justify-center text-[#E30613]">
+            <div class="mx-auto w-12 h-12 rounded-full bg-red-50 border border-red-200 flex items-center justify-center text-[#C8102E]">
               <AlertCircle class="w-6 h-6" />
             </div>
 
             <div class="space-y-1">
-              <h3 class="text-lg font-bold text-slate-900 tracking-tight">
+              <h3 class="text-lg font-semibold text-slate-900 tracking-tight">
                 Tautan Tidak Valid
               </h3>
               <p class="text-xs sm:text-sm text-slate-600 leading-relaxed max-w-sm mx-auto">
@@ -192,7 +192,7 @@ function goToLogin() {
               <button
                 type="button"
                 @click="goToLogin"
-                class="w-full h-11 sm:h-12 bg-[#E30613] hover:bg-[#C90510] text-white text-sm sm:text-base font-semibold rounded-lg flex items-center justify-center gap-2 transition-colors cursor-pointer"
+                class="w-full h-11 sm:h-12 bg-[#C8102E] hover:bg-[#C90510] text-white text-sm sm:text-base font-semibold rounded-lg flex items-center justify-center gap-2 transition-colors cursor-pointer"
               >
                 <ArrowLeft class="w-4 h-4" />
                 <span>Kembali ke Halaman Login</span>
@@ -206,7 +206,7 @@ function goToLogin() {
               v-if="errorMessage" 
               class="mb-4 p-3 rounded-lg bg-red-50 border border-red-200 text-red-700 text-xs sm:text-sm flex items-start gap-2.5 animate-shake"
             >
-              <AlertCircle class="w-4 h-4 text-[#E30613] shrink-0 mt-0.5" />
+              <AlertCircle class="w-4 h-4 text-[#C8102E] shrink-0 mt-0.5" />
               <span class="font-medium leading-relaxed">{{ errorMessage }}</span>
             </div>
 
@@ -243,7 +243,7 @@ function goToLogin() {
                   <input 
                     v-model="password"
                     autocomplete="new-password" 
-                    class="block w-full h-11 sm:h-12 pl-10 pr-10 bg-white text-slate-900 placeholder:text-slate-400 text-base sm:text-sm rounded-lg border border-slate-300 focus:border-[#E30613] focus:ring-1 focus:ring-[#E30613] outline-none transition-colors duration-150" 
+                    class="block w-full h-11 sm:h-12 pl-10 pr-10 bg-white text-slate-900 placeholder:text-slate-400 text-base sm:text-sm rounded-lg border border-slate-300 focus:border-[#C8102E] focus:ring-1 focus:ring-[#C8102E] outline-none transition-colors duration-150" 
                     id="new-password" 
                     name="new-password" 
                     placeholder="Minimal 6 karakter" 
@@ -274,7 +274,7 @@ function goToLogin() {
                   <input 
                     v-model="passwordConfirmation"
                     autocomplete="new-password" 
-                    class="block w-full h-11 sm:h-12 pl-10 pr-10 bg-white text-slate-900 placeholder:text-slate-400 text-base sm:text-sm rounded-lg border border-slate-300 focus:border-[#E30613] focus:ring-1 focus:ring-[#E30613] outline-none transition-colors duration-150" 
+                    class="block w-full h-11 sm:h-12 pl-10 pr-10 bg-white text-slate-900 placeholder:text-slate-400 text-base sm:text-sm rounded-lg border border-slate-300 focus:border-[#C8102E] focus:ring-1 focus:ring-[#C8102E] outline-none transition-colors duration-150" 
                     id="confirm-password" 
                     name="confirm-password" 
                     placeholder="Ulangi kata sandi baru" 
@@ -297,7 +297,7 @@ function goToLogin() {
               <div class="pt-2 w-full min-w-0">
                 <button 
                   :disabled="isSubmitting"
-                  class="w-full h-11 sm:h-12 bg-[#E30613] hover:bg-[#C90510] text-white text-sm sm:text-base font-semibold rounded-lg flex items-center justify-center gap-2 shadow-xs transition-colors duration-150 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed" 
+                  class="w-full h-11 sm:h-12 bg-[#C8102E] hover:bg-[#C90510] text-white text-sm sm:text-base font-semibold rounded-lg flex items-center justify-center gap-2 shadow-xs transition-colors duration-150 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed" 
                   id="reset-submit-button" 
                   type="submit"
                 >

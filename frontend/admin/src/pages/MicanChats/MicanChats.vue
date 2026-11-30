@@ -278,7 +278,7 @@ onMounted(() => {
     >
       <div 
         v-if="toastMessage" 
-        class="fixed bottom-6 right-6 z-50 bg-slate-900 text-white px-4 py-3 rounded-xl shadow-xl flex items-center gap-3 text-xs"
+        class="fixed bottom-6 right-6 z-50 bg-slate-900 text-white px-4 py-3 rounded-lg shadow-xl flex items-center gap-3 text-xs"
       >
         <CheckCircle2 class="w-4 h-4 text-emerald-400 shrink-0" />
         <span class="font-medium">{{ toastMessage }}</span>
@@ -288,16 +288,16 @@ onMounted(() => {
     <!-- Page Header -->
     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
       <div>
-        <div class="flex items-center gap-2.5">
-          <div class="w-9 h-9 rounded-xl bg-red-50 text-[#E30613] flex items-center justify-center border border-red-100 shrink-0">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-md bg-slate-100 dark:bg-slate-800 border border-slate-200/70 dark:border-slate-700/60 text-slate-600 dark:text-slate-300 flex items-center justify-center shrink-0">
             <Bot class="w-5 h-5" />
           </div>
           <div>
             <div class="flex items-center gap-2">
-              <h1 class="text-xl sm:text-2xl font-bold text-slate-800 dark:text-white tracking-tight">
+              <h1 class="text-xl sm:text-2xl font-semibold text-slate-900 dark:text-white tracking-tight">
                 Percakapan MiCan AI
               </h1>
-              <span class="text-xs font-semibold px-2 py-0.5 rounded-full bg-red-50 text-[#E30613] border border-red-100">
+              <span class="text-[11px] font-medium px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700">
                 AI Assistant
               </span>
             </div>
@@ -313,7 +313,7 @@ onMounted(() => {
         <button
           type="button"
           @click="fetchChats(pagination.currentPage)"
-          class="p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 transition-colors cursor-pointer"
+          class="p-2 rounded-md border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 transition-colors cursor-pointer"
           title="Segarkan data chat"
         >
           <RefreshCw class="w-4 h-4" :class="{ 'animate-spin': isLoading }" />
@@ -323,7 +323,7 @@ onMounted(() => {
           type="button"
           @click="exportCSV"
           :disabled="chatsList.length === 0"
-          class="px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs sm:text-sm font-semibold flex items-center gap-2 transition-all cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
+          class="px-3.5 py-2 rounded-md border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs font-medium flex items-center gap-2 transition-all cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
           title="Ekspor daftar ke CSV"
         >
           <Download class="w-4 h-4 text-slate-500" />
@@ -335,58 +335,58 @@ onMounted(() => {
     <!-- KPI Metric Cards -->
     <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
       <!-- 1. Total Sesi Chat -->
-      <div class="p-4 sm:p-5 bg-white dark:bg-slate-900 rounded-2xl border border-slate-100 dark:border-slate-800 shadow-2xs">
+      <div class="p-4 sm:p-5 bg-white dark:bg-slate-900 rounded-lg border border-slate-200 dark:border-slate-800">
         <div class="flex items-center justify-between mb-2">
-          <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">Total Sesi Chat</span>
-          <div class="w-8 h-8 rounded-xl bg-red-50 dark:bg-red-950/60 text-[#E30613] dark:text-red-400 flex items-center justify-center">
+          <span class="text-xs font-medium text-slate-500 dark:text-slate-400">Total Sesi Chat</span>
+          <div class="w-8 h-8 rounded-md bg-slate-100 dark:bg-slate-800 border border-slate-200/70 dark:border-slate-700/60 text-slate-600 dark:text-slate-300 flex items-center justify-center">
             <Bot class="w-4 h-4" />
           </div>
         </div>
-        <div class="text-2xl sm:text-3xl font-extrabold text-slate-800 dark:text-white">
+        <div class="text-2xl font-semibold text-slate-900 dark:text-white tabular-nums">
           {{ totalSessions }}
         </div>
         <span class="text-[11px] text-slate-400 mt-1 block">Tersimpan di database</span>
       </div>
 
       <!-- 2. Sesi Member Terdaftar -->
-      <div class="p-4 sm:p-5 bg-white dark:bg-slate-900 rounded-2xl border border-slate-100 dark:border-slate-800 shadow-2xs">
+      <div class="p-4 sm:p-5 bg-white dark:bg-slate-900 rounded-lg border border-slate-200 dark:border-slate-800">
         <div class="flex items-center justify-between mb-2">
-          <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">Member Terdaftar</span>
-          <div class="w-8 h-8 rounded-xl bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400 flex items-center justify-center">
+          <span class="text-xs font-medium text-slate-500 dark:text-slate-400">Member Terdaftar</span>
+          <div class="w-8 h-8 rounded-md bg-slate-100 dark:bg-slate-800 border border-slate-200/70 dark:border-slate-700/60 text-slate-600 dark:text-slate-300 flex items-center justify-center">
             <Users class="w-4 h-4" />
           </div>
         </div>
-        <div class="text-2xl sm:text-3xl font-extrabold text-slate-800 dark:text-white">
+        <div class="text-2xl font-semibold text-slate-900 dark:text-white tabular-nums">
           {{ memberSessionsCount }}
         </div>
-        <span class="text-[11px] text-emerald-600 font-semibold mt-1 block">
+        <span class="text-[11px] text-slate-400 mt-1 block">
           Akun terautentikasi
         </span>
       </div>
 
       <!-- 3. Pengunjung Tamu -->
-      <div class="p-4 sm:p-5 bg-white dark:bg-slate-900 rounded-2xl border border-slate-100 dark:border-slate-800 shadow-2xs">
+      <div class="p-4 sm:p-5 bg-white dark:bg-slate-900 rounded-lg border border-slate-200 dark:border-slate-800">
         <div class="flex items-center justify-between mb-2">
-          <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">Pengunjung Tamu</span>
-          <div class="w-8 h-8 rounded-xl bg-amber-50 dark:bg-amber-950/60 text-amber-600 dark:text-amber-400 flex items-center justify-center">
+          <span class="text-xs font-medium text-slate-500 dark:text-slate-400">Pengunjung Tamu</span>
+          <div class="w-8 h-8 rounded-md bg-slate-100 dark:bg-slate-800 border border-slate-200/70 dark:border-slate-700/60 text-slate-600 dark:text-slate-300 flex items-center justify-center">
             <User class="w-4 h-4" />
           </div>
         </div>
-        <div class="text-2xl sm:text-3xl font-extrabold text-slate-800 dark:text-white">
+        <div class="text-2xl font-semibold text-slate-900 dark:text-white tabular-nums">
           {{ guestSessionsCount }}
         </div>
         <span class="text-[11px] text-slate-400 mt-1 block">Tamu non-login</span>
       </div>
 
       <!-- 4. Total Pesan -->
-      <div class="p-4 sm:p-5 bg-white dark:bg-slate-900 rounded-2xl border border-slate-100 dark:border-slate-800 shadow-2xs">
+      <div class="p-4 sm:p-5 bg-white dark:bg-slate-900 rounded-lg border border-slate-200 dark:border-slate-800">
         <div class="flex items-center justify-between mb-2">
-          <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">Pesan Konsultasi</span>
-          <div class="w-8 h-8 rounded-xl bg-purple-50 dark:bg-purple-950/60 text-purple-600 dark:text-purple-400 flex items-center justify-center">
+          <span class="text-xs font-medium text-slate-500 dark:text-slate-400">Pesan Konsultasi</span>
+          <div class="w-8 h-8 rounded-md bg-slate-100 dark:bg-slate-800 border border-slate-200/70 dark:border-slate-700/60 text-slate-600 dark:text-slate-300 flex items-center justify-center">
             <MessageSquare class="w-4 h-4" />
           </div>
         </div>
-        <div class="text-2xl sm:text-3xl font-extrabold text-slate-800 dark:text-white">
+        <div class="text-2xl font-semibold text-slate-900 dark:text-white tabular-nums">
           {{ totalMessagesCount }}
         </div>
         <span class="text-[11px] text-slate-400 mt-1 block">Total pesan tercatat</span>
@@ -394,7 +394,7 @@ onMounted(() => {
     </div>
 
     <!-- Filter and Search Bar -->
-    <div class="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-100 dark:border-slate-800 shadow-2xs flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+    <div class="bg-white dark:bg-slate-900 p-4 rounded-lg border border-slate-100 dark:border-slate-800 shadow-2xs flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
       <!-- Search Input -->
       <div class="relative flex-1 max-w-md">
         <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
@@ -404,19 +404,19 @@ onMounted(() => {
           v-model="searchKeyword"
           type="text" 
           placeholder="Cari pesan, nama member, email, kota, atau ID sesi..."
-          class="block w-full h-10 pl-10 pr-3 bg-slate-50 dark:bg-slate-800 text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 text-xs sm:text-sm rounded-xl border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-[#E30613]/25 focus:border-[#E30613] transition-all"
+          class="block w-full h-10 pl-10 pr-3 bg-slate-50 dark:bg-slate-800 text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 text-xs sm:text-sm rounded-lg border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-[#C8102E]/25 focus:border-[#C8102E] transition-all"
         />
       </div>
 
       <!-- Filter Pills -->
       <div class="flex items-center gap-2">
-        <div class="inline-flex p-1 bg-slate-100 dark:bg-slate-800 rounded-xl text-xs font-semibold">
+        <div class="inline-flex p-1 bg-slate-100 dark:bg-slate-800 rounded-lg text-xs font-semibold">
           <button
             type="button"
             @click="filterType = 'all'"
             class="px-3 py-1.5 rounded-lg transition-all cursor-pointer"
             :class="filterType === 'all' 
-              ? 'bg-white dark:bg-slate-700 text-slate-800 dark:text-slate-100 shadow-2xs font-bold' 
+              ? 'bg-white dark:bg-slate-700 text-slate-800 dark:text-slate-100 shadow-2xs font-semibold' 
               : 'text-slate-500 hover:text-slate-800 dark:hover:text-slate-200'"
           >
             Semua ({{ totalSessions }})
@@ -426,7 +426,7 @@ onMounted(() => {
             @click="filterType = 'member'"
             class="px-3 py-1.5 rounded-lg transition-all cursor-pointer"
             :class="filterType === 'member' 
-              ? 'bg-white dark:bg-slate-700 text-blue-600 dark:text-blue-400 shadow-2xs font-bold' 
+              ? 'bg-white dark:bg-slate-700 text-blue-600 dark:text-blue-400 shadow-2xs font-semibold' 
               : 'text-slate-500 hover:text-slate-800 dark:hover:text-slate-200'"
           >
             Member ({{ memberSessionsCount }})
@@ -436,7 +436,7 @@ onMounted(() => {
             @click="filterType = 'guest'"
             class="px-3 py-1.5 rounded-lg transition-all cursor-pointer"
             :class="filterType === 'guest' 
-              ? 'bg-white dark:bg-slate-700 text-amber-600 dark:text-amber-400 shadow-2xs font-bold' 
+              ? 'bg-white dark:bg-slate-700 text-amber-600 dark:text-amber-400 shadow-2xs font-semibold' 
               : 'text-slate-500 hover:text-slate-800 dark:hover:text-slate-200'"
           >
             Tamu ({{ guestSessionsCount }})
@@ -446,11 +446,11 @@ onMounted(() => {
     </div>
 
     <!-- Chats Table -->
-    <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-100 dark:border-slate-800 shadow-2xs overflow-hidden">
+    <div class="bg-white dark:bg-slate-900 rounded-lg border border-slate-100 dark:border-slate-800 shadow-2xs overflow-hidden">
       <div class="overflow-x-auto">
         <table class="w-full text-left border-collapse">
           <thead>
-            <tr class="border-b border-slate-100 text-[11px] font-bold text-slate-400 uppercase tracking-wider bg-slate-50/50">
+            <tr class="border-b border-slate-100 text-[11px] font-semibold text-slate-400 uppercase tracking-wider bg-slate-50/50">
               <th class="py-3 px-4">Member / Pengguna</th>
               <th class="py-3 px-4">Pesan Terakhir</th>
               <th class="py-3 px-4">Jumlah Chat</th>
@@ -462,7 +462,7 @@ onMounted(() => {
             <tr v-if="isLoading">
               <td colspan="5" class="py-12 text-center text-slate-400">
                 <div class="flex flex-col items-center justify-center gap-2">
-                  <RefreshCw class="w-6 h-6 animate-spin text-[#E30613]" />
+                  <RefreshCw class="w-6 h-6 animate-spin text-[#C8102E]" />
                   <span>Memuat riwayat chat MiCan...</span>
                 </div>
               </td>
@@ -486,13 +486,13 @@ onMounted(() => {
               <!-- Member / Guest column -->
               <td class="py-3.5 px-4">
                 <div v-if="isMemberChat(chat) && chat.user" class="flex items-center gap-3">
-                  <div class="w-9 h-9 rounded-xl bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400 font-bold text-xs flex items-center justify-center border border-blue-200/80 dark:border-blue-800/70 uppercase shrink-0">
+                  <div class="w-9 h-9 rounded-lg bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400 font-semibold text-xs flex items-center justify-center border border-blue-200/80 dark:border-blue-800/70 uppercase shrink-0">
                     {{ chat.user.name.charAt(0) }}
                   </div>
                   <div class="min-w-0">
-                    <div class="font-bold text-slate-800 dark:text-slate-100 text-xs sm:text-sm truncate flex items-center gap-1.5">
+                    <div class="font-semibold text-slate-800 dark:text-slate-100 text-xs sm:text-sm truncate flex items-center gap-1.5">
                       <span class="truncate">{{ chat.user.name }}</span>
-                      <span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full text-[10px] font-bold bg-blue-50 text-blue-600 dark:bg-blue-950/60 dark:text-blue-400 border border-blue-200 dark:border-blue-800 shrink-0">
+                      <span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full text-[10px] font-semibold bg-blue-50 text-blue-600 dark:bg-blue-950/60 dark:text-blue-400 border border-blue-200 dark:border-blue-800 shrink-0">
                         <ShieldCheck class="w-2.5 h-2.5" />
                         Member
                       </span>
@@ -506,13 +506,13 @@ onMounted(() => {
                   </div>
                 </div>
                 <div v-else class="flex items-center gap-3">
-                  <div class="w-9 h-9 rounded-xl bg-amber-50 dark:bg-amber-950/40 text-amber-600 dark:text-amber-400 font-bold text-xs flex items-center justify-center border border-amber-200/80 dark:border-amber-800/60 shrink-0">
+                  <div class="w-9 h-9 rounded-lg bg-amber-50 dark:bg-amber-950/40 text-amber-600 dark:text-amber-400 font-semibold text-xs flex items-center justify-center border border-amber-200/80 dark:border-amber-800/60 shrink-0">
                     <User class="w-4 h-4" />
                   </div>
                   <div class="min-w-0">
                     <div class="font-semibold text-slate-700 dark:text-slate-200 text-xs flex items-center gap-1.5 flex-wrap">
                       <span>Pengunjung Tamu</span>
-                      <span class="px-1.5 py-0.5 rounded-full text-[10px] font-bold bg-amber-50 text-amber-700 dark:bg-amber-950/60 dark:text-amber-400 border border-amber-200 dark:border-amber-800/70">
+                      <span class="px-1.5 py-0.5 rounded-full text-[10px] font-semibold bg-amber-50 text-amber-700 dark:bg-amber-950/60 dark:text-amber-400 border border-amber-200 dark:border-amber-800/70">
                         Non-Login
                       </span>
                     </div>
@@ -551,7 +551,7 @@ onMounted(() => {
 
               <!-- Message count -->
               <td class="py-3.5 px-4 whitespace-nowrap">
-                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-red-50 dark:bg-red-950/40 text-[#E30613] dark:text-red-400 border border-red-200 dark:border-red-900/60 text-xs font-bold">
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-red-50 dark:bg-red-950/40 text-[#C8102E] dark:text-red-400 border border-red-200 dark:border-red-900/60 text-xs font-semibold">
                   <Bot class="w-3.5 h-3.5" />
                   {{ chat.message_count || (chat.messages?.length || 0) }} pesan
                 </span>
@@ -568,7 +568,7 @@ onMounted(() => {
                   <button
                     type="button"
                     @click="openTranscript(chat)"
-                    class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-red-50 hover:bg-red-100 text-[#E30613] dark:bg-red-950/40 dark:text-red-400 dark:hover:bg-red-900/60 transition-colors flex items-center gap-1 cursor-pointer"
+                    class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-red-50 hover:bg-red-100 text-[#C8102E] dark:bg-red-950/40 dark:text-red-400 dark:hover:bg-red-900/60 transition-colors flex items-center gap-1 cursor-pointer"
                     title="Lihat transkrip percakapan"
                   >
                     <Eye class="w-3.5 h-3.5" />
@@ -594,11 +594,11 @@ onMounted(() => {
         <div class="flex flex-wrap items-center justify-center sm:justify-start gap-3">
           <div>
             Menampilkan data 
-            <span class="font-bold text-slate-800 dark:text-slate-200">{{ chatsList.length > 0 ? (pagination.currentPage - 1) * pagination.perPage + 1 : 0 }}</span> 
+            <span class="font-semibold text-slate-800 dark:text-slate-200">{{ chatsList.length > 0 ? (pagination.currentPage - 1) * pagination.perPage + 1 : 0 }}</span> 
             sampai 
-            <span class="font-bold text-slate-800 dark:text-slate-200">{{ (pagination.currentPage - 1) * pagination.perPage + chatsList.length }}</span> 
+            <span class="font-semibold text-slate-800 dark:text-slate-200">{{ (pagination.currentPage - 1) * pagination.perPage + chatsList.length }}</span> 
             dari total 
-            <span class="font-bold text-slate-800 dark:text-slate-200">{{ pagination.total }}</span> sesi percakapan
+            <span class="font-semibold text-slate-800 dark:text-slate-200">{{ pagination.total }}</span> sesi percakapan
           </div>
 
           <div class="flex items-center gap-1.5">
@@ -608,7 +608,7 @@ onMounted(() => {
               v-model.number="pagination.perPage"
               @change="onPerPageChange"
               :disabled="isLoading"
-              class="px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-200 font-semibold text-xs focus:outline-none focus:ring-2 focus:ring-[#E30613]/25 focus:border-[#E30613] cursor-pointer disabled:opacity-50"
+              class="px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-200 font-semibold text-xs focus:outline-none focus:ring-2 focus:ring-[#C8102E]/25 focus:border-[#C8102E] cursor-pointer disabled:opacity-50"
             >
               <option v-for="opt in perPageOptions" :key="opt" :value="opt">
                 {{ opt }} / hal
@@ -642,7 +642,7 @@ onMounted(() => {
               @click="fetchChats(pageItem)"
               class="min-w-[30px] h-[30px] px-2 rounded-lg text-xs font-semibold transition-colors cursor-pointer disabled:cursor-not-allowed"
               :class="pageItem === pagination.currentPage
-                ? 'bg-[#E30613] text-white shadow-2xs'
+                ? 'bg-[#C8102E] text-white shadow-2xs'
                 : 'border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800'"
             >
               {{ pageItem }}
@@ -669,18 +669,18 @@ onMounted(() => {
       @click.self="isTranscriptModalOpen = false"
     >
       <div 
-        class="relative w-full max-w-2xl bg-white dark:bg-slate-900 rounded-2xl shadow-2xl border border-slate-100 dark:border-slate-800 overflow-hidden transform transition-all animate-scale-in"
+        class="relative w-full max-w-2xl bg-white dark:bg-slate-900 rounded-lg shadow-2xl border border-slate-100 dark:border-slate-800 overflow-hidden transform transition-all animate-scale-in"
         role="dialog"
         aria-modal="true"
       >
         <!-- Modal Header -->
         <div class="px-6 py-4 bg-slate-50/80 dark:bg-slate-850 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
           <div class="flex items-center gap-3">
-            <div class="w-10 h-10 rounded-xl bg-red-100 dark:bg-red-950/60 text-[#E30613] dark:text-red-400 flex items-center justify-center shrink-0">
+            <div class="w-10 h-10 rounded-lg bg-red-100 dark:bg-red-950/60 text-[#C8102E] dark:text-red-400 flex items-center justify-center shrink-0">
               <Bot class="w-5 h-5" />
             </div>
             <div>
-              <h3 class="text-sm sm:text-base font-bold text-slate-800 dark:text-slate-100 leading-tight">
+              <h3 class="text-sm sm:text-base font-semibold text-slate-800 dark:text-slate-100 leading-tight">
                 Transkrip Percakapan MiCan AI
               </h3>
               <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5 flex items-center gap-1.5 flex-wrap">
@@ -688,13 +688,13 @@ onMounted(() => {
                 <strong class="text-slate-700 dark:text-slate-200">{{ selectedChat.user?.name || 'Pengunjung Tamu' }}</strong>
                 <span
                   v-if="isMemberChat(selectedChat)"
-                  class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full text-[10px] font-bold bg-blue-50 text-blue-600 dark:bg-blue-950/60 dark:text-blue-400 border border-blue-200 dark:border-blue-800"
+                  class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full text-[10px] font-semibold bg-blue-50 text-blue-600 dark:bg-blue-950/60 dark:text-blue-400 border border-blue-200 dark:border-blue-800"
                 >
                   Member
                 </span>
                 <span
                   v-else
-                  class="px-1.5 py-0.5 rounded-full text-[10px] font-bold bg-amber-50 text-amber-700 dark:bg-amber-950/60 dark:text-amber-400 border border-amber-200 dark:border-amber-800/70"
+                  class="px-1.5 py-0.5 rounded-full text-[10px] font-semibold bg-amber-50 text-amber-700 dark:bg-amber-950/60 dark:text-amber-400 border border-amber-200 dark:border-amber-800/70"
                 >
                   Non-Login
                 </span>
@@ -742,14 +742,14 @@ onMounted(() => {
             :class="msg.role === 'user' ? 'items-end' : 'items-start'"
           >
             <div class="text-[10px] text-slate-400 mb-0.5 font-medium flex items-center gap-1">
-              <span v-if="msg.role !== 'user'" class="font-bold text-[#E30613]">MiCan AI</span>
-              <span v-else class="font-bold text-slate-700 dark:text-slate-300">{{ selectedChat.user?.name || 'Pengguna' }}</span>
+              <span v-if="msg.role !== 'user'" class="font-semibold text-[#C8102E]">MiCan AI</span>
+              <span v-else class="font-semibold text-slate-700 dark:text-slate-300">{{ selectedChat.user?.name || 'Pengguna' }}</span>
               <span v-if="msg.time">&bull; {{ msg.time }}</span>
             </div>
             <div 
-              class="p-3 rounded-2xl max-w-[85%] text-xs leading-relaxed"
+              class="p-3 rounded-lg max-w-[85%] text-xs leading-relaxed"
               :class="msg.role === 'user' 
-                ? 'bg-[#E30613] text-white rounded-tr-none shadow-xs' 
+                ? 'bg-[#C8102E] text-white rounded-tr-none shadow-xs' 
                 : 'bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 border border-slate-200 dark:border-slate-700 rounded-tl-none shadow-2xs'"
             >
               <p class="whitespace-pre-wrap">{{ msg.content }}</p>
@@ -769,14 +769,14 @@ onMounted(() => {
             <button
               type="button"
               @click="openDelete(selectedChat)"
-              class="px-3 py-2 rounded-xl text-xs font-semibold text-red-600 hover:bg-red-50 dark:hover:bg-red-950/40 transition-colors cursor-pointer"
+              class="px-3 py-2 rounded-lg text-xs font-semibold text-red-600 hover:bg-red-50 dark:hover:bg-red-950/40 transition-colors cursor-pointer"
             >
               Hapus Sesi
             </button>
             <button 
               type="button"
               @click="isTranscriptModalOpen = false"
-              class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-900 dark:bg-slate-700 dark:hover:bg-slate-600 text-white text-xs font-semibold transition-colors cursor-pointer"
+              class="px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-900 dark:bg-slate-700 dark:hover:bg-slate-600 text-white text-xs font-semibold transition-colors cursor-pointer"
             >
               Tutup
             </button>
@@ -792,15 +792,15 @@ onMounted(() => {
       @click.self="isDeleteModalOpen = false"
     >
       <div 
-        class="relative w-full max-w-md bg-white dark:bg-slate-900 rounded-2xl shadow-2xl border border-slate-100 dark:border-slate-800 overflow-hidden transform transition-all animate-scale-in p-6"
+        class="relative w-full max-w-md bg-white dark:bg-slate-900 rounded-lg shadow-2xl border border-slate-100 dark:border-slate-800 overflow-hidden transform transition-all animate-scale-in p-6"
         role="dialog"
         aria-modal="true"
       >
-        <div class="w-12 h-12 rounded-2xl bg-red-50 border border-red-100 text-[#E30613] flex items-center justify-center mx-auto mb-4">
+        <div class="w-12 h-12 rounded-lg bg-red-50 border border-red-100 text-[#C8102E] flex items-center justify-center mx-auto mb-4">
           <AlertTriangle class="w-6 h-6" />
         </div>
 
-        <h3 class="text-base font-bold text-slate-800 dark:text-slate-100 text-center">
+        <h3 class="text-base font-semibold text-slate-800 dark:text-slate-100 text-center">
           Hapus Sesi Percakapan?
         </h3>
         <p class="text-xs text-slate-500 text-center mt-2 leading-relaxed">
@@ -813,7 +813,7 @@ onMounted(() => {
           <button 
             type="button" 
             @click="isDeleteModalOpen = false"
-            class="px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 text-xs font-semibold transition-colors cursor-pointer"
+            class="px-4 py-2.5 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 text-xs font-semibold transition-colors cursor-pointer"
           >
             Batal
           </button>
@@ -821,7 +821,7 @@ onMounted(() => {
             type="button" 
             @click="confirmDelete"
             :disabled="isDeleting"
-            class="px-5 py-2.5 rounded-xl bg-[#E30613] hover:bg-[#C90510] text-white text-xs font-semibold flex items-center gap-2 shadow-sm transition-all cursor-pointer disabled:opacity-60"
+            class="px-5 py-2.5 rounded-lg bg-[#C8102E] hover:bg-[#C90510] text-white text-xs font-semibold flex items-center gap-2 shadow-sm transition-all cursor-pointer disabled:opacity-60"
           >
             <Loader2 v-if="isDeleting" class="w-4 h-4 animate-spin" />
             <span>Ya, Hapus Sesi</span>

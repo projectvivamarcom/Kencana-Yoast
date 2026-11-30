@@ -85,10 +85,10 @@ function getStatusBadge(status: string) {
     <!-- ─── BULK ACTION TOOLBAR (WHEN CHECKED) ─── -->
     <div 
       v-if="selectedIds.length > 0" 
-      class="bg-slate-900 text-white rounded-2xl p-3.5 px-5 flex flex-wrap items-center justify-between gap-3 text-xs shadow-md animate-in fade-in duration-150"
+      class="bg-slate-900 text-white rounded-lg p-3.5 px-5 flex flex-wrap items-center justify-between gap-3 text-xs shadow-md animate-in fade-in duration-150"
     >
       <div class="flex items-center space-x-2 font-semibold">
-        <span class="w-5 h-5 rounded-full bg-red-600 text-white text-[11px] font-mono flex items-center justify-center font-bold">
+        <span class="w-5 h-5 rounded-full bg-red-600 text-white text-[11px] font-mono flex items-center justify-center font-semibold">
           {{ selectedIds.length }}
         </span>
         <span>Pelamar Dipilih</span>
@@ -130,7 +130,7 @@ function getStatusBadge(status: string) {
     </div>
 
     <!-- ─── MAIN TABLE CONTAINER ─── -->
-    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-xs overflow-hidden">
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg shadow-xs overflow-hidden">
       <div class="overflow-x-auto min-h-[300px]">
         <table class="w-full text-left border-collapse text-xs">
           <thead class="bg-slate-50/75 dark:bg-slate-800/80 border-b border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 select-none">
@@ -194,7 +194,7 @@ function getStatusBadge(status: string) {
                     <div class="flex items-center gap-1.5 flex-wrap">
                       <span 
                         class="cursor-pointer text-xs transition-colors hover:text-red-600 truncate"
-                        :class="isUnread(app) ? 'font-bold text-slate-900 dark:text-white' : 'font-medium text-slate-700 dark:text-slate-300'"
+                        :class="isUnread(app) ? 'font-semibold text-slate-900 dark:text-white' : 'font-medium text-slate-700 dark:text-slate-300'"
                         @click="emit('view-candidate', app.id)"
                       >
                         {{ (app as any).career_profile?.personal_data?.full_name || app.full_name }}
@@ -203,7 +203,7 @@ function getStatusBadge(status: string) {
                       <!-- Badge Belum Dibaca -->
                       <span 
                         v-if="isUnread(app)" 
-                        class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[10px] font-bold bg-slate-200 text-slate-800 dark:bg-slate-700 dark:text-slate-200 border border-slate-300 dark:border-slate-600 shadow-2xs"
+                        class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[10px] font-semibold bg-slate-200 text-slate-800 dark:bg-slate-700 dark:text-slate-200 border border-slate-300 dark:border-slate-600 shadow-2xs"
                         title="Lamaran ini baru masuk dan belum diberi tindakan oleh tim HR"
                       >
                         <span class="w-1.5 h-1.5 rounded-full bg-amber-500 animate-pulse"></span>
@@ -245,7 +245,7 @@ function getStatusBadge(status: string) {
               <td class="px-4 py-3.5">
                 <span 
                   class="block text-xs"
-                  :class="isUnread(app) ? 'font-bold text-slate-900 dark:text-white' : 'font-medium text-slate-800 dark:text-slate-200'"
+                  :class="isUnread(app) ? 'font-semibold text-slate-900 dark:text-white' : 'font-medium text-slate-800 dark:text-slate-200'"
                 >
                   {{ app.job_title }}
                 </span>
@@ -295,7 +295,7 @@ function getStatusBadge(status: string) {
                     @change="emit('update-status', app.id, ($event.target as HTMLSelectElement).value)"
                     class="px-2 py-1 text-[11px] border rounded-lg bg-white dark:bg-slate-800 font-medium outline-none transition-colors cursor-pointer shadow-2xs"
                     :class="isUnread(app) 
-                      ? 'border-amber-400 text-amber-900 dark:text-amber-300 bg-amber-50/70 dark:bg-amber-950/40 font-bold focus:ring-1 focus:ring-amber-500' 
+                      ? 'border-amber-400 text-amber-900 dark:text-amber-300 bg-amber-50/70 dark:bg-amber-950/40 font-semibold focus:ring-1 focus:ring-amber-500' 
                       : 'border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-50 focus:ring-1 focus:ring-red-500'"
                     title="Beri aksi langsung: ubah status pelamar"
                   >

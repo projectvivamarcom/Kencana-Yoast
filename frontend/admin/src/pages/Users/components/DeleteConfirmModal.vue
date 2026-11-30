@@ -40,23 +40,23 @@ async function handleConfirm() {
     @click.self="emit('close')"
   >
     <div 
-      class="relative w-full max-w-md bg-white dark:bg-slate-900 rounded-2xl shadow-2xl border border-slate-100 dark:border-slate-800 overflow-hidden transform transition-all animate-scale-in p-6"
+      class="relative w-full max-w-md bg-white dark:bg-slate-900 rounded-lg shadow-2xl border border-slate-100 dark:border-slate-800 overflow-hidden transform transition-all animate-scale-in p-6"
       role="dialog"
       aria-modal="true"
     >
-      <div class="w-12 h-12 rounded-2xl bg-red-50 border border-red-100 text-[#E30613] flex items-center justify-center mx-auto mb-4">
+      <div class="w-12 h-12 rounded-lg bg-red-50 border border-red-100 text-[#C8102E] flex items-center justify-center mx-auto mb-4">
         <AlertTriangle class="w-6 h-6" />
       </div>
 
       <div class="text-center mb-6">
-        <h3 class="text-base sm:text-lg font-bold text-slate-800 dark:text-white">
+        <h3 class="text-base sm:text-lg font-semibold text-slate-800 dark:text-white">
           Hapus Akun Pengguna?
         </h3>
         <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 leading-relaxed">
           Apakah Anda yakin ingin menghapus akun <strong class="text-slate-800">{{ user.name }}</strong> ({{ user.email }})? Tindakan ini tidak dapat dibatalkan.
         </p>
 
-        <div v-if="errorMessage" class="mt-3 p-2.5 rounded-xl bg-red-50 text-red-700 text-xs text-left">
+        <div v-if="errorMessage" class="mt-3 p-2.5 rounded-lg bg-red-50 text-red-700 text-xs text-left">
           {{ errorMessage }}
         </div>
       </div>
@@ -66,7 +66,7 @@ async function handleConfirm() {
           type="button"
           @click="emit('close')"
           :disabled="isDeleting"
-          class="flex-1 px-4 py-2.5 rounded-xl border border-slate-200 text-slate-600 hover:bg-slate-50 text-xs font-semibold transition-colors cursor-pointer"
+          class="flex-1 px-4 py-2.5 rounded-lg border border-slate-200 text-slate-600 hover:bg-slate-50 text-xs font-semibold transition-colors cursor-pointer"
         >
           Batal
         </button>
@@ -75,7 +75,7 @@ async function handleConfirm() {
           type="button"
           @click="handleConfirm"
           :disabled="isDeleting"
-          class="flex-1 px-4 py-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs font-semibold flex items-center justify-center gap-1.5 shadow-sm transition-all cursor-pointer disabled:opacity-60"
+          class="flex-1 px-4 py-2.5 rounded-lg bg-red-600 hover:bg-red-700 text-white text-xs font-semibold flex items-center justify-center gap-1.5 shadow-sm transition-all cursor-pointer disabled:opacity-60"
         >
           <Loader2 v-if="isDeleting" class="w-4 h-4 animate-spin" />
           <span>{{ isDeleting ? 'Menghapus...' : 'Ya, Hapus Akun' }}</span>

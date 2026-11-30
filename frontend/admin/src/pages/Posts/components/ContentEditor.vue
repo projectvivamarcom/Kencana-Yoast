@@ -1876,7 +1876,7 @@ const cleanHtmlFormatting = () => {
 <template>
   <div class="space-y-4">
     <!-- Bilingual Language Switcher & AI Generator Bar -->
-    <div class="bg-white dark:bg-slate-900 border border-gray-200 dark:border-slate-800 rounded-xl p-3 shadow-xs flex flex-wrap items-center justify-between gap-3">
+    <div class="bg-white dark:bg-slate-900 border border-gray-200 dark:border-slate-800 rounded-lg p-3 shadow-xs flex flex-wrap items-center justify-between gap-3">
       <!-- Tabs -->
       <div class="flex items-center space-x-1.5 bg-gray-100 dark:bg-slate-800 p-1 rounded-lg">
         <button
@@ -1941,7 +1941,7 @@ const cleanHtmlFormatting = () => {
     <!-- Active English Mode Notice Banner -->
     <div 
       v-if="currentLocaleTab === 'en'" 
-      class="flex items-center justify-between text-xs px-3.5 py-2.5 rounded-xl bg-blue-50 dark:bg-blue-950/40 border border-blue-200 dark:border-blue-800/60 text-blue-800 dark:text-blue-300 shadow-xs"
+      class="flex items-center justify-between text-xs px-3.5 py-2.5 rounded-lg bg-blue-50 dark:bg-blue-950/40 border border-blue-200 dark:border-blue-800/60 text-blue-800 dark:text-blue-300 shadow-xs"
     >
       <div class="flex items-center space-x-2">
         <Globe class="w-4 h-4 text-blue-600 dark:text-blue-400 shrink-0" />
@@ -1965,7 +1965,7 @@ const cleanHtmlFormatting = () => {
         :value="currentLocaleTab === 'en' ? (titleEn || '') : title"
         @input="currentLocaleTab === 'en' ? emit('update:titleEn', ($event.target as HTMLInputElement).value) : emit('update:title', ($event.target as HTMLInputElement).value)"
         :placeholder="currentLocaleTab === 'en' ? 'Add English title (e.g. Advantages of Kencana Lightweight Steel for Roof Framing)' : 'Add title'"
-        class="w-full text-xl sm:text-2xl font-bold sm:font-extrabold font-sans tracking-normal px-3 py-2 bg-white dark:bg-slate-900 border border-wp-border dark:border-slate-800 rounded shadow-xs focus:outline-none focus:border-wp-blue focus:ring-1 focus:ring-wp-blue placeholder-gray-400 dark:placeholder-slate-500 text-slate-900 dark:text-slate-100"
+        class="w-full text-xl sm:text-2xl font-semibold sm:font-semibold font-sans tracking-normal px-3 py-2 bg-white dark:bg-slate-900 border border-wp-border dark:border-slate-800 rounded shadow-xs focus:outline-none focus:border-wp-blue focus:ring-1 focus:ring-wp-blue placeholder-gray-400 dark:placeholder-slate-500 text-slate-900 dark:text-slate-100"
       />
     </div>
 
@@ -2087,7 +2087,7 @@ const cleanHtmlFormatting = () => {
                 @mousedown.prevent
                 @click="stepFontSize(-2)"
                 title="Kecilkan Font (2px) [Ctrl+[]"
-                class="h-7 px-1.5 bg-gray-100 hover:bg-gray-200 dark:bg-slate-700 dark:hover:bg-slate-600 border-t border-b border-r border-gray-300 dark:border-slate-700 text-gray-700 dark:text-slate-200 text-[10px] font-bold flex items-center justify-center transition-colors cursor-pointer"
+                class="h-7 px-1.5 bg-gray-100 hover:bg-gray-200 dark:bg-slate-700 dark:hover:bg-slate-600 border-t border-b border-r border-gray-300 dark:border-slate-700 text-gray-700 dark:text-slate-200 text-[10px] font-semibold flex items-center justify-center transition-colors cursor-pointer"
               >
                 A-
               </button>
@@ -2096,7 +2096,7 @@ const cleanHtmlFormatting = () => {
                 @mousedown.prevent
                 @click="stepFontSize(2)"
                 title="Besarkan Font (2px) [Ctrl+]]"
-                class="h-7 px-1.5 bg-gray-100 hover:bg-gray-200 dark:bg-slate-700 dark:hover:bg-slate-600 border-t border-b border-r border-gray-300 dark:border-slate-700 rounded-r text-gray-700 dark:text-slate-200 text-[11px] font-bold flex items-center justify-center transition-colors cursor-pointer"
+                class="h-7 px-1.5 bg-gray-100 hover:bg-gray-200 dark:bg-slate-700 dark:hover:bg-slate-600 border-t border-b border-r border-gray-300 dark:border-slate-700 rounded-r text-gray-700 dark:text-slate-200 text-[11px] font-semibold flex items-center justify-center transition-colors cursor-pointer"
               >
                 A+
               </button>
@@ -2112,7 +2112,7 @@ const cleanHtmlFormatting = () => {
               title="Bold (Ctrl+B)"
               class="w-7 h-7 flex items-center justify-center rounded hover:bg-gray-200 dark:hover:bg-slate-700 transition-colors"
             >
-              <Bold class="w-4 h-4 text-gray-800 dark:text-slate-200 font-bold" />
+              <Bold class="w-4 h-4 text-gray-800 dark:text-slate-200 font-semibold" />
             </button>
 
             <!-- 5. Italic (I) -->
@@ -2289,7 +2289,7 @@ const cleanHtmlFormatting = () => {
             title="Strikethrough (Shift+Alt+D)"
             class="w-7 h-7 flex items-center justify-center rounded hover:bg-gray-200 dark:hover:bg-slate-700 transition-colors"
           >
-            <span class="font-bold text-[11px] tracking-tighter line-through font-sans">ABC</span>
+            <span class="font-semibold text-[11px] tracking-tighter line-through font-sans">ABC</span>
           </button>
 
           <!-- 2. Horizontal Line (—) -->
@@ -2313,7 +2313,7 @@ const cleanHtmlFormatting = () => {
               class="h-7 px-1.5 flex items-center space-x-0.5 rounded hover:bg-gray-200 dark:hover:bg-slate-700 transition-colors"
             >
               <div class="flex flex-col items-center">
-                <span class="font-bold text-xs leading-none">A</span>
+                <span class="font-semibold text-xs leading-none">A</span>
                 <span class="w-3.5 h-1 rounded-xs mt-0.5" :style="{ backgroundColor: selectedColor }"></span>
               </div>
               <span class="text-[8px] text-gray-500">▼</span>
@@ -2368,7 +2368,7 @@ const cleanHtmlFormatting = () => {
                 :style="{ backgroundColor: hc === 'transparent' ? '#ffffff' : hc }"
                 :title="hc === 'transparent' ? 'Hapus Stabilo (None)' : hc"
               >
-                <span v-if="hc === 'transparent'" class="text-rose-600 font-bold text-xs">✕</span>
+                <span v-if="hc === 'transparent'" class="text-rose-600 font-semibold text-xs">✕</span>
               </button>
             </div>
           </div>
@@ -2400,7 +2400,7 @@ const cleanHtmlFormatting = () => {
             :class="pasteAsPlainText ? 'bg-blue-100 border-blue-400 text-blue-800' : 'border-transparent hover:bg-gray-200'"
           >
             <ClipboardPaste class="w-4 h-4" />
-            <span class="absolute text-[7px] font-black top-2 left-3 bg-white px-0.5 rounded text-gray-900 leading-none">T</span>
+            <span class="absolute text-[7px] font-semibold top-2 left-3 bg-white px-0.5 rounded text-gray-900 leading-none">T</span>
           </button>
 
           <!-- 5. Clear Formatting (Eraser) -->
@@ -2422,7 +2422,7 @@ const cleanHtmlFormatting = () => {
               title="Special character"
               class="w-7 h-7 flex items-center justify-center rounded hover:bg-gray-200 transition-colors"
             >
-              <span class="font-serif font-bold text-sm leading-none">Ω</span>
+              <span class="font-serif font-semibold text-sm leading-none">Ω</span>
             </button>
 
             <!-- Special Characters Popover -->
@@ -2672,7 +2672,7 @@ const cleanHtmlFormatting = () => {
                 :key="p"
                 type="button"
                 @click="applyImageWidthPreset(p)"
-                class="px-2 py-0.5 rounded text-[11px] font-bold transition-all"
+                class="px-2 py-0.5 rounded text-[11px] font-semibold transition-all"
                 :class="currentWidthPct === p ? 'bg-blue-600 text-white shadow-xs' : 'bg-slate-800 hover:bg-slate-700 text-slate-200'"
               >
                 {{ p }}%
@@ -2796,9 +2796,9 @@ const cleanHtmlFormatting = () => {
       class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-xs select-none"
       @click.self="showLinkModal = false"
     >
-      <div class="link-modal-dialog bg-white dark:bg-slate-900 rounded-xl shadow-2xl max-w-lg w-full overflow-hidden border border-gray-300 dark:border-slate-800 animate-in fade-in zoom-in-95 duration-150">
+      <div class="link-modal-dialog bg-white dark:bg-slate-900 rounded-lg shadow-2xl max-w-lg w-full overflow-hidden border border-gray-300 dark:border-slate-800 animate-in fade-in zoom-in-95 duration-150">
         <div class="bg-gray-100/80 dark:bg-slate-800/80 px-4 py-2.5 border-b border-gray-200 dark:border-slate-800 flex items-center justify-between">
-          <h3 class="font-bold text-gray-800 dark:text-slate-100 text-sm">Insert/edit link</h3>
+          <h3 class="font-semibold text-gray-800 dark:text-slate-100 text-sm">Insert/edit link</h3>
           <button 
             type="button"
             @click="showLinkModal = false" 
@@ -2912,7 +2912,7 @@ const cleanHtmlFormatting = () => {
     >
       <div class="bg-white rounded-md shadow-2xl max-w-md w-full overflow-hidden border border-gray-300 animate-in fade-in zoom-in-95 duration-150">
         <div class="bg-gray-100/80 dark:bg-slate-800/80 px-4 py-2.5 border-b border-gray-200 dark:border-slate-800 flex items-center justify-between">
-          <h3 class="font-bold text-gray-800 text-sm flex items-center space-x-1.5">
+          <h3 class="font-semibold text-gray-800 text-sm flex items-center space-x-1.5">
             <HelpCircle class="w-4 h-4 text-wp-blue" />
             <span>Keyboard Shortcuts</span>
           </h3>

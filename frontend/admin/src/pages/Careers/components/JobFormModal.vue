@@ -258,16 +258,16 @@ async function handleSubmit() {
 
 <template>
   <div v-if="isOpen" class="fixed inset-0 z-50 overflow-y-auto bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
-    <div class="bg-white dark:bg-slate-900 rounded-2xl shadow-2xl border border-gray-200 dark:border-slate-800 max-w-4xl w-full max-h-[92vh] flex flex-col overflow-hidden animate-in fade-in zoom-in-95 duration-200">
+    <div class="bg-white dark:bg-slate-900 rounded-lg shadow-2xl border border-gray-200 dark:border-slate-800 max-w-4xl w-full max-h-[92vh] flex flex-col overflow-hidden animate-in fade-in zoom-in-95 duration-200">
       
       <!-- Header -->
       <div class="px-6 py-4 border-b border-gray-200 dark:border-slate-800 bg-gray-50 dark:bg-slate-850 flex items-center justify-between">
         <div class="flex items-center space-x-2.5">
-          <div class="w-8 h-8 rounded-lg bg-red-100 text-red-600 flex items-center justify-center font-bold">
+          <div class="w-8 h-8 rounded-lg bg-red-100 text-red-600 flex items-center justify-center font-semibold">
             <Briefcase class="w-4 h-4" />
           </div>
           <div>
-            <h3 class="font-bold text-gray-900 dark:text-white text-base">
+            <h3 class="font-semibold text-gray-900 dark:text-white text-base">
               {{ jobToEdit ? 'Edit Lowongan Kerja' : 'Posting Lowongan Kerja Baru' }}
             </h3>
             <p class="text-xs text-gray-500">
@@ -285,7 +285,7 @@ async function handleSubmit() {
 
       <!-- Body / Form -->
       <form @submit.prevent="handleSubmit" class="flex-1 overflow-y-auto p-6 space-y-6 text-xs">
-        <div v-if="errorMessage" class="p-3 bg-red-50 border border-red-200 rounded-xl text-red-700 text-xs font-medium">
+        <div v-if="errorMessage" class="p-3 bg-red-50 border border-red-200 rounded-lg text-red-700 text-xs font-medium">
           {{ errorMessage }}
         </div>
 
@@ -293,7 +293,7 @@ async function handleSubmit() {
         <div class="space-y-4">
           <div class="flex items-center space-x-2 pb-2 border-b border-gray-100">
             <span class="w-2 h-2 rounded-full bg-red-600"></span>
-            <span class="font-bold text-gray-800 uppercase tracking-wider text-[11px]">1. Informasi Posisi & Penempatan</span>
+            <span class="font-semibold text-gray-800 uppercase tracking-wider text-[11px]">1. Informasi Posisi & Penempatan</span>
           </div>
 
           <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -406,7 +406,7 @@ async function handleSubmit() {
           <div class="flex items-center justify-between pb-2 border-b border-gray-100">
             <div class="flex items-center space-x-2">
               <span class="w-2 h-2 rounded-full bg-red-600"></span>
-              <span class="font-bold text-gray-800 uppercase tracking-wider text-[11px]">2. Ringkasan & Gambaran Pekerjaan</span>
+              <span class="font-semibold text-gray-800 uppercase tracking-wider text-[11px]">2. Ringkasan & Gambaran Pekerjaan</span>
             </div>
             <span class="text-[11px] text-gray-400">Mendukung format tebal, miring, garis bawah, list, dan heading.</span>
           </div>
@@ -424,7 +424,7 @@ async function handleSubmit() {
           <div class="flex items-center justify-between pb-2 border-b border-gray-100">
             <div class="flex items-center space-x-2">
               <span class="w-2 h-2 rounded-full bg-red-600"></span>
-              <span class="font-bold text-gray-800 uppercase tracking-wider text-[11px]">3. Kualifikasi & Persyaratan</span>
+              <span class="font-semibold text-gray-800 uppercase tracking-wider text-[11px]">3. Kualifikasi & Persyaratan</span>
             </div>
             <span class="text-[11px] text-gray-400">{{ form.requirements.length }} butir</span>
           </div>
@@ -470,7 +470,7 @@ async function handleSubmit() {
           <div class="flex items-center justify-between pb-2 border-b border-gray-100">
             <div class="flex items-center space-x-2">
               <span class="w-2 h-2 rounded-full bg-red-600"></span>
-              <span class="font-bold text-gray-800 uppercase tracking-wider text-[11px]">4. Tanggung Jawab Utama</span>
+              <span class="font-semibold text-gray-800 uppercase tracking-wider text-[11px]">4. Tanggung Jawab Utama</span>
             </div>
             <span class="text-[11px] text-gray-400">{{ form.responsibilities.length }} butir</span>
           </div>
@@ -516,7 +516,7 @@ async function handleSubmit() {
           <div class="flex items-center justify-between pb-2 border-b border-gray-100">
             <div class="flex items-center space-x-2">
               <span class="w-2 h-2 rounded-full bg-red-600"></span>
-              <span class="font-bold text-gray-800 uppercase tracking-wider text-[11px]">5. Fasilitas & Tunjangan (Benefits)</span>
+              <span class="font-semibold text-gray-800 uppercase tracking-wider text-[11px]">5. Fasilitas & Tunjangan (Benefits)</span>
             </div>
             <span class="text-[11px] text-gray-400">{{ form.benefits.length }} butir</span>
           </div>
@@ -572,7 +572,7 @@ async function handleSubmit() {
           type="button"
           :disabled="isSubmitting"
           @click="handleSubmit"
-          class="px-5 py-2 text-xs font-bold text-white bg-red-600 hover:bg-red-700 disabled:opacity-50 rounded-lg shadow-sm hover:shadow transition-all flex items-center space-x-2 cursor-pointer"
+          class="px-5 py-2 text-xs font-semibold text-white bg-red-600 hover:bg-red-700 disabled:opacity-50 rounded-lg shadow-sm hover:shadow transition-all flex items-center space-x-2 cursor-pointer"
         >
           <span v-if="isSubmitting">Menyimpan...</span>
           <span v-else>{{ jobToEdit ? 'Simpan Perubahan' : 'Terbitkan Lowongan' }}</span>

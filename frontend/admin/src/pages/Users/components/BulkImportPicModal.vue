@@ -152,14 +152,14 @@ function handleDone() {
     @click.self="emit('close')"
   >
     <div
-      class="relative w-full max-w-2xl bg-white dark:bg-slate-900 rounded-2xl shadow-2xl border border-slate-100 dark:border-slate-800 overflow-hidden transform transition-all animate-scale-in"
+      class="relative w-full max-w-2xl bg-white dark:bg-slate-900 rounded-lg shadow-2xl border border-slate-100 dark:border-slate-800 overflow-hidden transform transition-all animate-scale-in"
       role="dialog"
       aria-modal="true"
     >
       <!-- Modal Header -->
       <div class="px-6 py-4 bg-slate-50/80 dark:bg-slate-850 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
         <div>
-          <h3 class="text-base sm:text-lg font-bold text-slate-800 dark:text-white">
+          <h3 class="text-base sm:text-lg font-semibold text-slate-800 dark:text-white">
             Import PIC Cabang via CSV
           </h3>
           <p class="text-xs text-slate-500 mt-0.5">
@@ -178,11 +178,11 @@ function handleDone() {
 
       <!-- Step Indicator -->
       <div class="px-6 pt-4 flex items-center gap-2 text-xs font-medium">
-        <span :class="step === 'select' ? 'text-blue-600 font-bold' : 'text-slate-400'">1. Pilih File</span>
+        <span :class="step === 'select' ? 'text-blue-600 font-semibold' : 'text-slate-400'">1. Pilih File</span>
         <ChevronRight class="w-3.5 h-3.5 text-slate-300" />
-        <span :class="step === 'preview' ? 'text-blue-600 font-bold' : 'text-slate-400'">2. Preview</span>
+        <span :class="step === 'preview' ? 'text-blue-600 font-semibold' : 'text-slate-400'">2. Preview</span>
         <ChevronRight class="w-3.5 h-3.5 text-slate-300" />
-        <span :class="step === 'result' ? 'text-blue-600 font-bold' : 'text-slate-400'">3. Hasil</span>
+        <span :class="step === 'result' ? 'text-blue-600 font-semibold' : 'text-slate-400'">3. Hasil</span>
       </div>
 
       <!-- Modal Body -->
@@ -191,7 +191,7 @@ function handleDone() {
         <!-- Error Alert -->
         <div
           v-if="errorMessage"
-          class="p-3 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs flex items-start gap-2.5"
+          class="p-3 rounded-lg bg-red-50 border border-red-200 text-red-700 text-xs flex items-start gap-2.5"
         >
           <AlertCircle class="w-4 h-4 text-red-500 shrink-0 mt-0.5" />
           <span class="font-medium leading-relaxed">{{ errorMessage }}</span>
@@ -201,7 +201,7 @@ function handleDone() {
         <template v-if="step === 'select'">
           <!-- Drag & Drop Zone -->
           <div
-            class="border-2 border-dashed rounded-xl p-8 flex flex-col items-center justify-center gap-3 cursor-pointer transition-all"
+            class="border-2 border-dashed rounded-lg p-8 flex flex-col items-center justify-center gap-3 cursor-pointer transition-all"
             :class="isDragging
               ? 'border-blue-400 bg-blue-50 dark:bg-blue-950/30'
               : 'border-slate-200 dark:border-slate-700 hover:border-blue-300 hover:bg-slate-50 dark:hover:bg-slate-800/50'"
@@ -232,7 +232,7 @@ function handleDone() {
           <!-- Selected File Info -->
           <div
             v-if="selectedFile"
-            class="flex items-center gap-3 p-3 bg-blue-50 dark:bg-blue-950/30 rounded-xl border border-blue-100 dark:border-blue-800/50"
+            class="flex items-center gap-3 p-3 bg-blue-50 dark:bg-blue-950/30 rounded-lg border border-blue-100 dark:border-blue-800/50"
           >
             <FileText class="w-5 h-5 text-blue-500 shrink-0" />
             <div class="flex-1 min-w-0">
@@ -242,7 +242,7 @@ function handleDone() {
           </div>
 
           <!-- Format Info -->
-          <div class="text-xs text-slate-500 dark:text-slate-400 bg-slate-50 dark:bg-slate-800/50 rounded-xl p-3 border border-slate-100 dark:border-slate-700">
+          <div class="text-xs text-slate-500 dark:text-slate-400 bg-slate-50 dark:bg-slate-800/50 rounded-lg p-3 border border-slate-100 dark:border-slate-700">
             <p class="font-semibold text-slate-600 dark:text-slate-300 mb-1">Format CSV yang diterima:</p>
             <code class="block font-mono text-[11px] text-slate-500 leading-relaxed">
               nama,email,password,branch_id<br>
@@ -257,7 +257,7 @@ function handleDone() {
             Menampilkan {{ Math.min(parsedRows.length, 10) }} dari {{ parsedRows.length }} baris data.
             <span v-if="parsedRows.length > 10" class="text-blue-500">Dan {{ parsedRows.length - 10 }} baris lainnya...</span>
           </div>
-          <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-700">
+          <div class="overflow-x-auto rounded-lg border border-slate-200 dark:border-slate-700">
             <table class="w-full text-xs">
               <thead class="bg-slate-50 dark:bg-slate-800">
                 <tr>
@@ -288,19 +288,19 @@ function handleDone() {
         <!-- STEP 3: Result -->
         <template v-else-if="step === 'result' && importResult">
           <div class="grid grid-cols-3 gap-3">
-            <div class="p-3 bg-emerald-50 dark:bg-emerald-950/30 rounded-xl border border-emerald-100 dark:border-emerald-800/50 text-center">
+            <div class="p-3 bg-emerald-50 dark:bg-emerald-950/30 rounded-lg border border-emerald-100 dark:border-emerald-800/50 text-center">
               <CheckCircle2 class="w-6 h-6 text-emerald-500 mx-auto mb-1" />
-              <p class="text-xl font-bold text-emerald-600">{{ importResult.success.length }}</p>
+              <p class="text-xl font-semibold text-emerald-600">{{ importResult.success.length }}</p>
               <p class="text-xs text-emerald-600 font-medium mt-0.5">Berhasil</p>
             </div>
-            <div class="p-3 bg-amber-50 dark:bg-amber-950/30 rounded-xl border border-amber-100 dark:border-amber-800/50 text-center">
+            <div class="p-3 bg-amber-50 dark:bg-amber-950/30 rounded-lg border border-amber-100 dark:border-amber-800/50 text-center">
               <AlertTriangle class="w-6 h-6 text-amber-500 mx-auto mb-1" />
-              <p class="text-xl font-bold text-amber-600">{{ importResult.skipped.length }}</p>
+              <p class="text-xl font-semibold text-amber-600">{{ importResult.skipped.length }}</p>
               <p class="text-xs text-amber-600 font-medium mt-0.5">Dilewati</p>
             </div>
-            <div class="p-3 bg-red-50 dark:bg-red-950/30 rounded-xl border border-red-100 dark:border-red-800/50 text-center">
+            <div class="p-3 bg-red-50 dark:bg-red-950/30 rounded-lg border border-red-100 dark:border-red-800/50 text-center">
               <AlertCircle class="w-6 h-6 text-red-500 mx-auto mb-1" />
-              <p class="text-xl font-bold text-red-600">{{ importResult.errors.length }}</p>
+              <p class="text-xl font-semibold text-red-600">{{ importResult.errors.length }}</p>
               <p class="text-xs text-red-600 font-medium mt-0.5">Error</p>
             </div>
           </div>
@@ -308,7 +308,7 @@ function handleDone() {
           <!-- Error Details -->
           <div v-if="importResult.errors.length > 0" class="space-y-1.5">
             <p class="text-xs font-semibold text-slate-600 dark:text-slate-300 uppercase tracking-wider">Detail Error</p>
-            <div class="max-h-40 overflow-y-auto rounded-xl border border-red-100 dark:border-red-800/50 divide-y divide-red-50 dark:divide-red-900/30">
+            <div class="max-h-40 overflow-y-auto rounded-lg border border-red-100 dark:border-red-800/50 divide-y divide-red-50 dark:divide-red-900/30">
               <div
                 v-for="(err, idx) in importResult.errors"
                 :key="idx"
@@ -328,7 +328,7 @@ function handleDone() {
         <button
           type="button"
           @click="emit('close')"
-          class="px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 text-xs font-semibold transition-colors cursor-pointer"
+          class="px-4 py-2.5 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 text-xs font-semibold transition-colors cursor-pointer"
         >
           Batal
         </button>
@@ -339,7 +339,7 @@ function handleDone() {
           type="button"
           :disabled="!selectedFile"
           @click="handlePreview"
-          class="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold flex items-center gap-2 shadow-sm transition-all cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+          class="px-5 py-2.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold flex items-center gap-2 shadow-sm transition-all cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
         >
           <span>Preview & Import</span>
         </button>
@@ -349,7 +349,7 @@ function handleDone() {
           <button
             type="button"
             @click="step = 'select'"
-            class="px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 text-xs font-semibold transition-colors cursor-pointer"
+            class="px-4 py-2.5 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 text-xs font-semibold transition-colors cursor-pointer"
           >
             Kembali
           </button>
@@ -357,7 +357,7 @@ function handleDone() {
             type="button"
             :disabled="isImporting"
             @click="handleConfirmImport"
-            class="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold flex items-center gap-2 shadow-sm transition-all cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
+            class="px-5 py-2.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold flex items-center gap-2 shadow-sm transition-all cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
           >
             <Loader2 v-if="isImporting" class="w-4 h-4 animate-spin" />
             <span>{{ isImporting ? 'Mengimport...' : 'Konfirmasi Import' }}</span>
@@ -369,7 +369,7 @@ function handleDone() {
           v-if="step === 'result'"
           type="button"
           @click="handleDone"
-          class="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold flex items-center gap-2 shadow-sm transition-all cursor-pointer"
+          class="px-5 py-2.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold flex items-center gap-2 shadow-sm transition-all cursor-pointer"
         >
           <CheckCircle2 class="w-4 h-4" />
           <span>Selesai</span>

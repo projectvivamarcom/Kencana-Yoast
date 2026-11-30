@@ -203,22 +203,22 @@ const STATUS_ITEMS = [
       class="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/70 backdrop-blur-xs p-3 sm:p-6 overflow-y-auto"
       @click.self="emit('close')"
     >
-      <div class="bg-white dark:bg-slate-900 rounded-3xl shadow-2xl w-full max-w-4xl max-h-[92vh] flex flex-col overflow-hidden border border-slate-200 dark:border-slate-800 animate-in fade-in zoom-in-95 duration-200">
+      <div class="bg-white dark:bg-slate-900 rounded-lg shadow-2xl w-full max-w-4xl max-h-[92vh] flex flex-col overflow-hidden border border-slate-200 dark:border-slate-800 animate-in fade-in zoom-in-95 duration-200">
         
         <!-- ═══ MODAL HEADER ═══ -->
         <div class="px-6 py-4.5 border-b border-slate-100 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-850 flex items-center justify-between shrink-0">
           <div class="flex items-center space-x-3.5">
-            <div class="w-10 h-10 rounded-2xl bg-blue-600 text-white flex items-center justify-center shadow-md shadow-blue-500/25 shrink-0">
+            <div class="w-10 h-10 rounded-lg bg-blue-600 text-white flex items-center justify-center shadow-md shadow-blue-500/25 shrink-0">
               <Package class="w-5 h-5" />
             </div>
             <div>
               <div class="flex items-center gap-2">
-                <h2 class="font-extrabold text-slate-900 dark:text-white text-base sm:text-lg tracking-tight">
+                <h2 class="font-semibold text-slate-900 dark:text-white text-base sm:text-lg tracking-tight">
                   {{ isEdit ? 'Edit Konten Produk' : 'Tambah Produk Baru' }}
                 </h2>
                 <span
                   v-if="selectedCategory"
-                  class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-blue-100 dark:bg-blue-950/60 text-blue-800 dark:text-blue-300 border border-blue-200 dark:border-blue-800"
+                  class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-blue-100 dark:bg-blue-950/60 text-blue-800 dark:text-blue-300 border border-blue-200 dark:border-blue-800"
                 >
                   {{ selectedCategory.name }}
                 </span>
@@ -231,7 +231,7 @@ const STATUS_ITEMS = [
 
           <button
             @click="emit('close')"
-            class="w-9 h-9 rounded-xl text-slate-400 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-200/60 dark:hover:bg-slate-800 flex items-center justify-center transition-colors cursor-pointer"
+            class="w-9 h-9 rounded-lg text-slate-400 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-200/60 dark:hover:bg-slate-800 flex items-center justify-center transition-colors cursor-pointer"
           >
             <X class="w-5 h-5" />
           </button>
@@ -245,13 +245,13 @@ const STATUS_ITEMS = [
               :key="t.id"
               type="button"
               @click="activeTab = t.id as any"
-              class="flex items-center space-x-2 px-3 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer"
+              class="flex items-center space-x-2 px-3 py-2 rounded-lg text-xs font-semibold transition-all cursor-pointer"
               :class="activeTab === t.id
                 ? 'bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 border border-blue-200/80 dark:border-blue-800 shadow-xs'
                 : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800'"
             >
               <span
-                class="w-5 h-5 rounded-lg flex items-center justify-center text-[10px] font-extrabold shrink-0"
+                class="w-5 h-5 rounded-lg flex items-center justify-center text-[10px] font-semibold shrink-0"
                 :class="activeTab === t.id ? 'bg-blue-600 text-white' : 'bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-400'"
               >
                 {{ t.num }}
@@ -269,13 +269,13 @@ const STATUS_ITEMS = [
             <!-- Category & Name -->
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div>
-                <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1.5">
+                <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1.5">
                   Kategori Produk <span class="text-rose-500">*</span>
                 </label>
                 <select
                   :value="form.product_category_id"
                   @change="updateField('product_category_id', parseInt(($event.target as HTMLSelectElement).value))"
-                  class="w-full border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-xs font-semibold text-slate-800 dark:text-slate-100 bg-white dark:bg-slate-800 focus:border-blue-500 focus:ring-2 focus:ring-blue-100 dark:focus:ring-blue-950/40 outline-hidden transition-all"
+                  class="w-full border border-slate-200 dark:border-slate-700 rounded-lg px-3.5 py-2.5 text-xs font-semibold text-slate-800 dark:text-slate-100 bg-white dark:bg-slate-800 focus:border-blue-500 focus:ring-2 focus:ring-blue-100 dark:focus:ring-blue-950/40 outline-hidden transition-all"
                 >
                   <option value="" disabled>-- Pilih Kategori Produk --</option>
                   <option v-for="cat in categories" :key="cat.id" :value="cat.id">
@@ -288,14 +288,14 @@ const STATUS_ITEMS = [
               </div>
 
               <div>
-                <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1.5">
+                <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1.5">
                   Nama Produk <span class="text-rose-500">*</span>
                 </label>
                 <input
                   type="text"
                   :value="form.name"
                   @input="updateField('name', ($event.target as HTMLInputElement).value)"
-                  class="w-full border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-xs text-slate-800 dark:text-slate-100 bg-white dark:bg-slate-800 focus:border-blue-500 focus:ring-2 focus:ring-blue-100 dark:focus:ring-blue-950/40 outline-hidden transition-all"
+                  class="w-full border border-slate-200 dark:border-slate-700 rounded-lg px-3.5 py-2.5 text-xs text-slate-800 dark:text-slate-100 bg-white dark:bg-slate-800 focus:border-blue-500 focus:ring-2 focus:ring-blue-100 dark:focus:ring-blue-950/40 outline-hidden transition-all"
                   placeholder="Contoh: Ceiling 3D Kencana"
                 />
               </div>
@@ -304,7 +304,7 @@ const STATUS_ITEMS = [
             <!-- Slug URL & Lock -->
             <div>
               <div class="flex items-center justify-between mb-1.5">
-                <label class="text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider">
+                <label class="text-xs font-semibold text-slate-700 dark:text-slate-300 uppercase tracking-wider">
                   Slug URL Halaman
                 </label>
                 <button
@@ -323,7 +323,7 @@ const STATUS_ITEMS = [
                   :value="form.slug"
                   :readonly="isSlugLocked"
                   @input="updateField('slug', ($event.target as HTMLInputElement).value)"
-                  class="w-full border border-slate-200 dark:border-slate-700 rounded-xl pl-18 pr-3.5 py-2.5 text-xs font-mono text-slate-700 dark:text-slate-200 transition-all outline-hidden"
+                  class="w-full border border-slate-200 dark:border-slate-700 rounded-lg pl-18 pr-3.5 py-2.5 text-xs font-mono text-slate-700 dark:text-slate-200 transition-all outline-hidden"
                   :class="isSlugLocked ? 'bg-slate-50 dark:bg-slate-800/50 text-slate-500 dark:text-slate-400' : 'bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 focus:border-blue-500 focus:ring-2 focus:ring-blue-100 dark:focus:ring-blue-950/40'"
                 />
               </div>
@@ -331,14 +331,14 @@ const STATUS_ITEMS = [
 
             <!-- Tagline / Headline -->
             <div>
-              <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1.5">
+              <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1.5">
                 Tagline / Headline Penarik (Hook)
               </label>
               <input
                 type="text"
                 :value="form.tagline"
                 @input="updateField('tagline', ($event.target as HTMLInputElement).value)"
-                class="w-full border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-xs text-slate-800 dark:text-slate-100 bg-white dark:bg-slate-800 focus:border-blue-500 focus:ring-2 focus:ring-blue-100 dark:focus:ring-blue-950/40 outline-hidden transition-all"
+                class="w-full border border-slate-200 dark:border-slate-700 rounded-lg px-3.5 py-2.5 text-xs text-slate-800 dark:text-slate-100 bg-white dark:bg-slate-800 focus:border-blue-500 focus:ring-2 focus:ring-blue-100 dark:focus:ring-blue-950/40 outline-hidden transition-all"
                 placeholder="Contoh: Inovasi Plafon Baja Ringan Dekoratif untuk Estetika Arsitektur Modern"
               />
             </div>
@@ -346,12 +346,12 @@ const STATUS_ITEMS = [
             <!-- Visual Images with Live Thumbnail Preview -->
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
               <!-- Hero Background Image -->
-              <div class="p-3.5 border border-slate-200/90 dark:border-slate-800 rounded-2xl bg-slate-50/50 dark:bg-slate-800/40 space-y-2">
-                <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider">
+              <div class="p-3.5 border border-slate-200/90 dark:border-slate-800 rounded-lg bg-slate-50/50 dark:bg-slate-800/40 space-y-2">
+                <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 uppercase tracking-wider">
                   Foto Hero Banner (Latar Atas)
                 </label>
                 <div class="flex items-center space-x-3">
-                  <div class="w-14 h-14 rounded-xl bg-slate-200 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 overflow-hidden flex items-center justify-center shrink-0">
+                  <div class="w-14 h-14 rounded-lg bg-slate-200 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 overflow-hidden flex items-center justify-center shrink-0">
                     <img
                       v-if="form.hero_image"
                       :src="form.hero_image"
@@ -364,19 +364,19 @@ const STATUS_ITEMS = [
                     type="text"
                     :value="form.hero_image"
                     @input="updateField('hero_image', ($event.target as HTMLInputElement).value)"
-                    class="w-full border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2 text-xs font-mono bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-200 focus:border-blue-500 outline-hidden"
+                    class="w-full border border-slate-200 dark:border-slate-700 rounded-lg px-3 py-2 text-xs font-mono bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-200 focus:border-blue-500 outline-hidden"
                     placeholder="/assets/img/homepage/heroceiling.jpeg"
                   />
                 </div>
               </div>
 
               <!-- Product Standing Mockup -->
-              <div class="p-3.5 border border-slate-200/90 dark:border-slate-800 rounded-2xl bg-slate-50/50 dark:bg-slate-800/40 space-y-2">
-                <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider">
+              <div class="p-3.5 border border-slate-200/90 dark:border-slate-800 rounded-lg bg-slate-50/50 dark:bg-slate-800/40 space-y-2">
+                <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 uppercase tracking-wider">
                   Foto Mockup Produk (Standing Visual)
                 </label>
                 <div class="flex items-center space-x-3">
-                  <div class="w-14 h-14 rounded-xl bg-slate-200 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 overflow-hidden flex items-center justify-center shrink-0">
+                  <div class="w-14 h-14 rounded-lg bg-slate-200 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 overflow-hidden flex items-center justify-center shrink-0">
                     <img
                       v-if="form.thumbnail"
                       :src="form.thumbnail"
@@ -389,7 +389,7 @@ const STATUS_ITEMS = [
                     type="text"
                     :value="form.thumbnail"
                     @input="updateField('thumbnail', ($event.target as HTMLInputElement).value)"
-                    class="w-full border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2 text-xs font-mono bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-200 focus:border-blue-500 outline-hidden"
+                    class="w-full border border-slate-200 dark:border-slate-700 rounded-lg px-3 py-2 text-xs font-mono bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-200 focus:border-blue-500 outline-hidden"
                     placeholder="/assets/img/ceiling-standing-trimmed.png"
                   />
                 </div>
@@ -398,35 +398,35 @@ const STATUS_ITEMS = [
 
             <!-- Category Tag Badge -->
             <div>
-              <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1.5">
+              <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1.5">
                 Badge Tag Kategori (Merah Kecil di Atas Judul)
               </label>
               <input
                 type="text"
                 :value="getFields().category_tag"
                 @input="updateSubField('category_tag', ($event.target as HTMLInputElement).value)"
-                class="w-full border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-xs text-slate-800 dark:text-slate-100 bg-white dark:bg-slate-800 focus:border-blue-500 outline-hidden"
+                class="w-full border border-slate-200 dark:border-slate-700 rounded-lg px-3.5 py-2.5 text-xs text-slate-800 dark:text-slate-100 bg-white dark:bg-slate-800 focus:border-blue-500 outline-hidden"
                 placeholder="DEKORATIF / ARSITEKTURAL"
               />
             </div>
 
             <!-- Full Narrative Description -->
             <div>
-              <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1.5">
+              <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1.5">
                 Deskripsi Narasi Lengkap
               </label>
               <textarea
                 :value="form.description"
                 @input="updateField('description', ($event.target as HTMLTextAreaElement).value)"
                 rows="4"
-                class="w-full border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-xs text-slate-800 dark:text-slate-100 bg-white dark:bg-slate-800 leading-relaxed focus:border-blue-500 outline-hidden"
+                class="w-full border border-slate-200 dark:border-slate-700 rounded-lg px-3.5 py-2.5 text-xs text-slate-800 dark:text-slate-100 bg-white dark:bg-slate-800 leading-relaxed focus:border-blue-500 outline-hidden"
                 placeholder="Jelaskan keunggulan dan keistimewaan produk ini secara mendalam..."
               />
             </div>
 
             <!-- Status Selector Pill Buttons -->
             <div>
-              <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-2">
+              <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-2">
                 Status Publikasi Produk
               </label>
               <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -435,13 +435,13 @@ const STATUS_ITEMS = [
                   :key="st.value"
                   type="button"
                   @click="updateField('status', st.value as any)"
-                  class="p-3 rounded-2xl border text-left transition-all cursor-pointer flex flex-col justify-between"
+                  class="p-3 rounded-lg border text-left transition-all cursor-pointer flex flex-col justify-between"
                   :class="form.status === st.value
-                    ? `${st.cls} shadow-xs font-bold ring-2 ring-blue-500/20`
+                    ? `${st.cls} shadow-xs font-semibold ring-2 ring-blue-500/20`
                     : 'border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-750'"
                 >
                   <div class="flex items-center justify-between">
-                    <span class="text-xs font-bold">{{ st.label }}</span>
+                    <span class="text-xs font-semibold">{{ st.label }}</span>
                     <Check v-if="form.status === st.value" class="w-4 h-4 text-emerald-600" />
                   </div>
                   <span class="text-[10px] text-slate-400 mt-1">{{ st.desc }}</span>
@@ -454,14 +454,14 @@ const STATUS_ITEMS = [
           <div v-show="activeTab === 'showcase'" class="space-y-6 animate-in fade-in duration-150">
             <!-- Showcase Heading -->
             <div>
-              <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1.5">
+              <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1.5">
                 Judul Bagian Showcase
               </label>
               <input
                 type="text"
                 :value="getFields().showcase_heading"
                 @input="updateSubField('showcase_heading', ($event.target as HTMLInputElement).value)"
-                class="w-full border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-xs text-slate-800 dark:text-slate-100 bg-white dark:bg-slate-800 focus:border-blue-500 outline-hidden"
+                class="w-full border border-slate-200 dark:border-slate-700 rounded-lg px-3.5 py-2.5 text-xs text-slate-800 dark:text-slate-100 bg-white dark:bg-slate-800 focus:border-blue-500 outline-hidden"
                 placeholder="Keunggulan Struktur Plafon Ceiling KENCANA"
               />
             </div>
@@ -469,7 +469,7 @@ const STATUS_ITEMS = [
             <!-- 3 Showcase Cards -->
             <div class="space-y-4">
               <div class="flex items-center justify-between">
-                <h4 class="text-xs font-extrabold text-slate-800 dark:text-slate-200 uppercase tracking-wider">
+                <h4 class="text-xs font-semibold text-slate-800 dark:text-slate-200 uppercase tracking-wider">
                   3 Kartu Keunggulan Desain &amp; Struktur
                 </h4>
                 <span class="text-[11px] text-slate-400">1 Kartu Utama Kiri + 2 Kartu Kanan</span>
@@ -478,9 +478,9 @@ const STATUS_ITEMS = [
               <div
                 v-for="(card, i) in showcaseItems.slice(0, 3)"
                 :key="i"
-                class="p-4 bg-slate-50/80 dark:bg-slate-800/40 border border-slate-200/90 dark:border-slate-800 rounded-2xl space-y-3"
+                class="p-4 bg-slate-50/80 dark:bg-slate-800/40 border border-slate-200/90 dark:border-slate-800 rounded-lg space-y-3"
               >
-                <div class="flex items-center justify-between text-xs font-bold text-blue-700 border-b border-slate-200/70 pb-2">
+                <div class="flex items-center justify-between text-xs font-semibold text-blue-700 border-b border-slate-200/70 pb-2">
                   <span class="flex items-center gap-1.5">
                     <span class="w-4 h-4 rounded-full bg-blue-600 text-white text-[10px] flex items-center justify-center">{{ i + 1 }}</span>
                     <span>Kartu {{ i + 1 }} {{ i === 0 ? '(Format Besar di Kiri)' : '(Format Kanan)' }}</span>
@@ -489,22 +489,22 @@ const STATUS_ITEMS = [
 
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
                   <div>
-                    <label class="block text-[11px] font-bold text-slate-600 mb-1">Badge Tag</label>
+                    <label class="block text-[11px] font-semibold text-slate-600 mb-1">Badge Tag</label>
                     <input
                       type="text"
                       :value="card.badge"
                       @input="updateShowcase(i, 'badge', ($event.target as HTMLInputElement).value)"
-                      class="w-full border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2 text-xs bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 focus:border-blue-500 outline-hidden"
+                      class="w-full border border-slate-200 dark:border-slate-700 rounded-lg px-3 py-2 text-xs bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 focus:border-blue-500 outline-hidden"
                       placeholder="Isolasi Termal & Efisiensi Energi"
                     />
                   </div>
                   <div>
-                    <label class="block text-[11px] font-bold text-slate-600 mb-1">Judul Kartu</label>
+                    <label class="block text-[11px] font-semibold text-slate-600 mb-1">Judul Kartu</label>
                     <input
                       type="text"
                       :value="card.title"
                       @input="updateShowcase(i, 'title', ($event.target as HTMLInputElement).value)"
-                      class="w-full border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2 text-xs bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 focus:border-blue-500 outline-hidden"
+                      class="w-full border border-slate-200 dark:border-slate-700 rounded-lg px-3 py-2 text-xs bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 focus:border-blue-500 outline-hidden"
                       placeholder="Menahan Panas dengan Lapisan Polyurethane (PU)"
                     />
                   </div>
@@ -512,17 +512,17 @@ const STATUS_ITEMS = [
 
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
                   <div>
-                    <label class="block text-[11px] font-bold text-slate-600 mb-1">Deskripsi Singkat</label>
+                    <label class="block text-[11px] font-semibold text-slate-600 mb-1">Deskripsi Singkat</label>
                     <textarea
                       :value="card.description"
                       @input="updateShowcase(i, 'description', ($event.target as HTMLTextAreaElement).value)"
                       rows="2"
-                      class="w-full border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2 text-xs bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 focus:border-blue-500 outline-hidden"
+                      class="w-full border border-slate-200 dark:border-slate-700 rounded-lg px-3 py-2 text-xs bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 focus:border-blue-500 outline-hidden"
                       placeholder="Penjelasan keunggulan fitur..."
                     />
                   </div>
                   <div>
-                    <label class="block text-[11px] font-bold text-slate-600 mb-1">URL Gambar / Foto</label>
+                    <label class="block text-[11px] font-semibold text-slate-600 mb-1">URL Gambar / Foto</label>
                     <div class="flex items-center space-x-2">
                       <div class="w-10 h-10 rounded-lg bg-slate-200 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 overflow-hidden flex items-center justify-center shrink-0">
                         <img
@@ -537,7 +537,7 @@ const STATUS_ITEMS = [
                         type="text"
                         :value="card.image"
                         @input="updateShowcase(i, 'image', ($event.target as HTMLInputElement).value)"
-                        class="w-full border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2 text-xs font-mono bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-200 focus:border-blue-500 outline-hidden"
+                        class="w-full border border-slate-200 dark:border-slate-700 rounded-lg px-3 py-2 text-xs font-mono bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-200 focus:border-blue-500 outline-hidden"
                         placeholder="/assets/img/ceiling-feature-pu-clean.png"
                       />
                     </div>
@@ -548,39 +548,39 @@ const STATUS_ITEMS = [
 
             <!-- Mid-Banner Quote -->
             <div class="border-t border-slate-200/80 dark:border-slate-800 pt-5 space-y-3">
-              <h4 class="text-xs font-extrabold text-slate-800 dark:text-slate-200 uppercase tracking-wider">
+              <h4 class="text-xs font-semibold text-slate-800 dark:text-slate-200 uppercase tracking-wider">
                 Blok Mid-Banner Quote Estetika
               </h4>
 
               <div>
-                <label class="block text-xs font-bold text-slate-600 dark:text-slate-400 mb-1">Kalimat Quote Arsitektur</label>
+                <label class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">Kalimat Quote Arsitektur</label>
                 <textarea
                   :value="getFields().banner_text"
                   @input="updateSubField('banner_text', ($event.target as HTMLTextAreaElement).value)"
                   rows="2"
-                  class="w-full border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-xs text-slate-800 dark:text-slate-100 bg-white dark:bg-slate-800 leading-relaxed focus:border-blue-500 outline-hidden"
+                  class="w-full border border-slate-200 dark:border-slate-700 rounded-lg px-3.5 py-2.5 text-xs text-slate-800 dark:text-slate-100 bg-white dark:bg-slate-800 leading-relaxed focus:border-blue-500 outline-hidden"
                   placeholder="Dibuat dari material berkualitas tinggi dengan finishing premium, KENCANA Ceiling adalah pilihan ideal bagi Anda yang menginginkan plafon dengan kesan modern."
                 />
               </div>
 
               <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
                 <div>
-                  <label class="block text-xs font-bold text-slate-600 dark:text-slate-400 mb-1">Foto Latar Quote (Background)</label>
+                  <label class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">Foto Latar Quote (Background)</label>
                   <input
                     type="text"
                     :value="getFields().banner_bg_image"
                     @input="updateSubField('banner_bg_image', ($event.target as HTMLInputElement).value)"
-                    class="w-full border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2 text-xs font-mono bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-200 focus:border-blue-500 outline-hidden"
+                    class="w-full border border-slate-200 dark:border-slate-700 rounded-lg px-3 py-2 text-xs font-mono bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-200 focus:border-blue-500 outline-hidden"
                     placeholder="/assets/img/Group-48096920-1.jpg"
                   />
                 </div>
                 <div>
-                  <label class="block text-xs font-bold text-slate-600 dark:text-slate-400 mb-1">Teks Tombol CTA</label>
+                  <label class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">Teks Tombol CTA</label>
                   <input
                     type="text"
                     :value="getFields().cta_text"
                     @input="updateSubField('cta_text', ($event.target as HTMLInputElement).value)"
-                    class="w-full border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2 text-xs bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 focus:border-blue-500 outline-hidden"
+                    class="w-full border border-slate-200 dark:border-slate-700 rounded-lg px-3 py-2 text-xs bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 focus:border-blue-500 outline-hidden"
                     placeholder="Konsultasi Sekarang"
                   />
                 </div>
@@ -594,7 +594,7 @@ const STATUS_ITEMS = [
             <div>
               <div class="flex items-center justify-between mb-2">
                 <div>
-                  <label class="text-xs font-extrabold text-slate-800 dark:text-slate-200 uppercase tracking-wider block">
+                  <label class="text-xs font-semibold text-slate-800 dark:text-slate-200 uppercase tracking-wider block">
                     Bar 4 Parameter Metrik Utama
                   </label>
                   <span class="text-[11px] text-slate-400">Tampil di bar dimensi paling atas bagian spesifikasi</span>
@@ -602,7 +602,7 @@ const STATUS_ITEMS = [
                 <button
                   type="button"
                   @click="addMetric"
-                  class="text-xs text-blue-600 dark:text-blue-400 hover:text-blue-800 dark:hover:text-blue-300 font-bold flex items-center gap-1 cursor-pointer bg-blue-50 dark:bg-blue-950/60 px-2.5 py-1 rounded-lg"
+                  class="text-xs text-blue-600 dark:text-blue-400 hover:text-blue-800 dark:hover:text-blue-300 font-semibold flex items-center gap-1 cursor-pointer bg-blue-50 dark:bg-blue-950/60 px-2.5 py-1 rounded-lg"
                 >
                   <Plus class="w-3.5 h-3.5" /> Tambah Metrik
                 </button>
@@ -612,7 +612,7 @@ const STATUS_ITEMS = [
                 <div
                   v-for="(m, i) in metrics"
                   :key="i"
-                  class="flex gap-2 items-center bg-slate-50 dark:bg-slate-800/40 p-2.5 rounded-xl border border-slate-200 dark:border-slate-800"
+                  class="flex gap-2 items-center bg-slate-50 dark:bg-slate-800/40 p-2.5 rounded-lg border border-slate-200 dark:border-slate-800"
                 >
                   <input
                     type="text"
@@ -626,7 +626,7 @@ const STATUS_ITEMS = [
                     :value="m.value"
                     @input="updateMetric(i, 'value', ($event.target as HTMLInputElement).value)"
                     placeholder="Nilai (e.g. 210 mm)"
-                    class="w-1/2 border border-slate-200 dark:border-slate-700 rounded-lg px-2.5 py-1.5 text-xs bg-white dark:bg-slate-800 font-bold text-slate-900 dark:text-white"
+                    class="w-1/2 border border-slate-200 dark:border-slate-700 rounded-lg px-2.5 py-1.5 text-xs bg-white dark:bg-slate-800 font-semibold text-slate-900 dark:text-white"
                   />
                   <button
                     type="button"
@@ -643,7 +643,7 @@ const STATUS_ITEMS = [
             <div class="border-t border-slate-200/80 dark:border-slate-800 pt-5">
               <div class="flex items-center justify-between mb-2">
                 <div>
-                  <label class="text-xs font-extrabold text-slate-800 dark:text-slate-200 uppercase tracking-wider block">
+                  <label class="text-xs font-semibold text-slate-800 dark:text-slate-200 uppercase tracking-wider block">
                     Tabel Parameter Detail Spesifikasi
                   </label>
                   <span class="text-[11px] text-slate-400">Tabel parameter teknis di sisi kanan</span>
@@ -651,7 +651,7 @@ const STATUS_ITEMS = [
                 <button
                   type="button"
                   @click="addSpec"
-                  class="text-xs text-blue-600 dark:text-blue-400 hover:text-blue-800 dark:hover:text-blue-300 font-bold flex items-center gap-1 cursor-pointer bg-blue-50 dark:bg-blue-950/60 px-2.5 py-1 rounded-lg"
+                  class="text-xs text-blue-600 dark:text-blue-400 hover:text-blue-800 dark:hover:text-blue-300 font-semibold flex items-center gap-1 cursor-pointer bg-blue-50 dark:bg-blue-950/60 px-2.5 py-1 rounded-lg"
                 >
                   <Plus class="w-3.5 h-3.5" /> Tambah Baris
                 </button>
@@ -664,14 +664,14 @@ const STATUS_ITEMS = [
                     :value="s.label"
                     @input="updateSpec(i, 'label', ($event.target as HTMLInputElement).value)"
                     placeholder="Nama Parameter (e.g. Material Dasar)"
-                    class="w-1/2 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2 text-xs bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200"
+                    class="w-1/2 border border-slate-200 dark:border-slate-700 rounded-lg px-3 py-2 text-xs bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200"
                   />
                   <input
                     type="text"
                     :value="s.value"
                     @input="updateSpec(i, 'value', ($event.target as HTMLInputElement).value)"
                     placeholder="Nilai Spesifikasi (e.g. Baja Galvalume Zinium G550)"
-                    class="w-1/2 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2 text-xs bg-white dark:bg-slate-800 font-semibold text-slate-900 dark:text-white"
+                    class="w-1/2 border border-slate-200 dark:border-slate-700 rounded-lg px-3 py-2 text-xs bg-white dark:bg-slate-800 font-semibold text-slate-900 dark:text-white"
                   />
                   <button
                     type="button"
@@ -688,7 +688,7 @@ const STATUS_ITEMS = [
             <div class="border-t border-slate-200/80 dark:border-slate-800 pt-5">
               <div class="flex items-center justify-between mb-2">
                 <div>
-                  <label class="text-xs font-extrabold text-slate-800 dark:text-slate-200 uppercase tracking-wider block">
+                  <label class="text-xs font-semibold text-slate-800 dark:text-slate-200 uppercase tracking-wider block">
                     Pilihan Warna &amp; Motif Kayu (Color Swatches)
                   </label>
                   <span class="text-[11px] text-slate-400">Dot swatch yang bisa diklik oleh pengunjung website</span>
@@ -696,7 +696,7 @@ const STATUS_ITEMS = [
                 <button
                   type="button"
                   @click="addSwatch"
-                  class="text-xs text-blue-600 dark:text-blue-400 hover:text-blue-800 dark:hover:text-blue-300 font-bold flex items-center gap-1 cursor-pointer bg-blue-50 dark:bg-blue-950/60 px-2.5 py-1 rounded-lg"
+                  class="text-xs text-blue-600 dark:text-blue-400 hover:text-blue-800 dark:hover:text-blue-300 font-semibold flex items-center gap-1 cursor-pointer bg-blue-50 dark:bg-blue-950/60 px-2.5 py-1 rounded-lg"
                 >
                   <Plus class="w-3.5 h-3.5" /> Tambah Varian Warna
                 </button>
@@ -706,7 +706,7 @@ const STATUS_ITEMS = [
                 <div
                   v-for="(sw, i) in swatches"
                   :key="i"
-                  class="p-3 bg-slate-50 dark:bg-slate-800/40 border border-slate-200 dark:border-slate-800 rounded-xl flex flex-col sm:flex-row gap-2.5 items-start sm:items-center"
+                  class="p-3 bg-slate-50 dark:bg-slate-800/40 border border-slate-200 dark:border-slate-800 rounded-lg flex flex-col sm:flex-row gap-2.5 items-start sm:items-center"
                 >
                   <div class="w-8 h-8 rounded-full border border-slate-300 overflow-hidden shrink-0 flex items-center justify-center bg-white">
                     <img v-if="sw.bgPattern" :src="sw.bgPattern" class="w-full h-full object-cover" />
@@ -717,7 +717,7 @@ const STATUS_ITEMS = [
                     :value="sw.name"
                     @input="updateSwatch(i, 'name', ($event.target as HTMLInputElement).value)"
                     placeholder="Nama Varian (e.g. Cherry Wood)"
-                    class="w-full sm:w-1/3 border border-slate-200 dark:border-slate-700 rounded-lg px-2.5 py-1.5 text-xs bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 font-bold"
+                    class="w-full sm:w-1/3 border border-slate-200 dark:border-slate-700 rounded-lg px-2.5 py-1.5 text-xs bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 font-semibold"
                   />
                   <input
                     type="text"
@@ -751,7 +751,7 @@ const STATUS_ITEMS = [
             <div>
               <div class="flex items-center justify-between mb-2">
                 <div>
-                  <label class="text-xs font-extrabold text-slate-800 dark:text-slate-200 uppercase tracking-wider block">
+                  <label class="text-xs font-semibold text-slate-800 dark:text-slate-200 uppercase tracking-wider block">
                     Poin Fitur &amp; Keunggulan (Grid Icon)
                   </label>
                   <span class="text-[11px] text-slate-400">Tampil dalam 4 kolom grid icon di bawah spesifikasi</span>
@@ -759,7 +759,7 @@ const STATUS_ITEMS = [
                 <button
                   type="button"
                   @click="addFeature"
-                  class="text-xs text-blue-600 dark:text-blue-400 hover:text-blue-800 dark:hover:text-blue-300 font-bold flex items-center gap-1 cursor-pointer bg-blue-50 dark:bg-blue-950/60 px-2.5 py-1 rounded-lg"
+                  class="text-xs text-blue-600 dark:text-blue-400 hover:text-blue-800 dark:hover:text-blue-300 font-semibold flex items-center gap-1 cursor-pointer bg-blue-50 dark:bg-blue-950/60 px-2.5 py-1 rounded-lg"
                 >
                   <Plus class="w-3.5 h-3.5" /> Tambah Keunggulan
                 </button>
@@ -769,10 +769,10 @@ const STATUS_ITEMS = [
                 <div
                   v-for="(feat, i) in features"
                   :key="i"
-                  class="p-3.5 bg-slate-50 dark:bg-slate-800/40 border border-slate-200 dark:border-slate-800 rounded-2xl space-y-2"
+                  class="p-3.5 bg-slate-50 dark:bg-slate-800/40 border border-slate-200 dark:border-slate-800 rounded-lg space-y-2"
                 >
                   <div class="flex justify-between items-center">
-                    <span class="text-[11px] font-bold text-slate-500 uppercase">Keunggulan {{ i + 1 }}</span>
+                    <span class="text-[11px] font-semibold text-slate-500 uppercase">Keunggulan {{ i + 1 }}</span>
                     <button type="button" @click="removeFeature(i)" class="text-slate-400 hover:text-rose-600 cursor-pointer">
                       <Trash2 class="w-3.5 h-3.5" />
                     </button>
@@ -782,14 +782,14 @@ const STATUS_ITEMS = [
                     :value="feat.title"
                     @input="updateFeature(i, 'title', ($event.target as HTMLInputElement).value)"
                     placeholder="Judul (e.g. Tahan Lembap & Anti Rayap)"
-                    class="w-full border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-1.5 text-xs bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 font-bold"
+                    class="w-full border border-slate-200 dark:border-slate-700 rounded-lg px-3 py-1.5 text-xs bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 font-semibold"
                   />
                   <input
                     type="text"
                     :value="feat.description"
                     @input="updateFeature(i, 'description', ($event.target as HTMLInputElement).value)"
                     placeholder="Keterangan singkat..."
-                    class="w-full border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-1.5 text-xs bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300"
+                    class="w-full border border-slate-200 dark:border-slate-700 rounded-lg px-3 py-1.5 text-xs bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300"
                   />
                 </div>
               </div>
@@ -799,7 +799,7 @@ const STATUS_ITEMS = [
             <div class="border-t border-slate-200/80 dark:border-slate-800 pt-5">
               <div class="flex items-center justify-between mb-2">
                 <div>
-                  <label class="text-xs font-extrabold text-slate-800 dark:text-slate-200 uppercase tracking-wider block">
+                  <label class="text-xs font-semibold text-slate-800 dark:text-slate-200 uppercase tracking-wider block">
                     Aksesori &amp; Penunjang Kompatibel
                   </label>
                   <span class="text-[11px] text-slate-400">Komponen pendukung seperti hollow, sekrup, atau furing</span>
@@ -807,7 +807,7 @@ const STATUS_ITEMS = [
                 <button
                   type="button"
                   @click="addAccessory"
-                  class="text-xs text-blue-600 dark:text-blue-400 hover:text-blue-800 dark:hover:text-blue-300 font-bold flex items-center gap-1 cursor-pointer bg-blue-50 dark:bg-blue-950/60 px-2.5 py-1 rounded-lg"
+                  class="text-xs text-blue-600 dark:text-blue-400 hover:text-blue-800 dark:hover:text-blue-300 font-semibold flex items-center gap-1 cursor-pointer bg-blue-50 dark:bg-blue-950/60 px-2.5 py-1 rounded-lg"
                 >
                   <Plus class="w-3.5 h-3.5" /> Tambah Aksesori
                 </button>
@@ -817,10 +817,10 @@ const STATUS_ITEMS = [
                 <div
                   v-for="(acc, i) in accessories"
                   :key="i"
-                  class="p-4 bg-slate-50 dark:bg-slate-800/40 border border-slate-200 dark:border-slate-800 rounded-2xl space-y-2.5"
+                  class="p-4 bg-slate-50 dark:bg-slate-800/40 border border-slate-200 dark:border-slate-800 rounded-lg space-y-2.5"
                 >
                   <div class="flex justify-between items-center">
-                    <span class="text-[11px] font-bold text-slate-500 uppercase">Aksesori {{ i + 1 }}</span>
+                    <span class="text-[11px] font-semibold text-slate-500 uppercase">Aksesori {{ i + 1 }}</span>
                     <button type="button" @click="removeAccessory(i)" class="text-slate-400 hover:text-rose-600 cursor-pointer">
                       <Trash2 class="w-3.5 h-3.5" />
                     </button>
@@ -831,14 +831,14 @@ const STATUS_ITEMS = [
                       :value="acc.name"
                       @input="updateAccessory(i, 'name', ($event.target as HTMLInputElement).value)"
                       placeholder="Nama Komponen (e.g. Hollow Plafon Kencana)"
-                      class="border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-1.5 text-xs bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 font-bold"
+                      class="border border-slate-200 dark:border-slate-700 rounded-lg px-3 py-1.5 text-xs bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 font-semibold"
                     />
                     <input
                       type="text"
                       :value="acc.image"
                       @input="updateAccessory(i, 'image', ($event.target as HTMLInputElement).value)"
                       placeholder="URL Gambar Komponen"
-                      class="border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-1.5 text-xs bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-200 font-mono"
+                      class="border border-slate-200 dark:border-slate-700 rounded-lg px-3 py-1.5 text-xs bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-200 font-mono"
                     />
                   </div>
                   <textarea
@@ -846,7 +846,7 @@ const STATUS_ITEMS = [
                     @input="updateAccessory(i, 'description', ($event.target as HTMLTextAreaElement).value)"
                     rows="2"
                     placeholder="Deskripsi spesifikasi aksesoris penunjang..."
-                    class="w-full border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-1.5 text-xs bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300"
+                    class="w-full border border-slate-200 dark:border-slate-700 rounded-lg px-3 py-1.5 text-xs bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300"
                   />
                 </div>
               </div>
@@ -857,20 +857,20 @@ const STATUS_ITEMS = [
           <div v-show="activeTab === 'video'" class="space-y-5 animate-in fade-in duration-150">
             <!-- YouTube Video URL & Live Player Preview -->
             <div>
-              <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1.5">
+              <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1.5">
                 URL Video Tutorial YouTube
               </label>
               <input
                 type="text"
                 :value="getFields().video_url"
                 @input="updateSubField('video_url', ($event.target as HTMLInputElement).value)"
-                class="w-full border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs font-mono text-slate-800 focus:border-blue-500 outline-hidden"
+                class="w-full border border-slate-200 rounded-lg px-3.5 py-2.5 text-xs font-mono text-slate-800 focus:border-blue-500 outline-hidden"
                 placeholder="https://www.youtube.com/watch?v=0h5G2cW3Npk"
               />
               <p class="text-[11px] text-slate-400 mt-1">Kosongkan jika produk ini tidak memiliki video tutorial.</p>
 
               <!-- Live Video Player Preview -->
-              <div v-if="youtubeEmbedUrl" class="mt-3 rounded-2xl overflow-hidden border border-slate-200 aspect-video max-w-lg shadow-sm">
+              <div v-if="youtubeEmbedUrl" class="mt-3 rounded-lg overflow-hidden border border-slate-200 aspect-video max-w-lg shadow-sm">
                 <iframe
                   :src="youtubeEmbedUrl"
                   class="w-full h-full"
@@ -885,7 +885,7 @@ const STATUS_ITEMS = [
             <div class="border-t border-slate-200/80 dark:border-slate-800 pt-5">
               <div class="flex items-center justify-between mb-2">
                 <div>
-                  <label class="text-xs font-extrabold text-slate-800 dark:text-slate-200 uppercase tracking-wider block">
+                  <label class="text-xs font-semibold text-slate-800 dark:text-slate-200 uppercase tracking-wider block">
                     Checklist Langkah-Langkah Pemasangan
                   </label>
                   <span class="text-[11px] text-slate-400">Poin instruksi langkah demi langkah di samping video</span>
@@ -893,7 +893,7 @@ const STATUS_ITEMS = [
                 <button
                   type="button"
                   @click="addStep"
-                  class="text-xs text-blue-600 dark:text-blue-400 hover:text-blue-800 dark:hover:text-blue-300 font-bold flex items-center gap-1 cursor-pointer bg-blue-50 dark:bg-blue-950/60 px-2.5 py-1 rounded-lg"
+                  class="text-xs text-blue-600 dark:text-blue-400 hover:text-blue-800 dark:hover:text-blue-300 font-semibold flex items-center gap-1 cursor-pointer bg-blue-50 dark:bg-blue-950/60 px-2.5 py-1 rounded-lg"
                 >
                   <Plus class="w-3.5 h-3.5" /> Tambah Langkah
                 </button>
@@ -901,7 +901,7 @@ const STATUS_ITEMS = [
 
               <div class="space-y-2">
                 <div v-for="(st, i) in steps" :key="i" class="flex gap-2 items-center">
-                  <span class="w-6 h-6 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs font-bold flex items-center justify-center shrink-0">
+                  <span class="w-6 h-6 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs font-semibold flex items-center justify-center shrink-0">
                     {{ i + 1 }}
                   </span>
                   <input
@@ -909,7 +909,7 @@ const STATUS_ITEMS = [
                     :value="st"
                     @input="updateStep(i, ($event.target as HTMLInputElement).value)"
                     placeholder="Tuliskan petunjuk langkah pemasangan..."
-                    class="flex-1 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2 text-xs bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100"
+                    class="flex-1 border border-slate-200 dark:border-slate-700 rounded-lg px-3 py-2 text-xs bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100"
                   />
                   <button
                     type="button"
@@ -926,30 +926,30 @@ const STATUS_ITEMS = [
           <!-- ═════════ TAB 6: KONTAK & SEO ═════════ -->
           <div v-show="activeTab === 'seo'" class="space-y-5 animate-in fade-in duration-150">
             <!-- WhatsApp CTA -->
-            <div class="p-4 bg-emerald-50/60 dark:bg-emerald-950/30 border border-emerald-200/80 dark:border-emerald-800/60 rounded-2xl space-y-3">
-              <h4 class="text-xs font-extrabold text-emerald-900 dark:text-emerald-300 uppercase tracking-wider flex items-center gap-1.5">
+            <div class="p-4 bg-emerald-50/60 dark:bg-emerald-950/30 border border-emerald-200/80 dark:border-emerald-800/60 rounded-lg space-y-3">
+              <h4 class="text-xs font-semibold text-emerald-900 dark:text-emerald-300 uppercase tracking-wider flex items-center gap-1.5">
                 <span>💬 Tombol WhatsApp Konsultasi Langsung</span>
               </h4>
 
               <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
                 <div>
-                  <label class="block text-[11px] font-bold text-slate-700 mb-1">Nomor WhatsApp Resmi</label>
+                  <label class="block text-[11px] font-semibold text-slate-700 mb-1">Nomor WhatsApp Resmi</label>
                   <input
                     type="text"
                     :value="form.whatsapp_number"
                     @input="updateField('whatsapp_number', ($event.target as HTMLInputElement).value)"
-                    class="w-full border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2 text-xs font-mono bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-200 focus:border-emerald-500 outline-hidden"
+                    class="w-full border border-slate-200 dark:border-slate-700 rounded-lg px-3 py-2 text-xs font-mono bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-200 focus:border-emerald-500 outline-hidden"
                     placeholder="6281234567890"
                   />
                 </div>
 
                 <div>
-                  <label class="block text-[11px] font-bold text-slate-700 mb-1">Pesan Pembuka Otomatis</label>
+                  <label class="block text-[11px] font-semibold text-slate-700 mb-1">Pesan Pembuka Otomatis</label>
                   <input
                     type="text"
                     :value="form.whatsapp_message"
                     @input="updateField('whatsapp_message', ($event.target as HTMLInputElement).value)"
-                    class="w-full border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2 text-xs bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 focus:border-emerald-500 outline-hidden"
+                    class="w-full border border-slate-200 dark:border-slate-700 rounded-lg px-3 py-2 text-xs bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 focus:border-emerald-500 outline-hidden"
                     placeholder="Halo Kencana, saya ingin konsultasi..."
                   />
                 </div>
@@ -959,27 +959,27 @@ const STATUS_ITEMS = [
             <!-- Download PDF Documents -->
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div>
-                <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1.5">
+                <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1.5">
                   URL Brosur Produk (PDF)
                 </label>
                 <input
                   type="text"
                   :value="form.brochure_pdf"
                   @input="updateField('brochure_pdf', ($event.target as HTMLInputElement).value)"
-                  class="w-full border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2 text-xs font-mono bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 focus:border-blue-500 outline-hidden"
+                  class="w-full border border-slate-200 dark:border-slate-700 rounded-lg px-3 py-2 text-xs font-mono bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 focus:border-blue-500 outline-hidden"
                   placeholder="/storage/products/brosur-ceiling-3d.pdf"
                 />
               </div>
 
               <div>
-                <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1.5">
+                <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1.5">
                   URL Gambar Teknis Spesifikasi
                 </label>
                 <input
                   type="text"
                   :value="getFields().technical_image"
                   @input="updateSubField('technical_image', ($event.target as HTMLInputElement).value)"
-                  class="w-full border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2 text-xs font-mono bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 focus:border-blue-500 outline-hidden"
+                  class="w-full border border-slate-200 dark:border-slate-700 rounded-lg px-3 py-2 text-xs font-mono bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 focus:border-blue-500 outline-hidden"
                   placeholder="/assets/img/spekceiling.png"
                 />
               </div>
@@ -987,28 +987,28 @@ const STATUS_ITEMS = [
 
             <!-- SEO Meta Title & Description -->
             <div class="space-y-3 border-t border-slate-200/80 dark:border-slate-800 pt-4">
-              <h4 class="text-xs font-extrabold text-slate-800 dark:text-slate-200 uppercase tracking-wider">
+              <h4 class="text-xs font-semibold text-slate-800 dark:text-slate-200 uppercase tracking-wider">
                 Optimasi Mesin Pencari (Google SEO)
               </h4>
 
               <div>
-                <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">SEO Title Tag</label>
+                <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">SEO Title Tag</label>
                 <input
                   type="text"
                   :value="form.seo_title"
                   @input="updateField('seo_title', ($event.target as HTMLInputElement).value)"
-                  class="w-full border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2 text-xs bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 focus:border-blue-500 outline-hidden"
+                  class="w-full border border-slate-200 dark:border-slate-700 rounded-lg px-3 py-2 text-xs bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 focus:border-blue-500 outline-hidden"
                   placeholder="Ceiling 3D Kencana - Plafon Baja Ringan Dekoratif Modern"
                 />
               </div>
 
               <div>
-                <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">SEO Meta Description</label>
+                <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">SEO Meta Description</label>
                 <textarea
                   :value="form.meta_description"
                   @input="updateField('meta_description', ($event.target as HTMLTextAreaElement).value)"
                   rows="2"
-                  class="w-full border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2 text-xs bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 leading-relaxed focus:border-blue-500 outline-hidden"
+                  class="w-full border border-slate-200 dark:border-slate-700 rounded-lg px-3 py-2 text-xs bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 leading-relaxed focus:border-blue-500 outline-hidden"
                   placeholder="Deskripsi yang muncul di hasil pencarian Google..."
                 />
               </div>
@@ -1023,7 +1023,7 @@ const STATUS_ITEMS = [
           <button
             type="button"
             @click="emit('close')"
-            class="px-4 py-2 text-xs font-bold text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white border border-slate-200 dark:border-slate-700 rounded-xl bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-750 transition-colors cursor-pointer"
+            class="px-4 py-2 text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white border border-slate-200 dark:border-slate-700 rounded-lg bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-750 transition-colors cursor-pointer"
           >
             Batal
           </button>
@@ -1035,7 +1035,7 @@ const STATUS_ITEMS = [
               v-if="prevTab"
               type="button"
               @click="goToPrev"
-              class="px-3.5 py-2 text-xs font-bold text-slate-700 dark:text-slate-300 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-750 rounded-xl transition-all cursor-pointer flex items-center gap-1"
+              class="px-3.5 py-2 text-xs font-semibold text-slate-700 dark:text-slate-300 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-750 rounded-lg transition-all cursor-pointer flex items-center gap-1"
             >
               <ChevronLeft class="w-3.5 h-3.5" />
               <span>{{ prevTab.title }}</span>
@@ -1046,7 +1046,7 @@ const STATUS_ITEMS = [
               v-if="nextTab"
               type="button"
               @click="goToNext"
-              class="px-3.5 py-2 text-xs font-bold text-blue-700 dark:text-blue-300 bg-blue-50 dark:bg-blue-950/60 hover:bg-blue-100 dark:hover:bg-blue-900/60 border border-blue-200 dark:border-blue-800 rounded-xl transition-all cursor-pointer flex items-center gap-1"
+              class="px-3.5 py-2 text-xs font-semibold text-blue-700 dark:text-blue-300 bg-blue-50 dark:bg-blue-950/60 hover:bg-blue-100 dark:hover:bg-blue-900/60 border border-blue-200 dark:border-blue-800 rounded-lg transition-all cursor-pointer flex items-center gap-1"
             >
               <span>Lanjut: {{ nextTab.title }}</span>
               <ChevronRight class="w-3.5 h-3.5" />
@@ -1057,7 +1057,7 @@ const STATUS_ITEMS = [
               type="button"
               @click="emit('save')"
               :disabled="isSaving || !form.name || !form.product_category_id"
-              class="px-5 py-2 text-xs font-bold text-white bg-blue-600 hover:bg-blue-700 rounded-xl shadow-md shadow-blue-500/25 transition-all cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-1.5"
+              class="px-5 py-2 text-xs font-semibold text-white bg-blue-600 hover:bg-blue-700 rounded-lg shadow-md shadow-blue-500/25 transition-all cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-1.5"
             >
               <Check class="w-4 h-4" />
               <span>{{ isSaving ? 'Menyimpan...' : (isEdit ? 'Simpan Perubahan' : 'Terbitkan Produk') }}</span>

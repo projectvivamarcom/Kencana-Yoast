@@ -205,7 +205,7 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <div class="rounded-xl border border-gray-300 dark:border-slate-700 focus-within:border-red-500 focus-within:ring-2 focus-within:ring-red-500/10 transition-all bg-white dark:bg-slate-900 overflow-hidden shadow-2xs flex flex-col">
+  <div class="rounded-lg border border-gray-300 dark:border-slate-700 focus-within:border-red-500 focus-within:ring-2 focus-within:ring-red-500/10 transition-all bg-white dark:bg-slate-900 overflow-hidden shadow-2xs flex flex-col">
     
     <!-- ─── TOOLBAR HEADER ─── -->
     <div class="bg-gray-50 dark:bg-slate-800/80 border-b border-gray-200 dark:border-slate-800 p-1.5 sm:px-2.5 sm:py-2 flex flex-wrap items-center gap-1 text-xs select-none">
@@ -235,7 +235,7 @@ onUnmounted(() => {
           @mousedown.prevent
           @click="exec('bold')"
           class="w-7 h-7 flex items-center justify-center rounded-lg transition-colors cursor-pointer disabled:opacity-40"
-          :class="isBold ? 'bg-red-100 dark:bg-red-950/60 text-red-700 dark:text-red-400 font-bold' : 'text-gray-700 dark:text-slate-300 hover:bg-gray-200/80 dark:hover:bg-slate-700'"
+          :class="isBold ? 'bg-red-100 dark:bg-red-950/60 text-red-700 dark:text-red-400 font-semibold' : 'text-gray-700 dark:text-slate-300 hover:bg-gray-200/80 dark:hover:bg-slate-700'"
           title="Tebal (Bold) - Ctrl+B"
         >
           <Bold class="w-3.5 h-3.5" />
@@ -248,7 +248,7 @@ onUnmounted(() => {
           @mousedown.prevent
           @click="exec('italic')"
           class="w-7 h-7 flex items-center justify-center rounded-lg transition-colors cursor-pointer disabled:opacity-40"
-          :class="isItalic ? 'bg-red-100 dark:bg-red-950/60 text-red-700 dark:text-red-400 font-bold' : 'text-gray-700 dark:text-slate-300 hover:bg-gray-200/80 dark:hover:bg-slate-700'"
+          :class="isItalic ? 'bg-red-100 dark:bg-red-950/60 text-red-700 dark:text-red-400 font-semibold' : 'text-gray-700 dark:text-slate-300 hover:bg-gray-200/80 dark:hover:bg-slate-700'"
           title="Miring (Italic) - Ctrl+I"
         >
           <Italic class="w-3.5 h-3.5" />
@@ -261,7 +261,7 @@ onUnmounted(() => {
           @mousedown.prevent
           @click="exec('underline')"
           class="w-7 h-7 flex items-center justify-center rounded-lg transition-colors cursor-pointer disabled:opacity-40"
-          :class="isUnderline ? 'bg-red-100 dark:bg-red-950/60 text-red-700 dark:text-red-400 font-bold' : 'text-gray-700 dark:text-slate-300 hover:bg-gray-200/80 dark:hover:bg-slate-700'"
+          :class="isUnderline ? 'bg-red-100 dark:bg-red-950/60 text-red-700 dark:text-red-400 font-semibold' : 'text-gray-700 dark:text-slate-300 hover:bg-gray-200/80 dark:hover:bg-slate-700'"
           title="Garis Bawah (Underline) - Ctrl+U"
         >
           <Underline class="w-3.5 h-3.5" />
@@ -274,7 +274,7 @@ onUnmounted(() => {
           @mousedown.prevent
           @click="exec('strikeThrough')"
           class="w-7 h-7 flex items-center justify-center rounded-lg transition-colors cursor-pointer disabled:opacity-40"
-          :class="isStrike ? 'bg-red-100 dark:bg-red-950/60 text-red-700 dark:text-red-400 font-bold' : 'text-gray-700 dark:text-slate-300 hover:bg-gray-200/80 dark:hover:bg-slate-700'"
+          :class="isStrike ? 'bg-red-100 dark:bg-red-950/60 text-red-700 dark:text-red-400 font-semibold' : 'text-gray-700 dark:text-slate-300 hover:bg-gray-200/80 dark:hover:bg-slate-700'"
           title="Coret Teks (Strikethrough)"
         >
           <Strikethrough class="w-3.5 h-3.5" />
@@ -292,7 +292,7 @@ onUnmounted(() => {
           @mousedown.prevent
           @click="exec('insertUnorderedList')"
           class="w-7 h-7 flex items-center justify-center rounded-lg transition-colors cursor-pointer disabled:opacity-40"
-          :class="isUl ? 'bg-red-100 dark:bg-red-950/60 text-red-700 dark:text-red-400 font-bold' : 'text-gray-700 dark:text-slate-300 hover:bg-gray-200/80 dark:hover:bg-slate-700'"
+          :class="isUl ? 'bg-red-100 dark:bg-red-950/60 text-red-700 dark:text-red-400 font-semibold' : 'text-gray-700 dark:text-slate-300 hover:bg-gray-200/80 dark:hover:bg-slate-700'"
           title="Daftar Butir (Bullet List)"
         >
           <List class="w-3.5 h-3.5" />
@@ -305,7 +305,7 @@ onUnmounted(() => {
           @mousedown.prevent
           @click="exec('insertOrderedList')"
           class="w-7 h-7 flex items-center justify-center rounded-lg transition-colors cursor-pointer disabled:opacity-40"
-          :class="isOl ? 'bg-red-100 dark:bg-red-950/60 text-red-700 dark:text-red-400 font-bold' : 'text-gray-700 dark:text-slate-300 hover:bg-gray-200/80 dark:hover:bg-slate-700'"
+          :class="isOl ? 'bg-red-100 dark:bg-red-950/60 text-red-700 dark:text-red-400 font-semibold' : 'text-gray-700 dark:text-slate-300 hover:bg-gray-200/80 dark:hover:bg-slate-700'"
           title="Daftar Nomor (Numbered List)"
         >
           <ListOrdered class="w-3.5 h-3.5" />
@@ -322,7 +322,7 @@ onUnmounted(() => {
           @mousedown.prevent
           @click="exec('justifyLeft')"
           class="w-7 h-7 flex items-center justify-center rounded-lg transition-colors cursor-pointer disabled:opacity-40"
-          :class="isAlignLeft ? 'bg-red-100 dark:bg-red-950/60 text-red-700 dark:text-red-400 font-bold' : 'text-gray-700 dark:text-slate-300 hover:bg-gray-200/80 dark:hover:bg-slate-700'"
+          :class="isAlignLeft ? 'bg-red-100 dark:bg-red-950/60 text-red-700 dark:text-red-400 font-semibold' : 'text-gray-700 dark:text-slate-300 hover:bg-gray-200/80 dark:hover:bg-slate-700'"
           title="Rata Kiri"
         >
           <AlignLeft class="w-3.5 h-3.5" />
@@ -334,7 +334,7 @@ onUnmounted(() => {
           @mousedown.prevent
           @click="exec('justifyCenter')"
           class="w-7 h-7 flex items-center justify-center rounded-lg transition-colors cursor-pointer disabled:opacity-40"
-          :class="isAlignCenter ? 'bg-red-100 dark:bg-red-950/60 text-red-700 dark:text-red-400 font-bold' : 'text-gray-700 dark:text-slate-300 hover:bg-gray-200/80 dark:hover:bg-slate-700'"
+          :class="isAlignCenter ? 'bg-red-100 dark:bg-red-950/60 text-red-700 dark:text-red-400 font-semibold' : 'text-gray-700 dark:text-slate-300 hover:bg-gray-200/80 dark:hover:bg-slate-700'"
           title="Rata Tengah"
         >
           <AlignCenter class="w-3.5 h-3.5" />
@@ -346,7 +346,7 @@ onUnmounted(() => {
           @mousedown.prevent
           @click="exec('justifyRight')"
           class="w-7 h-7 flex items-center justify-center rounded-lg transition-colors cursor-pointer disabled:opacity-40"
-          :class="isAlignRight ? 'bg-red-100 dark:bg-red-950/60 text-red-700 dark:text-red-400 font-bold' : 'text-gray-700 dark:text-slate-300 hover:bg-gray-200/80 dark:hover:bg-slate-700'"
+          :class="isAlignRight ? 'bg-red-100 dark:bg-red-950/60 text-red-700 dark:text-red-400 font-semibold' : 'text-gray-700 dark:text-slate-300 hover:bg-gray-200/80 dark:hover:bg-slate-700'"
           title="Rata Kanan"
         >
           <AlignRight class="w-3.5 h-3.5" />

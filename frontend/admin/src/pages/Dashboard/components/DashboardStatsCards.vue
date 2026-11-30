@@ -2,7 +2,6 @@
 import { computed } from 'vue'
 import { useRouter } from 'vue-router'
 import Card from 'primevue/card'
-import Tag from 'primevue/tag'
 
 const props = defineProps<{
   hasPermission: (perm: string) => boolean
@@ -42,20 +41,21 @@ const props = defineProps<{
 
 const router = useRouter()
 
-interface KpiCardItem {
+interface KpiItem {
   key: string
   label: string
   value: string | number
   suffix?: string
   icon: string
-  iconColorClass: string
+  iconWrapClass: string
   subtext: string
-  tagValue?: string
-  tagSeverity?: 'success' | 'info' | 'warn' | 'danger' | 'secondary' | 'contrast'
+  metaRight?: string
+  metaClass?: string
+  dotClass?: string
   to: string
 }
 
-const kpiCards = computed<KpiCardItem[]>(() => {
+const primaryCards = computed<KpiItem[]>(() => {
   if (props.isHR) {
     return [
       {
@@ -63,10 +63,10 @@ const kpiCards = computed<KpiCardItem[]>(() => {
         label: 'Lowongan Karir',
         value: props.counts.jobs,
         icon: 'pi pi-briefcase',
-        iconColorClass: 'text-amber-600 dark:text-amber-400',
-        tagValue: `${props.counts.jobs_active} Aktif`,
-        tagSeverity: 'warn',
-        subtext: 'Kelola posisi karir',
+        iconWrapClass: 'bg-amber-50/80 dark:bg-amber-950/40 text-amber-700 dark:text-amber-400 border-amber-200/60 dark:border-amber-800/40',
+        subtext: 'Posisi karir tersedia',
+        metaRight: `${props.counts.jobs_active} Aktif`,
+        metaClass: 'text-amber-700 dark:text-amber-400',
         to: '/careers?tab=jobs'
       },
       {
@@ -74,10 +74,10 @@ const kpiCards = computed<KpiCardItem[]>(() => {
         label: 'Total Berkas Pelamar',
         value: props.counts.applications,
         icon: 'pi pi-users',
-        iconColorClass: 'text-blue-600 dark:text-blue-400',
-        tagValue: `+${props.counts.applications_recent}`,
-        tagSeverity: 'info',
+        iconWrapClass: 'bg-sky-50/80 dark:bg-sky-950/40 text-sky-700 dark:text-sky-400 border-sky-200/60 dark:border-sky-800/40',
         subtext: 'Pelamar baru bulan ini',
+        metaRight: `+${props.counts.applications_recent}`,
+        metaClass: 'text-sky-700 dark:text-sky-400',
         to: '/careers?tab=applicants'
       },
       {
@@ -85,7 +85,7 @@ const kpiCards = computed<KpiCardItem[]>(() => {
         label: 'Kandidat Diproses',
         value: props.counts.applications_in_process || props.counts.applications,
         icon: 'pi pi-clock',
-        iconColorClass: 'text-slate-600 dark:text-slate-300',
+        iconWrapClass: 'bg-red-50/80 dark:bg-red-950/40 text-[#C8102E] dark:text-red-400 border-red-200/60 dark:border-red-800/40',
         subtext: 'Review, wawancara & offering',
         to: '/careers?tab=applicants&status=in_process'
       },
@@ -94,10 +94,10 @@ const kpiCards = computed<KpiCardItem[]>(() => {
         label: 'Diterima (Hired)',
         value: props.counts.applications_accepted ?? 0,
         icon: 'pi pi-check-circle',
-        iconColorClass: 'text-emerald-600 dark:text-emerald-400',
-        tagValue: 'Aktif',
-        tagSeverity: 'success',
+        iconWrapClass: 'bg-emerald-50/80 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-400 border-emerald-200/60 dark:border-emerald-800/40',
         subtext: 'Bergabung di tim KMB',
+        metaRight: 'Aktif',
+        metaClass: 'text-emerald-700 dark:text-emerald-400',
         to: '/careers?tab=applicants&status=accepted'
       }
     ]
@@ -110,10 +110,10 @@ const kpiCards = computed<KpiCardItem[]>(() => {
         label: 'Total Leads & Estimasi',
         value: props.counts.estimations,
         icon: 'pi pi-calculator',
-        iconColorClass: 'text-cyan-600 dark:text-cyan-400',
-        tagValue: `${props.counts.estimations_recent || props.counts.estimations} bulan ini`,
-        tagSeverity: 'info',
+        iconWrapClass: 'bg-sky-50/80 dark:bg-sky-950/40 text-sky-700 dark:text-sky-400 border-sky-200/60 dark:border-sky-800/40',
         subtext: 'Semua penawaran masuk',
+        metaRight: `${props.counts.estimations_recent || props.counts.estimations} bln ini`,
+        metaClass: 'text-sky-700 dark:text-sky-400',
         to: '/estimations'
       },
       {
@@ -121,10 +121,10 @@ const kpiCards = computed<KpiCardItem[]>(() => {
         label: 'Belum Dihubungi',
         value: props.counts.estimations_pending ?? 0,
         icon: 'pi pi-clock',
-        iconColorClass: 'text-amber-600 dark:text-amber-400',
-        tagValue: 'Pending',
-        tagSeverity: 'warn',
+        iconWrapClass: 'bg-amber-50/80 dark:bg-amber-950/40 text-amber-700 dark:text-amber-400 border-amber-200/60 dark:border-amber-800/40',
         subtext: 'Prospek menunggu respon',
+        metaRight: 'Pending',
+        metaClass: 'text-amber-700 dark:text-amber-400',
         to: '/estimations?contact_status=pending'
       },
       {
@@ -132,8 +132,8 @@ const kpiCards = computed<KpiCardItem[]>(() => {
         label: 'Halo Kencana & Follow-Up',
         value: (props.counts.estimations_inbound_cs ?? 0) + (props.counts.estimations_follow_up ?? 0),
         icon: 'pi pi-phone',
-        iconColorClass: 'text-blue-600 dark:text-blue-400',
-        subtext: `${props.counts.estimations_inbound_cs ?? 0} dialihkan, ${props.counts.estimations_follow_up ?? 0} follow-up`,
+        iconWrapClass: 'bg-red-50/80 dark:bg-red-950/40 text-[#C8102E] dark:text-red-400 border-red-200/60 dark:border-red-800/40',
+        subtext: `${props.counts.estimations_inbound_cs ?? 0} dialihkan · ${props.counts.estimations_follow_up ?? 0} follow-up`,
         to: '/estimations?contact_status=follow_up'
       },
       {
@@ -141,16 +141,16 @@ const kpiCards = computed<KpiCardItem[]>(() => {
         label: 'Closing Order (SP)',
         value: (props.counts.estimations_order ?? 0) + (props.counts.estimations_completed ?? 0),
         icon: 'pi pi-shopping-cart',
-        iconColorClass: 'text-emerald-600 dark:text-emerald-400',
-        tagValue: `${props.counts.estimations_order ?? 0} SP`,
-        tagSeverity: 'success',
+        iconWrapClass: 'bg-emerald-50/80 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-400 border-emerald-200/60 dark:border-emerald-800/40',
         subtext: `${props.counts.estimations_completed ?? 0} selesai deal`,
+        metaRight: `${props.counts.estimations_order ?? 0} SP`,
+        metaClass: 'text-emerald-700 dark:text-emerald-400',
         to: '/estimations?contact_status=order'
       }
     ]
   }
 
-  const list: KpiCardItem[] = []
+  const list: KpiItem[] = []
 
   if (props.hasPermission('products.view')) {
     list.push({
@@ -158,10 +158,10 @@ const kpiCards = computed<KpiCardItem[]>(() => {
       label: 'Produk SNI',
       value: props.counts.products,
       icon: 'pi pi-box',
-      iconColorClass: 'text-blue-600 dark:text-blue-400',
-      tagValue: 'Katalog',
-      tagSeverity: 'info',
+      iconWrapClass: 'bg-sky-50/80 dark:bg-sky-950/40 text-sky-700 dark:text-sky-400 border-sky-200/60 dark:border-sky-800/40',
       subtext: 'Tampil di website publik',
+      metaRight: 'Katalog',
+      metaClass: 'text-sky-700 dark:text-sky-400',
       to: '/products'
     })
   }
@@ -172,52 +172,11 @@ const kpiCards = computed<KpiCardItem[]>(() => {
       label: 'Artikel Edukasi',
       value: props.counts.articles,
       icon: 'pi pi-file-edit',
-      iconColorClass: 'text-emerald-600 dark:text-emerald-400',
-      tagValue: `${props.counts.articles_published} Live`,
-      tagSeverity: 'success',
+      iconWrapClass: 'bg-emerald-50/80 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-400 border-emerald-200/60 dark:border-emerald-800/40',
       subtext: `${props.counts.articles_draft} draft tersimpan`,
+      metaRight: `${props.counts.articles_published} Live`,
+      metaClass: 'text-emerald-700 dark:text-emerald-400',
       to: '/posts'
-    })
-  }
-
-  if (props.hasPermission('careers.view')) {
-    list.push({
-      key: 'jobs',
-      label: 'Lowongan Karir',
-      value: props.counts.jobs,
-      icon: 'pi pi-briefcase',
-      iconColorClass: 'text-amber-600 dark:text-amber-400',
-      tagValue: `${props.counts.jobs_active} Aktif`,
-      tagSeverity: 'warn',
-      subtext: `${props.counts.applications} total pelamar`,
-      to: '/careers'
-    })
-  }
-
-  if (props.hasPermission('branches.view') || props.isSuperAdmin) {
-    list.push({
-      key: 'branches',
-      label: 'Jaringan Cabang',
-      value: props.counts.branches,
-      icon: 'pi pi-map-marker',
-      iconColorClass: 'text-slate-600 dark:text-slate-300',
-      subtext: 'Distribusi nasional',
-      to: '/branches'
-    })
-  }
-
-  if (props.hasPermission('seo.analyze')) {
-    list.push({
-      key: 'seo',
-      label: 'Rata-rata Skor SEO',
-      value: props.counts.seo_avg,
-      suffix: '/ 100',
-      icon: 'pi pi-chart-bar',
-      iconColorClass: 'text-[#E30613] dark:text-red-400',
-      tagValue: props.counts.seo_avg >= 76 ? 'Optimal' : 'Perlu Audit',
-      tagSeverity: props.counts.seo_avg >= 76 ? 'success' : 'warn',
-      subtext: 'Kencana SEO Engine',
-      to: '/seo-audit'
     })
   }
 
@@ -227,8 +186,10 @@ const kpiCards = computed<KpiCardItem[]>(() => {
       label: 'Estimasi & Leads',
       value: props.counts.estimations,
       icon: 'pi pi-calculator',
-      iconColorClass: 'text-cyan-600 dark:text-cyan-400',
+      iconWrapClass: 'bg-red-50/80 dark:bg-red-950/40 text-[#C8102E] dark:text-red-400 border-red-200/60 dark:border-red-800/40',
       subtext: 'Simulasi kalkulator proyek',
+      metaRight: 'Prospek',
+      metaClass: 'text-[#C8102E] dark:text-red-400',
       to: '/estimations'
     })
   }
@@ -239,11 +200,63 @@ const kpiCards = computed<KpiCardItem[]>(() => {
       label: 'Berkas Pelamar',
       value: props.counts.applications,
       icon: 'pi pi-id-card',
-      iconColorClass: 'text-emerald-600 dark:text-emerald-400',
-      tagValue: `+${props.counts.applications_recent}`,
-      tagSeverity: 'success',
+      iconWrapClass: 'bg-amber-50/80 dark:bg-amber-950/40 text-amber-700 dark:text-amber-400 border-amber-200/60 dark:border-amber-800/40',
       subtext: 'Pelamar baru bulan ini',
+      metaRight: `+${props.counts.applications_recent}`,
+      metaClass: 'text-amber-700 dark:text-amber-400',
+      to: '/careers?tab=applicants'
+    })
+  }
+
+  return list
+})
+
+const secondaryItems = computed<KpiItem[]>(() => {
+  if (props.isHR || props.isTelemarketing) return []
+
+  const list: KpiItem[] = []
+
+  if (props.hasPermission('seo.analyze')) {
+    const isOptimal = props.counts.seo_avg >= 76
+    list.push({
+      key: 'seo',
+      label: 'Skor SEO Rata-rata',
+      value: props.counts.seo_avg,
+      suffix: '/ 100',
+      icon: 'pi pi-chart-bar',
+      iconWrapClass: 'bg-emerald-50/70 dark:bg-emerald-950/30 text-emerald-700 dark:text-emerald-400 border-emerald-200/50 dark:border-emerald-800/40',
+      subtext: isOptimal ? 'Optimal' : 'Perlu Audit',
+      metaClass: isOptimal ? 'text-emerald-700 dark:text-emerald-400' : 'text-amber-700 dark:text-amber-400',
+      dotClass: isOptimal ? 'bg-emerald-500' : 'bg-amber-500',
+      to: '/seo-audit'
+    })
+  }
+
+  if (props.hasPermission('careers.view')) {
+    list.push({
+      key: 'jobs',
+      label: 'Lowongan Karir',
+      value: props.counts.jobs,
+      icon: 'pi pi-briefcase',
+      iconWrapClass: 'bg-amber-50/70 dark:bg-amber-950/30 text-amber-700 dark:text-amber-400 border-amber-200/50 dark:border-amber-800/40',
+      subtext: `${props.counts.jobs_active} aktif`,
+      metaClass: 'text-amber-700 dark:text-amber-400',
+      dotClass: 'bg-amber-500',
       to: '/careers'
+    })
+  }
+
+  if (props.hasPermission('branches.view') || props.isSuperAdmin) {
+    list.push({
+      key: 'branches',
+      label: 'Jaringan Cabang',
+      value: props.counts.branches,
+      icon: 'pi pi-map-marker',
+      iconWrapClass: 'bg-red-50/70 dark:bg-red-950/30 text-[#C8102E] dark:text-red-400 border-red-200/50 dark:border-red-800/40',
+      subtext: 'Lokasi nasional',
+      metaClass: 'text-slate-500 dark:text-slate-400',
+      dotClass: 'bg-[#C8102E]',
+      to: '/branches'
     })
   }
 
@@ -253,8 +266,10 @@ const kpiCards = computed<KpiCardItem[]>(() => {
       label: 'Pengguna & Member',
       value: props.counts.users,
       icon: 'pi pi-users',
-      iconColorClass: 'text-slate-600 dark:text-slate-300',
-      subtext: 'Akun & staf RBAC aktif',
+      iconWrapClass: 'bg-sky-50/70 dark:bg-sky-950/30 text-sky-700 dark:text-sky-400 border-sky-200/50 dark:border-sky-800/40',
+      subtext: 'Akun terdaftar',
+      metaClass: 'text-slate-500 dark:text-slate-400',
+      dotClass: 'bg-sky-600',
       to: '/users'
     })
   }
@@ -264,41 +279,82 @@ const kpiCards = computed<KpiCardItem[]>(() => {
 </script>
 
 <template>
-  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-    <Card
-      v-for="item in kpiCards"
-      :key="item.key"
-      class="h-full cursor-pointer transition-colors hover:border-slate-300 dark:hover:border-slate-700"
-      @click="router.push(item.to)"
-    >
-      <template #content>
-        <div class="flex flex-col justify-between h-full gap-3">
-          <div class="flex items-start justify-between gap-2">
-            <div>
-              <span class="block text-xs font-medium text-slate-500 dark:text-slate-400 mb-1.5">
+  <div class="space-y-3">
+    <!-- 4 Primary KPI Cards -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <Card
+        v-for="item in primaryCards"
+        :key="item.key"
+        class="h-full cursor-pointer transition-all hover:border-slate-300 dark:hover:border-slate-700"
+        @click="router.push(item.to)"
+      >
+        <template #content>
+          <div class="flex flex-col justify-between h-full gap-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-medium text-slate-500 dark:text-slate-400">
                 {{ item.label }}
               </span>
-              <div class="text-2xl font-semibold text-slate-900 dark:text-white tabular-nums tracking-tight">
-                {{ typeof item.value === 'number' ? item.value.toLocaleString('id-ID') : item.value }}
-                <span v-if="item.suffix" class="text-xs font-normal text-slate-400 ml-0.5">{{ item.suffix }}</span>
+              <div
+                class="w-8 h-8 rounded-md border flex items-center justify-center shrink-0"
+                :class="item.iconWrapClass"
+              >
+                <i :class="item.icon" class="text-xs" />
               </div>
             </div>
-            <div class="w-9 h-9 rounded-md bg-slate-100 dark:bg-slate-800 flex items-center justify-center shrink-0">
-              <i :class="[item.icon, item.iconColorClass]" class="text-base" />
+
+            <div class="text-2xl font-semibold text-slate-900 dark:text-white tabular-nums tracking-tight">
+              {{ typeof item.value === 'number' ? item.value.toLocaleString('id-ID') : item.value }}
+              <span v-if="item.suffix" class="text-xs font-normal text-slate-400 ml-0.5">{{ item.suffix }}</span>
+            </div>
+
+            <div class="flex items-center justify-between gap-2 pt-2 border-t border-slate-100 dark:border-slate-800 text-[11px]">
+              <span class="text-slate-500 dark:text-slate-400 truncate">{{ item.subtext }}</span>
+              <span
+                v-if="item.metaRight"
+                class="font-medium tabular-nums shrink-0"
+                :class="item.metaClass || 'text-slate-600 dark:text-slate-300'"
+              >
+                {{ item.metaRight }}
+              </span>
             </div>
           </div>
+        </template>
+      </Card>
+    </div>
 
-          <div class="flex items-center justify-between gap-2 pt-2.5 border-t border-slate-100 dark:border-slate-800 text-xs min-h-[28px]">
-            <span class="text-slate-500 dark:text-slate-400 truncate">{{ item.subtext }}</span>
-            <Tag
-              v-if="item.tagValue"
-              :value="item.tagValue"
-              :severity="item.tagSeverity"
-              class="!text-[10px] !py-0.5 !px-1.5 shrink-0"
-            />
+    <!-- Clean Inline Secondary Metrics Strip -->
+    <div
+      v-if="secondaryItems.length > 0"
+      class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg grid grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-slate-100 dark:divide-slate-800"
+    >
+      <div
+        v-for="item in secondaryItems"
+        :key="item.key"
+        @click="router.push(item.to)"
+        class="px-4 py-3 flex items-center justify-between gap-3 cursor-pointer hover:bg-slate-50/70 dark:hover:bg-slate-800/40 transition-colors"
+      >
+        <div class="min-w-0">
+          <div class="flex items-center gap-1.5">
+            <span v-if="item.dotClass" class="w-1.5 h-1.5 rounded-full shrink-0" :class="item.dotClass" />
+            <span class="text-[11px] font-medium text-slate-500 dark:text-slate-400 truncate">{{ item.label }}</span>
+          </div>
+          <div class="flex items-baseline gap-1.5 mt-0.5">
+            <span class="text-base font-semibold text-slate-900 dark:text-white tabular-nums">
+              {{ typeof item.value === 'number' ? item.value.toLocaleString('id-ID') : item.value }}
+            </span>
+            <span v-if="item.suffix" class="text-[11px] text-slate-400">{{ item.suffix }}</span>
+            <span class="text-[11px] truncate font-medium" :class="item.metaClass || 'text-slate-400'">
+              &middot; {{ item.subtext }}
+            </span>
           </div>
         </div>
-      </template>
-    </Card>
+        <div
+          class="w-7 h-7 rounded-md border flex items-center justify-center shrink-0"
+          :class="item.iconWrapClass"
+        >
+          <i :class="item.icon" class="text-[11px]" />
+        </div>
+      </div>
+    </div>
   </div>
 </template>

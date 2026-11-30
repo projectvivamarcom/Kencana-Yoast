@@ -115,9 +115,9 @@ async function handleDownloadCsv() {
             <span class="text-[11px] font-semibold uppercase tracking-wider text-[#203B5B] dark:text-slate-300">
               Pratinjau Hasil Survei
             </span>
-            <span v-if="eventCode" class="text-xs font-mono font-bold text-[#64748B]">{{ eventCode }}</span>
+            <span v-if="eventCode" class="text-xs font-mono font-semibold text-[#64748B]">{{ eventCode }}</span>
           </div>
-          <h2 class="text-base font-bold text-[#263445] dark:text-white mt-0.5">
+          <h2 class="text-base font-semibold text-[#263445] dark:text-white mt-0.5">
             {{ eventName || eventData?.name || 'Data Responden Survei Event' }}
           </h2>
           <p v-if="eventData" class="text-xs text-[#64748B] mt-0.5">

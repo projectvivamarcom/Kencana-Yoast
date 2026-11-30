@@ -361,7 +361,7 @@ onMounted(() => {
             <tr v-for="evt in events" :key="evt.id" class="hover:bg-[#F3F5F7]/70 dark:hover:bg-slate-800/40 transition-colors">
               <td class="py-3.5 px-4">
                 <div class="flex items-center gap-1.5 flex-wrap">
-                  <span class="font-mono font-bold text-[#203B5B] dark:text-slate-200">{{ evt.code }}</span>
+                  <span class="font-mono font-semibold text-[#203B5B] dark:text-slate-200">{{ evt.code }}</span>
                   <CorpStatusBadge
                     v-if="evt.portfolio !== 'operational'"
                     :label="evt.portfolio === 'demo' ? 'DEMO' : 'UAT'"
@@ -484,7 +484,7 @@ onMounted(() => {
         <div class="flex items-start justify-between pb-3 border-b border-[#E0E5EB] dark:border-slate-800">
           <div>
             <span class="text-[11px] font-semibold uppercase tracking-wider text-[#64748B]">QR Code &amp; Tautan Survei Peserta</span>
-            <h2 class="text-base font-bold text-[#263445] dark:text-white mt-0.5">{{ selectedEventForDetail.name }}</h2>
+            <h2 class="text-base font-semibold text-[#263445] dark:text-white mt-0.5">{{ selectedEventForDetail.name }}</h2>
             <p class="text-xs text-[#64748B] mt-0.5">
               {{ selectedEventForDetail.code }} &bull; {{ selectedEventForDetail.branch?.name }} &bull; {{ selectedEventForDetail.event_date_formatted }}
             </p>

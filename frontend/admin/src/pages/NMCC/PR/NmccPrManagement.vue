@@ -252,7 +252,7 @@ async function deletePitch(id: number) {
         <button
           v-if="activeTab === 'contacts'"
           @click="openCreateContact"
-          class="flex items-center gap-1.5 px-3.5 py-1.5 bg-red-600 hover:bg-red-700 text-white rounded-lg font-bold text-xs shadow-xs transition-colors cursor-pointer"
+          class="flex items-center gap-1.5 px-3.5 py-1.5 bg-red-600 hover:bg-red-700 text-white rounded-lg font-semibold text-xs shadow-xs transition-colors cursor-pointer"
         >
           <Plus class="w-3.5 h-3.5" />
           <span>Tambah Kontak Media</span>
@@ -260,7 +260,7 @@ async function deletePitch(id: number) {
         <button
           v-else
           @click="openCreatePitch"
-          class="flex items-center gap-1.5 px-3.5 py-1.5 bg-red-600 hover:bg-red-700 text-white rounded-lg font-bold text-xs shadow-xs transition-colors cursor-pointer"
+          class="flex items-center gap-1.5 px-3.5 py-1.5 bg-red-600 hover:bg-red-700 text-white rounded-lg font-semibold text-xs shadow-xs transition-colors cursor-pointer"
         >
           <Plus class="w-3.5 h-3.5" />
           <span>Buat Pitch Publikasi</span>
@@ -279,52 +279,52 @@ async function deletePitch(id: number) {
 
     <!-- SIGNATURE KPI METRIC CARDS (48x48) -->
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-      <div class="p-5 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs flex items-center space-x-4">
-        <div class="w-12 h-12 rounded-xl bg-red-50 dark:bg-red-950/40 text-red-600 flex items-center justify-center shrink-0">
+      <div class="p-5 bg-white dark:bg-slate-900 rounded-lg border border-slate-200/90 dark:border-slate-800 shadow-xs flex items-center space-x-4">
+        <div class="w-12 h-12 rounded-lg bg-red-50 dark:bg-red-950/40 text-red-600 flex items-center justify-center shrink-0">
           <Users class="w-6 h-6" />
         </div>
         <div class="min-w-0 flex-1">
           <p class="text-xs font-semibold uppercase tracking-wider text-slate-500 truncate">Total Kontak Media</p>
-          <h3 class="text-2xl font-extrabold text-slate-900 dark:text-white tabular-nums tracking-tight">
+          <h3 class="text-2xl font-semibold text-slate-900 dark:text-white tabular-nums tracking-tight">
             {{ prStats.totalContacts }}
           </h3>
           <p class="text-[11px] text-slate-500 mt-1">Jurnalis &amp; Redaktur Aktif</p>
         </div>
       </div>
 
-      <div class="p-5 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs flex items-center space-x-4">
-        <div class="w-12 h-12 rounded-xl bg-blue-50 dark:bg-blue-900/30 text-blue-600 flex items-center justify-center shrink-0">
+      <div class="p-5 bg-white dark:bg-slate-900 rounded-lg border border-slate-200/90 dark:border-slate-800 shadow-xs flex items-center space-x-4">
+        <div class="w-12 h-12 rounded-lg bg-blue-50 dark:bg-blue-900/30 text-blue-600 flex items-center justify-center shrink-0">
           <Send class="w-6 h-6" />
         </div>
         <div class="min-w-0 flex-1">
           <p class="text-xs font-semibold uppercase tracking-wider text-slate-500 truncate">Total Pitching</p>
-          <h3 class="text-2xl font-extrabold text-slate-900 dark:text-white tabular-nums tracking-tight">
+          <h3 class="text-2xl font-semibold text-slate-900 dark:text-white tabular-nums tracking-tight">
             {{ prStats.totalPitches }}
           </h3>
           <p class="text-[11px] text-slate-500 mt-1">Distribusi Press Release</p>
         </div>
       </div>
 
-      <div class="p-5 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs flex items-center space-x-4">
-        <div class="w-12 h-12 rounded-xl bg-emerald-50 dark:bg-emerald-950/30 text-emerald-600 flex items-center justify-center shrink-0">
+      <div class="p-5 bg-white dark:bg-slate-900 rounded-lg border border-slate-200/90 dark:border-slate-800 shadow-xs flex items-center space-x-4">
+        <div class="w-12 h-12 rounded-lg bg-emerald-50 dark:bg-emerald-950/30 text-emerald-600 flex items-center justify-center shrink-0">
           <CheckCircle class="w-6 h-6" />
         </div>
         <div class="min-w-0 flex-1">
           <p class="text-xs font-semibold uppercase tracking-wider text-slate-500 truncate">Terbit / Live</p>
-          <h3 class="text-2xl font-extrabold text-emerald-600 dark:text-emerald-400 tabular-nums tracking-tight">
+          <h3 class="text-2xl font-semibold text-emerald-600 dark:text-emerald-400 tabular-nums tracking-tight">
             {{ prStats.publishedPitches }}
           </h3>
           <p class="text-[11px] text-emerald-600 mt-1 font-medium">Artikel Berhasil Live</p>
         </div>
       </div>
 
-      <div class="p-5 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs flex items-center space-x-4">
-        <div class="w-12 h-12 rounded-xl bg-amber-50 dark:bg-amber-900/30 text-amber-600 flex items-center justify-center shrink-0">
+      <div class="p-5 bg-white dark:bg-slate-900 rounded-lg border border-slate-200/90 dark:border-slate-800 shadow-xs flex items-center space-x-4">
+        <div class="w-12 h-12 rounded-lg bg-amber-50 dark:bg-amber-900/30 text-amber-600 flex items-center justify-center shrink-0">
           <Sparkles class="w-6 h-6" />
         </div>
         <div class="min-w-0 flex-1">
           <p class="text-xs font-semibold uppercase tracking-wider text-slate-500 truncate">Media Tier 1</p>
-          <h3 class="text-2xl font-extrabold text-slate-900 dark:text-white tabular-nums tracking-tight">
+          <h3 class="text-2xl font-semibold text-slate-900 dark:text-white tabular-nums tracking-tight">
             {{ prStats.tier1Contacts }}
           </h3>
           <p class="text-[11px] text-slate-500 mt-1">Portal Nasional Ternama</p>
@@ -355,7 +355,7 @@ async function deletePitch(id: number) {
     <!-- TAB 1: MEDIA CONTACTS -->
     <div v-if="activeTab === 'contacts'" class="space-y-4">
       <!-- Filter Bar -->
-      <div class="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs space-y-3">
+      <div class="bg-white dark:bg-slate-900 p-4 rounded-lg border border-slate-200/90 dark:border-slate-800 shadow-xs space-y-3">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div class="relative w-full sm:w-80">
             <Search class="w-4 h-4 text-slate-400 absolute left-3.5 top-3" />
@@ -364,7 +364,7 @@ async function deletePitch(id: number) {
               @keyup.enter="fetchContacts"
               type="text"
               placeholder="Cari nama media, jurnalis, email..."
-              class="w-full pl-9 pr-3.5 py-2 text-xs rounded-xl border border-slate-200 bg-slate-50/50 text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-1 focus:ring-red-600 transition"
+              class="w-full pl-9 pr-3.5 py-2 text-xs rounded-lg border border-slate-200 bg-slate-50/50 text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-1 focus:ring-red-600 transition"
             />
           </div>
           <div class="flex items-center gap-2">
@@ -396,14 +396,14 @@ async function deletePitch(id: number) {
       </div>
 
       <!-- Contacts Table -->
-      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 overflow-hidden shadow-xs">
+      <div class="bg-white dark:bg-slate-900 rounded-lg border border-slate-200/90 dark:border-slate-800 overflow-hidden shadow-xs">
         <div class="p-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
           <div class="flex items-center space-x-3">
             <div class="w-8 h-8 rounded-lg bg-red-50 dark:bg-red-950/40 text-red-600 flex items-center justify-center">
               <Users class="w-4 h-4" />
             </div>
             <div>
-              <h2 class="text-sm font-bold text-slate-900 dark:text-white">Direktori Kontak Media Jurnalis</h2>
+              <h2 class="text-sm font-semibold text-slate-900 dark:text-white">Direktori Kontak Media Jurnalis</h2>
               <p class="text-xs text-slate-500">Database media partner nasional, regional, serta PIC redaksi</p>
             </div>
           </div>
@@ -429,10 +429,10 @@ async function deletePitch(id: number) {
             <tbody class="divide-y divide-neutral-200 dark:divide-neutral-800">
               <tr v-for="item in contacts" :key="item.id" class="hover:bg-neutral-50 dark:hover:bg-neutral-800/40">
                 <td class="px-4 py-3">
-                  <div class="font-bold text-neutral-900 dark:text-white">{{ item.media_name }}</div>
+                  <div class="font-semibold text-neutral-900 dark:text-white">{{ item.media_name }}</div>
                   <span
-                    :class="item.tier === 'Tier 1' ? 'bg-red-100 text-[#E30613] dark:bg-red-950/40' : 'bg-neutral-100 text-neutral-600 dark:bg-neutral-800'"
-                    class="px-2 py-0.5 text-[11px] font-bold rounded-full inline-block mt-0.5"
+                    :class="item.tier === 'Tier 1' ? 'bg-red-100 text-[#C8102E] dark:bg-red-950/40' : 'bg-neutral-100 text-neutral-600 dark:bg-neutral-800'"
+                    class="px-2 py-0.5 text-[11px] font-semibold rounded-full inline-block mt-0.5"
                   >
                     {{ item.tier }}
                   </span>
@@ -449,7 +449,7 @@ async function deletePitch(id: number) {
                     <span>{{ item.phone || item.contact_phone || item.email || item.contact_email || '-' }}</span>
                     <span
                       v-if="(item.phone || item.contact_phone || item.email || item.contact_email)?.includes('****')"
-                      class="inline-flex items-center text-[10px] font-bold text-blue-600 bg-blue-50 dark:bg-blue-950/60 px-1.5 py-0.2 rounded"
+                      class="inline-flex items-center text-[10px] font-semibold text-blue-600 bg-blue-50 dark:bg-blue-950/60 px-1.5 py-0.2 rounded"
                       title="Nomor telepon/email jurnalis diproteksi sesuai UU No. 27/2022 PDP"
                     >
                       <ShieldCheck class="w-2.5 h-2.5 mr-0.5" /> Proteksi PDP
@@ -493,7 +493,7 @@ async function deletePitch(id: number) {
     <!-- TAB 2: PR PITCHES -->
     <div v-else class="space-y-4">
       <!-- Filter Bar -->
-      <div class="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs space-y-3">
+      <div class="bg-white dark:bg-slate-900 p-4 rounded-lg border border-slate-200/90 dark:border-slate-800 shadow-xs space-y-3">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div class="relative w-full sm:w-80">
             <Search class="w-4 h-4 text-slate-400 absolute left-3.5 top-3" />
@@ -502,7 +502,7 @@ async function deletePitch(id: number) {
               @keyup.enter="fetchPitches"
               type="text"
               placeholder="Cari judul press release, topik..."
-              class="w-full pl-9 pr-3.5 py-2 text-xs rounded-xl border border-slate-200 bg-slate-50/50 text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-1 focus:ring-red-600 transition"
+              class="w-full pl-9 pr-3.5 py-2 text-xs rounded-lg border border-slate-200 bg-slate-50/50 text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-1 focus:ring-red-600 transition"
             />
           </div>
           <div class="flex items-center gap-2">
@@ -537,14 +537,14 @@ async function deletePitch(id: number) {
       </div>
 
       <!-- Pitches Table -->
-      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 overflow-hidden shadow-xs">
+      <div class="bg-white dark:bg-slate-900 rounded-lg border border-slate-200/90 dark:border-slate-800 overflow-hidden shadow-xs">
         <div class="p-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
           <div class="flex items-center space-x-3">
             <div class="w-8 h-8 rounded-lg bg-red-50 dark:bg-red-950/40 text-red-600 flex items-center justify-center">
               <Send class="w-4 h-4" />
             </div>
             <div>
-              <h2 class="text-sm font-bold text-slate-900 dark:text-white">Riwayat Pitching &amp; Publikasi</h2>
+              <h2 class="text-sm font-semibold text-slate-900 dark:text-white">Riwayat Pitching &amp; Publikasi</h2>
               <p class="text-xs text-slate-500">Status rilis, approval redaksi, tautan artikel, dan backlink</p>
             </div>
           </div>
@@ -567,9 +567,9 @@ async function deletePitch(id: number) {
             <tbody class="divide-y divide-neutral-200 dark:divide-neutral-800">
               <tr v-for="item in pitches" :key="item.id" class="hover:bg-neutral-50 dark:hover:bg-neutral-800/40">
                 <td class="px-4 py-3">
-                  <div class="font-bold text-neutral-900 dark:text-white">{{ item.pitch_title }}</div>
+                  <div class="font-semibold text-neutral-900 dark:text-white">{{ item.pitch_title }}</div>
                   <div class="text-xs text-neutral-500">{{ item.press_release_topic }}</div>
-                  <div v-if="item.campaign" class="text-[11px] font-semibold text-[#E30613] mt-0.5">
+                  <div v-if="item.campaign" class="text-[11px] font-semibold text-[#C8102E] mt-0.5">
                     Campaign: {{ item.campaign.name }}
                   </div>
                 </td>
@@ -593,7 +593,7 @@ async function deletePitch(id: number) {
                 </td>
                 <td class="px-4 py-3">
                   <div v-if="item.published_url">
-                    <a :href="item.published_url" target="_blank" class="text-xs text-[#E30613] hover:underline flex items-center gap-1 font-medium">
+                    <a :href="item.published_url" target="_blank" class="text-xs text-[#C8102E] hover:underline flex items-center gap-1 font-medium">
                       Buka Berita
                       <ExternalLink class="w-3.5 h-3.5" />
                     </a>
@@ -631,8 +631,8 @@ async function deletePitch(id: number) {
       <div class="bg-white dark:bg-slate-900 rounded-lg max-w-lg w-full p-6 space-y-4 border border-slate-200 dark:border-slate-800 shadow-xl">
         <div class="flex justify-between items-center border-b pb-3 border-slate-100 dark:border-slate-800">
           <div>
-            <span class="text-xs font-semibold text-[#E30613] uppercase tracking-wider">Media Contact Book</span>
-            <h2 class="text-base font-bold text-slate-900 dark:text-white">
+            <span class="text-xs font-semibold text-[#C8102E] uppercase tracking-wider">Media Contact Book</span>
+            <h2 class="text-base font-semibold text-slate-900 dark:text-white">
               {{ isEditingContact ? 'Edit Kontak Media' : 'Tambah Kontak Media Partner' }}
             </h2>
           </div>
@@ -694,7 +694,7 @@ async function deletePitch(id: number) {
             <button type="button" @click="showContactModal = false" class="px-4 py-2 text-xs font-medium bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 rounded-lg cursor-pointer">
               Batal
             </button>
-            <button type="submit" :disabled="savingContact" class="px-5 py-2 text-xs font-medium bg-[#E30613] hover:bg-red-700 text-white rounded-lg disabled:opacity-50 cursor-pointer shadow-2xs">
+            <button type="submit" :disabled="savingContact" class="px-5 py-2 text-xs font-medium bg-[#C8102E] hover:bg-red-700 text-white rounded-lg disabled:opacity-50 cursor-pointer shadow-2xs">
               {{ savingContact ? 'Menyimpan...' : 'Simpan Kontak' }}
             </button>
           </div>
@@ -707,8 +707,8 @@ async function deletePitch(id: number) {
       <div class="bg-white dark:bg-slate-900 rounded-lg max-w-lg w-full p-6 space-y-4 border border-slate-200 dark:border-slate-800 shadow-xl">
         <div class="flex justify-between items-center border-b pb-3 border-slate-100 dark:border-slate-800">
           <div>
-            <span class="text-xs font-semibold text-[#E30613] uppercase tracking-wider">Press Release &amp; Pitching</span>
-            <h2 class="text-base font-bold text-slate-900 dark:text-white">
+            <span class="text-xs font-semibold text-[#C8102E] uppercase tracking-wider">Press Release &amp; Pitching</span>
+            <h2 class="text-base font-semibold text-slate-900 dark:text-white">
               {{ isEditingPitch ? 'Edit Pitching Press Release' : 'Buat Pitching Baru' }}
             </h2>
           </div>
@@ -758,7 +758,7 @@ async function deletePitch(id: number) {
               <input v-model="pitchForm.published_url" type="url" placeholder="https://www.media.com/berita-kencana" class="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white" />
             </div>
             <div class="col-span-2 flex items-center gap-2">
-              <input v-model="pitchForm.has_backlink" type="checkbox" id="backlinkCheck" class="rounded border-slate-300 text-[#E30613]" />
+              <input v-model="pitchForm.has_backlink" type="checkbox" id="backlinkCheck" class="rounded border-slate-300 text-[#C8102E]" />
               <label for="backlinkCheck" class="text-xs font-semibold text-slate-700 dark:text-slate-300">Artikel Memuat Backlink ke Website Resmi Kencana</label>
             </div>
           </div>
@@ -767,7 +767,7 @@ async function deletePitch(id: number) {
             <button type="button" @click="showPitchModal = false" class="px-4 py-2 text-xs font-medium bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 rounded-lg cursor-pointer">
               Batal
             </button>
-            <button type="submit" :disabled="savingPitch" class="px-5 py-2 text-xs font-medium bg-[#E30613] hover:bg-red-700 text-white rounded-lg disabled:opacity-50 cursor-pointer shadow-2xs">
+            <button type="submit" :disabled="savingPitch" class="px-5 py-2 text-xs font-medium bg-[#C8102E] hover:bg-red-700 text-white rounded-lg disabled:opacity-50 cursor-pointer shadow-2xs">
               {{ savingPitch ? 'Menyimpan...' : 'Simpan Pitch' }}
             </button>
           </div>

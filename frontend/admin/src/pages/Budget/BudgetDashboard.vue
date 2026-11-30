@@ -274,28 +274,28 @@ function getSerapanSeverity(rate: number): 'danger' | 'warn' | 'success' | 'seco
   return 'secondary'
 }
 
-// ── Palette Warna Elegan & Tenang (Modern Executive) ──
+// ── Palette Warna Corporate (Monochrome Slate + Crimson) ──
 const categoryColors = [
-  '#e11d48',
-  '#38bdf8',
-  '#94a3b8',
-  '#818cf8',
-  '#34d399'
+  '#C8102E',
+  '#1E293B',
+  '#64748B',
+  '#475569',
+  '#94A3B8'
 ]
 
 const subdivisionColors = [
-  '#e11d48',
-  '#38bdf8',
-  '#818cf8',
-  '#34d399',
-  '#fbbf24',
-  '#a78bfa',
-  '#f472b6',
-  '#2dd4bf',
-  '#fb923c',
-  '#94a3b8',
-  '#60a5fa',
-  '#c084fc'
+  '#C8102E',
+  '#1E293B',
+  '#334155',
+  '#475569',
+  '#64748B',
+  '#94A3B8',
+  '#CBD5E1',
+  '#881337',
+  '#0F766E',
+  '#B45309',
+  '#52525B',
+  '#71717A'
 ]
 
 const rawSubdivisions = computed(() => {
@@ -1010,8 +1010,8 @@ async function exportDashboardToExcel() {
                   {{ formatCompact(dashboardData?.kpis.budget_annual) }}
                 </div>
               </div>
-              <div class="w-9 h-9 rounded-md bg-slate-100 dark:bg-slate-800 flex items-center justify-center shrink-0">
-                <i class="pi pi-wallet text-[#E30613]" />
+              <div class="w-9 h-9 rounded-md bg-slate-100 dark:bg-slate-800 border border-slate-200/70 dark:border-slate-700/60 flex items-center justify-center shrink-0">
+                <i class="pi pi-wallet text-slate-600 dark:text-slate-300 text-sm" />
               </div>
             </div>
             <div class="pt-2 border-t border-slate-100 dark:border-slate-800 text-xs text-slate-500 tabular-nums">
@@ -1029,12 +1029,12 @@ async function exportDashboardToExcel() {
                 <span class="block text-xs font-medium text-slate-500 dark:text-slate-400 mb-1">
                   Realisasi ({{ selectedBasis === 'invoice' ? 'Akrual' : 'Kas' }})
                 </span>
-                <div class="text-2xl font-semibold text-emerald-600 dark:text-emerald-400 tabular-nums" :title="formatCurrency(dashboardData?.kpis.realization)">
+                <div class="text-2xl font-semibold text-slate-900 dark:text-white tabular-nums" :title="formatCurrency(dashboardData?.kpis.realization)">
                   {{ formatCompact(dashboardData?.kpis.realization) }}
                 </div>
               </div>
-              <div class="w-9 h-9 rounded-md bg-slate-100 dark:bg-slate-800 flex items-center justify-center shrink-0">
-                <i class="pi pi-check-circle text-emerald-600" />
+              <div class="w-9 h-9 rounded-md bg-slate-100 dark:bg-slate-800 border border-slate-200/70 dark:border-slate-700/60 flex items-center justify-center shrink-0">
+                <i class="pi pi-check-circle text-slate-600 dark:text-slate-300 text-sm" />
               </div>
             </div>
             <div class="pt-2 border-t border-slate-100 dark:border-slate-800 text-xs text-slate-500 tabular-nums">
@@ -1061,8 +1061,8 @@ async function exportDashboardToExcel() {
                   />
                 </div>
               </div>
-              <div class="w-9 h-9 rounded-md bg-slate-100 dark:bg-slate-800 flex items-center justify-center shrink-0">
-                <i class="pi pi-chart-line text-blue-600" />
+              <div class="w-9 h-9 rounded-md bg-slate-100 dark:bg-slate-800 border border-slate-200/70 dark:border-slate-700/60 flex items-center justify-center shrink-0">
+                <i class="pi pi-chart-line text-slate-600 dark:text-slate-300 text-sm" />
               </div>
             </div>
             <div class="pt-2 border-t border-slate-100 dark:border-slate-800">
@@ -1080,14 +1080,14 @@ async function exportDashboardToExcel() {
                 <span class="block text-xs font-medium text-slate-500 dark:text-slate-400 mb-1">Sisa Budget</span>
                 <div
                   class="text-2xl font-semibold tabular-nums"
-                  :class="(dashboardData?.kpis.remaining_budget ?? 0) < 0 ? 'text-red-600 dark:text-red-400' : 'text-slate-900 dark:text-white'"
+                  :class="(dashboardData?.kpis.remaining_budget ?? 0) < 0 ? 'text-[#C8102E] dark:text-red-400' : 'text-slate-900 dark:text-white'"
                   :title="formatCurrency(dashboardData?.kpis.remaining_budget)"
                 >
                   {{ formatCompact(dashboardData?.kpis.remaining_budget) }}
                 </div>
               </div>
-              <div class="w-9 h-9 rounded-md bg-slate-100 dark:bg-slate-800 flex items-center justify-center shrink-0">
-                <i class="pi pi-chart-pie text-slate-600 dark:text-slate-300" />
+              <div class="w-9 h-9 rounded-md bg-slate-100 dark:bg-slate-800 border border-slate-200/70 dark:border-slate-700/60 flex items-center justify-center shrink-0">
+                <i class="pi pi-chart-pie text-slate-600 dark:text-slate-300 text-sm" />
               </div>
             </div>
             <div class="pt-2 border-t border-slate-100 dark:border-slate-800 text-xs text-slate-500 tabular-nums">
@@ -1105,14 +1105,14 @@ async function exportDashboardToExcel() {
                 <span class="block text-xs font-medium text-slate-500 dark:text-slate-400 mb-1">Varian vs Rencana</span>
                 <div
                   class="text-2xl font-semibold tabular-nums"
-                  :class="(dashboardData?.kpis.variance_vs_plan ?? 0) > 0 ? 'text-amber-600 dark:text-amber-400' : 'text-slate-900 dark:text-white'"
+                  :class="(dashboardData?.kpis.variance_vs_plan ?? 0) > 0 ? 'text-amber-700 dark:text-amber-400' : 'text-slate-900 dark:text-white'"
                   :title="formatCurrency(dashboardData?.kpis.variance_vs_plan)"
                 >
                   {{ (dashboardData?.kpis.variance_vs_plan ?? 0) > 0 ? '+' : '' }}{{ formatCompact(dashboardData?.kpis.variance_vs_plan) }}
                 </div>
               </div>
-              <div class="w-9 h-9 rounded-md bg-slate-100 dark:bg-slate-800 flex items-center justify-center shrink-0">
-                <i class="pi pi-sliders-h text-amber-600" />
+              <div class="w-9 h-9 rounded-md bg-slate-100 dark:bg-slate-800 border border-slate-200/70 dark:border-slate-700/60 flex items-center justify-center shrink-0">
+                <i class="pi pi-sliders-h text-slate-600 dark:text-slate-300 text-sm" />
               </div>
             </div>
             <div class="pt-2 border-t border-slate-100 dark:border-slate-800 text-xs text-slate-500 tabular-nums">
@@ -1128,12 +1128,12 @@ async function exportDashboardToExcel() {
             <div class="flex items-start justify-between gap-2">
               <div class="min-w-0">
                 <span class="block text-xs font-medium text-slate-500 dark:text-slate-400 mb-1">Outstanding Tagihan</span>
-                <div class="text-2xl font-semibold text-[#E30613] dark:text-red-400 tabular-nums" :title="formatCurrency(dashboardData?.kpis.outstanding_invoice)">
+                <div class="text-2xl font-semibold text-[#C8102E] dark:text-red-400 tabular-nums" :title="formatCurrency(dashboardData?.kpis.outstanding_invoice)">
                   {{ formatCompact(dashboardData?.kpis.outstanding_invoice) }}
                 </div>
               </div>
-              <div class="w-9 h-9 rounded-md bg-slate-100 dark:bg-slate-800 flex items-center justify-center shrink-0">
-                <i class="pi pi-file-check text-[#E30613]" />
+              <div class="w-9 h-9 rounded-md bg-slate-100 dark:bg-slate-800 border border-slate-200/70 dark:border-slate-700/60 flex items-center justify-center shrink-0">
+                <i class="pi pi-file-check text-slate-600 dark:text-slate-300 text-sm" />
               </div>
             </div>
             <div class="pt-2 border-t border-slate-100 dark:border-slate-800 text-xs text-slate-500 tabular-nums">
@@ -1187,7 +1187,7 @@ async function exportDashboardToExcel() {
 
           <Tag
             :value="`Basis: ${selectedBasis === 'invoice' ? 'Akrual (Invoice)' : 'Kas (Pembayaran)'}`"
-            severity="success"
+            severity="secondary"
             class="!text-[11px] shrink-0 self-start lg:self-auto"
           />
         </div>
@@ -1267,7 +1267,7 @@ async function exportDashboardToExcel() {
               </div>
               <div class="flex justify-between text-slate-500 dark:text-slate-400">
                 <span>Realisasi:</span>
-                <span class="font-medium text-emerald-600 dark:text-emerald-400 tabular-nums">{{ formatCompact(qData.actual) }}</span>
+                <span class="font-medium text-slate-900 dark:text-white tabular-nums">{{ formatCompact(qData.actual) }}</span>
               </div>
             </div>
             <ProgressBar
@@ -1297,7 +1297,7 @@ async function exportDashboardToExcel() {
                 Rencana
               </span>
               <span class="flex items-center gap-1.5 text-slate-500">
-                <span class="w-3 h-3 rounded bg-[#E30613] inline-block"></span>
+                <span class="w-3 h-3 rounded bg-[#C8102E] inline-block"></span>
                 Realisasi
               </span>
             </div>
@@ -1322,7 +1322,7 @@ async function exportDashboardToExcel() {
                   :style="{ height: `${Math.max(((dashboardData?.charts.monthly_plan[idx] || 0) / maxMonthlyVal) * 100, 4)}%` }"
                 ></div>
                 <div
-                  class="w-1/2 bg-[#E30613] rounded-t transition-all duration-300 group-hover:bg-[#C90510]"
+                  class="w-1/2 bg-[#C8102E] rounded-t transition-all duration-300 group-hover:bg-[#A80D26]"
                   :style="{ height: `${Math.max(((dashboardData?.charts.monthly_actual[idx] || 0) / maxMonthlyVal) * 100, (dashboardData?.charts.monthly_actual[idx] || 0) > 0 ? 6 : 0)}%` }"
                 ></div>
               </div>
@@ -1427,15 +1427,15 @@ async function exportDashboardToExcel() {
                         :is="expandedCategories[cat.category_id] ? ChevronDown : ChevronRight"
                         class="w-4 h-4 text-slate-400"
                       />
-                      <Tag :value="cat.category_id" severity="danger" class="!text-[10px]" />
+                      <Tag :value="cat.category_id" severity="contrast" class="!text-[10px]" />
                       <span>{{ cat.category_name }}</span>
                       <span class="text-xs font-normal text-slate-400">({{ cat.subcategories.length }} Sub)</span>
                     </div>
                   </td>
                   <td class="py-3 px-4 text-slate-400">-</td>
                   <td class="py-3 px-4 text-right tabular-nums">{{ formatCurrency(cat.budget_approved) }}</td>
-                  <td class="py-3 px-4 text-right text-emerald-600 dark:text-emerald-400 tabular-nums">{{ formatCurrency(cat.realization) }}</td>
-                  <td class="py-3 px-4 text-right tabular-nums" :class="cat.remaining < 0 ? 'text-red-600' : ''">{{ formatCurrency(cat.remaining) }}</td>
+                  <td class="py-3 px-4 text-right text-slate-900 dark:text-white tabular-nums">{{ formatCurrency(cat.realization) }}</td>
+                  <td class="py-3 px-4 text-right tabular-nums" :class="cat.remaining < 0 ? 'text-[#C8102E]' : ''">{{ formatCurrency(cat.remaining) }}</td>
                   <td class="py-3 px-4 text-center">
                     <Tag :value="`${cat.absorption_rate}%`" :severity="getSerapanSeverity(cat.absorption_rate)" class="!text-[10px]" />
                   </td>
@@ -1460,8 +1460,8 @@ async function exportDashboardToExcel() {
                       </td>
                       <td class="py-2.5 px-4 text-slate-400">-</td>
                       <td class="py-2.5 px-4 text-right tabular-nums">{{ formatCurrency(sub.budget_approved) }}</td>
-                      <td class="py-2.5 px-4 text-right text-emerald-600 dark:text-emerald-400 tabular-nums">{{ formatCurrency(sub.realization) }}</td>
-                      <td class="py-2.5 px-4 text-right tabular-nums" :class="sub.remaining < 0 ? 'text-red-600' : ''">{{ formatCurrency(sub.remaining) }}</td>
+                      <td class="py-2.5 px-4 text-right text-slate-800 dark:text-slate-200 tabular-nums">{{ formatCurrency(sub.realization) }}</td>
+                      <td class="py-2.5 px-4 text-right tabular-nums" :class="sub.remaining < 0 ? 'text-[#C8102E]' : ''">{{ formatCurrency(sub.remaining) }}</td>
                       <td class="py-2.5 px-4 text-center">
                         <Tag :value="`${sub.absorption_rate}%`" :severity="getSerapanSeverity(sub.absorption_rate)" class="!text-[10px]" />
                       </td>
@@ -1488,8 +1488,8 @@ async function exportDashboardToExcel() {
                         </td>
                         <td class="py-2 px-4 font-medium">{{ prg.pic || '-' }}</td>
                         <td class="py-2 px-4 text-right tabular-nums">{{ formatCurrency(prg.budget_approved) }}</td>
-                        <td class="py-2 px-4 text-right text-emerald-600 dark:text-emerald-400 tabular-nums">{{ formatCurrency(prg.realization) }}</td>
-                        <td class="py-2 px-4 text-right tabular-nums" :class="prg.remaining < 0 ? 'text-red-600 font-medium' : ''">{{ formatCurrency(prg.remaining) }}</td>
+                        <td class="py-2 px-4 text-right text-slate-700 dark:text-slate-300 tabular-nums">{{ formatCurrency(prg.realization) }}</td>
+                        <td class="py-2 px-4 text-right tabular-nums" :class="prg.remaining < 0 ? 'text-[#C8102E] font-medium' : ''">{{ formatCurrency(prg.remaining) }}</td>
                         <td class="py-2 px-4 text-center">
                           <Tag :value="`${prg.absorption_rate}%`" :severity="getSerapanSeverity(prg.absorption_rate)" class="!text-[10px]" />
                         </td>
@@ -1540,25 +1540,25 @@ async function exportDashboardToExcel() {
             <Card>
               <template #content>
                 <div class="text-[11px] text-slate-500">Nominal Disetujui</div>
-                <div class="text-sm font-semibold text-sky-600 dark:text-sky-400 mt-0.5 tabular-nums">{{ formatCurrency(programDetailTotals.approved) }}</div>
+                <div class="text-sm font-semibold text-slate-900 dark:text-white mt-0.5 tabular-nums">{{ formatCurrency(programDetailTotals.approved) }}</div>
               </template>
             </Card>
             <Card>
               <template #content>
                 <div class="text-[11px] text-slate-500">Nominal Terbayar</div>
-                <div class="text-sm font-semibold text-emerald-600 dark:text-emerald-400 mt-0.5 tabular-nums">{{ formatCurrency(programDetailTotals.payable) }}</div>
+                <div class="text-sm font-semibold text-slate-900 dark:text-white mt-0.5 tabular-nums">{{ formatCurrency(programDetailTotals.payable) }}</div>
               </template>
             </Card>
             <Card>
               <template #content>
                 <div class="text-[11px] text-slate-500">Sudah Dibayar</div>
-                <div class="text-sm font-semibold text-amber-600 dark:text-amber-400 mt-0.5 tabular-nums">{{ formatCurrency(programDetailTotals.paid) }}</div>
+                <div class="text-sm font-semibold text-slate-900 dark:text-white mt-0.5 tabular-nums">{{ formatCurrency(programDetailTotals.paid) }}</div>
               </template>
             </Card>
             <Card class="col-span-2 sm:col-span-1">
               <template #content>
                 <div class="text-[11px] text-slate-500">Sisa Tagihan</div>
-                <div class="text-sm font-semibold text-red-600 dark:text-red-400 mt-0.5 tabular-nums">{{ formatCurrency(programDetailTotals.remaining) }}</div>
+                <div class="text-sm font-semibold mt-0.5 tabular-nums" :class="programDetailTotals.remaining > 0 ? 'text-[#C8102E] dark:text-red-400' : 'text-slate-900 dark:text-white'">{{ formatCurrency(programDetailTotals.remaining) }}</div>
               </template>
             </Card>
           </div>

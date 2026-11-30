@@ -300,7 +300,7 @@ onMounted(() => {
           <span class="text-[11px] font-semibold uppercase tracking-wider text-[#203B5B] dark:text-slate-300">
             {{ isEditMode ? 'Manajemen Event' : 'Tahap 1: Sebelum Event' }}
           </span>
-          <h2 class="text-base font-bold text-[#263445] dark:text-white mt-0.5">
+          <h2 class="text-base font-semibold text-[#263445] dark:text-white mt-0.5">
             {{ isEditMode ? 'Edit Pengajuan Event' : 'Pengajuan Event Baru' }}
           </h2>
           <p class="text-xs text-[#64748B] mt-0.5">Diisi sebelum event dilaksanakan.</p>
@@ -399,7 +399,7 @@ onMounted(() => {
             >
               <input type="radio" v-model="form.goal" :value="g.val" class="sr-only" />
               <div class="flex items-center justify-between mb-1">
-                <span class="font-bold text-xs">{{ g.title }}</span>
+                <span class="font-semibold text-xs">{{ g.title }}</span>
                 <span class="w-4 h-4 rounded-full border flex items-center justify-center" :class="form.goal === g.val ? 'bg-[#203B5B] text-white border-[#203B5B]' : 'border-[#E0E5EB]'">
                   <Check v-if="form.goal === g.val" class="w-2.5 h-2.5" />
                 </span>

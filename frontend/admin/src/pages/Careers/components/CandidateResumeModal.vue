@@ -441,16 +441,16 @@ onUnmounted(() => {
   <div v-if="isOpen && application" class="fixed inset-0 z-50 overflow-y-auto bg-slate-900/80 backdrop-blur-xs flex justify-center p-2 sm:p-4 md:p-6 print:p-0 print:bg-white print:static print:overflow-visible">
     
     <!-- Modal Dialog Shell -->
-    <div class="relative w-full max-w-5xl bg-slate-100 dark:bg-slate-900 border border-transparent dark:border-slate-800 rounded-3xl shadow-2xl flex flex-col overflow-hidden my-auto print:shadow-none print:rounded-none print:w-full print:max-w-none print:bg-white print:m-0">
+    <div class="relative w-full max-w-5xl bg-slate-100 dark:bg-slate-900 border border-transparent dark:border-slate-800 rounded-lg shadow-2xl flex flex-col overflow-hidden my-auto print:shadow-none print:rounded-none print:w-full print:max-w-none print:bg-white print:m-0">
       
       <!-- ─── TOP ACTION BAR (Hidden on Print) ─── -->
       <div class="no-print px-5 py-3.5 bg-slate-900 text-white flex items-center justify-between border-b border-slate-800 shrink-0">
         <div class="flex items-center space-x-3">
-          <div class="w-8 h-8 rounded-xl bg-red-600 flex items-center justify-center text-white shadow-xs font-bold text-xs">
+          <div class="w-8 h-8 rounded-lg bg-red-600 flex items-center justify-center text-white shadow-xs font-semibold text-xs">
             CV
           </div>
           <div>
-            <h3 class="text-sm font-bold text-white flex items-center gap-2">
+            <h3 class="text-sm font-semibold text-white flex items-center gap-2">
               <span>Resume Eksekutif Pelamar</span>
               <span class="text-[10px] px-2 py-0.5 rounded-full bg-slate-800 text-slate-300 font-mono">Standar A4</span>
             </h3>
@@ -464,7 +464,7 @@ onUnmounted(() => {
             v-if="printSuccess"
             type="button" 
             @click="handlePrint"
-            class="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl text-xs flex items-center space-x-1.5 shadow-sm transition-all cursor-pointer hover:shadow-md"
+            class="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold rounded-lg text-xs flex items-center space-x-1.5 shadow-sm transition-all cursor-pointer hover:shadow-md"
             title="Resume sudah tersimpan. Klik untuk cetak ulang."
           >
             <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
@@ -478,7 +478,7 @@ onUnmounted(() => {
             type="button" 
             @click="handlePrint"
             :disabled="isPrinting"
-            class="px-4 py-2 bg-red-600 hover:bg-red-700 disabled:opacity-60 text-white font-bold rounded-xl text-xs flex items-center space-x-1.5 shadow-sm transition-all cursor-pointer hover:shadow-md"
+            class="px-4 py-2 bg-red-600 hover:bg-red-700 disabled:opacity-60 text-white font-semibold rounded-lg text-xs flex items-center space-x-1.5 shadow-sm transition-all cursor-pointer hover:shadow-md"
             title="Cetak atau Simpan Dokumen sebagai PDF"
           >
             <Printer v-if="!isPrinting" class="w-4 h-4" />
@@ -493,7 +493,7 @@ onUnmounted(() => {
           <button 
             type="button" 
             @click="emit('close')"
-            class="p-2 text-slate-400 hover:text-white hover:bg-slate-800 rounded-xl transition-colors cursor-pointer"
+            class="p-2 text-slate-400 hover:text-white hover:bg-slate-800 rounded-lg transition-colors cursor-pointer"
             title="Tutup Pratinjau"
           >
             <X class="w-5 h-5" />
@@ -509,7 +509,7 @@ onUnmounted(() => {
         <!-- ═════════════════════════════════════════════════════════════════════════ -->
         <article 
           id="resume-printable-area" 
-          class="w-full max-w-[210mm] bg-white dark:bg-slate-900 rounded-2xl shadow-xl border border-slate-200/80 dark:border-slate-800 p-6 sm:p-8 md:p-9 text-slate-800 dark:text-slate-100 print:border-none print:shadow-none print:rounded-none print:p-0 print:m-0 print:max-w-none text-[11px] leading-relaxed font-sans overflow-hidden print:overflow-visible"
+          class="w-full max-w-[210mm] bg-white dark:bg-slate-900 rounded-lg shadow-xl border border-slate-200/80 dark:border-slate-800 p-6 sm:p-8 md:p-9 text-slate-800 dark:text-slate-100 print:border-none print:shadow-none print:rounded-none print:p-0 print:m-0 print:max-w-none text-[11px] leading-relaxed font-sans overflow-hidden print:overflow-visible"
         >
           
           <!-- Decorative Top Accent Bar -->
@@ -522,12 +522,12 @@ onUnmounted(() => {
               <div class="flex items-center space-x-2.5">
                 <div class="w-3.5 h-3.5 rounded bg-red-600"></div>
                 <div class="tracking-tight">
-                  <span class="font-black text-xs text-slate-900 uppercase tracking-wider">PT KENCANA MAJU BERSAMA</span>
+                  <span class="font-semibold text-xs text-slate-900 uppercase tracking-wider">PT KENCANA MAJU BERSAMA</span>
                   <span class="text-[10px] text-slate-400 font-medium ml-2 border-l border-slate-200 pl-2">Portal Rekrutmen &amp; SDM</span>
                 </div>
               </div>
               <div class="text-[10px] text-slate-500 font-mono">
-                ID Pelamar: <strong class="text-slate-900 font-bold">#{{ application.id }}</strong> &bull; Terdaftar: {{ formatDateIndo(application.created_at) }}
+                ID Pelamar: <strong class="text-slate-900 font-semibold">#{{ application.id }}</strong> &bull; Terdaftar: {{ formatDateIndo(application.created_at) }}
               </div>
             </div>
 
@@ -536,7 +536,7 @@ onUnmounted(() => {
               
               <!-- Foto Profil Resmi -->
               <div class="shrink-0">
-                <div class="w-24 h-28 sm:w-28 sm:h-32 rounded-2xl overflow-hidden border-2 border-slate-200 shadow-sm bg-slate-100 flex items-center justify-center relative">
+                <div class="w-24 h-28 sm:w-28 sm:h-32 rounded-lg overflow-hidden border-2 border-slate-200 shadow-sm bg-slate-100 flex items-center justify-center relative">
                   <img 
                     v-if="profile?.photo_path" 
                     :src="formatStorageUrl(profile.photo_path)" 
@@ -553,10 +553,10 @@ onUnmounted(() => {
               <!-- Main Identity & Meta -->
               <div class="flex-1 min-w-0 space-y-2">
                 <div class="flex flex-wrap items-center gap-2">
-                  <h1 class="text-xl sm:text-2xl font-black text-slate-900 tracking-tight uppercase break-words">
+                  <h1 class="text-xl sm:text-2xl font-semibold text-slate-900 tracking-tight uppercase break-words">
                     {{ candidateName }}
                   </h1>
-                  <span class="px-2 py-0.5 rounded-full text-[9px] font-bold uppercase tracking-wider bg-emerald-50 text-emerald-700 border border-emerald-200 flex items-center gap-1">
+                  <span class="px-2 py-0.5 rounded-full text-[9px] font-semibold uppercase tracking-wider bg-emerald-50 text-emerald-700 border border-emerald-200 flex items-center gap-1">
                     <ShieldCheck class="w-3 h-3 text-emerald-600" />
                     <span>Member Terverifikasi</span>
                   </span>
@@ -565,7 +565,7 @@ onUnmounted(() => {
                 <!-- Position Applied -->
                 <div class="flex flex-wrap items-center gap-2 text-xs">
                   <span class="text-slate-500 font-medium">Melamar Posisi:</span>
-                  <span class="font-extrabold text-red-700 bg-red-50 border border-red-200 px-2.5 py-0.5 rounded-md text-xs uppercase tracking-wide">
+                  <span class="font-semibold text-red-700 bg-red-50 border border-red-200 px-2.5 py-0.5 rounded-md text-xs uppercase tracking-wide">
                     {{ appliedPosition }}
                   </span>
                   <span class="text-slate-400">&bull;</span>
@@ -607,7 +607,7 @@ onUnmounted(() => {
               <section class="space-y-2">
                 <div class="flex items-center gap-2 pb-1 border-b border-slate-200">
                   <div class="w-1.5 h-3.5 bg-red-600 rounded-full border border-red-600"></div>
-                  <h3 class="font-black text-xs text-slate-900 uppercase tracking-wider">
+                  <h3 class="font-semibold text-xs text-slate-900 uppercase tracking-wider">
                     Data Pribadi
                   </h3>
                 </div>
@@ -615,7 +615,7 @@ onUnmounted(() => {
                 <div class="space-y-1.5 text-[10.5px]">
                   <div v-if="profile?.personal_data?.nik" class="pb-1 border-b border-slate-100">
                     <div class="text-slate-400 font-medium text-[10px]">Nomor Induk Kependudukan (NIK)</div>
-                    <div class="font-mono font-bold text-slate-900 tracking-wider">{{ profile.personal_data.nik }}</div>
+                    <div class="font-mono font-semibold text-slate-900 tracking-wider">{{ profile.personal_data.nik }}</div>
                   </div>
 
                   <div class="pb-1 border-b border-slate-100">
@@ -623,7 +623,7 @@ onUnmounted(() => {
                     <div class="font-semibold text-slate-800">
                       {{ profile?.personal_data?.birth_place ? `${profile.personal_data.birth_place}, ` : '' }}
                       {{ formatDateIndo(profile?.personal_data?.birth_date) }}
-                      <span v-if="calculateAge(profile?.personal_data?.birth_date)" class="text-red-700 font-bold ml-0.5">
+                      <span v-if="calculateAge(profile?.personal_data?.birth_date)" class="text-red-700 font-semibold ml-0.5">
                         ({{ calculateAge(profile?.personal_data?.birth_date) }})
                       </span>
                     </div>
@@ -673,7 +673,7 @@ onUnmounted(() => {
                       <span 
                         v-for="s in cleanSimTypes" 
                         :key="s" 
-                        class="px-2 py-0.5 bg-red-50 text-red-700 border border-red-200 rounded font-bold text-[10px]"
+                        class="px-2 py-0.5 bg-red-50 text-red-700 border border-red-200 rounded font-semibold text-[10px]"
                       >
                         {{ s }}
                       </span>
@@ -686,7 +686,7 @@ onUnmounted(() => {
               <section v-if="skillsList.length" class="space-y-2 pt-1">
                 <div class="flex items-center gap-2 pb-1 border-b border-slate-200">
                   <div class="w-1.5 h-3.5 bg-amber-500 rounded-full border border-amber-500"></div>
-                  <h3 class="font-black text-xs text-slate-900 uppercase tracking-wider">
+                  <h3 class="font-semibold text-xs text-slate-900 uppercase tracking-wider">
                     Keahlian &amp; Software
                   </h3>
                 </div>
@@ -714,7 +714,7 @@ onUnmounted(() => {
               <section v-if="languagesList.length" class="space-y-2 pt-1">
                 <div class="flex items-center gap-2 pb-1 border-b border-slate-200">
                   <div class="w-1.5 h-3.5 bg-blue-600 rounded-full border border-blue-600"></div>
-                  <h3 class="font-black text-xs text-slate-900 uppercase tracking-wider">
+                  <h3 class="font-semibold text-xs text-slate-900 uppercase tracking-wider">
                     Penguasaan Bahasa
                   </h3>
                 </div>
@@ -737,7 +737,7 @@ onUnmounted(() => {
               <section v-if="profile?.families?.length" class="space-y-2 pt-1">
                 <div class="flex items-center gap-2 pb-1 border-b border-slate-200">
                   <div class="w-1.5 h-3.5 bg-emerald-600 rounded-full border border-emerald-600"></div>
-                  <h3 class="font-black text-xs text-slate-900 uppercase tracking-wider">
+                  <h3 class="font-semibold text-xs text-slate-900 uppercase tracking-wider">
                     Kontak Darurat / Keluarga
                   </h3>
                 </div>
@@ -749,7 +749,7 @@ onUnmounted(() => {
                     class="p-2 bg-slate-50/80 rounded-lg border border-slate-200/70 space-y-0.5 break-inside-avoid"
                   >
                     <div class="flex items-center justify-between">
-                      <span class="font-bold text-slate-900 truncate pr-1">{{ fam.name }}</span>
+                      <span class="font-semibold text-slate-900 truncate pr-1">{{ fam.name }}</span>
                       <span class="text-[9px] px-1.5 py-0.2 rounded bg-slate-200 font-semibold text-slate-700 shrink-0">
                         {{ getRelationLabel(fam.relation) }}
                       </span>
@@ -766,7 +766,7 @@ onUnmounted(() => {
               <section v-if="profile?.additional_info" class="space-y-2 pt-1">
                 <div class="flex items-center gap-2 pb-1 border-b border-slate-200">
                   <div class="w-1.5 h-3.5 bg-indigo-600 rounded-full border border-indigo-600"></div>
-                  <h3 class="font-black text-xs text-slate-900 uppercase tracking-wider">
+                  <h3 class="font-semibold text-xs text-slate-900 uppercase tracking-wider">
                     Kesiapan Kerja
                   </h3>
                 </div>
@@ -774,11 +774,11 @@ onUnmounted(() => {
                 <div class="space-y-1 text-[10px]">
                   <div class="flex items-center justify-between py-0.5 border-b border-slate-100">
                     <span class="text-slate-400">Siap Bergabung:</span>
-                    <strong class="font-bold text-slate-800">{{ getAvailableInLabel(profile.additional_info.available_in) }}</strong>
+                    <strong class="font-semibold text-slate-800">{{ getAvailableInLabel(profile.additional_info.available_in) }}</strong>
                   </div>
                   <div v-if="profile.additional_info.expected_salary" class="flex items-center justify-between py-0.5 border-b border-slate-100">
                     <span class="text-slate-400">Gaji Diharapkan:</span>
-                    <strong class="font-bold text-red-700 font-mono">{{ formatRupiah(profile.additional_info.expected_salary) }}</strong>
+                    <strong class="font-semibold text-red-700 font-mono">{{ formatRupiah(profile.additional_info.expected_salary) }}</strong>
                   </div>
                   <div class="flex items-center justify-between py-0.5 border-b border-slate-100">
                     <span class="text-slate-400">Sedia Dinas/Relokasi:</span>
@@ -801,7 +801,7 @@ onUnmounted(() => {
               <section v-if="profile?.health_screening" class="space-y-1.5 pt-1">
                 <div class="flex items-center gap-2 pb-1 border-b border-slate-200">
                   <div class="w-1.5 h-3.5 bg-rose-600 rounded-full border border-rose-600"></div>
-                  <h3 class="font-black text-xs text-slate-900 uppercase tracking-wider">
+                  <h3 class="font-semibold text-xs text-slate-900 uppercase tracking-wider">
                     Kondisi Kesehatan
                   </h3>
                 </div>
@@ -821,7 +821,7 @@ onUnmounted(() => {
                   </div>
                   <div class="flex items-center justify-between text-slate-700 px-1">
                     <span>Buta Warna:</span>
-                    <span class="font-medium" :class="profile.health_screening.color_blind ? 'text-red-600 font-bold' : ''">{{ profile.health_screening.color_blind ? 'Ya (Buta Warna)' : 'Tidak' }}</span>
+                    <span class="font-medium" :class="profile.health_screening.color_blind ? 'text-red-600 font-semibold' : ''">{{ profile.health_screening.color_blind ? 'Ya (Buta Warna)' : 'Tidak' }}</span>
                   </div>
                   <p v-if="profile.health_screening.treatment_notes" class="text-[9.5px] italic text-red-700 pt-0.5 px-1 break-words">
                     Rincian Penyakit / Obat: {{ profile.health_screening.treatment_notes }}
@@ -844,14 +844,14 @@ onUnmounted(() => {
                 <div class="flex items-center justify-between pb-1.5 border-b-2 border-red-600">
                   <div class="flex items-center space-x-2">
                     <FileText class="w-4 h-4 text-red-600" />
-                    <h2 class="font-black text-xs text-slate-900 uppercase tracking-wider">
+                    <h2 class="font-semibold text-xs text-slate-900 uppercase tracking-wider">
                       Ringkasan Profil &amp; Motivasi
                     </h2>
                   </div>
                 </div>
                 
                 <!-- Anti-overflow Container -->
-                <div class="p-3.5 rounded-xl bg-slate-50/80 border border-slate-200/80 text-[11px] text-slate-700 leading-relaxed break-words break-all whitespace-pre-line text-justify shadow-2xs">
+                <div class="p-3.5 rounded-lg bg-slate-50/80 border border-slate-200/80 text-[11px] text-slate-700 leading-relaxed break-words break-all whitespace-pre-line text-justify shadow-2xs">
                   {{ profile?.personal_data?.description || application.bio }}
                 </div>
               </section>
@@ -861,7 +861,7 @@ onUnmounted(() => {
                 <div class="flex items-center justify-between pb-1.5 border-b-2 border-red-600">
                   <div class="flex items-center space-x-2">
                     <Briefcase class="w-4 h-4 text-red-600" />
-                    <h2 class="font-black text-xs text-slate-900 uppercase tracking-wider">
+                    <h2 class="font-semibold text-xs text-slate-900 uppercase tracking-wider">
                       Pengalaman Kerja &amp; Organisasi
                     </h2>
                   </div>
@@ -874,21 +874,21 @@ onUnmounted(() => {
                   <div 
                     v-for="(exp, i) in profile.experiences" 
                     :key="i"
-                    class="p-3.5 rounded-xl bg-slate-50/80 border border-slate-200/90 space-y-1.5 break-inside-avoid shadow-2xs"
+                    class="p-3.5 rounded-lg bg-slate-50/80 border border-slate-200/90 space-y-1.5 break-inside-avoid shadow-2xs"
                   >
                     <!-- Header Posisi & Tanggal -->
                     <div class="flex flex-wrap items-baseline justify-between gap-1.5">
-                      <h4 class="font-bold text-slate-900 text-xs">
+                      <h4 class="font-semibold text-slate-900 text-xs">
                         {{ exp.position }}
                       </h4>
-                      <span class="text-[10px] font-mono font-bold text-red-700 bg-red-50 border border-red-200/80 px-2 py-0.5 rounded-full shrink-0">
+                      <span class="text-[10px] font-mono font-semibold text-red-700 bg-red-50 border border-red-200/80 px-2 py-0.5 rounded-full shrink-0">
                         {{ formatDateIndo(exp.start_date) }} &mdash; {{ exp.is_current ? 'Sekarang' : formatDateIndo(exp.end_date) }}
                       </span>
                     </div>
 
                     <!-- Perusahaan & Tipe Kerja -->
                     <div class="flex flex-wrap items-center gap-2 text-[10.5px] text-slate-600 font-medium">
-                      <span class="text-slate-900 font-bold flex items-center gap-1">
+                      <span class="text-slate-900 font-semibold flex items-center gap-1">
                         <Building2 class="w-3 h-3 text-red-600" />
                         {{ exp.company_name }}
                       </span>
@@ -914,7 +914,7 @@ onUnmounted(() => {
                   </div>
                 </div>
 
-                <div v-else class="p-3.5 bg-slate-50 rounded-xl border border-dashed border-slate-200 text-slate-500 italic text-[11px] text-center">
+                <div v-else class="p-3.5 bg-slate-50 rounded-lg border border-dashed border-slate-200 text-slate-500 italic text-[11px] text-center">
                   Fresh Graduate / Belum memiliki riwayat pengalaman kerja formal.
                 </div>
               </section>
@@ -924,7 +924,7 @@ onUnmounted(() => {
                 <div class="flex items-center justify-between pb-1.5 border-b-2 border-red-600">
                   <div class="flex items-center space-x-2">
                     <GraduationCap class="w-4 h-4 text-red-600" />
-                    <h2 class="font-black text-xs text-slate-900 uppercase tracking-wider">
+                    <h2 class="font-semibold text-xs text-slate-900 uppercase tracking-wider">
                       Riwayat Pendidikan Formal
                     </h2>
                   </div>
@@ -934,11 +934,11 @@ onUnmounted(() => {
                   <div 
                     v-for="(edu, i) in profile.educations" 
                     :key="i"
-                    class="p-3 rounded-xl bg-slate-50/80 border border-slate-200/90 space-y-1 break-inside-avoid shadow-2xs"
+                    class="p-3 rounded-lg bg-slate-50/80 border border-slate-200/90 space-y-1 break-inside-avoid shadow-2xs"
                   >
                     <div class="flex flex-wrap items-baseline justify-between gap-1.5">
-                      <h4 class="font-bold text-slate-900 text-xs flex items-center gap-1.5">
-                        <span class="px-1.5 py-0.5 rounded bg-red-600 text-white font-extrabold text-[9px] uppercase tracking-wider">{{ edu.level }}</span>
+                      <h4 class="font-semibold text-slate-900 text-xs flex items-center gap-1.5">
+                        <span class="px-1.5 py-0.5 rounded bg-red-600 text-white font-semibold text-[9px] uppercase tracking-wider">{{ edu.level }}</span>
                         <span class="break-words">{{ edu.institution_name }}</span>
                       </h4>
                       <span class="text-[10px] font-mono text-slate-500 font-medium shrink-0">
@@ -948,7 +948,7 @@ onUnmounted(() => {
 
                     <div class="flex flex-wrap items-center gap-2 text-[10.5px]">
                       <span v-if="edu.major" class="font-medium text-slate-800">Jurusan: <strong>{{ edu.major }}</strong></span>
-                      <span v-if="edu.gpa" class="font-bold text-emerald-800 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded font-mono text-[10px]">
+                      <span v-if="edu.gpa" class="font-semibold text-emerald-800 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded font-mono text-[10px]">
                         IPK: {{ edu.gpa }} {{ edu.gpa_max ? `/ ${edu.gpa_max}` : '' }}
                       </span>
                     </div>
@@ -959,7 +959,7 @@ onUnmounted(() => {
                   </div>
                 </div>
 
-                <div v-else class="p-3 bg-slate-50 rounded-xl border border-dashed border-slate-200 text-slate-500 italic text-[11px] text-center">
+                <div v-else class="p-3 bg-slate-50 rounded-lg border border-dashed border-slate-200 text-slate-500 italic text-[11px] text-center">
                   Data riwayat pendidikan belum ditambahkan.
                 </div>
               </section>
@@ -969,7 +969,7 @@ onUnmounted(() => {
                 <div class="flex items-center justify-between pb-1.5 border-b-2 border-red-600">
                   <div class="flex items-center space-x-2">
                     <Award class="w-4 h-4 text-red-600" />
-                    <h2 class="font-black text-xs text-slate-900 uppercase tracking-wider">
+                    <h2 class="font-semibold text-xs text-slate-900 uppercase tracking-wider">
                       Sertifikasi &amp; Lisensi Keahlian
                     </h2>
                   </div>
@@ -979,10 +979,10 @@ onUnmounted(() => {
                   <div 
                     v-for="(cert, i) in certificationsList" 
                     :key="i"
-                    class="p-2.5 bg-slate-50/80 rounded-xl border border-slate-200/90 flex items-start justify-between gap-2 break-inside-avoid shadow-2xs"
+                    class="p-2.5 bg-slate-50/80 rounded-lg border border-slate-200/90 flex items-start justify-between gap-2 break-inside-avoid shadow-2xs"
                   >
                     <div>
-                      <h4 class="font-bold text-slate-900 text-xs">{{ cert.name }}</h4>
+                      <h4 class="font-semibold text-slate-900 text-xs">{{ cert.name }}</h4>
                       <p class="text-[10px] text-slate-600">
                         Penerbit: <strong class="text-slate-800">{{ cert.issuer || '-' }}</strong>
                         <span v-if="cert.certificate_no" class="ml-2 font-mono text-slate-500">No: {{ cert.certificate_no }}</span>
@@ -999,7 +999,7 @@ onUnmounted(() => {
               <section v-if="application.cv_path || profile?.additional_info?.ijazah_path || profile?.additional_info?.portfolio_url" class="space-y-1.5 pt-1">
                 <div class="flex items-center gap-1.5 pb-1 border-b border-slate-200">
                   <FileText class="w-3.5 h-3.5 text-slate-400" />
-                  <h3 class="font-bold text-[10.5px] text-slate-700 uppercase tracking-wider">
+                  <h3 class="font-semibold text-[10.5px] text-slate-700 uppercase tracking-wider">
                     Berkas Lampiran Resmi Pelamar
                   </h3>
                 </div>
@@ -1062,7 +1062,7 @@ onUnmounted(() => {
           </transition>
           <!-- Normal Tips State (hidden when success shown) -->
           <div v-if="!printSuccess" class="flex items-center gap-2">
-            <span class="px-2 py-0.5 rounded bg-amber-50 text-amber-700 border border-amber-200 font-bold text-[10px] shrink-0">Tips Cetak</span>
+            <span class="px-2 py-0.5 rounded bg-amber-50 text-amber-700 border border-amber-200 font-semibold text-[10px] shrink-0">Tips Cetak</span>
             <span class="truncate">Pilih tujuan <strong>"Simpan sebagai PDF"</strong> dan centang <strong>"Grafik latar belakang"</strong> agar warna tampil sempurna.</span>
           </div>
         </div>
@@ -1073,7 +1073,7 @@ onUnmounted(() => {
             v-if="printSuccess"
             type="button" 
             @click="handlePrint"
-            class="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl text-xs flex items-center space-x-1.5 cursor-pointer shadow-xs transition-colors hover:shadow-md"
+            class="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold rounded-lg text-xs flex items-center space-x-1.5 cursor-pointer shadow-xs transition-colors hover:shadow-md"
             title="Cetak lagi"
           >
             <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
@@ -1087,7 +1087,7 @@ onUnmounted(() => {
             type="button" 
             @click="handlePrint"
             :disabled="isPrinting"
-            class="px-4 py-2 bg-red-600 hover:bg-red-700 disabled:opacity-60 text-white font-bold rounded-xl text-xs flex items-center space-x-1.5 cursor-pointer shadow-xs transition-colors hover:shadow-md"
+            class="px-4 py-2 bg-red-600 hover:bg-red-700 disabled:opacity-60 text-white font-semibold rounded-lg text-xs flex items-center space-x-1.5 cursor-pointer shadow-xs transition-colors hover:shadow-md"
           >
             <Download v-if="!isPrinting" class="w-3.5 h-3.5" />
             <svg v-else class="animate-spin -ml-0.5 mr-1 h-3.5 w-3.5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
@@ -1099,7 +1099,7 @@ onUnmounted(() => {
           <button 
             type="button" 
             @click="emit('close')"
-            class="px-4 py-2 bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold rounded-xl text-xs cursor-pointer transition-colors"
+            class="px-4 py-2 bg-slate-200 hover:bg-slate-300 text-slate-700 font-semibold rounded-lg text-xs cursor-pointer transition-colors"
           >
             Tutup
           </button>

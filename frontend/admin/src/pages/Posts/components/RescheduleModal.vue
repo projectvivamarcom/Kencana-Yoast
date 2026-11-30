@@ -197,12 +197,12 @@ const handlePublishNow = async () => {
     class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-xs select-none animate-fadeIn"
     @click.self="emit('close')"
   >
-    <div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 shadow-2xl w-full max-w-lg overflow-hidden animate-scaleIn">
+    <div class="bg-white dark:bg-slate-900 rounded-lg border border-slate-200 dark:border-slate-800 shadow-2xl w-full max-w-lg overflow-hidden animate-scaleIn">
       <!-- Modal Header -->
       <div class="px-5 py-3.5 bg-slate-50 dark:bg-slate-800/80 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
         <div class="flex items-center gap-2">
           <Clock class="w-4 h-4 text-purple-600 dark:text-purple-400" />
-          <span class="font-bold text-sm text-slate-800 dark:text-slate-100">Atur Ulang Jadwal Publikasi</span>
+          <span class="font-semibold text-sm text-slate-800 dark:text-slate-100">Atur Ulang Jadwal Publikasi</span>
           <span class="text-xs text-slate-400 font-mono">#{{ post.id }}</span>
         </div>
         <button 

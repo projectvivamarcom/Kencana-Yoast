@@ -370,7 +370,7 @@ const requestStats = computed(() => {
       <template #actions>
         <button
           @click="openModal()"
-          class="inline-flex items-center space-x-1.5 px-3.5 py-1.5 rounded-lg bg-red-600 hover:bg-red-700 text-white text-xs font-bold shadow-xs transition-colors cursor-pointer"
+          class="inline-flex items-center space-x-1.5 px-3.5 py-1.5 rounded-lg bg-red-600 hover:bg-red-700 text-white text-xs font-semibold shadow-xs transition-colors cursor-pointer"
         >
           <Plus class="w-4 h-4" />
           <span>Buat Pengajuan</span>
@@ -391,64 +391,64 @@ const requestStats = computed(() => {
     </PageHeader>
 
     <!-- Alert Messages -->
-    <div v-if="successMessage" class="p-4 bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 rounded-xl text-emerald-800 dark:text-emerald-300 text-xs flex items-center gap-2">
+    <div v-if="successMessage" class="p-4 bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 rounded-lg text-emerald-800 dark:text-emerald-300 text-xs flex items-center gap-2">
       <CheckCircle2 class="w-4 h-4 shrink-0" />
       <span>{{ successMessage }}</span>
     </div>
-    <div v-if="errorMessage" class="p-4 bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800 rounded-xl text-rose-800 dark:text-rose-300 text-xs flex items-center gap-2">
+    <div v-if="errorMessage" class="p-4 bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800 rounded-lg text-rose-800 dark:text-rose-300 text-xs flex items-center gap-2">
       <AlertCircle class="w-4 h-4 shrink-0" />
       <span>{{ errorMessage }}</span>
     </div>
 
     <!-- 4 KPI Metric Cards Grid -->
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-      <div class="p-5 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs flex items-center space-x-4">
-        <div class="w-12 h-12 rounded-xl bg-red-50 dark:bg-red-950/40 text-red-600 dark:text-red-400 flex items-center justify-center shrink-0">
+      <div class="p-5 bg-white dark:bg-slate-900 rounded-lg border border-slate-200/90 dark:border-slate-800 shadow-xs flex items-center space-x-4">
+        <div class="w-12 h-12 rounded-lg bg-red-50 dark:bg-red-950/40 text-red-600 dark:text-red-400 flex items-center justify-center shrink-0">
           <FileText class="w-6 h-6" />
         </div>
         <div>
           <div class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Total Pengajuan</div>
-          <div class="text-2xl font-extrabold text-slate-900 dark:text-white mt-0.5">{{ requestStats.total }} <span class="text-xs font-normal text-slate-400">Kegiatan</span></div>
+          <div class="text-2xl font-semibold text-slate-900 dark:text-white mt-0.5">{{ requestStats.total }} <span class="text-xs font-normal text-slate-400">Kegiatan</span></div>
           <div class="text-[11px] text-slate-500 mt-1">Tahun Anggaran {{ selectedYear }}</div>
         </div>
       </div>
 
-      <div class="p-5 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs flex items-center space-x-4">
-        <div class="w-12 h-12 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
+      <div class="p-5 bg-white dark:bg-slate-900 rounded-lg border border-slate-200/90 dark:border-slate-800 shadow-xs flex items-center space-x-4">
+        <div class="w-12 h-12 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
           <CheckCircle2 class="w-6 h-6" />
         </div>
         <div>
           <div class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Disetujui</div>
-          <div class="text-2xl font-extrabold text-slate-900 dark:text-white mt-0.5">{{ requestStats.approved }} <span class="text-xs font-normal text-emerald-600 font-bold">Approved</span></div>
+          <div class="text-2xl font-semibold text-slate-900 dark:text-white mt-0.5">{{ requestStats.approved }} <span class="text-xs font-normal text-emerald-600 font-semibold">Approved</span></div>
           <div class="text-[11px] text-slate-500 mt-1">Siap untuk invoice</div>
         </div>
       </div>
 
-      <div class="p-5 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs flex items-center space-x-4">
-        <div class="w-12 h-12 rounded-xl bg-amber-50 dark:bg-amber-950/40 text-amber-600 dark:text-amber-400 flex items-center justify-center shrink-0">
+      <div class="p-5 bg-white dark:bg-slate-900 rounded-lg border border-slate-200/90 dark:border-slate-800 shadow-xs flex items-center space-x-4">
+        <div class="w-12 h-12 rounded-lg bg-amber-50 dark:bg-amber-950/40 text-amber-600 dark:text-amber-400 flex items-center justify-center shrink-0">
           <Clock class="w-6 h-6" />
         </div>
         <div>
           <div class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Menunggu Review</div>
-          <div class="text-2xl font-extrabold text-slate-900 dark:text-white mt-0.5">{{ requestStats.pending }} <span class="text-xs font-normal text-amber-600 font-bold">Diajukan</span></div>
+          <div class="text-2xl font-semibold text-slate-900 dark:text-white mt-0.5">{{ requestStats.pending }} <span class="text-xs font-normal text-amber-600 font-semibold">Diajukan</span></div>
           <div class="text-[11px] text-slate-500 mt-1">Memerlukan persetujuan</div>
         </div>
       </div>
 
-      <div class="p-5 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs flex items-center space-x-4">
-        <div class="w-12 h-12 rounded-xl bg-blue-50 dark:bg-blue-950/40 text-blue-600 dark:text-blue-400 flex items-center justify-center shrink-0">
+      <div class="p-5 bg-white dark:bg-slate-900 rounded-lg border border-slate-200/90 dark:border-slate-800 shadow-xs flex items-center space-x-4">
+        <div class="w-12 h-12 rounded-lg bg-blue-50 dark:bg-blue-950/40 text-blue-600 dark:text-blue-400 flex items-center justify-center shrink-0">
           <Wallet class="w-6 h-6" />
         </div>
         <div>
           <div class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Nilai Disetujui</div>
-          <div class="text-xl font-extrabold text-slate-900 dark:text-white mt-0.5 truncate">{{ formatCurrency(requestStats.totalApprovedAmount) }}</div>
+          <div class="text-xl font-semibold text-slate-900 dark:text-white mt-0.5 truncate">{{ formatCurrency(requestStats.totalApprovedAmount) }}</div>
           <div class="text-[11px] text-slate-500 mt-1">Total komitmen anggaran</div>
         </div>
       </div>
     </div>
 
     <!-- Filter & Toolbar Bar -->
-    <div class="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs space-y-3">
+    <div class="bg-white dark:bg-slate-900 p-4 rounded-lg border border-slate-200/90 dark:border-slate-800 shadow-xs space-y-3">
       <div class="flex flex-col sm:flex-row items-center justify-between gap-3">
         <!-- Search Input -->
         <div class="relative w-full sm:w-80">
@@ -457,7 +457,7 @@ const requestStats = computed(() => {
             v-model="searchQuery"
             type="text"
             placeholder="Cari ID pengajuan, kegiatan, vendor..."
-            class="w-full pl-9 pr-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800 focus:bg-white dark:focus:bg-slate-850 focus:border-red-500 outline-hidden text-xs text-slate-800 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500"
+            class="w-full pl-9 pr-3.5 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800 focus:bg-white dark:focus:bg-slate-850 focus:border-red-500 outline-hidden text-xs text-slate-800 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500"
           />
         </div>
       </div>
@@ -489,14 +489,14 @@ const requestStats = computed(() => {
     </div>
 
     <!-- Requests Table Container -->
-    <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs overflow-hidden">
+    <div class="bg-white dark:bg-slate-900 rounded-lg border border-slate-200/90 dark:border-slate-800 shadow-xs overflow-hidden">
       <div class="p-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
         <div class="flex items-center space-x-3">
           <div class="w-8 h-8 rounded-lg bg-red-50 dark:bg-red-950/40 text-red-600 flex items-center justify-center">
             <FileText class="w-4 h-4" />
           </div>
           <div>
-            <h3 class="font-bold text-sm text-slate-900 dark:text-white">Daftar Pengajuan Kegiatan</h3>
+            <h3 class="font-semibold text-sm text-slate-900 dark:text-white">Daftar Pengajuan Kegiatan</h3>
             <p class="text-xs text-slate-500">Persetujuan pra-alokasi dana kegiatan marketing dan vendor</p>
           </div>
         </div>
@@ -523,7 +523,7 @@ const requestStats = computed(() => {
               :key="req.id"
               class="hover:bg-slate-50 dark:hover:bg-slate-800/40 transition-colors"
             >
-              <td class="py-3 px-4 font-mono font-bold text-xs text-red-600 dark:text-red-400">
+              <td class="py-3 px-4 font-mono font-semibold text-xs text-red-600 dark:text-red-400">
                 {{ req.request_id }}
               </td>
               <td class="py-3 px-4 text-xs text-slate-600 dark:text-slate-400 whitespace-nowrap">
@@ -543,7 +543,7 @@ const requestStats = computed(() => {
               <td class="py-3 px-4 text-right font-medium text-slate-900 dark:text-white">
                 {{ formatCurrency(req.submission_amount) }}
               </td>
-              <td class="py-3 px-4 text-right font-bold text-emerald-600 dark:text-emerald-400">
+              <td class="py-3 px-4 text-right font-semibold text-emerald-600 dark:text-emerald-400">
                 {{ req.approved_amount ? formatCurrency(req.approved_amount) : '-' }}
               </td>
               <td class="py-3 px-4 text-center">
@@ -630,7 +630,7 @@ const requestStats = computed(() => {
       <!-- Pagination Bar -->
       <div v-if="filteredRequests.length > 0" class="p-4 border-t border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500 dark:text-slate-400">
         <div>
-          Menampilkan <span class="font-bold text-slate-800 dark:text-slate-200">{{ ((currentPage - 1) * pageSize) + 1 }}</span> - <span class="font-bold text-slate-800 dark:text-slate-200">{{ Math.min(currentPage * pageSize, filteredRequests.length) }}</span> dari <span class="font-bold text-slate-800 dark:text-slate-200">{{ filteredRequests.length }}</span> pengajuan
+          Menampilkan <span class="font-semibold text-slate-800 dark:text-slate-200">{{ ((currentPage - 1) * pageSize) + 1 }}</span> - <span class="font-semibold text-slate-800 dark:text-slate-200">{{ Math.min(currentPage * pageSize, filteredRequests.length) }}</span> dari <span class="font-semibold text-slate-800 dark:text-slate-200">{{ filteredRequests.length }}</span> pengajuan
         </div>
 
         <div class="flex items-center gap-1.5">
@@ -661,9 +661,9 @@ const requestStats = computed(() => {
 
     <!-- ================= MODAL: CREATE / EDIT PENGAJUAN ================= -->
     <div v-if="showModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs overflow-y-auto">
-      <div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 shadow-xl max-w-xl w-full p-6 space-y-4 my-8 max-h-[90vh] overflow-y-auto">
+      <div class="bg-white dark:bg-slate-900 rounded-lg border border-slate-200 dark:border-slate-800 shadow-xl max-w-xl w-full p-6 space-y-4 my-8 max-h-[90vh] overflow-y-auto">
         <div class="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-slate-800">
-          <h3 class="text-base font-bold text-slate-900 dark:text-white">
+          <h3 class="text-base font-semibold text-slate-900 dark:text-white">
             {{ editingRequest ? 'Edit Pengajuan Kegiatan' : 'Buat Pengajuan Kegiatan Baru' }}
           </h3>
           <button @click="showModal = false" class="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">
@@ -677,7 +677,7 @@ const requestStats = computed(() => {
             <select
               v-model.number="form.budget_id"
               required
-              class="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-2 focus:ring-red-500"
+              class="w-full px-3 py-2 text-sm rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-2 focus:ring-red-500"
             >
               <option value="0" disabled>Pilih Budget Program</option>
               <option v-for="b in annualBudgets" :key="b.id" :value="b.id">
@@ -693,7 +693,7 @@ const requestStats = computed(() => {
                 v-model="form.submission_date"
                 type="date"
                 required
-                class="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-2 focus:ring-red-500"
+                class="w-full px-3 py-2 text-sm rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-2 focus:ring-red-500"
               />
             </div>
             <div>
@@ -703,7 +703,7 @@ const requestStats = computed(() => {
                 type="number"
                 step="100000"
                 required
-                class="w-full px-3 py-2 text-sm font-bold rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-2 focus:ring-red-500"
+                class="w-full px-3 py-2 text-sm font-semibold rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-2 focus:ring-red-500"
               />
             </div>
           </div>
@@ -715,7 +715,7 @@ const requestStats = computed(() => {
               type="text"
               required
               placeholder="Contoh: Produksi Video Ads Kuartal 1, Sewa Booth Expo"
-              class="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-2 focus:ring-red-500"
+              class="w-full px-3 py-2 text-sm rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-2 focus:ring-red-500"
             />
           </div>
 
@@ -725,7 +725,7 @@ const requestStats = computed(() => {
               v-model="form.vendor_plan"
               type="text"
               placeholder="Nama vendor yang direncanakan..."
-              class="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-2 focus:ring-red-500"
+              class="w-full px-3 py-2 text-sm rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-2 focus:ring-red-500"
             />
           </div>
 
@@ -736,7 +736,7 @@ const requestStats = computed(() => {
                 v-model="form.purpose"
                 rows="2"
                 placeholder="Tujuan pelaksanaan kegiatan..."
-                class="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-2 focus:ring-red-500"
+                class="w-full px-3 py-2 text-sm rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-2 focus:ring-red-500"
               ></textarea>
             </div>
             <div>
@@ -745,7 +745,7 @@ const requestStats = computed(() => {
                 v-model="form.benefit"
                 rows="2"
                 placeholder="Benefit yang diharapkan..."
-                class="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-2 focus:ring-red-500"
+                class="w-full px-3 py-2 text-sm rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-2 focus:ring-red-500"
               ></textarea>
             </div>
           </div>
@@ -757,7 +757,7 @@ const requestStats = computed(() => {
                 v-model="form.target_kpi"
                 type="text"
                 placeholder="Contoh: 1.000 Leads, 50.000 Views"
-                class="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-2 focus:ring-red-500"
+                class="w-full px-3 py-2 text-sm rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-2 focus:ring-red-500"
               />
             </div>
             <div>
@@ -766,7 +766,7 @@ const requestStats = computed(() => {
                 v-model="form.document_link"
                 type="url"
                 placeholder="https://drive.google.com/..."
-                class="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-2 focus:ring-red-500"
+                class="w-full px-3 py-2 text-sm rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-2 focus:ring-red-500"
               />
             </div>
           </div>
@@ -775,7 +775,7 @@ const requestStats = computed(() => {
             <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Status Pengajuan</label>
             <select
               v-model="form.status"
-              class="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-2 focus:ring-red-500 font-semibold"
+              class="w-full px-3 py-2 text-sm rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-2 focus:ring-red-500 font-semibold"
             >
               <option value="Draft">Draft (Simpan sementara)</option>
               <option value="Diajukan">Diajukan (Kirim untuk persetujuan)</option>
@@ -786,14 +786,14 @@ const requestStats = computed(() => {
             <button
               type="button"
               @click="showModal = false"
-              class="px-4 py-2 text-sm font-medium rounded-xl border border-slate-200 dark:border-slate-700 text-slate-600 hover:bg-slate-50 transition-colors"
+              class="px-4 py-2 text-sm font-medium rounded-lg border border-slate-200 dark:border-slate-700 text-slate-600 hover:bg-slate-50 transition-colors"
             >
               Batal
             </button>
             <button
               type="submit"
               :disabled="actionLoading"
-              class="px-4 py-2 text-sm font-semibold rounded-xl bg-red-600 hover:bg-red-700 text-white transition-colors disabled:opacity-50"
+              class="px-4 py-2 text-sm font-semibold rounded-lg bg-red-600 hover:bg-red-700 text-white transition-colors disabled:opacity-50"
             >
               {{ actionLoading ? 'Menyimpan...' : 'Simpan Pengajuan' }}
             </button>
@@ -804,9 +804,9 @@ const requestStats = computed(() => {
 
     <!-- ================= MODAL: APPROVAL / REJECTION ================= -->
     <div v-if="showApprovalModal && requestToApprove" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs">
-      <div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 shadow-xl max-w-md w-full p-6 space-y-4">
+      <div class="bg-white dark:bg-slate-900 rounded-lg border border-slate-200 dark:border-slate-800 shadow-xl max-w-md w-full p-6 space-y-4">
         <div class="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-slate-800">
-          <h3 class="text-base font-bold text-slate-900 dark:text-white">
+          <h3 class="text-base font-semibold text-slate-900 dark:text-white">
             {{ approvalForm.action === 'approve' ? 'Setujui Pengajuan Kegiatan' : 'Tolak Pengajuan Kegiatan' }}
           </h3>
           <button @click="showApprovalModal = false" class="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">
@@ -814,7 +814,7 @@ const requestStats = computed(() => {
           </button>
         </div>
 
-        <div class="p-3 bg-slate-50 dark:bg-slate-800/60 rounded-xl space-y-1 text-xs">
+        <div class="p-3 bg-slate-50 dark:bg-slate-800/60 rounded-lg space-y-1 text-xs">
           <div><span class="text-slate-500">ID:</span> <strong class="text-slate-900 dark:text-white font-mono">{{ requestToApprove.request_id }}</strong></div>
           <div><span class="text-slate-500">Kegiatan:</span> <strong class="text-slate-900 dark:text-white">{{ requestToApprove.activity_name }}</strong></div>
           <div><span class="text-slate-500">Nilai Diajukan:</span> <strong class="text-slate-900 dark:text-white">{{ formatCurrency(requestToApprove.submission_amount) }}</strong></div>
@@ -828,7 +828,7 @@ const requestStats = computed(() => {
               type="number"
               step="100000"
               required
-              class="w-full px-3 py-2 text-sm font-bold text-emerald-600 dark:text-emerald-400 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 focus:ring-2 focus:ring-emerald-500"
+              class="w-full px-3 py-2 text-sm font-semibold text-emerald-600 dark:text-emerald-400 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 focus:ring-2 focus:ring-emerald-500"
             />
           </div>
 
@@ -838,7 +838,7 @@ const requestStats = computed(() => {
               v-model="approvalForm.notes"
               rows="3"
               placeholder="Berikan catatan..."
-              class="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-2 focus:ring-red-500"
+              class="w-full px-3 py-2 text-sm rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-2 focus:ring-red-500"
             ></textarea>
           </div>
 
@@ -846,7 +846,7 @@ const requestStats = computed(() => {
             <button
               type="button"
               @click="showApprovalModal = false"
-              class="px-4 py-2 text-sm font-medium rounded-xl border border-slate-200 dark:border-slate-700 text-slate-600 hover:bg-slate-50 transition-colors"
+              class="px-4 py-2 text-sm font-medium rounded-lg border border-slate-200 dark:border-slate-700 text-slate-600 hover:bg-slate-50 transition-colors"
             >
               Batal
             </button>
@@ -854,7 +854,7 @@ const requestStats = computed(() => {
               type="submit"
               :disabled="actionLoading"
               :class="[
-                'px-4 py-2 text-sm font-semibold rounded-xl text-white transition-colors disabled:opacity-50',
+                'px-4 py-2 text-sm font-semibold rounded-lg text-white transition-colors disabled:opacity-50',
                 approvalForm.action === 'approve'
                   ? 'bg-emerald-600 hover:bg-emerald-700'
                   : 'bg-rose-600 hover:bg-rose-700'
@@ -869,10 +869,10 @@ const requestStats = computed(() => {
 
     <!-- ================= MODAL: DETAIL PENGAJUAN ================= -->
     <div v-if="showDetailModal && detailRequest" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs">
-      <div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 shadow-xl max-w-lg w-full p-6 space-y-4 max-h-[90vh] overflow-y-auto">
+      <div class="bg-white dark:bg-slate-900 rounded-lg border border-slate-200 dark:border-slate-800 shadow-xl max-w-lg w-full p-6 space-y-4 max-h-[90vh] overflow-y-auto">
         <div class="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-slate-800">
           <div>
-            <h3 class="text-base font-bold text-slate-900 dark:text-white">Detail Pengajuan Kegiatan</h3>
+            <h3 class="text-base font-semibold text-slate-900 dark:text-white">Detail Pengajuan Kegiatan</h3>
             <p class="text-xs text-slate-500 font-mono">{{ detailRequest.request_id }}</p>
           </div>
           <button @click="showDetailModal = false" class="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">
@@ -881,7 +881,7 @@ const requestStats = computed(() => {
         </div>
 
         <div class="space-y-3 text-xs">
-          <div class="grid grid-cols-2 gap-3 p-3 bg-slate-50 dark:bg-slate-800/60 rounded-xl">
+          <div class="grid grid-cols-2 gap-3 p-3 bg-slate-50 dark:bg-slate-800/60 rounded-lg">
             <div><span class="text-slate-500">Tanggal:</span> <strong class="text-slate-900 dark:text-white">{{ formatDate(detailRequest.submission_date) }}</strong></div>
             <div>
               <span class="text-slate-500">Status: </span>
@@ -935,7 +935,7 @@ const requestStats = computed(() => {
         <div class="flex justify-end pt-3 border-t border-slate-200 dark:border-slate-800">
           <button
             @click="showDetailModal = false"
-            class="px-4 py-2 text-sm font-medium rounded-xl border border-slate-200 dark:border-slate-700 text-slate-600 hover:bg-slate-50 transition-colors"
+            class="px-4 py-2 text-sm font-medium rounded-lg border border-slate-200 dark:border-slate-700 text-slate-600 hover:bg-slate-50 transition-colors"
           >
             Tutup
           </button>
@@ -945,12 +945,12 @@ const requestStats = computed(() => {
 
     <!-- ================= MODAL: DELETE CONFIRMATION ================= -->
     <div v-if="showDeleteModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs">
-      <div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 shadow-xl max-w-sm w-full p-6 text-center space-y-4">
+      <div class="bg-white dark:bg-slate-900 rounded-lg border border-slate-200 dark:border-slate-800 shadow-xl max-w-sm w-full p-6 text-center space-y-4">
         <div class="w-10 h-10 bg-rose-50 text-rose-600 dark:bg-rose-950/40 dark:text-rose-400 rounded-lg flex items-center justify-center mx-auto">
           <Trash2 class="w-5 h-5" />
         </div>
         <div>
-          <h3 class="text-sm font-bold text-slate-900 dark:text-white">Hapus Pengajuan Ini?</h3>
+          <h3 class="text-sm font-semibold text-slate-900 dark:text-white">Hapus Pengajuan Ini?</h3>
           <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">
             Pengajuan <strong>{{ requestToDelete?.request_id }}</strong> akan dihapus permanen.
           </p>
@@ -977,15 +977,15 @@ const requestStats = computed(() => {
 
     <!-- ================= MODAL: PRINT FORM PENGAJUAN RESMI ================= -->
     <div v-if="showPrintModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs overflow-y-auto">
-      <div class="bg-white text-slate-900 w-full max-w-3xl rounded-xl shadow-2xl p-6 sm:p-8 space-y-5 text-xs my-8 border border-slate-200">
+      <div class="bg-white text-slate-900 w-full max-w-3xl rounded-lg shadow-2xl p-6 sm:p-8 space-y-5 text-xs my-8 border border-slate-200">
         <!-- Top Toolbar (Hidden on Print) -->
         <div class="flex items-center justify-between pb-3 border-b border-slate-200 print:hidden">
           <div class="flex items-center gap-2">
-            <div class="p-2 rounded-xl bg-red-50 text-red-700">
+            <div class="p-2 rounded-lg bg-red-50 text-red-700">
               <FileText class="w-5 h-5" />
             </div>
             <div>
-              <h2 class="text-sm font-bold text-slate-900">Form Pengajuan Kegiatan Marketing</h2>
+              <h2 class="text-sm font-semibold text-slate-900">Form Pengajuan Kegiatan Marketing</h2>
               <p class="text-[11px] text-slate-500">PT Kencana Maju Bersama — Dokumen Otorisasi Rencana Anggaran</p>
             </div>
           </div>
@@ -993,7 +993,7 @@ const requestStats = computed(() => {
             <button
               type="button"
               @click="printTarget && sendWhatsApp(printTarget)"
-              class="px-3 py-1.5 rounded-xl bg-emerald-50 text-emerald-700 hover:bg-emerald-100 font-bold border border-emerald-200 flex items-center gap-1 cursor-pointer"
+              class="px-3 py-1.5 rounded-lg bg-emerald-50 text-emerald-700 hover:bg-emerald-100 font-semibold border border-emerald-200 flex items-center gap-1 cursor-pointer"
             >
               <MessageSquare class="w-3.5 h-3.5" />
               <span>Kirim WA</span>
@@ -1001,7 +1001,7 @@ const requestStats = computed(() => {
             <button
               type="button"
               @click="printForm"
-              class="px-3.5 py-1.5 rounded-xl bg-red-600 text-white hover:bg-red-700 font-bold flex items-center gap-1 shadow-xs cursor-pointer"
+              class="px-3.5 py-1.5 rounded-lg bg-red-600 text-white hover:bg-red-700 font-semibold flex items-center gap-1 shadow-xs cursor-pointer"
             >
               <Printer class="w-3.5 h-3.5" />
               <span>Cetak / PDF</span>
@@ -1009,7 +1009,7 @@ const requestStats = computed(() => {
             <button
               type="button"
               @click="showPrintModal = false"
-              class="p-1.5 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-slate-100 cursor-pointer"
+              class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 cursor-pointer"
             >
               <X class="w-5 h-5" />
             </button>
@@ -1017,15 +1017,15 @@ const requestStats = computed(() => {
         </div>
 
         <!-- Printable Document Body -->
-        <div class="p-6 border border-slate-300 rounded-xl space-y-5 bg-white text-slate-900">
+        <div class="p-6 border border-slate-300 rounded-lg space-y-5 bg-white text-slate-900">
           <!-- Kop Surat PT Kencana Maju Bersama -->
           <div class="flex items-center justify-between border-b-2 border-slate-900 pb-3">
             <div>
-              <h1 class="text-2xl font-black text-[#E30613] tracking-wider m-0">KENCANA&reg;</h1>
-              <p class="text-[10px] font-bold text-slate-800 tracking-wider m-0">AHLINYA BAJA RINGAN</p>
+              <h1 class="text-2xl font-semibold text-[#C8102E] tracking-wider m-0">KENCANA&reg;</h1>
+              <p class="text-[10px] font-semibold text-slate-800 tracking-wider m-0">AHLINYA BAJA RINGAN</p>
             </div>
             <div class="text-right text-[10px] text-slate-600 leading-tight">
-              <p class="font-bold text-slate-900 text-xs">PT. KENCANA MAJU BERSAMA</p>
+              <p class="font-semibold text-slate-900 text-xs">PT. KENCANA MAJU BERSAMA</p>
               <p>Kantor Pusat: Jl. Bubutan No. 127-135 Surabaya</p>
               <p>Telp. (031) 33601144 &bull; Email: marketing@kencana.id</p>
             </div>
@@ -1033,7 +1033,7 @@ const requestStats = computed(() => {
 
           <!-- Judul Formulir -->
           <div class="text-center py-1">
-            <h2 class="text-base font-black tracking-wide uppercase text-slate-900 underline">
+            <h2 class="text-base font-semibold tracking-wide uppercase text-slate-900 underline">
               FORMULIR PENGAJUAN KEGIATAN &amp; ANGGARAN MARKETING
             </h2>
             <p class="text-xs font-mono text-slate-600 mt-1">
@@ -1044,13 +1044,13 @@ const requestStats = computed(() => {
           <!-- Informasi Program & Status -->
           <div class="grid grid-cols-2 gap-4 p-3 bg-slate-50 rounded-lg border border-slate-200 text-xs">
             <div class="space-y-1.5">
-              <div class="flex"><span class="w-32 text-slate-500">Program Kerja</span><span class="font-bold text-slate-900">: {{ printTarget?.budget?.program?.name || '-' }}</span></div>
+              <div class="flex"><span class="w-32 text-slate-500">Program Kerja</span><span class="font-semibold text-slate-900">: {{ printTarget?.budget?.program?.name || '-' }}</span></div>
               <div class="flex"><span class="w-32 text-slate-500">Kode Budget</span><span class="font-mono text-slate-800">: {{ printTarget?.budget?.budget_id || '-' }}</span></div>
               <div class="flex"><span class="w-32 text-slate-500">Pagu Disetujui</span><span class="font-semibold text-slate-800">: {{ formatCurrency(printTarget?.budget?.budget_approved) }}</span></div>
             </div>
             <div class="space-y-1.5">
-              <div class="flex"><span class="w-32 text-slate-500">Vendor Rencana</span><span class="font-bold text-slate-900">: {{ printTarget?.vendor_plan || '-' }}</span></div>
-              <div class="flex"><span class="w-32 text-slate-500">Status Pengajuan</span><span class="font-bold text-slate-900">: {{ printTarget?.status }}</span></div>
+              <div class="flex"><span class="w-32 text-slate-500">Vendor Rencana</span><span class="font-semibold text-slate-900">: {{ printTarget?.vendor_plan || '-' }}</span></div>
+              <div class="flex"><span class="w-32 text-slate-500">Status Pengajuan</span><span class="font-semibold text-slate-900">: {{ printTarget?.status }}</span></div>
               <div class="flex" v-if="printTarget?.document_link">
                 <span class="w-32 text-slate-500">Proposal / TOR</span>
                 <span class="text-blue-600 truncate max-w-xs">: {{ printTarget.document_link }}</span>
@@ -1060,7 +1060,7 @@ const requestStats = computed(() => {
 
           <!-- Rincian Biaya -->
           <table class="w-full text-left text-xs border border-slate-300 border-collapse">
-            <thead class="bg-slate-100 font-bold border-b border-slate-300">
+            <thead class="bg-slate-100 font-semibold border-b border-slate-300">
               <tr>
                 <th class="p-2.5 border-r border-slate-300">Uraian / Nama Kegiatan</th>
                 <th class="p-2.5 text-right w-44 border-r border-slate-300">Estimasi Pengajuan</th>
@@ -1070,15 +1070,15 @@ const requestStats = computed(() => {
             <tbody class="divide-y divide-slate-200">
               <tr>
                 <td class="p-3 border-r border-slate-300">
-                  <p class="font-bold text-slate-900 text-sm">{{ printTarget?.activity_name }}</p>
+                  <p class="font-semibold text-slate-900 text-sm">{{ printTarget?.activity_name }}</p>
                   <p v-if="printTarget?.target_kpi" class="text-xs text-slate-600 mt-1"><strong>Target KPI:</strong> {{ printTarget.target_kpi }}</p>
                   <p v-if="printTarget?.purpose" class="text-xs text-slate-600 mt-0.5"><strong>Maksud/Tujuan:</strong> {{ printTarget.purpose }}</p>
                   <p v-if="printTarget?.benefit" class="text-xs text-slate-600 mt-0.5"><strong>Manfaat:</strong> {{ printTarget.benefit }}</p>
                 </td>
-                <td class="p-3 text-right font-bold text-slate-900 border-r border-slate-300 text-sm">
+                <td class="p-3 text-right font-semibold text-slate-900 border-r border-slate-300 text-sm">
                   {{ formatCurrency(printTarget?.submission_amount) }}
                 </td>
-                <td class="p-3 text-right font-black text-emerald-700 text-sm">
+                <td class="p-3 text-right font-semibold text-emerald-700 text-sm">
                   {{ printTarget?.approved_amount ? formatCurrency(printTarget.approved_amount) : '(Menunggu ACC)' }}
                 </td>
               </tr>
@@ -1087,30 +1087,30 @@ const requestStats = computed(() => {
 
           <!-- Catatan / Justifikasi -->
           <div v-if="printTarget?.notes" class="p-3 bg-slate-50 rounded-lg border border-slate-200 text-xs">
-            <span class="font-bold text-slate-700">Catatan / Justifikasi Tambahan:</span>
+            <span class="font-semibold text-slate-700">Catatan / Justifikasi Tambahan:</span>
             <p class="text-slate-600 mt-1 italic">{{ printTarget.notes }}</p>
           </div>
 
           <!-- Otorisasi 3 Kolom Tanda Tangan -->
           <div class="grid grid-cols-3 gap-2 pt-6 text-center text-xs">
             <div class="space-y-14">
-              <p class="font-bold text-slate-700">Diajukan Oleh,</p>
+              <p class="font-semibold text-slate-700">Diajukan Oleh,</p>
               <div>
-                <p class="font-bold text-slate-900 underline">Staff / PIC Marketing</p>
+                <p class="font-semibold text-slate-900 underline">Staff / PIC Marketing</p>
                 <p class="text-[10px] text-slate-500">Tanggal: {{ formatDate(printTarget?.submission_date) }}</p>
               </div>
             </div>
             <div class="space-y-14">
-              <p class="font-bold text-slate-700">Diperiksa Oleh,</p>
+              <p class="font-semibold text-slate-700">Diperiksa Oleh,</p>
               <div>
-                <p class="font-bold text-slate-900 underline">Budget Controller / Finance</p>
+                <p class="font-semibold text-slate-900 underline">Budget Controller / Finance</p>
                 <p class="text-[10px] text-slate-500">PT Kencana Maju Bersama</p>
               </div>
             </div>
             <div class="space-y-14">
-              <p class="font-bold text-slate-700">Disetujui Oleh,</p>
+              <p class="font-semibold text-slate-700">Disetujui Oleh,</p>
               <div>
-                <p class="font-bold text-slate-900 underline">Head of Marketing</p>
+                <p class="font-semibold text-slate-900 underline">Head of Marketing</p>
                 <p class="text-[10px] text-slate-500">PT Kencana Maju Bersama</p>
               </div>
             </div>
@@ -1121,7 +1121,7 @@ const requestStats = computed(() => {
           <button
             type="button"
             @click="showPrintModal = false"
-            class="px-4 py-2 rounded-xl text-slate-600 font-semibold hover:bg-slate-100 cursor-pointer"
+            class="px-4 py-2 rounded-lg text-slate-600 font-semibold hover:bg-slate-100 cursor-pointer"
           >
             Tutup
           </button>

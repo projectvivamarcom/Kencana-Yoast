@@ -467,7 +467,7 @@ onMounted(() => {
           <!-- Main Button: Kirim Broadcast Email -->
           <button
             @click="openBroadcastModal()"
-            class="inline-flex items-center gap-2 px-4 py-2 text-xs font-bold rounded-xl bg-gradient-to-r from-red-600 via-[#E30613] to-red-700 hover:from-red-700 hover:to-red-800 text-white shadow-sm hover:shadow transition transform hover:-translate-y-0.5 active:translate-y-0 cursor-pointer"
+            class="inline-flex items-center gap-2 px-4 py-2 text-xs font-medium rounded-md bg-[#C8102E] hover:bg-[#A80D26] text-white transition cursor-pointer"
           >
             <Send class="w-3.5 h-3.5" />
             <span>Kirim Broadcast / Promo</span>
@@ -477,7 +477,7 @@ onMounted(() => {
           <button
             @click="currentMainTab === 'subscribers' ? fetchSubscribers() : fetchCampaigns()"
             :disabled="isLoading || isCampaignsLoading"
-            class="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-700 transition shadow-xs disabled:opacity-60 cursor-pointer"
+            class="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium rounded-md border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-700 transition disabled:opacity-60 cursor-pointer"
             title="Muat ulang data"
           >
             <RefreshCw class="w-3.5 h-3.5" :class="{ 'animate-spin': isLoading || isCampaignsLoading }" />
@@ -489,7 +489,7 @@ onMounted(() => {
             v-if="currentMainTab === 'subscribers'"
             @click="exportSubscribers"
             :disabled="isExporting || stats.total === 0"
-            class="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold rounded-xl bg-slate-900 hover:bg-slate-800 dark:bg-slate-100 dark:hover:bg-white text-white dark:text-slate-900 transition shadow-xs disabled:opacity-60 cursor-pointer"
+            class="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium rounded-md bg-slate-900 hover:bg-slate-800 dark:bg-slate-100 dark:hover:bg-white text-white dark:text-slate-900 transition disabled:opacity-60 cursor-pointer"
           >
             <Download class="w-3.5 h-3.5" :class="{ 'animate-bounce': isExporting }" />
             <span>{{ isExporting ? 'Mengekspor...' : 'Ekspor CSV' }}</span>
@@ -504,7 +504,7 @@ onMounted(() => {
         <!-- Tab 1: Pelanggan -->
         <button
           @click="currentMainTab = 'subscribers'"
-          class="flex items-center gap-2 px-4 py-2 text-xs font-bold rounded-xl transition cursor-pointer"
+          class="flex items-center gap-2 px-4 py-2 text-xs font-semibold rounded-lg transition cursor-pointer"
           :class="currentMainTab === 'subscribers'
             ? 'bg-slate-900 text-white dark:bg-white dark:text-slate-900 shadow-xs'
             : 'text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800'"
@@ -522,7 +522,7 @@ onMounted(() => {
         <!-- Tab 2: Riwayat & Jadwal Broadcast -->
         <button
           @click="currentMainTab = 'campaigns'; fetchCampaigns()"
-          class="flex items-center gap-2 px-4 py-2 text-xs font-bold rounded-xl transition cursor-pointer relative"
+          class="flex items-center gap-2 px-4 py-2 text-xs font-semibold rounded-lg transition cursor-pointer relative"
           :class="currentMainTab === 'campaigns'
             ? 'bg-slate-900 text-white dark:bg-white dark:text-slate-900 shadow-xs'
             : 'text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800'"
@@ -533,7 +533,7 @@ onMounted(() => {
           <!-- Scheduled Badge Notification -->
           <span
             v-if="campaignStats.scheduled > 0"
-            class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#E30613] text-white flex items-center gap-1 animate-pulse"
+            class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-[#C8102E] text-white flex items-center gap-1 animate-pulse"
             title="Ada email dalam antrean jadwal pengiriman"
           >
             <Clock class="w-3 h-3" />
@@ -553,7 +553,7 @@ onMounted(() => {
       <button
         v-if="currentMainTab === 'campaigns'"
         @click="openBroadcastModal()"
-        class="hidden sm:inline-flex items-center gap-1.5 text-xs font-semibold text-[#E30613] hover:underline cursor-pointer"
+        class="hidden sm:inline-flex items-center gap-1.5 text-xs font-semibold text-[#C8102E] hover:underline cursor-pointer"
       >
         <Plus class="w-3.5 h-3.5" />
         <span>Buat Jadwal Baru</span>
@@ -568,56 +568,56 @@ onMounted(() => {
       <!-- Stats Cards Grid -->
       <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4">
         <!-- Total Subscribers -->
-        <div class="bg-white dark:bg-slate-800/90 border border-slate-200/80 dark:border-slate-700/80 rounded-2xl p-4 shadow-xs">
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg p-4">
           <div class="flex items-center justify-between">
             <span class="text-xs font-medium text-slate-500 dark:text-slate-400">Total Pelanggan</span>
-            <div class="w-8 h-8 rounded-xl bg-red-50 dark:bg-red-950/50 flex items-center justify-center text-[#E30613]">
+            <div class="w-8 h-8 rounded-md bg-slate-100 dark:bg-slate-800 border border-slate-200/70 dark:border-slate-700/60 flex items-center justify-center text-slate-600 dark:text-slate-300">
               <Mail class="w-4 h-4" />
             </div>
           </div>
-          <p class="text-2xl font-bold text-slate-900 dark:text-white mt-2">{{ stats.total }}</p>
+          <p class="text-2xl font-semibold text-slate-900 dark:text-white mt-2 tabular-nums">{{ stats.total }}</p>
           <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">Semua data tersimpan</p>
         </div>
 
         <!-- Active Subscribed -->
-        <div class="bg-white dark:bg-slate-800/90 border border-slate-200/80 dark:border-slate-700/80 rounded-2xl p-4 shadow-xs">
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg p-4">
           <div class="flex items-center justify-between">
             <span class="text-xs font-medium text-slate-500 dark:text-slate-400">Aktif Berlangganan</span>
-            <div class="w-8 h-8 rounded-xl bg-emerald-50 dark:bg-emerald-950/50 flex items-center justify-center text-emerald-600">
+            <div class="w-8 h-8 rounded-md bg-slate-100 dark:bg-slate-800 border border-slate-200/70 dark:border-slate-700/60 flex items-center justify-center text-slate-600 dark:text-slate-300">
               <CheckCircle2 class="w-4 h-4" />
             </div>
           </div>
-          <p class="text-2xl font-bold text-emerald-600 dark:text-emerald-400 mt-2">{{ stats.subscribed }}</p>
+          <p class="text-2xl font-semibold text-slate-900 dark:text-white mt-2 tabular-nums">{{ stats.subscribed }}</p>
           <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">Siap menerima blast email</p>
         </div>
 
         <!-- Unsubscribed -->
-        <div class="bg-white dark:bg-slate-800/90 border border-slate-200/80 dark:border-slate-700/80 rounded-2xl p-4 shadow-xs">
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg p-4">
           <div class="flex items-center justify-between">
             <span class="text-xs font-medium text-slate-500 dark:text-slate-400">Berhenti (Unsubscribed)</span>
-            <div class="w-8 h-8 rounded-xl bg-amber-50 dark:bg-amber-950/50 flex items-center justify-center text-amber-600">
+            <div class="w-8 h-8 rounded-md bg-slate-100 dark:bg-slate-800 border border-slate-200/70 dark:border-slate-700/60 flex items-center justify-center text-slate-600 dark:text-slate-300">
               <AlertCircle class="w-4 h-4" />
             </div>
           </div>
-          <p class="text-2xl font-bold text-amber-600 dark:text-amber-400 mt-2">{{ stats.unsubscribed }}</p>
+          <p class="text-2xl font-semibold text-slate-900 dark:text-white mt-2 tabular-nums">{{ stats.unsubscribed }}</p>
           <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">Opt-out dari newsletter</p>
         </div>
 
         <!-- This Month -->
-        <div class="bg-white dark:bg-slate-800/90 border border-slate-200/80 dark:border-slate-700/80 rounded-2xl p-4 shadow-xs">
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg p-4">
           <div class="flex items-center justify-between">
             <span class="text-xs font-medium text-slate-500 dark:text-slate-400">Bulan Ini</span>
-            <div class="w-8 h-8 rounded-xl bg-purple-50 dark:bg-purple-950/50 flex items-center justify-center text-purple-600">
+            <div class="w-8 h-8 rounded-md bg-slate-100 dark:bg-slate-800 border border-slate-200/70 dark:border-slate-700/60 flex items-center justify-center text-slate-600 dark:text-slate-300">
               <Sparkles class="w-4 h-4" />
             </div>
           </div>
-          <p class="text-2xl font-bold text-purple-600 dark:text-purple-400 mt-2">{{ stats.this_month }}</p>
+          <p class="text-2xl font-semibold text-slate-900 dark:text-white mt-2 tabular-nums">{{ stats.this_month }}</p>
           <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">Pertumbuhan bulan berjalan</p>
         </div>
       </div>
 
       <!-- Filters & Bulk Actions Card -->
-      <div class="bg-white dark:bg-slate-800/90 border border-slate-200/80 dark:border-slate-700/80 rounded-2xl p-4 shadow-xs space-y-3">
+      <div class="bg-white dark:bg-slate-800/90 border border-slate-200/80 dark:border-slate-700/80 rounded-lg p-4 shadow-xs space-y-3">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <!-- Search & Filter Controls -->
           <div class="flex flex-wrap items-center gap-2.5 flex-1">
@@ -628,7 +628,7 @@ onMounted(() => {
                 v-model="searchQuery"
                 type="text"
                 placeholder="Cari email, kota, atau URL sumber..."
-                class="w-full pl-9 pr-3 py-2 text-xs rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/60 text-slate-800 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#E30613]/20 focus:border-[#E30613]"
+                class="w-full pl-9 pr-3 py-2 text-xs rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/60 text-slate-800 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#C8102E]/20 focus:border-[#C8102E]"
               />
             </div>
 
@@ -636,7 +636,7 @@ onMounted(() => {
             <div class="w-44">
               <select
                 v-model="selectedStatus"
-                class="w-full px-3 py-2 text-xs rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/60 text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-[#E30613]/20 focus:border-[#E30613]"
+                class="w-full px-3 py-2 text-xs rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/60 text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-[#C8102E]/20 focus:border-[#C8102E]"
               >
                 <option value="all">Semua Status</option>
                 <option value="subscribed">Subscribed (Aktif)</option>
@@ -654,7 +654,7 @@ onMounted(() => {
             <!-- Send email to selected -->
             <button
               @click="openBroadcastModal(selectedSubscribersList)"
-              class="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold rounded-xl bg-blue-600 hover:bg-blue-700 text-white transition shadow-xs cursor-pointer"
+              class="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold rounded-lg bg-blue-600 hover:bg-blue-700 text-white transition shadow-xs cursor-pointer"
             >
               <Send class="w-3.5 h-3.5" />
               <span>Kirim Email ke ({{ selectedIds.length }}) Terpilih</span>
@@ -663,7 +663,7 @@ onMounted(() => {
             <!-- Bulk Delete -->
             <button
               @click="openBulkDeleteModal"
-              class="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold rounded-xl bg-red-600 hover:bg-red-700 text-white transition shadow-xs cursor-pointer"
+              class="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold rounded-lg bg-red-600 hover:bg-red-700 text-white transition shadow-xs cursor-pointer"
             >
               <Trash2 class="w-3.5 h-3.5" />
               <span>Hapus Terpilih</span>
@@ -673,7 +673,7 @@ onMounted(() => {
       </div>
 
       <!-- Data Table Card -->
-      <div class="bg-white dark:bg-slate-800/90 border border-slate-200/80 dark:border-slate-700/80 rounded-2xl shadow-xs overflow-hidden">
+      <div class="bg-white dark:bg-slate-800/90 border border-slate-200/80 dark:border-slate-700/80 rounded-lg shadow-xs overflow-hidden">
         <!-- Loading Skeleton -->
         <div v-if="isLoading && subscribers.length === 0" class="p-8 text-center space-y-3">
           <RefreshCw class="w-6 h-6 text-slate-400 animate-spin mx-auto" />
@@ -682,7 +682,7 @@ onMounted(() => {
 
         <!-- Empty State -->
         <div v-else-if="subscribers.length === 0" class="p-12 text-center space-y-3">
-          <div class="w-12 h-12 rounded-2xl bg-slate-100 dark:bg-slate-700/50 flex items-center justify-center text-slate-400 mx-auto">
+          <div class="w-12 h-12 rounded-lg bg-slate-100 dark:bg-slate-700/50 flex items-center justify-center text-slate-400 mx-auto">
             <Mail class="w-6 h-6" />
           </div>
           <p class="text-sm font-semibold text-slate-800 dark:text-slate-200">Tidak ada subscriber ditemukan</p>
@@ -702,7 +702,7 @@ onMounted(() => {
                     type="checkbox"
                     :checked="isAllSelected"
                     @change="toggleSelectAll"
-                    class="rounded text-[#E30613] focus:ring-[#E30613]/20 border-slate-300 dark:border-slate-600 cursor-pointer"
+                    class="rounded text-[#C8102E] focus:ring-[#C8102E]/20 border-slate-300 dark:border-slate-600 cursor-pointer"
                   />
                 </th>
                 <th class="px-3.5 py-3">Email &amp; Kota</th>
@@ -725,7 +725,7 @@ onMounted(() => {
                     type="checkbox"
                     :checked="selectedIds.includes(sub.id)"
                     @change="toggleSelect(sub.id)"
-                    class="rounded text-[#E30613] focus:ring-[#E30613]/20 border-slate-300 dark:border-slate-600 cursor-pointer"
+                    class="rounded text-[#C8102E] focus:ring-[#C8102E]/20 border-slate-300 dark:border-slate-600 cursor-pointer"
                   />
                 </td>
 
@@ -775,7 +775,7 @@ onMounted(() => {
                       :href="sub.source_url"
                       target="_blank"
                       rel="noopener noreferrer"
-                      class="truncate hover:text-[#E30613] hover:underline"
+                      class="truncate hover:text-[#C8102E] hover:underline"
                     >
                       {{ formatSourceUrl(sub.source_url) }}
                     </a>
@@ -878,56 +878,56 @@ onMounted(() => {
       <!-- Campaign Stats Cards Grid -->
       <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4">
         <!-- Total Campaigns -->
-        <div class="bg-white dark:bg-slate-800/90 border border-slate-200/80 dark:border-slate-700/80 rounded-2xl p-4 shadow-xs">
+        <div class="bg-white dark:bg-slate-800/90 border border-slate-200/80 dark:border-slate-700/80 rounded-lg p-4 shadow-xs">
           <div class="flex items-center justify-between">
             <span class="text-xs font-medium text-slate-500 dark:text-slate-400">Total Kampanye</span>
-            <div class="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-700/60 flex items-center justify-center text-slate-700 dark:text-slate-300">
+            <div class="w-8 h-8 rounded-lg bg-slate-100 dark:bg-slate-700/60 flex items-center justify-center text-slate-700 dark:text-slate-300">
               <Mail class="w-4 h-4" />
             </div>
           </div>
-          <p class="text-2xl font-bold text-slate-900 dark:text-white mt-2">{{ campaignStats.total_campaigns }}</p>
+          <p class="text-2xl font-semibold text-slate-900 dark:text-white mt-2">{{ campaignStats.total_campaigns }}</p>
           <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">Semua riwayat pengiriman</p>
         </div>
 
         <!-- Scheduled (In Queue) -->
-        <div class="bg-white dark:bg-slate-800/90 border border-slate-200/80 dark:border-slate-700/80 rounded-2xl p-4 shadow-xs">
+        <div class="bg-white dark:bg-slate-800/90 border border-slate-200/80 dark:border-slate-700/80 rounded-lg p-4 shadow-xs">
           <div class="flex items-center justify-between">
             <span class="text-xs font-medium text-slate-500 dark:text-slate-400">Jadwal Menunggu (Scheduled)</span>
-            <div class="w-8 h-8 rounded-xl bg-blue-50 dark:bg-blue-950/50 flex items-center justify-center text-blue-600">
+            <div class="w-8 h-8 rounded-lg bg-blue-50 dark:bg-blue-950/50 flex items-center justify-center text-blue-600">
               <Clock class="w-4 h-4" />
             </div>
           </div>
-          <p class="text-2xl font-bold text-blue-600 dark:text-blue-400 mt-2">{{ campaignStats.scheduled }}</p>
+          <p class="text-2xl font-semibold text-blue-600 dark:text-blue-400 mt-2">{{ campaignStats.scheduled }}</p>
           <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">Menunggu waktu kirim otomatis</p>
         </div>
 
         <!-- Sent Successfully -->
-        <div class="bg-white dark:bg-slate-800/90 border border-slate-200/80 dark:border-slate-700/80 rounded-2xl p-4 shadow-xs">
+        <div class="bg-white dark:bg-slate-800/90 border border-slate-200/80 dark:border-slate-700/80 rounded-lg p-4 shadow-xs">
           <div class="flex items-center justify-between">
             <span class="text-xs font-medium text-slate-500 dark:text-slate-400">Kampanye Selesai</span>
-            <div class="w-8 h-8 rounded-xl bg-emerald-50 dark:bg-emerald-950/50 flex items-center justify-center text-emerald-600">
+            <div class="w-8 h-8 rounded-lg bg-emerald-50 dark:bg-emerald-950/50 flex items-center justify-center text-emerald-600">
               <CheckCircle2 class="w-4 h-4" />
             </div>
           </div>
-          <p class="text-2xl font-bold text-emerald-600 dark:text-emerald-400 mt-2">{{ campaignStats.sent }}</p>
+          <p class="text-2xl font-semibold text-emerald-600 dark:text-emerald-400 mt-2">{{ campaignStats.sent }}</p>
           <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">Berhasil terkirim ke subscriber</p>
         </div>
 
         <!-- Total Emails Delivered -->
-        <div class="bg-white dark:bg-slate-800/90 border border-slate-200/80 dark:border-slate-700/80 rounded-2xl p-4 shadow-xs">
+        <div class="bg-white dark:bg-slate-800/90 border border-slate-200/80 dark:border-slate-700/80 rounded-lg p-4 shadow-xs">
           <div class="flex items-center justify-between">
             <span class="text-xs font-medium text-slate-500 dark:text-slate-400">Total Email Terkirim</span>
-            <div class="w-8 h-8 rounded-xl bg-purple-50 dark:bg-purple-950/50 flex items-center justify-center text-purple-600">
+            <div class="w-8 h-8 rounded-lg bg-purple-50 dark:bg-purple-950/50 flex items-center justify-center text-purple-600">
               <SendHorizontal class="w-4 h-4" />
             </div>
           </div>
-          <p class="text-2xl font-bold text-purple-600 dark:text-purple-400 mt-2">{{ campaignStats.total_emails_sent }}</p>
+          <p class="text-2xl font-semibold text-purple-600 dark:text-purple-400 mt-2">{{ campaignStats.total_emails_sent }}</p>
           <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">Akumulasi penerima blast</p>
         </div>
       </div>
 
       <!-- Filters & Action Bar -->
-      <div class="bg-white dark:bg-slate-800/90 border border-slate-200/80 dark:border-slate-700/80 rounded-2xl p-4 shadow-xs">
+      <div class="bg-white dark:bg-slate-800/90 border border-slate-200/80 dark:border-slate-700/80 rounded-lg p-4 shadow-xs">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div class="flex flex-wrap items-center gap-2.5 flex-1">
             <!-- Search -->
@@ -937,7 +937,7 @@ onMounted(() => {
                 v-model="campaignSearchQuery"
                 type="text"
                 placeholder="Cari subjek email atau konten..."
-                class="w-full pl-9 pr-3 py-2 text-xs rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/60 text-slate-800 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#E30613]/20 focus:border-[#E30613]"
+                class="w-full pl-9 pr-3 py-2 text-xs rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/60 text-slate-800 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#C8102E]/20 focus:border-[#C8102E]"
               />
             </div>
 
@@ -945,7 +945,7 @@ onMounted(() => {
             <div class="w-44">
               <select
                 v-model="selectedCampaignStatus"
-                class="w-full px-3 py-2 text-xs rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/60 text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-[#E30613]/20 focus:border-[#E30613]"
+                class="w-full px-3 py-2 text-xs rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/60 text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-[#C8102E]/20 focus:border-[#C8102E]"
               >
                 <option value="all">Semua Status</option>
                 <option value="scheduled">Terjadwal (Scheduled)</option>
@@ -960,7 +960,7 @@ onMounted(() => {
           <!-- Create Campaign Button -->
           <button
             @click="openBroadcastModal()"
-            class="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-bold rounded-xl bg-[#E30613] hover:bg-red-700 text-white transition shadow-xs cursor-pointer shrink-0"
+            class="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold rounded-lg bg-[#C8102E] hover:bg-red-700 text-white transition shadow-xs cursor-pointer shrink-0"
           >
             <Plus class="w-3.5 h-3.5" />
             <span>Buat Broadcast / Jadwal Baru</span>
@@ -969,7 +969,7 @@ onMounted(() => {
       </div>
 
       <!-- Campaigns Table Card -->
-      <div class="bg-white dark:bg-slate-800/90 border border-slate-200/80 dark:border-slate-700/80 rounded-2xl shadow-xs overflow-hidden">
+      <div class="bg-white dark:bg-slate-800/90 border border-slate-200/80 dark:border-slate-700/80 rounded-lg shadow-xs overflow-hidden">
         <!-- Loading -->
         <div v-if="isCampaignsLoading && campaigns.length === 0" class="p-8 text-center space-y-3">
           <RefreshCw class="w-6 h-6 text-slate-400 animate-spin mx-auto" />
@@ -978,7 +978,7 @@ onMounted(() => {
 
         <!-- Empty State -->
         <div v-else-if="campaigns.length === 0" class="p-12 text-center space-y-3">
-          <div class="w-12 h-12 rounded-2xl bg-slate-100 dark:bg-slate-700/50 flex items-center justify-center text-slate-400 mx-auto">
+          <div class="w-12 h-12 rounded-lg bg-slate-100 dark:bg-slate-700/50 flex items-center justify-center text-slate-400 mx-auto">
             <Mail class="w-6 h-6" />
           </div>
           <p class="text-sm font-semibold text-slate-800 dark:text-slate-200">Belum ada email broadcast dibuat</p>
@@ -987,7 +987,7 @@ onMounted(() => {
           </p>
           <button
             @click="openBroadcastModal()"
-            class="mt-2 inline-flex items-center gap-1.5 px-4 py-2 text-xs font-bold rounded-xl bg-[#E30613] hover:bg-red-700 text-white transition shadow-xs cursor-pointer"
+            class="mt-2 inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold rounded-lg bg-[#C8102E] hover:bg-red-700 text-white transition shadow-xs cursor-pointer"
           >
             <Send class="w-3.5 h-3.5" />
             <span>Kirim Broadcast Sekarang</span>
@@ -1017,7 +1017,7 @@ onMounted(() => {
                 <td class="px-4 py-3">
                   <div class="flex items-center gap-2 mb-0.5">
                     <span
-                      class="inline-block px-2 py-0.5 rounded-full text-[10px] font-bold"
+                      class="inline-block px-2 py-0.5 rounded-full text-[10px] font-semibold"
                       :class="{
                         'bg-red-50 text-red-700 dark:bg-red-950/50 dark:text-red-300 border border-red-200/60': camp.category === 'promo',
                         'bg-blue-50 text-blue-700 dark:bg-blue-950/50 dark:text-blue-300 border border-blue-200/60': camp.category === 'event',
@@ -1029,7 +1029,7 @@ onMounted(() => {
                     </span>
                     <span class="text-[11px] text-slate-400">#{{ camp.id }}</span>
                   </div>
-                  <p class="font-bold text-slate-900 dark:text-slate-100 max-w-sm truncate" :title="camp.title">
+                  <p class="font-semibold text-slate-900 dark:text-slate-100 max-w-sm truncate" :title="camp.title">
                     {{ camp.title }}
                   </p>
                   <p v-if="camp.preview_text" class="text-[11px] text-slate-400 italic max-w-sm truncate">
@@ -1051,7 +1051,7 @@ onMounted(() => {
                 <!-- Status Badge -->
                 <td class="px-3 py-3 text-center whitespace-nowrap">
                   <span
-                    class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold"
+                    class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold"
                     :class="{
                       'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/50 dark:text-emerald-300 border border-emerald-200': camp.status === 'sent',
                       'bg-blue-50 text-blue-700 dark:bg-blue-950/50 dark:text-blue-300 border border-blue-200': camp.status === 'scheduled',
@@ -1085,7 +1085,7 @@ onMounted(() => {
 
                 <!-- Delivered stats -->
                 <td class="px-3 py-3 text-center whitespace-nowrap">
-                  <div class="font-bold text-slate-800 dark:text-slate-200">
+                  <div class="font-semibold text-slate-800 dark:text-slate-200">
                     <span class="text-emerald-600">{{ camp.total_sent }}</span>
                     <span class="text-slate-400 font-normal"> / </span>
                     <span class="text-red-500">{{ camp.total_failed }}</span>

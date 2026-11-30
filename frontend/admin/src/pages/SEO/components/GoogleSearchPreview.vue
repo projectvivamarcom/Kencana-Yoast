@@ -46,7 +46,7 @@ const breadcrumb = computed(() => {
 </script>
 
 <template>
-  <div class="bg-white dark:bg-slate-900 border border-gray-200 dark:border-slate-800 rounded-xl p-4 shadow-sm">
+  <div class="bg-white dark:bg-slate-900 border border-gray-200 dark:border-slate-800 rounded-lg p-4 shadow-sm">
     <!-- Header with Toggle Controls -->
     <div class="flex items-center justify-between pb-3 border-b border-gray-100 dark:border-slate-800 mb-4">
       <div class="flex items-center space-x-2">
@@ -82,7 +82,7 @@ const breadcrumb = computed(() => {
     >
       <!-- Favicon & URL Breadcrumb -->
       <div class="flex items-center space-x-2 text-xs mb-1">
-        <div class="w-4 h-4 rounded-full bg-[#2271b1] text-white flex items-center justify-center font-bold text-[9px]">
+        <div class="w-4 h-4 rounded-full bg-[#2271b1] text-white flex items-center justify-center font-semibold text-[9px]">
           K
         </div>
         <div class="flex flex-col">

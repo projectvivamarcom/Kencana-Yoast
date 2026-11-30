@@ -40,7 +40,7 @@ const resetFilters = () => {
 <template>
   <div class="space-y-3 mb-3 select-none">
     <!-- Top Row: Status Tabs & Search Box -->
-    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 bg-white dark:bg-slate-900 p-3 rounded-xl border border-slate-200 dark:border-slate-800 shadow-2xs">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 bg-white dark:bg-slate-900 p-3 rounded-lg border border-slate-200 dark:border-slate-800 shadow-2xs">
       <!-- Status Tabs: Semua | Terbit | Draf | Menunggu Review -->
       <div class="flex items-center space-x-2 text-xs text-slate-600 dark:text-slate-300 overflow-x-auto pb-1 sm:pb-0">
         <button 

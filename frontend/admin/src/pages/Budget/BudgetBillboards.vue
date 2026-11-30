@@ -305,7 +305,7 @@ async function deleteItem(bb: BudgetBillboard) {
         <div class="flex items-center gap-2">
           <button
             @click="openModal()"
-            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#E30613] hover:bg-red-700 text-white text-xs font-semibold cursor-pointer"
+            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#C8102E] hover:bg-red-700 text-white text-xs font-semibold cursor-pointer"
           >
             <Plus class="w-3.5 h-3.5" />
             <span>Tambah Billboard</span>
@@ -322,11 +322,11 @@ async function deleteItem(bb: BudgetBillboard) {
       </template>
     </PageHeader>
 
-    <div v-if="successMessage" class="p-3 bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 rounded-xl text-emerald-700 dark:text-emerald-300 text-xs flex items-center gap-2">
+    <div v-if="successMessage" class="p-3 bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 rounded-lg text-emerald-700 dark:text-emerald-300 text-xs flex items-center gap-2">
       <CheckCircle2 class="w-4 h-4 shrink-0" />
       <span>{{ successMessage }}</span>
     </div>
-    <div v-if="errorMessage" class="p-3 bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800 rounded-xl text-rose-700 dark:text-rose-300 text-xs flex items-center gap-2">
+    <div v-if="errorMessage" class="p-3 bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800 rounded-lg text-rose-700 dark:text-rose-300 text-xs flex items-center gap-2">
       <AlertCircle class="w-4 h-4 shrink-0" />
       <span>{{ errorMessage }}</span>
     </div>
@@ -335,13 +335,13 @@ async function deleteItem(bb: BudgetBillboard) {
     <div class="flex gap-2 border-b border-slate-200 dark:border-slate-800 pb-2">
       <button
         @click="activeTab = 'renewal'"
-        :class="['px-4 py-2 rounded-xl text-xs font-semibold cursor-pointer transition-colors', activeTab === 'renewal' ? 'bg-[#E30613] text-white' : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700']"
+        :class="['px-4 py-2 rounded-lg text-xs font-semibold cursor-pointer transition-colors', activeTab === 'renewal' ? 'bg-[#C8102E] text-white' : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700']"
       >
         <CalendarCheck class="w-3.5 h-3.5 inline mr-1.5" />Perpanjangan Billboard
       </button>
       <button
         @click="activeTab = 'data'"
-        :class="['px-4 py-2 rounded-xl text-xs font-semibold cursor-pointer transition-colors', activeTab === 'data' ? 'bg-[#E30613] text-white' : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700']"
+        :class="['px-4 py-2 rounded-lg text-xs font-semibold cursor-pointer transition-colors', activeTab === 'data' ? 'bg-[#C8102E] text-white' : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700']"
       >
         <MapPin class="w-3.5 h-3.5 inline mr-1.5" />Data Billboard ({{ billboards.length }})
       </button>
@@ -349,31 +349,31 @@ async function deleteItem(bb: BudgetBillboard) {
 
     <!-- TAB 1: PERPANJANGAN BILLBOARD -->
     <template v-if="activeTab === 'renewal'">
-      <div v-if="!billboards.length" class="p-8 text-center rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs text-slate-500">
+      <div v-if="!billboards.length" class="p-8 text-center rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs text-slate-500">
         Belum ada data billboard. Klik <strong>Tambah Billboard</strong> untuk mulai menambahkan titik billboard.
       </div>
       <template v-else>
         <!-- Lead + 6 Stats -->
-        <div class="p-5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-4">
+        <div class="p-5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-4">
           <p class="text-sm text-slate-800 dark:text-slate-200">
             <strong class="bg-amber-200/70 dark:bg-amber-500/30 px-1 rounded">{{ stats.act }} dari {{ stats.total }} titik</strong>
             berakhir dalam 90 hari atau sudah lewat tanpa keputusan perpanjangan.
             <span v-if="stats.late"> {{ stats.late }} di antaranya sudah terlewat.</span>
           </p>
           <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 pt-3 border-t border-slate-200 dark:border-slate-800">
-            <div><div class="text-[11px] text-slate-500">Titik billboard</div><div class="text-lg font-bold">{{ stats.total }}</div></div>
-            <div><div class="text-[11px] text-slate-500">Perlu tindakan</div><div class="text-lg font-bold text-rose-600">{{ stats.act }}</div></div>
-            <div><div class="text-[11px] text-slate-500">Sudah terlewat</div><div class="text-lg font-bold text-rose-700">{{ stats.late }}</div></div>
-            <div><div class="text-[11px] text-slate-500">Sedang diproses</div><div class="text-lg font-bold text-sky-600">{{ stats.inProcess }}</div></div>
-            <div><div class="text-[11px] text-slate-500">Nilai sewa berjalan</div><div class="text-lg font-bold">{{ formatCompactRp(stats.activeValue) }}</div></div>
-            <div><div class="text-[11px] text-slate-500">Jatuh tempo 90 hari</div><div class="text-lg font-bold">{{ formatCompactRp(stats.dueValue) }}</div></div>
+            <div><div class="text-[11px] text-slate-500">Titik billboard</div><div class="text-lg font-semibold">{{ stats.total }}</div></div>
+            <div><div class="text-[11px] text-slate-500">Perlu tindakan</div><div class="text-lg font-semibold text-rose-600">{{ stats.act }}</div></div>
+            <div><div class="text-[11px] text-slate-500">Sudah terlewat</div><div class="text-lg font-semibold text-rose-700">{{ stats.late }}</div></div>
+            <div><div class="text-[11px] text-slate-500">Sedang diproses</div><div class="text-lg font-semibold text-sky-600">{{ stats.inProcess }}</div></div>
+            <div><div class="text-[11px] text-slate-500">Nilai sewa berjalan</div><div class="text-lg font-semibold">{{ formatCompactRp(stats.activeValue) }}</div></div>
+            <div><div class="text-[11px] text-slate-500">Jatuh tempo 90 hari</div><div class="text-lg font-semibold">{{ formatCompactRp(stats.dueValue) }}</div></div>
           </div>
         </div>
 
         <!-- Timeline -->
-        <div class="p-5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-3">
+        <div class="p-5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-3">
           <div>
-            <h3 class="text-sm font-bold text-slate-900 dark:text-white">Jalur Waktu Kontrak</h3>
+            <h3 class="text-sm font-semibold text-slate-900 dark:text-white">Jalur Waktu Kontrak</h3>
             <p class="text-xs text-slate-500">Garis putus-putus menandai hari ini. Batang pudar berarti keputusan perpanjangan sudah selesai.</p>
           </div>
           <div class="flex flex-wrap gap-2">
@@ -394,12 +394,12 @@ async function deleteItem(bb: BudgetBillboard) {
             </button>
           </div>
 
-          <div class="overflow-x-auto border border-slate-200 dark:border-slate-800 rounded-xl p-3">
+          <div class="overflow-x-auto border border-slate-200 dark:border-slate-800 rounded-lg p-3">
             <div class="min-w-[760px] space-y-1.5 relative">
               <div class="grid grid-cols-[200px_1fr] items-center text-[11px] text-slate-400 pb-2 border-b border-slate-100 dark:border-slate-800">
                 <div>Lokasi</div>
                 <div class="relative h-4">
-                  <span class="absolute top-0 -translate-x-1/2 bg-slate-900 text-white dark:bg-white dark:text-slate-900 px-1.5 rounded text-[10px] font-bold" :style="{ left: todayPct + '%' }">
+                  <span class="absolute top-0 -translate-x-1/2 bg-slate-900 text-white dark:bg-white dark:text-slate-900 px-1.5 rounded text-[10px] font-semibold" :style="{ left: todayPct + '%' }">
                     Hari ini
                   </span>
                 </div>
@@ -428,13 +428,13 @@ async function deleteItem(bb: BudgetBillboard) {
         </div>
 
         <!-- Perlu Tindakan -->
-        <div class="p-5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
-          <h3 class="text-sm font-bold text-slate-900 dark:text-white">Perlu Tindakan ({{ actionNeededList.length }})</h3>
+        <div class="p-5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+          <h3 class="text-sm font-semibold text-slate-900 dark:text-white">Perlu Tindakan ({{ actionNeededList.length }})</h3>
           <p class="text-xs text-slate-500 mb-3">Kontrak yang belum selesai diputuskan dan jatuh tempo dalam 90 hari atau sudah terlewat.</p>
           <div v-if="actionNeededList.length" class="divide-y divide-slate-100 dark:divide-slate-800">
             <div v-for="bb in actionNeededList.slice(0, 6)" :key="bb.id" class="py-2.5 flex items-center justify-between gap-3">
               <div>
-                <div class="text-xs font-bold text-slate-900 dark:text-white">{{ bb.name }}</div>
+                <div class="text-xs font-semibold text-slate-900 dark:text-white">{{ bb.name }}</div>
                 <div class="text-[11px] text-slate-500">{{ bb.city }}<span v-if="bb.vendor"> · {{ bb.vendor }}</span> · status {{ bb.renewal_status.toLowerCase() }}</div>
               </div>
               <span :class="['px-2.5 py-0.5 rounded text-[11px] font-semibold text-white whitespace-nowrap', bucketOf(bb).color]">
@@ -448,7 +448,7 @@ async function deleteItem(bb: BudgetBillboard) {
     </template>
 
     <!-- TABEL DAFTAR BILLBOARD (Muncul di kedua tab) -->
-    <div class="p-5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-4">
+    <div class="p-5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-4">
       <div class="flex flex-wrap gap-3 items-center">
         <div class="relative flex-1 min-w-[220px]">
           <Search class="w-3.5 h-3.5 text-slate-400 absolute left-3 top-2.5" />
@@ -456,14 +456,14 @@ async function deleteItem(bb: BudgetBillboard) {
             v-model="searchQuery"
             type="search"
             placeholder="Cari lokasi, kota, atau vendor..."
-            class="w-full pl-8 pr-3 py-2 text-xs rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800"
+            class="w-full pl-8 pr-3 py-2 text-xs rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800"
           />
         </div>
-        <select v-model="statusFilter" class="px-3 py-2 text-xs rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800">
+        <select v-model="statusFilter" class="px-3 py-2 text-xs rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800">
           <option value="">Semua status perpanjangan</option>
           <option v-for="s in STATUS_OPTIONS" :key="s" :value="s">{{ s }}</option>
         </select>
-        <select v-model="sortBy" class="px-3 py-2 text-xs rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800">
+        <select v-model="sortBy" class="px-3 py-2 text-xs rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800">
           <option value="akhir">Paling dekat berakhir</option>
           <option value="nilai">Nilai sewa tertinggi</option>
           <option value="nama">Nama A–Z</option>
@@ -488,7 +488,7 @@ async function deleteItem(bb: BudgetBillboard) {
           <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
             <tr v-for="bb in filteredList" :key="bb.id" class="hover:bg-slate-50/70 dark:hover:bg-slate-800/40">
               <td class="py-2.5 px-3">
-                <div class="font-bold text-slate-900 dark:text-white">{{ bb.name }}</div>
+                <div class="font-semibold text-slate-900 dark:text-white">{{ bb.name }}</div>
                 <div class="text-[11px] text-slate-400">{{ bb.city }}</div>
               </td>
               <td class="py-2.5 px-3">
@@ -543,9 +543,9 @@ async function deleteItem(bb: BudgetBillboard) {
 
     <!-- MODAL INPUT / EDIT BILLBOARD -->
     <div v-if="showModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs overflow-y-auto">
-      <div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 shadow-xl max-w-2xl w-full p-6 space-y-4 my-8 max-h-[90vh] overflow-y-auto">
+      <div class="bg-white dark:bg-slate-900 rounded-lg border border-slate-200 dark:border-slate-800 shadow-xl max-w-2xl w-full p-6 space-y-4 my-8 max-h-[90vh] overflow-y-auto">
         <div class="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-slate-800">
-          <h3 class="text-sm font-bold text-slate-900 dark:text-white">
+          <h3 class="text-sm font-semibold text-slate-900 dark:text-white">
             {{ editingItem ? `Edit Billboard (${editingItem.billboard_id})` : 'Input Data Billboard' }}
           </h3>
           <button @click="showModal = false" class="text-slate-400 hover:text-slate-600"><X class="w-5 h-5" /></button>
@@ -555,55 +555,55 @@ async function deleteItem(bb: BudgetBillboard) {
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
               <label class="block text-xs font-semibold mb-1">Nama Lokasi *</label>
-              <input v-model="form.name" type="text" required class="w-full px-3 py-2 text-xs rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800" />
+              <input v-model="form.name" type="text" required class="w-full px-3 py-2 text-xs rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800" />
             </div>
             <div>
               <label class="block text-xs font-semibold mb-1">Kota *</label>
-              <input v-model="form.city" type="text" required class="w-full px-3 py-2 text-xs rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800" />
+              <input v-model="form.city" type="text" required class="w-full px-3 py-2 text-xs rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800" />
             </div>
             <div>
               <label class="block text-xs font-semibold mb-1">Jenis</label>
-              <input v-model="form.type" type="text" placeholder="Billboard Besar / Mini / Videotron" class="w-full px-3 py-2 text-xs rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800" />
+              <input v-model="form.type" type="text" placeholder="Billboard Besar / Mini / Videotron" class="w-full px-3 py-2 text-xs rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800" />
             </div>
             <div>
               <label class="block text-xs font-semibold mb-1">Ukuran</label>
-              <input v-model="form.size" type="text" placeholder="mis. 6 x 12 m" class="w-full px-3 py-2 text-xs rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800" />
+              <input v-model="form.size" type="text" placeholder="mis. 6 x 12 m" class="w-full px-3 py-2 text-xs rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800" />
             </div>
             <div>
               <label class="block text-xs font-semibold mb-1">Vendor / Pemilik Titik</label>
-              <input v-model="form.vendor" type="text" class="w-full px-3 py-2 text-xs rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800" />
+              <input v-model="form.vendor" type="text" class="w-full px-3 py-2 text-xs rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800" />
             </div>
             <div>
               <label class="block text-xs font-semibold mb-1">No. Kontrak</label>
-              <input v-model="form.contract_no" type="text" class="w-full px-3 py-2 text-xs rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800" />
+              <input v-model="form.contract_no" type="text" class="w-full px-3 py-2 text-xs rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800" />
             </div>
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <div>
               <label class="block text-xs font-semibold mb-1">Tanggal Mulai Kontrak *</label>
-              <input v-model="form.start_date" type="date" required class="w-full px-3 py-2 text-xs rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800" />
+              <input v-model="form.start_date" type="date" required class="w-full px-3 py-2 text-xs rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800" />
             </div>
             <div>
               <label class="block text-xs font-semibold mb-1">Tanggal Berakhir Kontrak *</label>
-              <input v-model="form.end_date" type="date" required class="w-full px-3 py-2 text-xs rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800" />
+              <input v-model="form.end_date" type="date" required class="w-full px-3 py-2 text-xs rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800" />
             </div>
             <div>
               <label class="block text-xs font-semibold mb-1">Nilai Sewa / Tahun (Rp)</label>
-              <input v-model.number="form.annual_value" type="number" min="0" class="w-full px-3 py-2 text-xs rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800" />
+              <input v-model.number="form.annual_value" type="number" min="0" class="w-full px-3 py-2 text-xs rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800" />
             </div>
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
               <label class="block text-xs font-semibold mb-1">Status Perpanjangan</label>
-              <select v-model="form.renewal_status" class="w-full px-3 py-2 text-xs rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800">
+              <select v-model="form.renewal_status" class="w-full px-3 py-2 text-xs rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800">
                 <option v-for="s in STATUS_OPTIONS" :key="s" :value="s">{{ s }}</option>
               </select>
             </div>
             <div>
               <label class="block text-xs font-semibold mb-1">Program (Opsional)</label>
-              <select v-model="form.program_id" class="w-full px-3 py-2 text-xs rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800">
+              <select v-model="form.program_id" class="w-full px-3 py-2 text-xs rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800">
                 <option :value="null">-- Pilih program --</option>
                 <option v-for="p in programs" :key="p.id" :value="p.id">{{ p.program_id }} — {{ p.name }}</option>
               </select>
@@ -613,22 +613,22 @@ async function deleteItem(bb: BudgetBillboard) {
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
               <label class="block text-xs font-semibold mb-1">Upload File Kontrak (Maks 8MB)</label>
-              <input type="file" accept=".pdf,.jpg,.jpeg,.png,.doc,.docx,.xls,.xlsx" @change="handleFile" class="w-full px-3 py-2 text-xs rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800" />
+              <input type="file" accept=".pdf,.jpg,.jpeg,.png,.doc,.docx,.xls,.xlsx" @change="handleFile" class="w-full px-3 py-2 text-xs rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800" />
             </div>
             <div>
               <label class="block text-xs font-semibold mb-1">atau Link Kontrak (URL)</label>
-              <input v-model="form.contract_link" type="url" placeholder="https://..." class="w-full px-3 py-2 text-xs rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800" />
+              <input v-model="form.contract_link" type="url" placeholder="https://..." class="w-full px-3 py-2 text-xs rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800" />
             </div>
           </div>
 
           <div>
             <label class="block text-xs font-semibold mb-1">Catatan</label>
-            <textarea v-model="form.notes" rows="2" class="w-full px-3 py-2 text-xs rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800"></textarea>
+            <textarea v-model="form.notes" rows="2" class="w-full px-3 py-2 text-xs rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800"></textarea>
           </div>
 
           <div class="flex justify-end gap-2 pt-3 border-t border-slate-200 dark:border-slate-800">
-            <button type="button" @click="showModal = false" class="px-4 py-2 text-xs font-medium rounded-xl border border-slate-200 dark:border-slate-700">Batal</button>
-            <button type="submit" :disabled="actionLoading" class="px-4 py-2 text-xs font-semibold rounded-xl bg-[#E30613] hover:bg-red-700 text-white disabled:opacity-50">
+            <button type="button" @click="showModal = false" class="px-4 py-2 text-xs font-medium rounded-lg border border-slate-200 dark:border-slate-700">Batal</button>
+            <button type="submit" :disabled="actionLoading" class="px-4 py-2 text-xs font-semibold rounded-lg bg-[#C8102E] hover:bg-red-700 text-white disabled:opacity-50">
               {{ actionLoading ? 'Menyimpan...' : 'Simpan' }}
             </button>
           </div>

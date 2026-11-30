@@ -383,7 +383,7 @@ function printReport() {
         <button
           @click="exportExcel"
           :disabled="!filteredInvoices.length"
-          class="inline-flex items-center space-x-1.5 px-3.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-xs transition-colors cursor-pointer disabled:opacity-50"
+          class="inline-flex items-center space-x-1.5 px-3.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold shadow-xs transition-colors cursor-pointer disabled:opacity-50"
           title="Export Laporan Rekap ke File Excel (.xlsx)"
         >
           <FileSpreadsheet class="w-4 h-4" />
@@ -413,7 +413,7 @@ function printReport() {
     </PageHeader>
 
     <!-- Filter & Toolbar Bar -->
-    <div class="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs space-y-3 print:hidden">
+    <div class="bg-white dark:bg-slate-900 p-4 rounded-lg border border-slate-200/90 dark:border-slate-800 shadow-xs space-y-3 print:hidden">
       <div class="flex flex-col sm:flex-row items-center justify-between gap-3">
         <!-- Search Input -->
         <div class="relative w-full sm:w-80">
@@ -422,7 +422,7 @@ function printReport() {
             v-model="searchQuery"
             type="text"
             placeholder="Cari invoice, program, atau vendor..."
-            class="w-full pl-9 pr-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800 focus:bg-white dark:focus:bg-slate-850 focus:border-red-500 outline-hidden text-xs text-slate-800 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500"
+            class="w-full pl-9 pr-3.5 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800 focus:bg-white dark:focus:bg-slate-850 focus:border-red-500 outline-hidden text-xs text-slate-800 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500"
           />
         </div>
       </div>
@@ -465,52 +465,52 @@ function printReport() {
 
     <!-- Printable Header (Only appears on print) -->
     <div class="hidden print:block mb-6 border-b pb-4">
-      <h1 class="text-xl font-bold">PT Kencana Maju Bersama - Rekapitulasi Budget Marketing</h1>
+      <h1 class="text-xl font-semibold">PT Kencana Maju Bersama - Rekapitulasi Budget Marketing</h1>
       <p class="text-xs text-slate-600">
         Tahun Anggaran: {{ selectedYear }} | Divisi: {{ selectedCategory || 'Semua Divisi' }} | Tanggal Cetak: {{ new Date().toLocaleDateString('id-ID') }}
       </p>
     </div>
 
     <!-- Alert Messages -->
-    <div v-if="errorMessage" class="p-4 bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800 rounded-xl text-rose-800 dark:text-rose-300 text-sm flex items-center gap-2 print:hidden">
+    <div v-if="errorMessage" class="p-4 bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800 rounded-lg text-rose-800 dark:text-rose-300 text-sm flex items-center gap-2 print:hidden">
       <AlertCircle class="w-4 h-4 shrink-0" />
       <span>{{ errorMessage }}</span>
     </div>
 
     <!-- Financial KPI Summary Cards -->
     <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-3">
-      <div class="bg-white dark:bg-slate-900 rounded-xl p-3 border border-slate-200/80 dark:border-slate-800 shadow-sm">
+      <div class="bg-white dark:bg-slate-900 rounded-lg p-3 border border-slate-200/80 dark:border-slate-800 shadow-sm">
         <span class="text-[10px] font-semibold text-slate-500 uppercase tracking-wider block">Nominal Awal</span>
-        <div class="text-sm font-bold text-slate-900 dark:text-white mt-1">{{ formatCurrency(totalInitial) }}</div>
+        <div class="text-sm font-semibold text-slate-900 dark:text-white mt-1">{{ formatCurrency(totalInitial) }}</div>
       </div>
-      <div class="bg-white dark:bg-slate-900 rounded-xl p-3 border border-slate-200/80 dark:border-slate-800 shadow-sm">
+      <div class="bg-white dark:bg-slate-900 rounded-lg p-3 border border-slate-200/80 dark:border-slate-800 shadow-sm">
         <span class="text-[10px] font-semibold text-slate-500 uppercase tracking-wider block">Total DPP</span>
-        <div class="text-sm font-bold text-slate-900 dark:text-white mt-1">{{ formatCurrency(totalDpp) }}</div>
+        <div class="text-sm font-semibold text-slate-900 dark:text-white mt-1">{{ formatCurrency(totalDpp) }}</div>
       </div>
-      <div class="bg-white dark:bg-slate-900 rounded-xl p-3 border border-slate-200/80 dark:border-slate-800 shadow-sm">
+      <div class="bg-white dark:bg-slate-900 rounded-lg p-3 border border-slate-200/80 dark:border-slate-800 shadow-sm">
         <span class="text-[10px] font-semibold text-emerald-600 uppercase tracking-wider block">Total PPN</span>
-        <div class="text-sm font-bold text-emerald-600 mt-1">+ {{ formatCurrency(totalPpn) }}</div>
+        <div class="text-sm font-semibold text-emerald-600 mt-1">+ {{ formatCurrency(totalPpn) }}</div>
       </div>
-      <div class="bg-white dark:bg-slate-900 rounded-xl p-3 border border-slate-200/80 dark:border-slate-800 shadow-sm">
+      <div class="bg-white dark:bg-slate-900 rounded-lg p-3 border border-slate-200/80 dark:border-slate-800 shadow-sm">
         <span class="text-[10px] font-semibold text-amber-600 uppercase tracking-wider block">Total PPh Dipotong</span>
-        <div class="text-sm font-bold text-amber-600 mt-1">- {{ formatCurrency(totalPph) }}</div>
+        <div class="text-sm font-semibold text-amber-600 mt-1">- {{ formatCurrency(totalPph) }}</div>
       </div>
-      <div class="bg-white dark:bg-slate-900 rounded-xl p-3 border border-slate-200/80 dark:border-slate-800 shadow-sm">
+      <div class="bg-white dark:bg-slate-900 rounded-lg p-3 border border-slate-200/80 dark:border-slate-800 shadow-sm">
         <span class="text-[10px] font-semibold text-red-600 uppercase tracking-wider block">Tagihan Bersih</span>
-        <div class="text-sm font-bold text-red-600 mt-1">{{ formatCurrency(totalBill) }}</div>
+        <div class="text-sm font-semibold text-red-600 mt-1">{{ formatCurrency(totalBill) }}</div>
       </div>
-      <div class="bg-white dark:bg-slate-900 rounded-xl p-3 border border-slate-200/80 dark:border-slate-800 shadow-sm">
+      <div class="bg-white dark:bg-slate-900 rounded-lg p-3 border border-slate-200/80 dark:border-slate-800 shadow-sm">
         <span class="text-[10px] font-semibold text-emerald-600 uppercase tracking-wider block">Sudah Dibayar</span>
-        <div class="text-sm font-bold text-emerald-600 mt-1">{{ formatCurrency(totalPaid) }}</div>
+        <div class="text-sm font-semibold text-emerald-600 mt-1">{{ formatCurrency(totalPaid) }}</div>
       </div>
-      <div class="bg-white dark:bg-slate-900 rounded-xl p-3 border border-slate-200/80 dark:border-slate-800 shadow-sm">
+      <div class="bg-white dark:bg-slate-900 rounded-lg p-3 border border-slate-200/80 dark:border-slate-800 shadow-sm">
         <span class="text-[10px] font-semibold text-rose-600 uppercase tracking-wider block">Sisa Tagihan</span>
-        <div class="text-sm font-bold text-rose-600 mt-1">{{ formatCurrency(totalRemaining) }}</div>
+        <div class="text-sm font-semibold text-rose-600 mt-1">{{ formatCurrency(totalRemaining) }}</div>
       </div>
     </div>
 
     <!-- Detailed Invoices Report Table -->
-    <div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 shadow-2xs overflow-hidden print:border-none print:shadow-none">
+    <div class="bg-white dark:bg-slate-900 rounded-lg border border-slate-200 dark:border-slate-800 shadow-2xs overflow-hidden print:border-none print:shadow-none">
       <div class="p-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-3 print:hidden">
         <div class="relative flex-1 sm:w-80">
           <Search class="w-4 h-4 text-slate-400 absolute left-3 top-2.5" />
@@ -518,7 +518,7 @@ function printReport() {
             v-model="searchQuery"
             type="text"
             placeholder="Cari dalam laporan..."
-            class="w-full pl-9 pr-3 py-1.5 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-red-500"
+            class="w-full pl-9 pr-3 py-1.5 text-sm rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-red-500"
           />
         </div>
         <div class="text-xs text-slate-500">
@@ -537,7 +537,7 @@ function printReport() {
               <th class="py-2.5 px-3 text-right">DPP</th>
               <th class="py-2.5 px-3 text-right">PPN</th>
               <th class="py-2.5 px-3 text-right">PPH</th>
-              <th class="py-2.5 px-3 text-right font-bold">Tagihan Bersih</th>
+              <th class="py-2.5 px-3 text-right font-semibold">Tagihan Bersih</th>
               <th class="py-2.5 px-3 text-right">Terbayar</th>
               <th class="py-2.5 px-3 text-right">Sisa</th>
               <th class="py-2.5 px-3 text-center">Status</th>
@@ -562,7 +562,7 @@ function printReport() {
               <td class="py-2 px-3 text-right text-slate-800 dark:text-slate-200 font-medium">{{ formatCurrency(inv.dpp) }}</td>
               <td class="py-2 px-3 text-right text-emerald-600 font-medium">{{ formatCurrency(inv.ppn) }}</td>
               <td class="py-2 px-3 text-right text-amber-600 font-medium">{{ formatCurrency(inv.pph) }}</td>
-              <td class="py-2 px-3 text-right font-bold text-slate-900 dark:text-white">{{ formatCurrency(inv.bill_amount) }}</td>
+              <td class="py-2 px-3 text-right font-semibold text-slate-900 dark:text-white">{{ formatCurrency(inv.bill_amount) }}</td>
               <td class="py-2 px-3 text-right text-emerald-600">{{ formatCurrency(inv.paid_amount) }}</td>
               <td class="py-2 px-3 text-right font-semibold" :class="(inv.remaining_due ?? 0) > 0 ? 'text-rose-600' : 'text-emerald-600'">
                 {{ formatCurrency(inv.remaining_due ?? (inv.bill_amount - inv.paid_amount)) }}
@@ -588,7 +588,7 @@ function printReport() {
               </td>
             </tr>
           </tbody>
-          <tfoot v-if="filteredInvoices.length" class="bg-slate-50 dark:bg-slate-800/60 font-bold text-slate-900 dark:text-white border-t border-slate-200 dark:border-slate-700">
+          <tfoot v-if="filteredInvoices.length" class="bg-slate-50 dark:bg-slate-800/60 font-semibold text-slate-900 dark:text-white border-t border-slate-200 dark:border-slate-700">
             <tr>
               <td colspan="3" class="py-3 px-3 uppercase text-[11px]">Total Keseluruhan:</td>
               <td class="py-3 px-3 text-right">{{ formatCurrency(totalInitial) }}</td>

@@ -124,14 +124,14 @@ const isPostsActive = computed(() =>
 // ── Nav item class helper ──────────────────────────────────────────────────
 function navCls(isActive: boolean) {
   if (isActive) {
-    return 'flex items-center gap-2.5 px-3 py-2 rounded-md text-xs font-medium transition-colors cursor-pointer relative bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-white border-l-[3px] border-[#E30613]'
+    return 'flex items-center gap-2.5 px-3 py-2 rounded-r-md text-xs font-medium transition-colors cursor-pointer relative bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-white border-l-[3px] border-[#C8102E]'
   }
   return 'flex items-center gap-2.5 px-3 py-2 rounded-md text-xs font-normal transition-colors cursor-pointer relative text-slate-600 dark:text-slate-400 hover:bg-slate-100/70 dark:hover:bg-slate-800/60 hover:text-slate-900 dark:hover:text-slate-100'
 }
 
 function iconCls(isActive: boolean) {
   return isActive
-    ? 'w-4 h-4 text-[#E30613] flex-shrink-0'
+    ? 'w-4 h-4 text-[#C8102E] flex-shrink-0'
     : 'w-4 h-4 text-slate-500 dark:text-slate-400 flex-shrink-0 group-hover:text-slate-800 dark:group-hover:text-slate-200'
 }
 
@@ -229,7 +229,7 @@ const productsOpen = ref(true)
             >
               <template #value="{ value }">
                 <div class="flex items-center gap-2 text-xs font-medium">
-                  <i :class="moduleOptions.find(m => m.value === value)?.icon || 'pi pi-th-large'" class="text-[#E30613] text-xs" />
+                  <i :class="moduleOptions.find(m => m.value === value)?.icon || 'pi pi-th-large'" class="text-[#C8102E] text-xs" />
                   <span>{{ moduleOptions.find(m => m.value === value)?.label || 'Pilih Modul' }}</span>
                 </div>
               </template>
@@ -746,25 +746,25 @@ const productsOpen = ref(true)
               <ul v-show="postsSubmenuOpen && !collapsed" class="border-l border-slate-200 dark:border-slate-700 ml-5 pl-2 space-y-0.5 mt-0.5">
                 <li>
                   <router-link to="/posts" @click="emit('close')"
-                    class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors"
+                    class="block px-2.5 py-1.5 rounded-md text-xs transition-colors"
                     :class="route.path === '/posts' ? 'text-slate-900 dark:text-white font-medium' : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-800/60'"
                   >Semua Artikel</router-link>
                 </li>
                 <li v-if="authStore.hasPermission('articles.create')">
                   <router-link to="/posts/new" @click="emit('close')"
-                    class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors"
+                    class="block px-2.5 py-1.5 rounded-md text-xs transition-colors"
                     :class="route.path === '/posts/new' ? 'text-slate-900 dark:text-white font-medium' : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-800/60'"
                   >+ Tulis Artikel Baru</router-link>
                 </li>
                 <li v-if="authStore.hasPermission('articles.view')">
                   <router-link to="/categories" @click="emit('close')"
-                    class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors"
+                    class="block px-2.5 py-1.5 rounded-md text-xs transition-colors"
                     :class="route.path === '/categories' ? 'text-slate-900 dark:text-white font-medium' : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-800/60'"
                   >Kategori</router-link>
                 </li>
                 <li v-if="authStore.hasPermission('articles.view')">
                   <router-link to="/tags" @click="emit('close')"
-                    class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors"
+                    class="block px-2.5 py-1.5 rounded-md text-xs transition-colors"
                     :class="route.path === '/tags' ? 'text-slate-900 dark:text-white font-medium' : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-800/60'"
                   >Tag</router-link>
                 </li>
@@ -790,13 +790,13 @@ const productsOpen = ref(true)
               <ul v-show="productsOpen && !collapsed" class="border-l border-slate-200 dark:border-slate-700 ml-5 pl-2 space-y-0.5 mt-0.5">
                 <li>
                   <router-link to="/products" @click="emit('close')"
-                    class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors"
+                    class="block px-2.5 py-1.5 rounded-md text-xs transition-colors"
                     :class="route.path === '/products' ? 'text-slate-900 dark:text-white font-medium' : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-800/60'"
                   >Semua Produk</router-link>
                 </li>
                 <li>
                   <router-link to="/products/categories" @click="emit('close')"
-                    class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors"
+                    class="block px-2.5 py-1.5 rounded-md text-xs transition-colors"
                     :class="route.path === '/products/categories' ? 'text-slate-900 dark:text-white font-medium' : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-800/60'"
                   >Kategori Produk</router-link>
                 </li>

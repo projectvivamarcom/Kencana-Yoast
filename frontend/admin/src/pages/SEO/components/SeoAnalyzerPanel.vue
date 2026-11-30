@@ -139,7 +139,7 @@ const technicalItems = computed(() => {
     <div class="wp-postbox-header bg-gray-50 dark:bg-slate-800/80 border-b border-wp-border dark:border-slate-800 flex items-center justify-between py-2.5 px-4">
       <div class="flex items-center space-x-2.5">
         <BarChart2 class="w-4 h-4 text-[#2271b1]" />
-        <span class="font-bold text-gray-800 dark:text-slate-100 text-sm">Kencana SEO Analysis</span>
+        <span class="font-semibold text-gray-800 dark:text-slate-100 text-sm">Kencana SEO Analysis</span>
         <span class="text-[10px] bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-800 font-semibold px-2 py-0.5 rounded-full flex items-center space-x-1">
           <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 inline-block"></span>
           <span>Kencana SEO Engine Active</span>
@@ -167,7 +167,7 @@ const technicalItems = computed(() => {
           </div>
           <div class="space-y-0.5">
             <div class="text-[11px] uppercase tracking-wider text-gray-500 dark:text-slate-400 font-semibold">Kencana SEO Score</div>
-            <div class="text-base font-bold text-gray-800 dark:text-slate-100 tabular-nums">
+            <div class="text-base font-semibold text-gray-800 dark:text-slate-100 tabular-nums">
               {{ seoScore !== null ? seoScore : '—' }} / 100
             </div>
             <div class="pt-0.5">
@@ -183,7 +183,7 @@ const technicalItems = computed(() => {
           </div>
           <div class="space-y-0.5">
             <div class="text-[11px] uppercase tracking-wider text-gray-500 dark:text-slate-400 font-semibold">Readability Score</div>
-            <div class="text-base font-bold text-gray-800 dark:text-slate-100 tabular-nums">
+            <div class="text-base font-semibold text-gray-800 dark:text-slate-100 tabular-nums">
               {{ readabilityScore !== null ? readabilityScore : '—' }} / 100
             </div>
             <div class="pt-0.5">

@@ -31,7 +31,7 @@ const emit = defineEmits<{
       class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-xs select-none"
       @click.self="emit('cancel')"
     >
-      <div class="w-full max-w-md bg-white dark:bg-slate-900 rounded-xl shadow-2xl border border-gray-200 dark:border-slate-800 overflow-hidden text-xs animate-in fade-in zoom-in-95 duration-150">
+      <div class="w-full max-w-md bg-white dark:bg-slate-900 rounded-lg shadow-2xl border border-gray-200 dark:border-slate-800 overflow-hidden text-xs animate-in fade-in zoom-in-95 duration-150">
         <div class="flex items-center justify-between px-4 py-3 border-b border-gray-100 dark:border-slate-800 bg-gray-50 dark:bg-slate-800/80">
           <div class="flex items-center space-x-2 text-rose-700 dark:text-rose-400 font-semibold text-sm">
             <AlertTriangle class="w-4 h-4 text-rose-600 dark:text-rose-400" />

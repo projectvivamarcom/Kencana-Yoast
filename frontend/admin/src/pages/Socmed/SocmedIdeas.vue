@@ -185,7 +185,7 @@ onMounted(() => {
       <template #actions>
         <button
           @click="openCreate"
-          class="inline-flex items-center space-x-1.5 px-3.5 py-1.5 rounded-lg bg-red-600 hover:bg-red-700 text-white text-xs font-bold shadow-xs transition cursor-pointer"
+          class="inline-flex items-center space-x-1.5 px-3.5 py-1.5 rounded-lg bg-red-600 hover:bg-red-700 text-white text-xs font-semibold shadow-xs transition cursor-pointer"
         >
           <Plus class="w-4 h-4" />
           <span>Tambah Ide Baru</span>
@@ -206,52 +206,52 @@ onMounted(() => {
 
     <!-- Signature KPI Metric Cards (48x48) -->
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-      <div class="p-5 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs flex items-center space-x-4">
-        <div class="w-12 h-12 rounded-xl bg-red-50 dark:bg-red-950/40 text-red-600 flex items-center justify-center shrink-0">
+      <div class="p-5 bg-white dark:bg-slate-900 rounded-lg border border-slate-200/90 dark:border-slate-800 shadow-xs flex items-center space-x-4">
+        <div class="w-12 h-12 rounded-lg bg-red-50 dark:bg-red-950/40 text-red-600 flex items-center justify-center shrink-0">
           <Lightbulb class="w-6 h-6" />
         </div>
         <div class="min-w-0 flex-1">
           <p class="text-xs font-semibold uppercase tracking-wider text-slate-500 truncate">Total Ide Konten</p>
-          <h3 class="text-2xl font-extrabold text-slate-900 dark:text-white tabular-nums tracking-tight">
+          <h3 class="text-2xl font-semibold text-slate-900 dark:text-white tabular-nums tracking-tight">
             {{ ideaStats.total }}
           </h3>
           <p class="text-[11px] text-slate-500 mt-1">Koleksi Bank Ide</p>
         </div>
       </div>
 
-      <div class="p-5 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs flex items-center space-x-4">
-        <div class="w-12 h-12 rounded-xl bg-emerald-50 dark:bg-emerald-950/30 text-emerald-600 flex items-center justify-center shrink-0">
+      <div class="p-5 bg-white dark:bg-slate-900 rounded-lg border border-slate-200/90 dark:border-slate-800 shadow-xs flex items-center space-x-4">
+        <div class="w-12 h-12 rounded-lg bg-emerald-50 dark:bg-emerald-950/30 text-emerald-600 flex items-center justify-center shrink-0">
           <CheckCircle2 class="w-6 h-6" />
         </div>
         <div class="min-w-0 flex-1">
           <p class="text-xs font-semibold uppercase tracking-wider text-slate-500 truncate">Ide Tersedia</p>
-          <h3 class="text-2xl font-extrabold text-emerald-600 dark:text-emerald-400 tabular-nums tracking-tight">
+          <h3 class="text-2xl font-semibold text-emerald-600 dark:text-emerald-400 tabular-nums tracking-tight">
             {{ ideaStats.available }}
           </h3>
           <p class="text-[11px] text-emerald-600 mt-1 font-medium">Siap dijadikan request</p>
         </div>
       </div>
 
-      <div class="p-5 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs flex items-center space-x-4">
-        <div class="w-12 h-12 rounded-xl bg-blue-50 dark:bg-blue-900/30 text-blue-600 flex items-center justify-center shrink-0">
+      <div class="p-5 bg-white dark:bg-slate-900 rounded-lg border border-slate-200/90 dark:border-slate-800 shadow-xs flex items-center space-x-4">
+        <div class="w-12 h-12 rounded-lg bg-blue-50 dark:bg-blue-900/30 text-blue-600 flex items-center justify-center shrink-0">
           <Clock class="w-6 h-6" />
         </div>
         <div class="min-w-0 flex-1">
           <p class="text-xs font-semibold uppercase tracking-wider text-slate-500 truncate">Sudah Digunakan</p>
-          <h3 class="text-2xl font-extrabold text-slate-900 dark:text-white tabular-nums tracking-tight">
+          <h3 class="text-2xl font-semibold text-slate-900 dark:text-white tabular-nums tracking-tight">
             {{ ideaStats.used }}
           </h3>
           <p class="text-[11px] text-slate-500 mt-1">Terkonversi ke workflow</p>
         </div>
       </div>
 
-      <div class="p-5 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs flex items-center space-x-4">
-        <div class="w-12 h-12 rounded-xl bg-amber-50 dark:bg-amber-900/30 text-amber-600 flex items-center justify-center shrink-0">
+      <div class="p-5 bg-white dark:bg-slate-900 rounded-lg border border-slate-200/90 dark:border-slate-800 shadow-xs flex items-center space-x-4">
+        <div class="w-12 h-12 rounded-lg bg-amber-50 dark:bg-amber-900/30 text-amber-600 flex items-center justify-center shrink-0">
           <Package class="w-6 h-6" />
         </div>
         <div class="min-w-0 flex-1">
           <p class="text-xs font-semibold uppercase tracking-wider text-slate-500 truncate">Target Produk</p>
-          <h3 class="text-2xl font-extrabold text-amber-600 dark:text-amber-400 tabular-nums tracking-tight">
+          <h3 class="text-2xl font-semibold text-amber-600 dark:text-amber-400 tabular-nums tracking-tight">
             {{ ideaStats.products }}
           </h3>
           <p class="text-[11px] text-slate-500 mt-1">Lini produk SNI</p>
@@ -260,7 +260,7 @@ onMounted(() => {
     </div>
 
     <!-- Two-Tier Filter & Toolbar -->
-    <div class="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs space-y-3">
+    <div class="bg-white dark:bg-slate-900 p-4 rounded-lg border border-slate-200/90 dark:border-slate-800 shadow-xs space-y-3">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div class="relative w-full sm:w-80">
           <Search class="w-4 h-4 text-slate-400 absolute left-3.5 top-3" />
@@ -268,7 +268,7 @@ onMounted(() => {
             v-model="searchQuery"
             type="text"
             placeholder="Cari judul ide, konsep, produk, URL..."
-            class="w-full pl-9 pr-3.5 py-2 text-xs rounded-xl border border-slate-200 bg-slate-50/50 text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-1 focus:ring-red-600 transition"
+            class="w-full pl-9 pr-3.5 py-2 text-xs rounded-lg border border-slate-200 bg-slate-50/50 text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-1 focus:ring-red-600 transition"
           />
         </div>
         <div class="flex items-center gap-2">
@@ -309,14 +309,14 @@ onMounted(() => {
     </div>
 
     <!-- Enterprise Data Table Container -->
-    <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 overflow-hidden shadow-xs">
+    <div class="bg-white dark:bg-slate-900 rounded-lg border border-slate-200/90 dark:border-slate-800 overflow-hidden shadow-xs">
       <div class="p-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
         <div class="flex items-center space-x-3">
           <div class="w-8 h-8 rounded-lg bg-red-50 dark:bg-red-950/40 text-red-600 flex items-center justify-center">
             <Lightbulb class="w-4 h-4" />
           </div>
           <div>
-            <h2 class="text-sm font-bold text-slate-900 dark:text-white">Daftar Bank Ide Konten</h2>
+            <h2 class="text-sm font-semibold text-slate-900 dark:text-white">Daftar Bank Ide Konten</h2>
             <p class="text-xs text-slate-500">Koleksi gagasan konten kreatif, konsep tips &amp; trik, serta referensi viral</p>
           </div>
         </div>
@@ -353,7 +353,7 @@ onMounted(() => {
             >
               <!-- Judul & Konsep -->
               <td class="px-4 py-3.5 align-top">
-                <div class="font-bold text-slate-900 dark:text-white text-sm">
+                <div class="font-semibold text-slate-900 dark:text-white text-sm">
                   {{ idea.title }}
                 </div>
                 <div class="text-xs text-slate-600 dark:text-slate-300 mt-1 whitespace-pre-line leading-relaxed line-clamp-3">
@@ -391,7 +391,7 @@ onMounted(() => {
               <!-- Status -->
               <td class="px-4 py-3.5 align-top whitespace-nowrap">
                 <span
-                  class="inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-bold border"
+                  class="inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-semibold border"
                   :class="idea.status === 'baru'
                     ? 'bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-950/40 dark:text-emerald-300 dark:border-emerald-800'
                     : 'bg-slate-100 text-slate-600 border-slate-200 dark:bg-slate-800 dark:text-slate-400 dark:border-slate-700'"
@@ -410,7 +410,7 @@ onMounted(() => {
                   <button
                     v-if="idea.status === 'baru'"
                     @click="openConvert(idea)"
-                    class="inline-flex items-center space-x-1.5 bg-red-50 hover:bg-red-100 text-red-700 dark:bg-red-950/40 dark:text-red-300 px-3 py-1.5 rounded-lg text-xs font-bold border border-red-200 transition-colors cursor-pointer"
+                    class="inline-flex items-center space-x-1.5 bg-red-50 hover:bg-red-100 text-red-700 dark:bg-red-950/40 dark:text-red-300 px-3 py-1.5 rounded-lg text-xs font-semibold border border-red-200 transition-colors cursor-pointer"
                     title="Jadikan Content Request"
                   >
                     <Sparkles class="w-3.5 h-3.5 text-red-600" />
@@ -438,35 +438,35 @@ onMounted(() => {
 
     <!-- Modal Tambah Ide Baru -->
     <div v-if="showCreateModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs">
-      <div class="bg-white dark:bg-slate-900 w-full max-w-lg rounded-xl border border-slate-200 dark:border-slate-800 shadow-xl p-6 space-y-4 text-xs">
-        <h2 class="text-sm font-bold text-slate-900 dark:text-white flex items-center space-x-2">
+      <div class="bg-white dark:bg-slate-900 w-full max-w-lg rounded-lg border border-slate-200 dark:border-slate-800 shadow-xl p-6 space-y-4 text-xs">
+        <h2 class="text-sm font-semibold text-slate-900 dark:text-white flex items-center space-x-2">
           <Lightbulb class="w-4 h-4 text-amber-500" />
           <span>Tambah Ide Konten Baru ke Bank Ide</span>
         </h2>
 
         <div>
           <label class="block font-semibold mb-1">Judul Ide *</label>
-          <input v-model="ideaForm.title" type="text" placeholder="Mis. Tips Ukur Sudut Kemiringan Atap Pasir" class="w-full bg-slate-50 p-2.5 rounded-xl border text-xs" />
+          <input v-model="ideaForm.title" type="text" placeholder="Mis. Tips Ukur Sudut Kemiringan Atap Pasir" class="w-full bg-slate-50 p-2.5 rounded-lg border text-xs" />
         </div>
 
         <div>
           <label class="block font-semibold mb-1">Target Produk</label>
-          <input v-model="ideaForm.target_product" type="text" placeholder="Mis. Genteng Metal Pasir Klasik" class="w-full bg-slate-50 p-2.5 rounded-xl border text-xs" />
+          <input v-model="ideaForm.target_product" type="text" placeholder="Mis. Genteng Metal Pasir Klasik" class="w-full bg-slate-50 p-2.5 rounded-lg border text-xs" />
         </div>
 
         <div>
           <label class="block font-semibold mb-1">Uraian / Konsep Ide Konten *</label>
-          <textarea v-model="ideaForm.idea" rows="4" placeholder="Jelaskan konsep, ide hook, sudut pandang video, atau visual yang menarik..." class="w-full bg-slate-50 p-2.5 rounded-xl border text-xs"></textarea>
+          <textarea v-model="ideaForm.idea" rows="4" placeholder="Jelaskan konsep, ide hook, sudut pandang video, atau visual yang menarik..." class="w-full bg-slate-50 p-2.5 rounded-lg border text-xs"></textarea>
         </div>
 
         <div>
           <label class="block font-semibold mb-1">Tautan Referensi URL (TikTok/Instagram)</label>
-          <input v-model="ideaForm.reference_urls" type="text" placeholder="https://www.tiktok.com/@..." class="w-full bg-slate-50 p-2.5 rounded-xl border text-xs" />
+          <input v-model="ideaForm.reference_urls" type="text" placeholder="https://www.tiktok.com/@..." class="w-full bg-slate-50 p-2.5 rounded-lg border text-xs" />
         </div>
 
         <div class="flex justify-end space-x-2 pt-2">
-          <button @click="showCreateModal = false" class="px-4 py-2 rounded-xl text-slate-600 font-semibold">Batal</button>
-          <button @click="submitCreate" :disabled="createSubmitting" class="bg-[#E30613] text-white px-5 py-2 rounded-xl font-semibold">
+          <button @click="showCreateModal = false" class="px-4 py-2 rounded-lg text-slate-600 font-semibold">Batal</button>
+          <button @click="submitCreate" :disabled="createSubmitting" class="bg-[#C8102E] text-white px-5 py-2 rounded-lg font-semibold">
             Simpan Ide
           </button>
         </div>
@@ -475,8 +475,8 @@ onMounted(() => {
 
     <!-- Modal Konversi Ide Jadi Request -->
     <div v-if="showConvertModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs">
-      <div class="bg-white dark:bg-slate-900 w-full max-w-md rounded-xl border border-slate-200 dark:border-slate-800 shadow-xl p-6 space-y-4 text-xs">
-        <h2 class="text-sm font-bold text-slate-900 dark:text-white flex items-center space-x-2">
+      <div class="bg-white dark:bg-slate-900 w-full max-w-md rounded-lg border border-slate-200 dark:border-slate-800 shadow-xl p-6 space-y-4 text-xs">
+        <h2 class="text-sm font-semibold text-slate-900 dark:text-white flex items-center space-x-2">
           <Sparkles class="w-4 h-4 text-rose-600" />
           <span>Jadikan Request Konten</span>
         </h2>
@@ -486,7 +486,7 @@ onMounted(() => {
 
         <div>
           <label class="block font-semibold mb-1">Pilih Platform *</label>
-          <select v-model="convertForm.platform" class="w-full bg-slate-50 p-2.5 rounded-xl border text-xs">
+          <select v-model="convertForm.platform" class="w-full bg-slate-50 p-2.5 rounded-lg border text-xs">
             <option value="instagram">Instagram</option>
             <option value="tiktok">TikTok</option>
             <option value="youtube">YouTube</option>
@@ -495,7 +495,7 @@ onMounted(() => {
 
         <div>
           <label class="block font-semibold mb-1">Target Akun Sosmed *</label>
-          <select v-model="convertForm.account_id" class="w-full bg-slate-50 p-2.5 rounded-xl border text-xs">
+          <select v-model="convertForm.account_id" class="w-full bg-slate-50 p-2.5 rounded-lg border text-xs">
             <option value="">-- Gunakan Akun Default Platform --</option>
             <option v-for="acc in filteredAccounts" :key="acc.id" :value="acc.id">
               {{ acc.account_name }} ({{ acc.account_handle }})
@@ -505,24 +505,24 @@ onMounted(() => {
 
         <div>
           <label class="block font-semibold mb-1">Pilih Content Pillar *</label>
-          <select v-model="convertForm.pillar_id" class="w-full bg-slate-50 p-2.5 rounded-xl border text-xs">
+          <select v-model="convertForm.pillar_id" class="w-full bg-slate-50 p-2.5 rounded-lg border text-xs">
             <option v-for="p in pillars" :key="p.id" :value="p.id">{{ p.name }}</option>
           </select>
         </div>
 
         <div>
           <label class="block font-semibold mb-1">Format Konten *</label>
-          <input v-model="convertForm.format" type="text" placeholder="Reels / TikTok Video" class="w-full bg-slate-50 p-2.5 rounded-xl border text-xs" />
+          <input v-model="convertForm.format" type="text" placeholder="Reels / TikTok Video" class="w-full bg-slate-50 p-2.5 rounded-lg border text-xs" />
         </div>
 
         <div>
           <label class="block font-semibold mb-1">Deadline Produksi *</label>
-          <input v-model="convertForm.deadline_at" type="datetime-local" class="w-full bg-slate-50 p-2.5 rounded-xl border text-xs" />
+          <input v-model="convertForm.deadline_at" type="datetime-local" class="w-full bg-slate-50 p-2.5 rounded-lg border text-xs" />
         </div>
 
         <div class="flex justify-end space-x-2 pt-2">
-          <button @click="showConvertModal = false" class="px-4 py-2 rounded-xl text-slate-600 font-semibold">Batal</button>
-          <button @click="submitConvert" :disabled="convertSubmitting" class="bg-[#E30613] text-white px-5 py-2 rounded-xl font-semibold">
+          <button @click="showConvertModal = false" class="px-4 py-2 rounded-lg text-slate-600 font-semibold">Batal</button>
+          <button @click="submitConvert" :disabled="convertSubmitting" class="bg-[#C8102E] text-white px-5 py-2 rounded-lg font-semibold">
             Konfirmasi &amp; Terbitkan Request
           </button>
         </div>

@@ -29,7 +29,7 @@ const emit = defineEmits<{
             Catat ide artikel cepat ke daftar draft CMS
           </div>
         </div>
-        <router-link to="/posts" class="text-xs font-medium text-[#E30613] hover:underline flex items-center gap-1">
+        <router-link to="/posts" class="text-xs font-medium text-[#C8102E] hover:underline flex items-center gap-1">
           <span>Semua Draft</span>
           <i class="pi pi-arrow-right text-[10px]" />
         </router-link>

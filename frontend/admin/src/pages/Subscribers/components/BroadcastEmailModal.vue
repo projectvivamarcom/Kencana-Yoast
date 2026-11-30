@@ -338,16 +338,16 @@ const submitCampaign = async () => {
 
 <template>
   <div v-if="isOpen" class="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 overflow-y-auto bg-black/60 backdrop-blur-xs">
-    <div class="relative w-full max-w-4xl bg-white dark:bg-slate-900 rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-800 overflow-hidden flex flex-col max-h-[92vh]">
+    <div class="relative w-full max-w-4xl bg-white dark:bg-slate-900 rounded-lg shadow-2xl border border-slate-200 dark:border-slate-800 overflow-hidden flex flex-col max-h-[92vh]">
       
       <!-- Modal Header -->
-      <div class="px-6 py-4 bg-gradient-to-r from-red-600 via-[#E30613] to-red-700 text-white flex items-center justify-between shrink-0">
+      <div class="px-6 py-4 bg-gradient-to-r from-red-600 via-[#C8102E] to-red-700 text-white flex items-center justify-between shrink-0">
         <div class="flex items-center gap-3">
-          <div class="w-10 h-10 rounded-xl bg-white/15 backdrop-blur-xs flex items-center justify-center border border-white/20">
+          <div class="w-10 h-10 rounded-lg bg-white/15 backdrop-blur-xs flex items-center justify-center border border-white/20">
             <Send class="w-5 h-5 text-white" />
           </div>
           <div>
-            <h3 class="text-base font-bold flex items-center gap-2">
+            <h3 class="text-base font-semibold flex items-center gap-2">
               Kirim Email Broadcast &amp; Promo
               <span class="text-[11px] font-medium bg-white/20 px-2 py-0.5 rounded-full uppercase tracking-wider">
                 Newsletter Kencana
@@ -361,7 +361,7 @@ const submitCampaign = async () => {
 
         <button
           @click="emit('close')"
-          class="p-2 rounded-xl text-white/80 hover:text-white hover:bg-white/15 transition cursor-pointer"
+          class="p-2 rounded-lg text-white/80 hover:text-white hover:bg-white/15 transition cursor-pointer"
         >
           <X class="w-5 h-5" />
         </button>
@@ -374,7 +374,7 @@ const submitCampaign = async () => {
             @click="activeTab = 'compose'"
             class="flex items-center gap-2 px-4 py-2 text-xs font-semibold rounded-t-xl transition-colors cursor-pointer border-b-2"
             :class="activeTab === 'compose'
-              ? 'border-[#E30613] text-[#E30613] bg-white dark:bg-slate-800'
+              ? 'border-[#C8102E] text-[#C8102E] bg-white dark:bg-slate-800'
               : 'border-transparent text-slate-500 hover:text-slate-800 dark:hover:text-slate-200'"
           >
             <Edit3 class="w-3.5 h-3.5" />
@@ -385,7 +385,7 @@ const submitCampaign = async () => {
             @click="activeTab = 'preview'"
             class="flex items-center gap-2 px-4 py-2 text-xs font-semibold rounded-t-xl transition-colors cursor-pointer border-b-2"
             :class="activeTab === 'preview'
-              ? 'border-[#E30613] text-[#E30613] bg-white dark:bg-slate-800'
+              ? 'border-[#C8102E] text-[#C8102E] bg-white dark:bg-slate-800'
               : 'border-transparent text-slate-500 hover:text-slate-800 dark:hover:text-slate-200'"
           >
             <Eye class="w-3.5 h-3.5" />
@@ -395,7 +395,7 @@ const submitCampaign = async () => {
 
         <!-- Target Count Badge -->
         <div class="hidden sm:flex items-center gap-1.5 text-xs text-slate-600 dark:text-slate-300 pb-2">
-          <Users class="w-3.5 h-3.5 text-[#E30613]" />
+          <Users class="w-3.5 h-3.5 text-[#C8102E]" />
           <span>Target: <strong class="text-slate-900 dark:text-white">{{ recipientCount }}</strong> pelanggan</span>
         </div>
       </div>
@@ -403,7 +403,7 @@ const submitCampaign = async () => {
       <!-- Modal Body (Scrollable) -->
       <div class="p-6 overflow-y-auto space-y-6 flex-1">
         <!-- Error Alert -->
-        <div v-if="errorMessage" class="p-3.5 rounded-xl bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-900/60 flex items-start gap-2.5 text-xs text-red-700 dark:text-red-300">
+        <div v-if="errorMessage" class="p-3.5 rounded-lg bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-900/60 flex items-start gap-2.5 text-xs text-red-700 dark:text-red-300">
           <AlertCircle class="w-4 h-4 shrink-0 mt-0.5 text-red-500" />
           <div class="flex-1">{{ errorMessage }}</div>
         </div>
@@ -412,9 +412,9 @@ const submitCampaign = async () => {
         <div v-show="activeTab === 'compose'" class="space-y-6">
           
           <!-- 1. Preset Template Selector -->
-          <div class="bg-slate-50 dark:bg-slate-800/60 p-4 rounded-2xl border border-slate-200/80 dark:border-slate-700/80 space-y-2.5">
+          <div class="bg-slate-50 dark:bg-slate-800/60 p-4 rounded-lg border border-slate-200/80 dark:border-slate-700/80 space-y-2.5">
             <div class="flex items-center justify-between">
-              <span class="text-xs font-bold text-slate-700 dark:text-slate-200 flex items-center gap-1.5">
+              <span class="text-xs font-semibold text-slate-700 dark:text-slate-200 flex items-center gap-1.5">
                 <Sparkles class="w-4 h-4 text-amber-500" />
                 Gunakan Template Cepat (Presets)
               </span>
@@ -425,12 +425,12 @@ const submitCampaign = async () => {
               <button
                 type="button"
                 @click="applyPreset('promo')"
-                class="p-2.5 text-left rounded-xl border text-xs transition cursor-pointer flex flex-col justify-between"
+                class="p-2.5 text-left rounded-lg border text-xs transition cursor-pointer flex flex-col justify-between"
                 :class="selectedPreset === 'promo'
-                  ? 'border-red-500 bg-red-50/50 dark:bg-red-950/20 text-[#E30613] font-semibold'
+                  ? 'border-red-500 bg-red-50/50 dark:bg-red-950/20 text-[#C8102E] font-semibold'
                   : 'border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700'"
               >
-                <div class="flex items-center gap-1.5 font-bold mb-1">
+                <div class="flex items-center gap-1.5 font-semibold mb-1">
                   <span>🏷️ Promo Diskon</span>
                 </div>
                 <p class="text-[10px] text-slate-500 dark:text-slate-400 font-normal line-clamp-2">
@@ -441,12 +441,12 @@ const submitCampaign = async () => {
               <button
                 type="button"
                 @click="applyPreset('event')"
-                class="p-2.5 text-left rounded-xl border text-xs transition cursor-pointer flex flex-col justify-between"
+                class="p-2.5 text-left rounded-lg border text-xs transition cursor-pointer flex flex-col justify-between"
                 :class="selectedPreset === 'event'
-                  ? 'border-red-500 bg-red-50/50 dark:bg-red-950/20 text-[#E30613] font-semibold'
+                  ? 'border-red-500 bg-red-50/50 dark:bg-red-950/20 text-[#C8102E] font-semibold'
                   : 'border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700'"
               >
-                <div class="flex items-center gap-1.5 font-bold mb-1">
+                <div class="flex items-center gap-1.5 font-semibold mb-1">
                   <span>🎪 Undangan Event</span>
                 </div>
                 <p class="text-[10px] text-slate-500 dark:text-slate-400 font-normal line-clamp-2">
@@ -457,12 +457,12 @@ const submitCampaign = async () => {
               <button
                 type="button"
                 @click="applyPreset('product')"
-                class="p-2.5 text-left rounded-xl border text-xs transition cursor-pointer flex flex-col justify-between"
+                class="p-2.5 text-left rounded-lg border text-xs transition cursor-pointer flex flex-col justify-between"
                 :class="selectedPreset === 'product'
-                  ? 'border-red-500 bg-red-50/50 dark:bg-red-950/20 text-[#E30613] font-semibold'
+                  ? 'border-red-500 bg-red-50/50 dark:bg-red-950/20 text-[#C8102E] font-semibold'
                   : 'border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700'"
               >
-                <div class="flex items-center gap-1.5 font-bold mb-1">
+                <div class="flex items-center gap-1.5 font-semibold mb-1">
                   <span>🚀 Inovasi Produk</span>
                 </div>
                 <p class="text-[10px] text-slate-500 dark:text-slate-400 font-normal line-clamp-2">
@@ -473,12 +473,12 @@ const submitCampaign = async () => {
               <button
                 type="button"
                 @click="applyPreset('custom')"
-                class="p-2.5 text-left rounded-xl border text-xs transition cursor-pointer flex flex-col justify-between"
+                class="p-2.5 text-left rounded-lg border text-xs transition cursor-pointer flex flex-col justify-between"
                 :class="selectedPreset === 'custom'
-                  ? 'border-red-500 bg-red-50/50 dark:bg-red-950/20 text-[#E30613] font-semibold'
+                  ? 'border-red-500 bg-red-50/50 dark:bg-red-950/20 text-[#C8102E] font-semibold'
                   : 'border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700'"
               >
-                <div class="flex items-center gap-1.5 font-bold mb-1">
+                <div class="flex items-center gap-1.5 font-semibold mb-1">
                   <span>✍️ Format Bebas</span>
                 </div>
                 <p class="text-[10px] text-slate-500 dark:text-slate-400 font-normal line-clamp-2">
@@ -496,7 +496,7 @@ const submitCampaign = async () => {
               </label>
               <select
                 v-model="category"
-                class="w-full px-3 py-2 text-xs rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/60 text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-[#E30613]/20 focus:border-[#E30613]"
+                class="w-full px-3 py-2 text-xs rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/60 text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-[#C8102E]/20 focus:border-[#C8102E]"
               >
                 <option value="promo">🏷️ Penawaran Spesial &amp; Promo Diskon</option>
                 <option value="event">🎪 Undangan Acara &amp; Kegiatan Kencana</option>
@@ -515,7 +515,7 @@ const submitCampaign = async () => {
                     type="radio"
                     v-model="targetType"
                     value="all_active"
-                    class="text-[#E30613] focus:ring-[#E30613]/20"
+                    class="text-[#C8102E] focus:ring-[#C8102E]/20"
                   />
                   <span>Semua Subscriber Aktif ({{ totalActiveSubscribers }})</span>
                 </label>
@@ -528,7 +528,7 @@ const submitCampaign = async () => {
                     type="radio"
                     v-model="targetType"
                     value="selected"
-                    class="text-[#E30613] focus:ring-[#E30613]/20"
+                    class="text-[#C8102E] focus:ring-[#C8102E]/20"
                   />
                   <span>Terpilih Saja ({{ selectedSubscribers.length }})</span>
                 </label>
@@ -537,7 +537,7 @@ const submitCampaign = async () => {
           </div>
 
           <!-- 3. Sender Identity (Nama & Email Pengirim) -->
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 bg-slate-50 dark:bg-slate-800/40 p-3.5 rounded-xl border border-slate-200/70 dark:border-slate-700/70">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 bg-slate-50 dark:bg-slate-800/40 p-3.5 rounded-lg border border-slate-200/70 dark:border-slate-700/70">
             <div>
               <label class="block text-[11px] font-semibold text-slate-700 dark:text-slate-200 mb-1">
                 Nama Pengirim (Sender Name)
@@ -546,7 +546,7 @@ const submitCampaign = async () => {
                 v-model="senderName"
                 type="text"
                 placeholder="PT Kencana Maju Bersama"
-                class="w-full px-3 py-1.5 text-xs rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-[#E30613]/20 focus:border-[#E30613]"
+                class="w-full px-3 py-1.5 text-xs rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-[#C8102E]/20 focus:border-[#C8102E]"
               />
             </div>
             <div>
@@ -557,7 +557,7 @@ const submitCampaign = async () => {
                 v-model="senderEmail"
                 type="email"
                 placeholder="promo@kencanaindonesia.co.id"
-                class="w-full px-3 py-1.5 text-xs rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-[#E30613]/20 focus:border-[#E30613]"
+                class="w-full px-3 py-1.5 text-xs rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-[#C8102E]/20 focus:border-[#C8102E]"
               />
             </div>
           </div>
@@ -572,7 +572,7 @@ const submitCampaign = async () => {
                 v-model="title"
                 type="text"
                 placeholder="Contoh: Diskon Eksklusif Baja Ringan Kencana: Hemat Hingga 20%!"
-                class="w-full px-3.5 py-2 text-xs rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/60 text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-[#E30613]/20 focus:border-[#E30613]"
+                class="w-full px-3.5 py-2 text-xs rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/60 text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-[#C8102E]/20 focus:border-[#C8102E]"
               />
             </div>
 
@@ -585,7 +585,7 @@ const submitCampaign = async () => {
                 v-model="previewText"
                 type="text"
                 placeholder="Contoh: Dapatkan penawaran harga terbaik untuk proyek atap dan rangka baja Anda."
-                class="w-full px-3.5 py-2 text-xs rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/60 text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-[#E30613]/20 focus:border-[#E30613]"
+                class="w-full px-3.5 py-2 text-xs rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/60 text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-[#C8102E]/20 focus:border-[#C8102E]"
               />
             </div>
           </div>
@@ -620,7 +620,7 @@ const submitCampaign = async () => {
             </div>
 
             <!-- Editor Container -->
-            <div class="border border-slate-200 dark:border-slate-700 rounded-xl overflow-hidden bg-white dark:bg-slate-900">
+            <div class="border border-slate-200 dark:border-slate-700 rounded-lg overflow-hidden bg-white dark:bg-slate-900">
               <!-- Formatting Toolbar (Visible in Visual Mode) -->
               <div v-if="!isCodeView" class="p-1.5 bg-slate-50 dark:bg-slate-800/80 border-b border-slate-200 dark:border-slate-700 flex flex-wrap items-center gap-1 text-slate-600 dark:text-slate-300">
                 <button
@@ -653,7 +653,7 @@ const submitCampaign = async () => {
                 <button
                   type="button"
                   @click="formatDoc('formatBlock', '<h2>')"
-                  class="p-1.5 rounded hover:bg-slate-200 dark:hover:bg-slate-700 cursor-pointer font-bold text-xs"
+                  class="p-1.5 rounded hover:bg-slate-200 dark:hover:bg-slate-700 cursor-pointer font-semibold text-xs"
                   title="Heading 2"
                 >
                   H2
@@ -661,7 +661,7 @@ const submitCampaign = async () => {
                 <button
                   type="button"
                   @click="formatDoc('formatBlock', '<h3>')"
-                  class="p-1.5 rounded hover:bg-slate-200 dark:hover:bg-slate-700 cursor-pointer font-bold text-xs"
+                  class="p-1.5 rounded hover:bg-slate-200 dark:hover:bg-slate-700 cursor-pointer font-semibold text-xs"
                   title="Heading 3"
                 >
                   H3
@@ -669,7 +669,7 @@ const submitCampaign = async () => {
                 <button
                   type="button"
                   @click="formatDoc('formatBlock', '<p>')"
-                  class="p-1.5 rounded hover:bg-slate-200 dark:hover:bg-slate-700 cursor-pointer font-bold text-xs"
+                  class="p-1.5 rounded hover:bg-slate-200 dark:hover:bg-slate-700 cursor-pointer font-semibold text-xs"
                   title="Paragraf Normal"
                 >
                   P
@@ -739,10 +739,10 @@ const submitCampaign = async () => {
           </div>
 
           <!-- 5. Call To Action (CTA) Button -->
-          <div class="bg-slate-50 dark:bg-slate-800/60 p-4 rounded-2xl border border-slate-200/80 dark:border-slate-700/80 space-y-3">
+          <div class="bg-slate-50 dark:bg-slate-800/60 p-4 rounded-lg border border-slate-200/80 dark:border-slate-700/80 space-y-3">
             <div class="flex items-center justify-between">
-              <span class="text-xs font-bold text-slate-700 dark:text-slate-200 flex items-center gap-1.5">
-                <ExternalLink class="w-4 h-4 text-[#E30613]" />
+              <span class="text-xs font-semibold text-slate-700 dark:text-slate-200 flex items-center gap-1.5">
+                <ExternalLink class="w-4 h-4 text-[#C8102E]" />
                 Tombol Aksi (Call To Action / CTA)
               </span>
               <span class="text-[11px] text-slate-400">Tombol merah yang akan tampil mencolok di badan email</span>
@@ -757,7 +757,7 @@ const submitCampaign = async () => {
                   v-model="ctaText"
                   type="text"
                   placeholder="Contoh: Klaim Diskon Sekarang"
-                  class="w-full px-3 py-1.5 text-xs rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-[#E30613]/20 focus:border-[#E30613]"
+                  class="w-full px-3 py-1.5 text-xs rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-[#C8102E]/20 focus:border-[#C8102E]"
                 />
               </div>
 
@@ -769,17 +769,17 @@ const submitCampaign = async () => {
                   v-model="ctaUrl"
                   type="url"
                   placeholder="https://kencanaindonesia.co.id/promo"
-                  class="w-full px-3 py-1.5 text-xs rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-[#E30613]/20 focus:border-[#E30613]"
+                  class="w-full px-3 py-1.5 text-xs rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-[#C8102E]/20 focus:border-[#C8102E]"
                 />
               </div>
             </div>
           </div>
 
           <!-- 6. WAKTU PENGIRIMAN: SCHEDULE vs SEND IMMEDIATELY -->
-          <div class="bg-gradient-to-br from-red-50/50 via-slate-50 to-amber-50/40 dark:from-red-950/20 dark:via-slate-800/60 dark:to-amber-950/20 p-4 rounded-2xl border-2 border-red-200 dark:border-red-900/40 space-y-3.5">
+          <div class="bg-gradient-to-br from-red-50/50 via-slate-50 to-amber-50/40 dark:from-red-950/20 dark:via-slate-800/60 dark:to-amber-950/20 p-4 rounded-lg border-2 border-red-200 dark:border-red-900/40 space-y-3.5">
             <div class="flex items-center justify-between">
-              <span class="text-xs font-bold text-slate-900 dark:text-white flex items-center gap-1.5">
-                <Clock class="w-4 h-4 text-[#E30613]" />
+              <span class="text-xs font-semibold text-slate-900 dark:text-white flex items-center gap-1.5">
+                <Clock class="w-4 h-4 text-[#C8102E]" />
                 Opsi Jadwal &amp; Waktu Pengiriman
               </span>
               <span class="text-[11px] font-medium text-red-600 dark:text-red-400">
@@ -790,19 +790,19 @@ const submitCampaign = async () => {
             <!-- Radio Immediate vs Scheduled -->
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <label
-                class="flex items-start gap-3 p-3 rounded-xl border transition cursor-pointer"
+                class="flex items-start gap-3 p-3 rounded-lg border transition cursor-pointer"
                 :class="scheduleMode === 'immediate'
-                  ? 'border-[#E30613] bg-white dark:bg-slate-800 shadow-xs'
+                  ? 'border-[#C8102E] bg-white dark:bg-slate-800 shadow-xs'
                   : 'border-slate-200 dark:border-slate-700 bg-white/70 dark:bg-slate-800/50'"
               >
                 <input
                   type="radio"
                   v-model="scheduleMode"
                   value="immediate"
-                  class="mt-0.5 text-[#E30613] focus:ring-[#E30613]/20"
+                  class="mt-0.5 text-[#C8102E] focus:ring-[#C8102E]/20"
                 />
                 <div>
-                  <p class="text-xs font-bold text-slate-800 dark:text-slate-100 flex items-center gap-1.5">
+                  <p class="text-xs font-semibold text-slate-800 dark:text-slate-100 flex items-center gap-1.5">
                     <span>⚡ Kirim Sekarang Langsung</span>
                   </p>
                   <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">
@@ -812,19 +812,19 @@ const submitCampaign = async () => {
               </label>
 
               <label
-                class="flex items-start gap-3 p-3 rounded-xl border transition cursor-pointer"
+                class="flex items-start gap-3 p-3 rounded-lg border transition cursor-pointer"
                 :class="scheduleMode === 'scheduled'
-                  ? 'border-[#E30613] bg-white dark:bg-slate-800 shadow-xs'
+                  ? 'border-[#C8102E] bg-white dark:bg-slate-800 shadow-xs'
                   : 'border-slate-200 dark:border-slate-700 bg-white/70 dark:bg-slate-800/50'"
               >
                 <input
                   type="radio"
                   v-model="scheduleMode"
                   value="scheduled"
-                  class="mt-0.5 text-[#E30613] focus:ring-[#E30613]/20"
+                  class="mt-0.5 text-[#C8102E] focus:ring-[#C8102E]/20"
                 />
                 <div>
-                  <p class="text-xs font-bold text-slate-800 dark:text-slate-100 flex items-center gap-1.5">
+                  <p class="text-xs font-semibold text-slate-800 dark:text-slate-100 flex items-center gap-1.5">
                     <span>🕒 Jadwalkan Pengiriman Otomatis</span>
                   </p>
                   <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">
@@ -844,7 +844,7 @@ const submitCampaign = async () => {
                   <input
                     v-model="scheduledDateTime"
                     type="datetime-local"
-                    class="w-full px-3 py-2 text-xs rounded-xl border border-red-300 dark:border-red-800 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-[#E30613]/20 focus:border-[#E30613] font-semibold"
+                    class="w-full px-3 py-2 text-xs rounded-lg border border-red-300 dark:border-red-800 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-[#C8102E]/20 focus:border-[#C8102E] font-semibold"
                   />
                 </div>
 
@@ -878,9 +878,9 @@ const submitCampaign = async () => {
           </div>
 
           <!-- 7. UJI COBA EMAIL KE INBOX ADMIN (TEST EMAIL) -->
-          <div class="bg-slate-50 dark:bg-slate-800/60 p-4 rounded-2xl border border-slate-200/80 dark:border-slate-700/80 space-y-2.5">
+          <div class="bg-slate-50 dark:bg-slate-800/60 p-4 rounded-lg border border-slate-200/80 dark:border-slate-700/80 space-y-2.5">
             <div class="flex items-center justify-between">
-              <span class="text-xs font-bold text-slate-700 dark:text-slate-200 flex items-center gap-1.5">
+              <span class="text-xs font-semibold text-slate-700 dark:text-slate-200 flex items-center gap-1.5">
                 <Mail class="w-4 h-4 text-slate-500" />
                 Kirim Uji Coba (Test Send) ke Email Anda
               </span>
@@ -892,13 +892,13 @@ const submitCampaign = async () => {
                 v-model="testEmail"
                 type="email"
                 placeholder="Masukkan email penguji (contoh: admin@kencanaindonesia.co.id)"
-                class="w-full sm:flex-1 px-3 py-1.5 text-xs rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-[#E30613]/20 focus:border-[#E30613]"
+                class="w-full sm:flex-1 px-3 py-1.5 text-xs rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-[#C8102E]/20 focus:border-[#C8102E]"
               />
               <button
                 type="button"
                 @click="sendTest"
                 :disabled="isSendingTest"
-                class="w-full sm:w-auto px-4 py-1.5 text-xs font-semibold rounded-xl bg-slate-800 hover:bg-slate-900 dark:bg-slate-700 dark:hover:bg-slate-600 text-white transition disabled:opacity-60 cursor-pointer shrink-0"
+                class="w-full sm:w-auto px-4 py-1.5 text-xs font-semibold rounded-lg bg-slate-800 hover:bg-slate-900 dark:bg-slate-700 dark:hover:bg-slate-600 text-white transition disabled:opacity-60 cursor-pointer shrink-0"
               >
                 <span>{{ isSendingTest ? 'Mengirim Uji Coba...' : 'Kirim Uji Coba' }}</span>
               </button>
@@ -921,13 +921,13 @@ const submitCampaign = async () => {
 
         <!-- TAB 2: LIVE EMAIL PREVIEW -->
         <div v-show="activeTab === 'preview'" class="space-y-4">
-          <div class="p-3 bg-amber-50 dark:bg-amber-950/30 border border-amber-200/80 dark:border-amber-900/40 rounded-xl text-xs text-amber-800 dark:text-amber-200 flex items-center gap-2">
+          <div class="p-3 bg-amber-50 dark:bg-amber-950/30 border border-amber-200/80 dark:border-amber-900/40 rounded-lg text-xs text-amber-800 dark:text-amber-200 flex items-center gap-2">
             <Eye class="w-4 h-4 shrink-0 text-amber-600" />
             <span>Pratinjau tampilan email asli sesuai yang akan diterima oleh pelanggan di inbox mereka:</span>
           </div>
 
           <!-- Email Client Container Mockup -->
-          <div class="max-w-xl mx-auto bg-white rounded-2xl shadow-lg border border-slate-200 overflow-hidden text-slate-800">
+          <div class="max-w-xl mx-auto bg-white rounded-lg shadow-lg border border-slate-200 overflow-hidden text-slate-800">
             <!-- Simulated Client Header -->
             <div class="px-5 py-3 bg-slate-100 border-b border-slate-200 text-xs text-slate-500 space-y-1">
               <div><strong class="text-slate-700">Dari:</strong> {{ senderName }} &lt;{{ senderEmail }}&gt;</div>
@@ -939,11 +939,11 @@ const submitCampaign = async () => {
             <!-- Email Body Content -->
             <div class="p-6 space-y-4">
               <!-- Banner Header -->
-              <div style="background: linear-gradient(135deg, #991b1b 0%, #dc2626 55%, #b91c1c 100%);" class="p-6 rounded-xl text-white">
-                <span class="inline-block bg-white/20 text-white text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full mb-2">
+              <div style="background: linear-gradient(135deg, #991b1b 0%, #dc2626 55%, #b91c1c 100%);" class="p-6 rounded-lg text-white">
+                <span class="inline-block bg-white/20 text-white text-[10px] font-semibold uppercase tracking-wider px-2.5 py-1 rounded-full mb-2">
                   {{ category === 'promo' ? '🏷️ PENAWARAN SPESIAL & PROMO DISKON' : (category === 'event' ? '🎪 UNDANGAN EVENT & KEGIATAN KENCANA' : (category === 'product' ? '🚀 INFO PRODUK BARU' : '📢 PENGUMUMAN RESMI')) }}
                 </span>
-                <h1 class="text-lg font-bold leading-snug">{{ title || 'Judul Email Broadcast' }}</h1>
+                <h1 class="text-lg font-semibold leading-snug">{{ title || 'Judul Email Broadcast' }}</h1>
                 <p class="text-xs text-red-100 mt-1">PT Kencana Maju Bersama • Ahlinya Baja Ringan Indonesia</p>
               </div>
 
@@ -955,7 +955,7 @@ const submitCampaign = async () => {
                 <a
                   :href="ctaUrl || '#'"
                   target="_blank"
-                  class="inline-block bg-[#dc2626] text-white font-bold text-xs px-6 py-2.5 rounded-xl shadow-md hover:bg-red-700 transition"
+                  class="inline-block bg-[#dc2626] text-white font-semibold text-xs px-6 py-2.5 rounded-lg shadow-md hover:bg-red-700 transition"
                 >
                   {{ ctaText }} &rarr;
                 </a>
@@ -963,7 +963,7 @@ const submitCampaign = async () => {
 
               <!-- Footer Preview -->
               <div class="pt-6 border-t border-slate-200 text-center text-[10px] text-slate-400 space-y-1">
-                <p class="font-bold text-slate-600">PT Kencana Maju Bersama &bull; Ahlinya Baja Ringan Indonesia</p>
+                <p class="font-semibold text-slate-600">PT Kencana Maju Bersama &bull; Ahlinya Baja Ringan Indonesia</p>
                 <p>
                   <a href="https://www.google.com/maps/place/Gedung+KENCANA/@-7.2459844,112.7341673,17z/data=!4m15!1m8!3m7!1s0x2dd7f96f81e616a1:0x578107d6bd84db1!2sGedung+KENCANA!8m2!3d-7.2459844!4d112.7367422!10e1!16s%2Fg%2F11pb1rsskq!3m5!1s0x2dd7f96f81e616a1:0x578107d6bd84db1!8m2!3d-7.2459844!4d112.7367422!16s%2Fg%2F11pb1rsskq?entry=ttu&amp;g_ep=EgoyMDI2MDkwMi4wIKXMDSoASAFQAw%3D%3D" target="_blank" class="text-slate-400 hover:text-slate-600 underline">
                     Jl. Bubutan No. 127-135 Surabaya
@@ -984,7 +984,7 @@ const submitCampaign = async () => {
         <button
           type="button"
           @click="emit('close')"
-          class="px-4 py-2 text-xs font-semibold rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 transition cursor-pointer"
+          class="px-4 py-2 text-xs font-semibold rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 transition cursor-pointer"
         >
           Tutup / Batal
         </button>
@@ -994,7 +994,7 @@ const submitCampaign = async () => {
           <button
             type="button"
             @click="activeTab = activeTab === 'compose' ? 'preview' : 'compose'"
-            class="px-3 py-2 text-xs font-semibold rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 transition cursor-pointer flex items-center gap-1.5"
+            class="px-3 py-2 text-xs font-semibold rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 transition cursor-pointer flex items-center gap-1.5"
           >
             <component :is="activeTab === 'compose' ? Eye : Edit3" class="w-3.5 h-3.5" />
             <span>{{ activeTab === 'compose' ? 'Lihat Pratinjau' : 'Kembali Edit' }}</span>
@@ -1005,7 +1005,7 @@ const submitCampaign = async () => {
             type="button"
             @click="handleOpenConfirm"
             :disabled="isSubmitting"
-            class="px-5 py-2 text-xs font-bold rounded-xl bg-[#E30613] hover:bg-red-700 text-white transition shadow-sm flex items-center gap-2 cursor-pointer disabled:opacity-60"
+            class="px-5 py-2 text-xs font-semibold rounded-lg bg-[#C8102E] hover:bg-red-700 text-white transition shadow-sm flex items-center gap-2 cursor-pointer disabled:opacity-60"
           >
             <component :is="scheduleMode === 'immediate' ? Send : Calendar" class="w-4 h-4" />
             <span>{{ scheduleMode === 'immediate' ? 'Kirim Sekarang ke ' + recipientCount + ' Pelanggan' : 'Jadwalkan Pengiriman' }}</span>
@@ -1016,13 +1016,13 @@ const submitCampaign = async () => {
 
     <!-- Final Confirmation Modal -->
     <div v-if="showConfirmModal" class="fixed inset-0 z-60 flex items-center justify-center p-4 bg-black/50 backdrop-blur-xs">
-      <div class="bg-white dark:bg-slate-900 rounded-2xl p-6 max-w-md w-full border border-slate-200 dark:border-slate-800 shadow-2xl space-y-4">
-        <div class="w-12 h-12 rounded-2xl bg-red-50 dark:bg-red-950/50 text-[#E30613] flex items-center justify-center mx-auto">
+      <div class="bg-white dark:bg-slate-900 rounded-lg p-6 max-w-md w-full border border-slate-200 dark:border-slate-800 shadow-2xl space-y-4">
+        <div class="w-12 h-12 rounded-lg bg-red-50 dark:bg-red-950/50 text-[#C8102E] flex items-center justify-center mx-auto">
           <Send class="w-6 h-6" />
         </div>
 
         <div class="text-center space-y-1.5">
-          <h4 class="text-base font-bold text-slate-900 dark:text-white">
+          <h4 class="text-base font-semibold text-slate-900 dark:text-white">
             {{ scheduleMode === 'immediate' ? 'Konfirmasi Kirim Broadcast Email' : 'Konfirmasi Jadwalkan Email' }}
           </h4>
           <p class="text-xs text-slate-500 dark:text-slate-400">
@@ -1033,7 +1033,7 @@ const submitCampaign = async () => {
           </p>
         </div>
 
-        <div class="p-3 bg-slate-50 dark:bg-slate-800/60 rounded-xl text-xs space-y-1">
+        <div class="p-3 bg-slate-50 dark:bg-slate-800/60 rounded-lg text-xs space-y-1">
           <div><strong class="text-slate-600 dark:text-slate-300">Subjek:</strong> {{ title }}</div>
           <div><strong class="text-slate-600 dark:text-slate-300">Target:</strong> {{ recipientCount }} Subscriber</div>
           <div><strong class="text-slate-600 dark:text-slate-300">Waktu:</strong> {{ scheduleMode === 'immediate' ? 'Sekarang' : scheduledDateTime + ' WIB' }}</div>
@@ -1043,7 +1043,7 @@ const submitCampaign = async () => {
           <button
             type="button"
             @click="showConfirmModal = false"
-            class="flex-1 py-2 text-xs font-semibold rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 transition cursor-pointer"
+            class="flex-1 py-2 text-xs font-semibold rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 transition cursor-pointer"
           >
             Periksa Lagi
           </button>
@@ -1051,7 +1051,7 @@ const submitCampaign = async () => {
             type="button"
             @click="submitCampaign"
             :disabled="isSubmitting"
-            class="flex-1 py-2 text-xs font-bold rounded-xl bg-[#E30613] hover:bg-red-700 text-white transition shadow-sm cursor-pointer disabled:opacity-60"
+            class="flex-1 py-2 text-xs font-semibold rounded-lg bg-[#C8102E] hover:bg-red-700 text-white transition shadow-sm cursor-pointer disabled:opacity-60"
           >
             {{ isSubmitting ? 'Memproses...' : (scheduleMode === 'immediate' ? 'Ya, Kirim Sekarang' : 'Ya, Jadwalkan') }}
           </button>

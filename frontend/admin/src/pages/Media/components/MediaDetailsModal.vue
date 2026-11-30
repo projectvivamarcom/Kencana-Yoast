@@ -406,7 +406,7 @@ const onImageError = (e: Event) => {
 
             <!-- ATTACHMENT DISPLAY SETTINGS (Only in Picker mode) -->
             <div v-if="isPicker" class="pt-3 border-t border-gray-200 dark:border-slate-800 space-y-2.5 text-xs">
-              <h4 class="text-[10px] font-bold uppercase tracking-wider text-gray-500 dark:text-slate-400">
+              <h4 class="text-[10px] font-semibold uppercase tracking-wider text-gray-500 dark:text-slate-400">
                 ATTACHMENT DISPLAY SETTINGS
               </h4>
 

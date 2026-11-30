@@ -80,7 +80,7 @@ const activeFiltersCount = computed(() => {
 <template>
   <div class="space-y-4">
     <!-- Toolbar: Search + Filters -->
-    <div class="bg-white dark:bg-slate-900 border border-[#e2e8f0] dark:border-slate-800 rounded-xl p-4 space-y-3 shadow-xs">
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg p-4 space-y-3">
       <!-- Search Row -->
       <div class="flex flex-wrap items-center gap-3">
         <div class="relative flex-1 min-w-48">
@@ -90,7 +90,7 @@ const activeFiltersCount = computed(() => {
             :value="searchQuery"
             @input="emit('update:searchQuery', ($event.target as HTMLInputElement).value)"
             placeholder="Cari judul, slug, atau keyword..."
-            class="w-full pl-9 pr-3 py-2 text-xs border border-[#e2e8f0] dark:border-slate-700 rounded-lg bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 outline-none focus:border-[#2271b1] focus:ring-1 focus:ring-[#2271b1]/20"
+            class="w-full pl-9 pr-3 py-2 text-xs border border-slate-200 dark:border-slate-700 rounded-md bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 outline-none focus:border-slate-400 focus:ring-1 focus:ring-slate-300"
           />
         </div>
 
@@ -99,7 +99,7 @@ const activeFiltersCount = computed(() => {
           <select
             :value="filterStatus"
             @change="emit('update:filterStatus', ($event.target as HTMLSelectElement).value)"
-            class="px-3 py-2 border border-[#e2e8f0] dark:border-slate-700 rounded-lg text-xs bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 outline-none focus:border-[#2271b1] cursor-pointer"
+            class="px-3 py-2 border border-slate-200 dark:border-slate-700 rounded-md text-xs bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 outline-none focus:border-slate-400 cursor-pointer"
           >
             <option value="all">Semua Status</option>
             <option value="published">Published</option>
@@ -111,7 +111,7 @@ const activeFiltersCount = computed(() => {
           <select
             :value="filterScore"
             @change="emit('update:filterScore', ($event.target as HTMLSelectElement).value)"
-            class="px-3 py-2 border border-[#e2e8f0] dark:border-slate-700 rounded-lg text-xs bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 outline-none focus:border-[#2271b1] cursor-pointer"
+            class="px-3 py-2 border border-slate-200 dark:border-slate-700 rounded-md text-xs bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 outline-none focus:border-slate-400 cursor-pointer"
           >
             <option value="all">Semua Skor</option>
             <option value="good">SEO Good (≥76)</option>
@@ -123,7 +123,7 @@ const activeFiltersCount = computed(() => {
           <button
             type="button"
             @click="emit('refresh')"
-            class="px-3 py-2 border border-[#e2e8f0] dark:border-slate-700 rounded-lg text-xs bg-white dark:bg-slate-800 text-gray-600 dark:text-slate-300 hover:bg-gray-50 dark:hover:bg-slate-700 flex items-center gap-1.5 cursor-pointer"
+            class="px-3 py-2 border border-slate-200 dark:border-slate-700 rounded-md text-xs bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-700 flex items-center gap-1.5 cursor-pointer"
             title="Refresh data"
           >
             <RotateCw class="w-3.5 h-3.5" />
@@ -177,7 +177,7 @@ const activeFiltersCount = computed(() => {
     </div>
 
     <!-- Table -->
-    <div class="bg-white dark:bg-slate-900 border border-[#e2e8f0] dark:border-slate-800 rounded-xl shadow-xs overflow-hidden">
+    <div class="bg-white dark:bg-slate-900 border border-[#e2e8f0] dark:border-slate-800 rounded-lg shadow-xs overflow-hidden">
       <!-- Loading -->
       <div v-if="isLoading" class="py-16 flex flex-col items-center gap-3 text-sm text-gray-400">
         <RotateCw class="w-6 h-6 animate-spin text-[#2271b1]" />

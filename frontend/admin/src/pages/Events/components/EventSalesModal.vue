@@ -78,14 +78,14 @@ async function handleSubmit() {
           <span class="text-[11px] font-semibold uppercase tracking-wider text-[#203B5B] dark:text-slate-300">
             Tahap 3: Khusus Sales (H+90)
           </span>
-          <h2 class="text-base font-bold text-[#263445] dark:text-white mt-0.5">
+          <h2 class="text-base font-semibold text-[#263445] dark:text-white mt-0.5">
             Pembaruan Omzet H+90
           </h2>
           <p class="text-xs text-[#64748B] mt-0.5">
             Diisi setelah 90 hari sejak tanggal event. Marketing akan memverifikasi angka final.
           </p>
           <div class="mt-2 inline-flex items-center gap-1.5 px-2.5 py-1 bg-[#F3F5F7] dark:bg-slate-800 border border-[#E0E5EB] dark:border-slate-700 rounded text-xs font-mono">
-            <span class="font-bold text-[#203B5B] dark:text-slate-200">{{ event.code }}</span>
+            <span class="font-semibold text-[#203B5B] dark:text-slate-200">{{ event.code }}</span>
             <span class="text-[#64748B]">&bull;</span>
             <span class="truncate max-w-xs text-[#263445] dark:text-slate-300">{{ event.name }}</span>
           </div>

@@ -263,7 +263,7 @@ onMounted(() => {
       <template #actions>
         <button
           @click="openCreate"
-          class="inline-flex items-center space-x-1.5 px-3.5 py-1.5 rounded-lg bg-red-600 hover:bg-red-700 text-white text-xs font-bold shadow-xs transition cursor-pointer"
+          class="inline-flex items-center space-x-1.5 px-3.5 py-1.5 rounded-lg bg-red-600 hover:bg-red-700 text-white text-xs font-semibold shadow-xs transition cursor-pointer"
         >
           <Plus class="w-4 h-4" />
           <span>Tambah KOL Baru</span>
@@ -285,13 +285,13 @@ onMounted(() => {
     <!-- KPI Metric Cards Grid -->
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
       <!-- Total Talent KOL -->
-      <div class="p-5 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs flex items-center space-x-4">
-        <div class="w-12 h-12 rounded-xl bg-purple-50 dark:bg-purple-950/40 text-purple-600 dark:text-purple-400 flex items-center justify-center shrink-0">
+      <div class="p-5 bg-white dark:bg-slate-900 rounded-lg border border-slate-200/90 dark:border-slate-800 shadow-xs flex items-center space-x-4">
+        <div class="w-12 h-12 rounded-lg bg-purple-50 dark:bg-purple-950/40 text-purple-600 dark:text-purple-400 flex items-center justify-center shrink-0">
           <Users class="w-6 h-6" />
         </div>
         <div>
           <div class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Total Talent KOL</div>
-          <div class="text-2xl font-extrabold text-slate-900 dark:text-white mt-0.5">{{ kolKpiStats.total }} <span class="text-xs font-normal text-slate-400">Talent</span></div>
+          <div class="text-2xl font-semibold text-slate-900 dark:text-white mt-0.5">{{ kolKpiStats.total }} <span class="text-xs font-normal text-slate-400">Talent</span></div>
           <div class="text-[11px] text-slate-500 mt-1">
             <span>Database mitra terverifikasi</span>
           </div>
@@ -299,13 +299,13 @@ onMounted(() => {
       </div>
 
       <!-- Instagram KOL -->
-      <div class="p-5 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs flex items-center space-x-4">
-        <div class="w-12 h-12 rounded-xl bg-pink-50 dark:bg-pink-950/40 text-pink-600 dark:text-pink-400 flex items-center justify-center shrink-0">
+      <div class="p-5 bg-white dark:bg-slate-900 rounded-lg border border-slate-200/90 dark:border-slate-800 shadow-xs flex items-center space-x-4">
+        <div class="w-12 h-12 rounded-lg bg-pink-50 dark:bg-pink-950/40 text-pink-600 dark:text-pink-400 flex items-center justify-center shrink-0">
           <Layers class="w-6 h-6" />
         </div>
         <div>
           <div class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">KOL Instagram</div>
-          <div class="text-2xl font-extrabold text-slate-900 dark:text-white mt-0.5">{{ kolKpiStats.igCount }} <span class="text-xs font-normal text-pink-600 font-bold">Kreator</span></div>
+          <div class="text-2xl font-semibold text-slate-900 dark:text-white mt-0.5">{{ kolKpiStats.igCount }} <span class="text-xs font-normal text-pink-600 font-semibold">Kreator</span></div>
           <div class="text-[11px] text-slate-500 mt-1">
             <span>Reels, Feed &amp; Story</span>
           </div>
@@ -313,13 +313,13 @@ onMounted(() => {
       </div>
 
       <!-- TikTok KOL -->
-      <div class="p-5 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs flex items-center space-x-4">
-        <div class="w-12 h-12 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 flex items-center justify-center shrink-0">
+      <div class="p-5 bg-white dark:bg-slate-900 rounded-lg border border-slate-200/90 dark:border-slate-800 shadow-xs flex items-center space-x-4">
+        <div class="w-12 h-12 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 flex items-center justify-center shrink-0">
           <Video class="w-6 h-6" />
         </div>
         <div>
           <div class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">KOL TikTok</div>
-          <div class="text-2xl font-extrabold text-slate-900 dark:text-white mt-0.5">{{ kolKpiStats.ttCount }} <span class="text-xs font-normal text-slate-600 font-bold">Kreator</span></div>
+          <div class="text-2xl font-semibold text-slate-900 dark:text-white mt-0.5">{{ kolKpiStats.ttCount }} <span class="text-xs font-normal text-slate-600 font-semibold">Kreator</span></div>
           <div class="text-[11px] text-slate-500 mt-1">
             <span>Short Video &amp; Sound</span>
           </div>
@@ -327,13 +327,13 @@ onMounted(() => {
       </div>
 
       <!-- YouTube KOL -->
-      <div class="p-5 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs flex items-center space-x-4">
-        <div class="w-12 h-12 rounded-xl bg-red-50 dark:bg-red-950/40 text-red-600 dark:text-red-400 flex items-center justify-center shrink-0">
+      <div class="p-5 bg-white dark:bg-slate-900 rounded-lg border border-slate-200/90 dark:border-slate-800 shadow-xs flex items-center space-x-4">
+        <div class="w-12 h-12 rounded-lg bg-red-50 dark:bg-red-950/40 text-red-600 dark:text-red-400 flex items-center justify-center shrink-0">
           <Star class="w-6 h-6" />
         </div>
         <div>
           <div class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">KOL YouTube</div>
-          <div class="text-2xl font-extrabold text-slate-900 dark:text-white mt-0.5">{{ kolKpiStats.ytCount }} <span class="text-xs font-normal text-red-600 font-bold">Channel</span></div>
+          <div class="text-2xl font-semibold text-slate-900 dark:text-white mt-0.5">{{ kolKpiStats.ytCount }} <span class="text-xs font-normal text-red-600 font-semibold">Channel</span></div>
           <div class="text-[11px] text-slate-500 mt-1">
             <span>Review &amp; Long Video</span>
           </div>
@@ -342,7 +342,7 @@ onMounted(() => {
     </div>
 
     <!-- Filter & Toolbar Bar -->
-    <div class="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs space-y-3">
+    <div class="bg-white dark:bg-slate-900 p-4 rounded-lg border border-slate-200/90 dark:border-slate-800 shadow-xs space-y-3">
       <div class="flex flex-col sm:flex-row items-center justify-between gap-3">
         <!-- Search Input -->
         <div class="relative w-full sm:w-80">
@@ -352,14 +352,14 @@ onMounted(() => {
             @input="loadKols"
             type="text"
             placeholder="Cari nama KOL, username, atau kategori..."
-            class="w-full bg-slate-50 dark:bg-slate-800 text-xs pl-9 pr-4 py-2 rounded-xl border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-1 focus:ring-red-500 text-slate-800 dark:text-slate-100 placeholder:text-slate-400"
+            class="w-full bg-slate-50 dark:bg-slate-800 text-xs pl-9 pr-4 py-2 rounded-lg border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-1 focus:ring-red-500 text-slate-800 dark:text-slate-100 placeholder:text-slate-400"
           />
         </div>
       </div>
 
       <!-- Second Line: Dropdowns with "FILTER:" prefix -->
       <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-slate-100 dark:border-slate-800 text-xs">
-        <span class="text-xs font-bold text-slate-400 uppercase tracking-wider mr-1">FILTER:</span>
+        <span class="text-xs font-semibold text-slate-400 uppercase tracking-wider mr-1">FILTER:</span>
 
         <select
           v-model="filters.platform"
@@ -399,15 +399,15 @@ onMounted(() => {
     </div>
 
     <!-- KOL Data Table (Compact & Space-Saving) -->
-    <div v-if="loading" class="p-12 text-center text-xs text-slate-400 bg-white dark:bg-slate-900 rounded-2xl border">
+    <div v-if="loading" class="p-12 text-center text-xs text-slate-400 bg-white dark:bg-slate-900 rounded-lg border">
       Memuat direktori KOL...
     </div>
 
-    <div v-else-if="kols.length === 0" class="p-12 text-center text-xs text-slate-400 bg-white dark:bg-slate-900 rounded-2xl border">
+    <div v-else-if="kols.length === 0" class="p-12 text-center text-xs text-slate-400 bg-white dark:bg-slate-900 rounded-lg border">
       Belum ada data KOL yang terdaftar.
     </div>
 
-    <div v-else class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs overflow-hidden">
+    <div v-else class="bg-white dark:bg-slate-900 rounded-lg border border-slate-200/90 dark:border-slate-800 shadow-xs overflow-hidden">
       <!-- Card Header -->
       <div class="p-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
         <div class="flex items-center space-x-3">
@@ -415,7 +415,7 @@ onMounted(() => {
             <Users class="w-4 h-4" />
           </div>
           <div>
-            <h3 class="text-sm font-bold text-slate-900 dark:text-white">Direktori Talent &amp; Influencer</h3>
+            <h3 class="text-sm font-semibold text-slate-900 dark:text-white">Direktori Talent &amp; Influencer</h3>
             <p class="text-[11px] text-slate-500">Daftar kontak talent, channel media sosial, rate card, dan status kemitraan</p>
           </div>
         </div>
@@ -443,11 +443,11 @@ onMounted(() => {
               <!-- KOL & Username -->
               <td class="p-3.5">
                 <div class="flex items-center space-x-2.5">
-                  <div class="w-8 h-8 rounded-full bg-purple-50 dark:bg-purple-950/40 text-purple-600 font-extrabold flex items-center justify-center text-xs uppercase border border-purple-200/60 dark:border-purple-800 shrink-0">
+                  <div class="w-8 h-8 rounded-full bg-purple-50 dark:bg-purple-950/40 text-purple-600 font-semibold flex items-center justify-center text-xs uppercase border border-purple-200/60 dark:border-purple-800 shrink-0">
                     {{ kol.name ? kol.name.substring(0, 2) : 'KL' }}
                   </div>
                   <div>
-                    <span class="font-bold text-slate-900 dark:text-white block">{{ kol.name }}</span>
+                    <span class="font-semibold text-slate-900 dark:text-white block">{{ kol.name }}</span>
                     <a
                       :href="kol.profile_url || `https://${kol.platform}.com/${kol.username}`"
                       target="_blank"
@@ -462,7 +462,7 @@ onMounted(() => {
 
               <!-- Platform -->
               <td class="p-3.5">
-                <span class="text-[10px] font-bold uppercase px-2.5 py-0.5 rounded-full bg-purple-50 text-purple-700 dark:bg-purple-950/40 dark:text-purple-300">
+                <span class="text-[10px] font-semibold uppercase px-2.5 py-0.5 rounded-full bg-purple-50 text-purple-700 dark:bg-purple-950/40 dark:text-purple-300">
                   {{ kol.platform }}
                 </span>
               </td>
@@ -478,7 +478,7 @@ onMounted(() => {
               <!-- Account association -->
               <td class="p-3.5">
                 <div v-if="kol.account">
-                  <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-blue-50 text-blue-700 dark:bg-blue-950/40 dark:text-blue-300 border border-blue-200/60 dark:border-blue-800">
+                  <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-blue-50 text-blue-700 dark:bg-blue-950/40 dark:text-blue-300 border border-blue-200/60 dark:border-blue-800">
                     {{ kol.account.account_handle }}
                   </span>
                 </div>
@@ -502,7 +502,7 @@ onMounted(() => {
                     v-if="kol.contact.replace(/\D/g, '')"
                     :href="`https://wa.me/${kol.contact.replace(/\D/g, '').replace(/^0/, '62')}`"
                     target="_blank"
-                    class="inline-flex items-center space-x-0.5 text-emerald-600 hover:text-emerald-700 font-bold text-[10px] bg-emerald-50 dark:bg-emerald-950/40 px-1.5 py-0.5 rounded"
+                    class="inline-flex items-center space-x-0.5 text-emerald-600 hover:text-emerald-700 font-semibold text-[10px] bg-emerald-50 dark:bg-emerald-950/40 px-1.5 py-0.5 rounded"
                     title="Kirim Chat WhatsApp"
                   >
                     <MessageCircle class="w-2.5 h-2.5" />
@@ -514,7 +514,7 @@ onMounted(() => {
 
               <!-- Rating -->
               <td class="p-3.5 text-center">
-                <div class="inline-flex items-center space-x-1 text-amber-500 font-bold text-xs bg-amber-50 dark:bg-amber-950/40 px-2 py-0.5 rounded-full">
+                <div class="inline-flex items-center space-x-1 text-amber-500 font-semibold text-xs bg-amber-50 dark:bg-amber-950/40 px-2 py-0.5 rounded-full">
                   <Star class="w-3 h-3 fill-amber-500" />
                   <span>{{ kol.rating ? Number(kol.rating).toFixed(1) : '5.0' }}</span>
                 </div>
@@ -533,7 +533,7 @@ onMounted(() => {
               <td class="p-3.5 text-right whitespace-nowrap space-x-1">
                 <button
                   @click="createContractForKol(kol)"
-                  class="inline-flex items-center space-x-1 bg-purple-50 hover:bg-purple-100 dark:bg-purple-950/40 text-purple-700 dark:text-purple-300 py-1 px-2.5 rounded-lg font-bold text-[11px] transition cursor-pointer"
+                  class="inline-flex items-center space-x-1 bg-purple-50 hover:bg-purple-100 dark:bg-purple-950/40 text-purple-700 dark:text-purple-300 py-1 px-2.5 rounded-lg font-semibold text-[11px] transition cursor-pointer"
                   title="Buat Kontrak Endorsement"
                 >
                   <FileCheck2 class="w-3 h-3" />
@@ -565,15 +565,15 @@ onMounted(() => {
     <!-- Pagination Bar KOLs -->
     <div
       v-if="pagination.total > 0"
-      class="bg-white dark:bg-slate-900 p-4 rounded-xl border border-slate-200/80 dark:border-slate-800 shadow-xs flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500"
+      class="bg-white dark:bg-slate-900 p-4 rounded-lg border border-slate-200/80 dark:border-slate-800 shadow-xs flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500"
     >
       <div>
         Menampilkan
-        <span class="font-bold text-slate-700 dark:text-slate-300">{{ pagination.from || 1 }}</span>
+        <span class="font-semibold text-slate-700 dark:text-slate-300">{{ pagination.from || 1 }}</span>
         -
-        <span class="font-bold text-slate-700 dark:text-slate-300">{{ pagination.to || kols.length }}</span>
+        <span class="font-semibold text-slate-700 dark:text-slate-300">{{ pagination.to || kols.length }}</span>
         dari
-        <span class="font-bold text-slate-700 dark:text-slate-300">{{ pagination.total }}</span> KOL / Influencer
+        <span class="font-semibold text-slate-700 dark:text-slate-300">{{ pagination.total }}</span> KOL / Influencer
       </div>
 
       <div class="flex items-center space-x-2">
@@ -619,25 +619,25 @@ onMounted(() => {
 
     <!-- MODAL TAMBAH KOL -->
     <div v-if="showCreateModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs">
-      <div class="bg-white dark:bg-slate-900 w-full max-w-md rounded-xl border border-slate-200 dark:border-slate-800 shadow-xl p-6 space-y-4 text-xs">
+      <div class="bg-white dark:bg-slate-900 w-full max-w-md rounded-lg border border-slate-200 dark:border-slate-800 shadow-xl p-6 space-y-4 text-xs">
         <div class="flex items-center justify-between pb-2 border-b">
-          <h2 class="text-sm font-bold text-slate-900 dark:text-white">Tambah KOL Baru</h2>
+          <h2 class="text-sm font-semibold text-slate-900 dark:text-white">Tambah KOL Baru</h2>
           <button @click="showCreateModal = false"><X class="w-4 h-4 text-slate-400" /></button>
         </div>
 
         <form @submit.prevent="submitCreate" class="space-y-3">
           <div>
-            <label class="block text-slate-700 font-bold mb-1">Nama Lengkap / Channel *</label>
+            <label class="block text-slate-700 font-semibold mb-1">Nama Lengkap / Channel *</label>
             <input v-model="kolForm.name" type="text" placeholder="Mis. Mitrabangun Arsitektur" required class="w-full bg-slate-50 p-2 rounded-lg border text-xs" />
           </div>
 
           <div class="grid grid-cols-2 gap-3">
             <div>
-              <label class="block text-slate-700 font-bold mb-1">Username *</label>
+              <label class="block text-slate-700 font-semibold mb-1">Username *</label>
               <input v-model="kolForm.username" type="text" placeholder="mitrabangun" required class="w-full bg-slate-50 p-2 rounded-lg border text-xs" />
             </div>
             <div>
-              <label class="block text-slate-700 font-bold mb-1">Platform Utama</label>
+              <label class="block text-slate-700 font-semibold mb-1">Platform Utama</label>
               <select v-model="kolForm.platform" class="w-full bg-slate-50 p-2 rounded-lg border text-xs">
                 <option value="instagram">Instagram</option>
                 <option value="tiktok">TikTok</option>
@@ -647,12 +647,12 @@ onMounted(() => {
           </div>
 
           <div>
-            <label class="block text-slate-700 font-bold mb-1">Kategori / Niche</label>
+            <label class="block text-slate-700 font-semibold mb-1">Kategori / Niche</label>
             <input v-model="kolForm.category" type="text" placeholder="Mis. Arsitektur, Tukang Baja Ringan" class="w-full bg-slate-50 p-2 rounded-lg border text-xs" />
           </div>
 
           <div>
-            <label class="block text-slate-700 font-bold mb-1">Target Akun Kencana (Opsional)</label>
+            <label class="block text-slate-700 font-semibold mb-1">Target Akun Kencana (Opsional)</label>
             <select v-model="kolForm.account_id" class="w-full bg-slate-50 p-2 rounded-lg border text-xs">
               <option value="">-- Multi-Akun / Umum --</option>
               <option v-for="acc in accounts" :key="acc.id" :value="acc.id">
@@ -663,28 +663,28 @@ onMounted(() => {
 
           <div class="grid grid-cols-2 gap-3">
             <div>
-              <label class="block text-slate-700 font-bold mb-1">Kontak WhatsApp</label>
+              <label class="block text-slate-700 font-semibold mb-1">Kontak WhatsApp</label>
               <input v-model="kolForm.contact" type="text" placeholder="08123456789" class="w-full bg-slate-50 p-2 rounded-lg border text-xs" />
             </div>
             <div>
-              <label class="block text-slate-700 font-bold mb-1">Rating Kerja Sama</label>
+              <label class="block text-slate-700 font-semibold mb-1">Rating Kerja Sama</label>
               <input v-model.number="kolForm.rating" type="number" step="0.1" min="1" max="5" class="w-full bg-slate-50 p-2 rounded-lg border text-xs" />
             </div>
           </div>
 
           <div>
-            <label class="block text-slate-700 font-bold mb-1">Rekening Pembayaran</label>
+            <label class="block text-slate-700 font-semibold mb-1">Rekening Pembayaran</label>
             <input v-model="kolForm.payment_account" type="text" placeholder="BCA 12345678 a.n Mitrabangun" class="w-full bg-slate-50 p-2 rounded-lg border text-xs" />
           </div>
 
           <div>
-            <label class="block text-slate-700 font-bold mb-1">Catatan Tambahan</label>
+            <label class="block text-slate-700 font-semibold mb-1">Catatan Tambahan</label>
             <textarea v-model="kolForm.notes" rows="2" placeholder="Catatan karakter konten, rate normal, atau syarat kerja sama" class="w-full bg-slate-50 p-2 rounded-lg border text-xs"></textarea>
           </div>
 
           <div class="flex justify-end space-x-2 pt-2 border-t">
-            <button type="button" @click="showCreateModal = false" class="px-4 py-2 border rounded-xl text-slate-600 font-semibold">Batal</button>
-            <button type="submit" :disabled="createSubmitting" class="px-4 py-2 bg-[#E30613] hover:bg-red-700 text-white rounded-xl font-bold">
+            <button type="button" @click="showCreateModal = false" class="px-4 py-2 border rounded-lg text-slate-600 font-semibold">Batal</button>
+            <button type="submit" :disabled="createSubmitting" class="px-4 py-2 bg-[#C8102E] hover:bg-red-700 text-white rounded-lg font-semibold">
               {{ createSubmitting ? 'Menyimpan...' : 'Simpan' }}
             </button>
           </div>
@@ -694,25 +694,25 @@ onMounted(() => {
 
     <!-- MODAL EDIT KOL -->
     <div v-if="showEditModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs">
-      <div class="bg-white dark:bg-slate-900 w-full max-w-md rounded-xl border border-slate-200 dark:border-slate-800 shadow-xl p-6 space-y-4 text-xs">
+      <div class="bg-white dark:bg-slate-900 w-full max-w-md rounded-lg border border-slate-200 dark:border-slate-800 shadow-xl p-6 space-y-4 text-xs">
         <div class="flex items-center justify-between pb-2 border-b">
-          <h2 class="text-sm font-bold text-slate-900 dark:text-white">Edit Profil KOL</h2>
+          <h2 class="text-sm font-semibold text-slate-900 dark:text-white">Edit Profil KOL</h2>
           <button @click="showEditModal = false"><X class="w-4 h-4 text-slate-400" /></button>
         </div>
 
         <form @submit.prevent="submitEdit" class="space-y-3">
           <div>
-            <label class="block text-slate-700 font-bold mb-1">Nama Lengkap / Channel *</label>
+            <label class="block text-slate-700 font-semibold mb-1">Nama Lengkap / Channel *</label>
             <input v-model="editForm.name" type="text" required class="w-full bg-slate-50 p-2 rounded-lg border text-xs" />
           </div>
 
           <div class="grid grid-cols-2 gap-3">
             <div>
-              <label class="block text-slate-700 font-bold mb-1">Username *</label>
+              <label class="block text-slate-700 font-semibold mb-1">Username *</label>
               <input v-model="editForm.username" type="text" required class="w-full bg-slate-50 p-2 rounded-lg border text-xs" />
             </div>
             <div>
-              <label class="block text-slate-700 font-bold mb-1">Platform Utama</label>
+              <label class="block text-slate-700 font-semibold mb-1">Platform Utama</label>
               <select v-model="editForm.platform" class="w-full bg-slate-50 p-2 rounded-lg border text-xs">
                 <option value="instagram">Instagram</option>
                 <option value="tiktok">TikTok</option>
@@ -722,12 +722,12 @@ onMounted(() => {
           </div>
 
           <div>
-            <label class="block text-slate-700 font-bold mb-1">Kategori / Niche</label>
+            <label class="block text-slate-700 font-semibold mb-1">Kategori / Niche</label>
             <input v-model="editForm.category" type="text" class="w-full bg-slate-50 p-2 rounded-lg border text-xs" />
           </div>
 
           <div>
-            <label class="block text-slate-700 font-bold mb-1">Target Akun Kencana (Opsional)</label>
+            <label class="block text-slate-700 font-semibold mb-1">Target Akun Kencana (Opsional)</label>
             <select v-model="editForm.account_id" class="w-full bg-slate-50 p-2 rounded-lg border text-xs">
               <option value="">-- Multi-Akun / Umum --</option>
               <option v-for="acc in accounts" :key="acc.id" :value="acc.id">
@@ -738,28 +738,28 @@ onMounted(() => {
 
           <div class="grid grid-cols-2 gap-3">
             <div>
-              <label class="block text-slate-700 font-bold mb-1">Kontak WhatsApp</label>
+              <label class="block text-slate-700 font-semibold mb-1">Kontak WhatsApp</label>
               <input v-model="editForm.contact" type="text" class="w-full bg-slate-50 p-2 rounded-lg border text-xs" />
             </div>
             <div>
-              <label class="block text-slate-700 font-bold mb-1">Rating</label>
+              <label class="block text-slate-700 font-semibold mb-1">Rating</label>
               <input v-model.number="editForm.rating" type="number" step="0.1" min="1" max="5" class="w-full bg-slate-50 p-2 rounded-lg border text-xs" />
             </div>
           </div>
 
           <div>
-            <label class="block text-slate-700 font-bold mb-1">Rekening Pembayaran</label>
+            <label class="block text-slate-700 font-semibold mb-1">Rekening Pembayaran</label>
             <input v-model="editForm.payment_account" type="text" class="w-full bg-slate-50 p-2 rounded-lg border text-xs" />
           </div>
 
           <div>
-            <label class="block text-slate-700 font-bold mb-1">Catatan Tambahan</label>
+            <label class="block text-slate-700 font-semibold mb-1">Catatan Tambahan</label>
             <textarea v-model="editForm.notes" rows="2" class="w-full bg-slate-50 p-2 rounded-lg border text-xs"></textarea>
           </div>
 
           <div class="flex justify-end space-x-2 pt-2 border-t">
-            <button type="button" @click="showEditModal = false" class="px-4 py-2 border rounded-xl text-slate-600 font-semibold">Batal</button>
-            <button type="submit" :disabled="editSubmitting" class="px-4 py-2 bg-purple-600 hover:bg-purple-700 text-white rounded-xl font-bold">
+            <button type="button" @click="showEditModal = false" class="px-4 py-2 border rounded-lg text-slate-600 font-semibold">Batal</button>
+            <button type="submit" :disabled="editSubmitting" class="px-4 py-2 bg-purple-600 hover:bg-purple-700 text-white rounded-lg font-semibold">
               {{ editSubmitting ? 'Memperbarui...' : 'Simpan Perubahan' }}
             </button>
           </div>

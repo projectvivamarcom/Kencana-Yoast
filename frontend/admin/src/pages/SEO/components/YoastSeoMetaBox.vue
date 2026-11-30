@@ -151,7 +151,7 @@ const insertVariable = (varText: string) => {
 </script>
 
 <template>
-  <div class="bg-white dark:bg-slate-900 border border-[#c3c4c7] dark:border-slate-800 rounded-xl shadow-xs mt-6 overflow-hidden">
+  <div class="bg-white dark:bg-slate-900 border border-[#c3c4c7] dark:border-slate-800 rounded-lg shadow-xs mt-6 overflow-hidden">
     <!-- Meta Box Header -->
     <div
       @click="isBoxOpen = !isBoxOpen"
@@ -159,7 +159,7 @@ const insertVariable = (varText: string) => {
     >
       <div class="flex items-center gap-2">
         <!-- Yoast Icon Badge -->
-        <div class="w-6 h-6 rounded bg-[#a4286a] text-white flex items-center justify-center font-black text-xs shadow-2xs">
+        <div class="w-6 h-6 rounded bg-[#a4286a] text-white flex items-center justify-center font-semibold text-xs shadow-2xs">
           Y
         </div>
         <span class="font-semibold text-[14px] text-[#1d2327] dark:text-slate-100">Yoast SEO</span>
@@ -286,12 +286,12 @@ const insertVariable = (varText: string) => {
 
           <!-- SERP Snippet Box -->
           <div
-            class="border border-[#dcdcde] dark:border-slate-800 bg-white dark:bg-slate-950/70 p-4 rounded-xl shadow-2xs transition-all"
+            class="border border-[#dcdcde] dark:border-slate-800 bg-white dark:bg-slate-950/70 p-4 rounded-lg shadow-2xs transition-all"
             :class="serpViewMode === 'mobile' ? 'max-w-[420px]' : 'w-full'"
           >
             <!-- Breadcrumb / URL -->
             <div class="flex items-center gap-2 mb-1">
-              <div class="w-4 h-4 rounded-full bg-red-600 text-white flex items-center justify-center text-[9px] font-bold">
+              <div class="w-4 h-4 rounded-full bg-red-600 text-white flex items-center justify-center text-[9px] font-semibold">
                 K
               </div>
               <div class="text-[12px] text-[#202124] dark:text-slate-300 leading-none">
@@ -413,7 +413,7 @@ const insertVariable = (varText: string) => {
           <div v-show="isAnalysisOpen" class="p-4 space-y-4 bg-white dark:bg-slate-900">
             <!-- Problems -->
             <div v-if="analysis.seoChecks.problems.length > 0" class="space-y-2">
-              <h5 class="flex items-center gap-1.5 font-bold text-xs text-[#dc3232]">
+              <h5 class="flex items-center gap-1.5 font-semibold text-xs text-[#dc3232]">
                 <span class="w-2.5 h-2.5 rounded-full bg-[#dc3232]"></span>
                 <span>Problems ({{ analysis.seoChecks.problems.length }})</span>
               </h5>
@@ -433,7 +433,7 @@ const insertVariable = (varText: string) => {
 
             <!-- Improvements -->
             <div v-if="analysis.seoChecks.improvements.length > 0" class="space-y-2">
-              <h5 class="flex items-center gap-1.5 font-bold text-xs text-[#ee7c1b]">
+              <h5 class="flex items-center gap-1.5 font-semibold text-xs text-[#ee7c1b]">
                 <span class="w-2.5 h-2.5 rounded-full bg-[#ee7c1b]"></span>
                 <span>Improvements ({{ analysis.seoChecks.improvements.length }})</span>
               </h5>
@@ -453,7 +453,7 @@ const insertVariable = (varText: string) => {
 
             <!-- Good Results -->
             <div v-if="analysis.seoChecks.good.length > 0" class="space-y-2">
-              <h5 class="flex items-center gap-1.5 font-bold text-xs text-[#7ad03a]">
+              <h5 class="flex items-center gap-1.5 font-semibold text-xs text-[#7ad03a]">
                 <span class="w-2.5 h-2.5 rounded-full bg-[#7ad03a]"></span>
                 <span>Good results ({{ analysis.seoChecks.good.length }})</span>
               </h5>
@@ -609,7 +609,7 @@ const insertVariable = (varText: string) => {
           <div v-show="isReadabilityAnalysisOpen" class="p-4 space-y-4 bg-white dark:bg-slate-900">
             <!-- Problems -->
             <div v-if="analysis.readabilityChecks.problems.length > 0" class="space-y-2">
-              <h5 class="flex items-center gap-1.5 font-bold text-xs text-[#dc3232]">
+              <h5 class="flex items-center gap-1.5 font-semibold text-xs text-[#dc3232]">
                 <span class="w-2.5 h-2.5 rounded-full bg-[#dc3232]"></span>
                 <span>Problems ({{ analysis.readabilityChecks.problems.length }})</span>
               </h5>
@@ -629,7 +629,7 @@ const insertVariable = (varText: string) => {
 
             <!-- Improvements -->
             <div v-if="analysis.readabilityChecks.improvements.length > 0" class="space-y-2">
-              <h5 class="flex items-center gap-1.5 font-bold text-xs text-[#ee7c1b]">
+              <h5 class="flex items-center gap-1.5 font-semibold text-xs text-[#ee7c1b]">
                 <span class="w-2.5 h-2.5 rounded-full bg-[#ee7c1b]"></span>
                 <span>Improvements ({{ analysis.readabilityChecks.improvements.length }})</span>
               </h5>
@@ -649,7 +649,7 @@ const insertVariable = (varText: string) => {
 
             <!-- Good Results -->
             <div v-if="analysis.readabilityChecks.good.length > 0" class="space-y-2">
-              <h5 class="flex items-center gap-1.5 font-bold text-xs text-[#7ad03a]">
+              <h5 class="flex items-center gap-1.5 font-semibold text-xs text-[#7ad03a]">
                 <span class="w-2.5 h-2.5 rounded-full bg-[#7ad03a]"></span>
                 <span>Good results ({{ analysis.readabilityChecks.good.length }})</span>
               </h5>
@@ -720,7 +720,7 @@ const insertVariable = (varText: string) => {
         <!-- Facebook Section -->
         <div class="space-y-3">
           <h4 class="font-semibold text-[14px] text-[#1d2327] flex items-center gap-2">
-            <span class="w-5 h-5 rounded-full bg-[#1877f2] text-white flex items-center justify-center font-bold text-xs">f</span>
+            <span class="w-5 h-5 rounded-full bg-[#1877f2] text-white flex items-center justify-center font-semibold text-xs">f</span>
             <span>Facebook preview</span>
           </h4>
 
@@ -763,7 +763,7 @@ const insertVariable = (varText: string) => {
         <!-- Twitter Section -->
         <div class="space-y-3 pt-2">
           <h4 class="font-semibold text-[14px] text-[#1d2327] flex items-center gap-2">
-            <span class="w-5 h-5 rounded-full bg-[#1da1f2] text-white flex items-center justify-center font-bold text-xs">t</span>
+            <span class="w-5 h-5 rounded-full bg-[#1da1f2] text-white flex items-center justify-center font-semibold text-xs">t</span>
             <span>Twitter preview</span>
           </h4>
 

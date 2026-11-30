@@ -124,7 +124,7 @@ onMounted(() => {
             @click="switchPlatform(plat)"
             class="px-3 py-1 rounded-md text-xs font-semibold capitalize transition-all cursor-pointer"
             :class="activePlatform === plat 
-              ? 'bg-red-50 text-[#E30613] dark:bg-red-950/40 dark:text-red-400 font-bold' 
+              ? 'bg-red-50 text-[#C8102E] dark:bg-red-950/40 dark:text-red-400 font-semibold' 
               : 'text-slate-600 dark:text-slate-400 hover:text-slate-900'"
           >
             {{ plat }}
@@ -135,11 +135,11 @@ onMounted(() => {
       <template #right>
         <!-- Multi-Account Selector -->
         <div class="flex items-center gap-2 bg-white dark:bg-slate-800 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-xs">
-          <span class="font-bold text-slate-400 uppercase text-[10px] tracking-wider">Pilih Akun:</span>
+          <span class="font-semibold text-slate-400 uppercase text-[10px] tracking-wider">Pilih Akun:</span>
           <select
             v-model="selectedAccountId"
             @change="onAccountChange"
-            class="font-bold text-slate-800 dark:text-slate-100 bg-transparent focus:outline-none cursor-pointer"
+            class="font-semibold text-slate-800 dark:text-slate-100 bg-transparent focus:outline-none cursor-pointer"
           >
             <option
               v-for="acc in analyticsData.available_accounts || []"
@@ -165,17 +165,17 @@ onMounted(() => {
     <!-- KPI Metric Cards Grid -->
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
       <!-- Followers / Subscribers -->
-      <div class="p-5 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs flex items-center space-x-4">
-        <div class="w-12 h-12 rounded-xl bg-red-50 dark:bg-red-950/40 text-red-600 dark:text-red-400 flex items-center justify-center shrink-0">
+      <div class="p-5 bg-white dark:bg-slate-900 rounded-lg border border-slate-200/90 dark:border-slate-800 shadow-xs flex items-center space-x-4">
+        <div class="w-12 h-12 rounded-lg bg-red-50 dark:bg-red-950/40 text-red-600 dark:text-red-400 flex items-center justify-center shrink-0">
           <Users class="w-6 h-6" />
         </div>
         <div>
           <div class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Followers / Subscribers</div>
-          <div class="text-2xl font-extrabold text-slate-900 dark:text-white mt-0.5">{{ formatNumber(analyticsData.summary.followers) }}</div>
+          <div class="text-2xl font-semibold text-slate-900 dark:text-white mt-0.5">{{ formatNumber(analyticsData.summary.followers) }}</div>
           <div class="text-[11px] text-slate-500 mt-1 flex items-center space-x-1">
             <span>Hari ini:</span>
             <span
-              class="font-bold"
+              class="font-semibold"
               :class="analyticsData.summary.diff_day >= 0 ? 'text-emerald-600' : 'text-red-600'"
             >
               {{ analyticsData.summary.diff_day >= 0 ? '+' : '' }}{{ analyticsData.summary.diff_day }}
@@ -185,13 +185,13 @@ onMounted(() => {
       </div>
 
       <!-- Pertumbuhan Minggu Ini -->
-      <div class="p-5 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs flex items-center space-x-4">
-        <div class="w-12 h-12 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
+      <div class="p-5 bg-white dark:bg-slate-900 rounded-lg border border-slate-200/90 dark:border-slate-800 shadow-xs flex items-center space-x-4">
+        <div class="w-12 h-12 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
           <TrendingUp class="w-6 h-6" />
         </div>
         <div>
           <div class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Tumbuh Minggu Ini</div>
-          <div class="text-2xl font-extrabold text-slate-900 dark:text-white mt-0.5 text-emerald-600">
+          <div class="text-2xl font-semibold text-slate-900 dark:text-white mt-0.5 text-emerald-600">
             {{ analyticsData.summary.diff_week >= 0 ? '+' : '' }}{{ formatNumber(analyticsData.summary.diff_week) }}
           </div>
           <div class="text-[11px] text-slate-500 mt-1">
@@ -201,13 +201,13 @@ onMounted(() => {
       </div>
 
       <!-- Pertumbuhan Bulan Ini -->
-      <div class="p-5 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs flex items-center space-x-4">
-        <div class="w-12 h-12 rounded-xl bg-blue-50 dark:bg-blue-950/40 text-blue-600 dark:text-blue-400 flex items-center justify-center shrink-0">
+      <div class="p-5 bg-white dark:bg-slate-900 rounded-lg border border-slate-200/90 dark:border-slate-800 shadow-xs flex items-center space-x-4">
+        <div class="w-12 h-12 rounded-lg bg-blue-50 dark:bg-blue-950/40 text-blue-600 dark:text-blue-400 flex items-center justify-center shrink-0">
           <Calendar class="w-6 h-6" />
         </div>
         <div>
           <div class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Tumbuh Bulan Ini</div>
-          <div class="text-2xl font-extrabold text-slate-900 dark:text-white mt-0.5 text-blue-600">
+          <div class="text-2xl font-semibold text-slate-900 dark:text-white mt-0.5 text-blue-600">
             {{ analyticsData.summary.diff_month >= 0 ? '+' : '' }}{{ formatNumber(analyticsData.summary.diff_month) }}
           </div>
           <div class="text-[11px] text-slate-500 mt-1">
@@ -217,13 +217,13 @@ onMounted(() => {
       </div>
 
       <!-- Total Views & Postingan -->
-      <div class="p-5 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs flex items-center space-x-4">
-        <div class="w-12 h-12 rounded-xl bg-purple-50 dark:bg-purple-950/40 text-purple-600 dark:text-purple-400 flex items-center justify-center shrink-0">
+      <div class="p-5 bg-white dark:bg-slate-900 rounded-lg border border-slate-200/90 dark:border-slate-800 shadow-xs flex items-center space-x-4">
+        <div class="w-12 h-12 rounded-lg bg-purple-50 dark:bg-purple-950/40 text-purple-600 dark:text-purple-400 flex items-center justify-center shrink-0">
           <Eye class="w-6 h-6" />
         </div>
         <div>
           <div class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Total Penayangan</div>
-          <div class="text-2xl font-extrabold text-slate-900 dark:text-white mt-0.5">{{ formatNumber(analyticsData.summary.total_views) }}</div>
+          <div class="text-2xl font-semibold text-slate-900 dark:text-white mt-0.5">{{ formatNumber(analyticsData.summary.total_views) }}</div>
           <div class="text-[11px] text-slate-500 mt-1">
             <span>Dari <strong>{{ analyticsData.summary.total_posts }}</strong> konten terbit</span>
           </div>
@@ -234,27 +234,27 @@ onMounted(() => {
     <!-- Performa Pillar & Format Konten -->
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
       <!-- Performa per Content Pillar -->
-      <div class="bg-white dark:bg-slate-900 p-5 rounded-xl border border-slate-200/80 dark:border-slate-800 shadow-2xs space-y-4">
-        <h2 class="text-sm font-bold text-slate-900 dark:text-white">
+      <div class="bg-white dark:bg-slate-900 p-5 rounded-lg border border-slate-200/80 dark:border-slate-800 shadow-2xs space-y-4">
+        <h2 class="text-sm font-semibold text-slate-900 dark:text-white">
           Efektivitas Berdasarkan Content Pillar
         </h2>
         <div class="space-y-3">
           <div
             v-for="p in analyticsData.pillar_performance"
             :key="p.pillar_code"
-            class="p-3.5 rounded-xl border border-slate-100 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-800/40 flex items-center justify-between"
+            class="p-3.5 rounded-lg border border-slate-100 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-800/40 flex items-center justify-between"
           >
             <div>
               <div class="flex items-center space-x-2">
                 <span class="w-2.5 h-2.5 rounded-full" :style="{ backgroundColor: p.color }"></span>
-                <span class="font-bold text-slate-800 dark:text-slate-200 text-xs">{{ p.pillar_name }}</span>
+                <span class="font-semibold text-slate-800 dark:text-slate-200 text-xs">{{ p.pillar_name }}</span>
               </div>
               <p class="text-[11px] text-slate-400 mt-0.5">
                 {{ p.total_posts }} konten &bull; Rata-rata {{ formatNumber(p.avg_views) }} views
               </p>
             </div>
             <div class="text-right">
-              <span class="text-xs font-bold px-2 py-0.5 rounded-md" :style="{ backgroundColor: `${p.color}15`, color: p.color }">
+              <span class="text-xs font-semibold px-2 py-0.5 rounded-md" :style="{ backgroundColor: `${p.color}15`, color: p.color }">
                 ER {{ p.avg_engagement_rate }}%
               </span>
             </div>
@@ -263,24 +263,24 @@ onMounted(() => {
       </div>
 
       <!-- Performa per Format Konten -->
-      <div class="bg-white dark:bg-slate-900 p-5 rounded-xl border border-slate-200/80 dark:border-slate-800 shadow-2xs space-y-4">
-        <h2 class="text-sm font-bold text-slate-900 dark:text-white">
+      <div class="bg-white dark:bg-slate-900 p-5 rounded-lg border border-slate-200/80 dark:border-slate-800 shadow-2xs space-y-4">
+        <h2 class="text-sm font-semibold text-slate-900 dark:text-white">
           Efektivitas Berdasarkan Format Konten
         </h2>
         <div class="space-y-3">
           <div
             v-for="f in analyticsData.format_performance"
             :key="f.format"
-            class="p-3.5 rounded-xl border border-slate-100 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-800/40 flex items-center justify-between"
+            class="p-3.5 rounded-lg border border-slate-100 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-800/40 flex items-center justify-between"
           >
             <div>
-              <div class="font-bold text-slate-800 dark:text-slate-200 text-xs">{{ f.format }}</div>
+              <div class="font-semibold text-slate-800 dark:text-slate-200 text-xs">{{ f.format }}</div>
               <p class="text-[11px] text-slate-400 mt-0.5">
                 {{ f.count }} konten &bull; Rata-rata {{ formatNumber(f.avg_views) }} views
               </p>
             </div>
             <div class="text-right">
-              <span class="text-xs font-bold px-2.5 py-1 rounded-lg bg-rose-50 text-rose-600 border border-rose-100">
+              <span class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-rose-50 text-rose-600 border border-rose-100">
                 ER {{ f.avg_er }}%
               </span>
             </div>
@@ -290,9 +290,9 @@ onMounted(() => {
     </div>
 
     <!-- Top Content List -->
-    <div class="bg-white dark:bg-slate-900 p-5 rounded-xl border border-slate-200/80 dark:border-slate-800 shadow-2xs space-y-4">
+    <div class="bg-white dark:bg-slate-900 p-5 rounded-lg border border-slate-200/80 dark:border-slate-800 shadow-2xs space-y-4">
       <div class="flex items-center justify-between">
-        <h2 class="text-sm font-bold text-slate-900 dark:text-white flex items-center space-x-2">
+        <h2 class="text-sm font-semibold text-slate-900 dark:text-white flex items-center space-x-2">
           <Award class="w-4 h-4 text-amber-500" />
           <span>Top Performer Konten (Views &amp; Engagement Tertinggi)</span>
         </h2>
@@ -316,9 +316,9 @@ onMounted(() => {
               <td class="p-3 font-semibold text-slate-800 dark:text-slate-200 max-w-xs truncate">{{ top.title }}</td>
               <td class="p-3">{{ top.format }}</td>
               <td class="p-3 font-medium">{{ top.pillar }}</td>
-              <td class="p-3 text-right font-bold">{{ formatNumber(top.views) }}</td>
+              <td class="p-3 text-right font-semibold">{{ formatNumber(top.views) }}</td>
               <td class="p-3 text-right">{{ formatNumber(top.likes) }}</td>
-              <td class="p-3 text-right font-bold text-rose-600">{{ top.er }}%</td>
+              <td class="p-3 text-right font-semibold text-rose-600">{{ top.er }}%</td>
               <td class="p-3 text-right">
                 <a :href="top.post_url" target="_blank" class="text-rose-600 hover:underline flex items-center justify-end space-x-1">
                   <span>Lihat Post</span>
@@ -332,10 +332,10 @@ onMounted(() => {
     </div>
 
     <!-- Evaluasi & Action Plan (Manual Input Analyst) -->
-    <div class="bg-white dark:bg-slate-900 p-5 rounded-xl border border-slate-200/80 dark:border-slate-800 shadow-2xs space-y-4">
+    <div class="bg-white dark:bg-slate-900 p-5 rounded-lg border border-slate-200/80 dark:border-slate-800 shadow-2xs space-y-4">
       <div class="flex items-center justify-between">
         <div>
-          <h2 class="text-sm font-bold text-slate-900 dark:text-white flex items-center space-x-2">
+          <h2 class="text-sm font-semibold text-slate-900 dark:text-white flex items-center space-x-2">
             <Sparkles class="w-4 h-4 text-rose-600" />
             <span>Evaluasi &amp; Action Plan Social Media Analyst</span>
           </h2>
@@ -347,14 +347,14 @@ onMounted(() => {
         <button
           @click="saveEvaluationPlan"
           :disabled="savingNotes"
-          class="flex items-center space-x-1.5 bg-[#E30613] hover:bg-red-700 text-white px-4 py-2 rounded-xl text-xs font-semibold shadow-xs"
+          class="flex items-center space-x-1.5 bg-[#C8102E] hover:bg-red-700 text-white px-4 py-2 rounded-lg text-xs font-semibold shadow-xs"
         >
           <Save class="w-4 h-4" />
           <span>{{ savingNotes ? 'Menyimpan...' : 'Simpan Evaluasi' }}</span>
         </button>
       </div>
 
-      <div v-if="saveSuccess" class="p-3 rounded-xl bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs flex items-center space-x-2">
+      <div v-if="saveSuccess" class="p-3 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs flex items-center space-x-2">
         <CheckCircle2 class="w-4 h-4" />
         <span>Evaluasi dan Action Plan berhasil disimpan untuk akun ini!</span>
       </div>
@@ -366,7 +366,7 @@ onMounted(() => {
             v-model="evalText"
             rows="4"
             placeholder="Analisis mengenai konten yang berhasil, respon audiens, lonjakan followers, serta kendala yang ditemukan..."
-            class="w-full bg-slate-50 dark:bg-slate-800 p-3 rounded-xl border border-slate-200 dark:border-slate-700 focus:outline-hidden"
+            class="w-full bg-slate-50 dark:bg-slate-800 p-3 rounded-lg border border-slate-200 dark:border-slate-700 focus:outline-hidden"
           ></textarea>
         </div>
 
@@ -376,7 +376,7 @@ onMounted(() => {
             v-model="actionPlanText"
             rows="4"
             placeholder="Rencana penyesuaian strategi, variasi format reels, jam posting optimal, atau tema konten prioritas minggu depan..."
-            class="w-full bg-slate-50 dark:bg-slate-800 p-3 rounded-xl border border-slate-200 dark:border-slate-700 focus:outline-hidden"
+            class="w-full bg-slate-50 dark:bg-slate-800 p-3 rounded-lg border border-slate-200 dark:border-slate-700 focus:outline-hidden"
           ></textarea>
         </div>
       </div>

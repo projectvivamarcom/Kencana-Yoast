@@ -43,8 +43,8 @@ const funnelChartData = computed(() => {
       {
         label: 'Jumlah Pelamar',
         data: [pending, reviewed, interview, offering, accepted],
-        backgroundColor: ['#2563EB', '#0284C7', '#D97706', '#7C3AED', '#059669'],
-        borderRadius: 6,
+        backgroundColor: ['#1E293B', '#334155', '#475569', '#64748B', '#0F766E'],
+        borderRadius: 4,
         maxBarThickness: 24
       }
     ]
@@ -87,8 +87,8 @@ const jobsChartData = computed(() => {
       {
         label: 'Total Peminat',
         data: jobs.map(j => j.applicants_count),
-        backgroundColor: '#E30613',
-        borderRadius: 6,
+        backgroundColor: '#C8102E',
+        borderRadius: 4,
         maxBarThickness: 24
       }
     ]
@@ -152,7 +152,7 @@ const jobsChartOptions = {
       <Card>
         <template #content>
           <div class="text-xs text-slate-500 dark:text-slate-400">Dalam Proses Seleksi</div>
-          <div class="text-2xl font-semibold text-blue-600 dark:text-blue-400 mt-1 tabular-nums">
+          <div class="text-2xl font-semibold text-slate-900 dark:text-white mt-1 tabular-nums">
             {{ counts.applications_in_process ?? 0 }}
           </div>
         </template>
@@ -160,7 +160,7 @@ const jobsChartOptions = {
       <Card>
         <template #content>
           <div class="text-xs text-slate-500 dark:text-slate-400">Tahap Wawancara</div>
-          <div class="text-2xl font-semibold text-amber-600 dark:text-amber-400 mt-1 tabular-nums">
+          <div class="text-2xl font-semibold text-slate-900 dark:text-white mt-1 tabular-nums">
             {{ counts.applications_interview ?? 0 }}
           </div>
         </template>
@@ -168,7 +168,7 @@ const jobsChartOptions = {
       <Card>
         <template #content>
           <div class="text-xs text-slate-500 dark:text-slate-400">Pelamar Diterima</div>
-          <div class="text-2xl font-semibold text-emerald-600 dark:text-emerald-400 mt-1 tabular-nums">
+          <div class="text-2xl font-semibold text-emerald-700 dark:text-emerald-400 mt-1 tabular-nums">
             {{ counts.applications_accepted ?? 0 }}
           </div>
         </template>

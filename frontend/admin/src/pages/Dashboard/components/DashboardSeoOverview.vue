@@ -39,7 +39,7 @@ const seoChartData = computed(() => {
     datasets: [
       {
         data: hasData ? [good, improvement, poor] : [70, 20, 10],
-        backgroundColor: ['#059669', '#D97706', '#DC2626'],
+        backgroundColor: ['#0F766E', '#B45309', '#B91C1C'],
         borderWidth: 2,
         hoverOffset: 4
       }
@@ -130,7 +130,7 @@ const seoChartOptions = {
         <div v-if="topArticles && topArticles.length > 0" class="pt-3 border-t border-slate-100 dark:border-slate-800">
           <div class="text-xs font-medium text-slate-700 dark:text-slate-300 mb-2 flex items-center justify-between">
             <span>Artikel Terpopuler</span>
-            <router-link to="/posts" class="text-[11px] text-[#E30613] hover:underline font-medium">
+            <router-link to="/posts" class="text-[11px] text-[#C8102E] hover:underline font-medium">
               Lihat Semua
             </router-link>
           </div>

@@ -254,7 +254,7 @@ const contractStats = computed(() => {
       <template #actions>
         <button
           @click="openCreateModal"
-          class="inline-flex items-center space-x-1.5 px-3.5 py-1.5 rounded-lg bg-red-600 hover:bg-red-700 text-white text-xs font-bold shadow-xs transition-colors cursor-pointer"
+          class="inline-flex items-center space-x-1.5 px-3.5 py-1.5 rounded-lg bg-red-600 hover:bg-red-700 text-white text-xs font-semibold shadow-xs transition-colors cursor-pointer"
         >
           <Plus class="w-4 h-4" />
           <span>Tambah Kontrak Baru</span>
@@ -276,53 +276,53 @@ const contractStats = computed(() => {
 
     <!-- 4 KPI Metric Cards Grid -->
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-      <div class="p-5 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs flex items-center space-x-4">
-        <div class="w-12 h-12 rounded-xl bg-red-50 dark:bg-red-950/40 text-red-600 dark:text-red-400 flex items-center justify-center shrink-0">
+      <div class="p-5 bg-white dark:bg-slate-900 rounded-lg border border-slate-200/90 dark:border-slate-800 shadow-xs flex items-center space-x-4">
+        <div class="w-12 h-12 rounded-lg bg-red-50 dark:bg-red-950/40 text-red-600 dark:text-red-400 flex items-center justify-center shrink-0">
           <FileText class="w-6 h-6" />
         </div>
         <div>
           <div class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Total Kontrak</div>
-          <div class="text-2xl font-extrabold text-slate-900 dark:text-white mt-0.5">{{ contractStats.total }} <span class="text-xs font-normal text-slate-400">Dokumen</span></div>
+          <div class="text-2xl font-semibold text-slate-900 dark:text-white mt-0.5">{{ contractStats.total }} <span class="text-xs font-normal text-slate-400">Dokumen</span></div>
           <div class="text-[11px] text-slate-500 mt-1">Vendor rekanan terdaftar</div>
         </div>
       </div>
 
-      <div class="p-5 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs flex items-center space-x-4">
-        <div class="w-12 h-12 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
+      <div class="p-5 bg-white dark:bg-slate-900 rounded-lg border border-slate-200/90 dark:border-slate-800 shadow-xs flex items-center space-x-4">
+        <div class="w-12 h-12 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
           <CheckCircle class="w-6 h-6" />
         </div>
         <div>
           <div class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Kontrak Aktif</div>
-          <div class="text-2xl font-extrabold text-slate-900 dark:text-white mt-0.5">{{ contractStats.active }} <span class="text-xs font-normal text-emerald-600 font-bold">Aktif</span></div>
+          <div class="text-2xl font-semibold text-slate-900 dark:text-white mt-0.5">{{ contractStats.active }} <span class="text-xs font-normal text-emerald-600 font-semibold">Aktif</span></div>
           <div class="text-[11px] text-slate-500 mt-1">Sedang berjalan</div>
         </div>
       </div>
 
-      <div class="p-5 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs flex items-center space-x-4">
-        <div class="w-12 h-12 rounded-xl bg-amber-50 dark:bg-amber-950/40 text-amber-600 dark:text-amber-400 flex items-center justify-center shrink-0">
+      <div class="p-5 bg-white dark:bg-slate-900 rounded-lg border border-slate-200/90 dark:border-slate-800 shadow-xs flex items-center space-x-4">
+        <div class="w-12 h-12 rounded-lg bg-amber-50 dark:bg-amber-950/40 text-amber-600 dark:text-amber-400 flex items-center justify-center shrink-0">
           <Clock class="w-6 h-6" />
         </div>
         <div>
           <div class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Mendekati Expired</div>
-          <div class="text-2xl font-extrabold text-amber-600 dark:text-amber-400 mt-0.5">{{ contractStats.expiringSoon }} <span class="text-xs font-normal text-amber-600 font-bold">Kontrak</span></div>
+          <div class="text-2xl font-semibold text-amber-600 dark:text-amber-400 mt-0.5">{{ contractStats.expiringSoon }} <span class="text-xs font-normal text-amber-600 font-semibold">Kontrak</span></div>
           <div class="text-[11px] text-slate-500 mt-1">Jatuh tempo &le; 30 hari</div>
         </div>
       </div>
 
-      <div class="p-5 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs flex items-center space-x-4">
-        <div class="w-12 h-12 rounded-xl bg-blue-50 dark:bg-blue-950/40 text-blue-600 dark:text-blue-400 flex items-center justify-center shrink-0">
+      <div class="p-5 bg-white dark:bg-slate-900 rounded-lg border border-slate-200/90 dark:border-slate-800 shadow-xs flex items-center space-x-4">
+        <div class="w-12 h-12 rounded-lg bg-blue-50 dark:bg-blue-950/40 text-blue-600 dark:text-blue-400 flex items-center justify-center shrink-0">
           <Wallet class="w-6 h-6" />
         </div>
         <div>
           <div class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Total Nilai Kontrak</div>
-          <div class="text-xl font-extrabold text-slate-900 dark:text-white mt-0.5 truncate">{{ formatRupiah(contractStats.totalValue) }}</div>
+          <div class="text-xl font-semibold text-slate-900 dark:text-white mt-0.5 truncate">{{ formatRupiah(contractStats.totalValue) }}</div>
           <div class="text-[11px] text-slate-500 mt-1">Komitmen pengadaan media</div>
         </div>
       </div>
     </div>
 
     <!-- Filter & Toolbar Bar -->
-    <div class="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs space-y-3">
+    <div class="bg-white dark:bg-slate-900 p-4 rounded-lg border border-slate-200/90 dark:border-slate-800 shadow-xs space-y-3">
       <div class="flex flex-col sm:flex-row items-center justify-between gap-3">
         <!-- Search Input -->
         <div class="relative w-full sm:w-80">
@@ -332,7 +332,7 @@ const contractStats = computed(() => {
             @keyup.enter="fetchContracts(1)"
             type="text"
             placeholder="Cari no. kontrak, no. PO, judul, vendor..."
-            class="w-full pl-9 pr-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800 focus:bg-white dark:focus:bg-slate-850 focus:border-red-500 outline-hidden text-xs text-slate-800 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500"
+            class="w-full pl-9 pr-3.5 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800 focus:bg-white dark:focus:bg-slate-850 focus:border-red-500 outline-hidden text-xs text-slate-800 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500"
           />
         </div>
       </div>
@@ -370,14 +370,14 @@ const contractStats = computed(() => {
     </div>
 
     <!-- Table Container -->
-    <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs overflow-hidden">
+    <div class="bg-white dark:bg-slate-900 rounded-lg border border-slate-200/90 dark:border-slate-800 shadow-xs overflow-hidden">
       <div class="p-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
         <div class="flex items-center space-x-3">
           <div class="w-8 h-8 rounded-lg bg-red-50 dark:bg-red-950/40 text-red-600 flex items-center justify-center">
             <FileText class="w-4 h-4" />
           </div>
           <div>
-            <h3 class="font-bold text-sm text-slate-900 dark:text-white">Daftar Kontrak &amp; Purchase Order</h3>
+            <h3 class="font-semibold text-sm text-slate-900 dark:text-white">Daftar Kontrak &amp; Purchase Order</h3>
             <p class="text-xs text-slate-500">Legalitas pengadaan media, masa berlaku sewa, dan termin pembayaran</p>
           </div>
         </div>
@@ -410,7 +410,7 @@ const contractStats = computed(() => {
               <td class="px-4 py-3">
                 <div class="font-medium text-neutral-900 dark:text-white">{{ item.title }}</div>
                 <div class="text-xs text-neutral-500 flex items-center gap-1.5 mt-0.5">
-                  <span class="uppercase font-semibold text-[#E30613]">{{ item.media_type }}</span>
+                  <span class="uppercase font-semibold text-[#C8102E]">{{ item.media_type }}</span>
                   <span v-if="item.branch">&bull; {{ item.branch.name }}</span>
                 </div>
               </td>
@@ -419,7 +419,7 @@ const contractStats = computed(() => {
                 <div class="text-xs text-neutral-500">{{ item.vendor?.pic_name || '-' }} ({{ item.vendor?.pic_phone || '-' }})</div>
               </td>
               <td class="px-4 py-3">
-                <div class="font-bold text-neutral-900 dark:text-white">{{ formatRupiah(item.contract_value) }}</div>
+                <div class="font-semibold text-neutral-900 dark:text-white">{{ formatRupiah(item.contract_value) }}</div>
                 <div class="text-[11px] text-neutral-500 capitalize">Bayar: {{ item.payment_status }}</div>
               </td>
               <td class="px-4 py-3">
@@ -427,13 +427,13 @@ const contractStats = computed(() => {
                 <div v-if="getDaysRemaining(item.end_date) !== null" class="mt-1">
                   <span
                     v-if="getDaysRemaining(item.end_date)! <= 0"
-                    class="px-2 py-0.5 text-[11px] font-bold rounded bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-400"
+                    class="px-2 py-0.5 text-[11px] font-semibold rounded bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-400"
                   >
                     Expired
                   </span>
                   <span
                     v-else-if="getDaysRemaining(item.end_date)! <= 30"
-                    class="px-2 py-0.5 text-[11px] font-bold rounded bg-amber-100 text-amber-700 dark:bg-amber-900/30 dark:text-amber-400"
+                    class="px-2 py-0.5 text-[11px] font-semibold rounded bg-amber-100 text-amber-700 dark:bg-amber-900/30 dark:text-amber-400"
                   >
                     Sisa {{ getDaysRemaining(item.end_date) }} Hari
                   </span>
@@ -509,7 +509,7 @@ const contractStats = computed(() => {
     <div v-if="showFormModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-xs overflow-y-auto">
       <div class="bg-white dark:bg-slate-900 rounded-lg max-w-2xl w-full p-5 space-y-4 my-8 border border-slate-200 dark:border-slate-800 shadow-xl max-h-[90vh] overflow-y-auto">
         <div class="flex justify-between items-center border-b pb-3 border-slate-200 dark:border-slate-800">
-          <h2 class="text-sm font-bold text-slate-900 dark:text-white uppercase tracking-wider">
+          <h2 class="text-sm font-semibold text-slate-900 dark:text-white uppercase tracking-wider">
             {{ isEditing ? 'Edit Kontrak Media' : 'Tambah Kontrak Media Baru' }}
           </h2>
           <button @click="showFormModal = false" class="text-slate-400 hover:text-slate-600">
@@ -608,7 +608,7 @@ const contractStats = computed(() => {
             <button type="button" @click="showFormModal = false" class="px-3.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-50 text-xs font-medium">
               Batal
             </button>
-            <button type="submit" :disabled="saving" class="px-4 py-1.5 rounded-lg bg-[#E30613] hover:bg-red-700 text-white font-medium text-xs disabled:opacity-50 shadow-2xs">
+            <button type="submit" :disabled="saving" class="px-4 py-1.5 rounded-lg bg-[#C8102E] hover:bg-red-700 text-white font-medium text-xs disabled:opacity-50 shadow-2xs">
               {{ saving ? 'Menyimpan...' : 'Simpan Kontrak' }}
             </button>
           </div>
@@ -620,7 +620,7 @@ const contractStats = computed(() => {
     <div v-if="showDocModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-xs">
       <div class="bg-white dark:bg-slate-900 rounded-lg max-w-md w-full p-5 space-y-4 border border-slate-200 dark:border-slate-800 shadow-xl">
         <div class="flex justify-between items-center border-b pb-3 border-slate-200 dark:border-slate-800">
-          <h2 class="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2 uppercase tracking-wider">
+          <h2 class="text-sm font-semibold text-slate-900 dark:text-white flex items-center gap-2 uppercase tracking-wider">
             <Upload class="w-4 h-4 text-emerald-600" />
             <span>Upload Dokumen Kontrak &amp; Keuangan</span>
           </h2>
@@ -661,7 +661,7 @@ const contractStats = computed(() => {
             <button type="button" @click="showDocModal = false" class="px-3.5 py-1.5 text-xs font-medium rounded-lg border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-50">
               Batal
             </button>
-            <button type="submit" :disabled="uploadingDoc" class="px-4 py-1.5 text-xs font-medium rounded-lg bg-[#E30613] hover:bg-red-700 text-white disabled:opacity-50 shadow-2xs">
+            <button type="submit" :disabled="uploadingDoc" class="px-4 py-1.5 text-xs font-medium rounded-lg bg-[#C8102E] hover:bg-red-700 text-white disabled:opacity-50 shadow-2xs">
               {{ uploadingDoc ? 'Mengunggah...' : 'Upload Dokumen' }}
             </button>
           </div>

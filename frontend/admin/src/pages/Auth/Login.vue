@@ -45,16 +45,16 @@ const {
         
         <!-- Corporate Eyebrow -->
         <div class="flex items-center gap-3 mb-4 sm:mb-5">
-          <div class="w-8 h-1 bg-[#E30613] rounded-full"></div>
-          <span class="text-xs font-bold uppercase tracking-[0.2em] text-slate-600">
+          <div class="w-8 h-1 bg-[#C8102E] rounded-full"></div>
+          <span class="text-xs font-semibold uppercase tracking-[0.2em] text-slate-600">
             PT Kencana Maju Bersama
           </span>
         </div>
 
         <!-- Main Headline -->
-        <h1 class="text-3xl sm:text-4xl md:text-5xl xl:text-[52px] font-extrabold text-slate-900 tracking-tight leading-[1.15] mb-4 max-w-xl">
+        <h1 class="text-3xl sm:text-4xl md:text-5xl xl:text-[52px] font-semibold text-slate-900 tracking-tight leading-[1.15] mb-4 max-w-xl">
           Membangun Lebih Kuat <br class="hidden sm:inline" />
-          <span class="text-[#E30613]">untuk Indonesia</span>
+          <span class="text-[#C8102E]">untuk Indonesia</span>
         </h1>
 
         <!-- Supporting Corporate Description -->
@@ -90,7 +90,7 @@ const {
       <section aria-label="Form Login Admin" class="w-full lg:w-[46%] xl:w-[42%] flex flex-col items-center lg:items-end justify-center my-auto">
         
         <!-- Corporate Card -->
-        <div class="w-full max-w-[420px] sm:max-w-[440px] bg-white rounded-2xl sm:rounded-3xl shadow-[0_10px_35px_-10px_rgba(0,0,0,0.08),0_1px_3px_rgba(0,0,0,0.04)] border border-slate-200/90 p-6 sm:p-9 lg:p-10 transition-all duration-200">
+        <div class="w-full max-w-[420px] sm:max-w-[440px] bg-white rounded-lg sm:rounded-lg shadow-[0_10px_35px_-10px_rgba(0,0,0,0.08),0_1px_3px_rgba(0,0,0,0.04)] border border-slate-200/90 p-6 sm:p-9 lg:p-10 transition-all duration-200">
           
           <!-- Card Header -->
           <header class="flex flex-col items-center text-center mb-6 sm:mb-7">
@@ -104,7 +104,7 @@ const {
             </div>
 
             <!-- Title & Subtitle -->
-            <h2 class="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">
+            <h2 class="text-xl sm:text-2xl font-semibold text-slate-900 tracking-tight">
               {{ authMode === 'login' ? 'Login Admin' : 'Lupa Kata Sandi' }}
             </h2>
             <p class="text-xs sm:text-sm text-slate-500 mt-1 sm:mt-1.5 font-normal">

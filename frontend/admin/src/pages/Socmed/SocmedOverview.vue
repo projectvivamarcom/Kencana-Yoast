@@ -79,8 +79,8 @@ const trendChartData = computed(() => {
       {
         label: vt.current_month_name || 'Bulan Ini',
         data: vt.current_month,
-        borderColor: '#E30613',
-        backgroundColor: 'rgba(227, 6, 19, 0.12)',
+        borderColor: '#C8102E',
+        backgroundColor: 'rgba(200, 16, 46, 0.1)',
         borderWidth: 2,
         tension: 0.3,
         fill: true,
@@ -130,6 +130,8 @@ const trendChartOptions = {
   }
 }
 
+const platformPalette = ['#1E293B', '#C8102E', '#64748B', '#94A3B8', '#CBD5E1']
+
 const platformChartData = computed(() => {
   const dist = stats.value.platform_distribution
   if (!dist?.length) return null
@@ -138,7 +140,7 @@ const platformChartData = computed(() => {
     datasets: [
       {
         data: dist.map((p: any) => p.views),
-        backgroundColor: dist.map((p: any) => p.color),
+        backgroundColor: dist.map((_: any, idx: number) => platformPalette[idx % platformPalette.length]),
         borderWidth: 2,
         hoverOffset: 4
       }
@@ -330,8 +332,8 @@ onMounted(() => {
                   <span class="text-xs font-normal text-slate-400">Request</span>
                 </div>
               </div>
-              <div class="w-9 h-9 rounded-md bg-slate-100 dark:bg-slate-800 flex items-center justify-center shrink-0">
-                <i class="pi pi-layers text-[#E30613]" />
+              <div class="w-9 h-9 rounded-md bg-slate-100 dark:bg-slate-800 border border-slate-200/70 dark:border-slate-700/60 flex items-center justify-center shrink-0">
+                <i class="pi pi-layers text-slate-600 dark:text-slate-300 text-sm" />
               </div>
             </div>
             <div class="pt-2 border-t border-slate-100 dark:border-slate-800 text-[11px] text-slate-500 flex items-center gap-1.5 flex-wrap">
@@ -355,8 +357,8 @@ onMounted(() => {
                   {{ formatNumber(stats.overview.total_views) }}
                 </div>
               </div>
-              <div class="w-9 h-9 rounded-md bg-slate-100 dark:bg-slate-800 flex items-center justify-center shrink-0">
-                <i class="pi pi-chart-line text-blue-600" />
+              <div class="w-9 h-9 rounded-md bg-slate-100 dark:bg-slate-800 border border-slate-200/70 dark:border-slate-700/60 flex items-center justify-center shrink-0">
+                <i class="pi pi-chart-line text-slate-600 dark:text-slate-300 text-sm" />
               </div>
             </div>
             <div class="pt-2 border-t border-slate-100 dark:border-slate-800 text-[11px] text-slate-500 flex items-center justify-between gap-2">
@@ -378,11 +380,11 @@ onMounted(() => {
                   <span class="text-xs font-normal text-slate-400">Konten</span>
                 </div>
               </div>
-              <div class="w-9 h-9 rounded-md bg-slate-100 dark:bg-slate-800 flex items-center justify-center shrink-0">
-                <i class="pi pi-clock text-emerald-600" />
+              <div class="w-9 h-9 rounded-md bg-slate-100 dark:bg-slate-800 border border-slate-200/70 dark:border-slate-700/60 flex items-center justify-center shrink-0">
+                <i class="pi pi-clock text-slate-600 dark:text-slate-300 text-sm" />
               </div>
             </div>
-            <div class="pt-2 border-t border-slate-100 dark:border-slate-800 text-[11px] text-emerald-600 dark:text-emerald-400 font-medium">
+            <div class="pt-2 border-t border-slate-100 dark:border-slate-800 text-[11px] text-slate-500">
               Monitoring berkala 1–6 jam
             </div>
           </div>
@@ -399,8 +401,8 @@ onMounted(() => {
                   {{ formatCurrency(stats.overview.net_to_kol) }}
                 </div>
               </div>
-              <div class="w-9 h-9 rounded-md bg-slate-100 dark:bg-slate-800 flex items-center justify-center shrink-0">
-                <i class="pi pi-wallet text-amber-600" />
+              <div class="w-9 h-9 rounded-md bg-slate-100 dark:bg-slate-800 border border-slate-200/70 dark:border-slate-700/60 flex items-center justify-center shrink-0">
+                <i class="pi pi-wallet text-slate-600 dark:text-slate-300 text-sm" />
               </div>
             </div>
             <div class="pt-2 border-t border-slate-100 dark:border-slate-800 text-[11px] text-slate-500 truncate">
@@ -424,7 +426,7 @@ onMounted(() => {
             </div>
             <div class="flex items-center gap-3 text-xs font-normal">
               <span class="flex items-center gap-1.5 font-medium text-slate-700 dark:text-slate-300">
-                <span class="w-2.5 h-2.5 rounded-full bg-[#E30613] inline-block"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-[#C8102E] inline-block"></span>
                 <span>{{ stats.views_trend?.current_month_name || 'Bulan Ini' }}</span>
               </span>
               <span class="flex items-center gap-1.5 text-slate-400">
@@ -464,12 +466,12 @@ onMounted(() => {
 
           <div class="mt-4 divide-y divide-slate-100 dark:divide-slate-800 text-xs">
             <div
-              v-for="p in stats.platform_distribution"
+              v-for="(p, idx) in stats.platform_distribution"
               :key="p.platform"
               class="py-2 flex items-center justify-between"
             >
               <div class="flex items-center gap-2">
-                <span class="w-2.5 h-2.5 rounded-full" :style="{ backgroundColor: p.color }"></span>
+                <span class="w-2.5 h-2.5 rounded-full" :style="{ backgroundColor: platformPalette[idx % platformPalette.length] }"></span>
                 <span class="font-medium text-slate-700 dark:text-slate-300">{{ p.name }}</span>
               </div>
               <div class="tabular-nums text-slate-500">
@@ -522,8 +524,7 @@ onMounted(() => {
           <Column header="Pilar Marketing">
             <template #body="{ data }">
               <span
-                class="text-[11px] font-medium px-2 py-0.5 rounded"
-                :style="{ color: data.pillar_color, backgroundColor: `${data.pillar_color}15` }"
+                class="text-[11px] font-medium px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700"
               >
                 {{ data.pillar_name }}
               </span>
@@ -541,7 +542,7 @@ onMounted(() => {
           </Column>
           <Column field="er" header="ER" sortable :pt="{ columnHeaderContent: { class: 'justify-end' } }" class="text-right">
             <template #body="{ data }">
-              <Tag :value="`${data.er}%`" severity="danger" class="!text-[11px]" />
+              <Tag :value="`${data.er}%`" severity="secondary" class="!text-[11px] tabular-nums" />
             </template>
           </Column>
           <Column header="Aksi" :pt="{ columnHeaderContent: { class: 'justify-end' } }" class="text-right">

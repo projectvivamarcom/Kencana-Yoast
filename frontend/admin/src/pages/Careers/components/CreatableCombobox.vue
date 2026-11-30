@@ -222,21 +222,21 @@ onUnmounted(() => {
     <!-- Dropdown Menu -->
     <div
       v-if="isOpen"
-      class="absolute left-0 right-0 z-50 mt-1 max-h-60 overflow-y-auto bg-white dark:bg-slate-900 rounded-xl shadow-xl dark:shadow-2xl border border-gray-200 dark:border-slate-800 py-1.5 animate-in fade-in zoom-in-95 duration-150"
+      class="absolute left-0 right-0 z-50 mt-1 max-h-60 overflow-y-auto bg-white dark:bg-slate-900 rounded-lg shadow-xl dark:shadow-2xl border border-gray-200 dark:border-slate-800 py-1.5 animate-in fade-in zoom-in-95 duration-150"
     >
       <!-- "Add New Option" Action Row -->
       <div
         v-if="isNewOption"
         @click="addNewOption"
         class="px-3 py-2 cursor-pointer flex items-center space-x-2 text-xs border-b border-gray-100 dark:border-slate-800 bg-red-50/50 dark:bg-red-950/40 hover:bg-red-100/70 dark:hover:bg-red-900/50 transition-colors"
-        :class="{ 'bg-red-100 dark:bg-red-900/60 text-red-800 dark:text-red-200 font-bold': highlightedIndex === 0 }"
+        :class="{ 'bg-red-100 dark:bg-red-900/60 text-red-800 dark:text-red-200 font-semibold': highlightedIndex === 0 }"
       >
         <div class="w-5 h-5 rounded bg-red-600 text-white flex items-center justify-center shrink-0">
           <Plus class="w-3.5 h-3.5" />
         </div>
         <div class="flex-1 truncate">
           <span class="text-gray-600 dark:text-slate-300">Tambah baru: </span>
-          <span class="font-bold text-red-700 dark:text-red-400">"{{ searchQuery.trim() }}"</span>
+          <span class="font-semibold text-red-700 dark:text-red-400">"{{ searchQuery.trim() }}"</span>
         </div>
         <span class="text-[10px] text-gray-400 dark:text-slate-500 font-medium">Tekan Enter ↵</span>
       </div>
@@ -250,7 +250,7 @@ onUnmounted(() => {
           class="px-3 py-2 cursor-pointer flex items-center justify-between text-xs hover:bg-gray-50 dark:hover:bg-slate-800 text-gray-800 dark:text-slate-200 transition-colors"
           :class="{
             'bg-gray-100 dark:bg-slate-800 text-gray-900 dark:text-white font-semibold': (isNewOption ? highlightedIndex === idx + 1 : highlightedIndex === idx),
-            'text-red-600 dark:text-red-400 font-bold bg-red-50/30 dark:bg-red-950/40': option === modelValue
+            'text-red-600 dark:text-red-400 font-semibold bg-red-50/30 dark:bg-red-950/40': option === modelValue
           }"
         >
           <span class="truncate">{{ option }}</span>

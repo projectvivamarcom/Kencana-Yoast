@@ -310,7 +310,7 @@ const filteredPrograms = computed(() => {
     <!-- ================= TAB 1: CATEGORIES & SUB-DIVISIONS ================= -->
     <div v-if="activeTab === 'categories'" class="space-y-4">
       <!-- Action Bar -->
-      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 bg-white dark:bg-slate-900 p-4 rounded-xl border border-slate-200/80 dark:border-slate-800 shadow-2xs">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 bg-white dark:bg-slate-900 p-4 rounded-lg border border-slate-200/80 dark:border-slate-800 shadow-2xs">
         <div class="flex flex-wrap items-center gap-2.5 flex-1">
           <div class="relative w-full sm:w-64">
             <Search class="w-3.5 h-3.5 text-slate-400 absolute left-3 top-2.5" />
@@ -318,12 +318,12 @@ const filteredPrograms = computed(() => {
               v-model="categorySearch"
               type="text"
               placeholder="Cari sub divisi..."
-              class="w-full pl-8 pr-3 py-1.5 text-xs rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-1 focus:ring-[#E30613]"
+              class="w-full pl-8 pr-3 py-1.5 text-xs rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-1 focus:ring-[#C8102E]"
             />
           </div>
           <select
             v-model="categoryFilter"
-            class="py-1.5 px-3 text-xs rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-800 dark:text-slate-200 focus:outline-none focus:ring-1 focus:ring-[#E30613]"
+            class="py-1.5 px-3 text-xs rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-800 dark:text-slate-200 focus:outline-none focus:ring-1 focus:ring-[#C8102E]"
           >
             <option value="">Semua Divisi Induk</option>
             <option value="ATL">ATL (Above The Line)</option>
@@ -333,7 +333,7 @@ const filteredPrograms = computed(() => {
         </div>
         <button
           @click="openCategoryModal()"
-          class="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-medium rounded-lg bg-[#E30613] hover:bg-[#c90510] text-white transition-colors shadow-2xs cursor-pointer"
+          class="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-medium rounded-lg bg-[#C8102E] hover:bg-[#c90510] text-white transition-colors shadow-2xs cursor-pointer"
         >
           <Plus class="w-3.5 h-3.5" />
           <span>Tambah Sub Divisi</span>
@@ -341,7 +341,7 @@ const filteredPrograms = computed(() => {
       </div>
 
       <!-- Categories Table -->
-      <div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 shadow-2xs overflow-hidden">
+      <div class="bg-white dark:bg-slate-900 rounded-lg border border-slate-200 dark:border-slate-800 shadow-2xs overflow-hidden">
         <div class="overflow-x-auto">
           <table class="w-full text-left border-collapse text-sm">
             <thead>
@@ -362,7 +362,7 @@ const filteredPrograms = computed(() => {
               >
                 <td class="py-3 px-4">
                   <div class="flex items-center gap-2">
-                    <span class="px-2 py-0.5 text-xs font-bold rounded bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200/60 dark:border-slate-700">
+                    <span class="px-2 py-0.5 text-xs font-semibold rounded bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200/60 dark:border-slate-700">
                       {{ cat.category_id }}
                     </span>
                     <span class="text-xs text-slate-600 dark:text-slate-400">{{ cat.category_name }}</span>
@@ -420,7 +420,7 @@ const filteredPrograms = computed(() => {
     <!-- ================= TAB 2: PROGRAMS ================= -->
     <div v-if="activeTab === 'programs'" class="space-y-4">
       <!-- Action Bar -->
-      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 bg-white dark:bg-slate-900 p-4 rounded-xl border border-slate-200/80 dark:border-slate-800 shadow-sm">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 bg-white dark:bg-slate-900 p-4 rounded-lg border border-slate-200/80 dark:border-slate-800 shadow-sm">
         <div class="flex flex-wrap items-center gap-2.5 flex-1">
           <div class="relative w-full sm:w-64">
             <Search class="w-4 h-4 text-slate-400 absolute left-3 top-2.5" />
@@ -428,12 +428,12 @@ const filteredPrograms = computed(() => {
               v-model="programSearch"
               type="text"
               placeholder="Cari program kerja / PIC..."
-              class="w-full pl-9 pr-3 py-1.5 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-red-500"
+              class="w-full pl-9 pr-3 py-1.5 text-sm rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-red-500"
             />
           </div>
           <select
             v-model="programSubFilter"
-            class="py-1.5 px-3 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-800 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-red-500"
+            class="py-1.5 px-3 text-sm rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-800 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-red-500"
           >
             <option value="">Semua Sub Divisi</option>
             <option v-for="cat in categories" :key="cat.subcategory_id" :value="cat.subcategory_id">
@@ -443,7 +443,7 @@ const filteredPrograms = computed(() => {
         </div>
         <button
           @click="openProgramModal()"
-          class="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-medium rounded-lg bg-[#E30613] hover:bg-[#c90510] text-white transition-colors shadow-2xs cursor-pointer"
+          class="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-medium rounded-lg bg-[#C8102E] hover:bg-[#c90510] text-white transition-colors shadow-2xs cursor-pointer"
         >
           <Plus class="w-3.5 h-3.5" />
           <span>Tambah Program Kerja</span>
@@ -451,7 +451,7 @@ const filteredPrograms = computed(() => {
       </div>
 
       <!-- Programs Table -->
-      <div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 shadow-2xs overflow-hidden">
+      <div class="bg-white dark:bg-slate-900 rounded-lg border border-slate-200 dark:border-slate-800 shadow-2xs overflow-hidden">
         <div class="overflow-x-auto">
           <table class="w-full text-left border-collapse text-sm">
             <thead>
@@ -471,7 +471,7 @@ const filteredPrograms = computed(() => {
                 :key="prog.id"
                 class="hover:bg-slate-50 dark:hover:bg-slate-800/40 transition-colors"
               >
-                <td class="py-3 px-4 font-mono font-bold text-xs text-red-600 dark:text-red-400">{{ prog.program_id }}</td>
+                <td class="py-3 px-4 font-mono font-semibold text-xs text-red-600 dark:text-red-400">{{ prog.program_id }}</td>
                 <td class="py-3 px-4 font-semibold text-slate-900 dark:text-white">{{ prog.name }}</td>
                 <td class="py-3 px-4">
                   <div class="flex items-center gap-1.5">
@@ -527,9 +527,9 @@ const filteredPrograms = computed(() => {
 
     <!-- ================= MODAL: CATEGORY (SUB DIVISI) ================= -->
     <div v-if="showCategoryModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs">
-      <div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 shadow-xl max-w-lg w-full p-6 space-y-4">
+      <div class="bg-white dark:bg-slate-900 rounded-lg border border-slate-200 dark:border-slate-800 shadow-xl max-w-lg w-full p-6 space-y-4">
         <div class="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-slate-800">
-          <h3 class="text-base font-bold text-slate-900 dark:text-white">
+          <h3 class="text-base font-semibold text-slate-900 dark:text-white">
             {{ editingCategory ? 'Edit Sub Divisi' : 'Tambah Sub Divisi Baru' }}
           </h3>
           <button @click="showCategoryModal = false" class="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">
@@ -543,7 +543,7 @@ const filteredPrograms = computed(() => {
             <select
               v-model="categoryForm.category_id"
               @change="onCategoryIdChange"
-              class="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-2 focus:ring-red-500"
+              class="w-full px-3 py-2 text-sm rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-2 focus:ring-red-500"
             >
               <option value="ATL">ATL - Above The Line</option>
               <option value="BTL">BTL - Below The Line</option>
@@ -558,7 +558,7 @@ const filteredPrograms = computed(() => {
               type="text"
               required
               placeholder="ATL-01"
-              class="w-full px-3 py-2 text-sm font-mono rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-2 focus:ring-red-500 uppercase"
+              class="w-full px-3 py-2 text-sm font-mono rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-2 focus:ring-red-500 uppercase"
             />
           </div>
 
@@ -569,7 +569,7 @@ const filteredPrograms = computed(() => {
               type="text"
               required
               placeholder="Contoh: Media Placement, Event Sponsorship"
-              class="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-2 focus:ring-red-500"
+              class="w-full px-3 py-2 text-sm rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-2 focus:ring-red-500"
             />
           </div>
 
@@ -577,7 +577,7 @@ const filteredPrograms = computed(() => {
             <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Status</label>
             <select
               v-model="categoryForm.status"
-              class="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-2 focus:ring-red-500"
+              class="w-full px-3 py-2 text-sm rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-2 focus:ring-red-500"
             >
               <option value="Aktif">Aktif</option>
               <option value="Nonaktif">Nonaktif</option>
@@ -588,14 +588,14 @@ const filteredPrograms = computed(() => {
             <button
               type="button"
               @click="showCategoryModal = false"
-              class="px-4 py-2 text-sm font-medium rounded-xl border border-slate-200 dark:border-slate-700 text-slate-600 hover:bg-slate-50 transition-colors"
+              class="px-4 py-2 text-sm font-medium rounded-lg border border-slate-200 dark:border-slate-700 text-slate-600 hover:bg-slate-50 transition-colors"
             >
               Batal
             </button>
             <button
               type="submit"
               :disabled="actionLoading"
-              class="px-4 py-2 text-sm font-semibold rounded-xl bg-red-600 hover:bg-red-700 text-white transition-colors disabled:opacity-50"
+              class="px-4 py-2 text-sm font-semibold rounded-lg bg-red-600 hover:bg-red-700 text-white transition-colors disabled:opacity-50"
             >
               {{ actionLoading ? 'Menyimpan...' : 'Simpan Sub Divisi' }}
             </button>
@@ -606,9 +606,9 @@ const filteredPrograms = computed(() => {
 
     <!-- ================= MODAL: PROGRAM KERJA ================= -->
     <div v-if="showProgramModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs">
-      <div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 shadow-xl max-w-lg w-full p-6 space-y-4">
+      <div class="bg-white dark:bg-slate-900 rounded-lg border border-slate-200 dark:border-slate-800 shadow-xl max-w-lg w-full p-6 space-y-4">
         <div class="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-slate-800">
-          <h3 class="text-base font-bold text-slate-900 dark:text-white">
+          <h3 class="text-base font-semibold text-slate-900 dark:text-white">
             {{ editingProgram ? 'Edit Program Kerja' : 'Tambah Program Kerja Baru' }}
           </h3>
           <button @click="showProgramModal = false" class="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">
@@ -622,7 +622,7 @@ const filteredPrograms = computed(() => {
             <select
               v-model="programForm.subcategory_id"
               required
-              class="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-2 focus:ring-red-500"
+              class="w-full px-3 py-2 text-sm rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-2 focus:ring-red-500"
             >
               <option value="" disabled>Pilih Sub Divisi</option>
               <option v-for="cat in categories" :key="cat.subcategory_id" :value="cat.subcategory_id">
@@ -638,7 +638,7 @@ const filteredPrograms = computed(() => {
               type="text"
               required
               placeholder="PRG-ATL-01-01"
-              class="w-full px-3 py-2 text-sm font-mono rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-2 focus:ring-red-500 uppercase"
+              class="w-full px-3 py-2 text-sm font-mono rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-2 focus:ring-red-500 uppercase"
             />
           </div>
 
@@ -649,7 +649,7 @@ const filteredPrograms = computed(() => {
               type="text"
               required
               placeholder="Contoh: Billboard Nasional, Endorsement Selebgram"
-              class="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-2 focus:ring-red-500"
+              class="w-full px-3 py-2 text-sm rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-2 focus:ring-red-500"
             />
           </div>
 
@@ -660,14 +660,14 @@ const filteredPrograms = computed(() => {
                 v-model="programForm.pic"
                 type="text"
                 placeholder="Nama PIC"
-                class="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-2 focus:ring-red-500"
+                class="w-full px-3 py-2 text-sm rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-2 focus:ring-red-500"
               />
             </div>
             <div>
               <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Status</label>
               <select
                 v-model="programForm.status"
-                class="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-2 focus:ring-red-500"
+                class="w-full px-3 py-2 text-sm rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-2 focus:ring-red-500"
               >
                 <option value="Aktif">Aktif</option>
                 <option value="Nonaktif">Nonaktif</option>
@@ -681,7 +681,7 @@ const filteredPrograms = computed(() => {
               v-model="programForm.description"
               rows="2"
               placeholder="Keterangan singkat tentang program..."
-              class="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-2 focus:ring-red-500"
+              class="w-full px-3 py-2 text-sm rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-2 focus:ring-red-500"
             ></textarea>
           </div>
 
@@ -689,14 +689,14 @@ const filteredPrograms = computed(() => {
             <button
               type="button"
               @click="showProgramModal = false"
-              class="px-4 py-2 text-sm font-medium rounded-xl border border-slate-200 dark:border-slate-700 text-slate-600 hover:bg-slate-50 transition-colors"
+              class="px-4 py-2 text-sm font-medium rounded-lg border border-slate-200 dark:border-slate-700 text-slate-600 hover:bg-slate-50 transition-colors"
             >
               Batal
             </button>
             <button
               type="submit"
               :disabled="actionLoading"
-              class="px-4 py-2 text-sm font-semibold rounded-xl bg-red-600 hover:bg-red-700 text-white transition-colors disabled:opacity-50"
+              class="px-4 py-2 text-sm font-semibold rounded-lg bg-red-600 hover:bg-red-700 text-white transition-colors disabled:opacity-50"
             >
               {{ actionLoading ? 'Menyimpan...' : 'Simpan Program' }}
             </button>
@@ -707,12 +707,12 @@ const filteredPrograms = computed(() => {
 
     <!-- ================= MODAL: DELETE CONFIRMATION ================= -->
     <div v-if="showDeleteModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs">
-      <div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 shadow-xl max-w-sm w-full p-6 text-center space-y-4">
+      <div class="bg-white dark:bg-slate-900 rounded-lg border border-slate-200 dark:border-slate-800 shadow-xl max-w-sm w-full p-6 text-center space-y-4">
         <div class="w-10 h-10 bg-rose-50 text-rose-600 dark:bg-rose-950/40 dark:text-rose-400 rounded-lg flex items-center justify-center mx-auto">
           <Trash2 class="w-5 h-5" />
         </div>
         <div>
-          <h3 class="text-sm font-bold text-slate-900 dark:text-white">Hapus Data Ini?</h3>
+          <h3 class="text-sm font-semibold text-slate-900 dark:text-white">Hapus Data Ini?</h3>
           <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">
             Data <strong>{{ itemToDelete?.name }}</strong> akan dihapus permanen jika belum memiliki transaksi anggaran.
           </p>

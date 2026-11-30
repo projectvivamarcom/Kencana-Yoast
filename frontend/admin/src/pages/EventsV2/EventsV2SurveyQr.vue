@@ -135,7 +135,7 @@ function openResponses(evt: EventV2) {
       <div class="corp-modal-panel p-5 max-w-sm w-full text-center space-y-4">
         <div>
           <span class="text-[11px] font-semibold uppercase tracking-wider text-[#64748B]">QR Code Survei</span>
-          <h3 class="font-bold text-sm text-[#263445] dark:text-white mt-0.5">{{ qrEvent.name }}</h3>
+          <h3 class="font-semibold text-sm text-[#263445] dark:text-white mt-0.5">{{ qrEvent.name }}</h3>
           <p class="text-xs text-[#64748B]">{{ qrEvent.branchName }} · {{ qrEvent.code }}</p>
         </div>
         <div class="flex justify-center">

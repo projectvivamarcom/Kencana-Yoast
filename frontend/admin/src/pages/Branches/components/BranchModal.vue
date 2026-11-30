@@ -566,18 +566,18 @@ const handleSave = () => {
       @click.self="emit('close')"
     >
       <div
-        class="w-full max-w-4xl bg-white dark:bg-slate-900 rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-800 overflow-hidden flex flex-col my-auto max-h-[92vh] animate-in fade-in zoom-in-95 duration-200"
+        class="w-full max-w-4xl bg-white dark:bg-slate-900 rounded-lg shadow-2xl border border-slate-200 dark:border-slate-800 overflow-hidden flex flex-col my-auto max-h-[92vh] animate-in fade-in zoom-in-95 duration-200"
       >
         <!-- Modal Header -->
         <div class="flex items-center justify-between px-6 py-3.5 border-b border-slate-100 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-850 shrink-0">
           <div class="flex items-center space-x-3">
             <div
-              class="w-9 h-9 rounded-xl bg-red-100 text-red-600 flex items-center justify-center font-bold shadow-xs shrink-0"
+              class="w-9 h-9 rounded-lg bg-red-100 text-red-600 flex items-center justify-center font-semibold shadow-xs shrink-0"
             >
               <MapPin class="w-5 h-5" />
             </div>
             <div>
-              <h2 class="text-sm font-bold text-slate-900 dark:text-white leading-tight">
+              <h2 class="text-sm font-semibold text-slate-900 dark:text-white leading-tight">
                 {{ isEditing ? 'Edit Kantor Cabang Kencana' : 'Tambah Titik Cabang Baru' }}
               </h2>
               <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">
@@ -599,7 +599,7 @@ const handleSave = () => {
             type="button"
             @click="activeTab = 'location'"
             class="py-3 px-4 border-b-2 transition-all flex items-center gap-2 whitespace-nowrap cursor-pointer relative"
-            :class="activeTab === 'location' ? 'border-red-600 text-red-600 font-bold' : 'border-transparent text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200'"
+            :class="activeTab === 'location' ? 'border-red-600 text-red-600 font-semibold' : 'border-transparent text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200'"
           >
             <MapPin class="w-3.5 h-3.5" />
             <span>1. Data Cabang &amp; Lokasi</span>
@@ -613,13 +613,13 @@ const handleSave = () => {
             type="button"
             @click="activeTab = 'contact'"
             class="py-3 px-4 border-b-2 transition-all flex items-center gap-2 whitespace-nowrap cursor-pointer"
-            :class="activeTab === 'contact' ? 'border-red-600 text-red-600 font-bold' : 'border-transparent text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200'"
+            :class="activeTab === 'contact' ? 'border-red-600 text-red-600 font-semibold' : 'border-transparent text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200'"
           >
             <Phone class="w-3.5 h-3.5" />
             <span>2. Kontak &amp; Operasional</span>
             <span
               v-if="form.phone || form.whatsapp"
-              class="px-1.5 py-0.5 rounded-full text-[9px] bg-emerald-100 text-emerald-700 font-bold ml-0.5"
+              class="px-1.5 py-0.5 rounded-full text-[9px] bg-emerald-100 text-emerald-700 font-semibold ml-0.5"
             >
               Terisi
             </span>
@@ -635,15 +635,15 @@ const handleSave = () => {
           <div v-show="activeTab === 'location'" class="space-y-4">
 
             <!-- 1. KOTAK EKSTRAK GOOGLE MAPS (DI PALING ATAS UNTUK KEMUDAHAN) -->
-            <div class="p-4 bg-gradient-to-r from-red-50/60 dark:from-red-950/30 via-red-50/30 dark:via-red-950/20 to-amber-50/30 dark:to-amber-950/20 border border-red-200/90 dark:border-red-900/60 rounded-2xl space-y-2.5 shadow-xs">
+            <div class="p-4 bg-gradient-to-r from-red-50/60 dark:from-red-950/30 via-red-50/30 dark:via-red-950/20 to-amber-50/30 dark:to-amber-950/20 border border-red-200/90 dark:border-red-900/60 rounded-lg space-y-2.5 shadow-xs">
               <div class="flex items-center justify-between">
-                <span class="font-bold text-slate-900 dark:text-white flex items-center gap-2 text-xs">
+                <span class="font-semibold text-slate-900 dark:text-white flex items-center gap-2 text-xs">
                   <div class="w-5 h-5 rounded-md bg-red-600 text-white flex items-center justify-center">
                     <Sparkles class="w-3 h-3" />
                   </div>
                   <span>Impor Cepat Otomatis dari Google Maps</span>
                 </span>
-                <span class="text-[10px] text-red-700 dark:text-red-400 font-bold bg-white dark:bg-slate-800 px-2 py-0.5 rounded-full border border-red-200 dark:border-red-900/50 shadow-2xs">
+                <span class="text-[10px] text-red-700 dark:text-red-400 font-semibold bg-white dark:bg-slate-800 px-2 py-0.5 rounded-full border border-red-200 dark:border-red-900/50 shadow-2xs">
                   Mendukung maps.app.goo.gl &amp; Desktop
                 </span>
               </div>
@@ -656,14 +656,14 @@ const handleSave = () => {
                   @keyup.enter="parseGoogleMapsUrl"
                   type="text"
                   placeholder="Tempel tautan Google Maps di sini (contoh: https://maps.app.goo.gl/...)"
-                  class="flex-1 px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white focus:border-red-500 focus:ring-1 focus:ring-red-500 outline-hidden text-xs text-slate-800 font-mono shadow-2xs"
+                  class="flex-1 px-3.5 py-2.5 rounded-lg border border-slate-200 bg-white focus:border-red-500 focus:ring-1 focus:ring-red-500 outline-hidden text-xs text-slate-800 font-mono shadow-2xs"
                   :disabled="isExtractingUrl"
                 />
                 <button
                   type="button"
                   @click="parseGoogleMapsUrl"
                   :disabled="isExtractingUrl"
-                  class="px-4 py-2.5 bg-red-600 text-white rounded-xl hover:bg-red-700 font-bold transition-all shrink-0 text-xs cursor-pointer flex items-center gap-1.5 shadow-md shadow-red-600/20 disabled:opacity-60"
+                  class="px-4 py-2.5 bg-red-600 text-white rounded-lg hover:bg-red-700 font-semibold transition-all shrink-0 text-xs cursor-pointer flex items-center gap-1.5 shadow-md shadow-red-600/20 disabled:opacity-60"
                 >
                   <Loader2 v-if="isExtractingUrl" class="w-3.5 h-3.5 animate-spin" />
                   <Sparkles v-else class="w-3.5 h-3.5 text-amber-300" />
@@ -674,13 +674,13 @@ const handleSave = () => {
               <!-- Success / Error Notice -->
               <div
                 v-if="parseUrlMessage"
-                class="p-3 rounded-xl text-[11px] font-medium"
+                class="p-3 rounded-lg text-[11px] font-medium"
                 :class="parseUrlMessage.type === 'success' ? 'bg-emerald-50 text-emerald-900 border border-emerald-200' : 'bg-amber-50 text-amber-900 border border-amber-200'"
               >
                 <div class="flex items-center gap-2">
                   <CheckCircle2 v-if="parseUrlMessage.type === 'success'" class="w-4 h-4 text-emerald-600 shrink-0" />
                   <AlertCircle v-else class="w-4 h-4 text-amber-600 shrink-0" />
-                  <span class="font-bold">{{ parseUrlMessage.text }}</span>
+                  <span class="font-semibold">{{ parseUrlMessage.text }}</span>
                 </div>
                 <div v-if="parseUrlMessage.details" class="mt-1 pl-6 text-[10.5px] text-emerald-700 font-normal">
                   ✨ {{ parseUrlMessage.details }}
@@ -692,16 +692,16 @@ const handleSave = () => {
                 >
                   <div v-if="form.phone" class="flex items-center gap-1.5 text-emerald-900 font-medium">
                     <Phone class="w-3.5 h-3.5 text-emerald-600" />
-                    <span>Telepon: <strong class="font-bold font-mono">{{ form.phone }}</strong></span>
+                    <span>Telepon: <strong class="font-semibold font-mono">{{ form.phone }}</strong></span>
                   </div>
                   <div v-if="form.whatsapp" class="flex items-center gap-1.5 text-emerald-900 font-medium">
                     <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
-                    <span>WhatsApp: <strong class="font-bold font-mono">{{ form.whatsapp }}</strong></span>
+                    <span>WhatsApp: <strong class="font-semibold font-mono">{{ form.whatsapp }}</strong></span>
                   </div>
                   <button
                     type="button"
                     @click="activeTab = 'contact'"
-                    class="text-[10.5px] font-bold text-red-600 hover:text-red-700 underline cursor-pointer ml-auto"
+                    class="text-[10.5px] font-semibold text-red-600 hover:text-red-700 underline cursor-pointer ml-auto"
                   >
                     Lihat Tab Kontak &rarr;
                   </button>
@@ -710,8 +710,8 @@ const handleSave = () => {
             </div>
 
             <!-- 2. IDENTITAS CABANG -->
-            <div class="p-4 bg-slate-50/70 border border-slate-200/80 rounded-2xl space-y-3">
-              <div class="text-[11px] font-bold text-slate-800 uppercase tracking-wider flex items-center gap-1.5">
+            <div class="p-4 bg-slate-50/70 border border-slate-200/80 rounded-lg space-y-3">
+              <div class="text-[11px] font-semibold text-slate-800 uppercase tracking-wider flex items-center gap-1.5">
                 <Building2 class="w-3.5 h-3.5 text-red-600" />
                 <span>Identitas &amp; Profil Cabang</span>
               </div>
@@ -727,7 +727,7 @@ const handleSave = () => {
                     @input="clearError('name')"
                     type="text"
                     placeholder="Contoh: PT Kencana Maju Bersama Cabang Badung"
-                    class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 dark:placeholder-slate-500 focus:border-red-500 outline-hidden font-medium text-slate-900 text-xs"
+                    class="w-full px-3.5 py-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 dark:placeholder-slate-500 focus:border-red-500 outline-hidden font-medium text-slate-900 text-xs"
                     :class="{ 'border-red-400 bg-red-50/20': errors.name }"
                   />
                   <p v-if="errors.name" class="text-[11px] text-red-600 mt-1 font-medium">{{ errors.name }}</p>
@@ -741,7 +741,7 @@ const handleSave = () => {
                   <select
                     v-model="form.type"
                     @change="clearError('type')"
-                    class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 dark:placeholder-slate-500 focus:border-red-500 outline-hidden font-medium text-slate-800 text-xs"
+                    class="w-full px-3.5 py-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 dark:placeholder-slate-500 focus:border-red-500 outline-hidden font-medium text-slate-800 text-xs"
                   >
                     <option v-for="t in TYPE_OPTIONS" :key="t" :value="t">{{ t }}</option>
                   </select>
@@ -751,26 +751,26 @@ const handleSave = () => {
 
               <!-- Toggles: Status Aktif & Kantor Pusat -->
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
-                <label class="flex items-center space-x-3 p-2.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 cursor-pointer transition-colors">
+                <label class="flex items-center space-x-3 p-2.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 cursor-pointer transition-colors">
                   <input
                     v-model="form.is_active"
                     type="checkbox"
                     class="w-4 h-4 rounded text-red-600 focus:ring-red-500 border-slate-300"
                   />
                   <div>
-                    <div class="font-bold text-slate-900 text-xs">Status Cabang Aktif</div>
+                    <div class="font-semibold text-slate-900 text-xs">Status Cabang Aktif</div>
                     <div class="text-[10px] text-slate-500">Tampilkan di website publik dan pencarian maps cabang.</div>
                   </div>
                 </label>
 
-                <label class="flex items-center space-x-3 p-2.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 cursor-pointer transition-colors">
+                <label class="flex items-center space-x-3 p-2.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 cursor-pointer transition-colors">
                   <input
                     v-model="form.is_headquarters"
                     type="checkbox"
                     class="w-4 h-4 rounded text-red-600 focus:ring-red-500 border-slate-300"
                   />
                   <div>
-                    <div class="font-bold text-slate-900 text-xs">Kantor Pusat (Head Office)</div>
+                    <div class="font-semibold text-slate-900 text-xs">Kantor Pusat (Head Office)</div>
                     <div class="text-[10px] text-slate-500">Tandai pin khusus warna merah gelap sebagai kantor pusat KMB.</div>
                   </div>
                 </label>
@@ -778,8 +778,8 @@ const handleSave = () => {
             </div>
 
             <!-- 3. DETAIL ALAMAT & WILAYAH (SATU KESATUAN) -->
-            <div class="p-4 bg-slate-50/70 border border-slate-200/80 rounded-2xl space-y-3">
-              <div class="text-[11px] font-bold text-slate-800 uppercase tracking-wider flex items-center gap-1.5">
+            <div class="p-4 bg-slate-50/70 border border-slate-200/80 rounded-lg space-y-3">
+              <div class="text-[11px] font-semibold text-slate-800 uppercase tracking-wider flex items-center gap-1.5">
                 <MapPin class="w-3.5 h-3.5 text-red-600" />
                 <span>Alamat Lengkap &amp; Wilayah Distribusi</span>
               </div>
@@ -794,7 +794,7 @@ const handleSave = () => {
                   @input="clearError('address')"
                   rows="2"
                   placeholder="Jl. Raya Denpasar - Gilimanuk, Mengwitani..."
-                  class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 dark:placeholder-slate-500 focus:border-red-500 outline-hidden font-medium text-slate-800 text-xs"
+                  class="w-full px-3.5 py-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 dark:placeholder-slate-500 focus:border-red-500 outline-hidden font-medium text-slate-800 text-xs"
                   :class="{ 'border-red-400 bg-red-50/20': errors.address }"
                 ></textarea>
                 <p v-if="errors.address" class="text-[11px] text-red-600 mt-1">{{ errors.address }}</p>
@@ -808,7 +808,7 @@ const handleSave = () => {
                     v-model="form.district"
                     type="text"
                     placeholder="Contoh: Mengwi"
-                    class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 dark:placeholder-slate-500 focus:border-red-500 outline-hidden text-xs text-slate-800"
+                    class="w-full px-3.5 py-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 dark:placeholder-slate-500 focus:border-red-500 outline-hidden text-xs text-slate-800"
                   />
                 </div>
                 <div>
@@ -820,7 +820,7 @@ const handleSave = () => {
                     @input="clearError('city')"
                     type="text"
                     placeholder="Contoh: Badung, Surabaya"
-                    class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 dark:placeholder-slate-500 focus:border-red-500 outline-hidden font-medium text-slate-900 text-xs"
+                    class="w-full px-3.5 py-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 dark:placeholder-slate-500 focus:border-red-500 outline-hidden font-medium text-slate-900 text-xs"
                     :class="{ 'border-red-400 bg-red-50/20': errors.city }"
                   />
                   <p v-if="errors.city" class="text-[11px] text-red-600 mt-1">{{ errors.city }}</p>
@@ -835,7 +835,7 @@ const handleSave = () => {
                     v-model="form.province"
                     type="text"
                     placeholder="Contoh: Bali, Jawa Timur"
-                    class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 dark:placeholder-slate-500 focus:border-red-500 outline-hidden text-slate-800 text-xs"
+                    class="w-full px-3.5 py-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 dark:placeholder-slate-500 focus:border-red-500 outline-hidden text-slate-800 text-xs"
                   />
                 </div>
 
@@ -846,7 +846,7 @@ const handleSave = () => {
                   <select
                     v-model="form.region"
                     @change="clearError('region')"
-                    class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 dark:placeholder-slate-500 focus:border-red-500 outline-hidden font-medium text-slate-800 text-xs"
+                    class="w-full px-3.5 py-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 dark:placeholder-slate-500 focus:border-red-500 outline-hidden font-medium text-slate-800 text-xs"
                     :class="{ 'border-red-400 bg-red-50/20': errors.region }"
                   >
                     <option v-for="reg in REGION_OPTIONS" :key="reg" :value="reg">{{ reg }}</option>
@@ -860,15 +860,15 @@ const handleSave = () => {
                     v-model="form.postal_code"
                     type="text"
                     placeholder="Contoh: 80351"
-                    class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 dark:placeholder-slate-500 focus:border-red-500 outline-hidden text-xs text-slate-800 font-mono"
+                    class="w-full px-3.5 py-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 dark:placeholder-slate-500 focus:border-red-500 outline-hidden text-xs text-slate-800 font-mono"
                   />
                 </div>
               </div>
             </div>
 
             <!-- 4. TITIK KOORDINAT GPS & PETA INTERAKTIF -->
-            <div class="p-4 bg-slate-50/70 border border-slate-200/80 rounded-2xl space-y-3">
-              <div class="text-[11px] font-bold text-slate-800 uppercase tracking-wider flex items-center justify-between">
+            <div class="p-4 bg-slate-50/70 border border-slate-200/80 rounded-lg space-y-3">
+              <div class="text-[11px] font-semibold text-slate-800 uppercase tracking-wider flex items-center justify-between">
                 <span class="flex items-center gap-1.5">
                   <Navigation class="w-3.5 h-3.5 text-red-600" />
                   <span>Titik Koordinat GPS &amp; Pin Peta</span>
@@ -890,7 +890,7 @@ const handleSave = () => {
                     type="text"
                     inputmode="decimal"
                     placeholder="-8.5623375"
-                    class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 dark:placeholder-slate-500 focus:border-red-500 outline-hidden text-xs font-mono text-slate-900 font-semibold"
+                    class="w-full px-3.5 py-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 dark:placeholder-slate-500 focus:border-red-500 outline-hidden text-xs font-mono text-slate-900 font-semibold"
                     :class="{ 'border-red-400 bg-red-50/20': errors.latitude }"
                   />
                   <p v-if="errors.latitude" class="text-[11px] text-red-600 mt-1">{{ errors.latitude }}</p>
@@ -906,7 +906,7 @@ const handleSave = () => {
                     type="text"
                     inputmode="decimal"
                     placeholder="115.1631259"
-                    class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 dark:placeholder-slate-500 focus:border-red-500 outline-hidden text-xs font-mono text-slate-900 font-semibold"
+                    class="w-full px-3.5 py-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 dark:placeholder-slate-500 focus:border-red-500 outline-hidden text-xs font-mono text-slate-900 font-semibold"
                     :class="{ 'border-red-400 bg-red-50/20': errors.longitude }"
                   />
                   <p v-if="errors.longitude" class="text-[11px] text-red-600 mt-1">{{ errors.longitude }}</p>
@@ -914,7 +914,7 @@ const handleSave = () => {
               </div>
 
               <!-- Interactive Leaflet Map Picker -->
-              <div class="border border-slate-200 dark:border-slate-800 rounded-2xl overflow-hidden shadow-xs bg-white dark:bg-slate-900">
+              <div class="border border-slate-200 dark:border-slate-800 rounded-lg overflow-hidden shadow-xs bg-white dark:bg-slate-900">
                 <div class="bg-slate-100/90 px-4 py-2 border-b border-slate-200 flex items-center justify-between text-xs">
                   <span class="text-[11px] text-slate-600 font-medium">
                     📍 Klik peta atau geser marker untuk menyempurnakan posisi gedung
@@ -943,12 +943,12 @@ const handleSave = () => {
                     v-model="form.google_maps_url"
                     type="text"
                     placeholder="https://maps.app.goo.gl/... atau https://www.google.com/maps?q=..."
-                    class="flex-1 px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 dark:placeholder-slate-500 focus:border-red-500 outline-hidden text-xs font-mono text-slate-700"
+                    class="flex-1 px-3.5 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 dark:placeholder-slate-500 focus:border-red-500 outline-hidden text-xs font-mono text-slate-700"
                   />
                   <button
                     type="button"
                     @click="autoGenerateMapsUrl"
-                    class="px-3 py-2 bg-slate-200 hover:bg-slate-300 text-slate-700 rounded-xl font-semibold text-xs transition-colors shrink-0 cursor-pointer"
+                    class="px-3 py-2 bg-slate-200 hover:bg-slate-300 text-slate-700 rounded-lg font-semibold text-xs transition-colors shrink-0 cursor-pointer"
                     title="Generate URL otomatis dari koordinat"
                   >
                     Generate dari GPS
@@ -965,8 +965,8 @@ const handleSave = () => {
           <div v-show="activeTab === 'contact'" class="space-y-4">
 
             <!-- 1. KONTAK LAYANAN CABANG -->
-            <div class="p-4 bg-slate-50/70 border border-slate-200/80 rounded-2xl space-y-3">
-              <div class="text-[11px] font-bold text-slate-800 uppercase tracking-wider flex items-center gap-1.5">
+            <div class="p-4 bg-slate-50/70 border border-slate-200/80 rounded-lg space-y-3">
+              <div class="text-[11px] font-semibold text-slate-800 uppercase tracking-wider flex items-center gap-1.5">
                 <Phone class="w-3.5 h-3.5 text-red-600" />
                 <span>Kontak Layanan Pelanggan</span>
               </div>
@@ -976,13 +976,13 @@ const handleSave = () => {
                 <div>
                   <label class="block font-semibold text-slate-800 mb-1 flex items-center justify-between">
                     <span>Nomor WhatsApp Layanan / Sales</span>
-                    <span class="text-[10px] text-emerald-600 font-bold">Tombol Chat Website</span>
+                    <span class="text-[10px] text-emerald-600 font-semibold">Tombol Chat Website</span>
                   </label>
                   <input
                     v-model="form.whatsapp"
                     type="text"
                     placeholder="Contoh: 081130795577"
-                    class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 dark:placeholder-slate-500 focus:border-red-500 outline-hidden text-xs font-medium text-slate-800"
+                    class="w-full px-3.5 py-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 dark:placeholder-slate-500 focus:border-red-500 outline-hidden text-xs font-medium text-slate-800"
                   />
                   <p class="text-[10.5px] text-slate-400 mt-1">Digunakan untuk tombol chat WhatsApp langsung pelanggan di website.</p>
                 </div>
@@ -996,7 +996,7 @@ const handleSave = () => {
                     v-model="form.phone"
                     type="text"
                     placeholder="Contoh: 031-1234567 / 0811-3079-5577"
-                    class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 dark:placeholder-slate-500 focus:border-red-500 outline-hidden text-xs font-medium text-slate-800"
+                    class="w-full px-3.5 py-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 dark:placeholder-slate-500 focus:border-red-500 outline-hidden text-xs font-medium text-slate-800"
                   />
                 </div>
 
@@ -1009,15 +1009,15 @@ const handleSave = () => {
                     v-model="form.email"
                     type="email"
                     placeholder="Contoh: customercare@kencana.org"
-                    class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 dark:placeholder-slate-500 focus:border-red-500 outline-hidden text-xs text-slate-800"
+                    class="w-full px-3.5 py-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 dark:placeholder-slate-500 focus:border-red-500 outline-hidden text-xs text-slate-800"
                   />
                 </div>
               </div>
             </div>
 
             <!-- 2. JAM OPERASIONAL -->
-            <div class="p-4 bg-slate-50/70 border border-slate-200/80 rounded-2xl space-y-3">
-              <div class="text-[11px] font-bold text-slate-800 uppercase tracking-wider flex items-center gap-1.5">
+            <div class="p-4 bg-slate-50/70 border border-slate-200/80 rounded-lg space-y-3">
+              <div class="text-[11px] font-semibold text-slate-800 uppercase tracking-wider flex items-center gap-1.5">
                 <Clock class="w-3.5 h-3.5 text-red-600" />
                 <span>Jam Buka / Operasional</span>
               </div>
@@ -1030,15 +1030,15 @@ const handleSave = () => {
                   v-model="form.operating_hours"
                   type="text"
                   placeholder="Senin - Jumat: 08.00 - 16.30 WIB, Sabtu: 08.00 - 13.00 WIB"
-                  class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 dark:placeholder-slate-500 focus:border-red-500 outline-hidden text-xs text-slate-800"
+                  class="w-full px-3.5 py-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 dark:placeholder-slate-500 focus:border-red-500 outline-hidden text-xs text-slate-800"
                 />
                 <p class="text-[10.5px] text-slate-400 mt-1">Default sudah disesuaikan dengan jam kerja Kencana.</p>
               </div>
             </div>
 
             <!-- 3. FASILITAS LAYANAN -->
-            <div class="p-4 bg-slate-50/70 border border-slate-200/80 rounded-2xl space-y-3">
-              <div class="text-[11px] font-bold text-slate-800 uppercase tracking-wider flex items-center gap-1.5">
+            <div class="p-4 bg-slate-50/70 border border-slate-200/80 rounded-lg space-y-3">
+              <div class="text-[11px] font-semibold text-slate-800 uppercase tracking-wider flex items-center gap-1.5">
                 <ShieldCheck class="w-3.5 h-3.5 text-red-600" />
                 <span>Fasilitas &amp; Layanan Cabang</span>
               </div>
@@ -1048,7 +1048,7 @@ const handleSave = () => {
                   v-for="fac in AVAILABLE_FACILITIES"
                   :key="fac"
                   @click="toggleFacility(fac)"
-                  class="flex items-center space-x-2.5 p-2.5 rounded-xl border cursor-pointer transition-all select-none"
+                  class="flex items-center space-x-2.5 p-2.5 rounded-lg border cursor-pointer transition-all select-none"
                   :class="(form.facilities || []).includes(fac) ? 'border-red-500 bg-red-50/40 text-red-900 font-semibold' : 'border-slate-200 bg-white hover:bg-slate-50 text-slate-700'"
                 >
                   <div
@@ -1063,11 +1063,11 @@ const handleSave = () => {
             </div>
 
             <!-- 4. PENGATURAN LANJUTAN (OPSIONAL / INTERNAL) -->
-            <div class="border border-slate-200/80 rounded-2xl overflow-hidden bg-slate-50/40">
+            <div class="border border-slate-200/80 rounded-lg overflow-hidden bg-slate-50/40">
               <button
                 type="button"
                 @click="showAdvancedOptions = !showAdvancedOptions"
-                class="w-full px-4 py-3 bg-slate-50 hover:bg-slate-100 flex items-center justify-between text-xs font-bold text-slate-700 transition-colors cursor-pointer"
+                class="w-full px-4 py-3 bg-slate-50 hover:bg-slate-100 flex items-center justify-between text-xs font-semibold text-slate-700 transition-colors cursor-pointer"
               >
                 <span class="flex items-center gap-2">
                   <Settings2 class="w-3.5 h-3.5 text-slate-500" />
@@ -1087,7 +1087,7 @@ const handleSave = () => {
                       v-model="form.code"
                       type="text"
                       placeholder="KMB-066 (Otomatis jika kosong)"
-                      class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 dark:placeholder-slate-500 focus:border-red-500 outline-hidden font-mono text-slate-800 text-xs"
+                      class="w-full px-3.5 py-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 dark:placeholder-slate-500 focus:border-red-500 outline-hidden font-mono text-slate-800 text-xs"
                     />
                     <p class="text-[10px] text-slate-400 mt-1">Otomatis digenerate jika dikosongkan.</p>
                   </div>
@@ -1101,7 +1101,7 @@ const handleSave = () => {
                       v-model.number="form.sort_order"
                       type="number"
                       placeholder="0"
-                      class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 dark:placeholder-slate-500 focus:border-red-500 outline-hidden font-mono text-slate-800 text-xs"
+                      class="w-full px-3.5 py-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 dark:placeholder-slate-500 focus:border-red-500 outline-hidden font-mono text-slate-800 text-xs"
                     />
                   </div>
 
@@ -1114,7 +1114,7 @@ const handleSave = () => {
                       v-model="form.pic_name"
                       type="text"
                       placeholder="Contoh: Bpk. Bambang Sutrisno"
-                      class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 dark:placeholder-slate-500 focus:border-red-500 outline-hidden text-xs text-slate-800"
+                      class="w-full px-3.5 py-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 dark:placeholder-slate-500 focus:border-red-500 outline-hidden text-xs text-slate-800"
                     />
                   </div>
 
@@ -1127,7 +1127,7 @@ const handleSave = () => {
                       v-model="form.pic_phone"
                       type="text"
                       placeholder="Contoh: 0812-3456-7890"
-                      class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 dark:placeholder-slate-500 focus:border-red-500 outline-hidden text-xs text-slate-800"
+                      class="w-full px-3.5 py-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 dark:placeholder-slate-500 focus:border-red-500 outline-hidden text-xs text-slate-800"
                     />
                   </div>
                 </div>
@@ -1141,7 +1141,7 @@ const handleSave = () => {
                     v-model="form.notes"
                     rows="2"
                     placeholder="Catatan kapasitas gudang, jenis armada truk, kontak darurat, dll."
-                    class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 dark:placeholder-slate-500 focus:border-red-500 outline-hidden text-xs text-slate-800"
+                    class="w-full px-3.5 py-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 dark:placeholder-slate-500 focus:border-red-500 outline-hidden text-xs text-slate-800"
                   ></textarea>
                 </div>
               </div>
@@ -1154,13 +1154,13 @@ const handleSave = () => {
         <!-- Modal Footer -->
         <div class="px-6 py-3.5 border-t border-slate-100 dark:border-slate-800 bg-slate-50 dark:bg-slate-850 flex items-center justify-between shrink-0">
           <div class="text-[11px] text-slate-500">
-            <span class="text-red-500 font-bold">*</span> Kolom bertanda bintang wajib diisi
+            <span class="text-red-500 font-semibold">*</span> Kolom bertanda bintang wajib diisi
           </div>
           <div class="flex items-center space-x-2">
             <button
               type="button"
               @click="emit('close')"
-              class="px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 text-xs font-semibold transition-colors cursor-pointer"
+              class="px-4 py-2.5 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 text-xs font-semibold transition-colors cursor-pointer"
             >
               Batal
             </button>
@@ -1168,7 +1168,7 @@ const handleSave = () => {
               type="button"
               @click="handleSave"
               :disabled="isLoading"
-              class="px-5 py-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs font-bold shadow-md shadow-red-600/20 transition-all flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
+              class="px-5 py-2.5 rounded-lg bg-red-600 hover:bg-red-700 text-white text-xs font-semibold shadow-md shadow-red-600/20 transition-all flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
             >
               <span v-if="isLoading" class="animate-spin mr-1">⏳</span>
               <span>{{ isEditing ? 'Simpan Perubahan' : 'Tambah Cabang' }}</span>

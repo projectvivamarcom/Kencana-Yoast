@@ -352,7 +352,7 @@ async function exportDigitalStores() {
       <template #actions>
         <button
           @click="openCreateModal"
-          class="inline-flex items-center space-x-1.5 px-3.5 py-1.5 rounded-lg bg-red-600 hover:bg-red-700 text-white text-xs font-bold shadow-xs transition-colors cursor-pointer"
+          class="inline-flex items-center space-x-1.5 px-3.5 py-1.5 rounded-lg bg-red-600 hover:bg-red-700 text-white text-xs font-semibold shadow-xs transition-colors cursor-pointer"
         >
           <Plus class="w-4 h-4" />
           <span>Tambah PNT Baru</span>
@@ -384,64 +384,64 @@ async function exportDigitalStores() {
 
     <!-- 5 KPI Metric Cards Grid -->
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
-      <div class="p-5 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs flex items-center space-x-4">
-        <div class="w-12 h-12 rounded-xl bg-red-50 dark:bg-red-950/40 text-red-600 dark:text-red-400 flex items-center justify-center shrink-0">
+      <div class="p-5 bg-white dark:bg-slate-900 rounded-lg border border-slate-200/90 dark:border-slate-800 shadow-xs flex items-center space-x-4">
+        <div class="w-12 h-12 rounded-lg bg-red-50 dark:bg-red-950/40 text-red-600 dark:text-red-400 flex items-center justify-center shrink-0">
           <Store class="w-6 h-6" />
         </div>
         <div>
           <div class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Total Toko PNT</div>
-          <div class="text-2xl font-extrabold text-slate-900 dark:text-white mt-0.5">{{ summary?.total || 0 }} <span class="text-xs font-normal text-slate-400">Mitra</span></div>
+          <div class="text-2xl font-semibold text-slate-900 dark:text-white mt-0.5">{{ summary?.total || 0 }} <span class="text-xs font-normal text-slate-400">Mitra</span></div>
           <div class="text-[11px] text-slate-500 mt-1">Jaringan toko se-Indonesia</div>
         </div>
       </div>
 
-      <div class="p-5 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs flex items-center space-x-4">
-        <div class="w-12 h-12 rounded-xl bg-blue-50 dark:bg-blue-950/40 text-blue-600 dark:text-blue-400 flex items-center justify-center shrink-0">
+      <div class="p-5 bg-white dark:bg-slate-900 rounded-lg border border-slate-200/90 dark:border-slate-800 shadow-xs flex items-center space-x-4">
+        <div class="w-12 h-12 rounded-lg bg-blue-50 dark:bg-blue-950/40 text-blue-600 dark:text-blue-400 flex items-center justify-center shrink-0">
           <Clock class="w-6 h-6" />
         </div>
         <div>
           <div class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Dalam Produksi</div>
-          <div class="text-2xl font-extrabold text-slate-900 dark:text-white mt-0.5">{{ summary?.in_production || 0 }} <span class="text-xs font-normal text-slate-400">Unit</span></div>
+          <div class="text-2xl font-semibold text-slate-900 dark:text-white mt-0.5">{{ summary?.in_production || 0 }} <span class="text-xs font-normal text-slate-400">Unit</span></div>
           <div class="text-[11px] text-slate-500 mt-1">Sedang difabrikasi vendor</div>
         </div>
       </div>
 
-      <div class="p-5 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs flex items-center space-x-4">
-        <div class="w-12 h-12 rounded-xl bg-amber-50 dark:bg-amber-950/40 text-amber-600 dark:text-amber-400 flex items-center justify-center shrink-0">
+      <div class="p-5 bg-white dark:bg-slate-900 rounded-lg border border-slate-200/90 dark:border-slate-800 shadow-xs flex items-center space-x-4">
+        <div class="w-12 h-12 rounded-lg bg-amber-50 dark:bg-amber-950/40 text-amber-600 dark:text-amber-400 flex items-center justify-center shrink-0">
           <CheckSquare class="w-6 h-6" />
         </div>
         <div>
           <div class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Terpasang &amp; QC</div>
-          <div class="text-2xl font-extrabold text-slate-900 dark:text-white mt-0.5">{{ summary?.installed || 0 }} <span class="text-xs font-normal text-slate-400">Unit</span></div>
+          <div class="text-2xl font-semibold text-slate-900 dark:text-white mt-0.5">{{ summary?.installed || 0 }} <span class="text-xs font-normal text-slate-400">Unit</span></div>
           <div class="text-[11px] text-slate-500 mt-1">Menunggu approval QC</div>
         </div>
       </div>
 
-      <div class="p-5 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs flex items-center space-x-4">
-        <div class="w-12 h-12 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
+      <div class="p-5 bg-white dark:bg-slate-900 rounded-lg border border-slate-200/90 dark:border-slate-800 shadow-xs flex items-center space-x-4">
+        <div class="w-12 h-12 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
           <CheckCircle2 class="w-6 h-6" />
         </div>
         <div>
           <div class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Aktif &amp; Lolos QC</div>
-          <div class="text-2xl font-extrabold text-emerald-600 dark:text-emerald-400 mt-0.5">{{ summary?.qc_passed || 0 }} <span class="text-xs font-normal text-emerald-600 font-bold">Live</span></div>
+          <div class="text-2xl font-semibold text-emerald-600 dark:text-emerald-400 mt-0.5">{{ summary?.qc_passed || 0 }} <span class="text-xs font-normal text-emerald-600 font-semibold">Live</span></div>
           <div class="text-[11px] text-slate-500 mt-1">Beroperasi penuh</div>
         </div>
       </div>
 
-      <div class="p-5 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs flex items-center space-x-4">
-        <div class="w-12 h-12 rounded-xl bg-rose-50 dark:bg-rose-950/40 text-rose-600 dark:text-rose-400 flex items-center justify-center shrink-0">
+      <div class="p-5 bg-white dark:bg-slate-900 rounded-lg border border-slate-200/90 dark:border-slate-800 shadow-xs flex items-center space-x-4">
+        <div class="w-12 h-12 rounded-lg bg-rose-50 dark:bg-rose-950/40 text-rose-600 dark:text-rose-400 flex items-center justify-center shrink-0">
           <AlertTriangle class="w-6 h-6" />
         </div>
         <div>
           <div class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Defect / Rusak</div>
-          <div class="text-2xl font-extrabold text-rose-600 dark:text-rose-400 mt-0.5">{{ summary?.defect || 0 }} <span class="text-xs font-normal text-rose-600 font-bold">Unit</span></div>
+          <div class="text-2xl font-semibold text-rose-600 dark:text-rose-400 mt-0.5">{{ summary?.defect || 0 }} <span class="text-xs font-normal text-rose-600 font-semibold">Unit</span></div>
           <div class="text-[11px] text-slate-500 mt-1">Klaim garansi vendor</div>
         </div>
       </div>
     </div>
 
     <!-- Filter & Toolbar Bar -->
-    <div class="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs space-y-3">
+    <div class="bg-white dark:bg-slate-900 p-4 rounded-lg border border-slate-200/90 dark:border-slate-800 shadow-xs space-y-3">
       <div class="flex flex-col sm:flex-row items-center justify-between gap-3">
         <!-- Search Input -->
         <div class="relative w-full sm:w-80">
@@ -451,7 +451,7 @@ async function exportDigitalStores() {
             @keyup.enter="fetchPntList(1)"
             type="text"
             placeholder="Cari nama toko, kode, pemilik, kota..."
-            class="w-full pl-9 pr-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800 focus:bg-white dark:focus:bg-slate-850 focus:border-red-500 outline-hidden text-xs text-slate-800 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500"
+            class="w-full pl-9 pr-3.5 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800 focus:bg-white dark:focus:bg-slate-850 focus:border-red-500 outline-hidden text-xs text-slate-800 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500"
           />
         </div>
       </div>
@@ -491,14 +491,14 @@ async function exportDigitalStores() {
     </div>
 
     <!-- Table Container -->
-    <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs overflow-hidden">
+    <div class="bg-white dark:bg-slate-900 rounded-lg border border-slate-200/90 dark:border-slate-800 shadow-xs overflow-hidden">
       <div class="p-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
         <div class="flex items-center space-x-3">
           <div class="w-8 h-8 rounded-lg bg-red-50 dark:bg-red-950/40 text-red-600 flex items-center justify-center">
             <Store class="w-4 h-4" />
           </div>
           <div>
-            <h3 class="font-bold text-sm text-slate-900 dark:text-white">Daftar Titik Papan Nama Toko</h3>
+            <h3 class="font-semibold text-sm text-slate-900 dark:text-white">Daftar Titik Papan Nama Toko</h3>
             <p class="text-xs text-slate-500">Monitoring status produksi, instalasi, dan sertifikasi QC retail</p>
           </div>
         </div>
@@ -526,7 +526,7 @@ async function exportDigitalStores() {
             <tr v-for="item in pntList" :key="item.id" class="hover:bg-neutral-50 dark:hover:bg-neutral-800/40 transition-colors">
               <td class="px-4 py-3">
                 <div class="font-medium text-neutral-900 dark:text-white flex items-center gap-1.5">
-                  <Store class="w-4 h-4 text-[#E30613] shrink-0" />
+                  <Store class="w-4 h-4 text-[#C8102E] shrink-0" />
                   {{ item.store_name }}
                 </div>
                 <div class="text-xs text-neutral-500 font-mono">{{ item.item_code }}</div>
@@ -535,7 +535,7 @@ async function exportDigitalStores() {
                   <span>({{ item.owner_phone || item.store_pic_phone || '-' }})</span>
                   <span
                     v-if="(item.owner_phone || item.store_pic_phone)?.includes('****')"
-                    class="inline-flex items-center text-[10px] font-bold text-blue-600 bg-blue-50 dark:bg-blue-950/60 px-1.5 py-0.2 rounded"
+                    class="inline-flex items-center text-[10px] font-semibold text-blue-600 bg-blue-50 dark:bg-blue-950/60 px-1.5 py-0.2 rounded"
                     title="Nomor telepon diproteksi sesuai UU No. 27/2022 PDP"
                   >
                     <ShieldCheck class="w-2.5 h-2.5 mr-0.5" /> Proteksi PDP
@@ -648,7 +648,7 @@ async function exportDigitalStores() {
     <div v-if="showFormModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-xs overflow-y-auto">
       <div class="bg-white dark:bg-slate-900 rounded-lg max-w-2xl w-full p-5 space-y-4 my-8 border border-slate-200 dark:border-slate-800 shadow-xl max-h-[90vh] overflow-y-auto">
         <div class="flex justify-between items-center border-b pb-3 border-slate-200 dark:border-slate-800">
-          <h2 class="text-sm font-bold text-slate-900 dark:text-white uppercase tracking-wider">
+          <h2 class="text-sm font-semibold text-slate-900 dark:text-white uppercase tracking-wider">
             {{ isEditing ? 'Edit Data Papan Nama Toko' : 'Tambah Papan Nama Toko Baru' }}
           </h2>
           <button @click="showFormModal = false" class="text-slate-400 hover:text-slate-600">
@@ -766,7 +766,7 @@ async function exportDigitalStores() {
             <button type="button" @click="showFormModal = false" class="px-3.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-50 text-xs font-medium">
               Batal
             </button>
-            <button type="submit" :disabled="saving" class="px-4 py-1.5 rounded-lg bg-[#E30613] hover:bg-red-700 text-white font-medium text-xs disabled:opacity-50 shadow-2xs">
+            <button type="submit" :disabled="saving" class="px-4 py-1.5 rounded-lg bg-[#C8102E] hover:bg-red-700 text-white font-medium text-xs disabled:opacity-50 shadow-2xs">
               {{ saving ? 'Menyimpan...' : 'Simpan PNT' }}
             </button>
           </div>
@@ -778,7 +778,7 @@ async function exportDigitalStores() {
     <div v-if="showApprovalModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-xs">
       <div class="bg-white dark:bg-slate-900 rounded-lg max-w-md w-full p-5 space-y-4 border border-slate-200 dark:border-slate-800 shadow-xl">
         <div class="flex justify-between items-center border-b pb-3 border-slate-200 dark:border-slate-800">
-          <h2 class="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2 uppercase tracking-wider">
+          <h2 class="text-sm font-semibold text-slate-900 dark:text-white flex items-center gap-2 uppercase tracking-wider">
             <CheckSquare class="w-4 h-4 text-blue-600" />
             <span>Proses Approval &amp; Tahap PNT</span>
           </h2>
@@ -829,7 +829,7 @@ async function exportDigitalStores() {
           <button @click="showApprovalModal = false" class="px-3.5 py-1.5 text-xs font-medium rounded-lg border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-50">
             Batal
           </button>
-          <button @click="submitApproval" :disabled="approvalSaving" class="px-4 py-1.5 text-xs font-medium rounded-lg bg-[#E30613] hover:bg-red-700 text-white disabled:opacity-50 shadow-2xs">
+          <button @click="submitApproval" :disabled="approvalSaving" class="px-4 py-1.5 text-xs font-medium rounded-lg bg-[#C8102E] hover:bg-red-700 text-white disabled:opacity-50 shadow-2xs">
             {{ approvalSaving ? 'Memproses...' : 'Konfirmasi Approval' }}
           </button>
         </div>
@@ -840,7 +840,7 @@ async function exportDigitalStores() {
     <div v-if="showDocModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-xs">
       <div class="bg-white dark:bg-slate-900 rounded-lg max-w-md w-full p-5 space-y-4 border border-slate-200 dark:border-slate-800 shadow-xl">
         <div class="flex justify-between items-center border-b pb-3 border-slate-200 dark:border-slate-800">
-          <h2 class="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2 uppercase tracking-wider">
+          <h2 class="text-sm font-semibold text-slate-900 dark:text-white flex items-center gap-2 uppercase tracking-wider">
             <Upload class="w-4 h-4 text-emerald-600" />
             <span>Upload Dokumen / Foto PNT</span>
           </h2>
@@ -876,7 +876,7 @@ async function exportDigitalStores() {
             <button type="button" @click="showDocModal = false" class="px-3.5 py-1.5 text-xs font-medium rounded-lg border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-50">
               Batal
             </button>
-            <button type="submit" :disabled="uploadingDoc" class="px-4 py-1.5 text-xs font-medium rounded-lg bg-[#E30613] hover:bg-red-700 text-white disabled:opacity-50 shadow-2xs">
+            <button type="submit" :disabled="uploadingDoc" class="px-4 py-1.5 text-xs font-medium rounded-lg bg-[#C8102E] hover:bg-red-700 text-white disabled:opacity-50 shadow-2xs">
               {{ uploadingDoc ? 'Mengunggah...' : 'Upload File' }}
             </button>
           </div>
@@ -889,8 +889,8 @@ async function exportDigitalStores() {
       <div class="bg-white dark:bg-slate-900 rounded-lg max-w-2xl w-full p-5 space-y-4 my-8 border border-slate-200 dark:border-slate-800 shadow-xl max-h-[90vh] overflow-y-auto">
         <div class="flex justify-between items-center border-b pb-3 border-slate-200 dark:border-slate-800">
           <div>
-            <h2 class="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
-              <Store class="w-4 h-4 text-[#E30613]" />
+            <h2 class="text-base font-semibold text-slate-900 dark:text-white flex items-center gap-2">
+              <Store class="w-4 h-4 text-[#C8102E]" />
               <span>{{ detailData.store_name }}</span>
             </h2>
             <div class="text-[11px] text-slate-500 font-mono">{{ detailData.item_code }}</div>
@@ -928,7 +928,7 @@ async function exportDigitalStores() {
             </div>
             <div>
               <div class="text-[11px] text-slate-400">Total Biaya</div>
-              <div class="font-bold text-slate-900 dark:text-white tabular-nums">{{ formatRupiah(detailData.total_cost) }}</div>
+              <div class="font-semibold text-slate-900 dark:text-white tabular-nums">{{ formatRupiah(detailData.total_cost) }}</div>
             </div>
             <div>
               <div class="text-[11px] text-slate-400">Garansi Berlaku Hingga</div>
@@ -938,7 +938,7 @@ async function exportDigitalStores() {
 
           <!-- Riwayat Approval -->
           <div>
-            <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Riwayat Persetujuan (Approval Trail)</h3>
+            <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-500 mb-2">Riwayat Persetujuan (Approval Trail)</h3>
             <div v-if="!detailData.approvals || detailData.approvals.length === 0" class="text-xs text-slate-400 italic">
               Belum ada riwayat persetujuan.
             </div>
@@ -958,7 +958,7 @@ async function exportDigitalStores() {
 
           <!-- Dokumen & Foto Terlampir -->
           <div>
-            <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Dokumen &amp; Foto Lapangan ({{ detailData.documents?.length || 0 }})</h3>
+            <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-500 mb-2">Dokumen &amp; Foto Lapangan ({{ detailData.documents?.length || 0 }})</h3>
             <div v-if="!detailData.documents || detailData.documents.length === 0" class="text-xs text-slate-400 italic">
               Belum ada dokumen atau foto yang diunggah.
             </div>
@@ -966,7 +966,7 @@ async function exportDigitalStores() {
               <div v-for="doc in detailData.documents" :key="doc.id" class="p-2.5 rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/40 text-xs">
                 <div class="font-semibold truncate text-slate-900 dark:text-white">{{ doc.doc_type }}</div>
                 <div class="text-[11px] text-slate-400">{{ doc.created_at?.slice(0, 10) }}</div>
-                <a :href="doc.file_url" target="_blank" class="text-xs text-[#E30613] hover:underline font-medium mt-1 inline-block">
+                <a :href="doc.file_url" target="_blank" class="text-xs text-[#C8102E] hover:underline font-medium mt-1 inline-block">
                   Buka Berkas &rarr;
                 </a>
               </div>

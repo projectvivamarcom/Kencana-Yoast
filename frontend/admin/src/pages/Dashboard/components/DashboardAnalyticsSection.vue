@@ -115,8 +115,8 @@ const syncChartData = () => {
       {
         label: 'Tayangan (Pageviews)',
         data: trend.map((t: any) => t.pageviews),
-        borderColor: '#E30613',
-        backgroundColor: 'rgba(227, 6, 19, 0.12)',
+        borderColor: '#C8102E',
+        backgroundColor: 'rgba(200, 16, 46, 0.08)',
         fill: true,
         tension: 0.35,
         borderWidth: 2,
@@ -126,8 +126,8 @@ const syncChartData = () => {
       {
         label: 'Pengunjung (Users)',
         data: trend.map((t: any) => t.users),
-        borderColor: '#2563EB',
-        backgroundColor: 'rgba(37, 99, 235, 0.10)',
+        borderColor: '#334155',
+        backgroundColor: 'rgba(51, 65, 85, 0.08)',
         fill: true,
         tension: 0.35,
         borderWidth: 2,
@@ -143,7 +143,7 @@ const syncChartData = () => {
     datasets: [
       {
         data: [devices.mobile ?? 72, devices.desktop ?? 24, devices.tablet ?? 4],
-        backgroundColor: ['#E30613', '#2563EB', '#D97706'],
+        backgroundColor: ['#1E293B', '#C8102E', '#94A3B8'],
         borderWidth: 2,
         hoverOffset: 4
       }
@@ -190,40 +190,30 @@ onBeforeUnmount(() => {
   <div class="space-y-5">
     <!-- Section Toolbar -->
     <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
-      <div class="space-y-1">
-        <div class="flex items-center gap-2 flex-wrap">
+      <div class="space-y-0.5">
+        <div class="flex items-center gap-2.5 flex-wrap">
           <h2 class="text-base font-semibold text-slate-900 dark:text-white m-0">
             Trafik Pengunjung Website
           </h2>
-          <Tag
+          <span
             v-if="analyticsData?.is_live"
-            value="Live Tracking"
-            severity="success"
-            icon="pi pi-check-circle"
-            class="!text-[10px]"
-          />
-          <Tag
-            v-if="analyticsData?.ga_id"
-            :value="`GA4: ${analyticsData.ga_id}`"
-            severity="info"
-            class="!text-[10px] hidden sm:inline-flex"
-          />
-          <Tag
-            v-if="analyticsData?.gtm_id"
-            :value="`GTM: ${analyticsData.gtm_id}`"
-            severity="secondary"
-            class="!text-[10px] hidden md:inline-flex"
-          />
+            class="inline-flex items-center gap-1.5 text-[11px] font-medium text-emerald-700 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200/80 dark:border-emerald-800/50 px-2 py-0.5 rounded"
+          >
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500" />
+            Live Tracking
+          </span>
           <Tag
             v-else-if="!analyticsData?.ga_id"
             value="Mode Pratinjau"
             severity="warn"
-            icon="pi pi-exclamation-triangle"
             class="!text-[10px]"
           />
         </div>
         <p class="text-xs text-slate-500 dark:text-slate-400 m-0">
-          Statistik tayangan halaman publik dan perilaku pengunjung situs resmi Kencana.
+          Statistik tayangan halaman publik situs resmi Kencana
+          <span v-if="analyticsData?.ga_id" class="hidden sm:inline font-mono text-[11px] text-slate-400">
+            &middot; {{ analyticsData.ga_id }}<template v-if="analyticsData?.gtm_id"> / {{ analyticsData.gtm_id }}</template>
+          </span>
         </p>
       </div>
 
@@ -269,63 +259,54 @@ onBeforeUnmount(() => {
       </div>
     </Message>
 
-    <!-- 4 Summary Metrics -->
+    <!-- Unified Compact 4-Metric Traffic Strip -->
     <div v-if="isLoading && !analyticsData" class="grid grid-cols-2 lg:grid-cols-4 gap-4">
-      <Skeleton v-for="i in 4" :key="i" height="5.5rem" />
+      <Skeleton v-for="i in 4" :key="i" height="4.5rem" />
     </div>
-    <div v-else class="grid grid-cols-2 lg:grid-cols-4 gap-4">
-      <Card>
-        <template #content>
-          <div class="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
-            <span>Tayangan Halaman</span>
-            <i class="pi pi-eye text-slate-400" />
-          </div>
-          <div class="text-2xl font-semibold text-slate-900 dark:text-white mt-1.5 tabular-nums">
+    <div
+      v-else
+      class="grid grid-cols-2 lg:grid-cols-4 border border-slate-200 dark:border-slate-800 rounded-lg bg-slate-50/40 dark:bg-slate-800/30 divide-y sm:divide-y-0 sm:divide-x divide-slate-200 dark:divide-slate-800"
+    >
+      <div class="px-4 py-3 flex items-center justify-between gap-2">
+        <div>
+          <div class="text-[11px] font-medium text-slate-500 dark:text-slate-400">Tayangan Halaman</div>
+          <div class="text-xl font-semibold text-slate-900 dark:text-white mt-0.5 tabular-nums">
             {{ analyticsData?.summary?.pageviews?.toLocaleString('id-ID') || 0 }}
           </div>
-          <div class="text-[11px] text-slate-400 mt-1">Total pageviews terhitung</div>
-        </template>
-      </Card>
+        </div>
+        <i class="pi pi-eye text-slate-400 text-sm" />
+      </div>
 
-      <Card>
-        <template #content>
-          <div class="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
-            <span>Pengunjung Unik</span>
-            <i class="pi pi-users text-slate-400" />
-          </div>
-          <div class="text-2xl font-semibold text-slate-900 dark:text-white mt-1.5 tabular-nums">
+      <div class="px-4 py-3 flex items-center justify-between gap-2">
+        <div>
+          <div class="text-[11px] font-medium text-slate-500 dark:text-slate-400">Pengunjung Unik</div>
+          <div class="text-xl font-semibold text-slate-900 dark:text-white mt-0.5 tabular-nums">
             {{ analyticsData?.summary?.total_users?.toLocaleString('id-ID') || 0 }}
           </div>
-          <div class="text-[11px] text-slate-400 mt-1">Active users dalam periode</div>
-        </template>
-      </Card>
+        </div>
+        <i class="pi pi-users text-slate-400 text-sm" />
+      </div>
 
-      <Card>
-        <template #content>
-          <div class="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
-            <span>Sesi Kunjungan</span>
-            <i class="pi pi-chart-line text-slate-400" />
-          </div>
-          <div class="text-2xl font-semibold text-slate-900 dark:text-white mt-1.5 tabular-nums">
+      <div class="px-4 py-3 flex items-center justify-between gap-2">
+        <div>
+          <div class="text-[11px] font-medium text-slate-500 dark:text-slate-400">Sesi Kunjungan</div>
+          <div class="text-xl font-semibold text-slate-900 dark:text-white mt-0.5 tabular-nums">
             {{ analyticsData?.summary?.sessions?.toLocaleString('id-ID') || 0 }}
           </div>
-          <div class="text-[11px] text-slate-400 mt-1">Sesi interaksi pengguna</div>
-        </template>
-      </Card>
+        </div>
+        <i class="pi pi-chart-line text-slate-400 text-sm" />
+      </div>
 
-      <Card>
-        <template #content>
-          <div class="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
-            <span>Kedalaman Sesi</span>
-            <i class="pi pi-clone text-slate-400" />
-          </div>
-          <div class="text-2xl font-semibold text-slate-900 dark:text-white mt-1.5 tabular-nums">
+      <div class="px-4 py-3 flex items-center justify-between gap-2">
+        <div>
+          <div class="text-[11px] font-medium text-slate-500 dark:text-slate-400">Kedalaman Sesi</div>
+          <div class="text-xl font-semibold text-slate-900 dark:text-white mt-0.5 tabular-nums">
             {{ analyticsData?.summary?.avg_pages_per_session || 0 }}
             <span class="text-xs font-normal text-slate-400">hlm/sesi</span>
           </div>
-          <div class="text-[11px] text-slate-400 mt-1">Rata-rata halaman dijelajahi</div>
-        </template>
-      </Card>
+        </div>
+        <i class="pi pi-clone text-slate-400 text-sm" />
+      </div>
     </div>
 
     <!-- Main Charts Row -->
@@ -385,7 +366,7 @@ onBeforeUnmount(() => {
           <div class="mt-4 divide-y divide-slate-100 dark:divide-slate-800 text-xs">
             <div class="py-2 flex items-center justify-between">
               <div class="flex items-center gap-2 text-slate-700 dark:text-slate-300">
-                <i class="pi pi-mobile text-[#E30613]" />
+                <span class="w-2.5 h-2.5 rounded-sm bg-[#1E293B] dark:bg-slate-200 inline-block"></span>
                 <span>Mobile (Smartphone)</span>
               </div>
               <span class="font-semibold tabular-nums text-slate-900 dark:text-white">
@@ -394,7 +375,7 @@ onBeforeUnmount(() => {
             </div>
             <div class="py-2 flex items-center justify-between">
               <div class="flex items-center gap-2 text-slate-700 dark:text-slate-300">
-                <i class="pi pi-desktop text-blue-600" />
+                <span class="w-2.5 h-2.5 rounded-sm bg-[#C8102E] inline-block"></span>
                 <span>Desktop / Laptop</span>
               </div>
               <span class="font-semibold tabular-nums text-slate-900 dark:text-white">
@@ -403,7 +384,7 @@ onBeforeUnmount(() => {
             </div>
             <div class="py-2 flex items-center justify-between">
               <div class="flex items-center gap-2 text-slate-700 dark:text-slate-300">
-                <i class="pi pi-tablet text-amber-600" />
+                <span class="w-2.5 h-2.5 rounded-sm bg-slate-400 inline-block"></span>
                 <span>Tablet</span>
               </div>
               <span class="font-semibold tabular-nums text-slate-900 dark:text-white">
@@ -464,7 +445,7 @@ onBeforeUnmount(() => {
                     :href="getPublicPageUrl(data.path)"
                     target="_blank"
                     rel="noopener noreferrer"
-                    class="text-slate-400 hover:text-[#E30613]"
+                    class="text-slate-400 hover:text-[#C8102E]"
                     title="Buka halaman"
                   >
                     <i class="pi pi-external-link text-[10px]" />

@@ -28,7 +28,7 @@ const emit = defineEmits<{
       class="mb-4 p-3 rounded-lg bg-red-50 border border-red-200 text-red-700 text-xs sm:text-sm flex items-start gap-2.5 animate-shake"
       role="alert"
     >
-      <AlertCircle class="w-4 h-4 text-[#E30613] shrink-0 mt-0.5" />
+      <AlertCircle class="w-4 h-4 text-[#C8102E] shrink-0 mt-0.5" />
       <span class="font-medium leading-relaxed">{{ errorMessage }}</span>
     </div>
 
@@ -48,7 +48,7 @@ const emit = defineEmits<{
             :value="email"
             @input="emit('update:email', ($event.target as HTMLInputElement).value)"
             autocomplete="username" 
-            class="block w-full h-11 sm:h-12 pl-10 pr-3.5 bg-white text-slate-900 placeholder:text-slate-400 text-base sm:text-sm rounded-lg border border-slate-300 focus:border-[#E30613] focus:ring-1 focus:ring-[#E30613] outline-none transition-colors duration-150" 
+            class="block w-full h-11 sm:h-12 pl-10 pr-3.5 bg-white text-slate-900 placeholder:text-slate-400 text-base sm:text-sm rounded-lg border border-slate-300 focus:border-[#C8102E] focus:ring-1 focus:ring-[#C8102E] outline-none transition-colors duration-150" 
             id="username" 
             name="username" 
             placeholder="Masukkan username atau email" 
@@ -74,7 +74,7 @@ const emit = defineEmits<{
             :value="password"
             @input="emit('update:password', ($event.target as HTMLInputElement).value)"
             autocomplete="current-password" 
-            class="block w-full h-11 sm:h-12 pl-10 pr-11 bg-white text-slate-900 placeholder:text-slate-400 text-base sm:text-sm rounded-lg border border-slate-300 focus:border-[#E30613] focus:ring-1 focus:ring-[#E30613] outline-none transition-colors duration-150" 
+            class="block w-full h-11 sm:h-12 pl-10 pr-11 bg-white text-slate-900 placeholder:text-slate-400 text-base sm:text-sm rounded-lg border border-slate-300 focus:border-[#C8102E] focus:ring-1 focus:ring-[#C8102E] outline-none transition-colors duration-150" 
             id="password" 
             name="password" 
             placeholder="Masukkan kata sandi" 
@@ -101,7 +101,7 @@ const emit = defineEmits<{
           <input 
             :checked="rememberMe"
             @change="emit('update:rememberMe', ($event.target as HTMLInputElement).checked)"
-            class="w-4 h-4 rounded border-slate-300 text-[#E30613] accent-[#E30613] focus:ring-[#E30613]/25 transition duration-150 ease-in-out cursor-pointer" 
+            class="w-4 h-4 rounded border-slate-300 text-[#C8102E] accent-[#C8102E] focus:ring-[#C8102E]/25 transition duration-150 ease-in-out cursor-pointer" 
             id="remember-me" 
             name="remember-me" 
             type="checkbox"
@@ -114,7 +114,7 @@ const emit = defineEmits<{
         <button 
           type="button" 
           @click="emit('forgotPassword')"
-          class="text-xs sm:text-sm font-semibold text-[#E30613] hover:text-[#C90510] hover:underline focus:outline-none shrink-0 cursor-pointer whitespace-nowrap"
+          class="text-xs sm:text-sm font-semibold text-[#C8102E] hover:text-[#C90510] hover:underline focus:outline-none shrink-0 cursor-pointer whitespace-nowrap"
         >
           Lupa password?
         </button>
@@ -124,7 +124,7 @@ const emit = defineEmits<{
       <div class="pt-2 w-full min-w-0">
         <button 
           :disabled="isSubmitting"
-          class="w-full h-11 sm:h-12 bg-[#E30613] hover:bg-[#C90510] active:bg-[#B0040E] text-white text-sm sm:text-base font-semibold rounded-lg flex items-center justify-center gap-2 shadow-xs hover:shadow transition-colors duration-150 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed" 
+          class="w-full h-11 sm:h-12 bg-[#C8102E] hover:bg-[#C90510] active:bg-[#B0040E] text-white text-sm sm:text-base font-semibold rounded-lg flex items-center justify-center gap-2 shadow-xs hover:shadow transition-colors duration-150 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed" 
           id="submit-button" 
           type="submit"
         >

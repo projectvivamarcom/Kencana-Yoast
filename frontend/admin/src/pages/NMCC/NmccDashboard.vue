@@ -143,7 +143,7 @@ onMounted(() => {
             >
               <span
                 class="w-2 h-2 rounded-full shrink-0 mt-1"
-                :class="alert.severity === 'danger' ? 'bg-[#E30613]' : 'bg-amber-500'"
+                :class="alert.severity === 'danger' ? 'bg-[#C8102E]' : 'bg-amber-500'"
               ></span>
               <div class="flex-1 min-w-0">
                 <div class="text-xs font-medium text-slate-900 dark:text-white truncate">{{ alert.title }}</div>
@@ -168,8 +168,8 @@ onMounted(() => {
                     <span class="text-xs font-normal text-slate-400">Unit</span>
                   </div>
                 </div>
-                <div class="w-9 h-9 rounded-md bg-slate-100 dark:bg-slate-800 flex items-center justify-center shrink-0">
-                  <i class="pi pi-layers text-[#E30613]" />
+                <div class="w-9 h-9 rounded-md bg-slate-100 dark:bg-slate-800 border border-slate-200/70 dark:border-slate-700/60 flex items-center justify-center shrink-0">
+                  <i class="pi pi-layers text-slate-600 dark:text-slate-300 text-sm" />
                 </div>
               </div>
               <div class="pt-2 border-t border-slate-100 dark:border-slate-800 text-[11px] text-slate-500 flex items-center gap-1.5 flex-wrap">
@@ -194,8 +194,8 @@ onMounted(() => {
                     <span class="text-xs font-normal text-slate-400">({{ dashboardData.coverage.covered_branches }}/{{ dashboardData.coverage.total_branches }})</span>
                   </div>
                 </div>
-                <div class="w-9 h-9 rounded-md bg-slate-100 dark:bg-slate-800 flex items-center justify-center shrink-0">
-                  <i class="pi pi-map-marker text-emerald-600" />
+                <div class="w-9 h-9 rounded-md bg-slate-100 dark:bg-slate-800 border border-slate-200/70 dark:border-slate-700/60 flex items-center justify-center shrink-0">
+                  <i class="pi pi-map-marker text-slate-600 dark:text-slate-300 text-sm" />
                 </div>
               </div>
               <div class="pt-2 border-t border-slate-100 dark:border-slate-800 text-[11px]">
@@ -218,8 +218,8 @@ onMounted(() => {
                     {{ formatRupiahShort(dashboardData.budget.actual) }}
                   </div>
                 </div>
-                <div class="w-9 h-9 rounded-md bg-slate-100 dark:bg-slate-800 flex items-center justify-center shrink-0">
-                  <i class="pi pi-wallet text-blue-600" />
+                <div class="w-9 h-9 rounded-md bg-slate-100 dark:bg-slate-800 border border-slate-200/70 dark:border-slate-700/60 flex items-center justify-center shrink-0">
+                  <i class="pi pi-wallet text-slate-600 dark:text-slate-300 text-sm" />
                 </div>
               </div>
               <div class="pt-2 border-t border-slate-100 dark:border-slate-800 text-[11px] text-slate-500 flex items-center gap-1.5">
@@ -242,8 +242,8 @@ onMounted(() => {
                     <span class="text-xs font-normal text-slate-400">TV</span>
                   </div>
                 </div>
-                <div class="w-9 h-9 rounded-md bg-slate-100 dark:bg-slate-800 flex items-center justify-center shrink-0">
-                  <i class="pi pi-shield text-amber-600" />
+                <div class="w-9 h-9 rounded-md bg-slate-100 dark:bg-slate-800 border border-slate-200/70 dark:border-slate-700/60 flex items-center justify-center shrink-0">
+                  <i class="pi pi-shield text-slate-600 dark:text-slate-300 text-sm" />
                 </div>
               </div>
               <div class="pt-2 border-t border-slate-100 dark:border-slate-800 text-[11px] text-slate-500 flex items-center gap-1.5">
@@ -294,10 +294,10 @@ onMounted(() => {
             <div>
               <span class="text-[11px] font-medium text-slate-500 uppercase tracking-wider block">Tingkat Komitmen Anggaran</span>
               <div class="flex items-baseline gap-2 mt-1 mb-2">
-                <span class="text-lg font-semibold tabular-nums" :class="dashboardData.budget.is_commitment_rate_warning ? 'text-[#E30613]' : 'text-slate-900 dark:text-white'">
+                <span class="text-lg font-semibold tabular-nums" :class="dashboardData.budget.is_commitment_rate_warning ? 'text-[#C8102E]' : 'text-slate-900 dark:text-white'">
                   {{ dashboardData.budget.commitment_rate }}%
                 </span>
-                <span class="text-xs" :class="dashboardData.budget.is_commitment_rate_warning ? 'text-[#E30613] font-medium' : 'text-slate-500'">
+                <span class="text-xs" :class="dashboardData.budget.is_commitment_rate_warning ? 'text-[#C8102E] font-medium' : 'text-slate-500'">
                   {{ dashboardData.budget.is_commitment_rate_warning ? 'Peringatan Overspend (>90%)' : 'Ambang Batas Normal' }}
                 </span>
               </div>

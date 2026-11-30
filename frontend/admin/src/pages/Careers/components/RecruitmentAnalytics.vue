@@ -156,7 +156,7 @@ const memberPct = computed(() => {
   <div class="space-y-6">
     
     <!-- ─── RECRUITMENT FUNNEL SECTION ─── -->
-    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-xs">
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg p-5 shadow-xs">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-slate-100 dark:border-slate-800 gap-2">
         <div>
           <h3 class="text-sm font-semibold text-slate-900 dark:text-white tracking-tight">Alur Seleksi &amp; Konversi Pelamar</h3>
@@ -173,7 +173,7 @@ const memberPct = computed(() => {
           <div 
             v-for="(stage, idx) in funnelStages" 
             :key="stage.id"
-            class="relative p-3.5 rounded-xl border border-slate-200/90 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-850 hover:bg-white dark:hover:bg-slate-800 hover:border-slate-300 dark:hover:border-slate-700 transition-all group"
+            class="relative p-3.5 rounded-lg border border-slate-200/90 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-850 hover:bg-white dark:hover:bg-slate-800 hover:border-slate-300 dark:hover:border-slate-700 transition-all group"
           >
             <!-- Step Number & Name -->
             <div class="flex items-center justify-between text-xs text-slate-500 mb-1.5">
@@ -187,7 +187,7 @@ const memberPct = computed(() => {
             </div>
 
             <!-- Candidate Count -->
-            <div class="text-xl font-bold text-slate-900 dark:text-white tracking-tight font-mono">
+            <div class="text-xl font-semibold text-slate-900 dark:text-white tracking-tight font-mono">
               {{ stage.count.toLocaleString('id-ID') }}
             </div>
 
@@ -211,9 +211,9 @@ const memberPct = computed(() => {
       <!-- Funnel Progress Summary Strip -->
       <div class="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-between text-xs text-slate-500 dark:text-slate-400 gap-2">
         <div class="flex items-center gap-4">
-          <span>Tingkat Konversi Penerimaan (Overall): <strong class="text-emerald-700 dark:text-emerald-400 font-mono font-bold">{{ totalApplicants > 0 ? ((appStats?.accepted || 0) / totalApplicants * 100).toFixed(1) : 0 }}%</strong></span>
+          <span>Tingkat Konversi Penerimaan (Overall): <strong class="text-emerald-700 dark:text-emerald-400 font-mono font-semibold">{{ totalApplicants > 0 ? ((appStats?.accepted || 0) / totalApplicants * 100).toFixed(1) : 0 }}%</strong></span>
           <span class="text-slate-300 dark:text-slate-600">•</span>
-          <span>Dalam Proses Seleksi: <strong class="text-slate-800 dark:text-slate-200 font-mono font-bold">{{ (appStats?.pending || 0) + (appStats?.reviewed || 0) + (appStats?.interview || 0) + (appStats?.offering || 0) }}</strong> kandidat</span>
+          <span>Dalam Proses Seleksi: <strong class="text-slate-800 dark:text-slate-200 font-mono font-semibold">{{ (appStats?.pending || 0) + (appStats?.reviewed || 0) + (appStats?.interview || 0) + (appStats?.offering || 0) }}</strong> kandidat</span>
         </div>
         <button 
           type="button" 
@@ -229,7 +229,7 @@ const memberPct = computed(() => {
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
       
       <!-- Box 1: Status Distribution (Multi-Segment Bar) -->
-      <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-xs flex flex-col justify-between">
+      <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg p-5 shadow-xs flex flex-col justify-between">
         <div>
           <div class="flex items-center justify-between mb-1">
             <h4 class="text-xs font-semibold text-slate-900 dark:text-white tracking-tight">Distribusi Status Pelamar</h4>
@@ -254,14 +254,14 @@ const memberPct = computed(() => {
             <div 
               v-for="st in statusDistribution" 
               :key="st.key"
-              class="p-2.5 rounded-xl border border-slate-100 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-850"
+              class="p-2.5 rounded-lg border border-slate-100 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-850"
             >
               <div class="flex items-center gap-1.5 mb-1">
                 <span class="w-2 h-2 rounded-full shrink-0" :class="st.color"></span>
                 <span class="text-[11px] font-medium text-slate-600 dark:text-slate-300 truncate">{{ st.label }}</span>
               </div>
               <div class="flex items-baseline justify-between mt-1">
-                <span class="text-sm font-bold font-mono text-slate-900 dark:text-white">{{ st.count }}</span>
+                <span class="text-sm font-semibold font-mono text-slate-900 dark:text-white">{{ st.count }}</span>
                 <span class="text-[10px] text-slate-400 font-mono">{{ st.pct }}%</span>
               </div>
             </div>
@@ -276,7 +276,7 @@ const memberPct = computed(() => {
       </div>
 
       <!-- Box 2: Department Activity Breakdown -->
-      <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-xs flex flex-col justify-between">
+      <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg p-5 shadow-xs flex flex-col justify-between">
         <div>
           <div class="flex items-center justify-between mb-1">
             <h4 class="text-xs font-semibold text-slate-900 dark:text-white tracking-tight">Aktivitas Departemen Rekrutmen</h4>
@@ -327,7 +327,7 @@ const memberPct = computed(() => {
     </div>
 
     <!-- ─── LOWONGAN DENGAN PELAMAR TERBANYAK ─── -->
-    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-xs">
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg p-5 shadow-xs">
       <div class="flex items-center justify-between mb-3">
         <div>
           <h4 class="text-xs font-semibold text-slate-900 dark:text-white tracking-tight">Posisi Lowongan Paling Diminati</h4>
@@ -346,7 +346,7 @@ const memberPct = computed(() => {
         <div 
           v-for="(job, i) in topJobs" 
           :key="job.id"
-          class="p-3 rounded-xl border border-slate-200/80 dark:border-slate-800 bg-slate-50/40 dark:bg-slate-850 hover:bg-white dark:hover:bg-slate-800 hover:border-slate-300 dark:hover:border-slate-700 transition-all flex flex-col justify-between"
+          class="p-3 rounded-lg border border-slate-200/80 dark:border-slate-800 bg-slate-50/40 dark:bg-slate-850 hover:bg-white dark:hover:bg-slate-800 hover:border-slate-300 dark:hover:border-slate-700 transition-all flex flex-col justify-between"
         >
           <div>
             <div class="flex items-center justify-between text-[10px] font-mono text-slate-400 mb-1">
@@ -368,7 +368,7 @@ const memberPct = computed(() => {
 
           <div class="mt-3 pt-2.5 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs">
             <span class="text-slate-400 text-[11px]">Pelamar:</span>
-            <span class="font-mono font-bold text-slate-900 dark:text-white">{{ job.applicants_count || 0 }}</span>
+            <span class="font-mono font-semibold text-slate-900 dark:text-white">{{ job.applicants_count || 0 }}</span>
           </div>
         </div>
       </div>

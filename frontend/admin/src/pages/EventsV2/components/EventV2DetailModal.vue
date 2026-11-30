@@ -144,12 +144,12 @@ function triggerStatus(status: EventStatusV2) {
       <div class="px-5 py-4 border-b border-[#E0E5EB] dark:border-slate-800 flex items-start justify-between gap-4 bg-[#F3F5F7] dark:bg-slate-900">
         <div class="min-w-0">
           <div class="flex flex-wrap items-center gap-2 mb-1">
-            <span class="text-xs font-mono font-bold text-[#203B5B] dark:text-slate-200">{{ event.code }}</span>
+            <span class="text-xs font-mono font-semibold text-[#203B5B] dark:text-slate-200">{{ event.code }}</span>
             <EventV2StatusBadge :status="event.status" />
             <CorpStatusBadge :label="`${event.area} · ${event.staffSlot}`" variant="navy" />
             <CorpStatusBadge :label="`${event.format} (KPI Tier ${event.effectiveKpiTier})`" variant="neutral" />
           </div>
-          <h2 class="text-base font-bold text-[#263445] dark:text-white truncate">{{ event.name }}</h2>
+          <h2 class="text-base font-semibold text-[#263445] dark:text-white truncate">{{ event.name }}</h2>
           <p class="text-xs text-[#64748B] mt-0.5">
             {{ event.branchName }} ({{ event.cluster }}) · {{ event.date }} ({{ event.timeRange }}) · {{ event.location }}
           </p>
@@ -192,7 +192,7 @@ function triggerStatus(status: EventStatusV2) {
 
           <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div class="p-4 rounded-md border border-[#E0E5EB] dark:border-slate-800 space-y-2">
-              <h3 class="font-bold text-sm text-[#263445] dark:text-white mb-2">Informasi Pengajuan</h3>
+              <h3 class="font-semibold text-sm text-[#263445] dark:text-white mb-2">Informasi Pengajuan</h3>
               <div class="flex justify-between gap-2"><span class="text-[#64748B]">Jenis Event:</span><span class="font-semibold">{{ event.eventType }}</span></div>
               <div class="flex justify-between gap-2"><span class="text-[#64748B]">Format &amp; Tier:</span><span class="font-semibold">{{ event.format }} · Tier {{ event.branchTier }} (KPI Tier {{ event.effectiveKpiTier }})</span></div>
               <div class="flex justify-between gap-2"><span class="text-[#64748B]">PIC Event:</span><span class="font-semibold">{{ event.picName }}</span></div>
@@ -205,7 +205,7 @@ function triggerStatus(status: EventStatusV2) {
             </div>
 
             <div class="p-4 rounded-md border border-[#E0E5EB] dark:border-slate-800 space-y-3">
-              <h3 class="font-bold text-sm text-[#263445] dark:text-white">Aksi Workflow &amp; Approval</h3>
+              <h3 class="font-semibold text-sm text-[#263445] dark:text-white">Aksi Workflow &amp; Approval</h3>
               <textarea v-model="actionNote" rows="2" placeholder="Catatan / alasan (wajib untuk Rejected atau Cancelled)..." class="corp-input"></textarea>
               <div class="flex flex-wrap gap-2">
                 <button v-if="event.status === 'Draft' || event.status === 'Revision Required'" @click="triggerStatus('Submitted')" class="corp-btn-navy">Kirim (Submitted)</button>
@@ -230,7 +230,7 @@ function triggerStatus(status: EventStatusV2) {
           </div>
 
           <div class="p-4 rounded-md border border-[#E0E5EB] dark:border-slate-800">
-            <h3 class="font-bold text-sm text-[#263445] dark:text-white mb-3 flex items-center gap-1.5">
+            <h3 class="font-semibold text-sm text-[#263445] dark:text-white mb-3 flex items-center gap-1.5">
               <Clock class="w-4 h-4 text-[#64748B]" /> Histori Perubahan Status
             </h3>
             <div class="space-y-2">
@@ -352,7 +352,7 @@ function triggerStatus(status: EventStatusV2) {
           </div>
 
           <div class="p-4 rounded-md border border-[#E0E5EB] dark:border-slate-800 space-y-1.5">
-            <h3 class="font-bold text-sm mb-1">Ringkasan Laporan Pasca-Event (Batas 2 Hari Kerja)</h3>
+            <h3 class="font-semibold text-sm mb-1">Ringkasan Laporan Pasca-Event (Batas 2 Hari Kerja)</h3>
             <p><strong class="text-[#64748B]">Ringkasan:</strong> {{ event.execution.summary || 'Belum diisi' }}</p>
             <p><strong class="text-[#64748B]">Kendala:</strong> {{ event.execution.obstacles || '-' }}</p>
             <p><strong class="text-[#64748B]">Rekomendasi:</strong> {{ event.execution.recommendations || '-' }}</p>

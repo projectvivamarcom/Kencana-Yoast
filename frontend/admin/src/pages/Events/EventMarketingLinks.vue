@@ -199,7 +199,7 @@ onMounted(() => {
         <Check v-if="alertMessage.type === 'success'" class="w-4 h-4 text-emerald-600 shrink-0" />
         <span>{{ alertMessage.text }}</span>
       </div>
-      <button @click="alertMessage = null" class="text-[#64748B] hover:text-[#263445] font-bold ml-3 cursor-pointer">×</button>
+      <button @click="alertMessage = null" class="text-[#64748B] hover:text-[#263445] font-semibold ml-3 cursor-pointer">×</button>
     </div>
 
     <!-- Guidelines Strip -->
@@ -229,7 +229,7 @@ onMounted(() => {
           <tbody class="divide-y divide-[#E0E5EB] dark:divide-slate-800">
             <tr v-for="evt in events" :key="evt.id" class="hover:bg-[#F3F5F7]/70 dark:hover:bg-slate-800/40 transition-colors">
               <td class="p-3.5">
-                <span class="font-bold font-mono text-[#203B5B] dark:text-slate-200">{{ evt.code }}</span>
+                <span class="font-semibold font-mono text-[#203B5B] dark:text-slate-200">{{ evt.code }}</span>
                 <div class="font-medium text-[#263445] dark:text-slate-300 truncate max-w-xs mt-0.5">{{ evt.name }}</div>
               </td>
 
@@ -287,7 +287,7 @@ onMounted(() => {
       <div class="corp-modal-panel w-full max-w-sm p-5 text-center space-y-4">
         <div>
           <span class="text-[11px] font-semibold uppercase tracking-wider text-[#64748B]">QR Code Survei Peserta</span>
-          <h2 class="text-sm font-bold text-[#263445] dark:text-white mt-0.5 font-mono">{{ previewQrEvent.code }}</h2>
+          <h2 class="text-sm font-semibold text-[#263445] dark:text-white mt-0.5 font-mono">{{ previewQrEvent.code }}</h2>
           <p class="text-xs text-[#64748B] truncate mt-0.5">{{ previewQrEvent.name }}</p>
         </div>
 

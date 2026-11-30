@@ -46,13 +46,13 @@ const handleSave = () => {
   >
     <!-- Modal Card -->
     <div 
-      class="bg-white dark:bg-slate-900 rounded-xl border border-gray-300 dark:border-slate-800 shadow-2xl w-full max-w-2xl overflow-hidden animate-scaleIn"
+      class="bg-white dark:bg-slate-900 rounded-lg border border-gray-300 dark:border-slate-800 shadow-2xl w-full max-w-2xl overflow-hidden animate-scaleIn"
       @click.stop
     >
       <!-- Modal Header -->
       <div class="px-5 py-3.5 bg-gray-50 dark:bg-slate-800/80 border-b border-gray-200 dark:border-slate-800 flex items-center justify-between">
         <div class="flex items-center space-x-2">
-          <span class="font-bold text-sm text-gray-800 dark:text-slate-100">Quick Edit</span>
+          <span class="font-semibold text-sm text-gray-800 dark:text-slate-100">Quick Edit</span>
           <span class="text-xs text-gray-500 dark:text-slate-400 font-mono">#{{ form.id }}</span>
         </div>
         <button 
@@ -91,7 +91,7 @@ const handleSave = () => {
         </div>
 
         <!-- SEO Metadata Section -->
-        <div class="p-3.5 bg-blue-50/50 dark:bg-blue-950/30 border border-blue-100 dark:border-blue-900/50 rounded-xl space-y-3">
+        <div class="p-3.5 bg-blue-50/50 dark:bg-blue-950/30 border border-blue-100 dark:border-blue-900/50 rounded-lg space-y-3">
           <div class="flex items-center space-x-1.5 text-[#2271b1] dark:text-blue-400 font-semibold text-xs">
             <Sparkles class="w-3.5 h-3.5" />
             <span>Kencana SEO Settings</span>

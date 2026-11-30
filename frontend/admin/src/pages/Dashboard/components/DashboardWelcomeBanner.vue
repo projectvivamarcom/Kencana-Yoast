@@ -28,7 +28,7 @@ const router = useRouter()
             <span class="text-xs text-slate-500 dark:text-slate-400 truncate">{{ user?.email }}</span>
           </div>
 
-          <h2 class="text-lg font-bold text-slate-900 dark:text-white tracking-tight m-0">
+          <h2 class="text-lg font-semibold text-slate-900 dark:text-white tracking-tight m-0">
             {{ user?.name || 'Administrator' }}
           </h2>
 

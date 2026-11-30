@@ -190,7 +190,7 @@ const openSurveyModal = (post: Post) => {
 </script>
 
 <template>
-  <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl shadow-xs overflow-hidden w-full">
+  <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg shadow-xs overflow-hidden w-full">
     <!-- Top Table Control Bar -->
     <div class="px-4 py-3 bg-slate-50/80 dark:bg-slate-800/60 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3 text-xs select-none">
       <!-- Left: View Mode Toggle (3 Pilihan Tampilan) -->
@@ -303,7 +303,7 @@ const openSurveyModal = (post: Post) => {
               <div class="inline-flex items-center justify-center gap-1">
                 <span>Views</span>
                 <Eye class="w-3.5 h-3.5 text-blue-600 group-hover/viewhdr:scale-110 transition-transform" />
-                <span v-if="postStore.filters.sortBy === 'views'" class="text-[11px] text-blue-600 font-bold">
+                <span v-if="postStore.filters.sortBy === 'views'" class="text-[11px] text-blue-600 font-semibold">
                   {{ postStore.filters.sortOrder === 'desc' ? '▼' : '▲' }}
                 </span>
                 <ArrowUpDown v-else class="w-3 h-3 text-slate-400 opacity-60 group-hover/viewhdr:opacity-100" />
@@ -591,7 +591,7 @@ const openSurveyModal = (post: Post) => {
                     <ScoreBadge :score="post.seoScore" type="seo" size="sm" class="cursor-pointer" />
                     <!-- Floating SEO Tooltip -->
                     <div class="hidden group-hover/seo:block absolute z-30 bottom-full left-1/2 -translate-x-1/2 mb-2 w-64 p-2.5 bg-slate-900/95 text-white text-[11px] rounded-lg shadow-xl backdrop-blur-xs text-left pointer-events-none transition-all">
-                      <div class="font-bold text-emerald-400 mb-1 flex items-center justify-between border-b border-slate-800 pb-1">
+                      <div class="font-semibold text-emerald-400 mb-1 flex items-center justify-between border-b border-slate-800 pb-1">
                         <span>Skor SEO</span>
                         <span>{{ post.seoScore !== null && post.seoScore !== undefined ? post.seoScore : 'N/A' }}/100</span>
                       </div>
@@ -615,7 +615,7 @@ const openSurveyModal = (post: Post) => {
                     <!-- Readability Tooltip -->
                     <div class="hidden group-hover/read:block absolute z-30 bottom-full left-1/2 -translate-x-1/2 mb-2 w-48 p-2 bg-slate-900/95 text-white text-[11px] rounded-lg shadow-xl text-center pointer-events-none">
                       <span class="text-slate-300">Keterbacaan: </span>
-                      <span class="font-bold text-white">{{ post.readabilityScore || 0 }}/100</span>
+                      <span class="font-semibold text-white">{{ post.readabilityScore || 0 }}/100</span>
                       <div class="absolute top-full left-1/2 -translate-x-1/2 border-4 border-transparent border-t-slate-900/95"></div>
                     </div>
                   </div>
@@ -718,7 +718,7 @@ const openSurveyModal = (post: Post) => {
                 <div class="bg-white dark:bg-slate-800 rounded-lg border border-slate-200 dark:border-slate-700 p-3 shadow-2xs grid grid-cols-1 md:grid-cols-12 gap-3 text-xs">
                   <!-- Left: Google Search Snippet Preview (7 cols) -->
                   <div class="md:col-span-7 space-y-1">
-                    <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400 flex items-center gap-1.5">
+                    <div class="text-[10px] font-semibold uppercase tracking-wider text-slate-400 flex items-center gap-1.5">
                       <Sparkles class="w-3 h-3 text-blue-500" />
                       <span>Pratinjau Google Search</span>
                     </div>
@@ -811,9 +811,9 @@ const openSurveyModal = (post: Post) => {
 
         <div class="flex items-center space-x-1 px-2 font-medium">
           <span class="text-slate-500">Hal</span>
-          <span class="font-bold text-slate-800 dark:text-slate-100">{{ postStore.filters.page }}</span>
+          <span class="font-semibold text-slate-800 dark:text-slate-100">{{ postStore.filters.page }}</span>
           <span class="text-slate-400">/</span>
-          <span class="font-bold text-slate-800 dark:text-slate-100">{{ postStore.totalPages }}</span>
+          <span class="font-semibold text-slate-800 dark:text-slate-100">{{ postStore.totalPages }}</span>
         </div>
 
         <button 

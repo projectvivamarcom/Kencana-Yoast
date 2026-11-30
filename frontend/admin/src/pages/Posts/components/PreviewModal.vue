@@ -72,7 +72,7 @@ const formattedContent = computed(() => {
         </div>
 
         <!-- Title -->
-        <h1 class="text-2xl sm:text-3xl font-extrabold text-gray-900 dark:text-white leading-[1.25] font-sans tracking-normal">
+        <h1 class="text-2xl sm:text-3xl font-semibold text-gray-900 dark:text-white leading-[1.25] font-sans tracking-normal">
           {{ title || 'Untitled Post' }}
         </h1>
 

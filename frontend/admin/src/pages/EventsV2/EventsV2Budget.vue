@@ -91,7 +91,7 @@ function openDetail(evt: EventV2) {
 
     <div class="corp-surface overflow-hidden">
       <div class="corp-panel-header">
-        <h2 class="text-sm font-bold text-[#263445] dark:text-white">Kontrol Anggaran per Event</h2>
+        <h2 class="text-sm font-semibold text-[#263445] dark:text-white">Kontrol Anggaran per Event</h2>
         <span class="text-[11px] text-[#64748B]">Klik baris untuk melihat rincian 8 kategori biaya</span>
       </div>
       <div class="overflow-x-auto">

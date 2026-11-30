@@ -235,68 +235,68 @@ const roleTagSeverity = computed<'secondary' | 'info' | 'success' | 'warn' | 'co
 <template>
   <div class="space-y-5">
     <!-- Enterprise Page Header -->
-    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 pb-4 border-b border-slate-200 dark:border-slate-800">
-      <div class="space-y-1">
-        <Breadcrumb :home="breadcrumbHome" :model="breadcrumbItems" class="!bg-transparent !p-0 !text-xs" />
-        <div class="flex items-center gap-2.5 flex-wrap pt-1">
-          <h1 class="text-2xl font-semibold text-slate-900 dark:text-white tracking-tight m-0">
-            {{ authStore.isHR ? 'Dashboard Rekrutmen & Karir' : authStore.isTelemarketing ? 'Dashboard Telemarketing & Estimasi' : 'Dashboard Overview' }}
-          </h1>
-          <Tag
-            :value="authStore.user?.role_label || authStore.role"
-            :severity="roleTagSeverity"
-            icon="pi pi-shield"
-            class="!text-[11px]"
+    <div class="flex flex-col gap-3 pb-4 border-b border-slate-200 dark:border-slate-800">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+        <div class="space-y-1">
+          <Breadcrumb :home="breadcrumbHome" :model="breadcrumbItems" class="!bg-transparent !p-0 !text-xs" />
+          <div class="flex items-center gap-2.5 flex-wrap pt-0.5">
+            <h1 class="text-2xl font-semibold text-slate-900 dark:text-white tracking-tight m-0">
+              {{ authStore.isHR ? 'Dashboard Rekrutmen & Karir' : authStore.isTelemarketing ? 'Dashboard Telemarketing & Estimasi' : 'Dashboard Overview' }}
+            </h1>
+            <Tag
+              :value="authStore.user?.role_label || authStore.role"
+              severity="secondary"
+              icon="pi pi-shield"
+              class="!text-[11px]"
+            />
+          </div>
+          <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 m-0">
+            {{ authStore.isHR
+              ? 'Ringkasan lowongan karir, seleksi kandidat pelamar, dan metrik rekrutmen PT Kencana Maju Bersama.'
+              : authStore.isTelemarketing
+                ? 'Pemantauan follow-up leads kalkulator proyek, eskalasi sales, dan realisasi Surat Pesanan (SP).'
+                : 'Ringkasan operasional katalog produk SNI, artikel edukasi, SEO, rekrutmen, dan leads proyek Kencana.' }}
+          </p>
+        </div>
+
+        <!-- Header Controls -->
+        <div class="flex items-center flex-wrap gap-2 shrink-0">
+          <Button
+            :label="isLoadingStats ? 'Memuat...' : 'Segarkan Data'"
+            icon="pi pi-refresh"
+            :loading="isLoadingStats"
+            severity="secondary"
+            outlined
+            size="small"
+            @click="loadStats"
+          />
+          <Button
+            :label="isExporting ? 'Menyiapkan...' : 'Ekspor Excel'"
+            icon="pi pi-file-excel"
+            :loading="isExporting"
+            :disabled="isLoadingStats"
+            severity="contrast"
+            size="small"
+            @click="showExportModal = true"
           />
         </div>
-        <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 m-0">
-          {{ authStore.isHR
-            ? 'Ringkasan lowongan karir, seleksi kandidat pelamar, dan metrik rekrutmen PT Kencana Maju Bersama.'
-            : authStore.isTelemarketing
-              ? 'Pemantauan follow-up leads kalkulator proyek, eskalasi sales, dan realisasi Surat Pesanan (SP).'
-              : 'Ringkasan operasional katalog produk SNI, artikel edukasi, SEO, rekrutmen, dan leads proyek Kencana.' }}
-        </p>
       </div>
 
-      <!-- Header Controls -->
-      <div class="flex items-center flex-wrap gap-2 shrink-0">
+      <!-- Borderless Quick Launch Inline Strip -->
+      <div v-if="quickActions.length > 0" class="flex items-center gap-1.5 flex-wrap pt-1">
+        <span class="text-[11px] font-medium text-slate-400 mr-1">Akses Cepat:</span>
         <Button
-          :label="isLoadingStats ? 'Memuat...' : 'Segarkan Data'"
-          icon="pi pi-refresh"
-          :loading="isLoadingStats"
+          v-for="action in quickActions"
+          :key="action.to"
+          :label="action.label"
+          :icon="action.icon"
           severity="secondary"
-          outlined
+          text
           size="small"
-          @click="loadStats"
-        />
-        <Button
-          :label="isExporting ? 'Menyiapkan...' : 'Ekspor Excel'"
-          icon="pi pi-file-excel"
-          :loading="isExporting"
-          :disabled="isLoadingStats"
-          severity="contrast"
-          size="small"
-          @click="showExportModal = true"
+          class="!py-1 !px-2.5 !text-xs"
+          @click="router.push(action.to)"
         />
       </div>
-    </div>
-
-    <!-- Compact Quick Navigation Toolbar -->
-    <div
-      v-if="quickActions.length > 0"
-      class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg px-3.5 py-2.5 flex items-center gap-2 flex-wrap"
-    >
-      <span class="text-xs font-medium text-slate-500 dark:text-slate-400 mr-1">Akses Cepat:</span>
-      <Button
-        v-for="action in quickActions"
-        :key="action.to"
-        :label="action.label"
-        :icon="action.icon"
-        severity="secondary"
-        outlined
-        size="small"
-        @click="router.push(action.to)"
-      />
     </div>
 
     <!-- Export Notification Banner -->
@@ -331,7 +331,7 @@ const roleTagSeverity = computed<'secondary' | 'info' | 'success' | 'warn' | 'co
           >
             <i :class="tab.icon" class="text-xs" />
             <span>{{ tab.label }}</span>
-            <Badge :value="tab.badge" :severity="tab.severity" />
+            <Badge :value="tab.badge" severity="secondary" />
           </Tab>
         </TabList>
 

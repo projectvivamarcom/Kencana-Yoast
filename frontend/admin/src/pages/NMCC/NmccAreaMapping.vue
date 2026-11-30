@@ -234,27 +234,27 @@ onMounted(() => {
     <!-- 4 KPI Metric Cards Grid -->
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
       <!-- Strong Coverage -->
-      <div class="p-5 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs flex items-center space-x-4">
-        <div class="w-12 h-12 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
+      <div class="p-5 bg-white dark:bg-slate-900 rounded-lg border border-slate-200/90 dark:border-slate-800 shadow-xs flex items-center space-x-4">
+        <div class="w-12 h-12 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
           <CheckCircle2 class="w-6 h-6" />
         </div>
         <div>
           <div class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Strong Coverage</div>
-          <div class="text-2xl font-extrabold text-slate-900 dark:text-white mt-0.5">
-            {{ summary?.status_breakdown?.strong || 0 }} <span class="text-xs font-normal text-emerald-600 font-bold">Cabang</span>
+          <div class="text-2xl font-semibold text-slate-900 dark:text-white mt-0.5">
+            {{ summary?.status_breakdown?.strong || 0 }} <span class="text-xs font-normal text-emerald-600 font-semibold">Cabang</span>
           </div>
           <div class="text-[11px] text-slate-500 mt-1">&ge; 5 Media marketing aktif</div>
         </div>
       </div>
 
       <!-- Medium Coverage -->
-      <div class="p-5 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs flex items-center space-x-4">
-        <div class="w-12 h-12 rounded-xl bg-blue-50 dark:bg-blue-950/40 text-blue-600 dark:text-blue-400 flex items-center justify-center shrink-0">
+      <div class="p-5 bg-white dark:bg-slate-900 rounded-lg border border-slate-200/90 dark:border-slate-800 shadow-xs flex items-center space-x-4">
+        <div class="w-12 h-12 rounded-lg bg-blue-50 dark:bg-blue-950/40 text-blue-600 dark:text-blue-400 flex items-center justify-center shrink-0">
           <Building2 class="w-6 h-6" />
         </div>
         <div>
           <div class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Medium Coverage</div>
-          <div class="text-2xl font-extrabold text-slate-900 dark:text-white mt-0.5">
+          <div class="text-2xl font-semibold text-slate-900 dark:text-white mt-0.5">
             {{ summary?.status_breakdown?.medium || 0 }} <span class="text-xs font-normal text-slate-400">Cabang</span>
           </div>
           <div class="text-[11px] text-slate-500 mt-1">2 - 4 Media marketing aktif</div>
@@ -262,28 +262,28 @@ onMounted(() => {
       </div>
 
       <!-- Low Coverage -->
-      <div class="p-5 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs flex items-center space-x-4">
-        <div class="w-12 h-12 rounded-xl bg-amber-50 dark:bg-amber-950/40 text-amber-600 dark:text-amber-400 flex items-center justify-center shrink-0">
+      <div class="p-5 bg-white dark:bg-slate-900 rounded-lg border border-slate-200/90 dark:border-slate-800 shadow-xs flex items-center space-x-4">
+        <div class="w-12 h-12 rounded-lg bg-amber-50 dark:bg-amber-950/40 text-amber-600 dark:text-amber-400 flex items-center justify-center shrink-0">
           <AlertTriangle class="w-6 h-6" />
         </div>
         <div>
           <div class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Low Coverage</div>
-          <div class="text-2xl font-extrabold text-slate-900 dark:text-white mt-0.5">
-            {{ summary?.status_breakdown?.low || 0 }} <span class="text-xs font-normal text-amber-600 font-bold">Cabang</span>
+          <div class="text-2xl font-semibold text-slate-900 dark:text-white mt-0.5">
+            {{ summary?.status_breakdown?.low || 0 }} <span class="text-xs font-normal text-amber-600 font-semibold">Cabang</span>
           </div>
           <div class="text-[11px] text-slate-500 mt-1">Hanya 1 media marketing</div>
         </div>
       </div>
 
       <!-- No Coverage (Gap Kritis) -->
-      <div class="p-5 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs flex items-center space-x-4">
-        <div class="w-12 h-12 rounded-xl bg-red-50 dark:bg-red-950/40 text-red-600 dark:text-red-400 flex items-center justify-center shrink-0">
+      <div class="p-5 bg-white dark:bg-slate-900 rounded-lg border border-slate-200/90 dark:border-slate-800 shadow-xs flex items-center space-x-4">
+        <div class="w-12 h-12 rounded-lg bg-red-50 dark:bg-red-950/40 text-red-600 dark:text-red-400 flex items-center justify-center shrink-0">
           <MapPin class="w-6 h-6" />
         </div>
         <div>
           <div class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">No Coverage (Gap)</div>
-          <div class="text-2xl font-extrabold text-red-600 dark:text-red-400 mt-0.5">
-            {{ summary?.status_breakdown?.no_coverage || 0 }} <span class="text-xs font-normal text-red-600 font-bold">Cabang</span>
+          <div class="text-2xl font-semibold text-red-600 dark:text-red-400 mt-0.5">
+            {{ summary?.status_breakdown?.no_coverage || 0 }} <span class="text-xs font-normal text-red-600 font-semibold">Cabang</span>
           </div>
           <div class="text-[11px] text-slate-500 mt-1">Belum ada media marketing</div>
         </div>
@@ -291,7 +291,7 @@ onMounted(() => {
     </div>
 
     <!-- Filter & Toolbar Bar -->
-    <div class="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs space-y-3">
+    <div class="bg-white dark:bg-slate-900 p-4 rounded-lg border border-slate-200/90 dark:border-slate-800 shadow-xs space-y-3">
       <div class="flex flex-col sm:flex-row items-center justify-between gap-3">
         <!-- Search Input -->
         <div class="relative w-full sm:w-80">
@@ -301,11 +301,11 @@ onMounted(() => {
             @input="renderMarkers"
             type="text"
             placeholder="Cari cabang, kota, coverage..."
-            class="w-full pl-9 pr-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800 focus:bg-white dark:focus:bg-slate-850 focus:border-red-500 outline-hidden text-xs text-slate-800 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500"
+            class="w-full pl-9 pr-3.5 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800 focus:bg-white dark:focus:bg-slate-850 focus:border-red-500 outline-hidden text-xs text-slate-800 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500"
           />
         </div>
 
-        <div class="flex items-center gap-2 text-xs text-slate-600 dark:text-slate-300 bg-slate-50 dark:bg-slate-800 px-3.5 py-1.5 rounded-xl border border-slate-200/70 dark:border-slate-700">
+        <div class="flex items-center gap-2 text-xs text-slate-600 dark:text-slate-300 bg-slate-50 dark:bg-slate-800 px-3.5 py-1.5 rounded-lg border border-slate-200/70 dark:border-slate-700">
           <div class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></div>
           <span class="font-semibold text-slate-700 dark:text-slate-200">Terintegrasi Real-Time dengan Jaringan Cabang ({{ branches.length || 65 }})</span>
         </div>
@@ -346,8 +346,8 @@ onMounted(() => {
     <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
 
       <!-- PETA INTERAKTIF LEAFLET (2 KOLOM) -->
-      <div class="lg:col-span-2 bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200/90 dark:border-slate-800 shadow-xs relative">
-        <div ref="mapContainer" class="w-full h-[620px] rounded-xl overflow-hidden z-10 border border-slate-100 dark:border-slate-850"></div>
+      <div class="lg:col-span-2 bg-white dark:bg-slate-900 rounded-lg p-4 border border-slate-200/90 dark:border-slate-800 shadow-xs relative">
+        <div ref="mapContainer" class="w-full h-[620px] rounded-lg overflow-hidden z-10 border border-slate-100 dark:border-slate-850"></div>
       </div>
 
       <!-- DAFTAR CABANG & DETAIL COVERAGE (1 KOLOM) -->
@@ -361,7 +361,7 @@ onMounted(() => {
             @input="renderMarkers"
             type="text"
             placeholder="Cari nama cabang atau kota..."
-            class="w-full pl-8 pr-3 py-2 text-xs bg-white dark:bg-slate-900 rounded-lg border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white focus:outline-none focus:ring-1 focus:ring-[#E30613]"
+            class="w-full pl-8 pr-3 py-2 text-xs bg-white dark:bg-slate-900 rounded-lg border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white focus:outline-none focus:ring-1 focus:ring-[#C8102E]"
           />
         </div>
 
@@ -370,7 +370,7 @@ onMounted(() => {
           <div class="flex items-start justify-between">
             <div>
               <span class="text-[10px] font-semibold uppercase tracking-wider text-slate-400">Cabang Terpilih</span>
-              <h3 class="text-sm font-bold text-slate-900 dark:text-slate-100">{{ selectedBranch.name }}</h3>
+              <h3 class="text-sm font-semibold text-slate-900 dark:text-slate-100">{{ selectedBranch.name }}</h3>
               <p class="text-xs text-slate-500">{{ selectedBranch.city }}, {{ selectedBranch.province }} &bull; {{ selectedBranch.code }}</p>
             </div>
             <button @click="selectedBranch = null" class="text-slate-400 hover:text-slate-600 cursor-pointer">
@@ -382,15 +382,15 @@ onMounted(() => {
           <div class="grid grid-cols-3 gap-2 text-center text-xs">
             <div class="p-2 rounded-lg bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
               <span class="text-[10px] text-slate-400 block font-semibold">OOH</span>
-              <span class="text-sm font-bold text-slate-900 dark:text-white tabular-nums">{{ selectedBranch.media_counts.ooh }}</span>
+              <span class="text-sm font-semibold text-slate-900 dark:text-white tabular-nums">{{ selectedBranch.media_counts.ooh }}</span>
             </div>
             <div class="p-2 rounded-lg bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
               <span class="text-[10px] text-slate-400 block font-semibold">PNT</span>
-              <span class="text-sm font-bold text-slate-900 dark:text-white tabular-nums">{{ selectedBranch.media_counts.pnt }}</span>
+              <span class="text-sm font-semibold text-slate-900 dark:text-white tabular-nums">{{ selectedBranch.media_counts.pnt }}</span>
             </div>
             <div class="p-2 rounded-lg bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
               <span class="text-[10px] text-slate-400 block font-semibold">Broadcast</span>
-              <span class="text-sm font-bold text-slate-900 dark:text-white tabular-nums">{{ selectedBranch.media_counts.tv + selectedBranch.media_counts.radio }}</span>
+              <span class="text-sm font-semibold text-slate-900 dark:text-white tabular-nums">{{ selectedBranch.media_counts.tv + selectedBranch.media_counts.radio }}</span>
             </div>
           </div>
 
@@ -400,7 +400,7 @@ onMounted(() => {
               <span class="text-xs font-semibold text-slate-700 dark:text-slate-300">Wilayah Coverage:</span>
               <button
                 @click="openCoverageModal(selectedBranch)"
-                class="text-[11px] font-semibold text-[#E30613] hover:underline flex items-center cursor-pointer"
+                class="text-[11px] font-semibold text-[#C8102E] hover:underline flex items-center cursor-pointer"
               >
                 <Plus class="w-3 h-3 mr-0.5" />
                 <span>Tambah Wilayah</span>
@@ -441,7 +441,7 @@ onMounted(() => {
             @click="zoomToBranch(b)"
             class="p-2.5 rounded-lg border transition cursor-pointer flex items-center justify-between"
             :class="selectedBranch?.branch_id === b.branch_id
-              ? 'bg-red-50 dark:bg-red-950/40 border-[#E30613]/50'
+              ? 'bg-red-50 dark:bg-red-950/40 border-[#C8102E]/50'
               : 'hover:bg-slate-50 dark:hover:bg-slate-800/50 border-slate-100 dark:border-slate-800'"
           >
             <div class="min-w-0 pr-2">
@@ -469,7 +469,7 @@ onMounted(() => {
         <div class="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800">
           <div>
             <span class="text-[11px] font-semibold text-slate-500 uppercase tracking-wider">Coverage Area</span>
-            <h3 class="text-sm font-bold text-slate-900 dark:text-slate-100">{{ targetBranch.name }}</h3>
+            <h3 class="text-sm font-semibold text-slate-900 dark:text-slate-100">{{ targetBranch.name }}</h3>
           </div>
           <button @click="showCoverageModal = false" class="text-slate-400 hover:text-slate-600 cursor-pointer">
             <X class="w-4 h-4" />
@@ -484,7 +484,7 @@ onMounted(() => {
               type="text"
               required
               placeholder="Contoh: Kab. Sidoarjo, Kota Batu, dll."
-              class="w-full px-3 py-2 text-xs bg-slate-50 dark:bg-slate-800 rounded-lg border border-slate-300 dark:border-slate-700 focus:outline-none focus:ring-1 focus:ring-[#E30613]"
+              class="w-full px-3 py-2 text-xs bg-slate-50 dark:bg-slate-800 rounded-lg border border-slate-300 dark:border-slate-700 focus:outline-none focus:ring-1 focus:ring-[#C8102E]"
             />
           </div>
 
@@ -511,7 +511,7 @@ onMounted(() => {
             <button
               type="submit"
               :disabled="savingArea || !newAreaName.trim()"
-              class="px-4 py-1.5 rounded-lg text-xs font-medium bg-[#E30613] hover:bg-red-700 text-white shadow-2xs transition disabled:opacity-50 cursor-pointer"
+              class="px-4 py-1.5 rounded-lg text-xs font-medium bg-[#C8102E] hover:bg-red-700 text-white shadow-2xs transition disabled:opacity-50 cursor-pointer"
             >
               {{ savingArea ? 'Menyimpan...' : 'Tambah Wilayah' }}
             </button>

@@ -185,18 +185,18 @@ async function submitRequest() {
     class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs"
   >
     <div
-      class="bg-white dark:bg-slate-900 w-full max-w-3xl rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden flex flex-col max-h-[92vh] animate-in fade-in duration-200"
+      class="bg-white dark:bg-slate-900 w-full max-w-3xl rounded-lg border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden flex flex-col max-h-[92vh] animate-in fade-in duration-200"
     >
       <!-- Header Modal -->
       <div class="px-6 py-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between bg-gradient-to-r from-red-50/50 via-white to-white dark:from-red-950/20 dark:via-slate-900 dark:to-slate-900">
         <div class="flex items-center space-x-3">
-          <div class="p-2.5 rounded-xl bg-[#E30613]/10 text-[#E30613]">
+          <div class="p-2.5 rounded-lg bg-[#C8102E]/10 text-[#C8102E]">
             <Share2 class="w-5 h-5" />
           </div>
           <div>
-            <h2 class="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
+            <h2 class="text-sm font-semibold text-slate-900 dark:text-white flex items-center gap-2">
               <span>Request Desain &amp; Publikasi Sosmed</span>
-              <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-red-100 dark:bg-red-950/60 text-[#E30613]">
+              <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-red-100 dark:bg-red-950/60 text-[#C8102E]">
                 Ke Tim Medsos
               </span>
             </h2>
@@ -208,7 +208,7 @@ async function submitRequest() {
 
         <button
           @click="emit('close')"
-          class="p-2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-300 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+          class="p-2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-300 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
         >
           <X class="w-5 h-5" />
         </button>
@@ -219,17 +219,17 @@ async function submitRequest() {
         <!-- Error Notice -->
         <div
           v-if="errorMessage"
-          class="p-3 rounded-xl bg-rose-50 text-rose-700 border border-rose-200 flex items-center gap-2"
+          class="p-3 rounded-lg bg-rose-50 text-rose-700 border border-rose-200 flex items-center gap-2"
         >
           <AlertCircle class="w-4 h-4 shrink-0" />
           <span>{{ errorMessage }}</span>
         </div>
 
         <!-- Target Job Overview Card -->
-        <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700 flex flex-col md:flex-row md:items-center justify-between gap-3">
+        <div class="p-4 rounded-lg bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700 flex flex-col md:flex-row md:items-center justify-between gap-3">
           <div>
-            <span class="text-[10px] uppercase font-bold text-slate-400 tracking-wider">Sumber Lowongan:</span>
-            <h3 class="text-sm font-bold text-slate-900 dark:text-white mt-0.5">
+            <span class="text-[10px] uppercase font-semibold text-slate-400 tracking-wider">Sumber Lowongan:</span>
+            <h3 class="text-sm font-semibold text-slate-900 dark:text-white mt-0.5">
               {{ job.title }}
             </h3>
             <p class="text-[11px] text-slate-500 dark:text-slate-400">
@@ -237,7 +237,7 @@ async function submitRequest() {
             </p>
           </div>
           <div class="text-left md:text-right">
-            <span class="text-[10px] uppercase font-bold text-slate-400 tracking-wider">Halaman Karir Web:</span>
+            <span class="text-[10px] uppercase font-semibold text-slate-400 tracking-wider">Halaman Karir Web:</span>
             <div class="font-mono text-[11px] text-red-600 dark:text-red-400 font-medium">
               /karir/{{ job.slug || job.id }}
             </div>
@@ -253,7 +253,7 @@ async function submitRequest() {
             </label>
             <select
               v-model="form.platform"
-              class="w-full bg-slate-50 dark:bg-slate-800 p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200 focus:outline-hidden focus:border-[#E30613]"
+              class="w-full bg-slate-50 dark:bg-slate-800 p-2.5 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200 focus:outline-hidden focus:border-[#C8102E]"
             >
               <option value="instagram">Instagram</option>
               <option value="linkedin">LinkedIn</option>
@@ -269,7 +269,7 @@ async function submitRequest() {
             </label>
             <select
               v-model="form.format"
-              class="w-full bg-slate-50 dark:bg-slate-800 p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200 focus:outline-hidden focus:border-[#E30613]"
+              class="w-full bg-slate-50 dark:bg-slate-800 p-2.5 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200 focus:outline-hidden focus:border-[#C8102E]"
             >
               <option value="Feed Poster (1:1 / 4:5)">Feed Poster (1:1 / 4:5)</option>
               <option value="Story / Vertical (9:16)">Story / Vertical (9:16)</option>
@@ -285,7 +285,7 @@ async function submitRequest() {
             </label>
             <select
               v-model="form.pillar_id"
-              class="w-full bg-slate-50 dark:bg-slate-800 p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200 focus:outline-hidden focus:border-[#E30613]"
+              class="w-full bg-slate-50 dark:bg-slate-800 p-2.5 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200 focus:outline-hidden focus:border-[#C8102E]"
             >
               <option v-for="pil in pillars" :key="pil.id" :value="pil.id">
                 {{ pil.name }} ({{ pil.code }})
@@ -305,7 +305,7 @@ async function submitRequest() {
             <input
               type="date"
               v-model="form.deadline_at"
-              class="w-full bg-slate-50 dark:bg-slate-800 p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200 focus:outline-hidden focus:border-[#E30613]"
+              class="w-full bg-slate-50 dark:bg-slate-800 p-2.5 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200 focus:outline-hidden focus:border-[#C8102E]"
             />
           </div>
 
@@ -318,7 +318,7 @@ async function submitRequest() {
             <input
               type="date"
               v-model="form.planned_post_at"
-              class="w-full bg-slate-50 dark:bg-slate-800 p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200 focus:outline-hidden focus:border-[#E30613]"
+              class="w-full bg-slate-50 dark:bg-slate-800 p-2.5 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200 focus:outline-hidden focus:border-[#C8102E]"
             />
           </div>
 
@@ -329,7 +329,7 @@ async function submitRequest() {
             </label>
             <select
               v-model="form.priority"
-              class="w-full bg-slate-50 dark:bg-slate-800 p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200 focus:outline-hidden focus:border-[#E30613]"
+              class="w-full bg-slate-50 dark:bg-slate-800 p-2.5 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200 focus:outline-hidden focus:border-[#C8102E]"
             >
               <option value="normal">Normal</option>
               <option value="high">Tinggi (High)</option>
@@ -353,7 +353,7 @@ async function submitRequest() {
           <textarea
             v-model="form.brief"
             rows="6"
-            class="w-full bg-slate-50 dark:bg-slate-800 p-3 rounded-xl border border-slate-200 dark:border-slate-700 font-mono text-[11px] text-slate-800 dark:text-slate-200 focus:outline-hidden focus:border-[#E30613]"
+            class="w-full bg-slate-50 dark:bg-slate-800 p-3 rounded-lg border border-slate-200 dark:border-slate-700 font-mono text-[11px] text-slate-800 dark:text-slate-200 focus:outline-hidden focus:border-[#C8102E]"
             placeholder="Tuliskan detail brief atau instruksi untuk tim desainer..."
           ></textarea>
         </div>
@@ -372,7 +372,7 @@ async function submitRequest() {
           <textarea
             v-model="form.caption"
             rows="4"
-            class="w-full bg-slate-50 dark:bg-slate-800 p-3 rounded-xl border border-slate-200 dark:border-slate-700 text-[11px] text-slate-800 dark:text-slate-200 focus:outline-hidden focus:border-[#E30613]"
+            class="w-full bg-slate-50 dark:bg-slate-800 p-3 rounded-lg border border-slate-200 dark:border-slate-700 text-[11px] text-slate-800 dark:text-slate-200 focus:outline-hidden focus:border-[#C8102E]"
             placeholder="Draft caption medsos..."
           ></textarea>
         </div>
@@ -388,7 +388,7 @@ async function submitRequest() {
           <button
             type="button"
             @click="emit('close')"
-            class="px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-400 hover:bg-slate-200/60 dark:hover:bg-slate-800 transition-colors"
+            class="px-4 py-2 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-400 hover:bg-slate-200/60 dark:hover:bg-slate-800 transition-colors"
           >
             Batal
           </button>
@@ -396,7 +396,7 @@ async function submitRequest() {
             type="button"
             @click="submitRequest"
             :disabled="isSubmitting"
-            class="inline-flex items-center space-x-1.5 px-5 py-2 rounded-xl bg-[#E30613] hover:bg-red-700 text-white text-xs font-semibold shadow-xs hover:shadow-md transition-all disabled:opacity-50"
+            class="inline-flex items-center space-x-1.5 px-5 py-2 rounded-lg bg-[#C8102E] hover:bg-red-700 text-white text-xs font-semibold shadow-xs hover:shadow-md transition-all disabled:opacity-50"
           >
             <Send v-if="!isSubmitting" class="w-3.5 h-3.5" />
             <div v-else class="w-3.5 h-3.5 border-2 border-white border-t-transparent rounded-full animate-spin"></div>

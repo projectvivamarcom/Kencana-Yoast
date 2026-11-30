@@ -84,23 +84,23 @@ onMounted(async () => {
     <!-- Page Header -->
     <div class="flex items-center justify-between pb-4 border-b border-slate-200 dark:border-slate-800 mb-5">
       <div class="flex items-center gap-3">
-        <div class="p-2 bg-[#2271b1]/10 rounded-lg">
-          <BarChart2 class="w-5 h-5 text-[#2271b1]" />
+        <div class="p-2 bg-slate-100 dark:bg-slate-800 border border-slate-200/70 dark:border-slate-700/60 rounded-md">
+          <BarChart2 class="w-5 h-5 text-slate-600 dark:text-slate-300" />
         </div>
         <div>
-          <h1 class="text-xl font-bold text-[#0f172a] dark:text-white">Kencana SEO</h1>
-          <p class="text-[11px] text-[#64748b] dark:text-slate-400 mt-0.5">Dashboard SEO terpadu — analisis, optimasi & pengaturan semua artikel</p>
+          <h1 class="text-xl font-semibold text-slate-900 dark:text-white">Kencana SEO</h1>
+          <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">Dashboard SEO terpadu — analisis, optimasi & pengaturan semua artikel</p>
         </div>
       </div>
       <div class="flex items-center gap-2">
-        <span class="text-[11px] px-2.5 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/60 font-semibold flex items-center gap-1.5">
-          <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 inline-block animate-pulse"></span>
+        <span class="text-[11px] px-2.5 py-1 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 font-medium flex items-center gap-1.5">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 inline-block"></span>
           Kencana SEO Engine Active
         </span>
         <a
           href="http://127.0.0.1:8000/docs"
           target="_blank"
-          class="text-xs px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-700 flex items-center gap-1.5 cursor-pointer"
+          class="text-xs px-3 py-1.5 rounded-md border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-700 flex items-center gap-1.5 cursor-pointer"
         >
           <ExternalLink class="w-3.5 h-3.5" />
           FastAPI Docs
@@ -109,23 +109,23 @@ onMounted(async () => {
     </div>
 
     <!-- Tab Navigation -->
-    <div class="flex items-center border-b border-[#e2e8f0] dark:border-slate-800 mb-5 text-sm gap-1">
+    <div class="flex items-center border-b border-slate-200 dark:border-slate-800 mb-5 text-sm gap-1">
       <button
         v-for="tab in tabs"
         :key="tab.key"
         type="button"
         @click="switchTab(tab.key as any)"
-        class="flex items-center gap-2 px-4 py-3 border-b-2 font-semibold transition-all cursor-pointer whitespace-nowrap"
+        class="flex items-center gap-2 px-4 py-3 border-b-2 font-medium transition-all cursor-pointer whitespace-nowrap"
         :class="activeTab === tab.key
-          ? 'border-[#2271b1] text-[#2271b1]'
-          : 'border-transparent text-[#64748b] dark:text-slate-400 hover:text-[#1e293b] dark:hover:text-white hover:border-gray-300 dark:hover:border-slate-700'"
+          ? 'border-[#C8102E] text-[#C8102E]'
+          : 'border-transparent text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:border-slate-300 dark:hover:border-slate-700'"
       >
         <component :is="tab.icon" class="w-4 h-4" />
         {{ tab.label }}
         <!-- Badge for article count -->
         <span
           v-if="tab.key === 'articles' && articles.length > 0"
-          class="text-[10px] px-1.5 py-0.5 rounded-full bg-[#2271b1]/10 text-[#2271b1] font-bold"
+          class="text-[10px] px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-medium"
         >{{ articles.length }}</span>
       </button>
     </div>
@@ -133,7 +133,7 @@ onMounted(async () => {
     <!-- ==================== TAB 1: OVERVIEW ==================== -->
     <div v-show="activeTab === 'overview'">
       <div class="flex items-center justify-between mb-4">
-        <h2 class="text-sm font-bold text-[#1e293b] dark:text-slate-100">Ringkasan Performa SEO Website</h2>
+        <h2 class="text-sm font-semibold text-slate-800 dark:text-slate-100">Ringkasan Performa SEO Website</h2>
         <button
           type="button"
           @click="fetchStats"
@@ -150,7 +150,7 @@ onMounted(async () => {
     <!-- ==================== TAB 2: ARTICLE MANAGER ==================== -->
     <div v-show="activeTab === 'articles'">
       <div class="flex items-center justify-between mb-4">
-        <h2 class="text-sm font-bold text-[#1e293b] dark:text-slate-100">Manajemen SEO Artikel</h2>
+        <h2 class="text-sm font-semibold text-[#1e293b] dark:text-slate-100">Manajemen SEO Artikel</h2>
         <span class="text-[11px] text-[#64748b] dark:text-slate-400">Klik "Edit SEO" untuk mengubah pengaturan SEO per artikel</span>
       </div>
 
@@ -184,7 +184,7 @@ onMounted(async () => {
 
     <!-- ==================== TAB 3: SEO TESTER ==================== -->
     <div v-show="activeTab === 'tester'">
-      <div class="bg-white dark:bg-slate-900 border border-wp-border dark:border-slate-800 rounded-xl shadow-xs p-5 space-y-4 mb-5">
+      <div class="bg-white dark:bg-slate-900 border border-wp-border dark:border-slate-800 rounded-lg shadow-xs p-5 space-y-4 mb-5">
         <div>
           <h2 class="text-sm font-semibold text-gray-800 dark:text-slate-100">Kencana SEO Interactive Tester</h2>
           <p class="text-xs text-gray-500 dark:text-slate-400 mt-0.5">

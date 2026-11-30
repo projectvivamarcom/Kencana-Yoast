@@ -170,16 +170,7 @@ const publicWebsiteUrl = computed(() => {
   return 'https://kencanaindonesia.co.id'
 })
 
-const roleTagSeverity = computed<'secondary' | 'info' | 'success' | 'warn' | 'danger' | 'contrast'>(() => {
-  switch (authStore.role) {
-    case 'super_admin': return 'contrast'
-    case 'admin': return 'info'
-    case 'content_writer': return 'success'
-    case 'hr': return 'warn'
-    case 'event_direksi': return 'danger'
-    default: return 'secondary'
-  }
-})
+const roleTagSeverity = computed<'secondary' | 'info' | 'success' | 'warn' | 'danger' | 'contrast'>(() => 'secondary')
 
 const brandHomeLink = computed(() => {
   if (authStore.isNmccMarketing || authStore.isNmccOnlyUser) return '/nmcc/dashboard'
@@ -473,7 +464,7 @@ onMounted(() => {
             <Avatar
               :label="userInitial"
               shape="square"
-              class="!bg-[#203B5B] !text-white !w-8 !h-8 !text-xs !font-semibold"
+              class="!bg-slate-800 dark:!bg-slate-700 !text-white !w-8 !h-8 !text-xs !font-semibold !rounded-md"
             />
             <div class="hidden sm:flex flex-col text-left">
               <span class="text-xs font-medium text-slate-800 dark:text-slate-200 leading-tight truncate max-w-[130px]">

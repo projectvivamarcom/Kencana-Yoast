@@ -147,7 +147,7 @@ function openEvent(evt: EventV2) {
       <div class="corp-panel-header">
         <div class="flex items-center gap-2">
           <button @click="prevMonth" class="p-1.5 rounded hover:bg-[#F3F5F7] dark:hover:bg-slate-800 cursor-pointer"><ChevronLeft class="w-4 h-4" /></button>
-          <h2 class="font-bold text-sm">{{ monthNames[currentMonth] }} {{ currentYear }}</h2>
+          <h2 class="font-semibold text-sm">{{ monthNames[currentMonth] }} {{ currentYear }}</h2>
           <button @click="nextMonth" class="p-1.5 rounded hover:bg-[#F3F5F7] dark:hover:bg-slate-800 cursor-pointer"><ChevronRight class="w-4 h-4" /></button>
         </div>
         <div class="flex items-center gap-4 text-[11px] text-[#64748B]">
@@ -197,13 +197,13 @@ function openEvent(evt: EventV2) {
 
     <div v-else-if="viewMode === 'week'" class="grid grid-cols-1 md:grid-cols-7 gap-3">
       <div v-for="w in weekDays" :key="w.dateStr" class="corp-surface p-3 space-y-2">
-        <div class="flex items-center justify-between border-b border-[#E0E5EB] dark:border-slate-800 pb-2 text-xs font-bold">
+        <div class="flex items-center justify-between border-b border-[#E0E5EB] dark:border-slate-800 pb-2 text-xs font-semibold">
           <span>{{ w.label }}</span>
           <AlertTriangle v-if="w.conflicts.length" class="w-3.5 h-3.5 text-amber-600" />
         </div>
         <div v-if="w.events.length === 0" class="text-[11px] text-[#64748B] py-4 text-center">Kosong</div>
         <div v-for="evt in w.events" :key="evt.id" @click="openEvent(evt)" class="p-2 rounded bg-[#F3F5F7] dark:bg-slate-800 text-xs cursor-pointer space-y-1 border border-[#E0E5EB] dark:border-slate-700">
-          <span class="font-bold block">{{ evt.branchName }}</span>
+          <span class="font-semibold block">{{ evt.branchName }}</span>
           <span class="text-[11px] text-[#64748B] block">{{ evt.name }}</span>
           <EventV2StatusBadge :status="evt.status" />
         </div>

@@ -635,7 +635,7 @@ const handleInsert = () => {
           <div v-if="selectedItem" class="p-3.5 space-y-3.5">
             <!-- Sidebar Header with < > Navigation & Auto-save Status -->
             <div class="pb-2.5 border-b border-gray-200 dark:border-slate-800 flex items-center justify-between">
-              <h3 class="text-[11px] font-bold uppercase tracking-wider text-gray-600 dark:text-slate-400">
+              <h3 class="text-[11px] font-semibold uppercase tracking-wider text-gray-600 dark:text-slate-400">
                 ATTACHMENT DETAILS
               </h3>
               <div class="flex items-center space-x-2">
@@ -817,7 +817,7 @@ const handleInsert = () => {
 
             <!-- ATTACHMENT DISPLAY SETTINGS -->
             <div class="pt-3 border-t border-gray-200 dark:border-slate-800 space-y-2.5 text-xs">
-              <h4 class="text-[10px] font-bold uppercase tracking-wider text-gray-500">
+              <h4 class="text-[10px] font-semibold uppercase tracking-wider text-gray-500">
                 ATTACHMENT DISPLAY SETTINGS
               </h4>
 

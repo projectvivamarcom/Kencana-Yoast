@@ -24,11 +24,11 @@ async function handleLogout() {
     <!-- Glowing background accent -->
     <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[30rem] h-[30rem] bg-red-600/10 rounded-full blur-3xl pointer-events-none"></div>
 
-    <div class="w-full max-w-lg bg-[#171b22] border border-red-900/40 rounded-2xl p-6 sm:p-8 shadow-2xl z-10 text-center relative overflow-hidden">
+    <div class="w-full max-w-lg bg-[#171b22] border border-red-900/40 rounded-lg p-6 sm:p-8 shadow-2xl z-10 text-center relative overflow-hidden">
       <div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-red-600 via-amber-500 to-red-600"></div>
 
       <!-- Icon -->
-      <div class="mx-auto w-16 h-16 rounded-2xl bg-red-950/80 border border-red-800/80 flex items-center justify-center text-red-400 mb-5 shadow-lg shadow-red-950/50">
+      <div class="mx-auto w-16 h-16 rounded-lg bg-red-950/80 border border-red-800/80 flex items-center justify-center text-red-400 mb-5 shadow-lg shadow-red-950/50">
         <ShieldAlert class="w-8 h-8" />
       </div>
 
@@ -38,13 +38,13 @@ async function handleLogout() {
         <span>HTTP 403 Forbidden</span>
       </div>
 
-      <h1 class="text-2xl font-bold text-white mb-2">Akses Ditolak</h1>
+      <h1 class="text-2xl font-semibold text-white mb-2">Akses Ditolak</h1>
       <p class="text-sm text-gray-300 mb-6">
         Anda tidak memiliki hak akses yang cukup untuk membuka halaman ini.
       </p>
 
       <!-- Details Box -->
-      <div class="bg-[#0f1217] border border-[#2b313a] rounded-xl p-4 text-left text-xs space-y-2.5 mb-6">
+      <div class="bg-[#0f1217] border border-[#2b313a] rounded-lg p-4 text-left text-xs space-y-2.5 mb-6">
         <div class="flex justify-between items-center pb-2 border-b border-gray-800">
           <span class="text-gray-400">Pengguna Saat Ini:</span>
           <span class="font-medium text-gray-200">{{ authStore.user?.name || 'Tidak diketahui' }}</span>

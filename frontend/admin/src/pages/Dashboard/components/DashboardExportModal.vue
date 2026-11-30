@@ -199,7 +199,7 @@ const handleExport = () => {
             :for="`sheet_${sheet.id}`"
             class="p-3 rounded-md border flex items-start gap-2.5 cursor-pointer transition-colors"
             :class="selectedSheets.includes(sheet.id)
-              ? 'border-[#E30613]/60 bg-red-50/30 dark:bg-red-950/20'
+              ? 'border-[#C8102E]/60 bg-red-50/30 dark:bg-red-950/20'
               : 'border-slate-200 dark:border-slate-800 opacity-75 hover:opacity-100'"
           >
             <Checkbox

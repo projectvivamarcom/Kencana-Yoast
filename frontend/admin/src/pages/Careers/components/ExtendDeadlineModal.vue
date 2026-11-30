@@ -47,16 +47,16 @@ async function handleConfirmExtend() {
 
 <template>
   <div v-if="isOpen && job" class="fixed inset-0 z-50 overflow-y-auto bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
-    <div class="bg-white dark:bg-slate-900 rounded-2xl shadow-2xl border border-gray-200 dark:border-slate-800 max-w-md w-full overflow-hidden animate-in fade-in zoom-in-95 duration-200">
+    <div class="bg-white dark:bg-slate-900 rounded-lg shadow-2xl border border-gray-200 dark:border-slate-800 max-w-md w-full overflow-hidden animate-in fade-in zoom-in-95 duration-200">
       
       <!-- Header -->
       <div class="p-5 border-b border-gray-100 dark:border-slate-800 flex items-start justify-between bg-blue-50/50 dark:bg-blue-950/40">
         <div class="flex items-center space-x-3">
-          <div class="w-10 h-10 rounded-xl bg-blue-100 text-blue-700 flex items-center justify-center shrink-0">
+          <div class="w-10 h-10 rounded-lg bg-blue-100 text-blue-700 flex items-center justify-center shrink-0">
             <Calendar class="w-5 h-5" />
           </div>
           <div>
-            <h3 class="font-bold text-gray-900 dark:text-white text-sm">
+            <h3 class="font-semibold text-gray-900 dark:text-white text-sm">
               Perpanjang Batas Waktu Lowongan
             </h3>
             <p class="text-xs text-gray-500">
@@ -74,7 +74,7 @@ async function handleConfirmExtend() {
 
       <!-- Body -->
       <div class="p-6 space-y-4 text-xs">
-        <div v-if="errorMessage" class="p-3 bg-red-50 border border-red-200 rounded-xl text-red-700 font-medium">
+        <div v-if="errorMessage" class="p-3 bg-red-50 border border-red-200 rounded-lg text-red-700 font-medium">
           {{ errorMessage }}
         </div>
 
@@ -106,7 +106,7 @@ async function handleConfirmExtend() {
           type="button"
           :disabled="isSubmitting || !newDeadline"
           @click="handleConfirmExtend"
-          class="px-5 py-2 text-xs font-bold text-white bg-blue-600 hover:bg-blue-700 disabled:opacity-50 rounded-lg shadow-sm hover:shadow transition-all cursor-pointer"
+          class="px-5 py-2 text-xs font-semibold text-white bg-blue-600 hover:bg-blue-700 disabled:opacity-50 rounded-lg shadow-sm hover:shadow transition-all cursor-pointer"
         >
           <span v-if="isSubmitting">Menyimpan...</span>
           <span v-else>Perpanjang Batas Waktu</span>

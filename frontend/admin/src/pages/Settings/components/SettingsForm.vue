@@ -204,13 +204,13 @@ const clearLogo = () => {
 <template>
   <div class="space-y-5 max-w-4xl">
     <!-- Tabs Header -->
-    <div class="flex items-center gap-1.5 p-1 bg-slate-100 dark:bg-slate-800/80 rounded-2xl border border-slate-200/80 dark:border-slate-700/80 overflow-x-auto select-none">
+    <div class="flex items-center gap-1 p-1 bg-slate-100 dark:bg-slate-800/80 rounded-lg border border-slate-200 dark:border-slate-700/80 overflow-x-auto select-none">
       <button
         type="button"
         @click="activeTab = 'general'"
-        class="flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer shrink-0"
+        class="flex items-center gap-2 px-3.5 py-2 rounded-md text-xs font-medium transition-all cursor-pointer shrink-0"
         :class="activeTab === 'general'
-          ? 'bg-white dark:bg-slate-900 text-[#E30613] shadow-xs'
+          ? 'bg-white dark:bg-slate-900 text-[#C8102E] shadow-xs'
           : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100'"
       >
         <Settings class="w-3.5 h-3.5" />
@@ -220,9 +220,9 @@ const clearLogo = () => {
       <button
         type="button"
         @click="activeTab = 'seo'"
-        class="flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer shrink-0"
+        class="flex items-center gap-2 px-3.5 py-2 rounded-md text-xs font-medium transition-all cursor-pointer shrink-0"
         :class="activeTab === 'seo'
-          ? 'bg-white dark:bg-slate-900 text-[#E30613] shadow-xs'
+          ? 'bg-white dark:bg-slate-900 text-[#C8102E] shadow-xs'
           : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100'"
       >
         <Globe class="w-3.5 h-3.5" />
@@ -232,9 +232,9 @@ const clearLogo = () => {
       <button
         type="button"
         @click="activeTab = 'tracking'"
-        class="flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer shrink-0"
+        class="flex items-center gap-2 px-3.5 py-2 rounded-md text-xs font-medium transition-all cursor-pointer shrink-0"
         :class="activeTab === 'tracking'
-          ? 'bg-white dark:bg-slate-900 text-[#E30613] shadow-xs'
+          ? 'bg-white dark:bg-slate-900 text-[#C8102E] shadow-xs'
           : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100'"
       >
         <BarChart2 class="w-3.5 h-3.5" />
@@ -244,9 +244,9 @@ const clearLogo = () => {
       <button
         type="button"
         @click="activeTab = 'schema'"
-        class="flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer shrink-0"
+        class="flex items-center gap-2 px-3.5 py-2 rounded-md text-xs font-medium transition-all cursor-pointer shrink-0"
         :class="activeTab === 'schema'
-          ? 'bg-white dark:bg-slate-900 text-[#E30613] shadow-xs'
+          ? 'bg-white dark:bg-slate-900 text-[#C8102E] shadow-xs'
           : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100'"
       >
         <Building2 class="w-3.5 h-3.5" />
@@ -256,9 +256,9 @@ const clearLogo = () => {
       <button
         type="button"
         @click="activeTab = 'engine'"
-        class="flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer shrink-0"
+        class="flex items-center gap-2 px-3.5 py-2 rounded-md text-xs font-medium transition-all cursor-pointer shrink-0"
         :class="activeTab === 'engine'
-          ? 'bg-white dark:bg-slate-900 text-[#E30613] shadow-xs'
+          ? 'bg-white dark:bg-slate-900 text-[#C8102E] shadow-xs'
           : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100'"
       >
         <Sparkles class="w-3.5 h-3.5" />
@@ -267,52 +267,52 @@ const clearLogo = () => {
     </div>
 
     <!-- Main Card Body -->
-    <div class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl shadow-xs p-6 space-y-6 text-xs text-slate-700 dark:text-slate-300">
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg p-6 space-y-6 text-xs text-slate-700 dark:text-slate-300">
       
       <!-- TAB 1: UMUM (GENERAL) -->
       <div v-show="activeTab === 'general'" class="space-y-5">
         <!-- Header Info -->
         <div>
-          <h3 class="text-sm font-bold text-slate-900 dark:text-white">Pengaturan Umum Website</h3>
+          <h3 class="text-sm font-semibold text-slate-900 dark:text-white">Pengaturan Umum Website</h3>
           <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">Identitas dasar website resmi Kencana dan personalisasi tampilan antarmuka.</p>
         </div>
 
         <div class="border-t border-slate-100 dark:border-slate-800 pt-4 space-y-4">
           <!-- Theme Appearance -->
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 items-center pb-4 border-b border-slate-100 dark:border-slate-800">
-            <label class="font-semibold text-slate-800 dark:text-slate-100">Tema Antarmuka</label>
+            <label class="font-medium text-slate-800 dark:text-slate-100">Tema Antarmuka</label>
             <div class="sm:col-span-2">
               <div class="flex items-center gap-2.5">
                 <button
                   type="button"
                   @click="setTheme('light')"
-                  class="flex items-center gap-2 px-3.5 py-2 rounded-xl border text-xs font-medium transition-all cursor-pointer"
+                  class="flex items-center gap-2 px-3.5 py-2 rounded-md border text-xs font-medium transition-all cursor-pointer"
                   :class="theme === 'light'
-                    ? 'border-[#E30613] bg-red-50 dark:bg-red-950/40 text-[#E30613] dark:text-red-400 font-semibold shadow-xs'
+                    ? 'border-[#C8102E] bg-red-50/70 dark:bg-red-950/30 text-[#C8102E] dark:text-red-400 font-medium'
                     : 'border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300'"
                 >
-                  <Sun class="w-3.5 h-3.5 text-amber-500" />
+                  <Sun class="w-3.5 h-3.5" />
                   <span>Terang</span>
                 </button>
 
                 <button
                   type="button"
                   @click="setTheme('dark')"
-                  class="flex items-center gap-2 px-3.5 py-2 rounded-xl border text-xs font-medium transition-all cursor-pointer"
+                  class="flex items-center gap-2 px-3.5 py-2 rounded-md border text-xs font-medium transition-all cursor-pointer"
                   :class="theme === 'dark'
-                    ? 'border-[#E30613] bg-red-50 dark:bg-red-950/40 text-[#E30613] dark:text-red-400 font-semibold shadow-xs'
+                    ? 'border-[#C8102E] bg-red-50/70 dark:bg-red-950/30 text-[#C8102E] dark:text-red-400 font-medium'
                     : 'border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300'"
                 >
-                  <Moon class="w-3.5 h-3.5 text-indigo-400" />
+                  <Moon class="w-3.5 h-3.5" />
                   <span>Gelap</span>
                 </button>
 
                 <button
                   type="button"
                   @click="setTheme('system')"
-                  class="flex items-center gap-2 px-3.5 py-2 rounded-xl border text-xs font-medium transition-all cursor-pointer"
+                  class="flex items-center gap-2 px-3.5 py-2 rounded-lg border text-xs font-medium transition-all cursor-pointer"
                   :class="theme === 'system'
-                    ? 'border-[#E30613] bg-red-50 dark:bg-red-950/40 text-[#E30613] dark:text-red-400 font-semibold shadow-xs'
+                    ? 'border-[#C8102E] bg-red-50 dark:bg-red-950/40 text-[#C8102E] dark:text-red-400 font-semibold shadow-xs'
                     : 'border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300'"
                 >
                   <Monitor class="w-3.5 h-3.5 text-slate-400" />
@@ -331,7 +331,7 @@ const clearLogo = () => {
                 type="text"
                 :value="siteTitle"
                 @input="emit('update:siteTitle', ($event.target as HTMLInputElement).value)"
-                class="w-full px-3.5 py-2 text-xs rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-[#E30613]/20 focus:border-[#E30613]"
+                class="w-full px-3.5 py-2 text-xs rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-[#C8102E]/20 focus:border-[#C8102E]"
                 placeholder="Contoh: Kencana Ahlinya Baja Ringan"
               />
               <p class="text-[11px] text-slate-400 dark:text-slate-500 mt-1">Nama utama website yang muncul di tab browser dan hasil pencarian Google.</p>
@@ -346,7 +346,7 @@ const clearLogo = () => {
                 type="text"
                 :value="tagline"
                 @input="emit('update:tagline', ($event.target as HTMLInputElement).value)"
-                class="w-full px-3.5 py-2 text-xs rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-[#E30613]/20 focus:border-[#E30613]"
+                class="w-full px-3.5 py-2 text-xs rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-[#C8102E]/20 focus:border-[#C8102E]"
                 placeholder="Contoh: Solusi Konstruksi Kokoh &amp; Hunian Mewah Berstandar SNI"
               />
               <p class="text-[11px] text-slate-400 dark:text-slate-500 mt-1">Deskripsi singkat satu kalimat yang mendefinisikan bisnis Kencana.</p>
@@ -360,7 +360,7 @@ const clearLogo = () => {
               <select
                 :value="titleSeparator"
                 @change="emit('update:titleSeparator', ($event.target as HTMLSelectElement).value)"
-                class="w-48 px-3.5 py-2 text-xs rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-[#E30613]/20 focus:border-[#E30613]"
+                class="w-48 px-3.5 py-2 text-xs rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-[#C8102E]/20 focus:border-[#C8102E]"
               >
                 <option value=" | ">Garis Tegak (|)</option>
                 <option value=" - ">Tanda Strip (-)</option>
@@ -379,7 +379,7 @@ const clearLogo = () => {
                 type="email"
                 :value="adminEmail"
                 @input="emit('update:adminEmail', ($event.target as HTMLInputElement).value)"
-                class="w-full px-3.5 py-2 text-xs rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-[#E30613]/20 focus:border-[#E30613]"
+                class="w-full px-3.5 py-2 text-xs rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-[#C8102E]/20 focus:border-[#C8102E]"
                 placeholder="admin@kencanaindonesia.co.id"
               />
               <p class="text-[11px] text-slate-400 dark:text-slate-500 mt-1">Alamat email pusat untuk menerima notifikasi formulir dan pesan sistem.</p>
@@ -391,7 +391,7 @@ const clearLogo = () => {
       <!-- TAB 2: SEO & METADATA -->
       <div v-show="activeTab === 'seo'" class="space-y-5">
         <div>
-          <h3 class="text-sm font-bold text-slate-900 dark:text-white">Pengaturan SEO Global &amp; Robot Mesin Pencari</h3>
+          <h3 class="text-sm font-semibold text-slate-900 dark:text-white">Pengaturan SEO Global &amp; Robot Mesin Pencari</h3>
           <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">Konfigurasi perayapan Googlebot, thumbnail sosial media Open Graph, dan kartu Twitter.</p>
         </div>
 
@@ -403,7 +403,7 @@ const clearLogo = () => {
               <select
                 :value="defaultRobotsMeta"
                 @change="emit('update:defaultRobotsMeta', ($event.target as HTMLSelectElement).value)"
-                class="w-full max-w-sm px-3.5 py-2 text-xs rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-[#E30613]/20 focus:border-[#E30613]"
+                class="w-full max-w-sm px-3.5 py-2 text-xs rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-[#C8102E]/20 focus:border-[#C8102E]"
               >
                 <option value="index, follow">index, follow (Disarankan - Mengizinkan Google merayapi halaman)</option>
                 <option value="noindex, follow">noindex, follow (Hanya telusuri tautan, jangan indeks)</option>
@@ -421,7 +421,7 @@ const clearLogo = () => {
                 type="text"
                 :value="defaultOgImage"
                 @input="emit('update:defaultOgImage', ($event.target as HTMLInputElement).value)"
-                class="w-full px-3.5 py-2 text-xs rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-[#E30613]/20 focus:border-[#E30613]"
+                class="w-full px-3.5 py-2 text-xs rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-[#C8102E]/20 focus:border-[#C8102E]"
                 placeholder="/assets/img/Logo-Kencana.webp atau https://..."
               />
               <p class="text-[11px] text-slate-400 dark:text-slate-500 mt-1">Gambar thumbnail cadangan saat link website dibagikan ke WhatsApp, Facebook, atau Telegram.</p>
@@ -435,7 +435,7 @@ const clearLogo = () => {
               <select
                 :value="twitterCardDefault"
                 @change="emit('update:twitterCardDefault', ($event.target as HTMLSelectElement).value)"
-                class="w-full max-w-sm px-3.5 py-2 text-xs rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-[#E30613]/20 focus:border-[#E30613]"
+                class="w-full max-w-sm px-3.5 py-2 text-xs rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-[#C8102E]/20 focus:border-[#C8102E]"
               >
                 <option value="summary_large_image">summary_large_image (Gambar Banner Lebar - Disarankan)</option>
                 <option value="summary">summary (Gambar Kotak Kecil di Samping)</option>
@@ -450,7 +450,7 @@ const clearLogo = () => {
               <select
                 :value="maxImagePreview"
                 @change="emit('update:maxImagePreview', ($event.target as HTMLSelectElement).value)"
-                class="w-48 px-3.5 py-2 text-xs rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-[#E30613]/20 focus:border-[#E30613]"
+                class="w-48 px-3.5 py-2 text-xs rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-[#C8102E]/20 focus:border-[#C8102E]"
               >
                 <option value="large">large (Besar - Google Discover)</option>
                 <option value="standard">standard (Standar)</option>
@@ -468,7 +468,7 @@ const clearLogo = () => {
                   type="checkbox"
                   :checked="enableBreadcrumbs"
                   @change="emit('update:enableBreadcrumbs', ($event.target as HTMLInputElement).checked)"
-                  class="rounded text-[#E30613] focus:ring-[#E30613]/20 border-slate-300 dark:border-slate-600"
+                  class="rounded text-[#C8102E] focus:ring-[#C8102E]/20 border-slate-300 dark:border-slate-600"
                 />
                 <span class="text-xs text-slate-800 dark:text-slate-200 font-medium">Sertakan struktur navigasi Breadcrumb Schema.org di hasil pencarian Google</span>
               </label>
@@ -480,7 +480,7 @@ const clearLogo = () => {
       <!-- TAB 3: TRACKING & WEBMASTER -->
       <div v-show="activeTab === 'tracking'" class="space-y-5">
         <div>
-          <h3 class="text-sm font-bold text-slate-900 dark:text-white">Pelacakan Analitik &amp; Verifikasi Webmaster</h3>
+          <h3 class="text-sm font-semibold text-slate-900 dark:text-white">Pelacakan Analitik &amp; Verifikasi Webmaster</h3>
           <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">Integrasikan kode pelacakan Google Analytics 4, Tag Manager, dan verifikasi kepemilikan domain.</p>
         </div>
 
@@ -493,7 +493,7 @@ const clearLogo = () => {
                 type="text"
                 :value="googleAnalyticsId"
                 @input="emit('update:googleAnalyticsId', ($event.target as HTMLInputElement).value)"
-                class="w-full max-w-sm px-3.5 py-2 text-xs font-mono rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-[#E30613]/20 focus:border-[#E30613]"
+                class="w-full max-w-sm px-3.5 py-2 text-xs font-mono rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-[#C8102E]/20 focus:border-[#C8102E]"
                 placeholder="Contoh: G-XXXXXXXXXX"
               />
               <p class="text-[11px] text-slate-400 dark:text-slate-500 mt-1">ID Pengukuran (Measurement ID) dari Google Analytics Property Anda.</p>
@@ -508,7 +508,7 @@ const clearLogo = () => {
                 type="text"
                 :value="googleTagManagerId"
                 @input="emit('update:googleTagManagerId', ($event.target as HTMLInputElement).value)"
-                class="w-full max-w-sm px-3.5 py-2 text-xs font-mono rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-[#E30613]/20 focus:border-[#E30613]"
+                class="w-full max-w-sm px-3.5 py-2 text-xs font-mono rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-[#C8102E]/20 focus:border-[#C8102E]"
                 placeholder="Contoh: GTM-XXXXXXX"
               />
               <p class="text-[11px] text-slate-400 dark:text-slate-500 mt-1">ID Container Google Tag Manager jika Anda menggunakan tag pihak ketiga.</p>
@@ -523,7 +523,7 @@ const clearLogo = () => {
                 type="text"
                 :value="googleSiteVerification"
                 @input="emit('update:googleSiteVerification', ($event.target as HTMLInputElement).value)"
-                class="w-full px-3.5 py-2 text-xs font-mono rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-[#E30613]/20 focus:border-[#E30613]"
+                class="w-full px-3.5 py-2 text-xs font-mono rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-[#C8102E]/20 focus:border-[#C8102E]"
                 placeholder="Contoh: abc123def456_google_verification_code"
               />
               <p class="text-[11px] text-slate-400 dark:text-slate-500 mt-1">Kode verifikasi meta tag HTML Google Search Console.</p>
@@ -538,7 +538,7 @@ const clearLogo = () => {
                 type="text"
                 :value="facebookAppId"
                 @input="emit('update:facebookAppId', ($event.target as HTMLInputElement).value)"
-                class="w-full max-w-sm px-3.5 py-2 text-xs font-mono rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-[#E30613]/20 focus:border-[#E30613]"
+                class="w-full max-w-sm px-3.5 py-2 text-xs font-mono rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-[#C8102E]/20 focus:border-[#C8102E]"
                 placeholder="Contoh: 123456789012345"
               />
               <p class="text-[11px] text-slate-400 dark:text-slate-500 mt-1">Opsional: Diperlukan untuk Facebook Domain Verification &amp; Insights.</p>
@@ -550,7 +550,7 @@ const clearLogo = () => {
       <!-- TAB 4: SCHEMA.ORG PROFILE -->
       <div v-show="activeTab === 'schema'" class="space-y-5">
         <div>
-          <h3 class="text-sm font-bold text-slate-900 dark:text-white">Profil Organisasi &amp; Knowledge Graph (Schema.org)</h3>
+          <h3 class="text-sm font-semibold text-slate-900 dark:text-white">Profil Organisasi &amp; Knowledge Graph (Schema.org)</h3>
           <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">Informasi terstruktur agar Google mengenali PT Kencana Maju Bersama pada panel bisnis (Google Knowledge Panel).</p>
         </div>
 
@@ -563,7 +563,7 @@ const clearLogo = () => {
                 type="text"
                 :value="schemaOrgName"
                 @input="emit('update:schemaOrgName', ($event.target as HTMLInputElement).value)"
-                class="w-full px-3.5 py-2 text-xs rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-[#E30613]/20 focus:border-[#E30613]"
+                class="w-full px-3.5 py-2 text-xs rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-[#C8102E]/20 focus:border-[#C8102E]"
               />
             </div>
           </div>
@@ -575,7 +575,7 @@ const clearLogo = () => {
               <select
                 :value="schemaOrgType"
                 @change="emit('update:schemaOrgType', ($event.target as HTMLSelectElement).value)"
-                class="w-48 px-3.5 py-2 text-xs rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-[#E30613]/20 focus:border-[#E30613]"
+                class="w-48 px-3.5 py-2 text-xs rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-[#C8102E]/20 focus:border-[#C8102E]"
               >
                 <option value="Organization">Organization (Perusahaan Skala Besar / Nasional)</option>
                 <option value="LocalBusiness">LocalBusiness (Bisnis Lokal)</option>
@@ -592,7 +592,7 @@ const clearLogo = () => {
                 type="url"
                 :value="schemaOrgUrl"
                 @input="emit('update:schemaOrgUrl', ($event.target as HTMLInputElement).value)"
-                class="w-full px-3.5 py-2 text-xs rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-[#E30613]/20 focus:border-[#E30613]"
+                class="w-full px-3.5 py-2 text-xs rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-[#C8102E]/20 focus:border-[#C8102E]"
               />
             </div>
           </div>
@@ -618,7 +618,7 @@ const clearLogo = () => {
               <!-- Preview & Upload Container when Logo is Available -->
               <div
                 v-if="schemaOrgLogo"
-                class="flex flex-col sm:flex-row items-start sm:items-center gap-4 p-3.5 bg-slate-50 dark:bg-slate-800/60 rounded-xl border border-slate-200/80 dark:border-slate-700/80"
+                class="flex flex-col sm:flex-row items-start sm:items-center gap-4 p-3.5 bg-slate-50 dark:bg-slate-800/60 rounded-lg border border-slate-200/80 dark:border-slate-700/80"
               >
                 <!-- Thumbnail preview -->
                 <div class="w-24 h-16 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 flex items-center justify-center p-2 shrink-0 shadow-2xs overflow-hidden">
@@ -640,7 +640,7 @@ const clearLogo = () => {
                       :href="schemaOrgLogo"
                       target="_blank"
                       rel="noopener"
-                      class="text-[11px] text-[#E30613] hover:underline inline-flex items-center gap-1 font-medium truncate max-w-[200px] sm:max-w-[260px]"
+                      class="text-[11px] text-[#C8102E] hover:underline inline-flex items-center gap-1 font-medium truncate max-w-[200px] sm:max-w-[260px]"
                       :title="schemaOrgLogo"
                     >
                       <span>Lihat File</span>
@@ -656,7 +656,7 @@ const clearLogo = () => {
                       @click="triggerLogoFileInput"
                       class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 shadow-2xs transition-colors cursor-pointer disabled:opacity-50"
                     >
-                      <Loader2 v-if="isUploadingLogo" class="w-3.5 h-3.5 animate-spin text-[#E30613]" />
+                      <Loader2 v-if="isUploadingLogo" class="w-3.5 h-3.5 animate-spin text-[#C8102E]" />
                       <UploadCloud v-else class="w-3.5 h-3.5 text-slate-500" />
                       <span>{{ isUploadingLogo ? 'Mengunggah...' : 'Ganti File Logo' }}</span>
                     </button>
@@ -690,16 +690,16 @@ const clearLogo = () => {
                 @dragleave.prevent="isDraggingLogo = false"
                 @drop.prevent="onLogoDrop"
                 @click="triggerLogoFileInput"
-                class="border-2 border-dashed rounded-xl p-5 sm:p-6 text-center cursor-pointer transition-all select-none"
+                class="border-2 border-dashed rounded-lg p-5 sm:p-6 text-center cursor-pointer transition-all select-none"
                 :class="isDraggingLogo
-                  ? 'border-[#E30613] bg-red-50/50 dark:bg-red-950/20'
-                  : 'border-slate-200 dark:border-slate-700 hover:border-[#E30613] hover:bg-slate-50/60 dark:hover:bg-slate-800/40'"
+                  ? 'border-[#C8102E] bg-red-50/50 dark:bg-red-950/20'
+                  : 'border-slate-200 dark:border-slate-700 hover:border-[#C8102E] hover:bg-slate-50/60 dark:hover:bg-slate-800/40'"
               >
-                <div class="w-11 h-11 rounded-full bg-red-50 dark:bg-red-950/40 text-[#E30613] mx-auto flex items-center justify-center mb-2.5 shadow-2xs">
+                <div class="w-11 h-11 rounded-full bg-red-50 dark:bg-red-950/40 text-[#C8102E] mx-auto flex items-center justify-center mb-2.5 shadow-2xs">
                   <Loader2 v-if="isUploadingLogo" class="w-5 h-5 animate-spin" />
                   <UploadCloud v-else class="w-5 h-5" />
                 </div>
-                <div class="text-xs font-bold text-slate-800 dark:text-slate-200 mb-0.5">
+                <div class="text-xs font-semibold text-slate-800 dark:text-slate-200 mb-0.5">
                   {{ isUploadingLogo ? 'Sedang Mengunggah Logo...' : 'Unggah File Logo Perusahaan' }}
                 </div>
                 <p class="text-[11px] text-slate-500 dark:text-slate-400 mb-3 max-w-sm mx-auto">
@@ -710,7 +710,7 @@ const clearLogo = () => {
                     type="button"
                     :disabled="isUploadingLogo"
                     @click.stop="triggerLogoFileInput"
-                    class="px-3.5 py-1.5 text-xs font-semibold rounded-lg bg-[#E30613] text-white hover:bg-[#b8000c] shadow-xs transition-colors cursor-pointer disabled:opacity-50 inline-flex items-center gap-1.5"
+                    class="px-3.5 py-1.5 text-xs font-semibold rounded-lg bg-[#C8102E] text-white hover:bg-[#b8000c] shadow-xs transition-colors cursor-pointer disabled:opacity-50 inline-flex items-center gap-1.5"
                   >
                     <UploadCloud class="w-3.5 h-3.5" />
                     <span>Pilih Berkas Logo</span>
@@ -728,7 +728,7 @@ const clearLogo = () => {
               <!-- Error Alert -->
               <div
                 v-if="logoUploadError"
-                class="p-2.5 rounded-xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800/60 text-xs text-rose-700 dark:text-rose-300 flex items-center gap-2"
+                class="p-2.5 rounded-lg bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800/60 text-xs text-rose-700 dark:text-rose-300 flex items-center gap-2"
               >
                 <AlertCircle class="w-4 h-4 shrink-0 text-rose-500" />
                 <span>{{ logoUploadError }}</span>
@@ -745,7 +745,7 @@ const clearLogo = () => {
                   :value="schemaOrgLogo"
                   @input="emit('update:schemaOrgLogo', ($event.target as HTMLInputElement).value)"
                   placeholder="https://kencanaindonesia.co.id/uploads/..."
-                  class="w-full px-3.5 py-2 text-xs font-mono rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-[#E30613]/20 focus:border-[#E30613]"
+                  class="w-full px-3.5 py-2 text-xs font-mono rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-[#C8102E]/20 focus:border-[#C8102E]"
                 />
               </div>
 
@@ -765,7 +765,7 @@ const clearLogo = () => {
                 :value="schemaOrgDescription"
                 @input="emit('update:schemaOrgDescription', ($event.target as HTMLTextAreaElement).value)"
                 rows="3"
-                class="w-full px-3.5 py-2 text-xs rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-[#E30613]/20 focus:border-[#E30613]"
+                class="w-full px-3.5 py-2 text-xs rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-[#C8102E]/20 focus:border-[#C8102E]"
               ></textarea>
             </div>
           </div>
@@ -778,7 +778,7 @@ const clearLogo = () => {
                 type="text"
                 :value="schemaOrgPhone"
                 @input="emit('update:schemaOrgPhone', ($event.target as HTMLInputElement).value)"
-                class="w-full max-w-sm px-3.5 py-2 text-xs rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-[#E30613]/20 focus:border-[#E30613]"
+                class="w-full max-w-sm px-3.5 py-2 text-xs rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-[#C8102E]/20 focus:border-[#C8102E]"
                 placeholder="031-9921-0000 / 0811-3115-8000"
               />
             </div>
@@ -791,7 +791,7 @@ const clearLogo = () => {
                 type="text"
                 :value="schemaOrgAddress"
                 @input="emit('update:schemaOrgAddress', ($event.target as HTMLInputElement).value)"
-                class="w-full px-3.5 py-2 text-xs rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-[#E30613]/20 focus:border-[#E30613]"
+                class="w-full px-3.5 py-2 text-xs rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-[#C8102E]/20 focus:border-[#C8102E]"
                 placeholder="Jl. Bubutan No. 127-135 Surabaya"
               />
             </div>
@@ -802,7 +802,7 @@ const clearLogo = () => {
       <!-- TAB 5: FASTAPI SEO ENGINE -->
       <div v-show="activeTab === 'engine'" class="space-y-5">
         <div>
-          <h3 class="text-sm font-bold text-slate-900 dark:text-white">Integrasi Kencana SEO Engine</h3>
+          <h3 class="text-sm font-semibold text-slate-900 dark:text-white">Integrasi Kencana SEO Engine</h3>
           <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">Konfigurasi microservice Python FastAPI yang menangani analisis keterbacaan, Yoast SEO rules, dan keyword density artikel.</p>
         </div>
 
@@ -816,14 +816,14 @@ const clearLogo = () => {
                   type="text"
                   :value="apiBaseUrl"
                   @input="emit('update:apiBaseUrl', ($event.target as HTMLInputElement).value)"
-                  class="flex-1 px-3.5 py-2 text-xs font-mono rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-[#E30613]/20 focus:border-[#E30613]"
+                  class="flex-1 px-3.5 py-2 text-xs font-mono rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-[#C8102E]/20 focus:border-[#C8102E]"
                   placeholder="http://127.0.0.1:8000"
                 />
                 <button
                   type="button"
                   @click="testFastApi"
                   :disabled="pingStatus === 'checking'"
-                  class="px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-semibold text-xs transition cursor-pointer shrink-0 disabled:opacity-50 flex items-center gap-1.5"
+                  class="px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-semibold text-xs transition cursor-pointer shrink-0 disabled:opacity-50 flex items-center gap-1.5"
                 >
                   <Loader2 v-if="pingStatus === 'checking'" class="w-3.5 h-3.5 animate-spin" />
                   <Radio v-else class="w-3.5 h-3.5" />
@@ -832,7 +832,7 @@ const clearLogo = () => {
               </div>
 
               <!-- Connection Status Banner -->
-              <div v-if="pingStatus !== 'idle'" class="flex items-center gap-2 text-xs px-3 py-2 rounded-xl" :class="{
+              <div v-if="pingStatus !== 'idle'" class="flex items-center gap-2 text-xs px-3 py-2 rounded-lg" :class="{
                 'bg-blue-50 dark:bg-blue-950/40 text-blue-700 dark:text-blue-300': pingStatus === 'checking',
                 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300': pingStatus === 'online',
                 'bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-300': pingStatus === 'offline'
@@ -855,7 +855,7 @@ const clearLogo = () => {
                   type="checkbox"
                   :checked="enableAutoAnalysis"
                   @change="emit('update:enableAutoAnalysis', ($event.target as HTMLInputElement).checked)"
-                  class="rounded text-[#E30613] focus:ring-[#E30613]/20 border-slate-300 dark:border-slate-600"
+                  class="rounded text-[#C8102E] focus:ring-[#C8102E]/20 border-slate-300 dark:border-slate-600"
                 />
                 <span class="text-xs text-slate-800 dark:text-slate-200 font-medium">Jalankan background debounced analysis saat penulis mengetik di editor artikel</span>
               </label>
@@ -874,7 +874,7 @@ const clearLogo = () => {
           type="button"
           @click="emit('save')"
           :disabled="isSaving || isLoading"
-          class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#E30613] hover:bg-red-700 text-white font-bold text-xs shadow-sm hover:shadow-md transition cursor-pointer disabled:opacity-60"
+          class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#C8102E] hover:bg-red-700 text-white font-semibold text-xs shadow-sm hover:shadow-md transition cursor-pointer disabled:opacity-60"
         >
           <Loader2 v-if="isSaving" class="w-4 h-4 animate-spin" />
           <Save v-else class="w-4 h-4" />

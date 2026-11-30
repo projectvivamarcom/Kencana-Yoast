@@ -213,7 +213,7 @@ onMounted(() => {
           <button @click="prevMonth" class="px-2.5 py-2 hover:bg-[#F3F5F7] dark:hover:bg-slate-700 cursor-pointer" title="Bulan Sebelumnya">
             <ChevronLeft class="w-4 h-4" />
           </button>
-          <span class="text-xs font-bold px-3 min-w-[130px] text-center border-x border-[#E0E5EB] dark:border-slate-700">
+          <span class="text-xs font-semibold px-3 min-w-[130px] text-center border-x border-[#E0E5EB] dark:border-slate-700">
             {{ currentMonthLabel }}
           </span>
           <button @click="nextMonth" class="px-2.5 py-2 hover:bg-[#F3F5F7] dark:hover:bg-slate-700 cursor-pointer" title="Bulan Berikutnya">
@@ -336,10 +336,10 @@ onMounted(() => {
         <div class="p-5 border-b border-[#E0E5EB] dark:border-slate-800 flex items-start justify-between">
           <div class="space-y-1">
             <div class="flex items-center gap-2">
-              <span class="font-mono text-xs font-bold text-[#203B5B] dark:text-slate-200">{{ selectedEvent.code }}</span>
+              <span class="font-mono text-xs font-semibold text-[#203B5B] dark:text-slate-200">{{ selectedEvent.code }}</span>
               <CorpStatusBadge :label="selectedEvent.goal_label" variant="navy" />
             </div>
-            <h2 class="text-base font-bold text-[#263445] dark:text-white">{{ selectedEvent.name }}</h2>
+            <h2 class="text-base font-semibold text-[#263445] dark:text-white">{{ selectedEvent.name }}</h2>
           </div>
           <button @click="selectedEvent = null" class="p-1.5 rounded-md text-[#64748B] hover:bg-[#F3F5F7] cursor-pointer">
             <X class="w-4 h-4" />
@@ -399,7 +399,7 @@ onMounted(() => {
         <div class="flex items-center justify-between border-b border-[#E0E5EB] dark:border-slate-800 pb-3">
           <div>
             <span class="text-[10px] font-semibold uppercase tracking-wider text-[#64748B]">Agenda Event</span>
-            <h3 class="text-sm font-bold text-[#263445] dark:text-white">{{ selectedDayEvents.dayNumber }} {{ currentMonthLabel }}</h3>
+            <h3 class="text-sm font-semibold text-[#263445] dark:text-white">{{ selectedDayEvents.dayNumber }} {{ currentMonthLabel }}</h3>
           </div>
           <button @click="selectedDayEvents = null" class="p-1.5 rounded-md text-[#64748B] hover:bg-[#F3F5F7] cursor-pointer"><X class="w-4 h-4" /></button>
         </div>
@@ -412,7 +412,7 @@ onMounted(() => {
           >
             <div>
               <div class="flex items-center gap-2">
-                <span class="font-mono text-xs font-bold text-[#203B5B] dark:text-slate-200">{{ ev.code }}</span>
+                <span class="font-mono text-xs font-semibold text-[#203B5B] dark:text-slate-200">{{ ev.code }}</span>
                 <CorpStatusBadge :label="ev.goal_label" variant="neutral" />
               </div>
               <p class="text-xs font-semibold text-[#263445] dark:text-slate-200 mt-0.5 truncate max-w-xs">{{ ev.name }}</p>

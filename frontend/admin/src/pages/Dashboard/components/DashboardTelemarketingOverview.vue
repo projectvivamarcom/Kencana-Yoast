@@ -124,7 +124,7 @@ const typeChartData = computed(() => {
     datasets: [
       {
         data: sum > 0 ? values : [42, 28, 18, 12],
-        backgroundColor: ['#2563EB', '#10B981', '#8B5CF6', '#D97706'],
+        backgroundColor: ['#1E293B', '#C8102E', '#64748B', '#CBD5E1'],
         borderWidth: 2,
         hoverOffset: 4
       }
@@ -186,7 +186,7 @@ const typeChartOptions = {
             <div class="flex items-center justify-between text-xs mb-1.5">
               <router-link
                 :to="`/estimations?contact_status=${st.key}`"
-                class="font-medium text-slate-700 dark:text-slate-300 hover:text-[#E30613] transition-colors flex items-center gap-2"
+                class="font-medium text-slate-700 dark:text-slate-300 hover:text-[#C8102E] transition-colors flex items-center gap-2"
               >
                 <i :class="st.icon" class="text-slate-400 text-xs" />
                 <span>{{ st.label }}</span>
@@ -255,7 +255,7 @@ const typeChartOptions = {
             :href="kalkulatorUrl"
             target="_blank"
             rel="noopener noreferrer"
-            class="font-medium text-[#E30613] hover:underline flex items-center gap-1"
+            class="font-medium text-[#C8102E] hover:underline flex items-center gap-1"
           >
             <span>Kalkulator Publik</span>
             <i class="pi pi-external-link text-[10px]" />

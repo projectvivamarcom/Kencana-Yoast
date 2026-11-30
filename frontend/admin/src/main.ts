@@ -15,19 +15,29 @@ import router from './router'
 import { initScrollPreservation } from './composables/useScrollPreservation'
 
 const KencanaPreset = definePreset(Aura, {
+  primitive: {
+    borderRadius: {
+      none: '0',
+      xs: '2px',
+      sm: '4px',
+      md: '6px',
+      lg: '8px',
+      xl: '8px'
+    }
+  },
   semantic: {
     primary: {
-      50: '#fef2f2',
-      100: '#fee2e2',
-      200: '#fecaca',
-      300: '#fca5a5',
-      400: '#f87171',
-      500: '#e30613',
-      600: '#c90510',
-      700: '#a6040d',
-      800: '#88060e',
-      900: '#710910',
-      950: '#3f0307'
+      50: '#fef2f3',
+      100: '#fde6e8',
+      200: '#fbd0d5',
+      300: '#f7aab3',
+      400: '#f17989',
+      500: '#c8102e',
+      600: '#ad0d27',
+      700: '#900b21',
+      800: '#780c1f',
+      900: '#660e1e',
+      950: '#38040d'
     },
     colorScheme: {
       light: {
@@ -61,6 +71,32 @@ const KencanaPreset = definePreset(Aura, {
           900: '#0f172a',
           950: '#020617'
         }
+      }
+    }
+  },
+  components: {
+    card: {
+      root: {
+        borderRadius: '8px',
+        shadow: '0 1px 2px 0 rgb(15 23 42 / 0.04)'
+      }
+    },
+    dialog: {
+      root: {
+        borderRadius: '8px'
+      }
+    },
+    tag: {
+      root: {
+        fontWeight: '500',
+        borderRadius: '4px',
+        fontSize: '0.75rem',
+        padding: '0.1875rem 0.5rem'
+      }
+    },
+    progressbar: {
+      value: {
+        background: '#334155'
       }
     }
   }

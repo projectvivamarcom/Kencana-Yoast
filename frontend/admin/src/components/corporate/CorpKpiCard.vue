@@ -19,15 +19,8 @@ defineProps<{
             {{ label }}
           </span>
           <span
-            v-if="accent && accent !== 'default'"
-            class="w-2 h-2 rounded-full shrink-0"
-            :class="{
-              'bg-slate-700 dark:bg-slate-300': accent === 'navy',
-              'bg-[#E30613]': accent === 'orange',
-              'bg-emerald-600': accent === 'success',
-              'bg-amber-500': accent === 'warning',
-              'bg-red-600': accent === 'danger',
-            }"
+            v-if="accent === 'danger'"
+            class="w-2 h-2 rounded-full shrink-0 bg-[#C8102E]"
           ></span>
         </div>
 

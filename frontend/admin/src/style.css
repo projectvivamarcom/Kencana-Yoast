@@ -76,14 +76,14 @@
 @layer components {
   /* ---- Sidebar nav item states ---- */
   .nav-item {
-    @apply flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-medium transition-all duration-150 cursor-pointer relative;
+    @apply flex items-center gap-2.5 px-3 py-2 rounded-md text-xs font-normal transition-all duration-150 cursor-pointer relative;
   }
   .nav-item-default {
-    @apply text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800/60 hover:text-slate-900 dark:hover:text-slate-100;
+    @apply text-slate-600 dark:text-slate-400 hover:bg-slate-100/80 dark:hover:bg-slate-800/60 hover:text-slate-900 dark:hover:text-slate-100;
   }
   .nav-item-active {
-    @apply bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-white font-semibold
-           border-l-2 border-[#E30613] dark:border-[#E30613];
+    @apply bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-white font-medium rounded-r-md rounded-l-none
+           border-l-[3px] border-[#C8102E];
   }
   /* Nav group label (section header) */
   .nav-group-label {
@@ -92,10 +92,10 @@
 
   /* ---- KPI Card ---- */
   .kpi-card {
-    @apply bg-white dark:bg-slate-900 rounded-xl border border-slate-200/80 dark:border-slate-800 p-4;
+    @apply bg-white dark:bg-slate-900 rounded-lg border border-slate-200 dark:border-slate-800 p-4;
   }
   .kpi-label {
-    @apply text-[11px] text-slate-400 uppercase tracking-wide mb-1;
+    @apply text-[11px] text-slate-500 uppercase tracking-wide mb-1;
   }
   .kpi-value {
     @apply text-2xl font-semibold text-slate-900 dark:text-white;
@@ -106,10 +106,10 @@
 
   /* ---- Status pills (data-driven only) ---- */
   .status-danger {
-    @apply bg-red-50 text-red-600 border border-red-200 dark:bg-red-950/40 dark:text-red-400 dark:border-red-900/50;
+    @apply bg-red-50 text-red-700 border border-red-200 dark:bg-red-950/40 dark:text-red-400 dark:border-red-900/50;
   }
   .status-warning {
-    @apply bg-amber-50 text-amber-700 border border-amber-200 dark:bg-amber-950/40 dark:text-amber-300 dark:border-amber-900/50;
+    @apply bg-amber-50 text-amber-800 border border-amber-200 dark:bg-amber-950/40 dark:text-amber-300 dark:border-amber-900/50;
   }
   .status-success {
     @apply bg-emerald-50 text-emerald-700 border border-emerald-200 dark:bg-emerald-950/40 dark:text-emerald-300 dark:border-emerald-900/50;
@@ -128,7 +128,7 @@
 
   /* ---- Action list (replace dense card grids) ---- */
   .action-list {
-    @apply bg-white dark:bg-slate-900 rounded-xl border border-slate-200/80 dark:border-slate-800 divide-y divide-slate-100 dark:divide-slate-800;
+    @apply bg-white dark:bg-slate-900 rounded-lg border border-slate-200 dark:border-slate-800 divide-y divide-slate-100 dark:divide-slate-800;
   }
   .action-list-item {
     @apply flex items-center gap-3 px-4 py-3;
@@ -136,12 +136,12 @@
 
   /* ---- Primary CTA button (brand color) ---- */
   .btn-primary {
-    @apply inline-flex items-center gap-1.5 px-4 py-2 bg-[#E30613] text-white text-xs font-semibold rounded-xl
-           hover:bg-[#C90510] transition-colors focus:outline-none focus:ring-2 focus:ring-[#E30613]/40;
+    @apply inline-flex items-center gap-1.5 px-4 py-2 bg-[#C8102E] text-white text-xs font-medium rounded-md
+           hover:bg-[#A80D26] transition-colors focus:outline-none focus:ring-2 focus:ring-[#C8102E]/40;
   }
   .btn-secondary {
     @apply inline-flex items-center gap-1.5 px-3 py-1.5 bg-transparent text-slate-600 dark:text-slate-300
-           text-xs font-medium rounded-xl border border-slate-200 dark:border-slate-700
+           text-xs font-medium rounded-md border border-slate-200 dark:border-slate-700
            hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors;
   }
 
@@ -153,7 +153,7 @@
     @apply px-5 py-3.5 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-3;
   }
   .corp-btn-primary {
-    @apply inline-flex items-center justify-center gap-1.5 px-3.5 py-2 bg-[#E30613] hover:bg-[#C90510] text-white text-xs font-medium rounded-md transition-colors focus:outline-none focus:ring-2 focus:ring-[#E30613]/30 disabled:opacity-50 cursor-pointer;
+    @apply inline-flex items-center justify-center gap-1.5 px-3.5 py-2 bg-[#C8102E] hover:bg-[#A80D26] text-white text-xs font-medium rounded-md transition-colors focus:outline-none focus:ring-2 focus:ring-[#C8102E]/30 disabled:opacity-50 cursor-pointer;
   }
   .corp-btn-navy {
     @apply inline-flex items-center justify-center gap-1.5 px-3.5 py-2 bg-slate-800 hover:bg-slate-900 dark:bg-slate-700 dark:hover:bg-slate-600 text-white text-xs font-medium rounded-md transition-colors focus:outline-none focus:ring-2 focus:ring-slate-500/30 disabled:opacity-50 cursor-pointer;
@@ -258,6 +258,10 @@
     letter-spacing: 0em;
   }
 
+  strong, b {
+    font-weight: 600;
+  }
+
   p, .isi-paragraf, .figma-paragraf {
     font-family: 'Figtree', sans-serif;
     letter-spacing: 0em;
@@ -291,48 +295,48 @@
   }
 }
 
-/* Classic WordPress Admin Styles & UI Accents with Dark Mode Support */
+/* Classic WordPress Admin Styles & Unified Corporate Accents with Dark Mode Support */
 .wp-btn {
-  @apply inline-flex items-center justify-center px-3 py-1.5 text-xs font-medium rounded border border-wp-border bg-white text-wp-text hover:bg-gray-50 hover:border-gray-400 focus:outline-none focus:ring-1 focus:ring-wp-blue transition-colors cursor-pointer dark:bg-slate-800 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-700;
+  @apply inline-flex items-center justify-center px-3 py-1.5 text-xs font-medium rounded-md border border-slate-300 bg-white text-slate-700 hover:bg-slate-50 hover:border-slate-400 focus:outline-none focus:ring-1 focus:ring-slate-400 transition-colors cursor-pointer dark:bg-slate-800 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-700;
 }
 
 .wp-btn-primary {
-  @apply inline-flex items-center justify-center px-3 py-1.5 text-xs font-semibold rounded border border-[#135e96] bg-[#2271b1] text-white hover:bg-[#135e96] focus:outline-none focus:ring-2 focus:ring-offset-1 focus:ring-[#2271b1] transition-colors cursor-pointer dark:border-blue-500 dark:bg-blue-600 dark:hover:bg-blue-500;
+  @apply inline-flex items-center justify-center px-3 py-1.5 text-xs font-medium rounded-md border border-[#C8102E] bg-[#C8102E] text-white hover:bg-[#A80D26] focus:outline-none focus:ring-2 focus:ring-offset-1 focus:ring-[#C8102E] transition-colors cursor-pointer dark:border-[#C8102E] dark:bg-[#C8102E] dark:hover:bg-[#A80D26];
 }
 
 .wp-btn-danger {
-  @apply inline-flex items-center justify-center px-3 py-1.5 text-xs font-medium rounded border border-red-300 bg-red-50 text-red-700 hover:bg-red-100 transition-colors cursor-pointer dark:border-red-900/50 dark:bg-red-950/40 dark:text-red-400 dark:hover:bg-red-900/60;
+  @apply inline-flex items-center justify-center px-3 py-1.5 text-xs font-medium rounded-md border border-red-300 bg-red-50 text-red-700 hover:bg-red-100 transition-colors cursor-pointer dark:border-red-900/50 dark:bg-red-950/40 dark:text-red-400 dark:hover:bg-red-900/60;
 }
 
 .wp-input {
-  @apply block w-full px-2.5 py-1.5 text-sm rounded border border-wp-border bg-white text-wp-text focus:outline-none focus:border-wp-blue focus:ring-1 focus:ring-wp-blue transition-all dark:bg-slate-900 dark:border-slate-700 dark:text-slate-100 dark:focus:border-blue-500;
+  @apply block w-full px-2.5 py-1.5 text-sm rounded-md border border-slate-300 bg-white text-slate-800 focus:outline-none focus:border-slate-500 focus:ring-1 focus:ring-slate-400 transition-all dark:bg-slate-900 dark:border-slate-700 dark:text-slate-100 dark:focus:border-slate-500;
 }
 
 .wp-select {
-  @apply block px-2.5 py-1.5 text-xs rounded border border-wp-border bg-white text-wp-text focus:outline-none focus:border-wp-blue focus:ring-1 focus:ring-wp-blue transition-all dark:bg-slate-900 dark:border-slate-700 dark:text-slate-100 dark:focus:border-blue-500;
+  @apply block px-2.5 py-1.5 text-xs rounded-md border border-slate-300 bg-white text-slate-800 focus:outline-none focus:border-slate-500 focus:ring-1 focus:ring-slate-400 transition-all dark:bg-slate-900 dark:border-slate-700 dark:text-slate-100 dark:focus:border-slate-500;
 }
 
-/* WordPress Postbox / Meta Box card */
+/* Postbox / Meta Box card */
 
 .wp-card {
-  @apply bg-white border border-wp-border rounded shadow-sm dark:bg-slate-900 dark:border-slate-800 dark:text-slate-200;
+  @apply bg-white border border-slate-200 rounded-lg shadow-sm dark:bg-slate-900 dark:border-slate-800 dark:text-slate-200;
 }
 
 .wp-postbox {
-  @apply bg-white border border-wp-border rounded-none shadow-sm dark:bg-slate-900 dark:border-slate-800;
+  @apply bg-white border border-slate-200 rounded-lg shadow-sm dark:bg-slate-900 dark:border-slate-800;
 }
 
 .wp-postbox-header {
-  @apply flex items-center justify-between px-4 py-3 border-b border-wp-border font-semibold text-sm text-wp-text select-none dark:border-slate-800 dark:text-slate-200;
+  @apply flex items-center justify-between px-4 py-3 border-b border-slate-200 font-semibold text-sm text-slate-800 select-none dark:border-slate-800 dark:text-slate-200;
 }
 
 .wp-postbox-body {
   @apply p-4 dark:text-slate-300;
 }
 
-/* WordPress Admin Notice Banner */
+/* Notice Banner */
 .wp-notice {
-  @apply border-l-4 p-3 my-3 bg-white shadow-sm text-xs text-wp-text flex items-center justify-between dark:bg-slate-900 dark:text-slate-200 dark:border-slate-800;
+  @apply border-l-4 rounded-r-md p-3 my-3 bg-white shadow-sm text-xs text-slate-700 flex items-center justify-between dark:bg-slate-900 dark:text-slate-200 dark:border-slate-800;
 }
 .wp-notice-success {
   @apply border-l-wp-good dark:border-l-emerald-500;
@@ -348,7 +352,7 @@
 }
 
 .wp-btn-secondary {
-  @apply inline-flex items-center justify-center px-3 py-1.5 text-xs font-medium rounded border border-slate-300 bg-white text-slate-700 hover:bg-slate-50 hover:border-slate-400 focus:outline-none focus:ring-1 focus:ring-wp-blue transition-colors cursor-pointer dark:bg-slate-800 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-700;
+  @apply inline-flex items-center justify-center px-3 py-1.5 text-xs font-medium rounded-md border border-slate-300 bg-white text-slate-700 hover:bg-slate-50 hover:border-slate-400 focus:outline-none focus:ring-1 focus:ring-slate-400 transition-colors cursor-pointer dark:bg-slate-800 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-700;
 }
 
 /* Global Dark Mode Fallbacks for WordPress Color Utility Classes */

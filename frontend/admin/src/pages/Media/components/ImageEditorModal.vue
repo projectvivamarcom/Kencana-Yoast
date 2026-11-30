@@ -868,7 +868,7 @@ const handleSave = async () => {
                   state.cropRatio === 'free' ? 'border-[#2271b1] bg-blue-900/40 text-blue-200' : 'border-gray-700 bg-gray-800/80 text-gray-300 hover:border-gray-600'
                 ]"
               >
-                <div class="font-bold">Bebas (Free)</div>
+                <div class="font-semibold">Bebas (Free)</div>
                 <div class="text-[10px] text-gray-400">Ukuran custom bebas</div>
               </button>
 
@@ -880,7 +880,7 @@ const handleSave = async () => {
                   state.cropRatio === '1:1' ? 'border-[#2271b1] bg-blue-900/40 text-blue-200' : 'border-gray-700 bg-gray-800/80 text-gray-300 hover:border-gray-600'
                 ]"
               >
-                <div class="font-bold">1 : 1 (Persegi)</div>
+                <div class="font-semibold">1 : 1 (Persegi)</div>
                 <div class="text-[10px] text-gray-400">Avatar / Produk</div>
               </button>
 
@@ -892,7 +892,7 @@ const handleSave = async () => {
                   state.cropRatio === '16:9' ? 'border-[#2271b1] bg-blue-900/40 text-blue-200' : 'border-gray-700 bg-gray-800/80 text-gray-300 hover:border-gray-600'
                 ]"
               >
-                <div class="font-bold">16 : 9 (Widescreen)</div>
+                <div class="font-semibold">16 : 9 (Widescreen)</div>
                 <div class="text-[10px] text-gray-400">Featured Image Banner</div>
               </button>
 
@@ -904,7 +904,7 @@ const handleSave = async () => {
                   state.cropRatio === '4:3' ? 'border-[#2271b1] bg-blue-900/40 text-blue-200' : 'border-gray-700 bg-gray-800/80 text-gray-300 hover:border-gray-600'
                 ]"
               >
-                <div class="font-bold">4 : 3 (Standar)</div>
+                <div class="font-semibold">4 : 3 (Standar)</div>
                 <div class="text-[10px] text-gray-400">Foto artikel edukasi</div>
               </button>
             </div>
@@ -930,7 +930,7 @@ const handleSave = async () => {
             </div>
 
             <div class="p-2.5 rounded bg-gray-800/60 border border-gray-700/60 text-[11px] text-gray-400 flex items-start space-x-2">
-              <span class="text-blue-400 font-bold shrink-0">Tip:</span>
+              <span class="text-blue-400 font-semibold shrink-0">Tip:</span>
               <span>Anda dapat langsung menggeser atau menarik 8 sudut kotak di atas gambar untuk mengatur area potongan.</span>
             </div>
           </div>
@@ -1189,7 +1189,7 @@ const handleSave = async () => {
                   state.filterPreset === 'normal' ? 'border-[#2271b1] bg-blue-900/40 text-blue-200' : 'border-gray-700 bg-gray-800 text-gray-300 hover:border-gray-600'
                 ]"
               >
-                <div class="font-bold flex items-center justify-between">
+                <div class="font-semibold flex items-center justify-between">
                   <span>Original / Asli</span>
                   <Check v-if="state.filterPreset === 'normal'" class="w-3 h-3 text-[#2271b1]" />
                 </div>
@@ -1204,7 +1204,7 @@ const handleSave = async () => {
                   state.filterPreset === 'grayscale' ? 'border-[#2271b1] bg-blue-900/40 text-blue-200' : 'border-gray-700 bg-gray-800 text-gray-300 hover:border-gray-600'
                 ]"
               >
-                <div class="font-bold flex items-center justify-between">
+                <div class="font-semibold flex items-center justify-between">
                   <span>Hitam Putih</span>
                   <Check v-if="state.filterPreset === 'grayscale'" class="w-3 h-3 text-[#2271b1]" />
                 </div>
@@ -1219,7 +1219,7 @@ const handleSave = async () => {
                   state.filterPreset === 'sepia' ? 'border-[#2271b1] bg-blue-900/40 text-blue-200' : 'border-gray-700 bg-gray-800 text-gray-300 hover:border-gray-600'
                 ]"
               >
-                <div class="font-bold flex items-center justify-between">
+                <div class="font-semibold flex items-center justify-between">
                   <span>Sepia Vintage</span>
                   <Check v-if="state.filterPreset === 'sepia'" class="w-3 h-3 text-[#2271b1]" />
                 </div>
@@ -1234,7 +1234,7 @@ const handleSave = async () => {
                   state.filterPreset === 'warm' ? 'border-[#2271b1] bg-blue-900/40 text-blue-200' : 'border-gray-700 bg-gray-800 text-gray-300 hover:border-gray-600'
                 ]"
               >
-                <div class="font-bold flex items-center justify-between">
+                <div class="font-semibold flex items-center justify-between">
                   <span>Golden Warm</span>
                   <Check v-if="state.filterPreset === 'warm'" class="w-3 h-3 text-[#2271b1]" />
                 </div>
@@ -1249,7 +1249,7 @@ const handleSave = async () => {
                   state.filterPreset === 'cool' ? 'border-[#2271b1] bg-blue-900/40 text-blue-200' : 'border-gray-700 bg-gray-800 text-gray-300 hover:border-gray-600'
                 ]"
               >
-                <div class="font-bold flex items-center justify-between">
+                <div class="font-semibold flex items-center justify-between">
                   <span>Cool Cyan</span>
                   <Check v-if="state.filterPreset === 'cool'" class="w-3 h-3 text-[#2271b1]" />
                 </div>
@@ -1264,7 +1264,7 @@ const handleSave = async () => {
                   state.filterPreset === 'contrast' ? 'border-[#2271b1] bg-blue-900/40 text-blue-200' : 'border-gray-700 bg-gray-800 text-gray-300 hover:border-gray-600'
                 ]"
               >
-                <div class="font-bold flex items-center justify-between">
+                <div class="font-semibold flex items-center justify-between">
                   <span>Bold Contrast</span>
                   <Check v-if="state.filterPreset === 'contrast'" class="w-3 h-3 text-[#2271b1]" />
                 </div>
