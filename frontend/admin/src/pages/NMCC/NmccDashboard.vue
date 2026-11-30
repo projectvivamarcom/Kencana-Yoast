@@ -169,7 +169,7 @@ onMounted(() => {
                   </div>
                 </div>
                 <div class="w-9 h-9 rounded-md bg-slate-100 dark:bg-slate-800 border border-slate-200/70 dark:border-slate-700/60 flex items-center justify-center shrink-0">
-                  <i class="pi pi-layers text-slate-600 dark:text-slate-300 text-sm" />
+                  <i class="pi pi-clone text-slate-600 dark:text-slate-300 text-sm" />
                 </div>
               </div>
               <div class="pt-2 border-t border-slate-100 dark:border-slate-800 text-[11px] text-slate-500 flex items-center gap-1.5 flex-wrap dark:text-slate-400">
@@ -345,7 +345,7 @@ onMounted(() => {
                 <div @click="router.push('/nmcc/ooh')" class="p-3.5 rounded-md border border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700 transition cursor-pointer">
                   <div class="flex items-center justify-between mb-2">
                     <span class="text-xs font-medium text-slate-500 dark:text-slate-400">OOH &amp; Baliho</span>
-                    <i class="pi pi-layers text-slate-400 text-xs" />
+                    <i class="pi pi-images text-slate-400 text-xs" />
                   </div>
                   <div class="text-xl font-semibold text-slate-900 dark:text-white tabular-nums">{{ dashboardData.active_media.ooh }}</div>
                   <div class="text-[11px] text-slate-400 mt-1">Titik aktif terpasang</div>

@@ -365,7 +365,7 @@ onMounted(() => {
                 </div>
               </div>
               <div class="w-9 h-9 rounded-md bg-slate-100 dark:bg-slate-800 border border-slate-200/70 dark:border-slate-700/60 flex items-center justify-center shrink-0">
-                <i class="pi pi-layers text-slate-600 dark:text-slate-300 text-sm" />
+                <i class="pi pi-clone text-slate-600 dark:text-slate-300 text-sm" />
               </div>
             </div>
             <div class="pt-2 border-t border-slate-100 dark:border-slate-800 text-[11px] text-slate-500 flex items-center gap-1.5 flex-wrap dark:text-slate-400">
