@@ -152,7 +152,7 @@ class MicanChatController extends Controller
     {
         $search = trim((string) $request->query('search', ''));
         $type = (string) $request->query('type', 'all');
-        $perPage = min(max((int) $request->query('per_page', 15), 5), 100);
+        $perPage = min(max((int) $request->query('per_page', 15), 5), 150);
 
         $query = MicanChatSession::with(['user:id,name,email,username,phone'])
             ->orderBy('updated_at', 'desc');

@@ -41,6 +41,7 @@ const pagination = ref({
   perPage: 15,
   total: 0
 })
+const perPageOptions = [15, 30, 45, 60, 75, 90, 150]
 const stats = ref<MicanStats>({
   total: 0,
   member: 0,
@@ -91,6 +92,7 @@ async function fetchChats(page = 1) {
     chatsList.value = res.data || []
     pagination.value.currentPage = res.meta.current_page
     pagination.value.lastPage = res.meta.last_page
+    pagination.value.perPage = res.meta.per_page || pagination.value.perPage
     pagination.value.total = res.meta.total
 
     if (res.stats) {
@@ -130,6 +132,31 @@ watch(searchKeyword, () => {
 
 watch(filterType, () => {
   fetchChats(1)
+})
+
+function onPerPageChange() {
+  fetchChats(1)
+}
+
+const visiblePageNumbers = computed<(number | '...')[]>(() => {
+  const total = pagination.value.lastPage || 1
+  const current = pagination.value.currentPage
+  if (total <= 7) {
+    return Array.from({ length: total }, (_, i) => i + 1)
+  }
+
+  const pages: (number | '...')[] = [1]
+  if (current > 3) pages.push('...')
+
+  const start = Math.max(2, current - 1)
+  const end = Math.min(total - 1, current + 1)
+  for (let p = start; p <= end; p++) {
+    pages.push(p)
+  }
+
+  if (current < total - 2) pages.push('...')
+  pages.push(total)
+  return pages
 })
 
 // Modal Actions
@@ -563,36 +590,70 @@ onMounted(() => {
       </div>
 
       <!-- Pagination for Mican chats -->
-      <div class="p-4 border-t border-slate-100 dark:border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500 dark:text-slate-400">
-        <div>
-          Menampilkan data 
-          <span class="font-bold text-slate-800 dark:text-slate-200">{{ chatsList.length > 0 ? (pagination.currentPage - 1) * pagination.perPage + 1 : 0 }}</span> 
-          sampai 
-          <span class="font-bold text-slate-800 dark:text-slate-200">{{ (pagination.currentPage - 1) * pagination.perPage + chatsList.length }}</span> 
-          dari total 
-          <span class="font-bold text-slate-800 dark:text-slate-200">{{ pagination.total }}</span> sesi percakapan
+      <div class="p-4 border-t border-slate-100 dark:border-slate-800 flex flex-col lg:flex-row items-center justify-between gap-3 text-xs text-slate-500 dark:text-slate-400">
+        <div class="flex flex-wrap items-center justify-center sm:justify-start gap-3">
+          <div>
+            Menampilkan data 
+            <span class="font-bold text-slate-800 dark:text-slate-200">{{ chatsList.length > 0 ? (pagination.currentPage - 1) * pagination.perPage + 1 : 0 }}</span> 
+            sampai 
+            <span class="font-bold text-slate-800 dark:text-slate-200">{{ (pagination.currentPage - 1) * pagination.perPage + chatsList.length }}</span> 
+            dari total 
+            <span class="font-bold text-slate-800 dark:text-slate-200">{{ pagination.total }}</span> sesi percakapan
+          </div>
+
+          <div class="flex items-center gap-1.5">
+            <label for="mican-per-page" class="text-slate-500 dark:text-slate-400">Tampilkan:</label>
+            <select
+              id="mican-per-page"
+              v-model.number="pagination.perPage"
+              @change="onPerPageChange"
+              :disabled="isLoading"
+              class="px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-200 font-semibold text-xs focus:outline-none focus:ring-2 focus:ring-[#E30613]/25 focus:border-[#E30613] cursor-pointer disabled:opacity-50"
+            >
+              <option v-for="opt in perPageOptions" :key="opt" :value="opt">
+                {{ opt }} / hal
+              </option>
+            </select>
+          </div>
         </div>
 
-        <div class="flex items-center gap-1.5">
+        <div class="flex flex-wrap items-center justify-center gap-1.5">
           <button
             type="button"
             :disabled="pagination.currentPage <= 1 || isLoading"
             @click="fetchChats(pagination.currentPage - 1)"
-            class="p-2 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer flex items-center gap-1 text-xs"
+            class="px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer flex items-center gap-1 text-xs"
           >
             <ChevronLeft class="w-3.5 h-3.5" />
             <span>Sebelumnya</span>
           </button>
 
-          <span class="px-3 py-1 font-semibold text-slate-700 dark:text-slate-300">
-            Hal. {{ pagination.currentPage }} / {{ pagination.lastPage || 1 }}
-          </span>
+          <template v-for="(pageItem, idx) in visiblePageNumbers" :key="`${pageItem}-${idx}`">
+            <span
+              v-if="pageItem === '...'"
+              class="px-1.5 py-1 text-slate-400 select-none"
+            >
+              ...
+            </span>
+            <button
+              v-else
+              type="button"
+              :disabled="isLoading"
+              @click="fetchChats(pageItem)"
+              class="min-w-[30px] h-[30px] px-2 rounded-lg text-xs font-semibold transition-colors cursor-pointer disabled:cursor-not-allowed"
+              :class="pageItem === pagination.currentPage
+                ? 'bg-[#E30613] text-white shadow-2xs'
+                : 'border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800'"
+            >
+              {{ pageItem }}
+            </button>
+          </template>
 
           <button
             type="button"
             :disabled="pagination.currentPage >= pagination.lastPage || isLoading"
             @click="fetchChats(pagination.currentPage + 1)"
-            class="p-2 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer flex items-center gap-1 text-xs"
+            class="px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer flex items-center gap-1 text-xs"
           >
             <span>Berikutnya</span>
             <ChevronRight class="w-3.5 h-3.5" />
