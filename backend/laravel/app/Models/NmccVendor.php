@@ -11,13 +11,20 @@ class NmccVendor extends Model
     protected $table = 'nmcc_vendors';
 
     protected $fillable = [
-        'code', 'name', 'type', 'pic_name', 'pic_phone', 'pic_email',
-        'address', 'npwp', 'is_active', 'notes', 'created_by',
+        'code', 'name', 'type', 'store_id', 'pic_name', 'pic_phone', 'pic_email',
+        'address', 'city', 'bank_name', 'bank_account', 'npwp', 'rating',
+        'is_active', 'notes', 'created_by',
     ];
 
     protected $casts = [
         'is_active' => 'boolean',
+        'rating'    => 'integer',
     ];
+
+    public function store(): BelongsTo
+    {
+        return $this->belongsTo(NmccStore::class, 'store_id');
+    }
 
     public function creator(): BelongsTo
     {

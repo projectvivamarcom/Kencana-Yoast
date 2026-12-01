@@ -73,9 +73,29 @@ export const useAuthStore = defineStore('auth', () => {
     )
   })
 
-  const isNmccMarketing = computed<boolean>(() => role.value === 'nmcc_marketing')
+  const isNmccSuperAdmin = computed<boolean>(() => role.value === 'nmcc_super_admin')
+  const isNmccManagement = computed<boolean>(() => role.value === 'nmcc_management' || role.value === 'event_direksi')
+  const isNmccManager = computed<boolean>(() => role.value === 'nmcc_manager' || role.value === 'nmcc_marketing')
+  const isNmccSupervisor = computed<boolean>(() => role.value === 'nmcc_supervisor')
+  const isNmccPic = computed<boolean>(() => role.value === 'nmcc_pic')
+  const isNmccMarketing = computed<boolean>(() =>
+    role.value === 'nmcc_marketing' ||
+    role.value === 'nmcc_manager' ||
+    role.value === 'nmcc_supervisor' ||
+    role.value === 'nmcc_pic'
+  )
+  const isNmccReadOnly = computed<boolean>(() => isNmccManagement.value || isNmccSuperAdmin.value)
+  const canNmccWrite = computed<boolean>(() =>
+    !isNmccReadOnly.value && (isNmccMarketing.value || isSuperAdmin.value || isAdmin.value)
+  )
+  const canNmccApprove = computed<boolean>(() =>
+    !isNmccReadOnly.value && (isNmccManager.value || isSuperAdmin.value || isAdmin.value)
+  )
+  const canNmccVerify = computed<boolean>(() =>
+    !isNmccReadOnly.value && (isNmccSupervisor.value || isNmccManager.value || isSuperAdmin.value || isAdmin.value)
+  )
   const isNmccOnlyUser = computed<boolean>(() => {
-    return isNmccMarketing.value && !isSuperAdmin.value && !isAdmin.value
+    return (isNmccMarketing.value || isNmccManagement.value || isNmccSuperAdmin.value) && !isSuperAdmin.value && !isAdmin.value
   })
 
   /**
@@ -190,7 +210,16 @@ export const useAuthStore = defineStore('auth', () => {
     isBranding,
     hasAnyBudgetPermission,
     isBudgetOnlyUser,
+    isNmccSuperAdmin,
+    isNmccManagement,
+    isNmccManager,
+    isNmccSupervisor,
+    isNmccPic,
     isNmccMarketing,
+    isNmccReadOnly,
+    canNmccWrite,
+    canNmccApprove,
+    canNmccVerify,
     isNmccOnlyUser,
 
     // Methods

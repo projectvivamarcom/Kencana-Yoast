@@ -12,7 +12,7 @@ class NmccCampaign extends Model
 
     protected $fillable = [
         'code', 'name', 'type', 'start_date', 'end_date',
-        'total_budget', 'is_active', 'description', 'created_by',
+        'total_budget', 'is_active', 'status', 'objective', 'description', 'created_by',
     ];
 
     protected $casts = [

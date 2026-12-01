@@ -11,18 +11,26 @@ class NmccRadioRecord extends Model
     protected $table = 'nmcc_radio_records';
 
     protected $fillable = [
-        'radio_code', 'branch_id', 'vendor_id', 'campaign_id', 'pic_user_id',
-        'station_name', 'station_coverage', 'frequency', 'program_name', 'program_slot', 'ad_duration_seconds',
-        'start_date', 'end_date', 'target_spots', 'actual_spots', 'contract_cost',
-        'status', 'contract_file', 'notes', 'created_by', 'updated_by',
+        'radio_code', 'branch_id', 'is_national', 'allocation_method', 'vendor_id', 'campaign_id', 'pic_user_id',
+        'station_name', 'station_coverage', 'city', 'frequency', 'program_name', 'program_slot', 'ad_duration_seconds', 'spots_per_day',
+        'start_date', 'end_date', 'target_spots', 'actual_spots', 'listener_data', 'contract_cost',
+        'status', 'contract_file', 'material_notes',
+        'workflow_status', 'rejection_reason', 'cancellation_reason', 'requires_reapproval',
+        'approved_by', 'approved_at', 'verified_by', 'verified_at',
+        'notes', 'created_by', 'updated_by',
     ];
 
     protected $casts = [
-        'start_date'    => 'date',
-        'end_date'      => 'date',
-        'target_spots'  => 'integer',
-        'actual_spots'  => 'integer',
-        'contract_cost' => 'decimal:2',
+        'start_date'          => 'date',
+        'end_date'            => 'date',
+        'approved_at'         => 'datetime',
+        'verified_at'         => 'datetime',
+        'target_spots'        => 'integer',
+        'actual_spots'        => 'integer',
+        'spots_per_day'       => 'integer',
+        'contract_cost'       => 'decimal:2',
+        'is_national'         => 'boolean',
+        'requires_reapproval' => 'boolean',
     ];
 
     public function branch(): BelongsTo { return $this->belongsTo(Branch::class); }

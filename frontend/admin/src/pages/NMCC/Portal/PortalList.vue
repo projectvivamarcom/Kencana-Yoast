@@ -16,10 +16,14 @@ import {
   Eye,
   Wallet,
   RotateCcw,
-  Award
+  Award,
+  Lock
 } from 'lucide-vue-next'
 import PageHeader from '../../../components/common/PageHeader.vue'
 import { nmccService } from '../../../services/nmccService'
+import { useAuthStore } from '../../../stores/authStore'
+
+const authStore = useAuthStore()
 
 const loading = ref(true)
 const portalList = ref<any[]>([])
@@ -45,14 +49,23 @@ const formData = ref<any>({
   campaign_id: '',
   portal_name: '',
   portal_url: '',
+  category: 'nasional',
+  coverage_area: 'Nasional',
   domain_authority: null,
   domain_rating: null,
+  da_dr_source: 'Ahrefs / Moz',
+  da_dr_checked_at: '',
+  traffic_estimate: null,
   article_title: '',
   article_url: '',
   published_at: new Date().toISOString().slice(0, 10),
   type: 'press_release',
   backlink_exists: false,
   backlink_url: '',
+  backlink_purpose: '',
+  backlink_attribute: 'dofollow',
+  is_paid: true,
+  is_national: true,
   status: 'published',
   cost: null,
   notes: '',
@@ -113,14 +126,23 @@ function openCreateModal() {
     campaign_id: '',
     portal_name: '',
     portal_url: '',
-    domain_authority: 50,
-    domain_rating: 45,
+    category: 'nasional',
+    coverage_area: 'Nasional',
+    domain_authority: null,
+    domain_rating: null,
+    da_dr_source: 'Ahrefs / Moz',
+    da_dr_checked_at: '',
+    traffic_estimate: null,
     article_title: '',
     article_url: '',
     published_at: new Date().toISOString().slice(0, 10),
     type: 'press_release',
     backlink_exists: true,
     backlink_url: 'https://kencanaindonesia.co.id',
+    backlink_purpose: 'SEO / Brand Awareness',
+    backlink_attribute: 'dofollow',
+    is_paid: true,
+    is_national: true,
     status: 'published',
     cost: null,
     notes: '',
@@ -137,14 +159,23 @@ function openEditModal(item: any) {
     campaign_id: item.campaign_id || '',
     portal_name: item.portal_name,
     portal_url: item.portal_url || '',
+    category: item.category || 'nasional',
+    coverage_area: item.coverage_area || 'Nasional',
     domain_authority: item.domain_authority,
     domain_rating: item.domain_rating,
+    da_dr_source: item.da_dr_source || '',
+    da_dr_checked_at: item.da_dr_checked_at ? String(item.da_dr_checked_at).slice(0, 10) : '',
+    traffic_estimate: item.traffic_estimate ?? null,
     article_title: item.article_title || '',
     article_url: item.article_url || '',
     published_at: item.published_at ? item.published_at.slice(0, 10) : '',
     type: item.type,
     backlink_exists: !!item.backlink_exists,
     backlink_url: item.backlink_url || '',
+    backlink_purpose: item.backlink_purpose || '',
+    backlink_attribute: item.backlink_attribute || 'dofollow',
+    is_paid: true,
+    is_national: Boolean(item.is_national),
     status: item.status,
     cost: item.cost,
     notes: item.notes || '',
@@ -218,19 +249,23 @@ onMounted(() => {
 
     <!-- Top Page Header -->
     <PageHeader
-      title="Monitoring Publikasi Portal Berita & Artikel"
-      subtitle="Pantau artikel siaran pers (Press Release), advertorial, skor DA/DR portal, dan kualitas backlink SEO"
+      title="Monitoring Publikasi Portal Online (Berbayar / Berkontrak)"
+      subtitle="Publikasi berbayar / advertorial berkontrak (P0). Publikasi non-berbayar / earned media dikelola pada modul PR Management (P1)."
       :totalCount="summary?.total_published"
       totalLabel="Artikel Tayang"
     >
       <template #actions>
         <button
+          v-if="authStore.canNmccWrite"
           @click="openCreateModal"
           class="inline-flex items-center space-x-1.5 px-3.5 py-1.5 rounded-lg bg-red-600 hover:bg-red-700 text-white text-xs font-semibold shadow-xs transition-colors cursor-pointer"
         >
           <Plus class="w-4 h-4" />
           <span>Tambah Publikasi Portal</span>
         </button>
+        <span v-else class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-amber-50 dark:bg-amber-950/30 text-amber-700 dark:text-amber-300 border border-amber-200 dark:border-amber-800 text-xs font-medium">
+          <Lock class="w-3.5 h-3.5" /> Mode Read-Only
+        </span>
       </template>
 
       <template #right>
@@ -411,6 +446,7 @@ onMounted(() => {
               <td class="py-3 px-4 text-center whitespace-nowrap">
                 <div class="inline-flex items-center gap-1">
                   <button
+                    v-if="authStore.canNmccWrite"
                     @click="openProofModal(item)"
                     class="p-1.5 rounded-lg text-slate-500 hover:text-cyan-600 hover:bg-slate-100 dark:hover:bg-slate-800 dark:text-slate-400"
                     title="Upload Bukti Screenshot"
@@ -427,6 +463,7 @@ onMounted(() => {
                     <Eye class="w-3.5 h-3.5" />
                   </a>
                   <button
+                    v-if="authStore.canNmccWrite"
                     @click="openEditModal(item)"
                     class="p-1.5 rounded-lg text-slate-500 hover:text-amber-600 hover:bg-slate-100 dark:hover:bg-slate-800 dark:text-slate-400"
                     title="Edit"
@@ -434,6 +471,7 @@ onMounted(() => {
                     <Edit class="w-3.5 h-3.5" />
                   </button>
                   <button
+                    v-if="authStore.canNmccApprove"
                     @click="handleDelete(item.id)"
                     class="p-1.5 rounded-lg text-slate-500 hover:text-red-600 hover:bg-slate-100 dark:hover:bg-slate-800 dark:text-slate-400"
                     title="Hapus"
@@ -516,8 +554,47 @@ onMounted(() => {
               </select>
             </div>
             <div>
-              <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Biaya Publikasi (Rp)</label>
+              <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Biaya Publikasi Berbayar (Rp)</label>
               <input v-model.number="formData.cost" type="number" placeholder="Rp" class="w-full px-3 py-2 text-xs bg-white dark:bg-slate-800 rounded-lg border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white tabular-nums font-semibold" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Kategori Portal</label>
+              <select v-model="formData.category" class="w-full px-3 py-2 text-xs bg-white dark:bg-slate-800 rounded-lg border border-slate-300 dark:border-slate-700">
+                <option value="nasional">Media Nasional</option>
+                <option value="lokal">Media Daerah / Lokal</option>
+                <option value="bisnis_industri">Bisnis &amp; Konstruksi</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Area Cakupan Berita</label>
+              <input v-model="formData.coverage_area" placeholder="Nasional / Jawa Timur / dll" class="w-full px-3 py-2 text-xs bg-white dark:bg-slate-800 rounded-lg border border-slate-300 dark:border-slate-700" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Atribut Backlink</label>
+              <select v-model="formData.backlink_attribute" class="w-full px-3 py-2 text-xs bg-white dark:bg-slate-800 rounded-lg border border-slate-300 dark:border-slate-700">
+                <option value="dofollow">dofollow</option>
+                <option value="nofollow">nofollow</option>
+                <option value="sponsored">sponsored</option>
+                <option value="ugc">ugc</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Tujuan Backlink</label>
+              <input v-model="formData.backlink_purpose" placeholder="Contoh: SEO Produk Atap Baja Ringan" class="w-full px-3 py-2 text-xs bg-white dark:bg-slate-800 rounded-lg border border-slate-300 dark:border-slate-700" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Sumber Cek DA/DR</label>
+              <input v-model="formData.da_dr_source" placeholder="Contoh: Ahrefs / Moz" class="w-full px-3 py-2 text-xs bg-white dark:bg-slate-800 rounded-lg border border-slate-300 dark:border-slate-700" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Tgl Pengecekan DA/DR &amp; Estimasi Traffic</label>
+              <div class="grid grid-cols-2 gap-1.5">
+                <input v-model="formData.da_dr_checked_at" type="date" class="w-full px-2 py-2 text-xs bg-white dark:bg-slate-800 rounded-lg border border-slate-300 dark:border-slate-700" />
+                <input v-model.number="formData.traffic_estimate" type="number" min="0" placeholder="Traffic/bln" class="w-full px-2 py-2 text-xs bg-white dark:bg-slate-800 rounded-lg border border-slate-300 dark:border-slate-700" />
+              </div>
             </div>
           </div>
 

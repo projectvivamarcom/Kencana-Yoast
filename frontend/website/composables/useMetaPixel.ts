@@ -1,3 +1,5 @@
+import { isCookieTrackingAllowed } from '~/composables/useCookieConsent'
+
 export const META_PIXEL_ID = '623854014991132'
 
 declare global {
@@ -42,7 +44,7 @@ const shouldSkipDuplicateBurst = (key: string, cooldownMs: number): boolean => {
  * Safely invokes `fbq('track', ...)` on the browser client.
  */
 export const trackPixelEvent = (eventName: string, params?: Record<string, any>) => {
-  if (!import.meta.client || typeof window === 'undefined') return
+  if (!import.meta.client || typeof window === 'undefined' || !isCookieTrackingAllowed()) return
   const fbq = window.fbq
   if (typeof fbq !== 'function') return
 

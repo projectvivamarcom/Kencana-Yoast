@@ -11,18 +11,26 @@ class NmccTvRecord extends Model
     protected $table = 'nmcc_tv_records';
 
     protected $fillable = [
-        'tv_code', 'branch_id', 'vendor_id', 'campaign_id', 'pic_user_id',
-        'station_name', 'station_coverage', 'program_name', 'program_slot', 'ad_duration_seconds',
-        'start_date', 'end_date', 'target_spots', 'actual_spots', 'contract_cost',
-        'status', 'contract_file', 'notes', 'created_by', 'updated_by',
+        'tv_code', 'branch_id', 'is_national', 'allocation_method', 'vendor_id', 'campaign_id', 'pic_user_id',
+        'station_name', 'station_coverage', 'program_name', 'program_slot', 'target_audience', 'ad_duration_seconds',
+        'start_date', 'end_date', 'target_spots', 'actual_spots', 'rating_value', 'rating_source', 'contract_cost',
+        'status', 'contract_file', 'material_notes',
+        'workflow_status', 'rejection_reason', 'cancellation_reason', 'requires_reapproval',
+        'approved_by', 'approved_at', 'verified_by', 'verified_at',
+        'notes', 'created_by', 'updated_by',
     ];
 
     protected $casts = [
-        'start_date'    => 'date',
-        'end_date'      => 'date',
-        'target_spots'  => 'integer',
-        'actual_spots'  => 'integer',
-        'contract_cost' => 'decimal:2',
+        'start_date'          => 'date',
+        'end_date'            => 'date',
+        'approved_at'         => 'datetime',
+        'verified_at'         => 'datetime',
+        'target_spots'        => 'integer',
+        'actual_spots'        => 'integer',
+        'rating_value'        => 'float',
+        'contract_cost'       => 'decimal:2',
+        'is_national'         => 'boolean',
+        'requires_reapproval' => 'boolean',
     ];
 
     public function branch(): BelongsTo { return $this->belongsTo(Branch::class); }

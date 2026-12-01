@@ -22,6 +22,9 @@ import {
 } from 'lucide-vue-next'
 import PageHeader from '../../../components/common/PageHeader.vue'
 import { nmccService } from '../../../services/nmccService'
+import { useAuthStore } from '../../../stores/authStore'
+
+const authStore = useAuthStore()
 
 const loading = ref(true)
 const budgetData = ref<any>(null)
@@ -205,12 +208,19 @@ function formatRupiah(val: number) {
     >
       <template #actions>
         <button
+          v-if="authStore.canNmccWrite"
           @click="openAddPlanModal"
           class="flex items-center gap-1.5 px-3.5 py-1.5 bg-red-600 hover:bg-red-700 text-white rounded-lg font-semibold text-xs shadow-xs transition-colors cursor-pointer"
         >
           <Plus class="w-3.5 h-3.5" />
           <span>Alokasikan Anggaran</span>
         </button>
+        <span
+          v-else
+          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-amber-50 dark:bg-amber-950/30 text-amber-700 dark:text-amber-300 border border-amber-200 dark:border-amber-800 text-xs font-medium"
+        >
+          <Lock class="w-3.5 h-3.5" /> Mode Read-Only
+        </span>
       </template>
       <template #right>
         <button
@@ -223,65 +233,92 @@ function formatRupiah(val: number) {
       </template>
     </PageHeader>
 
-    <!-- KARTU INDIKATOR ANGGARAN (CORPORATE KPI CARDS 48x48) -->
-    <div v-if="budgetData" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+    <!-- KARTU INDIKATOR ANGGARAN (5 KPI CARDS SESUAI BRD 4.5) -->
+    <div v-if="budgetData" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
       <!-- 1. Approved Budget -->
-      <div class="p-5 bg-white dark:bg-slate-900 rounded-lg border border-slate-200/90 dark:border-slate-800 shadow-xs flex items-center space-x-4">
-        <div class="w-12 h-12 rounded-lg bg-blue-50 dark:bg-blue-900/30 text-blue-600 flex items-center justify-center shrink-0">
-          <DollarSign class="w-6 h-6" />
+      <div class="p-4 bg-white dark:bg-slate-900 rounded-lg border border-slate-200/90 dark:border-slate-800 shadow-xs flex items-center space-x-3">
+        <div class="w-10 h-10 rounded-lg bg-blue-50 dark:bg-blue-900/30 text-blue-600 flex items-center justify-center shrink-0">
+          <DollarSign class="w-5 h-5" />
         </div>
         <div class="min-w-0 flex-1">
-          <p class="text-xs font-semibold uppercase tracking-wider text-slate-500 truncate dark:text-slate-400">Pagu Disetujui</p>
-          <h3 class="text-2xl font-semibold text-slate-900 dark:text-white tabular-nums tracking-tight">
+          <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-500 truncate dark:text-slate-400">Approved Budget</p>
+          <h3 class="text-lg font-semibold text-slate-900 dark:text-white tabular-nums tracking-tight truncate">
             {{ formatRupiah(budgetData.total_approved ?? budgetData.approved_budget) }}
           </h3>
-          <p class="text-[11px] text-slate-500 mt-1 dark:text-slate-400">Pagu Tahunan Resmi 100%</p>
+          <p class="text-[11px] text-slate-500 mt-0.5 dark:text-slate-400">Pagu Resmi 100%</p>
         </div>
       </div>
 
       <!-- 2. Committed Budget -->
-      <div class="p-5 bg-white dark:bg-slate-900 rounded-lg border border-slate-200/90 dark:border-slate-800 shadow-xs flex items-center space-x-4">
-        <div class="w-12 h-12 rounded-lg bg-amber-50 dark:bg-amber-900/30 text-amber-600 flex items-center justify-center shrink-0">
-          <FileText class="w-6 h-6" />
+      <div class="p-4 bg-white dark:bg-slate-900 rounded-lg border border-slate-200/90 dark:border-slate-800 shadow-xs flex items-center space-x-3">
+        <div class="w-10 h-10 rounded-lg bg-amber-50 dark:bg-amber-900/30 text-amber-600 flex items-center justify-center shrink-0">
+          <FileText class="w-5 h-5" />
         </div>
         <div class="min-w-0 flex-1">
-          <p class="text-xs font-semibold uppercase tracking-wider text-slate-500 truncate dark:text-slate-400">Terikat Kontrak</p>
-          <h3 class="text-2xl font-semibold text-amber-600 dark:text-amber-400 tabular-nums tracking-tight">
+          <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-500 truncate dark:text-slate-400">Committed</p>
+          <h3 class="text-lg font-semibold text-amber-600 dark:text-amber-400 tabular-nums tracking-tight truncate">
             {{ formatRupiah(budgetData.total_committed ?? budgetData.committed_budget) }}
           </h3>
-          <p class="text-[11px] mt-1" :class="budgetData.is_commitment_rate_warning ? 'text-red-600 font-semibold' : 'text-slate-500'">
+          <p class="text-[11px] mt-0.5" :class="budgetData.is_commitment_rate_warning ? 'text-red-600 font-semibold' : 'text-slate-500'">
             Commitment Rate: {{ budgetData.commitment_rate }}%
           </p>
         </div>
       </div>
 
       <!-- 3. Actual Spending -->
-      <div class="p-5 bg-white dark:bg-slate-900 rounded-lg border border-slate-200/90 dark:border-slate-800 shadow-xs flex items-center space-x-4">
-        <div class="w-12 h-12 rounded-lg bg-red-50 dark:bg-red-950/40 text-red-600 flex items-center justify-center shrink-0">
-          <TrendingUp class="w-6 h-6" />
+      <div class="p-4 bg-white dark:bg-slate-900 rounded-lg border border-slate-200/90 dark:border-slate-800 shadow-xs flex items-center space-x-3">
+        <div class="w-10 h-10 rounded-lg bg-red-50 dark:bg-red-950/40 text-red-600 flex items-center justify-center shrink-0">
+          <TrendingUp class="w-5 h-5" />
         </div>
         <div class="min-w-0 flex-1">
-          <p class="text-xs font-semibold uppercase tracking-wider text-slate-500 truncate dark:text-slate-400">Realisasi Kas (Actual)</p>
-          <h3 class="text-2xl font-semibold text-slate-900 dark:text-white tabular-nums tracking-tight">
+          <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-500 truncate dark:text-slate-400">Actual (Realisasi)</p>
+          <h3 class="text-lg font-semibold text-slate-900 dark:text-white tabular-nums tracking-tight truncate">
             {{ formatRupiah(budgetData.total_actual ?? budgetData.actual_spending) }}
           </h3>
-          <p class="text-[11px] text-slate-500 mt-1 dark:text-slate-400">Utilisasi: {{ budgetData.budget_utilization ?? budgetData.utilization_rate }}%</p>
+          <p class="text-[11px] text-slate-500 mt-0.5 dark:text-slate-400">Utilisasi: {{ budgetData.budget_utilization ?? budgetData.utilization_rate }}%</p>
         </div>
       </div>
 
       <!-- 4. Remaining Budget -->
-      <div class="p-5 bg-white dark:bg-slate-900 rounded-lg border border-slate-200/90 dark:border-slate-800 shadow-xs flex items-center space-x-4">
-        <div class="w-12 h-12 rounded-lg bg-emerald-50 dark:bg-emerald-950/30 text-emerald-600 flex items-center justify-center shrink-0">
-          <Wallet class="w-6 h-6" />
+      <div class="p-4 bg-white dark:bg-slate-900 rounded-lg border border-slate-200/90 dark:border-slate-800 shadow-xs flex items-center space-x-3" :title="budgetData.remaining_note">
+        <div class="w-10 h-10 rounded-lg bg-emerald-50 dark:bg-emerald-950/30 text-emerald-600 flex items-center justify-center shrink-0">
+          <Wallet class="w-5 h-5" />
         </div>
         <div class="min-w-0 flex-1">
-          <p class="text-xs font-semibold uppercase tracking-wider text-slate-500 truncate dark:text-slate-400">Sisa Anggaran</p>
-          <h3 class="text-2xl font-semibold text-emerald-700 dark:text-emerald-400 tabular-nums tracking-tight">
+          <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-500 truncate dark:text-slate-400">Remaining (Sisa)</p>
+          <h3 class="text-lg font-semibold text-emerald-700 dark:text-emerald-400 tabular-nums tracking-tight truncate">
             {{ formatRupiah(budgetData.total_remaining ?? budgetData.remaining_budget) }}
           </h3>
-          <p class="text-[11px] text-emerald-600 mt-1 font-medium">Sisa Pagu Tersedia Aktif</p>
+          <p class="text-[10px] text-emerald-600 mt-0.5 font-medium truncate">Approved − (Committed + Actual)</p>
         </div>
       </div>
+
+      <!-- 5. Budget Variance (Finance) -->
+      <div class="p-4 bg-white dark:bg-slate-900 rounded-lg border border-slate-200/90 dark:border-slate-800 shadow-xs flex items-center space-x-3" :title="budgetData.variance_note">
+        <div class="w-10 h-10 rounded-lg bg-indigo-50 dark:bg-indigo-950/30 text-indigo-600 flex items-center justify-center shrink-0">
+          <ShieldCheck class="w-5 h-5" />
+        </div>
+        <div class="min-w-0 flex-1">
+          <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-500 truncate dark:text-slate-400">Budget Variance</p>
+          <h3 class="text-lg font-semibold text-indigo-700 dark:text-indigo-300 tabular-nums tracking-tight truncate">
+            {{ formatRupiah(budgetData.budget_variance ?? 0) }}
+          </h3>
+          <p class="text-[10px] text-indigo-600 dark:text-indigo-400 mt-0.5 font-medium truncate">Approved − Actual (Rekonsiliasi)</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- BRD 4.5 Explanation Banner -->
+    <div v-if="budgetData" class="p-3.5 rounded-lg bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 text-[11px] text-slate-600 dark:text-slate-300 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+      <div>
+        <strong>Perbedaan Metrik (BRD 4.5):</strong>
+        <span class="ml-1">{{ budgetData.remaining_note }}</span>
+        <span class="mx-1.5 text-slate-400">|</span>
+        <span>{{ budgetData.variance_note }}</span>
+      </div>
+      <router-link to="/nmcc/sales-results" class="shrink-0 font-semibold text-[#C8102E] hover:underline">
+        Lihat Spend vs Sales Result &rarr;
+      </router-link>
     </div>
 
     <!-- Alert Overspend Warning -->
@@ -381,7 +418,7 @@ function formatRupiah(val: number) {
             </span>
           </div>
 
-          <div class="pt-2 border-t border-slate-200/60 dark:border-slate-700 flex justify-end">
+          <div v-if="authStore.canNmccApprove" class="pt-2 border-t border-slate-200/60 dark:border-slate-700 flex justify-end">
             <button
               v-if="isMonthLocked(idx + 1)"
               @click="openUnlockPeriod(idx + 1)"
@@ -430,8 +467,9 @@ function formatRupiah(val: number) {
               <th class="px-4 py-3">Kanal Media</th>
               <th class="px-4 py-3 text-right">Approved</th>
               <th class="px-4 py-3 text-right">Committed</th>
-              <th class="px-4 py-3 text-right">Actual Spending</th>
+              <th class="px-4 py-3 text-right">Actual</th>
               <th class="px-4 py-3 text-right">Remaining</th>
+              <th class="px-4 py-3 text-right">Budget Variance</th>
               <th class="px-4 py-3 text-right">Utilization %</th>
               <th class="px-4 py-3 text-right">Commitment %</th>
             </tr>
@@ -439,7 +477,15 @@ function formatRupiah(val: number) {
           <tbody class="divide-y divide-neutral-200 dark:divide-neutral-800">
             <tr v-for="item in (budgetData.media_breakdown || budgetData.by_media)" :key="item.media_type" class="hover:bg-neutral-50 dark:hover:bg-neutral-800/40">
               <td class="px-4 py-3 font-semibold uppercase text-slate-900 dark:text-white">
-                {{ item.media_type }}
+                <div class="flex items-center gap-2">
+                  <span>{{ item.media_type }}</span>
+                  <span
+                    class="px-1.5 py-0.5 text-[10px] rounded font-bold"
+                    :class="item.phase === 'P1' ? 'bg-slate-100 text-slate-500 dark:bg-slate-800' : 'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300'"
+                  >
+                    {{ item.phase || 'P0' }}
+                  </span>
+                </div>
               </td>
               <td class="px-4 py-3 text-right font-medium tabular-nums text-slate-800 dark:text-slate-200">
                 {{ formatRupiah(item.budget_approved ?? item.approved) }}
@@ -452,6 +498,9 @@ function formatRupiah(val: number) {
               </td>
               <td class="px-4 py-3 text-right font-medium tabular-nums text-emerald-600 dark:text-emerald-400">
                 {{ formatRupiah(item.remaining) }}
+              </td>
+              <td class="px-4 py-3 text-right font-medium tabular-nums text-indigo-600 dark:text-indigo-400">
+                {{ formatRupiah(item.budget_variance ?? 0) }}
               </td>
               <td class="px-4 py-3 text-right font-semibold tabular-nums">
                 {{ item.budget_utilization ?? (item.approved > 0 ? ((item.actual / item.approved) * 100).toFixed(1) : 0) }}%

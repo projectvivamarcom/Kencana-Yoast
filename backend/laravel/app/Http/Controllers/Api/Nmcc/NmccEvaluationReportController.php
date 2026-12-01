@@ -17,15 +17,23 @@ use App\Models\NmccPntItem;
 use App\Models\NmccPortalPublication;
 use App\Models\NmccPrPitch;
 use App\Models\NmccRadioRecord;
+use App\Models\NmccSalesResult;
 use App\Models\NmccTvRecord;
 use App\Models\NmccVendor;
+use App\Services\NmccSpendSalesService;
+use App\Traits\NmccAccessControl;
 use App\Traits\NmccPdpProtection;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 
 class NmccEvaluationReportController extends Controller
 {
+    use NmccAccessControl;
     use NmccPdpProtection;
+
+    public function __construct(private readonly NmccSpendSalesService $spendSalesService)
+    {
+    }
 
     // ==========================================
     // MASTER: VENDORS & CAMPAIGNS
@@ -33,14 +41,18 @@ class NmccEvaluationReportController extends Controller
 
     public function vendorsIndex(Request $request): JsonResponse
     {
-        $type = $request->input('type');
+        $type = $request->input('type') ?? $request->input('category');
         $search = $request->input('search');
 
-        $vendors = NmccVendor::query()
+        $vendors = NmccVendor::with('store')
             ->when($type && $type !== 'all', fn($q) => $q->where('type', $type))
-            ->when($search, fn($q) => $q->where('name', 'like', "%{$search}%")->orWhere('code', 'like', "%{$search}%"))
+            ->when($search, fn($q) => $q->where(fn($s) => $s->where('name', 'like', "%{$search}%")->orWhere('code', 'like', "%{$search}%")->orWhere('pic_name', 'like', "%{$search}%")))
             ->orderBy('name')
-            ->get();
+            ->get()
+            ->map(function ($v) {
+                $v->category = $v->type; // frontend alias
+                return $v;
+            });
 
         return response()->json([
             'status' => 'success',
@@ -50,25 +62,38 @@ class NmccEvaluationReportController extends Controller
 
     public function vendorsStore(Request $request): JsonResponse
     {
+        if ($denied = $this->guardOperationalWrite($request)) {
+            return $denied;
+        }
+
         $validated = $request->validate([
-            'name'      => 'required|string|max:200',
-            'type'      => 'nullable|string|max:100',
-            'pic_name'  => 'nullable|string|max:150',
-            'pic_phone' => 'nullable|string|max:50',
-            'pic_email' => 'nullable|email|max:150',
-            'address'   => 'nullable|string|max:500',
-            'npwp'      => 'nullable|string|max:50',
-            'is_active' => 'nullable|boolean',
-            'notes'     => 'nullable|string',
+            'name'         => 'required|string|max:200',
+            'type'         => 'nullable|string|max:100',
+            'category'     => 'nullable|string|max:100',
+            'store_id'     => 'nullable|exists:nmcc_stores,id',
+            'pic_name'     => 'nullable|string|max:150',
+            'pic_phone'    => 'nullable|string|max:50',
+            'pic_email'    => 'nullable|email|max:150',
+            'address'      => 'nullable|string|max:500',
+            'city'         => 'nullable|string|max:100',
+            'bank_name'    => 'nullable|string|max:150',
+            'bank_account' => 'nullable|string|max:100',
+            'npwp'         => 'nullable|string|max:50',
+            'rating'       => 'nullable|integer|between:1,5',
+            'is_active'    => 'nullable|boolean',
+            'notes'        => 'nullable|string',
         ]);
 
         $year = date('Y');
         $count = NmccVendor::where('code', 'like', "VND-{$year}-%")->count() + 1;
         $code = sprintf("VND-%s-%04d", $year, $count);
+        $resolvedType = $validated['type'] ?? $validated['category'] ?? 'ooh';
 
         $vendor = NmccVendor::create([
             ...$validated,
+            'type'       => $resolvedType,
             'code'       => $code,
+            'rating'     => $validated['rating'] ?? 5,
             'is_active'  => $validated['is_active'] ?? true,
             'created_by' => $request->user()?->id,
         ]);
@@ -89,21 +114,35 @@ class NmccEvaluationReportController extends Controller
 
     public function vendorsUpdate(Request $request, int $id): JsonResponse
     {
+        if ($denied = $this->guardOperationalWrite($request)) {
+            return $denied;
+        }
+
         $vendor = NmccVendor::findOrFail($id);
 
         $validated = $request->validate([
-            'name'      => 'required|string|max:200',
-            'type'      => 'nullable|string|max:100',
-            'pic_name'  => 'nullable|string|max:150',
-            'pic_phone' => 'nullable|string|max:50',
-            'pic_email' => 'nullable|email|max:150',
-            'address'   => 'nullable|string|max:500',
-            'npwp'      => 'nullable|string|max:50',
-            'is_active' => 'nullable|boolean',
-            'notes'     => 'nullable|string',
+            'name'         => 'required|string|max:200',
+            'type'         => 'nullable|string|max:100',
+            'category'     => 'nullable|string|max:100',
+            'store_id'     => 'nullable|exists:nmcc_stores,id',
+            'pic_name'     => 'nullable|string|max:150',
+            'pic_phone'    => 'nullable|string|max:50',
+            'pic_email'    => 'nullable|email|max:150',
+            'address'      => 'nullable|string|max:500',
+            'city'         => 'nullable|string|max:100',
+            'bank_name'    => 'nullable|string|max:150',
+            'bank_account' => 'nullable|string|max:100',
+            'npwp'         => 'nullable|string|max:50',
+            'rating'       => 'nullable|integer|between:1,5',
+            'is_active'    => 'nullable|boolean',
+            'notes'        => 'nullable|string',
         ]);
 
-        $vendor->update($validated);
+        $resolvedType = $validated['type'] ?? $validated['category'] ?? $vendor->type;
+        $vendor->update([
+            ...$validated,
+            'type' => $resolvedType,
+        ]);
 
         NmccAuditLog::record(
             'update_vendor',
@@ -119,8 +158,12 @@ class NmccEvaluationReportController extends Controller
         ]);
     }
 
-    public function vendorsDestroy(int $id): JsonResponse
+    public function vendorsDestroy(Request $request, int $id): JsonResponse
     {
+        if ($denied = $this->guardOperationalWrite($request, 'approve')) {
+            return $denied;
+        }
+
         $vendor = NmccVendor::findOrFail($id);
 
         NmccAuditLog::record(
@@ -140,7 +183,17 @@ class NmccEvaluationReportController extends Controller
 
     public function campaignsIndex(Request $request): JsonResponse
     {
-        $campaigns = NmccCampaign::query()->orderBy('id', 'desc')->get();
+        $search = $request->input('search');
+        $status = $request->input('status');
+        $campaigns = NmccCampaign::query()
+            ->when($search, fn($q) => $q->where('name', 'like', "%{$search}%")->orWhere('code', 'like', "%{$search}%"))
+            ->when($status && $status !== 'all', fn($q) => $q->where('status', $status))
+            ->orderBy('id', 'desc')
+            ->get()
+            ->map(function ($c) {
+                $c->budget = $c->total_budget;
+                return $c;
+            });
 
         return response()->json([
             'status' => 'success',
@@ -150,25 +203,36 @@ class NmccEvaluationReportController extends Controller
 
     public function campaignsStore(Request $request): JsonResponse
     {
+        if ($denied = $this->guardOperationalWrite($request)) {
+            return $denied;
+        }
+
         $validated = $request->validate([
             'name'         => 'required|string|max:200',
+            'code'         => 'nullable|string|max:50|unique:nmcc_campaigns,code',
             'type'         => 'nullable|string|max:100',
             'start_date'   => 'nullable|date',
             'end_date'     => 'nullable|date|after_or_equal:start_date',
             'total_budget' => 'nullable|numeric|min:0',
+            'budget'       => 'nullable|numeric|min:0',
+            'objective'    => 'nullable|string',
             'description'  => 'nullable|string',
+            'status'       => 'nullable|string|in:active,draft,completed,cancelled',
             'is_active'    => 'nullable|boolean',
         ]);
 
         $year = date('Y');
         $count = NmccCampaign::where('code', 'like', "CMP-{$year}-%")->count() + 1;
-        $code = sprintf("CMP-%s-%04d", $year, $count);
+        $code = !empty($validated['code']) ? $validated['code'] : sprintf("CMP-%s-%04d", $year, $count);
+        $budgetVal = $validated['total_budget'] ?? $validated['budget'] ?? 0;
 
         $campaign = NmccCampaign::create([
             ...$validated,
-            'code'       => $code,
-            'is_active'  => $validated['is_active'] ?? true,
-            'created_by' => $request->user()?->id,
+            'code'         => $code,
+            'total_budget' => $budgetVal,
+            'status'       => $validated['status'] ?? 'active',
+            'is_active'    => $validated['is_active'] ?? true,
+            'created_by'   => $request->user()?->id,
         ]);
 
         NmccAuditLog::record(
@@ -187,6 +251,10 @@ class NmccEvaluationReportController extends Controller
 
     public function campaignsUpdate(Request $request, int $id): JsonResponse
     {
+        if ($denied = $this->guardOperationalWrite($request)) {
+            return $denied;
+        }
+
         $campaign = NmccCampaign::findOrFail($id);
 
         $validated = $request->validate([
@@ -195,11 +263,18 @@ class NmccEvaluationReportController extends Controller
             'start_date'   => 'nullable|date',
             'end_date'     => 'nullable|date',
             'total_budget' => 'nullable|numeric|min:0',
+            'budget'       => 'nullable|numeric|min:0',
+            'objective'    => 'nullable|string',
             'description'  => 'nullable|string',
+            'status'       => 'nullable|string|in:active,draft,completed,cancelled',
             'is_active'    => 'nullable|boolean',
         ]);
 
-        $campaign->update($validated);
+        $budgetVal = $validated['total_budget'] ?? $validated['budget'] ?? $campaign->total_budget;
+        $campaign->update([
+            ...$validated,
+            'total_budget' => $budgetVal,
+        ]);
 
         NmccAuditLog::record(
             'update_campaign',
@@ -215,8 +290,12 @@ class NmccEvaluationReportController extends Controller
         ]);
     }
 
-    public function campaignsDestroy(int $id): JsonResponse
+    public function campaignsDestroy(Request $request, int $id): JsonResponse
     {
+        if ($denied = $this->guardOperationalWrite($request, 'approve')) {
+            return $denied;
+        }
+
         $campaign = NmccCampaign::findOrFail($id);
 
         NmccAuditLog::record(
@@ -257,6 +336,10 @@ class NmccEvaluationReportController extends Controller
 
     public function kpiStore(Request $request): JsonResponse
     {
+        if ($denied = $this->guardOperationalWrite($request, 'approve')) {
+            return $denied;
+        }
+
         $validated = $request->validate([
             'media_type'   => 'required|string|in:ooh,tv,radio,portal,pnt,pr,hijacking',
             'year'         => 'required|integer|min:2020|max:2035',
@@ -288,8 +371,12 @@ class NmccEvaluationReportController extends Controller
         ], 201);
     }
 
-    public function kpiDestroy(int $id): JsonResponse
+    public function kpiDestroy(Request $request, int $id): JsonResponse
     {
+        if ($denied = $this->guardOperationalWrite($request, 'approve')) {
+            return $denied;
+        }
+
         $kpi = NmccKpiTarget::findOrFail($id);
         $kpi->delete();
 
@@ -315,6 +402,10 @@ class NmccEvaluationReportController extends Controller
 
     public function evaluationStore(Request $request): JsonResponse
     {
+        if ($denied = $this->guardOperationalWrite($request, 'verify')) {
+            return $denied;
+        }
+
         $validated = $request->validate([
             'media_type'           => 'required|string|in:ooh,tv,radio,portal,pnt,pr,hijacking',
             'media_record_id'      => 'nullable|integer',
@@ -349,42 +440,61 @@ class NmccEvaluationReportController extends Controller
     }
 
     // ==========================================
-    // FASE P1: 2x2 GROWTH MATRIX & PROGRAM IMPACT SCORECARD (BRD v1.2 Section 13)
+    // FASE P1: 2x2 GROWTH MATRIX & PROGRAM IMPACT SCORECARD (BRD v1.3 Bagian 4.11)
     // ==========================================
 
     public function getBranchGrowthMatrix(Request $request): JsonResponse
     {
         $year = (int) ($request->input('year') ?: date('Y'));
-        $branches = Branch::orderBy('sort_order')->get();
+        $branches = Branch::where('is_active', true)->orderBy('sort_order')->get();
 
-        // Load existing metrics for this year
+        // Load real imported Sales Results & Business Metrics (no fabricated numbers!)
+        $salesThisYear = NmccSalesResult::where('year', $year)
+            ->selectRaw('branch_id, SUM(tonnage_ton) as tonnage, SUM(sales_amount_rp) as revenue')
+            ->groupBy('branch_id')
+            ->get()
+            ->keyBy('branch_id');
+
+        $salesLastYear = NmccSalesResult::where('year', $year - 1)
+            ->selectRaw('branch_id, SUM(tonnage_ton) as tonnage, SUM(sales_amount_rp) as revenue')
+            ->groupBy('branch_id')
+            ->get()
+            ->keyBy('branch_id');
+
         $existingMetrics = NmccBranchBusinessMetric::where('year', $year)->get()->keyBy('branch_id');
-
-        // Precalculate total media investment per branch from all channels
-        $oohCosts = NmccOohPlacement::where('status', 'active')->groupBy('branch_id')->selectRaw('branch_id, SUM(total_cost) as total')->pluck('total', 'branch_id');
-        $pntCosts = NmccPntItem::whereIn('status', ['installed', 'qc_passed', 'active'])->groupBy('branch_id')->selectRaw('branch_id, SUM(total_cost) as total')->pluck('total', 'branch_id');
-        $radioCosts = NmccRadioRecord::where('status', 'active')->whereNotNull('branch_id')->groupBy('branch_id')->selectRaw('branch_id, SUM(total_cost) as total')->pluck('total', 'branch_id');
+        $spendSales = $this->spendSalesService->calculate($year);
+        $spendByBranch = collect($spendSales['branches'])->keyBy('branch_id');
 
         $matrixItems = [];
+        $measuredItems = [];
         $investmentValues = [];
         $growthValues = [];
 
         foreach ($branches as $branch) {
             $metric = $existingMetrics->get($branch->id);
+            $curSales = $salesThisYear->get($branch->id);
+            $prevSales = $salesLastYear->get($branch->id);
+            $spendInfo = $spendByBranch->get($branch->id);
 
-            // Compute total media investment for this branch
-            $investment = (float) (
-                ($oohCosts[$branch->id] ?? 0) +
-                ($pntCosts[$branch->id] ?? 0) +
-                ($radioCosts[$branch->id] ?? 0)
-            );
+            $investment = (float) ($spendInfo['actual_media_rp'] ?? 0);
+            $revenueAmount = $curSales ? (float) $curSales->revenue : ($metric ? (float) $metric->revenue_amount : 0.0);
+            $baselineRevenue = $prevSales ? (float) $prevSales->revenue : ($metric ? (float) $metric->baseline_revenue : 0.0);
+            $tonnage = $curSales ? (float) $curSales->tonnage : ($metric ? (float) $metric->tonnage_ton : 0.0);
+            $baselineTonnage = $prevSales ? (float) $prevSales->tonnage : ($metric ? (float) $metric->baseline_tonnage_ton : 0.0);
 
-            // Growth %: from input metrics or simulated realistic branch baseline
-            $growthRate = $metric ? (float) $metric->growth_rate_pct : round(sin($branch->id) * 12 + 15, 1);
-            $revenueAmount = $metric ? (float) $metric->revenue_amount : round(850000000 + ($branch->id * 45000000), 0);
-            $baselineRevenue = $metric ? (float) $metric->baseline_revenue : round($revenueAmount / (1 + ($growthRate / 100)), 0);
+            // BRD 4.11 Growth = (Periode ini - Baseline) / Baseline * 100%
+            $growthRate = null;
+            if ($baselineRevenue > 0 && $revenueAmount > 0) {
+                $growthRate = round((($revenueAmount - $baselineRevenue) / $baselineRevenue) * 100, 1);
+            } elseif ($metric && $metric->growth_rate_pct !== null && (float) $metric->baseline_revenue > 0) {
+                $growthRate = (float) $metric->growth_rate_pct;
+            }
 
-            $matrixItems[] = [
+            $tonnageGrowth = ($baselineTonnage > 0 && $tonnage > 0)
+                ? round((($tonnage - $baselineTonnage) / $baselineTonnage) * 100, 1)
+                : null;
+
+            $row = [
                 'branch_id'               => $branch->id,
                 'branch_code'             => $branch->code,
                 'branch_name'             => $branch->name,
@@ -392,109 +502,126 @@ class NmccEvaluationReportController extends Controller
                 'region'                  => $branch->region,
                 'media_investment_amount' => $investment,
                 'growth_rate_pct'         => $growthRate,
+                'tonnage_growth_pct'      => $tonnageGrowth,
                 'revenue_amount'          => $revenueAmount,
                 'baseline_revenue'        => $baselineRevenue,
-                'transaction_count'       => $metric?->transaction_count ?: rand(180, 850),
-                'new_customers_count'     => $metric?->new_customers_count ?: rand(15, 95),
+                'tonnage_ton'             => $tonnage,
+                'baseline_tonnage_ton'    => $baselineTonnage,
+                'transaction_count'       => $metric?->transaction_count,
+                'new_customers_count'     => $metric?->new_customers_count,
+                'quadrant'                => 'Belum Terukur',
             ];
 
-            $investmentValues[] = $investment;
-            $growthValues[] = $growthRate;
+            $matrixItems[] = $row;
+            if ($growthRate !== null) {
+                $measuredItems[] = $row;
+                $investmentValues[] = $investment;
+                $growthValues[] = $growthRate;
+            }
         }
 
-        // Calculate medians
+        // Calculate medians from measured branches only
         sort($investmentValues);
         sort($growthValues);
-        $count = count($matrixItems);
-        $mid = (int) floor($count / 2);
-        $medianInvestment = $count > 0 ? $investmentValues[$mid] : 0.0;
-        $medianGrowth = $count > 0 ? $growthValues[$mid] : 0.0;
+        $measuredCount = count($measuredItems);
+        $mid = (int) floor($measuredCount / 2);
+        $medianInvestment = $measuredCount > 0 ? $investmentValues[$mid] : 0.0;
+        $medianGrowth = $measuredCount > 0 ? $growthValues[$mid] : 0.0;
 
-        // Categorize into 4 quadrants
         $quadrants = [
-            'Expand'   => [], // High Growth, Low Investment
-            'Maintain' => [], // High Growth, High Investment
-            'Optimize' => [], // Low Growth, Low Investment
-            'Evaluate' => [], // Low Growth, High Investment (Rotate/Stop)
+            'Expand'   => [],
+            'Maintain' => [],
+            'Optimize' => [],
+            'Evaluate' => [],
         ];
 
         foreach ($matrixItems as &$item) {
-            $quadrant = NmccBranchBusinessMetric::determineQuadrant(
-                $item['growth_rate_pct'],
-                $item['media_investment_amount'],
-                $medianGrowth,
-                $medianInvestment
-            );
-            $item['quadrant'] = $quadrant;
-            $quadrants[$quadrant][] = $item;
+            if ($item['growth_rate_pct'] !== null) {
+                $quadrant = NmccBranchBusinessMetric::determineQuadrant(
+                    $item['growth_rate_pct'],
+                    $item['media_investment_amount'],
+                    $medianGrowth,
+                    $medianInvestment
+                );
+                $item['quadrant'] = $quadrant;
+                $quadrants[$quadrant][] = $item;
+            }
         }
         unset($item);
 
-        // Sort by growth
-        usort($matrixItems, fn($a, $b) => $b['growth_rate_pct'] <=> $a['growth_rate_pct']);
-        $top10 = array_slice($matrixItems, 0, 10);
-        $lowest10 = array_slice(array_reverse($matrixItems), 0, 10);
+        $measuredOnly = array_values(array_filter($matrixItems, fn($i) => $i['growth_rate_pct'] !== null));
+        usort($measuredOnly, fn($a, $b) => $b['growth_rate_pct'] <=> $a['growth_rate_pct']);
+        $top10 = array_slice($measuredOnly, 0, 10);
+        $lowest10 = array_slice(array_reverse($measuredOnly), 0, 10);
 
-        // 4-Level Program Scorecard summary
-        $avgDelivery = 94.2; // Delivery %
-        $totalReach = 1850000; // Reach / Exposure
-        $totalInquiries = 4320; // Response / Leads
-        $nationalGrowth = $count > 0 ? round(array_sum(array_column($matrixItems, 'growth_rate_pct')) / $count, 1) : 0.0;
+        // 4-Level Program Scorecard (Real data or "belum terukur" per BRD 4.11)
+        $tvDelivery = NmccTvRecord::where('status', 'active')->where('target_spots', '>', 0)
+            ->selectRaw('AVG((actual_spots * 1.0 / target_spots) * 100) as avg_del')->value('avg_del');
+        $nationalGrowth = $measuredCount > 0 ? round(array_sum(array_column($measuredOnly, 'growth_rate_pct')) / $measuredCount, 1) : null;
 
         return response()->json([
             'status' => 'success',
             'data'   => [
                 'is_p1'             => true,
+                'phase_note'        => 'Modul Performance Evaluation merupakan Fase P1 (BRD v1.3 Bagian 4.6 & 4.11). Level yang datanya belum tersedia ditampilkan "belum terukur".',
                 'year'              => $year,
-                'total_branches'    => $count,
+                'total_branches'    => count($matrixItems),
+                'measured_branches' => $measuredCount,
                 'median_investment' => $medianInvestment,
                 'median_growth_pct' => $medianGrowth,
                 'quadrants'         => [
-                    'expand' => [
-                        'label'       => 'Perluas & Tambah Alokasi (Expand)',
-                        'description' => 'Growth tinggi di atas median, investasi media rendah. Prioritaskan peningkatan alokasi.',
-                        'count'       => count($quadrants['Expand']),
-                        'branches'    => $quadrants['Expand'],
-                    ],
-                    'maintain' => [
-                        'label'       => 'Pertahankan & Optimalkan (Maintain)',
-                        'description' => 'Growth tinggi dan investasi media tinggi. Hasil efektif, pertahankan strategi.',
-                        'count'       => count($quadrants['Maintain']),
-                        'branches'    => $quadrants['Maintain'],
-                    ],
-                    'optimize' => [
-                        'label'       => 'Pemeriksaan Kesenjangan (Optimize / Gap Check)',
-                        'description' => 'Growth rendah dan investasi rendah. Lakukan evaluasi potensi pasar sebelum penetrasi.',
-                        'count'       => count($quadrants['Optimize']),
-                        'branches'    => $quadrants['Optimize'],
-                    ],
-                    'evaluate' => [
-                        'label'       => 'Evaluasi Kritis / Rotasi (Review / Rotate / Stop)',
-                        'description' => 'Investasi media tinggi namun growth rendah. Rekomendasikan rotasi materi atau stop saluran.',
-                        'count'       => count($quadrants['Evaluate']),
-                        'branches'    => $quadrants['Evaluate'],
-                    ],
+                    'expand'   => ['label' => 'Peluang Ekspansi (Expand)', 'description' => 'Growth tinggi, biaya rendah.', 'count' => count($quadrants['Expand']), 'branches' => $quadrants['Expand']],
+                    'maintain' => ['label' => 'Pertahankan (Maintain / Optimize)', 'description' => 'Investasi sejalan dengan growth.', 'count' => count($quadrants['Maintain']), 'branches' => $quadrants['Maintain']],
+                    'optimize' => ['label' => 'Cek Penyebab (Gap Check)', 'description' => 'Investasi & growth sama-sama rendah.', 'count' => count($quadrants['Optimize']), 'branches' => $quadrants['Optimize']],
+                    'evaluate' => ['label' => 'Evaluasi (Rotate / Renegotiate / Stop)', 'description' => 'Biaya tinggi namun growth rendah.', 'count' => count($quadrants['Evaluate']), 'branches' => $quadrants['Evaluate']],
                 ],
                 'top_10_growth'    => $top10,
                 'lowest_10_growth' => $lowest10,
                 'scorecard_4_level' => [
-                    'level_1_delivery' => ['metric' => 'On-Time Placement & Spot Delivery', 'score' => $avgDelivery, 'unit' => '%', 'status' => 'Good'],
-                    'level_2_exposure' => ['metric' => 'Total Exposure & Reach Estimasi', 'score' => $totalReach, 'unit' => 'Impressions', 'status' => 'Good'],
-                    'level_3_response' => ['metric' => 'Customer Response & Inquiries', 'score' => $totalInquiries, 'unit' => 'Inquiries', 'status' => 'High'],
-                    'level_4_business' => ['metric' => 'National Sales Growth Average', 'score' => $nationalGrowth, 'unit' => '%', 'status' => 'On Track'],
+                    'level_1_delivery' => [
+                        'metric' => 'Delivery: Actual vs Target Spot / Media Terpasang',
+                        'score'  => $tvDelivery !== null ? round((float) $tvDelivery, 1) : null,
+                        'unit'   => '%',
+                        'status' => $tvDelivery !== null ? 'Terukur' : 'belum terukur',
+                    ],
+                    'level_2_exposure' => [
+                        'metric' => 'Exposure: Cabang/Wilayah Tercakup',
+                        'score'  => count(array_filter($matrixItems, fn($i) => $i['media_investment_amount'] > 0)),
+                        'unit'   => 'Cabang',
+                        'status' => 'Terukur',
+                    ],
+                    'level_3_response' => [
+                        'metric' => 'Response: Leads / Inquiry / Traffic Cabang (Open Item 15)',
+                        'score'  => null,
+                        'unit'   => 'Inquiries',
+                        'status' => 'belum terukur',
+                    ],
+                    'level_4_business' => [
+                        'metric' => 'Business: Growth Tonase & Rp vs Baseline',
+                        'score'  => $nationalGrowth,
+                        'unit'   => '%',
+                        'status' => $nationalGrowth !== null ? 'Terukur' : 'belum terukur',
+                    ],
                 ],
+                'disclaimer' => 'Angka ini menunjukkan keterkaitan, bukan bukti sebab-akibat tunggal. Harga, kompetitor, dan operasional cabang tetap berpengaruh.',
             ],
         ]);
     }
 
     public function storeBranchMetrics(Request $request): JsonResponse
     {
+        if ($denied = $this->guardOperationalWrite($request)) {
+            return $denied;
+        }
+
         $validated = $request->validate([
             'branch_id'               => 'required|exists:branches,id',
             'year'                    => 'required|integer|min:2020|max:2035',
             'month'                   => 'nullable|integer|between:1,12',
             'revenue_amount'          => 'required|numeric|min:0',
+            'tonnage_ton'             => 'nullable|numeric|min:0',
             'baseline_revenue'        => 'nullable|numeric|min:0',
+            'baseline_tonnage_ton'    => 'nullable|numeric|min:0',
             'growth_rate_pct'         => 'required|numeric',
             'benchmark_branch_id'     => 'nullable|exists:branches,id',
             'program_uplift_pct'      => 'nullable|numeric',
@@ -533,40 +660,75 @@ class NmccEvaluationReportController extends Controller
     }
 
     // ==========================================
-    // 12 OUTPUT REPORTS (BRD v1.2 Section 14)
+    // OUTPUT REPORTS (BRD v1.3 Bagian 5.5: 9 P0 + 7 P1)
     // Protected by UU No. 27/2022 PDP Compliance
     // ==========================================
 
     public function getReport(Request $request, string $reportType): JsonResponse
     {
         $year = (int) ($request->input('year') ?: date('Y'));
-        $branchId = $request->input('branch_id');
+        $month = $request->input('month') ? (int) $request->input('month') : null;
+        $branchId = $request->input('branch_id') ? (int) $request->input('branch_id') : null;
+        $province = $request->input('province') ?: null;
+        $mediaType = $request->input('media_type') ?: null;
         $canViewUnmasked = $this->canViewUnmaskedPdp($request->user());
+
+        $provinceBranchIds = null;
+        if ($province && $province !== 'all') {
+            $provinceBranchIds = Branch::where('province', 'like', "%{$province}%")->pluck('id')->all();
+        }
 
         switch ($reportType) {
             case 'national-performance':
                 return response()->json([
                     'status' => 'success',
                     'data'   => [
-                        'ooh'       => NmccOohPlacement::with(['branch', 'vendor'])->where('status', 'active')->get(),
-                        'tv'        => NmccTvRecord::with(['vendor'])->where('status', 'active')->get(),
-                        'radio'     => NmccRadioRecord::with(['branch', 'vendor'])->where('status', 'active')->get(),
-                        'portal'    => NmccPortalPublication::with(['branch'])->where('status', 'published')->get(),
-                        'pnt'       => NmccPntItem::with(['branch', 'vendor'])->whereIn('status', ['installed', 'qc_passed', 'active'])->get(),
-                        'hijacking' => NmccHijackingProgram::whereIn('status', ['execution', 'evaluation', 'closed'])->get(),
+                        'ooh'    => NmccOohPlacement::with(['branch', 'vendor', 'store'])->when($branchId, fn($q) => $q->where('branch_id', $branchId))->where('status', 'active')->get(),
+                        'tv'     => NmccTvRecord::with(['vendor'])->when($branchId, fn($q) => $q->where('branch_id', $branchId))->where('status', 'active')->get(),
+                        'radio'  => NmccRadioRecord::with(['branch', 'vendor'])->when($branchId, fn($q) => $q->where('branch_id', $branchId))->where('status', 'active')->get(),
+                        'portal' => NmccPortalPublication::with(['branch'])->when($branchId, fn($q) => $q->where('branch_id', $branchId))->where('status', 'published')->where('is_paid', true)->get(),
+                        'pnt'    => NmccPntItem::with(['branch', 'vendor', 'store'])->when($branchId, fn($q) => $q->where('branch_id', $branchId))->whereIn('status', ['installed', 'qc_passed', 'active', 'warranty'])->get()
+                            ->map(function ($item) use ($canViewUnmasked) {
+                                if (!$canViewUnmasked) $item->store_pic_phone = $this->maskPhone($item->store_pic_phone);
+                                return $item;
+                            }),
                     ],
                 ]);
 
             case 'budget-realization':
-                $plans = NmccBudgetPlan::with(['branch', 'campaign'])->where('year', $year)->get();
+                $plans = NmccBudgetPlan::with(['branch', 'campaign'])
+                    ->where('year', $year)
+                    ->when($branchId, fn($q) => $q->where('branch_id', $branchId))
+                    ->when($mediaType && $mediaType !== 'all', fn($q) => $q->where('media_type', $mediaType))
+                    ->get()
+                    ->map(function ($p) {
+                        $p->remaining = $p->remaining_budget;
+                        $p->budget_utilization = $p->budget_utilization;
+                        $p->commitment_rate = $p->commitment_rate;
+                        $p->budget_variance = $p->budget_variance;
+                        return $p;
+                    });
                 return response()->json([
                     'status' => 'success',
                     'data'   => $plans,
                 ]);
 
+            case 'spend-vs-sales':
+                $result = $this->spendSalesService->calculate($year, $month, $branchId, $province, $mediaType);
+                return response()->json([
+                    'status' => 'success',
+                    'data'   => $result['branches'],
+                    'meta'   => [
+                        'national'                   => $result['national'],
+                        'national_unallocated_group' => $result['national_unallocated_group'],
+                        'disclaimer'                 => $result['disclaimer'],
+                    ],
+                ]);
+
             case 'contract-expiry':
                 $days = (int) ($request->input('days') ?: 60);
                 $contracts = NmccContract::with(['branch', 'vendor'])
+                    ->when($branchId, fn($q) => $q->where('branch_id', $branchId))
                     ->whereNotNull('contract_end')
                     ->whereDate('contract_end', '<=', now()->addDays($days))
                     ->orderBy('contract_end')
@@ -577,8 +739,9 @@ class NmccEvaluationReportController extends Controller
                 ]);
 
             case 'ooh-placement':
-                $items = NmccOohPlacement::with(['branch', 'vendor', 'campaign'])
+                $items = NmccOohPlacement::with(['branch', 'vendor', 'store', 'campaign'])
                     ->when($branchId, fn($q) => $q->where('branch_id', $branchId))
+                    ->when($provinceBranchIds !== null, fn($q) => $q->whereIn('branch_id', $provinceBranchIds))
                     ->orderBy('id', 'desc')
                     ->get();
                 return response()->json(['status' => 'success', 'data' => $items]);
@@ -587,18 +750,22 @@ class NmccEvaluationReportController extends Controller
                 return response()->json([
                     'status' => 'success',
                     'data'   => [
-                        'tv'    => NmccTvRecord::with(['vendor', 'airProofs'])->get(),
-                        'radio' => NmccRadioRecord::with(['vendor', 'airProofs'])->get(),
+                        'tv'    => NmccTvRecord::with(['vendor', 'airProofs'])->when($branchId, fn($q) => $q->where('branch_id', $branchId))->get(),
+                        'radio' => NmccRadioRecord::with(['vendor', 'airProofs'])->when($branchId, fn($q) => $q->where('branch_id', $branchId))->get(),
                     ],
                 ]);
 
             case 'portal-publication':
-                $items = NmccPortalPublication::with(['branch', 'vendor', 'campaign'])->get();
+                $items = NmccPortalPublication::with(['branch', 'vendor', 'campaign'])
+                    ->where('is_paid', true)
+                    ->when($branchId, fn($q) => $q->where('branch_id', $branchId))
+                    ->get();
                 return response()->json(['status' => 'success', 'data' => $items]);
 
             case 'pnt-installation':
-                $items = NmccPntItem::with(['branch', 'vendor', 'approvals'])->get();
-                // Mask store owner contacts for PDP compliance
+                $items = NmccPntItem::with(['branch', 'store', 'vendor', 'approvals'])
+                    ->when($branchId, fn($q) => $q->where('branch_id', $branchId))
+                    ->get();
                 if (!$canViewUnmasked) {
                     $items->transform(function ($item) {
                         $item->store_pic_phone = $this->maskPhone($item->store_pic_phone);
@@ -608,9 +775,14 @@ class NmccEvaluationReportController extends Controller
                 return response()->json(['status' => 'success', 'data' => $items]);
 
             case 'area-coverage':
-                $branches = Branch::with(['events'])->orderBy('sort_order')->get();
+                $branches = Branch::query()
+                    ->when($branchId, fn($q) => $q->where('id', $branchId))
+                    ->when($provinceBranchIds !== null, fn($q) => $q->whereIn('id', $provinceBranchIds))
+                    ->orderBy('sort_order')
+                    ->get();
                 return response()->json(['status' => 'success', 'data' => $branches]);
 
+            // P1 Reports (marked with phase metadata)
             case 'pr-coverage':
                 $pitches = NmccPrPitch::with(['mediaContact', 'campaign', 'publication'])->get();
                 if (!$canViewUnmasked) {
@@ -622,19 +794,38 @@ class NmccEvaluationReportController extends Controller
                         return $item;
                     });
                 }
-                return response()->json(['status' => 'success', 'data' => $pitches]);
+                return response()->json(['status' => 'success', 'phase' => 'P1', 'data' => $pitches]);
 
             case 'hijacking-activity':
                 $items = NmccHijackingProgram::with(['campaign', 'vendor', 'approver'])->get();
-                return response()->json(['status' => 'success', 'data' => $items]);
+                return response()->json(['status' => 'success', 'phase' => 'P1', 'data' => $items]);
 
             case 'compliance':
                 $evals = NmccEvaluation::with(['evaluator'])->get();
-                return response()->json(['status' => 'success', 'data' => $evals]);
+                return response()->json(['status' => 'success', 'phase' => 'P1', 'data' => $evals]);
 
             case 'effectiveness':
                 $evals = NmccEvaluation::with(['evaluator'])->whereNotNull('recommendation')->get();
-                return response()->json(['status' => 'success', 'data' => $evals]);
+                return response()->json(['status' => 'success', 'phase' => 'P1', 'data' => $evals]);
+
+            case 'branch-growth':
+            case 'investment-vs-growth':
+                $matrix = $this->getBranchGrowthMatrix($request)->getData(true);
+                return response()->json([
+                    'status' => 'success',
+                    'phase'  => 'P1',
+                    'data'   => $matrix['data']['top_10_growth'] ?? [],
+                    'meta'   => $matrix['data'] ?? null,
+                ]);
+
+            case 'program-impact':
+                $matrix = $this->getBranchGrowthMatrix($request)->getData(true);
+                return response()->json([
+                    'status' => 'success',
+                    'phase'  => 'P1',
+                    'data'   => $matrix['data']['scorecard_4_level'] ?? [],
+                    'meta'   => $matrix['data'] ?? null,
+                ]);
 
             default:
                 return response()->json(['status' => 'error', 'message' => 'Jenis laporan tidak ditemukan.'], 404);

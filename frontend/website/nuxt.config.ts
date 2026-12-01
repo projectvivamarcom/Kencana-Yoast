@@ -124,7 +124,7 @@ export default defineNuxtConfig({
           async: true
         },
         {
-          innerHTML: `window.dataLayer = window.dataLayer || [];\nfunction gtag(){dataLayer.push(arguments);}\ngtag('js', new Date());`,
+          innerHTML: `window.dataLayer = window.dataLayer || [];\nfunction gtag(){dataLayer.push(arguments);}\ngtag('consent', 'default', {\n  ad_storage: 'granted',\n  analytics_storage: 'granted',\n  ad_user_data: 'granted',\n  ad_personalization: 'granted'\n});\ngtag('js', new Date());`,
           type: 'text/javascript'
         },
         {

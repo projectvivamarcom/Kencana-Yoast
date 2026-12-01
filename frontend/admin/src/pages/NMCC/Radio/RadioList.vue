@@ -15,10 +15,14 @@ import {
   Edit,
   Wallet,
   RotateCcw,
-  TrendingUp
+  TrendingUp,
+  Lock
 } from 'lucide-vue-next'
 import PageHeader from '../../../components/common/PageHeader.vue'
 import { nmccService } from '../../../services/nmccService'
+import { useAuthStore } from '../../../stores/authStore'
+
+const authStore = useAuthStore()
 
 const loading = ref(true)
 const radioList = ref<any[]>([])
@@ -45,14 +49,19 @@ const formData = ref<any>({
   campaign_id: '',
   station_name: '',
   station_coverage: 'lokal',
+  is_national: false,
+  city: '',
   frequency: '100.0 FM',
   program_name: '',
   program_slot: 'pagi',
   ad_duration_seconds: '30s',
+  spots_per_day: 3,
   start_date: '',
   end_date: '',
   target_spots: 30,
   actual_spots: 0,
+  listener_data: '',
+  material_notes: '',
   contract_cost: null,
   status: 'active',
   notes: '',
@@ -117,14 +126,19 @@ function openCreateModal() {
     campaign_id: '',
     station_name: '',
     station_coverage: 'lokal',
+    is_national: false,
+    city: '',
     frequency: '98.5 FM',
     program_name: '',
     program_slot: 'pagi',
     ad_duration_seconds: '30s',
+    spots_per_day: 3,
     start_date: '',
     end_date: '',
     target_spots: 30,
     actual_spots: 0,
+    listener_data: '',
+    material_notes: '',
     contract_cost: null,
     status: 'active',
     notes: '',
@@ -137,18 +151,23 @@ function openEditModal(item: any) {
   formData.value = {
     id: item.id,
     branch_id: item.branch_id || '',
+    is_national: Boolean(item.is_national),
     vendor_id: item.vendor_id || '',
     campaign_id: item.campaign_id || '',
     station_name: item.station_name,
     station_coverage: item.station_coverage,
+    city: item.city || '',
     frequency: item.frequency || '',
     program_name: item.program_name || '',
     program_slot: item.program_slot || 'pagi',
     ad_duration_seconds: item.ad_duration_seconds || '30s',
+    spots_per_day: item.spots_per_day ?? null,
     start_date: item.start_date ? item.start_date.slice(0, 10) : '',
     end_date: item.end_date ? item.end_date.slice(0, 10) : '',
     target_spots: item.target_spots,
     actual_spots: item.actual_spots,
+    listener_data: item.listener_data || '',
+    material_notes: item.material_notes || '',
     contract_cost: item.contract_cost,
     status: item.status,
     notes: item.notes || '',
@@ -238,12 +257,16 @@ onMounted(() => {
     >
       <template #actions>
         <button
+          v-if="authStore.canNmccWrite"
           @click="openCreateModal"
           class="inline-flex items-center space-x-1.5 px-3.5 py-1.5 rounded-lg bg-red-600 hover:bg-red-700 text-white text-xs font-semibold shadow-xs transition-colors cursor-pointer"
         >
           <Plus class="w-4 h-4" />
           <span>Tambah Kontrak Radio</span>
         </button>
+        <span v-else class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-amber-50 dark:bg-amber-950/30 text-amber-700 dark:text-amber-300 border border-amber-200 dark:border-amber-800 text-xs font-medium">
+          <Lock class="w-3.5 h-3.5" /> Mode Read-Only
+        </span>
       </template>
 
       <template #right>
@@ -427,7 +450,7 @@ onMounted(() => {
                 {{ formatRupiah(item.contract_cost) }}
               </td>
               <td class="py-3 px-4 text-center whitespace-nowrap">
-                <div class="inline-flex items-center gap-1">
+                <div v-if="authStore.canNmccWrite" class="inline-flex items-center gap-1">
                   <button
                     @click="openProofModal(item)"
                     class="p-1.5 rounded-lg text-slate-500 hover:text-[#C8102E] hover:bg-slate-100 dark:hover:bg-slate-800 dark:text-slate-400"
@@ -443,6 +466,7 @@ onMounted(() => {
                     <Edit class="w-3.5 h-3.5" />
                   </button>
                   <button
+                    v-if="authStore.canNmccApprove"
                     @click="handleDelete(item.id)"
                     class="p-1.5 rounded-lg text-slate-500 hover:text-red-600 hover:bg-slate-100 dark:hover:bg-slate-800 dark:text-slate-400"
                     title="Hapus"
@@ -450,6 +474,7 @@ onMounted(() => {
                     <Trash2 class="w-3.5 h-3.5" />
                   </button>
                 </div>
+                <span v-else class="text-[11px] text-slate-400">Read-Only</span>
               </td>
             </tr>
           </tbody>
@@ -518,6 +543,25 @@ onMounted(() => {
             <div>
               <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Nilai Kontrak (Rp)</label>
               <input v-model.number="formData.contract_cost" type="number" placeholder="Rp" class="w-full px-3 py-2 text-xs bg-white dark:bg-slate-800 rounded-lg border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Kota Stasiun Radio</label>
+              <input v-model="formData.city" placeholder="Contoh: Surabaya" class="w-full px-3 py-2 text-xs bg-white dark:bg-slate-800 rounded-lg border border-slate-300 dark:border-slate-700" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Spot per Hari</label>
+              <input v-model.number="formData.spots_per_day" type="number" min="0" class="w-full px-3 py-2 text-xs bg-white dark:bg-slate-800 rounded-lg border border-slate-300 dark:border-slate-700" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Data Pendengar / Reach</label>
+              <input v-model="formData.listener_data" placeholder="Estimasi pendengar / profil audiens" class="w-full px-3 py-2 text-xs bg-white dark:bg-slate-800 rounded-lg border border-slate-300 dark:border-slate-700" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Materi Adlibs / Spot Audio</label>
+              <input v-model="formData.material_notes" placeholder="Judul materi spot / naskah adlibs" class="w-full px-3 py-2 text-xs bg-white dark:bg-slate-800 rounded-lg border border-slate-300 dark:border-slate-700" />
             </div>
           </div>
 

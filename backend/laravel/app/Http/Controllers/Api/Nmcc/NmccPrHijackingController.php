@@ -9,6 +9,7 @@ use App\Models\NmccHijackingProgram;
 use App\Models\NmccMediaContact;
 use App\Models\NmccPeriodLock;
 use App\Models\NmccPrPitch;
+use App\Traits\NmccAccessControl;
 use App\Traits\NmccPdpProtection;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -16,6 +17,7 @@ use Illuminate\Support\Str;
 
 class NmccPrHijackingController extends Controller
 {
+    use NmccAccessControl;
     use NmccPdpProtection;
 
     // ==========================================
@@ -64,6 +66,7 @@ class NmccPrHijackingController extends Controller
 
     public function contactsStore(Request $request): JsonResponse
     {
+        if ($denied = $this->guardOperationalWrite($request)) return $denied;
         $validated = $request->validate([
             'media_name'       => 'required|string|max:200',
             'media_type'       => 'required|string|max:100',
@@ -102,6 +105,7 @@ class NmccPrHijackingController extends Controller
 
     public function contactsUpdate(Request $request, int $id): JsonResponse
     {
+        if ($denied = $this->guardOperationalWrite($request)) return $denied;
         $contact = NmccMediaContact::findOrFail($id);
 
         $validated = $request->validate([
@@ -139,8 +143,9 @@ class NmccPrHijackingController extends Controller
         ]);
     }
 
-    public function contactsDestroy(int $id): JsonResponse
+    public function contactsDestroy(Request $request, int $id): JsonResponse
     {
+        if ($denied = $this->guardOperationalWrite($request, 'approve')) return $denied;
         $contact = NmccMediaContact::findOrFail($id);
 
         NmccAuditLog::record(
@@ -191,6 +196,7 @@ class NmccPrHijackingController extends Controller
 
     public function pitchesStore(Request $request): JsonResponse
     {
+        if ($denied = $this->guardOperationalWrite($request)) return $denied;
         $validated = $request->validate([
             'media_contact_id' => 'required|exists:nmcc_media_contacts,id',
             'campaign_id'      => 'nullable|exists:nmcc_campaigns,id',
@@ -227,6 +233,7 @@ class NmccPrHijackingController extends Controller
 
     public function pitchesUpdate(Request $request, int $id): JsonResponse
     {
+        if ($denied = $this->guardOperationalWrite($request)) return $denied;
         $pitch = NmccPrPitch::findOrFail($id);
 
         $validated = $request->validate([
@@ -260,8 +267,9 @@ class NmccPrHijackingController extends Controller
         ]);
     }
 
-    public function pitchesDestroy(int $id): JsonResponse
+    public function pitchesDestroy(Request $request, int $id): JsonResponse
     {
+        if ($denied = $this->guardOperationalWrite($request, 'approve')) return $denied;
         $pitch = NmccPrPitch::findOrFail($id);
 
         NmccAuditLog::record(
@@ -317,6 +325,7 @@ class NmccPrHijackingController extends Controller
 
     public function hijackStore(Request $request): JsonResponse
     {
+        if ($denied = $this->guardOperationalWrite($request)) return $denied;
         $validated = $request->validate([
             'pic_user_id'          => 'nullable|exists:users,id',
             'campaign_id'          => 'nullable|exists:nmcc_campaigns,id',
@@ -376,6 +385,7 @@ class NmccPrHijackingController extends Controller
 
     public function hijackUpdate(Request $request, int $id): JsonResponse
     {
+        if ($denied = $this->guardOperationalWrite($request)) return $denied;
         $program = NmccHijackingProgram::findOrFail($id);
 
         $validated = $request->validate([
@@ -424,8 +434,6 @@ class NmccPrHijackingController extends Controller
      */
     public function hijackUpdateStatus(Request $request, int $id): JsonResponse
     {
-        $program = NmccHijackingProgram::findOrFail($id);
-
         $validated = $request->validate([
             'status'                => 'required|string|in:idea,assessment,proposal,approval,execution,evaluation,closed',
             'notes'                 => 'nullable|string',
@@ -434,6 +442,12 @@ class NmccPrHijackingController extends Controller
             'approval_date'         => 'nullable|date',           // Tanggal persetujuan memo
             'approval_document_url' => 'nullable|string|max:500', // Link dokumen memo fisik/scan yang diunggah
         ]);
+
+        if ($denied = $this->guardOperationalWrite($request, in_array($validated['status'], ['approval', 'execution', 'closed']) ? 'approve' : null)) {
+            return $denied;
+        }
+
+        $program = NmccHijackingProgram::findOrFail($id);
 
         $updateData = [
             'status'     => $validated['status'],
@@ -472,6 +486,7 @@ class NmccPrHijackingController extends Controller
 
     public function hijackUploadDocument(Request $request, int $id): JsonResponse
     {
+        if ($denied = $this->guardOperationalWrite($request)) return $denied;
         $program = NmccHijackingProgram::findOrFail($id);
 
         $request->validate([

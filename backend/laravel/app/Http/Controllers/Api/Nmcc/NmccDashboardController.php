@@ -7,181 +7,212 @@ use App\Models\Branch;
 use App\Models\NmccAuditLog;
 use App\Models\NmccBudgetPlan;
 use App\Models\NmccContract;
-use App\Models\NmccEvaluation;
-use App\Models\NmccHijackingProgram;
+use App\Models\NmccCoverageArea;
 use App\Models\NmccOohPlacement;
 use App\Models\NmccPntItem;
 use App\Models\NmccPortalPublication;
 use App\Models\NmccRadioRecord;
 use App\Models\NmccTvRecord;
+use App\Services\NmccEvidenceMatrixService;
+use App\Services\NmccSpendSalesService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
 
 class NmccDashboardController extends Controller
 {
+    public function __construct(
+        private readonly NmccEvidenceMatrixService $evidenceMatrixService,
+        private readonly NmccSpendSalesService $spendSalesService
+    ) {
+    }
+
     /**
-     * Get Executive Overview Dashboard data for NMCC (BRD v1.2 Section 4).
+     * Get Executive Overview Dashboard data for NMCC (BRD v1.3 Section 4.8 & 4.12).
+     * Filter minimum: tahun, bulan, jenis media, provinsi, cabang, vendor, campaign.
      */
     public function index(Request $request): JsonResponse
     {
         $year = (int) ($request->input('year') ?: date('Y'));
         $month = $request->input('month') ? (int) $request->input('month') : null;
+        $mediaType = $request->input('media_type') ?: null;
+        $province = $request->input('province') ?: null;
         $branchId = $request->input('branch_id') ? (int) $request->input('branch_id') : null;
+        $vendorId = $request->input('vendor_id') ? (int) $request->input('vendor_id') : null;
         $campaignId = $request->input('campaign_id') ? (int) $request->input('campaign_id') : null;
+        $freshnessDays = max(1, (int) ($request->input('freshness_days') ?: 30));
+        $commitmentThreshold = (float) ($request->input('commitment_threshold') ?: 90.0);
 
-        // 1. Budget Overview (BRD v1.2 Formulas)
-        $budgetQuery = NmccBudgetPlan::query()->where('year', $year);
-        if ($branchId) $budgetQuery->where('branch_id', $branchId);
-        if ($campaignId) $budgetQuery->where('campaign_id', $campaignId);
+        $provinceBranchIds = null;
+        if ($province && $province !== 'all') {
+            $provinceBranchIds = Branch::where('province', 'like', "%{$province}%")->pluck('id')->all();
+        }
+
+        // Helper closure for branch + province filtering
+        $applyCommonFilters = function ($query, bool $hasVendor = true) use ($branchId, $provinceBranchIds, $vendorId, $campaignId) {
+            return $query
+                ->when($branchId, fn($q) => $q->where('branch_id', $branchId))
+                ->when($provinceBranchIds !== null, fn($q) => $q->whereIn('branch_id', $provinceBranchIds))
+                ->when($hasVendor && $vendorId, fn($q) => $q->where('vendor_id', $vendorId))
+                ->when($campaignId, fn($q) => $q->where('campaign_id', $campaignId));
+        };
+
+        // 1. Budget Overview (BRD v1.3 Section 4.5)
+        $budgetQuery = NmccBudgetPlan::query()
+            ->where('year', $year)
+            ->when($mediaType && $mediaType !== 'all', fn($q) => $q->where('media_type', $this->normalizeBudgetMediaType($mediaType)))
+            ->when($branchId, fn($q) => $q->where('branch_id', $branchId))
+            ->when($provinceBranchIds !== null, fn($q) => $q->whereIn('branch_id', $provinceBranchIds))
+            ->when($campaignId, fn($q) => $q->where('campaign_id', $campaignId));
 
         $totalApproved = (float) (clone $budgetQuery)->sum('budget_approved');
         $totalCommitted = (float) (clone $budgetQuery)->sum('budget_committed');
         $totalActual = (float) (clone $budgetQuery)->sum('budget_actual');
 
-        // Remaining = Approved - (Committed + Actual)
-        $remaining = max(0, $totalApproved - ($totalCommitted + $totalActual));
+        // Remaining = Approved - (Committed + Actual) -> untuk keputusan menambah aktivitas
+        $remaining = $totalApproved - ($totalCommitted + $totalActual);
         // Utilization = (Actual / Approved) * 100%
-        $utilization = $totalApproved > 0 ? round(($totalActual / $totalApproved) * 100, 1) : 0;
+        $utilization = $totalApproved > 0 ? round(($totalActual / $totalApproved) * 100, 1) : 0.0;
         // Commitment Rate = ((Committed + Actual) / Approved) * 100%
-        $commitmentRate = $totalApproved > 0 ? round((($totalCommitted + $totalActual) / $totalApproved) * 100, 1) : 0;
+        $commitmentRate = $totalApproved > 0 ? round((($totalCommitted + $totalActual) / $totalApproved) * 100, 1) : 0.0;
+        // Budget Variance = Approved - Actual -> untuk rekonsiliasi Finance (realisasi saja)
         $budgetVariance = $totalApproved - $totalActual;
-        $isCommitmentWarning = $commitmentRate >= 90.0;
+        $isCommitmentWarning = $commitmentRate >= $commitmentThreshold;
 
-        // 2. Active Media Counts
-        $oohActive = NmccOohPlacement::query()
-            ->when($branchId, fn($q) => $q->where('branch_id', $branchId))
-            ->when($campaignId, fn($q) => $q->where('campaign_id', $campaignId))
-            ->where('status', 'active')
-            ->count();
+        // 2. Active Media Counts (P0 ONLY: Billboard, Shop Sign, PNT, TV, Radio, Portal Online)
+        $oohBillboardActive = ($mediaType && !in_array($mediaType, ['all', 'ooh', 'ooh_billboard'])) ? 0 :
+            $applyCommonFilters(NmccOohPlacement::query())
+                ->where('status', 'active')
+                ->where(fn($q) => $q->where('ooh_sub_type', '!=', 'shop_sign')->orWhereNull('ooh_sub_type'))
+                ->count();
 
-        $tvActive = NmccTvRecord::query()
-            ->when($branchId, fn($q) => $q->where('branch_id', $branchId))
-            ->when($campaignId, fn($q) => $q->where('campaign_id', $campaignId))
-            ->where('status', 'active')
-            ->count();
+        $oohShopSignActive = ($mediaType && !in_array($mediaType, ['all', 'ooh', 'ooh_shop_sign'])) ? 0 :
+            $applyCommonFilters(NmccOohPlacement::query())
+                ->where('status', 'active')
+                ->where('ooh_sub_type', 'shop_sign')
+                ->count();
 
-        $radioActive = NmccRadioRecord::query()
-            ->when($branchId, fn($q) => $q->where('branch_id', $branchId))
-            ->when($campaignId, fn($q) => $q->where('campaign_id', $campaignId))
-            ->where('status', 'active')
-            ->count();
+        $oohActive = $oohBillboardActive + $oohShopSignActive;
 
-        $portalActive = NmccPortalPublication::query()
-            ->when($branchId, fn($q) => $q->where('branch_id', $branchId))
-            ->when($campaignId, fn($q) => $q->where('campaign_id', $campaignId))
-            ->where('status', 'published')
-            ->count();
+        $pntActive = ($mediaType && !in_array($mediaType, ['all', 'pnt', 'ooh_pnt'])) ? 0 :
+            $applyCommonFilters(NmccPntItem::query())
+                ->whereIn('status', ['installed', 'qc_passed', 'active', 'warranty'])
+                ->count();
 
-        $pntActive = NmccPntItem::query()
-            ->when($branchId, fn($q) => $q->where('branch_id', $branchId))
-            ->when($campaignId, fn($q) => $q->where('campaign_id', $campaignId))
-            ->whereIn('status', ['installed', 'qc_passed', 'active', 'warranty'])
-            ->count();
+        $tvActive = ($mediaType && !in_array($mediaType, ['all', 'tv'])) ? 0 :
+            $applyCommonFilters(NmccTvRecord::query())
+                ->where('status', 'active')
+                ->count();
 
-        $hijackingActive = NmccHijackingProgram::query()
-            ->when($campaignId, fn($q) => $q->where('campaign_id', $campaignId))
-            ->where('status', 'execution')
-            ->count();
+        $radioActive = ($mediaType && !in_array($mediaType, ['all', 'radio'])) ? 0 :
+            $applyCommonFilters(NmccRadioRecord::query())
+                ->where('status', 'active')
+                ->count();
 
-        $totalActiveMedia = $oohActive + $tvActive + $radioActive + $portalActive + $pntActive + $hijackingActive;
+        $portalActive = ($mediaType && !in_array($mediaType, ['all', 'portal'])) ? 0 :
+            $applyCommonFilters(NmccPortalPublication::query())
+                ->where('status', 'published')
+                ->where('is_paid', true)
+                ->count();
 
-        // 3. Area Coverage & Branches status (Tersinkronisasi Realtime dengan Master Jaringan Cabang)
-        $totalBranches = Branch::where('is_active', true)->count() ?: Branch::count();
-        $coveredBranchIds = collect();
+        $totalActiveMedia = $oohActive + $pntActive + $tvActive + $radioActive + $portalActive;
 
+        // 3. Area Coverage (Cabang dengan coverage, tanpa coverage, belum terpetakan - Bagian 4.8)
+        $branchScope = Branch::query()
+            ->where('is_active', true)
+            ->when($branchId, fn($q) => $q->where('id', $branchId))
+            ->when($provinceBranchIds !== null, fn($q) => $q->whereIn('id', $provinceBranchIds))
+            ->get();
+
+        $mappedAreaBranchIds = NmccCoverageArea::distinct()->pluck('branch_id')->flip();
         $oohBranchIds = NmccOohPlacement::where('status', 'active')->pluck('branch_id');
-        $pntBranchIds = NmccPntItem::whereIn('status', ['installed', 'qc_passed', 'active'])->pluck('branch_id');
+        $pntBranchIds = NmccPntItem::whereIn('status', ['installed', 'qc_passed', 'active', 'warranty'])->pluck('branch_id');
         $radioBranchIds = NmccRadioRecord::where('status', 'active')->whereNotNull('branch_id')->pluck('branch_id');
         $tvBranchIds = NmccTvRecord::where('status', 'active')->whereNotNull('branch_id')->pluck('branch_id');
+        $portalBranchIds = NmccPortalPublication::where('status', 'published')->whereNotNull('branch_id')->pluck('branch_id');
 
-        $coveredBranchIds = $coveredBranchIds
+        $coveredBranchSet = collect()
             ->merge($oohBranchIds)
             ->merge($pntBranchIds)
             ->merge($radioBranchIds)
             ->merge($tvBranchIds)
+            ->merge($portalBranchIds)
             ->unique()
-            ->filter();
+            ->filter()
+            ->flip();
 
-        $branchesWithCoverage = $coveredBranchIds->count();
-        $branchesWithoutCoverage = max(0, $totalBranches - $branchesWithCoverage);
-        $coverageRate = $totalBranches > 0 ? round(($branchesWithCoverage / $totalBranches) * 100, 1) : 0;
+        $totalBranches = $branchScope->count();
+        $branchesWithCoverage = 0;
+        $branchesWithoutCoverage = 0;
+        $branchesNotMapped = 0;
 
-        // 4. Media Compliance & Delivery
-        $tvDeliveryAvg = NmccTvRecord::where('status', 'active')->where('target_spots', '>', 0)
-            ->selectRaw('AVG((actual_spots / target_spots) * 100) as avg_delivery')
-            ->value('avg_delivery') ?: 0;
+        foreach ($branchScope as $b) {
+            $hasMedia = $coveredBranchSet->has($b->id);
+            $hasAreaMapped = $mappedAreaBranchIds->has($b->id) && !empty($b->latitude) && !empty($b->longitude);
+            if ($hasMedia) {
+                $branchesWithCoverage++;
+            } elseif (!$hasAreaMapped) {
+                $branchesNotMapped++;
+            } else {
+                $branchesWithoutCoverage++;
+            }
+        }
+        $coverageRate = $totalBranches > 0 ? round(($branchesWithCoverage / $totalBranches) * 100, 1) : 0.0;
 
-        $radioDeliveryAvg = NmccRadioRecord::where('status', 'active')->where('target_spots', '>', 0)
-            ->selectRaw('AVG((actual_spots / target_spots) * 100) as avg_delivery')
-            ->value('avg_delivery') ?: 0;
+        // 4. PNT Overview (BRD v1.3 Bagian 4.8: Toko eligible, ditawari, setuju, terpasang, lolos QC)
+        $pntQuery = $applyCommonFilters(NmccPntItem::query());
+        $pntTotal = (clone $pntQuery)->count();
+        $pntEligible = (clone $pntQuery)->where('is_eligible', true)->count();
+        $pntOffered = (clone $pntQuery)->whereNotNull('offer_date')->count()
+            ?: (clone $pntQuery)->whereIn('status', ['design_review', 'approved', 'in_production', 'installed', 'qc_check', 'qc_passed', 'active', 'warranty'])->count();
+        $pntAgreed = (clone $pntQuery)->where(fn($q) => $q->whereNotNull('agreement_date')->orWhereNotNull('store_owner_agreement_proof'))->count();
+        $pntInProduction = (clone $pntQuery)->where('status', 'in_production')->count();
+        $pntInstalled = (clone $pntQuery)->whereIn('status', ['installed', 'qc_check', 'qc_passed', 'active', 'warranty'])->count();
+        $pntQcPassed = (clone $pntQuery)->whereIn('status', ['qc_passed', 'active', 'warranty'])->count();
+        $pntDefect = (clone $pntQuery)->where(fn($q) => $q->where('status', 'defect')->orWhere('board_status', 'rusak'))->count();
 
-        $evalComplianceAvg = NmccEvaluation::whereYear('evaluation_date', $year)
-            ->whereNotNull('compliance_score')
-            ->avg('compliance_score') ?: 0;
+        // 5. Data Quality (Matriks Bukti Wajib 4.9 + Kesegaran Data > N hari)
+        $matrixEval = $this->evidenceMatrixService->evaluateAll($branchId, $campaignId);
 
-        // 5. PNT Breakdown
-        $pntTotal = NmccPntItem::count();
-        $pntInProduction = NmccPntItem::where('status', 'in_production')->count();
-        $pntInstalled = NmccPntItem::whereIn('status', ['installed', 'qc_check'])->count();
-        $pntQcPassed = NmccPntItem::whereIn('status', ['qc_passed', 'active', 'warranty'])->count();
-        $pntDefect = NmccPntItem::where('status', 'defect')->count();
-
-        // 6. PR & Portal breakdown
-        $prTotal = NmccPortalPublication::count();
-        $prWithBacklink = NmccPortalPublication::where('backlink_exists', true)->count();
-        $prRegional = NmccPortalPublication::whereNotNull('branch_id')->count();
-        $prNasional = max(0, $prTotal - $prRegional);
-
-        // 7. Hijacking Pipeline
-        $hijackingPipeline = [
-            'idea'       => NmccHijackingProgram::where('status', 'idea')->count(),
-            'assessment' => NmccHijackingProgram::where('status', 'assessment')->count(),
-            'proposal'   => NmccHijackingProgram::where('status', 'proposal')->count(),
-            'approval'   => NmccHijackingProgram::where('status', 'approval')->count(),
-            'execution'  => NmccHijackingProgram::where('status', 'execution')->count(),
-            'evaluation' => NmccHijackingProgram::where('status', 'evaluation')->count(),
-            'closed'     => NmccHijackingProgram::where('status', 'closed')->count(),
-        ];
-
-        // 8. DATA QUALITY & EVIDENCE COMPLETION (BRD v1.2 Section 4.5.2)
-        $evidenceChecks = [
-            'ooh'       => ['total' => NmccOohPlacement::where('status', 'active')->count(), 'valid' => NmccOohPlacement::where('status', 'active')->whereNotNull('installation_photo')->count()],
-            'portal'    => ['total' => NmccPortalPublication::where('status', 'published')->count(), 'valid' => NmccPortalPublication::where('status', 'published')->whereNotNull('proof_screenshot')->count()],
-            'tv'        => ['total' => NmccTvRecord::where('status', 'active')->count(), 'valid' => NmccTvRecord::where('status', 'active')->has('airProofs')->count()],
-            'radio'     => ['total' => NmccRadioRecord::where('status', 'active')->count(), 'valid' => NmccRadioRecord::where('status', 'active')->has('airProofs')->count()],
-            'contracts' => ['total' => NmccContract::where('status', 'active')->count(), 'valid' => NmccContract::where('status', 'active')->has('documents')->count()],
-            'pnt'       => ['total' => NmccPntItem::whereIn('status', ['installed', 'qc_passed', 'active'])->count(), 'valid' => NmccPntItem::whereIn('status', ['installed', 'qc_passed', 'active'])->has('documents')->count()],
-        ];
-
-        $totalActiveEvidenceRecords = array_sum(array_column($evidenceChecks, 'total'));
-        $totalValidEvidenceRecords = array_sum(array_column($evidenceChecks, 'valid'));
-        $evidenceCompletenessPct = $totalActiveEvidenceRecords > 0 ? round(($totalValidEvidenceRecords / $totalActiveEvidenceRecords) * 100, 1) : 100.0;
-
-        // Stale records (> 30 days without update)
-        $freshnessThresholdDays = 30;
-        $staleDate = now()->subDays($freshnessThresholdDays);
+        $staleDate = now()->subDays($freshnessDays);
         $staleRecordsCount = NmccOohPlacement::where('status', 'active')->where('updated_at', '<', $staleDate)->count()
             + NmccTvRecord::where('status', 'active')->where('updated_at', '<', $staleDate)->count()
             + NmccRadioRecord::where('status', 'active')->where('updated_at', '<', $staleDate)->count()
-            + NmccPntItem::whereIn('status', ['installed', 'active'])->where('updated_at', '<', $staleDate)->count();
+            + NmccPntItem::whereIn('status', ['installed', 'qc_passed', 'active'])->where('updated_at', '<', $staleDate)->count();
 
-        // 9. Alerts (Krusial Manajemen & Finance)
+        // 6. Alerts (BRD v1.3 Bagian 4.8: kontrak expiry, izin reklame expiry, bukti belum lengkap, underdelivery spot, keterlambatan, commitment rate)
         $alerts = [];
 
-        // Alert: Commitment Rate > 90% (Peringatan Dini Overspend)
         if ($isCommitmentWarning) {
             $alerts[] = [
                 'type'     => 'budget_warning',
                 'severity' => 'danger',
                 'title'    => "Peringatan Dini: Commitment Rate {$commitmentRate}%",
-                'message'  => "Alokasi budget telah terikat melebihi 90% sebelum seluruh invoice masuk. Total Committed: Rp " . number_format($totalCommitted, 0, ',', '.'),
+                'message'  => "Total komitmen + aktual melewati batas {$commitmentThreshold}%. Sisa anggaran (Remaining): Rp " . number_format($remaining, 0, ',', '.'),
                 'link'     => '/nmcc/budget',
             ];
         }
 
-        // Alert: Kontrak Mendekati Expiry (<= 30 hari)
-        $expiringContracts = NmccContract::with(['vendor', 'branch'])
+        // Izin reklame Billboard akan berakhir (<= 30 hari) - NEW BRD v1.3
+        $expiringPermits = NmccOohPlacement::where('status', 'active')
+            ->whereNotNull('permit_expiry_date')
+            ->whereDate('permit_expiry_date', '<=', now()->addDays(30))
+            ->take(4)
+            ->get();
+
+        foreach ($expiringPermits as $ooh) {
+            $daysLeft = (int) now()->diffInDays(Carbon::parse($ooh->permit_expiry_date), false);
+            $alerts[] = [
+                'type'     => 'permit_expiry',
+                'severity' => $daysLeft <= 7 ? 'danger' : 'warning',
+                'title'    => "Izin Reklame {$ooh->ooh_code} " . ($daysLeft < 0 ? 'Sudah Kedaluwarsa' : "Berakhir {$daysLeft} Hari"),
+                'message'  => "No. Izin: " . ($ooh->permit_number ?: '-') . " | Lokasi: {$ooh->location_name}",
+                'link'     => '/nmcc/ooh',
+            ];
+        }
+
+        // Kontrak akan berakhir (<= 30 hari)
+        $expiringContracts = NmccContract::with(['vendor'])
             ->where('status', 'active')
             ->whereNotNull('contract_end')
             ->whereDate('contract_end', '<=', now()->addDays(30))
@@ -190,7 +221,7 @@ class NmccDashboardController extends Controller
             ->get();
 
         foreach ($expiringContracts as $c) {
-            $daysLeft = now()->diffInDays(Carbon::parse($c->contract_end), false);
+            $daysLeft = (int) now()->diffInDays(Carbon::parse($c->contract_end), false);
             $alerts[] = [
                 'type'     => 'expiry',
                 'severity' => $daysLeft <= 7 ? 'danger' : 'warning',
@@ -200,27 +231,21 @@ class NmccDashboardController extends Controller
             ];
         }
 
-        // Alert: OOH Tanpa Bukti Pasang
-        $oohMissingPhotos = NmccOohPlacement::where('status', 'active')
-            ->whereNull('installation_photo')
-            ->take(3)
-            ->get();
-
-        foreach ($oohMissingPhotos as $ooh) {
+        // Bukti belum lengkap (per Matriks Bukti Wajib 4.9)
+        if ($matrixEval['incomplete_records'] > 0) {
             $alerts[] = [
                 'type'     => 'proof_missing',
                 'severity' => 'warning',
-                'title'    => "OOH {$ooh->ooh_code} belum ada foto pasang",
-                'message'  => "Lokasi: {$ooh->location_name}",
-                'link'     => '/nmcc/ooh',
+                'title'    => "{$matrixEval['incomplete_records']} Record Aktif: Bukti Belum Lengkap",
+                'message'  => "Skor kelengkapan Matriks Bukti Wajib: {$matrixEval['evidence_completeness_pct']}%. Lengkapi di Document Management.",
+                'link'     => '/nmcc/documents',
             ];
         }
 
-        // Alert: Underdelivery Spot TV / Radio
+        // Underdelivery spot TV / Radio
         $tvUnderdelivered = NmccTvRecord::where('status', 'active')
             ->where('target_spots', '>', 0)
             ->whereRaw('actual_spots < target_spots * 0.5')
-            ->where('end_date', '<=', now()->addDays(14))
             ->take(2)
             ->get();
 
@@ -228,32 +253,54 @@ class NmccDashboardController extends Controller
             $alerts[] = [
                 'type'     => 'underdelivery',
                 'severity' => 'danger',
-                'title'    => "TV Spot di bawah 50%: {$tv->station_name}",
-                'message'  => "Tercapai {$tv->actual_spots} dari target {$tv->target_spots} spot",
+                'title'    => "Underdelivery Spot TV: {$tv->station_name}",
+                'message'  => "Tercapai {$tv->actual_spots} dari target {$tv->target_spots} spot.",
                 'link'     => '/nmcc/tv',
             ];
         }
 
-        // Alert: PNT dengan status Defect
-        $pntDefects = NmccPntItem::where('status', 'defect')->take(2)->get();
-        foreach ($pntDefects as $pnt) {
+        $radioUnderdelivered = NmccRadioRecord::where('status', 'active')
+            ->where('target_spots', '>', 0)
+            ->whereRaw('actual_spots < target_spots * 0.5')
+            ->take(2)
+            ->get();
+
+        foreach ($radioUnderdelivered as $rad) {
             $alerts[] = [
-                'type'     => 'defect',
+                'type'     => 'underdelivery',
                 'severity' => 'danger',
-                'title'    => "Defek Papan Nama: {$pnt->store_name}",
-                'message'  => "Catatan: " . ($pnt->defect_notes ?: 'Perlu perbaikan vendor'),
+                'title'    => "Underdelivery Spot Radio: {$rad->station_name}",
+                'message'  => "Tercapai {$rad->actual_spots} dari target {$rad->target_spots} spot.",
+                'link'     => '/nmcc/radio',
+            ];
+        }
+
+        // Keterlambatan PNT / Re-approval needed
+        $latePnt = NmccPntItem::whereIn('status', ['draft', 'design_review', 'approved', 'in_production'])
+            ->whereNotNull('request_date')
+            ->whereDate('request_date', '<', now()->subDays(30))
+            ->count();
+        if ($latePnt > 0) {
+            $alerts[] = [
+                'type'     => 'overdue',
+                'severity' => 'warning',
+                'title'    => "{$latePnt} Pengajuan PNT Terlambat (>30 hari)",
+                'message'  => "Terdapat pengajuan PNT yang belum selesai terpasang melebihi 30 hari sejak pengajuan.",
                 'link'     => '/nmcc/pnt',
             ];
         }
 
-        // 10. Media Distribution by Region
+        // 7. Spend vs Sales Result (P0 - Bagian 4.8 & 4.12)
+        $spendVsSales = $this->spendSalesService->calculate($year, $month, $branchId, $province, $mediaType);
+
+        // 8. Regional Distribution (OOH Billboard, Shop Sign, PNT)
         $regions = ['Jawa', 'Sumatera', 'Kalimantan', 'Sulawesi', 'Bali & Nusa Tenggara', 'Maluku & Papua'];
         $regionalDistribution = [];
         foreach ($regions as $reg) {
             $branchIdsInRegion = Branch::where('region', 'like', "%{$reg}%")->pluck('id');
             $branchCount = $branchIdsInRegion->count();
             $oohCount = NmccOohPlacement::whereIn('branch_id', $branchIdsInRegion)->where('status', 'active')->count();
-            $pntCount = NmccPntItem::whereIn('branch_id', $branchIdsInRegion)->whereIn('status', ['installed', 'qc_passed', 'active'])->count();
+            $pntCount = NmccPntItem::whereIn('branch_id', $branchIdsInRegion)->whereIn('status', ['installed', 'qc_passed', 'active', 'warranty'])->count();
             $regionalDistribution[] = [
                 'region'       => $reg,
                 'branch_count' => $branchCount,
@@ -263,10 +310,22 @@ class NmccDashboardController extends Controller
             ];
         }
 
+        // 9. P1 Modules Status (Gated - NOT displayed as active P0 data unless enabled)
+        $p1Modules = [
+            'is_p1_enabled' => false,
+            'components'    => [
+                ['key' => 'pr_overview',      'label' => 'PR Overview',      'phase' => 'P1', 'status' => 'inactive_p1', 'description' => 'Aktif setelah modul PR Management (P1) dirilis.'],
+                ['key' => 'hijacking_overview','label' => 'Hijacking Overview','phase' => 'P1', 'status' => 'inactive_p1', 'description' => 'Aktif setelah modul Hijacking Program (P1) dirilis.'],
+                ['key' => 'media_compliance', 'label' => 'Media Compliance', 'phase' => 'P1', 'status' => 'inactive_p1', 'description' => 'Aktif setelah modul Performance Evaluation (P1) dirilis.'],
+                ['key' => 'branch_growth',    'label' => 'Branch Growth',    'phase' => 'P1', 'status' => 'inactive_p1', 'description' => 'Aktif setelah modul Performance Evaluation (P1) & baseline tahun lalu tersedia.'],
+            ],
+        ];
+
         return response()->json([
             'status' => 'success',
             'data'   => [
                 'year'   => $year,
+                'month'  => $month,
                 'budget' => [
                     'approved'                   => $totalApproved,
                     'committed'                  => $totalCommitted,
@@ -276,55 +335,60 @@ class NmccDashboardController extends Controller
                     'commitment_rate'            => $commitmentRate,
                     'variance'                   => $budgetVariance,
                     'is_commitment_rate_warning' => $isCommitmentWarning,
+                    'commitment_threshold'       => $commitmentThreshold,
+                    'remaining_note'             => 'Remaining = Approved − (Committed + Actual), dipakai untuk keputusan menambah aktivitas.',
+                    'variance_note'              => 'Budget Variance = Approved − Actual, dipakai saat rekonsiliasi Finance yang mencatat realisasi saja.',
                 ],
                 'data_quality' => [
-                    'evidence_completeness_pct' => $evidenceCompletenessPct,
+                    'evidence_completeness_pct' => $matrixEval['evidence_completeness_pct'],
                     'stale_records_count'       => $staleRecordsCount,
-                    'freshness_threshold_days'  => $freshnessThresholdDays,
-                    'total_active_records'      => $totalActiveEvidenceRecords,
-                    'records_with_evidence'     => $totalValidEvidenceRecords,
+                    'freshness_threshold_days'  => $freshnessDays,
+                    'total_active_records'      => $matrixEval['total_records'],
+                    'records_with_evidence'     => $matrixEval['complete_records'],
+                    'incomplete_records_count'  => $matrixEval['incomplete_records'],
                 ],
                 'active_media' => [
-                    'ooh'       => $oohActive,
-                    'tv'        => $tvActive,
-                    'radio'     => $radioActive,
-                    'portal'    => $portalActive,
-                    'pnt'       => $pntActive,
-                    'hijacking' => $hijackingActive,
-                    'total'     => $totalActiveMedia,
+                    'ooh'           => $oohActive,
+                    'ooh_billboard' => $oohBillboardActive,
+                    'ooh_shop_sign' => $oohShopSignActive,
+                    'pnt'           => $pntActive,
+                    'tv'            => $tvActive,
+                    'radio'         => $radioActive,
+                    'portal'        => $portalActive,
+                    'total'         => $totalActiveMedia,
                 ],
                 'coverage' => [
-                    'total_branches'     => $totalBranches,
-                    'covered_branches'   => $branchesWithCoverage,
-                    'uncovered_branches' => $branchesWithoutCoverage,
-                    'coverage_rate'      => $coverageRate,
-                ],
-                'compliance' => [
-                    'tv_delivery_rate'    => round($tvDeliveryAvg, 1),
-                    'radio_delivery_rate' => round($radioDeliveryAvg, 1),
-                    'evaluation_score'    => round($evalComplianceAvg, 1),
+                    'total_branches'      => $totalBranches,
+                    'covered_branches'    => $branchesWithCoverage,
+                    'uncovered_branches'  => $branchesWithoutCoverage,
+                    'not_mapped_branches' => $branchesNotMapped,
+                    'coverage_rate'       => $coverageRate,
                 ],
                 'pnt_overview' => [
                     'total'         => $pntTotal,
+                    'eligible'      => $pntEligible,
+                    'offered'       => $pntOffered,
+                    'agreed'        => $pntAgreed,
                     'in_production' => $pntInProduction,
                     'installed'     => $pntInstalled,
                     'qc_passed'     => $pntQcPassed,
                     'defect'        => $pntDefect,
                 ],
-                'pr_overview' => [
-                    'total'         => $prTotal,
-                    'with_backlink' => $prWithBacklink,
-                    'nasional'      => $prNasional,
-                    'regional'      => $prRegional,
-                ],
-                'hijacking_pipeline'    => $hijackingPipeline,
+                'spend_vs_sales'        => $spendVsSales,
                 'alerts'                => $alerts,
                 'regional_distribution' => $regionalDistribution,
-                'phasing'               => [
-                    'growth_matrix' => ['is_p1' => true, 'label' => 'Fase P1 - Program Impact & Branch Growth Scorecard'],
-                ],
+                'p1_modules'            => $p1Modules,
             ],
         ]);
+    }
+
+    private function normalizeBudgetMediaType(string $mediaType): string
+    {
+        return match ($mediaType) {
+            'ooh_billboard', 'ooh_shop_sign' => 'ooh',
+            'ooh_pnt' => 'pnt',
+            default => $mediaType,
+        };
     }
 
     /**

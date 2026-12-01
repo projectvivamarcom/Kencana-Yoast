@@ -585,5 +585,12 @@
     "applied_position": "Posisi Dilamar",
     "application_date": "Tanggal Melamar",
     "view_application_detail": "Lihat Detail Lamaran"
+  },
+  "cookie_consent": {
+    "title": "Kami Menggunakan Cookie",
+    "description": "Website ini menggunakan cookie untuk meningkatkan pengalaman browsing Anda, menganalisis trafik situs, dan menyajikan konten yang lebih relevan. Dengan mengklik \"Accept All Cookies\", Anda menyetujui penggunaan cookie kami.",
+    "accept_all": "Accept All Cookies",
+    "decline_all": "Decline All Cookies",
+    "footer_settings": "Cookie Settings"
   }
 }

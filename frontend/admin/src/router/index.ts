@@ -73,6 +73,8 @@ import NmccHijacking from '../pages/NMCC/Hijacking/NmccHijacking.vue'
 import NmccEvaluation from '../pages/NMCC/Evaluation/NmccEvaluation.vue'
 import NmccReports from '../pages/NMCC/Reports/NmccReports.vue'
 import NmccMaster from '../pages/NMCC/Master/NmccMaster.vue'
+import NmccSalesResult from '../pages/NMCC/Budget/NmccSalesResult.vue'
+import NmccDocuments from '../pages/NMCC/Documents/NmccDocuments.vue'
 
 const routes = [
   {
@@ -505,7 +507,19 @@ const routes = [
     path: '/nmcc/contracts',
     name: 'NmccContracts',
     component: NmccContracts,
-    meta: { requiresAuth: true, permission: 'nmcc.contracts.view', title: 'Kontrak Media & Expiry Reminder ‹ Kencana Admin' }
+    meta: { requiresAuth: true, permission: 'nmcc.contract.view', title: 'Kontrak Media & Expiry Reminder ‹ Kencana Admin' }
+  },
+  {
+    path: '/nmcc/sales-results',
+    name: 'NmccSalesResult',
+    component: NmccSalesResult,
+    meta: { requiresAuth: true, permission: 'nmcc.sales_result.view', title: 'Sales Result & Spend vs Sales ‹ Kencana Admin' }
+  },
+  {
+    path: '/nmcc/documents',
+    name: 'NmccDocuments',
+    component: NmccDocuments,
+    meta: { requiresAuth: true, permission: 'nmcc.documents.view', title: 'Document Management & Matriks Bukti ‹ Kencana Admin' }
   },
   {
     path: '/nmcc/pr',

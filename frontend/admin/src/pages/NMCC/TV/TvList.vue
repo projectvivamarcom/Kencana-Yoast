@@ -15,10 +15,14 @@ import {
   Edit,
   Wallet,
   RotateCcw,
-  TrendingUp
+  TrendingUp,
+  Lock
 } from 'lucide-vue-next'
 import PageHeader from '../../../components/common/PageHeader.vue'
 import { nmccService } from '../../../services/nmccService'
+import { useAuthStore } from '../../../stores/authStore'
+
+const authStore = useAuthStore()
 
 const loading = ref(true)
 const tvList = ref<any[]>([])
@@ -46,13 +50,18 @@ const formData = ref<any>({
   campaign_id: '',
   station_name: '',
   station_coverage: 'nasional',
+  is_national: true,
   program_name: '',
   program_slot: 'prime_time',
+  target_audience: '',
   ad_duration_seconds: '30s',
   start_date: '',
   end_date: '',
   target_spots: 10,
   actual_spots: 0,
+  rating_value: null,
+  rating_source: '',
+  material_notes: '',
   contract_cost: null,
   status: 'active',
   notes: '',
@@ -114,17 +123,22 @@ function openCreateModal() {
   formData.value = {
     id: null,
     branch_id: '',
+    is_national: true,
     vendor_id: '',
     campaign_id: '',
     station_name: '',
     station_coverage: 'nasional',
     program_name: '',
     program_slot: 'prime_time',
+    target_audience: '',
     ad_duration_seconds: '30s',
     start_date: '',
     end_date: '',
     target_spots: 20,
     actual_spots: 0,
+    rating_value: null,
+    rating_source: '',
+    material_notes: '',
     contract_cost: null,
     status: 'active',
     notes: '',
@@ -137,17 +151,22 @@ function openEditModal(item: any) {
   formData.value = {
     id: item.id,
     branch_id: item.branch_id || '',
+    is_national: Boolean(item.is_national),
     vendor_id: item.vendor_id || '',
     campaign_id: item.campaign_id || '',
     station_name: item.station_name,
     station_coverage: item.station_coverage,
     program_name: item.program_name || '',
     program_slot: item.program_slot || 'prime_time',
+    target_audience: item.target_audience || '',
     ad_duration_seconds: item.ad_duration_seconds || '30s',
     start_date: item.start_date ? item.start_date.slice(0, 10) : '',
     end_date: item.end_date ? item.end_date.slice(0, 10) : '',
     target_spots: item.target_spots,
     actual_spots: item.actual_spots,
+    rating_value: item.rating_value ?? null,
+    rating_source: item.rating_source || '',
+    material_notes: item.material_notes || '',
     contract_cost: item.contract_cost,
     status: item.status,
     notes: item.notes || '',
@@ -237,12 +256,16 @@ onMounted(() => {
     >
       <template #actions>
         <button
+          v-if="authStore.canNmccWrite"
           @click="openCreateModal"
           class="inline-flex items-center space-x-1.5 px-3.5 py-1.5 rounded-lg bg-red-600 hover:bg-red-700 text-white text-xs font-semibold shadow-xs transition-colors cursor-pointer"
         >
           <Plus class="w-4 h-4" />
           <span>Tambah Kontrak TV</span>
         </button>
+        <span v-else class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-amber-50 dark:bg-amber-950/30 text-amber-700 dark:text-amber-300 border border-amber-200 dark:border-amber-800 text-xs font-medium">
+          <Lock class="w-3.5 h-3.5" /> Mode Read-Only
+        </span>
       </template>
 
       <template #right>
@@ -429,7 +452,7 @@ onMounted(() => {
                 {{ formatRupiah(item.contract_cost) }}
               </td>
               <td class="py-3 px-4 text-center whitespace-nowrap">
-                <div class="inline-flex items-center gap-1">
+                <div v-if="authStore.canNmccWrite" class="inline-flex items-center gap-1">
                   <button
                     @click="openProofModal(item)"
                     class="p-1.5 rounded-lg text-slate-500 hover:text-blue-600 hover:bg-slate-100 dark:hover:bg-slate-800 dark:text-slate-400"
@@ -445,6 +468,7 @@ onMounted(() => {
                     <Edit class="w-3.5 h-3.5" />
                   </button>
                   <button
+                    v-if="authStore.canNmccApprove"
                     @click="handleDelete(item.id)"
                     class="p-1.5 rounded-lg text-slate-500 hover:text-red-600 hover:bg-slate-100 dark:hover:bg-slate-800 dark:text-slate-400"
                     title="Hapus"
@@ -452,6 +476,7 @@ onMounted(() => {
                     <Trash2 class="w-3.5 h-3.5" />
                   </button>
                 </div>
+                <span v-else class="text-[11px] text-slate-400">Read-Only</span>
               </td>
             </tr>
           </tbody>
@@ -526,6 +551,33 @@ onMounted(() => {
               <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Nilai Biaya Kontrak (Rp)</label>
               <input v-model.number="formData.contract_cost" type="number" placeholder="Rp" class="w-full px-3 py-2 text-xs bg-white dark:bg-slate-800 rounded-lg border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white" />
             </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Cabang (Kosongkan = Nasional)</label>
+              <select v-model="formData.branch_id" @change="formData.is_national = !formData.branch_id" class="w-full px-3 py-2 text-xs bg-white dark:bg-slate-800 rounded-lg border border-slate-300 dark:border-slate-700">
+                <option value="">Nasional / Unallocated</option>
+                <option v-for="b in branches" :key="b.id" :value="b.id">{{ b.name }} ({{ b.city }})</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Target Audience</label>
+              <input v-model="formData.target_audience" placeholder="Contoh: Kontraktor & Pemilik Rumah 25-50 thn" class="w-full px-3 py-2 text-xs bg-white dark:bg-slate-800 rounded-lg border border-slate-300 dark:border-slate-700" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Rating / TVR</label>
+              <input v-model.number="formData.rating_value" type="number" step="0.01" placeholder="Misal: 2.4" class="w-full px-3 py-2 text-xs bg-white dark:bg-slate-800 rounded-lg border border-slate-300 dark:border-slate-700" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Sumber Data Rating</label>
+              <input v-model="formData.rating_source" placeholder="Contoh: Nielsen" class="w-full px-3 py-2 text-xs bg-white dark:bg-slate-800 rounded-lg border border-slate-300 dark:border-slate-700" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Materi Iklan / TVC Notes</label>
+            <input v-model="formData.material_notes" placeholder="Versi TVC Atap Kencana Q4" class="w-full px-3 py-2 text-xs bg-white dark:bg-slate-800 rounded-lg border border-slate-300 dark:border-slate-700" />
           </div>
 
           <div class="flex justify-end gap-2 pt-2 border-t border-slate-100 dark:border-slate-800">

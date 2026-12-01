@@ -63,7 +63,15 @@ watch(() => props.isOpen, (val) => {
 function getRoleBadgeColor(roleName: string) {
   switch (roleName) {
     case 'super_admin':
+    case 'nmcc_super_admin':
       return 'bg-purple-50 text-purple-700 border-purple-200'
+    case 'nmcc_management':
+      return 'bg-amber-50 text-amber-800 border-amber-200'
+    case 'nmcc_manager':
+    case 'nmcc_supervisor':
+    case 'nmcc_pic':
+    case 'nmcc_marketing':
+      return 'bg-red-50 text-red-700 border-red-200'
     case 'admin':
       return 'bg-blue-50 text-blue-700 border-blue-200'
     case 'content_writer':

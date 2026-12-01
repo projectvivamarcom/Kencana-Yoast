@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, onMounted } from 'vue'
+import { ref, computed, watch, onMounted } from 'vue'
 import QRCode from 'qrcode'
 import {
   QrCode as QrIcon,
@@ -20,12 +20,24 @@ import CorpPageHeader from '../../components/corporate/CorpPageHeader.vue'
 import CorpStatusBadge from '../../components/corporate/CorpStatusBadge.vue'
 import CorpLoadingState from '../../components/corporate/CorpLoadingState.vue'
 import CorpEmptyState from '../../components/corporate/CorpEmptyState.vue'
+import CorpPagination from '../../components/corporate/CorpPagination.vue'
 
 const loading = ref(true)
 const events = ref<any[]>([])
 const branches = ref<any[]>([])
 const search = ref('')
 const selectedBranch = ref('')
+const currentPage = ref(1)
+const pageSize = ref(10)
+
+watch(pageSize, () => {
+  currentPage.value = 1
+})
+
+const paginatedEvents = computed(() => {
+  const start = (currentPage.value - 1) * pageSize.value
+  return events.value.slice(start, start + pageSize.value)
+})
 
 const copiedId = ref<number | null>(null)
 const previewQrEvent = ref<any | null>(null)
@@ -58,6 +70,7 @@ async function loadData() {
       branch_id: selectedBranch.value || undefined,
     })
     events.value = res.data
+    currentPage.value = 1
   } catch (err) {
     console.error('Failed to load marketing links:', err)
   } finally {
@@ -227,7 +240,7 @@ onMounted(() => {
             </tr>
           </thead>
           <tbody class="divide-y divide-[#E0E5EB] dark:divide-slate-800">
-            <tr v-for="evt in events" :key="evt.id" class="hover:bg-[#F3F5F7]/70 dark:hover:bg-slate-800/40 transition-colors">
+            <tr v-for="evt in paginatedEvents" :key="evt.id" class="hover:bg-[#F3F5F7]/70 dark:hover:bg-slate-800/40 transition-colors">
               <td class="p-3.5">
                 <span class="font-semibold font-mono text-[#203B5B] dark:text-slate-200">{{ evt.code }}</span>
                 <div class="font-medium text-[#263445] dark:text-slate-300 truncate max-w-xs mt-0.5">{{ evt.name }}</div>
@@ -280,6 +293,13 @@ onMounted(() => {
           </tbody>
         </table>
       </div>
+
+      <CorpPagination
+        v-if="events.length > 0"
+        v-model:current-page="currentPage"
+        v-model:page-size="pageSize"
+        :total-items="events.length"
+      />
     </div>
 
     <!-- Modal Pratinjau QR Code -->

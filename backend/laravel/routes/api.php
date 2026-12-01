@@ -1035,7 +1035,21 @@ Route::prefix('v1')->group(function () {
         Route::get('/contracts/{id}', [\App\Http\Controllers\Api\Nmcc\NmccBudgetContractController::class, 'contractShow']);
         Route::put('/contracts/{id}', [\App\Http\Controllers\Api\Nmcc\NmccBudgetContractController::class, 'contractUpdate']);
         Route::delete('/contracts/{id}', [\App\Http\Controllers\Api\Nmcc\NmccBudgetContractController::class, 'contractDestroy']);
+        Route::post('/contracts/{id}/workflow', [\App\Http\Controllers\Api\Nmcc\NmccBudgetContractController::class, 'contractWorkflow']);
         Route::post('/contracts/{id}/documents', [\App\Http\Controllers\Api\Nmcc\NmccBudgetContractController::class, 'contractUploadDocument']);
+
+        // 8B. Sales Result (Tonase & Rp - BRD v1.3 Bagian 4.12, P0)
+        Route::get('/sales-results', [\App\Http\Controllers\Api\Nmcc\NmccSalesResultController::class, 'index']);
+        Route::post('/sales-results/import', [\App\Http\Controllers\Api\Nmcc\NmccSalesResultController::class, 'import']);
+
+        // 8C. Document Management & Matriks Bukti Wajib (BRD v1.3 Bagian 4.9, P0)
+        Route::get('/documents', [\App\Http\Controllers\Api\Nmcc\NmccDocumentController::class, 'index']);
+        Route::post('/documents', [\App\Http\Controllers\Api\Nmcc\NmccDocumentController::class, 'store']);
+        Route::post('/documents/{id}/verify', [\App\Http\Controllers\Api\Nmcc\NmccDocumentController::class, 'verify']);
+
+        // 8D. Multi-Branch Media Cost Allocation (BRD v1.3 Bagian 4.5, P0)
+        Route::get('/allocations', [\App\Http\Controllers\Api\Nmcc\NmccMasterController::class, 'getAllocations']);
+        Route::post('/allocations', [\App\Http\Controllers\Api\Nmcc\NmccMasterController::class, 'saveAllocations']);
 
         // 9. PR Management
         Route::get('/pr/contacts', [\App\Http\Controllers\Api\Nmcc\NmccPrHijackingController::class, 'contactsIndex']);
@@ -1065,7 +1079,12 @@ Route::prefix('v1')->group(function () {
         Route::get('/evaluation/growth-matrix', [\App\Http\Controllers\Api\Nmcc\NmccEvaluationReportController::class, 'getBranchGrowthMatrix']);
         Route::post('/evaluation/branch-metrics', [\App\Http\Controllers\Api\Nmcc\NmccEvaluationReportController::class, 'storeBranchMetrics']);
 
-        // 12. Master Data (Vendors & Campaigns)
+        // 12. Master Data (Cabang, Toko Tunggal, Vendors, Campaigns, Status & Media Reference)
+        Route::get('/master/options', [\App\Http\Controllers\Api\Nmcc\NmccMasterController::class, 'masterOptions']);
+        Route::get('/master/stores', [\App\Http\Controllers\Api\Nmcc\NmccMasterController::class, 'storesIndex']);
+        Route::post('/master/stores', [\App\Http\Controllers\Api\Nmcc\NmccMasterController::class, 'storesStore']);
+        Route::put('/master/stores/{id}', [\App\Http\Controllers\Api\Nmcc\NmccMasterController::class, 'storesUpdate']);
+        Route::delete('/master/stores/{id}', [\App\Http\Controllers\Api\Nmcc\NmccMasterController::class, 'storesDestroy']);
         Route::get('/master/vendors', [\App\Http\Controllers\Api\Nmcc\NmccEvaluationReportController::class, 'vendorsIndex']);
         Route::post('/master/vendors', [\App\Http\Controllers\Api\Nmcc\NmccEvaluationReportController::class, 'vendorsStore']);
         Route::put('/master/vendors/{id}', [\App\Http\Controllers\Api\Nmcc\NmccEvaluationReportController::class, 'vendorsUpdate']);

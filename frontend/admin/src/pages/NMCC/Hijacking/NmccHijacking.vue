@@ -17,10 +17,15 @@ import {
   Sparkles,
   DollarSign,
   RotateCcw,
-  FileText
+  FileText,
+  Lock,
+  Layers
 } from 'lucide-vue-next'
 import PageHeader from '../../../components/common/PageHeader.vue'
 import { nmccService } from '../../../services/nmccService'
+import { useAuthStore } from '../../../stores/authStore'
+
+const authStore = useAuthStore()
 
 const loading = ref(true)
 const programs = ref<any[]>([])
@@ -323,12 +328,16 @@ function formatRupiah(val: number) {
     >
       <template #actions>
         <button
+          v-if="authStore.canNmccWrite"
           @click="openCreateModal"
           class="flex items-center gap-1.5 px-3.5 py-1.5 bg-red-600 hover:bg-red-700 text-white rounded-lg font-semibold text-xs shadow-xs transition-colors cursor-pointer"
         >
           <Plus class="w-3.5 h-3.5" />
           <span>Inisiasi Program Baru</span>
         </button>
+        <span v-else class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-amber-50 dark:bg-amber-950/30 text-amber-700 dark:text-amber-300 border border-amber-200 dark:border-amber-800 text-xs font-medium">
+          <Lock class="w-3.5 h-3.5" /> Mode Read-Only
+        </span>
       </template>
       <template #right>
         <button
@@ -340,6 +349,16 @@ function formatRupiah(val: number) {
         </button>
       </template>
     </PageHeader>
+
+    <!-- Banner Fase P1 -->
+    <div class="p-3.5 rounded-lg bg-slate-100 dark:bg-slate-800/70 border border-slate-300 dark:border-slate-700 flex items-start gap-3 text-xs">
+      <Layers class="w-4 h-4 text-slate-600 dark:text-slate-300 shrink-0 mt-0.5" />
+      <div>
+        <span class="px-1.5 py-0.5 text-[10px] font-bold rounded bg-slate-700 text-white mr-1.5">FASE P1</span>
+        <span class="font-semibold">Modul Hijacking &amp; Tactical Media Activation (Prioritas P1 sesuai BRD v1.3 Bagian 2).</span>
+        <span class="text-slate-600 dark:text-slate-400 ml-1">Tidak ditampilkan sebagai metrik aktif pada Dashboard P0 sampai fase P1 diaktifkan. Approval Direksi/Finance di luar sistem diunggah sebagai dokumen bukti.</span>
+      </div>
+    </div>
 
     <!-- SIGNATURE KPI METRIC CARDS (48x48) -->
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -497,7 +516,7 @@ function formatRupiah(val: number) {
           </div>
         </div>
 
-        <div class="flex items-center justify-between gap-2 pt-4 mt-4 border-t border-neutral-100 dark:border-neutral-800">
+        <div v-if="authStore.canNmccWrite" class="flex items-center justify-between gap-2 pt-4 mt-4 border-t border-neutral-100 dark:border-neutral-800">
           <button
             @click="openStatusModal(item)"
             class="flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg bg-blue-50 hover:bg-blue-100 text-blue-700 dark:bg-blue-900/30 dark:text-blue-400 dark:hover:bg-blue-950/60"
@@ -521,6 +540,7 @@ function formatRupiah(val: number) {
               <Edit class="w-4 h-4" />
             </button>
             <button
+              v-if="authStore.canNmccApprove"
               @click="deleteProgram(item.id)"
               title="Hapus"
               class="p-1.5 text-red-600 hover:bg-red-50 rounded-lg dark:hover:bg-red-900/30"

@@ -3,6 +3,7 @@ import * as XLSX from 'xlsx'
 
 export interface NmccDashboardData {
   year: number
+  month?: number | null
   budget: {
     approved: number
     committed: number
@@ -12,6 +13,9 @@ export interface NmccDashboardData {
     commitment_rate: number
     variance: number
     is_commitment_rate_warning?: boolean
+    commitment_threshold?: number
+    remaining_note?: string
+    variance_note?: string
   }
   data_quality?: {
     evidence_completeness_pct: number
@@ -19,41 +23,58 @@ export interface NmccDashboardData {
     freshness_threshold_days: number
     total_active_records: number
     records_with_evidence: number
+    incomplete_records_count?: number
   }
   active_media: {
     ooh: number
+    ooh_billboard?: number
+    ooh_shop_sign?: number
     tv: number
     radio: number
     portal: number
     pnt: number
-    hijacking: number
     total: number
   }
   coverage: {
     total_branches: number
     covered_branches: number
     uncovered_branches: number
+    not_mapped_branches?: number
     coverage_rate: number
-  }
-  compliance: {
-    tv_delivery_rate: number
-    radio_delivery_rate: number
-    evaluation_score: number
   }
   pnt_overview: {
     total: number
+    eligible?: number
+    offered?: number
+    agreed?: number
     in_production: number
     installed: number
     qc_passed: number
     defect: number
   }
-  pr_overview: {
-    total: number
-    with_backlink: number
-    nasional: number
-    regional: number
+  spend_vs_sales?: {
+    year: number
+    month?: number | null
+    national: {
+      actual_media_rp: number
+      allocated_branch_actual_rp: number
+      unallocated_national_actual: number
+      tonnage_ton: number
+      sales_amount_rp: number
+      cost_per_ton: number | null
+      cost_per_ton_label: string
+      media_to_sales_ratio_pct: number | null
+      media_to_sales_ratio_label: string
+      sales_per_rp1_media: number | null
+    }
+    national_unallocated_group: {
+      group_name: string
+      actual_media_rp: number
+      note: string
+    }
+    branches: Array<any>
+    disclaimer: string
   }
-  hijacking_pipeline: Record<string, number>
   alerts: Array<{
     type: string
     severity: 'danger' | 'warning' | 'info'
@@ -68,6 +89,16 @@ export interface NmccDashboardData {
     pnt_count: number
     total: number
   }>
+  p1_modules?: {
+    is_p1_enabled: boolean
+    components: Array<{
+      key: string
+      label: string
+      phase: string
+      status: string
+      description: string
+    }>
+  }
 }
 
 export interface NmccBranchMapping {
@@ -87,13 +118,17 @@ export interface NmccBranchMapping {
     id: number
     area_name: string
     area_type: string
+    kemendagri_code?: string
+    overlap_count?: number
     is_primary: boolean
   }>
-  gap_status: 'strong' | 'medium' | 'low' | 'no_coverage'
+  gap_status: 'strong' | 'medium' | 'low' | 'no_coverage' | 'not_mapped'
   gap_label: string
   gap_badge_class: string
   media_counts: {
     ooh: number
+    ooh_billboard?: number
+    ooh_shop_sign?: number
     pnt: number
     tv: number
     radio: number
@@ -101,18 +136,35 @@ export interface NmccBranchMapping {
     total: number
   }
   ooh_markers: Array<any>
+  shop_sign_markers?: Array<any>
   pnt_markers: Array<any>
 }
 
 export const nmccService = {
   // 1. Executive Dashboard
-  async getDashboard(params?: { year?: number; month?: number; branch_id?: number; campaign_id?: number }): Promise<NmccDashboardData> {
+  async getDashboard(params?: {
+    year?: number
+    month?: number | null
+    media_type?: string
+    province?: string
+    branch_id?: number
+    vendor_id?: number
+    campaign_id?: number
+  }): Promise<NmccDashboardData> {
     const res = await laravelClient.get('/nmcc/dashboard', { params })
     return res.data.data
   },
 
   // 2. Area Mapping
-  async getMapping(params?: { media_type?: string; region?: string; status?: string }): Promise<{ branches: NmccBranchMapping[]; summary: any }> {
+  async getMapping(params?: {
+    media_type?: string
+    region?: string
+    province?: string
+    branch_id?: number
+    year?: number
+    month?: number
+    status?: string
+  }): Promise<{ branches: NmccBranchMapping[]; summary: any; layers?: any }> {
     const res = await laravelClient.get('/nmcc/mapping', { params })
     return res.data.data
   },
@@ -528,10 +580,107 @@ export const nmccService = {
     return res.data
   },
 
-  // 13. Reports (12 Types)
+  // 12B. Master Toko Tunggal, Options & Multi-Branch Cost Allocations (BRD v1.3)
+  async getMasterOptions(): Promise<any> {
+    const res = await laravelClient.get('/nmcc/master/options')
+    return res.data.data
+  },
+
+  async getStores(params?: any): Promise<any> {
+    const res = await laravelClient.get('/nmcc/master/stores', { params })
+    return res.data.data
+  },
+
+  async createStore(data: any): Promise<any> {
+    const res = await laravelClient.post('/nmcc/master/stores', data)
+    return res.data
+  },
+
+  async updateStore(id: number, data: any): Promise<any> {
+    const res = await laravelClient.put(`/nmcc/master/stores/${id}`, data)
+    return res.data
+  },
+
+  async deleteStore(id: number): Promise<any> {
+    const res = await laravelClient.delete(`/nmcc/master/stores/${id}`)
+    return res.data
+  },
+
+  async getAllocations(params?: { media_type?: string; media_record_id?: number }): Promise<any> {
+    const res = await laravelClient.get('/nmcc/allocations', { params })
+    return res.data.data
+  },
+
+  async saveAllocations(data: {
+    media_type: string
+    media_record_id: number
+    allocation_method: 'equal' | 'proportional_area' | 'manual'
+    total_amount: number
+    allocations: Array<{ branch_id: number; allocated_amount?: number; weight_pct?: number }>
+  }): Promise<any> {
+    const res = await laravelClient.post('/nmcc/allocations', data)
+    return res.data
+  },
+
+  async contractWorkflow(id: number, data: { action: 'approve' | 'reject' | 'cancel' | 'terminate'; reason?: string }): Promise<any> {
+    const res = await laravelClient.post(`/nmcc/contracts/${id}/workflow`, data)
+    return res.data
+  },
+
+  // 12C. Sales Result (Tonase & Rp - BRD v1.3 Bagian 4.12)
+  async getSalesResults(params?: { year?: number; month?: number | null; branch_id?: number; province?: string; media_type?: string }): Promise<any> {
+    const res = await laravelClient.get('/nmcc/sales-results', { params })
+    return res.data.data
+  },
+
+  async importSalesResults(payload: {
+    file_name: string
+    source_system: string
+    pulled_at: string
+    rows: Array<Record<string, any>>
+  }): Promise<any> {
+    const res = await laravelClient.post('/nmcc/sales-results/import', payload)
+    return res.data
+  },
+
+  downloadSalesResultTemplate(branches: Array<{ code: string; name: string }>): void {
+    const currentPeriod = new Date().toISOString().slice(0, 7)
+    const sampleRows = (branches.length > 0 ? branches.slice(0, 5) : [{ code: 'SBY', name: 'Surabaya' }]).map((b) => ({
+      periode: currentPeriod,
+      kode_cabang: b.code,
+      nama_cabang_referensi: b.name,
+      tonase_ton: 0,
+      nilai_penjualan_rp: 0,
+      catatan: ''
+    }))
+    const ws = XLSX.utils.json_to_sheet(sampleRows)
+    const wb = XLSX.utils.book_new()
+    XLSX.utils.book_append_sheet(wb, ws, 'Template Sales Result')
+    XLSX.writeFile(wb, `Template_Sales_Result_NMCC_${currentPeriod}.xlsx`)
+  },
+
+  // 12D. Document Management & Matriks Bukti Wajib (BRD v1.3 Bagian 4.9)
+  async getDocuments(params?: { branch_id?: number; module?: string }): Promise<any> {
+    const res = await laravelClient.get('/nmcc/documents', { params })
+    return res.data.data
+  },
+
+  async uploadCentralDocument(formData: FormData): Promise<any> {
+    const res = await laravelClient.post('/nmcc/documents', formData, {
+      headers: { 'Content-Type': 'multipart/form-data' }
+    })
+    return res.data
+  },
+
+  async verifyCentralDocument(id: number, data: { decision: 'verified' | 'rejected'; notes?: string }): Promise<any> {
+    const res = await laravelClient.post(`/nmcc/documents/${id}/verify`, data)
+    return res.data
+  },
+
+  // 13. Reports (P0 & P1)
   async getReport(type: string, params?: any): Promise<any> {
     const res = await laravelClient.get(`/nmcc/reports/${type}`, { params })
-    return res.data.data
+    return res.data
   },
 
   exportToExcel(filename: string, sheetData: Array<Record<string, any>>): void {
@@ -557,9 +706,9 @@ export const nmccService = {
     return res.data
   },
 
-  // Master branches helper (Tersinkronisasi langsung dengan Jaringan Cabang Website)
+  // Master branches helper (Tersinkronisasi langsung dengan Jaringan Cabang via endpoint NMCC)
   async getBranches(): Promise<any> {
-    const res = await laravelClient.get('/admin/branches', { params: { per_page: 'all' } })
+    const res = await laravelClient.get('/nmcc/branches', { params: { per_page: 'all' } })
     return res.data.data || res.data
   }
 }

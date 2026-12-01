@@ -8,12 +8,19 @@ use App\Models\NmccBudgetPlan;
 use App\Models\NmccContract;
 use App\Models\NmccContractDocument;
 use App\Models\NmccPeriodLock;
+use App\Services\NmccSpendSalesService;
+use App\Traits\NmccAccessControl;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
 
 class NmccBudgetContractController extends Controller
 {
+    use NmccAccessControl;
+
+    public function __construct(private readonly NmccSpendSalesService $spendSalesService)
+    {
+    }
     // ==========================================
     // BUDGET MANAGEMENT (BRD v1.2 Section 4.5)
     // ==========================================
@@ -35,14 +42,14 @@ class NmccBudgetContractController extends Controller
         $totalCommitted = (float) $plans->sum('budget_committed');
         $totalActual = (float) $plans->sum('budget_actual');
 
-        // BRD v1.2 Formulas:
-        // Remaining = Approved - (Committed + Actual)
-        $totalRemaining = max(0, $totalApproved - ($totalCommitted + $totalActual));
+        // BRD v1.3 Formulas (Bagian 4.5):
+        // Remaining = Approved - (Committed + Actual) -> untuk keputusan tambah aktivitas
+        $totalRemaining = $totalApproved - ($totalCommitted + $totalActual);
         // Budget Utilization = (Actual / Approved) * 100%
         $budgetUtilization = $totalApproved > 0 ? round(($totalActual / $totalApproved) * 100, 2) : 0.0;
         // Commitment Rate = ((Committed + Actual) / Approved) * 100%
         $commitmentRate = $totalApproved > 0 ? round((($totalCommitted + $totalActual) / $totalApproved) * 100, 2) : 0.0;
-        // Budget Variance = Approved - Actual
+        // Budget Variance = Approved - Actual -> untuk rekonsiliasi Finance (realisasi saja)
         $budgetVariance = $totalApproved - $totalActual;
         // Early Warning (> 90% Commitment Rate)
         $isCommitmentRateWarning = $commitmentRate >= 90.0;
@@ -55,22 +62,24 @@ class NmccBudgetContractController extends Controller
             $app = (float) $typePlans->sum('budget_approved');
             $com = (float) $typePlans->sum('budget_committed');
             $act = (float) $typePlans->sum('budget_actual');
-            $rem = max(0, $app - ($com + $act));
+            $rem = $app - ($com + $act);
             $mediaBreakdown[] = [
-                'media_type'              => $type,
-                'budget_approved'         => $app,
-                'budget_committed'        => $com,
-                'budget_actual'           => $act,
-                'remaining'               => $rem,
-                'budget_utilization'      => $app > 0 ? round(($act / $app) * 100, 1) : 0,
-                'commitment_rate'         => $app > 0 ? round((($com + $act) / $app) * 100, 1) : 0,
-                'budget_variance'         => $app - $act,
-                'is_warning'              => ($app > 0 && (($com + $act) / $app) >= 0.9),
+                'media_type'         => $type,
+                'phase'              => in_array($type, ['pr', 'hijacking']) ? 'P1' : 'P0',
+                'budget_approved'    => $app,
+                'budget_committed'   => $com,
+                'budget_actual'      => $act,
+                'remaining'          => $rem,
+                'budget_utilization' => $app > 0 ? round(($act / $app) * 100, 1) : 0,
+                'commitment_rate'    => $app > 0 ? round((($com + $act) / $app) * 100, 1) : 0,
+                'budget_variance'    => $app - $act,
+                'is_warning'         => ($app > 0 && (($com + $act) / $app) >= 0.9),
             ];
         }
 
         // Active period locks for this year
         $periodLocks = NmccPeriodLock::where('year', $year)->orderBy('month')->get();
+        $spendVsSales = $this->spendSalesService->calculate($year, null, $branchId ? (int) $branchId : null, null, $mediaType);
 
         return response()->json([
             'status' => 'success',
@@ -84,15 +93,21 @@ class NmccBudgetContractController extends Controller
                 'commitment_rate'            => $commitmentRate,
                 'budget_variance'            => $budgetVariance,
                 'is_commitment_rate_warning' => $isCommitmentRateWarning,
+                'remaining_note'             => 'Remaining = Approved − (Committed + Actual), dipakai untuk keputusan menambah aktivitas karena memperhitungkan committed.',
+                'variance_note'              => 'Budget Variance = Approved − Actual, dipakai saat rekonsiliasi dengan laporan Finance yang mencatat realisasi saja.',
                 'plans'                      => $plans,
                 'media_breakdown'            => $mediaBreakdown,
                 'period_locks'               => $periodLocks,
+                'spend_vs_sales'             => $spendVsSales,
             ],
         ]);
     }
 
     public function storeBudgetPlan(Request $request): JsonResponse
     {
+        if ($denied = $this->guardOperationalWrite($request)) {
+            return $denied;
+        }
         $validated = $request->validate([
             'year'             => 'required|integer|min:2020|max:2035',
             'media_type'       => 'required|string|in:ooh,tv,radio,portal,pnt,pr,hijacking',
@@ -155,13 +170,10 @@ class NmccBudgetContractController extends Controller
 
     public function lockPeriod(Request $request): JsonResponse
     {
-        $user = $request->user();
-        if (!$user || (!$user->hasRole('super_admin') && !$user->hasRole('admin') && !$user->hasRole('marketing') && !$user->hasRole('budget_admin'))) {
-            return response()->json([
-                'status'  => 'error',
-                'message' => 'Hanya Manager Marketing atau Super Admin yang berwenang mengunci periode rekonsiliasi.',
-            ], 403);
+        if ($denied = $this->guardOperationalWrite($request, 'lock')) {
+            return $denied;
         }
+        $user = $request->user();
 
         $validated = $request->validate([
             'year'  => 'required|integer|min:2020|max:2035',
@@ -205,13 +217,10 @@ class NmccBudgetContractController extends Controller
 
     public function unlockPeriod(Request $request): JsonResponse
     {
-        $user = $request->user();
-        if (!$user || (!$user->hasRole('super_admin') && !$user->hasRole('admin') && !$user->hasRole('marketing') && !$user->hasRole('budget_admin'))) {
-            return response()->json([
-                'status'  => 'error',
-                'message' => 'Hanya Manager Marketing atau Super Admin yang berwenang membuka kunci periode.',
-            ], 403);
+        if ($denied = $this->guardOperationalWrite($request, 'lock')) {
+            return $denied;
         }
+        $user = $request->user();
 
         $validated = $request->validate([
             'year'   => 'required|integer|min:2020|max:2035',
@@ -295,6 +304,10 @@ class NmccBudgetContractController extends Controller
 
     public function contractStore(Request $request): JsonResponse
     {
+        if ($denied = $this->guardOperationalWrite($request)) {
+            return $denied;
+        }
+
         $validated = $request->validate([
             'media_type'           => 'required|string|in:ooh,tv,radio,portal,pnt,hijacking,umum',
             'media_record_id'      => 'nullable|integer',
@@ -306,9 +319,11 @@ class NmccBudgetContractController extends Controller
             'contract_start'       => 'nullable|date',
             'contract_end'         => 'nullable|date|after_or_equal:contract_start',
             'contract_value'       => 'required|numeric|min:0',
+            'includes_ppn'         => 'nullable|boolean',
+            'cross_period_mode'    => 'nullable|string|in:lump_sum,monthly_prorata',
             'po_number'            => 'nullable|string|max:100',
             'po_date'              => 'nullable|date',
-            'status'               => 'nullable|string|in:draft,active,expired,terminated',
+            'status'               => 'nullable|string|in:draft,active,expired,terminated,cancelled',
             'reminder_days_before' => 'nullable|integer|min:1',
             'notes'                => 'nullable|string',
         ]);
@@ -326,10 +341,11 @@ class NmccBudgetContractController extends Controller
 
         $contract = NmccContract::create([
             ...$validated,
-            'contract_code' => $contractCode,
-            'status'        => $validated['status'] ?? 'active',
-            'created_by'    => $request->user()?->id,
-            'updated_by'    => $request->user()?->id,
+            'contract_code'   => $contractCode,
+            'status'          => $validated['status'] ?? 'active',
+            'workflow_status' => 'pending_approval',
+            'created_by'      => $request->user()?->id,
+            'updated_by'      => $request->user()?->id,
         ]);
 
         NmccAuditLog::record(
@@ -358,6 +374,10 @@ class NmccBudgetContractController extends Controller
 
     public function contractUpdate(Request $request, int $id): JsonResponse
     {
+        if ($denied = $this->guardOperationalWrite($request)) {
+            return $denied;
+        }
+
         $contract = NmccContract::findOrFail($id);
 
         $validated = $request->validate([
@@ -371,9 +391,12 @@ class NmccBudgetContractController extends Controller
             'contract_start'       => 'nullable|date',
             'contract_end'         => 'nullable|date',
             'contract_value'       => 'required|numeric|min:0',
+            'includes_ppn'         => 'nullable|boolean',
+            'cross_period_mode'    => 'nullable|string|in:lump_sum,monthly_prorata',
             'po_number'            => 'nullable|string|max:100',
             'po_date'              => 'nullable|date',
-            'status'               => 'nullable|string|in:draft,active,expired,terminated',
+            'status'               => 'nullable|string|in:draft,active,expired,terminated,cancelled',
+            'cancellation_reason'  => 'nullable|string',
             'reminder_days_before' => 'nullable|integer|min:1',
             'notes'                => 'nullable|string',
         ]);
@@ -386,30 +409,127 @@ class NmccBudgetContractController extends Controller
             ], 422);
         }
 
-        $oldValues = $contract->only(['contract_title', 'contract_value', 'status']);
+        // BRD v1.3 Bagian 5.1: Pembatalan / terminasi wajib alasan
+        if (in_array($validated['status'] ?? $contract->status, ['terminated', 'cancelled']) && empty(trim((string) ($validated['cancellation_reason'] ?? $contract->cancellation_reason ?? '')))) {
+            return response()->json([
+                'status'  => 'error',
+                'message' => 'Alasan pembatalan/terminasi kontrak wajib diisi sesuai BRD v1.3.',
+            ], 422);
+        }
+
+        $oldValues = $contract->only(['contract_title', 'contract_value', 'contract_start', 'contract_end', 'vendor_id', 'branch_id', 'status']);
+
+        // BRD v1.3 Bagian 5.1: Edit setelah approved pada nilai, periode, vendor, atau cabang wajib approval ulang
+        $wasApproved = !empty($contract->approved_at) || $contract->workflow_status === 'approved';
+        $criticalChanged = (float) $validated['contract_value'] !== (float) $contract->contract_value
+            || ($validated['contract_start'] ?? null) !== $contract->contract_start?->format('Y-m-d')
+            || ($validated['contract_end'] ?? null) !== $contract->contract_end?->format('Y-m-d')
+            || ($validated['vendor_id'] ?? null) != $contract->vendor_id
+            || ($validated['branch_id'] ?? null) != $contract->branch_id;
+
+        $extra = [];
+        if ($wasApproved && $criticalChanged) {
+            $extra['requires_reapproval'] = true;
+            $extra['workflow_status'] = 'pending_approval';
+        }
+
         $contract->update([
             ...$validated,
+            ...$extra,
             'updated_by' => $request->user()?->id,
         ]);
 
         NmccAuditLog::record(
-            'update_contract',
+            $wasApproved && $criticalChanged ? 'edit_after_approval_contract' : 'update_contract',
             'contracts',
             $contract->id,
-            "Kontrak {$contract->contract_code} diperbarui.",
+            "Kontrak {$contract->contract_code} diperbarui." . ($wasApproved && $criticalChanged ? ' Perubahan nilai/periode/vendor/cabang memicu approval ulang.' : ''),
             $oldValues,
-            $contract->only(['contract_title', 'contract_value', 'status'])
+            $contract->only(['contract_title', 'contract_value', 'contract_start', 'contract_end', 'vendor_id', 'branch_id', 'status'])
         );
 
         return response()->json([
             'status'  => 'success',
-            'message' => 'Data kontrak media berhasil diperbarui.',
+            'message' => ($wasApproved && $criticalChanged)
+                ? 'Kontrak diperbarui dan ditandai memerlukan approval ulang (nilai/periode/vendor/cabang berubah).'
+                : 'Data kontrak media berhasil diperbarui.',
             'data'    => $contract->load(['branch', 'vendor', 'campaign']),
         ]);
     }
 
-    public function contractDestroy(int $id): JsonResponse
+    public function contractWorkflow(Request $request, int $id): JsonResponse
     {
+        $contract = NmccContract::findOrFail($id);
+        $validated = $request->validate([
+            'action' => 'required|string|in:approve,reject,cancel,terminate',
+            'reason' => 'nullable|string|max:1000',
+        ]);
+
+        $action = $validated['action'];
+        if ($denied = $this->guardOperationalWrite($request, in_array($action, ['approve', 'reject']) ? 'approve' : null)) {
+            return $denied;
+        }
+
+        if (in_array($action, ['reject', 'cancel', 'terminate']) && empty(trim((string) ($validated['reason'] ?? '')))) {
+            return response()->json([
+                'status'  => 'error',
+                'message' => 'Alasan wajib diisi saat menolak, membatalkan, atau menerminasi kontrak.',
+            ], 422);
+        }
+
+        if ($action === 'approve') {
+            $contract->update([
+                'workflow_status'     => 'approved',
+                'requires_reapproval' => false,
+                'approved_by'         => $request->user()?->id,
+                'approved_at'         => now(),
+                'rejection_reason'    => null,
+                'updated_by'          => $request->user()?->id,
+            ]);
+            $msg = "Kontrak {$contract->contract_code} disetujui oleh Manager Marketing.";
+        } elseif ($action === 'reject') {
+            $contract->update([
+                'workflow_status'  => 'planning',
+                'rejection_reason' => $validated['reason'],
+                'updated_by'       => $request->user()?->id,
+            ]);
+            $msg = "Kontrak {$contract->contract_code} ditolak dan dikembalikan ke tahap input. Alasan: {$validated['reason']}";
+        } else {
+            // Cancel or Terminate: release remaining committed from matching budget plan
+            $year = $contract->contract_start ? (int) $contract->contract_start->format('Y') : (int) date('Y');
+            $plan = NmccBudgetPlan::where('year', $year)
+                ->where('media_type', $contract->media_type)
+                ->when($contract->branch_id, fn($q) => $q->where('branch_id', $contract->branch_id))
+                ->first();
+            if ($plan && (float) $plan->budget_committed > 0) {
+                $releaseAmt = min((float) $plan->budget_committed, (float) $contract->contract_value);
+                $plan->update(['budget_committed' => max(0, (float) $plan->budget_committed - $releaseAmt)]);
+            }
+
+            $contract->update([
+                'status'              => $action === 'cancel' ? 'cancelled' : 'terminated',
+                'workflow_status'     => $action === 'cancel' ? 'cancelled' : 'terminated',
+                'cancellation_reason' => $validated['reason'],
+                'updated_by'          => $request->user()?->id,
+            ]);
+            $msg = "Kontrak {$contract->contract_code} dibatalkan/diterminasi & sisa committed dilepas. Alasan: {$validated['reason']}";
+        }
+
+        NmccAuditLog::record("contract_{$action}", 'contracts', $contract->id, $msg);
+
+        return response()->json([
+            'status'  => 'success',
+            'message' => $msg,
+            'data'    => $contract->fresh(['branch', 'vendor', 'campaign']),
+        ]);
+    }
+
+    public function contractDestroy(Request $request, int $id): JsonResponse
+    {
+        if ($denied = $this->guardOperationalWrite($request, 'approve')) {
+            return $denied;
+        }
+
         $contract = NmccContract::findOrFail($id);
         if ($contract->contract_start && NmccPeriodLock::isPeriodLocked((string) $contract->contract_start)) {
             return response()->json([
@@ -436,23 +556,28 @@ class NmccBudgetContractController extends Controller
 
     public function contractUploadDocument(Request $request, int $id): JsonResponse
     {
+        if ($denied = $this->guardOperationalWrite($request)) {
+            return $denied;
+        }
+
         $contract = NmccContract::findOrFail($id);
 
         $request->validate([
             'file'  => 'required|file|max:20480',
-            'type'  => 'required|string|in:contract,po,invoice,addendum,lainnya',
+            'type'  => 'required|string|in:contract,kontrak,po,invoice,addendum,lainnya',
             'notes' => 'nullable|string',
         ]);
 
+        $docType = $request->input('type') === 'kontrak' ? 'contract' : $request->input('type');
         $file = $request->file('file');
         $fileName = $file->getClientOriginalName();
         $ext = $file->getClientOriginalExtension();
-        $safeName = sprintf('%s_%s_%s.%s', $contract->contract_code, $request->input('type'), Str::random(8), $ext);
+        $safeName = sprintf('%s_%s_%s.%s', $contract->contract_code, $docType, Str::random(8), $ext);
         $path = $file->storeAs('nmcc/contracts', $safeName, 'public');
 
         $doc = NmccContractDocument::create([
             'contract_id' => $contract->id,
-            'type'        => $request->input('type'),
+            'type'        => $docType,
             'file_path'   => '/storage/' . $path,
             'file_name'   => $fileName,
             'file_size'   => $file->getSize(),

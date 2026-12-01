@@ -7,12 +7,14 @@ use App\Models\NmccAuditLog;
 use App\Models\NmccOohDocument;
 use App\Models\NmccOohPlacement;
 use App\Models\NmccPeriodLock;
+use App\Traits\NmccAccessControl;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
 
 class NmccOohController extends Controller
 {
+    use NmccAccessControl;
     public function index(Request $request): JsonResponse
     {
         $branchId = $request->input('branch_id');
@@ -22,7 +24,7 @@ class NmccOohController extends Controller
         $subType = $request->input('ooh_sub_type');
         $search = $request->input('search');
 
-        $query = NmccOohPlacement::with(['branch', 'vendor', 'campaign', 'pic'])
+        $query = NmccOohPlacement::with(['branch', 'vendor', 'store', 'campaign', 'pic', 'documents'])
             ->when($branchId, fn($q) => $q->where('branch_id', $branchId))
             ->when($vendorId, fn($q) => $q->where('vendor_id', $vendorId))
             ->when($status && $status !== 'all', fn($q) => $q->where('status', $status))
@@ -62,9 +64,16 @@ class NmccOohController extends Controller
 
     public function store(Request $request): JsonResponse
     {
+        if ($denied = $this->guardOperationalWrite($request)) {
+            return $denied;
+        }
+
         $validated = $request->validate([
             'branch_id'             => 'required|exists:branches,id',
+            'is_national'           => 'nullable|boolean',
+            'allocation_method'     => 'nullable|string|in:single_branch,equal,proportional_area,manual,national_unallocated',
             'vendor_id'             => 'nullable|exists:nmcc_vendors,id',
+            'store_id'              => 'nullable|exists:nmcc_stores,id',
             'campaign_id'           => 'nullable|exists:nmcc_campaigns,id',
             'pic_user_id'           => 'nullable|exists:users,id',
             'location_name'         => 'required|string|max:300',
@@ -87,7 +96,12 @@ class NmccOohController extends Controller
             'tax_borne_by_store'    => 'nullable|boolean',
             'initiative_by'         => 'nullable|string|in:kencana,store',
             'po_number'             => 'nullable|string|max:100',
-            'status'                => 'nullable|string|in:pending,active,expired,removed,on_hold',
+            'permit_number'         => 'nullable|string|max:150',
+            'permit_expiry_date'    => 'nullable|date',
+            'reklame_tax_status'    => 'nullable|string|in:paid,pending,exempt',
+            'reklame_tax_bearer'    => 'nullable|string|in:kencana,vendor,toko',
+            'rotation_status'       => 'nullable|string|in:none,renewal,rotasi,terminasi,ganti_materi',
+            'status'                => 'nullable|string|in:pending,active,expired,removed,on_hold,cancelled,terminated',
             'installation_date'     => 'nullable|date',
             'notes'                 => 'nullable|string',
         ]);
@@ -145,11 +159,18 @@ class NmccOohController extends Controller
 
     public function update(Request $request, int $id): JsonResponse
     {
+        if ($denied = $this->guardOperationalWrite($request)) {
+            return $denied;
+        }
+
         $ooh = NmccOohPlacement::findOrFail($id);
 
         $validated = $request->validate([
             'branch_id'             => 'required|exists:branches,id',
+            'is_national'           => 'nullable|boolean',
+            'allocation_method'     => 'nullable|string|in:single_branch,equal,proportional_area,manual,national_unallocated',
             'vendor_id'             => 'nullable|exists:nmcc_vendors,id',
+            'store_id'              => 'nullable|exists:nmcc_stores,id',
             'campaign_id'           => 'nullable|exists:nmcc_campaigns,id',
             'pic_user_id'           => 'nullable|exists:users,id',
             'location_name'         => 'required|string|max:300',
@@ -172,7 +193,13 @@ class NmccOohController extends Controller
             'tax_borne_by_store'    => 'nullable|boolean',
             'initiative_by'         => 'nullable|string|in:kencana,store',
             'po_number'             => 'nullable|string|max:100',
-            'status'                => 'nullable|string|in:pending,active,expired,removed,on_hold',
+            'permit_number'         => 'nullable|string|max:150',
+            'permit_expiry_date'    => 'nullable|date',
+            'reklame_tax_status'    => 'nullable|string|in:paid,pending,exempt',
+            'reklame_tax_bearer'    => 'nullable|string|in:kencana,vendor,toko',
+            'rotation_status'       => 'nullable|string|in:none,renewal,rotasi,terminasi,ganti_materi',
+            'status'                => 'nullable|string|in:pending,active,expired,removed,on_hold,cancelled,terminated',
+            'cancellation_reason'   => 'nullable|string',
             'installation_date'     => 'nullable|date',
             'last_inspection_date'  => 'nullable|date',
             'inspection_notes'      => 'nullable|string',
@@ -187,30 +214,48 @@ class NmccOohController extends Controller
             ], 422);
         }
 
-        $oldValues = $ooh->only(['location_name', 'status', 'total_cost']);
+        $oldValues = $ooh->only(['location_name', 'status', 'total_cost', 'contract_start', 'contract_end', 'vendor_id', 'branch_id']);
+        $wasApproved = !empty($ooh->approved_at) || $ooh->workflow_status === 'approved';
+        $criticalChanged = (float) ($validated['total_cost'] ?? $ooh->total_cost) !== (float) $ooh->total_cost
+            || ($validated['contract_start'] ?? null) !== $ooh->contract_start?->format('Y-m-d')
+            || ($validated['contract_end'] ?? null) !== $ooh->contract_end?->format('Y-m-d')
+            || ($validated['vendor_id'] ?? null) != $ooh->vendor_id
+            || ($validated['branch_id'] ?? null) != $ooh->branch_id;
+
+        $extra = [];
+        if ($wasApproved && $criticalChanged) {
+            $extra['requires_reapproval'] = true;
+            $extra['workflow_status'] = 'pending_approval';
+        }
+
         $ooh->update([
             ...$validated,
+            ...$extra,
             'updated_by' => $request->user()?->id,
         ]);
 
         NmccAuditLog::record(
-            'update_ooh',
+            $wasApproved && $criticalChanged ? 'edit_after_approval_ooh' : 'update_ooh',
             'ooh',
             $ooh->id,
-            "Titik OOH {$ooh->ooh_code} diperbarui.",
+            "Titik OOH {$ooh->ooh_code} diperbarui." . ($wasApproved && $criticalChanged ? ' Perubahan nilai/periode/vendor/cabang memicu approval ulang.' : ''),
             $oldValues,
-            $ooh->only(['location_name', 'status', 'total_cost'])
+            $ooh->only(['location_name', 'status', 'total_cost', 'contract_start', 'contract_end', 'vendor_id', 'branch_id'])
         );
 
         return response()->json([
             'status'  => 'success',
             'message' => 'Data titik OOH berhasil diperbarui.',
-            'data'    => $ooh->load(['branch', 'vendor', 'campaign']),
+            'data'    => $ooh->load(['branch', 'vendor', 'store', 'campaign']),
         ]);
     }
 
-    public function destroy(int $id): JsonResponse
+    public function destroy(Request $request, int $id): JsonResponse
     {
+        if ($denied = $this->guardOperationalWrite($request, 'approve')) {
+            return $denied;
+        }
+
         $ooh = NmccOohPlacement::findOrFail($id);
 
         if ($ooh->contract_start && NmccPeriodLock::isPeriodLocked((string) $ooh->contract_start)) {
@@ -238,11 +283,15 @@ class NmccOohController extends Controller
 
     public function uploadDocument(Request $request, int $id): JsonResponse
     {
+        if ($denied = $this->guardOperationalWrite($request)) {
+            return $denied;
+        }
+
         $ooh = NmccOohPlacement::findOrFail($id);
 
         $request->validate([
             'file'  => 'required|file|max:20480', // max 20MB
-            'type'  => 'required|string|in:contract,foto_pasang,inspeksi,po,invoice,lainnya',
+            'type'  => 'required|string|in:contract,foto_pasang,izin_reklame,bukti_bayar,inspeksi,po,invoice,lainnya',
             'notes' => 'nullable|string',
         ]);
 
@@ -288,6 +337,10 @@ class NmccOohController extends Controller
 
     public function recordInspection(Request $request, int $id): JsonResponse
     {
+        if ($denied = $this->guardOperationalWrite($request)) {
+            return $denied;
+        }
+
         $ooh = NmccOohPlacement::findOrFail($id);
 
         $validated = $request->validate([

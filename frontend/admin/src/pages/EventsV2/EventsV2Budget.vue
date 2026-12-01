@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, computed } from 'vue'
+import { ref, computed, watch } from 'vue'
 import {
   formatRupiahCompact,
   formatRupiahId,
@@ -12,13 +12,20 @@ import { useEventsV2Store } from '../../composables/useEventsV2Store'
 import CorpPageHeader from '../../components/corporate/CorpPageHeader.vue'
 import CorpKpiCard from '../../components/corporate/CorpKpiCard.vue'
 import CorpStatusBadge from '../../components/corporate/CorpStatusBadge.vue'
+import CorpPagination from '../../components/corporate/CorpPagination.vue'
 import EventV2DetailModal from './components/EventV2DetailModal.vue'
 
 const store = useEventsV2Store()
 const filterArea = ref('')
 const onlyOverbudget = ref(false)
+const currentPage = ref(1)
+const pageSize = ref(10)
 const selectedEvent = ref<EventV2 | null>(null)
 const showDetailModal = ref(false)
+
+watch([filterArea, onlyOverbudget, pageSize], () => {
+  currentPage.value = 1
+})
 
 const rows = computed(() => {
   return store.allEvents.value
@@ -35,6 +42,11 @@ const rows = computed(() => {
       return { event: e, proposed, approved, actual, variance, utilization, overbudget, omzetRatio }
     })
     .filter((r) => !onlyOverbudget.value || r.overbudget)
+})
+
+const paginatedRows = computed(() => {
+  const start = (currentPage.value - 1) * pageSize.value
+  return rows.value.slice(start, start + pageSize.value)
 })
 
 const totals = computed(() => {
@@ -111,7 +123,7 @@ function openDetail(evt: EventV2) {
           </thead>
           <tbody class="divide-y divide-[#E0E5EB] dark:divide-slate-800">
             <tr
-              v-for="r in rows"
+              v-for="r in paginatedRows"
               :key="r.event.id"
               @click="openDetail(r.event)"
               class="hover:bg-[#F3F5F7]/70 dark:hover:bg-slate-800/40 transition-colors cursor-pointer"
@@ -142,6 +154,12 @@ function openDetail(evt: EventV2) {
           </tbody>
         </table>
       </div>
+
+      <CorpPagination
+        v-model:current-page="currentPage"
+        v-model:page-size="pageSize"
+        :total-items="rows.length"
+      />
     </div>
 
     <EventV2DetailModal :is-open="showDetailModal" :event="selectedEvent" @close="showDetailModal = false" />

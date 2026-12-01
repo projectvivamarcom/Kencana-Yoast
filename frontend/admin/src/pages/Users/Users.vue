@@ -237,6 +237,12 @@ function formatDate(dateStr?: string) {
 function getRoleMeta(roleName?: string): { label: string; severity: 'contrast' | 'secondary' } {
   switch (roleName) {
     case 'super_admin': return { label: 'Super Admin', severity: 'contrast' }
+    case 'nmcc_super_admin': return { label: 'Super Admin IT NMCC', severity: 'contrast' }
+    case 'nmcc_management': return { label: 'Management / Direksi (Read-Only)', severity: 'contrast' }
+    case 'nmcc_manager': return { label: 'Manager Marketing NMCC', severity: 'contrast' }
+    case 'nmcc_supervisor': return { label: 'Supervisor Marketing NMCC', severity: 'secondary' }
+    case 'nmcc_pic': return { label: 'Marketing PIC NMCC', severity: 'secondary' }
+    case 'nmcc_marketing': return { label: 'Staf Marketing NMCC', severity: 'secondary' }
     case 'event_direksi': return { label: 'Direksi', severity: 'contrast' }
     case 'event_marketing': return { label: 'Staf Event Marketing', severity: 'secondary' }
     case 'event_pic': return { label: 'PIC Cabang', severity: 'secondary' }
@@ -329,6 +335,17 @@ onMounted(() => {
         />
       </template>
     </PageHeader>
+
+    <!-- Ketentuan Hak Akses NMCC (BRD v1.3 Bagian 3 & 5.2) -->
+    <div class="p-3.5 rounded-lg bg-slate-50 dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 text-xs text-slate-700 dark:text-slate-300 flex flex-wrap items-center gap-2">
+      <span class="px-2 py-0.5 rounded bg-red-600 text-white text-[10px] font-bold uppercase">BRD v1.3 RBAC</span>
+      <span>
+        <strong>Marketing</strong> (Manager / Supervisor / PIC) adalah satu-satunya penginput operasional NMCC.
+        <strong>Management / Direksi</strong> (`nmcc_management`) bersifat <em>read-only</em> &amp; terlindungi masking UU PDP.
+        <strong>Super Admin IT</strong> (`nmcc_super_admin`) hanya mengelola akun &amp; konfigurasi.
+        <strong>Cabang tidak memiliki akun login.</strong>
+      </span>
+    </div>
 
     <!-- 4 KPI Metric Cards -->
     <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">

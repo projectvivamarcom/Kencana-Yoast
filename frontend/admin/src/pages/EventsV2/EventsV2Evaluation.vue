@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, computed } from 'vue'
+import { ref, computed, watch } from 'vue'
 import {
   TIER_KPI_TARGETS,
   computeKpiAchievementStatus,
@@ -10,16 +10,28 @@ import {
 import { useEventsV2Store } from '../../composables/useEventsV2Store'
 import CorpPageHeader from '../../components/corporate/CorpPageHeader.vue'
 import CorpStatusBadge from '../../components/corporate/CorpStatusBadge.vue'
+import CorpPagination from '../../components/corporate/CorpPagination.vue'
 import EventV2StatusBadge from './components/EventV2StatusBadge.vue'
 import EventV2DetailModal from './components/EventV2DetailModal.vue'
 
 const store = useEventsV2Store()
+const currentPage = ref(1)
+const pageSize = ref(10)
 const selectedEvent = ref<EventV2 | null>(null)
 const showDetailModal = ref(false)
+
+watch(pageSize, () => {
+  currentPage.value = 1
+})
 
 const evaluationEvents = computed(() =>
   store.allEvents.value.filter((e) => ['Completed', 'Evaluation', 'Closed'].includes(e.status))
 )
+
+const paginatedEvaluationEvents = computed(() => {
+  const start = (currentPage.value - 1) * pageSize.value
+  return evaluationEvents.value.slice(start, start + pageSize.value)
+})
 
 function openDetail(evt: EventV2) {
   selectedEvent.value = evt
@@ -56,7 +68,7 @@ function openDetail(evt: EventV2) {
           </thead>
           <tbody class="divide-y divide-[#E0E5EB] dark:divide-slate-800">
             <tr
-              v-for="evt in evaluationEvents"
+              v-for="evt in paginatedEvaluationEvents"
               :key="evt.id"
               @click="openDetail(evt)"
               class="hover:bg-[#F3F5F7]/70 dark:hover:bg-slate-800/40 transition-colors cursor-pointer"
@@ -95,6 +107,12 @@ function openDetail(evt: EventV2) {
           </tbody>
         </table>
       </div>
+
+      <CorpPagination
+        v-model:current-page="currentPage"
+        v-model:page-size="pageSize"
+        :total-items="evaluationEvents.length"
+      />
     </div>
 
     <EventV2DetailModal :is-open="showDetailModal" :event="selectedEvent" @close="showDetailModal = false" />

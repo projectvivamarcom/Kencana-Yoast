@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, computed } from 'vue'
+import { ref, computed, watch } from 'vue'
 import { Search, AlertCircle } from 'lucide-vue-next'
 import {
   ANNUAL_STAFF_TARGETS_2027,
@@ -10,11 +10,18 @@ import {
 } from '../../data/eventsV2Mock'
 import CorpPageHeader from '../../components/corporate/CorpPageHeader.vue'
 import CorpStatusBadge from '../../components/corporate/CorpStatusBadge.vue'
+import CorpPagination from '../../components/corporate/CorpPagination.vue'
 
 const search = ref('')
 const filterArea = ref<'' | EventArea>('')
 const filterTier = ref<'' | BranchTier>('')
 const filterCluster = ref('')
+const currentPage = ref(1)
+const pageSize = ref(10)
+
+watch([search, filterArea, filterTier, filterCluster, pageSize], () => {
+  currentPage.value = 1
+})
 
 const clusters = computed(() => {
   const list = BRANCHES_V2.filter((b) => !filterArea.value || b.area === filterArea.value)
@@ -36,6 +43,11 @@ const filteredBranches = computed(() => {
     }
     return true
   })
+})
+
+const paginatedBranches = computed(() => {
+  const start = (currentPage.value - 1) * pageSize.value
+  return filteredBranches.value.slice(start, start + pageSize.value)
 })
 
 const roleMatrix = [
@@ -165,26 +177,26 @@ const roleMatrix = [
             </tr>
           </thead>
           <tbody class="divide-y divide-[#E0E5EB] dark:divide-slate-800">
-            <tr v-for="b in filteredBranches" :key="b.no" class="hover:bg-[#F3F5F7]/60 dark:hover:bg-slate-800/40">
-              <td class="px-4 py-2.5 font-mono text-[#64748B]">{{ b.no }}</td>
-              <td class="px-4 py-2.5">
+            <tr v-for="b in paginatedBranches" :key="b.no" class="hover:bg-[#F3F5F7]/60 dark:hover:bg-slate-800/40">
+              <td class="px-4 py-2 font-mono text-[#64748B]">{{ b.no }}</td>
+              <td class="px-4 py-2">
                 <CorpStatusBadge
                   :label="`${b.staffSlot} – ${b.area === 'Indonesia Barat' ? 'BARAT' : 'TIMUR'}`"
                   :variant="b.area === 'Indonesia Barat' ? 'navy' : 'warning'"
                 />
               </td>
-              <td class="px-4 py-2.5">{{ b.cluster }}</td>
-              <td class="px-4 py-2.5 font-semibold text-[#263445] dark:text-white">
+              <td class="px-4 py-2">{{ b.cluster }}</td>
+              <td class="px-4 py-2 font-semibold text-[#263445] dark:text-white">
                 {{ b.name }}
                 <span class="text-[11px] font-mono font-normal text-[#64748B] ml-1">({{ b.code }})</span>
               </td>
-              <td class="px-4 py-2.5">
+              <td class="px-4 py-2">
                 <CorpStatusBadge :label="`Tier ${b.tier}`" :variant="b.tier === 'A' ? 'success' : b.tier === 'B' ? 'warning' : 'neutral'" />
               </td>
-              <td class="px-4 py-2.5 tabular-nums">
+              <td class="px-4 py-2 tabular-nums">
                 {{ TIER_KPI_TARGETS[b.tier].pesertaHadir }} peserta · {{ TIER_KPI_TARGETS[b.tier].leadsValid }} leads
               </td>
-              <td class="px-4 py-2.5">
+              <td class="px-4 py-2">
                 <span v-if="!b.inCurrentDb" class="text-red-600 font-semibold">{{ b.dbNote }}</span>
                 <span v-else-if="b.dbNote" class="text-amber-700 dark:text-amber-300">{{ b.dbNote }}</span>
                 <span v-else class="text-emerald-700 dark:text-emerald-300">Tersedia di DB</span>
@@ -193,6 +205,12 @@ const roleMatrix = [
           </tbody>
         </table>
       </div>
+
+      <CorpPagination
+        v-model:current-page="currentPage"
+        v-model:page-size="pageSize"
+        :total-items="filteredBranches.length"
+      />
     </div>
 
     <!-- Role & Access Matrix (BRD 4.3) -->

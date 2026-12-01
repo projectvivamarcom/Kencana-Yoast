@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, computed } from 'vue'
+import { ref, computed, watch } from 'vue'
 import { Download, Printer } from 'lucide-vue-next'
 import {
   EVENT_TYPES_V2,
@@ -11,12 +11,19 @@ import {
 } from '../../data/eventsV2Mock'
 import { useEventsV2Store } from '../../composables/useEventsV2Store'
 import CorpPageHeader from '../../components/corporate/CorpPageHeader.vue'
+import CorpPagination from '../../components/corporate/CorpPagination.vue'
 import EventV2StatusBadge from './components/EventV2StatusBadge.vue'
 
 const store = useEventsV2Store()
 const filterArea = ref('')
 const filterTier = ref('')
 const filterType = ref('')
+const currentPage = ref(1)
+const pageSize = ref(10)
+
+watch([filterArea, filterTier, filterType, pageSize], () => {
+  currentPage.value = 1
+})
 
 const rows = computed(() =>
   store.allEvents.value.filter((e) => {
@@ -26,6 +33,11 @@ const rows = computed(() =>
     return true
   })
 )
+
+const paginatedRows = computed(() => {
+  const start = (currentPage.value - 1) * pageSize.value
+  return rows.value.slice(start, start + pageSize.value)
+})
 
 function exportCsv() {
   const headers = ['Kode', 'Nama Event', 'Area', 'Staff', 'Cabang', 'Tier KPI', 'Format', 'Jenis', 'Tanggal', 'Status', 'Anggaran Diajukan', 'Anggaran Disetujui', 'Realisasi', 'Peserta', 'Leads', 'SP 30 Hari', 'Omzet 30 Hari', 'Capaian Tier', 'Respon QR Survey']
@@ -125,7 +137,7 @@ function printReport() {
             </tr>
           </thead>
           <tbody class="divide-y divide-[#E0E5EB] dark:divide-slate-800">
-            <tr v-for="e in rows" :key="e.id" class="hover:bg-[#F3F5F7]/60 dark:hover:bg-slate-800/40">
+            <tr v-for="e in paginatedRows" :key="e.id" class="hover:bg-[#F3F5F7]/60 dark:hover:bg-slate-800/40">
               <td class="px-4 py-3 font-mono font-semibold">{{ e.code }}</td>
               <td class="px-4 py-3 font-medium">{{ e.name }}</td>
               <td class="px-4 py-3">{{ e.branchName }} · {{ e.staffSlot }}</td>
@@ -139,6 +151,12 @@ function printReport() {
           </tbody>
         </table>
       </div>
+
+      <CorpPagination
+        v-model:current-page="currentPage"
+        v-model:page-size="pageSize"
+        :total-items="rows.length"
+      />
     </div>
   </div>
 </template>

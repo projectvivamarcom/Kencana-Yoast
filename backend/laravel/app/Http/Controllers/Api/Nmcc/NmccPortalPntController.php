@@ -9,6 +9,8 @@ use App\Models\NmccPntApproval;
 use App\Models\NmccPntDocument;
 use App\Models\NmccPntItem;
 use App\Models\NmccPortalPublication;
+use App\Models\NmccStore;
+use App\Traits\NmccAccessControl;
 use App\Traits\NmccPdpProtection;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -16,6 +18,7 @@ use Illuminate\Support\Str;
 
 class NmccPortalPntController extends Controller
 {
+    use NmccAccessControl;
     use NmccPdpProtection;
 
     // ==========================================
@@ -65,25 +68,37 @@ class NmccPortalPntController extends Controller
 
     public function portalStore(Request $request): JsonResponse
     {
+        if ($denied = $this->guardOperationalWrite($request)) {
+            return $denied;
+        }
+
         $validated = $request->validate([
-            'branch_id'        => 'nullable|exists:branches,id',
-            'vendor_id'        => 'nullable|exists:nmcc_vendors,id',
-            'campaign_id'      => 'nullable|exists:nmcc_campaigns,id',
-            'pic_user_id'      => 'nullable|exists:users,id',
-            'portal_name'      => 'required|string|max:200',
-            'portal_url'       => 'nullable|url|max:500',
-            'domain_authority' => 'nullable|integer|between:0,100',
-            'domain_rating'    => 'nullable|integer|between:0,100',
-            'article_title'    => 'nullable|string|max:500',
-            'article_url'      => 'nullable|url',
-            'published_at'     => 'nullable|date',
-            'type'             => 'required|string|in:press_release,advertorial,review,feature,berita',
-            'backlink_exists'  => 'nullable|boolean',
-            'backlink_url'     => 'nullable|string',
-            'status'           => 'nullable|string|in:draft,pending,published,rejected,removed',
-            'cost'             => 'nullable|numeric',
-            'is_paid'          => 'nullable|boolean',
-            'notes'            => 'nullable|string',
+            'branch_id'          => 'nullable|exists:branches,id',
+            'is_national'        => 'nullable|boolean',
+            'vendor_id'          => 'nullable|exists:nmcc_vendors,id',
+            'campaign_id'        => 'nullable|exists:nmcc_campaigns,id',
+            'pic_user_id'        => 'nullable|exists:users,id',
+            'portal_name'        => 'required|string|max:200',
+            'portal_url'         => 'nullable|url|max:500',
+            'category'           => 'nullable|string|max:100',
+            'coverage_area'      => 'nullable|string|max:150',
+            'domain_authority'   => 'nullable|integer|between:0,100',
+            'domain_rating'      => 'nullable|integer|between:0,100',
+            'da_dr_source'       => 'nullable|string|max:100',
+            'da_dr_checked_at'   => 'nullable|date',
+            'traffic_estimate'   => 'nullable|integer|min:0',
+            'article_title'      => 'nullable|string|max:500',
+            'article_url'        => 'nullable|url',
+            'published_at'       => 'nullable|date',
+            'type'               => 'required|string|in:press_release,advertorial,review,feature,berita',
+            'backlink_exists'    => 'nullable|boolean',
+            'backlink_url'       => 'nullable|string',
+            'backlink_purpose'   => 'nullable|string|max:200',
+            'backlink_attribute' => 'nullable|string|in:dofollow,nofollow,sponsored,ugc',
+            'status'             => 'nullable|string|in:draft,pending,published,rejected,removed',
+            'cost'               => 'nullable|numeric',
+            'is_paid'            => 'nullable|boolean',
+            'notes'              => 'nullable|string',
         ]);
 
         if (!empty($validated['published_at']) && NmccPeriodLock::isPeriodLocked($validated['published_at'])) {
@@ -100,7 +115,8 @@ class NmccPortalPntController extends Controller
         $portal = NmccPortalPublication::create([
             ...$validated,
             'portal_code'     => $portalCode,
-            'is_paid'         => $validated['is_paid'] ?? true, // BRD v1.2: Portal = Paid media
+            'is_paid'         => true, // BRD v1.3: Portal Online = publikasi berbayar/berkontrak (PR earned ada di modul PR P1)
+            'is_national'     => $validated['is_national'] ?? empty($validated['branch_id']),
             'status'          => $validated['status'] ?? 'published',
             'backlink_exists' => $validated['backlink_exists'] ?? false,
             'created_by'      => $request->user()?->id,
@@ -133,27 +149,39 @@ class NmccPortalPntController extends Controller
 
     public function portalUpdate(Request $request, int $id): JsonResponse
     {
+        if ($denied = $this->guardOperationalWrite($request)) {
+            return $denied;
+        }
+
         $portal = NmccPortalPublication::findOrFail($id);
 
         $validated = $request->validate([
-            'branch_id'        => 'nullable|exists:branches,id',
-            'vendor_id'        => 'nullable|exists:nmcc_vendors,id',
-            'campaign_id'      => 'nullable|exists:nmcc_campaigns,id',
-            'pic_user_id'      => 'nullable|exists:users,id',
-            'portal_name'      => 'required|string|max:200',
-            'portal_url'       => 'nullable|url|max:500',
-            'domain_authority' => 'nullable|integer|between:0,100',
-            'domain_rating'    => 'nullable|integer|between:0,100',
-            'article_title'    => 'nullable|string|max:500',
-            'article_url'      => 'nullable|url',
-            'published_at'     => 'nullable|date',
-            'type'             => 'required|string|in:press_release,advertorial,review,feature,berita',
-            'backlink_exists'  => 'nullable|boolean',
-            'backlink_url'     => 'nullable|string',
-            'status'           => 'nullable|string|in:draft,pending,published,rejected,removed',
-            'cost'             => 'nullable|numeric',
-            'is_paid'          => 'nullable|boolean',
-            'notes'            => 'nullable|string',
+            'branch_id'          => 'nullable|exists:branches,id',
+            'is_national'        => 'nullable|boolean',
+            'vendor_id'          => 'nullable|exists:nmcc_vendors,id',
+            'campaign_id'        => 'nullable|exists:nmcc_campaigns,id',
+            'pic_user_id'        => 'nullable|exists:users,id',
+            'portal_name'        => 'required|string|max:200',
+            'portal_url'         => 'nullable|url|max:500',
+            'category'           => 'nullable|string|max:100',
+            'coverage_area'      => 'nullable|string|max:150',
+            'domain_authority'   => 'nullable|integer|between:0,100',
+            'domain_rating'      => 'nullable|integer|between:0,100',
+            'da_dr_source'       => 'nullable|string|max:100',
+            'da_dr_checked_at'   => 'nullable|date',
+            'traffic_estimate'   => 'nullable|integer|min:0',
+            'article_title'      => 'nullable|string|max:500',
+            'article_url'        => 'nullable|url',
+            'published_at'       => 'nullable|date',
+            'type'               => 'required|string|in:press_release,advertorial,review,feature,berita',
+            'backlink_exists'    => 'nullable|boolean',
+            'backlink_url'       => 'nullable|string',
+            'backlink_purpose'   => 'nullable|string|max:200',
+            'backlink_attribute' => 'nullable|string|in:dofollow,nofollow,sponsored,ugc',
+            'status'             => 'nullable|string|in:draft,pending,published,rejected,removed',
+            'cost'               => 'nullable|numeric',
+            'is_paid'            => 'nullable|boolean',
+            'notes'              => 'nullable|string',
         ]);
 
         $checkDate = $validated['published_at'] ?? $portal->published_at;
@@ -166,6 +194,7 @@ class NmccPortalPntController extends Controller
 
         $portal->update([
             ...$validated,
+            'is_paid'    => true,
             'updated_by' => $request->user()?->id,
         ]);
 
@@ -183,8 +212,12 @@ class NmccPortalPntController extends Controller
         ]);
     }
 
-    public function portalDestroy(int $id): JsonResponse
+    public function portalDestroy(Request $request, int $id): JsonResponse
     {
+        if ($denied = $this->guardOperationalWrite($request, 'approve')) {
+            return $denied;
+        }
+
         $portal = NmccPortalPublication::findOrFail($id);
 
         if ($portal->published_at && NmccPeriodLock::isPeriodLocked((string) $portal->published_at)) {
@@ -211,6 +244,10 @@ class NmccPortalPntController extends Controller
 
     public function portalUploadProof(Request $request, int $id): JsonResponse
     {
+        if ($denied = $this->guardOperationalWrite($request)) {
+            return $denied;
+        }
+
         $portal = NmccPortalPublication::findOrFail($id);
 
         $request->validate([
@@ -252,7 +289,7 @@ class NmccPortalPntController extends Controller
         $status = $request->input('status');
         $search = $request->input('search');
 
-        $query = NmccPntItem::with(['branch', 'vendor', 'campaign', 'pic'])
+        $query = NmccPntItem::with(['branch', 'store', 'vendor', 'campaign', 'pic', 'documents'])
             ->when($branchId, fn($q) => $q->where('branch_id', $branchId))
             ->when($vendorId, fn($q) => $q->where('vendor_id', $vendorId))
             ->when($status && $status !== 'all', fn($q) => $q->where('status', $status))
@@ -298,8 +335,13 @@ class NmccPortalPntController extends Controller
 
     public function pntStore(Request $request): JsonResponse
     {
+        if ($denied = $this->guardOperationalWrite($request)) {
+            return $denied;
+        }
+
         $validated = $request->validate([
             'branch_id'                   => 'required|exists:branches,id',
+            'store_id'                    => 'nullable|exists:nmcc_stores,id',
             'vendor_id'                   => 'nullable|exists:nmcc_vendors,id',
             'campaign_id'                 => 'nullable|exists:nmcc_campaigns,id',
             'pic_user_id'                 => 'nullable|exists:users,id',
@@ -315,18 +357,35 @@ class NmccPortalPntController extends Controller
             'height_m'                    => 'nullable|numeric',
             'qty'                         => 'nullable|integer|min:1',
             'request_date'                => 'nullable|date',
+            'offer_date'                  => 'nullable|date',
             'production_cost'             => 'nullable|numeric',
             'installation_cost'           => 'nullable|numeric',
             'total_cost'                  => 'nullable|numeric',
             'tax_borne_by_store'          => 'nullable|boolean',
             'is_eligible'                 => 'nullable|boolean',
+            'store_status'                => 'nullable|string|in:aktif,tutup,beralih_merek',
+            'board_status'                => 'nullable|string|in:terpasang,rusak,dibongkar',
             'initiative_by'               => 'nullable|string|in:kencana,store',
             'agreement_date'              => 'nullable|date',
             'store_owner_agreement_proof' => 'nullable|string',
-            'status'                      => 'nullable|string|in:draft,design_review,approved,in_production,installed,qc_check,qc_passed,active,warranty,defect',
+            'status'                      => 'nullable|string|in:draft,design_review,approved,in_production,installed,qc_check,qc_passed,active,warranty,defect,rejected,cancelled',
             'warranty_months'             => 'nullable|integer|min:0',
             'notes'                       => 'nullable|string',
         ]);
+
+        // If store_id provided from Master Toko, sync core store info
+        if (!empty($validated['store_id'])) {
+            $store = NmccStore::find($validated['store_id']);
+            if ($store) {
+                $validated['store_name'] = $validated['store_name'] ?: $store->store_name;
+                $validated['store_address'] = $validated['store_address'] ?? $store->address;
+                $validated['store_city'] = $validated['store_city'] ?? $store->city;
+                $validated['store_lat'] = $validated['store_lat'] ?? $store->lat;
+                $validated['store_lng'] = $validated['store_lng'] ?? $store->lng;
+                $validated['store_pic_name'] = $validated['store_pic_name'] ?? $store->owner_name;
+                $validated['store_pic_phone'] = $validated['store_pic_phone'] ?? $store->owner_phone;
+            }
+        }
 
         $yearMonth = date('Ym');
         $count = NmccPntItem::where('pnt_code', 'like', "PNT-{$yearMonth}-%")->count() + 1;
@@ -338,8 +397,10 @@ class NmccPortalPntController extends Controller
             ...$validated,
             'pnt_code'           => $pntCode,
             'total_cost'         => $totalCost,
-            'tax_borne_by_store' => $validated['tax_borne_by_store'] ?? true, // per BRD v1.2 toko tanggung pajak reklame
+            'tax_borne_by_store' => $validated['tax_borne_by_store'] ?? true,
             'is_eligible'        => $validated['is_eligible'] ?? true,
+            'store_status'       => $validated['store_status'] ?? 'aktif',
+            'board_status'       => $validated['board_status'] ?? 'terpasang',
             'initiative_by'      => $validated['initiative_by'] ?? 'kencana',
             'status'             => $validated['status'] ?? 'draft',
             'created_by'         => $request->user()?->id,
@@ -356,13 +417,13 @@ class NmccPortalPntController extends Controller
         return response()->json([
             'status'  => 'success',
             'message' => 'Pengajuan PNT berhasil dibuat.',
-            'data'    => $pnt->load(['branch', 'vendor', 'campaign']),
+            'data'    => $pnt->load(['branch', 'store', 'vendor', 'campaign']),
         ], 201);
     }
 
     public function pntShow(Request $request, int $id): JsonResponse
     {
-        $pnt = NmccPntItem::with(['branch', 'vendor', 'campaign', 'pic', 'documents.uploader', 'approvals.approver'])
+        $pnt = NmccPntItem::with(['branch', 'store', 'vendor', 'campaign', 'pic', 'documents.uploader', 'approvals.approver'])
             ->findOrFail($id);
 
         if (!$this->canViewUnmaskedPdp($request->user())) {
@@ -377,10 +438,15 @@ class NmccPortalPntController extends Controller
 
     public function pntUpdate(Request $request, int $id): JsonResponse
     {
+        if ($denied = $this->guardOperationalWrite($request)) {
+            return $denied;
+        }
+
         $pnt = NmccPntItem::findOrFail($id);
 
         $validated = $request->validate([
             'branch_id'                   => 'required|exists:branches,id',
+            'store_id'                    => 'nullable|exists:nmcc_stores,id',
             'vendor_id'                   => 'nullable|exists:nmcc_vendors,id',
             'campaign_id'                 => 'nullable|exists:nmcc_campaigns,id',
             'pic_user_id'                 => 'nullable|exists:users,id',
@@ -396,18 +462,23 @@ class NmccPortalPntController extends Controller
             'height_m'                    => 'nullable|numeric',
             'qty'                         => 'nullable|integer|min:1',
             'request_date'                => 'nullable|date',
+            'offer_date'                  => 'nullable|date',
             'production_cost'             => 'nullable|numeric',
             'installation_cost'           => 'nullable|numeric',
             'total_cost'                  => 'nullable|numeric',
             'tax_borne_by_store'          => 'nullable|boolean',
             'is_eligible'                 => 'nullable|boolean',
+            'store_status'                => 'nullable|string|in:aktif,tutup,beralih_merek',
+            'board_status'                => 'nullable|string|in:terpasang,rusak,dibongkar',
             'initiative_by'               => 'nullable|string|in:kencana,store',
             'agreement_date'              => 'nullable|date',
             'store_owner_agreement_proof' => 'nullable|string',
-            'status'                      => 'nullable|string|in:draft,design_review,approved,in_production,installed,qc_check,qc_passed,active,warranty,defect',
+            'status'                      => 'nullable|string|in:draft,design_review,approved,in_production,installed,qc_check,qc_passed,active,warranty,defect,rejected,cancelled',
             'installation_date'           => 'nullable|date',
             'qc_date'                     => 'nullable|date',
             'qc_notes'                    => 'nullable|string',
+            'last_inspection_date'        => 'nullable|date',
+            'inspection_notes'            => 'nullable|string',
             'warranty_months'             => 'nullable|integer|min:0',
             'defect_notes'                => 'nullable|string',
             'defect_reported_at'          => 'nullable|date',
@@ -432,12 +503,16 @@ class NmccPortalPntController extends Controller
         return response()->json([
             'status'  => 'success',
             'message' => 'Data PNT berhasil diperbarui.',
-            'data'    => $pnt->load(['branch', 'vendor', 'campaign']),
+            'data'    => $pnt->load(['branch', 'store', 'vendor', 'campaign']),
         ]);
     }
 
-    public function pntDestroy(int $id): JsonResponse
+    public function pntDestroy(Request $request, int $id): JsonResponse
     {
+        if ($denied = $this->guardOperationalWrite($request, 'approve')) {
+            return $denied;
+        }
+
         $pnt = NmccPntItem::findOrFail($id);
 
         NmccAuditLog::record(
@@ -459,6 +534,10 @@ class NmccPortalPntController extends Controller
 
     public function pntApprove(Request $request, int $id): JsonResponse
     {
+        if ($denied = $this->guardOperationalWrite($request)) {
+            return $denied;
+        }
+
         $pnt = NmccPntItem::findOrFail($id);
 
         $validated = $request->validate([
@@ -519,11 +598,15 @@ class NmccPortalPntController extends Controller
 
     public function pntUploadDocument(Request $request, int $id): JsonResponse
     {
+        if ($denied = $this->guardOperationalWrite($request)) {
+            return $denied;
+        }
+
         $pnt = NmccPntItem::findOrFail($id);
 
         $request->validate([
             'file'  => 'required|file|max:20480', // max 20MB
-            'type'  => 'required|string|in:desain,foto_instalasi,qc_foto,invoice,agreement_toko,lainnya',
+            'type'  => 'required|string|in:desain,mockup,foto_instalasi,foto_before_after,qc_foto,hasil_qc,invoice,agreement_toko,lainnya',
             'notes' => 'nullable|string',
         ]);
 

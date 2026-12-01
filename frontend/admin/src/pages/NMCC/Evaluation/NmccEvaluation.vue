@@ -22,10 +22,14 @@ import {
   RefreshCw,
   Eye,
   Radio,
-  FileText
+  FileText,
+  Lock
 } from 'lucide-vue-next'
 import PageHeader from '../../../components/common/PageHeader.vue'
 import { nmccService } from '../../../services/nmccService'
+import { useAuthStore } from '../../../stores/authStore'
+
+const authStore = useAuthStore()
 
 const activeTab = ref<'matrix' | 'kpis' | 'reviews'>('matrix')
 const loading = ref(true)
@@ -213,11 +217,11 @@ function openBranchMetricModal() {
     branch_id: branches.value[0]?.id || '',
     year: selectedYear.value,
     month: new Date().getMonth() + 1,
-    revenue_amount: 950000000,
-    baseline_revenue: 820000000,
-    growth_rate_pct: 15.8,
-    transaction_count: 340,
-    new_customers_count: 42
+    revenue_amount: 0,
+    baseline_revenue: 0,
+    growth_rate_pct: 0,
+    transaction_count: 0,
+    new_customers_count: 0
   }
   showBranchMetricModal.value = true
 }
@@ -260,30 +264,35 @@ function formatRupiah(val: number) {
       totalLabel="Total Cabang Dievaluasi"
     >
       <template #actions>
-        <button
-          v-if="activeTab === 'matrix'"
-          @click="openBranchMetricModal"
-          class="flex items-center gap-1.5 px-3.5 py-1.5 bg-red-600 hover:bg-red-700 text-white rounded-lg font-semibold text-xs shadow-xs transition-colors cursor-pointer"
-        >
-          <Plus class="w-3.5 h-3.5" />
-          <span>Input Omzet Cabang</span>
-        </button>
-        <button
-          v-else-if="activeTab === 'kpis'"
-          @click="openCreateKpi"
-          class="flex items-center gap-1.5 px-3.5 py-1.5 bg-red-600 hover:bg-red-700 text-white rounded-lg font-semibold text-xs shadow-xs transition-colors cursor-pointer"
-        >
-          <Plus class="w-3.5 h-3.5" />
-          <span>Atur Target KPI</span>
-        </button>
-        <button
-          v-else
-          @click="openCreateReview"
-          class="flex items-center gap-1.5 px-3.5 py-1.5 bg-red-600 hover:bg-red-700 text-white rounded-lg font-semibold text-xs shadow-xs transition-colors cursor-pointer"
-        >
-          <Plus class="w-3.5 h-3.5" />
-          <span>Buat Rekomendasi</span>
-        </button>
+        <template v-if="authStore.canNmccWrite">
+          <button
+            v-if="activeTab === 'matrix'"
+            @click="openBranchMetricModal"
+            class="flex items-center gap-1.5 px-3.5 py-1.5 bg-red-600 hover:bg-red-700 text-white rounded-lg font-semibold text-xs shadow-xs transition-colors cursor-pointer"
+          >
+            <Plus class="w-3.5 h-3.5" />
+            <span>Input Metrik Cabang</span>
+          </button>
+          <button
+            v-else-if="activeTab === 'kpis' && authStore.canNmccApprove"
+            @click="openCreateKpi"
+            class="flex items-center gap-1.5 px-3.5 py-1.5 bg-red-600 hover:bg-red-700 text-white rounded-lg font-semibold text-xs shadow-xs transition-colors cursor-pointer"
+          >
+            <Plus class="w-3.5 h-3.5" />
+            <span>Atur Target KPI</span>
+          </button>
+          <button
+            v-else-if="activeTab === 'reviews' && authStore.canNmccApprove"
+            @click="openCreateReview"
+            class="flex items-center gap-1.5 px-3.5 py-1.5 bg-red-600 hover:bg-red-700 text-white rounded-lg font-semibold text-xs shadow-xs transition-colors cursor-pointer"
+          >
+            <Plus class="w-3.5 h-3.5" />
+            <span>Buat Rekomendasi</span>
+          </button>
+        </template>
+        <span v-else class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-amber-50 dark:bg-amber-950/30 text-amber-700 dark:text-amber-300 border border-amber-200 dark:border-amber-800 text-xs font-medium">
+          <Lock class="w-3.5 h-3.5" /> Mode Read-Only
+        </span>
       </template>
       <template #right>
         <button
@@ -295,6 +304,16 @@ function formatRupiah(val: number) {
         </button>
       </template>
     </PageHeader>
+
+    <!-- Banner Fase P1 -->
+    <div class="p-3.5 rounded-lg bg-slate-100 dark:bg-slate-800/70 border border-slate-300 dark:border-slate-700 flex items-start gap-3 text-xs">
+      <Layers class="w-4 h-4 text-slate-600 dark:text-slate-300 shrink-0 mt-0.5" />
+      <div>
+        <span class="px-1.5 py-0.5 text-[10px] font-bold rounded bg-slate-700 text-white mr-1.5">FASE P1</span>
+        <span class="font-semibold">Modul Evaluasi Performa, Matriks Pertumbuhan &amp; Media Compliance.</span>
+        <span class="text-slate-600 dark:text-slate-400 ml-1">{{ matrixData?.disclaimer || 'Angka yang belum memiliki data sumber akan ditampilkan sebagai "belum terukur", bukan nilai fiktif.' }}</span>
+      </div>
+    </div>
 
     <!-- Navigation Tabs -->
     <div class="flex border-b border-slate-200 dark:border-slate-800 gap-6">
@@ -338,8 +357,8 @@ function formatRupiah(val: number) {
           </div>
           <div class="min-w-0 flex-1">
             <p class="text-xs font-semibold uppercase tracking-wider text-slate-500 truncate dark:text-slate-400">Level 1: Delivery</p>
-            <h3 class="text-2xl font-semibold text-slate-900 dark:text-white tabular-nums tracking-tight">
-              {{ matrixData.scorecard_4_level.level_1_delivery.score }}%
+            <h3 class="text-xl font-semibold text-slate-900 dark:text-white tabular-nums tracking-tight">
+              {{ matrixData.scorecard_4_level.level_1_delivery.score !== null && matrixData.scorecard_4_level.level_1_delivery.score !== undefined ? `${matrixData.scorecard_4_level.level_1_delivery.score}%` : 'belum terukur' }}
             </h3>
             <p class="text-[11px] text-slate-500 mt-1 truncate dark:text-slate-400">{{ matrixData.scorecard_4_level.level_1_delivery.metric }}</p>
           </div>
@@ -352,8 +371,8 @@ function formatRupiah(val: number) {
           </div>
           <div class="min-w-0 flex-1">
             <p class="text-xs font-semibold uppercase tracking-wider text-slate-500 truncate dark:text-slate-400">Level 2: Exposure</p>
-            <h3 class="text-2xl font-semibold text-slate-900 dark:text-white tabular-nums tracking-tight">
-              1.85 Juta
+            <h3 class="text-xl font-semibold text-slate-900 dark:text-white tabular-nums tracking-tight">
+              {{ matrixData.scorecard_4_level.level_2_exposure.score !== null && matrixData.scorecard_4_level.level_2_exposure.score !== undefined ? `${matrixData.scorecard_4_level.level_2_exposure.score} ${matrixData.scorecard_4_level.level_2_exposure.unit || 'Cabang'}` : 'belum terukur' }}
             </h3>
             <p class="text-[11px] text-slate-500 mt-1 truncate dark:text-slate-400">{{ matrixData.scorecard_4_level.level_2_exposure.metric }}</p>
           </div>
@@ -366,8 +385,8 @@ function formatRupiah(val: number) {
           </div>
           <div class="min-w-0 flex-1">
             <p class="text-xs font-semibold uppercase tracking-wider text-slate-500 truncate dark:text-slate-400">Level 3: Response</p>
-            <h3 class="text-2xl font-semibold text-slate-900 dark:text-white tabular-nums tracking-tight">
-              {{ matrixData.scorecard_4_level.level_3_response.score.toLocaleString('id-ID') }}
+            <h3 class="text-xl font-semibold text-slate-900 dark:text-white tabular-nums tracking-tight">
+              {{ matrixData.scorecard_4_level.level_3_response.score !== null && matrixData.scorecard_4_level.level_3_response.score !== undefined ? Number(matrixData.scorecard_4_level.level_3_response.score).toLocaleString('id-ID') : 'belum terukur' }}
             </h3>
             <p class="text-[11px] text-slate-500 mt-1 truncate dark:text-slate-400">{{ matrixData.scorecard_4_level.level_3_response.metric }}</p>
           </div>
@@ -380,8 +399,8 @@ function formatRupiah(val: number) {
           </div>
           <div class="min-w-0 flex-1">
             <p class="text-xs font-semibold uppercase tracking-wider text-slate-500 truncate dark:text-slate-400">Level 4: Impact</p>
-            <h3 class="text-2xl font-semibold text-emerald-600 dark:text-emerald-400 tabular-nums tracking-tight">
-              +{{ matrixData.scorecard_4_level.level_4_business.score }}%
+            <h3 class="text-xl font-semibold text-emerald-600 dark:text-emerald-400 tabular-nums tracking-tight">
+              {{ matrixData.scorecard_4_level.level_4_business.score !== null && matrixData.scorecard_4_level.level_4_business.score !== undefined ? `${matrixData.scorecard_4_level.level_4_business.score}%` : 'belum terukur' }}
             </h3>
             <p class="text-[11px] text-emerald-600 mt-1 font-medium truncate">{{ matrixData.scorecard_4_level.level_4_business.metric }}</p>
           </div>

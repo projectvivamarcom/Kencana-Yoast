@@ -15,10 +15,21 @@ import {
   Clock,
   ShieldAlert,
   Lock,
+  Calendar,
+  MapPin,
+  User,
+  Package,
+  ChevronDown,
+  ChevronUp,
+  Users,
+  Target,
+  CheckCircle2,
+  MessageSquarePlus
 } from 'lucide-vue-next'
 import {
   TIER_KPI_TARGETS,
   computeKpiAchievementStatus,
+  formatRupiahCompact,
   formatRupiahId,
   sumBudgetActual,
   sumBudgetApproved,
@@ -42,8 +53,30 @@ const emit = defineEmits<{
 const store = useEventsV2Store()
 const activeTab = ref<'overview' | 'budget' | 'tracker' | 'evaluation' | 'qr'>('overview')
 const actionNote = ref('')
+const showNoteInput = ref(false)
+const showHistory = ref(false)
 const copied = ref(false)
 const qrCanvas = ref<HTMLCanvasElement | null>(null)
+
+const mainStages: EventStatusV2[] = [
+  'Draft', 'Submitted', 'Review', 'Approved', 'Preparation', 'Ready', 'In Progress', 'Evaluation', 'Closed'
+]
+
+const currentStageIdx = computed(() => {
+  if (!props.event) return 0
+  if (props.event.status === 'Completed') return 7
+  const idx = mainStages.indexOf(props.event.status)
+  return idx >= 0 ? idx : 0
+})
+
+const isTerminalNegative = computed(() =>
+  props.event ? ['Rejected', 'Cancelled', 'Revision Required'].includes(props.event.status) : false
+)
+
+const hasWorkflowActions = computed(() => {
+  if (!props.event) return false
+  return !['Closed', 'Rejected', 'Cancelled'].includes(props.event.status)
+})
 
 const kpiTarget = computed(() => {
   if (!props.event) return TIER_KPI_TARGETS.C
@@ -58,6 +91,10 @@ const budgetUtilization = computed(() =>
   totalApproved.value > 0 ? Math.round((totalActual.value / totalApproved.value) * 100) : 0
 )
 const isOverbudget = computed(() => totalApproved.value > 0 && totalActual.value > totalApproved.value)
+
+const checklistDone = computed(() => props.event?.checklist.filter((c) => c.status === 'Completed').length || 0)
+const checklistTotal = computed(() => props.event?.checklist.length || 0)
+const checklistPct = computed(() => (checklistTotal.value > 0 ? Math.round((checklistDone.value / checklistTotal.value) * 100) : 0))
 
 const omzetBiayaRatio = computed(() => {
   if (!props.event) return '-'
@@ -74,14 +111,14 @@ const avgAwarenessUplift = computed(() => {
   const resps = props.event?.survey.responses || []
   if (!resps.length) return '-'
   const avg = resps.reduce((s, r) => s + (r.awarenessAfter - r.awarenessBefore), 0) / resps.length
-  return `+${avg.toFixed(1)} poin`
+  return `+${avg.toFixed(1)}`
 })
 
 const avgRelationship = computed(() => {
   const resps = props.event?.survey.responses || []
   if (!resps.length) return '-'
   const avg = resps.reduce((s, r) => s + r.relationshipScore, 0) / resps.length
-  return `${avg.toFixed(1)} / 5.0`
+  return `${avg.toFixed(1)}/5`
 })
 
 async function renderQr() {
@@ -89,7 +126,7 @@ async function renderQr() {
   await nextTick()
   if (qrCanvas.value) {
     await QRCode.toCanvas(qrCanvas.value, props.event.survey.surveyUrl, {
-      width: 200,
+      width: 180,
       margin: 2,
       color: { dark: '#203B5B', light: '#ffffff' },
     })
@@ -97,8 +134,10 @@ async function renderQr() {
 }
 
 watch([() => props.isOpen, () => props.event?.id, activeTab], () => {
-  if (props.isOpen && activeTab.value === 'qr') {
-    renderQr()
+  if (props.isOpen && activeTab.value === 'qr') renderQr()
+  if (!props.isOpen) {
+    showNoteInput.value = false
+    showHistory.value = false
   }
 })
 
@@ -106,9 +145,7 @@ function copySurveyLink() {
   if (!props.event) return
   navigator.clipboard.writeText(props.event.survey.surveyUrl)
   copied.value = true
-  setTimeout(() => {
-    copied.value = false
-  }, 2000)
+  setTimeout(() => { copied.value = false }, 2000)
 }
 
 async function downloadQr() {
@@ -129,50 +166,55 @@ async function downloadQr() {
 function triggerStatus(status: EventStatusV2) {
   if (!props.event) return
   if ((status === 'Rejected' || status === 'Cancelled') && !actionNote.value.trim()) {
-    alert(`Alasan wajib diisi untuk status ${status}.`)
+    showNoteInput.value = true
+    alert(`Isi alasan singkat untuk status ${status}.`)
     return
   }
   store.changeStatus(props.event.id, status, actionNote.value.trim())
   actionNote.value = ''
+  showNoteInput.value = false
 }
 </script>
 
 <template>
   <div v-if="isOpen && event" class="corp-modal-backdrop p-3 sm:p-5">
-    <div class="corp-modal-panel w-full max-w-5xl max-h-[92vh] flex flex-col">
-      <!-- Header -->
-      <div class="px-5 py-4 border-b border-[#E0E5EB] dark:border-slate-800 flex items-start justify-between gap-4 bg-[#F3F5F7] dark:bg-slate-900">
+    <div class="corp-modal-panel w-full max-w-4xl max-h-[90vh] flex flex-col">
+      <!-- Clean Header -->
+      <div class="px-5 py-3.5 border-b border-[#E0E5EB] dark:border-slate-800 flex items-start justify-between gap-4 bg-[#F3F5F7] dark:bg-slate-900">
         <div class="min-w-0">
-          <div class="flex flex-wrap items-center gap-2 mb-1">
-            <span class="text-xs font-mono font-semibold text-[#203B5B] dark:text-slate-200">{{ event.code }}</span>
+          <div class="flex items-center gap-2">
+            <span class="text-[11px] font-mono font-semibold text-[#64748B]">{{ event.code }}</span>
             <EventV2StatusBadge :status="event.status" />
-            <CorpStatusBadge :label="`${event.area} · ${event.staffSlot}`" variant="navy" />
-            <CorpStatusBadge :label="`${event.format} (KPI Tier ${event.effectiveKpiTier})`" variant="neutral" />
+            <span class="text-[11px] px-2 py-0.5 rounded bg-white dark:bg-slate-800 border border-[#E0E5EB] dark:border-slate-700 font-medium text-[#203B5B] dark:text-slate-200">
+              Tier {{ event.effectiveKpiTier }}
+            </span>
           </div>
-          <h2 class="text-base font-semibold text-[#263445] dark:text-white truncate">{{ event.name }}</h2>
-          <p class="text-xs text-[#64748B] mt-0.5">
-            {{ event.branchName }} ({{ event.cluster }}) · {{ event.date }} ({{ event.timeRange }}) · {{ event.location }}
-          </p>
+          <h2 class="text-base font-bold text-[#263445] dark:text-white truncate mt-1">{{ event.name }}</h2>
+          <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] text-[#64748B] mt-1">
+            <span class="inline-flex items-center gap-1"><MapPin class="w-3.5 h-3.5" /> {{ event.branchName }} · {{ event.location }}</span>
+            <span class="inline-flex items-center gap-1"><Calendar class="w-3.5 h-3.5" /> {{ event.date }} ({{ event.timeRange }})</span>
+            <span class="inline-flex items-center gap-1"><User class="w-3.5 h-3.5" /> {{ event.staffSlot }}</span>
+          </div>
         </div>
-        <button @click="emit('close')" class="p-1.5 rounded-md text-[#64748B] hover:bg-white cursor-pointer">
+        <button @click="emit('close')" class="p-1.5 rounded-md text-[#64748B] hover:bg-white dark:hover:bg-slate-800 cursor-pointer shrink-0">
           <X class="w-4 h-4" />
         </button>
       </div>
 
-      <!-- Tabs -->
+      <!-- Compact Tabs -->
       <div class="px-5 border-b border-[#E0E5EB] dark:border-slate-800 flex gap-1 overflow-x-auto bg-white dark:bg-slate-900">
         <button
           v-for="tab in [
-            { id: 'overview', label: 'Overview & Approval', icon: FileText },
-            { id: 'budget', label: 'Budget Control (8 Pos)', icon: Wallet },
-            { id: 'tracker', label: 'Operational Tracker', icon: ListChecks },
-            { id: 'evaluation', label: 'Evaluasi H+2 & H+30', icon: BarChart3 },
-            { id: 'qr', label: 'QR Survey & Responden', icon: QrCode },
+            { id: 'overview', label: 'Ringkasan', icon: FileText },
+            { id: 'budget', label: `Budget (${event.budgets.length})`, icon: Wallet },
+            { id: 'tracker', label: `Checklist (${checklistDone}/${checklistTotal})`, icon: ListChecks },
+            { id: 'evaluation', label: 'Hasil & KPI', icon: BarChart3 },
+            { id: 'qr', label: `Survei (${event.survey.responses.length})`, icon: QrCode },
           ]"
           :key="tab.id"
           @click="activeTab = tab.id as any"
           class="flex items-center gap-1.5 px-3.5 py-2.5 text-xs font-semibold border-b-2 whitespace-nowrap transition-colors cursor-pointer"
-          :class="activeTab === tab.id ? 'border-[#E05A1E] text-[#203B5B] dark:text-white' : 'border-transparent text-[#64748B] hover:text-[#263445]'"
+          :class="activeTab === tab.id ? 'border-[#E05A1E] text-[#203B5B] dark:text-white' : 'border-transparent text-[#64748B] hover:text-[#263445] dark:hover:text-slate-200'"
         >
           <component :is="tab.icon" class="w-3.5 h-3.5" />
           {{ tab.label }}
@@ -180,143 +222,248 @@ function triggerStatus(status: EventStatusV2) {
       </div>
 
       <!-- Body -->
-      <div class="flex-1 overflow-y-auto p-5 space-y-5 text-xs">
+      <div class="flex-1 overflow-y-auto p-5 space-y-4 text-xs">
+        <!-- TAB 1: RINGKASAN VISUAL -->
         <div v-if="activeTab === 'overview'" class="space-y-4">
-          <div v-if="store.hasAreaScheduleConflict(event)" class="flex items-start gap-2.5 p-3 rounded-md bg-amber-50 border border-amber-200 text-amber-800 dark:bg-amber-950/40 dark:border-amber-900/60 dark:text-amber-300">
-            <AlertTriangle class="w-4 h-4 shrink-0 mt-0.5" />
-            <div>
-              <strong>Peringatan Bentrok Jadwal Area ({{ event.area }}):</strong>
-              Terdapat lebih dari satu event pada {{ event.date }} di area {{ event.staffSlot }}.
+          <!-- Alert Banner if conflict -->
+          <div v-if="store.hasAreaScheduleConflict(event)" class="flex items-center gap-2 px-3 py-2 rounded-md bg-amber-50 border border-amber-200 text-amber-800 dark:bg-amber-950/40 dark:border-amber-900/60 dark:text-amber-300">
+            <AlertTriangle class="w-4 h-4 shrink-0" />
+            <span>Bentrok jadwal di area <strong>{{ event.area }}</strong> ({{ event.date }})</span>
+          </div>
+
+          <!-- Visual Stage Stepper -->
+          <div v-if="!isTerminalNegative" class="p-3.5 rounded-lg border border-[#E0E5EB] dark:border-slate-800 bg-[#F8FAFC] dark:bg-slate-900/60 overflow-x-auto">
+            <div class="flex items-center justify-between min-w-[600px] gap-1">
+              <div v-for="(st, i) in mainStages" :key="st" class="flex items-center flex-1 last:flex-none">
+                <div class="flex flex-col items-center gap-1">
+                  <div
+                    class="w-5 h-5 rounded-full flex items-center justify-center text-[10px] font-bold transition-colors"
+                    :class="i <= currentStageIdx ? 'bg-emerald-600 text-white' : 'bg-slate-200 dark:bg-slate-700 text-slate-500 dark:text-slate-400'"
+                  >
+                    <Check v-if="i < currentStageIdx || event.status === 'Closed'" class="w-3 h-3" />
+                    <span v-else>{{ i + 1 }}</span>
+                  </div>
+                  <span class="text-[10px] whitespace-nowrap" :class="i <= currentStageIdx ? 'font-semibold text-[#263445] dark:text-white' : 'text-[#94A3B8]'">{{ st }}</span>
+                </div>
+                <div v-if="i < mainStages.length - 1" class="h-0.5 flex-1 mx-1.5 -mt-3.5" :class="i < currentStageIdx ? 'bg-emerald-500' : 'bg-slate-200 dark:bg-slate-700'"></div>
+              </div>
             </div>
           </div>
 
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div class="p-4 rounded-md border border-[#E0E5EB] dark:border-slate-800 space-y-2">
-              <h3 class="font-semibold text-sm text-[#263445] dark:text-white mb-2">Informasi Pengajuan</h3>
-              <div class="flex justify-between gap-2"><span class="text-[#64748B]">Jenis Event:</span><span class="font-semibold">{{ event.eventType }}</span></div>
-              <div class="flex justify-between gap-2"><span class="text-[#64748B]">Format &amp; Tier:</span><span class="font-semibold">{{ event.format }} · Tier {{ event.branchTier }} (KPI Tier {{ event.effectiveKpiTier }})</span></div>
-              <div class="flex justify-between gap-2"><span class="text-[#64748B]">PIC Event:</span><span class="font-semibold">{{ event.picName }}</span></div>
-              <div class="flex justify-between gap-2"><span class="text-[#64748B]">Produk Fokus:</span><span class="font-semibold">{{ event.products.join(', ') }}</span></div>
-              <div class="flex justify-between gap-2"><span class="text-[#64748B]">Proposal PDF:</span><span class="font-semibold text-[#203B5B]">{{ event.proposalPdfName }}</span></div>
-              <div class="pt-2 border-t border-[#E0E5EB] dark:border-slate-800">
-                <span class="text-[#64748B] block mb-0.5">Tujuan Event:</span>
-                <p>{{ event.goal }}</p>
+          <!-- 4 Visual KPI Tiles -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            <div @click="activeTab = 'budget'" class="p-3.5 rounded-lg border border-[#E0E5EB] dark:border-slate-800 bg-white dark:bg-slate-900/70 hover:border-[#203B5B]/40 transition cursor-pointer">
+              <div class="flex items-center justify-between text-[#64748B] mb-1">
+                <span class="text-[11px] font-medium">Realisasi Budget</span>
+                <Wallet class="w-3.5 h-3.5 text-[#E05A1E]" />
+              </div>
+              <div class="text-sm font-bold text-[#263445] dark:text-white tabular-nums">{{ formatRupiahCompact(totalActual || totalProposed) }}</div>
+              <div class="w-full h-1.5 rounded-full bg-slate-100 dark:bg-slate-800 mt-2 overflow-hidden">
+                <div class="h-full rounded-full" :class="isOverbudget ? 'bg-red-500' : 'bg-emerald-500'" :style="{ width: `${Math.min(100, budgetUtilization)}%` }"></div>
+              </div>
+              <span class="text-[10px] text-[#64748B] mt-1 block">{{ budgetUtilization }}% dari pagu</span>
+            </div>
+
+            <div @click="activeTab = 'tracker'" class="p-3.5 rounded-lg border border-[#E0E5EB] dark:border-slate-800 bg-white dark:bg-slate-900/70 hover:border-[#203B5B]/40 transition cursor-pointer">
+              <div class="flex items-center justify-between text-[#64748B] mb-1">
+                <span class="text-[11px] font-medium">Kesiapan</span>
+                <ListChecks class="w-3.5 h-3.5 text-blue-600" />
+              </div>
+              <div class="text-sm font-bold text-[#263445] dark:text-white tabular-nums">{{ checklistDone }} / {{ checklistTotal }}</div>
+              <div class="w-full h-1.5 rounded-full bg-slate-100 dark:bg-slate-800 mt-2 overflow-hidden">
+                <div class="h-full rounded-full bg-blue-600" :style="{ width: `${checklistPct}%` }"></div>
+              </div>
+              <span class="text-[10px] text-[#64748B] mt-1 block">{{ checklistPct }}% selesai</span>
+            </div>
+
+            <div @click="activeTab = 'evaluation'" class="p-3.5 rounded-lg border border-[#E0E5EB] dark:border-slate-800 bg-white dark:bg-slate-900/70 hover:border-[#203B5B]/40 transition cursor-pointer">
+              <div class="flex items-center justify-between text-[#64748B] mb-1">
+                <span class="text-[11px] font-medium">Peserta &amp; Leads</span>
+                <Users class="w-3.5 h-3.5 text-emerald-600" />
+              </div>
+              <div class="text-sm font-bold text-[#263445] dark:text-white tabular-nums">{{ event.execution.actualParticipants }} / {{ kpiTarget.pesertaHadir }}</div>
+              <div class="flex items-center gap-1.5 mt-2">
+                <span class="text-[10px] px-1.5 py-0.5 rounded bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 font-semibold">{{ event.execution.totalLeads }} Leads</span>
+                <span class="text-[10px] px-1.5 py-0.5 rounded bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-300 font-semibold">{{ event.execution.hotLeads }} Hot</span>
               </div>
             </div>
 
-            <div class="p-4 rounded-md border border-[#E0E5EB] dark:border-slate-800 space-y-3">
-              <h3 class="font-semibold text-sm text-[#263445] dark:text-white">Aksi Workflow &amp; Approval</h3>
-              <textarea v-model="actionNote" rows="2" placeholder="Catatan / alasan (wajib untuk Rejected atau Cancelled)..." class="corp-input text-slate-800 dark:text-slate-100"></textarea>
+            <div @click="activeTab = 'qr'" class="p-3.5 rounded-lg border border-[#E0E5EB] dark:border-slate-800 bg-white dark:bg-slate-900/70 hover:border-[#203B5B]/40 transition cursor-pointer">
+              <div class="flex items-center justify-between text-[#64748B] mb-1">
+                <span class="text-[11px] font-medium">Survei QR</span>
+                <QrCode class="w-3.5 h-3.5 text-purple-600" />
+              </div>
+              <div class="text-sm font-bold text-[#263445] dark:text-white tabular-nums">{{ event.survey.responses.length }} / {{ event.survey.minRequired }}</div>
+              <div class="flex items-center gap-1.5 mt-2">
+                <span class="text-[10px] px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 font-semibold">★ {{ avgRelationship }}</span>
+                <span class="text-[10px] text-[#64748B]">Uplift {{ avgAwarenessUplift }}</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Compact Icon Info Strip (No prose wall) -->
+          <div class="p-3.5 rounded-lg border border-[#E0E5EB] dark:border-slate-800 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 bg-white dark:bg-slate-900/40">
+            <div>
+              <span class="text-[10px] uppercase tracking-wider text-[#64748B] block">Jenis &amp; Format</span>
+              <span class="font-semibold text-[#263445] dark:text-white">{{ event.eventType }} · {{ event.format }}</span>
+            </div>
+            <div>
+              <span class="text-[10px] uppercase tracking-wider text-[#64748B] block">PIC Event</span>
+              <span class="font-semibold text-[#263445] dark:text-white">{{ event.picName }}</span>
+            </div>
+            <div>
+              <span class="text-[10px] uppercase tracking-wider text-[#64748B] block">Proposal</span>
+              <span class="font-medium text-[#203B5B] dark:text-blue-400 truncate block">{{ event.proposalPdfName }}</span>
+            </div>
+            <div>
+              <span class="text-[10px] uppercase tracking-wider text-[#64748B] block">Produk Fokus</span>
+              <div class="flex flex-wrap gap-1 mt-0.5">
+                <span v-for="p in event.products" :key="p" class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-[#F3F5F7] dark:bg-slate-800 text-[10px] font-medium">
+                  <Package class="w-2.5 h-2.5 text-[#E05A1E]" /> {{ p }}
+                </span>
+              </div>
+            </div>
+            <div v-if="event.goal" class="sm:col-span-2 lg:col-span-4 pt-2 border-t border-[#E0E5EB]/60 dark:border-slate-800 flex items-center gap-2 text-[11px] text-[#64748B]">
+              <Target class="w-3.5 h-3.5 shrink-0 text-[#E05A1E]" />
+              <span class="truncate" :title="event.goal">{{ event.goal }}</span>
+            </div>
+          </div>
+
+          <!-- Contextual Workflow Actions (Only when actionable) -->
+          <div v-if="hasWorkflowActions" class="p-3.5 rounded-lg border border-[#E0E5EB] dark:border-slate-800 bg-[#F8FAFC] dark:bg-slate-900/70 space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
               <div class="flex flex-wrap gap-2">
-                <button v-if="event.status === 'Draft' || event.status === 'Revision Required'" @click="triggerStatus('Submitted')" class="corp-btn-navy">Kirim (Submitted)</button>
-                <button v-if="event.status === 'Submitted'" @click="triggerStatus('Review')" class="corp-btn-navy">Verifikasi Awal → Review</button>
-                <button v-if="event.status === 'Review'" @click="triggerStatus('Approved')" class="corp-btn-primary">Approve Final (Direktur)</button>
-                <button v-if="event.status === 'Review'" @click="triggerStatus('Revision Required')" class="corp-btn-secondary">Minta Revisi</button>
+                <button v-if="event.status === 'Draft' || event.status === 'Revision Required'" @click="triggerStatus('Submitted')" class="corp-btn-navy">Kirim Pengajuan</button>
+                <button v-if="event.status === 'Submitted'" @click="triggerStatus('Review')" class="corp-btn-navy">Verifikasi → Review</button>
+                <button v-if="event.status === 'Review'" @click="triggerStatus('Approved')" class="corp-btn-primary">Approve Final</button>
+                <button v-if="event.status === 'Review'" @click="triggerStatus('Revision Required')" class="corp-btn-secondary">Revisi</button>
                 <button v-if="event.status === 'Review'" @click="triggerStatus('Rejected')" class="corp-btn-secondary text-red-600 border-red-200 dark:border-red-900/60">Tolak</button>
                 <button v-if="event.status === 'Approved'" @click="triggerStatus('Preparation')" class="corp-btn-navy">Mulai Persiapan</button>
                 <button v-if="event.status === 'Ready' || event.status === 'Preparation'" @click="triggerStatus('In Progress')" class="corp-btn-navy">Mulai Event</button>
-                <button v-if="event.status === 'In Progress'" @click="triggerStatus('Completed')" class="corp-btn-navy">Selesai (Completed)</button>
+                <button v-if="event.status === 'In Progress'" @click="triggerStatus('Completed')" class="corp-btn-navy">Selesai</button>
                 <button v-if="event.status === 'Completed'" @click="triggerStatus('Evaluation')" class="corp-btn-navy">Evaluasi H+2</button>
-                <button v-if="event.status === 'Evaluation'" @click="triggerStatus('Closed')" class="corp-btn-primary">Validasi &amp; Tutup (Closed)</button>
+                <button v-if="event.status === 'Evaluation'" @click="triggerStatus('Closed')" class="corp-btn-primary">Tutup Event</button>
                 <button
-                  v-if="!['Completed', 'Evaluation', 'Closed', 'Cancelled', 'Rejected'].includes(event.status)"
+                  v-if="!['Completed', 'Evaluation'].includes(event.status)"
                   @click="triggerStatus('Cancelled')"
                   class="corp-btn-secondary text-red-600 border-red-200 dark:border-red-900/60"
                 >
-                  Batalkan (Manager)
+                  Batalkan
                 </button>
               </div>
+              <button @click="showNoteInput = !showNoteInput" class="inline-flex items-center gap-1 text-[11px] text-[#64748B] hover:text-[#263445] dark:hover:text-white cursor-pointer">
+                <MessageSquarePlus class="w-3.5 h-3.5" /> {{ showNoteInput ? 'Sembunyikan Catatan' : '+ Catatan' }}
+              </button>
             </div>
+            <input
+              v-if="showNoteInput"
+              v-model="actionNote"
+              type="text"
+              placeholder="Catatan atau alasan (wajib untuk Tolak / Batalkan)..."
+              class="corp-input text-slate-800 dark:text-slate-100"
+            />
           </div>
 
-          <div class="p-4 rounded-md border border-[#E0E5EB] dark:border-slate-800">
-            <h3 class="font-semibold text-sm text-[#263445] dark:text-white mb-3 flex items-center gap-1.5">
-              <Clock class="w-4 h-4 text-[#64748B]" /> Histori Perubahan Status
-            </h3>
-            <div class="space-y-2">
-              <div v-for="log in event.auditTrail" :key="log.id" class="flex items-start gap-3 border-l-2 border-[#E0E5EB] pl-3 dark:border-slate-700/80">
-                <span class="text-[#64748B] font-mono whitespace-nowrap">{{ log.timestamp }}</span>
-                <div>
-                  <strong>{{ log.actor }}</strong>
-                  <span class="text-[#64748B]"> ({{ log.fromStatus }} → <strong>{{ log.toStatus }}</strong>)</span>
-                  <p class="text-[#64748B] mt-0.5">{{ log.note }}</p>
+          <!-- Collapsible Status History -->
+          <div class="rounded-lg border border-[#E0E5EB] dark:border-slate-800 overflow-hidden">
+            <button
+              @click="showHistory = !showHistory"
+              class="w-full px-3.5 py-2.5 flex items-center justify-between text-left bg-white dark:bg-slate-900 hover:bg-[#F8FAFC] dark:hover:bg-slate-800/50 cursor-pointer"
+            >
+              <span class="inline-flex items-center gap-1.5 font-semibold text-[#263445] dark:text-white">
+                <Clock class="w-3.5 h-3.5 text-[#64748B]" /> Riwayat Status ({{ event.auditTrail.length }})
+              </span>
+              <ChevronUp v-if="showHistory" class="w-4 h-4 text-[#64748B]" />
+              <ChevronDown v-else class="w-4 h-4 text-[#64748B]" />
+            </button>
+            <div v-if="showHistory" class="px-4 py-3 border-t border-[#E0E5EB] dark:border-slate-800 space-y-2 bg-[#F8FAFC] dark:bg-slate-900/40">
+              <div v-for="log in event.auditTrail" :key="log.id" class="flex items-center justify-between gap-3 text-[11px]">
+                <div class="flex items-center gap-2 min-w-0">
+                  <CheckCircle2 class="w-3 h-3 text-emerald-600 shrink-0" />
+                  <span class="font-semibold text-[#263445] dark:text-white">{{ log.toStatus }}</span>
+                  <span class="text-[#64748B] truncate">— {{ log.actor }}{{ log.note ? ` (${log.note})` : '' }}</span>
                 </div>
+                <span class="text-[#94A3B8] font-mono whitespace-nowrap">{{ log.timestamp }}</span>
               </div>
             </div>
           </div>
         </div>
 
+        <!-- TAB 2: BUDGET -->
         <div v-else-if="activeTab === 'budget'" class="space-y-4">
-          <div v-if="isOverbudget" class="flex items-center gap-2.5 p-3 rounded-md bg-red-50 border border-red-200 text-red-700 dark:bg-red-950/40 dark:border-red-900/60 dark:text-red-300">
+          <div v-if="isOverbudget" class="flex items-center gap-2 px-3 py-2 rounded-md bg-red-50 border border-red-200 text-red-700 dark:bg-red-950/40 dark:border-red-900/60 dark:text-red-300">
             <ShieldAlert class="w-4 h-4 shrink-0" />
-            <span><strong>Peringatan Overbudget:</strong> Realisasi melebihi anggaran disetujui sebesar {{ formatRupiahId(budgetVariance) }} ({{ budgetUtilization }}%).</span>
+            <span>Overbudget {{ formatRupiahId(budgetVariance) }} ({{ budgetUtilization }}%)</span>
           </div>
 
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-            <div class="p-3 rounded-md bg-[#F3F5F7] dark:bg-slate-800 border border-[#E0E5EB] dark:border-slate-700">
+            <div class="p-3 rounded-lg bg-[#F3F5F7] dark:bg-slate-800 border border-[#E0E5EB] dark:border-slate-700">
               <span class="text-[#64748B] block">Diajukan</span>
               <strong class="text-sm tabular-nums mt-0.5 block">{{ formatRupiahId(totalProposed) }}</strong>
             </div>
-            <div class="p-3 rounded-md bg-[#F3F5F7] dark:bg-slate-800 border border-[#E0E5EB] dark:border-slate-700">
+            <div class="p-3 rounded-lg bg-[#F3F5F7] dark:bg-slate-800 border border-[#E0E5EB] dark:border-slate-700">
               <span class="text-[#64748B] block">Disetujui</span>
               <strong class="text-sm text-[#203B5B] dark:text-white tabular-nums mt-0.5 block">{{ formatRupiahId(totalApproved) }}</strong>
             </div>
-            <div class="p-3 rounded-md bg-[#F3F5F7] dark:bg-slate-800 border border-[#E0E5EB] dark:border-slate-700">
+            <div class="p-3 rounded-lg bg-[#F3F5F7] dark:bg-slate-800 border border-[#E0E5EB] dark:border-slate-700">
               <span class="text-[#64748B] block">Realisasi</span>
               <strong class="text-sm tabular-nums mt-0.5 block" :class="isOverbudget ? 'text-red-600' : 'text-emerald-700'">{{ formatRupiahId(totalActual) }}</strong>
             </div>
-            <div class="p-3 rounded-md bg-[#F3F5F7] dark:bg-slate-800 border border-[#E0E5EB] dark:border-slate-700">
-              <span class="text-[#64748B] block">Utilization / Omzet:Biaya</span>
+            <div class="p-3 rounded-lg bg-[#F3F5F7] dark:bg-slate-800 border border-[#E0E5EB] dark:border-slate-700">
+              <span class="text-[#64748B] block">Utilisasi / Rasio</span>
               <strong class="text-sm tabular-nums mt-0.5 block">{{ budgetUtilization }}% · {{ omzetBiayaRatio }}</strong>
             </div>
           </div>
 
-          <div class="overflow-x-auto rounded-md border border-[#E0E5EB] dark:border-slate-800">
+          <div class="overflow-x-auto rounded-lg border border-[#E0E5EB] dark:border-slate-800">
             <table class="w-full text-left">
               <thead class="corp-table-head">
                 <tr>
-                  <th class="px-4 py-2.5">Kategori Anggaran</th>
+                  <th class="px-4 py-2.5">Pos Anggaran</th>
                   <th class="px-4 py-2.5 text-right">Diajukan</th>
                   <th class="px-4 py-2.5 text-right">Disetujui</th>
                   <th class="px-4 py-2.5 text-right">Realisasi</th>
-                  <th class="px-4 py-2.5 text-right">Variance</th>
-                  <th class="px-4 py-2.5">Bukti</th>
+                  <th class="px-4 py-2.5 text-right">Selisih</th>
                 </tr>
               </thead>
               <tbody class="divide-y divide-[#E0E5EB] dark:divide-slate-800">
                 <tr v-for="b in event.budgets" :key="b.category">
-                  <td class="px-4 py-2.5 font-medium">{{ b.label }}</td>
-                  <td class="px-4 py-2.5 text-right tabular-nums">{{ formatRupiahId(b.proposed) }}</td>
-                  <td class="px-4 py-2.5 text-right tabular-nums">{{ formatRupiahId(b.approved) }}</td>
-                  <td class="px-4 py-2.5 text-right font-semibold tabular-nums">{{ formatRupiahId(b.actual) }}</td>
-                  <td class="px-4 py-2.5 text-right font-semibold tabular-nums" :class="b.actual - b.approved > 0 ? 'text-red-600' : 'text-emerald-700'">
+                  <td class="px-4 py-2 font-medium">{{ b.label }}</td>
+                  <td class="px-4 py-2 text-right tabular-nums">{{ formatRupiahId(b.proposed) }}</td>
+                  <td class="px-4 py-2 text-right tabular-nums">{{ formatRupiahId(b.approved) }}</td>
+                  <td class="px-4 py-2 text-right font-semibold tabular-nums">{{ formatRupiahId(b.actual) }}</td>
+                  <td class="px-4 py-2 text-right font-semibold tabular-nums" :class="b.actual - b.approved > 0 ? 'text-red-600' : 'text-emerald-700'">
                     {{ b.actual - b.approved > 0 ? '+' : '' }}{{ formatRupiahId(b.actual - b.approved) }}
                   </td>
-                  <td class="px-4 py-2.5 text-[#64748B]">{{ b.receiptNote || '-' }}</td>
                 </tr>
               </tbody>
             </table>
           </div>
         </div>
 
+        <!-- TAB 3: CHECKLIST -->
         <div v-else-if="activeTab === 'tracker'" class="space-y-3">
           <div class="flex items-center justify-between">
-            <p class="text-[#64748B]">Saat semua butir Completed pada status Preparation, sistem otomatis beralih ke Ready.</p>
-            <CorpStatusBadge :label="`${event.checklist.filter((c) => c.status === 'Completed').length} / ${event.checklist.length} Selesai`" variant="navy" />
+            <div class="flex-1 max-w-xs flex items-center gap-2">
+              <div class="w-full h-2 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
+                <div class="h-full bg-emerald-500 rounded-full" :style="{ width: `${checklistPct}%` }"></div>
+              </div>
+              <span class="font-semibold tabular-nums">{{ checklistPct }}%</span>
+            </div>
+            <CorpStatusBadge :label="`${checklistDone} / ${checklistTotal} Selesai`" variant="navy" />
           </div>
 
-          <div v-if="event.checklist.length === 0" class="p-6 text-center text-[#64748B] border border-dashed border-[#E0E5EB] rounded-md dark:border-slate-700/80">
-            Checklist persiapan dibuat setelah pengajuan disetujui.
+          <div v-if="event.checklist.length === 0" class="p-6 text-center text-[#64748B] border border-dashed border-[#E0E5EB] rounded-lg dark:border-slate-700">
+            Checklist aktif setelah event disetujui.
           </div>
 
-          <div v-else class="divide-y divide-[#E0E5EB] dark:divide-slate-800 rounded-md border border-[#E0E5EB] dark:border-slate-800">
-            <div v-for="item in event.checklist" :key="item.id" class="flex items-center justify-between gap-4 p-3.5">
-              <div class="flex items-start gap-3">
-                <input type="checkbox" :checked="item.status === 'Completed'" @change="store.toggleChecklistItem(event.id, item.id)" class="mt-0.5 w-4 h-4 rounded accent-[#203B5B] cursor-pointer text-slate-800 dark:text-slate-100" />
+          <div v-else class="divide-y divide-[#E0E5EB] dark:divide-slate-800 rounded-lg border border-[#E0E5EB] dark:border-slate-800">
+            <div v-for="item in event.checklist" :key="item.id" class="flex items-center justify-between gap-4 p-3">
+              <div class="flex items-center gap-3">
+                <input type="checkbox" :checked="item.status === 'Completed'" @change="store.toggleChecklistItem(event.id, item.id)" class="w-4 h-4 rounded accent-[#203B5B] cursor-pointer" />
                 <div>
                   <p class="font-semibold" :class="{ 'line-through text-[#64748B]': item.status === 'Completed' }">{{ item.activity }}</p>
-                  <p class="text-[#64748B] mt-0.5">PIC: {{ item.pic }} · Deadline: {{ item.deadline }}</p>
-                  <p v-if="item.note" class="text-amber-700 mt-0.5 dark:text-amber-300">{{ item.note }}</p>
+                  <p class="text-[11px] text-[#64748B]">{{ item.pic }} · {{ item.deadline }}</p>
                 </div>
               </div>
               <CorpStatusBadge
@@ -327,94 +474,102 @@ function triggerStatus(status: EventStatusV2) {
           </div>
         </div>
 
+        <!-- TAB 4: HASIL & KPI -->
         <div v-else-if="activeTab === 'evaluation'" class="space-y-4">
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-            <div class="p-3 rounded-md border border-[#E0E5EB] dark:border-slate-800">
-              <span class="text-[#64748B] block">Peserta / Target Tier {{ event.effectiveKpiTier }}</span>
+            <div class="p-3 rounded-lg border border-[#E0E5EB] dark:border-slate-800">
+              <span class="text-[#64748B] block">Peserta</span>
               <strong class="text-sm tabular-nums mt-0.5 block">{{ event.execution.actualParticipants }} / {{ kpiTarget.pesertaHadir }}</strong>
               <span class="text-[11px] text-[#64748B]">Baru: {{ event.execution.newParticipants }}</span>
             </div>
-            <div class="p-3 rounded-md border border-[#E0E5EB] dark:border-slate-800">
-              <span class="text-[#64748B] block">Leads / Target Tier {{ event.effectiveKpiTier }}</span>
+            <div class="p-3 rounded-lg border border-[#E0E5EB] dark:border-slate-800">
+              <span class="text-[#64748B] block">Leads</span>
               <strong class="text-sm tabular-nums mt-0.5 block">{{ event.execution.totalLeads }} / {{ kpiTarget.leadsValid }}</strong>
-              <span class="text-[11px] text-[#64748B]">Hot: {{ event.execution.hotLeads }} · Qualified: {{ event.execution.qualifiedLeads }}</span>
+              <span class="text-[11px] text-[#64748B]">Hot: {{ event.execution.hotLeads }} · Qual: {{ event.execution.qualifiedLeads }}</span>
             </div>
-            <div class="p-3 rounded-md border border-[#E0E5EB] dark:border-slate-800">
-              <span class="text-[#64748B] block">Order Hari H &amp; SP 30h</span>
+            <div class="p-3 rounded-lg border border-[#E0E5EB] dark:border-slate-800">
+              <span class="text-[#64748B] block">SPK &amp; Order 30h</span>
               <strong class="text-sm tabular-nums mt-0.5 block">{{ event.execution.dayHOrders }} / {{ event.execution.wonOrders30d }} SP</strong>
-              <span class="text-[11px] text-[#64748B]">Target 30h: {{ kpiTarget.transaksi30Hari }} SP</span>
+              <span class="text-[11px] text-[#64748B]">Target: {{ kpiTarget.transaksi30Hari }} SP</span>
             </div>
-            <div class="p-3 rounded-md border border-[#E0E5EB] dark:border-slate-800">
-              <span class="text-[#64748B] block">Omzet 30h &amp; Capaian</span>
-              <strong class="text-sm tabular-nums mt-0.5 block">{{ formatRupiahId(event.execution.revenue30d) }}</strong>
-              <span class="text-[11px] font-semibold">{{ achievement?.statusLabel }} ({{ omzetBiayaRatio }})</span>
+            <div class="p-3 rounded-lg border border-[#E0E5EB] dark:border-slate-800">
+              <span class="text-[#64748B] block">Omzet 30h</span>
+              <strong class="text-sm tabular-nums mt-0.5 block">{{ formatRupiahCompact(event.execution.revenue30d) }}</strong>
+              <span class="text-[11px] font-semibold text-emerald-600">{{ achievement?.statusLabel }} ({{ omzetBiayaRatio }})</span>
             </div>
           </div>
 
-          <div class="p-4 rounded-md border border-[#E0E5EB] dark:border-slate-800 space-y-1.5">
-            <h3 class="font-semibold text-sm mb-1">Ringkasan Laporan Pasca-Event (Batas 2 Hari Kerja)</h3>
-            <p><strong class="text-[#64748B]">Ringkasan:</strong> {{ event.execution.summary || 'Belum diisi' }}</p>
-            <p><strong class="text-[#64748B]">Kendala:</strong> {{ event.execution.obstacles || '-' }}</p>
-            <p><strong class="text-[#64748B]">Rekomendasi:</strong> {{ event.execution.recommendations || '-' }}</p>
-            <p><strong class="text-[#64748B]">Dokumentasi Foto (JPG maks. 10 MB):</strong> {{ event.execution.photosCount }} file</p>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div class="p-3 rounded-lg border border-[#E0E5EB] dark:border-slate-800">
+              <span class="text-[10px] uppercase font-semibold text-[#64748B] block mb-1">Ringkasan</span>
+              <p class="text-slate-700 dark:text-slate-300">{{ event.execution.summary || 'Belum diisi' }}</p>
+            </div>
+            <div class="p-3 rounded-lg border border-[#E0E5EB] dark:border-slate-800">
+              <span class="text-[10px] uppercase font-semibold text-[#64748B] block mb-1">Kendala</span>
+              <p class="text-slate-700 dark:text-slate-300">{{ event.execution.obstacles || '-' }}</p>
+            </div>
+            <div class="p-3 rounded-lg border border-[#E0E5EB] dark:border-slate-800">
+              <span class="text-[10px] uppercase font-semibold text-[#64748B] block mb-1">Rekomendasi ({{ event.execution.photosCount }} Foto)</span>
+              <p class="text-slate-700 dark:text-slate-300">{{ event.execution.recommendations || '-' }}</p>
+            </div>
           </div>
         </div>
 
+        <!-- TAB 5: QR SURVEY -->
         <div v-else-if="activeTab === 'qr'" class="grid grid-cols-1 md:grid-cols-3 gap-4">
-          <div class="p-4 rounded-md border border-[#E0E5EB] dark:border-slate-800 flex flex-col items-center text-center bg-[#F3F5F7] dark:bg-slate-800/40">
-            <canvas ref="qrCanvas" class="rounded border border-[#E0E5EB] bg-white p-2 dark:bg-slate-900 dark:border-slate-700/80"></canvas>
-            <p class="text-[11px] font-mono text-[#64748B] mt-3 break-all">{{ event.survey.surveyUrl }}</p>
+          <div class="p-4 rounded-lg border border-[#E0E5EB] dark:border-slate-800 flex flex-col items-center text-center bg-[#F3F5F7] dark:bg-slate-800/40">
+            <canvas ref="qrCanvas" class="rounded border border-[#E0E5EB] bg-white p-2 dark:bg-slate-900 dark:border-slate-700"></canvas>
             <div class="flex flex-wrap justify-center gap-2 mt-3">
               <button @click="copySurveyLink" class="corp-btn-secondary">
                 <Check v-if="copied" class="w-3.5 h-3.5 text-emerald-600" />
                 <Copy v-else class="w-3.5 h-3.5" />
-                {{ copied ? 'Tersalin' : 'Salin Link' }}
+                {{ copied ? 'Tersalin' : 'Salin' }}
               </button>
               <button @click="downloadQr" class="corp-btn-primary">
-                <Download class="w-3.5 h-3.5" /> Unduh PNG
+                <Download class="w-3.5 h-3.5" /> PNG
               </button>
             </div>
           </div>
 
           <div class="md:col-span-2 space-y-3">
             <div class="grid grid-cols-3 gap-3">
-              <div class="p-3 rounded-md border border-[#E0E5EB] dark:border-slate-800">
+              <div class="p-3 rounded-lg border border-[#E0E5EB] dark:border-slate-800">
                 <span class="text-[#64748B] block">Responden</span>
                 <strong class="text-base tabular-nums">{{ event.survey.responses.length }} / {{ event.survey.minRequired }}</strong>
               </div>
-              <div class="p-3 rounded-md border border-[#E0E5EB] dark:border-slate-800">
+              <div class="p-3 rounded-lg border border-[#E0E5EB] dark:border-slate-800">
                 <span class="text-[#64748B] block">Awareness Uplift</span>
                 <strong class="text-base text-[#203B5B] dark:text-white tabular-nums">{{ avgAwarenessUplift }}</strong>
               </div>
-              <div class="p-3 rounded-md border border-[#E0E5EB] dark:border-slate-800">
-                <span class="text-[#64748B] block">Relationship Score</span>
-                <strong class="text-base text-emerald-700 tabular-nums dark:text-emerald-300">{{ avgRelationship }}</strong>
+              <div class="p-3 rounded-lg border border-[#E0E5EB] dark:border-slate-800">
+                <span class="text-[#64748B] block">Relationship</span>
+                <strong class="text-base text-emerald-700 tabular-nums dark:text-emerald-300">★ {{ avgRelationship }}</strong>
               </div>
             </div>
 
-            <div v-if="!store.canSeeLeadPii.value" class="p-3.5 rounded-md bg-[#F3F5F7] dark:bg-slate-800 border border-[#E0E5EB] dark:border-slate-700 flex items-center gap-2.5 text-[#64748B]">
+            <div v-if="!store.canSeeLeadPii.value" class="p-3 rounded-lg bg-[#F3F5F7] dark:bg-slate-800 border border-[#E0E5EB] dark:border-slate-700 flex items-center gap-2 text-[#64748B]">
               <Lock class="w-4 h-4 shrink-0" />
-              <span>Detail identitas responden disembunyikan untuk role Anda sesuai kebijakan privasi UU PDP BRD v1.3.</span>
+              <span>Identitas responden dilindungi (UU PDP).</span>
             </div>
 
-            <div v-else class="overflow-x-auto rounded-md border border-[#E0E5EB] dark:border-slate-800">
+            <div v-else class="overflow-x-auto rounded-lg border border-[#E0E5EB] dark:border-slate-800">
               <table class="w-full text-left">
                 <thead class="corp-table-head">
                   <tr>
                     <th class="px-3 py-2">Responden</th>
-                    <th class="px-3 py-2">Profesi / Instansi</th>
+                    <th class="px-3 py-2">Instansi</th>
                     <th class="px-3 py-2">Awareness</th>
-                    <th class="px-3 py-2">Relasi</th>
-                    <th class="px-3 py-2">Produk Diminati</th>
+                    <th class="px-3 py-2">Skor</th>
+                    <th class="px-3 py-2">Minat Produk</th>
                   </tr>
                 </thead>
                 <tbody class="divide-y divide-[#E0E5EB] dark:divide-slate-800">
                   <tr v-if="event.survey.responses.length === 0">
-                    <td colspan="5" class="px-3 py-6 text-center text-[#64748B]">Belum ada responden survei QR.</td>
+                    <td colspan="5" class="px-3 py-6 text-center text-[#64748B]">Belum ada responden.</td>
                   </tr>
                   <tr v-for="resp in event.survey.responses" :key="resp.id">
                     <td class="px-3 py-2 font-semibold">{{ resp.respondentName }}</td>
-                    <td class="px-3 py-2 text-[#64748B]">{{ resp.occupation }} · {{ resp.organization }}</td>
+                    <td class="px-3 py-2 text-[#64748B]">{{ resp.organization }}</td>
                     <td class="px-3 py-2 tabular-nums">{{ resp.awarenessBefore }} → <strong>{{ resp.awarenessAfter }}</strong></td>
                     <td class="px-3 py-2 tabular-nums">{{ resp.relationshipScore }}/5</td>
                     <td class="px-3 py-2">{{ resp.mostInterestingProduct }}</td>

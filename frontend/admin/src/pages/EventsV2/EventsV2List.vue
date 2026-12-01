@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, computed } from 'vue'
+import { ref, computed, watch } from 'vue'
 import { Plus, Search, QrCode, AlertTriangle, Eye, FileSpreadsheet } from 'lucide-vue-next'
 import { useAuthStore } from '../../stores/authStore'
 import {
@@ -12,6 +12,7 @@ import {
 import { useEventsV2Store } from '../../composables/useEventsV2Store'
 import CorpPageHeader from '../../components/corporate/CorpPageHeader.vue'
 import CorpEmptyState from '../../components/corporate/CorpEmptyState.vue'
+import CorpPagination from '../../components/corporate/CorpPagination.vue'
 import EventV2StatusBadge from './components/EventV2StatusBadge.vue'
 import EventV2DetailModal from './components/EventV2DetailModal.vue'
 import EventV2CreateModal from './components/EventV2CreateModal.vue'
@@ -22,6 +23,12 @@ const store = useEventsV2Store()
 const search = ref('')
 const selectedStatus = ref<'' | EventStatusV2>('')
 const selectedArea = ref('')
+const currentPage = ref(1)
+const pageSize = ref(10)
+
+watch([search, selectedStatus, selectedArea, pageSize], () => {
+  currentPage.value = 1
+})
 const selectedEvent = ref<EventV2 | null>(null)
 const showDetailModal = ref(false)
 const showCreateModal = ref(false)
@@ -47,6 +54,11 @@ const filteredEvents = computed(() => {
     }
     return true
   })
+})
+
+const paginatedEvents = computed(() => {
+  const start = (currentPage.value - 1) * pageSize.value
+  return filteredEvents.value.slice(start, start + pageSize.value)
 })
 
 function openDetail(evt: EventV2) {
@@ -86,9 +98,9 @@ function exportCsvPreview() {
 <template>
   <div class="space-y-5 text-[#263445] dark:text-slate-100">
     <CorpPageHeader
-      eyebrow="Event Marketing · BRD v1.3 (Data Pratinjau)"
+      eyebrow="Event Marketing"
       title="Event Management"
-      description="Pengajuan proposal, approval berjenjang (Staff Event, Manager Marketing, Direktur), dan monitoring siklus 12 status event."
+      description=""
       :breadcrumbs="[
         { label: 'Event Marketing', to: '/events-v2/dashboard' },
         { label: 'Event Management' },
@@ -106,37 +118,26 @@ function exportCsvPreview() {
       </template>
 
       <template #filters>
-        <div class="space-y-3">
-          <div class="flex flex-wrap gap-1.5">
-            <button
-              @click="selectedStatus = ''"
-              class="px-2.5 py-1 rounded text-[11px] font-semibold border transition-colors cursor-pointer"
-              :class="selectedStatus === '' ? 'bg-[#203B5B] text-white border-[#203B5B]' : 'bg-white dark:bg-slate-800 border-[#E0E5EB] dark:border-slate-700 text-[#64748B] hover:bg-[#F3F5F7]'"
-            >
-              Semua ({{ store.allEvents.value.length }})
-            </button>
-            <button
-              v-for="st in EVENT_STATUS_FLOW"
+        <div class="flex flex-wrap items-center gap-2.5">
+          <div class="relative flex-1 min-w-[220px]">
+            <Search class="w-3.5 h-3.5 text-[#64748B] absolute left-3 top-2.5" />
+            <input v-model="search" type="text" placeholder="Cari kode, nama event, cabang, PIC..." class="corp-input pl-8 text-slate-800 dark:text-slate-100" />
+          </div>
+          <select v-model="selectedStatus" class="corp-select text-slate-800 dark:text-slate-100">
+            <option value="">Semua Status ({{ store.allEvents.value.length }})</option>
+            <option
+              v-for="st in EVENT_STATUS_FLOW.filter(s => store.allEvents.value.some(e => e.status === s))"
               :key="st"
-              @click="selectedStatus = st"
-              class="px-2.5 py-1 rounded text-[11px] font-semibold border transition-colors cursor-pointer"
-              :class="selectedStatus === st ? 'bg-[#203B5B] text-white border-[#203B5B]' : 'bg-white dark:bg-slate-800 border-[#E0E5EB] dark:border-slate-700 text-[#64748B] hover:bg-[#F3F5F7]'"
+              :value="st"
             >
               {{ st }} ({{ store.allEvents.value.filter(e => e.status === st).length }})
-            </button>
-          </div>
-
-          <div class="flex flex-wrap gap-2.5">
-            <div class="relative flex-1 min-w-[220px]">
-              <Search class="w-3.5 h-3.5 text-[#64748B] absolute left-3 top-2.5" />
-              <input v-model="search" type="text" placeholder="Cari kode event, nama, cabang, atau PIC..." class="corp-input pl-8 text-slate-800 dark:text-slate-100" />
-            </div>
-            <select v-model="selectedArea" class="corp-select text-slate-800 dark:text-slate-100">
-              <option value="">Semua Area</option>
-              <option value="Indonesia Barat">Indonesia Barat (Staff 1)</option>
-              <option value="Indonesia Timur">Indonesia Timur (Staff 2)</option>
-            </select>
-          </div>
+            </option>
+          </select>
+          <select v-model="selectedArea" class="corp-select text-slate-800 dark:text-slate-100">
+            <option value="">Semua Area</option>
+            <option value="Indonesia Barat">Indonesia Barat</option>
+            <option value="Indonesia Timur">Indonesia Timur</option>
+          </select>
         </div>
       </template>
     </CorpPageHeader>
@@ -164,7 +165,7 @@ function exportCsvPreview() {
           </thead>
           <tbody class="divide-y divide-[#E0E5EB] dark:divide-slate-800">
             <tr
-              v-for="evt in filteredEvents"
+              v-for="evt in paginatedEvents"
               :key="evt.id"
               @click="openDetail(evt)"
               class="hover:bg-[#F3F5F7]/70 dark:hover:bg-slate-800/40 transition-colors cursor-pointer"
@@ -206,6 +207,13 @@ function exportCsvPreview() {
           </tbody>
         </table>
       </div>
+
+      <CorpPagination
+        v-if="filteredEvents.length > 0"
+        v-model:current-page="currentPage"
+        v-model:page-size="pageSize"
+        :total-items="filteredEvents.length"
+      />
     </div>
 
     <EventV2DetailModal :is-open="showDetailModal" :event="selectedEvent" @close="showDetailModal = false" />

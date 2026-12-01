@@ -1,9 +1,11 @@
+import { isCookieTrackingAllowed } from '~/composables/useCookieConsent'
+
 /**
  * Composable untuk mengirim event konversi dan analitik ke Google Tag Manager / Google Ads / dataLayer
  */
 export const useGtmEvent = () => {
   const trackEvent = (eventName: string, params: Record<string, any> = {}) => {
-    if (!import.meta.client) return
+    if (!import.meta.client || !isCookieTrackingAllowed()) return
     try {
       if (typeof (window as any).gtag === 'function') {
         (window as any).gtag('event', eventName, params)

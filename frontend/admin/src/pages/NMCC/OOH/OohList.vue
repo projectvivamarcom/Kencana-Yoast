@@ -19,17 +19,21 @@ import {
   DollarSign,
   MapPin,
   Wallet,
-  RotateCcw
+  RotateCcw,
+  Lock
 } from 'lucide-vue-next'
 import PageHeader from '../../../components/common/PageHeader.vue'
 import { nmccService } from '../../../services/nmccService'
+import { useAuthStore } from '../../../stores/authStore'
 
+const authStore = useAuthStore()
 const loading = ref(true)
 const oohList = ref<any[]>([])
 const summary = ref<any>(null)
 const branches = ref<any[]>([])
 const vendors = ref<any[]>([])
 const campaigns = ref<any[]>([])
+const stores = ref<any[]>([])
 
 // Filter state
 const search = ref('')
@@ -55,6 +59,12 @@ const formData = ref<any>({
   lng: null,
   ooh_type: 'Billboard',
   ooh_sub_type: 'billboard',
+  store_id: '',
+  permit_number: '',
+  permit_expiry_date: '',
+  reklame_tax_status: 'paid',
+  reklame_tax_bearer: 'vendor',
+  rotation_status: 'none',
   shop_sign_rental_cost: null,
   shop_sign_start_date: '',
   shop_sign_end_date: '',
@@ -127,16 +137,27 @@ async function fetchData(page = 1) {
 
 async function loadOptions() {
   try {
-    const [b, v, c] = await Promise.all([
+    const [b, v, c, s] = await Promise.all([
       nmccService.getBranches(),
       nmccService.getVendors(),
       nmccService.getCampaigns(),
+      nmccService.getStores({ per_page: 200 }),
     ])
     branches.value = b
     vendors.value = v
     campaigns.value = c
+    stores.value = Array.isArray(s) ? s : (s?.data || [])
   } catch (err) {
     console.error('Failed to load options:', err)
+  }
+}
+
+function onSelectShopSignStore() {
+  const st = stores.value.find((s) => s.id === Number(formData.value.store_id))
+  if (st) {
+    if (!formData.value.location_name) formData.value.location_name = st.store_name
+    if (!formData.value.address) formData.value.address = st.address || ''
+    if (st.branch_id) formData.value.branch_id = st.branch_id
   }
 }
 
@@ -147,11 +168,23 @@ function openCreateModal() {
     branch_id: branches.value[0]?.id || '',
     vendor_id: '',
     campaign_id: '',
+    store_id: '',
     location_name: '',
     address: '',
     lat: null,
     lng: null,
     ooh_type: 'Billboard',
+    ooh_sub_type: 'billboard',
+    permit_number: '',
+    permit_expiry_date: '',
+    reklame_tax_status: 'paid',
+    reklame_tax_bearer: 'vendor',
+    rotation_status: 'none',
+    shop_sign_rental_cost: null,
+    shop_sign_start_date: '',
+    shop_sign_end_date: '',
+    tax_borne_by_store: true,
+    initiative_by: 'kencana',
     width_m: null,
     height_m: null,
     side_count: 1,
@@ -174,11 +207,23 @@ function openEditModal(item: any) {
     branch_id: item.branch_id,
     vendor_id: item.vendor_id || '',
     campaign_id: item.campaign_id || '',
+    store_id: item.store_id || '',
     location_name: item.location_name,
     address: item.address || '',
     lat: item.lat,
     lng: item.lng,
     ooh_type: item.ooh_type,
+    ooh_sub_type: item.ooh_sub_type || 'billboard',
+    permit_number: item.permit_number || '',
+    permit_expiry_date: item.permit_expiry_date ? String(item.permit_expiry_date).slice(0, 10) : '',
+    reklame_tax_status: item.reklame_tax_status || 'paid',
+    reklame_tax_bearer: item.reklame_tax_bearer || 'vendor',
+    rotation_status: item.rotation_status || 'none',
+    shop_sign_rental_cost: item.shop_sign_rental_cost || null,
+    shop_sign_start_date: item.shop_sign_start_date ? String(item.shop_sign_start_date).slice(0, 10) : '',
+    shop_sign_end_date: item.shop_sign_end_date ? String(item.shop_sign_end_date).slice(0, 10) : '',
+    tax_borne_by_store: item.tax_borne_by_store ?? true,
+    initiative_by: item.initiative_by || 'kencana',
     width_m: item.width_m,
     height_m: item.height_m,
     side_count: item.side_count || 1,
@@ -298,12 +343,16 @@ onMounted(() => {
     >
       <template #actions>
         <button
+          v-if="authStore.canNmccWrite"
           @click="openCreateModal"
           class="inline-flex items-center space-x-1.5 px-3.5 py-1.5 rounded-lg bg-red-600 hover:bg-red-700 text-white text-xs font-semibold shadow-xs transition-colors cursor-pointer"
         >
           <Plus class="w-4 h-4" />
           <span>Tambah Titik OOH</span>
         </button>
+        <span v-else class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-amber-50 dark:bg-amber-950/30 text-amber-700 dark:text-amber-300 border border-amber-200 dark:border-amber-800 text-xs font-medium">
+          <Lock class="w-3.5 h-3.5" /> Mode Read-Only
+        </span>
       </template>
 
       <template #right>
@@ -535,10 +584,15 @@ onMounted(() => {
                 <span class="text-[10px] text-slate-400 font-mono">PO: {{ item.po_number || '-' }}</span>
               </td>
 
-              <!-- Masa Kontrak -->
+              <!-- Masa Kontrak & Izin Reklame -->
               <td class="py-3 px-4 whitespace-nowrap">
-                <span class="block">{{ item.contract_start ? item.contract_start.slice(0, 10) : '-' }}</span>
-                <span class="text-[10px] text-slate-400">s/d {{ item.contract_end ? item.contract_end.slice(0, 10) : '-' }}</span>
+                <span class="block">{{ item.contract_start ? item.contract_start.slice(0, 10) : '-' }} s/d {{ item.contract_end ? item.contract_end.slice(0, 10) : '-' }}</span>
+                <span v-if="item.ooh_sub_type !== 'shop_sign' && item.permit_expiry_date" class="text-[10px] text-amber-600 dark:text-amber-400 block">
+                  Izin Exp: {{ String(item.permit_expiry_date).slice(0, 10) }}
+                </span>
+                <span v-if="item.ooh_sub_type === 'shop_sign'" class="text-[10px] text-emerald-600 block">
+                  Pajak: Ditanggung Toko
+                </span>
               </td>
 
               <!-- Biaya -->
@@ -555,7 +609,7 @@ onMounted(() => {
 
               <!-- Aksi -->
               <td class="py-3 px-4 text-center whitespace-nowrap">
-                <div class="inline-flex items-center gap-1">
+                <div v-if="authStore.canNmccWrite" class="inline-flex items-center gap-1">
                   <!-- Upload Foto/Dokumen -->
                   <button
                     @click="openUploadModal(item)"
@@ -585,6 +639,7 @@ onMounted(() => {
 
                   <!-- Hapus -->
                   <button
+                    v-if="authStore.canNmccApprove"
                     @click="handleDelete(item.id)"
                     class="p-1.5 rounded-lg text-slate-500 hover:text-red-600 hover:bg-slate-100 dark:hover:bg-slate-700 dark:text-slate-400"
                     title="Hapus Titik OOH"
@@ -592,6 +647,7 @@ onMounted(() => {
                     <Trash2 class="w-3.5 h-3.5" />
                   </button>
                 </div>
+                <span v-else class="text-[11px] text-slate-400">Read-Only</span>
               </td>
             </tr>
           </tbody>
@@ -680,7 +736,15 @@ onMounted(() => {
             <!-- Khusus Shop Sign -->
             <div v-if="formData.ooh_sub_type === 'shop_sign'" class="space-y-3 pt-2 border-t border-slate-200 dark:border-slate-700">
               <div class="text-[11px] text-slate-600 dark:text-slate-400 bg-white dark:bg-slate-900 p-2.5 rounded-lg border border-slate-200 dark:border-slate-700">
-                <strong>Ketentuan SOP Kencana:</strong> Shop Sign adalah sewa ruang promosi di toko (toko terdaftar sebagai vendor). Kencana membayar sewa 1 tahun, dan <u>pajak reklame tahunan ditanggung oleh pihak Toko</u>.
+                <strong>Ketentuan SOP Kencana (BRD 4.2 &amp; 4.7):</strong> Shop Sign menggunakan Master Toko tunggal dan dicatat sebagai Vendor sewa 1 tahun. Pajak reklame tahunan ditanggung oleh pihak Toko.
+              </div>
+
+              <div>
+                <label class="block text-xs font-semibold mb-1">Toko dari Master Toko (Single ID)</label>
+                <select v-model="formData.store_id" @change="onSelectShopSignStore" class="w-full px-3 py-2 text-xs bg-white dark:bg-slate-900 rounded-lg border border-slate-300 dark:border-slate-700">
+                  <option value="">Pilih Toko dari Master Toko...</option>
+                  <option v-for="st in stores" :key="st.id" :value="st.id">{{ st.store_code }} - {{ st.store_name }} ({{ st.city || '-' }})</option>
+                </select>
               </div>
 
               <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
@@ -703,6 +767,46 @@ onMounted(() => {
                 <label for="tax_borne_by_store" class="text-xs font-medium text-slate-700 dark:text-slate-300 cursor-pointer">
                   Pajak reklame tahunan ditanggung oleh Toko (Klausul Perjanjian Standar)
                 </label>
+              </div>
+            </div>
+
+            <!-- Khusus Billboard (Izin, Pajak & Rotasi - BRD 4.2) -->
+            <div v-else class="space-y-3 pt-2 border-t border-slate-200 dark:border-slate-700">
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+                <div>
+                  <label class="block text-xs font-semibold mb-1">No. Izin Reklame</label>
+                  <input v-model="formData.permit_number" type="text" placeholder="Nomor Izin Pemda" class="w-full px-3 py-2 text-xs bg-white dark:bg-slate-900 rounded-lg border border-slate-300 dark:border-slate-700" />
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold mb-1">Tgl Jatuh Tempo Izin</label>
+                  <input v-model="formData.permit_expiry_date" type="date" class="w-full px-3 py-2 text-xs bg-white dark:bg-slate-900 rounded-lg border border-slate-300 dark:border-slate-700" />
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold mb-1">Status Pajak Reklame</label>
+                  <select v-model="formData.reklame_tax_status" class="w-full px-3 py-2 text-xs bg-white dark:bg-slate-900 rounded-lg border border-slate-300 dark:border-slate-700">
+                    <option value="paid">Lunas (Paid)</option>
+                    <option value="pending">Belum Lunas / Proses</option>
+                    <option value="exempt">Dikecualikan</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold mb-1">Penanggung Pajak Reklame</label>
+                  <select v-model="formData.reklame_tax_bearer" class="w-full px-3 py-2 text-xs bg-white dark:bg-slate-900 rounded-lg border border-slate-300 dark:border-slate-700">
+                    <option value="vendor">Vendor Reklame</option>
+                    <option value="kencana">Kencana</option>
+                    <option value="toko">Toko</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold mb-1">Status Rotasi / Perpanjangan</label>
+                  <select v-model="formData.rotation_status" class="w-full px-3 py-2 text-xs bg-white dark:bg-slate-900 rounded-lg border border-slate-300 dark:border-slate-700">
+                    <option value="none">Normal (Belum Rotasi)</option>
+                    <option value="renewal">Perpanjangan (Renewal)</option>
+                    <option value="rotasi">Rotasi Lokasi</option>
+                    <option value="ganti_materi">Ganti Materi Visual</option>
+                    <option value="terminasi">Terminasi</option>
+                  </select>
+                </div>
               </div>
             </div>
           </div>
@@ -837,7 +941,9 @@ onMounted(() => {
               class="w-full px-3 py-2 text-xs bg-white dark:bg-slate-800 rounded-lg border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white"
             >
               <option value="foto_pasang">Foto Pemasangan Fisik (Menjadikan OOH Aktif)</option>
+              <option value="izin_reklame">Bukti Izin &amp; Pajak Reklame (Wajib Billboard)</option>
               <option value="contract">Berkas Perjanjian / Kontrak Sewa</option>
+              <option value="bukti_bayar">Bukti Pembayaran / Transfer</option>
               <option value="inspeksi">Foto Inspeksi Fisik Lapangan</option>
               <option value="po">Surat Purchase Order (PO)</option>
               <option value="invoice">Invoice Tagihan Vendor</option>

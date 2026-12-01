@@ -1,20 +1,32 @@
 <script setup lang="ts">
-import { ref, computed } from 'vue'
+import { ref, computed, watch } from 'vue'
 import { QrCode } from 'lucide-vue-next'
 import { useEventsV2Store } from '../../composables/useEventsV2Store'
 import type { EventV2 } from '../../data/eventsV2Mock'
 import CorpPageHeader from '../../components/corporate/CorpPageHeader.vue'
 import CorpKpiCard from '../../components/corporate/CorpKpiCard.vue'
+import CorpPagination from '../../components/corporate/CorpPagination.vue'
 import EventV2StatusBadge from './components/EventV2StatusBadge.vue'
 import EventV2DetailModal from './components/EventV2DetailModal.vue'
 
 const store = useEventsV2Store()
+const currentPage = ref(1)
+const pageSize = ref(10)
 const selectedEvent = ref<EventV2 | null>(null)
 const showDetailModal = ref(false)
+
+watch(pageSize, () => {
+  currentPage.value = 1
+})
 
 const executionEvents = computed(() =>
   store.allEvents.value.filter((e) => ['Ready', 'In Progress', 'Completed', 'Evaluation', 'Closed'].includes(e.status))
 )
+
+const paginatedExecutionEvents = computed(() => {
+  const start = (currentPage.value - 1) * pageSize.value
+  return executionEvents.value.slice(start, start + pageSize.value)
+})
 
 const totals = computed(() => {
   const list = executionEvents.value
@@ -68,7 +80,7 @@ function openDetail(evt: EventV2) {
           </thead>
           <tbody class="divide-y divide-[#E0E5EB] dark:divide-slate-800">
             <tr
-              v-for="evt in executionEvents"
+              v-for="evt in paginatedExecutionEvents"
               :key="evt.id"
               @click="openDetail(evt)"
               class="hover:bg-[#F3F5F7]/70 dark:hover:bg-slate-800/40 transition-colors cursor-pointer"
@@ -99,6 +111,12 @@ function openDetail(evt: EventV2) {
           </tbody>
         </table>
       </div>
+
+      <CorpPagination
+        v-model:current-page="currentPage"
+        v-model:page-size="pageSize"
+        :total-items="executionEvents.length"
+      />
     </div>
 
     <EventV2DetailModal :is-open="showDetailModal" :event="selectedEvent" @close="showDetailModal = false" />

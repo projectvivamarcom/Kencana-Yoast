@@ -105,6 +105,12 @@ const fallbackPermissions: RolePermission[] = [
   { id: 51, name: 'events.verify', group: 'events', description: 'Memverifikasi kelayakan data event (Marketing)' },
   { id: 52, name: 'events.decision', group: 'events', description: 'Mengambil dan mencatat keputusan akhir Direksi' },
   { id: 53, name: 'events.manage', group: 'events', description: 'Mengelola seluruh siklus event, export & QR survei' },
+  // NMCC BRD v1.3
+  { id: 54, name: 'nmcc.dashboard.view', group: 'nmcc', description: 'Melihat Executive Dashboard & Area Mapping NMCC' },
+  { id: 55, name: 'nmcc.media.manage', group: 'nmcc', description: 'Input & kelola OOH, PNT, TV, Radio, Portal Online (Marketing)' },
+  { id: 56, name: 'nmcc.sales.import', group: 'nmcc', description: 'Import Excel Sales Result bulanan per cabang (Marketing)' },
+  { id: 57, name: 'nmcc.document.verify', group: 'nmcc', description: 'Verifikasi bukti wajib dokumen & QC (Supervisor/Manager)' },
+  { id: 58, name: 'nmcc.budget.approve', group: 'nmcc', description: 'Approval internal, terminasi kontrak, & penguncian periode (Manager)' },
 ]
 
 const permissionsList = ref<RolePermission[]>([])
@@ -124,6 +130,7 @@ const isCoreRole = computed(() => {
 // Human readable group labels & icons
 const groupMetadata: Record<string, { label: string; icon: string; desc: string }> = {
   dashboard: { label: 'Dashboard Utama', icon: '📊', desc: 'Ringkasan performa dan metrik website' },
+  nmcc: { label: 'NMCC (National Media Control Center)', icon: '📡', desc: 'Kontrol media nasional, Sales Result, Document Management, Master Toko & Approval BRD v1.3' },
   socmed: { label: 'Sosial Media & KOL', icon: '📱', desc: 'Perencanaan konten, pelacakan insight 7 hari, analitik akun, dan endorsement KOL' },
   budget: { label: 'Budget Marketing', icon: '💰', desc: 'Monitoring alokasi budget, pengajuan kegiatan, invoice vendor, dan pembayaran' },
   events: { label: 'Event Marketing', icon: '🎪', desc: 'Manajemen siklus proposal event, realisasi, verifikasi omzet, dan evaluasi' },
@@ -146,6 +153,7 @@ const groupMetadata: Record<string, { label: string; icon: string; desc: string 
 // Logical display order for groups in modal
 const groupDisplayOrder = [
   'dashboard',
+  'nmcc',
   'socmed',
   'budget',
   'events',

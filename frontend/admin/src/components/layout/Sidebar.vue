@@ -159,7 +159,7 @@ const moduleOptions = computed(() => {
       path: authStore.isEventPic ? '/events' : '/events/dashboard'
     })
   }
-  if (!authStore.isSocmedOnlyUser && (authStore.hasPermission('nmcc.dashboard.view') || authStore.isNmccMarketing || authStore.isSuperAdmin)) {
+  if (!authStore.isSocmedOnlyUser && (authStore.hasPermission('nmcc.dashboard.view') || authStore.isNmccMarketing || authStore.isNmccManagement || authStore.isNmccSuperAdmin || authStore.isSuperAdmin)) {
     opts.push({ label: 'Media NMCC', value: 'nmcc', icon: 'pi pi-megaphone', path: '/nmcc/dashboard' })
   }
   return opts
@@ -188,7 +188,15 @@ const roleBadgeColor = computed(() => {
     case 'production_team': return 'text-sky-600 dark:text-sky-400'
     case 'budget_admin': return 'text-emerald-600 dark:text-emerald-400'
     case 'branding': return 'text-violet-600 dark:text-violet-400'
-    case 'nmcc_marketing': return 'text-blue-600 dark:text-blue-400'
+    case 'nmcc_marketing':
+    case 'nmcc_manager':
+    case 'nmcc_supervisor':
+    case 'nmcc_pic':
+      return 'text-blue-600 dark:text-blue-400'
+    case 'nmcc_management':
+      return 'text-amber-600 dark:text-amber-400'
+    case 'nmcc_super_admin':
+      return 'text-purple-600 dark:text-purple-400'
     default: return 'text-slate-500 dark:text-slate-400'
   }
 })
@@ -588,13 +596,13 @@ const productsOpen = ref(true)
         </ul>
       </div>
 
-      <!-- ══ MEDIA CONTROL CENTER (NMCC) MENU ═══════════════════════════════ -->
-      <div v-else-if="activeModule === 'nmcc' && (!authStore.isSocmedOnlyUser && (authStore.hasPermission('nmcc.dashboard.view') || authStore.isNmccMarketing || authStore.isSuperAdmin))">
+      <!-- ══ MEDIA CONTROL CENTER (NMCC) MENU (BRD v1.3 P0 vs P1) ═══════════════════════════════ -->
+      <div v-else-if="activeModule === 'nmcc' && (!authStore.isSocmedOnlyUser && (authStore.hasPermission('nmcc.dashboard.view') || authStore.isNmccMarketing || authStore.isNmccManagement || authStore.isNmccSuperAdmin || authStore.isSuperAdmin))">
         <ul class="space-y-0.5">
 
-          <!-- Group: Ringkasan & Peta -->
+          <!-- Group: Overview & Peta (P0) -->
           <li v-if="!collapsed">
-            <p class="nav-group-label mt-1">Overview & Peta</p>
+            <p class="nav-group-label mt-1">Overview &amp; Peta (P0)</p>
           </li>
           <li>
             <router-link to="/nmcc/dashboard" @click="emit('close')" :class="navCls(route.path === '/nmcc/dashboard')" :title="collapsed ? 'Executive Dashboard' : ''" class="group">
@@ -603,20 +611,26 @@ const productsOpen = ref(true)
             </router-link>
           </li>
           <li>
-            <router-link to="/nmcc/mapping" @click="emit('close')" :class="navCls(route.path === '/nmcc/mapping')" :title="collapsed ? 'Area Mapping 60 Cabang' : ''" class="group">
+            <router-link to="/nmcc/mapping" @click="emit('close')" :class="navCls(route.path === '/nmcc/mapping')" :title="collapsed ? 'National Area Mapping' : ''" class="group">
               <Map :class="iconCls(route.path === '/nmcc/mapping')" />
-              <span v-if="!collapsed">Area Mapping 60 Cabang</span>
+              <span v-if="!collapsed">National Area Mapping</span>
             </router-link>
           </li>
 
-          <!-- Group: Media Monitoring -->
+          <!-- Group: Media Monitoring (P0) -->
           <li v-if="!collapsed">
-            <p class="nav-group-label">Media Monitoring</p>
+            <p class="nav-group-label">Media Monitoring (P0)</p>
           </li>
           <li>
-            <router-link to="/nmcc/ooh" @click="emit('close')" :class="navCls(route.path.startsWith('/nmcc/ooh'))" :title="collapsed ? 'OOH Placement' : ''" class="group">
+            <router-link to="/nmcc/ooh" @click="emit('close')" :class="navCls(route.path.startsWith('/nmcc/ooh'))" :title="collapsed ? 'OOH & Shop Sign' : ''" class="group">
               <Layers :class="iconCls(route.path.startsWith('/nmcc/ooh'))" />
-              <span v-if="!collapsed">OOH Placement</span>
+              <span v-if="!collapsed">OOH &amp; Shop Sign</span>
+            </router-link>
+          </li>
+          <li>
+            <router-link to="/nmcc/pnt" @click="emit('close')" :class="navCls(route.path.startsWith('/nmcc/pnt'))" :title="collapsed ? 'Papan Nama Toko (PNT)' : ''" class="group">
+              <Store :class="iconCls(route.path.startsWith('/nmcc/pnt'))" />
+              <span v-if="!collapsed">Papan Nama Toko (PNT)</span>
             </router-link>
           </li>
           <li>
@@ -632,26 +646,20 @@ const productsOpen = ref(true)
             </router-link>
           </li>
           <li>
-            <router-link to="/nmcc/portal" @click="emit('close')" :class="navCls(route.path === '/nmcc/portal')" :title="collapsed ? 'Portal & PR Online' : ''" class="group">
+            <router-link to="/nmcc/portal" @click="emit('close')" :class="navCls(route.path === '/nmcc/portal')" :title="collapsed ? 'Portal Online (Paid)' : ''" class="group">
               <Newspaper :class="iconCls(route.path === '/nmcc/portal')" />
-              <span v-if="!collapsed">Portal Online</span>
-            </router-link>
-          </li>
-          <li>
-            <router-link to="/nmcc/pnt" @click="emit('close')" :class="navCls(route.path.startsWith('/nmcc/pnt'))" :title="collapsed ? 'Papan Nama Toko' : ''" class="group">
-              <Store :class="iconCls(route.path.startsWith('/nmcc/pnt'))" />
-              <span v-if="!collapsed">Papan Nama Toko (PNT)</span>
+              <span v-if="!collapsed">Portal Online (Paid)</span>
             </router-link>
           </li>
 
-          <!-- Group: Keuangan & Kontrak -->
+          <!-- Group: Budget, Kontrak & Sales Result (P0) -->
           <li v-if="!collapsed">
-            <p class="nav-group-label">Keuangan & Kontrak</p>
+            <p class="nav-group-label">Budget &amp; Sales Result (P0)</p>
           </li>
           <li>
-            <router-link to="/nmcc/budget" @click="emit('close')" :class="navCls(route.path === '/nmcc/budget')" :title="collapsed ? 'Overview Budget' : ''" class="group">
+            <router-link to="/nmcc/budget" @click="emit('close')" :class="navCls(route.path === '/nmcc/budget')" :title="collapsed ? 'Budget Overview' : ''" class="group">
               <Wallet :class="iconCls(route.path === '/nmcc/budget')" />
-              <span v-if="!collapsed">Overview Budget</span>
+              <span v-if="!collapsed">Budget Overview</span>
             </router-link>
           </li>
           <li>
@@ -660,49 +668,71 @@ const productsOpen = ref(true)
               <span v-if="!collapsed">Kontrak &amp; PO</span>
             </router-link>
           </li>
-
-          <!-- Group: PR & Aktivasi Taktis -->
-          <li v-if="!collapsed">
-            <p class="nav-group-label">PR & Aktivasi Taktis</p>
-          </li>
           <li>
-            <router-link to="/nmcc/pr" @click="emit('close')" :class="navCls(route.path === '/nmcc/pr')" :title="collapsed ? 'PR Management' : ''" class="group">
-              <Megaphone :class="iconCls(route.path === '/nmcc/pr')" />
-              <span v-if="!collapsed">PR Management</span>
-            </router-link>
-          </li>
-          <li>
-            <router-link to="/nmcc/hijacking" @click="emit('close')" :class="navCls(route.path === '/nmcc/hijacking')" :title="collapsed ? 'Hijacking Program' : ''" class="group">
-              <Zap :class="iconCls(route.path === '/nmcc/hijacking')" />
-              <span v-if="!collapsed">Hijacking Program</span>
+            <router-link to="/nmcc/sales-results" @click="emit('close')" :class="navCls(route.path === '/nmcc/sales-results')" :title="collapsed ? 'Sales Result (Tonase & Rp)' : ''" class="group">
+              <TrendingUp :class="iconCls(route.path === '/nmcc/sales-results')" />
+              <span v-if="!collapsed">Sales Result (Tonase &amp; Rp)</span>
             </router-link>
           </li>
 
-          <!-- Group: Evaluasi & Laporan -->
+          <!-- Group: Dokumen, Laporan & Master Data (P0) -->
           <li v-if="!collapsed">
-            <p class="nav-group-label">Evaluasi & Laporan</p>
+            <p class="nav-group-label">Dokumen, Laporan &amp; Master (P0)</p>
           </li>
           <li>
-            <router-link to="/nmcc/evaluation" @click="emit('close')" :class="navCls(route.path === '/nmcc/evaluation')" :title="collapsed ? 'Evaluasi & KPI' : ''" class="group">
-              <Award :class="iconCls(route.path === '/nmcc/evaluation')" />
-              <span v-if="!collapsed">Evaluasi &amp; KPI</span>
+            <router-link to="/nmcc/documents" @click="emit('close')" :class="navCls(route.path === '/nmcc/documents')" :title="collapsed ? 'Document Management' : ''" class="group">
+              <ClipboardCheck :class="iconCls(route.path === '/nmcc/documents')" />
+              <span v-if="!collapsed">Document Management</span>
             </router-link>
           </li>
           <li>
-            <router-link to="/nmcc/reports" @click="emit('close')" :class="navCls(route.path === '/nmcc/reports')" :title="collapsed ? '12 Laporan Nasional' : ''" class="group">
+            <router-link to="/nmcc/reports" @click="emit('close')" :class="navCls(route.path === '/nmcc/reports')" :title="collapsed ? 'Laporan Eksekutif' : ''" class="group">
               <FileSpreadsheet :class="iconCls(route.path === '/nmcc/reports')" />
-              <span v-if="!collapsed">12 Laporan Nasional</span>
+              <span v-if="!collapsed">Laporan Eksekutif</span>
+            </router-link>
+          </li>
+          <li>
+            <router-link to="/nmcc/master" @click="emit('close')" :class="navCls(route.path === '/nmcc/master')" :title="collapsed ? 'Master Data & Toko' : ''" class="group">
+              <FolderTree :class="iconCls(route.path === '/nmcc/master')" />
+              <span v-if="!collapsed">Master Data &amp; Toko</span>
+            </router-link>
+          </li>
+          <li v-if="authStore.hasPermission('users.view') || authStore.isSuperAdmin || authStore.isNmccSuperAdmin">
+            <router-link to="/users" @click="emit('close')" :class="navCls(route.path === '/users')" :title="collapsed ? 'User Management' : ''" class="group">
+              <Users :class="iconCls(route.path === '/users')" />
+              <span v-if="!collapsed">User Management</span>
             </router-link>
           </li>
 
-          <!-- Group: Master Data -->
+          <!-- Group: Modul Lanjutan (Fase P1) -->
           <li v-if="!collapsed">
-            <p class="nav-group-label">Master Data</p>
+            <p class="nav-group-label mt-2">Modul Lanjutan (Fase P1)</p>
           </li>
           <li>
-            <router-link to="/nmcc/master" @click="emit('close')" :class="navCls(route.path === '/nmcc/master')" :title="collapsed ? 'Master Media & Vendor' : ''" class="group">
-              <FolderTree :class="iconCls(route.path === '/nmcc/master')" />
-              <span v-if="!collapsed">Master Media &amp; Vendor</span>
+            <router-link to="/nmcc/pr" @click="emit('close')" :class="navCls(route.path === '/nmcc/pr')" :title="collapsed ? 'PR Management (P1)' : ''" class="group">
+              <Megaphone :class="iconCls(route.path === '/nmcc/pr')" />
+              <span v-if="!collapsed" class="flex-1 flex items-center justify-between">
+                <span>PR Management</span>
+                <span class="text-[9px] px-1.5 py-0.5 rounded bg-slate-200/80 dark:bg-slate-700 text-slate-600 dark:text-slate-300 font-semibold">P1</span>
+              </span>
+            </router-link>
+          </li>
+          <li>
+            <router-link to="/nmcc/hijacking" @click="emit('close')" :class="navCls(route.path === '/nmcc/hijacking')" :title="collapsed ? 'Hijacking Program (P1)' : ''" class="group">
+              <Zap :class="iconCls(route.path === '/nmcc/hijacking')" />
+              <span v-if="!collapsed" class="flex-1 flex items-center justify-between">
+                <span>Hijacking Program</span>
+                <span class="text-[9px] px-1.5 py-0.5 rounded bg-slate-200/80 dark:bg-slate-700 text-slate-600 dark:text-slate-300 font-semibold">P1</span>
+              </span>
+            </router-link>
+          </li>
+          <li>
+            <router-link to="/nmcc/evaluation" @click="emit('close')" :class="navCls(route.path === '/nmcc/evaluation')" :title="collapsed ? 'Performance Evaluation (P1)' : ''" class="group">
+              <Award :class="iconCls(route.path === '/nmcc/evaluation')" />
+              <span v-if="!collapsed" class="flex-1 flex items-center justify-between">
+                <span>Performance Eval</span>
+                <span class="text-[9px] px-1.5 py-0.5 rounded bg-slate-200/80 dark:bg-slate-700 text-slate-600 dark:text-slate-300 font-semibold">P1</span>
+              </span>
             </router-link>
           </li>
         </ul>

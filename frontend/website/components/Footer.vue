@@ -3,8 +3,10 @@ import { ref } from 'vue'
 import { MapPin, Phone, Mail, Instagram, Facebook, Linkedin, Loader2, CheckCircle, AlertCircle } from 'lucide-vue-next'
 import { useI18n } from '~/composables/useI18n'
 import { trackPixelLead } from '~/composables/useMetaPixel'
+import { useCookieConsent } from '~/composables/useCookieConsent'
 
 const { t, locale } = useI18n()
+const { openConsentBanner } = useCookieConsent()
 const route = useRoute()
 const config = useRuntimeConfig()
 const apiBase = (config.public?.apiBase || '').replace(/\/$/, '')
@@ -262,8 +264,9 @@ const subscribe = async () => {
         <div>
           Copyright © 2025 <strong class="text-white font-bold">KENCANA</strong>, All rights reserved.
         </div>
-        <div class="flex items-center space-x-3 sm:space-x-6 text-[11px] sm:text-xs">
+        <div class="flex flex-wrap items-center justify-center sm:justify-end gap-x-3 sm:gap-x-6 gap-y-1 text-[11px] sm:text-xs">
           <a href="https://wa.me/6281131158000" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">Halo KENCANA</a>
+          <button type="button" @click="openConsentBanner" class="hover:text-white transition-colors cursor-pointer">{{ t('cookie_consent.footer_settings') }}</button>
           <a href="#" @click.prevent class="hover:text-white transition-colors">Terms &amp; Conditions</a>
           <a href="#" @click.prevent class="hover:text-white transition-colors">Privacy Policy</a>
         </div>

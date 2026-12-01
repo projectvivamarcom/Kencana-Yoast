@@ -1,4 +1,4 @@
-export type RoleName = 'super_admin' | 'admin' | 'content_writer' | 'hr' | 'telemarketing' | 'event_pic' | 'event_marketing' | 'event_direksi' | 'social_media_analyst' | 'production_team' | 'content_requester' | 'budget_admin' | 'branding' | 'nmcc_marketing' | string
+export type RoleName = 'super_admin' | 'admin' | 'content_writer' | 'hr' | 'telemarketing' | 'event_pic' | 'event_marketing' | 'event_direksi' | 'social_media_analyst' | 'production_team' | 'content_requester' | 'budget_admin' | 'branding' | 'nmcc_marketing' | 'nmcc_super_admin' | 'nmcc_manager' | 'nmcc_supervisor' | 'nmcc_pic' | 'nmcc_management' | string
 
 export interface User {
   id: number

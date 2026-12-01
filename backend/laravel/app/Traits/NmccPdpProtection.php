@@ -17,10 +17,18 @@ trait NmccPdpProtection
             return false;
         }
 
-        // Super Admin, Admin, or Marketing/Branding/Socmed roles can view unmasked
+        // Marketing roles & Admin can view unmasked; Management / Direksi / IT-only receive masked data (UU 27/2022 PDP)
+        if ($user->hasRole(['nmcc_management', 'event_direksi'])) {
+            return false;
+        }
+
         if (
             $user->hasRole('super_admin') ||
             $user->hasRole('admin') ||
+            $user->hasRole('nmcc_manager') ||
+            $user->hasRole('nmcc_supervisor') ||
+            $user->hasRole('nmcc_pic') ||
+            $user->hasRole('nmcc_marketing') ||
             $user->hasRole('marketing') ||
             $user->hasRole('branding') ||
             $user->hasRole('budget_admin') ||

@@ -18,10 +18,15 @@ import {
   ShieldCheck,
   RotateCcw,
   FileText,
-  Sparkles
+  Sparkles,
+  Lock,
+  Layers
 } from 'lucide-vue-next'
 import PageHeader from '../../../components/common/PageHeader.vue'
 import { nmccService } from '../../../services/nmccService'
+import { useAuthStore } from '../../../stores/authStore'
+
+const authStore = useAuthStore()
 
 const activeTab = ref<'contacts' | 'pitches'>('contacts')
 const loading = ref(true)
@@ -249,22 +254,27 @@ async function deletePitch(id: number) {
       :totalLabel="activeTab === 'contacts' ? 'Total Kontak Media' : 'Total Pitching'"
     >
       <template #actions>
-        <button
-          v-if="activeTab === 'contacts'"
-          @click="openCreateContact"
-          class="flex items-center gap-1.5 px-3.5 py-1.5 bg-red-600 hover:bg-red-700 text-white rounded-lg font-semibold text-xs shadow-xs transition-colors cursor-pointer"
-        >
-          <Plus class="w-3.5 h-3.5" />
-          <span>Tambah Kontak Media</span>
-        </button>
-        <button
-          v-else
-          @click="openCreatePitch"
-          class="flex items-center gap-1.5 px-3.5 py-1.5 bg-red-600 hover:bg-red-700 text-white rounded-lg font-semibold text-xs shadow-xs transition-colors cursor-pointer"
-        >
-          <Plus class="w-3.5 h-3.5" />
-          <span>Buat Pitch Publikasi</span>
-        </button>
+        <template v-if="authStore.canNmccWrite">
+          <button
+            v-if="activeTab === 'contacts'"
+            @click="openCreateContact"
+            class="flex items-center gap-1.5 px-3.5 py-1.5 bg-red-600 hover:bg-red-700 text-white rounded-lg font-semibold text-xs shadow-xs transition-colors cursor-pointer"
+          >
+            <Plus class="w-3.5 h-3.5" />
+            <span>Tambah Kontak Media</span>
+          </button>
+          <button
+            v-else
+            @click="openCreatePitch"
+            class="flex items-center gap-1.5 px-3.5 py-1.5 bg-red-600 hover:bg-red-700 text-white rounded-lg font-semibold text-xs shadow-xs transition-colors cursor-pointer"
+          >
+            <Plus class="w-3.5 h-3.5" />
+            <span>Buat Pitch Publikasi</span>
+          </button>
+        </template>
+        <span v-else class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-amber-50 dark:bg-amber-950/30 text-amber-700 dark:text-amber-300 border border-amber-200 dark:border-amber-800 text-xs font-medium">
+          <Lock class="w-3.5 h-3.5" /> Mode Read-Only
+        </span>
       </template>
       <template #right>
         <button
@@ -276,6 +286,16 @@ async function deletePitch(id: number) {
         </button>
       </template>
     </PageHeader>
+
+    <!-- Banner Fase P1 -->
+    <div class="p-3.5 rounded-lg bg-slate-100 dark:bg-slate-800/70 border border-slate-300 dark:border-slate-700 flex items-start gap-3 text-xs">
+      <Layers class="w-4 h-4 text-slate-600 dark:text-slate-300 shrink-0 mt-0.5" />
+      <div>
+        <span class="px-1.5 py-0.5 text-[10px] font-bold rounded bg-slate-700 text-white mr-1.5">FASE P1</span>
+        <span class="font-semibold">PR Management khusus untuk publikasi non-berbayar / earned media &amp; database kontak jurnalis (UU PDP).</span>
+        <span class="text-slate-600 dark:text-slate-400 ml-1">Publikasi portal berbayar/berkontrak dicatat di modul Portal Online (P0).</span>
+      </div>
+    </div>
 
     <!-- SIGNATURE KPI METRIC CARDS (48x48) -->
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -468,7 +488,7 @@ async function deletePitch(id: number) {
                   </span>
                 </td>
                 <td class="px-4 py-3 text-right">
-                  <div class="flex items-center justify-end gap-1.5">
+                  <div v-if="authStore.canNmccWrite" class="flex items-center justify-end gap-1.5">
                     <button
                       @click="openEditContact(item)"
                       class="p-1.5 text-neutral-600 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-white hover:bg-neutral-100 dark:hover:bg-neutral-800 rounded-lg cursor-pointer"
@@ -476,12 +496,14 @@ async function deletePitch(id: number) {
                       <Edit class="w-4 h-4" />
                     </button>
                     <button
+                      v-if="authStore.canNmccApprove"
                       @click="deleteContact(item.id)"
                       class="p-1.5 text-red-600 hover:text-red-800 hover:bg-red-50 dark:hover:bg-red-900/30 rounded-lg cursor-pointer"
                     >
                       <Trash2 class="w-4 h-4" />
                     </button>
                   </div>
+                  <span v-else class="text-[11px] text-slate-400">Read-Only</span>
                 </td>
               </tr>
             </tbody>
@@ -604,7 +626,7 @@ async function deletePitch(id: number) {
                   <div v-else class="text-xs text-neutral-400 italic">Belum tayang</div>
                 </td>
                 <td class="px-4 py-3 text-right">
-                  <div class="flex items-center justify-end gap-1.5">
+                  <div v-if="authStore.canNmccWrite" class="flex items-center justify-end gap-1.5">
                     <button
                       @click="openEditPitch(item)"
                       class="p-1.5 text-neutral-600 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-white hover:bg-neutral-100 dark:hover:bg-neutral-800 rounded-lg"
@@ -612,12 +634,14 @@ async function deletePitch(id: number) {
                       <Edit class="w-4 h-4" />
                     </button>
                     <button
+                      v-if="authStore.canNmccApprove"
                       @click="deletePitch(item.id)"
                       class="p-1.5 text-red-600 hover:text-red-800 hover:bg-red-50 dark:hover:bg-red-900/30 rounded-lg"
                     >
                       <Trash2 class="w-4 h-4" />
                     </button>
                   </div>
+                  <span v-else class="text-[11px] text-slate-400">Read-Only</span>
                 </td>
               </tr>
             </tbody>

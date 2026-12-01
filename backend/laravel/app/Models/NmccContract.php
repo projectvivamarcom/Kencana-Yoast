@@ -14,8 +14,11 @@ class NmccContract extends Model
         'contract_code', 'media_type', 'media_record_id',
         'branch_id', 'vendor_id', 'campaign_id', 'pic_user_id',
         'contract_title', 'contract_start', 'contract_end', 'contract_value',
+        'includes_ppn', 'cross_period_mode',
         'po_number', 'po_date', 'po_file',
         'status', 'expiry_reminder_sent', 'reminder_days_before',
+        'workflow_status', 'rejection_reason', 'cancellation_reason', 'requires_reapproval',
+        'approved_by', 'approved_at', 'verified_by', 'verified_at',
         'notes', 'created_by', 'updated_by',
     ];
 
@@ -23,7 +26,11 @@ class NmccContract extends Model
         'contract_start'       => 'date',
         'contract_end'         => 'date',
         'po_date'              => 'date',
+        'approved_at'          => 'datetime',
+        'verified_at'          => 'datetime',
         'contract_value'       => 'decimal:2',
+        'includes_ppn'         => 'boolean',
+        'requires_reapproval'  => 'boolean',
         'expiry_reminder_sent' => 'boolean',
         'reminder_days_before' => 'integer',
     ];

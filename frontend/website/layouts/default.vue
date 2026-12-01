@@ -5,6 +5,7 @@ import Footer from '~/components/Footer.vue'
 import ChatbotWidget from '~/components/ChatbotWidget.vue'
 import MemberAuthModal from '~/components/auth/MemberAuthModal.vue'
 import MemberHistoryDrawer from '~/components/member/MemberHistoryDrawer.vue'
+import CookieConsentBanner from '~/components/CookieConsentBanner.vue'
 import { useMemberAuth } from '~/composables/useMemberAuth'
 
 const route = useRoute()
@@ -70,6 +71,7 @@ const isOverlayPage = computed(() => {
     <ClientOnly>
       <MemberAuthModal />
       <MemberHistoryDrawer />
+      <CookieConsentBanner />
     </ClientOnly>
   </div>
 </template>

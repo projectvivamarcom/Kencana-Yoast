@@ -10,8 +10,8 @@ class NmccCoverageArea extends Model
     protected $table = 'nmcc_coverage_areas';
 
     protected $fillable = [
-        'branch_id', 'area_name', 'area_type', 'province',
-        'lat', 'lng', 'polygon_coords', 'is_primary', 'created_by',
+        'branch_id', 'area_name', 'area_type', 'kemendagri_code', 'province_code', 'regency_code', 'district_code',
+        'province', 'lat', 'lng', 'polygon_coords', 'is_primary', 'created_by',
     ];
 
     protected $casts = [

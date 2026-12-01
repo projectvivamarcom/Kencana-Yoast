@@ -1,16 +1,18 @@
 <script setup lang="ts">
-import { ref, computed, nextTick } from 'vue'
+import { ref, computed, watch, nextTick } from 'vue'
 import QRCode from 'qrcode'
 import { QrCode as QrIcon, Copy, Check, Download, Eye, Search, Lock } from 'lucide-vue-next'
 import { useEventsV2Store } from '../../composables/useEventsV2Store'
 import type { EventV2 } from '../../data/eventsV2Mock'
-import CorpPageHeader from '../../components/corporate/CorpPageHeader.vue'
+import CorpPagination from '../../components/corporate/CorpPagination.vue'
 import EventV2StatusBadge from './components/EventV2StatusBadge.vue'
 import EventV2DetailModal from './components/EventV2DetailModal.vue'
 
 const store = useEventsV2Store()
 
 const search = ref('')
+const currentPage = ref(1)
+const pageSize = ref(10)
 const copiedId = ref<number | null>(null)
 const qrEvent = ref<EventV2 | null>(null)
 const qrCanvas = ref<HTMLCanvasElement | null>(null)
@@ -29,6 +31,15 @@ const filteredEvents = computed(() => {
   })
 })
 
+const paginatedEvents = computed(() => {
+  const start = (currentPage.value - 1) * pageSize.value
+  return filteredEvents.value.slice(start, start + pageSize.value)
+})
+
+watch([search, pageSize], () => {
+  currentPage.value = 1
+})
+
 function copyLink(evt: EventV2) {
   navigator.clipboard.writeText(evt.survey.surveyUrl)
   copiedId.value = evt.id
@@ -42,7 +53,7 @@ async function openQrPreview(evt: EventV2) {
   await nextTick()
   if (qrCanvas.value) {
     await QRCode.toCanvas(qrCanvas.value, evt.survey.surveyUrl, {
-      width: 240,
+      width: 220,
       margin: 2,
       color: { dark: '#203B5B', light: '#ffffff' },
     })
@@ -67,67 +78,111 @@ function openResponses(evt: EventV2) {
   detailEvent.value = evt
   showDetailModal.value = true
 }
+
+function responPct(evt: EventV2) {
+  if (!evt.survey.minRequired) return 0
+  return Math.min(100, Math.round((evt.survey.responses.length / evt.survey.minRequired) * 100))
+}
 </script>
 
 <template>
-  <div class="space-y-5 text-[#263445] dark:text-slate-100">
-    <CorpPageHeader
-      eyebrow="Event Marketing · Integrasi Survei Digital"
-      title="QR Survei Event (V2)"
-      description="Setiap event BRD v1.3 (Hadir Staff maupun Event Kit) dilengkapi tautan & QR Code survei peserta untuk mengukur awareness dan feedback."
-      :breadcrumbs="[
-        { label: 'Event Marketing', to: '/events-v2/dashboard' },
-        { label: 'QR Survei Event' },
-      ]"
-    >
-      <template #actions>
-        <div class="relative w-full sm:w-64">
-          <Search class="w-3.5 h-3.5 text-[#64748B] absolute left-3 top-2.5" />
-          <input v-model="search" type="text" placeholder="Cari event atau cabang..." class="corp-input pl-8 text-slate-800 dark:text-slate-100" />
-        </div>
-      </template>
-    </CorpPageHeader>
+  <div class="space-y-3 text-xs text-[#263445] dark:text-slate-100">
+    <!-- Compact 1-Row Toolbar -->
+    <div class="corp-surface px-4 py-2.5 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5">
+        <h1 class="text-sm font-bold text-[#263445] dark:text-white">QR Survei Event</h1>
+        <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-[11px] font-semibold tabular-nums">
+          {{ filteredEvents.length }} Event
+        </span>
+        <span v-if="!store.canSeeLeadPii.value" class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-300 text-[11px]">
+          <Lock class="w-3 h-3" /> Responden PDP
+        </span>
+      </div>
 
-    <div v-if="!store.canSeeLeadPii.value" class="p-3.5 rounded-lg bg-[#F3F5F7] dark:bg-slate-800 border border-[#E0E5EB] dark:border-slate-700 flex items-center gap-2.5 text-xs text-[#64748B]">
-      <Lock class="w-4 h-4 shrink-0" />
-      <span>Tautan &amp; QR Code tetap tersedia, sedangkan detail identitas responden dilindungi sesuai kebijakan privasi UU PDP BRD v1.3.</span>
+      <div class="flex flex-wrap items-center gap-2">
+        <div class="relative w-52 sm:w-64">
+          <Search class="w-3.5 h-3.5 text-[#64748B] absolute left-2.5 top-2" />
+          <input v-model="search" type="text" placeholder="Cari kode, event, cabang..." class="corp-input py-1.5 pl-8 text-xs text-slate-800 dark:text-slate-100" />
+        </div>
+        <select v-model.number="pageSize" class="corp-select py-1.5 text-xs text-slate-800 dark:text-slate-100">
+          <option :value="10">10 / hal</option>
+          <option :value="25">25 / hal</option>
+          <option :value="50">50 / hal</option>
+        </select>
+      </div>
     </div>
 
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-      <div
-        v-for="evt in filteredEvents"
-        :key="evt.id"
-        class="corp-surface p-4 flex flex-col justify-between gap-3"
-      >
-        <div>
-          <div class="flex items-center justify-between gap-2 mb-2">
-            <span class="text-[11px] font-mono font-semibold text-[#203B5B] dark:text-slate-300">{{ evt.code }}</span>
-            <EventV2StatusBadge :status="evt.status" />
-          </div>
-          <h3 class="font-semibold text-sm text-[#263445] dark:text-white leading-snug">{{ evt.name }}</h3>
-          <p class="text-xs text-[#64748B] mt-1">{{ evt.branchName }} ({{ evt.staffSlot }}) · {{ evt.date }}</p>
-
-          <div class="mt-3 p-2.5 rounded bg-[#F3F5F7] dark:bg-slate-800/70 border border-[#E0E5EB] dark:border-slate-700 text-[11px] font-mono text-[#64748B] break-all">
-            {{ evt.survey.surveyUrl }}
-          </div>
-        </div>
-
-        <div class="pt-3 border-t border-[#E0E5EB] dark:border-slate-800 flex items-center justify-between gap-2 text-xs">
-          <span class="font-semibold text-[#203B5B] dark:text-slate-200 tabular-nums">{{ evt.survey.responses.length }} / {{ evt.survey.minRequired }} respon</span>
-          <div class="flex items-center gap-1.5">
-            <button @click="copyLink(evt)" class="corp-btn-secondary py-1 px-2" title="Salin URL">
-              <Check v-if="copiedId === evt.id" class="w-3.5 h-3.5 text-emerald-600" />
-              <Copy v-else class="w-3.5 h-3.5" />
-            </button>
-            <button @click="openQrPreview(evt)" class="corp-btn-navy py-1 px-2.5">
-              <QrIcon class="w-3.5 h-3.5" /> QR
-            </button>
-            <button @click="openResponses(evt)" class="corp-btn-primary py-1 px-2.5">
-              <Eye class="w-3.5 h-3.5" /> Hasil
-            </button>
-          </div>
-        </div>
+    <!-- Clean Data Table + Pagination -->
+    <div class="corp-surface overflow-hidden">
+      <div class="overflow-x-auto">
+        <table class="w-full text-left text-xs">
+          <thead class="corp-table-head">
+            <tr>
+              <th class="px-3.5 py-2.5">Kode &amp; Tanggal</th>
+              <th class="px-3.5 py-2.5">Event &amp; Cabang</th>
+              <th class="px-3.5 py-2.5">Status</th>
+              <th class="px-3.5 py-2.5 w-36">Responden</th>
+              <th class="px-3.5 py-2.5">Tautan Survei</th>
+              <th class="px-3.5 py-2.5 text-right">Aksi</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-[#E0E5EB] dark:divide-slate-800">
+            <tr
+              v-for="evt in paginatedEvents"
+              :key="evt.id"
+              class="hover:bg-[#F8FAFC] dark:hover:bg-slate-800/40 transition-colors"
+            >
+              <td class="px-3.5 py-2 whitespace-nowrap">
+                <div class="font-mono font-semibold text-[#203B5B] dark:text-slate-200">{{ evt.code }}</div>
+                <div class="text-[11px] text-[#64748B]">{{ evt.date }}</div>
+              </td>
+              <td class="px-3.5 py-2">
+                <div class="font-semibold text-[#263445] dark:text-white truncate max-w-xs" :title="evt.name">{{ evt.name }}</div>
+                <div class="text-[11px] text-[#64748B]">{{ evt.branchName }} · {{ evt.staffSlot }}</div>
+              </td>
+              <td class="px-3.5 py-2 whitespace-nowrap">
+                <EventV2StatusBadge :status="evt.status" />
+              </td>
+              <td class="px-3.5 py-2">
+                <div class="flex items-center gap-2">
+                  <div class="flex-1 h-1.5 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
+                    <div class="h-full bg-emerald-500 rounded-full" :style="{ width: `${responPct(evt)}%` }"></div>
+                  </div>
+                  <span class="font-semibold tabular-nums text-[11px] whitespace-nowrap">{{ evt.survey.responses.length }}/{{ evt.survey.minRequired }}</span>
+                </div>
+              </td>
+              <td class="px-3.5 py-2 max-w-[240px]">
+                <div class="flex items-center gap-1.5">
+                  <span class="font-mono text-[11px] text-[#64748B] truncate block" :title="evt.survey.surveyUrl">{{ evt.survey.surveyUrl }}</span>
+                  <button @click="copyLink(evt)" class="p-1 rounded hover:bg-slate-100 dark:hover:bg-slate-800 text-[#64748B] shrink-0 cursor-pointer" title="Salin Link">
+                    <Check v-if="copiedId === evt.id" class="w-3.5 h-3.5 text-emerald-600" />
+                    <Copy v-else class="w-3.5 h-3.5" />
+                  </button>
+                </div>
+              </td>
+              <td class="px-3.5 py-2 text-right whitespace-nowrap">
+                <div class="inline-flex items-center gap-1.5">
+                  <button @click="openQrPreview(evt)" class="corp-btn-navy py-1 px-2 text-[11px]">
+                    <QrIcon class="w-3 h-3" /> QR
+                  </button>
+                  <button @click="openResponses(evt)" class="corp-btn-primary py-1 px-2 text-[11px]">
+                    <Eye class="w-3 h-3" /> Hasil
+                  </button>
+                </div>
+              </td>
+            </tr>
+            <tr v-if="!paginatedEvents.length">
+              <td colspan="6" class="px-4 py-8 text-center text-[#64748B]">Tidak ada event yang cocok.</td>
+            </tr>
+          </tbody>
+        </table>
       </div>
+
+      <CorpPagination
+        v-model:current-page="currentPage"
+        v-model:page-size="pageSize"
+        :total-items="filteredEvents.length"
+      />
     </div>
 
     <!-- QR Modal -->
@@ -136,10 +191,10 @@ function openResponses(evt: EventV2) {
         <div>
           <span class="text-[11px] font-semibold uppercase tracking-wider text-[#64748B]">QR Code Survei</span>
           <h3 class="font-semibold text-sm text-[#263445] dark:text-white mt-0.5">{{ qrEvent.name }}</h3>
-          <p class="text-xs text-[#64748B]">{{ qrEvent.branchName }} · {{ qrEvent.code }}</p>
+          <p class="text-[11px] text-[#64748B]">{{ qrEvent.branchName }} · {{ qrEvent.code }}</p>
         </div>
         <div class="flex justify-center">
-          <canvas ref="qrCanvas" class="rounded border border-[#E0E5EB] bg-white p-2 dark:bg-slate-900 dark:border-slate-700/80"></canvas>
+          <canvas ref="qrCanvas" class="rounded border border-[#E0E5EB] bg-white p-2 dark:bg-slate-900 dark:border-slate-700"></canvas>
         </div>
         <p class="text-[11px] font-mono text-[#64748B] break-all">{{ qrEvent.survey.surveyUrl }}</p>
         <div class="flex justify-center gap-2">

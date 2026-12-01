@@ -1,11 +1,12 @@
 <script setup lang="ts">
-import { ref, computed } from 'vue'
+import { ref, computed, watch } from 'vue'
 import { Lock, Search } from 'lucide-vue-next'
 import { useAuthStore } from '../../stores/authStore'
 import { formatRupiahId } from '../../data/eventsV2Mock'
 import CorpPageHeader from '../../components/corporate/CorpPageHeader.vue'
 import CorpKpiCard from '../../components/corporate/CorpKpiCard.vue'
 import CorpStatusBadge from '../../components/corporate/CorpStatusBadge.vue'
+import CorpPagination from '../../components/corporate/CorpPagination.vue'
 
 interface LeadItemV2 {
   id: string
@@ -28,6 +29,12 @@ interface LeadItemV2 {
 const authStore = useAuthStore()
 const search = ref('')
 const filterStatus = ref('')
+const currentPage = ref(1)
+const pageSize = ref(10)
+
+watch([search, filterStatus, pageSize], () => {
+  currentPage.value = 1
+})
 
 // Sesuai BRD 4.3 & 9.3: PII leads hanya terlihat oleh Staff Event area & Manager Marketing (atau super_admin)
 const canAccessPii = computed(() =>
@@ -56,6 +63,11 @@ const filteredLeads = computed(() => {
     }
     return true
   })
+})
+
+const paginatedLeads = computed(() => {
+  const start = (currentPage.value - 1) * pageSize.value
+  return filteredLeads.value.slice(start, start + pageSize.value)
 })
 
 const leadSummary = computed(() => {
@@ -131,7 +143,7 @@ function maskText(val: string): string {
             </tr>
           </thead>
           <tbody class="divide-y divide-[#E0E5EB] dark:divide-slate-800">
-            <tr v-for="l in filteredLeads" :key="l.id" class="hover:bg-[#F3F5F7]/70 dark:hover:bg-slate-800/40">
+            <tr v-for="l in paginatedLeads" :key="l.id" class="hover:bg-[#F3F5F7]/70 dark:hover:bg-slate-800/40">
               <td class="px-4 py-3">
                 <span class="font-mono font-semibold text-[#203B5B] dark:text-slate-200 block">{{ l.id }}</span>
                 <span class="text-[11px] text-[#64748B]">{{ l.eventCode }} · {{ l.branchName }}</span>
@@ -157,6 +169,12 @@ function maskText(val: string): string {
           </tbody>
         </table>
       </div>
+
+      <CorpPagination
+        v-model:current-page="currentPage"
+        v-model:page-size="pageSize"
+        :total-items="filteredLeads.length"
+      />
     </div>
   </div>
 </template>
