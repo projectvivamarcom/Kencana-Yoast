@@ -14,6 +14,17 @@ export const dashboardService = {
   async fetchAnalytics(period: string = '30d'): Promise<any> {
     const response = await laravelClient.get(`/dashboard/analytics?period=${period}`)
     return response.data
+  },
+
+  async fetchCookieConsents(params?: {
+    period?: string
+    status?: string
+    search?: string
+    page?: number
+    per_page?: number
+  }): Promise<any> {
+    const response = await laravelClient.get('/dashboard/cookie-consents', { params })
+    return response.data
   }
 }
 

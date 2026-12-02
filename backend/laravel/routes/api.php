@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Api\ArticleSurveyController;
 use App\Http\Controllers\Api\AuthController;
+use App\Http\Controllers\Api\CookieConsentController;
 use App\Http\Controllers\Api\DashboardController;
 use App\Http\Controllers\Api\VerificationController;
 use Illuminate\Http\Request;
@@ -83,6 +84,9 @@ Route::prefix('v1')->group(function () {
             'data'   => $result
         ]);
     });
+
+    // Public Cookie Consent Logger (Accept All / Reject All clicks)
+    Route::post('/public/cookie-consent', [CookieConsentController::class, 'store']);
 
     Route::post('/public/articles/{slug}/view', function (Request $request, $slug) {
         // 1. Bot & Crawler detection
@@ -222,6 +226,8 @@ Route::prefix('v1')->group(function () {
         Route::get('/dashboard/stats', [DashboardController::class, 'stats'])
             ->middleware('permission:dashboard.view');
         Route::get('/dashboard/analytics', [DashboardController::class, 'analytics'])
+            ->middleware('permission:dashboard.view');
+        Route::get('/dashboard/cookie-consents', [CookieConsentController::class, 'index'])
             ->middleware('permission:dashboard.view');
         Route::post('/dashboard/quick-draft', [DashboardController::class, 'quickDraft'])
             ->middleware('permission:articles.create');

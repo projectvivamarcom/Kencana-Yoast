@@ -588,9 +588,9 @@
   },
   "cookie_consent": {
     "title": "Kami Menggunakan Cookie",
-    "description": "Website ini menggunakan cookie untuk meningkatkan pengalaman browsing Anda, menganalisis trafik situs, dan menyajikan konten yang lebih relevan. Dengan mengklik \"Accept All Cookies\", Anda menyetujui penggunaan cookie kami.",
-    "accept_all": "Accept All Cookies",
-    "decline_all": "Decline All Cookies",
+    "description": "Situs web KENCANA menggunakan cookie untuk meningkatkan pengalaman menjelajahi situs, menganalisis penggunaan situs, dan mendukung aktivitas pemasaran kami. Dengan memilih \"Terima Semua Cookie\", Anda menyetujui penggunaan cookie sesuai Kebijakan Privasi kami.",
+    "accept_all": "Terima Semua",
+    "decline_all": "Tolak Semua",
     "footer_settings": "Cookie Settings"
   }
 }

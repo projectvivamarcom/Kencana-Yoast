@@ -12,6 +12,7 @@ use App\Models\Media;
 use App\Models\MicanChatSession;
 use App\Models\Product;
 use App\Models\User;
+use App\Services\CookieConsentService;
 use App\Services\GoogleAnalyticsService;
 use App\Services\VisitorTrackerService;
 use Illuminate\Http\JsonResponse;
@@ -397,7 +398,8 @@ class DashboardController extends Controller
     public function analytics(
         Request $request, 
         GoogleAnalyticsService $gaService,
-        VisitorTrackerService $trackerService
+        VisitorTrackerService $trackerService,
+        CookieConsentService $cookieConsentService
     ): JsonResponse {
         $period = $request->query('period', '30d');
         if (!in_array($period, ['1d', '7d', '14d', '30d', '1y', '365d'])) {
@@ -414,6 +416,8 @@ class DashboardController extends Controller
             $report['gtm_id'] = \App\Models\SeoSetting::getValue('google_tag_manager_id');
             $report['google_ads_id'] = \App\Models\SeoSetting::getValue('google_ads_id');
         }
+
+        $report['cookie_consent'] = $cookieConsentService->getAnalyticsSummary($period);
 
         return response()->json([
             'status' => 'success',

@@ -4,7 +4,27 @@ export type CookieConsentStatus = 'pending' | 'accepted' | 'declined'
 
 const CONSENT_STORAGE_KEY = 'kencana_cookie_consent'
 const CONSENT_ACCEPTED_VALUE = 'accepted'
+const VISITOR_ID_KEY = 'kencana_vid'
+const MEMBER_TOKEN_KEY = 'kencana_member_token'
 const TRACKING_COOKIE_NAMES = ['_fbp', '_fbc', '_ga', '_gid', '_gat', '_gcl_au']
+
+const getOrCreateVisitorId = (): string => {
+  if (!import.meta.client) return ''
+  try {
+    let id = localStorage.getItem(VISITOR_ID_KEY)
+    if (!id || id.length < 16) {
+      id = 'kv_' + 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, (c) => {
+        const r = (Math.random() * 16) | 0
+        const v = c === 'x' ? r : (r & 0x3) | 0x8
+        return v.toString(16)
+      })
+      localStorage.setItem(VISITOR_ID_KEY, id)
+    }
+    return id
+  } catch {
+    return 'kv_guest_' + Math.random().toString(36).substring(2, 12)
+  }
+}
 
 declare global {
   interface Window {
@@ -79,6 +99,9 @@ const syncThirdPartyConsent = (granted: boolean) => {
  *   so the banner reappears on subsequent page reloads or visits.
  */
 export const useCookieConsent = () => {
+  const config = useRuntimeConfig()
+  const apiBase = ((config.public?.apiBase as string) || '').replace(/\/$/, '')
+
   const consentCookie = useCookie<string | null>(CONSENT_STORAGE_KEY, {
     default: () => null,
     maxAge: 60 * 60 * 24 * 365,
@@ -91,6 +114,44 @@ export const useCookieConsent = () => {
   })
 
   const isBannerVisible = useState<boolean>('kencana_cookie_banner_visible', () => false)
+
+  const recordConsentChoice = (choice: 'accepted' | 'declined') => {
+    if (!import.meta.client || typeof window === 'undefined') return
+    try {
+      const deviceId = getOrCreateVisitorId()
+      let locale = 'id'
+      let memberToken: string | null = null
+      try {
+        const storedLocale = localStorage.getItem('kencana_locale')
+        if (storedLocale === 'en' || storedLocale === 'id') locale = storedLocale
+        memberToken = localStorage.getItem(MEMBER_TOKEN_KEY)
+      } catch {
+        // Ignore storage access errors
+      }
+
+      const headers: Record<string, string> = {
+        'Content-Type': 'application/json',
+        Accept: 'application/json'
+      }
+      if (memberToken) {
+        headers.Authorization = `Bearer ${memberToken}`
+      }
+
+      fetch(`${apiBase}/api/v1/public/cookie-consent`, {
+        method: 'POST',
+        headers,
+        body: JSON.stringify({
+          status: choice,
+          device_id: deviceId,
+          path: window.location.pathname || '/',
+          locale
+        }),
+        keepalive: true
+      }).catch(() => {})
+    } catch {
+      // Never block UI if consent logging fails
+    }
+  }
 
   const initConsent = () => {
     if (!import.meta.client) return
@@ -141,6 +202,7 @@ export const useCookieConsent = () => {
         // Ignore
       }
       syncThirdPartyConsent(true)
+      recordConsentChoice('accepted')
     }
   }
 
@@ -158,6 +220,7 @@ export const useCookieConsent = () => {
       }
       syncThirdPartyConsent(false)
       clearNonEssentialTrackingCookies()
+      recordConsentChoice('declined')
     }
   }
 

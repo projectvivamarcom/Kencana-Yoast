@@ -92,7 +92,7 @@ class VisitorTrackerService
     /**
      * Check if request is from a search engine or scraper bot.
      */
-    protected function isBot(string $userAgent): bool
+    public function isBot(string $userAgent): bool
     {
         if (empty($userAgent)) {
             return true;
@@ -105,7 +105,7 @@ class VisitorTrackerService
     /**
      * Detect device category: mobile, desktop, tablet.
      */
-    protected function detectDeviceCategory(string $userAgent): string
+    public function detectDeviceCategory(string $userAgent): string
     {
         if (preg_match('/ipad|tablet|(android(?!.*mobile))/i', $userAgent)) {
             return 'tablet';
@@ -119,7 +119,7 @@ class VisitorTrackerService
     /**
      * Detect browser name.
      */
-    protected function detectBrowser(string $userAgent): string
+    public function detectBrowser(string $userAgent): string
     {
         if (preg_match('/edg/i', $userAgent)) return 'Edge';
         if (preg_match('/chrome|crios/i', $userAgent)) return 'Chrome';
@@ -132,7 +132,7 @@ class VisitorTrackerService
     /**
      * Detect Operating System.
      */
-    protected function detectOs(string $userAgent): string
+    public function detectOs(string $userAgent): string
     {
         if (preg_match('/android/i', $userAgent)) return 'Android';
         if (preg_match('/iphone|ipad|ipod/i', $userAgent)) return 'iOS';
