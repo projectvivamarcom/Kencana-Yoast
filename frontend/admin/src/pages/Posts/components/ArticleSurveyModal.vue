@@ -190,7 +190,7 @@ const formatDateTime = (iso?: string) => {
                     <td class="px-3 py-2 text-slate-700 dark:text-slate-200">{{ resp.reading_purpose || '—' }}</td>
                     <td class="px-3 py-2 text-emerald-700 dark:text-emerald-300 font-medium whitespace-nowrap">{{ resp.article_relevance || '—' }}</td>
                     <td class="px-3 py-2 text-slate-800 dark:text-slate-100 font-medium">{{ resp.selected_option }}</td>
-                    <td class="px-3 py-2 text-slate-600 dark:text-slate-300">{{ resp.suggestion || '—' }}</td>
+                    <td class="px-3 py-2 text-slate-600 dark:text-slate-300 min-w-[220px] max-w-md whitespace-pre-wrap break-words leading-relaxed">{{ resp.suggestion || '—' }}</td>
                     <td class="px-3 py-2 text-right text-slate-500 dark:text-slate-400 whitespace-nowrap">{{ formatDateTime(resp.submitted_at) }}</td>
                   </tr>
                 </tbody>

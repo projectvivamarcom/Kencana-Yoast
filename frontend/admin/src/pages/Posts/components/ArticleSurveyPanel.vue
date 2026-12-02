@@ -12,18 +12,26 @@ import {
   BarChart3,
   FileText,
   Target,
-  CheckCircle2
+  CheckCircle2,
+  Eye,
+  ChevronDown,
+  ChevronUp,
+  Copy,
+  Check
 } from 'lucide-vue-next'
 import {
   articleSurveyService,
+  type ArticleSurveyResponseItem,
   type ArticleSurveyStatsResponse
 } from '../services/articleSurvey.service'
+import { exportArticleSurveyToExcel } from '../utils/articleSurveyExport'
 
 const emit = defineEmits<{
   (e: 'loaded', total: number): void
 }>()
 
 const isLoading = ref(false)
+const isExporting = ref(false)
 const stats = ref<ArticleSurveyStatsResponse | null>(null)
 const search = ref('')
 const selectedOption = ref('all')
@@ -33,6 +41,9 @@ const selectedArticleSlug = ref('')
 const selectedArticleTitle = ref('')
 const currentPage = ref(1)
 const perPage = ref(15)
+const expandedSuggestionIds = ref<Record<number, boolean>>({})
+const detailModalResponse = ref<ArticleSurveyResponseItem | null>(null)
+const copiedSuggestion = ref(false)
 
 const fetchStats = async () => {
   isLoading.value = true
@@ -139,38 +150,98 @@ const formatDateTime = (iso?: string) => {
   }
 }
 
-const exportCsv = () => {
-  if (!stats.value?.responses?.length) return
-  const headers = [
-    'ID',
-    'Judul Artikel',
-    'Slug',
-    '1. Tujuan Membaca',
-    '2. Relevansi Artikel',
-    '3. Informasi yang Diinginkan',
-    '4. Saran & Topik Berikutnya',
-    'Waktu Masuk'
-  ]
-  const escape = (val: string | number | null | undefined) =>
-    `"${String(val ?? '').replace(/"/g, '""')}"`
-  const rows = stats.value.responses.map((r) => [
-    escape(r.id),
-    escape(r.article_title),
-    escape(r.article_slug),
-    escape(r.reading_purpose || '-'),
-    escape(r.article_relevance || '-'),
-    escape(r.selected_option),
-    escape(r.suggestion || '-'),
-    escape(formatDateTime(r.submitted_at))
-  ])
-  const csv = [headers.map(escape).join(','), ...rows.map((r) => r.join(','))].join('\n')
-  const blob = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8;' })
-  const url = URL.createObjectURL(blob)
-  const link = document.createElement('a')
-  link.href = url
-  link.download = `kuisioner-artikel-kencana-${new Date().toISOString().slice(0, 10)}.csv`
-  link.click()
-  URL.revokeObjectURL(url)
+const isLongSuggestion = (text?: string | null): boolean => {
+  if (!text) return false
+  return text.length > 90 || text.includes('\n')
+}
+
+const toggleSuggestion = (id: number) => {
+  expandedSuggestionIds.value[id] = !expandedSuggestionIds.value[id]
+}
+
+const openDetailModal = (row: ArticleSurveyResponseItem) => {
+  detailModalResponse.value = row
+  copiedSuggestion.value = false
+}
+
+const closeDetailModal = () => {
+  detailModalResponse.value = null
+  copiedSuggestion.value = false
+}
+
+const copySuggestionText = async (text?: string | null) => {
+  if (!text || typeof navigator === 'undefined' || !navigator.clipboard) return
+  try {
+    await navigator.clipboard.writeText(text)
+    copiedSuggestion.value = true
+    setTimeout(() => {
+      copiedSuggestion.value = false
+    }, 2000)
+  } catch (err) {
+    console.error('Failed to copy feedback text:', err)
+  }
+}
+
+const fetchAllFilteredResponses = async (): Promise<ArticleSurveyResponseItem[]> => {
+  if (!stats.value) return []
+  if (
+    stats.value.pagination &&
+    stats.value.pagination.last_page <= 1 &&
+    stats.value.responses.length >= stats.value.pagination.total
+  ) {
+    return stats.value.responses
+  }
+
+  const baseParams = {
+    search: search.value.trim() || undefined,
+    option: selectedOption.value !== 'all' ? selectedOption.value : undefined,
+    reading_purpose: selectedPurpose.value !== 'all' ? selectedPurpose.value : undefined,
+    article_relevance: selectedRelevance.value !== 'all' ? selectedRelevance.value : undefined,
+    article_slug: selectedArticleSlug.value || undefined,
+    per_page: 100
+  }
+
+  const allItems: ArticleSurveyResponseItem[] = []
+  let page = 1
+  let lastPage = 1
+
+  do {
+    const pageData = await articleSurveyService.getSurveyStats({
+      ...baseParams,
+      page
+    })
+    allItems.push(...pageData.responses)
+    lastPage = pageData.pagination?.last_page || 1
+    page += 1
+  } while (page <= lastPage)
+
+  return allItems
+}
+
+const exportExcel = async () => {
+  if (!stats.value || isExporting.value) return
+  isExporting.value = true
+  try {
+    const allResponses = await fetchAllFilteredResponses()
+    if (!allResponses.length) return
+
+    await exportArticleSurveyToExcel({
+      stats: stats.value,
+      responses: allResponses,
+      activeFilters: {
+        search: search.value,
+        articleTitle: selectedArticleTitle.value,
+        articleSlug: selectedArticleSlug.value,
+        purpose: selectedPurpose.value,
+        relevance: selectedRelevance.value,
+        option: selectedOption.value
+      }
+    })
+  } catch (err) {
+    console.error('Failed to export article survey Excel:', err)
+  } finally {
+    isExporting.value = false
+  }
 }
 </script>
 
@@ -214,12 +285,13 @@ const exportCsv = () => {
 
           <button
             type="button"
-            @click="exportCsv"
-            :disabled="!stats?.responses?.length"
+            @click="exportExcel"
+            :disabled="!stats?.responses?.length || isExporting"
             class="px-3 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-medium flex items-center gap-1.5 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
+            title="Export hasil kuisioner ke Excel (.xlsx)"
           >
-            <Download class="w-3.5 h-3.5" />
-            <span>Export CSV</span>
+            <Download class="w-3.5 h-3.5" :class="{ 'animate-bounce': isExporting }" />
+            <span>{{ isExporting ? 'Menyiapkan Excel...' : 'Export Excel (.xlsx)' }}</span>
           </button>
         </div>
       </div>
@@ -484,15 +556,50 @@ const exportCsv = () => {
                   {{ row.selected_option }}
                 </span>
               </td>
-              <td class="px-4 py-3 text-slate-600 dark:text-slate-300 max-w-xs">
-                <p v-if="row.suggestion" class="line-clamp-3 leading-relaxed">{{ row.suggestion }}</p>
+              <td class="px-4 py-3 text-slate-600 dark:text-slate-300 min-w-[240px] max-w-sm">
+                <template v-if="row.suggestion">
+                  <p
+                    class="leading-relaxed whitespace-pre-wrap break-words"
+                    :class="expandedSuggestionIds[row.id] ? '' : 'line-clamp-3'"
+                  >
+                    {{ row.suggestion }}
+                  </p>
+                  <div v-if="isLongSuggestion(row.suggestion)" class="mt-1.5 flex items-center gap-3">
+                    <button
+                      type="button"
+                      @click="toggleSuggestion(row.id)"
+                      class="text-[#2271b1] dark:text-sky-400 hover:underline font-medium text-[11px] inline-flex items-center gap-0.5 cursor-pointer"
+                    >
+                      <span>{{ expandedSuggestionIds[row.id] ? 'Tutup' : 'Baca selengkapnya' }}</span>
+                      <ChevronUp v-if="expandedSuggestionIds[row.id]" class="w-3 h-3" />
+                      <ChevronDown v-else class="w-3 h-3" />
+                    </button>
+                    <button
+                      type="button"
+                      @click="openDetailModal(row)"
+                      class="text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200 hover:underline font-medium text-[11px] inline-flex items-center gap-1 cursor-pointer"
+                    >
+                      <Eye class="w-3 h-3" />
+                      <span>Lihat di Modal</span>
+                    </button>
+                  </div>
+                </template>
                 <span v-else class="text-slate-400 italic">—</span>
               </td>
               <td class="px-4 py-3 text-slate-500 dark:text-slate-400 whitespace-nowrap">
                 {{ formatDateTime(row.submitted_at) }}
               </td>
               <td class="px-4 py-3 text-right whitespace-nowrap">
-                <div class="inline-flex items-center gap-2">
+                <div class="inline-flex items-center gap-2.5">
+                  <button
+                    type="button"
+                    @click="openDetailModal(row)"
+                    class="text-slate-600 dark:text-slate-300 hover:text-[#E3000F] dark:hover:text-rose-400 font-medium inline-flex items-center gap-1 cursor-pointer"
+                    title="Lihat detail jawaban lengkap"
+                  >
+                    <Eye class="w-3.5 h-3.5" />
+                    <span>Detail</span>
+                  </button>
                   <router-link
                     v-if="row.article_id"
                     :to="`/posts/edit/${row.article_id}`"
@@ -545,6 +652,133 @@ const exportCsv = () => {
           >
             <ChevronRight class="w-3.5 h-3.5" />
           </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Detail Jawaban Lengkap Modal -->
+    <div
+      v-if="detailModalResponse"
+      class="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-xs p-4"
+      @click.self="closeDetailModal"
+    >
+      <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl shadow-2xl w-full max-w-2xl max-h-[85vh] flex flex-col overflow-hidden">
+        <!-- Modal Header -->
+        <div class="px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex items-start justify-between gap-3">
+          <div class="flex items-start gap-3 min-w-0">
+            <div class="w-9 h-9 rounded-lg bg-rose-50 dark:bg-rose-950/40 border border-rose-200/80 dark:border-rose-800/60 text-[#E3000F] flex items-center justify-center shrink-0">
+              <ClipboardList class="w-5 h-5" />
+            </div>
+            <div class="min-w-0">
+              <span class="text-[11px] font-semibold uppercase tracking-wider text-[#E3000F]">
+                Detail Jawaban Kuisioner #{{ detailModalResponse.id }}
+              </span>
+              <h3 class="text-sm font-semibold text-slate-900 dark:text-white mt-0.5 break-words">
+                {{ detailModalResponse.article_title }}
+              </h3>
+              <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">
+                Dikirim pada {{ formatDateTime(detailModalResponse.submitted_at) }}
+              </p>
+            </div>
+          </div>
+          <button
+            type="button"
+            @click="closeDetailModal"
+            class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer"
+          >
+            <X class="w-4 h-4" />
+          </button>
+        </div>
+
+        <!-- Modal Body -->
+        <div class="p-5 overflow-y-auto space-y-4 text-xs">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="p-3 rounded-lg bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/80">
+              <span class="block text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-1">
+                1. Tujuan Membaca
+              </span>
+              <p class="text-slate-800 dark:text-slate-100 font-medium leading-relaxed">
+                {{ detailModalResponse.reading_purpose || '—' }}
+              </p>
+            </div>
+
+            <div class="p-3 rounded-lg bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/80">
+              <span class="block text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-1">
+                2. Relevansi Artikel
+              </span>
+              <span
+                v-if="detailModalResponse.article_relevance"
+                class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/60"
+              >
+                {{ detailModalResponse.article_relevance }}
+              </span>
+              <span v-else class="text-slate-400">—</span>
+            </div>
+          </div>
+
+          <div class="p-3 rounded-lg bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/80">
+            <span class="block text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-1.5">
+              3. {{ stats?.question || 'Informasi yang Diinginkan' }}
+            </span>
+            <span class="inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-semibold bg-rose-50 dark:bg-rose-950/40 text-[#E3000F] border border-rose-200/80 dark:border-rose-800/60">
+              {{ detailModalResponse.selected_option }}
+            </span>
+          </div>
+
+          <div class="p-3.5 rounded-lg bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/80">
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">
+                4. {{ stats?.questions?.q4 || 'Saran / Topik Artikel Berikutnya' }}
+              </span>
+              <button
+                v-if="detailModalResponse.suggestion"
+                type="button"
+                @click="copySuggestionText(detailModalResponse.suggestion)"
+                class="inline-flex items-center gap-1 px-2 py-1 rounded border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-[11px] font-medium text-slate-600 dark:text-slate-300 cursor-pointer"
+              >
+                <Check v-if="copiedSuggestion" class="w-3 h-3 text-emerald-600" />
+                <Copy v-else class="w-3 h-3" />
+                <span>{{ copiedSuggestion ? 'Tersalin' : 'Salin Teks' }}</span>
+              </button>
+            </div>
+            <p
+              v-if="detailModalResponse.suggestion"
+              class="text-sm text-slate-800 dark:text-slate-100 leading-relaxed whitespace-pre-wrap break-words bg-white dark:bg-slate-900 p-3 rounded-md border border-slate-200/80 dark:border-slate-700"
+            >
+              {{ detailModalResponse.suggestion }}
+            </p>
+            <p v-else class="text-slate-400 italic">Tidak ada saran / masukan tertulis.</p>
+          </div>
+        </div>
+
+        <!-- Modal Footer -->
+        <div class="px-5 py-3 bg-slate-50 dark:bg-slate-800/60 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between gap-3 text-xs">
+          <span class="text-[11px] text-slate-400 truncate">Slug: {{ detailModalResponse.article_slug }}</span>
+          <div class="flex items-center gap-2 shrink-0">
+            <router-link
+              v-if="detailModalResponse.article_id"
+              :to="`/posts/edit/${detailModalResponse.article_id}`"
+              class="px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-[#2271b1] hover:bg-slate-50 font-medium"
+            >
+              Edit Artikel
+            </router-link>
+            <a
+              :href="getArticleUrl(detailModalResponse.article_slug)"
+              target="_blank"
+              rel="noopener"
+              class="px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-50 inline-flex items-center gap-1 font-medium"
+            >
+              <span>Buka Artikel</span>
+              <ExternalLink class="w-3 h-3" />
+            </a>
+            <button
+              type="button"
+              @click="closeDetailModal"
+              class="px-3 py-1.5 rounded-lg bg-slate-900 dark:bg-slate-700 text-white hover:bg-slate-800 font-medium cursor-pointer"
+            >
+              Tutup
+            </button>
+          </div>
         </div>
       </div>
     </div>
