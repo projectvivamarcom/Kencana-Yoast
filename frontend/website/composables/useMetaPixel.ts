@@ -1,6 +1,89 @@
-import { isCookieTrackingAllowed } from '~/composables/useCookieConsent'
+import { getOrCreateVisitorId, isCookieTrackingAllowed } from '~/composables/useCookieConsent'
 
 export const META_PIXEL_ID = '623854014991132'
+
+const UTM_SESSION_KEY = 'kencana_utm_ctx'
+
+const readUtmContext = (): {
+  utm_source?: string
+  utm_medium?: string
+  utm_campaign?: string
+  query_string?: string
+} => {
+  if (!import.meta.client || typeof window === 'undefined') return {}
+  try {
+    const search = window.location.search || ''
+    const params = new URLSearchParams(search)
+    const utmSource = params.get('utm_source')?.trim() || ''
+    const utmMedium = params.get('utm_medium')?.trim() || ''
+    const utmCampaign = params.get('utm_campaign')?.trim() || ''
+
+    if (utmSource || utmMedium || utmCampaign || params.has('fbclid') || params.has('gclid')) {
+      const ctx = {
+        utm_source: utmSource || undefined,
+        utm_medium: utmMedium || undefined,
+        utm_campaign: utmCampaign || undefined,
+        query_string: search.slice(0, 500)
+      }
+      try {
+        sessionStorage.setItem(UTM_SESSION_KEY, JSON.stringify(ctx))
+      } catch {
+        // Ignore storage errors
+      }
+      return ctx
+    }
+
+    try {
+      const saved = sessionStorage.getItem(UTM_SESSION_KEY)
+      if (saved) return JSON.parse(saved)
+    } catch {
+      // Ignore
+    }
+    return { query_string: search.slice(0, 500) }
+  } catch {
+    return {}
+  }
+}
+
+const mirrorPixelEventToBackend = (eventName: string, params?: Record<string, any>) => {
+  if (!import.meta.client || typeof window === 'undefined') return
+  if (!['PageView', 'ViewContent', 'Lead', 'Contact', 'Search', 'InitiateCheckout'].includes(eventName)) return
+
+  try {
+    const deviceId = getOrCreateVisitorId()
+    const utm = readUtmContext()
+    const headers: Record<string, string> = {
+      'Content-Type': 'application/json',
+      Accept: 'application/json'
+    }
+    try {
+      const memberToken = localStorage.getItem('kencana_member_token')
+      if (memberToken) {
+        headers.Authorization = `Bearer ${memberToken}`
+      }
+    } catch {
+      // Ignore storage errors
+    }
+
+    fetch('/api/v1/public/pixel-event', {
+      method: 'POST',
+      headers,
+      body: JSON.stringify({
+        event_name: eventName,
+        content_name: params?.content_name || undefined,
+        content_category: params?.content_category || undefined,
+        content_id: Array.isArray(params?.content_ids) ? params.content_ids[0] : params?.content_id,
+        path: window.location.pathname || '/',
+        referrer: document.referrer || '',
+        device_id: deviceId,
+        ...utm
+      }),
+      keepalive: true
+    }).catch(() => {})
+  } catch {
+    // Never fail UI on tracking mirror error
+  }
+}
 
 declare global {
   interface Window {
@@ -46,13 +129,14 @@ const shouldSkipDuplicateBurst = (key: string, cooldownMs: number): boolean => {
 export const trackPixelEvent = (eventName: string, params?: Record<string, any>) => {
   if (!import.meta.client || typeof window === 'undefined' || !isCookieTrackingAllowed()) return
   const fbq = window.fbq
-  if (typeof fbq !== 'function') return
-
-  if (params && Object.keys(params).length > 0) {
-    fbq('track', eventName, params)
-  } else {
-    fbq('track', eventName)
+  if (typeof fbq === 'function') {
+    if (params && Object.keys(params).length > 0) {
+      fbq('track', eventName, params)
+    } else {
+      fbq('track', eventName)
+    }
   }
+  mirrorPixelEventToBackend(eventName, params)
 }
 
 /**

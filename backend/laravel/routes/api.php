@@ -4,6 +4,7 @@ use App\Http\Controllers\Api\ArticleSurveyController;
 use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\CookieConsentController;
 use App\Http\Controllers\Api\DashboardController;
+use App\Http\Controllers\Api\MarketingHubController;
 use App\Http\Controllers\Api\VerificationController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
@@ -87,6 +88,10 @@ Route::prefix('v1')->group(function () {
 
     // Public Cookie Consent Logger (Accept All / Reject All clicks)
     Route::post('/public/cookie-consent', [CookieConsentController::class, 'store']);
+
+    // Public Pixel Event Mirror (PageView, ViewContent, Lead, Contact)
+    Route::post('/public/pixel-event', [MarketingHubController::class, 'storePixelEvent'])
+        ->middleware('throttle:120,1');
 
     Route::post('/public/articles/{slug}/view', function (Request $request, $slug) {
         // 1. Bot & Crawler detection
@@ -186,7 +191,13 @@ Route::prefix('v1')->group(function () {
     Route::post('/public/mican-chat/sync', [\App\Http\Controllers\Api\MicanChatController::class, 'publicSync'])
         ->middleware('throttle:60,1');
     Route::get('/public/seo-settings', function () {
-        $settings = \App\Models\SeoSetting::all()->pluck('value', 'key');
+        $settings = \App\Models\SeoSetting::whereNotIn('key', [
+            'ga_service_account_json',
+            'meta_access_token',
+            'ga_property_id',
+            'meta_ad_account_id',
+            'gsc_site_url',
+        ])->pluck('value', 'key');
         return response()->json([
             'status' => 'success',
             'data' => $settings
@@ -231,6 +242,14 @@ Route::prefix('v1')->group(function () {
             ->middleware('permission:dashboard.view');
         Route::post('/dashboard/quick-draft', [DashboardController::class, 'quickDraft'])
             ->middleware('permission:articles.create');
+
+        // Marketing & Analytics Hub (GA4, Search Console, Meta Pixel & Ads, Cookie Audience)
+        Route::get('/marketing-hub/overview', [MarketingHubController::class, 'overview'])
+            ->middleware('permission:dashboard.view');
+        Route::get('/marketing-hub/settings', [MarketingHubController::class, 'getSettings'])
+            ->middleware('permission:dashboard.view');
+        Route::put('/marketing-hub/settings', [MarketingHubController::class, 'updateSettings'])
+            ->middleware('permission:settings.view');
 
         // Products Endpoints
         Route::get('/products', [VerificationController::class, 'getProducts'])
@@ -375,7 +394,10 @@ Route::prefix('v1')->group(function () {
 
         // SEO Global Settings
         Route::get('/seo-settings', function () {
-            $settings = \App\Models\SeoSetting::all()->map(function ($s) {
+            $settings = \App\Models\SeoSetting::whereNotIn('key', [
+                'ga_service_account_json',
+                'meta_access_token',
+            ])->get()->map(function ($s) {
                 return [
                     'key'         => $s->key,
                     'value'       => $s->value,

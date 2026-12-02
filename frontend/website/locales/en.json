@@ -329,7 +329,14 @@
     "cat_atap_spandek": "Roofing & Spandek",
     "cat_floor_deck": "Floor Deck",
     "cat_dekoratif": "Decorative",
-    "cat_pendukung": "Supporting Accessories"
+    "cat_pendukung": "Supporting Accessories",
+    "search_placeholder": "Search products or catalog pages...",
+    "search_short_placeholder": "Search catalog...",
+    "search_results_count": "{count} matching pages found",
+    "search_no_results": "No pages matching \"{query}\"",
+    "search_popular": "Popular Searches:",
+    "search_clear": "Clear search",
+    "search_open_list": "View results list"
   },
   "company": {
     "title": "Company Profile",

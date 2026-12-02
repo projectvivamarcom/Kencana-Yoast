@@ -36,7 +36,7 @@
         </button>
 
         <!-- Brand Title -->
-        <div class="hidden xl:flex items-center space-x-2 pl-2 border-l border-slate-800">
+        <div class="hidden 2xl:flex items-center space-x-2 pl-2 border-l border-slate-800">
           <span class="w-2 h-2 rounded-full bg-red-600 animate-pulse"></span>
           <span class="text-xs font-bold text-white tracking-wide">{{ t('catalog.official_title') }}</span>
           <span class="text-[10px] text-slate-400 font-medium">{{ t('catalog.sni_badge') }}</span>
@@ -47,6 +47,18 @@
       <div class="sm:hidden flex-1 min-w-0 text-center">
         <span class="block truncate text-sm font-bold text-white">{{ locale === 'en' ? 'KENCANA Catalog' : 'Katalog KENCANA' }}</span>
       </div>
+
+      <!-- Mobile Search Toggle Button -->
+      <button
+        type="button"
+        @click="toggleMobileSearch"
+        class="sm:hidden p-2 rounded-xl transition-colors cursor-pointer"
+        :class="isMobileSearchOpen || searchQuery.trim() ? 'bg-red-600/20 text-red-400 border border-red-500/30' : 'text-slate-300 hover:text-white hover:bg-slate-800'"
+        :title="t('catalog.search_short_placeholder')"
+        :aria-label="t('catalog.search_short_placeholder')"
+      >
+        <Search class="w-4 h-4" />
+      </button>
 
       <!-- Center (Tablet & Desktop): Page Navigation & Zoom & View Mode Controls -->
       <div class="hidden sm:flex items-center space-x-1.5 sm:space-x-3">
@@ -154,8 +166,137 @@
         </button>
       </div>
 
-      <!-- Right: Language Switcher, Sound, Fullscreen, Download & Share -->
+      <!-- Right: Search Bar (Desktop/Tablet), Language Switcher, Sound, Fullscreen, Download & Share -->
       <div class="flex items-center space-x-0.5 sm:space-x-2 shrink-0">
+        <!-- Desktop & Tablet Catalog Search -->
+        <div ref="searchBoxRef" class="hidden sm:block relative mr-1">
+          <div class="flex items-center bg-slate-950/90 border rounded-xl px-2.5 py-1.5 transition-colors w-44 md:w-56 xl:w-64"
+            :class="isSearchDropdownOpen ? 'border-red-500/70 ring-1 ring-red-500/30' : 'border-slate-800 hover:border-slate-700'"
+          >
+            <Search class="w-3.5 h-3.5 text-slate-400 shrink-0 mr-2" />
+            <input
+              ref="searchInputRef"
+              v-model="searchQuery"
+              type="text"
+              :placeholder="t('catalog.search_short_placeholder')"
+              :aria-label="t('catalog.search_placeholder')"
+              @focus="openSearchDropdown"
+              @keydown="handleSearchKeyDown"
+              class="w-full bg-transparent text-xs text-white placeholder-slate-500 focus:outline-none select-text"
+            />
+            <button
+              v-if="searchQuery"
+              type="button"
+              @click="handleClearSearch"
+              class="p-0.5 text-slate-400 hover:text-white cursor-pointer ml-1"
+              :title="t('catalog.search_clear')"
+              :aria-label="t('catalog.search_clear')"
+            >
+              <X class="w-3.5 h-3.5" />
+            </button>
+            <kbd
+              v-else
+              class="hidden xl:inline-flex items-center px-1.5 py-0.5 text-[10px] font-mono text-slate-500 bg-slate-900 border border-slate-800 rounded ml-1 shrink-0"
+            >
+              Ctrl+K
+            </kbd>
+          </div>
+
+          <!-- Search Results Dropdown -->
+          <Transition name="fade">
+            <div
+              v-if="isSearchDropdownOpen"
+              class="absolute right-0 mt-2 w-[min(25rem,90vw)] bg-slate-900/98 backdrop-blur-xl border border-slate-700/80 rounded-2xl shadow-2xl overflow-hidden z-50"
+            >
+              <!-- Empty query: Popular tags -->
+              <div v-if="!searchQuery.trim()" class="p-3.5 space-y-2.5">
+                <p class="text-[11px] font-semibold text-slate-400">{{ t('catalog.search_popular') }}</p>
+                <div class="flex flex-wrap gap-1.5">
+                  <button
+                    v-for="tag in popularTags"
+                    :key="tag"
+                    type="button"
+                    @click="applyQuickTag(tag)"
+                    class="px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-800 hover:bg-red-600/20 text-slate-200 hover:text-red-300 border border-slate-700 hover:border-red-500/40 transition-colors cursor-pointer"
+                  >
+                    {{ tag }}
+                  </button>
+                </div>
+              </div>
+
+              <!-- Results Found -->
+              <div v-else-if="searchResults.length > 0" class="flex flex-col max-h-[68dvh]">
+                <div class="px-3.5 py-2 border-b border-slate-800 bg-slate-950/60 flex items-center justify-between text-[11px] text-slate-400 shrink-0">
+                  <span class="font-semibold text-slate-300">
+                    {{ t('catalog.search_results_count', { count: searchResults.length }) }}
+                  </span>
+                  <span class="hidden md:inline text-slate-500">↑↓ • Enter</span>
+                </div>
+                <div class="overflow-y-auto overscroll-contain divide-y divide-slate-800/60 p-1.5">
+                  <button
+                    v-for="(item, idx) in searchResults"
+                    :key="`desktop-res-${item.page}`"
+                    type="button"
+                    @click="selectSearchResult(item, idx)"
+                    @mouseenter="highlightedResultIndex = idx"
+                    class="w-full text-left p-2 rounded-xl flex items-start gap-3 transition-colors cursor-pointer"
+                    :class="idx === highlightedResultIndex ? 'bg-red-600/15 ring-1 ring-red-500/40' : 'hover:bg-slate-800/70'"
+                  >
+                    <div class="w-11 h-15 shrink-0 rounded-md overflow-hidden border border-slate-700 bg-white">
+                      <img
+                        :src="getPageUrl(item.page)"
+                        :alt="item.title"
+                        class="w-full h-full object-cover"
+                        loading="lazy"
+                      />
+                    </div>
+                    <div class="flex-1 min-w-0">
+                      <div class="flex items-center justify-between gap-2">
+                        <span class="text-xs font-bold text-white truncate">
+                          <template v-for="(seg, sIdx) in highlightSegments(item.title, searchQuery)" :key="sIdx">
+                            <mark v-if="seg.match" class="bg-red-500/30 text-red-200 rounded px-0.5">{{ seg.text }}</mark>
+                            <template v-else>{{ seg.text }}</template>
+                          </template>
+                        </span>
+                        <span class="px-1.5 py-0.5 rounded text-[10px] font-mono font-bold bg-red-600/20 text-red-400 border border-red-500/30 shrink-0">
+                          {{ locale === 'en' ? 'p.' : 'Hal.' }} {{ item.page }}
+                        </span>
+                      </div>
+                      <span class="inline-block text-[10px] font-medium text-slate-400 mt-0.5">
+                        {{ item.category }}
+                      </span>
+                      <p v-if="item.snippet" class="text-[11px] text-slate-400 line-clamp-2 mt-1 leading-relaxed">
+                        <template v-for="(seg, sIdx) in highlightSegments(item.snippet, searchQuery)" :key="sIdx">
+                          <mark v-if="seg.match" class="bg-amber-400/25 text-amber-200 rounded px-0.5">{{ seg.text }}</mark>
+                          <template v-else>{{ seg.text }}</template>
+                        </template>
+                      </p>
+                    </div>
+                  </button>
+                </div>
+              </div>
+
+              <!-- No Results -->
+              <div v-else class="p-4 text-center space-y-3">
+                <p class="text-xs text-slate-300 font-medium">
+                  {{ t('catalog.search_no_results', { query: searchQuery.trim() }) }}
+                </p>
+                <div class="flex flex-wrap justify-center gap-1.5">
+                  <button
+                    v-for="tag in popularTags"
+                    :key="`empty-${tag}`"
+                    type="button"
+                    @click="applyQuickTag(tag)"
+                    class="px-2.5 py-1 rounded-lg text-[11px] font-medium bg-slate-800 hover:bg-red-600/20 text-slate-300 hover:text-red-300 border border-slate-700 transition-colors cursor-pointer"
+                  >
+                    {{ tag }}
+                  </button>
+                </div>
+              </div>
+            </div>
+          </Transition>
+        </div>
+
         <!-- Minimalist Language Switcher in Catalog -->
         <LanguageSwitcher :is-transparent="true" class="mr-1 sm:mr-2" />
 
@@ -207,6 +348,95 @@
         </a>
       </div>
     </header>
+
+    <!-- MOBILE SEARCH DRAWER (Shown below header on < sm when toggled) -->
+    <Transition name="fade">
+      <div
+        v-if="isMobileSearchOpen"
+        class="sm:hidden bg-slate-900/98 backdrop-blur-xl border-b border-slate-800 px-3 py-2.5 z-30 shrink-0 space-y-2 shadow-xl"
+      >
+        <div class="flex items-center gap-2">
+          <div class="flex-1 flex items-center bg-slate-950 border border-slate-700 focus-within:border-red-500/70 rounded-xl px-3 py-2">
+            <Search class="w-4 h-4 text-slate-400 shrink-0 mr-2" />
+            <input
+              ref="mobileSearchInputRef"
+              v-model="searchQuery"
+              type="text"
+              :placeholder="t('catalog.search_placeholder')"
+              :aria-label="t('catalog.search_placeholder')"
+              @keydown="handleSearchKeyDown"
+              class="w-full bg-transparent text-xs text-white placeholder-slate-500 focus:outline-none select-text"
+            />
+            <button
+              v-if="searchQuery"
+              type="button"
+              @click="handleClearSearch"
+              class="p-0.5 text-slate-400 hover:text-white ml-1 cursor-pointer"
+              :aria-label="t('catalog.search_clear')"
+            >
+              <X class="w-4 h-4" />
+            </button>
+          </div>
+          <button
+            type="button"
+            @click="isMobileSearchOpen = false"
+            class="px-2.5 py-2 text-xs font-medium text-slate-400 hover:text-white cursor-pointer"
+          >
+            {{ locale === 'en' ? 'Close' : 'Tutup' }}
+          </button>
+        </div>
+
+        <!-- Mobile Popular Tags -->
+        <div v-if="!searchQuery.trim()" class="flex items-center gap-1.5 overflow-x-auto pb-0.5">
+          <span class="text-[10px] text-slate-400 shrink-0">{{ t('catalog.search_popular') }}</span>
+          <button
+            v-for="tag in popularTags"
+            :key="`mob-tag-${tag}`"
+            type="button"
+            @click="applyQuickTag(tag)"
+            class="px-2 py-1 rounded-lg text-[11px] font-medium bg-slate-800 text-slate-200 border border-slate-700 shrink-0 cursor-pointer"
+          >
+            {{ tag }}
+          </button>
+        </div>
+
+        <!-- Mobile Search Results List -->
+        <div v-else-if="searchResults.length > 0" class="max-h-56 overflow-y-auto overscroll-contain space-y-1 pt-0.5">
+          <div class="text-[10px] font-semibold text-slate-400 px-1 pb-1">
+            {{ t('catalog.search_results_count', { count: searchResults.length }) }}
+          </div>
+          <button
+            v-for="(item, idx) in searchResults"
+            :key="`mob-res-${item.page}`"
+            type="button"
+            @click="selectSearchResult(item, idx)"
+            class="w-full text-left p-2 rounded-xl flex items-center gap-2.5 transition-colors cursor-pointer"
+            :class="idx === activeMatchIndex ? 'bg-red-600/20 border border-red-500/40' : 'bg-slate-950/70 border border-slate-800'"
+          >
+            <img
+              :src="getPageUrl(item.page)"
+              :alt="item.title"
+              class="w-9 h-12 object-cover rounded border border-slate-700 shrink-0 bg-white"
+              loading="lazy"
+            />
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-bold text-white truncate">{{ item.title }}</span>
+                <span class="px-1.5 py-0.5 rounded text-[10px] font-mono font-bold bg-red-600/20 text-red-400 shrink-0">
+                  {{ locale === 'en' ? 'p.' : 'Hal.' }} {{ item.page }}
+                </span>
+              </div>
+              <p v-if="item.snippet" class="text-[11px] text-slate-400 truncate mt-0.5">{{ item.snippet }}</p>
+            </div>
+          </button>
+        </div>
+
+        <!-- Mobile No Results -->
+        <div v-else class="py-2 text-center text-xs text-slate-400">
+          {{ t('catalog.search_no_results', { query: searchQuery.trim() }) }}
+        </div>
+      </div>
+    </Transition>
 
     <!-- MAIN VIEWER LAYOUT BODY -->
     <div class="flex-1 min-h-0 flex relative overflow-hidden bg-slate-950">
@@ -321,6 +551,63 @@
         @touchstart.passive="onTouchStart"
         @touchend.passive="onTouchEnd"
       >
+        <!-- ACTIVE SEARCH MATCH STEPPER PILL -->
+        <Transition name="fade">
+          <div
+            v-if="searchQuery.trim() && searchResults.length > 0 && !isSearchDropdownOpen && !isMobileSearchOpen"
+            class="mx-auto mb-2 sm:mb-3 z-20 flex items-center gap-1.5 sm:gap-2 px-3 py-1.5 rounded-full bg-slate-900/95 backdrop-blur-md border border-slate-700/80 shadow-xl text-xs shrink-0"
+          >
+            <Search class="w-3.5 h-3.5 text-red-400 shrink-0" />
+            <span class="text-slate-300 font-medium truncate max-w-[8rem] sm:max-w-[14rem]">
+              "{{ searchQuery.trim() }}"
+            </span>
+            <span class="text-slate-600">•</span>
+            <span class="font-mono font-bold text-white shrink-0">
+              {{ activeMatchIndex + 1 }} / {{ searchResults.length }}
+            </span>
+            <span class="px-1.5 py-0.5 rounded bg-red-600/20 text-red-300 border border-red-500/30 font-mono text-[10px] shrink-0">
+              {{ locale === 'en' ? 'p.' : 'Hal.' }} {{ searchResults[activeMatchIndex]?.page }}
+            </span>
+
+            <div class="flex items-center border-l border-slate-700 pl-1.5 ml-0.5 space-x-0.5">
+              <button
+                type="button"
+                @click="prevSearchMatch"
+                :disabled="searchResults.length <= 1"
+                class="p-1 rounded-full text-slate-300 hover:text-white hover:bg-slate-800 disabled:opacity-30 cursor-pointer"
+                :title="locale === 'en' ? 'Previous match' : 'Hasil sebelumnya'"
+              >
+                <ChevronLeft class="w-3.5 h-3.5" />
+              </button>
+              <button
+                type="button"
+                @click="nextSearchMatch"
+                :disabled="searchResults.length <= 1"
+                class="p-1 rounded-full text-slate-300 hover:text-white hover:bg-slate-800 disabled:opacity-30 cursor-pointer"
+                :title="locale === 'en' ? 'Next match' : 'Hasil berikutnya'"
+              >
+                <ChevronRight class="w-3.5 h-3.5" />
+              </button>
+              <button
+                type="button"
+                @click="reopenSearchList"
+                class="p-1 rounded-full text-slate-300 hover:text-white hover:bg-slate-800 cursor-pointer"
+                :title="t('catalog.search_open_list')"
+              >
+                <List class="w-3.5 h-3.5" />
+              </button>
+              <button
+                type="button"
+                @click="handleClearSearch"
+                class="p-1 rounded-full text-slate-400 hover:text-red-400 hover:bg-slate-800 cursor-pointer"
+                :title="t('catalog.search_clear')"
+              >
+                <X class="w-3.5 h-3.5" />
+              </button>
+            </div>
+          </div>
+        </Transition>
+
         <!-- 1. MODE: 3D FLIPBOOK (Realistic Page Turn Effect like WordPress PDF Viewer) -->
         <div 
           v-if="viewMode === 'spread'"
@@ -527,16 +814,19 @@
 </template>
 
 <script setup lang="ts">
-import { ref, computed, onMounted, onUnmounted, nextTick } from 'vue'
+import { ref, computed, watch, onMounted, onUnmounted, nextTick } from 'vue'
 import { 
   ArrowLeft, Menu, ChevronLeft, ChevronRight, BookOpen, FileText, 
   Minus, Plus, RotateCw, Volume2, VolumeX, Maximize2, 
-  Minimize2, Share2, Download, List, Grid, X, AlertCircle, Copy, Check 
+  Minimize2, Share2, Download, List, Grid, X, AlertCircle, Copy, Check, Search 
 } from 'lucide-vue-next'
 import { useI18n } from '~/composables/useI18n'
+import { CATALOG_PAGES } from '~/data/catalogPagesData'
+import { useCatalogSearch, highlightSegments, type CatalogSearchResult } from '~/composables/useCatalogSearch'
 import LanguageSwitcher from '~/components/LanguageSwitcher.vue'
 
 const { t, locale } = useI18n()
+const route = useRoute()
 
 // Standalone full viewport PDF viewer layout
 definePageMeta({
@@ -620,72 +910,158 @@ const whatsappHref = computed(
   () => `https://wa.me/?text=${encodeURIComponent('Katalog Resmi PT Kencana Maju Bersama - Ahlinya Baja Ringan: ' + shareUrl.value)}`
 )
 
-// TABLE OF CONTENTS (Authentically extracted from Katalog Kencana 2026 61 Halaman)
-const rawTableOfContents = [
-  { page: 1, titleId: 'Cover Katalog Kencana 2026', titleEn: 'Kencana Catalog Cover 2026' },
-  { page: 4, titleId: 'Sekilas Tentang PT Kencana Maju Bersama', titleEn: 'About PT Kencana Maju Bersama' },
-  { page: 6, titleId: 'Beralih ke Ketebalan & Lapisan Baja Ringan', titleEn: 'Understanding Thickness & Steel Coating' },
-  { page: 7, titleId: 'Standar Nasional Indonesia (SNI) & Garansi', titleEn: 'Indonesian National Standard (SNI) & Warranty' },
-  { page: 8, titleId: 'Jaringan Distribusi Kantor Cabang KENCANA', titleEn: 'Distribution Network & Branch Offices' },
-  { page: 9, titleId: 'Kategori Penutup Atap', titleEn: 'Roof Covering Category' },
-  { page: 10, titleId: 'Atap Ecotrim 1060 & Econine 765', titleEn: 'Ecotrim 1060 & Econine 765 Roofing' },
-  { page: 11, titleId: 'Atap Ecospan 750 & Ecospan 1000', titleEn: 'Ecospan 750 & Ecospan 1000 Roofing' },
-  { page: 12, titleId: 'Atap KR5 750 & KR9 680', titleEn: 'KR5 750 & KR9 680 Roofing' },
-  { page: 13, titleId: 'Atap Gelombang Bulat 800 & KR12 930', titleEn: 'Round Corrugated 800 & KR12 930 Roofing' },
-  { page: 14, titleId: 'Atap Trimlock 760 & Ecosnap 450 (Boltless)', titleEn: 'Trimlock 760 & Ecosnap 450 (Boltless) Roofing' },
-  { page: 15, titleId: 'Atap Ecoclip 690 & Ecoclip 1000 (Boltless)', titleEn: 'Ecoclip 690 & Ecoclip 1000 (Boltless) Roofing' },
-  { page: 16, titleId: 'Atap Lengkung (Lengkung Flora)', titleEn: 'Curved Roofing (Flora Curve)' },
-  { page: 17, titleId: 'Atap Rocky (Finishing Pasir Batu Alam)', titleEn: 'Rocky Roofing (Natural Stone Sandy Finish)' },
-  { page: 18, titleId: 'Atap uPVC (Single & Double Layer)', titleEn: 'uPVC Roofing (Single & Double Layer)' },
-  { page: 19, titleId: 'Atap Fiber (Fiber Lux Skylight Serat Kaca)', titleEn: 'Fiber Roofing (Fiber Lux Skylight)' },
-  { page: 20, titleId: 'Roll on Site (ROS) & ROS Elevator', titleEn: 'Roll on Site (ROS) & ROS Elevator' },
-  { page: 21, titleId: 'Genteng Metal (Klasik, Tora-Tora, Cakra)', titleEn: 'Metal Tile (Classic, Tora-Tora, Cakra)' },
-  { page: 22, titleId: 'Genteng Rocky (Klasik, Tora-Tora, Cakra)', titleEn: 'Rocky Metal Tile (Classic, Tora-Tora, Cakra)' },
-  { page: 23, titleId: 'Nok Lengkung, Nok SPC 450, Nok Cropping', titleEn: 'Curved Ridge, SPC 450 Ridge, Cropping Ridge' },
-  { page: 24, titleId: 'Nok Standar Segitiga, Nok Bulat, Nok Genteng', titleEn: 'Triangle Ridge, Round Ridge, Tile Ridge' },
-  { page: 25, titleId: 'Bubble Insulation (KI-01 BM, KI-01 BAC, KIA-1000 Lite)', titleEn: 'Bubble Insulation (KI-01 BM, KI-01 BAC, KIA-1000 Lite)' },
-  { page: 26, titleId: 'Baut Pendukung (Baut SDS)', titleEn: 'Support Screws (SDS Screws)' },
-  { page: 27, titleId: 'Kategori Struktural Dek', titleEn: 'Structural Deck Category' },
-  { page: 28, titleId: 'Floordeck (Ecodeck 1000, Ecodeck NT 1000, KF 620)', titleEn: 'Floordeck (Ecodeck 1000, Ecodeck NT 1000, KF 620)' },
-  { page: 29, titleId: 'Aksesori Dek (End Stop)', titleEn: 'Deck Accessories (End Stop)' },
-  { page: 30, titleId: 'Wire Mesh (Tulangan Beton Cor U-50)', titleEn: 'Wire Mesh (Cast Concrete Reinforcement U-50)' },
-  { page: 31, titleId: 'Kategori Rangka', titleEn: 'Truss & Framing Category' },
-  { page: 32, titleId: 'Kanal C (C80, C75, C75 Klasik) & Reng Asimetris', titleEn: 'C-Channel (C80, C75, C75 Classic) & Asymmetric Batten' },
-  { page: 34, titleId: 'Rangka Plafon (Hollow Plafon)', titleEn: 'Ceiling Framing (Ceiling Hollow)' },
-  { page: 35, titleId: 'Rangka Plafon Furing System & Aksesoris', titleEn: 'Ceiling Furring System & Accessories' },
-  { page: 36, titleId: 'Aksesori Plafon (Shadow Line & Wall Angle)', titleEn: 'Ceiling Accessories (Shadow Line & Wall Angle)' },
-  { page: 37, titleId: 'Rangka Partisi (Metal Stud & U Runner)', titleEn: 'Partition Framing (Metal Stud & U Runner)' },
-  { page: 38, titleId: 'Kanal Purlin (Kanalum AZ100 & CNP Hitam)', titleEn: 'Purlin Channel (Kanalum AZ100 & Black CNP)' },
-  { page: 39, titleId: 'Pipa Hollow Galvanis', titleEn: 'Galvanized Hollow Pipe' },
-  { page: 40, titleId: 'Besi Wide Flange (WF)', titleEn: 'Wide Flange (WF) Steel' },
-  { page: 41, titleId: 'P.E.B. System Light', titleEn: 'P.E.B. System Light' },
-  { page: 42, titleId: 'P.E.B. System Heavy', titleEn: 'P.E.B. System Heavy' },
-  { page: 43, titleId: 'Kategori Penutup Plafon & Dinding', titleEn: 'Ceiling & Wall Cladding Category' },
-  { page: 44, titleId: 'Ceiling 3D & Ceiling 3D PU', titleEn: 'Ceiling 3D & Ceiling 3D PU' },
-  { page: 45, titleId: 'Para-Para & Para-Para Rocky', titleEn: 'Para-Para & Para-Para Rocky' },
-  { page: 47, titleId: 'Kategori Support Greenhouse', titleEn: 'Greenhouse Support Category' },
-  { page: 48, titleId: 'Support Greenhouse (Spring Clip)', titleEn: 'Greenhouse Support (Spring Clip)' },
-  { page: 49, titleId: 'Kategori Pintu', titleEn: 'Doors Category' },
-  { page: 50, titleId: 'Pintu Ruangan (Celeste, Fuerte, Calisto, Sentinel, Esencia, Cova)', titleEn: 'Interior Doors (Celeste, Fuerte, Calisto, Sentinel, Esencia, Cova)' },
-  { page: 51, titleId: 'Pintu Kamar Mandi (Brisa, Frosta, Serra, Velva, Serra S, Velva S)', titleEn: 'Bathroom Doors (Brisa, Frosta, Serra, Velva, Serra S, Velva S)' },
-  { page: 52, titleId: 'Kategori Cladding', titleEn: 'Cladding Category' },
-  { page: 53, titleId: 'AirClad (Dinding Metal Ventilasi)', titleEn: 'AirClad (Ventilated Metal Wall)' },
-  { page: 54, titleId: 'Kategori Ventilasi', titleEn: 'Ventilation Category' },
-  { page: 55, titleId: 'Turbin Ventilator', titleEn: 'Turbine Ventilator' },
-  { page: 56, titleId: 'Kategori Talang System', titleEn: 'Gutter System Category' },
-  { page: 57, titleId: 'Talang System (Talang, End Cap, Elbow, Support, Hanger, Downpipe)', titleEn: 'Gutter System (Gutter, End Cap, Elbow, Support, Hanger, Downpipe)' },
-  { page: 58, titleId: 'Kategori Louvre', titleEn: 'Louvre Category' },
-  { page: 59, titleId: 'Louvre (Sirkulasi Udara & Cahaya Alami)', titleEn: 'Louvre (Natural Air Circulation & Daylight)' },
-  { page: 60, titleId: 'Halo KENCANA & Konsultasi', titleEn: 'Halo KENCANA & Consultation' },
-  { page: 61, titleId: 'Alamat Kantor Pusat, Cabang & Media Sosial', titleEn: 'Head Office, Branch Offices & Social Media' }
-]
-
-const tableOfContents = computed(() => 
-  rawTableOfContents.map(item => ({
+// TABLE OF CONTENTS (Derived from unified 61-page catalog index)
+const tableOfContents = computed(() =>
+  CATALOG_PAGES.filter(item => item.isTocItem).map(item => ({
     page: item.page,
     title: locale.value === 'en' ? item.titleEn : item.titleId
   }))
 )
+
+// CATALOG FULL-TEXT SEARCH
+const { searchQuery, searchResults, popularTags, clearSearch } = useCatalogSearch()
+const searchBoxRef = ref<HTMLElement | null>(null)
+const searchInputRef = ref<HTMLInputElement | null>(null)
+const mobileSearchInputRef = ref<HTMLInputElement | null>(null)
+const isSearchDropdownOpen = ref(false)
+const isMobileSearchOpen = ref(false)
+const highlightedResultIndex = ref(0)
+const activeMatchIndex = ref(0)
+let autoJumpTimer: ReturnType<typeof setTimeout> | null = null
+
+const isPageVisible = (targetPage: number) => {
+  if (viewMode.value === 'single') return currentPage.value === targetPage
+  if (targetPage === 1) return currentPage.value === 1
+  if (currentPage.value === targetPage) return true
+  return currentPage.value % 2 === 0 && currentPage.value + 1 === targetPage
+}
+
+const openSearchDropdown = () => {
+  isSearchDropdownOpen.value = true
+}
+
+const toggleMobileSearch = () => {
+  isMobileSearchOpen.value = !isMobileSearchOpen.value
+  if (isMobileSearchOpen.value) {
+    nextTick(() => mobileSearchInputRef.value?.focus())
+  }
+}
+
+const selectSearchResult = (item: CatalogSearchResult, idx = 0) => {
+  if (autoJumpTimer) {
+    clearTimeout(autoJumpTimer)
+    autoJumpTimer = null
+  }
+  activeMatchIndex.value = idx
+  highlightedResultIndex.value = idx
+  isSearchDropdownOpen.value = false
+  isMobileSearchOpen.value = false
+  goToPage(item.page)
+}
+
+const applyQuickTag = (tag: string) => {
+  searchQuery.value = tag
+  highlightedResultIndex.value = 0
+  activeMatchIndex.value = 0
+  if (searchResults.value.length > 0) {
+    selectSearchResult(searchResults.value[0], 0)
+  }
+}
+
+const handleClearSearch = () => {
+  if (autoJumpTimer) {
+    clearTimeout(autoJumpTimer)
+    autoJumpTimer = null
+  }
+  clearSearch()
+  highlightedResultIndex.value = 0
+  activeMatchIndex.value = 0
+}
+
+const nextSearchMatch = () => {
+  if (searchResults.value.length <= 1) return
+  const nextIdx = (activeMatchIndex.value + 1) % searchResults.value.length
+  activeMatchIndex.value = nextIdx
+  highlightedResultIndex.value = nextIdx
+  goToPage(searchResults.value[nextIdx].page)
+}
+
+const prevSearchMatch = () => {
+  if (searchResults.value.length <= 1) return
+  const prevIdx = (activeMatchIndex.value - 1 + searchResults.value.length) % searchResults.value.length
+  activeMatchIndex.value = prevIdx
+  highlightedResultIndex.value = prevIdx
+  goToPage(searchResults.value[prevIdx].page)
+}
+
+const reopenSearchList = () => {
+  if (typeof window !== 'undefined' && window.innerWidth < 640) {
+    isMobileSearchOpen.value = true
+    nextTick(() => mobileSearchInputRef.value?.focus())
+  } else {
+    isSearchDropdownOpen.value = true
+    nextTick(() => searchInputRef.value?.focus())
+  }
+}
+
+const handleSearchKeyDown = (e: KeyboardEvent) => {
+  if (e.key === 'Escape') {
+    e.preventDefault()
+    if (isSearchDropdownOpen.value) {
+      isSearchDropdownOpen.value = false
+    } else if (isMobileSearchOpen.value) {
+      isMobileSearchOpen.value = false
+    } else {
+      handleClearSearch()
+    }
+    ;(e.target as HTMLElement)?.blur()
+    return
+  }
+
+  if (searchResults.value.length === 0) return
+
+  if (e.key === 'ArrowDown') {
+    e.preventDefault()
+    isSearchDropdownOpen.value = true
+    highlightedResultIndex.value = (highlightedResultIndex.value + 1) % searchResults.value.length
+  } else if (e.key === 'ArrowUp') {
+    e.preventDefault()
+    isSearchDropdownOpen.value = true
+    highlightedResultIndex.value =
+      (highlightedResultIndex.value - 1 + searchResults.value.length) % searchResults.value.length
+  } else if (e.key === 'Enter') {
+    e.preventDefault()
+    const target = searchResults.value[highlightedResultIndex.value] || searchResults.value[0]
+    if (target) {
+      selectSearchResult(target, highlightedResultIndex.value)
+    }
+  }
+}
+
+const handleDocumentClick = (e: MouseEvent) => {
+  if (searchBoxRef.value && !searchBoxRef.value.contains(e.target as Node)) {
+    isSearchDropdownOpen.value = false
+  }
+}
+
+watch(searchQuery, (newVal) => {
+  if (autoJumpTimer) {
+    clearTimeout(autoJumpTimer)
+    autoJumpTimer = null
+  }
+  highlightedResultIndex.value = 0
+  activeMatchIndex.value = 0
+
+  const trimmed = newVal.trim()
+  if (trimmed.length >= 2 && searchResults.value.length > 0) {
+    autoJumpTimer = setTimeout(() => {
+      const topMatch = searchResults.value[0]
+      if (topMatch && !isPageVisible(topMatch.page)) {
+        goToPage(topMatch.page)
+      }
+    }, 420)
+  }
+})
 
 
 // SYNTHESIZED REALISTIC PAPER FLIP SOUND (Web Audio API)
@@ -942,8 +1318,30 @@ const onTouchEnd = (e: TouchEvent) => {
 }
 
 // KEYBOARD SHORTCUTS
+const focusCatalogSearch = () => {
+  if (typeof window !== 'undefined' && window.innerWidth < 640) {
+    isMobileSearchOpen.value = true
+    nextTick(() => mobileSearchInputRef.value?.focus())
+  } else {
+    isSearchDropdownOpen.value = true
+    nextTick(() => searchInputRef.value?.focus())
+  }
+}
+
+const handleGlobalKeyDown = (e: KeyboardEvent) => {
+  if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+    e.preventDefault()
+    focusCatalogSearch()
+  }
+}
+
 const handleKeyDown = (e: KeyboardEvent) => {
   if (e.target instanceof HTMLInputElement) return
+  if (e.key === '/') {
+    e.preventDefault()
+    focusCatalogSearch()
+    return
+  }
   if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') {
     e.preventDefault()
     nextPage()
@@ -975,6 +1373,17 @@ const handleResize = () => {
   }
 }
 
+const applyInitialTargetPage = (targetPage: number) => {
+  const clamped = Math.min(Math.max(1, targetPage), totalPages.value)
+  currentPage.value = clamped
+  pageInput.value = clamped
+  if (viewMode.value === 'spread' && pageFlipInstance && clamped > 1) {
+    try {
+      pageFlipInstance.turnToPage(clamped - 1)
+    } catch {}
+  }
+}
+
 onMounted(async () => {
   if (window.innerWidth < 768) {
     viewMode.value = 'single'
@@ -984,11 +1393,32 @@ onMounted(async () => {
     await initPageFlip()
   }
 
+  // Support deep linking via ?q=keyword or ?page=N
+  const initialQuery = typeof route.query.q === 'string' ? route.query.q.trim() : ''
+  const initialPage = Number(route.query.page)
+  if (initialQuery) {
+    searchQuery.value = initialQuery
+    await nextTick()
+    if (searchResults.value.length > 0) {
+      applyInitialTargetPage(searchResults.value[0].page)
+    }
+  } else if (!Number.isNaN(initialPage) && initialPage >= 1 && initialPage <= totalPages.value) {
+    applyInitialTargetPage(initialPage)
+  }
+
   window.addEventListener('resize', handleResize)
+  window.addEventListener('keydown', handleGlobalKeyDown)
+  document.addEventListener('click', handleDocumentClick)
 })
 
 onUnmounted(() => {
+  if (autoJumpTimer) {
+    clearTimeout(autoJumpTimer)
+    autoJumpTimer = null
+  }
   window.removeEventListener('resize', handleResize)
+  window.removeEventListener('keydown', handleGlobalKeyDown)
+  document.removeEventListener('click', handleDocumentClick)
   if (pageFlipInstance) {
     try { pageFlipInstance.destroy() } catch {}
     pageFlipInstance = null

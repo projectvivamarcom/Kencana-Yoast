@@ -75,6 +75,7 @@ import NmccReports from '../pages/NMCC/Reports/NmccReports.vue'
 import NmccMaster from '../pages/NMCC/Master/NmccMaster.vue'
 import NmccSalesResult from '../pages/NMCC/Budget/NmccSalesResult.vue'
 import NmccDocuments from '../pages/NMCC/Documents/NmccDocuments.vue'
+import MarketingAnalytics from '../pages/MarketingAnalytics/MarketingAnalytics.vue'
 
 const routes = [
   {
@@ -113,6 +114,12 @@ const routes = [
     name: 'Dashboard',
     component: Dashboard,
     meta: { requiresAuth: true, permission: 'dashboard.view', title: 'Dashboard ‹ Kencana Admin' }
+  },
+  {
+    path: '/marketing-analytics',
+    name: 'MarketingAnalytics',
+    component: MarketingAnalytics,
+    meta: { requiresAuth: true, permission: 'dashboard.view', title: 'Marketing & Analytics Hub ‹ Kencana Admin' }
   },
   {
     path: '/posts',

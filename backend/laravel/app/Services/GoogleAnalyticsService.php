@@ -97,6 +97,21 @@ class GoogleAnalyticsService
         return 'Configured';
     }
 
+    public function hasCredentials(): bool
+    {
+        return !empty($this->credentials['client_email']) && !empty($this->credentials['private_key']);
+    }
+
+    /**
+     * Refresh resolved credentials after settings update.
+     */
+    public function refreshConfiguration(): void
+    {
+        $this->propertyId = null;
+        $this->credentials = null;
+        $this->resolveConfiguration();
+    }
+
     /**
      * Get current property ID.
      */
@@ -106,17 +121,99 @@ class GoogleAnalyticsService
     }
 
     /**
-     * Generate or fetch cached OAuth 2.0 Access Token using Service Account JWT.
+     * Fetch GA4 audience demographics & geographic breakdown when configured.
      */
-    protected function getAccessToken(): ?string
+    public function getAudienceDemographics(string $period = '30d'): array
     {
         if (!$this->isConfigured()) {
+            return [
+                'configured' => false,
+                'cities' => [],
+                'ages' => [],
+                'genders' => [],
+                'message' => 'GA4 Property ID atau Service Account belum dikonfigurasi.',
+            ];
+        }
+
+        $token = $this->getAccessToken();
+        if (!$token) {
+            return [
+                'configured' => false,
+                'cities' => [],
+                'ages' => [],
+                'genders' => [],
+                'message' => 'Gagal mendapatkan token autentikasi GA4.',
+            ];
+        }
+
+        $cacheKey = "ga4_demographics_{$this->propertyId}_{$period}";
+        return Cache::remember($cacheKey, 900, function () use ($token, $period) {
+            $days = $period === '7d' ? 7 : ($period === '14d' ? 14 : 30);
+            $startDate = "{$days}daysAgo";
+            $endDate = 'today';
+
+            $cityRes = $this->runReport($token, [
+                'dateRanges' => [['startDate' => $startDate, 'endDate' => $endDate]],
+                'dimensions' => [['name' => 'city']],
+                'metrics' => [['name' => 'activeUsers']],
+                'limit' => 8,
+                'orderBys' => [['metric' => ['metricName' => 'activeUsers'], 'desc' => true]],
+            ]);
+
+            $ageRes = $this->runReport($token, [
+                'dateRanges' => [['startDate' => $startDate, 'endDate' => $endDate]],
+                'dimensions' => [['name' => 'userAgeBracket']],
+                'metrics' => [['name' => 'activeUsers']],
+                'orderBys' => [['dimension' => ['dimensionName' => 'userAgeBracket']]],
+            ]);
+
+            $genderRes = $this->runReport($token, [
+                'dateRanges' => [['startDate' => $startDate, 'endDate' => $endDate]],
+                'dimensions' => [['name' => 'userGender']],
+                'metrics' => [['name' => 'activeUsers']],
+            ]);
+
+            $parseDimension = function (?array $report, string $fallbackLabel): array {
+                $rows = $report['rows'] ?? [];
+                $items = [];
+                $total = 0;
+                foreach ($rows as $r) {
+                    $val = $r['dimensionValues'][0]['value'] ?? $fallbackLabel;
+                    $users = (int) ($r['metricValues'][0]['value'] ?? 0);
+                    if ($val === '(not set)' || $val === '') {
+                        $val = 'Lainnya / Tidak Terdeteksi';
+                    }
+                    $items[] = ['label' => $val, 'users' => $users];
+                    $total += $users;
+                }
+                return array_map(function ($it) use ($total) {
+                    $it['percentage'] = $total > 0 ? round(($it['users'] / $total) * 100, 1) : 0.0;
+                    return $it;
+                }, $items);
+            };
+
+            return [
+                'configured' => true,
+                'cities' => $parseDimension($cityRes, 'Tidak Diketahui'),
+                'ages' => $parseDimension($ageRes, 'Tidak Diketahui'),
+                'genders' => $parseDimension($genderRes, 'Tidak Diketahui'),
+                'message' => 'Data demografi GA4 berhasil dimuat (usia & gender memerlukan Google Signals aktif di GA4).',
+            ];
+        });
+    }
+
+    /**
+     * Generate or fetch cached OAuth 2.0 Access Token using Service Account JWT for a given Google API scope.
+     */
+    public function getAccessTokenForScope(string $scope = 'https://www.googleapis.com/auth/analytics.readonly'): ?string
+    {
+        if (!$this->hasCredentials()) {
             return null;
         }
 
-        $cacheKey = 'ga4_oauth_token_' . md5($this->credentials['client_email']);
+        $cacheKey = 'google_sa_oauth_' . md5($this->credentials['client_email'] . '|' . $scope);
 
-        return Cache::remember($cacheKey, 3300, function () {
+        return Cache::remember($cacheKey, 3300, function () use ($scope) {
             try {
                 $clientEmail = $this->credentials['client_email'];
                 $privateKey = $this->credentials['private_key'];
@@ -125,7 +222,7 @@ class GoogleAnalyticsService
                 $header = ['alg' => 'RS256', 'typ' => 'JWT'];
                 $claims = [
                     'iss' => $clientEmail,
-                    'scope' => 'https://www.googleapis.com/auth/analytics.readonly',
+                    'scope' => $scope,
                     'aud' => 'https://oauth2.googleapis.com/token',
                     'exp' => $now + 3600,
                     'iat' => $now,
@@ -138,13 +235,13 @@ class GoogleAnalyticsService
                 $signature = '';
                 $privateKeyResource = openssl_pkey_get_private($privateKey);
                 if (!$privateKeyResource) {
-                    Log::error('GA4: Invalid private key format provided.');
+                    Log::error('Google SA: Invalid private key format provided.');
                     return null;
                 }
 
                 $signed = openssl_sign($signatureInput, $signature, $privateKeyResource, OPENSSL_ALGO_SHA256);
                 if (!$signed) {
-                    Log::error('GA4: Failed to sign OAuth JWT assertion.');
+                    Log::error('Google SA: Failed to sign OAuth JWT assertion.');
                     return null;
                 }
 
@@ -159,13 +256,24 @@ class GoogleAnalyticsService
                     return $response->json('access_token');
                 }
 
-                Log::error('GA4: Failed to obtain access token: ' . $response->body());
+                Log::error('Google SA: Failed to obtain access token: ' . $response->body());
                 return null;
             } catch (\Throwable $e) {
-                Log::error('GA4: Token exchange exception: ' . $e->getMessage());
+                Log::error('Google SA: Token exchange exception: ' . $e->getMessage());
                 return null;
             }
         });
+    }
+
+    /**
+     * Generate or fetch cached OAuth 2.0 Access Token for GA4 Analytics Readonly.
+     */
+    protected function getAccessToken(): ?string
+    {
+        if (!$this->isConfigured()) {
+            return null;
+        }
+        return $this->getAccessTokenForScope('https://www.googleapis.com/auth/analytics.readonly');
     }
 
     /**

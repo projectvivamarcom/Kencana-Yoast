@@ -329,7 +329,14 @@
     "cat_atap_spandek": "Atap & Spandek",
     "cat_floor_deck": "Floor Deck",
     "cat_dekoratif": "Dekoratif",
-    "cat_pendukung": "Pendukung"
+    "cat_pendukung": "Pendukung",
+    "search_placeholder": "Cari produk atau halaman katalog...",
+    "search_short_placeholder": "Cari di katalog...",
+    "search_results_count": "Ditemukan {count} halaman",
+    "search_no_results": "Tidak ada halaman yang cocok untuk \"{query}\"",
+    "search_popular": "Pencarian Populer:",
+    "search_clear": "Hapus pencarian",
+    "search_open_list": "Lihat daftar hasil"
   },
   "company": {
     "title": "Profil Perusahaan",

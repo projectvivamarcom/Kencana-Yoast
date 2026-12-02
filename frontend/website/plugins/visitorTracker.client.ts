@@ -1,30 +1,10 @@
-import { isCookieTrackingAllowed } from '~/composables/useCookieConsent'
+import { getOrCreateVisitorId, isCookieTrackingAllowed } from '~/composables/useCookieConsent'
 
 export default defineNuxtPlugin((nuxtApp) => {
   // Only execute on browser client
   if (!import.meta.client) return
 
-  // 1. Get or generate persistent unique visitor ID (cookie / localStorage)
-  const getVisitorId = (): string => {
-    try {
-      const KEY = 'kencana_vid'
-      let id = localStorage.getItem(KEY)
-      if (!id || id.length < 16) {
-        // Simple fast UUID v4 generator
-        id = 'kv_' + 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, (c) => {
-          const r = (Math.random() * 16) | 0
-          const v = c === 'x' ? r : (r & 0x3) | 0x8
-          return v.toString(16)
-        })
-        localStorage.setItem(KEY, id)
-      }
-      return id
-    } catch {
-      return 'kv_guest_' + Math.random().toString(36).substring(2, 12)
-    }
-  }
-
-  const visitorId = getVisitorId()
+  const visitorId = getOrCreateVisitorId()
   let lastTrackedPath = ''
   let throttleTimer: any = null
 

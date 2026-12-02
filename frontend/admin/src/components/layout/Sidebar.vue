@@ -750,6 +750,14 @@ const productsOpen = ref(true)
             </router-link>
           </li>
 
+          <!-- Marketing & Analytics Hub -->
+          <li v-if="authStore.hasPermission('dashboard.view') && !authStore.isEventOnlyUser && !authStore.isSocmedOnlyUser && !authStore.isBudgetOnlyUser">
+            <router-link to="/marketing-analytics" @click="emit('close')" :class="navCls(route.path === '/marketing-analytics')" :title="collapsed ? 'Marketing & Analytics' : ''" class="group">
+              <TrendingUp :class="iconCls(route.path === '/marketing-analytics')" />
+              <span v-if="!collapsed">Marketing &amp; Analytics</span>
+            </router-link>
+          </li>
+
           <!-- Konten & Katalog -->
           <template v-if="!authStore.isSocmedOnlyUser && (authStore.hasPermission('articles.view') || authStore.hasPermission('products.view') || authStore.hasPermission('media.view'))">
             <li v-if="!collapsed"><p class="nav-group-label">Konten &amp; Katalog</p></li>

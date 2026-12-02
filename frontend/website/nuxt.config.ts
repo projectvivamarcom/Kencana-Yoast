@@ -100,6 +100,10 @@ export default defineNuxtConfig({
         {
           name: 'description',
           content: 'Kencana adalah produsen terkemuka baja ringan, genteng metal, hollow plafon, dan spandek berstandar SNI di Indonesia. Kokoh, presisi, dan terpercaya.'
+        },
+        {
+          name: 'facebook-domain-verification',
+          content: '1pcce2hu9nmasebna1y7ki07s919z6'
         }
       ],
       link: [

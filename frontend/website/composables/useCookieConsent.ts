@@ -8,7 +8,7 @@ const VISITOR_ID_KEY = 'kencana_vid'
 const MEMBER_TOKEN_KEY = 'kencana_member_token'
 const TRACKING_COOKIE_NAMES = ['_fbp', '_fbc', '_ga', '_gid', '_gat', '_gcl_au']
 
-const getOrCreateVisitorId = (): string => {
+export const getOrCreateVisitorId = (): string => {
   if (!import.meta.client) return ''
   try {
     let id = localStorage.getItem(VISITOR_ID_KEY)
