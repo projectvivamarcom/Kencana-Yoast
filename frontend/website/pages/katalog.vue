@@ -169,10 +169,8 @@
       <!-- Right: Search Bar (Desktop/Tablet), Language Switcher, Sound, Fullscreen, Download & Share -->
       <div class="flex items-center space-x-0.5 sm:space-x-2 shrink-0">
         <!-- Desktop & Tablet Catalog Search -->
-        <div ref="searchBoxRef" class="hidden sm:block relative mr-1">
-          <div class="flex items-center bg-slate-950/90 border rounded-xl px-2.5 py-1.5 transition-colors w-44 md:w-56 xl:w-64"
-            :class="isSearchDropdownOpen ? 'border-red-500/70 ring-1 ring-red-500/30' : 'border-slate-800 hover:border-slate-700'"
-          >
+        <div class="hidden sm:block relative mr-1">
+          <div class="flex items-center bg-slate-950/90 border border-slate-800 hover:border-slate-700 focus-within:border-red-500/70 focus-within:ring-1 focus-within:ring-red-500/30 rounded-xl px-2.5 py-1.5 transition-colors w-44 md:w-56 xl:w-64">
             <Search class="w-3.5 h-3.5 text-slate-400 shrink-0 mr-2" />
             <input
               ref="searchInputRef"
@@ -180,7 +178,6 @@
               type="text"
               :placeholder="t('catalog.search_short_placeholder')"
               :aria-label="t('catalog.search_placeholder')"
-              @focus="openSearchDropdown"
               @keydown="handleSearchKeyDown"
               class="w-full bg-transparent text-xs text-white placeholder-slate-500 focus:outline-none select-text"
             />
@@ -201,100 +198,6 @@
               Ctrl+K
             </kbd>
           </div>
-
-          <!-- Search Results Dropdown -->
-          <Transition name="fade">
-            <div
-              v-if="isSearchDropdownOpen"
-              class="absolute right-0 mt-2 w-[min(25rem,90vw)] bg-slate-900/98 backdrop-blur-xl border border-slate-700/80 rounded-2xl shadow-2xl overflow-hidden z-50"
-            >
-              <!-- Empty query: Popular tags -->
-              <div v-if="!searchQuery.trim()" class="p-3.5 space-y-2.5">
-                <p class="text-[11px] font-semibold text-slate-400">{{ t('catalog.search_popular') }}</p>
-                <div class="flex flex-wrap gap-1.5">
-                  <button
-                    v-for="tag in popularTags"
-                    :key="tag"
-                    type="button"
-                    @click="applyQuickTag(tag)"
-                    class="px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-800 hover:bg-red-600/20 text-slate-200 hover:text-red-300 border border-slate-700 hover:border-red-500/40 transition-colors cursor-pointer"
-                  >
-                    {{ tag }}
-                  </button>
-                </div>
-              </div>
-
-              <!-- Results Found -->
-              <div v-else-if="searchResults.length > 0" class="flex flex-col max-h-[68dvh]">
-                <div class="px-3.5 py-2 border-b border-slate-800 bg-slate-950/60 flex items-center justify-between text-[11px] text-slate-400 shrink-0">
-                  <span class="font-semibold text-slate-300">
-                    {{ t('catalog.search_results_count', { count: searchResults.length }) }}
-                  </span>
-                  <span class="hidden md:inline text-slate-500">↑↓ • Enter</span>
-                </div>
-                <div class="overflow-y-auto overscroll-contain divide-y divide-slate-800/60 p-1.5">
-                  <button
-                    v-for="(item, idx) in searchResults"
-                    :key="`desktop-res-${item.page}`"
-                    type="button"
-                    @click="selectSearchResult(item, idx)"
-                    @mouseenter="highlightedResultIndex = idx"
-                    class="w-full text-left p-2 rounded-xl flex items-start gap-3 transition-colors cursor-pointer"
-                    :class="idx === highlightedResultIndex ? 'bg-red-600/15 ring-1 ring-red-500/40' : 'hover:bg-slate-800/70'"
-                  >
-                    <div class="w-11 h-15 shrink-0 rounded-md overflow-hidden border border-slate-700 bg-white">
-                      <img
-                        :src="getPageUrl(item.page)"
-                        :alt="item.title"
-                        class="w-full h-full object-cover"
-                        loading="lazy"
-                      />
-                    </div>
-                    <div class="flex-1 min-w-0">
-                      <div class="flex items-center justify-between gap-2">
-                        <span class="text-xs font-bold text-white truncate">
-                          <template v-for="(seg, sIdx) in highlightSegments(item.title, searchQuery)" :key="sIdx">
-                            <mark v-if="seg.match" class="bg-red-500/30 text-red-200 rounded px-0.5">{{ seg.text }}</mark>
-                            <template v-else>{{ seg.text }}</template>
-                          </template>
-                        </span>
-                        <span class="px-1.5 py-0.5 rounded text-[10px] font-mono font-bold bg-red-600/20 text-red-400 border border-red-500/30 shrink-0">
-                          {{ locale === 'en' ? 'p.' : 'Hal.' }} {{ item.page }}
-                        </span>
-                      </div>
-                      <span class="inline-block text-[10px] font-medium text-slate-400 mt-0.5">
-                        {{ item.category }}
-                      </span>
-                      <p v-if="item.snippet" class="text-[11px] text-slate-400 line-clamp-2 mt-1 leading-relaxed">
-                        <template v-for="(seg, sIdx) in highlightSegments(item.snippet, searchQuery)" :key="sIdx">
-                          <mark v-if="seg.match" class="bg-amber-400/25 text-amber-200 rounded px-0.5">{{ seg.text }}</mark>
-                          <template v-else>{{ seg.text }}</template>
-                        </template>
-                      </p>
-                    </div>
-                  </button>
-                </div>
-              </div>
-
-              <!-- No Results -->
-              <div v-else class="p-4 text-center space-y-3">
-                <p class="text-xs text-slate-300 font-medium">
-                  {{ t('catalog.search_no_results', { query: searchQuery.trim() }) }}
-                </p>
-                <div class="flex flex-wrap justify-center gap-1.5">
-                  <button
-                    v-for="tag in popularTags"
-                    :key="`empty-${tag}`"
-                    type="button"
-                    @click="applyQuickTag(tag)"
-                    class="px-2.5 py-1 rounded-lg text-[11px] font-medium bg-slate-800 hover:bg-red-600/20 text-slate-300 hover:text-red-300 border border-slate-700 transition-colors cursor-pointer"
-                  >
-                    {{ tag }}
-                  </button>
-                </div>
-              </div>
-            </div>
-          </Transition>
         </div>
 
         <!-- Minimalist Language Switcher in Catalog -->
@@ -386,54 +289,23 @@
           </button>
         </div>
 
-        <!-- Mobile Popular Tags -->
-        <div v-if="!searchQuery.trim()" class="flex items-center gap-1.5 overflow-x-auto pb-0.5">
-          <span class="text-[10px] text-slate-400 shrink-0">{{ t('catalog.search_popular') }}</span>
-          <button
-            v-for="tag in popularTags"
-            :key="`mob-tag-${tag}`"
-            type="button"
-            @click="applyQuickTag(tag)"
-            class="px-2 py-1 rounded-lg text-[11px] font-medium bg-slate-800 text-slate-200 border border-slate-700 shrink-0 cursor-pointer"
-          >
-            {{ tag }}
-          </button>
-        </div>
-
-        <!-- Mobile Search Results List -->
-        <div v-else-if="searchResults.length > 0" class="max-h-56 overflow-y-auto overscroll-contain space-y-1 pt-0.5">
-          <div class="text-[10px] font-semibold text-slate-400 px-1 pb-1">
-            {{ t('catalog.search_results_count', { count: searchResults.length }) }}
+        <!-- Mobile Search Status (No dropdown list covering the book) -->
+        <div v-if="searchQuery.trim()" class="flex items-center justify-between text-[11px] text-slate-400 px-1">
+          <span v-if="searchResults.length > 0">
+            {{ t('catalog.search_results_count', { count: searchResults.length }) }} — {{ locale === 'en' ? 'Page' : 'Hal.' }} {{ searchResults[activeMatchIndex]?.page }}
+          </span>
+          <span v-else class="text-amber-400">
+            {{ t('catalog.search_no_results', { query: searchQuery.trim() }) }}
+          </span>
+          <div v-if="searchResults.length > 1" class="flex items-center space-x-1">
+            <button type="button" @click="prevSearchMatch" class="px-2 py-0.5 rounded bg-slate-800 text-slate-200 cursor-pointer">
+              ‹
+            </button>
+            <span class="font-mono">{{ activeMatchIndex + 1 }}/{{ searchResults.length }}</span>
+            <button type="button" @click="nextSearchMatch" class="px-2 py-0.5 rounded bg-slate-800 text-slate-200 cursor-pointer">
+              ›
+            </button>
           </div>
-          <button
-            v-for="(item, idx) in searchResults"
-            :key="`mob-res-${item.page}`"
-            type="button"
-            @click="selectSearchResult(item, idx)"
-            class="w-full text-left p-2 rounded-xl flex items-center gap-2.5 transition-colors cursor-pointer"
-            :class="idx === activeMatchIndex ? 'bg-red-600/20 border border-red-500/40' : 'bg-slate-950/70 border border-slate-800'"
-          >
-            <img
-              :src="getPageUrl(item.page)"
-              :alt="item.title"
-              class="w-9 h-12 object-cover rounded border border-slate-700 shrink-0 bg-white"
-              loading="lazy"
-            />
-            <div class="flex-1 min-w-0">
-              <div class="flex items-center justify-between gap-2">
-                <span class="text-xs font-bold text-white truncate">{{ item.title }}</span>
-                <span class="px-1.5 py-0.5 rounded text-[10px] font-mono font-bold bg-red-600/20 text-red-400 shrink-0">
-                  {{ locale === 'en' ? 'p.' : 'Hal.' }} {{ item.page }}
-                </span>
-              </div>
-              <p v-if="item.snippet" class="text-[11px] text-slate-400 truncate mt-0.5">{{ item.snippet }}</p>
-            </div>
-          </button>
-        </div>
-
-        <!-- Mobile No Results -->
-        <div v-else class="py-2 text-center text-xs text-slate-400">
-          {{ t('catalog.search_no_results', { query: searchQuery.trim() }) }}
         </div>
       </div>
     </Transition>
@@ -554,48 +426,57 @@
         <!-- ACTIVE SEARCH MATCH STEPPER PILL -->
         <Transition name="fade">
           <div
-            v-if="searchQuery.trim() && searchResults.length > 0 && !isSearchDropdownOpen && !isMobileSearchOpen"
-            class="mx-auto mb-2 sm:mb-3 z-20 flex items-center gap-1.5 sm:gap-2 px-3 py-1.5 rounded-full bg-slate-900/95 backdrop-blur-md border border-slate-700/80 shadow-xl text-xs shrink-0"
+            v-if="searchQuery.trim() && !isMobileSearchOpen"
+            class="mx-auto mb-2 sm:mb-3 z-20 flex items-center gap-1.5 sm:gap-2 px-3 py-1.5 rounded-full bg-slate-900 border border-slate-700 shadow-xl text-xs shrink-0"
           >
             <Search class="w-3.5 h-3.5 text-red-400 shrink-0" />
             <span class="text-slate-300 font-medium truncate max-w-[8rem] sm:max-w-[14rem]">
               "{{ searchQuery.trim() }}"
             </span>
             <span class="text-slate-600">•</span>
-            <span class="font-mono font-bold text-white shrink-0">
-              {{ activeMatchIndex + 1 }} / {{ searchResults.length }}
-            </span>
-            <span class="px-1.5 py-0.5 rounded bg-red-600/20 text-red-300 border border-red-500/30 font-mono text-[10px] shrink-0">
-              {{ locale === 'en' ? 'p.' : 'Hal.' }} {{ searchResults[activeMatchIndex]?.page }}
-            </span>
-
-            <div class="flex items-center border-l border-slate-700 pl-1.5 ml-0.5 space-x-0.5">
-              <button
-                type="button"
-                @click="prevSearchMatch"
-                :disabled="searchResults.length <= 1"
-                class="p-1 rounded-full text-slate-300 hover:text-white hover:bg-slate-800 disabled:opacity-30 cursor-pointer"
-                :title="locale === 'en' ? 'Previous match' : 'Hasil sebelumnya'"
-              >
-                <ChevronLeft class="w-3.5 h-3.5" />
-              </button>
-              <button
-                type="button"
-                @click="nextSearchMatch"
-                :disabled="searchResults.length <= 1"
-                class="p-1 rounded-full text-slate-300 hover:text-white hover:bg-slate-800 disabled:opacity-30 cursor-pointer"
-                :title="locale === 'en' ? 'Next match' : 'Hasil berikutnya'"
-              >
-                <ChevronRight class="w-3.5 h-3.5" />
-              </button>
-              <button
-                type="button"
-                @click="reopenSearchList"
-                class="p-1 rounded-full text-slate-300 hover:text-white hover:bg-slate-800 cursor-pointer"
-                :title="t('catalog.search_open_list')"
-              >
-                <List class="w-3.5 h-3.5" />
-              </button>
+            <template v-if="searchResults.length > 0">
+              <span class="font-mono font-bold text-white shrink-0">
+                {{ activeMatchIndex + 1 }} / {{ searchResults.length }}
+              </span>
+              <span class="px-1.5 py-0.5 rounded bg-red-600/20 text-red-300 border border-red-500/30 font-mono text-[10px] shrink-0">
+                {{ locale === 'en' ? 'p.' : 'Hal.' }} {{ searchResults[activeMatchIndex]?.page }}
+              </span>
+              <span class="hidden md:inline text-slate-400 truncate max-w-[14rem]">
+                {{ searchResults[activeMatchIndex]?.title }}
+              </span>
+              <div class="flex items-center border-l border-slate-700 pl-1.5 ml-0.5 space-x-0.5">
+                <button
+                  type="button"
+                  @click="prevSearchMatch"
+                  :disabled="searchResults.length <= 1"
+                  class="p-1 rounded-full text-slate-300 hover:text-white hover:bg-slate-800 disabled:opacity-30 cursor-pointer"
+                  :title="locale === 'en' ? 'Previous match' : 'Hasil sebelumnya'"
+                >
+                  <ChevronLeft class="w-3.5 h-3.5" />
+                </button>
+                <button
+                  type="button"
+                  @click="nextSearchMatch"
+                  :disabled="searchResults.length <= 1"
+                  class="p-1 rounded-full text-slate-300 hover:text-white hover:bg-slate-800 disabled:opacity-30 cursor-pointer"
+                  :title="locale === 'en' ? 'Next match' : 'Hasil berikutnya'"
+                >
+                  <ChevronRight class="w-3.5 h-3.5" />
+                </button>
+                <button
+                  type="button"
+                  @click="handleClearSearch"
+                  class="p-1 rounded-full text-slate-400 hover:text-red-400 hover:bg-slate-800 cursor-pointer"
+                  :title="t('catalog.search_clear')"
+                >
+                  <X class="w-3.5 h-3.5" />
+                </button>
+              </div>
+            </template>
+            <template v-else>
+              <span class="text-amber-400 font-medium">
+                {{ locale === 'en' ? 'No matching page' : 'Halaman tidak ditemukan' }}
+              </span>
               <button
                 type="button"
                 @click="handleClearSearch"
@@ -604,7 +485,7 @@
               >
                 <X class="w-3.5 h-3.5" />
               </button>
-            </div>
+            </template>
           </div>
         </Transition>
 
@@ -822,7 +703,7 @@ import {
 } from 'lucide-vue-next'
 import { useI18n } from '~/composables/useI18n'
 import { CATALOG_PAGES } from '~/data/catalogPagesData'
-import { useCatalogSearch, highlightSegments, type CatalogSearchResult } from '~/composables/useCatalogSearch'
+import { useCatalogSearch } from '~/composables/useCatalogSearch'
 import LanguageSwitcher from '~/components/LanguageSwitcher.vue'
 
 const { t, locale } = useI18n()
@@ -919,13 +800,10 @@ const tableOfContents = computed(() =>
 )
 
 // CATALOG FULL-TEXT SEARCH
-const { searchQuery, searchResults, popularTags, clearSearch } = useCatalogSearch()
-const searchBoxRef = ref<HTMLElement | null>(null)
+const { searchQuery, searchResults, clearSearch } = useCatalogSearch()
 const searchInputRef = ref<HTMLInputElement | null>(null)
 const mobileSearchInputRef = ref<HTMLInputElement | null>(null)
-const isSearchDropdownOpen = ref(false)
 const isMobileSearchOpen = ref(false)
-const highlightedResultIndex = ref(0)
 const activeMatchIndex = ref(0)
 let autoJumpTimer: ReturnType<typeof setTimeout> | null = null
 
@@ -936,35 +814,10 @@ const isPageVisible = (targetPage: number) => {
   return currentPage.value % 2 === 0 && currentPage.value + 1 === targetPage
 }
 
-const openSearchDropdown = () => {
-  isSearchDropdownOpen.value = true
-}
-
 const toggleMobileSearch = () => {
   isMobileSearchOpen.value = !isMobileSearchOpen.value
   if (isMobileSearchOpen.value) {
     nextTick(() => mobileSearchInputRef.value?.focus())
-  }
-}
-
-const selectSearchResult = (item: CatalogSearchResult, idx = 0) => {
-  if (autoJumpTimer) {
-    clearTimeout(autoJumpTimer)
-    autoJumpTimer = null
-  }
-  activeMatchIndex.value = idx
-  highlightedResultIndex.value = idx
-  isSearchDropdownOpen.value = false
-  isMobileSearchOpen.value = false
-  goToPage(item.page)
-}
-
-const applyQuickTag = (tag: string) => {
-  searchQuery.value = tag
-  highlightedResultIndex.value = 0
-  activeMatchIndex.value = 0
-  if (searchResults.value.length > 0) {
-    selectSearchResult(searchResults.value[0], 0)
   }
 }
 
@@ -974,7 +827,6 @@ const handleClearSearch = () => {
     autoJumpTimer = null
   }
   clearSearch()
-  highlightedResultIndex.value = 0
   activeMatchIndex.value = 0
 }
 
@@ -982,7 +834,6 @@ const nextSearchMatch = () => {
   if (searchResults.value.length <= 1) return
   const nextIdx = (activeMatchIndex.value + 1) % searchResults.value.length
   activeMatchIndex.value = nextIdx
-  highlightedResultIndex.value = nextIdx
   goToPage(searchResults.value[nextIdx].page)
 }
 
@@ -990,26 +841,13 @@ const prevSearchMatch = () => {
   if (searchResults.value.length <= 1) return
   const prevIdx = (activeMatchIndex.value - 1 + searchResults.value.length) % searchResults.value.length
   activeMatchIndex.value = prevIdx
-  highlightedResultIndex.value = prevIdx
   goToPage(searchResults.value[prevIdx].page)
-}
-
-const reopenSearchList = () => {
-  if (typeof window !== 'undefined' && window.innerWidth < 640) {
-    isMobileSearchOpen.value = true
-    nextTick(() => mobileSearchInputRef.value?.focus())
-  } else {
-    isSearchDropdownOpen.value = true
-    nextTick(() => searchInputRef.value?.focus())
-  }
 }
 
 const handleSearchKeyDown = (e: KeyboardEvent) => {
   if (e.key === 'Escape') {
     e.preventDefault()
-    if (isSearchDropdownOpen.value) {
-      isSearchDropdownOpen.value = false
-    } else if (isMobileSearchOpen.value) {
+    if (isMobileSearchOpen.value) {
       isMobileSearchOpen.value = false
     } else {
       handleClearSearch()
@@ -1018,29 +856,18 @@ const handleSearchKeyDown = (e: KeyboardEvent) => {
     return
   }
 
-  if (searchResults.value.length === 0) return
-
-  if (e.key === 'ArrowDown') {
+  if (e.key === 'Enter' && searchResults.value.length > 0) {
     e.preventDefault()
-    isSearchDropdownOpen.value = true
-    highlightedResultIndex.value = (highlightedResultIndex.value + 1) % searchResults.value.length
-  } else if (e.key === 'ArrowUp') {
-    e.preventDefault()
-    isSearchDropdownOpen.value = true
-    highlightedResultIndex.value =
-      (highlightedResultIndex.value - 1 + searchResults.value.length) % searchResults.value.length
-  } else if (e.key === 'Enter') {
-    e.preventDefault()
-    const target = searchResults.value[highlightedResultIndex.value] || searchResults.value[0]
-    if (target) {
-      selectSearchResult(target, highlightedResultIndex.value)
+    if (autoJumpTimer) {
+      clearTimeout(autoJumpTimer)
+      autoJumpTimer = null
     }
-  }
-}
-
-const handleDocumentClick = (e: MouseEvent) => {
-  if (searchBoxRef.value && !searchBoxRef.value.contains(e.target as Node)) {
-    isSearchDropdownOpen.value = false
+    const currentMatch = searchResults.value[activeMatchIndex.value]
+    if (currentMatch && !isPageVisible(currentMatch.page)) {
+      goToPage(currentMatch.page)
+    } else if (searchResults.value.length > 1) {
+      nextSearchMatch()
+    }
   }
 }
 
@@ -1049,7 +876,6 @@ watch(searchQuery, (newVal) => {
     clearTimeout(autoJumpTimer)
     autoJumpTimer = null
   }
-  highlightedResultIndex.value = 0
   activeMatchIndex.value = 0
 
   const trimmed = newVal.trim()
@@ -1059,7 +885,7 @@ watch(searchQuery, (newVal) => {
       if (topMatch && !isPageVisible(topMatch.page)) {
         goToPage(topMatch.page)
       }
-    }, 420)
+    }, 350)
   }
 })
 
@@ -1323,7 +1149,6 @@ const focusCatalogSearch = () => {
     isMobileSearchOpen.value = true
     nextTick(() => mobileSearchInputRef.value?.focus())
   } else {
-    isSearchDropdownOpen.value = true
     nextTick(() => searchInputRef.value?.focus())
   }
 }
@@ -1408,7 +1233,6 @@ onMounted(async () => {
 
   window.addEventListener('resize', handleResize)
   window.addEventListener('keydown', handleGlobalKeyDown)
-  document.addEventListener('click', handleDocumentClick)
 })
 
 onUnmounted(() => {
@@ -1418,7 +1242,6 @@ onUnmounted(() => {
   }
   window.removeEventListener('resize', handleResize)
   window.removeEventListener('keydown', handleGlobalKeyDown)
-  document.removeEventListener('click', handleDocumentClick)
   if (pageFlipInstance) {
     try { pageFlipInstance.destroy() } catch {}
     pageFlipInstance = null
