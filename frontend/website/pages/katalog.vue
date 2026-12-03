@@ -6,18 +6,18 @@
     tabindex="0"
   >
     <!-- TOP TOOLBAR & HEADER -->
-    <header class="h-14 sm:h-16 bg-slate-900/95 backdrop-blur-md border-b border-slate-800/80 px-2 sm:px-5 flex items-center justify-between gap-1 z-30 shrink-0 shadow-lg">
+    <header class="h-14 sm:h-16 bg-slate-900/95 backdrop-blur-md border-b border-slate-800/80 px-2 sm:px-4 flex items-center justify-between gap-1 sm:gap-2 z-30 shrink-0 shadow-lg">
       <!-- Left: Brand & Sidebar Toggle -->
-      <div class="flex items-center space-x-1 sm:space-x-4 shrink-0">
+      <div class="flex items-center space-x-0.5 sm:space-x-2 shrink-0">
         <!-- Back to Home -->
         <NuxtLink 
           to="/" 
-          class="flex items-center space-x-1.5 px-2.5 py-2 sm:py-1.5 rounded-xl text-xs font-semibold text-slate-300 hover:text-white hover:bg-slate-800 transition-colors"
+          class="flex items-center space-x-1.5 p-2 sm:px-2.5 sm:py-1.5 rounded-xl text-xs font-semibold text-slate-300 hover:text-white hover:bg-slate-800 transition-colors"
           :title="locale === 'en' ? 'Back to Kencana Home' : 'Kembali ke Beranda Kencana'"
           :aria-label="t('catalog.home')"
         >
           <ArrowLeft class="w-4 h-4 text-red-500" />
-          <span class="hidden md:inline">{{ t('catalog.home') }}</span>
+          <span class="hidden lg:inline">{{ t('catalog.home') }}</span>
         </NuxtLink>
 
         <div class="h-5 w-px bg-slate-800 hidden sm:block"></div>
@@ -32,7 +32,7 @@
           :aria-label="locale === 'en' ? 'Table of contents' : 'Daftar isi'"
         >
           <Menu class="w-4 h-4" />
-          <span class="hidden lg:inline">{{ isSidebarOpen ? t('catalog.close_toc') : t('catalog.toc') }}</span>
+          <span class="hidden xl:inline">{{ isSidebarOpen ? t('catalog.close_toc') : t('catalog.toc') }}</span>
         </button>
 
         <!-- Brand Title -->
@@ -61,20 +61,20 @@
       </button>
 
       <!-- Center (Tablet & Desktop): Page Navigation & Zoom & View Mode Controls -->
-      <div class="hidden sm:flex items-center space-x-1.5 sm:space-x-3">
+      <div class="hidden sm:flex items-center space-x-1 md:space-x-2 min-w-0">
         <!-- Prev Page -->
         <button 
           type="button" 
           @click="prevPage" 
           :disabled="currentPage <= 1 || isLoading"
-          class="p-2 rounded-xl text-slate-200 hover:text-white hover:bg-slate-800 disabled:opacity-30 disabled:hover:bg-transparent transition-all cursor-pointer"
+          class="p-1.5 md:p-2 rounded-xl text-slate-200 hover:text-white hover:bg-slate-800 disabled:opacity-30 disabled:hover:bg-transparent transition-all cursor-pointer"
           :title="locale === 'en' ? 'Previous Page (Left Arrow)' : 'Halaman Sebelumnya (Panah Kiri)'"
         >
-          <ChevronLeft class="w-4 h-4 sm:w-5 sm:h-5" />
+          <ChevronLeft class="w-4 h-4 md:w-5 md:h-5" />
         </button>
 
         <!-- Page Number Jump Input -->
-        <div class="flex items-center space-x-1.5 bg-slate-950/80 px-2.5 py-1 rounded-xl border border-slate-800 text-xs">
+        <div class="flex items-center space-x-1 bg-slate-950/80 px-2 py-1 rounded-xl border border-slate-800 text-xs">
           <input 
             type="number" 
             v-model.number="pageInput" 
@@ -82,7 +82,7 @@
             @blur="pageInput = currentPage"
             min="1" 
             :max="totalPages"
-            class="w-8 sm:w-11 bg-transparent text-center font-bold text-white focus:outline-none focus:text-red-400"
+            class="w-7 sm:w-9 bg-transparent text-center font-bold text-white focus:outline-none focus:text-red-400"
           />
           <span class="text-slate-500">/</span>
           <span class="text-slate-400 font-medium">{{ totalPages }}</span>
@@ -93,10 +93,10 @@
           type="button" 
           @click="nextPage" 
           :disabled="currentPage >= totalPages || isLoading"
-          class="p-2 rounded-xl text-slate-200 hover:text-white hover:bg-slate-800 disabled:opacity-30 disabled:hover:bg-transparent transition-all cursor-pointer"
+          class="p-1.5 md:p-2 rounded-xl text-slate-200 hover:text-white hover:bg-slate-800 disabled:opacity-30 disabled:hover:bg-transparent transition-all cursor-pointer"
           :title="locale === 'en' ? 'Next Page (Right Arrow)' : 'Halaman Berikutnya (Panah Kanan)'"
         >
-          <ChevronRight class="w-4 h-4 sm:w-5 sm:h-5" />
+          <ChevronRight class="w-4 h-4 md:w-5 md:h-5" />
         </button>
 
         <div class="h-5 w-px bg-slate-800 hidden md:block"></div>
@@ -107,21 +107,21 @@
             type="button" 
             @click="setViewMode('spread')"
             :class="viewMode === 'spread' ? 'bg-red-600 text-white font-bold shadow' : 'text-slate-400 hover:text-slate-200'"
-            class="px-2.5 py-1 rounded-lg transition-all flex items-center space-x-1 cursor-pointer"
+            class="px-2 py-1 rounded-lg transition-all flex items-center space-x-1 cursor-pointer"
             :title="locale === 'en' ? '3D Flip Book Mode (Turn and drag pages)' : 'Mode Buku 3D Flip (Bisa Buka & Tarik Lembaran)'"
           >
             <BookOpen class="w-3.5 h-3.5" />
-            <span class="hidden lg:inline">{{ locale === 'en' ? '3D Flip Book' : 'Buku 3D Flip' }}</span>
+            <span class="hidden xl:inline">{{ locale === 'en' ? '3D Flip Book' : 'Buku 3D Flip' }}</span>
           </button>
           <button 
             type="button" 
             @click="setViewMode('single')"
             :class="viewMode === 'single' ? 'bg-red-600 text-white font-bold shadow' : 'text-slate-400 hover:text-slate-200'"
-            class="px-2.5 py-1 rounded-lg transition-all flex items-center space-x-1 cursor-pointer"
+            class="px-2 py-1 rounded-lg transition-all flex items-center space-x-1 cursor-pointer"
             :title="locale === 'en' ? 'Single Page Mode' : 'Mode 1 Halaman'"
           >
             <FileText class="w-3.5 h-3.5" />
-            <span class="hidden lg:inline">{{ locale === 'en' ? 'Single Page' : '1 Halaman' }}</span>
+            <span class="hidden xl:inline">{{ locale === 'en' ? 'Single Page' : '1 Halaman' }}</span>
           </button>
         </div>
 
@@ -166,12 +166,12 @@
         </button>
       </div>
 
-      <!-- Right: Search Bar (Desktop/Tablet), Language Switcher, Sound, Fullscreen, Download & Share -->
-      <div class="flex items-center space-x-0.5 sm:space-x-2 shrink-0">
+      <!-- Right: Search Bar (Desktop/Tablet), Language Switcher, Sound, Fullscreen, Share & Download -->
+      <div class="flex items-center space-x-0.5 sm:space-x-1.5 shrink-0">
         <!-- Desktop & Tablet Catalog Search -->
-        <div class="hidden sm:block relative mr-1">
-          <div class="flex items-center bg-slate-950/90 border border-slate-800 hover:border-slate-700 focus-within:border-red-500/70 focus-within:ring-1 focus-within:ring-red-500/30 rounded-xl px-2.5 py-1.5 transition-colors w-44 md:w-56 xl:w-64">
-            <Search class="w-3.5 h-3.5 text-slate-400 shrink-0 mr-2" />
+        <div class="hidden sm:block relative mr-0.5">
+          <div class="flex items-center bg-slate-950/90 border border-slate-800 hover:border-slate-700 focus-within:border-red-500/70 focus-within:ring-1 focus-within:ring-red-500/30 rounded-xl px-2.5 py-1.5 transition-colors w-32 md:w-40 lg:w-44 xl:w-56">
+            <Search class="w-3.5 h-3.5 text-slate-400 shrink-0 mr-1.5" />
             <input
               ref="searchInputRef"
               v-model="searchQuery"
@@ -193,7 +193,7 @@
             </button>
             <kbd
               v-else
-              class="hidden xl:inline-flex items-center px-1.5 py-0.5 text-[10px] font-mono text-slate-500 bg-slate-900 border border-slate-800 rounded ml-1 shrink-0"
+              class="hidden 2xl:inline-flex items-center px-1.5 py-0.5 text-[10px] font-mono text-slate-500 bg-slate-900 border border-slate-800 rounded ml-1 shrink-0"
             >
               Ctrl+K
             </kbd>
@@ -201,13 +201,13 @@
         </div>
 
         <!-- Minimalist Language Switcher in Catalog -->
-        <LanguageSwitcher :is-transparent="true" class="mr-1 sm:mr-2" />
+        <LanguageSwitcher :is-transparent="true" class="mr-0.5 sm:mr-1" />
 
         <!-- Sound FX Toggle -->
         <button 
           type="button" 
           @click="isSoundEnabled = !isSoundEnabled"
-          class="p-2 rounded-xl transition-colors cursor-pointer"
+          class="p-1.5 sm:p-2 rounded-xl transition-colors cursor-pointer hidden min-[380px]:block"
           :class="isSoundEnabled ? 'text-amber-400 hover:bg-slate-800' : 'text-slate-600 hover:text-slate-400 hover:bg-slate-800'"
           :title="isSoundEnabled ? (locale === 'en' ? 'Paper Sound FX Active' : 'Suara Lembaran Kertas Aktif') : (locale === 'en' ? 'Paper Sound FX Muted' : 'Suara Lembaran Kertas Nonaktif')"
           :aria-label="isSoundEnabled ? 'Mute sound' : 'Unmute sound'"
@@ -242,12 +242,12 @@
         <a 
           :href="pdfUrl" 
           download="KATALOG KENCANA 2026.pdf"
-          class="btn-figma btn-figma-red !py-1.5 !px-3.5 !text-xs !shadow-sm"
+          class="btn-figma btn-figma-red !py-1.5 !px-2.5 lg:!px-3.5 !text-xs !shadow-sm shrink-0"
           :title="locale === 'en' ? 'Download Full PDF File (21.2 MB)' : 'Unduh Berkas PDF Lengkap (21.2 MB)'"
           aria-label="Unduh PDF"
         >
-          <Download class="w-4 h-4" />
-          <span class="hidden sm:inline">{{ t('catalog.download_pdf') }}</span>
+          <Download class="w-4 h-4 shrink-0" />
+          <span class="hidden lg:inline">{{ t('catalog.download_pdf') }}</span>
         </a>
       </div>
     </header>
