@@ -111,6 +111,8 @@ const fallbackPermissions: RolePermission[] = [
   { id: 56, name: 'nmcc.sales.import', group: 'nmcc', description: 'Import Excel Sales Result bulanan per cabang (Marketing)' },
   { id: 57, name: 'nmcc.document.verify', group: 'nmcc', description: 'Verifikasi bukti wajib dokumen & QC (Supervisor/Manager)' },
   { id: 58, name: 'nmcc.budget.approve', group: 'nmcc', description: 'Approval internal, terminasi kontrak, & penguncian periode (Manager)' },
+  // Marketing & Analytics Hub
+  { id: 59, name: 'marketing_analytics.view', group: 'marketing_analytics', description: 'Melihat Marketing & Analytics Hub (Cookie Consent, GA4, GSC, Meta Pixel)' },
 ]
 
 const permissionsList = ref<RolePermission[]>([])
@@ -131,6 +133,7 @@ const isCoreRole = computed(() => {
 const groupMetadata: Record<string, { label: string; icon: string; desc: string }> = {
   dashboard: { label: 'Dashboard Utama', icon: '📊', desc: 'Ringkasan performa dan metrik website' },
   nmcc: { label: 'NMCC (National Media Control Center)', icon: '📡', desc: 'Kontrol media nasional, Sales Result, Document Management, Master Toko & Approval BRD v1.3' },
+  marketing_analytics: { label: 'Marketing & Analytics', icon: '📊', desc: 'Akses Marketing & Analytics Hub (Cookie Consent, GA4, Google Search Console, Meta Pixel)' },
   socmed: { label: 'Sosial Media & KOL', icon: '📱', desc: 'Perencanaan konten, pelacakan insight 7 hari, analitik akun, dan endorsement KOL' },
   budget: { label: 'Budget Marketing', icon: '💰', desc: 'Monitoring alokasi budget, pengajuan kegiatan, invoice vendor, dan pembayaran' },
   events: { label: 'Event Marketing', icon: '🎪', desc: 'Manajemen siklus proposal event, realisasi, verifikasi omzet, dan evaluasi' },

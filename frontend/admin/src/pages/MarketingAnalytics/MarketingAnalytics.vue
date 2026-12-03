@@ -221,53 +221,133 @@ const consentTrendChart = computed(() => {
   }
 })
 
+const ga4MetricFilter = ref<'all' | 'users' | 'pageviews'>('all')
+const gscMetrics = ref({
+  clicks: true,
+  impressions: true,
+  ctr: false,
+  position: false
+})
+const gscSubTab = ref<'queries' | 'pages' | 'devices'>('queries')
+const gscSearch = ref('')
+
+const toggleGscMetric = (key: keyof typeof gscMetrics.value) => {
+  const activeCount = Object.values(gscMetrics.value).filter(Boolean).length
+  if (gscMetrics.value[key] && activeCount <= 1) return
+  gscMetrics.value[key] = !gscMetrics.value[key]
+}
+
+const ga4Channels = computed(() => {
+  const channels = overview.value?.ga4?.channels || overview.value?.consent_audience?.profile?.channels || []
+  const maxVal = Math.max(1, ...channels.map((c: any) => Number(c.users || c.visits || 0)))
+  return channels.slice(0, 6).map((c: any) => ({
+    label: c.channel || c.label || 'Direct',
+    users: Number(c.users || c.visits || 0),
+    pct: Math.round((Number(c.users || c.visits || 0) / maxVal) * 100)
+  }))
+})
+
+const ga4TopPages = computed(() => {
+  return (overview.value?.ga4?.top_pages || overview.value?.consent_audience?.profile?.top_pages || []).slice(0, 8)
+})
+
+const ga4Devices = computed(() => {
+  const devices = overview.value?.ga4?.devices || overview.value?.consent_audience?.profile?.devices || []
+  const total = Math.max(1, devices.reduce((sum: number, d: any) => sum + Number(d.count || d.users || 0), 0))
+  return devices.slice(0, 5).map((d: any) => ({
+    label: d.label || d.device || 'Unknown',
+    count: Number(d.count || d.users || 0),
+    pct: Math.round((Number(d.count || d.users || 0) / total) * 100)
+  }))
+})
+
+const filteredGscQueries = computed(() => {
+  const rows = overview.value?.gsc?.top_queries || []
+  const q = gscSearch.value.trim().toLowerCase()
+  return q ? rows.filter((r) => r.query.toLowerCase().includes(q)) : rows
+})
+
+const filteredGscPages = computed(() => {
+  const rows = overview.value?.gsc?.top_pages || []
+  const q = gscSearch.value.trim().toLowerCase()
+  return q ? rows.filter((r) => r.page.toLowerCase().includes(q)) : rows
+})
+
 const ga4TrendChart = computed(() => {
   const trend = overview.value?.ga4?.daily_trend || []
+  const datasets: any[] = []
+  if (ga4MetricFilter.value === 'all' || ga4MetricFilter.value === 'pageviews') {
+    datasets.push({
+      label: 'Tayangan (Pageviews)',
+      data: trend.map((t: any) => t.pageviews),
+      borderColor: '#1a73e8',
+      backgroundColor: 'rgba(26,115,232,0.12)',
+      fill: true,
+      tension: 0.35
+    })
+  }
+  if (ga4MetricFilter.value === 'all' || ga4MetricFilter.value === 'users') {
+    datasets.push({
+      label: 'Pengguna (Users)',
+      data: trend.map((t: any) => t.users),
+      borderColor: '#f97316',
+      backgroundColor: 'rgba(249,115,22,0.1)',
+      fill: true,
+      tension: 0.35
+    })
+  }
   return {
     labels: trend.map((t: any) => t.label),
-    datasets: [
-      {
-        label: 'Tayangan (Pageviews)',
-        data: trend.map((t: any) => t.pageviews),
-        borderColor: '#E3000F',
-        backgroundColor: 'rgba(227,0,15,0.12)',
-        fill: true,
-        tension: 0.35
-      },
-      {
-        label: 'Pengguna (Users)',
-        data: trend.map((t: any) => t.users),
-        borderColor: '#0EA5E9',
-        backgroundColor: 'rgba(14,165,233,0.1)',
-        fill: true,
-        tension: 0.35
-      }
-    ]
+    datasets
   }
 })
 
 const gscTrendChart = computed(() => {
   const trend = overview.value?.gsc?.daily_trend || []
+  const datasets: any[] = []
+  if (gscMetrics.value.clicks) {
+    datasets.push({
+      label: 'Total Klik',
+      data: trend.map((t) => t.clicks),
+      borderColor: '#1a73e8',
+      backgroundColor: 'rgba(26,115,232,0.14)',
+      fill: true,
+      tension: 0.35
+    })
+  }
+  if (gscMetrics.value.impressions) {
+    datasets.push({
+      label: 'Total Impresi',
+      data: trend.map((t) => t.impressions),
+      borderColor: '#9333ea',
+      backgroundColor: 'rgba(147,51,234,0.08)',
+      fill: true,
+      tension: 0.35
+    })
+  }
+  if (gscMetrics.value.ctr) {
+    datasets.push({
+      label: 'CTR (%)',
+      data: trend.map((t) => t.ctr),
+      borderColor: '#0d9488',
+      backgroundColor: 'rgba(13,148,136,0.08)',
+      fill: false,
+      tension: 0.35
+    })
+  }
+  if (gscMetrics.value.position) {
+    datasets.push({
+      label: 'Posisi Rata-rata',
+      data: trend.map((t) => t.position),
+      borderColor: '#d97706',
+      backgroundColor: 'rgba(217,119,6,0.08)',
+      fill: false,
+      tension: 0.35
+    })
+  }
   return {
     labels: trend.map((t) => t.label),
-    datasets: [
-      {
-        label: 'Klik Organik',
-        data: trend.map((t) => t.clicks),
-        borderColor: '#10B981',
-        backgroundColor: 'rgba(16,185,129,0.14)',
-        fill: true,
-        tension: 0.35
-      },
-      {
-        label: 'Impresi',
-        data: trend.map((t) => t.impressions),
-        borderColor: '#6366F1',
-        backgroundColor: 'rgba(99,102,241,0.08)',
-        fill: true,
-        tension: 0.35
-      }
-    ]
+    datasets
   }
 })
 
@@ -594,61 +674,100 @@ const metaTrendChart = computed(() => {
         </div>
       </Message>
 
+      <!-- GA4 Scorecards -->
       <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
-        <Card>
+        <Card class="border-t-2 border-t-[#1a73e8]">
           <template #content>
-            <div class="text-[11px] text-slate-500">Pengguna (Users)</div>
+            <div class="text-[11px] font-medium text-slate-500 uppercase tracking-wide">Users</div>
             <div class="text-2xl font-bold text-slate-900 dark:text-white mt-1 tabular-nums">
               {{ Number(overview.ga4?.summary?.total_users || 0).toLocaleString('id-ID') }}
             </div>
+            <div class="text-[11px] text-slate-400 mt-1">Total pengguna aktif</div>
           </template>
         </Card>
-        <Card>
+        <Card class="border-t-2 border-t-orange-500">
           <template #content>
-            <div class="text-[11px] text-slate-500">Tayangan Halaman</div>
-            <div class="text-2xl font-bold text-slate-900 dark:text-white mt-1 tabular-nums">
-              {{ Number(overview.ga4?.summary?.pageviews || 0).toLocaleString('id-ID') }}
-            </div>
-          </template>
-        </Card>
-        <Card>
-          <template #content>
-            <div class="text-[11px] text-slate-500">Sesi Kunjungan</div>
+            <div class="text-[11px] font-medium text-slate-500 uppercase tracking-wide">Sessions</div>
             <div class="text-2xl font-bold text-slate-900 dark:text-white mt-1 tabular-nums">
               {{ Number(overview.ga4?.summary?.sessions || 0).toLocaleString('id-ID') }}
             </div>
+            <div class="text-[11px] text-slate-400 mt-1">Total sesi kunjungan</div>
           </template>
         </Card>
-        <Card>
+        <Card class="border-t-2 border-t-emerald-500">
           <template #content>
-            <div class="text-[11px] text-slate-500">Halaman / Sesi</div>
+            <div class="text-[11px] font-medium text-slate-500 uppercase tracking-wide">Views</div>
+            <div class="text-2xl font-bold text-slate-900 dark:text-white mt-1 tabular-nums">
+              {{ Number(overview.ga4?.summary?.pageviews || 0).toLocaleString('id-ID') }}
+            </div>
+            <div class="text-[11px] text-slate-400 mt-1">Tayangan halaman</div>
+          </template>
+        </Card>
+        <Card class="border-t-2 border-t-purple-500">
+          <template #content>
+            <div class="text-[11px] font-medium text-slate-500 uppercase tracking-wide">Views / Session</div>
             <div class="text-2xl font-bold text-slate-900 dark:text-white mt-1 tabular-nums">
               {{ overview.ga4?.summary?.avg_pages_per_session || 0 }}
             </div>
+            <div class="text-[11px] text-slate-400 mt-1">Rata-rata halaman per sesi</div>
           </template>
         </Card>
       </div>
 
+      <!-- GA4 Trend & Demographics -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
         <Card class="lg:col-span-8">
-          <template #title><div class="text-sm font-semibold">Tren Trafik GA4</div></template>
+          <template #title>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-sm font-semibold">Reports Snapshot — Tren Trafik GA4</span>
+              <div class="flex items-center gap-1 bg-slate-100 dark:bg-slate-800 p-0.5 rounded-lg text-xs font-normal">
+                <button
+                  type="button"
+                  @click="ga4MetricFilter = 'all'"
+                  class="px-2.5 py-1 rounded-md transition-colors cursor-pointer"
+                  :class="ga4MetricFilter === 'all' ? 'bg-white dark:bg-slate-700 text-slate-900 dark:text-white font-semibold shadow-xs' : 'text-slate-500'"
+                >
+                  Semua
+                </button>
+                <button
+                  type="button"
+                  @click="ga4MetricFilter = 'users'"
+                  class="px-2.5 py-1 rounded-md transition-colors cursor-pointer"
+                  :class="ga4MetricFilter === 'users' ? 'bg-white dark:bg-slate-700 text-orange-600 font-semibold shadow-xs' : 'text-slate-500'"
+                >
+                  Users
+                </button>
+                <button
+                  type="button"
+                  @click="ga4MetricFilter = 'pageviews'"
+                  class="px-2.5 py-1 rounded-md transition-colors cursor-pointer"
+                  :class="ga4MetricFilter === 'pageviews' ? 'bg-white dark:bg-slate-700 text-[#1a73e8] font-semibold shadow-xs' : 'text-slate-500'"
+                >
+                  Pageviews
+                </button>
+              </div>
+            </div>
+          </template>
           <template #content>
             <div class="h-64"><Chart type="line" :data="ga4TrendChart" :options="commonChartOptions" /></div>
           </template>
         </Card>
 
         <Card class="lg:col-span-4">
-          <template #title><div class="text-sm font-semibold">Demografi &amp; Kota (GA4)</div></template>
+          <template #title><div class="text-sm font-semibold">Demographics &amp; Cities (GA4)</div></template>
           <template #content>
             <div v-if="!overview.ga4?.demographics?.configured" class="text-xs text-slate-400 py-8 text-center">
               Aktifkan GA4 Property ID &amp; Service Account untuk melihat usia, gender, dan kota dari Google Analytics.
             </div>
             <div v-else class="space-y-4 text-xs">
               <div>
-                <div class="font-semibold mb-1.5">Kota Teratas</div>
-                <div v-for="c in overview.ga4.demographics.cities" :key="c.label" class="flex justify-between py-0.5">
-                  <span>{{ c.label }}</span>
-                  <span class="font-semibold">{{ c.users }} ({{ c.percentage }}%)</span>
+                <div class="font-semibold mb-2">Kota Teratas</div>
+                <div v-for="c in overview.ga4.demographics.cities" :key="c.label" class="space-y-1 mb-2">
+                  <div class="flex justify-between">
+                    <span class="truncate">{{ c.label }}</span>
+                    <span class="font-semibold tabular-nums">{{ c.users }} ({{ c.percentage }}%)</span>
+                  </div>
+                  <ProgressBar :value="Number(c.percentage || 0)" :showValue="false" class="!h-1.5" />
                 </div>
               </div>
               <div>
@@ -667,6 +786,57 @@ const metaTrendChart = computed(() => {
           </template>
         </Card>
       </div>
+
+      <!-- GA4 Acquisition, Pages & Tech Breakdown -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <Card class="lg:col-span-4">
+          <template #title><div class="text-sm font-semibold">Traffic Acquisition (Channels)</div></template>
+          <template #content>
+            <div v-if="!ga4Channels.length" class="py-6 text-center text-xs text-slate-400">Belum ada data channel.</div>
+            <div v-else class="space-y-3 text-xs">
+              <div v-for="ch in ga4Channels" :key="ch.label" class="space-y-1">
+                <div class="flex justify-between">
+                  <span class="font-medium text-slate-700 dark:text-slate-200">{{ ch.label }}</span>
+                  <span class="font-semibold tabular-nums">{{ ch.users.toLocaleString('id-ID') }}</span>
+                </div>
+                <ProgressBar :value="ch.pct" :showValue="false" class="!h-1.5" />
+              </div>
+            </div>
+          </template>
+        </Card>
+
+        <Card class="lg:col-span-5">
+          <template #title><div class="text-sm font-semibold">Pages &amp; Screens (Top Pages)</div></template>
+          <template #content>
+            <DataTable :value="ga4TopPages" size="small" stripedRows class="text-xs">
+              <template #empty><div class="py-4 text-center text-slate-400">Belum ada data halaman.</div></template>
+              <Column field="path" header="Page Path">
+                <template #body="{ data }">
+                  <span class="font-mono text-[11px] block truncate max-w-[200px]" :title="data.path">{{ data.path }}</span>
+                </template>
+              </Column>
+              <Column field="views" header="Views" class="text-right" />
+              <Column field="users" header="Users" class="text-right" />
+            </DataTable>
+          </template>
+        </Card>
+
+        <Card class="lg:col-span-3">
+          <template #title><div class="text-sm font-semibold">Tech Details (Devices)</div></template>
+          <template #content>
+            <div v-if="!ga4Devices.length" class="py-6 text-center text-xs text-slate-400">Belum ada data perangkat.</div>
+            <div v-else class="space-y-3 text-xs">
+              <div v-for="dev in ga4Devices" :key="dev.label" class="space-y-1">
+                <div class="flex justify-between">
+                  <span class="font-medium capitalize">{{ dev.label }}</span>
+                  <span class="font-semibold tabular-nums">{{ dev.pct }}%</span>
+                </div>
+                <ProgressBar :value="dev.pct" :showValue="false" class="!h-1.5" />
+              </div>
+            </div>
+          </template>
+        </Card>
+      </div>
     </div>
 
     <!-- =================================================================== -->
@@ -680,72 +850,141 @@ const metaTrendChart = computed(() => {
         </div>
       </Message>
 
-      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
-        <Card>
-          <template #content>
-            <div class="text-[11px] text-slate-500">Total Klik Organik</div>
-            <div class="text-2xl font-bold text-emerald-600 mt-1 tabular-nums">{{ overview.gsc.summary.clicks.toLocaleString('id-ID') }}</div>
-          </template>
-        </Card>
-        <Card>
-          <template #content>
-            <div class="text-[11px] text-slate-500">Total Impresi Google</div>
-            <div class="text-2xl font-bold text-slate-900 dark:text-white mt-1 tabular-nums">{{ overview.gsc.summary.impressions.toLocaleString('id-ID') }}</div>
-          </template>
-        </Card>
-        <Card>
-          <template #content>
-            <div class="text-[11px] text-slate-500">Rata-rata CTR</div>
-            <div class="text-2xl font-bold text-blue-600 mt-1 tabular-nums">{{ overview.gsc.summary.ctr }}%</div>
-          </template>
-        </Card>
-        <Card>
-          <template #content>
-            <div class="text-[11px] text-slate-500">Posisi Rata-rata</div>
-            <div class="text-2xl font-bold text-slate-900 dark:text-white mt-1 tabular-nums">#{{ overview.gsc.summary.position }}</div>
-          </template>
-        </Card>
+      <!-- GSC Interactive Toggle Scorecards -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+        <button
+          type="button"
+          @click="toggleGscMetric('clicks')"
+          class="text-left p-4 rounded-xl border transition-all cursor-pointer"
+          :class="gscMetrics.clicks
+            ? 'bg-[#1a73e8] text-white border-[#1a73e8] shadow-md'
+            : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-200 hover:border-[#1a73e8]/60'"
+        >
+          <div class="text-[11px] font-medium opacity-85">Total Clicks</div>
+          <div class="text-2xl font-bold mt-1 tabular-nums">{{ overview.gsc.summary.clicks.toLocaleString('id-ID') }}</div>
+        </button>
+
+        <button
+          type="button"
+          @click="toggleGscMetric('impressions')"
+          class="text-left p-4 rounded-xl border transition-all cursor-pointer"
+          :class="gscMetrics.impressions
+            ? 'bg-purple-600 text-white border-purple-600 shadow-md'
+            : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-200 hover:border-purple-500/60'"
+        >
+          <div class="text-[11px] font-medium opacity-85">Total Impressions</div>
+          <div class="text-2xl font-bold mt-1 tabular-nums">{{ overview.gsc.summary.impressions.toLocaleString('id-ID') }}</div>
+        </button>
+
+        <button
+          type="button"
+          @click="toggleGscMetric('ctr')"
+          class="text-left p-4 rounded-xl border transition-all cursor-pointer"
+          :class="gscMetrics.ctr
+            ? 'bg-teal-600 text-white border-teal-600 shadow-md'
+            : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-200 hover:border-teal-500/60'"
+        >
+          <div class="text-[11px] font-medium opacity-85">Average CTR</div>
+          <div class="text-2xl font-bold mt-1 tabular-nums">{{ overview.gsc.summary.ctr }}%</div>
+        </button>
+
+        <button
+          type="button"
+          @click="toggleGscMetric('position')"
+          class="text-left p-4 rounded-xl border transition-all cursor-pointer"
+          :class="gscMetrics.position
+            ? 'bg-amber-600 text-white border-amber-600 shadow-md'
+            : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-200 hover:border-amber-500/60'"
+        >
+          <div class="text-[11px] font-medium opacity-85">Average Position</div>
+          <div class="text-2xl font-bold mt-1 tabular-nums">#{{ overview.gsc.summary.position }}</div>
+        </button>
       </div>
 
+      <!-- GSC Performance Chart -->
       <Card v-if="overview.gsc.daily_trend.length">
-        <template #title><div class="text-sm font-semibold">Tren Klik &amp; Impresi Pencarian Google</div></template>
+        <template #title>
+          <div class="flex items-center justify-between">
+            <span class="text-sm font-semibold">Performance on Google Search</span>
+            <span class="text-[11px] text-slate-400 font-normal">Klik kartu metrik di atas untuk toggle grafik</span>
+          </div>
+        </template>
         <template #content>
           <div class="h-64"><Chart type="line" :data="gscTrendChart" :options="commonChartOptions" /></div>
         </template>
       </Card>
 
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
-        <Card class="lg:col-span-6">
-          <template #title><div class="text-sm font-semibold">Top Keyword Pencarian (Search Queries)</div></template>
-          <template #content>
-            <DataTable :value="overview.gsc.top_queries" size="small" stripedRows class="text-xs">
-              <template #empty><div class="py-4 text-center text-slate-400">Belum ada data keyword Search Console.</div></template>
-              <Column field="query" header="Kata Kunci" />
-              <Column field="clicks" header="Klik" class="text-right" />
-              <Column field="impressions" header="Impresi" class="text-right" />
-              <Column field="ctr" header="CTR (%)" class="text-right" />
-              <Column field="position" header="Posisi" class="text-right" />
-            </DataTable>
-          </template>
-        </Card>
+      <!-- GSC Tabbed Breakdown Table (Queries | Pages | Devices) -->
+      <Card>
+        <template #title>
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="flex items-center gap-1 border-b sm:border-b-0 border-slate-200 dark:border-slate-800 text-xs">
+              <button
+                type="button"
+                @click="gscSubTab = 'queries'"
+                class="px-3 py-1.5 rounded-lg font-semibold transition-colors cursor-pointer"
+                :class="gscSubTab === 'queries' ? 'bg-blue-50 dark:bg-blue-950/40 text-[#1a73e8]' : 'text-slate-500 hover:text-slate-700'"
+              >
+                Queries ({{ filteredGscQueries.length }})
+              </button>
+              <button
+                type="button"
+                @click="gscSubTab = 'pages'"
+                class="px-3 py-1.5 rounded-lg font-semibold transition-colors cursor-pointer"
+                :class="gscSubTab === 'pages' ? 'bg-blue-50 dark:bg-blue-950/40 text-[#1a73e8]' : 'text-slate-500 hover:text-slate-700'"
+              >
+                Pages ({{ filteredGscPages.length }})
+              </button>
+              <button
+                type="button"
+                @click="gscSubTab = 'devices'"
+                class="px-3 py-1.5 rounded-lg font-semibold transition-colors cursor-pointer"
+                :class="gscSubTab === 'devices' ? 'bg-blue-50 dark:bg-blue-950/40 text-[#1a73e8]' : 'text-slate-500 hover:text-slate-700'"
+              >
+                Devices ({{ overview.gsc.devices?.length || 0 }})
+              </button>
+            </div>
+            <InputText
+              v-if="gscSubTab !== 'devices'"
+              v-model="gscSearch"
+              placeholder="Filter query atau URL..."
+              class="w-full sm:w-64 !text-xs !py-1.5"
+            />
+          </div>
+        </template>
+        <template #content>
+          <DataTable v-if="gscSubTab === 'queries'" :value="filteredGscQueries" paginator :rows="10" size="small" stripedRows class="text-xs">
+            <template #empty><div class="py-4 text-center text-slate-400">Belum ada data keyword Search Console.</div></template>
+            <Column field="query" header="Top Queries" sortable />
+            <Column field="clicks" header="Clicks" sortable class="text-right" />
+            <Column field="impressions" header="Impressions" sortable class="text-right" />
+            <Column field="ctr" header="CTR (%)" sortable class="text-right" />
+            <Column field="position" header="Position" sortable class="text-right" />
+          </DataTable>
 
-        <Card class="lg:col-span-6">
-          <template #title><div class="text-sm font-semibold">Top Halaman di Google Search</div></template>
-          <template #content>
-            <DataTable :value="overview.gsc.top_pages" size="small" stripedRows class="text-xs">
-              <template #empty><div class="py-4 text-center text-slate-400">Belum ada data halaman Search Console.</div></template>
-              <Column field="page" header="URL Halaman">
-                <template #body="{ data }">
-                  <span class="font-mono text-[11px] block truncate max-w-[240px]" :title="data.page">{{ data.page }}</span>
-                </template>
-              </Column>
-              <Column field="clicks" header="Klik" class="text-right" />
-              <Column field="impressions" header="Impresi" class="text-right" />
-              <Column field="position" header="Posisi" class="text-right" />
-            </DataTable>
-          </template>
-        </Card>
-      </div>
+          <DataTable v-else-if="gscSubTab === 'pages'" :value="filteredGscPages" paginator :rows="10" size="small" stripedRows class="text-xs">
+            <template #empty><div class="py-4 text-center text-slate-400">Belum ada data halaman Search Console.</div></template>
+            <Column field="page" header="Top Pages" sortable>
+              <template #body="{ data }">
+                <span class="font-mono text-[11px] block truncate max-w-[360px]" :title="data.page">{{ data.page }}</span>
+              </template>
+            </Column>
+            <Column field="clicks" header="Clicks" sortable class="text-right" />
+            <Column field="impressions" header="Impressions" sortable class="text-right" />
+            <Column field="ctr" header="CTR (%)" sortable class="text-right" />
+            <Column field="position" header="Position" sortable class="text-right" />
+          </DataTable>
+
+          <DataTable v-else :value="overview.gsc.devices" size="small" stripedRows class="text-xs">
+            <template #empty><div class="py-4 text-center text-slate-400">Belum ada data perangkat Search Console.</div></template>
+            <Column field="device" header="Device" sortable />
+            <Column field="clicks" header="Clicks" sortable class="text-right" />
+            <Column field="impressions" header="Impressions" sortable class="text-right" />
+            <Column field="ctr" header="CTR (%)" sortable class="text-right" />
+            <Column field="position" header="Position" sortable class="text-right" />
+          </DataTable>
+        </template>
+      </Card>
     </div>
 
     <!-- =================================================================== -->
