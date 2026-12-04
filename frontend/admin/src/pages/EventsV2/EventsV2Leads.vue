@@ -95,7 +95,7 @@ function maskText(val: string): string {
 <template>
   <div class="space-y-5 text-[#263445] dark:text-slate-100">
     <CorpPageHeader
-      eyebrow="Event Marketing · BRD 5.7 (Fase P1 — Pratinjau UI)"
+      eyebrow="Event Marketing"
       title="Lead & Sales Follow-up"
       description="Pipeline tindak lanjut leads (SLA 3 hari), deteksi duplikat (No HP, Nama, Profesi, Instansi), dan kontribusi Surat Pesanan maks. 30 hari."
       :breadcrumbs="[
@@ -107,10 +107,10 @@ function maskText(val: string): string {
         <div class="flex flex-wrap gap-2.5">
           <div class="relative flex-1 min-w-[220px]">
             <Search class="w-3.5 h-3.5 text-[#64748B] absolute left-3 top-2.5" />
-            <input v-model="search" type="text" placeholder="Cari ID lead, cabang, atau produk..." class="corp-input pl-8 text-slate-800 dark:text-slate-100" />
+            <input v-model="search" type="text" placeholder="Cari lead, cabang, produk..." class="corp-input pl-8 text-slate-800 dark:text-slate-100" />
           </div>
           <select v-model="filterStatus" class="corp-select text-slate-800 dark:text-slate-100">
-            <option value="">Semua Status Pipeline</option>
+            <option value="">Semua Status</option>
             <option v-for="s in ['New Lead', 'Contacted', 'Follow-up', 'Quotation', 'Negotiation', 'Won', 'Lost']" :key="s" :value="s">{{ s }}</option>
           </select>
         </div>
@@ -119,14 +119,14 @@ function maskText(val: string): string {
 
     <div v-if="!canAccessPii" class="p-3.5 rounded-lg bg-[#F3F5F7] dark:bg-slate-800 border border-[#E0E5EB] dark:border-slate-700 flex items-center gap-2.5 text-xs text-[#64748B]">
       <Lock class="w-4 h-4 shrink-0" />
-      <span>Identitas pribadi lead (Nama, No HP, Instansi) disamarkan sesuai pembatasan akses data pribadi UU PDP (BRD Bagian 9 #3).</span>
+      <span>Identitas pribadi lead (Nama, No HP, Instansi) disamarkan sesuai UU PDP.</span>
     </div>
 
     <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
-      <CorpKpiCard label="Total Leads Pipeline" :value="leadSummary.total" unit="lead" context="Identitas unik: No HP + Nama + Profesi + Instansi" />
-      <CorpKpiCard label="Leads Hot" :value="leadSummary.hot" unit="lead" context="Siap beli dalam 30 hari" accent="orange" />
-      <CorpKpiCard label="Konversi Won (<= 30h)" :value="leadSummary.wonCount" unit="SP" context="Sudah menjadi Surat Pesanan" accent="success" />
-      <CorpKpiCard label="Nilai Sales Contribution" :value="formatRupiahId(leadSummary.wonValue)" context="Total nilai Surat Pesanan 30 hari" accent="navy" />
+      <CorpKpiCard label="Total Leads" :value="leadSummary.total" unit="lead" context="Identitas unik tervalidasi" />
+      <CorpKpiCard label="Leads Hot" :value="leadSummary.hot" unit="lead" context="Siap beli ≤ 30 hari" accent="orange" />
+      <CorpKpiCard label="Won (≤ 30h)" :value="leadSummary.wonCount" unit="SP" context="Menjadi Surat Pesanan" accent="success" />
+      <CorpKpiCard label="Omzet SP (30h)" :value="formatRupiahId(leadSummary.wonValue)" context="Total nilai SP" accent="navy" />
     </div>
 
     <div class="corp-surface overflow-hidden">
@@ -134,11 +134,11 @@ function maskText(val: string): string {
         <table class="w-full text-xs text-left">
           <thead class="corp-table-head">
             <tr>
-              <th class="px-4 py-3">ID &amp; Sumber Event</th>
-              <th class="px-4 py-3">Identitas Lead (UU PDP)</th>
-              <th class="px-4 py-3">Produk &amp; Label</th>
-              <th class="px-4 py-3">PIC &amp; Tgl Follow-up</th>
-              <th class="px-4 py-3 text-right">Nilai Potensi / SP</th>
+              <th class="px-4 py-3">ID / Event</th>
+              <th class="px-4 py-3">Lead (UU PDP)</th>
+              <th class="px-4 py-3">Produk</th>
+              <th class="px-4 py-3">PIC / Follow-up</th>
+              <th class="px-4 py-3 text-right">Nilai / SP</th>
               <th class="px-4 py-3">Status</th>
             </tr>
           </thead>
@@ -146,11 +146,11 @@ function maskText(val: string): string {
             <tr v-for="l in paginatedLeads" :key="l.id" class="hover:bg-[#F3F5F7]/70 dark:hover:bg-slate-800/40">
               <td class="px-4 py-3">
                 <span class="font-mono font-semibold text-[#203B5B] dark:text-slate-200 block">{{ l.id }}</span>
-                <span class="text-[11px] text-[#64748B]">{{ l.eventCode }} · {{ l.branchName }}</span>
+                <span class="text-xs text-[#64748B]">{{ l.eventCode }} · {{ l.branchName }}</span>
               </td>
               <td class="px-4 py-3">
                 <span class="font-semibold block">{{ maskText(l.name) }}</span>
-                <span class="text-[11px] text-[#64748B] block">{{ maskText(l.phone) }} · {{ l.profession }} ({{ maskText(l.company) }})</span>
+                <span class="text-xs text-[#64748B] block">{{ maskText(l.phone) }} · {{ l.profession }} ({{ maskText(l.company) }})</span>
               </td>
               <td class="px-4 py-3">
                 <span class="font-medium block">{{ l.productInterest }}</span>
@@ -158,11 +158,11 @@ function maskText(val: string): string {
               </td>
               <td class="px-4 py-3">
                 <span class="block">{{ l.picFollowUp }}</span>
-                <span class="text-[11px] text-[#64748B] tabular-nums">{{ l.followUpDate }}</span>
+                <span class="text-xs text-[#64748B] tabular-nums">{{ l.followUpDate }}</span>
               </td>
               <td class="px-4 py-3 text-right tabular-nums">
                 <span class="font-semibold block">{{ formatRupiahId(l.spValue || l.potentialValue) }}</span>
-                <span v-if="l.spNumber" class="text-[11px] text-emerald-700 font-mono dark:text-emerald-300">{{ l.spNumber }}</span>
+                <span v-if="l.spNumber" class="text-xs text-emerald-700 font-mono dark:text-emerald-300">{{ l.spNumber }}</span>
               </td>
               <td class="px-4 py-3"><CorpStatusBadge :label="l.status" :variant="statusVariant(l.status)" /></td>
             </tr>

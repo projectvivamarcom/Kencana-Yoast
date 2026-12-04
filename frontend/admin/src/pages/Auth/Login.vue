@@ -59,7 +59,7 @@ const {
 
         <!-- Supporting Corporate Description -->
         <p class="text-base sm:text-lg text-slate-600 font-normal leading-relaxed max-w-lg mb-8">
-          Portal administrasi dan operasional terpadu untuk pengelolaan rantai pasok material baja ringan, manajemen event, inventori, dan koordinasi cabang nasional.
+          Portal administrasi dan operasional terpadu PT Kencana Maju Bersama.
         </p>
 
         <!-- Official Quality Seals & Certifications -->
@@ -78,7 +78,7 @@ const {
             />
           </div>
           <p class="text-xs text-slate-500 leading-normal">
-            Standar Nasional Indonesia (SNI) &bull; Jaminan kepastian ketebalan dan mutu profil baja ringan resmi Kencana.
+            Standar Nasional Indonesia (SNI) &bull; Jaminan ketebalan dan mutu resmi Kencana.
           </p>
         </div>
 
@@ -103,16 +103,10 @@ const {
               />
             </div>
 
-            <!-- Title & Subtitle -->
+            <!-- Title -->
             <h2 class="text-xl sm:text-2xl font-semibold text-slate-900 tracking-tight">
               {{ authMode === 'login' ? 'Login Admin' : 'Lupa Kata Sandi' }}
             </h2>
-            <p class="text-xs sm:text-sm text-slate-500 mt-1 sm:mt-1.5 font-normal">
-              {{ authMode === 'login' 
-                ? 'Masuk ke portal manajemen internal Kencana' 
-                : 'Atur ulang kata sandi akun admin Anda' 
-              }}
-            </p>
           </header>
 
           <!-- Form Transition -->
@@ -139,8 +133,8 @@ const {
 
           <!-- Authorized Access Disclaimer -->
           <div class="mt-5 sm:mt-6 pt-3.5 sm:pt-4 border-t border-slate-100 text-center">
-            <p class="text-[11px] text-slate-400 leading-relaxed">
-              Sistem ini ditujukan khusus untuk staf dan manajemen resmi PT Kencana Maju Bersama.
+            <p class="text-xs text-slate-400 leading-relaxed">
+              Khusus staf resmi PT Kencana Maju Bersama.
             </p>
           </div>
 

@@ -29,15 +29,9 @@ const modelItems = computed(() => (props.breadcrumbs || []).map(b => ({ label: b
 
     <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
       <div class="min-w-0 space-y-0.5">
-        <div v-if="eyebrow" class="text-[11px] font-medium uppercase tracking-wider text-slate-500 dark:text-slate-400">
-          {{ eyebrow }}
-        </div>
-        <h1 class="text-xl sm:text-2xl font-semibold tracking-tight text-slate-900 dark:text-white leading-snug m-0">
+        <h1 :title="description || undefined" class="text-xl sm:text-2xl font-semibold tracking-tight text-slate-900 dark:text-white leading-snug m-0">
           {{ title }}
         </h1>
-        <p v-if="description" class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 max-w-3xl leading-relaxed m-0 pt-0.5">
-          {{ description }}
-        </p>
       </div>
 
       <div v-if="$slots.actions" class="flex flex-wrap items-center gap-2 shrink-0">

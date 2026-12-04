@@ -56,7 +56,7 @@ const searchKeyword = ref('')
 const selectedRole = ref('all')
 
 const roleFilterOptions = computed(() => [
-  { label: 'Semua Role', value: 'all' },
+  { label: 'Semua', value: 'all' },
   ...roles.value.filter(x => x.name !== 'member').map(r => ({ label: r.label, value: r.name }))
 ])
 
@@ -302,20 +302,20 @@ onMounted(() => {
   <div class="space-y-5 pb-10">
     <!-- Page Header -->
     <PageHeader
-      title="Manajemen Pengguna & Hak Akses"
+      title="Pengguna & Hak Akses"
       subtitle="Kelola peran staf internal CMS, atur izin modul yang dapat diakses, dan pantau seluruh member Kencana"
     >
       <template #actions>
         <Button
           v-if="activeTab === 'roles'"
-          label="Tambah Peran Baru"
+          label="Tambah Peran"
           icon="pi pi-plus"
           size="small"
           @click="openAddRole"
         />
         <Button
           v-else
-          label="Tambah Pengguna Baru"
+          label="Tambah Pengguna"
           icon="pi pi-user-plus"
           size="small"
           @click="openAddUser"
@@ -323,7 +323,12 @@ onMounted(() => {
       </template>
 
       <template #right>
-        <Tag value="RBAC" severity="secondary" class="!text-[11px]" />
+        <Tag
+          value="RBAC · BRD v1.3"
+          severity="secondary"
+          class="!text-xs cursor-help"
+          v-tooltip.top="'Marketing: input operasional NMCC • Direksi: read-only (masking UU PDP) • Super Admin IT: akun & konfigurasi • Cabang: tanpa login'"
+        />
         <Button
           label="Segarkan"
           icon="pi pi-refresh"
@@ -336,35 +341,19 @@ onMounted(() => {
       </template>
     </PageHeader>
 
-    <!-- Ketentuan Hak Akses NMCC (BRD v1.3 Bagian 3 & 5.2) -->
-    <div class="p-3.5 rounded-lg bg-slate-50 dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 text-xs text-slate-700 dark:text-slate-300 flex flex-wrap items-center gap-2">
-      <span class="px-2 py-0.5 rounded bg-red-600 text-white text-[10px] font-bold uppercase">BRD v1.3 RBAC</span>
-      <span>
-        <strong>Marketing</strong> (Manager / Supervisor / PIC) adalah satu-satunya penginput operasional NMCC.
-        <strong>Management / Direksi</strong> (`nmcc_management`) bersifat <em>read-only</em> &amp; terlindungi masking UU PDP.
-        <strong>Super Admin IT</strong> (`nmcc_super_admin`) hanya mengelola akun &amp; konfigurasi.
-        <strong>Cabang tidak memiliki akun login.</strong>
-      </span>
-    </div>
-
     <!-- 4 KPI Metric Cards -->
     <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
       <Card class="h-full">
         <template #content>
-          <div class="flex flex-col justify-between h-full gap-3">
-            <div class="flex items-start justify-between gap-2">
-              <div>
-                <span class="block text-xs font-medium text-slate-500 dark:text-slate-400 mb-1">Staf &amp; Admin CMS</span>
-                <div class="text-2xl font-semibold text-slate-900 dark:text-white tabular-nums">
-                  {{ stats.total_staff }}
-                </div>
-              </div>
-              <div class="w-9 h-9 rounded-md bg-slate-100 dark:bg-slate-800 border border-slate-200/70 dark:border-slate-700/60 flex items-center justify-center shrink-0">
-                <i class="pi pi-shield text-slate-600 dark:text-slate-300 text-sm" />
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <span class="block text-xs font-medium text-slate-500 dark:text-slate-400 mb-1">Staf &amp; Admin</span>
+              <div class="text-2xl font-semibold text-slate-900 dark:text-white tabular-nums">
+                {{ stats.total_staff }}
               </div>
             </div>
-            <div class="pt-2 border-t border-slate-100 dark:border-slate-800 text-[11px] text-slate-500 dark:text-slate-400">
-              Dengan hak akses khusus
+            <div class="w-9 h-9 rounded-md bg-slate-100 dark:bg-slate-800 border border-slate-200/70 dark:border-slate-700/60 flex items-center justify-center shrink-0">
+              <i class="pi pi-shield text-slate-600 dark:text-slate-300 text-sm" />
             </div>
           </div>
         </template>
@@ -372,20 +361,18 @@ onMounted(() => {
 
       <Card class="h-full">
         <template #content>
-          <div class="flex flex-col justify-between h-full gap-3">
-            <div class="flex items-start justify-between gap-2">
-              <div>
-                <span class="block text-xs font-medium text-slate-500 dark:text-slate-400 mb-1">Member Terdaftar</span>
-                <div class="text-2xl font-semibold text-slate-900 dark:text-white tabular-nums">
-                  {{ stats.total_members }}
-                </div>
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <span class="block text-xs font-medium text-slate-500 dark:text-slate-400 mb-1">Member</span>
+              <div class="text-2xl font-semibold text-slate-900 dark:text-white tabular-nums">
+                {{ stats.total_members }}
               </div>
-              <div class="w-9 h-9 rounded-md bg-slate-100 dark:bg-slate-800 border border-slate-200/70 dark:border-slate-700/60 flex items-center justify-center shrink-0">
-                <i class="pi pi-users text-slate-600 dark:text-slate-300 text-sm" />
-              </div>
+              <span class="text-xs text-emerald-600 dark:text-emerald-400 tabular-nums mt-1 inline-block">
+                +{{ stats.new_members_this_month }} bulan ini
+              </span>
             </div>
-            <div class="pt-2 border-t border-slate-100 dark:border-slate-800 text-[11px] text-slate-500 tabular-nums dark:text-slate-400">
-              +{{ stats.new_members_this_month }} baru bulan ini
+            <div class="w-9 h-9 rounded-md bg-slate-100 dark:bg-slate-800 border border-slate-200/70 dark:border-slate-700/60 flex items-center justify-center shrink-0">
+              <i class="pi pi-users text-slate-600 dark:text-slate-300 text-sm" />
             </div>
           </div>
         </template>
@@ -393,20 +380,15 @@ onMounted(() => {
 
       <Card class="h-full">
         <template #content>
-          <div class="flex flex-col justify-between h-full gap-3">
-            <div class="flex items-start justify-between gap-2">
-              <div>
-                <span class="block text-xs font-medium text-slate-500 dark:text-slate-400 mb-1">Kalkulasi Estimasi</span>
-                <div class="text-2xl font-semibold text-slate-900 dark:text-white tabular-nums">
-                  {{ stats.total_estimations }}
-                </div>
-              </div>
-              <div class="w-9 h-9 rounded-md bg-slate-100 dark:bg-slate-800 border border-slate-200/70 dark:border-slate-700/60 flex items-center justify-center shrink-0">
-                <i class="pi pi-calculator text-slate-600 dark:text-slate-300 text-sm" />
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <span class="block text-xs font-medium text-slate-500 dark:text-slate-400 mb-1">Estimasi</span>
+              <div class="text-2xl font-semibold text-slate-900 dark:text-white tabular-nums">
+                {{ stats.total_estimations }}
               </div>
             </div>
-            <div class="pt-2 border-t border-slate-100 dark:border-slate-800 text-[11px] text-slate-500 dark:text-slate-400">
-              Diajukan pelanggan
+            <div class="w-9 h-9 rounded-md bg-slate-100 dark:bg-slate-800 border border-slate-200/70 dark:border-slate-700/60 flex items-center justify-center shrink-0">
+              <i class="pi pi-calculator text-slate-600 dark:text-slate-300 text-sm" />
             </div>
           </div>
         </template>
@@ -414,20 +396,15 @@ onMounted(() => {
 
       <Card class="h-full">
         <template #content>
-          <div class="flex flex-col justify-between h-full gap-3">
-            <div class="flex items-start justify-between gap-2">
-              <div>
-                <span class="block text-xs font-medium text-slate-500 dark:text-slate-400 mb-1">Lamaran Karir</span>
-                <div class="text-2xl font-semibold text-slate-900 dark:text-white tabular-nums">
-                  {{ stats.total_applications }}
-                </div>
-              </div>
-              <div class="w-9 h-9 rounded-md bg-slate-100 dark:bg-slate-800 border border-slate-200/70 dark:border-slate-700/60 flex items-center justify-center shrink-0">
-                <i class="pi pi-briefcase text-slate-600 dark:text-slate-300 text-sm" />
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <span class="block text-xs font-medium text-slate-500 dark:text-slate-400 mb-1">Lamaran Karir</span>
+              <div class="text-2xl font-semibold text-slate-900 dark:text-white tabular-nums">
+                {{ stats.total_applications }}
               </div>
             </div>
-            <div class="pt-2 border-t border-slate-100 dark:border-slate-800 text-[11px] text-slate-500 dark:text-slate-400">
-              Berkas lamaran masuk
+            <div class="w-9 h-9 rounded-md bg-slate-100 dark:bg-slate-800 border border-slate-200/70 dark:border-slate-700/60 flex items-center justify-center shrink-0">
+              <i class="pi pi-briefcase text-slate-600 dark:text-slate-300 text-sm" />
             </div>
           </div>
         </template>
@@ -441,22 +418,22 @@ onMounted(() => {
           <Tab value="staff">
             <div class="flex items-center gap-2 text-xs">
               <i class="pi pi-shield text-xs" />
-              <span>Staf &amp; Admin CMS</span>
-              <Tag :value="String(stats.total_staff)" severity="secondary" class="!text-[10px]" />
+              <span>Staf &amp; Admin</span>
+              <Tag :value="String(stats.total_staff)" severity="secondary" class="!text-xs" />
             </div>
           </Tab>
           <Tab value="members">
             <div class="flex items-center gap-2 text-xs">
               <i class="pi pi-users text-xs" />
-              <span>Member &amp; Pendaftar</span>
-              <Tag :value="String(stats.total_members)" severity="secondary" class="!text-[10px]" />
+              <span>Member</span>
+              <Tag :value="String(stats.total_members)" severity="secondary" class="!text-xs" />
             </div>
           </Tab>
           <Tab value="roles">
             <div class="flex items-center gap-2 text-xs">
               <i class="pi pi-key text-xs" />
-              <span>Hak Akses &amp; Peran</span>
-              <Tag :value="String(roles.length)" severity="secondary" class="!text-[10px]" />
+              <span>Peran &amp; Izin</span>
+              <Tag :value="String(roles.length)" severity="secondary" class="!text-xs" />
             </div>
           </Tab>
         </TabList>
@@ -473,7 +450,7 @@ onMounted(() => {
               <InputIcon class="pi pi-search" />
               <InputText
                 v-model="searchKeyword"
-                :placeholder="activeTab === 'staff' ? 'Cari nama, email, atau username staf...' : 'Cari nama, email, no HP member...'"
+                :placeholder="activeTab === 'staff' ? 'Cari staf...' : 'Cari member...'"
                 size="small"
                 class="w-full"
               />
@@ -517,8 +494,8 @@ onMounted(() => {
             <template #empty>
               <div class="py-10 text-center text-slate-400">
                 <i class="pi pi-user-minus text-2xl mb-2 block text-slate-300" />
-                <div class="font-medium text-slate-500 dark:text-slate-400">Tidak ada data pengguna ditemukan</div>
-                <div class="text-[11px] text-slate-400 mt-0.5">Coba ubah kata kunci pencarian atau filter peran</div>
+                <div class="font-medium text-slate-500 dark:text-slate-400">Tidak ada data</div>
+                <div class="text-xs text-slate-400 mt-0.5">Ubah kata kunci atau filter peran</div>
               </div>
             </template>
 
@@ -532,7 +509,7 @@ onMounted(() => {
                   />
                   <div class="min-w-0">
                     <div class="font-medium text-slate-900 dark:text-slate-100 truncate">{{ data.name }}</div>
-                    <div class="text-[11px] text-slate-400 font-mono truncate">@{{ data.username || 'user' }}</div>
+                    <div class="text-xs text-slate-400 font-mono truncate">@{{ data.username || 'user' }}</div>
                   </div>
                 </div>
               </template>
@@ -542,12 +519,12 @@ onMounted(() => {
               <template #body="{ data }">
                 <div class="space-y-0.5">
                   <div class="text-slate-700 dark:text-slate-300">{{ data.email }}</div>
-                  <div v-if="data.phone" class="text-[11px] text-slate-400">{{ data.phone }}</div>
+                  <div v-if="data.phone" class="text-xs text-slate-400">{{ data.phone }}</div>
                 </div>
               </template>
             </Column>
 
-            <Column v-if="activeTab === 'staff'" header="Peran (Role)">
+            <Column v-if="activeTab === 'staff'" header="Peran">
               <template #body="{ data }">
                 <div class="flex items-center gap-1.5 flex-wrap">
                   <Tag
@@ -555,10 +532,10 @@ onMounted(() => {
                     :key="r.name"
                     :value="r.label || getRoleMeta(r.name).label"
                     :severity="getRoleMeta(r.name).severity"
-                    class="!text-[11px]"
+                    class="!text-xs"
                   />
-                  <span v-if="!data.roles || data.roles.length === 0" class="text-[11px] text-slate-400 italic">
-                    Tidak ada peran
+                  <span v-if="!data.roles || data.roles.length === 0" class="text-xs text-slate-400">
+                    —
                   </span>
                 </div>
               </template>
@@ -567,9 +544,9 @@ onMounted(() => {
             <Column v-if="activeTab === 'members'" header="Aktivitas">
               <template #body="{ data }">
                 <div class="flex items-center gap-1.5">
-                  <Tag :value="`${data.estimation_histories_count || 0} Est`" severity="secondary" class="!text-[11px] tabular-nums" v-tooltip.top="'Estimasi diajukan'" />
-                  <Tag :value="`${data.career_applications_count || 0} Lmr`" severity="secondary" class="!text-[11px] tabular-nums" v-tooltip.top="'Lamaran karir'" />
-                  <Tag :value="`${data.mican_chat_sessions_count || 0} Chat`" severity="secondary" class="!text-[11px] tabular-nums" v-tooltip.top="'Percakapan MiCan AI'" />
+                  <Tag :value="`${data.estimation_histories_count || 0} Est`" severity="secondary" class="!text-xs tabular-nums" v-tooltip.top="'Estimasi diajukan'" />
+                  <Tag :value="`${data.career_applications_count || 0} Lmr`" severity="secondary" class="!text-xs tabular-nums" v-tooltip.top="'Lamaran karir'" />
+                  <Tag :value="`${data.mican_chat_sessions_count || 0} Chat`" severity="secondary" class="!text-xs tabular-nums" v-tooltip.top="'Percakapan MiCan AI'" />
                 </div>
               </template>
             </Column>
@@ -589,7 +566,7 @@ onMounted(() => {
                     severity="secondary"
                     text
                     size="small"
-                    v-tooltip.top="'Lihat Rincian Member'"
+                    v-tooltip.top="'Detail Member'"
                     @click="openMemberDetail(data)"
                   />
                   <Button
@@ -598,7 +575,7 @@ onMounted(() => {
                     severity="secondary"
                     text
                     size="small"
-                    v-tooltip.top="'Ubah Pengguna & Hak Akses'"
+                    v-tooltip.top="'Edit Pengguna'"
                     @click="openEditUser(data)"
                   />
                   <Button
@@ -617,12 +594,9 @@ onMounted(() => {
           <!-- Pagination -->
           <div class="pt-4 mt-3 border-t border-slate-100 dark:border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500 dark:text-slate-400">
             <div>
-              Menampilkan data
-              <span class="font-medium text-slate-800 dark:text-slate-200">{{ usersList.length > 0 ? (pagination.currentPage - 1) * pagination.perPage + 1 : 0 }}</span>
-              sampai
-              <span class="font-medium text-slate-800 dark:text-slate-200">{{ (pagination.currentPage - 1) * pagination.perPage + usersList.length }}</span>
-              dari total
-              <span class="font-medium text-slate-800 dark:text-slate-200">{{ pagination.total }}</span> pengguna
+              <span class="font-medium text-slate-800 dark:text-slate-200">{{ usersList.length > 0 ? (pagination.currentPage - 1) * pagination.perPage + 1 : 0 }}</span>–<span class="font-medium text-slate-800 dark:text-slate-200">{{ (pagination.currentPage - 1) * pagination.perPage + usersList.length }}</span>
+              dari
+              <span class="font-medium text-slate-800 dark:text-slate-200">{{ pagination.total }}</span>
             </div>
 
             <div class="flex items-center gap-1.5">
@@ -656,34 +630,13 @@ onMounted(() => {
 
     <!-- TAB 3: ROLES & PERMISSIONS MATRIX -->
     <div v-else-if="activeTab === 'roles'" class="space-y-4">
-      <Card>
-        <template #content>
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div>
-              <h3 class="text-sm font-semibold text-slate-900 dark:text-white">
-                Daftar Peran &amp; Matriks Hak Akses
-              </h3>
-              <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-                Buat peran baru atau sesuaikan izin halaman dan modul yang boleh diakses oleh staf CMS.
-              </p>
-            </div>
-            <Button
-              label="Tambah Peran Baru"
-              icon="pi pi-plus"
-              size="small"
-              @click="openAddRole"
-            />
-          </div>
-        </template>
-      </Card>
-
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
         <Card v-for="r in roles" :key="r.name" class="h-full">
           <template #content>
             <div class="flex flex-col justify-between h-full gap-4">
               <div>
                 <div class="flex items-center justify-between mb-3">
-                  <Tag :value="r.name" :severity="getRoleMeta(r.name).severity" class="!font-mono !text-[11px]" />
+                  <Tag :value="r.name" :severity="getRoleMeta(r.name).severity" class="!font-mono !text-xs" />
                   <span class="text-xs text-slate-500 font-medium tabular-nums dark:text-slate-400">
                     {{ r.users_count || 0 }} Pengguna
                   </span>
@@ -692,14 +645,14 @@ onMounted(() => {
                 <h3 class="text-sm font-semibold text-slate-900 dark:text-white">
                   {{ r.label }}
                 </h3>
-                <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 leading-relaxed">
-                  {{ r.description || 'Tidak ada deskripsi khusus.' }}
+                <p v-if="r.description" class="text-xs text-slate-500 dark:text-slate-400 mt-1 leading-relaxed">
+                  {{ r.description }}
                 </p>
               </div>
 
               <div class="pt-3 border-t border-slate-100 dark:border-slate-800">
-                <span class="text-[10px] uppercase font-medium text-slate-400 tracking-wider block mb-2">
-                  Hak Akses Terdaftar ({{ r.permissions?.length || 0 }} Izin)
+                <span class="text-xs uppercase font-medium text-slate-400 tracking-wider block mb-2">
+                  Izin ({{ r.permissions?.length || 0 }})
                 </span>
                 <div class="flex flex-wrap gap-1 max-h-24 overflow-y-auto pr-1">
                   <Tag
@@ -707,37 +660,32 @@ onMounted(() => {
                     :key="p.name"
                     :value="p.name"
                     severity="secondary"
-                    class="!text-[10px]"
+                    class="!text-xs"
                   />
-                  <span v-if="(r.permissions?.length || 0) > 8" class="text-[10px] text-slate-400 self-center">
+                  <span v-if="(r.permissions?.length || 0) > 8" class="text-xs text-slate-400 self-center">
                     +{{ (r.permissions?.length || 0) - 8 }} lainnya
                   </span>
                 </div>
               </div>
 
-              <div class="pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between">
-                <span class="text-[11px] text-slate-400">
-                  {{ r.users_count || 0 }} Pengguna Aktif
-                </span>
-                <div class="flex items-center gap-1">
-                  <Button
-                    label="Atur Hak Akses"
-                    icon="pi pi-pencil"
-                    severity="secondary"
-                    outlined
-                    size="small"
-                    @click="openEditRole(r)"
-                  />
-                  <Button
-                    v-if="!['super_admin', 'admin', 'member'].includes(r.name)"
-                    icon="pi pi-trash"
-                    severity="danger"
-                    text
-                    size="small"
-                    v-tooltip.top="'Hapus peran custom'"
-                    @click="openDeleteRole(r)"
-                  />
-                </div>
+              <div class="pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-end gap-1">
+                <Button
+                  label="Atur Izin"
+                  icon="pi pi-pencil"
+                  severity="secondary"
+                  outlined
+                  size="small"
+                  @click="openEditRole(r)"
+                />
+                <Button
+                  v-if="!['super_admin', 'admin', 'member'].includes(r.name)"
+                  icon="pi pi-trash"
+                  severity="danger"
+                  text
+                  size="small"
+                  v-tooltip.top="'Hapus peran'"
+                  @click="openDeleteRole(r)"
+                />
               </div>
             </div>
           </template>
@@ -783,12 +731,11 @@ onMounted(() => {
       :style="{ width: '26rem', maxWidth: '95vw' }"
     >
       <div v-if="roleToDelete" class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
-        Apakah Anda yakin ingin menghapus peran <span class="font-semibold text-slate-900 dark:text-white">'{{ roleToDelete.label }}'</span>?
-        Peran yang sudah dihapus tidak dapat dipulihkan kembali.
+        Hapus peran <span class="font-semibold text-slate-900 dark:text-white">'{{ roleToDelete.label }}'</span>? Tindakan ini tidak dapat dibatalkan.
       </div>
       <template #footer>
         <Button label="Batal" severity="secondary" outlined size="small" @click="isRoleDeleteModalOpen = false" />
-        <Button label="Ya, Hapus Peran" severity="danger" size="small" :loading="isDeletingRole" @click="confirmDeleteRole" />
+        <Button label="Hapus" severity="danger" size="small" :loading="isDeletingRole" @click="confirmDeleteRole" />
       </template>
     </Dialog>
   </div>

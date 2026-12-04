@@ -271,7 +271,7 @@ function formatRupiah(val: number) {
             class="flex items-center gap-1.5 px-3.5 py-1.5 bg-red-600 hover:bg-red-700 text-white rounded-lg font-semibold text-xs shadow-xs transition-colors cursor-pointer"
           >
             <Plus class="w-3.5 h-3.5" />
-            <span>Input Metrik Cabang</span>
+            <span>Input Metrik</span>
           </button>
           <button
             v-else-if="activeTab === 'kpis' && authStore.canNmccApprove"
@@ -279,7 +279,7 @@ function formatRupiah(val: number) {
             class="flex items-center gap-1.5 px-3.5 py-1.5 bg-red-600 hover:bg-red-700 text-white rounded-lg font-semibold text-xs shadow-xs transition-colors cursor-pointer"
           >
             <Plus class="w-3.5 h-3.5" />
-            <span>Atur Target KPI</span>
+            <span>Target KPI</span>
           </button>
           <button
             v-else-if="activeTab === 'reviews' && authStore.canNmccApprove"
@@ -287,33 +287,29 @@ function formatRupiah(val: number) {
             class="flex items-center gap-1.5 px-3.5 py-1.5 bg-red-600 hover:bg-red-700 text-white rounded-lg font-semibold text-xs shadow-xs transition-colors cursor-pointer"
           >
             <Plus class="w-3.5 h-3.5" />
-            <span>Buat Rekomendasi</span>
+            <span>Rekomendasi</span>
           </button>
         </template>
         <span v-else class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-amber-50 dark:bg-amber-950/30 text-amber-700 dark:text-amber-300 border border-amber-200 dark:border-amber-800 text-xs font-medium">
-          <Lock class="w-3.5 h-3.5" /> Mode Read-Only
+          <Lock class="w-3.5 h-3.5" /> Read-Only
         </span>
       </template>
       <template #right>
+        <span
+          class="px-2 py-1 text-xs font-bold rounded bg-slate-700 text-white cursor-help"
+          v-tooltip.top="matrixData?.disclaimer || 'Fase P1: Modul Evaluasi Performa, Matriks Pertumbuhan & Media Compliance. Angka tanpa data sumber ditampilkan sebagai belum terukur.'"
+        >
+          FASE P1
+        </span>
         <button
           @click="fetchGrowthMatrix"
           class="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-semibold text-slate-700 bg-white border border-slate-200 rounded-lg hover:bg-slate-50 transition shadow-xs cursor-pointer dark:bg-slate-900 dark:hover:bg-slate-800 dark:border-slate-700/80 dark:text-slate-300"
         >
           <RotateCcw class="w-3.5 h-3.5 text-slate-500 dark:text-slate-400" />
-          <span>Segarkan Data</span>
+          <span>Segarkan</span>
         </button>
       </template>
     </PageHeader>
-
-    <!-- Banner Fase P1 -->
-    <div class="p-3.5 rounded-lg bg-slate-100 dark:bg-slate-800/70 border border-slate-300 dark:border-slate-700 flex items-start gap-3 text-xs">
-      <Layers class="w-4 h-4 text-slate-600 dark:text-slate-300 shrink-0 mt-0.5" />
-      <div>
-        <span class="px-1.5 py-0.5 text-[10px] font-bold rounded bg-slate-700 text-white mr-1.5">FASE P1</span>
-        <span class="font-semibold">Modul Evaluasi Performa, Matriks Pertumbuhan &amp; Media Compliance.</span>
-        <span class="text-slate-600 dark:text-slate-400 ml-1">{{ matrixData?.disclaimer || 'Angka yang belum memiliki data sumber akan ditampilkan sebagai "belum terukur", bukan nilai fiktif.' }}</span>
-      </div>
-    </div>
 
     <!-- Navigation Tabs -->
     <div class="flex border-b border-slate-200 dark:border-slate-800 gap-6">
@@ -323,8 +319,8 @@ function formatRupiah(val: number) {
         class="pb-3 px-1 border-b-2 text-xs flex items-center gap-2 cursor-pointer transition"
       >
         <Grid class="w-4 h-4" />
-        <span>Matriks Pertumbuhan 2x2 &amp; Scorecard</span>
-        <span class="px-2 py-0.5 rounded-full text-[10px] bg-red-50 text-red-600 border border-red-200 font-semibold dark:bg-red-950/40 dark:border-red-900/60">60 Cabang</span>
+        <span>Matriks Pertumbuhan</span>
+        <span class="px-2 py-0.5 rounded-full text-xs bg-red-50 text-red-600 border border-red-200 font-semibold dark:bg-red-950/40 dark:border-red-900/60">60 Cabang</span>
       </button>
 
       <button
@@ -333,7 +329,7 @@ function formatRupiah(val: number) {
         class="pb-3 px-1 border-b-2 text-xs flex items-center gap-2 cursor-pointer transition"
       >
         <Target class="w-4 h-4" />
-        <span>Target KPI Media Nasional ({{ kpiTargets.length }})</span>
+        <span>Target KPI ({{ kpiTargets.length }})</span>
       </button>
 
       <button
@@ -342,7 +338,7 @@ function formatRupiah(val: number) {
         class="pb-3 px-1 border-b-2 text-xs flex items-center gap-2 cursor-pointer transition"
       >
         <ShieldCheck class="w-4 h-4" />
-        <span>Evaluasi Kinerja &amp; Rekomendasi ({{ reviews.length }})</span>
+        <span>Evaluasi &amp; Rekomendasi ({{ reviews.length }})</span>
       </button>
     </div>
 
@@ -360,7 +356,7 @@ function formatRupiah(val: number) {
             <h3 class="text-xl font-semibold text-slate-900 dark:text-white tabular-nums tracking-tight">
               {{ matrixData.scorecard_4_level.level_1_delivery.score !== null && matrixData.scorecard_4_level.level_1_delivery.score !== undefined ? `${matrixData.scorecard_4_level.level_1_delivery.score}%` : 'belum terukur' }}
             </h3>
-            <p class="text-[11px] text-slate-500 mt-1 truncate dark:text-slate-400">{{ matrixData.scorecard_4_level.level_1_delivery.metric }}</p>
+            <p class="text-xs text-slate-500 mt-1 truncate dark:text-slate-400">{{ matrixData.scorecard_4_level.level_1_delivery.metric }}</p>
           </div>
         </div>
 
@@ -374,7 +370,7 @@ function formatRupiah(val: number) {
             <h3 class="text-xl font-semibold text-slate-900 dark:text-white tabular-nums tracking-tight">
               {{ matrixData.scorecard_4_level.level_2_exposure.score !== null && matrixData.scorecard_4_level.level_2_exposure.score !== undefined ? `${matrixData.scorecard_4_level.level_2_exposure.score} ${matrixData.scorecard_4_level.level_2_exposure.unit || 'Cabang'}` : 'belum terukur' }}
             </h3>
-            <p class="text-[11px] text-slate-500 mt-1 truncate dark:text-slate-400">{{ matrixData.scorecard_4_level.level_2_exposure.metric }}</p>
+            <p class="text-xs text-slate-500 mt-1 truncate dark:text-slate-400">{{ matrixData.scorecard_4_level.level_2_exposure.metric }}</p>
           </div>
         </div>
 
@@ -388,7 +384,7 @@ function formatRupiah(val: number) {
             <h3 class="text-xl font-semibold text-slate-900 dark:text-white tabular-nums tracking-tight">
               {{ matrixData.scorecard_4_level.level_3_response.score !== null && matrixData.scorecard_4_level.level_3_response.score !== undefined ? Number(matrixData.scorecard_4_level.level_3_response.score).toLocaleString('id-ID') : 'belum terukur' }}
             </h3>
-            <p class="text-[11px] text-slate-500 mt-1 truncate dark:text-slate-400">{{ matrixData.scorecard_4_level.level_3_response.metric }}</p>
+            <p class="text-xs text-slate-500 mt-1 truncate dark:text-slate-400">{{ matrixData.scorecard_4_level.level_3_response.metric }}</p>
           </div>
         </div>
 
@@ -402,7 +398,7 @@ function formatRupiah(val: number) {
             <h3 class="text-xl font-semibold text-emerald-600 dark:text-emerald-400 tabular-nums tracking-tight">
               {{ matrixData.scorecard_4_level.level_4_business.score !== null && matrixData.scorecard_4_level.level_4_business.score !== undefined ? `${matrixData.scorecard_4_level.level_4_business.score}%` : 'belum terukur' }}
             </h3>
-            <p class="text-[11px] text-emerald-600 mt-1 font-medium truncate">{{ matrixData.scorecard_4_level.level_4_business.metric }}</p>
+            <p class="text-xs text-emerald-600 mt-1 font-medium truncate">{{ matrixData.scorecard_4_level.level_4_business.metric }}</p>
           </div>
         </div>
       </div>
@@ -416,10 +412,10 @@ function formatRupiah(val: number) {
             </div>
             <div>
               <h3 class="text-sm font-semibold text-slate-900 dark:text-white">
-                Matriks 2x2: Investasi Media vs Pertumbuhan Penjualan Cabang
+                Matriks 2x2: Investasi vs Pertumbuhan
               </h3>
               <p class="text-xs text-slate-500 mt-0.5 dark:text-slate-400">
-                Median Split Alokasi: Investasi Media <strong>{{ formatRupiah(matrixData?.median_investment || 0) }}</strong> &bull; Pertumbuhan Omzet Median: <strong>{{ matrixData?.median_growth_pct || 0 }}%</strong>
+                Median: <strong>{{ formatRupiah(matrixData?.median_investment || 0) }}</strong> &bull; Growth: <strong>{{ matrixData?.median_growth_pct || 0 }}%</strong>
               </p>
             </div>
           </div>
@@ -430,16 +426,16 @@ function formatRupiah(val: number) {
               @change="fetchGrowthMatrix"
               class="px-3 py-1.5 text-xs font-semibold rounded-lg border border-slate-200 bg-slate-50 text-slate-800 cursor-pointer dark:bg-slate-800/60 dark:border-slate-700 dark:text-slate-100"
             >
-              <option :value="2024">Tahun 2024</option>
-              <option :value="2025">Tahun 2025</option>
-              <option :value="2026">Tahun 2026</option>
-              <option :value="2027">Tahun 2027</option>
+              <option :value="2024">2024</option>
+              <option :value="2025">2025</option>
+              <option :value="2026">2026</option>
+              <option :value="2027">2027</option>
             </select>
             <button
               @click="fetchGrowthMatrix"
               :disabled="loadingMatrix"
               class="p-2 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-700 text-slate-600 transition cursor-pointer dark:hover:bg-slate-700 dark:text-slate-300"
-              title="Refresh matrix"
+              v-tooltip.top="'Segarkan Matriks'"
             >
               <RefreshCw class="w-4 h-4" :class="{ 'animate-spin': loadingMatrix }" />
             </button>
@@ -449,18 +445,15 @@ function formatRupiah(val: number) {
         <!-- 4 Quadrants Grid Box -->
         <div v-if="matrixData?.quadrants" class="grid grid-cols-1 md:grid-cols-2 gap-4">
           <!-- Kuadran 2: EXPAND (Growth Tinggi, Investasi Rendah) -->
-          <div class="p-4 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 space-y-3">
+          <div class="p-4 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 space-y-3" v-tooltip.top="matrixData.quadrants.expand.description">
             <div class="flex justify-between items-start">
               <div>
-                <span class="text-[10px] font-semibold uppercase tracking-wider text-blue-700 dark:text-blue-300 bg-blue-50 dark:bg-blue-950/40 px-2 py-0.5 rounded border border-blue-200 dark:border-blue-800">
-                  Kuadran II &bull; Rekomendasi Alokasi
+                <span class="text-xs font-semibold uppercase tracking-wider text-blue-700 dark:text-blue-300 bg-blue-50 dark:bg-blue-950/40 px-2 py-0.5 rounded border border-blue-200 dark:border-blue-800">
+                  Kuadran II
                 </span>
-                <h4 class="text-sm font-semibold text-slate-900 dark:text-white mt-1">
+                <h4 class="text-sm font-semibold text-slate-900 dark:text-white mt-1.5">
                   {{ matrixData.quadrants.expand.label }}
                 </h4>
-                <p class="text-xs text-slate-500 mt-0.5 dark:text-slate-400">
-                  {{ matrixData.quadrants.expand.description }}
-                </p>
               </div>
               <span class="text-xl font-semibold tabular-nums text-slate-900 dark:text-white bg-slate-50 dark:bg-slate-800 px-2.5 py-1 rounded border border-slate-200 dark:border-slate-700">
                 {{ matrixData.quadrants.expand.count }}
@@ -479,18 +472,15 @@ function formatRupiah(val: number) {
           </div>
 
           <!-- Kuadran 1: MAINTAIN / OPTIMIZE (Growth Tinggi, Investasi Tinggi) -->
-          <div class="p-4 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 space-y-3">
+          <div class="p-4 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 space-y-3" v-tooltip.top="matrixData.quadrants.maintain.description">
             <div class="flex justify-between items-start">
               <div>
-                <span class="text-[10px] font-semibold uppercase tracking-wider text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/40 px-2 py-0.5 rounded border border-emerald-200 dark:border-emerald-800">
-                  Kuadran I &bull; Hasil Terbukti Efektif
+                <span class="text-xs font-semibold uppercase tracking-wider text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/40 px-2 py-0.5 rounded border border-emerald-200 dark:border-emerald-800">
+                  Kuadran I
                 </span>
-                <h4 class="text-sm font-semibold text-slate-900 dark:text-white mt-1">
+                <h4 class="text-sm font-semibold text-slate-900 dark:text-white mt-1.5">
                   {{ matrixData.quadrants.maintain.label }}
                 </h4>
-                <p class="text-xs text-slate-500 mt-0.5 dark:text-slate-400">
-                  {{ matrixData.quadrants.maintain.description }}
-                </p>
               </div>
               <span class="text-xl font-semibold tabular-nums text-slate-900 dark:text-white bg-slate-50 dark:bg-slate-800 px-2.5 py-1 rounded border border-slate-200 dark:border-slate-700">
                 {{ matrixData.quadrants.maintain.count }}
@@ -509,18 +499,15 @@ function formatRupiah(val: number) {
           </div>
 
           <!-- Kuadran 3: GAP CHECK (Growth Rendah, Investasi Rendah) -->
-          <div class="p-4 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 space-y-3">
+          <div class="p-4 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 space-y-3" v-tooltip.top="matrixData.quadrants.optimize.description">
             <div class="flex justify-between items-start">
               <div>
-                <span class="text-[10px] font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-800 px-2 py-0.5 rounded border border-slate-200 dark:border-slate-700">
-                  Kuadran III &bull; Analisis Potensi Pasar
+                <span class="text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-800 px-2 py-0.5 rounded border border-slate-200 dark:border-slate-700">
+                  Kuadran III
                 </span>
-                <h4 class="text-sm font-semibold text-slate-900 dark:text-white mt-1">
+                <h4 class="text-sm font-semibold text-slate-900 dark:text-white mt-1.5">
                   {{ matrixData.quadrants.optimize.label }}
                 </h4>
-                <p class="text-xs text-slate-500 mt-0.5 dark:text-slate-400">
-                  {{ matrixData.quadrants.optimize.description }}
-                </p>
               </div>
               <span class="text-xl font-semibold tabular-nums text-slate-700 dark:text-slate-300 bg-slate-50 dark:bg-slate-800 px-2.5 py-1 rounded border border-slate-200 dark:border-slate-700">
                 {{ matrixData.quadrants.optimize.count }}
@@ -539,18 +526,15 @@ function formatRupiah(val: number) {
           </div>
 
           <!-- Kuadran 4: EVALUATE / ROTATE / STOP (Growth Rendah, Investasi Tinggi) -->
-          <div class="p-4 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 space-y-3">
+          <div class="p-4 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 space-y-3" v-tooltip.top="matrixData.quadrants.evaluate.description">
             <div class="flex justify-between items-start">
               <div>
-                <span class="text-[10px] font-semibold uppercase tracking-wider text-[#C8102E] bg-red-50 dark:bg-red-950/40 px-2 py-0.5 rounded border border-red-200 dark:border-red-900/60">
-                  Kuadran IV &bull; Tindakan Kritis Diperlukan
+                <span class="text-xs font-semibold uppercase tracking-wider text-[#C8102E] bg-red-50 dark:bg-red-950/40 px-2 py-0.5 rounded border border-red-200 dark:border-red-900/60">
+                  Kuadran IV
                 </span>
-                <h4 class="text-sm font-semibold text-slate-900 dark:text-white mt-1">
+                <h4 class="text-sm font-semibold text-slate-900 dark:text-white mt-1.5">
                   {{ matrixData.quadrants.evaluate.label }}
                 </h4>
-                <p class="text-xs text-slate-500 mt-0.5 dark:text-slate-400">
-                  {{ matrixData.quadrants.evaluate.description }}
-                </p>
               </div>
               <span class="text-xl font-semibold tabular-nums text-[#C8102E] bg-red-50 dark:bg-red-950/40 px-2.5 py-1 rounded border border-red-200 dark:border-red-900/60">
                 {{ matrixData.quadrants.evaluate.count }}
@@ -574,11 +558,11 @@ function formatRupiah(val: number) {
           <div>
             <h4 class="text-xs font-semibold text-slate-900 dark:text-white uppercase mb-2 flex items-center gap-1.5">
               <ArrowUpRight class="w-4 h-4 text-emerald-600" />
-              <span>10 Cabang Pertumbuhan Tertinggi</span>
+              <span>Top 10 Growth</span>
             </h4>
             <div class="rounded-lg border border-slate-200 dark:border-slate-700 overflow-hidden">
               <table class="w-full text-xs text-left">
-                <thead class="bg-slate-50 dark:bg-slate-800/80 text-slate-500 font-semibold text-[11px] uppercase tracking-wider dark:text-slate-400">
+                <thead class="bg-slate-50 dark:bg-slate-800/80 text-slate-500 font-semibold text-xs uppercase tracking-wider dark:text-slate-400">
                   <tr>
                     <th class="p-2.5">Cabang</th>
                     <th class="p-2.5 text-right">Investasi Media</th>
@@ -599,11 +583,11 @@ function formatRupiah(val: number) {
           <div>
             <h4 class="text-xs font-semibold text-slate-900 dark:text-white uppercase mb-2 flex items-center gap-1.5">
               <ArrowDownRight class="w-4 h-4 text-amber-600" />
-              <span>10 Cabang Pertumbuhan Terendah (Prioritas Evaluasi)</span>
+              <span>Bottom 10 Growth</span>
             </h4>
             <div class="rounded-lg border border-slate-200 dark:border-slate-700 overflow-hidden">
               <table class="w-full text-xs text-left">
-                <thead class="bg-slate-50 dark:bg-slate-800/80 text-slate-500 font-semibold text-[11px] uppercase tracking-wider dark:text-slate-400">
+                <thead class="bg-slate-50 dark:bg-slate-800/80 text-slate-500 font-semibold text-xs uppercase tracking-wider dark:text-slate-400">
                   <tr>
                     <th class="p-2.5">Cabang</th>
                     <th class="p-2.5 text-right">Investasi Media</th>
@@ -639,7 +623,7 @@ function formatRupiah(val: number) {
           class="bg-white dark:bg-slate-900 rounded-lg p-4 border border-slate-200 dark:border-slate-800 shadow-2xs space-y-2.5"
         >
           <div class="flex justify-between items-start">
-            <span class="px-2 py-0.5 text-[10px] font-semibold uppercase rounded bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300 border border-slate-200 dark:border-slate-700">
+            <span class="px-2 py-0.5 text-xs font-semibold uppercase rounded bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300 border border-slate-200 dark:border-slate-700">
               {{ kpi.media_type }}
             </span>
             <button @click="deleteKpi(kpi.id)" class="text-slate-400 hover:text-red-600 cursor-pointer">
@@ -671,23 +655,23 @@ function formatRupiah(val: number) {
         >
           <div class="space-y-1">
             <div class="flex items-center gap-2">
-              <span class="text-[10px] font-semibold uppercase px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700">
+              <span class="text-xs font-semibold uppercase px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700">
                 {{ rev.media_type }}
               </span>
-              <span :class="['text-[11px] font-semibold px-2 py-0.5 rounded', recommendationLabels[rev.recommendation]?.class || 'bg-slate-100']">
+              <span :class="['text-xs font-semibold px-2 py-0.5 rounded', recommendationLabels[rev.recommendation]?.class || 'bg-slate-100']">
                 {{ recommendationLabels[rev.recommendation]?.label || rev.recommendation }}
               </span>
             </div>
             <p class="text-xs font-semibold text-slate-900 dark:text-white">{{ rev.recommendation_notes || 'Evaluasi kepatuhan dan efektivitas berkala' }}</p>
-            <p class="text-[11px] text-slate-400">Tanggal: {{ rev.evaluation_date }}</p>
+            <p class="text-xs text-slate-400">Tanggal: {{ rev.evaluation_date }}</p>
           </div>
           <div class="flex items-center gap-4 text-xs text-right">
             <div>
-              <span class="text-slate-400 block text-[10px] uppercase font-semibold">Kepatuhan</span>
+              <span class="text-slate-400 block text-xs uppercase font-semibold">Kepatuhan</span>
               <span class="text-sm font-semibold tabular-nums text-slate-900 dark:text-white">{{ rev.compliance_score || 0 }}%</span>
             </div>
             <div>
-              <span class="text-slate-400 block text-[10px] uppercase font-semibold">Efektivitas</span>
+              <span class="text-slate-400 block text-xs uppercase font-semibold">Efektivitas</span>
               <span class="text-sm font-semibold tabular-nums text-emerald-600">{{ rev.effectiveness_score || 0 }}%</span>
             </div>
           </div>
@@ -710,7 +694,7 @@ function formatRupiah(val: number) {
 
         <form @submit.prevent="submitBranchMetric" class="space-y-3.5 text-xs">
           <div>
-            <label class="block font-semibold text-slate-700 dark:text-slate-300 mb-1">Pilih Cabang Kencana *</label>
+            <label class="block font-semibold text-slate-700 dark:text-slate-300 mb-1">Cabang *</label>
             <select v-model="branchMetricForm.branch_id" required class="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white">
               <option v-for="b in branches" :key="b.id" :value="b.id">{{ b.name }} ({{ b.city }})</option>
             </select>
@@ -733,23 +717,23 @@ function formatRupiah(val: number) {
               <input v-model.number="branchMetricForm.revenue_amount" type="number" required class="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white tabular-nums font-semibold" />
             </div>
             <div>
-              <label class="block font-semibold text-slate-700 dark:text-slate-300 mb-1">Omzet Baseline Target (Rp)</label>
+              <label class="block font-semibold text-slate-700 dark:text-slate-300 mb-1">Baseline Omzet (Rp)</label>
               <input v-model.number="branchMetricForm.baseline_revenue" type="number" class="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white tabular-nums" />
             </div>
           </div>
 
           <div>
-            <label class="block font-semibold text-slate-700 dark:text-slate-300 mb-1">Tingkat Pertumbuhan Omzet (%) *</label>
-            <input v-model.number="branchMetricForm.growth_rate_pct" type="number" step="0.1" required placeholder="Contoh: 15.5" class="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white font-semibold tabular-nums" />
+            <label class="block font-semibold text-slate-700 dark:text-slate-300 mb-1">Pertumbuhan (%) *</label>
+            <input v-model.number="branchMetricForm.growth_rate_pct" type="number" step="0.1" required placeholder="Cth: 15.5" class="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white font-semibold tabular-nums" />
           </div>
 
           <div class="grid grid-cols-2 gap-3">
             <div>
-              <label class="block font-semibold text-slate-700 dark:text-slate-300 mb-1">Jumlah Transaksi</label>
+              <label class="block font-semibold text-slate-700 dark:text-slate-300 mb-1">Transaksi</label>
               <input v-model.number="branchMetricForm.transaction_count" type="number" class="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white tabular-nums" />
             </div>
             <div>
-              <label class="block font-semibold text-slate-700 dark:text-slate-300 mb-1">Jumlah Pelanggan Baru</label>
+              <label class="block font-semibold text-slate-700 dark:text-slate-300 mb-1">Pelanggan Baru</label>
               <input v-model.number="branchMetricForm.new_customers_count" type="number" class="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white tabular-nums" />
             </div>
           </div>
@@ -841,7 +825,7 @@ function formatRupiah(val: number) {
             </div>
           </div>
           <div>
-            <label class="block font-semibold text-slate-700 dark:text-slate-300 mb-1">Rekomendasi Keputusan *</label>
+            <label class="block font-semibold text-slate-700 dark:text-slate-300 mb-1">Rekomendasi *</label>
             <select v-model="reviewForm.recommendation" required class="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white font-semibold">
               <option value="maintain">Maintain (Pertahankan)</option>
               <option value="optimize">Optimize (Optimasi Materi / Slot)</option>

@@ -238,7 +238,7 @@ const clearLogo = () => {
           : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100'"
       >
         <BarChart2 class="w-3.5 h-3.5" />
-        <span>Pelacakan &amp; GA4</span>
+        <span>Analitik &amp; GA4</span>
       </button>
 
       <button
@@ -262,7 +262,7 @@ const clearLogo = () => {
           : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100'"
       >
         <Sparkles class="w-3.5 h-3.5" />
-        <span>Mesin SEO FastAPI</span>
+        <span>SEO Engine</span>
       </button>
     </div>
 
@@ -273,8 +273,7 @@ const clearLogo = () => {
       <div v-show="activeTab === 'general'" class="space-y-5">
         <!-- Header Info -->
         <div>
-          <h3 class="text-sm font-semibold text-slate-900 dark:text-white">Pengaturan Umum Website</h3>
-          <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">Identitas dasar website resmi Kencana dan personalisasi tampilan antarmuka.</p>
+          <h3 class="text-sm font-semibold text-slate-900 dark:text-white">Pengaturan Umum</h3>
         </div>
 
         <div class="border-t border-slate-100 dark:border-slate-800 pt-4 space-y-4">
@@ -319,43 +318,40 @@ const clearLogo = () => {
                   <span>Sistem</span>
                 </button>
               </div>
-              <p class="text-[11px] text-slate-400 dark:text-slate-500 mt-1.5">Pilih mode tampilan dashboard yang paling nyaman bagi Anda.</p>
             </div>
           </div>
 
           <!-- Site Title -->
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 items-center">
-            <label class="font-semibold text-slate-800 dark:text-slate-100">Nama Website (Site Title)</label>
+            <label class="font-semibold text-slate-800 dark:text-slate-100">Nama Website</label>
             <div class="sm:col-span-2">
               <input
                 type="text"
                 :value="siteTitle"
                 @input="emit('update:siteTitle', ($event.target as HTMLInputElement).value)"
                 class="w-full px-3.5 py-2 text-xs rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-[#C8102E]/20 focus:border-[#C8102E]"
-                placeholder="Contoh: Kencana Ahlinya Baja Ringan"
+                placeholder="Kencana Ahlinya Baja Ringan"
               />
-              <p class="text-[11px] text-slate-400 dark:text-slate-500 mt-1">Nama utama website yang muncul di tab browser dan hasil pencarian Google.</p>
             </div>
           </div>
 
           <!-- Tagline -->
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 items-center">
-            <label class="font-semibold text-slate-800 dark:text-slate-100">Slogan / Tagline</label>
+            <label class="font-semibold text-slate-800 dark:text-slate-100">Tagline</label>
             <div class="sm:col-span-2">
               <input
                 type="text"
                 :value="tagline"
                 @input="emit('update:tagline', ($event.target as HTMLInputElement).value)"
                 class="w-full px-3.5 py-2 text-xs rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-[#C8102E]/20 focus:border-[#C8102E]"
-                placeholder="Contoh: Solusi Konstruksi Kokoh &amp; Hunian Mewah Berstandar SNI"
+                placeholder="Solusi Konstruksi Kokoh Berstandar SNI"
               />
-              <p class="text-[11px] text-slate-400 dark:text-slate-500 mt-1">Deskripsi singkat satu kalimat yang mendefinisikan bisnis Kencana.</p>
             </div>
           </div>
 
           <!-- Title Separator -->
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 items-center">
-            <label class="font-semibold text-slate-800 dark:text-slate-100">Pemisah Judul (Separator)</label>
+            <label class="font-semibold text-slate-800 dark:text-slate-100">Pemisah Judul</label>
             <div class="sm:col-span-2">
               <select
                 :value="titleSeparator"
@@ -363,17 +359,20 @@ const clearLogo = () => {
                 class="w-48 px-3.5 py-2 text-xs rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-[#C8102E]/20 focus:border-[#C8102E]"
               >
                 <option value=" | ">Garis Tegak (|)</option>
-                <option value=" - ">Tanda Strip (-)</option>
-                <option value=" • ">Titik Bullet (•)</option>
+                <option value=" - ">Strip (-)</option>
+                <option value=" • ">Bullet (•)</option>
                 <option value=" ~ ">Tilde (~)</option>
               </select>
-              <p class="text-[11px] text-slate-400 dark:text-slate-500 mt-1">Pemisah antara judul artikel/produk dan nama situs (Contoh: Judul Berita {{ titleSeparator }} {{ siteTitle }}).</p>
+              <p class="text-xs text-slate-400 dark:text-slate-500 mt-1">Preview: Judul Halaman {{ titleSeparator }} {{ siteTitle }}</p>
             </div>
           </div>
 
           <!-- Admin Email -->
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 items-center">
-            <label class="font-semibold text-slate-800 dark:text-slate-100">Email Administrasi</label>
+            <label class="font-semibold text-slate-800 dark:text-slate-100 inline-flex items-center gap-1.5">
+              <span>Email Admin</span>
+              <HelpCircle class="w-3.5 h-3.5 text-slate-400 cursor-help" v-tooltip.top="'Email penerima notifikasi formulir dan pesan sistem'" />
+            </label>
             <div class="sm:col-span-2">
               <input
                 type="email"
@@ -382,7 +381,6 @@ const clearLogo = () => {
                 class="w-full px-3.5 py-2 text-xs rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-[#C8102E]/20 focus:border-[#C8102E]"
                 placeholder="admin@kencanaindonesia.co.id"
               />
-              <p class="text-[11px] text-slate-400 dark:text-slate-500 mt-1">Alamat email pusat untuk menerima notifikasi formulir dan pesan sistem.</p>
             </div>
           </div>
         </div>
@@ -391,70 +389,73 @@ const clearLogo = () => {
       <!-- TAB 2: SEO & METADATA -->
       <div v-show="activeTab === 'seo'" class="space-y-5">
         <div>
-          <h3 class="text-sm font-semibold text-slate-900 dark:text-white">Pengaturan SEO Global &amp; Robot Mesin Pencari</h3>
-          <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">Konfigurasi perayapan Googlebot, thumbnail sosial media Open Graph, dan kartu Twitter.</p>
+          <h3 class="text-sm font-semibold text-slate-900 dark:text-white">SEO Global &amp; Indexing</h3>
         </div>
 
         <div class="border-t border-slate-100 dark:border-slate-800 pt-4 space-y-4">
           <!-- Default Robots Meta -->
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 items-center">
-            <label class="font-semibold text-slate-800 dark:text-slate-100">Default Robots Meta</label>
+            <label class="font-semibold text-slate-800 dark:text-slate-100 inline-flex items-center gap-1.5">
+              <span>Default Robots Meta</span>
+              <HelpCircle class="w-3.5 h-3.5 text-slate-400 cursor-help" v-tooltip.top="'Aturan perayapan bawaan mesin pencari untuk seluruh halaman'" />
+            </label>
             <div class="sm:col-span-2">
               <select
                 :value="defaultRobotsMeta"
                 @change="emit('update:defaultRobotsMeta', ($event.target as HTMLSelectElement).value)"
                 class="w-full max-w-sm px-3.5 py-2 text-xs rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-[#C8102E]/20 focus:border-[#C8102E]"
               >
-                <option value="index, follow">index, follow (Disarankan - Mengizinkan Google merayapi halaman)</option>
-                <option value="noindex, follow">noindex, follow (Hanya telusuri tautan, jangan indeks)</option>
-                <option value="noindex, nofollow">noindex, nofollow (Blokir total perayapan mesin pencari)</option>
+                <option value="index, follow">index, follow (Disarankan)</option>
+                <option value="noindex, follow">noindex, follow (Jangan Indeks)</option>
+                <option value="noindex, nofollow">noindex, nofollow (Blokir Perayapan)</option>
               </select>
-              <p class="text-[11px] text-slate-400 dark:text-slate-500 mt-1">Aturan bawaan bagi robot pencari untuk seluruh halaman website.</p>
             </div>
           </div>
 
           <!-- Default OG Image -->
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 items-center">
-            <label class="font-semibold text-slate-800 dark:text-slate-100">Default Open Graph Image</label>
+            <label class="font-semibold text-slate-800 dark:text-slate-100 inline-flex items-center gap-1.5">
+              <span>Default OG Image</span>
+              <HelpCircle class="w-3.5 h-3.5 text-slate-400 cursor-help" v-tooltip.top="'Thumbnail cadangan saat tautan dibagikan ke WhatsApp, Facebook, atau Telegram'" />
+            </label>
             <div class="sm:col-span-2">
               <input
                 type="text"
                 :value="defaultOgImage"
                 @input="emit('update:defaultOgImage', ($event.target as HTMLInputElement).value)"
                 class="w-full px-3.5 py-2 text-xs rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-[#C8102E]/20 focus:border-[#C8102E]"
-                placeholder="/assets/img/Logo-Kencana.webp atau https://..."
+                placeholder="/assets/img/Logo-Kencana.webp"
               />
-              <p class="text-[11px] text-slate-400 dark:text-slate-500 mt-1">Gambar thumbnail cadangan saat link website dibagikan ke WhatsApp, Facebook, atau Telegram.</p>
             </div>
           </div>
 
           <!-- Twitter Card Default -->
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 items-center">
-            <label class="font-semibold text-slate-800 dark:text-slate-100">Twitter / X Card Type</label>
+            <label class="font-semibold text-slate-800 dark:text-slate-100">Twitter / X Card</label>
             <div class="sm:col-span-2">
               <select
                 :value="twitterCardDefault"
                 @change="emit('update:twitterCardDefault', ($event.target as HTMLSelectElement).value)"
                 class="w-full max-w-sm px-3.5 py-2 text-xs rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-[#C8102E]/20 focus:border-[#C8102E]"
               >
-                <option value="summary_large_image">summary_large_image (Gambar Banner Lebar - Disarankan)</option>
-                <option value="summary">summary (Gambar Kotak Kecil di Samping)</option>
+                <option value="summary_large_image">Banner Lebar (summary_large_image)</option>
+                <option value="summary">Kotak Kecil (summary)</option>
               </select>
             </div>
           </div>
 
           <!-- Max Image Preview -->
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 items-center">
-            <label class="font-semibold text-slate-800 dark:text-slate-100">Max Image Preview (Google)</label>
+            <label class="font-semibold text-slate-800 dark:text-slate-100">Max Image Preview</label>
             <div class="sm:col-span-2">
               <select
                 :value="maxImagePreview"
                 @change="emit('update:maxImagePreview', ($event.target as HTMLSelectElement).value)"
                 class="w-48 px-3.5 py-2 text-xs rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-[#C8102E]/20 focus:border-[#C8102E]"
               >
-                <option value="large">large (Besar - Google Discover)</option>
-                <option value="standard">standard (Standar)</option>
-                <option value="none">none (Jangan Tampilkan)</option>
+                <option value="large">Besar (large)</option>
+                <option value="standard">Standar (standard)</option>
+                <option value="none">Nonaktif (none)</option>
               </select>
             </div>
           </div>
@@ -470,7 +471,7 @@ const clearLogo = () => {
                   @change="emit('update:enableBreadcrumbs', ($event.target as HTMLInputElement).checked)"
                   class="rounded text-[#C8102E] focus:ring-[#C8102E]/20 border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100"
                 />
-                <span class="text-xs text-slate-800 dark:text-slate-200 font-medium">Sertakan struktur navigasi Breadcrumb Schema.org di hasil pencarian Google</span>
+                <span class="text-xs text-slate-800 dark:text-slate-200 font-medium">Aktifkan Breadcrumb Schema.org</span>
               </label>
             </div>
           </div>
@@ -480,8 +481,7 @@ const clearLogo = () => {
       <!-- TAB 3: TRACKING & WEBMASTER -->
       <div v-show="activeTab === 'tracking'" class="space-y-5">
         <div>
-          <h3 class="text-sm font-semibold text-slate-900 dark:text-white">Pelacakan Analitik &amp; Verifikasi Webmaster</h3>
-          <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">Integrasikan kode pelacakan Google Analytics 4, Tag Manager, dan verifikasi kepemilikan domain.</p>
+          <h3 class="text-sm font-semibold text-slate-900 dark:text-white">Analitik &amp; Verifikasi</h3>
         </div>
 
         <div class="border-t border-slate-100 dark:border-slate-800 pt-4 space-y-4">
@@ -494,9 +494,8 @@ const clearLogo = () => {
                 :value="googleAnalyticsId"
                 @input="emit('update:googleAnalyticsId', ($event.target as HTMLInputElement).value)"
                 class="w-full max-w-sm px-3.5 py-2 text-xs font-mono rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-[#C8102E]/20 focus:border-[#C8102E]"
-                placeholder="Contoh: G-XXXXXXXXXX"
+                placeholder="G-XXXXXXXXXX"
               />
-              <p class="text-[11px] text-slate-400 dark:text-slate-500 mt-1">ID Pengukuran (Measurement ID) dari Google Analytics Property Anda.</p>
             </div>
           </div>
 
@@ -509,24 +508,22 @@ const clearLogo = () => {
                 :value="googleTagManagerId"
                 @input="emit('update:googleTagManagerId', ($event.target as HTMLInputElement).value)"
                 class="w-full max-w-sm px-3.5 py-2 text-xs font-mono rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-[#C8102E]/20 focus:border-[#C8102E]"
-                placeholder="Contoh: GTM-XXXXXXX"
+                placeholder="GTM-XXXXXXX"
               />
-              <p class="text-[11px] text-slate-400 dark:text-slate-500 mt-1">ID Container Google Tag Manager jika Anda menggunakan tag pihak ketiga.</p>
             </div>
           </div>
 
           <!-- Google Search Console -->
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 items-center">
-            <label class="font-semibold text-slate-800 dark:text-slate-100">Google Search Console Verification</label>
+            <label class="font-semibold text-slate-800 dark:text-slate-100">Verifikasi Search Console</label>
             <div class="sm:col-span-2">
               <input
                 type="text"
                 :value="googleSiteVerification"
                 @input="emit('update:googleSiteVerification', ($event.target as HTMLInputElement).value)"
                 class="w-full px-3.5 py-2 text-xs font-mono rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-[#C8102E]/20 focus:border-[#C8102E]"
-                placeholder="Contoh: abc123def456_google_verification_code"
+                placeholder="Kode verifikasi meta tag HTML"
               />
-              <p class="text-[11px] text-slate-400 dark:text-slate-500 mt-1">Kode verifikasi meta tag HTML Google Search Console.</p>
             </div>
           </div>
 
@@ -539,9 +536,8 @@ const clearLogo = () => {
                 :value="facebookAppId"
                 @input="emit('update:facebookAppId', ($event.target as HTMLInputElement).value)"
                 class="w-full max-w-sm px-3.5 py-2 text-xs font-mono rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-[#C8102E]/20 focus:border-[#C8102E]"
-                placeholder="Contoh: 123456789012345"
+                placeholder="123456789012345 (opsional)"
               />
-              <p class="text-[11px] text-slate-400 dark:text-slate-500 mt-1">Opsional: Diperlukan untuk Facebook Domain Verification &amp; Insights.</p>
             </div>
           </div>
         </div>
@@ -550,14 +546,16 @@ const clearLogo = () => {
       <!-- TAB 4: SCHEMA.ORG PROFILE -->
       <div v-show="activeTab === 'schema'" class="space-y-5">
         <div>
-          <h3 class="text-sm font-semibold text-slate-900 dark:text-white">Profil Organisasi &amp; Knowledge Graph (Schema.org)</h3>
-          <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">Informasi terstruktur agar Google mengenali PT Kencana Maju Bersama pada panel bisnis (Google Knowledge Panel).</p>
+          <h3 class="text-sm font-semibold text-slate-900 dark:text-white inline-flex items-center gap-1.5">
+            <span>Profil Organisasi (Schema.org)</span>
+            <HelpCircle class="w-3.5 h-3.5 text-slate-400 cursor-help" v-tooltip.top="'Informasi terstruktur untuk Google Knowledge Graph'" />
+          </h3>
         </div>
 
         <div class="border-t border-slate-100 dark:border-slate-800 pt-4 space-y-4">
           <!-- Schema Name -->
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 items-center">
-            <label class="font-semibold text-slate-800 dark:text-slate-100">Nama Resmi Perusahaan</label>
+            <label class="font-semibold text-slate-800 dark:text-slate-100">Nama Perusahaan</label>
             <div class="sm:col-span-2">
               <input
                 type="text"
@@ -577,8 +575,8 @@ const clearLogo = () => {
                 @change="emit('update:schemaOrgType', ($event.target as HTMLSelectElement).value)"
                 class="w-48 px-3.5 py-2 text-xs rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-[#C8102E]/20 focus:border-[#C8102E]"
               >
-                <option value="Organization">Organization (Perusahaan Skala Besar / Nasional)</option>
-                <option value="LocalBusiness">LocalBusiness (Bisnis Lokal)</option>
+                <option value="Organization">Organization (Nasional)</option>
+                <option value="LocalBusiness">LocalBusiness (Lokal)</option>
                 <option value="Corporation">Corporation (Korporasi)</option>
               </select>
             </div>
@@ -586,7 +584,7 @@ const clearLogo = () => {
 
           <!-- Schema URL -->
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 items-center">
-            <label class="font-semibold text-slate-800 dark:text-slate-100">URL Website Resmi</label>
+            <label class="font-semibold text-slate-800 dark:text-slate-100">URL Website</label>
             <div class="sm:col-span-2">
               <input
                 type="url"
@@ -600,10 +598,10 @@ const clearLogo = () => {
           <!-- Schema Logo (File Upload & URL Management) -->
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 items-start pt-2">
             <div>
-              <label class="font-semibold text-slate-800 dark:text-slate-100">Logo Perusahaan</label>
-              <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">
-                Unggah file gambar logo untuk profil Schema.org, Google Knowledge Graph, dan identitas resmi.
-              </p>
+              <label class="font-semibold text-slate-800 dark:text-slate-100 inline-flex items-center gap-1.5">
+                <span>Logo Perusahaan</span>
+                <HelpCircle class="w-3.5 h-3.5 text-slate-400 cursor-help" v-tooltip.top="'Logo resmi untuk profil Schema.org & Knowledge Graph'" />
+              </label>
             </div>
             <div class="sm:col-span-2 space-y-3">
               <!-- Hidden Native File Input -->
@@ -633,17 +631,17 @@ const clearLogo = () => {
                 <!-- Info & Actions -->
                 <div class="flex-1 min-w-0 space-y-1.5 w-full">
                   <div class="flex items-center gap-2 flex-wrap">
-                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-medium bg-emerald-50 dark:bg-emerald-950/40 text-emerald-600 dark:text-emerald-400 border border-emerald-200/60 dark:border-emerald-800/60">
-                      <CheckCircle2 class="w-3 h-3" /> Logo Terpasang
+                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium bg-emerald-50 dark:bg-emerald-950/40 text-emerald-600 dark:text-emerald-400 border border-emerald-200/60 dark:border-emerald-800/60">
+                      <CheckCircle2 class="w-3 h-3" /> Terpasang
                     </span>
                     <a
                       :href="schemaOrgLogo"
                       target="_blank"
                       rel="noopener"
-                      class="text-[11px] text-[#C8102E] hover:underline inline-flex items-center gap-1 font-medium truncate max-w-[200px] sm:max-w-[260px]"
+                      class="text-xs text-[#C8102E] hover:underline inline-flex items-center gap-1 font-medium truncate max-w-[200px] sm:max-w-[260px]"
                       :title="schemaOrgLogo"
                     >
-                      <span>Lihat File</span>
+                      <span>Lihat</span>
                       <ExternalLink class="w-3 h-3 shrink-0" />
                     </a>
                   </div>
@@ -658,7 +656,7 @@ const clearLogo = () => {
                     >
                       <Loader2 v-if="isUploadingLogo" class="w-3.5 h-3.5 animate-spin text-[#C8102E]" />
                       <UploadCloud v-else class="w-3.5 h-3.5 text-slate-500 dark:text-slate-400" />
-                      <span>{{ isUploadingLogo ? 'Mengunggah...' : 'Ganti File Logo' }}</span>
+                      <span>{{ isUploadingLogo ? 'Mengunggah...' : 'Ganti Logo' }}</span>
                     </button>
 
                     <button
@@ -677,7 +675,7 @@ const clearLogo = () => {
                       class="inline-flex items-center gap-1 px-2.5 py-1.5 text-xs text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 transition-colors ml-auto cursor-pointer"
                     >
                       <LinkIcon class="w-3 h-3" />
-                      <span>{{ showManualLogoUrl ? 'Sembunyikan URL' : 'Edit URL Manual' }}</span>
+                      <span>{{ showManualLogoUrl ? 'Tutup URL' : 'Edit URL' }}</span>
                     </button>
                   </div>
                 </div>
@@ -699,12 +697,9 @@ const clearLogo = () => {
                   <Loader2 v-if="isUploadingLogo" class="w-5 h-5 animate-spin" />
                   <UploadCloud v-else class="w-5 h-5" />
                 </div>
-                <div class="text-xs font-semibold text-slate-800 dark:text-slate-200 mb-0.5">
-                  {{ isUploadingLogo ? 'Sedang Mengunggah Logo...' : 'Unggah File Logo Perusahaan' }}
+                <div class="text-xs font-semibold text-slate-800 dark:text-slate-200 mb-3">
+                  {{ isUploadingLogo ? 'Mengunggah...' : 'Tarik file logo atau klik untuk memilih' }}
                 </div>
-                <p class="text-[11px] text-slate-500 dark:text-slate-400 mb-3 max-w-sm mx-auto">
-                  Tarik dan lepas file logo ke sini, atau klik tombol di bawah untuk memilih file dari komputer.
-                </p>
                 <div class="flex items-center justify-center gap-2">
                   <button
                     type="button"
@@ -713,7 +708,7 @@ const clearLogo = () => {
                     class="px-3.5 py-1.5 text-xs font-semibold rounded-lg bg-[#C8102E] text-white hover:bg-[#b8000c] shadow-xs transition-colors cursor-pointer disabled:opacity-50 inline-flex items-center gap-1.5"
                   >
                     <UploadCloud class="w-3.5 h-3.5" />
-                    <span>Pilih Berkas Logo</span>
+                    <span>Pilih File</span>
                   </button>
                   <button
                     type="button"
@@ -737,8 +732,8 @@ const clearLogo = () => {
               <!-- Manual URL Input (Collapsible / Toggleable) -->
               <div v-show="showManualLogoUrl" class="space-y-1.5 pt-1">
                 <div class="flex items-center justify-between">
-                  <label class="text-[11px] font-semibold text-slate-600 dark:text-slate-400">Direct URL Logo:</label>
-                  <span class="text-[10px] text-slate-400">Format URL absolut disarankan Google</span>
+                  <label class="text-xs font-semibold text-slate-600 dark:text-slate-400">Direct URL</label>
+                  <span class="text-xs text-slate-400">URL absolut disarankan</span>
                 </div>
                 <input
                   type="text"
@@ -750,9 +745,9 @@ const clearLogo = () => {
               </div>
 
               <!-- Format & SEO Hint -->
-              <p class="text-[11px] text-slate-400 dark:text-slate-500 flex items-center gap-1.5">
+              <p class="text-xs text-slate-400 dark:text-slate-500 flex items-center gap-1.5">
                 <HelpCircle class="w-3.5 h-3.5 shrink-0 text-slate-400" />
-                <span>Format: PNG, WEBP, JPG, SVG. Rekomendasi Google: gambar tajam min. 112×112 px dengan latar belakang transparan atau putih bersih.</span>
+                <span>PNG, WEBP, JPG, SVG (min. 112×112 px).</span>
               </p>
             </div>
           </div>
@@ -772,7 +767,7 @@ const clearLogo = () => {
 
           <!-- Phone & Address -->
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 items-center">
-            <label class="font-semibold text-slate-800 dark:text-slate-100">Nomor Telepon Resmi</label>
+            <label class="font-semibold text-slate-800 dark:text-slate-100">Nomor Telepon</label>
             <div class="sm:col-span-2">
               <input
                 type="text"
@@ -785,7 +780,7 @@ const clearLogo = () => {
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 items-center">
-            <label class="font-semibold text-slate-800 dark:text-slate-100">Alamat Kantor Pusat</label>
+            <label class="font-semibold text-slate-800 dark:text-slate-100">Alamat Kantor</label>
             <div class="sm:col-span-2">
               <input
                 type="text"
@@ -802,8 +797,10 @@ const clearLogo = () => {
       <!-- TAB 5: FASTAPI SEO ENGINE -->
       <div v-show="activeTab === 'engine'" class="space-y-5">
         <div>
-          <h3 class="text-sm font-semibold text-slate-900 dark:text-white">Integrasi Kencana SEO Engine</h3>
-          <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">Konfigurasi microservice Python FastAPI yang menangani analisis keterbacaan, Yoast SEO rules, dan keyword density artikel.</p>
+          <h3 class="text-sm font-semibold text-slate-900 dark:text-white inline-flex items-center gap-1.5">
+            <span>Kencana SEO Engine</span>
+            <HelpCircle class="w-3.5 h-3.5 text-slate-400 cursor-help" v-tooltip.top="'Microservice Python FastAPI untuk analisis keterbacaan, Yoast SEO, dan kepadatan kata kunci'" />
+          </h3>
         </div>
 
         <div class="border-t border-slate-100 dark:border-slate-800 pt-4 space-y-4">
@@ -841,14 +838,12 @@ const clearLogo = () => {
                 <AlertCircle v-else class="w-4 h-4 shrink-0" />
                 <span>{{ pingMessage }}</span>
               </div>
-
-              <p class="text-[11px] text-slate-400 dark:text-slate-500">Service FastAPI dijalankan secara mandiri pada environment backend Python.</p>
             </div>
           </div>
 
           <!-- Auto Real-time Analysis -->
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 items-center pt-2">
-            <label class="font-semibold text-slate-800 dark:text-slate-100">Real-time SEO Analysis</label>
+            <label class="font-semibold text-slate-800 dark:text-slate-100">Analisis Otomatis</label>
             <div class="sm:col-span-2">
               <label class="inline-flex items-center gap-2 cursor-pointer">
                 <input
@@ -857,7 +852,7 @@ const clearLogo = () => {
                   @change="emit('update:enableAutoAnalysis', ($event.target as HTMLInputElement).checked)"
                   class="rounded text-[#C8102E] focus:ring-[#C8102E]/20 border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100"
                 />
-                <span class="text-xs text-slate-800 dark:text-slate-200 font-medium">Jalankan background debounced analysis saat penulis mengetik di editor artikel</span>
+                <span class="text-xs text-slate-800 dark:text-slate-200 font-medium">Analisis SEO otomatis saat mengetik artikel</span>
               </label>
             </div>
           </div>
@@ -865,11 +860,7 @@ const clearLogo = () => {
       </div>
 
       <!-- Action Footer -->
-      <div class="pt-5 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between">
-        <span class="text-[11px] text-slate-400 dark:text-slate-500">
-          * Perubahan akan langsung disimpan ke database server MySQL.
-        </span>
-
+      <div class="pt-5 border-t border-slate-100 dark:border-slate-800 flex items-center justify-end">
         <button
           type="button"
           @click="emit('save')"
@@ -878,7 +869,7 @@ const clearLogo = () => {
         >
           <Loader2 v-if="isSaving" class="w-4 h-4 animate-spin" />
           <Save v-else class="w-4 h-4" />
-          <span>{{ isSaving ? 'Menyimpan ke Database...' : 'Simpan Pengaturan' }}</span>
+          <span>{{ isSaving ? 'Menyimpan...' : 'Simpan Pengaturan' }}</span>
         </button>
       </div>
 

@@ -84,15 +84,15 @@ const handlePublishClick = (id: number) => {
 <template>
   <div class="space-y-4">
     <!-- Page Header -->
-    <PageHeader title="Edit Post">
+    <PageHeader title="Edit Artikel">
       <template #actions>
         <router-link to="/posts/new" class="wp-btn text-xs py-1">
-          Add New Post
+          Tulis Artikel
         </router-link>
       </template>
       <template #right>
-        <router-link to="/posts" class="wp-btn text-xs py-1">
-          &larr; Back to Posts
+        <router-link to="/posts" class="wp-btn text-xs py-1" title="Kembali ke daftar artikel">
+          &larr; Kembali
         </router-link>
       </template>
     </PageHeader>

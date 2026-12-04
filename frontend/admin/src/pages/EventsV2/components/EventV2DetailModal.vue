@@ -183,14 +183,14 @@ function triggerStatus(status: EventStatusV2) {
       <div class="px-5 py-3.5 border-b border-[#E0E5EB] dark:border-slate-800 flex items-start justify-between gap-4 bg-[#F3F5F7] dark:bg-slate-900">
         <div class="min-w-0">
           <div class="flex items-center gap-2">
-            <span class="text-[11px] font-mono font-semibold text-[#64748B]">{{ event.code }}</span>
+            <span class="text-xs font-mono font-semibold text-[#64748B]">{{ event.code }}</span>
             <EventV2StatusBadge :status="event.status" />
-            <span class="text-[11px] px-2 py-0.5 rounded bg-white dark:bg-slate-800 border border-[#E0E5EB] dark:border-slate-700 font-medium text-[#203B5B] dark:text-slate-200">
+            <span class="text-xs px-2 py-0.5 rounded bg-white dark:bg-slate-800 border border-[#E0E5EB] dark:border-slate-700 font-medium text-[#203B5B] dark:text-slate-200">
               Tier {{ event.effectiveKpiTier }}
             </span>
           </div>
           <h2 class="text-base font-bold text-[#263445] dark:text-white truncate mt-1">{{ event.name }}</h2>
-          <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] text-[#64748B] mt-1">
+          <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-[#64748B] mt-1">
             <span class="inline-flex items-center gap-1"><MapPin class="w-3.5 h-3.5" /> {{ event.branchName }} · {{ event.location }}</span>
             <span class="inline-flex items-center gap-1"><Calendar class="w-3.5 h-3.5" /> {{ event.date }} ({{ event.timeRange }})</span>
             <span class="inline-flex items-center gap-1"><User class="w-3.5 h-3.5" /> {{ event.staffSlot }}</span>
@@ -233,19 +233,19 @@ function triggerStatus(status: EventStatusV2) {
 
           <!-- Visual Stage Stepper -->
           <div v-if="!isTerminalNegative" class="p-3.5 rounded-lg border border-[#E0E5EB] dark:border-slate-800 bg-[#F8FAFC] dark:bg-slate-900/60 overflow-x-auto">
-            <div class="flex items-center justify-between min-w-[600px] gap-1">
+            <div class="flex items-center justify-between min-w-[660px] gap-1">
               <div v-for="(st, i) in mainStages" :key="st" class="flex items-center flex-1 last:flex-none">
                 <div class="flex flex-col items-center gap-1">
                   <div
-                    class="w-5 h-5 rounded-full flex items-center justify-center text-[10px] font-bold transition-colors"
+                    class="w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold transition-colors"
                     :class="i <= currentStageIdx ? 'bg-emerald-600 text-white' : 'bg-slate-200 dark:bg-slate-700 text-slate-500 dark:text-slate-400'"
                   >
-                    <Check v-if="i < currentStageIdx || event.status === 'Closed'" class="w-3 h-3" />
+                    <Check v-if="i < currentStageIdx || event.status === 'Closed'" class="w-3.5 h-3.5" />
                     <span v-else>{{ i + 1 }}</span>
                   </div>
-                  <span class="text-[10px] whitespace-nowrap" :class="i <= currentStageIdx ? 'font-semibold text-[#263445] dark:text-white' : 'text-[#94A3B8]'">{{ st }}</span>
+                  <span class="text-xs whitespace-nowrap" :class="i <= currentStageIdx ? 'font-semibold text-[#263445] dark:text-white' : 'text-[#94A3B8]'">{{ st }}</span>
                 </div>
-                <div v-if="i < mainStages.length - 1" class="h-0.5 flex-1 mx-1.5 -mt-3.5" :class="i < currentStageIdx ? 'bg-emerald-500' : 'bg-slate-200 dark:bg-slate-700'"></div>
+                <div v-if="i < mainStages.length - 1" class="h-0.5 flex-1 mx-1.5 -mt-4" :class="i < currentStageIdx ? 'bg-emerald-500' : 'bg-slate-200 dark:bg-slate-700'"></div>
               </div>
             </div>
           </div>
@@ -254,49 +254,49 @@ function triggerStatus(status: EventStatusV2) {
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
             <div @click="activeTab = 'budget'" class="p-3.5 rounded-lg border border-[#E0E5EB] dark:border-slate-800 bg-white dark:bg-slate-900/70 hover:border-[#203B5B]/40 transition cursor-pointer">
               <div class="flex items-center justify-between text-[#64748B] mb-1">
-                <span class="text-[11px] font-medium">Realisasi Budget</span>
+                <span class="text-xs font-medium">Realisasi Budget</span>
                 <Wallet class="w-3.5 h-3.5 text-[#E05A1E]" />
               </div>
               <div class="text-sm font-bold text-[#263445] dark:text-white tabular-nums">{{ formatRupiahCompact(totalActual || totalProposed) }}</div>
               <div class="w-full h-1.5 rounded-full bg-slate-100 dark:bg-slate-800 mt-2 overflow-hidden">
                 <div class="h-full rounded-full" :class="isOverbudget ? 'bg-red-500' : 'bg-emerald-500'" :style="{ width: `${Math.min(100, budgetUtilization)}%` }"></div>
               </div>
-              <span class="text-[10px] text-[#64748B] mt-1 block">{{ budgetUtilization }}% dari pagu</span>
+              <span class="text-xs text-[#64748B] mt-1 block">{{ budgetUtilization }}% dari pagu</span>
             </div>
 
             <div @click="activeTab = 'tracker'" class="p-3.5 rounded-lg border border-[#E0E5EB] dark:border-slate-800 bg-white dark:bg-slate-900/70 hover:border-[#203B5B]/40 transition cursor-pointer">
               <div class="flex items-center justify-between text-[#64748B] mb-1">
-                <span class="text-[11px] font-medium">Kesiapan</span>
+                <span class="text-xs font-medium">Kesiapan</span>
                 <ListChecks class="w-3.5 h-3.5 text-blue-600" />
               </div>
               <div class="text-sm font-bold text-[#263445] dark:text-white tabular-nums">{{ checklistDone }} / {{ checklistTotal }}</div>
               <div class="w-full h-1.5 rounded-full bg-slate-100 dark:bg-slate-800 mt-2 overflow-hidden">
                 <div class="h-full rounded-full bg-blue-600" :style="{ width: `${checklistPct}%` }"></div>
               </div>
-              <span class="text-[10px] text-[#64748B] mt-1 block">{{ checklistPct }}% selesai</span>
+              <span class="text-xs text-[#64748B] mt-1 block">{{ checklistPct }}% selesai</span>
             </div>
 
             <div @click="activeTab = 'evaluation'" class="p-3.5 rounded-lg border border-[#E0E5EB] dark:border-slate-800 bg-white dark:bg-slate-900/70 hover:border-[#203B5B]/40 transition cursor-pointer">
               <div class="flex items-center justify-between text-[#64748B] mb-1">
-                <span class="text-[11px] font-medium">Peserta &amp; Leads</span>
+                <span class="text-xs font-medium">Peserta &amp; Leads</span>
                 <Users class="w-3.5 h-3.5 text-emerald-600" />
               </div>
               <div class="text-sm font-bold text-[#263445] dark:text-white tabular-nums">{{ event.execution.actualParticipants }} / {{ kpiTarget.pesertaHadir }}</div>
               <div class="flex items-center gap-1.5 mt-2">
-                <span class="text-[10px] px-1.5 py-0.5 rounded bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 font-semibold">{{ event.execution.totalLeads }} Leads</span>
-                <span class="text-[10px] px-1.5 py-0.5 rounded bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-300 font-semibold">{{ event.execution.hotLeads }} Hot</span>
+                <span class="text-xs px-1.5 py-0.5 rounded bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 font-semibold">{{ event.execution.totalLeads }} Leads</span>
+                <span class="text-xs px-1.5 py-0.5 rounded bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-300 font-semibold">{{ event.execution.hotLeads }} Hot</span>
               </div>
             </div>
 
             <div @click="activeTab = 'qr'" class="p-3.5 rounded-lg border border-[#E0E5EB] dark:border-slate-800 bg-white dark:bg-slate-900/70 hover:border-[#203B5B]/40 transition cursor-pointer">
               <div class="flex items-center justify-between text-[#64748B] mb-1">
-                <span class="text-[11px] font-medium">Survei QR</span>
+                <span class="text-xs font-medium">Survei QR</span>
                 <QrCode class="w-3.5 h-3.5 text-purple-600" />
               </div>
               <div class="text-sm font-bold text-[#263445] dark:text-white tabular-nums">{{ event.survey.responses.length }} / {{ event.survey.minRequired }}</div>
               <div class="flex items-center gap-1.5 mt-2">
-                <span class="text-[10px] px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 font-semibold">★ {{ avgRelationship }}</span>
-                <span class="text-[10px] text-[#64748B]">Uplift {{ avgAwarenessUplift }}</span>
+                <span class="text-xs px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 font-semibold">★ {{ avgRelationship }}</span>
+                <span class="text-xs text-[#64748B]">Uplift {{ avgAwarenessUplift }}</span>
               </div>
             </div>
           </div>
@@ -304,26 +304,26 @@ function triggerStatus(status: EventStatusV2) {
           <!-- Compact Icon Info Strip (No prose wall) -->
           <div class="p-3.5 rounded-lg border border-[#E0E5EB] dark:border-slate-800 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 bg-white dark:bg-slate-900/40">
             <div>
-              <span class="text-[10px] uppercase tracking-wider text-[#64748B] block">Jenis &amp; Format</span>
+              <span class="text-xs uppercase tracking-wider text-[#64748B] block">Jenis &amp; Format</span>
               <span class="font-semibold text-[#263445] dark:text-white">{{ event.eventType }} · {{ event.format }}</span>
             </div>
             <div>
-              <span class="text-[10px] uppercase tracking-wider text-[#64748B] block">PIC Event</span>
+              <span class="text-xs uppercase tracking-wider text-[#64748B] block">PIC</span>
               <span class="font-semibold text-[#263445] dark:text-white">{{ event.picName }}</span>
             </div>
             <div>
-              <span class="text-[10px] uppercase tracking-wider text-[#64748B] block">Proposal</span>
+              <span class="text-xs uppercase tracking-wider text-[#64748B] block">Proposal</span>
               <span class="font-medium text-[#203B5B] dark:text-blue-400 truncate block">{{ event.proposalPdfName }}</span>
             </div>
             <div>
-              <span class="text-[10px] uppercase tracking-wider text-[#64748B] block">Produk Fokus</span>
+              <span class="text-xs uppercase tracking-wider text-[#64748B] block">Produk Fokus</span>
               <div class="flex flex-wrap gap-1 mt-0.5">
-                <span v-for="p in event.products" :key="p" class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-[#F3F5F7] dark:bg-slate-800 text-[10px] font-medium">
-                  <Package class="w-2.5 h-2.5 text-[#E05A1E]" /> {{ p }}
+                <span v-for="p in event.products" :key="p" class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-[#F3F5F7] dark:bg-slate-800 text-xs font-medium">
+                  <Package class="w-3 h-3 text-[#E05A1E]" /> {{ p }}
                 </span>
               </div>
             </div>
-            <div v-if="event.goal" class="sm:col-span-2 lg:col-span-4 pt-2 border-t border-[#E0E5EB]/60 dark:border-slate-800 flex items-center gap-2 text-[11px] text-[#64748B]">
+            <div v-if="event.goal" class="sm:col-span-2 lg:col-span-4 pt-2 border-t border-[#E0E5EB]/60 dark:border-slate-800 flex items-center gap-2 text-xs text-[#64748B]">
               <Target class="w-3.5 h-3.5 shrink-0 text-[#E05A1E]" />
               <span class="truncate" :title="event.goal">{{ event.goal }}</span>
             </div>
@@ -333,16 +333,16 @@ function triggerStatus(status: EventStatusV2) {
           <div v-if="hasWorkflowActions" class="p-3.5 rounded-lg border border-[#E0E5EB] dark:border-slate-800 bg-[#F8FAFC] dark:bg-slate-900/70 space-y-2.5">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div class="flex flex-wrap gap-2">
-                <button v-if="event.status === 'Draft' || event.status === 'Revision Required'" @click="triggerStatus('Submitted')" class="corp-btn-navy">Kirim Pengajuan</button>
-                <button v-if="event.status === 'Submitted'" @click="triggerStatus('Review')" class="corp-btn-navy">Verifikasi → Review</button>
-                <button v-if="event.status === 'Review'" @click="triggerStatus('Approved')" class="corp-btn-primary">Approve Final</button>
+                <button v-if="event.status === 'Draft' || event.status === 'Revision Required'" @click="triggerStatus('Submitted')" class="corp-btn-navy">Kirim</button>
+                <button v-if="event.status === 'Submitted'" @click="triggerStatus('Review')" class="corp-btn-navy">Review</button>
+                <button v-if="event.status === 'Review'" @click="triggerStatus('Approved')" class="corp-btn-primary">Approve</button>
                 <button v-if="event.status === 'Review'" @click="triggerStatus('Revision Required')" class="corp-btn-secondary">Revisi</button>
                 <button v-if="event.status === 'Review'" @click="triggerStatus('Rejected')" class="corp-btn-secondary text-red-600 border-red-200 dark:border-red-900/60">Tolak</button>
-                <button v-if="event.status === 'Approved'" @click="triggerStatus('Preparation')" class="corp-btn-navy">Mulai Persiapan</button>
-                <button v-if="event.status === 'Ready' || event.status === 'Preparation'" @click="triggerStatus('In Progress')" class="corp-btn-navy">Mulai Event</button>
+                <button v-if="event.status === 'Approved'" @click="triggerStatus('Preparation')" class="corp-btn-navy">Persiapan</button>
+                <button v-if="event.status === 'Ready' || event.status === 'Preparation'" @click="triggerStatus('In Progress')" class="corp-btn-navy">Mulai</button>
                 <button v-if="event.status === 'In Progress'" @click="triggerStatus('Completed')" class="corp-btn-navy">Selesai</button>
-                <button v-if="event.status === 'Completed'" @click="triggerStatus('Evaluation')" class="corp-btn-navy">Evaluasi H+2</button>
-                <button v-if="event.status === 'Evaluation'" @click="triggerStatus('Closed')" class="corp-btn-primary">Tutup Event</button>
+                <button v-if="event.status === 'Completed'" @click="triggerStatus('Evaluation')" class="corp-btn-navy">Evaluasi</button>
+                <button v-if="event.status === 'Evaluation'" @click="triggerStatus('Closed')" class="corp-btn-primary">Tutup</button>
                 <button
                   v-if="!['Completed', 'Evaluation'].includes(event.status)"
                   @click="triggerStatus('Cancelled')"
@@ -351,15 +351,15 @@ function triggerStatus(status: EventStatusV2) {
                   Batalkan
                 </button>
               </div>
-              <button @click="showNoteInput = !showNoteInput" class="inline-flex items-center gap-1 text-[11px] text-[#64748B] hover:text-[#263445] dark:hover:text-white cursor-pointer">
-                <MessageSquarePlus class="w-3.5 h-3.5" /> {{ showNoteInput ? 'Sembunyikan Catatan' : '+ Catatan' }}
+              <button @click="showNoteInput = !showNoteInput" class="inline-flex items-center gap-1 text-xs text-[#64748B] hover:text-[#263445] dark:hover:text-white cursor-pointer">
+                <MessageSquarePlus class="w-3.5 h-3.5" /> {{ showNoteInput ? 'Tutup Catatan' : '+ Catatan' }}
               </button>
             </div>
             <input
               v-if="showNoteInput"
               v-model="actionNote"
               type="text"
-              placeholder="Catatan atau alasan (wajib untuk Tolak / Batalkan)..."
+              placeholder="Catatan / alasan (wajib untuk Tolak/Batal)..."
               class="corp-input text-slate-800 dark:text-slate-100"
             />
           </div>
@@ -377,7 +377,7 @@ function triggerStatus(status: EventStatusV2) {
               <ChevronDown v-else class="w-4 h-4 text-[#64748B]" />
             </button>
             <div v-if="showHistory" class="px-4 py-3 border-t border-[#E0E5EB] dark:border-slate-800 space-y-2 bg-[#F8FAFC] dark:bg-slate-900/40">
-              <div v-for="log in event.auditTrail" :key="log.id" class="flex items-center justify-between gap-3 text-[11px]">
+              <div v-for="log in event.auditTrail" :key="log.id" class="flex items-center justify-between gap-3 text-xs">
                 <div class="flex items-center gap-2 min-w-0">
                   <CheckCircle2 class="w-3 h-3 text-emerald-600 shrink-0" />
                   <span class="font-semibold text-[#263445] dark:text-white">{{ log.toStatus }}</span>
@@ -463,7 +463,7 @@ function triggerStatus(status: EventStatusV2) {
                 <input type="checkbox" :checked="item.status === 'Completed'" @change="store.toggleChecklistItem(event.id, item.id)" class="w-4 h-4 rounded accent-[#203B5B] cursor-pointer" />
                 <div>
                   <p class="font-semibold" :class="{ 'line-through text-[#64748B]': item.status === 'Completed' }">{{ item.activity }}</p>
-                  <p class="text-[11px] text-[#64748B]">{{ item.pic }} · {{ item.deadline }}</p>
+                  <p class="text-xs text-[#64748B]">{{ item.pic }} · {{ item.deadline }}</p>
                 </div>
               </div>
               <CorpStatusBadge
@@ -480,36 +480,36 @@ function triggerStatus(status: EventStatusV2) {
             <div class="p-3 rounded-lg border border-[#E0E5EB] dark:border-slate-800">
               <span class="text-[#64748B] block">Peserta</span>
               <strong class="text-sm tabular-nums mt-0.5 block">{{ event.execution.actualParticipants }} / {{ kpiTarget.pesertaHadir }}</strong>
-              <span class="text-[11px] text-[#64748B]">Baru: {{ event.execution.newParticipants }}</span>
+              <span class="text-xs text-[#64748B]">Baru: {{ event.execution.newParticipants }}</span>
             </div>
             <div class="p-3 rounded-lg border border-[#E0E5EB] dark:border-slate-800">
               <span class="text-[#64748B] block">Leads</span>
               <strong class="text-sm tabular-nums mt-0.5 block">{{ event.execution.totalLeads }} / {{ kpiTarget.leadsValid }}</strong>
-              <span class="text-[11px] text-[#64748B]">Hot: {{ event.execution.hotLeads }} · Qual: {{ event.execution.qualifiedLeads }}</span>
+              <span class="text-xs text-[#64748B]">Hot: {{ event.execution.hotLeads }} · Qual: {{ event.execution.qualifiedLeads }}</span>
             </div>
             <div class="p-3 rounded-lg border border-[#E0E5EB] dark:border-slate-800">
               <span class="text-[#64748B] block">SPK &amp; Order 30h</span>
               <strong class="text-sm tabular-nums mt-0.5 block">{{ event.execution.dayHOrders }} / {{ event.execution.wonOrders30d }} SP</strong>
-              <span class="text-[11px] text-[#64748B]">Target: {{ kpiTarget.transaksi30Hari }} SP</span>
+              <span class="text-xs text-[#64748B]">Target: {{ kpiTarget.transaksi30Hari }} SP</span>
             </div>
             <div class="p-3 rounded-lg border border-[#E0E5EB] dark:border-slate-800">
               <span class="text-[#64748B] block">Omzet 30h</span>
               <strong class="text-sm tabular-nums mt-0.5 block">{{ formatRupiahCompact(event.execution.revenue30d) }}</strong>
-              <span class="text-[11px] font-semibold text-emerald-600">{{ achievement?.statusLabel }} ({{ omzetBiayaRatio }})</span>
+              <span class="text-xs font-semibold text-emerald-600">{{ achievement?.statusLabel }} ({{ omzetBiayaRatio }})</span>
             </div>
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <div class="p-3 rounded-lg border border-[#E0E5EB] dark:border-slate-800">
-              <span class="text-[10px] uppercase font-semibold text-[#64748B] block mb-1">Ringkasan</span>
+              <span class="text-xs uppercase font-semibold text-[#64748B] block mb-1">Ringkasan</span>
               <p class="text-slate-700 dark:text-slate-300">{{ event.execution.summary || 'Belum diisi' }}</p>
             </div>
             <div class="p-3 rounded-lg border border-[#E0E5EB] dark:border-slate-800">
-              <span class="text-[10px] uppercase font-semibold text-[#64748B] block mb-1">Kendala</span>
+              <span class="text-xs uppercase font-semibold text-[#64748B] block mb-1">Kendala</span>
               <p class="text-slate-700 dark:text-slate-300">{{ event.execution.obstacles || '-' }}</p>
             </div>
             <div class="p-3 rounded-lg border border-[#E0E5EB] dark:border-slate-800">
-              <span class="text-[10px] uppercase font-semibold text-[#64748B] block mb-1">Rekomendasi ({{ event.execution.photosCount }} Foto)</span>
+              <span class="text-xs uppercase font-semibold text-[#64748B] block mb-1">Rekomendasi ({{ event.execution.photosCount }} Foto)</span>
               <p class="text-slate-700 dark:text-slate-300">{{ event.execution.recommendations || '-' }}</p>
             </div>
           </div>

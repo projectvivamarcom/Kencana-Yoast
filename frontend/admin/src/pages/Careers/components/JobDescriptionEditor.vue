@@ -29,7 +29,7 @@ const props = withDefaults(defineProps<{
   maxHeight?: string
 }>(), {
   modelValue: '',
-  placeholder: 'Jelaskan ringkasan posisi, tujuan jabatan, serta gambaran umum tanggung jawab pekerjaan...',
+  placeholder: 'Tulis deskripsi pekerjaan...',
   minHeight: 'min-h-[140px]',
   maxHeight: 'max-h-[340px]'
 })
@@ -218,10 +218,10 @@ onUnmounted(() => {
         class="h-7 px-2 bg-white dark:bg-slate-900 border border-gray-300 dark:border-slate-700 rounded-lg text-xs font-semibold text-gray-700 dark:text-slate-200 outline-none focus:border-red-500 disabled:opacity-50 cursor-pointer"
         title="Format Paragraf / Heading"
       >
-        <option value="p">Paragraf Normal</option>
-        <option value="h3">Judul Utama (H3)</option>
-        <option value="h4">Sub-Judul (H4)</option>
-        <option value="blockquote">Kutipan Blockquote</option>
+        <option value="p">Paragraf</option>
+        <option value="h3">Heading 3</option>
+        <option value="h4">Heading 4</option>
+        <option value="blockquote">Kutipan</option>
       </select>
 
       <div class="h-4 w-px bg-gray-300 dark:bg-slate-700 mx-0.5 sm:mx-1"></div>
@@ -419,7 +419,7 @@ onUnmounted(() => {
       </div>
 
       <!-- Mode Selector (Visual vs Code) -->
-      <div class="ml-auto flex items-center bg-gray-200/80 dark:bg-slate-800 p-0.5 rounded-lg border border-gray-300/80 dark:border-slate-700 text-[11px]">
+      <div class="ml-auto flex items-center bg-gray-200/80 dark:bg-slate-800 p-0.5 rounded-lg border border-gray-300/80 dark:border-slate-700 text-xs">
         <button
           type="button"
           @click="setMode('visual')"
@@ -436,7 +436,7 @@ onUnmounted(() => {
           :class="mode === 'code' ? 'bg-white dark:bg-slate-900 text-gray-900 dark:text-slate-100 shadow-2xs' : 'text-gray-600 dark:text-slate-400 hover:text-gray-900 dark:hover:text-slate-200'"
         >
           <Code class="w-3 h-3" />
-          <span>Teks / HTML</span>
+          <span>HTML</span>
         </button>
       </div>
 
@@ -463,18 +463,18 @@ onUnmounted(() => {
         ref="textareaRef"
         :value="modelValue"
         @input="handleCodeInput"
-        placeholder="Tulis kode HTML langsung di sini..."
+        placeholder="Tulis kode HTML..."
         :class="['flex-1 w-full p-3 font-mono text-xs text-gray-800 dark:text-slate-100 bg-gray-50/50 dark:bg-slate-900 outline-none border-0 resize-y leading-relaxed', minHeight, maxHeight]"
       ></textarea>
     </div>
 
     <!-- ─── EDITOR FOOTER / STATUS BAR ─── -->
-    <div class="bg-gray-50/80 dark:bg-slate-900 border-t border-gray-100 dark:border-slate-800 px-3 py-1.5 flex items-center justify-between text-[11px] text-gray-500 dark:text-slate-400">
-      <div class="flex items-center gap-1.5">
+    <div class="bg-gray-50/80 dark:bg-slate-900 border-t border-gray-100 dark:border-slate-800 px-3 py-1.5 flex items-center justify-between text-xs text-gray-500 dark:text-slate-400">
+      <div class="flex items-center gap-1.5" title="Shortcut: Ctrl+B (tebal), Ctrl+I (miring), Ctrl+U (garis bawah)">
         <span class="inline-block w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
-        <span class="text-[10.5px]">Editor Aktif &bull; Gunakan Ctrl+B (tebal), Ctrl+I (miring), dll</span>
+        <span>Editor Aktif</span>
       </div>
-      <div class="font-mono text-[10.5px] text-gray-500 dark:text-slate-400">
+      <div class="font-mono text-xs text-gray-500 dark:text-slate-400">
         {{ wordCount }} kata &bull; {{ charCount }} karakter
       </div>
     </div>

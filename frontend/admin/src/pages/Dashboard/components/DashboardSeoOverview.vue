@@ -61,11 +61,12 @@ const seoChartOptions = {
   <Card class="h-full">
     <template #title>
       <div class="flex items-center justify-between gap-2">
-        <div>
-          <div class="text-sm font-semibold text-slate-900 dark:text-white">Kesehatan SEO Artikel Kencana</div>
-          <div class="text-xs font-normal text-slate-500 dark:text-slate-400">
-            Analisis kata kunci dan keterbacaan artikel Yoast
-          </div>
+        <div class="flex items-center gap-1.5">
+          <span class="text-sm font-semibold text-slate-900 dark:text-white">Kesehatan SEO</span>
+          <i
+            class="pi pi-info-circle text-xs text-slate-400 cursor-help"
+            v-tooltip.top="'Analisis kata kunci dan keterbacaan artikel Yoast SEO'"
+          />
         </div>
         <Button
           label="Audit SEO"
@@ -87,7 +88,7 @@ const seoChartOptions = {
               <span class="text-2xl font-semibold text-slate-900 dark:text-white tabular-nums">
                 {{ seoStats.averageScore }}
               </span>
-              <span class="text-[10px] text-slate-400 font-medium uppercase tracking-wider">Rata-rata</span>
+              <span class="text-xs text-slate-400 font-medium">Rata-rata</span>
             </div>
           </div>
 
@@ -95,33 +96,33 @@ const seoChartOptions = {
             <div class="py-2.5 flex items-center justify-between">
               <div class="flex items-center gap-2">
                 <i class="pi pi-check-circle text-emerald-600" />
-                <span class="font-medium text-slate-700 dark:text-slate-200">Bagus (SEO Optimal)</span>
+                <span class="font-medium text-slate-700 dark:text-slate-200">Baik (≥76)</span>
               </div>
               <div class="flex items-center gap-1.5 tabular-nums">
                 <span class="font-semibold text-slate-900 dark:text-white">{{ seoStats.good }}</span>
-                <Tag :value="`${seoStats.goodPercent}%`" severity="success" class="!text-[10px]" />
+                <Tag :value="`${seoStats.goodPercent}%`" severity="success" class="!text-xs" />
               </div>
             </div>
 
             <div class="py-2.5 flex items-center justify-between">
               <div class="flex items-center gap-2">
                 <i class="pi pi-exclamation-triangle text-amber-600" />
-                <span class="font-medium text-slate-700 dark:text-slate-200">Perlu Optimasi</span>
+                <span class="font-medium text-slate-700 dark:text-slate-200">Cukup (50-75)</span>
               </div>
               <div class="flex items-center gap-1.5 tabular-nums">
                 <span class="font-semibold text-slate-900 dark:text-white">{{ seoStats.improvement }}</span>
-                <Tag :value="`${seoStats.improvementPercent}%`" severity="warn" class="!text-[10px]" />
+                <Tag :value="`${seoStats.improvementPercent}%`" severity="warn" class="!text-xs" />
               </div>
             </div>
 
             <div class="py-2.5 flex items-center justify-between">
               <div class="flex items-center gap-2">
                 <i class="pi pi-times-circle text-red-600" />
-                <span class="font-medium text-slate-700 dark:text-slate-200">Kurang / Belum Dianalisis</span>
+                <span class="font-medium text-slate-700 dark:text-slate-200">Kurang (&lt;50)</span>
               </div>
               <div class="flex items-center gap-1.5 tabular-nums">
                 <span class="font-semibold text-slate-900 dark:text-white">{{ seoStats.poor }}</span>
-                <Tag :value="`${seoStats.poorPercent}%`" severity="danger" class="!text-[10px]" />
+                <Tag :value="`${seoStats.poorPercent}%`" severity="danger" class="!text-xs" />
               </div>
             </div>
           </div>
@@ -130,7 +131,7 @@ const seoChartOptions = {
         <div v-if="topArticles && topArticles.length > 0" class="pt-3 border-t border-slate-100 dark:border-slate-800">
           <div class="text-xs font-medium text-slate-700 dark:text-slate-300 mb-2 flex items-center justify-between">
             <span>Artikel Terpopuler</span>
-            <router-link to="/posts" class="text-[11px] text-[#C8102E] hover:underline font-medium">
+            <router-link to="/posts" class="text-xs text-[#C8102E] hover:underline font-medium">
               Lihat Semua
             </router-link>
           </div>
@@ -144,9 +145,9 @@ const seoChartOptions = {
                 {{ art.title }}
               </span>
               <div class="flex items-center gap-2 shrink-0 tabular-nums">
-                <Tag :value="`SEO ${art.seo_score ?? 85}`" severity="success" class="!text-[10px]" />
-                <span class="text-[11px] text-slate-400 flex items-center gap-1">
-                  <i class="pi pi-eye text-[10px]" />
+                <Tag :value="`SEO ${art.seo_score ?? 85}`" severity="success" class="!text-xs" />
+                <span class="text-xs text-slate-400 flex items-center gap-1">
+                  <i class="pi pi-eye text-xs" />
                   {{ art.views ?? 0 }}
                 </span>
               </div>

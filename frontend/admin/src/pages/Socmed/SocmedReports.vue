@@ -189,7 +189,7 @@ onMounted(() => {
   <div class="space-y-6 max-w-7xl mx-auto pb-12">
     <!-- Top Page Header -->
     <PageHeader
-      title="Laporan Eksekutif Sosial Media &amp; KOL"
+      title="Laporan Sosmed &amp; KOL"
       subtitle="Rekapitulasi pencapaian kuota pillar, efektivitas konten, performa influencer, dan evaluasi strategis Direksi &amp; Manajemen"
     >
       <template #actions>
@@ -199,7 +199,7 @@ onMounted(() => {
           title="Unduh / Cetak PDF Laporan Eksekutif Resmi"
         >
           <Printer class="w-4 h-4" />
-          <span>Cetak PDF Eksekutif</span>
+          <span>Cetak PDF</span>
         </button>
 
         <button
@@ -219,7 +219,7 @@ onMounted(() => {
           @change="loadReportData"
           class="bg-white dark:bg-slate-800 text-xs px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 font-medium"
         >
-          <option value="all">Semua Akun Sosmed</option>
+          <option value="all">Semua Akun</option>
           <option v-for="acc in accounts" :key="acc.id" :value="acc.id">
             {{ acc.account_name }} ({{ acc.account_handle }})
           </option>
@@ -247,7 +247,7 @@ onMounted(() => {
           : 'bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-50 border border-slate-200 dark:border-slate-700'"
       >
         <FileText class="w-4 h-4" />
-        <span>Format Laporan Eksekutif (Siap Cetak PDF)</span>
+        <span>Laporan Eksekutif (PDF)</span>
       </button>
 
       <button
@@ -258,7 +258,7 @@ onMounted(() => {
           : 'bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-50 border border-slate-200 dark:border-slate-700'"
       >
         <Table class="w-4 h-4" />
-        <span>Data Tabular Lengkap</span>
+        <span>Data Tabular</span>
       </button>
     </div>
 
@@ -293,8 +293,8 @@ onMounted(() => {
           <p><strong class="text-slate-800">Periode:</strong> {{ formattedMonthName }}</p>
           <p><strong class="text-slate-800">Tanggal Terbit:</strong> {{ printDate }}</p>
           <p><strong class="text-slate-800">No. Dokumen:</strong> KMB/MKT-SOCMED/{{ currentMonth.replace('-', '') }}/01</p>
-          <span class="inline-block mt-1 text-[10px] font-semibold px-2 py-0.5 bg-emerald-100 text-emerald-800 rounded">
-            STATUS: DOKUMEN RESMI
+          <span class="inline-block mt-1 text-xs font-semibold px-2 py-0.5 bg-emerald-100 text-emerald-800 rounded">
+            DOKUMEN RESMI
           </span>
         </div>
       </div>
@@ -308,34 +308,34 @@ onMounted(() => {
 
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
           <div class="p-3.5 rounded-lg border border-slate-200 bg-slate-50/70">
-            <span class="text-[10px] text-slate-500 uppercase font-semibold block mb-1">Total Views &amp; Impresi</span>
+            <span class="text-xs text-slate-500 uppercase font-semibold block mb-1">Total Views &amp; Impresi</span>
             <span class="text-xl font-semibold text-slate-900 block">{{ formatNumber(overview?.overview?.total_views) }}</span>
-            <span class="text-[10px] font-semibold text-emerald-600 mt-1 block">
+            <span class="text-xs font-semibold text-emerald-600 mt-1 block">
               +{{ overview?.overview?.views_growth_pct || 22 }}% vs bulan lalu
             </span>
           </div>
 
           <div class="p-3.5 rounded-lg border border-slate-200 bg-slate-50/70">
-            <span class="text-[10px] text-slate-500 uppercase font-semibold block mb-1">Rata-rata Engagement</span>
+            <span class="text-xs text-slate-500 uppercase font-semibold block mb-1">Rata-rata ER</span>
             <span class="text-xl font-semibold text-rose-600 block">{{ overview?.overview?.avg_engagement_rate || 0 }}%</span>
-            <span class="text-[10px] text-slate-500 mt-1 block">
-              Benchmark Industri: 3.5%
+            <span class="text-xs text-slate-500 mt-1 block">
+              Benchmark: 3.5%
             </span>
           </div>
 
           <div class="p-3.5 rounded-lg border border-slate-200 bg-slate-50/70">
-            <span class="text-[10px] text-slate-500 uppercase font-semibold block mb-1">Konten Tayang</span>
+            <span class="text-xs text-slate-500 uppercase font-semibold block mb-1">Konten Tayang</span>
             <span class="text-xl font-semibold text-slate-900 block">{{ overview?.overview?.published || 0 }} Konten</span>
-            <span class="text-[10px] text-slate-500 mt-1 block">
-              dari {{ overview?.overview?.total_requests || 0 }} request produksi
+            <span class="text-xs text-slate-500 mt-1 block">
+              dari {{ overview?.overview?.total_requests || 0 }} request
             </span>
           </div>
 
           <div class="p-3.5 rounded-lg border border-slate-200 bg-slate-50/70">
-            <span class="text-[10px] text-slate-500 uppercase font-semibold block mb-1">Realisasi Budget KOL</span>
+            <span class="text-xs text-slate-500 uppercase font-semibold block mb-1">Budget KOL</span>
             <span class="text-base font-semibold text-slate-900 block truncate">{{ formatCurrency(overview?.overview?.net_to_kol) }}</span>
-            <span class="text-[10px] text-slate-500 mt-1 block">
-              {{ overview?.overview?.active_kols || 0 }} Kolaborasi Aktif
+            <span class="text-xs text-slate-500 mt-1 block">
+              {{ overview?.overview?.active_kols || 0 }} Kolaborasi
             </span>
           </div>
         </div>
@@ -367,7 +367,7 @@ onMounted(() => {
                   <td class="p-2 text-center font-semibold text-slate-800">{{ p.current_count }}</td>
                   <td class="p-2 text-right">
                     <span
-                      class="px-2 py-0.5 rounded text-[11px] font-semibold"
+                      class="px-2 py-0.5 rounded text-xs font-semibold"
                       :class="p.percentage >= 100 ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-100 text-slate-700'"
                     >
                       {{ p.percentage }}%
@@ -455,14 +455,14 @@ onMounted(() => {
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div class="p-3.5 rounded-lg border border-slate-200 bg-slate-50/60 text-xs space-y-1.5">
-            <span class="font-semibold text-slate-900 uppercase text-[10.5px] block">Evaluasi Performa Periode Ini:</span>
+            <span class="font-semibold text-slate-900 uppercase text-xs block">Evaluasi Performa:</span>
             <p class="text-slate-700 leading-relaxed italic">
               "{{ accountAnalytics?.notes?.evaluation || 'Konten berformat Reels dan edukasi ketebalan baja ringan SNI menghasilkan rasio simpanan (saves) dan komentar tertinggi. Keterlibatan audiens menunjukkan peningkatan positif dibanding periode sebelumnya.' }}"
             </p>
           </div>
 
           <div class="p-3.5 rounded-lg border border-slate-200 bg-slate-50/60 text-xs space-y-1.5">
-            <span class="font-semibold text-slate-900 uppercase text-[10.5px] block">Rencana Aksi &amp; Rekomendasi (Action Plan):</span>
+            <span class="font-semibold text-slate-900 uppercase text-xs block">Rencana Aksi (Action Plan):</span>
             <p class="text-slate-700 leading-relaxed italic">
               "{{ accountAnalytics?.notes?.action_plan || 'Tingkatkan frekuensi konten tips instalasi atap dan percepat SLA produksi revisi. Perluas kerja sama dengan micro-KOL aplikator baja ringan di wilayah Jawa Tengah & Jawa Timur untuk mendongkrak jangkauan lokal.' }}"
             </p>
@@ -476,7 +476,7 @@ onMounted(() => {
           <p class="font-semibold text-slate-600">Disiapkan Oleh,<br><span class="font-semibold text-slate-900">Social Media Analyst</span></p>
           <div>
             <div class="w-48 mx-auto border-b border-slate-800"></div>
-            <p class="text-[11px] text-slate-500 mt-1">Divisi Marketing Kencana</p>
+            <p class="text-xs text-slate-500 mt-1">Divisi Marketing Kencana</p>
           </div>
         </div>
 
@@ -484,7 +484,7 @@ onMounted(() => {
           <p class="font-semibold text-slate-600">Ditinjau &amp; Disetujui Oleh,<br><span class="font-semibold text-slate-900">Head of Marketing / Direksi</span></p>
           <div>
             <div class="w-48 mx-auto border-b border-slate-800"></div>
-            <p class="text-[11px] text-slate-500 mt-1">PT Kencana Maju Bersama</p>
+            <p class="text-xs text-slate-500 mt-1">PT Kencana Maju Bersama</p>
           </div>
         </div>
       </div>
@@ -498,9 +498,9 @@ onMounted(() => {
       <div class="bg-white dark:bg-slate-900 p-6 rounded-lg border border-slate-200/80 dark:border-slate-800 shadow-2xs space-y-3">
         <div class="flex items-center justify-between">
           <h3 class="text-sm font-semibold text-slate-900 dark:text-white uppercase tracking-wider">
-            Rekap Detail Insight Konten Tayang (7 Hari)
+            Insight Konten Tayang (7 Hari)
           </h3>
-          <span class="text-xs text-slate-400">{{ posts.length }} Postingan Terdaftar</span>
+          <span class="text-xs text-slate-400">{{ posts.length }} Konten</span>
         </div>
 
         <div class="border border-slate-200 dark:border-slate-800 rounded-lg overflow-x-auto">
@@ -524,7 +524,7 @@ onMounted(() => {
               <tr v-for="p in posts" :key="p.id" class="hover:bg-slate-50/50 dark:hover:bg-slate-800/40 transition">
                 <td class="p-3 font-semibold text-slate-900 dark:text-white max-w-xs truncate">{{ p.title }}</td>
                 <td class="p-3">
-                  <span v-if="p.account" class="text-[11px] font-semibold text-purple-600 dark:text-purple-400">
+                  <span v-if="p.account" class="text-xs font-semibold text-purple-600 dark:text-purple-400">
                     {{ p.account.account_handle }}
                   </span>
                   <span v-else class="text-slate-400">-</span>
@@ -548,7 +548,7 @@ onMounted(() => {
       <div class="bg-white dark:bg-slate-900 p-6 rounded-lg border border-slate-200/80 dark:border-slate-800 shadow-2xs space-y-3">
         <div class="flex items-center justify-between">
           <h3 class="text-sm font-semibold text-slate-900 dark:text-white uppercase tracking-wider">
-            Rekap Endorsement KOL &amp; Pajak PPh
+            Endorsement KOL &amp; PPh
           </h3>
           <span class="text-xs text-slate-400">{{ endorsements.length }} Kolaborasi</span>
         </div>
@@ -571,7 +571,7 @@ onMounted(() => {
               <tr v-for="e in endorsements" :key="e.id" class="hover:bg-slate-50/50 dark:hover:bg-slate-800/40 transition">
                 <td class="p-3 font-semibold text-slate-900 dark:text-white">{{ e.kol?.name || '-' }}</td>
                 <td class="p-3">
-                  <span v-if="e.account" class="text-[11px] font-semibold text-blue-600 dark:text-blue-400">
+                  <span v-if="e.account" class="text-xs font-semibold text-blue-600 dark:text-blue-400">
                     {{ e.account.account_handle }}
                   </span>
                   <span v-else class="text-slate-400">-</span>
@@ -582,7 +582,7 @@ onMounted(() => {
                 <td class="p-3 text-right font-mono text-slate-400">{{ formatCurrency(e.pph_amount) }}</td>
                 <td class="p-3 text-right font-mono font-semibold text-slate-900 dark:text-white">{{ formatCurrency(e.net_to_kol) }}</td>
                 <td class="p-3 text-center">
-                  <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
+                  <span class="text-xs font-semibold px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
                     {{ e.status }}
                   </span>
                 </td>

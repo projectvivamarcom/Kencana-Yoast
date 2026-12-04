@@ -56,7 +56,7 @@ const {
 
     <AdminNotice 
       v-if="savedNotice"
-      message="Pengaturan website berhasil disimpan permanen ke database." 
+      message="Pengaturan berhasil disimpan." 
       type="success"
       @dismiss="savedNotice = false" 
     />

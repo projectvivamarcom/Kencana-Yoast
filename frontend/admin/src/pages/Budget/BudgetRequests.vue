@@ -365,7 +365,7 @@ const requestStats = computed(() => {
       title="Pengajuan Kegiatan Marketing"
       subtitle="Persetujuan rencana pelaksanaan kegiatan dan pra-alokasi anggaran ke vendor"
       :totalCount="requestStats.total"
-      totalLabel="Total Pengajuan"
+      totalLabel="Pengajuan"
     >
       <template #actions>
         <button
@@ -373,7 +373,7 @@ const requestStats = computed(() => {
           class="inline-flex items-center space-x-1.5 px-3.5 py-1.5 rounded-lg bg-red-600 hover:bg-red-700 text-white text-xs font-semibold shadow-xs transition-colors cursor-pointer"
         >
           <Plus class="w-4 h-4" />
-          <span>Buat Pengajuan</span>
+          <span>Ajukan</span>
         </button>
       </template>
 
@@ -409,7 +409,7 @@ const requestStats = computed(() => {
         <div>
           <div class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Total Pengajuan</div>
           <div class="text-2xl font-semibold text-slate-900 dark:text-white mt-0.5">{{ requestStats.total }} <span class="text-xs font-normal text-slate-400">Kegiatan</span></div>
-          <div class="text-[11px] text-slate-500 mt-1 dark:text-slate-400">Tahun Anggaran {{ selectedYear }}</div>
+          <div class="text-xs text-slate-500 mt-1 dark:text-slate-400">Tahun {{ selectedYear }}</div>
         </div>
       </div>
 
@@ -419,8 +419,8 @@ const requestStats = computed(() => {
         </div>
         <div>
           <div class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Disetujui</div>
-          <div class="text-2xl font-semibold text-slate-900 dark:text-white mt-0.5">{{ requestStats.approved }} <span class="text-xs font-normal text-emerald-600 font-semibold">Approved</span></div>
-          <div class="text-[11px] text-slate-500 mt-1 dark:text-slate-400">Siap untuk invoice</div>
+          <div class="text-2xl font-semibold text-slate-900 dark:text-white mt-0.5">{{ requestStats.approved }}</div>
+          <div class="text-xs text-slate-500 mt-1 dark:text-slate-400">Siap invoice</div>
         </div>
       </div>
 
@@ -429,9 +429,9 @@ const requestStats = computed(() => {
           <Clock class="w-6 h-6" />
         </div>
         <div>
-          <div class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Menunggu Review</div>
+          <div class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Menunggu</div>
           <div class="text-2xl font-semibold text-slate-900 dark:text-white mt-0.5">{{ requestStats.pending }} <span class="text-xs font-normal text-amber-600 font-semibold">Diajukan</span></div>
-          <div class="text-[11px] text-slate-500 mt-1 dark:text-slate-400">Memerlukan persetujuan</div>
+          <div class="text-xs text-slate-500 mt-1 dark:text-slate-400">Perlu persetujuan</div>
         </div>
       </div>
 
@@ -442,7 +442,7 @@ const requestStats = computed(() => {
         <div>
           <div class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Nilai Disetujui</div>
           <div class="text-xl font-semibold text-slate-900 dark:text-white mt-0.5 truncate">{{ formatCurrency(requestStats.totalApprovedAmount) }}</div>
-          <div class="text-[11px] text-slate-500 mt-1 dark:text-slate-400">Total komitmen anggaran</div>
+          <div class="text-xs text-slate-500 mt-1 dark:text-slate-400">Komitmen anggaran</div>
         </div>
       </div>
     </div>
@@ -456,7 +456,7 @@ const requestStats = computed(() => {
           <input
             v-model="searchQuery"
             type="text"
-            placeholder="Cari ID pengajuan, kegiatan, vendor..."
+            placeholder="Cari pengajuan, kegiatan, vendor..."
             class="w-full pl-9 pr-3.5 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800 focus:bg-white dark:focus:bg-slate-850 focus:border-red-500 outline-hidden text-xs text-slate-800 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500"
           />
         </div>
@@ -464,14 +464,12 @@ const requestStats = computed(() => {
 
       <!-- Secondary Filters -->
       <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-slate-100 dark:border-slate-800 text-xs">
-        <span class="text-slate-400 font-semibold text-[11px] uppercase tracking-wider mr-1">Filter:</span>
-
         <!-- Year filter -->
         <select
           v-model="selectedYear"
           class="px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 font-medium outline-hidden focus:border-red-500"
         >
-          <option v-for="y in yearOptions" :key="y" :value="y">Tahun Anggaran {{ y }}</option>
+          <option v-for="y in yearOptions" :key="y" :value="y">Tahun {{ y }}</option>
         </select>
 
         <!-- Status filter -->
@@ -495,10 +493,7 @@ const requestStats = computed(() => {
           <div class="w-8 h-8 rounded-lg bg-red-50 dark:bg-red-950/40 text-red-600 flex items-center justify-center">
             <FileText class="w-4 h-4" />
           </div>
-          <div>
-            <h3 class="font-semibold text-sm text-slate-900 dark:text-white">Daftar Pengajuan Kegiatan</h3>
-            <p class="text-xs text-slate-500 dark:text-slate-400">Persetujuan pra-alokasi dana kegiatan marketing dan vendor</p>
-          </div>
+          <h3 class="font-semibold text-sm text-slate-900 dark:text-white">Daftar Pengajuan</h3>
         </div>
       </div>
 
@@ -506,13 +501,13 @@ const requestStats = computed(() => {
         <table class="w-full text-left border-collapse text-sm">
           <thead>
             <tr class="bg-slate-50 dark:bg-slate-800/60 text-slate-600 dark:text-slate-400 text-xs uppercase font-semibold border-b border-slate-200 dark:border-slate-800">
-              <th class="py-3 px-4">Request ID</th>
+              <th class="py-3 px-4">ID</th>
               <th class="py-3 px-4">Tanggal</th>
-              <th class="py-3 px-4">Nama Kegiatan</th>
-              <th class="py-3 px-4">Program Budget</th>
-              <th class="py-3 px-4">Vendor Rencana</th>
-              <th class="py-3 px-4 text-right">Nilai Pengajuan</th>
-              <th class="py-3 px-4 text-right">Nilai Disetujui</th>
+              <th class="py-3 px-4">Kegiatan</th>
+              <th class="py-3 px-4">Program</th>
+              <th class="py-3 px-4">Vendor</th>
+              <th class="py-3 px-4 text-right">Diajukan</th>
+              <th class="py-3 px-4 text-right">Disetujui</th>
               <th class="py-3 px-4 text-center">Status</th>
               <th class="py-3 px-4 text-right">Aksi</th>
             </tr>
@@ -535,7 +530,7 @@ const requestStats = computed(() => {
               </td>
               <td class="py-3 px-4">
                 <div class="text-xs font-semibold text-slate-800 dark:text-slate-200">{{ req.budget?.program?.name }}</div>
-                <div class="text-[11px] font-mono text-slate-400">{{ req.budget?.budget_id }}</div>
+                <div class="text-xs font-mono text-slate-400">{{ req.budget?.budget_id }}</div>
               </td>
               <td class="py-3 px-4 text-xs font-medium text-slate-700 dark:text-slate-300">
                 {{ req.vendor_plan || '-' }}
@@ -620,7 +615,7 @@ const requestStats = computed(() => {
             </tr>
             <tr v-if="!filteredRequests.length">
               <td colspan="9" class="py-8 text-center text-slate-400 text-sm">
-                Tidak ada data pengajuan kegiatan yang sesuai.
+                Tidak ada data pengajuan.
               </td>
             </tr>
           </tbody>
@@ -630,7 +625,7 @@ const requestStats = computed(() => {
       <!-- Pagination Bar -->
       <div v-if="filteredRequests.length > 0" class="p-4 border-t border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500 dark:text-slate-400">
         <div>
-          Menampilkan <span class="font-semibold text-slate-800 dark:text-slate-200">{{ ((currentPage - 1) * pageSize) + 1 }}</span> - <span class="font-semibold text-slate-800 dark:text-slate-200">{{ Math.min(currentPage * pageSize, filteredRequests.length) }}</span> dari <span class="font-semibold text-slate-800 dark:text-slate-200">{{ filteredRequests.length }}</span> pengajuan
+          <span class="font-semibold text-slate-800 dark:text-slate-200">{{ ((currentPage - 1) * pageSize) + 1 }}–{{ Math.min(currentPage * pageSize, filteredRequests.length) }}</span> dari <span class="font-semibold text-slate-800 dark:text-slate-200">{{ filteredRequests.length }}</span> pengajuan
         </div>
 
         <div class="flex items-center gap-1.5">
@@ -664,7 +659,7 @@ const requestStats = computed(() => {
       <div class="bg-white dark:bg-slate-900 rounded-lg border border-slate-200 dark:border-slate-800 shadow-xl max-w-xl w-full p-6 space-y-4 my-8 max-h-[90vh] overflow-y-auto">
         <div class="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-slate-800">
           <h3 class="text-base font-semibold text-slate-900 dark:text-white">
-            {{ editingRequest ? 'Edit Pengajuan Kegiatan' : 'Buat Pengajuan Kegiatan Baru' }}
+            {{ editingRequest ? 'Edit Pengajuan' : 'Buat Pengajuan' }}
           </h3>
           <button @click="showModal = false" class="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">
             <X class="w-5 h-5" />
@@ -673,13 +668,13 @@ const requestStats = computed(() => {
 
         <form @submit.prevent="saveRequest" class="space-y-4">
           <div>
-            <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Pilih Program Budget *</label>
+            <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Program *</label>
             <select
               v-model.number="form.budget_id"
               required
               class="w-full px-3 py-2 text-sm rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-2 focus:ring-red-500"
             >
-              <option value="0" disabled>Pilih Budget Program</option>
+              <option value="0" disabled>Pilih Program</option>
               <option v-for="b in annualBudgets" :key="b.id" :value="b.id">
                 [{{ b.budget_id }}] {{ b.program?.name }} (Pagu: {{ formatCurrency(b.budget_approved) }})
               </option>
@@ -697,7 +692,7 @@ const requestStats = computed(() => {
               />
             </div>
             <div>
-              <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Nilai Pengajuan Rp *</label>
+              <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Nominal (Rp) *</label>
               <input
                 v-model.number="form.submission_amount"
                 type="number"
@@ -740,7 +735,7 @@ const requestStats = computed(() => {
               ></textarea>
             </div>
             <div>
-              <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Benefit untuk Perusahaan</label>
+              <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Benefit</label>
               <textarea
                 v-model="form.benefit"
                 rows="2"
@@ -761,7 +756,7 @@ const requestStats = computed(() => {
               />
             </div>
             <div>
-              <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Link Dokumen Pendukung</label>
+              <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Link Dokumen</label>
               <input
                 v-model="form.document_link"
                 type="url"
@@ -772,13 +767,13 @@ const requestStats = computed(() => {
           </div>
 
           <div>
-            <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Status Pengajuan</label>
+            <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Status</label>
             <select
               v-model="form.status"
               class="w-full px-3 py-2 text-sm rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-2 focus:ring-red-500 font-semibold"
             >
-              <option value="Draft">Draft (Simpan sementara)</option>
-              <option value="Diajukan">Diajukan (Kirim untuk persetujuan)</option>
+              <option value="Draft">Draft</option>
+              <option value="Diajukan">Diajukan</option>
             </select>
           </div>
 
@@ -795,7 +790,7 @@ const requestStats = computed(() => {
               :disabled="actionLoading"
               class="px-4 py-2 text-sm font-semibold rounded-lg bg-red-600 hover:bg-red-700 text-white transition-colors disabled:opacity-50"
             >
-              {{ actionLoading ? 'Menyimpan...' : 'Simpan Pengajuan' }}
+              {{ actionLoading ? 'Menyimpan...' : 'Simpan' }}
             </button>
           </div>
         </form>
@@ -807,7 +802,7 @@ const requestStats = computed(() => {
       <div class="bg-white dark:bg-slate-900 rounded-lg border border-slate-200 dark:border-slate-800 shadow-xl max-w-md w-full p-6 space-y-4">
         <div class="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-slate-800">
           <h3 class="text-base font-semibold text-slate-900 dark:text-white">
-            {{ approvalForm.action === 'approve' ? 'Setujui Pengajuan Kegiatan' : 'Tolak Pengajuan Kegiatan' }}
+            {{ approvalForm.action === 'approve' ? 'Setujui Pengajuan' : 'Tolak Pengajuan' }}
           </h3>
           <button @click="showApprovalModal = false" class="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">
             <X class="w-5 h-5" />
@@ -822,7 +817,7 @@ const requestStats = computed(() => {
 
         <form @submit.prevent="submitApproval" class="space-y-4">
           <div v-if="approvalForm.action === 'approve'">
-            <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Nilai Disetujui Rp *</label>
+            <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Nilai Disetujui (Rp) *</label>
             <input
               v-model.number="approvalForm.approved_amount"
               type="number"
@@ -833,11 +828,11 @@ const requestStats = computed(() => {
           </div>
 
           <div>
-            <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Catatan Persetujuan / Alasan Penolakan</label>
+            <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Catatan / Alasan</label>
             <textarea
               v-model="approvalForm.notes"
               rows="3"
-              placeholder="Berikan catatan..."
+              placeholder="Catatan..."
               class="w-full px-3 py-2 text-sm rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-2 focus:ring-red-500"
             ></textarea>
           </div>
@@ -860,7 +855,7 @@ const requestStats = computed(() => {
                   : 'bg-rose-600 hover:bg-rose-700'
               ]"
             >
-              {{ actionLoading ? 'Memproses...' : (approvalForm.action === 'approve' ? 'Konfirmasi Setujui' : 'Konfirmasi Tolak') }}
+              {{ actionLoading ? 'Memproses...' : (approvalForm.action === 'approve' ? 'Setujui' : 'Tolak') }}
             </button>
           </div>
         </form>
@@ -885,7 +880,7 @@ const requestStats = computed(() => {
             <div><span class="text-slate-500 dark:text-slate-400">Tanggal:</span> <strong class="text-slate-900 dark:text-white">{{ formatDate(detailRequest.submission_date) }}</strong></div>
             <div>
               <span class="text-slate-500 dark:text-slate-400">Status: </span>
-              <span :class="['px-2 py-0.5 rounded-full text-[11px] font-semibold', getStatusBadge(detailRequest.status).class]">
+              <span :class="['px-2 py-0.5 rounded-full text-xs font-semibold', getStatusBadge(detailRequest.status).class]">
                 {{ getStatusBadge(detailRequest.status).text }}
               </span>
             </div>
@@ -986,7 +981,7 @@ const requestStats = computed(() => {
             </div>
             <div>
               <h2 class="text-sm font-semibold text-slate-900 dark:text-white">Form Pengajuan Kegiatan Marketing</h2>
-              <p class="text-[11px] text-slate-500 dark:text-slate-400">PT Kencana Maju Bersama — Dokumen Otorisasi Rencana Anggaran</p>
+              <p class="text-xs text-slate-500 dark:text-slate-400">PT Kencana Maju Bersama</p>
             </div>
           </div>
           <div class="flex items-center gap-2">
@@ -1022,9 +1017,9 @@ const requestStats = computed(() => {
           <div class="flex items-center justify-between border-b-2 border-slate-900 pb-3">
             <div>
               <h1 class="text-2xl font-semibold text-[#C8102E] tracking-wider m-0">KENCANA&reg;</h1>
-              <p class="text-[10px] font-semibold text-slate-800 tracking-wider m-0 dark:text-slate-100">AHLINYA BAJA RINGAN</p>
+              <p class="text-xs font-semibold text-slate-800 tracking-wider m-0 dark:text-slate-100">AHLINYA BAJA RINGAN</p>
             </div>
-            <div class="text-right text-[10px] text-slate-600 leading-tight dark:text-slate-300">
+            <div class="text-right text-xs text-slate-600 leading-tight dark:text-slate-300">
               <p class="font-semibold text-slate-900 text-xs dark:text-white">PT. KENCANA MAJU BERSAMA</p>
               <p>Kantor Pusat: Jl. Bubutan No. 127-135 Surabaya</p>
               <p>Telp. (031) 33601144 &bull; Email: marketing@kencana.id</p>
@@ -1097,21 +1092,21 @@ const requestStats = computed(() => {
               <p class="font-semibold text-slate-700 dark:text-slate-300">Diajukan Oleh,</p>
               <div>
                 <p class="font-semibold text-slate-900 underline dark:text-white">Staff / PIC Marketing</p>
-                <p class="text-[10px] text-slate-500 dark:text-slate-400">Tanggal: {{ formatDate(printTarget?.submission_date) }}</p>
+                <p class="text-xs text-slate-500 dark:text-slate-400">Tanggal: {{ formatDate(printTarget?.submission_date) }}</p>
               </div>
             </div>
             <div class="space-y-14">
               <p class="font-semibold text-slate-700 dark:text-slate-300">Diperiksa Oleh,</p>
               <div>
                 <p class="font-semibold text-slate-900 underline dark:text-white">Budget Controller / Finance</p>
-                <p class="text-[10px] text-slate-500 dark:text-slate-400">PT Kencana Maju Bersama</p>
+                <p class="text-xs text-slate-500 dark:text-slate-400">PT Kencana Maju Bersama</p>
               </div>
             </div>
             <div class="space-y-14">
               <p class="font-semibold text-slate-700 dark:text-slate-300">Disetujui Oleh,</p>
               <div>
                 <p class="font-semibold text-slate-900 underline dark:text-white">Head of Marketing</p>
-                <p class="text-[10px] text-slate-500 dark:text-slate-400">PT Kencana Maju Bersama</p>
+                <p class="text-xs text-slate-500 dark:text-slate-400">PT Kencana Maju Bersama</p>
               </div>
             </div>
           </div>

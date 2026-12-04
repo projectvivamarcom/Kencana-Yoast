@@ -376,7 +376,7 @@ function printReport() {
       title="Laporan & Rekapitulasi Budget"
       subtitle="Rangkuman komprehensif tagihan, perhitungan pajak, dan realisasi anggaran marketing"
       :totalCount="filteredInvoices.length"
-      totalLabel="Total Tagihan"
+      totalLabel="Baris"
       class="print:hidden"
     >
       <template #actions>
@@ -421,7 +421,7 @@ function printReport() {
           <input
             v-model="searchQuery"
             type="text"
-            placeholder="Cari invoice, program, atau vendor..."
+            placeholder="Cari invoice, program, vendor..."
             class="w-full pl-9 pr-3.5 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800 focus:bg-white dark:focus:bg-slate-850 focus:border-red-500 outline-hidden text-xs text-slate-800 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500"
           />
         </div>
@@ -429,14 +429,12 @@ function printReport() {
 
       <!-- Secondary Filters -->
       <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-slate-100 dark:border-slate-800 text-xs">
-        <span class="text-slate-400 font-semibold text-[11px] uppercase tracking-wider mr-1">Filter:</span>
-
         <!-- Year filter -->
         <select
           v-model="selectedYear"
           class="px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 font-medium outline-hidden focus:border-red-500"
         >
-          <option v-for="y in yearOptions" :key="y" :value="y">Tahun Anggaran {{ y }}</option>
+          <option v-for="y in yearOptions" :key="y" :value="y">Tahun {{ y }}</option>
         </select>
 
         <!-- Category filter -->
@@ -445,9 +443,9 @@ function printReport() {
           class="px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 font-medium outline-hidden focus:border-red-500"
         >
           <option value="">Semua Divisi</option>
-          <option value="ATL">ATL (Above The Line)</option>
-          <option value="BTL">BTL (Below The Line)</option>
-          <option value="OTH">OTH (Others)</option>
+          <option value="ATL">ATL</option>
+          <option value="BTL">BTL</option>
+          <option value="OTH">OTH</option>
         </select>
 
         <!-- Status filter -->
@@ -457,7 +455,7 @@ function printReport() {
         >
           <option value="">Semua Status</option>
           <option value="Unpaid">Belum Dibayar</option>
-          <option value="Partially Paid">Dibayar Sebagian</option>
+          <option value="Partially Paid">Sebagian</option>
           <option value="Paid">Lunas</option>
         </select>
       </div>
@@ -480,64 +478,56 @@ function printReport() {
     <!-- Financial KPI Summary Cards -->
     <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-3">
       <div class="bg-white dark:bg-slate-900 rounded-lg p-3 border border-slate-200/80 dark:border-slate-800 shadow-sm">
-        <span class="text-[10px] font-semibold text-slate-500 uppercase tracking-wider block dark:text-slate-400">Nominal Awal</span>
+        <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider block dark:text-slate-400">Nominal Awal</span>
         <div class="text-sm font-semibold text-slate-900 dark:text-white mt-1">{{ formatCurrency(totalInitial) }}</div>
       </div>
       <div class="bg-white dark:bg-slate-900 rounded-lg p-3 border border-slate-200/80 dark:border-slate-800 shadow-sm">
-        <span class="text-[10px] font-semibold text-slate-500 uppercase tracking-wider block dark:text-slate-400">Total DPP</span>
+        <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider block dark:text-slate-400">Total DPP</span>
         <div class="text-sm font-semibold text-slate-900 dark:text-white mt-1">{{ formatCurrency(totalDpp) }}</div>
       </div>
       <div class="bg-white dark:bg-slate-900 rounded-lg p-3 border border-slate-200/80 dark:border-slate-800 shadow-sm">
-        <span class="text-[10px] font-semibold text-emerald-600 uppercase tracking-wider block">Total PPN</span>
+        <span class="text-xs font-semibold text-emerald-600 uppercase tracking-wider block">Total PPN</span>
         <div class="text-sm font-semibold text-emerald-600 mt-1">+ {{ formatCurrency(totalPpn) }}</div>
       </div>
       <div class="bg-white dark:bg-slate-900 rounded-lg p-3 border border-slate-200/80 dark:border-slate-800 shadow-sm">
-        <span class="text-[10px] font-semibold text-amber-600 uppercase tracking-wider block">Total PPh Dipotong</span>
+        <span class="text-xs font-semibold text-amber-600 uppercase tracking-wider block">Total PPh</span>
         <div class="text-sm font-semibold text-amber-600 mt-1">- {{ formatCurrency(totalPph) }}</div>
       </div>
       <div class="bg-white dark:bg-slate-900 rounded-lg p-3 border border-slate-200/80 dark:border-slate-800 shadow-sm">
-        <span class="text-[10px] font-semibold text-red-600 uppercase tracking-wider block">Tagihan Bersih</span>
+        <span class="text-xs font-semibold text-red-600 uppercase tracking-wider block">Tagihan Bersih</span>
         <div class="text-sm font-semibold text-red-600 mt-1">{{ formatCurrency(totalBill) }}</div>
       </div>
       <div class="bg-white dark:bg-slate-900 rounded-lg p-3 border border-slate-200/80 dark:border-slate-800 shadow-sm">
-        <span class="text-[10px] font-semibold text-emerald-600 uppercase tracking-wider block">Sudah Dibayar</span>
+        <span class="text-xs font-semibold text-emerald-600 uppercase tracking-wider block">Sudah Dibayar</span>
         <div class="text-sm font-semibold text-emerald-600 mt-1">{{ formatCurrency(totalPaid) }}</div>
       </div>
       <div class="bg-white dark:bg-slate-900 rounded-lg p-3 border border-slate-200/80 dark:border-slate-800 shadow-sm">
-        <span class="text-[10px] font-semibold text-rose-600 uppercase tracking-wider block">Sisa Tagihan</span>
+        <span class="text-xs font-semibold text-rose-600 uppercase tracking-wider block">Sisa Tagihan</span>
         <div class="text-sm font-semibold text-rose-600 mt-1">{{ formatCurrency(totalRemaining) }}</div>
       </div>
     </div>
 
     <!-- Detailed Invoices Report Table -->
     <div class="bg-white dark:bg-slate-900 rounded-lg border border-slate-200 dark:border-slate-800 shadow-2xs overflow-hidden print:border-none print:shadow-none">
-      <div class="p-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-3 print:hidden">
-        <div class="relative flex-1 sm:w-80">
-          <Search class="w-4 h-4 text-slate-400 absolute left-3 top-2.5" />
-          <input
-            v-model="searchQuery"
-            type="text"
-            placeholder="Cari dalam laporan..."
-            class="w-full pl-9 pr-3 py-1.5 text-sm rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-red-500 dark:placeholder-slate-500"
-          />
-        </div>
+      <div class="px-4 py-3 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-3 print:hidden">
+        <h3 class="text-sm font-semibold text-slate-900 dark:text-white">Rincian Tagihan</h3>
         <div class="text-xs text-slate-500 dark:text-slate-400">
-          Menampilkan {{ filteredInvoices.length }} baris tagihan
+          {{ filteredInvoices.length }} baris
         </div>
       </div>
 
       <div class="overflow-x-auto">
         <table class="w-full text-left border-collapse text-xs">
           <thead>
-            <tr class="bg-slate-50 dark:bg-slate-800/60 text-slate-600 dark:text-slate-400 text-[11px] uppercase font-semibold border-b border-slate-200 dark:border-slate-800">
+            <tr class="bg-slate-50 dark:bg-slate-800/60 text-slate-600 dark:text-slate-400 text-xs uppercase font-semibold border-b border-slate-200 dark:border-slate-800">
               <th class="py-2.5 px-3">Tgl</th>
-              <th class="py-2.5 px-3">No. Invoice & Vendor</th>
-              <th class="py-2.5 px-3">Div / Program</th>
-              <th class="py-2.5 px-3 text-right">Nominal Awal</th>
+              <th class="py-2.5 px-3">Invoice & Vendor</th>
+              <th class="py-2.5 px-3">Program</th>
+              <th class="py-2.5 px-3 text-right">Awal</th>
               <th class="py-2.5 px-3 text-right">DPP</th>
               <th class="py-2.5 px-3 text-right">PPN</th>
-              <th class="py-2.5 px-3 text-right">PPH</th>
-              <th class="py-2.5 px-3 text-right font-semibold">Tagihan Bersih</th>
+              <th class="py-2.5 px-3 text-right">PPh</th>
+              <th class="py-2.5 px-3 text-right font-semibold">Tagihan</th>
               <th class="py-2.5 px-3 text-right">Terbayar</th>
               <th class="py-2.5 px-3 text-right">Sisa</th>
               <th class="py-2.5 px-3 text-center">Status</th>
@@ -552,11 +542,11 @@ function printReport() {
               <td class="py-2 px-3 whitespace-nowrap text-slate-500 dark:text-slate-400">{{ formatDate(inv.invoice_date) }}</td>
               <td class="py-2 px-3">
                 <div class="font-semibold text-slate-900 dark:text-white">{{ inv.invoice_number }}</div>
-                <div class="text-[10px] text-slate-500 dark:text-slate-400">{{ inv.vendor_name }}</div>
+                <div class="text-xs text-slate-500 dark:text-slate-400">{{ inv.vendor_name }}</div>
               </td>
               <td class="py-2 px-3">
                 <div class="font-medium text-slate-800 dark:text-slate-200">{{ inv.budget?.program?.name }}</div>
-                <div class="text-[10px] text-slate-400">{{ inv.budget?.program?.subcategory_id }}</div>
+                <div class="text-xs text-slate-400">{{ inv.budget?.program?.subcategory_id }}</div>
               </td>
               <td class="py-2 px-3 text-right text-slate-600 dark:text-slate-400">{{ formatCurrency(inv.initial_amount) }}</td>
               <td class="py-2 px-3 text-right text-slate-800 dark:text-slate-200 font-medium">{{ formatCurrency(inv.dpp) }}</td>
@@ -570,7 +560,7 @@ function printReport() {
               <td class="py-2 px-3 text-center">
                 <span
                   :class="[
-                    'text-[10px] font-semibold px-2 py-0.5 rounded-full',
+                    'text-xs font-semibold px-2 py-0.5 rounded-full',
                     inv.status === 'Paid'
                       ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/50 dark:text-emerald-300'
                       : inv.status === 'Partially Paid'
@@ -584,13 +574,13 @@ function printReport() {
             </tr>
             <tr v-if="!filteredInvoices.length">
               <td colspan="11" class="py-8 text-center text-slate-400 text-sm">
-                Tidak ada data invoice yang sesuai kriteria laporan.
+                Tidak ada data invoice.
               </td>
             </tr>
           </tbody>
           <tfoot v-if="filteredInvoices.length" class="bg-slate-50 dark:bg-slate-800/60 font-semibold text-slate-900 dark:text-white border-t border-slate-200 dark:border-slate-700">
             <tr>
-              <td colspan="3" class="py-3 px-3 uppercase text-[11px]">Total Keseluruhan:</td>
+              <td colspan="3" class="py-3 px-3 uppercase text-xs">Total:</td>
               <td class="py-3 px-3 text-right">{{ formatCurrency(totalInitial) }}</td>
               <td class="py-3 px-3 text-right">{{ formatCurrency(totalDpp) }}</td>
               <td class="py-3 px-3 text-right text-emerald-600">{{ formatCurrency(totalPpn) }}</td>

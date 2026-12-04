@@ -147,19 +147,14 @@ const jobsChartOptions = computed(() => {
 <template>
   <div class="space-y-5">
     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-      <div>
-        <div class="flex items-center gap-2 flex-wrap">
-          <h2 class="text-base font-semibold text-slate-900 dark:text-white m-0">
-            Analisis Rekrutmen &amp; Pelamar Karir
-          </h2>
-          <Tag :value="`${counts.jobs_active || 8} Lowongan Aktif`" severity="warn" class="!text-[11px]" />
-        </div>
-        <p class="text-xs text-slate-500 dark:text-slate-400 m-0 mt-0.5">
-          Pemantauan funnel seleksi pelamar dan posisi lowongan paling diminati.
-        </p>
+      <div class="flex items-center gap-2 flex-wrap">
+        <h2 class="text-base font-semibold text-slate-900 dark:text-white m-0">
+          Rekrutmen &amp; Karir
+        </h2>
+        <Tag :value="`${counts.jobs_active || 8} Aktif`" severity="warn" class="!text-xs" />
       </div>
       <Button
-        label="Kelola Modul Karir"
+        label="Kelola Karir"
         icon="pi pi-arrow-right"
         iconPos="right"
         size="small"
@@ -172,7 +167,7 @@ const jobsChartOptions = computed(() => {
     <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
       <Card>
         <template #content>
-          <div class="text-xs text-slate-500 dark:text-slate-400">Total Pelamar Masuk</div>
+          <div class="text-xs text-slate-500 dark:text-slate-400">Total Pelamar</div>
           <div class="text-2xl font-semibold text-slate-900 dark:text-white mt-1 tabular-nums">
             {{ counts.applications ?? 0 }}
           </div>
@@ -180,7 +175,7 @@ const jobsChartOptions = computed(() => {
       </Card>
       <Card>
         <template #content>
-          <div class="text-xs text-slate-500 dark:text-slate-400">Dalam Proses Seleksi</div>
+          <div class="text-xs text-slate-500 dark:text-slate-400">Diproses</div>
           <div class="text-2xl font-semibold text-slate-900 dark:text-white mt-1 tabular-nums">
             {{ counts.applications_in_process ?? 0 }}
           </div>
@@ -188,7 +183,7 @@ const jobsChartOptions = computed(() => {
       </Card>
       <Card>
         <template #content>
-          <div class="text-xs text-slate-500 dark:text-slate-400">Tahap Wawancara</div>
+          <div class="text-xs text-slate-500 dark:text-slate-400">Wawancara</div>
           <div class="text-2xl font-semibold text-slate-900 dark:text-white mt-1 tabular-nums">
             {{ counts.applications_interview ?? 0 }}
           </div>
@@ -196,7 +191,7 @@ const jobsChartOptions = computed(() => {
       </Card>
       <Card>
         <template #content>
-          <div class="text-xs text-slate-500 dark:text-slate-400">Pelamar Diterima</div>
+          <div class="text-xs text-slate-500 dark:text-slate-400">Diterima</div>
           <div class="text-2xl font-semibold text-emerald-700 dark:text-emerald-400 mt-1 tabular-nums">
             {{ counts.applications_accepted ?? 0 }}
           </div>
@@ -208,10 +203,7 @@ const jobsChartOptions = computed(() => {
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
       <Card class="lg:col-span-7">
         <template #title>
-          <div class="text-sm font-semibold text-slate-900 dark:text-white">Tahapan Funnel Rekrutmen (ATS)</div>
-          <div class="text-xs font-normal text-slate-500 dark:text-slate-400">
-            Tingkat kelolosan berkas hingga penawaran kerja
-          </div>
+          <div class="text-sm font-semibold text-slate-900 dark:text-white">Funnel Rekrutmen (ATS)</div>
         </template>
         <template #content>
           <div class="h-60">
@@ -222,10 +214,7 @@ const jobsChartOptions = computed(() => {
 
       <Card class="lg:col-span-5">
         <template #title>
-          <div class="text-sm font-semibold text-slate-900 dark:text-white">Posisi Paling Banyak Peminat</div>
-          <div class="text-xs font-normal text-slate-500 dark:text-slate-400">
-            5 lowongan kerja dengan pelamar tertinggi
-          </div>
+          <div class="text-sm font-semibold text-slate-900 dark:text-white">Lowongan Terpopuler</div>
         </template>
         <template #content>
           <div class="h-60">

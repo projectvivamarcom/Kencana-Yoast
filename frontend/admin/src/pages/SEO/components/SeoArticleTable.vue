@@ -89,7 +89,7 @@ const activeFiltersCount = computed(() => {
             type="text"
             :value="searchQuery"
             @input="emit('update:searchQuery', ($event.target as HTMLInputElement).value)"
-            placeholder="Cari judul, slug, atau keyword..."
+            placeholder="Cari judul, slug, keyword..."
             class="w-full pl-9 pr-3 py-2 text-xs border border-slate-200 dark:border-slate-700 rounded-md bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 outline-none focus:border-slate-400 focus:ring-1 focus:ring-slate-300"
           />
         </div>
@@ -101,7 +101,7 @@ const activeFiltersCount = computed(() => {
             @change="emit('update:filterStatus', ($event.target as HTMLSelectElement).value)"
             class="px-3 py-2 border border-slate-200 dark:border-slate-700 rounded-md text-xs bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 outline-none focus:border-slate-400 cursor-pointer"
           >
-            <option value="all">Semua Status</option>
+            <option value="all">Semua</option>
             <option value="published">Published</option>
             <option value="draft">Draft</option>
             <option value="archived">Archived</option>
@@ -114,10 +114,10 @@ const activeFiltersCount = computed(() => {
             class="px-3 py-2 border border-slate-200 dark:border-slate-700 rounded-md text-xs bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 outline-none focus:border-slate-400 cursor-pointer"
           >
             <option value="all">Semua Skor</option>
-            <option value="good">SEO Good (≥76)</option>
-            <option value="warn">Perlu Perbaikan (50-75)</option>
-            <option value="poor">Buruk (&lt;50)</option>
-            <option value="none">Belum Di-set</option>
+            <option value="good">Baik (≥76)</option>
+            <option value="warn">Cukup (50-75)</option>
+            <option value="poor">Kurang (&lt;50)</option>
+            <option value="none">Kosong</option>
           </select>
 
           <button
@@ -143,13 +143,11 @@ const activeFiltersCount = computed(() => {
 
       <!-- Toggle Filters Row -->
       <div class="flex flex-wrap items-center gap-2">
-        <span class="text-[11px] text-[#64748b] dark:text-slate-400 font-medium flex items-center gap-1">
-          <Filter class="w-3 h-3" /> Filter Cepat:
-        </span>
+        <Filter class="w-3.5 h-3.5 text-[#64748b] dark:text-slate-400 shrink-0" v-tooltip.top="'Filter cepat'" />
         <button
           type="button"
           @click="emit('update:filterNoKeyword', !filterNoKeyword)"
-          class="px-2.5 py-1 rounded-full text-[11px] font-medium border cursor-pointer transition-colors"
+          class="px-2.5 py-1 rounded-full text-xs font-medium border cursor-pointer transition-colors"
           :class="filterNoKeyword ? 'bg-violet-600 text-white border-violet-600' : 'bg-white dark:bg-slate-800 text-violet-700 dark:text-violet-300 border-violet-200 dark:border-violet-800/60 hover:bg-violet-50 dark:hover:bg-violet-950/40'"
         >
           Tanpa Keyword
@@ -157,7 +155,7 @@ const activeFiltersCount = computed(() => {
         <button
           type="button"
           @click="emit('update:filterNoImage', !filterNoImage)"
-          class="px-2.5 py-1 rounded-full text-[11px] font-medium border cursor-pointer transition-colors"
+          class="px-2.5 py-1 rounded-full text-xs font-medium border cursor-pointer transition-colors"
           :class="filterNoImage ? 'bg-orange-500 text-white border-orange-500' : 'bg-white dark:bg-slate-800 text-orange-700 dark:text-orange-300 border-orange-200 dark:border-orange-800/60 hover:bg-orange-50 dark:hover:bg-orange-950/40'"
         >
           Tanpa OG Image
@@ -165,13 +163,13 @@ const activeFiltersCount = computed(() => {
         <button
           type="button"
           @click="emit('update:filterNoindex', !filterNoindex)"
-          class="px-2.5 py-1 rounded-full text-[11px] font-medium border cursor-pointer transition-colors"
+          class="px-2.5 py-1 rounded-full text-xs font-medium border cursor-pointer transition-colors"
           :class="filterNoindex ? 'bg-rose-600 text-white border-rose-600' : 'bg-white dark:bg-slate-800 text-rose-700 dark:text-rose-300 border-rose-200 dark:border-rose-800/60 hover:bg-rose-50 dark:hover:bg-rose-950/40'"
         >
           Noindex
         </button>
-        <span class="ml-auto text-[11px] text-[#64748b] dark:text-slate-400">
-          {{ articles.length }} artikel ditemukan
+        <span class="ml-auto text-xs text-[#64748b] dark:text-slate-400">
+          {{ articles.length }} artikel
         </span>
       </div>
     </div>
@@ -189,14 +187,14 @@ const activeFiltersCount = computed(() => {
         <div class="overflow-x-auto">
           <table class="w-full text-xs">
             <thead>
-              <tr class="bg-[#f8fafc] dark:bg-slate-800/80 border-b border-[#e2e8f0] dark:border-slate-800 text-[#475569] dark:text-slate-300 uppercase tracking-wider text-[10px]">
+              <tr class="bg-[#f8fafc] dark:bg-slate-800/80 border-b border-[#e2e8f0] dark:border-slate-800 text-[#475569] dark:text-slate-300 uppercase tracking-wider text-xs">
                 <th class="px-4 py-3 text-left font-semibold">
                   <button type="button" @click="emit('setSort', 'title')" class="flex items-center gap-1 cursor-pointer hover:text-[#0f172a] dark:hover:text-white">
-                    Judul Artikel
+                    Artikel
                     <ChevronsUpDown class="w-3 h-3 opacity-50" />
                   </button>
                 </th>
-                <th class="px-3 py-3 text-left font-semibold hidden md:table-cell">Focus Keyword</th>
+                <th class="px-3 py-3 text-left font-semibold hidden md:table-cell">Keyword</th>
                 <th class="px-3 py-3 text-center font-semibold">
                   <button type="button" @click="emit('setSort', 'views')" class="flex items-center gap-1 mx-auto cursor-pointer hover:text-[#0f172a] dark:hover:text-white transition-colors" title="Urutkan berdasarkan Views terbanyak">
                     <span>Views</span>
@@ -241,7 +239,7 @@ const activeFiltersCount = computed(() => {
                   >
                     {{ article.title }}
                   </router-link>
-                  <div class="text-[11px] text-[#94a3b8] font-mono truncate max-w-xs mt-0.5">
+                  <div class="text-xs text-[#94a3b8] font-mono truncate max-w-xs mt-0.5">
                     /{{ article.slug }}/
                   </div>
                 </td>
@@ -249,7 +247,7 @@ const activeFiltersCount = computed(() => {
                 <!-- Focus Keyword -->
                 <td class="px-3 py-3 hidden md:table-cell">
                   <span v-if="article.focus_keyword" class="text-[#1e293b] dark:text-slate-200 font-medium">{{ article.focus_keyword }}</span>
-                  <span v-else class="text-gray-300 italic text-[11px]">— belum di-set</span>
+                  <span v-else class="text-gray-300 italic text-xs">—</span>
                 </td>
 
                 <!-- Views -->
@@ -279,7 +277,7 @@ const activeFiltersCount = computed(() => {
                 <!-- Robots -->
                 <td class="px-3 py-3 text-center hidden lg:table-cell">
                   <span
-                    class="inline-flex px-2 py-0.5 rounded border text-[10px] font-semibold uppercase tracking-wide"
+                    class="inline-flex px-2 py-0.5 rounded border text-xs font-semibold uppercase tracking-wide"
                     :class="robotsBadge(article.robots_index)"
                   >
                     {{ article.robots_index }}
@@ -289,7 +287,7 @@ const activeFiltersCount = computed(() => {
                 <!-- Status -->
                 <td class="px-3 py-3 text-center">
                   <span
-                    class="inline-flex px-2 py-0.5 rounded border text-[10px] font-semibold capitalize"
+                    class="inline-flex px-2 py-0.5 rounded border text-xs font-semibold capitalize"
                     :class="statusBadge(article.status)"
                   >
                     {{ article.status }}
@@ -297,7 +295,7 @@ const activeFiltersCount = computed(() => {
                 </td>
 
                 <!-- Date -->
-                <td class="px-3 py-3 text-center text-[11px] text-[#94a3b8] hidden xl:table-cell">
+                <td class="px-3 py-3 text-center text-xs text-[#94a3b8] hidden xl:table-cell">
                   {{ formatDate(article.published_at) }}
                 </td>
 
@@ -307,7 +305,7 @@ const activeFiltersCount = computed(() => {
                     <button
                       type="button"
                       @click="emit('openQuickEdit', article)"
-                      class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-[11px] font-semibold bg-[#2271b1] text-white hover:bg-[#1a5a96] cursor-pointer transition-colors shadow-xs"
+                      class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-[#2271b1] text-white hover:bg-[#1a5a96] cursor-pointer transition-colors shadow-xs"
                       title="Edit SEO"
                     >
                       <Pencil class="w-3 h-3" />
@@ -330,7 +328,7 @@ const activeFiltersCount = computed(() => {
                 <td colspan="8" class="py-16 text-center text-sm text-gray-400">
                   <div class="space-y-2">
                     <Search class="w-8 h-8 mx-auto text-gray-300" />
-                    <p>Tidak ada artikel yang sesuai dengan filter.</p>
+                    <p>Tidak ada artikel.</p>
                     <button type="button" @click="emit('resetFilters')" class="text-[#2271b1] text-xs hover:underline cursor-pointer">
                       Reset filter
                     </button>
@@ -357,7 +355,7 @@ const activeFiltersCount = computed(() => {
               <button
                 type="button"
                 @click="emit('update:currentPage', p)"
-                class="px-2.5 py-1 rounded border text-[11px] font-medium cursor-pointer transition-colors"
+                class="px-2.5 py-1 rounded border text-xs font-medium cursor-pointer transition-colors"
                 :class="p === currentPage ? 'bg-[#2271b1] text-white border-[#2271b1]' : 'border-[#e2e8f0] dark:border-slate-700 hover:bg-gray-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300'"
               >{{ p }}</button>
             </template>

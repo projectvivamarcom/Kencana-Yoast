@@ -252,7 +252,7 @@ const filteredPrograms = computed(() => {
       title="Master Data Budget Marketing"
       subtitle="Kelola hierarki Divisi, Sub Divisi, dan Program Kerja marketing"
       :totalCount="programs.length"
-      totalLabel="Program Kerja"
+      totalLabel="Program"
     >
       <template #right>
         <button
@@ -290,7 +290,7 @@ const filteredPrograms = computed(() => {
         ]"
       >
         <Layers class="w-4 h-4" />
-        <span>Divisi & Sub Divisi ({{ categories.length }})</span>
+        <span>Divisi ({{ categories.length }})</span>
       </button>
       <button
         type="button"
@@ -303,7 +303,7 @@ const filteredPrograms = computed(() => {
         ]"
       >
         <Briefcase class="w-4 h-4" />
-        <span>Program Kerja ({{ programs.length }})</span>
+        <span>Program ({{ programs.length }})</span>
       </button>
     </div>
 
@@ -325,10 +325,10 @@ const filteredPrograms = computed(() => {
             v-model="categoryFilter"
             class="py-1.5 px-3 text-xs rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-800 dark:text-slate-200 focus:outline-none focus:ring-1 focus:ring-[#C8102E]"
           >
-            <option value="">Semua Divisi Induk</option>
-            <option value="ATL">ATL (Above The Line)</option>
-            <option value="BTL">BTL (Below The Line)</option>
-            <option value="OTH">OTH (Others)</option>
+            <option value="">Semua Divisi</option>
+            <option value="ATL">ATL</option>
+            <option value="BTL">BTL</option>
+            <option value="OTH">OTH</option>
           </select>
         </div>
         <button
@@ -346,10 +346,10 @@ const filteredPrograms = computed(() => {
           <table class="w-full text-left border-collapse text-sm">
             <thead>
               <tr class="bg-slate-50 dark:bg-slate-800/60 text-slate-600 dark:text-slate-400 text-xs uppercase font-semibold border-b border-slate-200 dark:border-slate-800">
-                <th class="py-3 px-4">Divisi Induk</th>
-                <th class="py-3 px-4">Kode Sub Divisi</th>
-                <th class="py-3 px-4">Nama Sub Divisi</th>
-                <th class="py-3 px-4 text-center">Jml Program</th>
+                <th class="py-3 px-4">Divisi</th>
+                <th class="py-3 px-4">Kode</th>
+                <th class="py-3 px-4">Sub Divisi</th>
+                <th class="py-3 px-4 text-center">Program</th>
                 <th class="py-3 px-4 text-center">Status</th>
                 <th class="py-3 px-4 text-right">Aksi</th>
               </tr>
@@ -408,7 +408,7 @@ const filteredPrograms = computed(() => {
               </tr>
               <tr v-if="!filteredCategories.length">
                 <td colspan="6" class="py-8 text-center text-slate-400 text-sm">
-                  Tidak ada data sub divisi yang ditemukan.
+                  Tidak ada data sub divisi.
                 </td>
               </tr>
             </tbody>
@@ -427,7 +427,7 @@ const filteredPrograms = computed(() => {
             <input
               v-model="programSearch"
               type="text"
-              placeholder="Cari program kerja / PIC..."
+              placeholder="Cari program atau PIC..."
               class="w-full pl-9 pr-3 py-1.5 text-sm rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-red-500 dark:placeholder-slate-500"
             />
           </div>
@@ -446,7 +446,7 @@ const filteredPrograms = computed(() => {
           class="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-medium rounded-lg bg-[#C8102E] hover:bg-[#c90510] text-white transition-colors shadow-2xs cursor-pointer"
         >
           <Plus class="w-3.5 h-3.5" />
-          <span>Tambah Program Kerja</span>
+          <span>Tambah Program</span>
         </button>
       </div>
 
@@ -456,8 +456,8 @@ const filteredPrograms = computed(() => {
           <table class="w-full text-left border-collapse text-sm">
             <thead>
               <tr class="bg-slate-50 dark:bg-slate-800/60 text-slate-600 dark:text-slate-400 text-xs uppercase font-semibold border-b border-slate-200 dark:border-slate-800">
-                <th class="py-3 px-4">Program ID</th>
-                <th class="py-3 px-4">Nama Program Kerja</th>
+                <th class="py-3 px-4">ID</th>
+                <th class="py-3 px-4">Program</th>
                 <th class="py-3 px-4">Sub Divisi</th>
                 <th class="py-3 px-4">PIC</th>
                 <th class="py-3 px-4">Keterangan</th>
@@ -516,7 +516,7 @@ const filteredPrograms = computed(() => {
               </tr>
               <tr v-if="!filteredPrograms.length">
                 <td colspan="7" class="py-8 text-center text-slate-400 text-sm">
-                  Tidak ada program kerja yang ditemukan.
+                  Tidak ada data program.
                 </td>
               </tr>
             </tbody>
@@ -530,7 +530,7 @@ const filteredPrograms = computed(() => {
       <div class="bg-white dark:bg-slate-900 rounded-lg border border-slate-200 dark:border-slate-800 shadow-xl max-w-lg w-full p-6 space-y-4">
         <div class="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-slate-800">
           <h3 class="text-base font-semibold text-slate-900 dark:text-white">
-            {{ editingCategory ? 'Edit Sub Divisi' : 'Tambah Sub Divisi Baru' }}
+            {{ editingCategory ? 'Edit Sub Divisi' : 'Tambah Sub Divisi' }}
           </h3>
           <button @click="showCategoryModal = false" class="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">
             <X class="w-5 h-5" />
@@ -539,7 +539,7 @@ const filteredPrograms = computed(() => {
 
         <form @submit.prevent="saveCategory" class="space-y-4">
           <div>
-            <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Divisi Induk *</label>
+            <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Divisi *</label>
             <select
               v-model="categoryForm.category_id"
               @change="onCategoryIdChange"
@@ -552,7 +552,7 @@ const filteredPrograms = computed(() => {
           </div>
 
           <div>
-            <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Kode Sub Divisi * (Contoh: ATL-01)</label>
+            <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Kode Sub Divisi *</label>
             <input
               v-model="categoryForm.subcategory_id"
               type="text"
@@ -597,7 +597,7 @@ const filteredPrograms = computed(() => {
               :disabled="actionLoading"
               class="px-4 py-2 text-sm font-semibold rounded-lg bg-red-600 hover:bg-red-700 text-white transition-colors disabled:opacity-50"
             >
-              {{ actionLoading ? 'Menyimpan...' : 'Simpan Sub Divisi' }}
+              {{ actionLoading ? 'Menyimpan...' : 'Simpan' }}
             </button>
           </div>
         </form>
@@ -609,7 +609,7 @@ const filteredPrograms = computed(() => {
       <div class="bg-white dark:bg-slate-900 rounded-lg border border-slate-200 dark:border-slate-800 shadow-xl max-w-lg w-full p-6 space-y-4">
         <div class="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-slate-800">
           <h3 class="text-base font-semibold text-slate-900 dark:text-white">
-            {{ editingProgram ? 'Edit Program Kerja' : 'Tambah Program Kerja Baru' }}
+            {{ editingProgram ? 'Edit Program' : 'Tambah Program' }}
           </h3>
           <button @click="showProgramModal = false" class="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">
             <X class="w-5 h-5" />
@@ -618,7 +618,7 @@ const filteredPrograms = computed(() => {
 
         <form @submit.prevent="saveProgram" class="space-y-4">
           <div>
-            <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Sub Divisi Induk *</label>
+            <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Sub Divisi *</label>
             <select
               v-model="programForm.subcategory_id"
               required
@@ -632,7 +632,7 @@ const filteredPrograms = computed(() => {
           </div>
 
           <div>
-            <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Program ID * (Contoh: PRG-ATL-01-01)</label>
+            <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Program ID *</label>
             <input
               v-model="programForm.program_id"
               type="text"
@@ -643,19 +643,19 @@ const filteredPrograms = computed(() => {
           </div>
 
           <div>
-            <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Nama Program Kerja *</label>
+            <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Nama Program *</label>
             <input
               v-model="programForm.name"
               type="text"
               required
-              placeholder="Contoh: Billboard Nasional, Endorsement Selebgram"
+              placeholder="Billboard Nasional, Endorsement..."
               class="w-full px-3 py-2 text-sm rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-2 focus:ring-red-500"
             />
           </div>
 
           <div class="grid grid-cols-2 gap-3">
             <div>
-              <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">PIC (Penanggung Jawab)</label>
+              <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">PIC</label>
               <input
                 v-model="programForm.pic"
                 type="text"
@@ -676,11 +676,11 @@ const filteredPrograms = computed(() => {
           </div>
 
           <div>
-            <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Keterangan / Ruang Lingkup</label>
+            <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Keterangan</label>
             <textarea
               v-model="programForm.description"
               rows="2"
-              placeholder="Keterangan singkat tentang program..."
+              placeholder="Keterangan..."
               class="w-full px-3 py-2 text-sm rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-2 focus:ring-red-500"
             ></textarea>
           </div>
@@ -698,7 +698,7 @@ const filteredPrograms = computed(() => {
               :disabled="actionLoading"
               class="px-4 py-2 text-sm font-semibold rounded-lg bg-red-600 hover:bg-red-700 text-white transition-colors disabled:opacity-50"
             >
-              {{ actionLoading ? 'Menyimpan...' : 'Simpan Program' }}
+              {{ actionLoading ? 'Menyimpan...' : 'Simpan' }}
             </button>
           </div>
         </form>

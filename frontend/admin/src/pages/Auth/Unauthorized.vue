@@ -46,32 +46,32 @@ async function handleLogout() {
       <!-- Details Box -->
       <div class="bg-[#0f1217] border border-[#2b313a] rounded-lg p-4 text-left text-xs space-y-2.5 mb-6">
         <div class="flex justify-between items-center pb-2 border-b border-gray-800">
-          <span class="text-gray-400">Pengguna Saat Ini:</span>
+          <span class="text-gray-400">Pengguna</span>
           <span class="font-medium text-gray-200">{{ authStore.user?.name || 'Tidak diketahui' }}</span>
         </div>
         <div class="flex justify-between items-center pb-2 border-b border-gray-800">
-          <span class="text-gray-400">Role Anda:</span>
-          <span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-blue-950 border border-blue-800 text-blue-300">
+          <span class="text-gray-400">Role</span>
+          <span class="px-2 py-0.5 rounded text-xs font-semibold bg-blue-950 border border-blue-800 text-blue-300">
             {{ authStore.user?.role_label || authStore.role || 'Guest' }}
           </span>
         </div>
         <div class="flex justify-between items-center pb-2 border-b border-gray-800">
-          <span class="text-gray-400">Permission yang Dibutuhkan:</span>
-          <code class="px-2 py-0.5 bg-red-950/80 border border-red-800/60 text-red-300 font-mono text-[11px] rounded">
+          <span class="text-gray-400">Izin Diperlukan</span>
+          <code class="px-2 py-0.5 bg-red-950/80 border border-red-800/60 text-red-300 font-mono text-xs rounded">
             {{ requiredPermission }}
           </code>
         </div>
         <div v-if="attemptedPath" class="flex justify-between items-center">
-          <span class="text-gray-400">Halaman yang Dituju:</span>
+          <span class="text-gray-400">Halaman</span>
           <span class="text-gray-300 font-mono">{{ attemptedPath }}</span>
         </div>
       </div>
 
       <!-- Security note -->
-      <div class="p-3 bg-amber-950/30 border border-amber-800/40 rounded-lg text-[11.5px] text-amber-300 text-left flex items-start space-x-2 mb-6">
+      <div class="p-3 bg-amber-950/30 border border-amber-800/40 rounded-lg text-xs text-amber-300 text-left flex items-start space-x-2 mb-6">
         <AlertTriangle class="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
         <span>
-          <strong>Kebijakan Keamanan RBAC Kencana:</strong> Batasan akses ini tidak hanya berlaku di antarmuka web, namun divalidasi langsung oleh middleware backend Laravel.
+          <strong>Kebijakan RBAC:</strong> Hak akses divalidasi langsung oleh server.
         </span>
       </div>
 
@@ -82,14 +82,14 @@ async function handleLogout() {
           class="w-full sm:w-auto px-5 py-2.5 bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold rounded-lg transition-colors flex items-center justify-center space-x-1.5 cursor-pointer"
         >
           <ArrowLeft class="w-4 h-4" />
-          <span>Kembali ke Dashboard</span>
+          <span>Ke Dashboard</span>
         </button>
         <button
           @click="handleLogout"
           class="w-full sm:w-auto px-5 py-2.5 bg-[#21262d] hover:bg-[#30363d] border border-gray-700 text-gray-300 hover:text-white text-xs font-semibold rounded-lg transition-colors flex items-center justify-center space-x-1.5 cursor-pointer"
         >
           <LogOut class="w-4 h-4" />
-          <span>Ganti Akun Lain</span>
+          <span>Ganti Akun</span>
         </button>
       </div>
     </div>

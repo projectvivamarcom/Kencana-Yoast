@@ -50,10 +50,10 @@ async function handleConfirm() {
 
       <div class="text-center mb-6">
         <h3 class="text-base sm:text-lg font-semibold text-slate-800 dark:text-white">
-          Hapus Akun Pengguna?
+          Hapus Pengguna?
         </h3>
         <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 leading-relaxed">
-          Apakah Anda yakin ingin menghapus akun <strong class="text-slate-800 dark:text-white">{{ user.name }}</strong> ({{ user.email }})? Tindakan ini tidak dapat dibatalkan.
+          Hapus akun <strong class="text-slate-800 dark:text-white">{{ user.name }}</strong> ({{ user.email }})? Tindakan ini tidak dapat dibatalkan.
         </p>
 
         <div v-if="errorMessage" class="mt-3 p-2.5 rounded-lg bg-red-50 dark:bg-red-950/40 text-red-700 dark:text-red-300 text-xs text-left">
@@ -78,7 +78,7 @@ async function handleConfirm() {
           class="flex-1 px-4 py-2.5 rounded-lg bg-red-600 hover:bg-red-700 text-white text-xs font-semibold flex items-center justify-center gap-1.5 shadow-sm transition-all cursor-pointer disabled:opacity-60"
         >
           <Loader2 v-if="isDeleting" class="w-4 h-4 animate-spin" />
-          <span>{{ isDeleting ? 'Menghapus...' : 'Ya, Hapus Akun' }}</span>
+          <span>{{ isDeleting ? 'Menghapus...' : 'Hapus' }}</span>
         </button>
       </div>
     </div>

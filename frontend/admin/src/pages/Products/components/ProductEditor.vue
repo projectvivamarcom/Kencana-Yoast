@@ -10,7 +10,7 @@ import {
   Droplets, Truck, Wind, Coins, Clock, Wrench,
   Hammer, Flame, Home, Award, Edit3, ArrowUp,
   MousePointerClick, Ruler, Play, ShieldAlert, Check,
-  ZoomIn, ZoomOut, Download, X, RotateCcw, Maximize2, Box, Eye, EyeOff
+  ZoomIn, ZoomOut, Download, X, RotateCcw, Maximize2, Box, Eye, EyeOff, Info
 } from 'lucide-vue-next'
 import type { Product, ProductCategory, ProductForm, TemplateType } from '../types/product.types'
 import { TEMPLATE_OPTIONS } from '../types/product.types'
@@ -672,14 +672,14 @@ onUnmounted(() => {
         <div class="h-5 w-px bg-slate-200 dark:bg-slate-700 hidden sm:block"></div>
 
         <div class="min-w-0 flex items-center gap-2">
-          <span class="px-2 py-0.5 rounded-md bg-red-50 text-red-600 font-semibold text-[10px] uppercase tracking-wider hidden md:inline dark:bg-red-950/40">
+          <span class="px-2 py-0.5 rounded-md bg-red-50 text-red-600 font-semibold text-xs uppercase tracking-wider hidden md:inline dark:bg-red-950/40">
             Page Builder
           </span>
           <h1 class="text-sm font-semibold text-slate-900 dark:text-white truncate max-w-[160px] sm:max-w-xs">
             {{ form.name || 'Ecoclip (690 & 1000)' }}
           </h1>
           <span
-            class="px-2.5 py-0.5 rounded-full text-[10px] font-semibold uppercase shrink-0"
+            class="px-2.5 py-0.5 rounded-full text-xs font-semibold uppercase shrink-0"
             :class="form.status === 'active' ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : 'bg-slate-100 text-slate-600'"
           >
             {{ form.status === 'active' ? 'Aktif' : form.status }}
@@ -708,7 +708,7 @@ onUnmounted(() => {
           title="Tampilan Tablet (768px iPad)"
         >
           <Tablet class="w-3.5 h-3.5 text-purple-600" />
-          <span class="hidden md:inline">Tablet (768px)</span>
+          <span class="hidden md:inline">Tablet</span>
         </button>
 
         <button
@@ -719,7 +719,7 @@ onUnmounted(() => {
           title="Tampilan Smartphone (390px iPhone/Android)"
         >
           <Smartphone class="w-3.5 h-3.5 text-emerald-600" />
-          <span class="hidden md:inline">Mobile (390px)</span>
+          <span class="hidden md:inline">Mobile</span>
         </button>
       </div>
 
@@ -744,7 +744,7 @@ onUnmounted(() => {
         >
           <Loader2 v-if="isSaving" class="w-4 h-4 animate-spin" />
           <Save v-else class="w-4 h-4" />
-          <span>{{ isSaving ? 'Menyimpan...' : 'Simpan Perubahan' }}</span>
+          <span>{{ isSaving ? 'Menyimpan...' : 'Simpan' }}</span>
         </button>
       </div>
     </header>
@@ -758,8 +758,15 @@ onUnmounted(() => {
         <!-- Sidebar Header: Template Kategori Selector -->
         <div class="p-4 bg-slate-50/70 dark:bg-slate-850 border-b border-slate-200/90 dark:border-slate-800 space-y-2 shrink-0">
           <div class="flex items-center justify-between">
-            <span class="text-[11px] font-semibold text-slate-500 uppercase tracking-wider dark:text-slate-400">Template Halaman Produk</span>
-            <span class="px-2 py-0.5 rounded-full bg-blue-50 text-[10px] text-blue-700 font-mono font-semibold dark:bg-blue-950/40 dark:text-blue-300">{{ activeTemplate }}</span>
+            <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-500 uppercase tracking-wider dark:text-slate-400">
+              <span>Template Halaman</span>
+              <Info
+                v-if="!selectedCategory && TEMPLATE_OPTIONS.find(o => o.value === activeTemplate)?.description"
+                class="w-3.5 h-3.5 text-slate-400"
+                v-tooltip.top="TEMPLATE_OPTIONS.find(o => o.value === activeTemplate)?.description"
+              />
+            </span>
+            <span class="px-2 py-0.5 rounded-full bg-blue-50 text-xs text-blue-700 font-mono font-semibold dark:bg-blue-950/40 dark:text-blue-300">{{ activeTemplate }}</span>
           </div>
           <select
             :value="activeTemplate"
@@ -770,22 +777,19 @@ onUnmounted(() => {
               {{ opt.label }}
             </option>
           </select>
-          <div v-if="selectedCategory" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-800 text-[11px] font-semibold border border-emerald-200/70 dark:bg-emerald-950/40 dark:border-emerald-900/60 dark:text-emerald-300">
+          <div v-if="selectedCategory" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-800 text-xs font-semibold border border-emerald-200/70 dark:bg-emerald-950/40 dark:border-emerald-900/60 dark:text-emerald-300">
             <Check class="w-3.5 h-3.5 text-emerald-600 shrink-0" />
-            <span>Sinkron kategori: <strong>{{ selectedCategory.name }}</strong></span>
+            <span>Kategori: <strong>{{ selectedCategory.name }}</strong></span>
           </div>
-          <p v-else class="text-[11px] text-slate-500 leading-tight dark:text-slate-400">
-            {{ TEMPLATE_OPTIONS.find(o => o.value === activeTemplate)?.description }}
-          </p>
 
           <button
             type="button"
             @click="applyTemplatePreset()"
-            class="w-full inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg bg-blue-50 hover:bg-blue-100 text-blue-700 font-semibold text-[11px] border border-blue-200/80 transition cursor-pointer shadow-2xs mt-1 dark:bg-blue-950/40 dark:hover:bg-blue-950/60 dark:border-blue-900/60 dark:text-blue-300"
-            title="Muat isi materi standar untuk template ini"
+            class="w-full inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg bg-blue-50 hover:bg-blue-100 text-blue-700 font-semibold text-xs border border-blue-200/80 transition cursor-pointer shadow-2xs mt-1 dark:bg-blue-950/40 dark:hover:bg-blue-950/60 dark:border-blue-900/60 dark:text-blue-300"
+            title="Isi otomatis dengan materi standar template ini"
           >
             <Sparkles class="w-3.5 h-3.5 text-blue-600" />
-            <span>Isi Otomatis Materi Template Ini</span>
+            <span>Muat Preset Template</span>
           </button>
         </div>
 
@@ -804,14 +808,14 @@ onUnmounted(() => {
             >
               <div class="flex items-center gap-2.5">
                 <span class="w-6 h-6 rounded-lg bg-red-50 text-red-600 flex items-center justify-center font-semibold text-xs dark:bg-red-950/40">1</span>
-                <span class="text-xs font-semibold text-slate-900 dark:text-slate-100">Identitas &amp; Status Produk</span>
+                <span class="text-xs font-semibold text-slate-900 dark:text-slate-100">Identitas &amp; Status</span>
               </div>
               <ChevronDown class="w-4 h-4 text-slate-400 transition-transform" :class="{ 'rotate-180': openSections.basic }" />
             </button>
 
             <div v-show="openSections.basic" class="p-4 border-t border-slate-100 dark:border-slate-800 space-y-3.5 bg-slate-50/40 dark:bg-slate-850/50">
               <div class="space-y-1">
-                <label class="block text-[11px] font-semibold text-slate-700 dark:text-slate-300">Nama Produk *</label>
+                <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300">Nama Produk *</label>
                 <input
                   :value="form.name"
                   @input="updateField('name', ($event.target as HTMLInputElement).value)"
@@ -823,14 +827,14 @@ onUnmounted(() => {
 
               <div class="space-y-1">
                 <div class="flex items-center justify-between">
-                  <label class="block text-[11px] font-semibold text-slate-700 dark:text-slate-300">Slug URL *</label>
+                  <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300">Slug URL *</label>
                   <button
                     type="button"
                     @click="isSlugLocked = !isSlugLocked"
-                    class="text-[10px] font-semibold text-slate-500 hover:text-slate-800 flex items-center gap-1 cursor-pointer dark:text-slate-400 dark:hover:text-white"
+                    class="text-xs font-semibold text-slate-500 hover:text-slate-800 flex items-center gap-1 cursor-pointer dark:text-slate-400 dark:hover:text-white"
                   >
                     <component :is="isSlugLocked ? Lock : Unlock" class="w-3 h-3" />
-                    <span>{{ isSlugLocked ? 'Terkunci Otomatis' : 'Ketik Manual' }}</span>
+                    <span>{{ isSlugLocked ? 'Otomatis' : 'Manual' }}</span>
                   </button>
                 </div>
                 <input
@@ -845,7 +849,7 @@ onUnmounted(() => {
 
               <div class="grid grid-cols-2 gap-2.5">
                 <div class="space-y-1">
-                  <label class="block text-[11px] font-semibold text-slate-700 dark:text-slate-300">Kategori</label>
+                  <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300">Kategori</label>
                   <select
                     :value="form.product_category_id"
                     @change="onCategoryChange(Number(($event.target as HTMLSelectElement).value) || null)"
@@ -857,13 +861,13 @@ onUnmounted(() => {
                 </div>
 
                 <div class="space-y-1">
-                  <label class="block text-[11px] font-semibold text-slate-700 dark:text-slate-300">Status Tayang</label>
+                  <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300">Status</label>
                   <select
                     :value="form.status"
                     @change="updateField('status', ($event.target as HTMLSelectElement).value as any)"
                     class="w-full px-2.5 py-2 rounded-lg bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-slate-100 dark:placeholder-slate-500 outline-hidden text-xs shadow-2xs"
                   >
-                    <option value="active">Aktif (Live)</option>
+                    <option value="active">Aktif</option>
                     <option value="coming_soon">Coming Soon</option>
                     <option value="discontinued">Discontinued</option>
                   </select>
@@ -887,7 +891,7 @@ onUnmounted(() => {
             >
               <div class="flex items-center gap-2.5">
                 <span class="w-6 h-6 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center font-semibold text-xs dark:bg-blue-950/40">2</span>
-                <span class="text-xs font-semibold" :class="isSectionHidden('hero') ? 'text-slate-400 line-through' : 'text-slate-900 dark:text-white'">Hero Banner &amp; Judul Halaman</span>
+                <span class="text-xs font-semibold" :class="isSectionHidden('hero') ? 'text-slate-400 line-through' : 'text-slate-900 dark:text-white'">Hero Banner</span>
               </div>
               <div class="flex items-center gap-1.5 shrink-0">
                 <button
@@ -895,13 +899,13 @@ onUnmounted(() => {
                   @click.stop="toggleSectionHidden('hero')"
                   class="p-1 rounded-lg transition cursor-pointer"
                   :class="isSectionHidden('hero') ? 'text-amber-700 dark:text-amber-300 bg-amber-100 dark:bg-amber-950/60 hover:bg-amber-200 dark:hover:bg-amber-900/60' : 'text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-200/70 dark:hover:bg-slate-700'"
-                  :title="isSectionHidden('hero') ? 'Tampilkan section di halaman' : 'Sembunyikan section dari halaman'"
+                  :title="isSectionHidden('hero') ? 'Tampilkan section' : 'Sembunyikan section'"
                 >
                   <EyeOff v-if="isSectionHidden('hero')" class="w-4 h-4 text-amber-700 dark:text-amber-300" />
                   <Eye v-else class="w-4 h-4 text-slate-400" />
                 </button>
-                <span v-if="isSectionHidden('hero')" class="px-1.5 py-0.5 rounded text-[10px] font-semibold bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300">
-                  Hidden
+                <span v-if="isSectionHidden('hero')" class="px-1.5 py-0.5 rounded text-xs font-semibold bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300">
+                  Tersembunyi
                 </span>
                 <ChevronDown class="w-4 h-4 text-slate-400 transition-transform" :class="{ 'rotate-180': openSections.hero }" />
               </div>
@@ -909,14 +913,14 @@ onUnmounted(() => {
 
             <div v-show="openSections.hero" class="p-4 border-t border-slate-100 dark:border-slate-800 space-y-3.5 bg-slate-50/40 dark:bg-slate-850/50">
               <div class="space-y-1">
-                <label class="block text-[11px] font-semibold text-slate-700 dark:text-slate-300">Gambar Latar Hero (Background Banner)</label>
+                <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300">Gambar Hero</label>
                 <div class="flex items-center gap-2">
                   <input
                     :value="form.hero_image || activePreset.hero_image"
                     @input="updateField('hero_image', ($event.target as HTMLInputElement).value)"
                     type="text"
                     placeholder="/assets/img/produk/hero-banner.webp"
-                    class="flex-1 px-3 py-2 rounded-lg bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-slate-100 dark:placeholder-slate-500 text-[11px] font-mono outline-hidden shadow-2xs"
+                    class="flex-1 px-3 py-2 rounded-lg bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-slate-100 dark:placeholder-slate-500 text-xs font-mono outline-hidden shadow-2xs"
                   />
                   <button
                     type="button"
@@ -945,7 +949,7 @@ onUnmounted(() => {
             >
               <div class="flex items-center gap-2.5">
                 <span class="w-6 h-6 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center font-semibold text-xs dark:bg-emerald-950/40">3</span>
-                <span class="text-xs font-semibold" :class="isSectionHidden('intro') ? 'text-slate-400 line-through' : 'text-slate-900 dark:text-white'">Intro &amp; Visual Utama Produk</span>
+                <span class="text-xs font-semibold" :class="isSectionHidden('intro') ? 'text-slate-400 line-through' : 'text-slate-900 dark:text-white'">Intro &amp; Visual</span>
               </div>
               <div class="flex items-center gap-1.5 shrink-0">
                 <button
@@ -953,13 +957,13 @@ onUnmounted(() => {
                   @click.stop="toggleSectionHidden('intro')"
                   class="p-1 rounded-lg transition cursor-pointer"
                   :class="isSectionHidden('intro') ? 'text-amber-700 dark:text-amber-300 bg-amber-100 dark:bg-amber-950/60 hover:bg-amber-200 dark:hover:bg-amber-900/60' : 'text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-200/70 dark:hover:bg-slate-700'"
-                  :title="isSectionHidden('intro') ? 'Tampilkan section di halaman' : 'Sembunyikan section dari halaman'"
+                  :title="isSectionHidden('intro') ? 'Tampilkan section' : 'Sembunyikan section'"
                 >
                   <EyeOff v-if="isSectionHidden('intro')" class="w-4 h-4 text-amber-700 dark:text-amber-300" />
                   <Eye v-else class="w-4 h-4 text-slate-400" />
                 </button>
-                <span v-if="isSectionHidden('intro')" class="px-1.5 py-0.5 rounded text-[10px] font-semibold bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300">
-                  Hidden
+                <span v-if="isSectionHidden('intro')" class="px-1.5 py-0.5 rounded text-xs font-semibold bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300">
+                  Tersembunyi
                 </span>
                 <ChevronDown class="w-4 h-4 text-slate-400 transition-transform" :class="{ 'rotate-180': openSections.intro }" />
               </div>
@@ -967,14 +971,14 @@ onUnmounted(() => {
 
             <div v-show="openSections.intro" class="p-4 border-t border-slate-100 dark:border-slate-800 space-y-3.5 bg-slate-50/40 dark:bg-slate-850/50">
               <div class="space-y-1">
-                <label class="block text-[11px] font-semibold text-slate-700 dark:text-slate-300">Gambar Visual Utama (Side / Horizontal Image)</label>
+                <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300">Gambar Utama</label>
                 <div class="flex items-center gap-2">
                   <input
                     :value="getFields().side_image || form.thumbnail || activePreset.thumbnail"
                     @input="updateSubField('side_image', ($event.target as HTMLInputElement).value)"
                     type="text"
                     placeholder="/assets/roofing-walling/atap/ecoclip.png"
-                    class="flex-1 px-3 py-2 rounded-lg bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-slate-100 dark:placeholder-slate-500 text-[11px] font-mono outline-hidden shadow-2xs"
+                    class="flex-1 px-3 py-2 rounded-lg bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-slate-100 dark:placeholder-slate-500 text-xs font-mono outline-hidden shadow-2xs"
                   />
                   <button
                     type="button"
@@ -987,7 +991,7 @@ onUnmounted(() => {
               </div>
 
               <div class="space-y-1">
-                <label class="block text-[11px] font-semibold text-slate-700 dark:text-slate-300">Series Badge (Pita Merah)</label>
+                <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300">Badge Seri</label>
                 <input
                   :value="getFields().intro_badge || activePreset.fields.intro_badge"
                   @input="updateSubField('intro_badge', ($event.target as HTMLInputElement).value)"
@@ -998,7 +1002,7 @@ onUnmounted(() => {
               </div>
 
               <div class="space-y-1">
-                <label class="block text-[11px] font-semibold text-slate-700 dark:text-slate-300">Judul Heading Pengenalan</label>
+                <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300">Judul Intro</label>
                 <input
                   :value="getFields().intro_heading || activePreset.fields.intro_heading"
                   @input="updateSubField('intro_heading', ($event.target as HTMLInputElement).value)"
@@ -1009,7 +1013,7 @@ onUnmounted(() => {
               </div>
 
               <div class="space-y-1">
-                <label class="block text-[11px] font-semibold text-slate-700 dark:text-slate-300">Deskripsi Lengkap Produk</label>
+                <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300">Deskripsi</label>
                 <textarea
                   :value="form.description || activePreset.description"
                   @input="updateField('description', ($event.target as HTMLTextAreaElement).value)"
@@ -1037,7 +1041,7 @@ onUnmounted(() => {
             >
               <div class="flex items-center gap-2.5">
                 <span class="w-6 h-6 rounded-lg bg-indigo-50 text-indigo-600 flex items-center justify-center font-semibold text-xs dark:bg-indigo-950/40">4</span>
-                <span class="text-xs font-semibold" :class="isSectionHidden('showcase') ? 'text-slate-400 line-through' : 'text-slate-900 dark:text-white'">Anatomi &amp; 3 Kartu Keunggulan Desain</span>
+                <span class="text-xs font-semibold" :class="isSectionHidden('showcase') ? 'text-slate-400 line-through' : 'text-slate-900 dark:text-white'">Anatomi &amp; Showcase</span>
               </div>
               <div class="flex items-center gap-1.5 shrink-0">
                 <button
@@ -1045,13 +1049,13 @@ onUnmounted(() => {
                   @click.stop="toggleSectionHidden('showcase')"
                   class="p-1 rounded-lg transition cursor-pointer"
                   :class="isSectionHidden('showcase') ? 'text-amber-700 dark:text-amber-300 bg-amber-100 dark:bg-amber-950/60 hover:bg-amber-200 dark:hover:bg-amber-900/60' : 'text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-200/70 dark:hover:bg-slate-700'"
-                  :title="isSectionHidden('showcase') ? 'Tampilkan section di halaman' : 'Sembunyikan section dari halaman'"
+                  :title="isSectionHidden('showcase') ? 'Tampilkan section' : 'Sembunyikan section'"
                 >
                   <EyeOff v-if="isSectionHidden('showcase')" class="w-4 h-4 text-amber-700 dark:text-amber-300" />
                   <Eye v-else class="w-4 h-4 text-slate-400" />
                 </button>
-                <span v-if="isSectionHidden('showcase')" class="px-1.5 py-0.5 rounded text-[10px] font-semibold bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300">
-                  Hidden
+                <span v-if="isSectionHidden('showcase')" class="px-1.5 py-0.5 rounded text-xs font-semibold bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300">
+                  Tersembunyi
                 </span>
                 <ChevronDown class="w-4 h-4 text-slate-400 transition-transform" :class="{ 'rotate-180': openSections.showcase }" />
               </div>
@@ -1060,7 +1064,7 @@ onUnmounted(() => {
             <div v-show="openSections.showcase" class="p-4 border-t border-slate-100 space-y-4 bg-slate-50/40 dark:bg-slate-800/60 dark:border-slate-800">
               <!-- Section Heading Input -->
               <div class="space-y-1">
-                <label class="block text-[11px] font-semibold text-slate-700 dark:text-slate-300">Judul Heading Section Anatomi / Showcase</label>
+                <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300">Judul Showcase</label>
                 <input
                   :value="getFields().showcase_heading || activePreset.fields.showcase_heading"
                   @input="updateSubField('showcase_heading', ($event.target as HTMLInputElement).value)"
@@ -1077,22 +1081,22 @@ onUnmounted(() => {
                 class="p-3.5 bg-white dark:bg-slate-800/80 rounded-lg border border-slate-200 dark:border-slate-700 shadow-2xs space-y-3"
               >
                 <!-- Card Header with Badge -->
-                <div class="flex items-center justify-between">
+                <div class="flex items-center justify-between gap-2">
                   <span class="font-semibold text-slate-900 text-xs dark:text-white">
-                    Kartu {{ idx === 0 ? '1 (Utama Kiri - Lebar)' : idx === 1 ? '2 (Kanan Atas)' : '3 (Kanan Bawah)' }}
+                    Kartu {{ idx === 0 ? '1 (Utama)' : idx === 1 ? '2' : '3' }}
                   </span>
                   <input
                     :value="item.badge"
                     @input="updateShowcaseItem(idx, 'badge', ($event.target as HTMLInputElement).value)"
                     type="text"
-                    placeholder="Badge (cth: High Tensile)"
-                    class="px-2.5 py-1 rounded-lg bg-slate-50 border border-slate-200 text-slate-700 text-[10px] font-semibold outline-hidden dark:bg-slate-800/60 dark:border-slate-700 dark:text-slate-300"
+                    placeholder="Badge"
+                    class="px-2.5 py-1 rounded-lg bg-slate-50 border border-slate-200 text-slate-700 text-xs font-semibold outline-hidden dark:bg-slate-800/60 dark:border-slate-700 dark:text-slate-300"
                   />
                 </div>
 
                 <!-- Card Image Upload & Thumbnail Preview -->
                 <div class="space-y-1.5">
-                  <label class="block text-[11px] font-semibold text-slate-700 dark:text-slate-300">Gambar Kartu (Ilustrasi / Foto Proyek)</label>
+                  <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300">Gambar Kartu</label>
                   <div class="flex items-center gap-2">
                     <div class="w-10 h-10 rounded-lg bg-slate-100 border border-slate-200 shrink-0 overflow-hidden flex items-center justify-center dark:bg-slate-800 dark:border-slate-700/80">
                       <img
@@ -1109,7 +1113,7 @@ onUnmounted(() => {
                       @input="updateShowcaseItem(idx, 'image', ($event.target as HTMLInputElement).value)"
                       type="text"
                       placeholder="/assets/struktural/prod-sub-kanal-c.webp"
-                      class="flex-1 px-3 py-1.5 rounded-lg bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-slate-100 dark:placeholder-slate-500 text-[11px] font-mono outline-hidden shadow-2xs"
+                      class="flex-1 px-3 py-1.5 rounded-lg bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-slate-100 dark:placeholder-slate-500 text-xs font-mono outline-hidden shadow-2xs"
                     />
                     <button
                       type="button"
@@ -1123,7 +1127,7 @@ onUnmounted(() => {
 
                 <!-- Card Title -->
                 <div class="space-y-1">
-                  <label class="block text-[11px] font-semibold text-slate-700 dark:text-slate-300">Judul Kartu</label>
+                  <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300">Judul Kartu</label>
                   <input
                     :value="item.title"
                     @input="updateShowcaseItem(idx, 'title', ($event.target as HTMLInputElement).value)"
@@ -1135,7 +1139,7 @@ onUnmounted(() => {
 
                 <!-- Card Description -->
                 <div class="space-y-1">
-                  <label class="block text-[11px] font-semibold text-slate-700 dark:text-slate-300">Deskripsi Penjelasan</label>
+                  <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300">Deskripsi</label>
                   <textarea
                     :value="item.description"
                     @input="updateShowcaseItem(idx, 'description', ($event.target as HTMLTextAreaElement).value)"
@@ -1164,7 +1168,7 @@ onUnmounted(() => {
             >
               <div class="flex items-center gap-2.5">
                 <span class="w-6 h-6 rounded-lg bg-rose-50 text-rose-600 flex items-center justify-center font-semibold text-xs dark:bg-red-950/40">5</span>
-                <span class="text-xs font-semibold" :class="isSectionHidden('tech_banner') ? 'text-slate-400 line-through' : 'text-slate-900 dark:text-white'">Technical Banner &amp; Gambar Teknis</span>
+                <span class="text-xs font-semibold" :class="isSectionHidden('tech_banner') ? 'text-slate-400 line-through' : 'text-slate-900 dark:text-white'">Banner Teknis</span>
               </div>
               <div class="flex items-center gap-1.5 shrink-0">
                 <button
@@ -1172,13 +1176,13 @@ onUnmounted(() => {
                   @click.stop="toggleSectionHidden('tech_banner')"
                   class="p-1 rounded-lg transition cursor-pointer"
                   :class="isSectionHidden('tech_banner') ? 'text-amber-700 dark:text-amber-300 bg-amber-100 dark:bg-amber-950/60 hover:bg-amber-200 dark:hover:bg-amber-900/60' : 'text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-200/70 dark:hover:bg-slate-700'"
-                  :title="isSectionHidden('tech_banner') ? 'Tampilkan section di halaman' : 'Sembunyikan section dari halaman'"
+                  :title="isSectionHidden('tech_banner') ? 'Tampilkan section' : 'Sembunyikan section'"
                 >
                   <EyeOff v-if="isSectionHidden('tech_banner')" class="w-4 h-4 text-amber-700 dark:text-amber-300" />
                   <Eye v-else class="w-4 h-4 text-slate-400" />
                 </button>
-                <span v-if="isSectionHidden('tech_banner')" class="px-1.5 py-0.5 rounded text-[10px] font-semibold bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300">
-                  Hidden
+                <span v-if="isSectionHidden('tech_banner')" class="px-1.5 py-0.5 rounded text-xs font-semibold bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300">
+                  Tersembunyi
                 </span>
                 <ChevronDown class="w-4 h-4 text-slate-400 transition-transform" :class="{ 'rotate-180': openSections.tech_banner }" />
               </div>
@@ -1186,7 +1190,7 @@ onUnmounted(() => {
 
             <div v-show="openSections.tech_banner" class="p-4 border-t border-slate-100 dark:border-slate-800 space-y-3.5 bg-slate-50/40 dark:bg-slate-850/50">
               <div class="space-y-1">
-                <label class="block text-[11px] font-semibold text-slate-700 dark:text-slate-300">Teks Slogan / Quote Teknis</label>
+                <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300">Teks Banner Teknis</label>
                 <textarea
                   :value="getFields().technical_banner_text || activePreset.fields.technical_banner_text"
                   @input="updateSubField('technical_banner_text', ($event.target as HTMLTextAreaElement).value)"
@@ -1196,14 +1200,14 @@ onUnmounted(() => {
               </div>
 
               <div class="space-y-1">
-                <label class="block text-[11px] font-semibold text-slate-700 dark:text-slate-300">Gambar Teknis Blueprint / Skematik</label>
+                <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300">Gambar Teknis</label>
                 <div class="flex items-center gap-2">
                   <input
                     :value="getFields().technical_image || activePreset.fields.technical_image"
                     @input="updateSubField('technical_image', ($event.target as HTMLInputElement).value)"
                     type="text"
                     placeholder="/assets/roofing-walling/atap/Detail-Produk-Ecoclip-1.png"
-                    class="flex-1 px-3 py-2 rounded-lg bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-slate-100 dark:placeholder-slate-500 text-[11px] font-mono outline-hidden shadow-2xs"
+                    class="flex-1 px-3 py-2 rounded-lg bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-slate-100 dark:placeholder-slate-500 text-xs font-mono outline-hidden shadow-2xs"
                   />
                   <button
                     type="button"
@@ -1233,7 +1237,7 @@ onUnmounted(() => {
             >
               <div class="flex items-center gap-2.5">
                 <span class="w-6 h-6 rounded-lg bg-purple-50 text-purple-600 flex items-center justify-center font-semibold text-xs dark:bg-purple-950/40">6</span>
-                <span class="text-xs font-semibold" :class="isSectionHidden('specs') ? 'text-slate-400 line-through' : 'text-slate-900 dark:text-white'">Spesifikasi, Metrik &amp; Warna Zinium</span>
+                <span class="text-xs font-semibold" :class="isSectionHidden('specs') ? 'text-slate-400 line-through' : 'text-slate-900 dark:text-white'">Spesifikasi &amp; Warna</span>
               </div>
               <div class="flex items-center gap-1.5 shrink-0">
                 <button
@@ -1241,13 +1245,13 @@ onUnmounted(() => {
                   @click.stop="toggleSectionHidden('specs')"
                   class="p-1 rounded-lg transition cursor-pointer"
                   :class="isSectionHidden('specs') ? 'text-amber-700 dark:text-amber-300 bg-amber-100 dark:bg-amber-950/60 hover:bg-amber-200 dark:hover:bg-amber-900/60' : 'text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-200/70 dark:hover:bg-slate-700'"
-                  :title="isSectionHidden('specs') ? 'Tampilkan section di halaman' : 'Sembunyikan section dari halaman'"
+                  :title="isSectionHidden('specs') ? 'Tampilkan section' : 'Sembunyikan section'"
                 >
                   <EyeOff v-if="isSectionHidden('specs')" class="w-4 h-4 text-amber-700 dark:text-amber-300" />
                   <Eye v-else class="w-4 h-4 text-slate-400" />
                 </button>
-                <span v-if="isSectionHidden('specs')" class="px-1.5 py-0.5 rounded text-[10px] font-semibold bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300">
-                  Hidden
+                <span v-if="isSectionHidden('specs')" class="px-1.5 py-0.5 rounded text-xs font-semibold bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300">
+                  Tersembunyi
                 </span>
                 <ChevronDown class="w-4 h-4 text-slate-400 transition-transform" :class="{ 'rotate-180': openSections.specs }" />
               </div>
@@ -1257,11 +1261,11 @@ onUnmounted(() => {
               <!-- 4-Metrics Bar -->
               <div class="space-y-2">
                 <div class="flex items-center justify-between">
-                  <span class="text-[11px] font-semibold text-slate-700 dark:text-slate-300">4 Kolom Metrik Utama (#B3000B)</span>
+                  <span class="text-xs font-semibold text-slate-700 dark:text-slate-300">Metrik Utama</span>
                   <button
                     type="button"
                     @click="addMetric"
-                    class="text-[10px] text-red-600 hover:text-red-700 font-semibold flex items-center gap-0.5 cursor-pointer"
+                    class="text-xs text-red-600 hover:text-red-700 font-semibold flex items-center gap-0.5 cursor-pointer"
                   >
                     <Plus class="w-3 h-3" /> Tambah
                   </button>
@@ -1277,14 +1281,14 @@ onUnmounted(() => {
                       @input="updateMetric(mIdx, 'label', ($event.target as HTMLInputElement).value)"
                       type="text"
                       placeholder="Label"
-                      class="w-1/2 px-2.5 py-1.5 rounded-lg bg-slate-50 border border-slate-200 text-slate-800 text-[11px] font-medium outline-hidden dark:bg-slate-800/60 dark:border-slate-700 dark:text-slate-100"
+                      class="w-1/2 px-2.5 py-1.5 rounded-lg bg-slate-50 border border-slate-200 text-slate-800 text-xs font-medium outline-hidden dark:bg-slate-800/60 dark:border-slate-700 dark:text-slate-100"
                     />
                     <input
                       :value="m.value"
                       @input="updateMetric(mIdx, 'value', ($event.target as HTMLInputElement).value)"
                       type="text"
                       placeholder="Nilai"
-                      class="w-1/2 px-2.5 py-1.5 rounded-lg bg-slate-50 border border-slate-200 text-red-700 text-[11px] outline-hidden font-semibold dark:bg-slate-800/60 dark:border-slate-700 dark:text-red-300 text-slate-800 dark:text-slate-100"
+                      class="w-1/2 px-2.5 py-1.5 rounded-lg bg-slate-50 border border-slate-200 text-red-700 text-xs outline-hidden font-semibold dark:bg-slate-800/60 dark:border-slate-700 dark:text-red-300 text-slate-800 dark:text-slate-100"
                     />
                     <button
                       type="button"
@@ -1300,11 +1304,11 @@ onUnmounted(() => {
               <!-- Specs Table Rows -->
               <div class="space-y-2 pt-2 border-t border-slate-200/80 dark:border-slate-700/80">
                 <div class="flex items-center justify-between">
-                  <span class="text-[11px] font-semibold text-slate-700 dark:text-slate-300">Tabel Spesifikasi Teknis</span>
+                  <span class="text-xs font-semibold text-slate-700 dark:text-slate-300">Spesifikasi Teknis</span>
                   <button
                     type="button"
                     @click="addSpec"
-                    class="text-[10px] text-red-600 hover:text-red-700 font-semibold flex items-center gap-0.5 cursor-pointer"
+                    class="text-xs text-red-600 hover:text-red-700 font-semibold flex items-center gap-0.5 cursor-pointer"
                   >
                     <Plus class="w-3 h-3" /> Tambah Baris
                   </button>
@@ -1320,14 +1324,14 @@ onUnmounted(() => {
                       @input="updateSpec(sIdx, 'label', ($event.target as HTMLInputElement).value)"
                       type="text"
                       placeholder="Parameter"
-                      class="w-1/2 px-2.5 py-1.5 rounded-lg bg-slate-50 border border-slate-200 text-slate-800 text-[11px] outline-hidden dark:bg-slate-800/60 dark:border-slate-700 dark:text-slate-100"
+                      class="w-1/2 px-2.5 py-1.5 rounded-lg bg-slate-50 border border-slate-200 text-slate-800 text-xs outline-hidden dark:bg-slate-800/60 dark:border-slate-700 dark:text-slate-100"
                     />
                     <input
                       :value="s.value"
                       @input="updateSpec(sIdx, 'value', ($event.target as HTMLInputElement).value)"
                       type="text"
                       placeholder="Nilai Spek"
-                      class="w-1/2 px-2.5 py-1.5 rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-slate-100 dark:placeholder-slate-500 text-[11px] outline-hidden font-semibold"
+                      class="w-1/2 px-2.5 py-1.5 rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-slate-100 dark:placeholder-slate-500 text-xs outline-hidden font-semibold"
                     />
                     <button
                       type="button"
@@ -1343,11 +1347,11 @@ onUnmounted(() => {
               <!-- Color / Texture Swatches -->
               <div class="space-y-2 pt-2 border-t border-slate-200/80 dark:border-slate-700/80">
                 <div class="flex items-center justify-between">
-                  <span class="text-[11px] font-semibold text-slate-700 dark:text-slate-300">Pilihan Warna Zinium</span>
+                  <span class="text-xs font-semibold text-slate-700 dark:text-slate-300">Pilihan Warna Zinium</span>
                   <button
                     type="button"
                     @click="addColor"
-                    class="text-[10px] text-red-600 hover:text-red-700 font-semibold flex items-center gap-0.5 cursor-pointer"
+                    class="text-xs text-red-600 hover:text-red-700 font-semibold flex items-center gap-0.5 cursor-pointer"
                   >
                     <Plus class="w-3 h-3" /> Tambah
                   </button>
@@ -1369,14 +1373,14 @@ onUnmounted(() => {
                       @input="updateColor(cIdx, 'name', ($event.target as HTMLInputElement).value)"
                       type="text"
                       placeholder="Nama Warna"
-                      class="flex-1 px-2.5 py-1.5 rounded-lg bg-slate-50 border border-slate-200 text-slate-800 text-[11px] outline-hidden font-medium dark:bg-slate-800/60 dark:border-slate-700 dark:text-slate-100"
+                      class="flex-1 px-2.5 py-1.5 rounded-lg bg-slate-50 border border-slate-200 text-slate-800 text-xs outline-hidden font-medium dark:bg-slate-800/60 dark:border-slate-700 dark:text-slate-100"
                     />
                     <input
                       :value="c.code || ''"
                       @input="updateColor(cIdx, 'code', ($event.target as HTMLInputElement).value)"
                       type="text"
                       placeholder="Kode"
-                      class="w-16 px-2 py-1.5 rounded-lg bg-slate-50 border border-slate-200 text-slate-600 text-[10px] font-mono outline-hidden dark:bg-slate-800/60 dark:border-slate-700 dark:text-slate-300"
+                      class="w-16 px-2 py-1.5 rounded-lg bg-slate-50 border border-slate-200 text-slate-600 text-xs font-mono outline-hidden dark:bg-slate-800/60 dark:border-slate-700 dark:text-slate-300"
                     />
                     <button
                       type="button"
@@ -1391,40 +1395,40 @@ onUnmounted(() => {
 
               <!-- 3D Model & 2D Render Image Options -->
               <div class="space-y-2.5 pt-2 border-t border-slate-200/80 dark:border-slate-700/80">
-                <span class="text-[11px] font-semibold text-slate-700 dark:text-slate-300">Visual 3D &amp; 2D Produk</span>
+                <span class="text-xs font-semibold text-slate-700 dark:text-slate-300">Visual 3D &amp; 2D</span>
                 <div class="space-y-1">
-                  <label class="block text-[10px] font-semibold text-slate-600 dark:text-slate-300">Model 3D (.glb file)</label>
+                  <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300">Model 3D (.glb)</label>
                   <div class="flex items-center gap-1.5">
                     <input
                       :value="getFields().model3d_url || '/assets/roofing-walling/atap/ecoclip-690.glb'"
                       @input="updateSubField('model3d_url', ($event.target as HTMLInputElement).value)"
                       type="text"
                       placeholder="/assets/.../ecoclip-690.glb"
-                      class="flex-1 px-2.5 py-1.5 rounded-lg bg-slate-50 border border-slate-200 text-slate-800 text-[10px] font-mono outline-hidden dark:bg-slate-800/60 dark:border-slate-700 dark:text-slate-100"
+                      class="flex-1 px-2.5 py-1.5 rounded-lg bg-slate-50 border border-slate-200 text-slate-800 text-xs font-mono outline-hidden dark:bg-slate-800/60 dark:border-slate-700 dark:text-slate-100"
                     />
                     <button
                       type="button"
                       @click="openMedia('model3d_url')"
-                      class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-[10px] text-slate-700 font-semibold cursor-pointer shrink-0 dark:bg-slate-800 dark:hover:bg-slate-700 dark:text-slate-300"
+                      class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs text-slate-700 font-semibold cursor-pointer shrink-0 dark:bg-slate-800 dark:hover:bg-slate-700 dark:text-slate-300"
                     >
                       Pilih
                     </button>
                   </div>
                 </div>
                 <div class="space-y-1">
-                  <label class="block text-[10px] font-semibold text-slate-600 dark:text-slate-300">Foto Render 2D Produk</label>
+                  <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300">Gambar 2D</label>
                   <div class="flex items-center gap-1.5">
                     <input
                       :value="getFields().spec_image || '/assets/roofing-walling/atap/ecoclip.png'"
                       @input="updateSubField('spec_image', ($event.target as HTMLInputElement).value)"
                       type="text"
                       placeholder="/assets/.../ecoclip.png"
-                      class="flex-1 px-2.5 py-1.5 rounded-lg bg-slate-50 border border-slate-200 text-slate-800 text-[10px] font-mono outline-hidden dark:bg-slate-800/60 dark:border-slate-700 dark:text-slate-100"
+                      class="flex-1 px-2.5 py-1.5 rounded-lg bg-slate-50 border border-slate-200 text-slate-800 text-xs font-mono outline-hidden dark:bg-slate-800/60 dark:border-slate-700 dark:text-slate-100"
                     />
                     <button
                       type="button"
                       @click="openMedia('spec_image')"
-                      class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-[10px] text-slate-700 font-semibold cursor-pointer shrink-0 dark:bg-slate-800 dark:hover:bg-slate-700 dark:text-slate-300"
+                      class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs text-slate-700 font-semibold cursor-pointer shrink-0 dark:bg-slate-800 dark:hover:bg-slate-700 dark:text-slate-300"
                     >
                       Pilih
                     </button>
@@ -1450,7 +1454,7 @@ onUnmounted(() => {
             >
               <div class="flex items-center gap-2.5">
                 <span class="w-6 h-6 rounded-lg bg-amber-50 text-amber-600 flex items-center justify-center font-semibold text-xs dark:bg-amber-950/40">7</span>
-                <span class="text-xs font-semibold" :class="isSectionHidden('features') ? 'text-slate-400 line-through' : 'text-slate-900 dark:text-white'">Fitur &amp; Keunggulan Produk</span>
+                <span class="text-xs font-semibold" :class="isSectionHidden('features') ? 'text-slate-400 line-through' : 'text-slate-900 dark:text-white'">Fitur &amp; Keunggulan</span>
               </div>
               <div class="flex items-center gap-1.5 shrink-0">
                 <button
@@ -1458,13 +1462,13 @@ onUnmounted(() => {
                   @click.stop="toggleSectionHidden('features')"
                   class="p-1 rounded-lg transition cursor-pointer"
                   :class="isSectionHidden('features') ? 'text-amber-700 dark:text-amber-300 bg-amber-100 dark:bg-amber-950/60 hover:bg-amber-200 dark:hover:bg-amber-900/60' : 'text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-200/70 dark:hover:bg-slate-700'"
-                  :title="isSectionHidden('features') ? 'Tampilkan section di halaman' : 'Sembunyikan section dari halaman'"
+                  :title="isSectionHidden('features') ? 'Tampilkan section' : 'Sembunyikan section'"
                 >
                   <EyeOff v-if="isSectionHidden('features')" class="w-4 h-4 text-amber-700 dark:text-amber-300" />
                   <Eye v-else class="w-4 h-4 text-slate-400" />
                 </button>
-                <span v-if="isSectionHidden('features')" class="px-1.5 py-0.5 rounded text-[10px] font-semibold bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300">
-                  Hidden
+                <span v-if="isSectionHidden('features')" class="px-1.5 py-0.5 rounded text-xs font-semibold bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300">
+                  Tersembunyi
                 </span>
                 <ChevronDown class="w-4 h-4 text-slate-400 transition-transform" :class="{ 'rotate-180': openSections.features }" />
               </div>
@@ -1475,7 +1479,7 @@ onUnmounted(() => {
                 <button
                   type="button"
                   @click="addFeature"
-                  class="text-[10px] text-red-600 hover:text-red-700 font-semibold flex items-center gap-1 cursor-pointer"
+                  class="text-xs text-red-600 hover:text-red-700 font-semibold flex items-center gap-1 cursor-pointer"
                 >
                   <Plus class="w-3 h-3" /> Tambah Keunggulan
                 </button>
@@ -1491,7 +1495,7 @@ onUnmounted(() => {
                     <select
                       :value="f.icon || 'ShieldCheck'"
                       @change="updateFeature(fIdx, 'icon', ($event.target as HTMLSelectElement).value)"
-                      class="px-2 py-1 rounded-lg bg-slate-50 border border-slate-200 text-slate-700 text-[10px] font-semibold outline-hidden dark:bg-slate-800/60 dark:border-slate-700 dark:text-slate-300"
+                      class="px-2 py-1 rounded-lg bg-slate-50 border border-slate-200 text-slate-700 text-xs font-semibold outline-hidden dark:bg-slate-800/60 dark:border-slate-700 dark:text-slate-300"
                     >
                       <option v-for="ic in POPULAR_ICONS" :key="ic" :value="ic">{{ ic }}</option>
                     </select>
@@ -1508,14 +1512,14 @@ onUnmounted(() => {
                     @input="updateFeature(fIdx, 'title', ($event.target as HTMLInputElement).value)"
                     type="text"
                     placeholder="Judul Keunggulan"
-                    class="w-full px-2.5 py-1.5 rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-slate-100 dark:placeholder-slate-500 text-[11px] font-semibold outline-hidden"
+                    class="w-full px-2.5 py-1.5 rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-slate-100 dark:placeholder-slate-500 text-xs font-semibold outline-hidden"
                   />
                   <textarea
                     :value="f.description"
                     @input="updateFeature(fIdx, 'description', ($event.target as HTMLTextAreaElement).value)"
                     rows="2"
                     placeholder="Penjelasan keunggulan produk..."
-                    class="w-full px-2.5 py-1.5 rounded-lg bg-slate-50 border border-slate-200 text-slate-700 text-[11px] outline-hidden leading-relaxed dark:bg-slate-800/60 dark:border-slate-700 dark:text-slate-300"
+                    class="w-full px-2.5 py-1.5 rounded-lg bg-slate-50 border border-slate-200 text-slate-700 text-xs outline-hidden leading-relaxed dark:bg-slate-800/60 dark:border-slate-700 dark:text-slate-300"
                   ></textarea>
                 </div>
               </div>
@@ -1538,7 +1542,7 @@ onUnmounted(() => {
             >
               <div class="flex items-center gap-2.5">
                 <span class="w-6 h-6 rounded-lg bg-cyan-50 text-cyan-600 flex items-center justify-center font-semibold text-xs">8</span>
-                <span class="text-xs font-semibold" :class="isSectionHidden('variants') ? 'text-slate-400 line-through' : 'text-slate-900 dark:text-white'">Pilihan Tipe / Varian Profil ({{ variants.length }})</span>
+                <span class="text-xs font-semibold" :class="isSectionHidden('variants') ? 'text-slate-400 line-through' : 'text-slate-900 dark:text-white'">Varian Profil ({{ variants.length }})</span>
               </div>
               <div class="flex items-center gap-1.5 shrink-0">
                 <button
@@ -1546,13 +1550,13 @@ onUnmounted(() => {
                   @click.stop="toggleSectionHidden('variants')"
                   class="p-1 rounded-lg transition cursor-pointer"
                   :class="isSectionHidden('variants') ? 'text-amber-700 dark:text-amber-300 bg-amber-100 dark:bg-amber-950/60 hover:bg-amber-200 dark:hover:bg-amber-900/60' : 'text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-200/70 dark:hover:bg-slate-700'"
-                  :title="isSectionHidden('variants') ? 'Tampilkan section di halaman' : 'Sembunyikan section dari halaman'"
+                  :title="isSectionHidden('variants') ? 'Tampilkan section' : 'Sembunyikan section'"
                 >
                   <EyeOff v-if="isSectionHidden('variants')" class="w-4 h-4 text-amber-700 dark:text-amber-300" />
                   <Eye v-else class="w-4 h-4 text-slate-400" />
                 </button>
-                <span v-if="isSectionHidden('variants')" class="px-1.5 py-0.5 rounded text-[10px] font-semibold bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300">
-                  Hidden
+                <span v-if="isSectionHidden('variants')" class="px-1.5 py-0.5 rounded text-xs font-semibold bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300">
+                  Tersembunyi
                 </span>
                 <ChevronDown class="w-4 h-4 text-slate-400 transition-transform" :class="{ 'rotate-180': openSections.variants }" />
               </div>
@@ -1563,9 +1567,9 @@ onUnmounted(() => {
                 <button
                   type="button"
                   @click="addVariant"
-                  class="text-[10px] text-red-600 hover:text-red-700 font-semibold flex items-center gap-1 cursor-pointer"
+                  class="text-xs text-red-600 hover:text-red-700 font-semibold flex items-center gap-1 cursor-pointer"
                 >
-                  <Plus class="w-3 h-3" /> Tambah Varian Profil
+                  <Plus class="w-3 h-3" /> Tambah Varian
                 </button>
               </div>
 
@@ -1581,14 +1585,14 @@ onUnmounted(() => {
                       @input="updateVariant(vIdx, 'name', ($event.target as HTMLInputElement).value)"
                       type="text"
                       placeholder="Nama Varian (cth: Ecoclip 690)"
-                      class="flex-1 px-2.5 py-1.5 rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-slate-100 dark:placeholder-slate-500 text-[11px] font-semibold outline-hidden"
+                      class="flex-1 px-2.5 py-1.5 rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-slate-100 dark:placeholder-slate-500 text-xs font-semibold outline-hidden"
                     />
                     <input
                       :value="v.code"
                       @input="updateVariant(vIdx, 'code', ($event.target as HTMLInputElement).value)"
                       type="text"
                       placeholder="Kode"
-                      class="w-24 px-2 py-1.5 rounded-lg bg-slate-50 border border-slate-200 text-red-600 text-[10px] font-mono font-semibold outline-hidden dark:bg-slate-800/60 dark:border-slate-700 text-slate-800 dark:text-slate-100"
+                      class="w-24 px-2 py-1.5 rounded-lg bg-slate-50 border border-slate-200 text-red-600 text-xs font-mono font-semibold outline-hidden dark:bg-slate-800/60 dark:border-slate-700 text-slate-800 dark:text-slate-100"
                     />
                     <button
                       type="button"
@@ -1605,14 +1609,14 @@ onUnmounted(() => {
                       @input="updateVariant(vIdx, 'lebar_efektif', ($event.target as HTMLInputElement).value)"
                       type="text"
                       placeholder="Lebar Efektif (cth: 690 mm)"
-                      class="px-2 py-1 rounded bg-slate-50 border border-slate-200 text-slate-800 text-[10px] outline-hidden font-medium dark:bg-slate-800/60 dark:border-slate-700 dark:text-slate-100"
+                      class="px-2 py-1.5 rounded bg-slate-50 border border-slate-200 text-slate-800 text-xs outline-hidden font-medium dark:bg-slate-800/60 dark:border-slate-700 dark:text-slate-100"
                     />
                     <input
                       :value="v.tinggi_gelombang"
                       @input="updateVariant(vIdx, 'tinggi_gelombang', ($event.target as HTMLInputElement).value)"
                       type="text"
                       placeholder="Tinggi Gelombang (cth: 37 mm)"
-                      class="px-2 py-1 rounded bg-slate-50 border border-slate-200 text-slate-800 text-[10px] outline-hidden font-medium dark:bg-slate-800/60 dark:border-slate-700 dark:text-slate-100"
+                      class="px-2 py-1.5 rounded bg-slate-50 border border-slate-200 text-slate-800 text-xs outline-hidden font-medium dark:bg-slate-800/60 dark:border-slate-700 dark:text-slate-100"
                     />
                   </div>
                   <textarea
@@ -1620,7 +1624,7 @@ onUnmounted(() => {
                     @input="updateVariant(vIdx, 'aplikasi', ($event.target as HTMLTextAreaElement).value)"
                     rows="2"
                     placeholder="Rekomendasi aplikasi..."
-                    class="w-full px-2.5 py-1.5 rounded-lg bg-slate-50 border border-slate-200 text-slate-700 text-[10px] outline-hidden leading-relaxed dark:bg-slate-800/60 dark:border-slate-700 dark:text-slate-300"
+                    class="w-full px-2.5 py-1.5 rounded-lg bg-slate-50 border border-slate-200 text-slate-700 text-xs outline-hidden leading-relaxed dark:bg-slate-800/60 dark:border-slate-700 dark:text-slate-300"
                   ></textarea>
                 </div>
               </div>
@@ -1643,7 +1647,7 @@ onUnmounted(() => {
             >
               <div class="flex items-center gap-2.5">
                 <span class="w-6 h-6 rounded-lg bg-orange-50 text-orange-600 flex items-center justify-center font-semibold text-xs">9</span>
-                <span class="text-xs font-semibold" :class="isSectionHidden('accessories') ? 'text-slate-400 line-through' : 'text-slate-900 dark:text-white'">Aksesoris &amp; Komponen Kompatibel ({{ accessories.length }})</span>
+                <span class="text-xs font-semibold" :class="isSectionHidden('accessories') ? 'text-slate-400 line-through' : 'text-slate-900 dark:text-white'">Aksesoris ({{ accessories.length }})</span>
               </div>
               <div class="flex items-center gap-1.5 shrink-0">
                 <button
@@ -1651,13 +1655,13 @@ onUnmounted(() => {
                   @click.stop="toggleSectionHidden('accessories')"
                   class="p-1 rounded-lg transition cursor-pointer"
                   :class="isSectionHidden('accessories') ? 'text-amber-700 dark:text-amber-300 bg-amber-100 dark:bg-amber-950/60 hover:bg-amber-200 dark:hover:bg-amber-900/60' : 'text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-200/70 dark:hover:bg-slate-700'"
-                  :title="isSectionHidden('accessories') ? 'Tampilkan section di halaman' : 'Sembunyikan section dari halaman'"
+                  :title="isSectionHidden('accessories') ? 'Tampilkan section' : 'Sembunyikan section'"
                 >
                   <EyeOff v-if="isSectionHidden('accessories')" class="w-4 h-4 text-amber-700 dark:text-amber-300" />
                   <Eye v-else class="w-4 h-4 text-slate-400" />
                 </button>
-                <span v-if="isSectionHidden('accessories')" class="px-1.5 py-0.5 rounded text-[10px] font-semibold bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300">
-                  Hidden
+                <span v-if="isSectionHidden('accessories')" class="px-1.5 py-0.5 rounded text-xs font-semibold bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300">
+                  Tersembunyi
                 </span>
                 <ChevronDown class="w-4 h-4 text-slate-400 transition-transform" :class="{ 'rotate-180': openSections.accessories }" />
               </div>
@@ -1668,7 +1672,7 @@ onUnmounted(() => {
                 <button
                   type="button"
                   @click="addAccessory"
-                  class="text-[10px] text-red-600 hover:text-red-700 font-semibold flex items-center gap-1 cursor-pointer"
+                  class="text-xs text-red-600 hover:text-red-700 font-semibold flex items-center gap-1 cursor-pointer"
                 >
                   <Plus class="w-3 h-3" /> Tambah Aksesoris
                 </button>
@@ -1686,14 +1690,14 @@ onUnmounted(() => {
                       @input="updateAccessory(aIdx, 'name', ($event.target as HTMLInputElement).value)"
                       type="text"
                       placeholder="Nama Aksesoris"
-                      class="flex-1 px-2.5 py-1.5 rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-slate-100 dark:placeholder-slate-500 text-[11px] font-semibold outline-hidden"
+                      class="flex-1 px-2.5 py-1.5 rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-slate-100 dark:placeholder-slate-500 text-xs font-semibold outline-hidden"
                     />
                     <input
                       :value="a.badge || ''"
                       @input="updateAccessory(aIdx, 'badge', ($event.target as HTMLInputElement).value)"
                       type="text"
                       placeholder="Badge Tag"
-                      class="w-28 px-2 py-1.5 rounded-lg bg-slate-50 border border-slate-200 text-amber-700 text-[10px] font-semibold outline-hidden dark:bg-slate-800/60 dark:border-slate-700 dark:text-amber-300 text-slate-800 dark:text-slate-100"
+                      class="w-28 px-2 py-1.5 rounded-lg bg-slate-50 border border-slate-200 text-amber-700 text-xs font-semibold outline-hidden dark:bg-slate-800/60 dark:border-slate-700 dark:text-amber-300 text-slate-800 dark:text-slate-100"
                     />
                     <button
                       type="button"
@@ -1710,7 +1714,7 @@ onUnmounted(() => {
                     @input="updateAccessory(aIdx, 'subtitle', ($event.target as HTMLInputElement).value)"
                     type="text"
                     placeholder="Subtitle / Keterangan"
-                    class="w-full px-2 py-1 rounded bg-slate-50 border border-slate-200 text-slate-700 text-[10px] outline-hidden font-medium dark:bg-slate-800/60 dark:border-slate-700 dark:text-slate-300"
+                    class="w-full px-2.5 py-1.5 rounded bg-slate-50 border border-slate-200 text-slate-700 text-xs outline-hidden font-medium dark:bg-slate-800/60 dark:border-slate-700 dark:text-slate-300"
                   />
 
                   <textarea
@@ -1718,7 +1722,7 @@ onUnmounted(() => {
                     @input="updateAccessory(aIdx, 'description', ($event.target as HTMLTextAreaElement).value)"
                     rows="2"
                     placeholder="Deskripsi fungsi komponen..."
-                    class="w-full px-2.5 py-1 rounded-lg bg-slate-50 border border-slate-200 text-slate-700 text-[10px] outline-hidden leading-relaxed dark:bg-slate-800/60 dark:border-slate-700 dark:text-slate-300"
+                    class="w-full px-2.5 py-1.5 rounded-lg bg-slate-50 border border-slate-200 text-slate-700 text-xs outline-hidden leading-relaxed dark:bg-slate-800/60 dark:border-slate-700 dark:text-slate-300"
                   ></textarea>
 
                   <div class="flex items-center gap-1.5">
@@ -1727,12 +1731,12 @@ onUnmounted(() => {
                       @input="updateAccessory(aIdx, 'image', ($event.target as HTMLInputElement).value)"
                       type="text"
                       placeholder="URL Gambar Aksesoris"
-                      class="flex-1 px-2 py-1 rounded bg-slate-50 border border-slate-200 text-slate-700 text-[10px] font-mono outline-hidden dark:bg-slate-800/60 dark:border-slate-700 dark:text-slate-300"
+                      class="flex-1 px-2.5 py-1.5 rounded bg-slate-50 border border-slate-200 text-slate-700 text-xs font-mono outline-hidden dark:bg-slate-800/60 dark:border-slate-700 dark:text-slate-300"
                     />
                     <button
                       type="button"
                       @click="openMedia('accessories', aIdx)"
-                      class="px-2 py-1 rounded bg-slate-100 hover:bg-slate-200 text-[10px] text-slate-700 font-semibold cursor-pointer shrink-0 dark:bg-slate-800 dark:hover:bg-slate-700 dark:text-slate-300"
+                      class="px-2.5 py-1.5 rounded bg-slate-100 hover:bg-slate-200 text-xs text-slate-700 font-semibold cursor-pointer shrink-0 dark:bg-slate-800 dark:hover:bg-slate-700 dark:text-slate-300"
                     >
                       Pilih
                     </button>
@@ -1741,33 +1745,33 @@ onUnmounted(() => {
                   <!-- Specs for this accessory -->
                   <div class="space-y-1.5 pt-2 border-t border-slate-100 dark:border-slate-800">
                     <div class="flex items-center justify-between">
-                      <span class="text-[10px] font-semibold text-slate-600 dark:text-slate-300">Spesifikasi Komponen</span>
+                      <span class="text-xs font-semibold text-slate-600 dark:text-slate-300">Spesifikasi Komponen</span>
                       <button
                         type="button"
                         @click="addAccessorySpec(aIdx)"
-                        class="text-[9px] text-red-600 hover:text-red-700 font-semibold flex items-center gap-0.5 cursor-pointer"
+                        class="text-xs text-red-600 hover:text-red-700 font-semibold flex items-center gap-0.5 cursor-pointer"
                       >
-                        <Plus class="w-2.5 h-2.5" /> Baris
+                        <Plus class="w-3 h-3" /> Baris
                       </button>
                     </div>
                     <div
                       v-for="(spec, sIdx) in a.specs"
                       :key="sIdx"
-                      class="flex items-center gap-1"
+                      class="flex items-center gap-1.5"
                     >
                       <input
                         :value="spec.label"
                         @input="updateAccessorySpec(aIdx, sIdx, 'label', ($event.target as HTMLInputElement).value)"
                         type="text"
                         placeholder="Label"
-                        class="w-24 px-2 py-0.5 rounded bg-slate-50 border border-slate-200 text-[9px] text-slate-600 outline-hidden font-semibold dark:bg-slate-800/60 dark:border-slate-700 dark:text-slate-300"
+                        class="w-28 px-2 py-1 rounded bg-slate-50 border border-slate-200 text-xs text-slate-600 outline-hidden font-semibold dark:bg-slate-800/60 dark:border-slate-700 dark:text-slate-300"
                       />
                       <input
                         :value="spec.value"
                         @input="updateAccessorySpec(aIdx, sIdx, 'value', ($event.target as HTMLInputElement).value)"
                         type="text"
                         placeholder="Nilai"
-                        class="flex-1 px-2 py-0.5 rounded bg-slate-50 border border-slate-200 text-[9px] text-slate-800 outline-hidden dark:bg-slate-800/60 dark:border-slate-700 dark:text-slate-100"
+                        class="flex-1 px-2 py-1 rounded bg-slate-50 border border-slate-200 text-xs text-slate-800 outline-hidden dark:bg-slate-800/60 dark:border-slate-700 dark:text-slate-100"
                       />
                       <button
                         type="button"
@@ -1799,7 +1803,7 @@ onUnmounted(() => {
             >
               <div class="flex items-center gap-2.5">
                 <span class="w-6 h-6 rounded-lg bg-teal-50 text-teal-600 flex items-center justify-center font-semibold text-xs">10</span>
-                <span class="text-xs font-semibold" :class="isSectionHidden('video') ? 'text-slate-400 line-through' : 'text-slate-900 dark:text-white'">Video &amp; Panduan Pemasangan</span>
+                <span class="text-xs font-semibold" :class="isSectionHidden('video') ? 'text-slate-400 line-through' : 'text-slate-900 dark:text-white'">Video &amp; Pemasangan</span>
               </div>
               <div class="flex items-center gap-1.5 shrink-0">
                 <button
@@ -1807,13 +1811,13 @@ onUnmounted(() => {
                   @click.stop="toggleSectionHidden('video')"
                   class="p-1 rounded-lg transition cursor-pointer"
                   :class="isSectionHidden('video') ? 'text-amber-700 dark:text-amber-300 bg-amber-100 dark:bg-amber-950/60 hover:bg-amber-200 dark:hover:bg-amber-900/60' : 'text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-200/70 dark:hover:bg-slate-700'"
-                  :title="isSectionHidden('video') ? 'Tampilkan section di halaman' : 'Sembunyikan section dari halaman'"
+                  :title="isSectionHidden('video') ? 'Tampilkan section' : 'Sembunyikan section'"
                 >
                   <EyeOff v-if="isSectionHidden('video')" class="w-4 h-4 text-amber-700 dark:text-amber-300" />
                   <Eye v-else class="w-4 h-4 text-slate-400" />
                 </button>
-                <span v-if="isSectionHidden('video')" class="px-1.5 py-0.5 rounded text-[10px] font-semibold bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300">
-                  Hidden
+                <span v-if="isSectionHidden('video')" class="px-1.5 py-0.5 rounded text-xs font-semibold bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300">
+                  Tersembunyi
                 </span>
                 <ChevronDown class="w-4 h-4 text-slate-400 transition-transform" :class="{ 'rotate-180': openSections.video }" />
               </div>
@@ -1821,24 +1825,24 @@ onUnmounted(() => {
 
             <div v-show="openSections.video" class="p-4 border-t border-slate-100 dark:border-slate-800 space-y-3.5 bg-slate-50/40 dark:bg-slate-850/50">
               <div class="space-y-1">
-                <label class="block text-[11px] font-semibold text-slate-700 dark:text-slate-300">URL YouTube Video Tutorial</label>
+                <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300">URL Video YouTube</label>
                 <input
                   :value="getFields().video_url || activePreset.fields.video_url"
                   @input="updateSubField('video_url', ($event.target as HTMLInputElement).value)"
                   type="text"
                   placeholder="https://www.youtube.com/watch?v=..."
-                  class="w-full px-3 py-2 rounded-lg bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-slate-100 dark:placeholder-slate-500 text-[11px] font-mono outline-hidden shadow-2xs"
+                  class="w-full px-3 py-2 rounded-lg bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-slate-100 dark:placeholder-slate-500 text-xs font-mono outline-hidden shadow-2xs"
                 />
               </div>
 
               <!-- Installation steps -->
               <div class="space-y-2 pt-2 border-t border-slate-200/80 dark:border-slate-700/80">
                 <div class="flex items-center justify-between">
-                  <span class="text-[11px] font-semibold text-slate-700 dark:text-slate-300">Langkah Pemasangan ({{ steps.length }})</span>
+                  <span class="text-xs font-semibold text-slate-700 dark:text-slate-300">Langkah Pemasangan ({{ steps.length }})</span>
                   <button
                     type="button"
                     @click="addStep"
-                    class="text-[10px] text-red-600 hover:text-red-700 font-semibold flex items-center gap-0.5 cursor-pointer"
+                    class="text-xs text-red-600 hover:text-red-700 font-semibold flex items-center gap-0.5 cursor-pointer"
                   >
                     <Plus class="w-3 h-3" /> Tambah
                   </button>
@@ -1849,7 +1853,7 @@ onUnmounted(() => {
                     :key="stIdx"
                     class="flex items-start gap-2 p-2 bg-white dark:bg-slate-800/80 rounded-lg border border-slate-200 dark:border-slate-700 shadow-2xs"
                   >
-                    <span class="w-5 h-5 rounded-full bg-red-600 text-white font-semibold text-[10px] flex items-center justify-center shrink-0 mt-0.5">
+                    <span class="w-5 h-5 rounded-full bg-red-600 text-white font-semibold text-xs flex items-center justify-center shrink-0 mt-0.5">
                       {{ stIdx + 1 }}
                     </span>
                     <textarea
@@ -1857,7 +1861,7 @@ onUnmounted(() => {
                       @input="updateStep(stIdx, ($event.target as HTMLTextAreaElement).value)"
                       rows="2"
                       placeholder="Instruksi langkah..."
-                      class="flex-1 px-2.5 py-1.5 rounded-lg bg-slate-50 border border-slate-200 text-slate-800 text-[11px] outline-hidden leading-relaxed dark:bg-slate-800/60 dark:border-slate-700 dark:text-slate-100"
+                      class="flex-1 px-2.5 py-1.5 rounded-lg bg-slate-50 border border-slate-200 text-slate-800 text-xs outline-hidden leading-relaxed dark:bg-slate-800/60 dark:border-slate-700 dark:text-slate-100"
                     ></textarea>
                     <button
                       type="button"
@@ -1871,7 +1875,7 @@ onUnmounted(() => {
               </div>
 
               <div class="space-y-1 pt-2 border-t border-slate-200/80 dark:border-slate-700/80">
-                <label class="block text-[11px] font-semibold text-slate-700 dark:text-slate-300">Catatan Peringatan Instalasi</label>
+                <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300">Peringatan Instalasi</label>
                 <textarea
                   :value="getFields().installation_warning || activePreset.fields.installation_warning"
                   @input="updateSubField('installation_warning', ($event.target as HTMLTextAreaElement).value)"
@@ -1896,7 +1900,7 @@ onUnmounted(() => {
             >
               <div class="flex items-center gap-2.5">
                 <span class="w-6 h-6 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center font-semibold text-xs dark:bg-emerald-950/40">11</span>
-                <span class="text-xs font-semibold text-slate-900 dark:text-slate-100">Pengaturan SEO, Brosur &amp; WhatsApp</span>
+                <span class="text-xs font-semibold text-slate-900 dark:text-slate-100">SEO, Brosur &amp; WhatsApp</span>
               </div>
               <ChevronDown class="w-4 h-4 text-slate-400 transition-transform" :class="{ 'rotate-180': openSections.cta_seo }" />
             </button>
@@ -1905,15 +1909,14 @@ onUnmounted(() => {
               <!-- SEO Settings -->
               <div class="space-y-3 p-3 bg-white dark:bg-slate-800/80 rounded-lg border border-slate-200 dark:border-slate-700 shadow-2xs">
                 <div class="flex items-center justify-between">
-                  <span class="text-[11px] font-semibold text-blue-700 flex items-center gap-1.5 dark:text-blue-300">
+                  <span class="text-xs font-semibold text-blue-700 flex items-center gap-1.5 dark:text-blue-300">
                     <Sparkles class="w-3.5 h-3.5" />
-                    <span>Search Engine Optimization (SEO)</span>
+                    <span>SEO</span>
                   </span>
-                  <span class="text-[10px] text-slate-400 font-mono">Google &amp; Sosmed</span>
                 </div>
 
                 <div class="space-y-1">
-                  <label class="block text-[11px] font-semibold text-slate-700 dark:text-slate-300">SEO Meta Title</label>
+                  <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300">SEO Meta Title</label>
                   <input
                     :value="form.seo_title"
                     @input="updateField('seo_title', ($event.target as HTMLInputElement).value)"
@@ -1924,7 +1927,7 @@ onUnmounted(() => {
                 </div>
 
                 <div class="space-y-1">
-                  <label class="block text-[11px] font-semibold text-slate-700 dark:text-slate-300">SEO Meta Description</label>
+                  <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300">SEO Meta Description</label>
                   <textarea
                     :value="form.meta_description"
                     @input="updateField('meta_description', ($event.target as HTMLTextAreaElement).value)"
@@ -1935,19 +1938,19 @@ onUnmounted(() => {
                 </div>
 
                 <div class="space-y-1">
-                  <label class="block text-[11px] font-semibold text-slate-700 dark:text-slate-300">OG / Social Share Image</label>
+                  <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300">OG Image</label>
                   <div class="flex items-center gap-2">
                     <input
                       :value="form.og_image || form.hero_image || activePreset.hero_image"
                       @input="updateField('og_image', ($event.target as HTMLInputElement).value)"
                       type="text"
                       placeholder="/assets/img/produk/share-image.webp"
-                      class="flex-1 px-3 py-2 rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-slate-100 dark:placeholder-slate-500 text-[11px] font-mono outline-hidden shadow-2xs focus:bg-white"
+                      class="flex-1 px-3 py-2 rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-slate-100 dark:placeholder-slate-500 text-xs font-mono outline-hidden shadow-2xs focus:bg-white"
                     />
                     <button
                       type="button"
                       @click="openMedia('og_image')"
-                      class="px-3 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold cursor-pointer shrink-0 shadow-2xs text-[11px] dark:bg-slate-800 dark:hover:bg-slate-700 dark:text-slate-300"
+                      class="px-3 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold cursor-pointer shrink-0 shadow-2xs text-xs dark:bg-slate-800 dark:hover:bg-slate-700 dark:text-slate-300"
                     >
                       Pilih File
                     </button>
@@ -1957,13 +1960,13 @@ onUnmounted(() => {
 
               <!-- WhatsApp & CTA -->
               <div class="space-y-3 p-3 bg-white dark:bg-slate-800/80 rounded-lg border border-slate-200 dark:border-slate-700 shadow-2xs">
-                <span class="text-[11px] font-semibold text-emerald-700 flex items-center gap-1.5 dark:text-emerald-300">
+                <span class="text-xs font-semibold text-emerald-700 flex items-center gap-1.5 dark:text-emerald-300">
                   <MessageCircle class="w-3.5 h-3.5" />
-                  <span>Kontak WhatsApp &amp; Brosur</span>
+                  <span>WhatsApp &amp; Brosur</span>
                 </span>
 
                 <div class="space-y-1">
-                  <label class="block text-[11px] font-semibold text-slate-700 dark:text-slate-300">Nomor WhatsApp Konsultasi</label>
+                  <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300">Nomor WhatsApp</label>
                   <input
                     :value="form.whatsapp_number || activePreset.whatsapp_number"
                     @input="updateField('whatsapp_number', ($event.target as HTMLInputElement).value)"
@@ -1974,7 +1977,7 @@ onUnmounted(() => {
                 </div>
 
                 <div class="space-y-1">
-                  <label class="block text-[11px] font-semibold text-slate-700 dark:text-slate-300">Pesan Default WhatsApp</label>
+                  <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300">Pesan WhatsApp</label>
                   <input
                     :value="form.whatsapp_message || activePreset.whatsapp_message"
                     @input="updateField('whatsapp_message', ($event.target as HTMLInputElement).value)"
@@ -1985,19 +1988,19 @@ onUnmounted(() => {
                 </div>
 
                 <div class="space-y-1">
-                  <label class="block text-[11px] font-semibold text-slate-700 dark:text-slate-300">Tautan Brosur PDF</label>
+                  <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300">Brosur PDF</label>
                   <div class="flex items-center gap-2">
                     <input
                       :value="form.brochure_pdf || activePreset.brochure_pdf"
                       @input="updateField('brochure_pdf', ($event.target as HTMLInputElement).value)"
                       type="text"
                       placeholder="/assets/pdf/katalog-ecoclip.pdf"
-                      class="flex-1 px-3 py-2 rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-slate-100 dark:placeholder-slate-500 text-[11px] font-mono outline-hidden shadow-2xs focus:bg-white"
+                      class="flex-1 px-3 py-2 rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-slate-100 dark:placeholder-slate-500 text-xs font-mono outline-hidden shadow-2xs focus:bg-white"
                     />
                     <button
                       type="button"
                       @click="openMedia('brochure_pdf')"
-                      class="px-3 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold cursor-pointer shrink-0 shadow-2xs text-[11px] dark:bg-slate-800 dark:hover:bg-slate-700 dark:text-slate-300"
+                      class="px-3 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold cursor-pointer shrink-0 shadow-2xs text-xs dark:bg-slate-800 dark:hover:bg-slate-700 dark:text-slate-300"
                     >
                       Pilih File
                     </button>
@@ -2007,13 +2010,13 @@ onUnmounted(() => {
 
               <!-- Pre-Footer Banner Settings -->
               <div class="space-y-3 p-3 bg-white dark:bg-slate-800/80 rounded-lg border border-slate-200 dark:border-slate-700 shadow-2xs">
-                <span class="text-[11px] font-semibold text-slate-700 flex items-center gap-1.5 dark:text-slate-300">
+                <span class="text-xs font-semibold text-slate-700 flex items-center gap-1.5 dark:text-slate-300">
                   <Layers class="w-3.5 h-3.5 text-red-600" />
                   <span>Banner Pre-Footer</span>
                 </span>
 
                 <div class="space-y-1">
-                  <label class="block text-[11px] font-semibold text-slate-700 dark:text-slate-300">Tagline Pre-Footer</label>
+                  <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300">Tagline Pre-Footer</label>
                   <input
                     :value="getFields().prefooter_tagline || activePreset.fields.prefooter_tagline"
                     @input="updateSubField('prefooter_tagline', ($event.target as HTMLInputElement).value)"
@@ -2024,7 +2027,7 @@ onUnmounted(() => {
                 </div>
 
                 <div class="space-y-1">
-                  <label class="block text-[11px] font-semibold text-slate-700 dark:text-slate-300">Heading Pre-Footer</label>
+                  <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300">Heading Pre-Footer</label>
                   <input
                     :value="getFields().prefooter_heading || activePreset.fields.prefooter_heading"
                     @input="updateSubField('prefooter_heading', ($event.target as HTMLInputElement).value)"
@@ -2043,22 +2046,22 @@ onUnmounted(() => {
       <main class="flex-1 bg-slate-100 overflow-hidden flex flex-col items-center relative dark:bg-slate-800">
         <!-- Preview Status Bar -->
         <div class="w-full px-4 py-2 bg-white border-b border-slate-200/90 flex items-center justify-between shrink-0 z-10 shadow-2xs dark:bg-slate-900 dark:border-slate-700/80">
-          <div class="flex items-center gap-2 text-[11px]">
+          <div class="flex items-center gap-2 text-xs">
             <span
               class="w-2 h-2 rounded-full"
               :class="isPreviewReady ? 'bg-emerald-500' : 'bg-amber-500 animate-pulse'"
             ></span>
             <span class="font-semibold text-slate-700 dark:text-slate-300">
-              {{ isPreviewReady ? 'Live Preview — Komponen Frontend Asli' : 'Menghubungkan ke preview...' }}
+              {{ isPreviewReady ? 'Live Preview' : 'Memuat preview...' }}
             </span>
             <span class="text-slate-300">|</span>
-            <span class="text-slate-500 font-mono text-[10px] dark:text-slate-400">
-              {{ deviceMode === 'desktop' ? 'Desktop (100%)' : deviceMode === 'tablet' ? 'Tablet (768px)' : 'Mobile (390px)' }}
+            <span class="text-slate-500 font-mono text-xs dark:text-slate-400">
+              {{ deviceMode === 'desktop' ? 'Desktop' : deviceMode === 'tablet' ? 'Tablet (768px)' : 'Mobile (390px)' }}
             </span>
             <span class="text-slate-300">|</span>
-            <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-blue-50 text-blue-700 font-semibold text-[10px] border border-blue-200/80 dark:bg-blue-950/40 dark:border-blue-900/60 dark:text-blue-300">
+            <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-blue-50 text-blue-700 font-semibold text-xs border border-blue-200/80 dark:bg-blue-950/40 dark:border-blue-900/60 dark:text-blue-300">
               <span class="w-1.5 h-1.5 rounded-full bg-blue-600"></span>
-              Elementor Canvas: Klik section untuk edit
+              Klik section untuk edit
             </span>
           </div>
           <div class="flex items-center gap-2">
@@ -2066,11 +2069,11 @@ onUnmounted(() => {
               v-if="form.slug"
               :href="publicPreviewUrl"
               target="_blank"
-              class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-[10px] font-semibold text-slate-600 hover:text-slate-900 bg-slate-100 hover:bg-slate-200 border border-slate-200/80 transition dark:bg-slate-800 dark:hover:bg-slate-700 dark:border-slate-700/80 dark:text-slate-300 dark:hover:text-white"
+              class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 bg-slate-100 hover:bg-slate-200 border border-slate-200/80 transition dark:bg-slate-800 dark:hover:bg-slate-700 dark:border-slate-700/80 dark:text-slate-300 dark:hover:text-white"
               title="Buka halaman frontend di tab baru"
             >
               <ExternalLink class="w-3 h-3" />
-              <span>Buka di Tab Baru</span>
+              <span>Tab Baru</span>
             </a>
           </div>
         </div>
@@ -2092,18 +2095,18 @@ onUnmounted(() => {
             <!-- Mock Browser Chrome (Desktop only) -->
             <div
               v-if="deviceMode === 'desktop'"
-              class="h-8 bg-slate-100 border-b border-slate-200/90 px-3 flex items-center justify-between text-[11px] text-slate-500 shrink-0 select-none dark:bg-slate-800 dark:border-slate-700/80 dark:text-slate-400"
+              class="h-8 bg-slate-100 border-b border-slate-200/90 px-3 flex items-center justify-between text-xs text-slate-500 shrink-0 select-none dark:bg-slate-800 dark:border-slate-700/80 dark:text-slate-400"
             >
               <div class="flex items-center gap-1.5">
                 <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
                 <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
                 <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
               </div>
-              <div class="px-4 py-0.5 rounded-md bg-white border border-slate-200 font-mono text-[10px] text-slate-600 flex items-center gap-1.5 shadow-2xs max-w-md truncate dark:bg-slate-900 dark:border-slate-700/80 dark:text-slate-300">
+              <div class="px-4 py-0.5 rounded-md bg-white border border-slate-200 font-mono text-xs text-slate-600 flex items-center gap-1.5 shadow-2xs max-w-md truncate dark:bg-slate-900 dark:border-slate-700/80 dark:text-slate-300">
                 <span class="text-slate-400">https://</span>
                 <span class="text-slate-800 font-medium dark:text-slate-100">kencana.id/produk/{{ form.slug || 'detail-produk-ecoclip' }}</span>
               </div>
-              <span class="text-[9px] font-semibold text-slate-400 uppercase tracking-wider">Frontend Nuxt 3</span>
+              <span class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Preview</span>
             </div>
 
             <!-- Tablet Bezel Top Notch (Tablet only) -->

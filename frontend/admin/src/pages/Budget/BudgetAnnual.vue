@@ -312,7 +312,7 @@ function formatCompact(val: number | null | undefined): string {
       title="Budget Tahunan Marketing"
       subtitle="Plafon anggaran kerja per program dan alokasi rencana 12 bulan"
       :totalCount="annualBudgets.length"
-      totalLabel="Program Terdaftar"
+      totalLabel="Program"
     >
       <template #actions>
         <button
@@ -354,9 +354,9 @@ function formatCompact(val: number | null | undefined): string {
           <CircleDollarSign class="w-6 h-6" />
         </div>
         <div>
-          <div class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Total Usulan (Plan) {{ selectedYear }}</div>
+          <div class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Usulan {{ selectedYear }}</div>
           <div class="text-2xl font-semibold text-slate-900 dark:text-white mt-0.5">{{ formatCompact(totalPlan) }}</div>
-          <div class="text-[11px] text-slate-500 mt-1 dark:text-slate-400">{{ formatCurrency(totalPlan) }}</div>
+          <div class="text-xs text-slate-500 mt-1 dark:text-slate-400">{{ formatCurrency(totalPlan) }}</div>
         </div>
       </div>
 
@@ -365,9 +365,9 @@ function formatCompact(val: number | null | undefined): string {
           <Wallet class="w-6 h-6" />
         </div>
         <div>
-          <div class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Total Disetujui (Approved) {{ selectedYear }}</div>
+          <div class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Disetujui {{ selectedYear }}</div>
           <div class="text-2xl font-semibold text-red-600 dark:text-red-400 mt-0.5">{{ formatCompact(totalApproved) }}</div>
-          <div class="text-[11px] text-slate-500 mt-1 dark:text-slate-400">{{ formatCurrency(totalApproved) }}</div>
+          <div class="text-xs text-slate-500 mt-1 dark:text-slate-400">{{ formatCurrency(totalApproved) }}</div>
         </div>
       </div>
 
@@ -376,9 +376,9 @@ function formatCompact(val: number | null | undefined): string {
           <CheckCircle2 class="w-6 h-6" />
         </div>
         <div>
-          <div class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Program Kerja Terdaftar</div>
+          <div class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Program Terdaftar</div>
           <div class="text-2xl font-semibold text-slate-900 dark:text-white mt-0.5">{{ annualBudgets.length }} <span class="text-xs font-normal text-slate-400">Program</span></div>
-          <div class="text-[11px] text-slate-500 mt-1 dark:text-slate-400">Tahun anggaran {{ selectedYear }}</div>
+          <div class="text-xs text-slate-500 mt-1 dark:text-slate-400">Tahun {{ selectedYear }}</div>
         </div>
       </div>
     </div>
@@ -400,14 +400,12 @@ function formatCompact(val: number | null | undefined): string {
 
       <!-- Secondary Filters -->
       <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-slate-100 dark:border-slate-800 text-xs">
-        <span class="text-slate-400 font-semibold text-[11px] uppercase tracking-wider mr-1">Filter:</span>
-
         <!-- Year filter -->
         <select
           v-model="selectedYear"
           class="px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 font-medium outline-hidden focus:border-red-500"
         >
-          <option v-for="y in yearOptions" :key="y" :value="y">Tahun Anggaran {{ y }}</option>
+          <option v-for="y in yearOptions" :key="y" :value="y">Tahun {{ y }}</option>
         </select>
 
         <!-- Category filter -->
@@ -416,9 +414,9 @@ function formatCompact(val: number | null | undefined): string {
           class="px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 font-medium outline-hidden focus:border-red-500"
         >
           <option value="">Semua Divisi</option>
-          <option value="ATL">ATL (Above The Line)</option>
-          <option value="BTL">BTL (Below The Line)</option>
-          <option value="OTH">OTH (Others)</option>
+          <option value="ATL">ATL</option>
+          <option value="BTL">BTL</option>
+          <option value="OTH">OTH</option>
         </select>
       </div>
     </div>
@@ -430,10 +428,7 @@ function formatCompact(val: number | null | undefined): string {
           <div class="w-8 h-8 rounded-lg bg-red-50 dark:bg-red-950/40 text-red-600 flex items-center justify-center">
             <CircleDollarSign class="w-4 h-4" />
           </div>
-          <div>
-            <h3 class="font-semibold text-sm text-slate-900 dark:text-white">Daftar Pagu Anggaran Kerja</h3>
-            <p class="text-xs text-slate-500 dark:text-slate-400">Alokasi anggaran tahunan per divisi dan program kerja</p>
-          </div>
+          <h3 class="font-semibold text-sm text-slate-900 dark:text-white">Pagu Anggaran</h3>
         </div>
       </div>
 
@@ -441,12 +436,12 @@ function formatCompact(val: number | null | undefined): string {
         <table class="w-full text-left border-collapse text-sm">
           <thead>
             <tr class="bg-slate-50 dark:bg-slate-800/60 text-slate-600 dark:text-slate-400 text-xs uppercase font-semibold border-b border-slate-200 dark:border-slate-800">
-              <th class="py-3 px-4">Budget ID</th>
-              <th class="py-3 px-4">Divisi & Sub Divisi</th>
-              <th class="py-3 px-4">Program Kerja</th>
+              <th class="py-3 px-4">ID</th>
+              <th class="py-3 px-4">Divisi</th>
+              <th class="py-3 px-4">Program</th>
               <th class="py-3 px-4">PIC</th>
-              <th class="py-3 px-4 text-right">Rencana (Plan)</th>
-              <th class="py-3 px-4 text-right">Disetujui (Approved)</th>
+              <th class="py-3 px-4 text-right">Rencana</th>
+              <th class="py-3 px-4 text-right">Disetujui</th>
               <th class="py-3 px-4 text-center">Distribusi</th>
               <th class="py-3 px-4 text-right">Aksi</th>
             </tr>
@@ -478,13 +473,13 @@ function formatCompact(val: number | null | undefined): string {
               <td class="py-3 px-4 text-center">
                 <span
                   :class="[
-                    'text-[11px] font-semibold px-2 py-0.5 rounded-full',
+                    'text-xs font-semibold px-2 py-0.5 rounded-full',
                     b.distribution_type === 'flat'
                       ? 'bg-blue-100 text-blue-800 dark:bg-blue-950/50 dark:text-blue-300'
                       : 'bg-violet-100 text-violet-800 dark:bg-violet-950/50 dark:text-violet-300'
                   ]"
                 >
-                  {{ b.distribution_type === 'flat' ? 'Merata (12 Bln)' : 'Manual' }}
+                  {{ b.distribution_type === 'flat' ? 'Merata' : 'Manual' }}
                 </span>
               </td>
               <td class="py-3 px-4 text-right">
@@ -515,7 +510,7 @@ function formatCompact(val: number | null | undefined): string {
             </tr>
             <tr v-if="!filteredBudgets.length">
               <td colspan="8" class="py-8 text-center text-slate-400 text-sm">
-                Tidak ada data budget tahunan pada tahun {{ selectedYear }}.
+                Belum ada data tahun {{ selectedYear }}.
               </td>
             </tr>
           </tbody>
@@ -528,7 +523,7 @@ function formatCompact(val: number | null | undefined): string {
       <div class="bg-white dark:bg-slate-900 rounded-lg border border-slate-200 dark:border-slate-800 shadow-xl max-w-2xl w-full p-6 space-y-4 my-8 max-h-[90vh] overflow-y-auto">
         <div class="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-slate-800">
           <h3 class="text-base font-semibold text-slate-900 dark:text-white">
-            {{ editingBudget ? 'Edit Budget Tahunan' : 'Tambah Budget Tahunan Baru' }}
+            {{ editingBudget ? 'Edit Budget' : 'Tambah Budget' }}
           </h3>
           <button @click="showModal = false" class="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">
             <X class="w-5 h-5" />
@@ -538,7 +533,7 @@ function formatCompact(val: number | null | undefined): string {
         <form @submit.prevent="saveBudget" class="space-y-4">
           <div class="grid grid-cols-2 gap-3">
             <div>
-              <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Tahun Anggaran *</label>
+              <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Tahun *</label>
               <input
                 v-model.number="form.year"
                 type="number"
@@ -547,14 +542,14 @@ function formatCompact(val: number | null | undefined): string {
               />
             </div>
             <div>
-              <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Program Kerja *</label>
+              <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Program *</label>
               <select
                 v-model.number="form.program_id"
                 required
                 :disabled="Boolean(editingBudget)"
                 class="w-full px-3 py-1.5 text-xs rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-1 focus:ring-[#C8102E] disabled:opacity-60"
               >
-                <option value="0" disabled>Pilih Program Kerja</option>
+                <option value="0" disabled>Pilih Program</option>
                 <option v-for="p in programs" :key="p.id" :value="p.id">
                   [{{ p.program_id }}] {{ p.name }}
                 </option>
@@ -564,7 +559,7 @@ function formatCompact(val: number | null | undefined): string {
 
           <div class="grid grid-cols-2 gap-3">
             <div>
-              <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Budget Plan (Usulan) Rp</label>
+              <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Rencana (Rp)</label>
               <input
                 v-model.number="form.budget_plan"
                 type="number"
@@ -574,7 +569,7 @@ function formatCompact(val: number | null | undefined): string {
               />
             </div>
             <div>
-              <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Budget Approved (Disetujui) Rp *</label>
+              <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Disetujui (Rp) *</label>
               <input
                 v-model.number="form.budget_approved"
                 type="number"
@@ -587,7 +582,7 @@ function formatCompact(val: number | null | undefined): string {
 
           <!-- Distribution Type Switcher -->
           <div class="space-y-2">
-            <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300">Metode Distribusi 12 Bulan *</label>
+            <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300">Distribusi Bulanan *</label>
             <div class="grid grid-cols-2 gap-3">
               <label
                 :class="[
@@ -604,7 +599,7 @@ function formatCompact(val: number | null | undefined): string {
                   @change="onDistributionTypeChange"
                   class="text-red-600 focus:ring-red-500 text-slate-800 dark:text-slate-100"
                 />
-                <span class="text-xs">Distribusi Rata (Bagi 12)</span>
+                <span class="text-xs">Merata (12 Bln)</span>
               </label>
 
               <label
@@ -621,7 +616,7 @@ function formatCompact(val: number | null | undefined): string {
                   value="manual"
                   class="text-red-600 focus:ring-red-500 text-slate-800 dark:text-slate-100"
                 />
-                <span class="text-xs">Distribusi Manual per Bulan</span>
+                <span class="text-xs">Manual per Bulan</span>
               </label>
             </div>
           </div>
@@ -629,14 +624,14 @@ function formatCompact(val: number | null | undefined): string {
           <!-- Monthly Inputs Grid -->
           <div class="space-y-2 pt-2 border-t border-slate-200 dark:border-slate-800">
             <div class="flex items-center justify-between">
-              <span class="text-xs font-semibold text-slate-800 dark:text-slate-200">Rencana Alokasi Bulanan (Jan - Des)</span>
+              <span class="text-xs font-semibold text-slate-800 dark:text-slate-200">Alokasi Bulanan</span>
               <div class="text-xs">
-                <span class="text-slate-500 dark:text-slate-400">Total Distribusi: </span>
+                <span class="text-slate-500 dark:text-slate-400">Total: </span>
                 <span class="font-semibold text-slate-900 dark:text-white">{{ formatCurrency(manualMonthsSum) }}</span>
                 <span
                   v-if="form.distribution_type === 'manual'"
                   :class="[
-                    'ml-2 font-semibold px-2 py-0.5 rounded text-[11px]',
+                    'ml-2 font-semibold px-2 py-0.5 rounded text-xs',
                     Math.abs(manualDiff) <= 1
                       ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/50 dark:text-emerald-300'
                       : 'bg-rose-100 text-rose-800 dark:bg-rose-950/50 dark:text-rose-300'
@@ -649,7 +644,7 @@ function formatCompact(val: number | null | undefined): string {
 
             <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
               <div v-for="(mName, idx) in monthNames" :key="idx" class="space-y-1">
-                <label class="block text-[11px] font-semibold text-slate-600 dark:text-slate-400">{{ mName }}</label>
+                <label class="block text-xs font-semibold text-slate-600 dark:text-slate-400">{{ mName }}</label>
                 <input
                   v-model.number="form[`plan_m${String(idx + 1).padStart(2, '0')}` as keyof typeof form]"
                   type="number"
@@ -669,7 +664,7 @@ function formatCompact(val: number | null | undefined): string {
             <textarea
               v-model="form.notes"
               rows="2"
-              placeholder="Catatan tambahan alokasi budget..."
+              placeholder="Catatan..."
               class="w-full px-3 py-2 text-sm rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-2 focus:ring-red-500"
             ></textarea>
           </div>
@@ -687,7 +682,7 @@ function formatCompact(val: number | null | undefined): string {
               :disabled="actionLoading"
               class="px-4 py-2 text-sm font-semibold rounded-lg bg-red-600 hover:bg-red-700 text-white transition-colors disabled:opacity-50"
             >
-              {{ actionLoading ? 'Menyimpan...' : 'Simpan Budget' }}
+              {{ actionLoading ? 'Menyimpan...' : 'Simpan' }}
             </button>
           </div>
         </form>
@@ -699,7 +694,7 @@ function formatCompact(val: number | null | undefined): string {
       <div class="bg-white dark:bg-slate-900 rounded-lg border border-slate-200 dark:border-slate-800 shadow-xl max-w-xl w-full p-6 space-y-4">
         <div class="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-slate-800">
           <div>
-            <h3 class="text-sm font-semibold text-slate-900 dark:text-white">Rincian Rencana Bulanan</h3>
+            <h3 class="text-sm font-semibold text-slate-900 dark:text-white">Alokasi Bulanan</h3>
             <p class="text-xs text-slate-500 font-mono dark:text-slate-400">{{ detailBudget.budget_id }} - {{ detailBudget.program?.name }}</p>
           </div>
           <button @click="showDetailModal = false" class="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">
@@ -709,9 +704,9 @@ function formatCompact(val: number | null | undefined): string {
 
         <div class="grid grid-cols-2 gap-3 text-xs p-3 bg-slate-50 dark:bg-slate-800/60 rounded-lg">
           <div><span class="text-slate-500 dark:text-slate-400">Tahun:</span> <strong class="text-slate-900 dark:text-white">{{ detailBudget.year }}</strong></div>
-          <div><span class="text-slate-500 dark:text-slate-400">Tipe:</span> <strong class="text-slate-900 dark:text-white">{{ detailBudget.distribution_type === 'flat' ? 'Merata (12 Bln)' : 'Manual' }}</strong></div>
-          <div><span class="text-slate-500 dark:text-slate-400">Budget Plan:</span> <strong class="text-slate-900 dark:text-white">{{ formatCurrency(detailBudget.budget_plan) }}</strong></div>
-          <div><span class="text-slate-500 dark:text-slate-400">Budget Approved:</span> <strong class="text-red-600 dark:text-red-400">{{ formatCurrency(detailBudget.budget_approved) }}</strong></div>
+          <div><span class="text-slate-500 dark:text-slate-400">Tipe:</span> <strong class="text-slate-900 dark:text-white">{{ detailBudget.distribution_type === 'flat' ? 'Merata' : 'Manual' }}</strong></div>
+          <div><span class="text-slate-500 dark:text-slate-400">Rencana:</span> <strong class="text-slate-900 dark:text-white">{{ formatCurrency(detailBudget.budget_plan) }}</strong></div>
+          <div><span class="text-slate-500 dark:text-slate-400">Disetujui:</span> <strong class="text-red-600 dark:text-red-400">{{ formatCurrency(detailBudget.budget_approved) }}</strong></div>
         </div>
 
         <!-- 12 Months breakdown table -->
@@ -720,7 +715,7 @@ function formatCompact(val: number | null | undefined): string {
             <thead class="bg-slate-50 dark:bg-slate-800 font-semibold text-slate-600 dark:text-slate-400 border-b border-slate-200 dark:border-slate-700">
               <tr>
                 <th class="py-2 px-3">Bulan</th>
-                <th class="py-2 px-3 text-right">Rencana Alokasi</th>
+                <th class="py-2 px-3 text-right">Alokasi</th>
               </tr>
             </thead>
             <tbody class="divide-y divide-slate-100 dark:divide-slate-800">

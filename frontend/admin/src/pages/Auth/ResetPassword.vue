@@ -113,12 +113,12 @@ function goToLogin() {
         </h1>
 
         <p class="text-base sm:text-lg text-slate-600 font-normal leading-relaxed max-w-lg mb-8">
-          Perbarui kata sandi Anda dengan kombinasi yang aman untuk melindungi data operasional dan aset internal PT Kencana Maju Bersama.
+          Perbarui kata sandi untuk menjaga keamanan akses portal internal PT Kencana Maju Bersama.
         </p>
 
         <div class="pt-6 border-t border-slate-300/70 max-w-lg">
           <p class="text-xs text-slate-500 leading-normal">
-            Sistem Informasi Manajemen Internal &bull; Akses terenkripsi dan terlindungi otentikasi resmi.
+            Sistem Manajemen Internal &bull; Akses terenkripsi.
           </p>
         </div>
 
@@ -141,9 +141,6 @@ function goToLogin() {
             <h2 class="text-xl sm:text-2xl font-semibold text-slate-900 tracking-tight">
               Atur Ulang Kata Sandi
             </h2>
-            <p class="text-xs sm:text-sm text-slate-500 mt-1 sm:mt-1.5 font-normal">
-              Buat kata sandi baru untuk akun admin Anda
-            </p>
           </header>
 
           <!-- SUCCESS STATE -->
@@ -157,7 +154,7 @@ function goToLogin() {
                 Kata Sandi Diperbarui
               </h3>
               <p class="text-xs sm:text-sm text-slate-600 leading-relaxed max-w-sm mx-auto">
-                Kata sandi baru Anda berhasil disimpan. Silakan masuk kembali menggunakan kredensial baru Anda.
+                Kata sandi baru tersimpan. Silakan masuk kembali.
               </p>
             </div>
 
@@ -184,7 +181,7 @@ function goToLogin() {
                 Tautan Tidak Valid
               </h3>
               <p class="text-xs sm:text-sm text-slate-600 leading-relaxed max-w-sm mx-auto">
-                Tautan pengaturan ulang kata sandi tidak lengkap atau telah kedaluwarsa. Silakan ajukan permohonan baru melalui halaman login.
+                Tautan tidak lengkap atau kedaluwarsa. Ajukan ulang dari halaman login.
               </p>
             </div>
 
@@ -195,7 +192,7 @@ function goToLogin() {
                 class="w-full h-11 sm:h-12 bg-[#C8102E] hover:bg-[#C90510] text-white text-sm sm:text-base font-semibold rounded-lg flex items-center justify-center gap-2 transition-colors cursor-pointer"
               >
                 <ArrowLeft class="w-4 h-4" />
-                <span>Kembali ke Halaman Login</span>
+                <span>Kembali ke Login</span>
               </button>
             </div>
           </div>
@@ -215,7 +212,7 @@ function goToLogin() {
               <!-- Target Email (Read Only) -->
               <div class="space-y-1.5 w-full min-w-0">
                 <label for="email" class="block text-xs sm:text-sm font-semibold text-slate-700">
-                  Alamat Email
+                  Email
                 </label>
                 <div class="relative rounded-lg w-full min-w-0">
                   <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
@@ -265,7 +262,7 @@ function goToLogin() {
               <!-- Password Confirmation Field -->
               <div class="space-y-1.5 w-full min-w-0">
                 <label for="confirm-password" class="block text-xs sm:text-sm font-semibold text-slate-700">
-                  Konfirmasi Kata Sandi Baru
+                  Konfirmasi Kata Sandi
                 </label>
                 <div class="relative rounded-lg w-full min-w-0">
                   <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
@@ -302,7 +299,7 @@ function goToLogin() {
                   type="submit"
                 >
                   <Loader2 v-if="isSubmitting" class="w-4 h-4 sm:w-5 sm:h-5 animate-spin" />
-                  <span v-if="!isSubmitting">Simpan Kata Sandi Baru</span>
+                  <span v-if="!isSubmitting">Simpan Kata Sandi</span>
                   <span v-else>Menyimpan...</span>
                   <ArrowRight v-if="!isSubmitting" class="w-4 h-4 sm:w-5 sm:h-5" />
                 </button>
@@ -316,7 +313,7 @@ function goToLogin() {
                   class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 transition-colors focus:outline-none cursor-pointer"
                 >
                   <ArrowLeft class="w-3.5 h-3.5 sm:w-4 sm:h-4" />
-                  <span>Kembali ke Halaman Login</span>
+                  <span>Kembali ke Login</span>
                 </button>
               </div>
 

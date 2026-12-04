@@ -47,7 +47,7 @@ const {
       >
         <div class="space-y-3">
           <div>
-            <h5 class="text-[13px] font-semibold text-[#1d2327] dark:text-slate-100 mb-2">Columns</h5>
+            <h5 class="text-[13px] font-semibold text-[#1d2327] dark:text-slate-100 mb-2">Kolom</h5>
             <div class="flex flex-wrap items-center gap-x-6 gap-y-2 text-[13px] text-[#2c3338] dark:text-slate-100">
               <label class="inline-flex items-center gap-1.5 cursor-pointer">
                 <input
@@ -55,7 +55,7 @@ const {
                   v-model="columns.description"
                   class="rounded-xs border-[#8c8f94] text-[#2271b1] focus:ring-0 w-4 h-4 cursor-pointer bg-white dark:bg-slate-800 dark:border-slate-700 text-slate-800 dark:text-slate-100"
                 />
-                Description
+                Deskripsi
               </label>
               <label class="inline-flex items-center gap-1.5 cursor-pointer">
                 <input
@@ -63,7 +63,7 @@ const {
                   v-model="columns.seoScore"
                   class="rounded-xs border-[#8c8f94] text-[#2271b1] focus:ring-0 w-4 h-4 cursor-pointer bg-white dark:bg-slate-800 dark:border-slate-700 text-slate-800 dark:text-slate-100"
                 />
-                SEO score
+                Skor SEO
               </label>
               <label class="inline-flex items-center gap-1.5 cursor-pointer">
                 <input
@@ -71,7 +71,7 @@ const {
                   v-model="columns.readabilityScore"
                   class="rounded-xs border-[#8c8f94] text-[#2271b1] focus:ring-0 w-4 h-4 cursor-pointer bg-white dark:bg-slate-800 dark:border-slate-700 text-slate-800 dark:text-slate-100"
                 />
-                Readability score
+                Keterbacaan
               </label>
               <label class="inline-flex items-center gap-1.5 cursor-pointer">
                 <input
@@ -87,7 +87,7 @@ const {
                   v-model="columns.count"
                   class="rounded-xs border-[#8c8f94] text-[#2271b1] focus:ring-0 w-4 h-4 cursor-pointer bg-white dark:bg-slate-800 dark:border-slate-700 text-slate-800 dark:text-slate-100"
                 />
-                Count
+                Jumlah
               </label>
               <label class="inline-flex items-center gap-1.5 cursor-pointer">
                 <input
@@ -95,15 +95,15 @@ const {
                   v-model="columns.cornerstone"
                   class="rounded-xs border-[#8c8f94] text-[#2271b1] focus:ring-0 w-4 h-4 cursor-pointer bg-white dark:bg-slate-800 dark:border-slate-700 text-slate-800 dark:text-slate-100"
                 />
-                Cornerstone content
+                Cornerstone
               </label>
             </div>
           </div>
 
           <div>
-            <h5 class="text-[13px] font-semibold text-[#1d2327] dark:text-slate-100 mb-2">Pagination</h5>
+            <h5 class="text-[13px] font-semibold text-[#1d2327] dark:text-slate-100 mb-2">Paginasi</h5>
             <div class="flex items-center gap-2 text-[13px] text-[#2c3338] dark:text-slate-100">
-              <span>Number of items per page:</span>
+              <span>Item per halaman:</span>
               <input
                 type="number"
                 v-model.number="perPage"
@@ -120,7 +120,7 @@ const {
               @click="screenOptionsOpen = false"
               class="bg-[#2271b1] hover:bg-[#135e96] text-white text-[13px] font-medium px-3.5 py-1 rounded-[3px] shadow-xs cursor-pointer"
             >
-              Apply
+              Terapkan
             </button>
           </div>
         </div>
@@ -133,28 +133,29 @@ const {
           @click="screenOptionsOpen = !screenOptionsOpen"
           class="bg-white dark:bg-slate-900 hover:bg-gray-50 dark:hover:bg-slate-800 border border-t-0 border-[#c3c4c7] dark:border-slate-800 px-3 py-1 text-[13px] text-[#50575e] dark:text-slate-300 shadow-xs flex items-center gap-1 cursor-pointer rounded-b-[3px]"
         >
-          Screen Options
-          <span class="text-[9px]">{{ screenOptionsOpen ? '▲' : '▼' }}</span>
+          Opsi Layar
+          <span class="text-xs leading-none">{{ screenOptionsOpen ? '▲' : '▼' }}</span>
         </button>
       </div>
     </div>
 
     <!-- Title & Search Bar -->
     <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pt-1">
-      <h1 class="text-[23px] font-normal text-[#1d2327] dark:text-white">Tags</h1>
+      <h1 class="text-[23px] font-normal text-[#1d2327] dark:text-white">Tag</h1>
 
       <!-- Search Tags -->
       <div class="flex items-center gap-1.5 self-end sm:self-auto">
         <input
           type="text"
           v-model="searchQuery"
+          placeholder="Cari tag..."
           class="border border-[#8c8f94] dark:border-slate-700 rounded-[3px] px-2 py-1 text-[13px] bg-white dark:bg-slate-800 text-[#2c3338] dark:text-slate-100 h-[30px] w-48 sm:w-56 outline-none focus:border-[#2271b1] dark:focus:border-blue-500"
         />
         <button
           type="button"
           class="bg-[#f6f7f7] dark:bg-slate-800 hover:bg-[#f0f0f1] dark:hover:bg-slate-750 text-[#2271b1] dark:text-blue-400 border border-[#2271b1] dark:border-blue-500 px-3 py-1 text-[13px] rounded-[3px] h-[30px] font-normal cursor-pointer whitespace-nowrap"
         >
-          Search Tags
+          Cari
         </button>
       </div>
     </div>

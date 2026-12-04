@@ -44,8 +44,7 @@ const handleImgError = (e: Event) => {
       class="bg-white dark:bg-slate-900 border border-wp-border dark:border-slate-800 rounded p-12 text-center text-gray-500 shadow-xs dark:text-slate-400"
     >
       <AlertCircle class="w-10 h-10 text-gray-300 mx-auto mb-2" />
-      <p class="font-medium text-sm text-gray-700 dark:text-slate-300">Tidak ada media yang ditemukan</p>
-      <p class="text-xs text-gray-400 mt-1">Coba sesuaikan kata kunci pencarian atau filter tipe file.</p>
+      <p class="font-medium text-sm text-gray-700 dark:text-slate-300">Media tidak ditemukan</p>
     </div>
 
     <!-- Media Grid -->
@@ -86,7 +85,7 @@ const handleImgError = (e: Event) => {
           />
           <div v-else class="flex flex-col items-center justify-center p-3 text-gray-400">
             <FileText class="w-10 h-10 mb-1 text-gray-400 group-hover:text-[#2271b1] transition-colors" />
-            <span class="text-[10px] font-semibold uppercase text-gray-500 dark:text-slate-400">{{ item.fileType || 'Doc' }}</span>
+            <span class="text-xs font-semibold uppercase text-gray-500 dark:text-slate-400">{{ item.fileType || 'Doc' }}</span>
           </div>
 
           <!-- Hover Overlay Hint -->
@@ -94,8 +93,8 @@ const handleImgError = (e: Event) => {
             v-if="!isBulkMode"
             class="absolute inset-0 bg-black/30 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center pointer-events-none"
           >
-            <span class="text-white text-[11px] font-medium bg-black/60 px-2 py-1 rounded">
-              Detail Media
+            <span class="text-white text-xs font-medium bg-black/60 px-2.5 py-1 rounded">
+              Detail
             </span>
           </div>
 
@@ -113,9 +112,9 @@ const handleImgError = (e: Event) => {
         <!-- Caption info -->
         <div class="p-2 text-xs bg-white dark:bg-slate-900">
           <p class="font-medium text-gray-800 dark:text-slate-100 truncate" :title="item.title">{{ item.title }}</p>
-          <div class="flex justify-between text-[10px] text-gray-400 mt-1">
-            <span>{{ item.date }}</span>
-            <span>{{ item.size }}</span>
+          <div class="flex justify-between gap-2 text-xs text-gray-400 mt-1">
+            <span class="truncate">{{ item.date }}</span>
+            <span class="shrink-0">{{ item.size }}</span>
           </div>
         </div>
       </div>

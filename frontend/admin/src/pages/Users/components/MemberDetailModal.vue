@@ -106,11 +106,8 @@ function getCareerStatusBadge(status?: string) {
           </div>
           <div>
             <h3 class="text-base font-semibold text-slate-800 dark:text-white leading-tight">
-              Detail Member &amp; Pendaftar
+              Detail Member
             </h3>
-            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-              Informasi registrasi akun dan catatan aktivitas di website Kencana
-            </p>
           </div>
         </div>
         <button 
@@ -135,7 +132,7 @@ function getCareerStatusBadge(status?: string) {
           <div class="flex items-center gap-2.5">
             <User class="w-4 h-4 text-slate-400 shrink-0" />
             <div>
-              <span class="text-[10.5px] text-slate-400 dark:text-slate-500 block">Nama Lengkap</span>
+              <span class="text-xs text-slate-400 dark:text-slate-500 block">Nama</span>
               <span class="font-semibold text-slate-800 dark:text-slate-100">{{ user.name }}</span>
             </div>
           </div>
@@ -143,7 +140,7 @@ function getCareerStatusBadge(status?: string) {
           <div class="flex items-center gap-2.5">
             <Mail class="w-4 h-4 text-slate-400 shrink-0" />
             <div>
-              <span class="text-[10.5px] text-slate-400 dark:text-slate-500 block">Alamat Email</span>
+              <span class="text-xs text-slate-400 dark:text-slate-500 block">Email</span>
               <span class="font-semibold text-slate-800 dark:text-slate-100 break-all">{{ user.email }}</span>
             </div>
           </div>
@@ -151,15 +148,15 @@ function getCareerStatusBadge(status?: string) {
           <div class="flex items-center gap-2.5">
             <Phone class="w-4 h-4 text-slate-400 shrink-0" />
             <div>
-              <span class="text-[10.5px] text-slate-400 dark:text-slate-500 block">No. WhatsApp / HP</span>
-              <span class="font-semibold text-slate-800 dark:text-slate-100">{{ user.phone || 'Belum diisi' }}</span>
+              <span class="text-xs text-slate-400 dark:text-slate-500 block">WhatsApp / HP</span>
+              <span class="font-semibold text-slate-800 dark:text-slate-100">{{ user.phone || '—' }}</span>
             </div>
           </div>
 
           <div class="flex items-center gap-2.5">
             <Calendar class="w-4 h-4 text-slate-400 shrink-0" />
             <div>
-              <span class="text-[10.5px] text-slate-400 dark:text-slate-500 block">Tanggal Terdaftar</span>
+              <span class="text-xs text-slate-400 dark:text-slate-500 block">Terdaftar</span>
               <span class="font-semibold text-slate-800 dark:text-slate-100">{{ formatDate(user.created_at) }}</span>
             </div>
           </div>
@@ -176,13 +173,12 @@ function getCareerStatusBadge(status?: string) {
               : 'border-slate-100 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-750'"
           >
             <div class="flex items-center justify-between mb-1">
-              <span class="text-xs font-semibold text-slate-600 dark:text-slate-300">Riwayat Estimasi</span>
+              <span class="text-xs font-semibold text-slate-600 dark:text-slate-300">Estimasi</span>
               <Calculator class="w-4 h-4 text-amber-500" />
             </div>
             <div class="text-xl font-semibold text-slate-900 dark:text-white">
               {{ user.estimation_histories_count || user.estimation_histories?.length || 0 }}
             </div>
-            <span class="text-[10.5px] text-slate-400 dark:text-slate-500">Permintaan kalkulasi</span>
           </button>
 
           <button 
@@ -200,7 +196,6 @@ function getCareerStatusBadge(status?: string) {
             <div class="text-xl font-semibold text-slate-900 dark:text-white">
               {{ user.career_applications_count || user.career_applications?.length || 0 }}
             </div>
-            <span class="text-[10.5px] text-slate-400 dark:text-slate-500">Posisi kerja dilamar</span>
           </button>
 
           <button 
@@ -218,7 +213,6 @@ function getCareerStatusBadge(status?: string) {
             <div class="text-xl font-semibold text-slate-900 dark:text-white">
               {{ user.mican_chat_sessions_count || user.mican_chat_sessions?.length || 0 }}
             </div>
-            <span class="text-[10.5px] text-slate-400 dark:text-slate-500">Sesi konsultasi AI</span>
           </button>
         </div>
 
@@ -226,15 +220,15 @@ function getCareerStatusBadge(status?: string) {
         <div v-if="activeTab === 'estimations'" class="space-y-3">
           <div class="flex items-center justify-between">
             <h4 class="text-xs font-semibold text-slate-700 dark:text-slate-200 uppercase tracking-wider">
-              Daftar Perhitungan Estimasi
+              Estimasi
             </h4>
-            <span class="text-[11px] text-slate-400">
-              {{ user.estimation_histories?.length || 0 }} data terbaru
+            <span class="text-xs text-slate-400">
+              {{ user.estimation_histories?.length || 0 }} data
             </span>
           </div>
 
           <div v-if="!user.estimation_histories || user.estimation_histories.length === 0" class="p-6 text-center bg-slate-50 dark:bg-slate-800/50 rounded-lg text-xs text-slate-400 dark:text-slate-500">
-            Member ini belum pernah mengajukan perhitungan estimasi atap.
+            Belum ada riwayat estimasi.
           </div>
 
           <div v-else class="space-y-2">
@@ -248,11 +242,11 @@ function getCareerStatusBadge(status?: string) {
                   <span class="font-semibold text-slate-800 dark:text-slate-100">
                     {{ item.building_type || 'Rumah Tinggal' }} &bull; {{ item.roof_model || 'Pelana' }}
                   </span>
-                  <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full border" :class="getContactStatusBadge(item.contact_status)">
+                  <span class="text-xs font-semibold px-2 py-0.5 rounded-full border" :class="getContactStatusBadge(item.contact_status)">
                     {{ item.contact_status || 'Belum Dihubungi' }}
                   </span>
                 </div>
-                <div class="text-[11px] text-slate-500 flex items-center gap-3 dark:text-slate-400">
+                <div class="text-xs text-slate-500 flex items-center gap-3 dark:text-slate-400">
                   <span>Luas: {{ item.building_area || item.roof_area || '-' }} m²</span>
                   <span>&bull;</span>
                   <span class="flex items-center gap-1 text-slate-400">
@@ -275,15 +269,15 @@ function getCareerStatusBadge(status?: string) {
         <div v-else-if="activeTab === 'careers'" class="space-y-3">
           <div class="flex items-center justify-between">
             <h4 class="text-xs font-semibold text-slate-700 dark:text-slate-200 uppercase tracking-wider">
-              Daftar Lamaran Karir
+              Lamaran Karir
             </h4>
-            <span class="text-[11px] text-slate-400">
-              {{ user.career_applications?.length || 0 }} data terbaru
+            <span class="text-xs text-slate-400">
+              {{ user.career_applications?.length || 0 }} data
             </span>
           </div>
 
           <div v-if="!user.career_applications || user.career_applications.length === 0" class="p-6 text-center bg-slate-50 dark:bg-slate-800/50 rounded-lg text-xs text-slate-400 dark:text-slate-500">
-            Member ini belum pernah melamar posisi karir di Kencana.
+            Belum ada lamaran karir.
           </div>
 
           <div v-else class="space-y-2">
@@ -297,11 +291,11 @@ function getCareerStatusBadge(status?: string) {
                   <span class="font-semibold text-slate-800 dark:text-slate-100">
                     {{ app.job_posting?.title || 'Posisi Karir #' + app.job_posting_id }}
                   </span>
-                  <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full border" :class="getCareerStatusBadge(app.status)">
+                  <span class="text-xs font-semibold px-2 py-0.5 rounded-full border" :class="getCareerStatusBadge(app.status)">
                     {{ app.status || 'Terkirim' }}
                   </span>
                 </div>
-                <div class="text-[11px] text-slate-500 dark:text-slate-400 flex items-center gap-3">
+                <div class="text-xs text-slate-500 dark:text-slate-400 flex items-center gap-3">
                   <span>{{ app.job_posting?.location || 'Indonesia' }}</span>
                   <span>&bull;</span>
                   <span class="flex items-center gap-1 text-slate-400">
@@ -318,15 +312,15 @@ function getCareerStatusBadge(status?: string) {
         <div v-else-if="activeTab === 'mican'" class="space-y-3">
           <div class="flex items-center justify-between">
             <h4 class="text-xs font-semibold text-slate-700 dark:text-slate-200 uppercase tracking-wider">
-              Daftar Percakapan MiCan AI
+              Chat MiCan AI
             </h4>
-            <span class="text-[11px] text-slate-400">
-              {{ user.mican_chat_sessions?.length || 0 }} sesi tersimpan
+            <span class="text-xs text-slate-400">
+              {{ user.mican_chat_sessions?.length || 0 }} sesi
             </span>
           </div>
 
           <div v-if="!user.mican_chat_sessions || user.mican_chat_sessions.length === 0" class="p-6 text-center bg-slate-50 dark:bg-slate-800/50 rounded-lg text-xs text-slate-400 dark:text-slate-500">
-            Member ini belum memiliki riwayat obrolan dengan MiCan AI.
+            Belum ada riwayat chat.
           </div>
 
           <div v-else class="space-y-2.5">
@@ -337,22 +331,22 @@ function getCareerStatusBadge(status?: string) {
             >
               <div class="flex items-center justify-between">
                 <div class="flex items-center gap-2">
-                  <span class="font-mono font-semibold text-[11px] text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-700 px-2 py-0.5 rounded">
+                  <span class="font-mono font-semibold text-xs text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-700 px-2 py-0.5 rounded">
                     Sesi #{{ chat.id }}
                   </span>
-                  <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-red-50 dark:bg-red-950/40 text-[#C8102E] dark:text-red-300 border border-red-200 dark:border-red-900/60">
+                  <span class="text-xs font-semibold px-2 py-0.5 rounded-full bg-red-50 dark:bg-red-950/40 text-[#C8102E] dark:text-red-300 border border-red-200 dark:border-red-900/60">
                     {{ chat.message_count || (chat.messages ? chat.messages.length : 0) }} Pesan
                   </span>
                 </div>
-                <span class="text-[11px] text-slate-400 flex items-center gap-1">
+                <span class="text-xs text-slate-400 flex items-center gap-1">
                   <Clock class="w-3 h-3" />
                   {{ formatDate(chat.updated_at || chat.created_at) }}
                 </span>
               </div>
 
               <!-- Preview Last Message -->
-              <div v-if="chat.last_message" class="text-slate-600 dark:text-slate-300 bg-slate-50 dark:bg-slate-900/60 p-2.5 rounded-lg border border-slate-100 dark:border-slate-700 text-[11px] line-clamp-2">
-                <span class="font-semibold text-slate-700 dark:text-slate-200">Pesan Terakhir:</span> "{{ chat.last_message }}"
+              <div v-if="chat.last_message" class="text-slate-600 dark:text-slate-300 bg-slate-50 dark:bg-slate-900/60 p-2.5 rounded-lg border border-slate-100 dark:border-slate-700 text-xs line-clamp-2">
+                <span class="font-semibold text-slate-700 dark:text-slate-200">Terakhir:</span> "{{ chat.last_message }}"
               </div>
 
               <!-- Action to toggle transcript -->
@@ -363,7 +357,7 @@ function getCareerStatusBadge(status?: string) {
                   class="inline-flex items-center gap-1.5 text-xs text-[#C8102E] dark:text-red-400 hover:text-red-700 dark:hover:text-red-300 font-semibold px-2.5 py-1 rounded-lg hover:bg-red-50 dark:hover:bg-red-950/40 transition-colors cursor-pointer"
                 >
                   <MessageSquare class="w-3.5 h-3.5" />
-                  <span>{{ expandedChatId === chat.id ? 'Tutup Transkrip' : 'Lihat Transkrip Lengkap' }}</span>
+                  <span>{{ expandedChatId === chat.id ? 'Tutup Transkrip' : 'Lihat Transkrip' }}</span>
                 </button>
               </div>
 
@@ -375,7 +369,7 @@ function getCareerStatusBadge(status?: string) {
                   class="flex flex-col"
                   :class="msg.role === 'user' ? 'items-end' : 'items-start'"
                 >
-                  <div class="text-[10px] text-slate-400 mb-0.5 font-medium">
+                  <div class="text-xs text-slate-400 mb-0.5 font-medium">
                     {{ msg.role === 'user' ? (user.name || 'User') : 'MiCan AI' }} &bull; {{ msg.time || '' }}
                   </div>
                   <div 

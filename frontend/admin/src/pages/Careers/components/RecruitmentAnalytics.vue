@@ -159,11 +159,10 @@ const memberPct = computed(() => {
     <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg p-5 shadow-xs">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-slate-100 dark:border-slate-800 gap-2">
         <div>
-          <h3 class="text-sm font-semibold text-slate-900 dark:text-white tracking-tight">Alur Seleksi &amp; Konversi Pelamar</h3>
-          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Pantau tingkat kelolosan kandidat dari pendaftaran awal hingga penempatan kerja (hired).</p>
+          <h3 class="text-sm font-semibold text-slate-900 dark:text-white tracking-tight">Alur Seleksi Pelamar</h3>
         </div>
         <div class="text-xs text-slate-400 font-mono">
-          Basis Data: <strong class="text-slate-700 dark:text-slate-200">{{ totalApplicants }} Pelamar</strong>
+          Total: <strong class="text-slate-700 dark:text-slate-200">{{ totalApplicants }} Pelamar</strong>
         </div>
       </div>
 
@@ -177,8 +176,8 @@ const memberPct = computed(() => {
           >
             <!-- Step Number & Name -->
             <div class="flex items-center justify-between text-xs text-slate-500 mb-1.5 dark:text-slate-400">
-              <span class="font-mono text-[10px] text-slate-400 dark:text-slate-500">Tahap 0{{ idx + 1 }}</span>
-              <span class="text-[11px] font-semibold" :class="stage.textColor">{{ stage.percentage }}%</span>
+              <span class="font-mono text-xs text-slate-400 dark:text-slate-500">0{{ idx + 1 }}</span>
+              <span class="text-xs font-semibold" :class="stage.textColor">{{ stage.percentage }}%</span>
             </div>
 
             <!-- Stage Name -->
@@ -201,7 +200,7 @@ const memberPct = computed(() => {
             </div>
 
             <!-- Note / Subtext -->
-            <div class="text-[11px] text-slate-500 dark:text-slate-400 mt-2 truncate" :title="stage.note">
+            <div class="text-xs text-slate-500 dark:text-slate-400 mt-2 truncate" :title="stage.note">
               {{ stage.note }}
             </div>
           </div>
@@ -211,16 +210,16 @@ const memberPct = computed(() => {
       <!-- Funnel Progress Summary Strip -->
       <div class="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-between text-xs text-slate-500 dark:text-slate-400 gap-2">
         <div class="flex items-center gap-4">
-          <span>Tingkat Konversi Penerimaan (Overall): <strong class="text-emerald-700 dark:text-emerald-400 font-mono font-semibold">{{ totalApplicants > 0 ? ((appStats?.accepted || 0) / totalApplicants * 100).toFixed(1) : 0 }}%</strong></span>
+          <span>Konversi Penerimaan: <strong class="text-emerald-700 dark:text-emerald-400 font-mono font-semibold">{{ totalApplicants > 0 ? ((appStats?.accepted || 0) / totalApplicants * 100).toFixed(1) : 0 }}%</strong></span>
           <span class="text-slate-300 dark:text-slate-600">•</span>
-          <span>Dalam Proses Seleksi: <strong class="text-slate-800 dark:text-slate-200 font-mono font-semibold">{{ (appStats?.pending || 0) + (appStats?.reviewed || 0) + (appStats?.interview || 0) + (appStats?.offering || 0) }}</strong> kandidat</span>
+          <span>Dalam Proses: <strong class="text-slate-800 dark:text-slate-200 font-mono font-semibold">{{ (appStats?.pending || 0) + (appStats?.reviewed || 0) + (appStats?.interview || 0) + (appStats?.offering || 0) }}</strong> kandidat</span>
         </div>
         <button 
           type="button" 
           @click="emit('navigate-tab', 'applicants')"
           class="text-xs text-red-600 hover:text-red-700 dark:text-red-400 dark:hover:text-red-300 font-medium cursor-pointer"
         >
-          Lihat Data Pelamar &rarr;
+          Data Pelamar &rarr;
         </button>
       </div>
     </div>
@@ -231,11 +230,10 @@ const memberPct = computed(() => {
       <!-- Box 1: Status Distribution (Multi-Segment Bar) -->
       <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg p-5 shadow-xs flex flex-col justify-between">
         <div>
-          <div class="flex items-center justify-between mb-1">
-            <h4 class="text-xs font-semibold text-slate-900 dark:text-white tracking-tight">Distribusi Status Pelamar</h4>
-            <span class="text-[11px] font-mono text-slate-400">{{ totalApplicants }} total</span>
+          <div class="flex items-center justify-between mb-4">
+            <h4 class="text-xs font-semibold text-slate-900 dark:text-white tracking-tight">Distribusi Status</h4>
+            <span class="text-xs font-mono text-slate-400">{{ totalApplicants }} total</span>
           </div>
-          <p class="text-[11px] text-slate-500 dark:text-slate-400 mb-4">Proporsi kandidat pada setiap tahap proses seleksi.</p>
 
           <!-- Segmented Multi-Color Bar -->
           <div class="w-full h-3 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden flex shadow-inner mb-4">
@@ -258,31 +256,30 @@ const memberPct = computed(() => {
             >
               <div class="flex items-center gap-1.5 mb-1">
                 <span class="w-2 h-2 rounded-full shrink-0" :class="st.color"></span>
-                <span class="text-[11px] font-medium text-slate-600 dark:text-slate-300 truncate">{{ st.label }}</span>
+                <span class="text-xs font-medium text-slate-600 dark:text-slate-300 truncate">{{ st.label }}</span>
               </div>
               <div class="flex items-baseline justify-between mt-1">
                 <span class="text-sm font-semibold font-mono text-slate-900 dark:text-white">{{ st.count }}</span>
-                <span class="text-[10px] text-slate-400 font-mono">{{ st.pct }}%</span>
+                <span class="text-xs text-slate-400 font-mono">{{ st.pct }}%</span>
               </div>
             </div>
           </div>
         </div>
 
         <!-- Verification Source Info Footer -->
-        <div class="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400">
-          <span>Kandidat Terverifikasi Member 100%: <strong class="text-slate-800 dark:text-slate-200">{{ memberCount }}</strong> ({{ memberPct }}%)</span>
-          <span>Arsip Tamu: <strong class="text-slate-800 dark:text-slate-200">{{ wpLegacyCount }}</strong></span>
+        <div class="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
+          <span>Member: <strong class="text-slate-800 dark:text-slate-200">{{ memberCount }}</strong> ({{ memberPct }}%)</span>
+          <span>Tamu: <strong class="text-slate-800 dark:text-slate-200">{{ wpLegacyCount }}</strong></span>
         </div>
       </div>
 
       <!-- Box 2: Department Activity Breakdown -->
       <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg p-5 shadow-xs flex flex-col justify-between">
         <div>
-          <div class="flex items-center justify-between mb-1">
-            <h4 class="text-xs font-semibold text-slate-900 dark:text-white tracking-tight">Aktivitas Departemen Rekrutmen</h4>
-            <span class="text-[11px] font-mono text-slate-400">{{ jobs.length }} posisi dibuka</span>
+          <div class="flex items-center justify-between mb-4">
+            <h4 class="text-xs font-semibold text-slate-900 dark:text-white tracking-tight">Aktivitas Departemen</h4>
+            <span class="text-xs font-mono text-slate-400">{{ jobs.length }} posisi</span>
           </div>
-          <p class="text-[11px] text-slate-500 dark:text-slate-400 mb-3.5">Departemen dengan minat pelamar terbanyak saat ini.</p>
 
           <!-- Department Horizontal Bars -->
           <div class="space-y-3">
@@ -293,7 +290,7 @@ const memberPct = computed(() => {
             >
               <div class="flex items-center justify-between text-xs">
                 <span class="font-medium text-slate-800 dark:text-slate-200 truncate max-w-[200px]">{{ dept.name }}</span>
-                <div class="flex items-center gap-2 text-[11px] font-mono text-slate-500 dark:text-slate-400">
+                <div class="flex items-center gap-2 text-xs font-mono text-slate-500 dark:text-slate-400">
                   <span class="text-slate-400">{{ dept.jobsCount }} lowongan</span>
                   <span class="font-semibold text-slate-900 dark:text-slate-100">{{ dept.applicantsCount }} pelamar</span>
                 </div>
@@ -312,14 +309,14 @@ const memberPct = computed(() => {
           </div>
         </div>
 
-        <div class="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-[11px]">
-          <span class="text-slate-500 dark:text-slate-400">Rata-rata pelamar per lowongan: <strong class="text-slate-800 dark:text-slate-200 font-mono">{{ jobs.length > 0 ? (totalApplicants / jobs.length).toFixed(1) : 0 }}</strong></span>
+        <div class="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs">
+          <span class="text-slate-500 dark:text-slate-400">Rata-rata/lowongan: <strong class="text-slate-800 dark:text-slate-200 font-mono">{{ jobs.length > 0 ? (totalApplicants / jobs.length).toFixed(1) : 0 }}</strong></span>
           <button 
             type="button" 
             @click="emit('navigate-tab', 'jobs')"
             class="text-red-600 hover:text-red-700 dark:text-red-400 dark:hover:text-red-300 font-medium cursor-pointer"
           >
-            Kelola Lowongan &rarr;
+            Lowongan &rarr;
           </button>
         </div>
       </div>
@@ -329,16 +326,13 @@ const memberPct = computed(() => {
     <!-- ─── LOWONGAN DENGAN PELAMAR TERBANYAK ─── -->
     <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg p-5 shadow-xs">
       <div class="flex items-center justify-between mb-3">
-        <div>
-          <h4 class="text-xs font-semibold text-slate-900 dark:text-white tracking-tight">Posisi Lowongan Paling Diminati</h4>
-          <p class="text-xs text-slate-500 dark:text-slate-400">Top lowongan dengan volume aplikasi tertinggi di sistem.</p>
-        </div>
+        <h4 class="text-xs font-semibold text-slate-900 dark:text-white tracking-tight">Lowongan Paling Diminati</h4>
         <button 
           type="button" 
           @click="emit('navigate-tab', 'jobs')"
           class="text-xs text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200 font-medium cursor-pointer"
         >
-          Lihat Semua ({{ jobs.length }})
+          Semua ({{ jobs.length }})
         </button>
       </div>
 
@@ -349,10 +343,10 @@ const memberPct = computed(() => {
           class="p-3 rounded-lg border border-slate-200/80 dark:border-slate-700/70 bg-slate-50/50 dark:bg-slate-800/50 hover:bg-white dark:hover:bg-slate-800/80 hover:border-slate-300 dark:hover:border-slate-600 transition-all flex flex-col justify-between"
         >
           <div>
-            <div class="flex items-center justify-between text-[10px] font-mono text-slate-400 mb-1">
+            <div class="flex items-center justify-between text-xs font-mono text-slate-400 mb-1">
               <span>#0{{ i + 1 }}</span>
               <span 
-                class="px-1.5 py-0.5 rounded text-[10px] font-semibold"
+                class="px-1.5 py-0.5 rounded text-xs font-semibold"
                 :class="job.status === 'open' ? 'text-emerald-700 bg-emerald-50 dark:bg-emerald-950/60 dark:text-emerald-400' : 'text-slate-600 bg-slate-100 dark:bg-slate-800 dark:text-slate-400'"
               >
                 {{ job.status === 'open' ? 'Buka' : 'Tutup' }}
@@ -361,13 +355,13 @@ const memberPct = computed(() => {
             <div class="font-semibold text-xs text-slate-900 dark:text-slate-100 line-clamp-2" :title="job.title">
               {{ job.title }}
             </div>
-            <div class="text-[11px] text-slate-500 dark:text-slate-400 truncate mt-0.5">
+            <div class="text-xs text-slate-500 dark:text-slate-400 truncate mt-0.5">
               {{ job.location || 'Semua Cabang' }}
             </div>
           </div>
 
           <div class="mt-3 pt-2.5 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs">
-            <span class="text-slate-400 text-[11px]">Pelamar:</span>
+            <span class="text-slate-400 text-xs">Pelamar:</span>
             <span class="font-mono font-semibold text-slate-900 dark:text-white">{{ job.applicants_count || 0 }}</span>
           </div>
         </div>

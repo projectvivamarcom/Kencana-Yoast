@@ -12,7 +12,7 @@ const props = withDefaults(
     allowCustom?: boolean
   }>(),
   {
-    placeholder: 'Pilih opsi yang ada atau ketik baru lalu tekan Enter...',
+    placeholder: 'Pilih atau ketik baru...',
     label: '',
     required: false,
     allowCustom: true,
@@ -238,7 +238,7 @@ onUnmounted(() => {
           <span class="text-gray-600 dark:text-slate-300">Tambah baru: </span>
           <span class="font-semibold text-red-700 dark:text-red-400">"{{ searchQuery.trim() }}"</span>
         </div>
-        <span class="text-[10px] text-gray-400 dark:text-slate-500 font-medium">Tekan Enter ↵</span>
+        <span class="text-xs text-gray-400 dark:text-slate-500 font-medium">Enter ↵</span>
       </div>
 
       <!-- Existing Options List -->
@@ -263,7 +263,7 @@ onUnmounted(() => {
         v-else-if="!isNewOption"
         class="px-4 py-4 text-center text-gray-400 dark:text-slate-500 text-xs italic"
       >
-        Tidak ada opsi yang cocok
+        Tidak ada hasil
       </div>
     </div>
   </div>

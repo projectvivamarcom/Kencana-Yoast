@@ -88,22 +88,30 @@ onMounted(async () => {
           <BarChart2 class="w-5 h-5 text-slate-600 dark:text-slate-300" />
         </div>
         <div>
-          <h1 class="text-xl font-semibold text-slate-900 dark:text-white">Kencana SEO</h1>
-          <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">Dashboard SEO terpadu — analisis, optimasi & pengaturan semua artikel</p>
+          <h1
+            class="text-xl font-semibold text-slate-900 dark:text-white"
+            v-tooltip.top="'Dashboard SEO terpadu — analisis, optimasi & pengaturan semua artikel'"
+          >
+            Kencana SEO
+          </h1>
         </div>
       </div>
       <div class="flex items-center gap-2">
-        <span class="text-[11px] px-2.5 py-1 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 font-medium flex items-center gap-1.5">
+        <span
+          class="text-xs px-2.5 py-1 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 font-medium flex items-center gap-1.5"
+          v-tooltip.top="'Kencana SEO Engine Active'"
+        >
           <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 inline-block"></span>
-          Kencana SEO Engine Active
+          Engine Aktif
         </span>
         <a
           href="http://127.0.0.1:8000/docs"
           target="_blank"
+          title="FastAPI Docs"
           class="text-xs px-3 py-1.5 rounded-md border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-700 flex items-center gap-1.5 cursor-pointer"
         >
           <ExternalLink class="w-3.5 h-3.5" />
-          FastAPI Docs
+          API Docs
         </a>
       </div>
     </div>
@@ -125,7 +133,7 @@ onMounted(async () => {
         <!-- Badge for article count -->
         <span
           v-if="tab.key === 'articles' && articles.length > 0"
-          class="text-[10px] px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-medium"
+          class="text-xs px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-medium"
         >{{ articles.length }}</span>
       </button>
     </div>
@@ -133,7 +141,7 @@ onMounted(async () => {
     <!-- ==================== TAB 1: OVERVIEW ==================== -->
     <div v-show="activeTab === 'overview'">
       <div class="flex items-center justify-between mb-4">
-        <h2 class="text-sm font-semibold text-slate-800 dark:text-slate-100">Ringkasan Performa SEO Website</h2>
+        <h2 class="text-sm font-semibold text-slate-800 dark:text-slate-100">Ringkasan SEO</h2>
         <button
           type="button"
           @click="fetchStats"
@@ -150,8 +158,7 @@ onMounted(async () => {
     <!-- ==================== TAB 2: ARTICLE MANAGER ==================== -->
     <div v-show="activeTab === 'articles'">
       <div class="flex items-center justify-between mb-4">
-        <h2 class="text-sm font-semibold text-[#1e293b] dark:text-slate-100">Manajemen SEO Artikel</h2>
-        <span class="text-[11px] text-[#64748b] dark:text-slate-400">Klik "Edit SEO" untuk mengubah pengaturan SEO per artikel</span>
+        <h2 class="text-sm font-semibold text-[#1e293b] dark:text-slate-100">SEO Artikel</h2>
       </div>
 
       <SeoArticleTable
@@ -186,10 +193,12 @@ onMounted(async () => {
     <div v-show="activeTab === 'tester'">
       <div class="bg-white dark:bg-slate-900 border border-wp-border dark:border-slate-800 rounded-lg shadow-xs p-5 space-y-4 mb-5">
         <div>
-          <h2 class="text-sm font-semibold text-gray-800 dark:text-slate-100">Kencana SEO Interactive Tester</h2>
-          <p class="text-xs text-gray-500 dark:text-slate-400 mt-0.5">
-            Uji coba analisis SEO dan Readability secara langsung menggunakan endpoint <code class="bg-gray-100 px-1 rounded dark:bg-slate-800">POST /analyze</code>.
-          </p>
+          <h2
+            class="text-sm font-semibold text-gray-800 dark:text-slate-100 inline-block"
+            v-tooltip.top="'Uji analisis SEO & Readability langsung melalui endpoint POST /analyze'"
+          >
+            SEO Tester
+          </h2>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
@@ -226,7 +235,7 @@ onMounted(async () => {
             class="wp-btn-primary py-1.5 px-5 text-xs font-semibold flex items-center space-x-1.5 cursor-pointer"
           >
             <RotateCw class="w-3.5 h-3.5" :class="{ 'animate-spin': postStore.isAnalyzing }" />
-            <span>{{ postStore.isAnalyzing ? 'Running SEO Analysis...' : 'Run Analysis Now' }}</span>
+            <span>{{ postStore.isAnalyzing ? 'Menganalisis...' : 'Jalankan Analisis' }}</span>
           </button>
         </div>
       </div>

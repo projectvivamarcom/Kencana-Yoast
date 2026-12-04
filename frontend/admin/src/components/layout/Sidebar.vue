@@ -224,7 +224,7 @@ const productsOpen = ref(true)
         class="mb-3"
       >
         <template v-if="!collapsed">
-          <p class="nav-group-label mt-0">Modul Aktif</p>
+          <p class="nav-group-label mt-0">Modul</p>
           <div class="px-1">
             <Select
               :modelValue="activeModule"
@@ -289,12 +289,12 @@ const productsOpen = ref(true)
         <!-- Khusus Pemohon Konten Divisi: HANYA AKSES PENGAJUAN & TRACKING KONTEN -->
         <ul v-else-if="authStore.isContentRequester" class="space-y-0.5">
           <li v-if="!collapsed">
-            <p class="nav-group-label mt-1">Pengajuan Konten</p>
+            <p class="nav-group-label mt-1">Pengajuan</p>
           </li>
           <li>
             <router-link to="/socmed/requests" @click="emit('close')" :class="navCls(route.path === '/socmed/requests')" :title="collapsed ? 'Request Konten Saya' : ''" class="group">
               <Layers :class="iconCls(route.path === '/socmed/requests')" />
-              <span v-if="!collapsed">Request Konten Saya</span>
+              <span v-if="!collapsed">Request Saya</span>
             </router-link>
           </li>
         </ul>
@@ -317,7 +317,7 @@ const productsOpen = ref(true)
           <li v-if="authStore.hasPermission('socmed.manage') || authStore.isSuperAdmin || authStore.isAdmin || authStore.isSocialMediaAnalyst">
             <router-link to="/socmed/planning" @click="emit('close')" :class="navCls(route.path === '/socmed/planning')" :title="collapsed ? 'Content Planning' : ''" class="group">
               <FileText :class="iconCls(route.path === '/socmed/planning')" />
-              <span v-if="!collapsed">Content Planning</span>
+              <span v-if="!collapsed">Planning</span>
             </router-link>
           </li>
 
@@ -331,7 +331,7 @@ const productsOpen = ref(true)
           <li v-if="authStore.hasPermission('socmed.calendar') || authStore.isSuperAdmin || authStore.isAdmin || authStore.isSocialMediaAnalyst">
             <router-link to="/socmed/calendar" @click="emit('close')" :class="navCls(route.path === '/socmed/calendar')" :title="collapsed ? 'Kalender Konten' : ''" class="group">
               <Calendar :class="iconCls(route.path === '/socmed/calendar')" />
-              <span v-if="!collapsed">Kalender Konten</span>
+              <span v-if="!collapsed">Kalender</span>
             </router-link>
           </li>
 
@@ -350,14 +350,14 @@ const productsOpen = ref(true)
           <li v-if="authStore.hasPermission('socmed.analytics') || authStore.isSuperAdmin || authStore.isAdmin || authStore.isSocialMediaAnalyst">
             <router-link to="/socmed/insights" @click="emit('close')" :class="navCls(route.path.startsWith('/socmed/insights'))" :title="collapsed ? 'Insight Konten' : ''" class="group">
               <TrendingUp :class="iconCls(route.path.startsWith('/socmed/insights'))" />
-              <span v-if="!collapsed">Insight Konten</span>
+              <span v-if="!collapsed">Insight</span>
             </router-link>
           </li>
 
           <li v-if="authStore.hasPermission('socmed.analytics') || authStore.isSuperAdmin || authStore.isAdmin || authStore.isSocialMediaAnalyst">
             <router-link to="/socmed/analytics" @click="emit('close')" :class="navCls(route.path === '/socmed/analytics')" :title="collapsed ? 'Analytics Akun' : ''" class="group">
               <BarChart2 :class="iconCls(route.path === '/socmed/analytics')" />
-              <span v-if="!collapsed">Analytics Akun</span>
+              <span v-if="!collapsed">Analytics</span>
             </router-link>
           </li>
 
@@ -382,7 +382,7 @@ const productsOpen = ref(true)
             <li>
               <router-link to="/socmed/kols" @click="emit('close')" :class="navCls(route.path === '/socmed/kols')" :title="collapsed ? 'Database KOL' : ''" class="group">
                 <Users :class="iconCls(route.path === '/socmed/kols')" />
-                <span v-if="!collapsed">Database KOL</span>
+                <span v-if="!collapsed">KOL</span>
               </router-link>
             </li>
           </template>
@@ -409,7 +409,7 @@ const productsOpen = ref(true)
           <li>
             <router-link to="/budget/dashboard" @click="emit('close')" :class="navCls(route.path === '/budget/dashboard')" :title="collapsed ? 'Dashboard Budget' : ''" class="group">
               <LayoutDashboard :class="iconCls(route.path === '/budget/dashboard')" />
-              <span v-if="!collapsed">Dashboard Budget</span>
+              <span v-if="!collapsed">Dashboard</span>
             </router-link>
           </li>
 
@@ -428,7 +428,7 @@ const productsOpen = ref(true)
           <li>
             <router-link to="/budget/requests" @click="emit('close')" :class="navCls(route.path === '/budget/requests')" :title="collapsed ? 'Pengajuan Kegiatan' : ''" class="group">
               <FileCheck2 :class="iconCls(route.path === '/budget/requests')" />
-              <span v-if="!collapsed">Pengajuan Kegiatan</span>
+              <span v-if="!collapsed">Pengajuan</span>
             </router-link>
           </li>
 
@@ -440,7 +440,7 @@ const productsOpen = ref(true)
           <li>
             <router-link to="/budget/invoices" @click="emit('close')" :class="navCls(route.path === '/budget/invoices')" :title="collapsed ? 'Invoice Vendor' : ''" class="group">
               <Receipt :class="iconCls(route.path === '/budget/invoices')" />
-              <span v-if="!collapsed">Invoice Vendor</span>
+              <span v-if="!collapsed">Invoice</span>
             </router-link>
           </li>
 
@@ -454,7 +454,7 @@ const productsOpen = ref(true)
           <li>
             <router-link to="/budget/outstanding" @click="emit('close')" :class="navCls(route.path === '/budget/outstanding')" :title="collapsed ? 'Outstanding Invoice' : ''" class="group">
               <CalendarCheck :class="iconCls(route.path === '/budget/outstanding')" />
-              <span v-if="!collapsed">Outstanding Invoice</span>
+              <span v-if="!collapsed">Outstanding</span>
             </router-link>
           </li>
 
@@ -468,7 +468,7 @@ const productsOpen = ref(true)
           <li v-if="authStore.hasPermission('budget.export') || authStore.isSuperAdmin || authStore.isBudgetAdmin">
             <router-link to="/budget/reports" @click="emit('close')" :class="navCls(route.path === '/budget/reports')" :title="collapsed ? 'Laporan & Export' : ''" class="group">
               <FileSpreadsheet :class="iconCls(route.path === '/budget/reports')" />
-              <span v-if="!collapsed">Laporan &amp; Export</span>
+              <span v-if="!collapsed">Laporan</span>
             </router-link>
           </li>
 
@@ -497,77 +497,77 @@ const productsOpen = ref(true)
       <div v-else-if="activeModule === 'event' && (!authStore.isSocmedOnlyUser && (authStore.hasPermission('events.view') || authStore.hasRole(['super_admin', 'admin', 'event_pic', 'event_marketing', 'event_direksi'])))">
         <ul class="space-y-0.5">
           <li v-if="!collapsed">
-            <p class="nav-group-label mt-1">Event Marketing (BRD v1.3)</p>
+            <p class="nav-group-label mt-1">Event Marketing</p>
           </li>
           <li>
             <router-link to="/events-v2/dashboard" @click="emit('close')" :class="navCls(route.path === '/events-v2/dashboard')" :title="collapsed ? 'Executive Dashboard' : ''" class="group">
               <LayoutDashboard :class="iconCls(route.path === '/events-v2/dashboard')" />
-              <span v-if="!collapsed">Executive Dashboard</span>
+              <span v-if="!collapsed">Dashboard</span>
             </router-link>
           </li>
           <li>
             <router-link to="/events-v2/calendar" @click="emit('close')" :class="navCls(route.path === '/events-v2/calendar')" :title="collapsed ? 'Event Planner & Calendar' : ''" class="group">
               <Calendar :class="iconCls(route.path === '/events-v2/calendar')" />
-              <span v-if="!collapsed">Event Planner &amp; Calendar</span>
+              <span v-if="!collapsed">Planner &amp; Kalender</span>
             </router-link>
           </li>
           <li>
             <router-link to="/events-v2/events" @click="emit('close')" :class="navCls(route.path === '/events-v2/events')" :title="collapsed ? 'Event Management' : ''" class="group">
               <FileCheck2 :class="iconCls(route.path === '/events-v2/events')" />
-              <span v-if="!collapsed">Event Management</span>
+              <span v-if="!collapsed">Daftar Event</span>
             </router-link>
           </li>
           <li>
             <router-link to="/events-v2/budget" @click="emit('close')" :class="navCls(route.path === '/events-v2/budget')" :title="collapsed ? 'Budget Control' : ''" class="group">
               <Wallet :class="iconCls(route.path === '/events-v2/budget')" />
-              <span v-if="!collapsed">Budget Control</span>
+              <span v-if="!collapsed">Budget</span>
             </router-link>
           </li>
           <li v-if="authStore.hasPermission('events.create') || authStore.hasPermission('events.manage') || authStore.hasRole(['super_admin', 'admin', 'event_pic', 'event_marketing'])">
             <router-link to="/events-v2/tracker" @click="emit('close')" :class="navCls(route.path === '/events-v2/tracker')" :title="collapsed ? 'Operational Tracker' : ''" class="group">
               <ListChecks :class="iconCls(route.path === '/events-v2/tracker')" />
-              <span v-if="!collapsed">Operational Tracker</span>
+              <span v-if="!collapsed">Tracker</span>
             </router-link>
           </li>
           <li v-if="authStore.hasPermission('events.report') || authStore.hasPermission('events.manage') || authStore.hasRole(['super_admin', 'admin', 'event_pic', 'event_marketing'])">
             <router-link to="/events-v2/execution" @click="emit('close')" :class="navCls(route.path === '/events-v2/execution')" :title="collapsed ? 'Event Execution & QR' : ''" class="group">
               <ClipboardCheck :class="iconCls(route.path === '/events-v2/execution')" />
-              <span v-if="!collapsed">Event Execution</span>
+              <span v-if="!collapsed">Eksekusi</span>
             </router-link>
           </li>
           <li v-if="authStore.hasPermission('events.sales_update') || authStore.hasPermission('events.manage') || authStore.hasRole(['super_admin', 'admin', 'event_pic', 'event_marketing'])">
             <router-link to="/events-v2/leads" @click="emit('close')" :class="navCls(route.path === '/events-v2/leads')" :title="collapsed ? 'Lead & Sales Follow-up' : ''" class="group">
               <TrendingUp :class="iconCls(route.path === '/events-v2/leads')" />
-              <span v-if="!collapsed">Lead &amp; Sales Follow-up</span>
+              <span v-if="!collapsed">Lead &amp; Sales</span>
             </router-link>
           </li>
           <li>
             <router-link to="/events-v2/evaluation" @click="emit('close')" :class="navCls(route.path === '/events-v2/evaluation')" :title="collapsed ? 'Post-Event Evaluation' : ''" class="group">
               <Award :class="iconCls(route.path === '/events-v2/evaluation')" />
-              <span v-if="!collapsed">Post-Event Evaluation</span>
+              <span v-if="!collapsed">Evaluasi</span>
             </router-link>
           </li>
           <li>
             <router-link to="/events-v2/reports" @click="emit('close')" :class="navCls(route.path === '/events-v2/reports')" :title="collapsed ? 'Reports & Export' : ''" class="group">
               <FileSpreadsheet :class="iconCls(route.path === '/events-v2/reports')" />
-              <span v-if="!collapsed">Reports &amp; Export</span>
+              <span v-if="!collapsed">Laporan</span>
             </router-link>
           </li>
           <li>
             <router-link to="/events-v2/survey-qr" @click="emit('close')" :class="navCls(route.path === '/events-v2/survey-qr')" :title="collapsed ? 'QR Survei Event' : ''" class="group">
               <QrCode :class="iconCls(route.path === '/events-v2/survey-qr')" />
-              <span v-if="!collapsed">QR Survei Event</span>
+              <span v-if="!collapsed">QR Survei</span>
             </router-link>
           </li>
           <li v-if="authStore.hasPermission('events.manage') || authStore.hasPermission('users.view') || authStore.hasRole(['super_admin', 'admin', 'event_marketing', 'event_direksi'])">
             <router-link to="/events-v2/branches" @click="emit('close')" :class="navCls(route.path === '/events-v2/branches')" :title="collapsed ? 'Master Data & Cabang' : ''" class="group">
               <FolderTree :class="iconCls(route.path === '/events-v2/branches')" />
-              <span v-if="!collapsed">Master Data &amp; User</span>
+              <span v-if="!collapsed">Master Data</span>
             </router-link>
           </li>
 
           <li v-if="!collapsed">
-            <p class="nav-group-label mt-3">Evaluasi H+90 (Sistem Live)</p>
+            <p class="nav-group-label mt-3">Evaluasi H+90</p>
           </li>
           <li>
             <router-link to="/events/dashboard" @click="emit('close')" :class="navCls(route.path === '/events/dashboard')" :title="collapsed ? 'Dashboard Evaluasi V1' : ''" class="group">
@@ -590,7 +590,7 @@ const productsOpen = ref(true)
           <li v-if="authStore.hasPermission('events.manage') || authStore.hasRole(['super_admin', 'admin', 'event_marketing'])">
             <router-link to="/events/links" @click="emit('close')" :class="navCls(route.path === '/events/links')" :title="collapsed ? 'Tautan & QR Survei V1' : ''" class="group">
               <QrCode :class="iconCls(route.path === '/events/links')" />
-              <span v-if="!collapsed">Tautan &amp; QR Survei</span>
+              <span v-if="!collapsed">Tautan &amp; QR</span>
             </router-link>
           </li>
         </ul>
@@ -602,24 +602,24 @@ const productsOpen = ref(true)
 
           <!-- Group: Overview & Peta (P0) -->
           <li v-if="!collapsed">
-            <p class="nav-group-label mt-1">Overview &amp; Peta (P0)</p>
+            <p class="nav-group-label mt-1">Overview &amp; Peta</p>
           </li>
           <li>
             <router-link to="/nmcc/dashboard" @click="emit('close')" :class="navCls(route.path === '/nmcc/dashboard')" :title="collapsed ? 'Executive Dashboard' : ''" class="group">
               <LayoutDashboard :class="iconCls(route.path === '/nmcc/dashboard')" />
-              <span v-if="!collapsed">Executive Dashboard</span>
+              <span v-if="!collapsed">Dashboard</span>
             </router-link>
           </li>
           <li>
             <router-link to="/nmcc/mapping" @click="emit('close')" :class="navCls(route.path === '/nmcc/mapping')" :title="collapsed ? 'National Area Mapping' : ''" class="group">
               <Map :class="iconCls(route.path === '/nmcc/mapping')" />
-              <span v-if="!collapsed">National Area Mapping</span>
+              <span v-if="!collapsed">Peta Nasional</span>
             </router-link>
           </li>
 
           <!-- Group: Media Monitoring (P0) -->
           <li v-if="!collapsed">
-            <p class="nav-group-label">Media Monitoring (P0)</p>
+            <p class="nav-group-label">Media Monitoring</p>
           </li>
           <li>
             <router-link to="/nmcc/ooh" @click="emit('close')" :class="navCls(route.path.startsWith('/nmcc/ooh'))" :title="collapsed ? 'OOH & Shop Sign' : ''" class="group">
@@ -630,36 +630,36 @@ const productsOpen = ref(true)
           <li>
             <router-link to="/nmcc/pnt" @click="emit('close')" :class="navCls(route.path.startsWith('/nmcc/pnt'))" :title="collapsed ? 'Papan Nama Toko (PNT)' : ''" class="group">
               <Store :class="iconCls(route.path.startsWith('/nmcc/pnt'))" />
-              <span v-if="!collapsed">Papan Nama Toko (PNT)</span>
+              <span v-if="!collapsed">Papan Nama Toko</span>
             </router-link>
           </li>
           <li>
             <router-link to="/nmcc/tv" @click="emit('close')" :class="navCls(route.path === '/nmcc/tv')" :title="collapsed ? 'TV Broadcast' : ''" class="group">
               <Tv :class="iconCls(route.path === '/nmcc/tv')" />
-              <span v-if="!collapsed">TV Broadcast</span>
+              <span v-if="!collapsed">TV</span>
             </router-link>
           </li>
           <li>
             <router-link to="/nmcc/radio" @click="emit('close')" :class="navCls(route.path === '/nmcc/radio')" :title="collapsed ? 'Radio Broadcast' : ''" class="group">
               <Radio :class="iconCls(route.path === '/nmcc/radio')" />
-              <span v-if="!collapsed">Radio Broadcast</span>
+              <span v-if="!collapsed">Radio</span>
             </router-link>
           </li>
           <li>
             <router-link to="/nmcc/portal" @click="emit('close')" :class="navCls(route.path === '/nmcc/portal')" :title="collapsed ? 'Portal Online (Paid)' : ''" class="group">
               <Newspaper :class="iconCls(route.path === '/nmcc/portal')" />
-              <span v-if="!collapsed">Portal Online (Paid)</span>
+              <span v-if="!collapsed">Portal Online</span>
             </router-link>
           </li>
 
           <!-- Group: Budget, Kontrak & Sales Result (P0) -->
           <li v-if="!collapsed">
-            <p class="nav-group-label">Budget &amp; Sales Result (P0)</p>
+            <p class="nav-group-label">Budget &amp; Sales</p>
           </li>
           <li>
             <router-link to="/nmcc/budget" @click="emit('close')" :class="navCls(route.path === '/nmcc/budget')" :title="collapsed ? 'Budget Overview' : ''" class="group">
               <Wallet :class="iconCls(route.path === '/nmcc/budget')" />
-              <span v-if="!collapsed">Budget Overview</span>
+              <span v-if="!collapsed">Budget</span>
             </router-link>
           </li>
           <li>
@@ -671,42 +671,42 @@ const productsOpen = ref(true)
           <li>
             <router-link to="/nmcc/sales-results" @click="emit('close')" :class="navCls(route.path === '/nmcc/sales-results')" :title="collapsed ? 'Sales Result (Tonase & Rp)' : ''" class="group">
               <TrendingUp :class="iconCls(route.path === '/nmcc/sales-results')" />
-              <span v-if="!collapsed">Sales Result (Tonase &amp; Rp)</span>
+              <span v-if="!collapsed">Sales Result</span>
             </router-link>
           </li>
 
           <!-- Group: Dokumen, Laporan & Master Data (P0) -->
           <li v-if="!collapsed">
-            <p class="nav-group-label">Dokumen, Laporan &amp; Master (P0)</p>
+            <p class="nav-group-label">Dokumen &amp; Master</p>
           </li>
           <li>
             <router-link to="/nmcc/documents" @click="emit('close')" :class="navCls(route.path === '/nmcc/documents')" :title="collapsed ? 'Document Management' : ''" class="group">
               <ClipboardCheck :class="iconCls(route.path === '/nmcc/documents')" />
-              <span v-if="!collapsed">Document Management</span>
+              <span v-if="!collapsed">Dokumen</span>
             </router-link>
           </li>
           <li>
             <router-link to="/nmcc/reports" @click="emit('close')" :class="navCls(route.path === '/nmcc/reports')" :title="collapsed ? 'Laporan Eksekutif' : ''" class="group">
               <FileSpreadsheet :class="iconCls(route.path === '/nmcc/reports')" />
-              <span v-if="!collapsed">Laporan Eksekutif</span>
+              <span v-if="!collapsed">Laporan</span>
             </router-link>
           </li>
           <li>
             <router-link to="/nmcc/master" @click="emit('close')" :class="navCls(route.path === '/nmcc/master')" :title="collapsed ? 'Master Data & Toko' : ''" class="group">
               <FolderTree :class="iconCls(route.path === '/nmcc/master')" />
-              <span v-if="!collapsed">Master Data &amp; Toko</span>
+              <span v-if="!collapsed">Master &amp; Toko</span>
             </router-link>
           </li>
           <li v-if="authStore.hasPermission('users.view') || authStore.isSuperAdmin || authStore.isNmccSuperAdmin">
             <router-link to="/users" @click="emit('close')" :class="navCls(route.path === '/users')" :title="collapsed ? 'User Management' : ''" class="group">
               <Users :class="iconCls(route.path === '/users')" />
-              <span v-if="!collapsed">User Management</span>
+              <span v-if="!collapsed">Pengguna</span>
             </router-link>
           </li>
 
           <!-- Group: Modul Lanjutan (Fase P1) -->
           <li v-if="!collapsed">
-            <p class="nav-group-label mt-2">Modul Lanjutan (Fase P1)</p>
+            <p class="nav-group-label mt-2">Modul Lanjutan</p>
           </li>
           <li>
             <router-link to="/nmcc/pr" @click="emit('close')" :class="navCls(route.path === '/nmcc/pr')" :title="collapsed ? 'PR Management (P1)' : ''" class="group">
@@ -730,7 +730,7 @@ const productsOpen = ref(true)
             <router-link to="/nmcc/evaluation" @click="emit('close')" :class="navCls(route.path === '/nmcc/evaluation')" :title="collapsed ? 'Performance Evaluation (P1)' : ''" class="group">
               <Award :class="iconCls(route.path === '/nmcc/evaluation')" />
               <span v-if="!collapsed" class="flex-1 flex items-center justify-between">
-                <span>Performance Eval</span>
+                <span>Evaluasi</span>
                 <span class="text-[9px] px-1.5 py-0.5 rounded bg-slate-200/80 dark:bg-slate-700 text-slate-600 dark:text-slate-300 font-semibold">P1</span>
               </span>
             </router-link>
@@ -771,7 +771,7 @@ const productsOpen = ref(true)
               >
                 <div class="flex items-center gap-2.5">
                   <Pin :class="iconCls(isPostsActive)" class="rotate-45" />
-                  <span v-if="!collapsed">Artikel Edukasi</span>
+                  <span v-if="!collapsed">Artikel</span>
                 </div>
                 <div v-if="!collapsed" class="flex items-center gap-1">
                   <span class="text-[10px] px-1.5 py-0.5 rounded-full bg-slate-100 dark:bg-slate-700 text-slate-500 dark:text-slate-400">
@@ -792,7 +792,7 @@ const productsOpen = ref(true)
                   <router-link to="/posts/new" @click="emit('close')"
                     class="block px-2.5 py-1.5 rounded-md text-xs transition-colors"
                     :class="route.path === '/posts/new' ? 'text-slate-900 dark:text-white font-medium' : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-800/60'"
-                  >+ Tulis Artikel Baru</router-link>
+                  >Tulis Artikel</router-link>
                 </li>
                 <li v-if="authStore.hasPermission('articles.view')">
                   <router-link to="/categories" @click="emit('close')"
@@ -836,7 +836,7 @@ const productsOpen = ref(true)
                   <router-link to="/products/categories" @click="emit('close')"
                     class="block px-2.5 py-1.5 rounded-md text-xs transition-colors"
                     :class="route.path === '/products/categories' ? 'text-slate-900 dark:text-white font-medium' : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-800/60'"
-                  >Kategori Produk</router-link>
+                  >Kategori</router-link>
                 </li>
               </ul>
             </li>
@@ -844,7 +844,7 @@ const productsOpen = ref(true)
             <li v-if="authStore.hasPermission('media.view')">
               <router-link to="/media" @click="emit('close')" :class="navCls(route.path === '/media')" :title="collapsed ? 'Pustaka Media' : ''" class="group">
                 <ImageIcon :class="iconCls(route.path === '/media')" />
-                <span v-if="!collapsed">Pustaka Media</span>
+                <span v-if="!collapsed">Media</span>
               </router-link>
             </li>
           </template>
@@ -856,14 +856,14 @@ const productsOpen = ref(true)
             <li v-if="authStore.hasPermission('careers.view')">
               <router-link to="/careers" @click="emit('close')" :class="navCls(route.path === '/careers')" :title="collapsed ? 'Karir & Rekrutmen' : ''" class="group">
                 <Briefcase :class="iconCls(route.path === '/careers')" />
-                <span v-if="!collapsed">Karir &amp; Rekrutmen</span>
+                <span v-if="!collapsed">Karir</span>
               </router-link>
             </li>
 
             <li v-if="authStore.hasPermission('branches.view') || authStore.hasRole(['super_admin', 'admin'])">
               <router-link to="/branches" @click="emit('close')" :class="navCls(route.path === '/branches')" :title="collapsed ? 'Jaringan Cabang' : ''" class="group">
                 <MapPin :class="iconCls(route.path === '/branches')" />
-                <span v-if="!collapsed">Jaringan Cabang</span>
+                <span v-if="!collapsed">Cabang</span>
               </router-link>
             </li>
 
@@ -877,14 +877,14 @@ const productsOpen = ref(true)
             <li v-if="authStore.hasPermission('subscribers.view') || authStore.hasRole(['super_admin', 'admin'])">
               <router-link to="/subscribers" @click="emit('close')" :class="navCls(route.path === '/subscribers')" :title="collapsed ? 'Pelanggan Newsletter' : ''" class="group">
                 <Mail :class="iconCls(route.path === '/subscribers')" />
-                <span v-if="!collapsed">Pelanggan Newsletter</span>
+                <span v-if="!collapsed">Newsletter</span>
               </router-link>
             </li>
 
             <li v-if="authStore.hasPermission('users.view') || authStore.hasRole(['super_admin', 'admin', 'telemarketing'])">
               <router-link to="/mican-chats" @click="emit('close')" :class="navCls(route.path.startsWith('/mican'))" :title="collapsed ? 'Percakapan MiCan AI' : ''" class="group">
                 <Bot :class="iconCls(route.path.startsWith('/mican'))" />
-                <span v-if="!collapsed">Percakapan MiCan AI</span>
+                <span v-if="!collapsed">MiCan AI</span>
               </router-link>
             </li>
           </template>
@@ -903,7 +903,7 @@ const productsOpen = ref(true)
             <li v-if="authStore.hasPermission('users.view') || authStore.hasRole(['super_admin', 'admin'])">
               <router-link to="/users" @click="emit('close')" :class="navCls(route.path === '/users')" :title="collapsed ? 'Pengguna & Role' : ''" class="group">
                 <Users :class="iconCls(route.path === '/users')" />
-                <span v-if="!collapsed">Pengguna &amp; Role</span>
+                <span v-if="!collapsed">Pengguna</span>
               </router-link>
             </li>
 
@@ -933,13 +933,13 @@ const productsOpen = ref(true)
         <Avatar
           :label="authStore.user?.name ? authStore.user.name.charAt(0).toUpperCase() : 'A'"
           shape="square"
-          class="!bg-slate-200 dark:!bg-slate-800 !text-slate-700 dark:!text-slate-200 !w-7 !h-7 !text-[11px] !font-semibold shrink-0"
+          class="!bg-slate-200 dark:!bg-slate-800 !text-slate-700 dark:!text-slate-200 !w-7 !h-7 !text-xs !font-semibold shrink-0"
         />
         <div class="min-w-0">
-          <div class="text-[11px] font-medium text-slate-700 dark:text-slate-200 truncate leading-tight">
+          <div class="text-xs font-medium text-slate-700 dark:text-slate-200 truncate leading-tight">
             {{ authStore.user?.name || 'Admin' }}
           </div>
-          <div class="text-[10px] text-slate-400 dark:text-slate-500 truncate leading-tight">
+          <div class="text-xs text-slate-400 dark:text-slate-500 truncate leading-tight">
             {{ authStore.user?.role_label || authStore.role || 'Super Admin' }}
           </div>
         </div>
@@ -948,7 +948,7 @@ const productsOpen = ref(true)
         <Avatar
           :label="authStore.user?.name ? authStore.user.name.charAt(0).toUpperCase() : 'A'"
           shape="square"
-          class="!bg-slate-200 dark:!bg-slate-800 !text-slate-700 dark:!text-slate-200 !w-7 !h-7 !text-[11px] !font-semibold"
+          class="!bg-slate-200 dark:!bg-slate-800 !text-slate-700 dark:!text-slate-200 !w-7 !h-7 !text-xs !font-semibold"
           v-tooltip.right="authStore.user?.role_label || authStore.role || 'Admin'"
         />
       </div>

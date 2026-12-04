@@ -151,50 +151,41 @@ function goPay(invId: number) {
         <div class="text-xl font-semibold text-slate-900 dark:text-white mt-1">{{ outstandingList.length }}</div>
       </div>
       <div class="p-4 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 border-t-4 border-t-sky-500">
-        <div class="text-xs text-slate-500 dark:text-slate-400">Sudah Dibayar, Menunggu Bukti</div>
+        <div class="text-xs text-slate-500 dark:text-slate-400">Menunggu Bukti</div>
         <div class="text-xl font-semibold text-slate-900 dark:text-white mt-1">{{ waitingProofCount }}</div>
       </div>
     </div>
 
     <!-- Filter Controls -->
     <div class="p-4 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 grid grid-cols-1 md:grid-cols-3 gap-3">
-      <div>
-        <label class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">Program</label>
-        <select
-          v-model="selectedProgramId"
-          class="w-full px-3 py-2 text-xs rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white"
-        >
-          <option value="">Semua Program</option>
-          <option v-for="p in programs" :key="p.id" :value="String(p.id)">
-            {{ p.name }} ({{ p.subcategory_id }})
-          </option>
-        </select>
+      <select
+        v-model="selectedProgramId"
+        class="w-full px-3 py-2 text-xs rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white"
+      >
+        <option value="">Semua Program</option>
+        <option v-for="p in programs" :key="p.id" :value="String(p.id)">
+          {{ p.name }} ({{ p.subcategory_id }})
+        </option>
+      </select>
+      <div class="relative">
+        <Search class="w-3.5 h-3.5 text-slate-400 absolute left-3 top-2.5" />
+        <input
+          v-model="searchQuery"
+          type="text"
+          placeholder="Cari invoice, kegiatan, vendor..."
+          class="w-full pl-8 pr-3 py-2 text-xs rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white"
+        />
       </div>
-      <div>
-        <label class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">No. Invoice / Kegiatan / Vendor</label>
-        <div class="relative">
-          <Search class="w-3.5 h-3.5 text-slate-400 absolute left-3 top-2.5" />
-          <input
-            v-model="searchQuery"
-            type="text"
-            placeholder="Cari nomor invoice atau kegiatan..."
-            class="w-full pl-8 pr-3 py-2 text-xs rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white"
-          />
-        </div>
-      </div>
-      <div>
-        <label class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">Status</label>
-        <select
-          v-model="selectedStatus"
-          class="w-full px-3 py-2 text-xs rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white"
-        >
-          <option value="">Semua Status</option>
-          <option value="Belum dibayar">Belum dibayar</option>
-          <option value="Dibayar sebagian">Dibayar sebagian</option>
-          <option value="Menunggu bukti bayar">Menunggu bukti bayar</option>
-          <option value="Menunggu bukti potong">Menunggu bukti potong</option>
-        </select>
-      </div>
+      <select
+        v-model="selectedStatus"
+        class="w-full px-3 py-2 text-xs rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white"
+      >
+        <option value="">Semua Status</option>
+        <option value="Belum dibayar">Belum dibayar</option>
+        <option value="Dibayar sebagian">Dibayar sebagian</option>
+        <option value="Menunggu bukti bayar">Menunggu bukti bayar</option>
+        <option value="Menunggu bukti potong">Menunggu bukti potong</option>
+      </select>
     </div>
 
     <!-- Table -->
@@ -204,17 +195,17 @@ function goPay(invId: number) {
           <thead class="bg-slate-50 dark:bg-slate-800/60 text-slate-500 font-semibold border-b border-slate-200 dark:border-slate-800 dark:text-slate-400">
             <tr>
               <th class="py-3 px-3"></th>
-              <th class="py-3 px-3">Invoice ID</th>
+              <th class="py-3 px-3">ID</th>
               <th class="py-3 px-3">Tanggal</th>
               <th class="py-3 px-3">Program</th>
               <th class="py-3 px-3">Kegiatan / Vendor</th>
               <th class="py-3 px-3">No. Invoice</th>
-              <th class="py-3 px-3 text-right">Terbayar (Net)</th>
+              <th class="py-3 px-3 text-right">Netto</th>
               <th class="py-3 px-3 text-right">Dibayar</th>
               <th class="py-3 px-3 text-right">Sisa</th>
               <th class="py-3 px-3 text-center">Status</th>
               <th class="py-3 px-3 text-center">Bukti Bayar</th>
-              <th class="py-3 px-3 text-center">Bukti Potong</th>
+              <th class="py-3 px-3 text-center">Bupot</th>
               <th class="py-3 px-3 text-right">Aksi</th>
             </tr>
           </thead>
@@ -224,7 +215,7 @@ function goPay(invId: number) {
                 <td class="py-2.5 px-3">
                   <button
                     @click="toggleDetail(inv.id)"
-                    class="px-2 py-1 rounded-lg border border-slate-200 dark:border-slate-700 text-[11px] font-semibold hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer"
+                    class="px-2 py-1 rounded-lg border border-slate-200 dark:border-slate-700 text-xs font-semibold hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer"
                   >
                     <Eye class="w-3 h-3 inline mr-1" />Detail
                   </button>
@@ -234,31 +225,31 @@ function goPay(invId: number) {
                 <td class="py-2.5 px-3">{{ inv.budget?.program?.name || '-' }}</td>
                 <td class="py-2.5 px-3 max-w-[220px] truncate" :title="inv.activity_name || inv.vendor_name">
                   <div class="font-medium text-slate-800 dark:text-slate-200">{{ inv.activity_name || '-' }}</div>
-                  <div class="text-[11px] text-slate-400">{{ inv.vendor_name }}</div>
+                  <div class="text-xs text-slate-400">{{ inv.vendor_name }}</div>
                 </td>
                 <td class="py-2.5 px-3">{{ inv.invoice_number || '-' }}</td>
                 <td class="py-2.5 px-3 text-right whitespace-nowrap">{{ formatCurrency(inv.bill_amount) }}</td>
                 <td class="py-2.5 px-3 text-right whitespace-nowrap text-emerald-600">{{ formatCurrency(inv.paid_amount) }}</td>
                 <td class="py-2.5 px-3 text-right whitespace-nowrap font-semibold text-rose-600">{{ formatCurrency(inv.remaining_due) }}</td>
                 <td class="py-2.5 px-3 text-center whitespace-nowrap">
-                  <span :class="['px-2 py-0.5 rounded-full text-[10px] font-semibold', statusBadgeClass(inv.outstanding_status)]">
+                  <span :class="['px-2 py-0.5 rounded-full text-xs font-semibold', statusBadgeClass(inv.outstanding_status)]">
                     {{ inv.outstanding_status }}
                   </span>
                 </td>
                 <td class="py-2.5 px-3 text-center">
                   <span v-if="inv.proof_complete === null" class="text-slate-400">-</span>
-                  <span v-else-if="inv.proof_complete" class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300">Lengkap</span>
-                  <span v-else class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-amber-50 text-amber-700 dark:bg-amber-950/40 dark:text-amber-300">Belum</span>
+                  <span v-else-if="inv.proof_complete" class="px-2 py-0.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300">Lengkap</span>
+                  <span v-else class="px-2 py-0.5 rounded-full text-xs font-semibold bg-amber-50 text-amber-700 dark:bg-amber-950/40 dark:text-amber-300">Belum</span>
                 </td>
                 <td class="py-2.5 px-3 text-center">
                   <span v-if="inv.tax_proof_complete === null" class="text-slate-400">-</span>
-                  <span v-else-if="inv.tax_proof_complete" class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300">Lengkap</span>
-                  <span v-else class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-amber-50 text-amber-700 dark:bg-amber-950/40 dark:text-amber-300">Belum</span>
+                  <span v-else-if="inv.tax_proof_complete" class="px-2 py-0.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300">Lengkap</span>
+                  <span v-else class="px-2 py-0.5 rounded-full text-xs font-semibold bg-amber-50 text-amber-700 dark:bg-amber-950/40 dark:text-amber-300">Belum</span>
                 </td>
                 <td class="py-2.5 px-3 text-right whitespace-nowrap">
                   <button
                     @click="goPay(inv.id)"
-                    class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#C8102E] hover:bg-red-700 text-white text-[11px] font-semibold cursor-pointer"
+                    class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#C8102E] hover:bg-red-700 text-white text-xs font-semibold cursor-pointer"
                   >
                     <CreditCard class="w-3 h-3" />
                     <span>{{ (inv.remaining_due ?? 0) > 0.5 ? 'Bayar' : 'Lengkapi' }}</span>
@@ -299,7 +290,7 @@ function goPay(invId: number) {
             <tr v-if="!filteredList.length">
               <td colspan="13" class="py-10 text-center text-slate-400">
                 <CheckCircle2 class="w-6 h-6 mx-auto mb-1 text-emerald-500" />
-                Tidak ada invoice outstanding untuk filter ini.
+                Tidak ada invoice outstanding.
               </td>
             </tr>
           </tbody>

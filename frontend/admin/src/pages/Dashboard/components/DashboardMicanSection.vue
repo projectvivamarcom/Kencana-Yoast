@@ -166,23 +166,23 @@ function openPublicMican() {
 <template>
   <div class="space-y-5">
     <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
-      <div>
-        <div class="flex items-center gap-2 flex-wrap">
-          <h2 class="text-base font-semibold text-slate-900 dark:text-white m-0">
-            Chatbot MiCan (Mitra Kencana AI)
-          </h2>
-          <Tag value="Aktif 24/7" severity="success" class="!text-[10px]" />
-        </div>
-        <p class="text-xs text-slate-500 dark:text-slate-400 m-0 mt-0.5">
-          Statistik percakapan AI di website publik dan konversi handover ke tim sales.
-        </p>
+      <div class="flex items-center gap-2 flex-wrap">
+        <h2 class="text-base font-semibold text-slate-900 dark:text-white m-0">
+          Chatbot MiCan
+        </h2>
+        <Tag value="Aktif 24/7" severity="success" class="!text-xs" />
+        <i
+          class="pi pi-info-circle text-xs text-slate-400 cursor-help"
+          v-tooltip.top="'Statistik percakapan AI di website publik dan konversi handover ke tim sales.'"
+        />
       </div>
       <Button
-        label="Coba Chatbot di Web"
+        label="Buka MiCan"
         icon="pi pi-external-link"
         severity="secondary"
         outlined
         size="small"
+        v-tooltip.top="'Buka chatbot MiCan di website publik'"
         @click="openPublicMican"
       />
     </div>
@@ -192,13 +192,12 @@ function openPublicMican() {
       <Card>
         <template #content>
           <div class="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
-            <span>Total Percakapan</span>
+            <span>Total Sesi</span>
             <i class="pi pi-comments text-slate-400" />
           </div>
           <div class="text-2xl font-semibold text-slate-900 dark:text-white mt-1.5 tabular-nums">
             {{ totalSessions.toLocaleString('id-ID') }}
           </div>
-          <div class="text-[11px] text-slate-400 mt-1">Sesi konsultasi pengunjung</div>
         </template>
       </Card>
 
@@ -211,7 +210,6 @@ function openPublicMican() {
           <div class="text-2xl font-semibold text-slate-900 dark:text-white mt-1.5 tabular-nums">
             {{ totalMessages.toLocaleString('id-ID') }}
           </div>
-          <div class="text-[11px] text-slate-400 mt-1">Total dialog tanya &amp; jawab</div>
         </template>
       </Card>
 
@@ -224,20 +222,19 @@ function openPublicMican() {
           <div class="text-2xl font-semibold text-slate-900 dark:text-white mt-1.5 tabular-nums">
             {{ avgMessages }} <span class="text-xs font-normal text-slate-400">msg/sesi</span>
           </div>
-          <div class="text-[11px] text-emerald-600 dark:text-emerald-400 mt-1">Rata-rata interaksi per sesi</div>
         </template>
       </Card>
 
       <Card>
         <template #content>
           <div class="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
-            <span>Handover ke Sales</span>
+            <span>Handover Sales</span>
             <i class="pi pi-phone text-slate-400" />
           </div>
           <div class="text-2xl font-semibold text-slate-900 dark:text-white mt-1.5 tabular-nums">
             {{ handoverWa + handoverCalc }} <span class="text-xs font-normal text-slate-400">leads</span>
           </div>
-          <div class="text-[11px] text-slate-400 mt-1">
+          <div class="text-xs text-slate-400 mt-1">
             WA ({{ handoverWa }}) &bull; Kalkulator ({{ handoverCalc }})
           </div>
         </template>
@@ -248,10 +245,7 @@ function openPublicMican() {
     <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
       <Card class="lg:col-span-2">
         <template #title>
-          <div class="text-sm font-semibold text-slate-900 dark:text-white">Tren Aktivitas Chat Harian</div>
-          <div class="text-xs font-normal text-slate-500 dark:text-slate-400">
-            Volume sesi konsultasi dan jumlah pesan tanya-jawab (7 hari terakhir)
-          </div>
+          <div class="text-sm font-semibold text-slate-900 dark:text-white">Tren Chat (7 Hari)</div>
         </template>
         <template #content>
           <div class="h-64">
@@ -262,10 +256,7 @@ function openPublicMican() {
 
       <Card>
         <template #title>
-          <div class="text-sm font-semibold text-slate-900 dark:text-white">Topik Konsultasi Terbanyak</div>
-          <div class="text-xs font-normal text-slate-500 dark:text-slate-400">
-            Pertanyaan yang sering diajukan konsumen
-          </div>
+          <div class="text-sm font-semibold text-slate-900 dark:text-white">Topik Populer</div>
         </template>
         <template #content>
           <div class="space-y-3.5">
@@ -275,7 +266,7 @@ function openPublicMican() {
                 <span class="font-semibold text-slate-900 dark:text-white tabular-nums shrink-0">{{ t.percentage }}%</span>
               </div>
               <ProgressBar :value="t.percentage" :showValue="false" style="height: 6px" />
-              <div class="flex items-center justify-between text-[10px] text-slate-400">
+              <div class="flex items-center justify-between text-xs text-slate-400">
                 <span>{{ t.badge }}</span>
                 <span>{{ t.count }} sesi</span>
               </div>
@@ -289,13 +280,8 @@ function openPublicMican() {
     <Card>
       <template #title>
         <div class="flex items-center justify-between gap-2">
-          <div>
-            <div class="text-sm font-semibold text-slate-900 dark:text-white">Percakapan Terbaru Pengunjung &amp; MiCan</div>
-            <div class="text-xs font-normal text-slate-500 dark:text-slate-400">
-              Log interaksi terakhir konsumen di chatbot website
-            </div>
-          </div>
-          <Tag :value="`${recentSessions.length} Interaksi`" severity="secondary" class="!text-[11px]" />
+          <div class="text-sm font-semibold text-slate-900 dark:text-white">Percakapan Terbaru</div>
+          <Tag :value="`${recentSessions.length} Interaksi`" severity="secondary" class="!text-xs" />
         </div>
       </template>
 
@@ -321,17 +307,17 @@ function openPublicMican() {
                   <Tag
                     :value="(session.is_member ?? Boolean(session.user_email)) ? 'Member' : 'Tamu'"
                     :severity="(session.is_member ?? Boolean(session.user_email)) ? 'info' : 'warn'"
-                    class="!text-[10px] !py-0 !px-1.5"
+                    class="!text-xs !py-0 !px-1.5"
                   />
                   <span
                     v-if="!(session.is_member ?? Boolean(session.user_email)) && session.city"
-                    class="text-[11px] text-slate-500 flex items-center gap-1 dark:text-slate-400"
+                    class="text-xs text-slate-500 flex items-center gap-1 dark:text-slate-400"
                   >
-                    <i class="pi pi-map-marker text-[10px]" />
+                    <i class="pi pi-map-marker text-xs" />
                     {{ session.city }}
                   </span>
-                  <span class="text-[10px] text-slate-400 font-mono">#{{ session.session_id.substring(0, 12) }}</span>
-                  <span class="text-[10px] text-slate-400">{{ session.message_count }} pesan</span>
+                  <span class="text-xs text-slate-400 font-mono">#{{ session.session_id.substring(0, 12) }}</span>
+                  <span class="text-xs text-slate-400">{{ session.message_count }} pesan</span>
                 </div>
                 <p class="text-xs text-slate-600 dark:text-slate-300 mt-1 line-clamp-2 m-0">
                   &ldquo;{{ session.last_message }}&rdquo;
@@ -341,12 +327,12 @@ function openPublicMican() {
 
             <div class="flex sm:flex-col items-center sm:items-end justify-between gap-1.5 shrink-0 pl-11 md:pl-0">
               <Tag
-                :value="session.is_handover ? 'Closing Handover' : 'Konsultasi AI'"
+                :value="session.is_handover ? 'Handover' : 'AI Chat'"
                 :severity="session.is_handover ? 'success' : 'secondary'"
-                class="!text-[10px]"
+                class="!text-xs"
               />
-              <span class="text-[11px] text-slate-400 flex items-center gap-1">
-                <i class="pi pi-clock text-[10px]" />
+              <span class="text-xs text-slate-400 flex items-center gap-1">
+                <i class="pi pi-clock text-xs" />
                 {{ session.time_ago }}
               </span>
             </div>

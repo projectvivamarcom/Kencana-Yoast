@@ -50,8 +50,8 @@ const breadcrumb = computed(() => {
     <!-- Header with Toggle Controls -->
     <div class="flex items-center justify-between pb-3 border-b border-gray-100 dark:border-slate-800 mb-4">
       <div class="flex items-center space-x-2">
-        <span class="text-xs font-semibold text-gray-700 dark:text-slate-200 tracking-wider uppercase">Google Search Preview</span>
-        <span class="text-[10px] bg-blue-100 dark:bg-blue-950/60 text-blue-800 dark:text-blue-300 px-1.5 py-0.5 rounded font-mono">SERP</span>
+        <span class="text-xs font-semibold text-gray-700 dark:text-slate-200 tracking-wider uppercase">Google Search</span>
+        <span class="text-xs bg-blue-100 dark:bg-blue-950/60 text-blue-800 dark:text-blue-300 px-1.5 py-0.5 rounded font-mono">SERP</span>
       </div>
 
       <!-- Desktop / Mobile Switcher -->
@@ -82,12 +82,12 @@ const breadcrumb = computed(() => {
     >
       <!-- Favicon & URL Breadcrumb -->
       <div class="flex items-center space-x-2 text-xs mb-1">
-        <div class="w-4 h-4 rounded-full bg-[#2271b1] text-white flex items-center justify-center font-semibold text-[9px]">
+        <div class="w-5 h-5 rounded-full bg-[#2271b1] text-white flex items-center justify-center font-semibold text-xs shrink-0">
           K
         </div>
         <div class="flex flex-col">
-          <span class="text-gray-800 dark:text-slate-200 font-medium text-[11px] leading-tight">Kencana Official</span>
-          <span class="text-[#202124] dark:text-slate-300 text-[12px] opacity-80 leading-tight font-sans break-all">{{ breadcrumb }}</span>
+          <span class="text-gray-800 dark:text-slate-200 font-medium text-xs leading-tight">Kencana Official</span>
+          <span class="text-[#202124] dark:text-slate-300 text-xs opacity-80 leading-tight font-sans break-all">{{ breadcrumb }}</span>
         </div>
       </div>
 
@@ -115,11 +115,11 @@ const breadcrumb = computed(() => {
     <div class="mt-4 pt-3 border-t border-gray-100 dark:border-slate-800 grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
       <!-- Title Meter -->
       <div class="space-y-1">
-        <div class="flex justify-between text-[11px]">
-          <span class="text-gray-600 dark:text-slate-300 font-medium">SEO Title Length:</span>
+        <div class="flex justify-between text-xs">
+          <span class="text-gray-600 dark:text-slate-300 font-medium">SEO Title</span>
           <span class="font-mono text-gray-500 dark:text-slate-400">
-            <strong>{{ titleLength }}</strong> / 60 chars 
-            <span class="text-[10px] ml-1">({{ titleStatus.text }})</span>
+            <strong>{{ titleLength }}</strong>/60
+            <span class="text-xs ml-1">({{ titleStatus.text }})</span>
           </span>
         </div>
         <div class="w-full bg-gray-100 dark:bg-slate-800 h-1.5 rounded-full overflow-hidden">
@@ -133,11 +133,11 @@ const breadcrumb = computed(() => {
 
       <!-- Meta Description Meter -->
       <div class="space-y-1">
-        <div class="flex justify-between text-[11px]">
-          <span class="text-gray-600 dark:text-slate-300 font-medium">Meta Description:</span>
+        <div class="flex justify-between text-xs">
+          <span class="text-gray-600 dark:text-slate-300 font-medium">Meta Description</span>
           <span class="font-mono text-gray-500 dark:text-slate-400">
-            <strong>{{ metaLength }}</strong> / 155 chars
-            <span class="text-[10px] ml-1">({{ metaStatus.text }})</span>
+            <strong>{{ metaLength }}</strong>/155
+            <span class="text-xs ml-1">({{ metaStatus.text }})</span>
           </span>
         </div>
         <div class="w-full bg-gray-100 dark:bg-slate-800 h-1.5 rounded-full overflow-hidden">

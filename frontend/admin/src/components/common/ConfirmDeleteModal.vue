@@ -12,8 +12,8 @@ const props = withDefaults(
   }>(),
   {
     title: 'Konfirmasi Hapus',
-    message: 'Apakah Anda yakin ingin menghapus data ini? Tindakan ini tidak dapat dibatalkan.',
-    confirmLabel: 'Hapus Sekarang',
+    message: 'Yakin ingin menghapus data ini? Tindakan ini tidak dapat dibatalkan.',
+    confirmLabel: 'Hapus',
     cancelLabel: 'Batal'
   }
 )

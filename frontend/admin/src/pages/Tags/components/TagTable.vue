@@ -48,21 +48,21 @@ const emit = defineEmits<{
           @change="emit('update:bulkAction', ($event.target as HTMLSelectElement).value)"
           class="border border-[#8c8f94] dark:border-slate-700 rounded-[3px] px-2 py-1 text-[13px] bg-white dark:bg-slate-800 text-[#2c3338] dark:text-slate-100 h-[30px] outline-none focus:border-[#2271b1]"
         >
-          <option value="">Bulk actions</option>
-          <option value="delete">Delete</option>
+          <option value="">Aksi massal</option>
+          <option value="delete">Hapus</option>
         </select>
         <button
           type="button"
           @click="emit('applyBulk')"
           class="bg-[#f6f7f7] dark:bg-slate-800 hover:bg-[#f0f0f1] dark:hover:bg-slate-750 text-[#2271b1] dark:text-blue-400 border border-[#2271b1] dark:border-blue-500 px-3 py-1 text-[13px] rounded-[3px] h-[30px] font-normal cursor-pointer"
         >
-          Apply
+          Terapkan
         </button>
       </div>
 
       <!-- Pagination -->
       <div class="flex items-center gap-1.5 text-[13px] text-[#50575e] dark:text-slate-300">
-        <span>{{ totalItems }} items</span>
+        <span>{{ totalItems }} item</span>
         <div class="flex items-center gap-1 ml-2">
           <!-- First Page -->
           <button
@@ -93,7 +93,7 @@ const emit = defineEmits<{
               :max="totalPages"
               class="w-10 border border-[#8c8f94] rounded-[3px] px-1 py-0.5 text-center text-xs bg-white outline-none focus:border-[#2271b1] dark:bg-slate-800 dark:border-slate-700 text-slate-800 dark:text-slate-100"
             />
-            <span>of {{ totalPages }}</span>
+            <span>/ {{ totalPages }}</span>
           </span>
 
           <!-- Next Page -->
@@ -134,15 +134,15 @@ const emit = defineEmits<{
             </th>
             <th class="px-3 py-2 font-semibold">
               <span class="inline-flex items-center gap-1 cursor-pointer select-none text-[#2271b1] hover:text-[#135e96]">
-                Name <span class="text-[10px] text-[#50575e] dark:text-slate-300">▲▼</span>
+                Nama <span class="text-xs text-[#50575e] dark:text-slate-300">▲▼</span>
               </span>
             </th>
             <th v-if="columns.description" class="px-3 py-2 font-semibold">
               <span class="inline-flex items-center gap-1 cursor-pointer select-none text-[#2271b1] hover:text-[#135e96]">
-                Description <span class="text-[10px] text-[#50575e] dark:text-slate-300">▲▼</span>
+                Deskripsi <span class="text-xs text-[#50575e] dark:text-slate-300">▲▼</span>
               </span>
             </th>
-            <th v-if="columns.seoScore" class="w-10 px-2 py-2 text-center" title="SEO score">
+            <th v-if="columns.seoScore" class="w-10 px-2 py-2 text-center" v-tooltip.top="'Skor SEO'" title="Skor SEO">
               <svg class="w-4 h-4 text-gray-700 mx-auto dark:text-slate-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                 <rect x="7" y="2" width="10" height="20" rx="5"></rect>
                 <circle cx="12" cy="7" r="1.5" fill="currentColor"></circle>
@@ -150,7 +150,7 @@ const emit = defineEmits<{
                 <circle cx="12" cy="17" r="1.5" fill="currentColor"></circle>
               </svg>
             </th>
-            <th v-if="columns.readabilityScore" class="w-10 px-2 py-2 text-center" title="Readability score">
+            <th v-if="columns.readabilityScore" class="w-10 px-2 py-2 text-center" v-tooltip.top="'Skor Keterbacaan'" title="Skor Keterbacaan">
               <svg class="w-4 h-4 text-gray-700 mx-auto dark:text-slate-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                 <path d="M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z"></path>
                 <line x1="16" y1="8" x2="2" y2="22"></line>
@@ -159,15 +159,15 @@ const emit = defineEmits<{
             </th>
             <th v-if="columns.slug" class="px-3 py-2 font-semibold">
               <span class="inline-flex items-center gap-1 cursor-pointer select-none text-[#2271b1] hover:text-[#135e96]">
-                Slug <span class="text-[10px] text-[#50575e] dark:text-slate-300">▲▼</span>
+                Slug <span class="text-xs text-[#50575e] dark:text-slate-300">▲▼</span>
               </span>
             </th>
             <th v-if="columns.count" class="w-16 px-3 py-2 text-right font-semibold">
               <span class="inline-flex items-center gap-1 cursor-pointer select-none text-[#2271b1] hover:text-[#135e96]">
-                Count <span class="text-[10px] text-[#50575e] dark:text-slate-300">▲▼</span>
+                Jumlah <span class="text-xs text-[#50575e] dark:text-slate-300">▲▼</span>
               </span>
             </th>
-            <th v-if="columns.cornerstone" class="w-10 px-2 py-2 text-center" title="Cornerstone content">
+            <th v-if="columns.cornerstone" class="w-10 px-2 py-2 text-center" v-tooltip.top="'Konten Cornerstone'" title="Konten Cornerstone">
               <svg class="w-4 h-4 text-gray-700 mx-auto dark:text-slate-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
                 <polygon points="12 2 2 22 22 22"></polygon>
                 <line x1="7" y1="12" x2="17" y2="12"></line>
@@ -198,19 +198,19 @@ const emit = defineEmits<{
                   {{ tag.name }}
                 </div>
                 <!-- Row Hover Actions -->
-                <div class="text-[11px] text-[#a7aaad] flex items-center gap-1.5 opacity-0 group-hover:opacity-100 transition-opacity mt-0.5">
+                <div class="text-xs text-[#a7aaad] flex items-center gap-1.5 opacity-0 group-hover:opacity-100 transition-opacity mt-0.5">
                   <a href="javascript:void(0)" @click="emit('startQuickEdit', tag)" class="text-[#2271b1] hover:underline">Edit</a>
                   <span>|</span>
-                  <a href="javascript:void(0)" @click="emit('startQuickEdit', tag)" class="text-[#2271b1] hover:underline">Quick Edit</a>
+                  <a href="javascript:void(0)" @click="emit('startQuickEdit', tag)" class="text-[#2271b1] hover:underline">Edit Cepat</a>
                   <span>|</span>
-                  <a href="javascript:void(0)" @click="emit('delete', tag.id)" class="text-[#b32d2e] hover:underline">Delete</a>
+                  <a href="javascript:void(0)" @click="emit('delete', tag.id)" class="text-[#b32d2e] hover:underline">Hapus</a>
                   <span>|</span>
-                  <a href="javascript:void(0)" class="text-[#2271b1] hover:underline">View</a>
+                  <a href="javascript:void(0)" class="text-[#2271b1] hover:underline">Lihat</a>
                 </div>
               </td>
 
               <!-- Description -->
-              <td v-if="columns.description" class="px-3 py-2.5 text-[#50575e] align-top max-w-[280px] leading-relaxed text-[12px] dark:text-slate-300">
+              <td v-if="columns.description" class="px-3 py-2.5 text-[#50575e] align-top max-w-[280px] leading-relaxed text-xs dark:text-slate-300">
                 {{ tag.description || '—' }}
               </td>
 
@@ -224,7 +224,7 @@ const emit = defineEmits<{
                     'bg-[#16a34a]': tag.seoScore === 'good',
                     'bg-[#9ca3af]': tag.seoScore === 'na'
                   }"
-                  :title="'SEO score: ' + (tag.seoScore || 'Needs improvement')"
+                  :title="'Skor SEO: ' + (tag.seoScore || 'Perlu perbaikan')"
                 ></span>
               </td>
 
@@ -232,7 +232,7 @@ const emit = defineEmits<{
               <td v-if="columns.readabilityScore" class="px-2 py-2.5 text-center align-top">
                 <span
                   class="inline-block w-2.5 h-2.5 rounded-full bg-[#9ca3af]"
-                  title="Readability score: Not analyzed"
+                  title="Skor Keterbacaan: Belum dianalisis"
                 ></span>
               </td>
 
@@ -258,10 +258,10 @@ const emit = defineEmits<{
             <tr v-else class="bg-[#f0f6fc] border-y-2 border-[#2271b1]">
               <td colspan="8" class="p-4">
                 <div class="space-y-3">
-                  <h4 class="text-[13px] font-semibold text-[#1d2327] dark:text-white">Quick Edit</h4>
+                  <h4 class="text-[13px] font-semibold text-[#1d2327] dark:text-white">Edit Cepat</h4>
                   <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div>
-                      <label class="block text-xs font-medium text-[#1d2327] mb-1 dark:text-white">Name</label>
+                      <label class="block text-xs font-medium text-[#1d2327] mb-1 dark:text-white">Nama</label>
                       <input
                         type="text"
                         :value="editName"
@@ -285,14 +285,14 @@ const emit = defineEmits<{
                       @click="emit('cancelQuickEdit')"
                       class="bg-[#f6f7f7] hover:bg-[#f0f0f1] text-[#2271b1] border border-[#2271b1] px-3 py-1 text-xs rounded-[3px] cursor-pointer dark:bg-slate-800/60 dark:hover:bg-slate-800"
                     >
-                      Cancel
+                      Batal
                     </button>
                     <button
                       type="button"
                       @click="emit('saveQuickEdit', tag)"
                       class="bg-[#2271b1] hover:bg-[#135e96] text-white text-xs px-3.5 py-1 rounded-[3px] cursor-pointer font-medium"
                     >
-                      Update Tag
+                      Simpan
                     </button>
                   </div>
                 </div>
@@ -314,15 +314,15 @@ const emit = defineEmits<{
             </th>
             <th class="px-3 py-2 font-semibold">
               <span class="inline-flex items-center gap-1 cursor-pointer select-none text-[#2271b1] hover:text-[#135e96]">
-                Name <span class="text-[10px] text-[#50575e] dark:text-slate-300">▲▼</span>
+                Nama <span class="text-xs text-[#50575e] dark:text-slate-300">▲▼</span>
               </span>
             </th>
             <th v-if="columns.description" class="px-3 py-2 font-semibold">
               <span class="inline-flex items-center gap-1 cursor-pointer select-none text-[#2271b1] hover:text-[#135e96]">
-                Description <span class="text-[10px] text-[#50575e] dark:text-slate-300">▲▼</span>
+                Deskripsi <span class="text-xs text-[#50575e] dark:text-slate-300">▲▼</span>
               </span>
             </th>
-            <th v-if="columns.seoScore" class="w-10 px-2 py-2 text-center" title="SEO score">
+            <th v-if="columns.seoScore" class="w-10 px-2 py-2 text-center" v-tooltip.top="'Skor SEO'" title="Skor SEO">
               <svg class="w-4 h-4 text-gray-700 mx-auto dark:text-slate-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                 <rect x="7" y="2" width="10" height="20" rx="5"></rect>
                 <circle cx="12" cy="7" r="1.5" fill="currentColor"></circle>
@@ -330,7 +330,7 @@ const emit = defineEmits<{
                 <circle cx="12" cy="17" r="1.5" fill="currentColor"></circle>
               </svg>
             </th>
-            <th v-if="columns.readabilityScore" class="w-10 px-2 py-2 text-center" title="Readability score">
+            <th v-if="columns.readabilityScore" class="w-10 px-2 py-2 text-center" v-tooltip.top="'Skor Keterbacaan'" title="Skor Keterbacaan">
               <svg class="w-4 h-4 text-gray-700 mx-auto dark:text-slate-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                 <path d="M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z"></path>
                 <line x1="16" y1="8" x2="2" y2="22"></line>
@@ -339,15 +339,15 @@ const emit = defineEmits<{
             </th>
             <th v-if="columns.slug" class="px-3 py-2 font-semibold">
               <span class="inline-flex items-center gap-1 cursor-pointer select-none text-[#2271b1] hover:text-[#135e96]">
-                Slug <span class="text-[10px] text-[#50575e] dark:text-slate-300">▲▼</span>
+                Slug <span class="text-xs text-[#50575e] dark:text-slate-300">▲▼</span>
               </span>
             </th>
             <th v-if="columns.count" class="w-16 px-3 py-2 text-right font-semibold">
               <span class="inline-flex items-center gap-1 cursor-pointer select-none text-[#2271b1] hover:text-[#135e96]">
-                Count <span class="text-[10px] text-[#50575e] dark:text-slate-300">▲▼</span>
+                Jumlah <span class="text-xs text-[#50575e] dark:text-slate-300">▲▼</span>
               </span>
             </th>
-            <th v-if="columns.cornerstone" class="w-10 px-2 py-2 text-center" title="Cornerstone content">
+            <th v-if="columns.cornerstone" class="w-10 px-2 py-2 text-center" v-tooltip.top="'Konten Cornerstone'" title="Konten Cornerstone">
               <svg class="w-4 h-4 text-gray-700 mx-auto dark:text-slate-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
                 <polygon points="12 2 2 22 22 22"></polygon>
                 <line x1="7" y1="12" x2="17" y2="12"></line>
@@ -369,21 +369,21 @@ const emit = defineEmits<{
           @change="emit('update:bulkAction', ($event.target as HTMLSelectElement).value)"
           class="border border-[#8c8f94] dark:border-slate-700 rounded-[3px] px-2 py-1 text-[13px] bg-white dark:bg-slate-800 text-[#2c3338] dark:text-slate-100 h-[30px] outline-none focus:border-[#2271b1]"
         >
-          <option value="">Bulk actions</option>
-          <option value="delete">Delete</option>
+          <option value="">Aksi massal</option>
+          <option value="delete">Hapus</option>
         </select>
         <button
           type="button"
           @click="emit('applyBulk')"
           class="bg-[#f6f7f7] dark:bg-slate-800 hover:bg-[#f0f0f1] dark:hover:bg-slate-750 text-[#2271b1] dark:text-blue-400 border border-[#2271b1] dark:border-blue-500 px-3 py-1 text-[13px] rounded-[3px] h-[30px] font-normal cursor-pointer"
         >
-          Apply
+          Terapkan
         </button>
       </div>
 
       <!-- Pagination -->
       <div class="flex items-center gap-1.5 text-[13px] text-[#50575e] dark:text-slate-300">
-        <span>{{ totalItems }} items</span>
+        <span>{{ totalItems }} item</span>
         <div class="flex items-center gap-1 ml-2">
           <!-- First Page -->
           <button
@@ -414,7 +414,7 @@ const emit = defineEmits<{
               :max="totalPages"
               class="w-10 border border-[#8c8f94] rounded-[3px] px-1 py-0.5 text-center text-xs bg-white outline-none focus:border-[#2271b1] dark:bg-slate-800 dark:border-slate-700 text-slate-800 dark:text-slate-100"
             />
-            <span>of {{ totalPages }}</span>
+            <span>/ {{ totalPages }}</span>
           </span>
 
           <!-- Next Page -->
@@ -437,14 +437,6 @@ const emit = defineEmits<{
           </button>
         </div>
       </div>
-    </div>
-
-    <!-- Bottom Informational Notes -->
-    <div class="mt-5 space-y-2 text-[12px] text-[#50575e] leading-relaxed dark:text-slate-300">
-      <p>
-        Tags can be selectively converted to categories using the
-        <a href="javascript:void(0)" class="text-[#2271b1] hover:underline">tag to category converter</a>.
-      </p>
     </div>
   </div>
 </template>

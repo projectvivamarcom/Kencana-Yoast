@@ -21,7 +21,8 @@ import {
   ChevronDown,
   ChevronUp,
   Settings2,
-  Sliders
+  Sliders,
+  Info
 } from 'lucide-vue-next'
 import { branchService, type BranchItem } from '../../../services/branchService'
 import L from 'leaflet'
@@ -578,11 +579,8 @@ const handleSave = () => {
             </div>
             <div>
               <h2 class="text-sm font-semibold text-slate-900 dark:text-white leading-tight">
-                {{ isEditing ? 'Edit Kantor Cabang Kencana' : 'Tambah Titik Cabang Baru' }}
+                {{ isEditing ? 'Edit Cabang' : 'Tambah Cabang' }}
               </h2>
-              <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">
-                Konfigurasi titik jaringan cabang, peta GPS, dan operasional layanan pelanggan.
-              </p>
             </div>
           </div>
           <button
@@ -602,7 +600,7 @@ const handleSave = () => {
             :class="activeTab === 'location' ? 'border-red-600 text-red-600 font-semibold' : 'border-transparent text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200'"
           >
             <MapPin class="w-3.5 h-3.5" />
-            <span>1. Data Cabang &amp; Lokasi</span>
+            <span>1. Cabang &amp; Lokasi</span>
             <span
               v-if="errors.name || errors.city || errors.region || errors.type || errors.address || errors.latitude || errors.longitude"
               class="w-2 h-2 rounded-full bg-red-500 ring-2 ring-white ml-0.5"
@@ -619,7 +617,7 @@ const handleSave = () => {
             <span>2. Kontak &amp; Operasional</span>
             <span
               v-if="form.phone || form.whatsapp"
-              class="px-1.5 py-0.5 rounded-full text-[9px] bg-emerald-100 text-emerald-700 font-semibold ml-0.5 dark:bg-emerald-950/60 dark:text-emerald-300"
+              class="px-2 py-0.5 rounded-full text-xs bg-emerald-100 text-emerald-700 font-semibold ml-0.5 dark:bg-emerald-950/60 dark:text-emerald-300"
             >
               Terisi
             </span>
@@ -634,28 +632,29 @@ const handleSave = () => {
           <!-- =================================================================== -->
           <div v-show="activeTab === 'location'" class="space-y-4">
 
-            <!-- 1. KOTAK EKSTRAK GOOGLE MAPS (DI PALING ATAS UNTUK KEMUDAHAN) -->
+            <!-- 1. KOTAK EKSTRAK GOOGLE MAPS -->
             <div class="p-4 bg-gradient-to-r from-red-50/60 dark:from-red-950/30 via-red-50/30 dark:via-red-950/20 to-amber-50/30 dark:to-amber-950/20 border border-red-200/90 dark:border-red-900/60 rounded-lg space-y-2.5 shadow-xs">
               <div class="flex items-center justify-between">
                 <span class="font-semibold text-slate-900 dark:text-white flex items-center gap-2 text-xs">
                   <div class="w-5 h-5 rounded-md bg-red-600 text-white flex items-center justify-center">
                     <Sparkles class="w-3 h-3" />
                   </div>
-                  <span>Impor Cepat Otomatis dari Google Maps</span>
+                  <span>Impor Google Maps</span>
+                  <Info
+                    class="w-3.5 h-3.5 text-slate-400"
+                    v-tooltip.top="'Tempel link Google Maps lalu klik Ekstrak untuk mengisi nama, alamat, wilayah, dan koordinat otomatis'"
+                  />
                 </span>
-                <span class="text-[10px] text-red-700 dark:text-red-400 font-semibold bg-white dark:bg-slate-800 px-2 py-0.5 rounded-full border border-red-200 dark:border-red-900/50 shadow-2xs">
-                  Mendukung maps.app.goo.gl &amp; Desktop
+                <span class="text-xs text-red-700 dark:text-red-400 font-semibold bg-white dark:bg-slate-800 px-2.5 py-0.5 rounded-full border border-red-200 dark:border-red-900/50 shadow-2xs">
+                  maps.app.goo.gl
                 </span>
               </div>
-              <p class="text-[11px] text-slate-600 dark:text-slate-300 leading-relaxed">
-                Cukup tempel tautan dari aplikasi atau browser Google Maps, lalu tekan <strong>Ekstrak Otomatis</strong>. Sistem akan mengisi <strong>Nama Cabang, Alamat Lengkap, Kota, Provinsi, Wilayah, Kecamatan, Kode Pos, dan Titik Koordinat</strong> seketika di bawah ini.
-              </p>
               <div class="flex gap-2">
                 <input
                   v-model="parseUrlInput"
                   @keyup.enter="parseGoogleMapsUrl"
                   type="text"
-                  placeholder="Tempel tautan Google Maps di sini (contoh: https://maps.app.goo.gl/...)"
+                  placeholder="Tempel link Google Maps (https://maps.app.goo.gl/...)"
                   class="flex-1 px-3.5 py-2.5 rounded-lg border border-slate-200 bg-white focus:border-red-500 focus:ring-1 focus:ring-red-500 outline-hidden text-xs text-slate-800 font-mono shadow-2xs dark:bg-slate-800 dark:border-slate-700 dark:text-slate-100"
                   :disabled="isExtractingUrl"
                 />
@@ -667,14 +666,14 @@ const handleSave = () => {
                 >
                   <Loader2 v-if="isExtractingUrl" class="w-3.5 h-3.5 animate-spin" />
                   <Sparkles v-else class="w-3.5 h-3.5 text-amber-300" />
-                  <span>{{ isExtractingUrl ? 'Mengekstrak...' : 'Ekstrak Otomatis' }}</span>
+                  <span>{{ isExtractingUrl ? 'Mengekstrak...' : 'Ekstrak' }}</span>
                 </button>
               </div>
 
               <!-- Success / Error Notice -->
               <div
                 v-if="parseUrlMessage"
-                class="p-3 rounded-lg text-[11px] font-medium"
+                class="p-3 rounded-lg text-xs font-medium"
                 :class="parseUrlMessage.type === 'success' ? 'bg-emerald-50 text-emerald-900 border border-emerald-200' : 'bg-amber-50 text-amber-900 border border-amber-200'"
               >
                 <div class="flex items-center gap-2">
@@ -682,13 +681,13 @@ const handleSave = () => {
                   <AlertCircle v-else class="w-4 h-4 text-amber-600 shrink-0" />
                   <span class="font-semibold">{{ parseUrlMessage.text }}</span>
                 </div>
-                <div v-if="parseUrlMessage.details" class="mt-1 pl-6 text-[10.5px] text-emerald-700 font-normal dark:text-emerald-300">
-                  ✨ {{ parseUrlMessage.details }}
+                <div v-if="parseUrlMessage.details" class="mt-1 pl-6 text-xs text-emerald-700 font-normal dark:text-emerald-300">
+                  {{ parseUrlMessage.details }}
                 </div>
                 <!-- Contact Preview Badge -->
                 <div
                   v-if="parseUrlMessage.type === 'success' && (form.phone || form.whatsapp)"
-                  class="mt-2.5 pt-2 border-t border-emerald-200/70 flex flex-wrap items-center gap-3 text-[11px] dark:border-emerald-900/60"
+                  class="mt-2.5 pt-2 border-t border-emerald-200/70 flex flex-wrap items-center gap-3 text-xs dark:border-emerald-900/60"
                 >
                   <div v-if="form.phone" class="flex items-center gap-1.5 text-emerald-900 font-medium dark:text-emerald-300">
                     <Phone class="w-3.5 h-3.5 text-emerald-600" />
@@ -701,9 +700,9 @@ const handleSave = () => {
                   <button
                     type="button"
                     @click="activeTab = 'contact'"
-                    class="text-[10.5px] font-semibold text-red-600 hover:text-red-700 underline cursor-pointer ml-auto"
+                    class="text-xs font-semibold text-red-600 hover:text-red-700 underline cursor-pointer ml-auto"
                   >
-                    Lihat Tab Kontak &rarr;
+                    Tab Kontak &rarr;
                   </button>
                 </div>
               </div>
@@ -711,16 +710,16 @@ const handleSave = () => {
 
             <!-- 2. IDENTITAS CABANG -->
             <div class="p-4 bg-slate-50/70 border border-slate-200/80 rounded-lg space-y-3 dark:bg-slate-800/60 dark:border-slate-700/80">
-              <div class="text-[11px] font-semibold text-slate-800 uppercase tracking-wider flex items-center gap-1.5 dark:text-slate-100">
+              <div class="text-xs font-semibold text-slate-800 uppercase tracking-wider flex items-center gap-1.5 dark:text-slate-100">
                 <Building2 class="w-3.5 h-3.5 text-red-600" />
-                <span>Identitas &amp; Profil Cabang</span>
+                <span>Identitas Cabang</span>
               </div>
 
               <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5">
                 <!-- Nama Cabang -->
                 <div class="md:col-span-2">
                   <label class="block font-semibold text-slate-800 mb-1 dark:text-slate-100">
-                    Nama Cabang / Fasilitas <span class="text-red-500">*</span>
+                    Nama Cabang <span class="text-red-500">*</span>
                   </label>
                   <input
                     v-model="form.name"
@@ -730,7 +729,7 @@ const handleSave = () => {
                     class="w-full px-3.5 py-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 dark:placeholder-slate-500 focus:border-red-500 outline-hidden font-medium text-slate-900 text-xs"
                     :class="{ 'border-red-400 bg-red-50/20': errors.name }"
                   />
-                  <p v-if="errors.name" class="text-[11px] text-red-600 mt-1 font-medium">{{ errors.name }}</p>
+                  <p v-if="errors.name" class="text-xs text-red-600 mt-1 font-medium">{{ errors.name }}</p>
                 </div>
 
                 <!-- Tipe Fasilitas -->
@@ -745,49 +744,43 @@ const handleSave = () => {
                   >
                     <option v-for="t in TYPE_OPTIONS" :key="t" :value="t">{{ t }}</option>
                   </select>
-                  <p v-if="errors.type" class="text-[11px] text-red-600 mt-1">{{ errors.type }}</p>
+                  <p v-if="errors.type" class="text-xs text-red-600 mt-1">{{ errors.type }}</p>
                 </div>
               </div>
 
               <!-- Toggles: Status Aktif & Kantor Pusat -->
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
-                <label class="flex items-center space-x-3 p-2.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 cursor-pointer transition-colors dark:bg-slate-900 dark:hover:bg-slate-800 dark:border-slate-700/80">
+                <label class="flex items-center space-x-3 p-2.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 cursor-pointer transition-colors dark:bg-slate-900 dark:hover:bg-slate-800 dark:border-slate-700/80" title="Tampilkan di website publik dan peta cabang">
                   <input
                     v-model="form.is_active"
                     type="checkbox"
                     class="w-4 h-4 rounded text-red-600 focus:ring-red-500 border-slate-300 bg-white dark:bg-slate-800 dark:border-slate-700 text-slate-800 dark:text-slate-100"
                   />
-                  <div>
-                    <div class="font-semibold text-slate-900 text-xs dark:text-white">Status Cabang Aktif</div>
-                    <div class="text-[10px] text-slate-500 dark:text-slate-400">Tampilkan di website publik dan pencarian maps cabang.</div>
-                  </div>
+                  <span class="font-semibold text-slate-900 text-xs dark:text-white">Cabang Aktif</span>
                 </label>
 
-                <label class="flex items-center space-x-3 p-2.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 cursor-pointer transition-colors dark:bg-slate-900 dark:hover:bg-slate-800 dark:border-slate-700/80">
+                <label class="flex items-center space-x-3 p-2.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 cursor-pointer transition-colors dark:bg-slate-900 dark:hover:bg-slate-800 dark:border-slate-700/80" title="Tandai pin khusus sebagai kantor pusat KMB">
                   <input
                     v-model="form.is_headquarters"
                     type="checkbox"
                     class="w-4 h-4 rounded text-red-600 focus:ring-red-500 border-slate-300 bg-white dark:bg-slate-800 dark:border-slate-700 text-slate-800 dark:text-slate-100"
                   />
-                  <div>
-                    <div class="font-semibold text-slate-900 text-xs dark:text-white">Kantor Pusat (Head Office)</div>
-                    <div class="text-[10px] text-slate-500 dark:text-slate-400">Tandai pin khusus warna merah gelap sebagai kantor pusat KMB.</div>
-                  </div>
+                  <span class="font-semibold text-slate-900 text-xs dark:text-white">Kantor Pusat (Head Office)</span>
                 </label>
               </div>
             </div>
 
-            <!-- 3. DETAIL ALAMAT & WILAYAH (SATU KESATUAN) -->
+            <!-- 3. DETAIL ALAMAT & WILAYAH -->
             <div class="p-4 bg-slate-50/70 border border-slate-200/80 rounded-lg space-y-3 dark:bg-slate-800/60 dark:border-slate-700/80">
-              <div class="text-[11px] font-semibold text-slate-800 uppercase tracking-wider flex items-center gap-1.5 dark:text-slate-100">
+              <div class="text-xs font-semibold text-slate-800 uppercase tracking-wider flex items-center gap-1.5 dark:text-slate-100">
                 <MapPin class="w-3.5 h-3.5 text-red-600" />
-                <span>Alamat Lengkap &amp; Wilayah Distribusi</span>
+                <span>Alamat &amp; Wilayah</span>
               </div>
 
               <!-- Alamat Operasional Lengkap -->
               <div>
                 <label class="block font-semibold text-slate-800 mb-1 dark:text-slate-100">
-                  Alamat Operasional Lengkap <span class="text-red-500">*</span>
+                  Alamat Lengkap <span class="text-red-500">*</span>
                 </label>
                 <textarea
                   v-model="form.address"
@@ -797,7 +790,7 @@ const handleSave = () => {
                   class="w-full px-3.5 py-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 dark:placeholder-slate-500 focus:border-red-500 outline-hidden font-medium text-slate-800 text-xs"
                   :class="{ 'border-red-400 bg-red-50/20': errors.address }"
                 ></textarea>
-                <p v-if="errors.address" class="text-[11px] text-red-600 mt-1">{{ errors.address }}</p>
+                <p v-if="errors.address" class="text-xs text-red-600 mt-1">{{ errors.address }}</p>
               </div>
 
               <!-- Kecamatan & Kota/Kabupaten -->
@@ -823,7 +816,7 @@ const handleSave = () => {
                     class="w-full px-3.5 py-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 dark:placeholder-slate-500 focus:border-red-500 outline-hidden font-medium text-slate-900 text-xs"
                     :class="{ 'border-red-400 bg-red-50/20': errors.city }"
                   />
-                  <p v-if="errors.city" class="text-[11px] text-red-600 mt-1">{{ errors.city }}</p>
+                  <p v-if="errors.city" class="text-xs text-red-600 mt-1">{{ errors.city }}</p>
                 </div>
               </div>
 
@@ -841,7 +834,7 @@ const handleSave = () => {
 
                 <div>
                   <label class="block font-semibold text-slate-800 mb-1 dark:text-slate-100">
-                    Wilayah Pulau (Region) <span class="text-red-500">*</span>
+                    Wilayah Pulau <span class="text-red-500">*</span>
                   </label>
                   <select
                     v-model="form.region"
@@ -851,7 +844,7 @@ const handleSave = () => {
                   >
                     <option v-for="reg in REGION_OPTIONS" :key="reg" :value="reg">{{ reg }}</option>
                   </select>
-                  <p v-if="errors.region" class="text-[11px] text-red-600 mt-1">{{ errors.region }}</p>
+                  <p v-if="errors.region" class="text-xs text-red-600 mt-1">{{ errors.region }}</p>
                 </div>
 
                 <div>
@@ -868,12 +861,12 @@ const handleSave = () => {
 
             <!-- 4. TITIK KOORDINAT GPS & PETA INTERAKTIF -->
             <div class="p-4 bg-slate-50/70 border border-slate-200/80 rounded-lg space-y-3 dark:bg-slate-800/60 dark:border-slate-700/80">
-              <div class="text-[11px] font-semibold text-slate-800 uppercase tracking-wider flex items-center justify-between dark:text-slate-100">
+              <div class="text-xs font-semibold text-slate-800 uppercase tracking-wider flex items-center justify-between dark:text-slate-100">
                 <span class="flex items-center gap-1.5">
                   <Navigation class="w-3.5 h-3.5 text-red-600" />
-                  <span>Titik Koordinat GPS &amp; Pin Peta</span>
+                  <span>Koordinat &amp; Peta</span>
                 </span>
-                <span class="text-[10px] text-slate-500 font-mono font-normal dark:text-slate-400">
+                <span class="text-xs text-slate-500 font-mono font-normal dark:text-slate-400">
                   {{ form.latitude }}, {{ form.longitude }}
                 </span>
               </div>
@@ -882,7 +875,7 @@ const handleSave = () => {
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                 <div>
                   <label class="block font-semibold text-slate-800 mb-1 dark:text-slate-100">
-                    Latitude (Lintang) <span class="text-red-500">*</span>
+                    Latitude <span class="text-red-500">*</span>
                   </label>
                   <input
                     :value="form.latitude ?? ''"
@@ -893,12 +886,12 @@ const handleSave = () => {
                     class="w-full px-3.5 py-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 dark:placeholder-slate-500 focus:border-red-500 outline-hidden text-xs font-mono text-slate-900 font-semibold"
                     :class="{ 'border-red-400 bg-red-50/20': errors.latitude }"
                   />
-                  <p v-if="errors.latitude" class="text-[11px] text-red-600 mt-1">{{ errors.latitude }}</p>
+                  <p v-if="errors.latitude" class="text-xs text-red-600 mt-1">{{ errors.latitude }}</p>
                 </div>
 
                 <div>
                   <label class="block font-semibold text-slate-800 mb-1 dark:text-slate-100">
-                    Longitude (Bujur) <span class="text-red-500">*</span>
+                    Longitude <span class="text-red-500">*</span>
                   </label>
                   <input
                     :value="form.longitude ?? ''"
@@ -909,21 +902,21 @@ const handleSave = () => {
                     class="w-full px-3.5 py-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 dark:placeholder-slate-500 focus:border-red-500 outline-hidden text-xs font-mono text-slate-900 font-semibold"
                     :class="{ 'border-red-400 bg-red-50/20': errors.longitude }"
                   />
-                  <p v-if="errors.longitude" class="text-[11px] text-red-600 mt-1">{{ errors.longitude }}</p>
+                  <p v-if="errors.longitude" class="text-xs text-red-600 mt-1">{{ errors.longitude }}</p>
                 </div>
               </div>
 
               <!-- Interactive Leaflet Map Picker -->
               <div class="border border-slate-200 dark:border-slate-800 rounded-lg overflow-hidden shadow-xs bg-white dark:bg-slate-900">
                 <div class="bg-slate-100/90 px-4 py-2 border-b border-slate-200 flex items-center justify-between text-xs dark:bg-slate-800 dark:border-slate-700/80">
-                  <span class="text-[11px] text-slate-600 font-medium dark:text-slate-300">
-                    📍 Klik peta atau geser marker untuk menyempurnakan posisi gedung
+                  <span class="text-xs text-slate-600 font-medium dark:text-slate-300">
+                    Klik peta atau geser pin
                   </span>
                   <button
                     type="button"
                     @click="useCurrentLocation"
                     :disabled="isGettingGeolocation"
-                    class="text-[11px] text-slate-700 hover:text-red-600 flex items-center gap-1 font-semibold px-2 py-0.5 rounded-md bg-white border border-slate-200 hover:border-red-300 transition-colors cursor-pointer dark:bg-slate-900 dark:border-slate-700/80 dark:text-slate-300"
+                    class="text-xs text-slate-700 hover:text-red-600 flex items-center gap-1 font-semibold px-2.5 py-1 rounded-md bg-white border border-slate-200 hover:border-red-300 transition-colors cursor-pointer dark:bg-slate-900 dark:border-slate-700/80 dark:text-slate-300"
                     title="Gunakan lokasi GPS perangkat saat ini"
                   >
                     <Compass class="w-3 h-3 text-red-600" />
@@ -936,22 +929,22 @@ const handleSave = () => {
               <!-- Link URL Google Maps -->
               <div>
                 <label class="block font-semibold text-slate-800 mb-1 dark:text-slate-100">
-                  Link URL Google Maps (Untuk Pengunjung Website)
+                  Link Google Maps
                 </label>
                 <div class="flex gap-2">
                   <input
                     v-model="form.google_maps_url"
                     type="text"
-                    placeholder="https://maps.app.goo.gl/... atau https://www.google.com/maps?q=..."
+                    placeholder="https://maps.app.goo.gl/..."
                     class="flex-1 px-3.5 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 dark:placeholder-slate-500 focus:border-red-500 outline-hidden text-xs font-mono text-slate-700"
                   />
                   <button
                     type="button"
                     @click="autoGenerateMapsUrl"
                     class="px-3 py-2 bg-slate-200 hover:bg-slate-300 text-slate-700 rounded-lg font-semibold text-xs transition-colors shrink-0 cursor-pointer dark:bg-slate-700 dark:text-slate-300"
-                    title="Generate URL otomatis dari koordinat"
+                    title="Buat URL Google Maps dari koordinat GPS"
                   >
-                    Generate dari GPS
+                    Dari GPS
                   </button>
                 </div>
               </div>
@@ -966,17 +959,17 @@ const handleSave = () => {
 
             <!-- 1. KONTAK LAYANAN CABANG -->
             <div class="p-4 bg-slate-50/70 border border-slate-200/80 rounded-lg space-y-3 dark:bg-slate-800/60 dark:border-slate-700/80">
-              <div class="text-[11px] font-semibold text-slate-800 uppercase tracking-wider flex items-center gap-1.5 dark:text-slate-100">
+              <div class="text-xs font-semibold text-slate-800 uppercase tracking-wider flex items-center gap-1.5 dark:text-slate-100">
                 <Phone class="w-3.5 h-3.5 text-red-600" />
-                <span>Kontak Layanan Pelanggan</span>
+                <span>Kontak Layanan</span>
               </div>
 
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                 <!-- WhatsApp Cabang -->
                 <div>
-                  <label class="block font-semibold text-slate-800 mb-1 flex items-center justify-between dark:text-slate-100">
-                    <span>Nomor WhatsApp Layanan / Sales</span>
-                    <span class="text-[10px] text-emerald-600 font-semibold">Tombol Chat Website</span>
+                  <label class="inline-flex items-center gap-1.5 font-semibold text-slate-800 mb-1 dark:text-slate-100">
+                    <span>Nomor WhatsApp</span>
+                    <Info class="w-3.5 h-3.5 text-slate-400" v-tooltip.top="'Untuk tombol chat WhatsApp di website'" />
                   </label>
                   <input
                     v-model="form.whatsapp"
@@ -984,13 +977,12 @@ const handleSave = () => {
                     placeholder="Contoh: 081130795577"
                     class="w-full px-3.5 py-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 dark:placeholder-slate-500 focus:border-red-500 outline-hidden text-xs font-medium text-slate-800"
                   />
-                  <p class="text-[10.5px] text-slate-400 mt-1">Digunakan untuk tombol chat WhatsApp langsung pelanggan di website.</p>
                 </div>
 
                 <!-- Telepon Kantor -->
                 <div>
                   <label class="block font-semibold text-slate-800 mb-1 dark:text-slate-100">
-                    Telepon Kantor (Hunting / Landline)
+                    Telepon Kantor
                   </label>
                   <input
                     v-model="form.phone"
@@ -1003,7 +995,7 @@ const handleSave = () => {
                 <!-- Email Cabang -->
                 <div class="sm:col-span-2">
                   <label class="block font-semibold text-slate-800 mb-1 dark:text-slate-100">
-                    Email Resmi Cabang (Opsional)
+                    Email Cabang (Opsional)
                   </label>
                   <input
                     v-model="form.email"
@@ -1017,14 +1009,14 @@ const handleSave = () => {
 
             <!-- 2. JAM OPERASIONAL -->
             <div class="p-4 bg-slate-50/70 border border-slate-200/80 rounded-lg space-y-3 dark:bg-slate-800/60 dark:border-slate-700/80">
-              <div class="text-[11px] font-semibold text-slate-800 uppercase tracking-wider flex items-center gap-1.5 dark:text-slate-100">
+              <div class="text-xs font-semibold text-slate-800 uppercase tracking-wider flex items-center gap-1.5 dark:text-slate-100">
                 <Clock class="w-3.5 h-3.5 text-red-600" />
-                <span>Jam Buka / Operasional</span>
+                <span>Jam Operasional</span>
               </div>
 
               <div>
                 <label class="block font-semibold text-slate-800 mb-1 dark:text-slate-100">
-                  Jadwal Operasional Cabang
+                  Jadwal Operasional
                 </label>
                 <input
                   v-model="form.operating_hours"
@@ -1032,15 +1024,14 @@ const handleSave = () => {
                   placeholder="Senin - Jumat: 08.00 - 16.30 WIB, Sabtu: 08.00 - 13.00 WIB"
                   class="w-full px-3.5 py-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 dark:placeholder-slate-500 focus:border-red-500 outline-hidden text-xs text-slate-800"
                 />
-                <p class="text-[10.5px] text-slate-400 mt-1">Default sudah disesuaikan dengan jam kerja Kencana.</p>
               </div>
             </div>
 
             <!-- 3. FASILITAS LAYANAN -->
             <div class="p-4 bg-slate-50/70 border border-slate-200/80 rounded-lg space-y-3 dark:bg-slate-800/60 dark:border-slate-700/80">
-              <div class="text-[11px] font-semibold text-slate-800 uppercase tracking-wider flex items-center gap-1.5 dark:text-slate-100">
+              <div class="text-xs font-semibold text-slate-800 uppercase tracking-wider flex items-center gap-1.5 dark:text-slate-100">
                 <ShieldCheck class="w-3.5 h-3.5 text-red-600" />
-                <span>Fasilitas &amp; Layanan Cabang</span>
+                <span>Fasilitas Cabang</span>
               </div>
 
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
@@ -1071,7 +1062,7 @@ const handleSave = () => {
               >
                 <span class="flex items-center gap-2">
                   <Settings2 class="w-3.5 h-3.5 text-slate-500 dark:text-slate-400" />
-                  <span>Pengaturan Lanjutan &amp; Manajemen Internal (Opsional)</span>
+                  <span>Pengaturan Internal (Opsional)</span>
                 </span>
                 <component :is="showAdvancedOptions ? ChevronUp : ChevronDown" class="w-4 h-4 text-slate-400" />
               </button>
@@ -1081,21 +1072,20 @@ const handleSave = () => {
                   <!-- Kode Cabang ERP -->
                   <div>
                     <label class="block font-semibold text-slate-800 mb-1 dark:text-slate-100">
-                      Kode Cabang (ERP / Internal)
+                      Kode Cabang
                     </label>
                     <input
                       v-model="form.code"
                       type="text"
-                      placeholder="KMB-066 (Otomatis jika kosong)"
+                      placeholder="KMB-066 (otomatis jika kosong)"
                       class="w-full px-3.5 py-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 dark:placeholder-slate-500 focus:border-red-500 outline-hidden font-mono text-slate-800 text-xs"
                     />
-                    <p class="text-[10px] text-slate-400 mt-1">Otomatis digenerate jika dikosongkan.</p>
                   </div>
 
                   <!-- Urutan Prioritas Tampilan -->
                   <div>
                     <label class="block font-semibold text-slate-800 mb-1 dark:text-slate-100">
-                      Urutan Prioritas Tampilan
+                      Urutan Tampil
                     </label>
                     <input
                       v-model.number="form.sort_order"
@@ -1108,7 +1098,7 @@ const handleSave = () => {
                   <!-- Nama PIC / Kepala Cabang -->
                   <div>
                     <label class="block font-semibold text-slate-800 mb-1 dark:text-slate-100">
-                      Nama Kepala Cabang / PIC
+                      Nama PIC
                     </label>
                     <input
                       v-model="form.pic_name"
@@ -1121,7 +1111,7 @@ const handleSave = () => {
                   <!-- Kontak PIC -->
                   <div>
                     <label class="block font-semibold text-slate-800 mb-1 dark:text-slate-100">
-                      No. HP / WhatsApp Kepala Cabang
+                      No. HP PIC
                     </label>
                     <input
                       v-model="form.pic_phone"
@@ -1135,12 +1125,12 @@ const handleSave = () => {
                 <!-- Catatan Internal -->
                 <div>
                   <label class="block font-semibold text-slate-800 mb-1 dark:text-slate-100">
-                    Catatan Khusus Manajemen (Internal Only)
+                    Catatan Internal
                   </label>
                   <textarea
                     v-model="form.notes"
                     rows="2"
-                    placeholder="Catatan kapasitas gudang, jenis armada truk, kontak darurat, dll."
+                    placeholder="Catatan kapasitas gudang, armada, dll."
                     class="w-full px-3.5 py-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 dark:placeholder-slate-500 focus:border-red-500 outline-hidden text-xs text-slate-800"
                   ></textarea>
                 </div>
@@ -1153,8 +1143,8 @@ const handleSave = () => {
 
         <!-- Modal Footer -->
         <div class="px-6 py-3.5 border-t border-slate-100 dark:border-slate-800 bg-slate-50 dark:bg-slate-850 flex items-center justify-between shrink-0">
-          <div class="text-[11px] text-slate-500 dark:text-slate-400">
-            <span class="text-red-500 font-semibold">*</span> Kolom bertanda bintang wajib diisi
+          <div class="text-xs text-slate-500 dark:text-slate-400">
+            <span class="text-red-500 font-semibold">*</span> Wajib diisi
           </div>
           <div class="flex items-center space-x-2">
             <button
@@ -1171,7 +1161,7 @@ const handleSave = () => {
               class="px-5 py-2.5 rounded-lg bg-red-600 hover:bg-red-700 text-white text-xs font-semibold shadow-md shadow-red-600/20 transition-all flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
             >
               <span v-if="isLoading" class="animate-spin mr-1">⏳</span>
-              <span>{{ isEditing ? 'Simpan Perubahan' : 'Tambah Cabang' }}</span>
+              <span>{{ isEditing ? 'Simpan' : 'Tambah Cabang' }}</span>
             </button>
           </div>
         </div>

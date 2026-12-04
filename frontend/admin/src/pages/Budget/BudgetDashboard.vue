@@ -960,13 +960,13 @@ async function exportDashboardToExcel() {
         <div class="flex flex-wrap items-center gap-2">
           <template v-if="authStore.isAuthenticated">
             <Button
-              label="Buat Pengajuan"
+              label="Pengajuan"
               icon="pi pi-plus"
               size="small"
               @click="router.push('/budget/requests?action=new')"
             />
             <Button
-              label="Input Invoice"
+              label="Invoice"
               icon="pi pi-receipt"
               severity="secondary"
               outlined
@@ -974,7 +974,7 @@ async function exportDashboardToExcel() {
               @click="router.push('/budget/invoices?action=new')"
             />
             <Button
-              label="Catat Bayar"
+              label="Bayar"
               icon="pi pi-credit-card"
               severity="secondary"
               outlined
@@ -999,7 +999,7 @@ async function exportDashboardToExcel() {
           v-if="dashboardData?.kpis.budget_annual !== undefined"
           :value="`Pagu ${selectedYear}: ${formatCompact(dashboardData.kpis.budget_annual)}`"
           severity="secondary"
-          class="hidden sm:inline-flex !text-[11px]"
+          class="hidden sm:inline-flex !text-xs"
           v-tooltip.top="formatCurrency(dashboardData.kpis.budget_annual)"
         />
         <Button
@@ -1082,7 +1082,7 @@ async function exportDashboardToExcel() {
                   <Tag
                     :value="(dashboardData?.kpis.absorption_rate ?? 0) >= 95 ? 'Kritis' : (dashboardData?.kpis.absorption_rate ?? 0) >= 75 ? 'Perhatian' : 'Aman'"
                     :severity="getSerapanSeverity(dashboardData?.kpis.absorption_rate ?? 0)"
-                    class="!text-[10px]"
+                    class="!text-xs"
                   />
                 </div>
               </div>
@@ -1178,7 +1178,7 @@ async function exportDashboardToExcel() {
               <InputIcon class="pi pi-search" />
               <InputText
                 v-model="searchQuery"
-                placeholder="Cari divisi atau program kerja..."
+                placeholder="Cari divisi atau program..."
                 size="small"
                 class="w-full"
               />
@@ -1209,12 +1209,6 @@ async function exportDashboardToExcel() {
               class="w-full sm:w-48 text-slate-800 dark:text-slate-100"
             />
           </div>
-
-          <Tag
-            :value="`Basis: ${selectedBasis === 'invoice' ? 'Akrual (Invoice)' : 'Kas (Pembayaran)'}`"
-            severity="secondary"
-            class="!text-[11px] shrink-0 self-start lg:self-auto"
-          />
         </div>
       </template>
     </Card>
@@ -1223,16 +1217,11 @@ async function exportDashboardToExcel() {
     <Message v-if="criticalPrograms.length > 0" severity="error">
       <div class="w-full space-y-3">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div>
-            <div class="font-semibold text-xs">
-              Peringatan Anggaran: {{ criticalPrograms.length }} Program Kerja Kritis (&ge; 90% atau Overbudget)
-            </div>
-            <div class="text-[11px] opacity-85 mt-0.5">
-              Terdapat program kerja dengan tingkat serapan tinggi atau mengalami defisit sisa anggaran.
-            </div>
+          <div class="font-semibold text-xs">
+            {{ criticalPrograms.length }} Program Kritis (&ge; 90% / Overbudget)
           </div>
           <Button
-            :label="showCriticalList ? 'Sembunyikan Rincian' : `Lihat ${criticalPrograms.length} Program`"
+            :label="showCriticalList ? 'Sembunyikan' : `Lihat Rincian`"
             :icon="showCriticalList ? 'pi pi-chevron-up' : 'pi pi-chevron-down'"
             severity="danger"
             outlined
@@ -1246,17 +1235,17 @@ async function exportDashboardToExcel() {
             <template #content>
               <div class="space-y-2">
                 <div class="flex items-center justify-between gap-2">
-                  <Tag :value="prg.program_id" severity="secondary" class="!font-mono !text-[10px]" />
+                  <Tag :value="prg.program_id" severity="secondary" class="!font-mono !text-xs" />
                   <Tag
                     :value="prg.is_overbudget ? 'OVERBUDGET' : `${prg.absorption_rate.toFixed(1)}%`"
                     :severity="prg.is_overbudget ? 'danger' : 'warn'"
-                    class="!text-[10px]"
+                    class="!text-xs"
                   />
                 </div>
                 <div class="text-xs font-medium text-slate-900 dark:text-white line-clamp-1" :title="prg.program_name">
                   {{ prg.program_name }}
                 </div>
-                <div class="text-[11px] text-slate-500 line-clamp-1 dark:text-slate-400">
+                <div class="text-xs text-slate-500 line-clamp-1 dark:text-slate-400">
                   {{ prg.category_name }} &rsaquo; {{ prg.subcategory_name }}
                 </div>
                 <div class="pt-2 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs">
@@ -1282,7 +1271,7 @@ async function exportDashboardToExcel() {
               <Tag
                 :value="`${qData.plan > 0 ? Math.round((qData.actual / qData.plan) * 100) : 0}% Serap`"
                 :severity="getSerapanSeverity(qData.plan > 0 ? Math.round((qData.actual / qData.plan) * 100) : 0)"
-                class="!text-[10px]"
+                class="!text-xs"
               />
             </div>
             <div class="space-y-1 text-xs">
@@ -1310,12 +1299,7 @@ async function exportDashboardToExcel() {
       <Card class="lg:col-span-2 h-full">
         <template #title>
           <div class="flex items-center justify-between gap-2">
-            <div>
-              <div class="text-sm font-semibold text-slate-900 dark:text-white">Rencana vs Realisasi Bulanan</div>
-              <div class="text-xs font-normal text-slate-500 dark:text-slate-400">
-                Perbandingan target rencana pengeluaran dengan realisasi {{ selectedBasis }}
-              </div>
-            </div>
+            <div class="text-sm font-semibold text-slate-900 dark:text-white">Rencana vs Realisasi Bulanan</div>
             <div class="flex items-center gap-4 text-xs font-normal">
               <span class="flex items-center gap-1.5 text-slate-500 dark:text-slate-400">
                 <span class="w-3 h-3 rounded bg-slate-300 dark:bg-slate-700 inline-block"></span>
@@ -1335,7 +1319,7 @@ async function exportDashboardToExcel() {
               :key="idx"
               class="flex-1 flex flex-col items-center gap-1.5 group relative h-full justify-end"
             >
-              <div class="absolute -top-12 left-1/2 -translate-x-1/2 hidden group-hover:flex flex-col items-center bg-slate-900 text-white text-[10px] py-1 px-2 rounded whitespace-nowrap z-20 shadow-lg pointer-events-none">
+              <div class="absolute -top-12 left-1/2 -translate-x-1/2 hidden group-hover:flex flex-col items-center bg-slate-900 text-white text-xs py-1 px-2 rounded whitespace-nowrap z-20 shadow-lg pointer-events-none">
                 <span class="font-semibold">{{ label }}</span>
                 <span>Rencana: {{ formatCurrency(dashboardData?.charts.monthly_plan[idx]) }}</span>
                 <span>Realisasi: {{ formatCurrency(dashboardData?.charts.monthly_actual[idx]) }}</span>
@@ -1352,7 +1336,7 @@ async function exportDashboardToExcel() {
                 ></div>
               </div>
 
-              <span class="text-[11px] font-medium text-slate-500 dark:text-slate-400">{{ label }}</span>
+              <span class="text-xs font-medium text-slate-500 dark:text-slate-400">{{ label }}</span>
             </div>
           </div>
         </template>
@@ -1362,13 +1346,8 @@ async function exportDashboardToExcel() {
         <template #title>
           <div class="flex flex-col gap-2">
             <div class="flex items-center justify-between gap-2">
-              <div>
-                <div class="text-sm font-semibold text-slate-900 dark:text-white">
-                  {{ chartView === 'category' ? 'Chart Kategori Divisi' : 'Chart Nama Divisi' }}
-                </div>
-                <div class="text-xs font-normal text-slate-500 dark:text-slate-400">
-                  {{ chartView === 'category' ? 'Alokasi pagu per kategori' : 'Porsi pagu per sub-divisi' }}
-                </div>
+              <div class="text-sm font-semibold text-slate-900 dark:text-white">
+                {{ chartView === 'category' ? 'Alokasi Kategori' : 'Alokasi Sub-Divisi' }}
               </div>
               <SelectButton
                 v-model="chartView"
@@ -1392,7 +1371,7 @@ async function exportDashboardToExcel() {
                 {{ chartView === 'category' ? `${dashboardData?.charts.categories?.length || 0} Kategori` : `${rawSubdivisions.length} Divisi` }}
               </span>
               <Button
-                label="Kelola Budget Tahunan"
+                label="Budget Tahunan"
                 icon="pi pi-arrow-right"
                 iconPos="right"
                 size="small"
@@ -1409,11 +1388,11 @@ async function exportDashboardToExcel() {
     <Card>
       <template #title>
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div>
-            <div class="text-sm font-semibold text-slate-900 dark:text-white">Rincian Hirarki Budget Marketing</div>
-            <div class="text-xs font-normal text-slate-500 dark:text-slate-400">
-              Klik baris Divisi atau Sub Divisi untuk melihat program kerja di bawahnya
-            </div>
+          <div
+            class="text-sm font-semibold text-slate-900 dark:text-white inline-flex items-center gap-1.5"
+            v-tooltip.top="'Klik baris Divisi atau Sub Divisi untuk melihat program'"
+          >
+            Hirarki Budget
           </div>
           <Button
             label="Export Excel"
@@ -1431,12 +1410,12 @@ async function exportDashboardToExcel() {
         <div class="overflow-x-auto border border-slate-200 dark:border-slate-800 rounded-md">
           <table class="w-full text-left border-collapse text-xs">
             <thead>
-              <tr class="bg-slate-50 dark:bg-slate-800/70 border-b border-slate-200 dark:border-slate-800 text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400">
-                <th class="py-2.5 px-4 font-medium">Struktur / Nama Program</th>
+              <tr class="bg-slate-50 dark:bg-slate-800/70 border-b border-slate-200 dark:border-slate-800 text-xs uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                <th class="py-2.5 px-4 font-medium">Program</th>
                 <th class="py-2.5 px-4 font-medium">PIC</th>
-                <th class="py-2.5 px-4 text-right font-medium">Budget Disetujui</th>
-                <th class="py-2.5 px-4 text-right font-medium">Realisasi ({{ selectedBasis }})</th>
-                <th class="py-2.5 px-4 text-right font-medium">Sisa Budget</th>
+                <th class="py-2.5 px-4 text-right font-medium">Pagu</th>
+                <th class="py-2.5 px-4 text-right font-medium">Realisasi</th>
+                <th class="py-2.5 px-4 text-right font-medium">Sisa</th>
                 <th class="py-2.5 px-4 text-center font-medium">Serapan</th>
               </tr>
             </thead>
@@ -1452,7 +1431,7 @@ async function exportDashboardToExcel() {
                         :is="expandedCategories[cat.category_id] ? ChevronDown : ChevronRight"
                         class="w-4 h-4 text-slate-400"
                       />
-                      <Tag :value="cat.category_id" severity="contrast" class="!text-[10px]" />
+                      <Tag :value="cat.category_id" severity="contrast" class="!text-xs" />
                       <span>{{ cat.category_name }}</span>
                       <span class="text-xs font-normal text-slate-400">({{ cat.subcategories.length }} Sub)</span>
                     </div>
@@ -1462,7 +1441,7 @@ async function exportDashboardToExcel() {
                   <td class="py-3 px-4 text-right text-slate-900 dark:text-white tabular-nums">{{ formatCurrency(cat.realization) }}</td>
                   <td class="py-3 px-4 text-right tabular-nums" :class="cat.remaining < 0 ? 'text-[#C8102E]' : ''">{{ formatCurrency(cat.remaining) }}</td>
                   <td class="py-3 px-4 text-center">
-                    <Tag :value="`${cat.absorption_rate}%`" :severity="getSerapanSeverity(cat.absorption_rate)" class="!text-[10px]" />
+                    <Tag :value="`${cat.absorption_rate}%`" :severity="getSerapanSeverity(cat.absorption_rate)" class="!text-xs" />
                   </td>
                 </tr>
 
@@ -1488,7 +1467,7 @@ async function exportDashboardToExcel() {
                       <td class="py-2.5 px-4 text-right text-slate-800 dark:text-slate-200 tabular-nums">{{ formatCurrency(sub.realization) }}</td>
                       <td class="py-2.5 px-4 text-right tabular-nums" :class="sub.remaining < 0 ? 'text-[#C8102E]' : ''">{{ formatCurrency(sub.remaining) }}</td>
                       <td class="py-2.5 px-4 text-center">
-                        <Tag :value="`${sub.absorption_rate}%`" :severity="getSerapanSeverity(sub.absorption_rate)" class="!text-[10px]" />
+                        <Tag :value="`${sub.absorption_rate}%`" :severity="getSerapanSeverity(sub.absorption_rate)" class="!text-xs" />
                       </td>
                     </tr>
 
@@ -1500,7 +1479,7 @@ async function exportDashboardToExcel() {
                       >
                         <td class="py-2 px-4 pl-16">
                           <div class="flex items-center gap-2">
-                            <Tag :value="prg.program_id" severity="secondary" class="!font-mono !text-[10px]" />
+                            <Tag :value="prg.program_id" severity="secondary" class="!font-mono !text-xs" />
                             <span class="text-slate-700 dark:text-slate-300 font-medium">{{ prg.program_name }}</span>
                             <Button
                               label="Detail"
@@ -1516,7 +1495,7 @@ async function exportDashboardToExcel() {
                         <td class="py-2 px-4 text-right text-slate-700 dark:text-slate-300 tabular-nums">{{ formatCurrency(prg.realization) }}</td>
                         <td class="py-2 px-4 text-right tabular-nums" :class="prg.remaining < 0 ? 'text-[#C8102E] font-medium' : ''">{{ formatCurrency(prg.remaining) }}</td>
                         <td class="py-2 px-4 text-center">
-                          <Tag :value="`${prg.absorption_rate}%`" :severity="getSerapanSeverity(prg.absorption_rate)" class="!text-[10px]" />
+                          <Tag :value="`${prg.absorption_rate}%`" :severity="getSerapanSeverity(prg.absorption_rate)" class="!text-xs" />
                         </td>
                       </tr>
                     </template>
@@ -1558,31 +1537,31 @@ async function exportDashboardToExcel() {
           <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
             <Card>
               <template #content>
-                <div class="text-[11px] text-slate-500 dark:text-slate-400">Budget {{ programDetailData.year }}</div>
+                <div class="text-xs text-slate-500 dark:text-slate-400">Budget {{ programDetailData.year }}</div>
                 <div class="text-sm font-semibold text-slate-900 dark:text-white mt-0.5 tabular-nums">{{ formatCurrency(programDetailTotals.budget) }}</div>
               </template>
             </Card>
             <Card>
               <template #content>
-                <div class="text-[11px] text-slate-500 dark:text-slate-400">Nominal Disetujui</div>
+                <div class="text-xs text-slate-500 dark:text-slate-400">Disetujui</div>
                 <div class="text-sm font-semibold text-slate-900 dark:text-white mt-0.5 tabular-nums">{{ formatCurrency(programDetailTotals.approved) }}</div>
               </template>
             </Card>
             <Card>
               <template #content>
-                <div class="text-[11px] text-slate-500 dark:text-slate-400">Nominal Terbayar</div>
+                <div class="text-xs text-slate-500 dark:text-slate-400">Terbayar</div>
                 <div class="text-sm font-semibold text-slate-900 dark:text-white mt-0.5 tabular-nums">{{ formatCurrency(programDetailTotals.payable) }}</div>
               </template>
             </Card>
             <Card>
               <template #content>
-                <div class="text-[11px] text-slate-500 dark:text-slate-400">Sudah Dibayar</div>
+                <div class="text-xs text-slate-500 dark:text-slate-400">Sudah Dibayar</div>
                 <div class="text-sm font-semibold text-slate-900 dark:text-white mt-0.5 tabular-nums">{{ formatCurrency(programDetailTotals.paid) }}</div>
               </template>
             </Card>
             <Card class="col-span-2 sm:col-span-1">
               <template #content>
-                <div class="text-[11px] text-slate-500 dark:text-slate-400">Sisa Tagihan</div>
+                <div class="text-xs text-slate-500 dark:text-slate-400">Sisa Tagihan</div>
                 <div class="text-sm font-semibold mt-0.5 tabular-nums" :class="programDetailTotals.remaining > 0 ? 'text-[#C8102E] dark:text-red-400' : 'text-slate-900 dark:text-white'">{{ formatCurrency(programDetailTotals.remaining) }}</div>
               </template>
             </Card>
@@ -1619,8 +1598,8 @@ async function exportDashboardToExcel() {
               <Column header="Kegiatan">
                 <template #body="{ data }">
                   <div class="font-medium text-slate-800 dark:text-slate-200">{{ data.kegiatan }}</div>
-                  <div v-if="data.benefit" class="text-[11px] text-slate-500 dark:text-slate-400">{{ data.benefit }}</div>
-                  <div class="text-[11px] text-slate-400 mt-0.5">
+                  <div v-if="data.benefit" class="text-xs text-slate-500 dark:text-slate-400">{{ data.benefit }}</div>
+                  <div class="text-xs text-slate-400 mt-0.5">
                     Pembayaran:
                     <template v-if="data.bayar.length">
                       {{ data.bayar.map((p: any) => `${p.tanggal} ${p.jenis} ${formatCurrency(p.nilai)}`).join(' · ') }}
@@ -1647,17 +1626,17 @@ async function exportDashboardToExcel() {
               <Column header="Status">
                 <template #body="{ data }">
                   <Tag
-                    :value="data.status === 'Paid' ? 'Lunas' : data.status === 'Partially Paid' ? 'Dibayar sebagian' : 'Belum dibayar'"
+                    :value="data.status === 'Paid' ? 'Lunas' : data.status === 'Partially Paid' ? 'Sebagian' : 'Belum dibayar'"
                     :severity="data.status === 'Paid' ? 'success' : data.status === 'Partially Paid' ? 'warn' : 'danger'"
-                    class="!text-[10px]"
+                    class="!text-xs"
                   />
                 </template>
               </Column>
             </DataTable>
           </div>
 
-          <div class="text-[11px] text-slate-400">
-            Data rekening, faktur, dan dokumen hanya tersedia untuk admin.
+          <div class="text-xs text-slate-400">
+            Data rekening, faktur, dan dokumen hanya untuk admin.
           </div>
         </template>
       </div>

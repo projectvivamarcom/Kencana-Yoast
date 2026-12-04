@@ -30,14 +30,14 @@ const showDetails = ref(false)
           <div class="flex items-center space-x-2">
             <span class="font-semibold text-gray-800 dark:text-slate-200">{{ name }}</span>
             <span 
-              class="px-1.5 py-0.5 rounded text-[10px] font-medium uppercase tracking-wider"
+              class="px-1.5 py-0.5 rounded text-xs font-medium uppercase tracking-wider"
               :class="{
                 'bg-emerald-100 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300': status === 'good',
                 'bg-amber-100 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300': status === 'improvement',
                 'bg-rose-100 dark:bg-rose-950/60 text-rose-800 dark:text-rose-300': status === 'problem'
               }"
             >
-              {{ status === 'improvement' ? 'Needs Improvement' : status }}
+              {{ status === 'good' ? 'Baik' : status === 'improvement' ? 'Cukup' : 'Masalah' }}
             </span>
           </div>
           <p class="text-gray-600 dark:text-slate-400 leading-relaxed">{{ message }}</p>
@@ -49,7 +49,7 @@ const showDetails = ref(false)
         v-if="details && Object.keys(details).length > 0"
         @click="showDetails = !showDetails"
         class="text-gray-400 hover:text-gray-700 dark:text-slate-400 dark:hover:text-slate-200 p-1 rounded cursor-pointer"
-        title="Show details"
+        title="Lihat detail"
       >
         <ChevronUp v-if="showDetails" class="w-3.5 h-3.5" />
         <ChevronDown v-else class="w-3.5 h-3.5" />
@@ -59,7 +59,7 @@ const showDetails = ref(false)
     <!-- Collapsible Details Box -->
     <div 
       v-if="showDetails && details" 
-      class="mt-2 ml-6 p-2 bg-gray-100/90 dark:bg-slate-800/90 rounded text-[11px] font-mono text-gray-700 dark:text-slate-300 space-y-1"
+      class="mt-2 ml-6 p-2 bg-gray-100/90 dark:bg-slate-800/90 rounded text-xs font-mono text-gray-700 dark:text-slate-300 space-y-1"
     >
       <div v-for="(val, key) in details" :key="key" class="flex justify-between">
         <span class="text-gray-500 dark:text-slate-400 capitalize">{{ String(key).replace(/_/g, ' ') }}:</span>

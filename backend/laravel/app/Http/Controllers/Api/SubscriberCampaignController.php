@@ -93,7 +93,7 @@ class SubscriberCampaignController extends Controller
         $validator = Validator::make($request->all(), [
             'title' => ['required', 'string', 'max:255'],
             'body' => ['required', 'string'],
-            'category' => ['nullable', 'string', 'in:promo,event,product,announcement'],
+            'category' => ['nullable', 'string', 'max:50'], // preset (promo/event/product/announcement) atau teks kustom
             'preview_text' => ['nullable', 'string', 'max:255'],
             'cta_text' => ['nullable', 'string', 'max:100'],
             'cta_url' => ['nullable', 'url', 'max:500'],
@@ -147,12 +147,12 @@ class SubscriberCampaignController extends Controller
 
         $campaign = SubscriberCampaign::create([
             'title' => trim($request->input('title')),
-            'category' => $request->input('category', 'promo'),
+            'category' => trim((string) $request->input('category')) ?: 'promo',
             'preview_text' => $request->input('preview_text'),
             'body' => $request->input('body'),
             'cta_text' => $request->input('cta_text'),
             'cta_url' => $request->input('cta_url'),
-            'sender_name' => $request->input('sender_name') ?: 'PT Kencana Maju Bersama',
+            'sender_name' => $request->input('sender_name') ?: 'KENCANA Baja Ringan',
             'sender_email' => $request->input('sender_email') ?: 'promo@kencanaindonesia.co.id',
             'target_type' => $targetType,
             'target_ids' => $targetIds,
@@ -275,7 +275,7 @@ class SubscriberCampaignController extends Controller
             'test_email' => ['required', 'email:rfc,filter'],
             'title' => ['required', 'string', 'max:255'],
             'body' => ['required', 'string'],
-            'category' => ['nullable', 'string', 'in:promo,event,product,announcement'],
+            'category' => ['nullable', 'string', 'max:50'], // preset (promo/event/product/announcement) atau teks kustom
             'preview_text' => ['nullable', 'string', 'max:255'],
             'cta_text' => ['nullable', 'string', 'max:100'],
             'cta_url' => ['nullable', 'url', 'max:500'],
@@ -294,12 +294,12 @@ class SubscriberCampaignController extends Controller
         try {
             $campaign = new SubscriberCampaign([
                 'title' => '[UJI COBA] ' . trim($request->input('title')),
-                'category' => $request->input('category', 'promo'),
+                'category' => trim((string) $request->input('category')) ?: 'promo',
                 'preview_text' => $request->input('preview_text'),
                 'body' => $request->input('body'),
                 'cta_text' => $request->input('cta_text'),
                 'cta_url' => $request->input('cta_url'),
-                'sender_name' => $request->input('sender_name') ?: 'PT Kencana Maju Bersama',
+                'sender_name' => $request->input('sender_name') ?: 'KENCANA Baja Ringan',
                 'sender_email' => $request->input('sender_email') ?: 'promo@kencanaindonesia.co.id',
             ]);
 

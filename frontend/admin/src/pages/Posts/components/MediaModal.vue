@@ -346,7 +346,7 @@ const handleInsert = () => {
       <!-- 1. MODAL HEADER -->
       <div class="px-4 py-2.5 border-b border-gray-200 dark:border-slate-800 flex items-center justify-between bg-white dark:bg-slate-850 shrink-0">
         <h2 class="text-base font-semibold text-gray-800 dark:text-white">
-          {{ title || 'Add media' }}
+          {{ title || 'Tambah Media' }}
         </h2>
         <button
           type="button"
@@ -370,7 +370,7 @@ const handleInsert = () => {
               class="pb-2.5 text-xs font-medium border-b-2 transition-all cursor-pointer"
               :class="activeTab === 'upload' ? 'border-[#2271b1] dark:border-blue-500 text-[#2271b1] dark:text-blue-400 font-semibold' : 'border-transparent text-gray-600 dark:text-slate-400 hover:text-gray-900 dark:hover:text-slate-200'"
             >
-              Upload files
+              Unggah
             </button>
             <button
               type="button"
@@ -378,7 +378,7 @@ const handleInsert = () => {
               class="pb-2.5 text-xs font-medium border-b-2 transition-all cursor-pointer"
               :class="activeTab === 'library' ? 'border-[#2271b1] dark:border-blue-500 text-[#2271b1] dark:text-blue-400 font-semibold' : 'border-transparent text-gray-600 dark:text-slate-400 hover:text-gray-900 dark:hover:text-slate-200'"
             >
-              Media Library
+              Pustaka Media
             </button>
           </div>
 
@@ -409,22 +409,19 @@ const handleInsert = () => {
                 <UploadCloud v-else class="w-8 h-8" />
               </div>
               <h3 class="text-base font-semibold text-gray-800 dark:text-slate-100 mb-1">
-                {{ isUploading ? 'Mengunggah file ke Media Library...' : 'Drop files to upload' }}
+                {{ isUploading ? 'Mengunggah...' : 'Tarik file ke sini' }}
               </h3>
-              <p class="text-xs text-gray-500 dark:text-slate-400 mb-4 max-w-sm">
-                Tarik dan lepas file di sini, atau klik tombol di bawah untuk memilih file dari komputer Anda.
-              </p>
               <button
                 type="button"
                 :disabled="isUploading"
                 @click.stop="triggerFileInput"
-                class="wp-btn-primary py-2 px-5 text-xs font-medium cursor-pointer shadow-xs disabled:opacity-50"
+                class="wp-btn-primary py-2 px-5 text-xs font-medium cursor-pointer shadow-xs disabled:opacity-50 mt-3"
               >
-                <span v-if="isUploading">Sedang Mengunggah...</span>
-                <span v-else>Select Files</span>
+                <span v-if="isUploading">Mengunggah...</span>
+                <span v-else>Pilih File</span>
               </button>
-              <p class="text-[11px] text-gray-400 dark:text-slate-500 mt-4">
-                Maximum upload file size: <strong>50 MB</strong>. Format didukung: JPG, PNG, WEBP, SVG, PDF, DOC, XLS, MP4.
+              <p class="text-xs text-gray-400 dark:text-slate-500 mt-4">
+                Maks. <strong>50 MB</strong> (JPG, PNG, WEBP, SVG, PDF, DOC, XLS, MP4).
               </p>
             </div>
           </div>
@@ -466,9 +463,9 @@ const handleInsert = () => {
                   v-model="filterType"
                   class="bg-white dark:bg-slate-800 border border-gray-300 dark:border-slate-700 rounded px-2.5 py-1 text-xs text-gray-700 dark:text-slate-200 hover:border-gray-400 focus:outline-none focus:border-[#2271b1] h-7 cursor-pointer"
                 >
-                  <option value="all">All media items</option>
-                  <option value="image">Images</option>
-                  <option value="document">Documents</option>
+                  <option value="all">Semua Media</option>
+                  <option value="image">Gambar</option>
+                  <option value="document">Dokumen</option>
                   <option value="audio">Audio</option>
                   <option value="video">Video</option>
                 </select>
@@ -478,7 +475,7 @@ const handleInsert = () => {
                   v-model="filterDate"
                   class="bg-white dark:bg-slate-800 border border-gray-300 dark:border-slate-700 rounded px-2.5 py-1 text-xs text-gray-700 dark:text-slate-200 hover:border-gray-400 focus:outline-none focus:border-[#2271b1] h-7 cursor-pointer"
                 >
-                  <option value="all">All dates</option>
+                  <option value="all">Semua Tanggal</option>
                   <option v-for="d in availableDates" :key="d" :value="d">
                     {{ d }}
                   </option>
@@ -491,7 +488,7 @@ const handleInsert = () => {
                   <input
                     v-model="searchQuery"
                     type="text"
-                    placeholder="Search media..."
+                    placeholder="Cari media..."
                     class="w-full pl-7 pr-6 py-1 border border-gray-300 dark:border-slate-700 rounded text-xs bg-white dark:bg-slate-800 text-gray-800 dark:text-slate-100 outline-none focus:border-[#2271b1] h-7"
                   />
                   <Search class="w-3.5 h-3.5 text-gray-400 absolute left-2 top-1/2 -translate-y-1/2 pointer-events-none" />
@@ -504,8 +501,8 @@ const handleInsert = () => {
                     <X class="w-3 h-3" />
                   </button>
                 </div>
-                <span class="text-gray-400 text-[11px] shrink-0">
-                  {{ filteredItems.length }} {{ filteredItems.length === 1 ? 'item' : 'items' }}
+                <span class="text-gray-400 text-xs shrink-0">
+                  {{ filteredItems.length }} item
                 </span>
               </div>
             </div>
@@ -548,14 +545,14 @@ const handleInsert = () => {
                     />
                     <div v-else class="flex flex-col items-center justify-center p-3 text-gray-400">
                       <FileText class="w-10 h-10 mb-1 text-gray-400 group-hover:text-[#2271b1] transition-colors" />
-                      <span class="text-[10px] font-semibold uppercase text-gray-500 dark:text-slate-400">{{ item.fileType || 'Doc' }}</span>
+                      <span class="text-xs font-semibold uppercase text-gray-500 dark:text-slate-400">{{ item.fileType || 'Doc' }}</span>
                     </div>
                   </div>
 
                   <!-- Card Metadata Info (Title, Date, Size) matching Media page -->
                   <div class="p-2 text-xs bg-white border-t border-gray-100 flex-1 flex flex-col justify-between dark:bg-slate-900 dark:border-slate-800">
                     <p class="font-medium text-gray-800 truncate dark:text-slate-100" :title="item.title">{{ item.title }}</p>
-                    <div class="flex justify-between text-[10px] text-gray-400 mt-1">
+                    <div class="flex justify-between text-xs text-gray-400 mt-1">
                       <span>{{ item.date }}</span>
                       <span>{{ item.size }}</span>
                     </div>
@@ -603,17 +600,17 @@ const handleInsert = () => {
                             <p class="text-xs truncate text-gray-800 group-hover:text-[#2271b1] dark:text-slate-100">
                               {{ item.title }}
                             </p>
-                            <p class="text-[10px] text-gray-400 truncate">{{ item.filename }}</p>
+                            <p class="text-xs text-gray-400 truncate">{{ item.filename }}</p>
                           </div>
                         </div>
                       </td>
-                      <td class="py-2 px-3 uppercase text-[10px] text-gray-500 font-semibold dark:text-slate-400">
+                      <td class="py-2 px-3 uppercase text-xs text-gray-500 font-semibold dark:text-slate-400">
                         {{ item.fileType || 'Doc' }}
                       </td>
-                      <td class="py-2 px-3 text-gray-600 whitespace-nowrap text-[11px] dark:text-slate-300">
+                      <td class="py-2 px-3 text-gray-600 whitespace-nowrap text-xs dark:text-slate-300">
                         {{ item.size }}
                       </td>
-                      <td class="py-2 px-3 text-gray-500 whitespace-nowrap text-[11px] dark:text-slate-400">
+                      <td class="py-2 px-3 text-gray-500 whitespace-nowrap text-xs dark:text-slate-400">
                         {{ item.date }}
                       </td>
                     </tr>
@@ -624,7 +621,7 @@ const handleInsert = () => {
               <!-- Empty State -->
               <div v-else class="h-64 flex flex-col items-center justify-center text-gray-400">
                 <ImageIcon class="w-10 h-10 mb-2 opacity-40" />
-                <p class="text-xs">No media items found matching your filter.</p>
+                <p class="text-xs">Tidak ada media yang cocok.</p>
               </div>
             </div>
           </div>
@@ -635,11 +632,11 @@ const handleInsert = () => {
           <div v-if="selectedItem" class="p-3.5 space-y-3.5">
             <!-- Sidebar Header with < > Navigation & Auto-save Status -->
             <div class="pb-2.5 border-b border-gray-200 dark:border-slate-800 flex items-center justify-between">
-              <h3 class="text-[11px] font-semibold uppercase tracking-wider text-gray-600 dark:text-slate-400">
-                ATTACHMENT DETAILS
+              <h3 class="text-xs font-semibold uppercase tracking-wider text-gray-600 dark:text-slate-400">
+                Detail Media
               </h3>
               <div class="flex items-center space-x-2">
-                <span v-if="saveMessage" class="text-[10px] text-emerald-600 font-medium animate-pulse">
+                <span v-if="saveMessage" class="text-xs text-emerald-600 font-medium animate-pulse">
                   {{ saveMessage }}
                 </span>
                 <div class="flex items-center space-x-0.5 border border-gray-300 rounded overflow-hidden bg-white dark:bg-slate-900 dark:border-slate-700/80">
@@ -685,14 +682,14 @@ const handleInsert = () => {
               </div>
 
               <!-- File Info Box (1:1 with MediaDetailsModal) -->
-              <div class="p-2.5 bg-white border border-gray-200 rounded text-[11px] text-gray-600 space-y-1 shadow-2xs dark:bg-slate-900 dark:border-slate-700/80 dark:text-slate-300">
+              <div class="p-2.5 bg-white border border-gray-200 rounded text-xs text-gray-600 space-y-1 shadow-2xs dark:bg-slate-900 dark:border-slate-700/80 dark:text-slate-300">
                 <p class="truncate" :title="selectedItem.filename || selectedItem.title">
-                  <strong class="text-gray-700 dark:text-slate-300">File name:</strong> {{ selectedItem.filename || selectedItem.title }}
+                  <strong class="text-gray-700 dark:text-slate-300">Nama:</strong> {{ selectedItem.filename || selectedItem.title }}
                 </p>
-                <p><strong class="text-gray-700 dark:text-slate-300">File type:</strong> {{ selectedItem.mime_type || (selectedItem.fileType === 'image' ? 'image/jpeg' : 'document') }}</p>
-                <p><strong class="text-gray-700 dark:text-slate-300">Uploaded on:</strong> {{ selectedItem.date }}</p>
-                <p><strong class="text-gray-700 dark:text-slate-300">File size:</strong> {{ selectedItem.size }}</p>
-                <p v-if="selectedItem.dimensions"><strong class="text-gray-700 dark:text-slate-300">Dimensions:</strong> {{ selectedItem.dimensions }}</p>
+                <p><strong class="text-gray-700 dark:text-slate-300">Tipe:</strong> {{ selectedItem.mime_type || (selectedItem.fileType === 'image' ? 'image/jpeg' : 'document') }}</p>
+                <p><strong class="text-gray-700 dark:text-slate-300">Diunggah:</strong> {{ selectedItem.date }}</p>
+                <p><strong class="text-gray-700 dark:text-slate-300">Ukuran:</strong> {{ selectedItem.size }}</p>
+                <p v-if="selectedItem.dimensions"><strong class="text-gray-700 dark:text-slate-300">Dimensi:</strong> {{ selectedItem.dimensions }}</p>
               </div>
 
               <!-- Prominent Edit Image Button -->
@@ -703,7 +700,7 @@ const handleInsert = () => {
                   class="w-full py-1.5 px-3 bg-white border border-[#2271b1] text-[#2271b1] hover:bg-[#2271b1] hover:text-white rounded text-xs font-semibold flex items-center justify-center space-x-1.5 transition-colors cursor-pointer shadow-xs dark:bg-slate-900"
                 >
                   <Crop class="w-3.5 h-3.5" />
-                  <span>Edit Image</span>
+                  <span>Edit Gambar</span>
                 </button>
               </div>
             </div>
@@ -712,25 +709,22 @@ const handleInsert = () => {
             <div class="space-y-2.5 text-xs">
               <!-- Alt Text -->
               <div class="space-y-1">
-                <label class="block font-semibold text-gray-700 dark:text-slate-300 text-xs">
-                  Alternative Text (Alt Text)
+                <label class="block font-semibold text-gray-700 dark:text-slate-300 text-xs" title="Penting untuk SEO dan aksesibilitas">
+                  Alt Text
                 </label>
                 <input
                   v-model="editAltText"
                   type="text"
                   @input="triggerAutoSave"
                   class="w-full px-2.5 py-1.5 border border-gray-300 dark:border-slate-700 rounded focus:border-[#2271b1] focus:ring-1 focus:ring-[#2271b1] text-xs outline-none bg-white dark:bg-slate-800 text-gray-800 dark:text-slate-100"
-                  placeholder="Deskripsikan gambar untuk SEO dan aksesibilitas"
+                  placeholder="Deskripsi gambar (Alt Text)"
                 />
-                <p class="text-[10px] text-gray-400">
-                  Penting untuk Google SEO & screen reader. Jelaskan apa isi gambar ini.
-                </p>
               </div>
 
               <!-- Title -->
               <div class="space-y-1">
                 <label class="block font-semibold text-gray-700 dark:text-slate-300 text-xs">
-                  Title
+                  Judul
                 </label>
                 <input
                   v-model="editTitle"
@@ -743,65 +737,65 @@ const handleInsert = () => {
               <!-- Caption -->
               <div class="space-y-1">
                 <label class="block font-semibold text-gray-700 dark:text-slate-300 text-xs">
-                  Caption
+                  Keterangan
                 </label>
                 <textarea
                   v-model="editCaption"
                   rows="2"
                   @input="triggerAutoSave"
                   class="w-full px-2.5 py-1.5 border border-gray-300 dark:border-slate-700 rounded focus:border-[#2271b1] focus:ring-1 focus:ring-[#2271b1] text-xs outline-none bg-white dark:bg-slate-800 text-gray-800 dark:text-slate-100 resize-none"
-                  placeholder="Keterangan teks yang tampil di bawah gambar"
+                  placeholder="Keterangan gambar"
                 />
               </div>
 
               <!-- Description -->
               <div class="space-y-1">
                 <label class="block font-semibold text-gray-700 dark:text-slate-300 text-xs">
-                  Description
+                  Deskripsi
                 </label>
                 <textarea
                   v-model="editDescription"
                   rows="2"
                   @input="triggerAutoSave"
                   class="w-full px-2.5 py-1.5 border border-gray-300 dark:border-slate-700 rounded focus:border-[#2271b1] focus:ring-1 focus:ring-[#2271b1] text-xs outline-none bg-white dark:bg-slate-800 text-gray-800 dark:text-slate-100 resize-none"
-                  placeholder="Catatan atau deskripsi lengkap tentang media ini"
+                  placeholder="Deskripsi media"
                 />
               </div>
 
               <!-- File URL with Copy -->
               <div class="space-y-1 pt-1 border-t border-gray-200 dark:border-slate-700/80">
                 <label class="block font-semibold text-gray-700 dark:text-slate-300 text-xs">
-                  File URL
+                  URL File
                 </label>
                 <div class="flex items-center space-x-1.5">
                   <input
                     :value="selectedItem.url"
                     readonly
                     type="text"
-                    class="flex-1 px-2.5 py-1.5 bg-gray-100 dark:bg-slate-800 border border-gray-300 dark:border-slate-700 rounded text-gray-600 dark:text-slate-300 text-xs outline-none select-all font-mono text-[10px]"
+                    class="flex-1 px-2.5 py-1.5 bg-gray-100 dark:bg-slate-800 border border-gray-300 dark:border-slate-700 rounded text-gray-600 dark:text-slate-300 text-xs outline-none select-all font-mono"
                   />
                   <button
                     type="button"
                     @click="copyFileUrl"
                     class="px-2.5 py-1.5 border border-gray-300 dark:border-slate-700 hover:bg-gray-100 dark:hover:bg-slate-750 rounded text-gray-700 dark:text-slate-200 flex items-center space-x-1 shrink-0 transition-colors cursor-pointer bg-white dark:bg-slate-800"
-                    :title="isCopied ? 'Copied!' : 'Copy URL'"
+                    :title="isCopied ? 'Tersalin!' : 'Salin URL'"
                   >
                     <CheckCheck v-if="isCopied" class="w-3.5 h-3.5 text-emerald-600" />
                     <Copy v-else class="w-3.5 h-3.5" />
-                    <span class="text-[11px]">{{ isCopied ? 'Copied' : 'Copy' }}</span>
+                    <span class="text-xs">{{ isCopied ? 'Tersalin' : 'Salin' }}</span>
                   </button>
                 </div>
               </div>
 
               <!-- Quick Sidebar Actions: Delete & Download -->
-              <div class="pt-2 border-t border-gray-200 flex items-center justify-between text-[11px] dark:border-slate-700/80">
+              <div class="pt-2 border-t border-gray-200 flex items-center justify-between text-xs dark:border-slate-700/80">
                 <button
                   type="button"
                   @click="confirmDelete(selectedItem)"
                   class="text-rose-600 hover:text-rose-800 hover:underline flex items-center space-x-1 cursor-pointer font-medium"
                 >
                   <Trash2 class="w-3.5 h-3.5" />
-                  <span>Delete permanently</span>
+                  <span>Hapus</span>
                 </button>
 
                 <a
@@ -810,41 +804,41 @@ const handleInsert = () => {
                   class="text-gray-600 hover:text-gray-900 hover:underline flex items-center space-x-1 dark:text-slate-300 dark:hover:text-white"
                 >
                   <Download class="w-3.5 h-3.5" />
-                  <span>Download file</span>
+                  <span>Unduh</span>
                 </a>
               </div>
             </div>
 
             <!-- ATTACHMENT DISPLAY SETTINGS -->
             <div class="pt-3 border-t border-gray-200 dark:border-slate-800 space-y-2.5 text-xs">
-              <h4 class="text-[10px] font-semibold uppercase tracking-wider text-gray-500 dark:text-slate-400">
-                ATTACHMENT DISPLAY SETTINGS
+              <h4 class="text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-slate-400">
+                Tampilan Media
               </h4>
 
               <!-- Alignment -->
               <div class="flex items-center justify-between">
-                <label class="text-[11px] text-gray-600 dark:text-slate-400">Alignment</label>
+                <label class="text-xs text-gray-600 dark:text-slate-400">Perataan</label>
                 <select
                   v-model="attachmentAlign"
                   class="bg-white dark:bg-slate-800 border border-gray-300 dark:border-slate-700 rounded px-2 py-0.5 text-xs text-gray-700 dark:text-slate-200 focus:outline-none focus:border-[#2271b1] h-6 w-36 cursor-pointer"
                 >
-                  <option value="center">Center</option>
-                  <option value="left">Left</option>
-                  <option value="right">Right</option>
-                  <option value="none">None</option>
+                  <option value="center">Tengah</option>
+                  <option value="left">Kiri</option>
+                  <option value="right">Kanan</option>
+                  <option value="none">Tidak ada</option>
                 </select>
               </div>
 
               <!-- Link To -->
               <div class="flex items-center justify-between">
-                <label class="text-[11px] text-gray-600 dark:text-slate-400">Link To</label>
+                <label class="text-xs text-gray-600 dark:text-slate-400">Tautan</label>
                 <select
                   v-model="attachmentLinkTo"
                   class="bg-white dark:bg-slate-800 border border-gray-300 dark:border-slate-700 rounded px-2 py-0.5 text-xs text-gray-700 dark:text-slate-200 focus:outline-none focus:border-[#2271b1] h-6 w-36 cursor-pointer"
                 >
-                  <option value="none">None</option>
-                  <option value="media">Media File</option>
-                  <option value="custom">Custom URL</option>
+                  <option value="none">Tidak ada</option>
+                  <option value="media">File Media</option>
+                  <option value="custom">URL Kustom</option>
                 </select>
               </div>
 
@@ -860,15 +854,15 @@ const handleInsert = () => {
 
               <!-- Size -->
               <div class="flex items-center justify-between">
-                <label class="text-[11px] text-gray-600 dark:text-slate-400">Size</label>
+                <label class="text-xs text-gray-600 dark:text-slate-400">Ukuran</label>
                 <select
                   v-model="attachmentSize"
                   class="bg-white dark:bg-slate-800 border border-gray-300 dark:border-slate-700 rounded px-2 py-0.5 text-xs text-gray-700 dark:text-slate-200 focus:outline-none focus:border-[#2271b1] h-6 w-36 cursor-pointer"
                 >
-                  <option value="full">Full Size</option>
-                  <option value="large">Large (600px)</option>
-                  <option value="medium">Medium (300px)</option>
-                  <option value="thumbnail">Thumbnail (150px)</option>
+                  <option value="full">Penuh</option>
+                  <option value="large">Besar (600px)</option>
+                  <option value="medium">Sedang (300px)</option>
+                  <option value="thumbnail">Mini (150px)</option>
                 </select>
               </div>
             </div>
@@ -877,7 +871,7 @@ const handleInsert = () => {
           <!-- Empty details state -->
           <div v-else class="flex-1 flex flex-col items-center justify-center p-6 text-center text-gray-400">
             <ImageIcon class="w-8 h-8 mb-1.5 opacity-40" />
-            <p class="text-xs">Select a media item to view details</p>
+            <p class="text-xs">Pilih media untuk melihat detail.</p>
           </div>
         </div>
       </div>
@@ -899,18 +893,18 @@ const handleInsert = () => {
               </div>
             </div>
             <span class="text-xs text-gray-600 dark:text-slate-300 font-medium">
-              1 item selected
+              1 dipilih
             </span>
             <button
               type="button"
               @click="clearSelection"
               class="text-rose-600 hover:underline text-xs cursor-pointer ml-1"
             >
-              Clear
+              Batal
             </button>
           </div>
           <span v-else class="text-xs text-gray-400">
-            No item selected
+            Belum dipilih
           </span>
         </div>
 
@@ -922,7 +916,7 @@ const handleInsert = () => {
             :disabled="!selectedItem"
             class="wp-btn-primary py-1 px-4 text-xs font-semibold shadow-xs disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
           >
-            {{ buttonText || 'Insert into post' }}
+            {{ buttonText || 'Sisipkan' }}
           </button>
         </div>
       </div>

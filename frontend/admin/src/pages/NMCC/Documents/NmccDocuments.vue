@@ -5,11 +5,12 @@
       <div>
         <div class="flex items-center gap-2">
           <h1 class="text-2xl font-bold text-gray-900 dark:text-white tracking-tight">Document Management</h1>
-          <span class="px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider rounded bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300">P0 MVP</span>
+          <span class="px-2 py-0.5 text-xs font-bold uppercase tracking-wider rounded bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300">P0</span>
+          <i
+            class="pi pi-info-circle text-gray-400 text-sm cursor-help"
+            v-tooltip.top="'Repositori bukti terpusat dan Matriks Bukti Wajib per jenis media (BRD v1.3 Bagian 4.9).'"
+          />
         </div>
-        <p class="text-sm text-gray-500 dark:text-gray-400 mt-0.5">
-          Repositori bukti terpusat dan Matriks Bukti Wajib per jenis media (BRD v1.3 Bagian 4.9).
-        </p>
       </div>
       <div class="flex items-center gap-2">
         <button
@@ -18,36 +19,32 @@
           class="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold rounded-lg bg-[#E30613] text-white hover:bg-[#c20510] shadow-sm transition-colors"
         >
           <Upload class="w-4 h-4" />
-          Upload Dokumen Bukti
+          Upload Bukti
         </button>
         <span v-else class="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium rounded-lg bg-amber-50 dark:bg-amber-900/20 text-amber-700 dark:text-amber-300 border border-amber-200 dark:border-amber-800">
           <Lock class="w-3.5 h-3.5" />
-          Mode Read-Only
+          Read-Only
         </span>
       </div>
     </div>
 
     <!-- Matrix Summary KPIs -->
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-      <div class="bg-white dark:bg-zinc-900 rounded-xl border border-gray-200 dark:border-zinc-800 p-4">
-        <p class="text-[11px] font-semibold text-gray-500 uppercase">Total Record Media &amp; Kontrak</p>
+      <div class="bg-white dark:bg-zinc-900 rounded-xl border border-gray-200 dark:border-zinc-800 p-4" v-tooltip.top="'Dievaluasi terhadap Matriks 4.9'">
+        <p class="text-xs font-semibold text-gray-500 uppercase">Total Record</p>
         <p class="text-2xl font-bold text-gray-900 dark:text-white mt-1">{{ matrixEval.total_records || 0 }}</p>
-        <p class="text-[11px] text-gray-400 mt-0.5">Dievaluasi terhadap Matriks 4.9</p>
       </div>
-      <div class="bg-white dark:bg-zinc-900 rounded-xl border border-gray-200 dark:border-zinc-800 p-4">
-        <p class="text-[11px] font-semibold text-gray-500 uppercase">Bukti Lengkap</p>
+      <div class="bg-white dark:bg-zinc-900 rounded-xl border border-gray-200 dark:border-zinc-800 p-4" v-tooltip.top="'Memenuhi semua syarat bukti wajib'">
+        <p class="text-xs font-semibold text-gray-500 uppercase">Bukti Lengkap</p>
         <p class="text-2xl font-bold text-emerald-600 dark:text-emerald-400 mt-1">{{ matrixEval.complete_records || 0 }}</p>
-        <p class="text-[11px] text-gray-400 mt-0.5">Memenuhi semua syarat bukti wajib</p>
       </div>
-      <div class="bg-white dark:bg-zinc-900 rounded-xl border border-gray-200 dark:border-zinc-800 p-4">
-        <p class="text-[11px] font-semibold text-gray-500 uppercase">Bukti Belum Lengkap</p>
+      <div class="bg-white dark:bg-zinc-900 rounded-xl border border-gray-200 dark:border-zinc-800 p-4" v-tooltip.top="'Flag otomatis untuk tindak lanjut'">
+        <p class="text-xs font-semibold text-gray-500 uppercase">Belum Lengkap</p>
         <p class="text-2xl font-bold text-red-600 dark:text-red-400 mt-1">{{ matrixEval.incomplete_records || 0 }}</p>
-        <p class="text-[11px] text-gray-400 mt-0.5">Flag otomatis untuk tindak lanjut</p>
       </div>
-      <div class="bg-white dark:bg-zinc-900 rounded-xl border border-gray-200 dark:border-zinc-800 p-4">
-        <p class="text-[11px] font-semibold text-gray-500 uppercase">Skor Kelengkapan Bukti</p>
+      <div class="bg-white dark:bg-zinc-900 rounded-xl border border-gray-200 dark:border-zinc-800 p-4" v-tooltip.top="'Ambang siap audit Management'">
+        <p class="text-xs font-semibold text-gray-500 uppercase">Kelengkapan</p>
         <p class="text-2xl font-bold text-blue-600 dark:text-blue-400 mt-1">{{ matrixEval.evidence_completeness_pct ?? 0 }}%</p>
-        <p class="text-[11px] text-gray-400 mt-0.5">Ambang siap audit Management</p>
       </div>
     </div>
 
@@ -59,21 +56,21 @@
           class="px-3.5 py-1.5 text-xs font-semibold rounded-lg transition-colors"
           :class="activeTab === 'matrix' ? 'bg-[#E30613] text-white' : 'bg-gray-100 dark:bg-zinc-800 text-gray-600 dark:text-gray-300'"
         >
-          Status Matriks Bukti Wajib ({{ filteredMatrixRecords.length }})
+          Matriks Bukti ({{ filteredMatrixRecords.length }})
         </button>
         <button
           @click="activeTab = 'files'"
           class="px-3.5 py-1.5 text-xs font-semibold rounded-lg transition-colors"
           :class="activeTab === 'files' ? 'bg-[#E30613] text-white' : 'bg-gray-100 dark:bg-zinc-800 text-gray-600 dark:text-gray-300'"
         >
-          Repositori File Bukti ({{ files.length }})
+          Repositori File ({{ files.length }})
         </button>
         <button
           @click="activeTab = 'rules'"
           class="px-3.5 py-1.5 text-xs font-semibold rounded-lg transition-colors"
           :class="activeTab === 'rules' ? 'bg-[#E30613] text-white' : 'bg-gray-100 dark:bg-zinc-800 text-gray-600 dark:text-gray-300'"
         >
-          Acuan Matriks 4.9
+          Acuan 4.9
         </button>
       </div>
 
@@ -111,11 +108,11 @@
         <table class="w-full text-left text-xs">
           <thead class="bg-gray-50 dark:bg-zinc-800/60 text-gray-500 dark:text-gray-400 font-semibold border-b border-gray-200 dark:border-zinc-800">
             <tr>
-              <th class="px-4 py-3">Kategori Matriks</th>
-              <th class="px-4 py-3">Kode &amp; Judul Record</th>
+              <th class="px-4 py-3">Kategori</th>
+              <th class="px-4 py-3">Record</th>
               <th class="px-4 py-3">Cabang</th>
-              <th class="px-4 py-3">Status Kelengkapan</th>
-              <th class="px-4 py-3">Bukti Wajib yang Kurang</th>
+              <th class="px-4 py-3">Status</th>
+              <th class="px-4 py-3">Bukti Kurang</th>
             </tr>
           </thead>
           <tbody class="divide-y divide-gray-100 dark:divide-zinc-800">
@@ -123,12 +120,12 @@
               <td class="px-4 py-3 font-semibold text-gray-700 dark:text-gray-200">{{ rec.matrix_label }}</td>
               <td class="px-4 py-3">
                 <div class="font-medium text-gray-900 dark:text-white">{{ rec.title }}</div>
-                <div class="text-[11px] font-mono text-gray-400">{{ rec.code }} (ID: {{ rec.record_id }})</div>
+                <div class="text-xs font-mono text-gray-400">{{ rec.code }} (ID: {{ rec.record_id }})</div>
               </td>
               <td class="px-4 py-3 text-gray-500 dark:text-gray-400">{{ rec.branch_name || 'Nasional' }}</td>
               <td class="px-4 py-3">
                 <span
-                  class="px-2 py-0.5 rounded-full text-[11px] font-semibold"
+                  class="px-2 py-0.5 rounded-full text-xs font-semibold"
                   :class="rec.is_complete ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-300' : 'bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-300'"
                 >
                   {{ rec.badge_label }} ({{ rec.fulfilled_count }}/{{ rec.required_count }})
@@ -136,15 +133,15 @@
               </td>
               <td class="px-4 py-3">
                 <div v-if="rec.missing?.length" class="flex flex-wrap gap-1">
-                  <span v-for="doc in rec.missing" :key="doc.key" class="px-2 py-0.5 rounded bg-red-50 dark:bg-red-950/40 text-red-700 dark:text-red-300 border border-red-200 dark:border-red-900 text-[11px]">
+                  <span v-for="doc in rec.missing" :key="doc.key" class="px-2 py-0.5 rounded bg-red-50 dark:bg-red-950/40 text-red-700 dark:text-red-300 border border-red-200 dark:border-red-900 text-xs">
                     {{ doc.label }}
                   </span>
                 </div>
-                <span v-else class="text-[11px] text-emerald-600 dark:text-emerald-400">Semua dokumen wajib terpenuhi</span>
+                <span v-else class="text-xs font-medium text-emerald-600 dark:text-emerald-400">Lengkap</span>
               </td>
             </tr>
             <tr v-if="!filteredMatrixRecords.length">
-              <td colspan="5" class="px-4 py-12 text-center text-gray-400">Belum ada record media/kontrak aktif yang dievaluasi pada filter ini.</td>
+              <td colspan="5" class="px-4 py-12 text-center text-gray-400">Belum ada data pada filter ini.</td>
             </tr>
           </tbody>
         </table>
@@ -157,10 +154,10 @@
         <table class="w-full text-left text-xs">
           <thead class="bg-gray-50 dark:bg-zinc-800/60 text-gray-500 dark:text-gray-400 font-semibold border-b border-gray-200 dark:border-zinc-800">
             <tr>
-              <th class="px-4 py-3">Dokumen / File</th>
-              <th class="px-4 py-3">Modul &amp; Jenis Bukti</th>
-              <th class="px-4 py-3">Kode Record</th>
-              <th class="px-4 py-3">Status Verifikasi</th>
+              <th class="px-4 py-3">Dokumen</th>
+              <th class="px-4 py-3">Modul &amp; Tipe</th>
+              <th class="px-4 py-3">Kode</th>
+              <th class="px-4 py-3">Status</th>
               <th class="px-4 py-3">Uploader</th>
               <th class="px-4 py-3 text-right">Aksi</th>
             </tr>
@@ -173,16 +170,16 @@
                   {{ f.file_name || 'Lihat Dokumen' }}
                 </a>
                 <span v-else class="font-semibold text-gray-800 dark:text-gray-200">{{ f.file_name }}</span>
-                <div class="text-[11px] text-gray-400 mt-0.5">{{ formatDate(f.created_at) }}</div>
+                <div class="text-xs text-gray-400 mt-0.5">{{ formatDate(f.created_at) }}</div>
               </td>
               <td class="px-4 py-3">
                 <div class="font-medium uppercase text-gray-800 dark:text-gray-200">{{ f.module }}</div>
-                <div class="text-[11px] text-gray-400">{{ f.doc_type }}</div>
+                <div class="text-xs text-gray-400">{{ f.doc_type }}</div>
               </td>
               <td class="px-4 py-3 font-mono text-gray-600 dark:text-gray-300">{{ f.record_code || '-' }}</td>
               <td class="px-4 py-3">
                 <span
-                  class="px-2 py-0.5 rounded-full text-[11px] font-semibold"
+                  class="px-2 py-0.5 rounded-full text-xs font-semibold"
                   :class="{
                     'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-300': f.verification_status === 'verified',
                     'bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-300': f.verification_status === 'rejected',
@@ -191,15 +188,15 @@
                 >
                   {{ f.verification_status || 'pending' }}
                 </span>
-                <div v-if="f.notes" class="text-[11px] text-gray-400 mt-0.5">{{ f.notes }}</div>
+                <div v-if="f.notes" class="text-xs text-gray-400 mt-0.5">{{ f.notes }}</div>
               </td>
               <td class="px-4 py-3 text-gray-600 dark:text-gray-300">{{ f.uploader_name || '-' }}</td>
               <td class="px-4 py-3 text-right">
                 <div v-if="f.source === 'central' && authStore.canNmccVerify && f.verification_status !== 'verified'" class="inline-flex items-center gap-1">
-                  <button @click="verifyDoc(f, 'verified')" class="px-2 py-1 rounded bg-emerald-600 text-white text-[11px] font-semibold hover:bg-emerald-700">Verifikasi</button>
-                  <button @click="openRejectModal(f)" class="px-2 py-1 rounded bg-red-600 text-white text-[11px] font-semibold hover:bg-red-700">Tolak</button>
+                  <button @click="verifyDoc(f, 'verified')" class="px-2 py-1 rounded bg-emerald-600 text-white text-xs font-semibold hover:bg-emerald-700">Verifikasi</button>
+                  <button @click="openRejectModal(f)" class="px-2 py-1 rounded bg-red-600 text-white text-xs font-semibold hover:bg-red-700">Tolak</button>
                 </div>
-                <span v-else class="text-[11px] text-gray-400">-</span>
+                <span v-else class="text-xs text-gray-400">-</span>
               </td>
             </tr>
             <tr v-if="!files.length">
@@ -227,7 +224,7 @@
     <div v-if="showUploadModal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
       <div class="bg-white dark:bg-zinc-900 rounded-2xl border border-gray-200 dark:border-zinc-800 max-w-lg w-full p-6 space-y-4">
         <div class="flex items-center justify-between">
-          <h3 class="text-base font-bold text-gray-900 dark:text-white">Upload Dokumen Bukti ke Repositori</h3>
+          <h3 class="text-base font-bold text-gray-900 dark:text-white">Upload Dokumen Bukti</h3>
           <button @click="showUploadModal = false" class="text-gray-400 hover:text-gray-600"><X class="w-4 h-4" /></button>
         </div>
 
@@ -264,8 +261,8 @@
 
           <div class="grid grid-cols-2 gap-3">
             <div>
-              <label class="block font-semibold text-gray-700 dark:text-gray-300 mb-1">ID Record Terkait *</label>
-              <input v-model.number="uploadForm.record_id" type="number" min="1" required placeholder="Misal: 1" class="w-full px-3 py-2 rounded-lg border border-gray-200 dark:border-zinc-700 bg-white dark:bg-zinc-800" />
+              <label class="block font-semibold text-gray-700 dark:text-gray-300 mb-1">ID Record *</label>
+              <input v-model.number="uploadForm.record_id" type="number" min="1" required placeholder="Cth: 1" class="w-full px-3 py-2 rounded-lg border border-gray-200 dark:border-zinc-700 bg-white dark:bg-zinc-800" />
             </div>
             <div>
               <label class="block font-semibold text-gray-700 dark:text-gray-300 mb-1">Kode Record (Opsional)</label>
@@ -274,7 +271,7 @@
           </div>
 
           <div>
-            <label class="block font-semibold text-gray-700 dark:text-gray-300 mb-1">Pilih File (PDF / JPG / PNG / MP4, maks 50MB) *</label>
+            <label class="block font-semibold text-gray-700 dark:text-gray-300 mb-1">File (PDF/JPG/PNG/MP4, maks 50MB) *</label>
             <input type="file" @change="onDocFileChange" class="w-full text-xs text-gray-600 dark:text-gray-300" />
           </div>
 
@@ -287,7 +284,7 @@
         <div class="flex justify-end gap-2 pt-2">
           <button @click="showUploadModal = false" class="px-4 py-2 text-xs font-semibold rounded-lg border border-gray-200 dark:border-zinc-700 text-gray-600 dark:text-gray-300">Batal</button>
           <button @click="submitUpload" :disabled="uploading" class="px-4 py-2 text-xs font-semibold rounded-lg bg-[#E30613] text-white hover:bg-[#c20510] disabled:opacity-50">
-            {{ uploading ? 'Mengunggah...' : 'Simpan Dokumen' }}
+            {{ uploading ? 'Mengunggah...' : 'Simpan' }}
           </button>
         </div>
       </div>
@@ -297,7 +294,7 @@
     <div v-if="showRejectModal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
       <div class="bg-white dark:bg-zinc-900 rounded-2xl border border-gray-200 dark:border-zinc-800 max-w-md w-full p-6 space-y-4">
         <h3 class="text-sm font-bold text-gray-900 dark:text-white">Tolak Dokumen Bukti</h3>
-        <p class="text-xs text-gray-500">Sesuai BRD v1.3 (5.1), penolakan wajib menyertakan alasan agar PIC Marketing dapat melengkapi ulang.</p>
+        <p class="text-xs text-gray-500">Alasan penolakan wajib diisi agar PIC dapat melengkapi ulang.</p>
         <textarea v-model="rejectNotes" rows="3" placeholder="Tuliskan alasan penolakan dokumen..." class="w-full px-3 py-2 text-xs rounded-lg border border-gray-200 dark:border-zinc-700 bg-white dark:bg-zinc-800"></textarea>
         <div class="flex justify-end gap-2">
           <button @click="showRejectModal = false" class="px-3.5 py-2 text-xs font-semibold rounded-lg border border-gray-200 dark:border-zinc-700">Batal</button>

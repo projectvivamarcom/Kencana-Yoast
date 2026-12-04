@@ -195,14 +195,11 @@ async function submitRequest() {
           </div>
           <div>
             <h2 class="text-sm font-semibold text-slate-900 dark:text-white flex items-center gap-2">
-              <span>Request Desain &amp; Publikasi Sosmed</span>
-              <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-red-100 dark:bg-red-950/60 text-[#C8102E]">
-                Ke Tim Medsos
+              <span>Request Materi Sosmed</span>
+              <span class="text-xs font-semibold px-2 py-0.5 rounded-full bg-red-100 dark:bg-red-950/60 text-[#C8102E]">
+                Tim Medsos
               </span>
             </h2>
-            <p class="text-xs text-slate-500 dark:text-slate-400">
-              Kirimkan brief lowongan otomatis ke modul <strong>Request Produksi</strong> tim kreatif.
-            </p>
           </div>
         </div>
 
@@ -228,17 +225,17 @@ async function submitRequest() {
         <!-- Target Job Overview Card -->
         <div class="p-4 rounded-lg bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700 flex flex-col md:flex-row md:items-center justify-between gap-3">
           <div>
-            <span class="text-[10px] uppercase font-semibold text-slate-400 tracking-wider">Sumber Lowongan:</span>
+            <span class="text-xs uppercase font-semibold text-slate-400 tracking-wider">Lowongan</span>
             <h3 class="text-sm font-semibold text-slate-900 dark:text-white mt-0.5">
               {{ job.title }}
             </h3>
-            <p class="text-[11px] text-slate-500 dark:text-slate-400">
+            <p class="text-xs text-slate-500 dark:text-slate-400">
               {{ job.department || 'Semua Departemen' }} • {{ job.location || 'Semua Cabang' }} • {{ job.type }}
             </p>
           </div>
           <div class="text-left md:text-right">
-            <span class="text-[10px] uppercase font-semibold text-slate-400 tracking-wider">Halaman Karir Web:</span>
-            <div class="font-mono text-[11px] text-red-600 dark:text-red-400 font-medium">
+            <span class="text-xs uppercase font-semibold text-slate-400 tracking-wider">URL Karir</span>
+            <div class="font-mono text-xs text-red-600 dark:text-red-400 font-medium">
               /karir/{{ job.slug || job.id }}
             </div>
           </div>
@@ -249,7 +246,7 @@ async function submitRequest() {
           <!-- Platform -->
           <div class="space-y-1.5">
             <label class="font-semibold text-slate-700 dark:text-slate-300">
-              Platform Target <span class="text-rose-500">*</span>
+              Platform <span class="text-rose-500">*</span>
             </label>
             <select
               v-model="form.platform"
@@ -273,8 +270,8 @@ async function submitRequest() {
             >
               <option value="Feed Poster (1:1 / 4:5)">Feed Poster (1:1 / 4:5)</option>
               <option value="Story / Vertical (9:16)">Story / Vertical (9:16)</option>
-              <option value="Carousel Slide">Carousel Multi-Slide</option>
-              <option value="Motion Video">Motion Graphic Singkat</option>
+              <option value="Carousel Slide">Carousel Slide</option>
+              <option value="Motion Video">Motion Video</option>
             </select>
           </div>
 
@@ -313,7 +310,7 @@ async function submitRequest() {
           <div class="space-y-1.5">
             <label class="font-semibold text-slate-700 dark:text-slate-300 flex items-center gap-1.5">
               <Calendar class="w-3.5 h-3.5 text-teal-600" />
-              <span>Target Tanggal Tayang</span>
+              <span>Tanggal Tayang</span>
             </label>
             <input
               type="date"
@@ -325,54 +322,47 @@ async function submitRequest() {
           <!-- Prioritas -->
           <div class="space-y-1.5">
             <label class="font-semibold text-slate-700 dark:text-slate-300">
-              Tingkat Prioritas
+              Prioritas
             </label>
             <select
               v-model="form.priority"
               class="w-full bg-slate-50 dark:bg-slate-800 p-2.5 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200 focus:outline-hidden focus:border-[#C8102E]"
             >
               <option value="normal">Normal</option>
-              <option value="high">Tinggi (High)</option>
-              <option value="urgent">Mendesak (Urgent)</option>
-              <option value="low">Rendah (Low)</option>
+              <option value="high">Tinggi</option>
+              <option value="urgent">Mendesak</option>
+              <option value="low">Rendah</option>
             </select>
           </div>
         </div>
 
         <!-- Brief Visual & Kualifikasi Otomatis -->
         <div class="space-y-1.5">
-          <div class="flex items-center justify-between">
-            <label class="font-semibold text-slate-700 dark:text-slate-300 flex items-center gap-1.5">
-              <FileText class="w-3.5 h-3.5 text-blue-600" />
-              <span>Brief Konten &amp; Kualifikasi untuk Desainer</span>
-            </label>
-            <span class="text-[10px] text-slate-400">
-              *Telah diisi otomatis dari lowongan (dapat disesuaikan)
-            </span>
-          </div>
+          <label
+            v-tooltip.top="'Diisi otomatis dari detail lowongan, dapat disesuaikan'"
+            class="font-semibold text-slate-700 dark:text-slate-300 flex items-center gap-1.5"
+          >
+            <FileText class="w-3.5 h-3.5 text-blue-600" />
+            <span>Brief Desainer</span>
+          </label>
           <textarea
             v-model="form.brief"
             rows="6"
-            class="w-full bg-slate-50 dark:bg-slate-800 p-3 rounded-lg border border-slate-200 dark:border-slate-700 font-mono text-[11px] text-slate-800 dark:text-slate-200 focus:outline-hidden focus:border-[#C8102E]"
-            placeholder="Tuliskan detail brief atau instruksi untuk tim desainer..."
+            class="w-full bg-slate-50 dark:bg-slate-800 p-3 rounded-lg border border-slate-200 dark:border-slate-700 font-mono text-xs text-slate-800 dark:text-slate-200 focus:outline-hidden focus:border-[#C8102E]"
+            placeholder="Tulis detail brief untuk desainer..."
           ></textarea>
         </div>
 
         <!-- Draft Caption Medsos -->
         <div class="space-y-1.5">
-          <div class="flex items-center justify-between">
-            <label class="font-semibold text-slate-700 dark:text-slate-300 flex items-center gap-1.5">
-              <Sparkles class="w-3.5 h-3.5 text-amber-500" />
-              <span>Draft Caption / Copywriting Medsos</span>
-            </label>
-            <span class="text-[10px] text-slate-400">
-              *Draft caption saat konten diposting nanti
-            </span>
-          </div>
+          <label class="font-semibold text-slate-700 dark:text-slate-300 flex items-center gap-1.5">
+            <Sparkles class="w-3.5 h-3.5 text-amber-500" />
+            <span>Draft Caption</span>
+          </label>
           <textarea
             v-model="form.caption"
             rows="4"
-            class="w-full bg-slate-50 dark:bg-slate-800 p-3 rounded-lg border border-slate-200 dark:border-slate-700 text-[11px] text-slate-800 dark:text-slate-200 focus:outline-hidden focus:border-[#C8102E]"
+            class="w-full bg-slate-50 dark:bg-slate-800 p-3 rounded-lg border border-slate-200 dark:border-slate-700 text-xs text-slate-800 dark:text-slate-200 focus:outline-hidden focus:border-[#C8102E]"
             placeholder="Draft caption medsos..."
           ></textarea>
         </div>
@@ -380,8 +370,8 @@ async function submitRequest() {
 
       <!-- Footer Modal -->
       <div class="px-6 py-3.5 border-t border-slate-100 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/40 flex items-center justify-between">
-        <div class="text-[11px] text-slate-500 dark:text-slate-400">
-          Status di tim desain otomatis: <strong class="text-blue-600">Request Baru</strong>
+        <div class="text-xs text-slate-500 dark:text-slate-400">
+          Status: <strong class="text-blue-600">Request Baru</strong>
         </div>
 
         <div class="flex items-center space-x-2">
@@ -400,7 +390,7 @@ async function submitRequest() {
           >
             <Send v-if="!isSubmitting" class="w-3.5 h-3.5" />
             <div v-else class="w-3.5 h-3.5 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
-            <span>{{ isSubmitting ? 'Mengirim Request...' : 'Kirim Request ke Tim Medsos' }}</span>
+            <span>{{ isSubmitting ? 'Mengirim...' : 'Kirim Request' }}</span>
           </button>
         </div>
       </div>

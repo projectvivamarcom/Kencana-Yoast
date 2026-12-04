@@ -268,11 +268,8 @@ async function handleSubmit() {
           </div>
           <div>
             <h3 class="font-semibold text-gray-900 dark:text-white text-base">
-              {{ jobToEdit ? 'Edit Lowongan Kerja' : 'Posting Lowongan Kerja Baru' }}
+              {{ jobToEdit ? 'Edit Lowongan' : 'Lowongan Baru' }}
             </h3>
-            <p class="text-xs text-gray-500 dark:text-slate-400">
-              Isi data posisi lowongan kerja standar PT Kencana Maju Bersama
-            </p>
           </div>
         </div>
         <button 
@@ -293,17 +290,17 @@ async function handleSubmit() {
         <div class="space-y-4">
           <div class="flex items-center space-x-2 pb-2 border-b border-gray-100 dark:border-slate-800">
             <span class="w-2 h-2 rounded-full bg-red-600"></span>
-            <span class="font-semibold text-gray-800 dark:text-slate-200 uppercase tracking-wider text-[11px]">1. Informasi Posisi & Penempatan</span>
+            <span class="font-semibold text-gray-800 dark:text-slate-200 uppercase tracking-wider text-xs">Informasi Posisi</span>
           </div>
 
           <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
             <!-- Title -->
             <div class="md:col-span-2">
-              <label class="block font-semibold text-gray-700 dark:text-slate-300 mb-1">Judul Posisi Lowongan <span class="text-red-600">*</span></label>
+              <label class="block font-semibold text-gray-700 dark:text-slate-300 mb-1">Judul Posisi <span class="text-red-600">*</span></label>
               <input 
                 v-model="form.title"
                 type="text"
-                placeholder="Contoh: BRANCH MANAGER AREA GORONTALO"
+                placeholder="Contoh: Branch Manager Area Gorontalo"
                 required
                 class="w-full px-3 py-2 border border-gray-300 dark:border-slate-700 rounded-lg bg-white dark:bg-slate-800 text-gray-900 dark:text-slate-100 placeholder-gray-400 dark:placeholder-slate-500 focus:ring-2 focus:ring-red-500 focus:border-red-500 outline-none text-xs font-semibold"
               />
@@ -315,7 +312,7 @@ async function handleSubmit() {
                 label="Departemen / Divisi"
                 v-model="form.department"
                 :options="departmentsList"
-                placeholder="Pilih divisi atau ketik baru (Enter)..."
+                placeholder="Pilih atau ketik divisi..."
                 @add-new="onAddNewDepartment"
               />
             </div>
@@ -323,10 +320,10 @@ async function handleSubmit() {
             <!-- Location -->
             <div>
               <CreatableCombobox
-                label="Lokasi Penempatan / Cabang"
+                label="Lokasi / Cabang"
                 v-model="form.location"
                 :options="locationsList"
-                placeholder="Pilih cabang atau ketik baru (Enter)..."
+                placeholder="Pilih atau ketik lokasi..."
                 @add-new="onAddNewLocation"
               />
             </div>
@@ -337,18 +334,18 @@ async function handleSubmit() {
                 label="Tipe Pekerjaan"
                 v-model="form.type"
                 :options="typesList"
-                placeholder="Pilih tipe atau ketik baru (Enter)..."
+                placeholder="Pilih atau ketik tipe..."
                 @add-new="onAddNewType"
               />
             </div>
 
             <!-- Salary Range -->
             <div>
-              <label class="block font-semibold text-gray-700 dark:text-slate-300 mb-1">Kisaran Gaji (Opsional)</label>
+              <label class="block font-semibold text-gray-700 dark:text-slate-300 mb-1">Kisaran Gaji</label>
               <input 
                 v-model="form.salary_range"
                 type="text"
-                placeholder="Contoh: Kompetitif / 6 - 9 Juta"
+                placeholder="Kompetitif / 6 - 9 Juta"
                 class="w-full px-3 py-2 border border-gray-300 dark:border-slate-700 rounded-lg bg-white dark:bg-slate-800 text-gray-900 dark:text-slate-100 placeholder-gray-400 dark:placeholder-slate-500 focus:ring-2 focus:ring-red-500 outline-none text-xs"
               />
             </div>
@@ -359,7 +356,7 @@ async function handleSubmit() {
               <input 
                 v-model="form.education_level"
                 type="text"
-                placeholder="Contoh: S1 Semua Jurusan / D3 / SMK"
+                placeholder="Contoh: S1 / D3 / SMK"
                 class="w-full px-3 py-2 border border-gray-300 dark:border-slate-700 rounded-lg bg-white dark:bg-slate-800 text-gray-900 dark:text-slate-100 placeholder-gray-400 dark:placeholder-slate-500 focus:ring-2 focus:ring-red-500 outline-none text-xs"
               />
             </div>
@@ -370,20 +367,24 @@ async function handleSubmit() {
               <input 
                 v-model="form.experience_level"
                 type="text"
-                placeholder="Contoh: Minimal 3-5 Tahun / Fresh Graduate"
+                placeholder="Contoh: 3-5 Tahun / Fresh Graduate"
                 class="w-full px-3 py-2 border border-gray-300 dark:border-slate-700 rounded-lg bg-white dark:bg-slate-800 text-gray-900 dark:text-slate-100 placeholder-gray-400 dark:placeholder-slate-500 focus:ring-2 focus:ring-red-500 outline-none text-xs"
               />
             </div>
 
             <!-- Deadline -->
             <div>
-              <label class="block font-semibold text-gray-700 dark:text-slate-300 mb-1">Batas Akhir Lamaran (Expired Date)</label>
+              <label
+                v-tooltip.top="'Lowongan otomatis ditutup setelah tanggal ini'"
+                class="block font-semibold text-gray-700 dark:text-slate-300 mb-1"
+              >
+                Batas Akhir Lamaran
+              </label>
               <input 
                 v-model="form.deadline"
                 type="date"
                 class="w-full px-3 py-2 border border-gray-300 dark:border-slate-700 rounded-lg bg-white dark:bg-slate-800 text-gray-900 dark:text-slate-100 focus:ring-2 focus:ring-red-500 outline-none text-xs"
               />
-              <span class="text-[10px] text-gray-400 dark:text-slate-500">Setelah tanggal ini, lowongan otomatis ditutup.</span>
             </div>
 
             <!-- Status -->
@@ -393,9 +394,9 @@ async function handleSubmit() {
                 v-model="form.status"
                 class="w-full px-3 py-2 border border-gray-300 dark:border-slate-700 rounded-lg focus:ring-2 focus:ring-red-500 outline-none text-xs bg-white dark:bg-slate-800 text-gray-900 dark:text-slate-100 font-medium"
               >
-                <option value="open">🟢 Open / Published (Tayang)</option>
-                <option value="draft">🟡 Draft (Belum Tayang)</option>
-                <option value="closed">🔴 Closed (Ditutup)</option>
+                <option value="open">🟢 Aktif (Tayang)</option>
+                <option value="draft">🟡 Draft</option>
+                <option value="closed">🔴 Ditutup</option>
               </select>
             </div>
           </div>
@@ -406,15 +407,14 @@ async function handleSubmit() {
           <div class="flex items-center justify-between pb-2 border-b border-gray-100 dark:border-slate-800">
             <div class="flex items-center space-x-2">
               <span class="w-2 h-2 rounded-full bg-red-600"></span>
-              <span class="font-semibold text-gray-800 dark:text-slate-200 uppercase tracking-wider text-[11px]">2. Ringkasan & Gambaran Pekerjaan</span>
+              <span class="font-semibold text-gray-800 dark:text-slate-200 uppercase tracking-wider text-xs">Deskripsi Pekerjaan</span>
             </div>
-            <span class="text-[11px] text-gray-400 dark:text-slate-500">Mendukung format tebal, miring, garis bawah, list, dan heading.</span>
           </div>
 
           <div>
             <JobDescriptionEditor
               v-model="form.description"
-              placeholder="Jelaskan secara ringkas mengenai posisi pekerjaan ini..."
+              placeholder="Tulis ringkasan pekerjaan..."
             />
           </div>
         </div>
@@ -424,9 +424,9 @@ async function handleSubmit() {
           <div class="flex items-center justify-between pb-2 border-b border-gray-100 dark:border-slate-800">
             <div class="flex items-center space-x-2">
               <span class="w-2 h-2 rounded-full bg-red-600"></span>
-              <span class="font-semibold text-gray-800 dark:text-slate-200 uppercase tracking-wider text-[11px]">3. Kualifikasi & Persyaratan</span>
+              <span class="font-semibold text-gray-800 dark:text-slate-200 uppercase tracking-wider text-xs">Kualifikasi</span>
             </div>
-            <span class="text-[11px] text-gray-400 dark:text-slate-500">{{ form.requirements.length }} butir</span>
+            <span class="text-xs text-gray-400 dark:text-slate-500">{{ form.requirements.length }} butir</span>
           </div>
 
           <div class="flex space-x-2">
@@ -434,7 +434,7 @@ async function handleSubmit() {
               v-model="newReq"
               @keydown.enter.prevent="addRequirement"
               type="text"
-              placeholder="Ketik kualifikasi lalu tekan Enter atau tombol Tambah..."
+              placeholder="Tambah kualifikasi..."
               class="flex-1 px-3 py-2 border border-gray-300 dark:border-slate-700 rounded-lg bg-white dark:bg-slate-800 text-gray-900 dark:text-slate-100 placeholder-gray-400 dark:placeholder-slate-500 focus:ring-2 focus:ring-red-500 outline-none text-xs"
             />
             <button 
@@ -470,9 +470,9 @@ async function handleSubmit() {
           <div class="flex items-center justify-between pb-2 border-b border-gray-100 dark:border-slate-800">
             <div class="flex items-center space-x-2">
               <span class="w-2 h-2 rounded-full bg-red-600"></span>
-              <span class="font-semibold text-gray-800 dark:text-slate-200 uppercase tracking-wider text-[11px]">4. Tanggung Jawab Utama</span>
+              <span class="font-semibold text-gray-800 dark:text-slate-200 uppercase tracking-wider text-xs">Tanggung Jawab</span>
             </div>
-            <span class="text-[11px] text-gray-400 dark:text-slate-500">{{ form.responsibilities.length }} butir</span>
+            <span class="text-xs text-gray-400 dark:text-slate-500">{{ form.responsibilities.length }} butir</span>
           </div>
 
           <div class="flex space-x-2">
@@ -480,7 +480,7 @@ async function handleSubmit() {
               v-model="newResp"
               @keydown.enter.prevent="addResponsibility"
               type="text"
-              placeholder="Ketik tanggung jawab lalu tekan Enter atau tombol Tambah..."
+              placeholder="Tambah tanggung jawab..."
               class="flex-1 px-3 py-2 border border-gray-300 dark:border-slate-700 rounded-lg bg-white dark:bg-slate-800 text-gray-900 dark:text-slate-100 placeholder-gray-400 dark:placeholder-slate-500 focus:ring-2 focus:ring-red-500 outline-none text-xs"
             />
             <button 
@@ -516,9 +516,9 @@ async function handleSubmit() {
           <div class="flex items-center justify-between pb-2 border-b border-gray-100 dark:border-slate-800">
             <div class="flex items-center space-x-2">
               <span class="w-2 h-2 rounded-full bg-red-600"></span>
-              <span class="font-semibold text-gray-800 dark:text-slate-200 uppercase tracking-wider text-[11px]">5. Fasilitas & Tunjangan (Benefits)</span>
+              <span class="font-semibold text-gray-800 dark:text-slate-200 uppercase tracking-wider text-xs">Fasilitas &amp; Benefit</span>
             </div>
-            <span class="text-[11px] text-gray-400 dark:text-slate-500">{{ form.benefits.length }} butir</span>
+            <span class="text-xs text-gray-400 dark:text-slate-500">{{ form.benefits.length }} butir</span>
           </div>
 
           <div class="flex space-x-2">
@@ -526,7 +526,7 @@ async function handleSubmit() {
               v-model="newBenefit"
               @keydown.enter.prevent="addBenefit"
               type="text"
-              placeholder="Contoh: BPJS Kesehatan & Ketenagakerjaan..."
+              placeholder="Tambah fasilitas atau benefit..."
               class="flex-1 px-3 py-2 border border-gray-300 dark:border-slate-700 rounded-lg bg-white dark:bg-slate-800 text-gray-900 dark:text-slate-100 placeholder-gray-400 dark:placeholder-slate-500 focus:ring-2 focus:ring-red-500 outline-none text-xs"
             />
             <button 
@@ -575,7 +575,7 @@ async function handleSubmit() {
           class="px-5 py-2 text-xs font-semibold text-white bg-red-600 hover:bg-red-700 disabled:opacity-50 rounded-lg shadow-sm hover:shadow transition-all flex items-center space-x-2 cursor-pointer"
         >
           <span v-if="isSubmitting">Menyimpan...</span>
-          <span v-else>{{ jobToEdit ? 'Simpan Perubahan' : 'Terbitkan Lowongan' }}</span>
+          <span v-else>{{ jobToEdit ? 'Simpan' : 'Terbitkan' }}</span>
         </button>
       </div>
 

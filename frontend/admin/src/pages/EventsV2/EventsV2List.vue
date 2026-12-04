@@ -113,7 +113,7 @@ function exportCsvPreview() {
         </button>
         <button v-if="canCreate" @click="showCreateModal = true" class="corp-btn-primary">
           <Plus class="w-3.5 h-3.5" />
-          <span>Ajukan Event Baru</span>
+          <span>Ajukan Event</span>
         </button>
       </template>
 
@@ -121,10 +121,10 @@ function exportCsvPreview() {
         <div class="flex flex-wrap items-center gap-2.5">
           <div class="relative flex-1 min-w-[220px]">
             <Search class="w-3.5 h-3.5 text-[#64748B] absolute left-3 top-2.5" />
-            <input v-model="search" type="text" placeholder="Cari kode, nama event, cabang, PIC..." class="corp-input pl-8 text-slate-800 dark:text-slate-100" />
+            <input v-model="search" type="text" placeholder="Cari kode, event, cabang, PIC..." class="corp-input pl-8 text-slate-800 dark:text-slate-100" />
           </div>
           <select v-model="selectedStatus" class="corp-select text-slate-800 dark:text-slate-100">
-            <option value="">Semua Status ({{ store.allEvents.value.length }})</option>
+            <option value="">Semua ({{ store.allEvents.value.length }})</option>
             <option
               v-for="st in EVENT_STATUS_FLOW.filter(s => store.allEvents.value.some(e => e.status === s))"
               :key="st"
@@ -145,18 +145,18 @@ function exportCsvPreview() {
     <div class="corp-surface overflow-hidden">
       <CorpEmptyState
         v-if="filteredEvents.length === 0"
-        title="Tidak ada event sesuai filter"
-        description="Ubah kata kunci pencarian atau pilih status lain."
+        title="Tidak ada event"
+        description="Ubah kata kunci atau filter."
       />
 
       <div v-else class="overflow-x-auto">
         <table class="w-full text-xs text-left">
           <thead class="corp-table-head">
             <tr>
-              <th class="px-4 py-3">Kode &amp; Event</th>
-              <th class="px-4 py-3">Area &amp; Cabang</th>
-              <th class="px-4 py-3">Format / Jenis</th>
-              <th class="px-4 py-3 text-right">Budget Diajukan</th>
+              <th class="px-4 py-3">Event</th>
+              <th class="px-4 py-3">Cabang</th>
+              <th class="px-4 py-3">Format</th>
+              <th class="px-4 py-3 text-right">Budget</th>
               <th class="px-4 py-3">Checklist</th>
               <th class="px-4 py-3">QR Survey</th>
               <th class="px-4 py-3">Status</th>
@@ -171,19 +171,19 @@ function exportCsvPreview() {
               class="hover:bg-[#F3F5F7]/70 dark:hover:bg-slate-800/40 transition-colors cursor-pointer"
             >
               <td class="px-4 py-3">
-                <span class="font-mono text-[11px] text-[#64748B] block">{{ evt.code }} · {{ evt.date }}</span>
+                <span class="font-mono text-xs text-[#64748B] block">{{ evt.code }} · {{ evt.date }}</span>
                 <span class="font-semibold text-[#263445] dark:text-white">{{ evt.name }}</span>
-                <span v-if="store.hasAreaScheduleConflict(evt)" class="inline-flex items-center gap-1 ml-1.5 text-[10px] font-semibold text-amber-800 bg-amber-50 border border-amber-200 px-1.5 py-0.5 rounded dark:bg-amber-950/40 dark:border-amber-900/60 dark:text-amber-300">
+                <span v-if="store.hasAreaScheduleConflict(evt)" class="inline-flex items-center gap-1 ml-1.5 text-xs font-semibold text-amber-800 bg-amber-50 border border-amber-200 px-1.5 py-0.5 rounded dark:bg-amber-950/40 dark:border-amber-900/60 dark:text-amber-300">
                   <AlertTriangle class="w-3 h-3" /> Bentrok
                 </span>
               </td>
               <td class="px-4 py-3">
                 <span class="font-semibold block">{{ evt.branchName }} (Tier {{ evt.branchTier }})</span>
-                <span class="text-[11px] text-[#64748B]">{{ evt.staffSlot }} · {{ evt.cluster }}</span>
+                <span class="text-xs text-[#64748B]">{{ evt.staffSlot }} · {{ evt.cluster }}</span>
               </td>
               <td class="px-4 py-3">
                 <span class="font-medium block">{{ evt.format }}</span>
-                <span class="text-[11px] text-[#64748B]">{{ evt.eventType }}</span>
+                <span class="text-xs text-[#64748B]">{{ evt.eventType }}</span>
               </td>
               <td class="px-4 py-3 text-right font-semibold tabular-nums">
                 {{ formatRupiahCompact(sumBudgetProposed(evt.budgets)) }}
@@ -199,7 +199,7 @@ function exportCsvPreview() {
               </td>
               <td class="px-4 py-3"><EventV2StatusBadge :status="evt.status" /></td>
               <td class="px-4 py-3 text-center">
-                <button @click.stop="openDetail(evt)" class="corp-btn-secondary py-1 px-2.5 text-[11px]">
+                <button @click.stop="openDetail(evt)" class="corp-btn-secondary py-1 px-2.5 text-xs">
                   <Eye class="w-3 h-3" /> Detail
                 </button>
               </td>

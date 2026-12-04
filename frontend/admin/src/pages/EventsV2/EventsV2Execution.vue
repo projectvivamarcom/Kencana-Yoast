@@ -47,7 +47,7 @@ function openDetail(evt: EventV2) {
 <template>
   <div class="space-y-5 text-[#263445] dark:text-slate-100">
     <CorpPageHeader
-      eyebrow="Event Marketing · BRD 5.6 + QR Survey (Data Pratinjau)"
+      eyebrow="Event Marketing"
       title="Event Execution"
       description="Pencatatan kehadiran peserta, peserta baru vs customer existing, order hari H, dokumentasi foto JPG (maks. 10 MB), dan distribusi QR Survey."
       :breadcrumbs="[
@@ -57,10 +57,10 @@ function openDetail(evt: EventV2) {
     />
 
     <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
-      <CorpKpiCard label="Undangan Terkirim" :value="totals.invitations" unit="undangan" context="Total undangan event aktif/selesai" />
-      <CorpKpiCard label="Peserta Hadir" :value="totals.actual" unit="orang" :context="`Attendance Rate: ${totals.attendanceRate}`" accent="navy" />
-      <CorpKpiCard label="Peserta Baru" :value="totals.newPart" unit="orang" context="Belum pernah bertransaksi di cabang" accent="success" />
-      <CorpKpiCard label="Order Hari H" :value="totals.dayHOrders" unit="transaksi" context="Surat Pesanan di lokasi acara" accent="orange" />
+      <CorpKpiCard label="Undangan Terkirim" :value="totals.invitations" unit="undangan" context="Event aktif/selesai" />
+      <CorpKpiCard label="Peserta Hadir" :value="totals.actual" unit="orang" :context="`Kehadiran ${totals.attendanceRate}`" accent="navy" />
+      <CorpKpiCard label="Peserta Baru" :value="totals.newPart" unit="orang" context="Pelanggan baru" accent="success" />
+      <CorpKpiCard label="Order Hari H" :value="totals.dayHOrders" unit="SP" context="SP di lokasi" accent="orange" />
     </div>
 
     <div class="corp-surface overflow-hidden">
@@ -68,13 +68,13 @@ function openDetail(evt: EventV2) {
         <table class="w-full text-xs text-left">
           <thead class="corp-table-head">
             <tr>
-              <th class="px-4 py-3">Kode &amp; Event</th>
-              <th class="px-4 py-3">Cabang / Format</th>
+              <th class="px-4 py-3">Event</th>
+              <th class="px-4 py-3">Cabang</th>
               <th class="px-4 py-3 text-right">Undangan</th>
               <th class="px-4 py-3 text-right">Konfirmasi</th>
-              <th class="px-4 py-3 text-right">Hadir (Baru / Existing)</th>
+              <th class="px-4 py-3 text-right">Hadir</th>
               <th class="px-4 py-3 text-right">Order Hari H</th>
-              <th class="px-4 py-3 text-right">Foto &amp; QR Survey</th>
+              <th class="px-4 py-3 text-right">Dokumentasi</th>
               <th class="px-4 py-3">Status</th>
             </tr>
           </thead>
@@ -86,24 +86,24 @@ function openDetail(evt: EventV2) {
               class="hover:bg-[#F3F5F7]/70 dark:hover:bg-slate-800/40 transition-colors cursor-pointer"
             >
               <td class="px-4 py-3">
-                <span class="font-mono text-[11px] text-[#64748B] block">{{ evt.code }} · {{ evt.date }}</span>
+                <span class="font-mono text-xs text-[#64748B] block">{{ evt.code }} · {{ evt.date }}</span>
                 <span class="font-semibold text-[#263445] dark:text-white">{{ evt.name }}</span>
               </td>
               <td class="px-4 py-3">
                 <span class="font-medium block">{{ evt.branchName }}</span>
-                <span class="text-[11px] text-[#64748B]">{{ evt.format }}</span>
+                <span class="text-xs text-[#64748B]">{{ evt.format }}</span>
               </td>
               <td class="px-4 py-3 text-right tabular-nums">{{ evt.execution.invitationsSent }}</td>
               <td class="px-4 py-3 text-right tabular-nums">{{ evt.execution.confirmedParticipants }}</td>
               <td class="px-4 py-3 text-right tabular-nums">
                 <strong>{{ evt.execution.actualParticipants }}</strong>
-                <span class="text-[#64748B] block text-[11px]">{{ evt.execution.newParticipants }} baru / {{ evt.execution.existingCustomers }} existing</span>
+                <span class="text-[#64748B] block text-xs">{{ evt.execution.newParticipants }} baru / {{ evt.execution.existingCustomers }} existing</span>
               </td>
               <td class="px-4 py-3 text-right tabular-nums font-semibold">{{ evt.execution.dayHOrders }}</td>
               <td class="px-4 py-3 text-right tabular-nums">
                 <span class="block">{{ evt.execution.photosCount }} JPG</span>
-                <span class="inline-flex items-center gap-1 text-[11px] text-[#203B5B] dark:text-slate-300">
-                  <QrCode class="w-3 h-3" /> {{ evt.survey.responses.length }} respon
+                <span class="inline-flex items-center gap-1 text-xs text-[#203B5B] dark:text-slate-300">
+                  <QrCode class="w-3 h-3" /> {{ evt.survey.responses.length }}
                 </span>
               </td>
               <td class="px-4 py-3"><EventV2StatusBadge :status="evt.status" /></td>

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, watch } from 'vue'
-import { X, Layers } from 'lucide-vue-next'
+import { X, Layers, Info } from 'lucide-vue-next'
 import { TEMPLATE_OPTIONS } from '../types/product.types'
 import type { ProductCategory, ProductCategoryForm, TemplateType } from '../types/product.types'
 
@@ -48,7 +48,7 @@ watch(() => props.form.name, (name) => {
           <div class="flex items-center gap-2">
             <Layers class="w-5 h-5 text-blue-600" />
             <h2 class="font-semibold text-gray-800 dark:text-slate-100">
-              {{ isEdit ? 'Edit Kategori' : 'Tambah Kategori Baru' }}
+              {{ isEdit ? 'Edit Kategori' : 'Tambah Kategori' }}
             </h2>
           </div>
           <button @click="emit('close')" class="text-gray-400 hover:text-gray-600 dark:text-slate-400 dark:hover:text-slate-200 cursor-pointer">
@@ -66,13 +66,16 @@ watch(() => props.form.name, (name) => {
               :value="form.name"
               @input="updateField('name', ($event.target as HTMLInputElement).value)"
               class="w-full border border-gray-300 dark:border-slate-700 rounded-md px-3 py-2 text-sm bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-500"
-              placeholder="contoh: Baja Ringan"
+              placeholder="Baja Ringan"
             />
           </div>
 
           <!-- Slug -->
           <div>
-            <label class="block text-sm font-medium text-gray-700 dark:text-slate-300 mb-1">Slug URL</label>
+            <label class="inline-flex items-center gap-1.5 text-sm font-medium text-gray-700 dark:text-slate-300 mb-1">
+              <span>Slug URL</span>
+              <Info class="w-3.5 h-3.5 text-gray-400" v-tooltip.top="'Otomatis dibuat dari nama'" />
+            </label>
             <input
               type="text"
               :value="form.slug"
@@ -80,12 +83,18 @@ watch(() => props.form.name, (name) => {
               class="w-full border border-gray-300 dark:border-slate-700 rounded-md px-3 py-2 text-sm bg-gray-50 dark:bg-slate-850 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-500"
               placeholder="baja-ringan"
             />
-            <p class="text-xs text-gray-400 mt-0.5">Otomatis dibuat dari nama. Digunakan di URL produk.</p>
           </div>
 
           <!-- Template Type -->
           <div>
-            <label class="block text-sm font-medium text-gray-700 dark:text-slate-300 mb-1">Template Layout <span class="text-red-500">*</span></label>
+            <label class="inline-flex items-center gap-1.5 text-sm font-medium text-gray-700 dark:text-slate-300 mb-1">
+              <span>Template Layout <span class="text-red-500">*</span></span>
+              <Info
+                v-if="TEMPLATE_OPTIONS.find(o => o.value === form.template_type)?.description"
+                class="w-3.5 h-3.5 text-gray-400"
+                v-tooltip.top="TEMPLATE_OPTIONS.find(o => o.value === form.template_type)?.description"
+              />
+            </label>
             <select
               :value="form.template_type"
               @change="updateField('template_type', ($event.target as HTMLSelectElement).value as TemplateType)"
@@ -95,9 +104,6 @@ watch(() => props.form.name, (name) => {
                 {{ opt.label }}
               </option>
             </select>
-            <p class="text-xs text-gray-400 mt-0.5">
-              {{ TEMPLATE_OPTIONS.find(o => o.value === form.template_type)?.description }}
-            </p>
           </div>
 
           <!-- Description -->
@@ -108,14 +114,14 @@ watch(() => props.form.name, (name) => {
               @input="updateField('description', ($event.target as HTMLTextAreaElement).value)"
               rows="3"
               class="w-full border border-gray-300 dark:border-slate-700 rounded-md px-3 py-2 text-sm bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-500"
-              placeholder="Deskripsi singkat kategori produk ini..."
+              placeholder="Deskripsi kategori..."
             />
           </div>
 
           <!-- Icon & Sort Order -->
           <div class="grid grid-cols-2 gap-3">
             <div>
-              <label class="block text-sm font-medium text-gray-700 dark:text-slate-300 mb-1">Icon (emoji / nama)</label>
+              <label class="block text-sm font-medium text-gray-700 dark:text-slate-300 mb-1">Ikon (Emoji)</label>
               <input
                 type="text"
                 :value="form.icon"
@@ -125,7 +131,7 @@ watch(() => props.form.name, (name) => {
               />
             </div>
             <div>
-              <label class="block text-sm font-medium text-gray-700 dark:text-slate-300 mb-1">Urutan Tampil</label>
+              <label class="block text-sm font-medium text-gray-700 dark:text-slate-300 mb-1">Urutan</label>
               <input
                 type="number"
                 :value="form.sort_order"
@@ -166,7 +172,7 @@ watch(() => props.form.name, (name) => {
             :disabled="isSaving || !form.name"
             class="px-4 py-2 text-sm bg-blue-600 text-white rounded-md hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed"
           >
-            {{ isSaving ? 'Menyimpan...' : (isEdit ? 'Simpan Perubahan' : 'Buat Kategori') }}
+            {{ isSaving ? 'Menyimpan...' : 'Simpan' }}
           </button>
         </div>
       </div>

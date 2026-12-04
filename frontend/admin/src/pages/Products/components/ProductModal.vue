@@ -4,7 +4,7 @@ import {
   X, Package, Image as ImageIcon, Sliders,
   Video, FileText, CheckCircle2, Plus, Trash2,
   Lock, Unlock, ChevronLeft, ChevronRight, Check,
-  ExternalLink, Sparkles, AlertCircle, Eye
+  ExternalLink, Sparkles, AlertCircle, Eye, Info
 } from 'lucide-vue-next'
 import type {
   Product, ProductCategory, ProductForm
@@ -214,18 +214,15 @@ const STATUS_ITEMS = [
             <div>
               <div class="flex items-center gap-2">
                 <h2 class="font-semibold text-slate-900 dark:text-white text-base sm:text-lg tracking-tight">
-                  {{ isEdit ? 'Edit Konten Produk' : 'Tambah Produk Baru' }}
+                  {{ isEdit ? 'Edit Produk' : 'Tambah Produk' }}
                 </h2>
                 <span
                   v-if="selectedCategory"
-                  class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-blue-100 dark:bg-blue-950/60 text-blue-800 dark:text-blue-300 border border-blue-200 dark:border-blue-800"
+                  class="text-xs font-semibold px-2 py-0.5 rounded-full bg-blue-100 dark:bg-blue-950/60 text-blue-800 dark:text-blue-300 border border-blue-200 dark:border-blue-800"
                 >
                   {{ selectedCategory.name }}
                 </span>
               </div>
-              <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-                {{ isEdit ? `Perbarui landing page produk: ${form.name}` : 'Lengkapi data 6 tahap untuk membuat landing page produk yang elegan' }}
-              </p>
             </div>
           </div>
 
@@ -251,7 +248,7 @@ const STATUS_ITEMS = [
                 : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800'"
             >
               <span
-                class="w-5 h-5 rounded-lg flex items-center justify-center text-[10px] font-semibold shrink-0"
+                class="w-5 h-5 rounded-lg flex items-center justify-center text-xs font-semibold shrink-0"
                 :class="activeTab === t.id ? 'bg-blue-600 text-white' : 'bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-400'"
               >
                 {{ t.num }}
@@ -269,22 +266,20 @@ const STATUS_ITEMS = [
             <!-- Category & Name -->
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div>
-                <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1.5">
-                  Kategori Produk <span class="text-rose-500">*</span>
+                <label class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1.5">
+                  <span>Kategori Produk <span class="text-rose-500">*</span></span>
+                  <Info class="w-3.5 h-3.5 text-slate-400" v-tooltip.top="'Template layout mengikuti format kategori'" />
                 </label>
                 <select
                   :value="form.product_category_id"
                   @change="updateField('product_category_id', parseInt(($event.target as HTMLSelectElement).value))"
                   class="w-full border border-slate-200 dark:border-slate-700 rounded-lg px-3.5 py-2.5 text-xs font-semibold text-slate-800 dark:text-slate-100 bg-white dark:bg-slate-800 focus:border-blue-500 focus:ring-2 focus:ring-blue-100 dark:focus:ring-blue-950/40 outline-hidden transition-all"
                 >
-                  <option value="" disabled>-- Pilih Kategori Produk --</option>
+                  <option value="" disabled>Pilih Kategori...</option>
                   <option v-for="cat in categories" :key="cat.id" :value="cat.id">
-                    {{ cat.name }} (Template: {{ cat.template_type }})
+                    {{ cat.name }} ({{ cat.template_type }})
                   </option>
                 </select>
-                <p class="text-[11px] text-slate-500 mt-1 dark:text-slate-400">
-                  Template layout di frontend akan otomatis mengikuti format kategori ini.
-                </p>
               </div>
 
               <div>
@@ -305,15 +300,15 @@ const STATUS_ITEMS = [
             <div>
               <div class="flex items-center justify-between mb-1.5">
                 <label class="text-xs font-semibold text-slate-700 dark:text-slate-300 uppercase tracking-wider">
-                  Slug URL Halaman
+                  Slug URL
                 </label>
                 <button
                   type="button"
                   @click="isSlugLocked = !isSlugLocked"
-                  class="text-[11px] text-blue-600 hover:text-blue-800 flex items-center gap-1 font-semibold cursor-pointer"
+                  class="text-xs text-blue-600 hover:text-blue-800 flex items-center gap-1 font-semibold cursor-pointer"
                 >
                   <component :is="isSlugLocked ? Lock : Unlock" class="w-3 h-3" />
-                  <span>{{ isSlugLocked ? 'Terkunci (Otomatis)' : 'Buka Kunci' }}</span>
+                  <span>{{ isSlugLocked ? 'Otomatis' : 'Manual' }}</span>
                 </button>
               </div>
               <div class="relative">
@@ -332,7 +327,7 @@ const STATUS_ITEMS = [
             <!-- Tagline / Headline -->
             <div>
               <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1.5">
-                Tagline / Headline Penarik (Hook)
+                Tagline
               </label>
               <input
                 type="text"
@@ -348,7 +343,7 @@ const STATUS_ITEMS = [
               <!-- Hero Background Image -->
               <div class="p-3.5 border border-slate-200/90 dark:border-slate-800 rounded-lg bg-slate-50/50 dark:bg-slate-800/40 space-y-2">
                 <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 uppercase tracking-wider">
-                  Foto Hero Banner (Latar Atas)
+                  Foto Hero Banner
                 </label>
                 <div class="flex items-center space-x-3">
                   <div class="w-14 h-14 rounded-lg bg-slate-200 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 overflow-hidden flex items-center justify-center shrink-0">
@@ -373,7 +368,7 @@ const STATUS_ITEMS = [
               <!-- Product Standing Mockup -->
               <div class="p-3.5 border border-slate-200/90 dark:border-slate-800 rounded-lg bg-slate-50/50 dark:bg-slate-800/40 space-y-2">
                 <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 uppercase tracking-wider">
-                  Foto Mockup Produk (Standing Visual)
+                  Foto Mockup Produk
                 </label>
                 <div class="flex items-center space-x-3">
                   <div class="w-14 h-14 rounded-lg bg-slate-200 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 overflow-hidden flex items-center justify-center shrink-0">
@@ -399,7 +394,7 @@ const STATUS_ITEMS = [
             <!-- Category Tag Badge -->
             <div>
               <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1.5">
-                Badge Tag Kategori (Merah Kecil di Atas Judul)
+                Badge Kategori
               </label>
               <input
                 type="text"
@@ -413,7 +408,7 @@ const STATUS_ITEMS = [
             <!-- Full Narrative Description -->
             <div>
               <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1.5">
-                Deskripsi Narasi Lengkap
+                Deskripsi Produk
               </label>
               <textarea
                 :value="form.description"
@@ -427,7 +422,7 @@ const STATUS_ITEMS = [
             <!-- Status Selector Pill Buttons -->
             <div>
               <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-2">
-                Status Publikasi Produk
+                Status
               </label>
               <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <button
@@ -444,7 +439,7 @@ const STATUS_ITEMS = [
                     <span class="text-xs font-semibold">{{ st.label }}</span>
                     <Check v-if="form.status === st.value" class="w-4 h-4 text-emerald-600" />
                   </div>
-                  <span class="text-[10px] text-slate-400 mt-1">{{ st.desc }}</span>
+                  <span class="text-xs text-slate-400 mt-1">{{ st.desc }}</span>
                 </button>
               </div>
             </div>
@@ -470,9 +465,8 @@ const STATUS_ITEMS = [
             <div class="space-y-4">
               <div class="flex items-center justify-between">
                 <h4 class="text-xs font-semibold text-slate-800 dark:text-slate-200 uppercase tracking-wider">
-                  3 Kartu Keunggulan Desain &amp; Struktur
+                  3 Kartu Showcase
                 </h4>
-                <span class="text-[11px] text-slate-400">1 Kartu Utama Kiri + 2 Kartu Kanan</span>
               </div>
 
               <div
@@ -482,14 +476,14 @@ const STATUS_ITEMS = [
               >
                 <div class="flex items-center justify-between text-xs font-semibold text-blue-700 border-b border-slate-200/70 pb-2 dark:border-slate-700/80 dark:text-blue-300">
                   <span class="flex items-center gap-1.5">
-                    <span class="w-4 h-4 rounded-full bg-blue-600 text-white text-[10px] flex items-center justify-center">{{ i + 1 }}</span>
-                    <span>Kartu {{ i + 1 }} {{ i === 0 ? '(Format Besar di Kiri)' : '(Format Kanan)' }}</span>
+                    <span class="w-5 h-5 rounded-full bg-blue-600 text-white text-xs flex items-center justify-center">{{ i + 1 }}</span>
+                    <span>Kartu {{ i + 1 }} {{ i === 0 ? '(Utama)' : '' }}</span>
                   </span>
                 </div>
 
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
                   <div>
-                    <label class="block text-[11px] font-semibold text-slate-600 mb-1 dark:text-slate-300">Badge Tag</label>
+                    <label class="block text-xs font-semibold text-slate-600 mb-1 dark:text-slate-300">Badge Tag</label>
                     <input
                       type="text"
                       :value="card.badge"
@@ -499,7 +493,7 @@ const STATUS_ITEMS = [
                     />
                   </div>
                   <div>
-                    <label class="block text-[11px] font-semibold text-slate-600 mb-1 dark:text-slate-300">Judul Kartu</label>
+                    <label class="block text-xs font-semibold text-slate-600 mb-1 dark:text-slate-300">Judul Kartu</label>
                     <input
                       type="text"
                       :value="card.title"
@@ -512,7 +506,7 @@ const STATUS_ITEMS = [
 
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
                   <div>
-                    <label class="block text-[11px] font-semibold text-slate-600 mb-1 dark:text-slate-300">Deskripsi Singkat</label>
+                    <label class="block text-xs font-semibold text-slate-600 mb-1 dark:text-slate-300">Deskripsi</label>
                     <textarea
                       :value="card.description"
                       @input="updateShowcase(i, 'description', ($event.target as HTMLTextAreaElement).value)"
@@ -522,7 +516,7 @@ const STATUS_ITEMS = [
                     />
                   </div>
                   <div>
-                    <label class="block text-[11px] font-semibold text-slate-600 mb-1 dark:text-slate-300">URL Gambar / Foto</label>
+                    <label class="block text-xs font-semibold text-slate-600 mb-1 dark:text-slate-300">URL Gambar</label>
                     <div class="flex items-center space-x-2">
                       <div class="w-10 h-10 rounded-lg bg-slate-200 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 overflow-hidden flex items-center justify-center shrink-0">
                         <img
@@ -549,11 +543,11 @@ const STATUS_ITEMS = [
             <!-- Mid-Banner Quote -->
             <div class="border-t border-slate-200/80 dark:border-slate-800 pt-5 space-y-3">
               <h4 class="text-xs font-semibold text-slate-800 dark:text-slate-200 uppercase tracking-wider">
-                Blok Mid-Banner Quote Estetika
+                Mid-Banner Quote
               </h4>
 
               <div>
-                <label class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">Kalimat Quote Arsitektur</label>
+                <label class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">Teks Quote</label>
                 <textarea
                   :value="getFields().banner_text"
                   @input="updateSubField('banner_text', ($event.target as HTMLTextAreaElement).value)"
@@ -565,7 +559,7 @@ const STATUS_ITEMS = [
 
               <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
                 <div>
-                  <label class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">Foto Latar Quote (Background)</label>
+                  <label class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">Foto Latar</label>
                   <input
                     type="text"
                     :value="getFields().banner_bg_image"
@@ -593,12 +587,9 @@ const STATUS_ITEMS = [
             <!-- 4 Metrics Dimension Bar -->
             <div>
               <div class="flex items-center justify-between mb-2">
-                <div>
-                  <label class="text-xs font-semibold text-slate-800 dark:text-slate-200 uppercase tracking-wider block">
-                    Bar 4 Parameter Metrik Utama
-                  </label>
-                  <span class="text-[11px] text-slate-400">Tampil di bar dimensi paling atas bagian spesifikasi</span>
-                </div>
+                <label class="text-xs font-semibold text-slate-800 dark:text-slate-200 uppercase tracking-wider block">
+                  Metrik Utama
+                </label>
                 <button
                   type="button"
                   @click="addMetric"
@@ -642,12 +633,9 @@ const STATUS_ITEMS = [
             <!-- Specifications Table -->
             <div class="border-t border-slate-200/80 dark:border-slate-800 pt-5">
               <div class="flex items-center justify-between mb-2">
-                <div>
-                  <label class="text-xs font-semibold text-slate-800 dark:text-slate-200 uppercase tracking-wider block">
-                    Tabel Parameter Detail Spesifikasi
-                  </label>
-                  <span class="text-[11px] text-slate-400">Tabel parameter teknis di sisi kanan</span>
-                </div>
+                <label class="text-xs font-semibold text-slate-800 dark:text-slate-200 uppercase tracking-wider block">
+                  Tabel Spesifikasi
+                </label>
                 <button
                   type="button"
                   @click="addSpec"
@@ -687,12 +675,9 @@ const STATUS_ITEMS = [
             <!-- Color Swatches -->
             <div class="border-t border-slate-200/80 dark:border-slate-800 pt-5">
               <div class="flex items-center justify-between mb-2">
-                <div>
-                  <label class="text-xs font-semibold text-slate-800 dark:text-slate-200 uppercase tracking-wider block">
-                    Pilihan Warna &amp; Motif Kayu (Color Swatches)
-                  </label>
-                  <span class="text-[11px] text-slate-400">Dot swatch yang bisa diklik oleh pengunjung website</span>
-                </div>
+                <label class="text-xs font-semibold text-slate-800 dark:text-slate-200 uppercase tracking-wider block">
+                  Pilihan Warna &amp; Motif
+                </label>
                 <button
                   type="button"
                   @click="addSwatch"
@@ -710,7 +695,7 @@ const STATUS_ITEMS = [
                 >
                   <div class="w-8 h-8 rounded-full border border-slate-300 overflow-hidden shrink-0 flex items-center justify-center bg-white dark:bg-slate-900 dark:border-slate-700/80">
                     <img v-if="sw.bgPattern" :src="sw.bgPattern" class="w-full h-full object-cover" />
-                    <span v-else class="text-[9px] text-slate-400">#{{ i + 1 }}</span>
+                    <span v-else class="text-xs text-slate-400">#{{ i + 1 }}</span>
                   </div>
                   <input
                     type="text"
@@ -750,12 +735,9 @@ const STATUS_ITEMS = [
             <!-- 8 Feature Icons Grid -->
             <div>
               <div class="flex items-center justify-between mb-2">
-                <div>
-                  <label class="text-xs font-semibold text-slate-800 dark:text-slate-200 uppercase tracking-wider block">
-                    Poin Fitur &amp; Keunggulan (Grid Icon)
-                  </label>
-                  <span class="text-[11px] text-slate-400">Tampil dalam 4 kolom grid icon di bawah spesifikasi</span>
-                </div>
+                <label class="text-xs font-semibold text-slate-800 dark:text-slate-200 uppercase tracking-wider block">
+                  Fitur &amp; Keunggulan
+                </label>
                 <button
                   type="button"
                   @click="addFeature"
@@ -772,7 +754,7 @@ const STATUS_ITEMS = [
                   class="p-3.5 bg-slate-50 dark:bg-slate-800/40 border border-slate-200 dark:border-slate-800 rounded-lg space-y-2"
                 >
                   <div class="flex justify-between items-center">
-                    <span class="text-[11px] font-semibold text-slate-500 uppercase dark:text-slate-400">Keunggulan {{ i + 1 }}</span>
+                    <span class="text-xs font-semibold text-slate-500 uppercase dark:text-slate-400">Keunggulan {{ i + 1 }}</span>
                     <button type="button" @click="removeFeature(i)" class="text-slate-400 hover:text-rose-600 cursor-pointer">
                       <Trash2 class="w-3.5 h-3.5" />
                     </button>
@@ -798,12 +780,9 @@ const STATUS_ITEMS = [
             <!-- Accessories List -->
             <div class="border-t border-slate-200/80 dark:border-slate-800 pt-5">
               <div class="flex items-center justify-between mb-2">
-                <div>
-                  <label class="text-xs font-semibold text-slate-800 dark:text-slate-200 uppercase tracking-wider block">
-                    Aksesori &amp; Penunjang Kompatibel
-                  </label>
-                  <span class="text-[11px] text-slate-400">Komponen pendukung seperti hollow, sekrup, atau furing</span>
-                </div>
+                <label class="text-xs font-semibold text-slate-800 dark:text-slate-200 uppercase tracking-wider block">
+                  Aksesoris Kompatibel
+                </label>
                 <button
                   type="button"
                   @click="addAccessory"
@@ -820,7 +799,7 @@ const STATUS_ITEMS = [
                   class="p-4 bg-slate-50 dark:bg-slate-800/40 border border-slate-200 dark:border-slate-800 rounded-lg space-y-2.5"
                 >
                   <div class="flex justify-between items-center">
-                    <span class="text-[11px] font-semibold text-slate-500 uppercase dark:text-slate-400">Aksesori {{ i + 1 }}</span>
+                    <span class="text-xs font-semibold text-slate-500 uppercase dark:text-slate-400">Aksesori {{ i + 1 }}</span>
                     <button type="button" @click="removeAccessory(i)" class="text-slate-400 hover:text-rose-600 cursor-pointer">
                       <Trash2 class="w-3.5 h-3.5" />
                     </button>
@@ -867,7 +846,6 @@ const STATUS_ITEMS = [
                 class="w-full border border-slate-200 rounded-lg px-3.5 py-2.5 text-xs font-mono text-slate-800 focus:border-blue-500 outline-hidden bg-white dark:bg-slate-800 dark:border-slate-700 dark:text-slate-100"
                 placeholder="https://www.youtube.com/watch?v=0h5G2cW3Npk"
               />
-              <p class="text-[11px] text-slate-400 mt-1">Kosongkan jika produk ini tidak memiliki video tutorial.</p>
 
               <!-- Live Video Player Preview -->
               <div v-if="youtubeEmbedUrl" class="mt-3 rounded-lg overflow-hidden border border-slate-200 aspect-video max-w-lg shadow-sm dark:border-slate-700/80">
@@ -884,12 +862,9 @@ const STATUS_ITEMS = [
             <!-- Installation Steps -->
             <div class="border-t border-slate-200/80 dark:border-slate-800 pt-5">
               <div class="flex items-center justify-between mb-2">
-                <div>
-                  <label class="text-xs font-semibold text-slate-800 dark:text-slate-200 uppercase tracking-wider block">
-                    Checklist Langkah-Langkah Pemasangan
-                  </label>
-                  <span class="text-[11px] text-slate-400">Poin instruksi langkah demi langkah di samping video</span>
-                </div>
+                <label class="text-xs font-semibold text-slate-800 dark:text-slate-200 uppercase tracking-wider block">
+                  Langkah Pemasangan
+                </label>
                 <button
                   type="button"
                   @click="addStep"
@@ -928,12 +903,12 @@ const STATUS_ITEMS = [
             <!-- WhatsApp CTA -->
             <div class="p-4 bg-emerald-50/60 dark:bg-emerald-950/30 border border-emerald-200/80 dark:border-emerald-800/60 rounded-lg space-y-3">
               <h4 class="text-xs font-semibold text-emerald-900 dark:text-emerald-300 uppercase tracking-wider flex items-center gap-1.5">
-                <span>💬 Tombol WhatsApp Konsultasi Langsung</span>
+                <span>WhatsApp Konsultasi</span>
               </h4>
 
               <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
                 <div>
-                  <label class="block text-[11px] font-semibold text-slate-700 mb-1 dark:text-slate-300">Nomor WhatsApp Resmi</label>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1 dark:text-slate-300">Nomor WhatsApp</label>
                   <input
                     type="text"
                     :value="form.whatsapp_number"
@@ -944,7 +919,7 @@ const STATUS_ITEMS = [
                 </div>
 
                 <div>
-                  <label class="block text-[11px] font-semibold text-slate-700 mb-1 dark:text-slate-300">Pesan Pembuka Otomatis</label>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1 dark:text-slate-300">Pesan WhatsApp</label>
                   <input
                     type="text"
                     :value="form.whatsapp_message"
@@ -988,7 +963,7 @@ const STATUS_ITEMS = [
             <!-- SEO Meta Title & Description -->
             <div class="space-y-3 border-t border-slate-200/80 dark:border-slate-800 pt-4">
               <h4 class="text-xs font-semibold text-slate-800 dark:text-slate-200 uppercase tracking-wider">
-                Optimasi Mesin Pencari (Google SEO)
+                Google SEO
               </h4>
 
               <div>
@@ -1060,7 +1035,7 @@ const STATUS_ITEMS = [
               class="px-5 py-2 text-xs font-semibold text-white bg-blue-600 hover:bg-blue-700 rounded-lg shadow-md shadow-blue-500/25 transition-all cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-1.5"
             >
               <Check class="w-4 h-4" />
-              <span>{{ isSaving ? 'Menyimpan...' : (isEdit ? 'Simpan Perubahan' : 'Terbitkan Produk') }}</span>
+              <span>{{ isSaving ? 'Menyimpan...' : (isEdit ? 'Simpan' : 'Terbitkan') }}</span>
             </button>
           </div>
         </div>

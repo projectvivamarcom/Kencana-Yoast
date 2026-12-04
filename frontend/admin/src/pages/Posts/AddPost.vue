@@ -70,10 +70,10 @@ const {
 <template>
   <div class="space-y-4">
     <!-- Page Header -->
-    <PageHeader title="Add New Post">
+    <PageHeader title="Tulis Artikel">
       <template #right>
-        <router-link to="/posts" class="wp-btn text-xs py-1">
-          Back to Posts
+        <router-link to="/posts" class="wp-btn text-xs py-1" title="Kembali ke daftar artikel">
+          Kembali
         </router-link>
       </template>
     </PageHeader>

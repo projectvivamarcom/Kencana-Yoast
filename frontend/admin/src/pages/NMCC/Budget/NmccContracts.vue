@@ -357,13 +357,13 @@ const contractStats = computed(() => {
           class="inline-flex items-center space-x-1.5 px-3.5 py-1.5 rounded-lg bg-red-600 hover:bg-red-700 text-white text-xs font-semibold shadow-xs transition-colors cursor-pointer"
         >
           <Plus class="w-4 h-4" />
-          <span>Tambah Kontrak Baru</span>
+          <span>Tambah Kontrak</span>
         </button>
         <span
           v-else
           class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-amber-50 dark:bg-amber-950/30 text-amber-700 dark:text-amber-300 border border-amber-200 dark:border-amber-800 text-xs font-medium"
         >
-          <Lock class="w-3.5 h-3.5" /> Mode Read-Only
+          <Lock class="w-3.5 h-3.5" /> Read-Only
         </span>
       </template>
 
@@ -434,7 +434,7 @@ const contractStats = computed(() => {
         </div>
         <div class="flex flex-wrap items-center gap-2 text-xs">
           <select v-model="selectedMediaType" @change="fetchContracts(1)" class="px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800">
-            <option value="">Semua Kanal Media</option>
+            <option value="">Semua Kanal</option>
             <option value="ooh">OOH (Billboard / Shop Sign)</option>
             <option value="tv">TV Broadcast</option>
             <option value="radio">Radio Airing</option>
@@ -460,14 +460,14 @@ const contractStats = computed(() => {
       <div v-else-if="contracts.length === 0" class="p-8 text-center text-slate-400 text-xs">Belum ada data kontrak terdaftar.</div>
       <div v-else class="overflow-x-auto">
         <table class="w-full text-left text-xs text-slate-700 dark:text-slate-300">
-          <thead class="bg-slate-50 dark:bg-slate-800/60 text-[11px] uppercase font-semibold text-slate-500 border-b border-slate-200 dark:border-slate-800">
+          <thead class="bg-slate-50 dark:bg-slate-800/60 text-xs uppercase font-semibold text-slate-500 border-b border-slate-200 dark:border-slate-800">
             <tr>
               <th class="px-3 py-2.5">Kode &amp; PO</th>
               <th class="px-3 py-2.5">Judul &amp; Kanal</th>
               <th class="px-3 py-2.5">Vendor</th>
-              <th class="px-3 py-2.5">Nilai &amp; Basis PPN</th>
+              <th class="px-3 py-2.5">Nilai &amp; PPN</th>
               <th class="px-3 py-2.5">Periode</th>
-              <th class="px-3 py-2.5">Status &amp; Workflow</th>
+              <th class="px-3 py-2.5">Status</th>
               <th class="px-3 py-2.5 text-right">Aksi</th>
             </tr>
           </thead>
@@ -475,13 +475,13 @@ const contractStats = computed(() => {
             <tr v-for="item in contracts" :key="item.id" class="hover:bg-neutral-50 dark:hover:bg-neutral-800/40">
               <td class="px-4 py-3">
                 <div class="font-semibold text-neutral-900 dark:text-white">{{ item.contract_code }}</div>
-                <div class="text-[11px] text-neutral-500 font-mono">PO: {{ item.po_number || '-' }}</div>
+                <div class="text-xs text-neutral-500 font-mono">PO: {{ item.po_number || '-' }}</div>
               </td>
               <td class="px-4 py-3">
                 <div class="font-medium text-neutral-900 dark:text-white">{{ item.contract_title }}</div>
-                <div class="text-[11px] text-neutral-500 flex items-center gap-1.5 mt-0.5">
+                <div class="text-xs text-neutral-500 flex items-center gap-1.5 mt-0.5">
                   <span class="uppercase font-semibold text-[#C8102E]">{{ item.media_type }}</span>
-                  <span>&bull; {{ item.branch?.name || 'Nasional / Multi-Cabang' }}</span>
+                  <span>&bull; {{ item.branch?.name || 'Nasional' }}</span>
                 </div>
               </td>
               <td class="px-4 py-3">
@@ -489,51 +489,51 @@ const contractStats = computed(() => {
               </td>
               <td class="px-4 py-3">
                 <div class="font-semibold text-neutral-900 dark:text-white">{{ formatRupiah(item.contract_value) }}</div>
-                <div class="text-[10px] text-neutral-500">
-                  {{ item.includes_ppn ? 'Termasuk PPN' : 'Sebelum PPN' }} &bull; {{ item.cross_period_mode === 'lump_sum' ? 'Lump Sum' : 'Pro-rata Bulanan' }}
+                <div class="text-xs text-neutral-500">
+                  {{ item.includes_ppn ? 'Termasuk PPN' : 'Sebelum PPN' }} &bull; {{ item.cross_period_mode === 'lump_sum' ? 'Lump Sum' : 'Pro-rata' }}
                 </div>
               </td>
               <td class="px-4 py-3">
                 <div>{{ item.contract_start || '-' }} s/d {{ item.contract_end || '-' }}</div>
                 <div v-if="getDaysRemaining(item.contract_end) !== null" class="mt-0.5">
-                  <span v-if="getDaysRemaining(item.contract_end)! <= 0" class="px-1.5 py-0.5 text-[10px] rounded bg-red-100 text-red-700 font-semibold">Expired</span>
-                  <span v-else-if="getDaysRemaining(item.contract_end)! <= 30" class="px-1.5 py-0.5 text-[10px] rounded bg-amber-100 text-amber-700 font-semibold">Sisa {{ getDaysRemaining(item.contract_end) }} Hari</span>
-                  <span v-else class="text-[11px] text-neutral-400">Sisa {{ getDaysRemaining(item.contract_end) }} Hari</span>
+                  <span v-if="getDaysRemaining(item.contract_end)! <= 0" class="px-1.5 py-0.5 text-xs rounded bg-red-100 text-red-700 font-semibold">Expired</span>
+                  <span v-else-if="getDaysRemaining(item.contract_end)! <= 30" class="px-1.5 py-0.5 text-xs rounded bg-amber-100 text-amber-700 font-semibold">Sisa {{ getDaysRemaining(item.contract_end) }} Hari</span>
+                  <span v-else class="text-xs text-neutral-400">Sisa {{ getDaysRemaining(item.contract_end) }} Hari</span>
                 </div>
               </td>
               <td class="px-4 py-3 space-y-1">
-                <span :class="statusLabels[item.status]?.class || 'bg-neutral-100 text-neutral-700'" class="px-2 py-0.5 text-[11px] font-medium rounded-full inline-block">
+                <span :class="statusLabels[item.status]?.class || 'bg-neutral-100 text-neutral-700'" class="px-2 py-0.5 text-xs font-medium rounded-full inline-block">
                   {{ statusLabels[item.status]?.label || item.status }}
                 </span>
-                <div class="text-[10px] font-semibold" :class="item.requires_reapproval ? 'text-red-600' : 'text-slate-500'">
+                <div class="text-xs font-semibold" :class="item.requires_reapproval ? 'text-red-600' : 'text-slate-500'">
                   WF: {{ item.requires_reapproval ? 'Perlu Re-Approval!' : (item.workflow_status || 'pending_approval') }}
                 </div>
-                <div v-if="item.rejection_reason || item.cancellation_reason" class="text-[10px] text-red-600 italic max-w-[180px] truncate" :title="item.rejection_reason || item.cancellation_reason">
+                <div v-if="item.rejection_reason || item.cancellation_reason" class="text-xs text-red-600 italic max-w-[180px] truncate" :title="item.rejection_reason || item.cancellation_reason">
                   Alasan: {{ item.rejection_reason || item.cancellation_reason }}
                 </div>
               </td>
               <td class="px-4 py-3 text-right">
                 <div v-if="authStore.canNmccWrite" class="flex items-center justify-end gap-1">
-                  <button v-if="authStore.canNmccApprove && item.workflow_status !== 'approved'" @click="openWorkflow(item, 'approve')" title="Approve Kontrak (Manager)" class="p-1.5 text-emerald-600 hover:bg-emerald-50 rounded-lg">
+                  <button v-if="authStore.canNmccApprove && item.workflow_status !== 'approved'" @click="openWorkflow(item, 'approve')" v-tooltip.top="'Approve Kontrak'" class="p-1.5 text-emerald-600 hover:bg-emerald-50 rounded-lg">
                     <ShieldCheck class="w-4 h-4" />
                   </button>
-                  <button v-if="authStore.canNmccApprove && item.workflow_status === 'pending_approval'" @click="openWorkflow(item, 'reject')" title="Tolak Kontrak" class="p-1.5 text-amber-600 hover:bg-amber-50 rounded-lg">
+                  <button v-if="authStore.canNmccApprove && item.workflow_status === 'pending_approval'" @click="openWorkflow(item, 'reject')" v-tooltip.top="'Tolak Kontrak'" class="p-1.5 text-amber-600 hover:bg-amber-50 rounded-lg">
                     <Ban class="w-4 h-4" />
                   </button>
-                  <button @click="openAllocModal(item)" title="Alokasi Biaya Multi-Cabang" class="p-1.5 text-indigo-600 hover:bg-indigo-50 rounded-lg">
+                  <button @click="openAllocModal(item)" v-tooltip.top="'Alokasi Multi-Cabang'" class="p-1.5 text-indigo-600 hover:bg-indigo-50 rounded-lg">
                     <GitBranch class="w-4 h-4" />
                   </button>
-                  <button @click="openDocModal(item)" title="Upload Berkas Kontrak / PO / Invoice" class="p-1.5 text-emerald-600 hover:bg-emerald-50 rounded-lg">
+                  <button @click="openDocModal(item)" v-tooltip.top="'Upload Berkas'" class="p-1.5 text-emerald-600 hover:bg-emerald-50 rounded-lg">
                     <Upload class="w-4 h-4" />
                   </button>
-                  <button @click="openEditModal(item)" title="Edit Kontrak" class="p-1.5 text-neutral-600 hover:bg-neutral-100 rounded-lg">
+                  <button @click="openEditModal(item)" v-tooltip.top="'Edit'" class="p-1.5 text-neutral-600 hover:bg-neutral-100 rounded-lg">
                     <Edit class="w-4 h-4" />
                   </button>
-                  <button v-if="authStore.canNmccApprove" @click="deleteContract(item.id)" title="Hapus" class="p-1.5 text-red-600 hover:bg-red-50 rounded-lg">
+                  <button v-if="authStore.canNmccApprove" @click="deleteContract(item.id)" v-tooltip.top="'Hapus'" class="p-1.5 text-red-600 hover:bg-red-50 rounded-lg">
                     <Trash2 class="w-4 h-4" />
                   </button>
                 </div>
-                <span v-else class="text-[11px] text-slate-400">Read-Only</span>
+                <span v-else class="text-xs text-slate-400">Read-Only</span>
               </td>
             </tr>
           </tbody>
@@ -546,7 +546,7 @@ const contractStats = computed(() => {
       <div class="bg-white dark:bg-slate-900 rounded-lg max-w-2xl w-full p-5 space-y-4 my-8 border border-slate-200 dark:border-slate-800 shadow-xl max-h-[90vh] overflow-y-auto">
         <div class="flex justify-between items-center border-b pb-3 border-slate-200 dark:border-slate-800">
           <h2 class="text-sm font-semibold text-slate-900 dark:text-white uppercase tracking-wider">
-            {{ isEditing ? `Edit Kontrak ${formData.contract_code}` : 'Tambah Kontrak Media Baru' }}
+            {{ isEditing ? `Edit Kontrak ${formData.contract_code}` : 'Tambah Kontrak' }}
           </h2>
           <button @click="showFormModal = false" class="text-slate-400 hover:text-slate-600"><X class="w-4 h-4" /></button>
         </div>
@@ -554,15 +554,15 @@ const contractStats = computed(() => {
         <form @submit.prevent="saveContract" class="space-y-3.5 text-xs">
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
             <div class="sm:col-span-2">
-              <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Judul Perjanjian Kontrak *</label>
-              <input v-model="formData.contract_title" required type="text" placeholder="Contoh: Pengadaan Sewa Billboard Simpang Lima Semarang 1 Tahun" class="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800" />
+              <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Judul Kontrak *</label>
+              <input v-model="formData.contract_title" required type="text" placeholder="Cth: Sewa Billboard Simpang Lima Semarang 1 Tahun" class="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800" />
             </div>
             <div>
-              <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">No. Purchase Order (PO)</label>
+              <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">No. PO</label>
               <input v-model="formData.po_number" type="text" placeholder="PO-MKT-260101" class="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 font-mono" />
             </div>
             <div>
-              <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Vendor Rekanan</label>
+              <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Vendor</label>
               <select v-model="formData.vendor_id" class="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800">
                 <option value="">Pilih Vendor</option>
                 <option v-for="v in vendors" :key="v.id" :value="v.id">{{ v.name }} ({{ v.vendor_type }})</option>
@@ -581,7 +581,7 @@ const contractStats = computed(() => {
               </select>
             </div>
             <div>
-              <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Cabang Utama (Kosongkan jika Multi-Cabang)</label>
+              <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Cabang (Kosong = Nasional)</label>
               <select v-model="formData.branch_id" class="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800">
                 <option value="">Nasional / Multi-Cabang</option>
                 <option v-for="b in branches" :key="b.id" :value="b.id">{{ b.name }} ({{ b.code }})</option>
@@ -592,7 +592,7 @@ const contractStats = computed(() => {
               <input v-model.number="formData.contract_value" required type="number" min="0" class="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 font-semibold" />
             </div>
             <div>
-              <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Basis Pembebanan Lintas Periode (4.5)</label>
+              <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Basis Lintas Periode</label>
               <select v-model="formData.cross_period_mode" class="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800">
                 <option value="monthly_prorata">Pro-rata Bulanan</option>
                 <option value="lump_sum">Lump Sum Saat Mulai</option>
@@ -600,22 +600,22 @@ const contractStats = computed(() => {
             </div>
           </div>
 
-          <label class="inline-flex items-center gap-2 text-xs text-slate-700 dark:text-slate-300 cursor-pointer">
+          <label class="inline-flex items-center gap-2 text-xs text-slate-700 dark:text-slate-300 cursor-pointer" v-tooltip.top="'Sesuai standar rekonsiliasi Finance'">
             <input type="checkbox" v-model="formData.includes_ppn" class="rounded border-slate-300 text-[#C8102E]" />
-            <span>Nilai kontrak sudah termasuk PPN (sesuai standar rekonsiliasi Finance)</span>
+            <span>Termasuk PPN</span>
           </label>
 
           <div class="border-t pt-3.5 border-slate-200 dark:border-slate-800 grid grid-cols-1 sm:grid-cols-3 gap-3">
             <div>
-              <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Tanggal Mulai</label>
+              <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Mulai</label>
               <input v-model="formData.contract_start" type="date" class="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800" />
             </div>
             <div>
-              <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Tanggal Berakhir</label>
+              <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Berakhir</label>
               <input v-model="formData.contract_end" type="date" class="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800" />
             </div>
             <div>
-              <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Status Kontrak</label>
+              <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Status</label>
               <select v-model="formData.status" class="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800">
                 <option value="draft">Draft</option>
                 <option value="active">Aktif</option>
@@ -627,12 +627,12 @@ const contractStats = computed(() => {
           </div>
 
           <div v-if="['cancelled', 'terminated'].includes(formData.status)">
-            <label class="block text-xs font-semibold text-red-600 mb-1">Alasan Pembatalan / Terminasi * (Wajib BRD 5.1)</label>
+            <label class="block text-xs font-semibold text-red-600 mb-1">Alasan Pembatalan / Terminasi *</label>
             <textarea v-model="formData.cancellation_reason" required rows="2" class="w-full px-3 py-2 rounded-lg border border-red-300 bg-white dark:bg-slate-800"></textarea>
           </div>
 
           <div>
-            <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Catatan Tambahan</label>
+            <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Catatan</label>
             <textarea v-model="formData.notes" rows="2" class="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800"></textarea>
           </div>
 
@@ -656,10 +656,10 @@ const contractStats = computed(() => {
         <div class="text-xs space-y-3">
           <p class="font-medium">{{ targetContract.contract_code }} — {{ targetContract.contract_title }}</p>
           <div v-if="workflowAction !== 'approve'">
-            <label class="block font-semibold text-red-600 mb-1">Alasan Wajib (BRD 5.1) *</label>
-            <textarea v-model="workflowReason" rows="3" placeholder="Tuliskan alasan penolakan/pembatalan..." class="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800"></textarea>
+            <label class="block font-semibold text-red-600 mb-1">Alasan *</label>
+            <textarea v-model="workflowReason" rows="3" placeholder="Alasan penolakan/pembatalan..." class="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800"></textarea>
           </div>
-          <p v-else class="text-emerald-700 dark:text-emerald-300">Menyetujui kontrak ini akan menandai status workflow menjadi Approved.</p>
+          <p v-else class="text-emerald-700 dark:text-emerald-300">Kontrak akan ditandai Approved.</p>
         </div>
         <div class="flex justify-end gap-2">
           <button @click="showWorkflowModal = false" class="px-3.5 py-1.5 rounded-lg border border-slate-300 text-xs">Batal</button>
@@ -675,8 +675,8 @@ const contractStats = computed(() => {
       <div class="bg-white dark:bg-slate-900 rounded-lg max-w-lg w-full p-5 space-y-4 border border-slate-200 dark:border-slate-800 shadow-xl max-h-[85vh] flex flex-col">
         <div class="flex justify-between items-center border-b pb-3 border-slate-200 dark:border-slate-800">
           <div>
-            <h3 class="text-sm font-semibold text-slate-900 dark:text-white">Alokasi Biaya Multi-Cabang (BRD 4.5)</h3>
-            <p class="text-[11px] text-slate-500">{{ targetContract.contract_code }} ({{ formatRupiah(targetContract.contract_value) }})</p>
+            <h3 class="text-sm font-semibold text-slate-900 dark:text-white">Alokasi Multi-Cabang</h3>
+            <p class="text-xs text-slate-500">{{ targetContract.contract_code }} ({{ formatRupiah(targetContract.contract_value) }})</p>
           </div>
           <button @click="showAllocModal = false" class="text-slate-400 hover:text-slate-600"><X class="w-4 h-4" /></button>
         </div>
@@ -685,14 +685,14 @@ const contractStats = computed(() => {
           <div>
             <label class="block font-semibold mb-1">Metode Alokasi</label>
             <select v-model="allocMethod" class="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800">
-              <option value="equal">Equal Split (Bagi Rata ke Cabang Terpilih)</option>
+              <option value="equal">Equal Split (Bagi Rata)</option>
               <option value="proportional_area">Proporsional Area Coverage</option>
               <option value="manual">Manual Nominal per Cabang</option>
             </select>
           </div>
 
           <div>
-            <label class="block font-semibold mb-1">Pilih Cabang Penerima Beban ({{ selectedAllocBranchIds.length }} dipilih)</label>
+            <label class="block font-semibold mb-1">Cabang Penerima ({{ selectedAllocBranchIds.length }} dipilih)</label>
             <div class="max-h-52 overflow-y-auto border border-slate-200 dark:border-slate-700 rounded-lg divide-y divide-slate-100 dark:divide-slate-800">
               <div v-for="b in branches" :key="b.id" class="flex items-center justify-between px-3 py-2">
                 <label class="flex items-center gap-2 cursor-pointer flex-1">
@@ -726,7 +726,7 @@ const contractStats = computed(() => {
         <div class="flex justify-between items-center border-b pb-3 border-slate-200 dark:border-slate-800">
           <h2 class="text-sm font-semibold text-slate-900 dark:text-white flex items-center gap-2 uppercase tracking-wider">
             <Upload class="w-4 h-4 text-emerald-600" />
-            <span>Upload Dokumen Kontrak &amp; Keuangan</span>
+            <span>Upload Dokumen Kontrak</span>
           </h2>
           <button @click="showDocModal = false" class="text-slate-400 hover:text-slate-600"><X class="w-4 h-4" /></button>
         </div>
@@ -734,7 +734,7 @@ const contractStats = computed(() => {
         <form @submit.prevent="submitDocument" class="space-y-3.5 text-xs">
           <div class="p-3 bg-slate-50 dark:bg-slate-800/60 rounded-lg border border-slate-200 dark:border-slate-700">
             <div class="font-semibold">{{ targetContract.contract_title }}</div>
-            <div class="text-slate-500 font-mono text-[11px]">{{ targetContract.contract_code }}</div>
+            <div class="text-slate-500 font-mono text-xs">{{ targetContract.contract_code }}</div>
           </div>
 
           <div>
@@ -754,7 +754,7 @@ const contractStats = computed(() => {
           </div>
 
           <div>
-            <label class="block text-xs font-semibold mb-1">Keterangan / Nomor Referensi</label>
+            <label class="block text-xs font-semibold mb-1">Catatan / No. Referensi</label>
             <textarea v-model="docNotes" rows="2" class="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800"></textarea>
           </div>
 

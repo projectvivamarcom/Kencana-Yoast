@@ -490,7 +490,7 @@ onUnmounted(() => {
             class="inline-flex items-center gap-2 px-4 py-2 text-xs font-medium rounded-md bg-[#C8102E] hover:bg-[#A80D26] text-white transition cursor-pointer"
           >
             <Send class="w-3.5 h-3.5" />
-            <span>Kirim Broadcast / Promo</span>
+            <span>Kirim Broadcast</span>
           </button>
 
           <!-- Refresh -->
@@ -530,9 +530,9 @@ onUnmounted(() => {
             : 'text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800'"
         >
           <Users class="w-4 h-4" />
-          <span>Daftar Pelanggan</span>
+          <span>Pelanggan</span>
           <span
-            class="text-[10px] px-2 py-0.5 rounded-full"
+            class="text-xs px-2 py-0.5 rounded-full"
             :class="currentMainTab === 'subscribers' ? 'bg-white/20 dark:bg-slate-900/20' : 'bg-slate-200 dark:bg-slate-700'"
           >
             {{ stats.total }}
@@ -548,12 +548,12 @@ onUnmounted(() => {
             : 'text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800'"
         >
           <Clock class="w-4 h-4" />
-          <span>Riwayat &amp; Jadwal Broadcast</span>
+          <span>Riwayat Broadcast</span>
 
           <!-- Scheduled Badge Notification -->
           <span
             v-if="campaignStats.scheduled > 0"
-            class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-[#C8102E] text-white flex items-center gap-1 animate-pulse"
+            class="text-xs font-semibold px-2 py-0.5 rounded-full bg-[#C8102E] text-white flex items-center gap-1 animate-pulse"
             title="Ada email dalam antrean jadwal pengiriman"
           >
             <Clock class="w-3 h-3" />
@@ -561,7 +561,7 @@ onUnmounted(() => {
           </span>
           <span
             v-else
-            class="text-[10px] px-2 py-0.5 rounded-full"
+            class="text-xs px-2 py-0.5 rounded-full"
             :class="currentMainTab === 'campaigns' ? 'bg-white/20 dark:bg-slate-900/20' : 'bg-slate-200 dark:bg-slate-700'"
           >
             {{ campaignStats.total_campaigns }}
@@ -576,7 +576,7 @@ onUnmounted(() => {
         class="hidden sm:inline-flex items-center gap-1.5 text-xs font-semibold text-[#C8102E] hover:underline cursor-pointer"
       >
         <Plus class="w-3.5 h-3.5" />
-        <span>Buat Jadwal Baru</span>
+        <span>Buat Broadcast</span>
       </button>
     </div>
 
@@ -596,31 +596,28 @@ onUnmounted(() => {
             </div>
           </div>
           <p class="text-2xl font-semibold text-slate-900 dark:text-white mt-2 tabular-nums">{{ stats.total }}</p>
-          <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">Semua data tersimpan</p>
         </div>
 
         <!-- Active Subscribed -->
         <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg p-4">
           <div class="flex items-center justify-between">
-            <span class="text-xs font-medium text-slate-500 dark:text-slate-400">Aktif Berlangganan</span>
+            <span class="text-xs font-medium text-slate-500 dark:text-slate-400">Aktif</span>
             <div class="w-8 h-8 rounded-md bg-slate-100 dark:bg-slate-800 border border-slate-200/70 dark:border-slate-700/60 flex items-center justify-center text-slate-600 dark:text-slate-300">
               <CheckCircle2 class="w-4 h-4" />
             </div>
           </div>
           <p class="text-2xl font-semibold text-slate-900 dark:text-white mt-2 tabular-nums">{{ stats.subscribed }}</p>
-          <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">Siap menerima blast email</p>
         </div>
 
         <!-- Unsubscribed -->
         <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg p-4">
           <div class="flex items-center justify-between">
-            <span class="text-xs font-medium text-slate-500 dark:text-slate-400">Berhenti (Unsubscribed)</span>
+            <span class="text-xs font-medium text-slate-500 dark:text-slate-400">Berhenti</span>
             <div class="w-8 h-8 rounded-md bg-slate-100 dark:bg-slate-800 border border-slate-200/70 dark:border-slate-700/60 flex items-center justify-center text-slate-600 dark:text-slate-300">
               <AlertCircle class="w-4 h-4" />
             </div>
           </div>
           <p class="text-2xl font-semibold text-slate-900 dark:text-white mt-2 tabular-nums">{{ stats.unsubscribed }}</p>
-          <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">Opt-out dari newsletter</p>
         </div>
 
         <!-- This Month -->
@@ -632,7 +629,6 @@ onUnmounted(() => {
             </div>
           </div>
           <p class="text-2xl font-semibold text-slate-900 dark:text-white mt-2 tabular-nums">{{ stats.this_month }}</p>
-          <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">Pertumbuhan bulan berjalan</p>
         </div>
       </div>
 
@@ -647,7 +643,7 @@ onUnmounted(() => {
               <input
                 v-model="searchQuery"
                 type="text"
-                placeholder="Cari email, kota, atau URL sumber..."
+                placeholder="Cari email, kota, sumber..."
                 class="w-full pl-9 pr-3 py-2 text-xs rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/60 text-slate-800 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#C8102E]/20 focus:border-[#C8102E] dark:placeholder-slate-500"
               />
             </div>
@@ -658,9 +654,9 @@ onUnmounted(() => {
                 v-model="selectedStatus"
                 class="w-full px-3 py-2 text-xs rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/60 text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-[#C8102E]/20 focus:border-[#C8102E]"
               >
-                <option value="all">Semua Status</option>
-                <option value="subscribed">Subscribed (Aktif)</option>
-                <option value="unsubscribed">Unsubscribed (Berhenti)</option>
+                <option value="all">Semua</option>
+                <option value="subscribed">Aktif</option>
+                <option value="unsubscribed">Berhenti</option>
               </select>
             </div>
           </div>
@@ -677,7 +673,7 @@ onUnmounted(() => {
               class="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold rounded-lg bg-blue-600 hover:bg-blue-700 text-white transition shadow-xs cursor-pointer"
             >
               <Send class="w-3.5 h-3.5" />
-              <span>Kirim Email ke ({{ selectedIds.length }}) Terpilih</span>
+              <span>Broadcast ({{ selectedIds.length }})</span>
             </button>
 
             <!-- Bulk Delete -->
@@ -686,7 +682,7 @@ onUnmounted(() => {
               class="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold rounded-lg bg-red-600 hover:bg-red-700 text-white transition shadow-xs cursor-pointer"
             >
               <Trash2 class="w-3.5 h-3.5" />
-              <span>Hapus Terpilih</span>
+              <span>Hapus</span>
             </button>
           </div>
         </div>
@@ -705,10 +701,7 @@ onUnmounted(() => {
           <div class="w-12 h-12 rounded-lg bg-slate-100 dark:bg-slate-700/50 flex items-center justify-center text-slate-400 mx-auto">
             <Mail class="w-6 h-6" />
           </div>
-          <p class="text-sm font-semibold text-slate-800 dark:text-slate-200">Tidak ada subscriber ditemukan</p>
-          <p class="text-xs text-slate-500 max-w-sm mx-auto dark:text-slate-400">
-            Belum ada subscriber yang sesuai dengan pencarian atau filter yang dipilih.
-          </p>
+          <p class="text-sm font-semibold text-slate-800 dark:text-slate-200">Belum ada pelanggan</p>
         </div>
 
         <!-- Table -->
@@ -725,10 +718,10 @@ onUnmounted(() => {
                     class="rounded text-[#C8102E] focus:ring-[#C8102E]/20 border-slate-300 dark:border-slate-600 cursor-pointer bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100"
                   />
                 </th>
-                <th class="px-3.5 py-3">Email &amp; Kota</th>
-                <th class="px-3 py-3">Halaman Asal</th>
+                <th class="px-3.5 py-3">Email &amp; Lokasi</th>
+                <th class="px-3 py-3">Sumber</th>
                 <th class="px-3 py-3 text-center">Status</th>
-                <th class="px-3 py-3">Tanggal Subscribe</th>
+                <th class="px-3 py-3">Terdaftar</th>
                 <th class="w-24 px-3 py-3 text-right">Aksi</th>
               </tr>
             </thead>
@@ -768,7 +761,7 @@ onUnmounted(() => {
                     <!-- Lokasi Pengunjung (Kota) -->
                     <div
                       v-if="sub.city"
-                      class="flex items-center gap-1.5 text-[11px] font-medium text-emerald-700 dark:text-emerald-400"
+                      class="flex items-center gap-1.5 text-xs font-medium text-emerald-700 dark:text-emerald-400"
                       :title="[sub.city, sub.region, sub.country].filter(Boolean).join(', ')"
                     >
                       <MapPin class="w-3 h-3 text-emerald-600 dark:text-emerald-400 shrink-0" />
@@ -778,10 +771,10 @@ onUnmounted(() => {
                     </div>
                     <div
                       v-else
-                      class="flex items-center gap-1.5 text-[11px] text-slate-400"
+                      class="flex items-center gap-1.5 text-xs text-slate-400"
                     >
                       <MapPin class="w-3 h-3 text-slate-400 shrink-0" />
-                      <span>Kota tidak tercatat</span>
+                      <span>Tidak tercatat</span>
                     </div>
                   </div>
                 </td>
@@ -808,7 +801,7 @@ onUnmounted(() => {
                 <!-- Status Badge -->
                 <td class="px-3 py-3 text-center whitespace-nowrap">
                   <span
-                    class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold"
+                    class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold"
                     :class="sub.status === 'subscribed'
                       ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/50 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/60'
                       : 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-400 border border-slate-200 dark:border-slate-700'"
@@ -817,7 +810,7 @@ onUnmounted(() => {
                       class="w-1.5 h-1.5 rounded-full"
                       :class="sub.status === 'subscribed' ? 'bg-emerald-500' : 'bg-slate-400'"
                     ></span>
-                    {{ sub.status === 'subscribed' ? 'Subscribed' : 'Unsubscribed' }}
+                    {{ sub.status === 'subscribed' ? 'Aktif' : 'Berhenti' }}
                   </span>
                 </td>
 
@@ -906,43 +899,39 @@ onUnmounted(() => {
             </div>
           </div>
           <p class="text-2xl font-semibold text-slate-900 dark:text-white mt-2">{{ campaignStats.total_campaigns }}</p>
-          <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">Semua riwayat pengiriman</p>
         </div>
 
         <!-- Scheduled (In Queue) -->
         <div class="bg-white dark:bg-slate-800/90 border border-slate-200/80 dark:border-slate-700/80 rounded-lg p-4 shadow-xs">
           <div class="flex items-center justify-between">
-            <span class="text-xs font-medium text-slate-500 dark:text-slate-400">Jadwal Menunggu (Scheduled)</span>
+            <span class="text-xs font-medium text-slate-500 dark:text-slate-400">Terjadwal</span>
             <div class="w-8 h-8 rounded-lg bg-blue-50 dark:bg-blue-950/50 flex items-center justify-center text-blue-600">
               <Clock class="w-4 h-4" />
             </div>
           </div>
           <p class="text-2xl font-semibold text-blue-600 dark:text-blue-400 mt-2">{{ campaignStats.scheduled }}</p>
-          <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">Menunggu waktu kirim otomatis</p>
         </div>
 
         <!-- Sent Successfully -->
         <div class="bg-white dark:bg-slate-800/90 border border-slate-200/80 dark:border-slate-700/80 rounded-lg p-4 shadow-xs">
           <div class="flex items-center justify-between">
-            <span class="text-xs font-medium text-slate-500 dark:text-slate-400">Kampanye Selesai</span>
+            <span class="text-xs font-medium text-slate-500 dark:text-slate-400">Selesai</span>
             <div class="w-8 h-8 rounded-lg bg-emerald-50 dark:bg-emerald-950/50 flex items-center justify-center text-emerald-600">
               <CheckCircle2 class="w-4 h-4" />
             </div>
           </div>
           <p class="text-2xl font-semibold text-emerald-600 dark:text-emerald-400 mt-2">{{ campaignStats.sent }}</p>
-          <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">Berhasil terkirim ke subscriber</p>
         </div>
 
         <!-- Total Emails Delivered -->
         <div class="bg-white dark:bg-slate-800/90 border border-slate-200/80 dark:border-slate-700/80 rounded-lg p-4 shadow-xs">
           <div class="flex items-center justify-between">
-            <span class="text-xs font-medium text-slate-500 dark:text-slate-400">Total Email Terkirim</span>
+            <span class="text-xs font-medium text-slate-500 dark:text-slate-400">Email Terkirim</span>
             <div class="w-8 h-8 rounded-lg bg-purple-50 dark:bg-purple-950/50 flex items-center justify-center text-purple-600">
               <SendHorizontal class="w-4 h-4" />
             </div>
           </div>
           <p class="text-2xl font-semibold text-purple-600 dark:text-purple-400 mt-2">{{ campaignStats.total_emails_sent }}</p>
-          <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">Akumulasi penerima blast</p>
         </div>
       </div>
 
@@ -956,7 +945,7 @@ onUnmounted(() => {
               <input
                 v-model="campaignSearchQuery"
                 type="text"
-                placeholder="Cari subjek email atau konten..."
+                placeholder="Cari subjek atau konten..."
                 class="w-full pl-9 pr-3 py-2 text-xs rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/60 text-slate-800 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#C8102E]/20 focus:border-[#C8102E] dark:placeholder-slate-500"
               />
             </div>
@@ -967,10 +956,10 @@ onUnmounted(() => {
                 v-model="selectedCampaignStatus"
                 class="w-full px-3 py-2 text-xs rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/60 text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-[#C8102E]/20 focus:border-[#C8102E]"
               >
-                <option value="all">Semua Status</option>
-                <option value="scheduled">Terjadwal (Scheduled)</option>
-                <option value="sending">Sedang Mengirim</option>
-                <option value="sent">Terkirim (Sent)</option>
+                <option value="all">Semua</option>
+                <option value="scheduled">Terjadwal</option>
+                <option value="sending">Mengirim</option>
+                <option value="sent">Terkirim</option>
                 <option value="cancelled">Dibatalkan</option>
                 <option value="failed">Gagal</option>
               </select>
@@ -983,7 +972,7 @@ onUnmounted(() => {
             class="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold rounded-lg bg-[#C8102E] hover:bg-red-700 text-white transition shadow-xs cursor-pointer shrink-0"
           >
             <Plus class="w-3.5 h-3.5" />
-            <span>Buat Broadcast / Jadwal Baru</span>
+            <span>Buat Broadcast</span>
           </button>
         </div>
       </div>
@@ -1001,16 +990,13 @@ onUnmounted(() => {
           <div class="w-12 h-12 rounded-lg bg-slate-100 dark:bg-slate-700/50 flex items-center justify-center text-slate-400 mx-auto">
             <Mail class="w-6 h-6" />
           </div>
-          <p class="text-sm font-semibold text-slate-800 dark:text-slate-200">Belum ada email broadcast dibuat</p>
-          <p class="text-xs text-slate-500 max-w-sm mx-auto dark:text-slate-400">
-            Gunakan tombol "Kirim Broadcast / Promo" untuk mengirimkan email otomatis diskon atau event ke semua subscriber Kencana.
-          </p>
+          <p class="text-sm font-semibold text-slate-800 dark:text-slate-200">Belum ada broadcast</p>
           <button
             @click="openBroadcastModal()"
             class="mt-2 inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold rounded-lg bg-[#C8102E] hover:bg-red-700 text-white transition shadow-xs cursor-pointer"
           >
             <Send class="w-3.5 h-3.5" />
-            <span>Kirim Broadcast Sekarang</span>
+            <span>Buat Broadcast</span>
           </button>
         </div>
 
@@ -1019,11 +1005,11 @@ onUnmounted(() => {
           <table class="w-full text-left text-xs border-collapse min-w-[750px]">
             <thead class="bg-slate-50 dark:bg-slate-900/60 text-slate-500 dark:text-slate-400 font-semibold uppercase tracking-wider border-b border-slate-200/80 dark:border-slate-700/80">
               <tr>
-                <th class="px-4 py-3">Subjek &amp; Kategori</th>
-                <th class="px-3 py-3">Target Penerima</th>
+                <th class="px-4 py-3">Kampanye</th>
+                <th class="px-3 py-3">Target</th>
                 <th class="px-3 py-3 text-center">Status</th>
-                <th class="px-3 py-3">Jadwal / Waktu Kirim</th>
-                <th class="px-3 py-3 text-center">Terkirim / Gagal</th>
+                <th class="px-3 py-3">Waktu</th>
+                <th class="px-3 py-3 text-center">Hasil</th>
                 <th class="w-28 px-4 py-3 text-right">Aksi</th>
               </tr>
             </thead>
@@ -1037,22 +1023,23 @@ onUnmounted(() => {
                 <td class="px-4 py-3">
                   <div class="flex items-center gap-2 mb-0.5">
                     <span
-                      class="inline-block px-2 py-0.5 rounded-full text-[10px] font-semibold"
+                      class="inline-block px-2 py-0.5 rounded-full text-xs font-semibold"
                       :class="{
                         'bg-red-50 text-red-700 dark:bg-red-950/50 dark:text-red-300 border border-red-200/60': camp.category === 'promo',
                         'bg-blue-50 text-blue-700 dark:bg-blue-950/50 dark:text-blue-300 border border-blue-200/60': camp.category === 'event',
                         'bg-purple-50 text-purple-700 dark:bg-purple-950/50 dark:text-purple-300 border border-purple-200/60': camp.category === 'product',
-                        'bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300 border border-slate-200': camp.category === 'announcement'
+                        'bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300 border border-slate-200': camp.category === 'announcement',
+                        'bg-amber-50 text-amber-700 dark:bg-amber-950/50 dark:text-amber-300 border border-amber-200/60': !['promo', 'event', 'product', 'announcement'].includes(camp.category)
                       }"
                     >
                       {{ getCategoryLabel(camp.category) }}
                     </span>
-                    <span class="text-[11px] text-slate-400">#{{ camp.id }}</span>
+                    <span class="text-xs text-slate-400">#{{ camp.id }}</span>
                   </div>
                   <p class="font-semibold text-slate-900 dark:text-slate-100 max-w-sm truncate" :title="camp.title">
                     {{ camp.title }}
                   </p>
-                  <p v-if="camp.preview_text" class="text-[11px] text-slate-400 italic max-w-sm truncate">
+                  <p v-if="camp.preview_text" class="text-xs text-slate-400 italic max-w-sm truncate">
                     {{ camp.preview_text }}
                   </p>
                 </td>
@@ -1063,15 +1050,15 @@ onUnmounted(() => {
                     <Users class="w-3.5 h-3.5 text-slate-400 shrink-0" />
                     <span>{{ camp.total_recipients }} Pelanggan</span>
                   </div>
-                  <span class="text-[10px] text-slate-400">
-                    {{ camp.target_type === 'all_active' ? 'Semua subscriber aktif' : 'Subscriber terpilih' }}
+                  <span class="text-xs text-slate-400">
+                    {{ camp.target_type === 'all_active' ? 'Semua aktif' : 'Terpilih' }}
                   </span>
                 </td>
 
                 <!-- Status Badge -->
                 <td class="px-3 py-3 text-center whitespace-nowrap">
                   <span
-                    class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold"
+                    class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold"
                     :class="{
                       'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/50 dark:text-emerald-300 border border-emerald-200': camp.status === 'sent',
                       'bg-blue-50 text-blue-700 dark:bg-blue-950/50 dark:text-blue-300 border border-blue-200': camp.status === 'scheduled',
@@ -1082,7 +1069,7 @@ onUnmounted(() => {
                   >
                     <span class="w-1.5 h-1.5 rounded-full bg-current"></span>
                     <span v-if="camp.status === 'scheduled'">Terjadwal</span>
-                    <span v-else-if="camp.status === 'sending'">Sedang Mengirim</span>
+                    <span v-else-if="camp.status === 'sending'">Mengirim</span>
                     <span v-else-if="camp.status === 'sent'">Terkirim</span>
                     <span v-else-if="camp.status === 'cancelled'">Dibatalkan</span>
                     <span v-else-if="camp.status === 'failed'">Gagal</span>
@@ -1095,12 +1082,6 @@ onUnmounted(() => {
                     <Clock class="w-3.5 h-3.5 text-slate-400 shrink-0" />
                     <span>{{ formatDate(camp.scheduled_at || camp.completed_at || camp.created_at) }}</span>
                   </div>
-                  <span v-if="camp.status === 'scheduled'" class="text-[10px] text-blue-600 dark:text-blue-400 font-semibold">
-                    Dijadwalkan otomatis
-                  </span>
-                  <span v-else-if="camp.status === 'sent'" class="text-[10px] text-emerald-600 dark:text-emerald-400">
-                    Selesai diproses
-                  </span>
                 </td>
 
                 <!-- Delivered stats -->
@@ -1120,7 +1101,7 @@ onUnmounted(() => {
                       v-if="camp.status === 'scheduled'"
                       @click="sendCampaignNow(camp)"
                       class="p-1.5 rounded-lg border border-blue-200 dark:border-blue-900/60 hover:bg-blue-50 dark:hover:bg-blue-950/40 text-blue-600 dark:text-blue-400 transition cursor-pointer"
-                      title="Kirim Sekarang Tanpa Menunggu Jadwal"
+                      title="Kirim sekarang"
                     >
                       <Play class="w-3.5 h-3.5" />
                     </button>
@@ -1130,7 +1111,7 @@ onUnmounted(() => {
                       v-if="camp.status === 'scheduled'"
                       @click="cancelCampaign(camp)"
                       class="p-1.5 rounded-lg border border-amber-200 dark:border-amber-900/60 hover:bg-amber-50 dark:hover:bg-amber-950/40 text-amber-600 dark:text-amber-400 transition cursor-pointer"
-                      title="Batalkan Jadwal Pengiriman"
+                      title="Batalkan jadwal"
                     >
                       <Ban class="w-3.5 h-3.5" />
                     </button>
@@ -1139,7 +1120,7 @@ onUnmounted(() => {
                     <button
                       @click="openCampaignDetail(camp.id)"
                       class="p-1.5 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 transition cursor-pointer"
-                      title="Lihat Rincian & Log Penerima"
+                      title="Detail & log"
                     >
                       <Eye class="w-3.5 h-3.5" />
                     </button>
@@ -1148,7 +1129,7 @@ onUnmounted(() => {
                     <button
                       @click="openDeleteCampaignModal(camp)"
                       class="p-1.5 rounded-lg border border-red-200 dark:border-red-900/60 hover:bg-red-50 dark:hover:bg-red-950/40 text-red-600 dark:text-red-400 transition cursor-pointer"
-                      title="Hapus Riwayat Kampanye"
+                      title="Hapus"
                     >
                       <Trash2 class="w-3.5 h-3.5" />
                     </button>

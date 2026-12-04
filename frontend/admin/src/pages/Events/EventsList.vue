@@ -261,7 +261,7 @@ onMounted(() => {
   <div class="space-y-5 text-[#263445] dark:text-slate-100">
     <!-- HEADER HALAMAN -->
     <CorpPageHeader
-      eyebrow="Sistem Evaluasi Event (H+90)"
+      eyebrow="Evaluasi Event (H+90)"
       title="Master Data Event"
       description="Pengelolaan agenda event cabang, laporan pelaksanaan pasca-acara, dan realisasi omzet H+90."
       :breadcrumbs="[
@@ -272,7 +272,7 @@ onMounted(() => {
       <template #actions>
         <button @click="router.push('/events/dashboard')" class="corp-btn-secondary">
           <BarChart3 class="w-3.5 h-3.5" />
-          <span>Dashboard Evaluasi</span>
+          <span>Dashboard</span>
         </button>
         <router-link to="/events/calendar" class="corp-btn-secondary">
           <Calendar class="w-3.5 h-3.5" />
@@ -285,9 +285,9 @@ onMounted(() => {
         </button>
         <button v-if="canCreate" @click="openCreate" class="corp-btn-primary">
           <Plus class="w-3.5 h-3.5" />
-          <span>Ajukan Event Baru</span>
+          <span>Buat Event</span>
         </button>
-        <button @click="loadData(currentPage)" :disabled="loading" class="corp-btn-secondary px-2.5" title="Segarkan data">
+        <button @click="loadData(currentPage)" :disabled="loading" class="corp-btn-secondary px-2.5" title="Segarkan">
           <RefreshCw class="w-3.5 h-3.5" :class="{ 'animate-spin': loading }" />
         </button>
       </template>
@@ -300,7 +300,7 @@ onMounted(() => {
               v-model="search"
               @keyup.enter="loadData(1)"
               type="text"
-              placeholder="Cari kode, nama event, atau PIC..."
+              placeholder="Cari kode, nama, atau PIC..."
               class="corp-input pl-8 text-slate-800 dark:text-slate-100"
             />
           </div>
@@ -310,9 +310,9 @@ onMounted(() => {
           </select>
           <select v-model="selectedGoal" @change="loadData(1)" class="corp-select w-full text-slate-800 dark:text-slate-100">
             <option value="">Semua Tujuan</option>
-            <option value="sales">Penjualan (Sales)</option>
-            <option value="awareness">Branding / Kesadaran Merek</option>
-            <option value="relationship">Kemitraan / Hubungan</option>
+            <option value="sales">Sales</option>
+            <option value="awareness">Awareness</option>
+            <option value="relationship">Kemitraan</option>
           </select>
           <div class="flex gap-2">
             <select v-model="selectedVerification" @change="loadData(1)" class="corp-select flex-1 text-slate-800 dark:text-slate-100">
@@ -324,23 +324,23 @@ onMounted(() => {
             <button @click="resetFilters" class="corp-btn-secondary shrink-0">Reset</button>
           </div>
         </div>
-        <div v-if="!loading" class="mt-2.5 text-[11px] text-[#64748B]">
-          Menampilkan <strong class="text-[#263445] dark:text-slate-200">{{ events.length }}</strong> dari <strong class="text-[#263445] dark:text-slate-200">{{ totalItems }}</strong> event terdaftar.
+        <div v-if="!loading" class="mt-2.5 text-xs text-[#64748B]">
+          <strong class="text-[#263445] dark:text-slate-200">{{ events.length }}</strong> dari <strong class="text-[#263445] dark:text-slate-200">{{ totalItems }}</strong> event
         </div>
       </template>
     </CorpPageHeader>
 
     <!-- TABEL MASTER DATA EVENT -->
-    <CorpLoadingState v-if="loading" message="Memuat daftar event..." />
+    <CorpLoadingState v-if="loading" message="Memuat data..." />
 
     <div v-else class="corp-surface overflow-hidden">
       <CorpEmptyState
         v-if="events.length === 0"
-        title="Tidak Ada Event Ditemukan"
-        description="Tidak ada event yang cocok dengan kata kunci atau filter yang dipilih."
+        title="Tidak Ada Event"
+        description="Sesuaikan kata kunci atau filter."
       >
         <template #action>
-          <button @click="resetFilters" class="corp-btn-secondary">Hapus Filter</button>
+          <button @click="resetFilters" class="corp-btn-secondary">Reset Filter</button>
         </template>
       </CorpEmptyState>
 
@@ -348,13 +348,13 @@ onMounted(() => {
         <table class="w-full text-left text-xs">
           <thead class="corp-table-head">
             <tr>
-              <th class="py-3 px-4">Nama &amp; Kode Event</th>
+              <th class="py-3 px-4">Event</th>
               <th class="py-3 px-4">Tanggal &amp; Lokasi</th>
               <th class="py-3 px-4">Cabang &amp; PIC</th>
               <th class="py-3 px-4">Tujuan</th>
               <th class="py-3 px-4 text-right">Biaya Proposal</th>
               <th class="py-3 px-4">Verifikasi</th>
-              <th class="py-3 px-4 min-w-[240px]">Tahap &amp; Aksi</th>
+              <th class="py-3 px-4 min-w-[240px]">Aksi</th>
             </tr>
           </thead>
           <tbody class="divide-y divide-[#E0E5EB] dark:divide-slate-800">
@@ -369,7 +369,7 @@ onMounted(() => {
                   />
                 </div>
                 <div class="font-semibold text-[#263445] dark:text-white mt-0.5 truncate max-w-[220px]">{{ evt.name }}</div>
-                <div v-if="evt.slug" class="text-[11px] font-mono text-[#64748B] truncate max-w-[220px] mt-0.5">/{{ evt.slug }}</div>
+                <div v-if="evt.slug" class="text-xs font-mono text-[#64748B] truncate max-w-[220px] mt-0.5">/{{ evt.slug }}</div>
 
                 <div class="flex items-center gap-1.5 flex-wrap mt-1.5">
                   <CorpStatusBadge
@@ -387,12 +387,12 @@ onMounted(() => {
 
               <td class="py-3.5 px-4">
                 <div class="font-semibold text-[#263445] dark:text-slate-200 whitespace-nowrap tabular-nums">{{ evt.event_date_formatted }}</div>
-                <div class="text-[11px] text-[#64748B] truncate max-w-[150px] mt-0.5">{{ evt.location || '-' }}</div>
+                <div class="text-xs text-[#64748B] truncate max-w-[150px] mt-0.5">{{ evt.location || '-' }}</div>
               </td>
 
               <td class="py-3.5 px-4">
                 <div class="font-semibold text-[#263445] dark:text-slate-200">{{ evt.branch?.name || '-' }}</div>
-                <div class="text-[11px] text-[#64748B] mt-0.5">PIC: {{ evt.pic_name || '-' }}</div>
+                <div class="text-xs text-[#64748B] mt-0.5">PIC: {{ evt.pic_name || '-' }}</div>
               </td>
 
               <td class="py-3.5 px-4">
@@ -412,35 +412,35 @@ onMounted(() => {
 
               <td class="py-3.5 px-4">
                 <div class="flex flex-wrap items-center gap-1.5">
-                  <button @click="openDetail(evt)" class="corp-btn-secondary py-1 px-2 text-[11px]" title="Lihat QR Code dan Tautan Survei">
+                  <button @click="openDetail(evt)" class="corp-btn-secondary py-1 px-2 text-xs" title="Lihat QR Code dan Tautan Survei">
                     <QrCode class="w-3 h-3" />
                     <span>QR</span>
                   </button>
-                  <button v-if="canCreate" @click="openEdit(evt)" class="corp-btn-secondary py-1 px-2 text-[11px]">
+                  <button v-if="canCreate" @click="openEdit(evt)" class="corp-btn-secondary py-1 px-2 text-xs">
                     <Edit class="w-3 h-3" />
                     <span>Edit</span>
                   </button>
-                  <button @click="router.push(`/events/dashboard?event_id=${evt.id}`)" class="corp-btn-secondary py-1 px-2 text-[11px]">
+                  <button @click="router.push(`/events/dashboard?event_id=${evt.id}`)" class="corp-btn-secondary py-1 px-2 text-xs">
                     <Target class="w-3 h-3" />
                     <span>Evaluasi</span>
                   </button>
                   <button
                     v-if="canReport"
                     @click="openReport(evt)"
-                    class="py-1 px-2 text-[11px]"
+                    class="py-1 px-2 text-xs"
                     :class="evt.has_report ? 'corp-btn-secondary' : 'corp-btn-navy'"
                   >
                     <ClipboardList class="w-3 h-3" />
-                    <span>{{ evt.has_report ? 'Laporan' : 'Isi Laporan' }}</span>
+                    <span>{{ evt.has_report ? 'Laporan' : 'Lapor' }}</span>
                   </button>
                   <button
                     v-if="canSales && evt.goal === 'sales'"
                     @click="openSales(evt)"
-                    class="py-1 px-2 text-[11px]"
+                    class="py-1 px-2 text-xs"
                     :class="evt.has_sales_update ? 'corp-btn-secondary' : 'corp-btn-primary'"
                   >
                     <TrendingUp class="w-3 h-3" />
-                    <span>{{ evt.has_sales_update ? 'H+90' : 'Input H+90' }}</span>
+                    <span>{{ evt.has_sales_update ? 'H+90' : 'Isi H+90' }}</span>
                   </button>
                   <button
                     v-if="canDelete"
@@ -483,7 +483,7 @@ onMounted(() => {
       <div class="corp-modal-panel w-full max-w-lg p-5 space-y-4">
         <div class="flex items-start justify-between pb-3 border-b border-[#E0E5EB] dark:border-slate-800">
           <div>
-            <span class="text-[11px] font-semibold uppercase tracking-wider text-[#64748B]">QR Code &amp; Tautan Survei Peserta</span>
+            <span class="text-xs font-semibold uppercase tracking-wider text-[#64748B]">QR &amp; Tautan Survei</span>
             <h2 class="text-base font-semibold text-[#263445] dark:text-white mt-0.5">{{ selectedEventForDetail.name }}</h2>
             <p class="text-xs text-[#64748B] mt-0.5">
               {{ selectedEventForDetail.code }} &bull; {{ selectedEventForDetail.branch?.name }} &bull; {{ selectedEventForDetail.event_date_formatted }}
@@ -496,7 +496,7 @@ onMounted(() => {
 
         <div class="space-y-4 text-xs">
           <div>
-            <label class="block font-semibold text-[#263445] dark:text-slate-300 mb-1.5">Tautan Survei Pengunjung</label>
+            <label class="block font-semibold text-[#263445] dark:text-slate-300 mb-1.5">Tautan Survei</label>
             <div class="flex items-center gap-2">
               <div class="flex-1 px-3 py-2 bg-[#F3F5F7] dark:bg-slate-800 rounded-md border border-[#E0E5EB] dark:border-slate-700 font-mono truncate">
                 {{ getSurveyUrl(selectedEventForDetail) }}
@@ -513,13 +513,13 @@ onMounted(() => {
           </div>
 
           <div class="bg-[#F3F5F7] dark:bg-slate-800/50 rounded-md p-5 border border-[#E0E5EB] dark:border-slate-700 flex flex-col items-center gap-3">
-            <span class="text-[11px] font-semibold text-[#64748B] uppercase tracking-wider">QR Code Registrasi / Banner</span>
+            <span class="text-xs font-semibold text-[#64748B] uppercase tracking-wider">QR Code Survei</span>
             <div class="bg-white p-3 rounded-md border border-[#E0E5EB] dark:bg-slate-900 dark:border-slate-700/80">
               <canvas ref="detailQrCanvas" class="w-48 h-48 block mx-auto"></canvas>
             </div>
             <button @click="downloadQrFromDetail(selectedEventForDetail)" class="corp-btn-primary w-full py-2.5">
               <Download class="w-4 h-4" />
-              <span>Unduh Gambar QR Code (PNG)</span>
+              <span>Unduh QR (PNG)</span>
             </button>
           </div>
         </div>

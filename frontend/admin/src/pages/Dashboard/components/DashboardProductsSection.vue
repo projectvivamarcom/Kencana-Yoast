@@ -23,14 +23,9 @@ const router = useRouter()
   <Card>
     <template #title>
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-        <div>
-          <div class="text-sm font-semibold text-slate-900 dark:text-white">Katalog Produk Unggulan Kencana</div>
-          <div class="text-xs font-normal text-slate-500 dark:text-slate-400">
-            Daftar produk SNI yang tampil di katalog website publik.
-          </div>
-        </div>
+        <div class="text-sm font-semibold text-slate-900 dark:text-white">Produk Unggulan</div>
         <Button
-          label="Kelola Semua Produk"
+          label="Semua Produk"
           icon="pi pi-arrow-right"
           iconPos="right"
           size="small"
@@ -42,7 +37,7 @@ const router = useRouter()
 
     <template #content>
       <DataTable :value="sampleProducts" size="small" stripedRows class="text-xs">
-        <Column field="name" header="Nama Produk">
+        <Column field="name" header="Produk">
           <template #body="{ data }">
             <span class="font-medium text-slate-900 dark:text-slate-100">{{ data.name }}</span>
           </template>
@@ -55,7 +50,7 @@ const router = useRouter()
         </Column>
         <Column field="status" header="Status">
           <template #body="{ data }">
-            <Tag :value="data.status" severity="success" class="!text-[10px]" />
+            <Tag :value="data.status" severity="success" class="!text-xs" />
           </template>
         </Column>
       </DataTable>

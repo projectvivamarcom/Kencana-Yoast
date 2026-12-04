@@ -56,15 +56,15 @@ onMounted(() => {
           <ArrowLeft class="w-4 h-4 mr-1.5" />
           Kembali
         </button>
-        <span class="text-xs text-slate-400">Layout disesuaikan untuk cetak A4 Landscape (1 Halaman)</span>
       </div>
 
       <button
         @click="handlePrint"
+        v-tooltip.top="'Cetak A4 Landscape (1 Halaman)'"
         class="inline-flex items-center px-4 py-2 bg-[#C8102E] hover:bg-red-700 text-white text-xs font-semibold rounded-lg shadow-sm transition"
       >
         <Printer class="w-4 h-4 mr-2" />
-        Cetak / Simpan PDF
+        Cetak PDF
       </button>
     </div>
 
@@ -82,18 +82,18 @@ onMounted(() => {
       <!-- Header -->
       <div class="border-b-2 border-slate-900 pb-3 mb-4 flex justify-between items-start">
         <div>
-          <div class="text-[10px] font-semibold uppercase tracking-wider text-[#C8102E]">PT Kencana Maju Bersama</div>
+          <div class="text-xs font-semibold uppercase tracking-wider text-[#C8102E]">PT Kencana Maju Bersama</div>
           <h1 class="text-lg font-semibold text-slate-900 tracking-tight">
-            Dashboard Evaluasi Event Marketing Kencana
+            Evaluasi Event Marketing Kencana
           </h1>
-          <div class="text-[10px] text-slate-500 mt-0.5">
+          <div class="text-xs text-slate-500 mt-0.5">
             Dicetak: {{ new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' }) }}
           </div>
         </div>
 
         <div class="text-right">
           <div
-            class="inline-block px-2.5 py-0.5 rounded text-[10px] font-semibold uppercase"
+            class="inline-block px-2.5 py-0.5 rounded text-xs font-semibold uppercase"
             :class="event.verification_status === 'terverifikasi' ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'"
           >
             {{ event.verification_status_label }}
@@ -103,21 +103,21 @@ onMounted(() => {
       </div>
 
       <!-- Event Identity Grid -->
-      <div class="grid grid-cols-4 gap-2 bg-slate-50 p-3 rounded-lg border border-slate-200 mb-3 text-[11px]">
+      <div class="grid grid-cols-4 gap-3 bg-slate-50 p-3 rounded-lg border border-slate-200 mb-3 text-xs">
         <div>
-          <span class="text-slate-400 block text-[9px] uppercase font-semibold">Nama Event</span>
+          <span class="text-slate-400 block text-xs uppercase font-semibold">Nama Event</span>
           <span class="font-semibold text-slate-900">{{ event.name }}</span>
         </div>
         <div>
-          <span class="text-slate-400 block text-[9px] uppercase font-semibold">Cabang / Lokasi</span>
+          <span class="text-slate-400 block text-xs uppercase font-semibold">Cabang / Lokasi</span>
           <span class="font-semibold text-slate-800">{{ event.branch?.name }} ({{ event.location }})</span>
         </div>
         <div>
-          <span class="text-slate-400 block text-[9px] uppercase font-semibold">Tanggal / PIC</span>
+          <span class="text-slate-400 block text-xs uppercase font-semibold">Tanggal / PIC</span>
           <span class="font-semibold text-slate-800">{{ event.event_date_formatted }} • {{ event.pic_name }}</span>
         </div>
         <div>
-          <span class="text-slate-400 block text-[9px] uppercase font-semibold">Tujuan Utama</span>
+          <span class="text-slate-400 block text-xs uppercase font-semibold">Tujuan</span>
           <span class="font-semibold text-[#C8102E] uppercase">{{ event.goal_label }}</span>
         </div>
       </div>
@@ -126,27 +126,27 @@ onMounted(() => {
       <div class="grid grid-cols-2 gap-4 mb-4">
         <!-- Evaluasi Biaya -->
         <div class="border border-slate-200 rounded-lg p-3">
-          <h2 class="font-semibold text-slate-900 pb-1.5 border-b border-slate-200 mb-2 uppercase text-[10px] tracking-wider text-[#C8102E]">
-            1. Evaluasi Anggaran & Biaya (Sheet 04 Baris 15-20)
+          <h2 class="font-semibold text-slate-900 pb-1.5 border-b border-slate-200 mb-2 uppercase text-xs tracking-wider text-[#C8102E]">
+            1. Evaluasi Anggaran & Biaya
           </h2>
-          <table class="w-full text-[11px]">
+          <table class="w-full text-xs">
             <tbody>
               <tr class="border-b border-slate-100">
-                <td class="py-1 text-slate-500">Total Budget (Proposal + Tim)</td>
+                <td class="py-1 text-slate-500">Total Anggaran</td>
                 <td class="py-1 text-right font-semibold">{{ formatRupiah(evaluation.cost.total_budget) }}</td>
               </tr>
               <tr class="border-b border-slate-100">
-                <td class="py-1 text-slate-500">Total Biaya Aktual</td>
+                <td class="py-1 text-slate-500">Biaya Aktual</td>
                 <td class="py-1 text-right font-semibold">{{ formatRupiah(evaluation.cost.total_actual) }}</td>
               </tr>
               <tr class="border-b border-slate-100">
-                <td class="py-1 text-slate-500">Selisih Anggaran (Hemat / Lebih)</td>
+                <td class="py-1 text-slate-500">Selisih Anggaran</td>
                 <td class="py-1 text-right font-semibold" :class="(evaluation.cost.budget_gap ?? 0) >= 0 ? 'text-emerald-700' : 'text-rose-700'">
                   {{ formatRupiah(evaluation.cost.budget_gap) }}
                 </td>
               </tr>
               <tr class="border-b border-slate-100">
-                <td class="py-1 text-slate-500">Budget Variance %</td>
+                <td class="py-1 text-slate-500">Varians Anggaran</td>
                 <td class="py-1 text-right font-semibold">
                   {{ evaluation.cost.budget_variance !== null ? `${(evaluation.cost.budget_variance * 100).toFixed(2)}%` : '-' }}
                 </td>
@@ -161,18 +161,18 @@ onMounted(() => {
 
         <!-- Evaluasi Capaian Tujuan -->
         <div class="border border-slate-200 rounded-lg p-3">
-          <h2 class="font-semibold text-slate-900 pb-1.5 border-b border-slate-200 mb-2 uppercase text-[10px] tracking-wider text-[#C8102E]">
-            2. Capaian Tujuan Utama (Sheet 04 Baris 15-22)
+          <h2 class="font-semibold text-slate-900 pb-1.5 border-b border-slate-200 mb-2 uppercase text-xs tracking-wider text-[#C8102E]">
+            2. Capaian Tujuan Utama
           </h2>
 
-          <div v-if="event.goal === 'sales'" class="space-y-1.5 text-[11px]">
+          <div v-if="event.goal === 'sales'" class="space-y-1.5 text-xs">
             <div class="flex justify-between border-b border-slate-100 py-1">
-              <span class="text-slate-500">Omzet Penjualan H+90:</span>
+              <span class="text-slate-500">Omzet H+90:</span>
               <span class="font-semibold">{{ formatRupiah(evaluation.goal_result?.revenue) }}</span>
             </div>
             <div class="flex justify-between border-b border-slate-100 py-1">
               <span class="text-slate-500">Rasio Omzet / Proposal:</span>
-              <span class="font-semibold">{{ evaluation.goal_result?.ratio ? `${evaluation.goal_result.ratio}x (Ambang: min 10.0x)` : 'Menunggu H+90' }}</span>
+              <span class="font-semibold">{{ evaluation.goal_result?.ratio ? `${evaluation.goal_result.ratio}x (min 10.0x)` : 'Menunggu H+90' }}</span>
             </div>
             <div class="flex justify-between border-b border-slate-100 py-1">
               <span class="text-slate-500">Peserta / Lead Valid:</span>
@@ -180,30 +180,30 @@ onMounted(() => {
             </div>
           </div>
 
-          <div v-else-if="event.goal === 'awareness'" class="space-y-1.5 text-[11px]">
+          <div v-else-if="event.goal === 'awareness'" class="space-y-1.5 text-xs">
             <div class="flex justify-between border-b border-slate-100 py-1">
-              <span class="text-slate-500">Brand Recall Kencana (Unaided):</span>
-              <span class="font-semibold">{{ evaluation.goal_result?.recall_pct ?? 0 }}% (Ambang: min 50%)</span>
+              <span class="text-slate-500">Brand Recall Kencana:</span>
+              <span class="font-semibold">{{ evaluation.goal_result?.recall_pct ?? 0 }}% (min 50%)</span>
             </div>
             <div class="flex justify-between border-b border-slate-100 py-1">
               <span class="text-slate-500">Uplift Persepsi Merek:</span>
-              <span class="font-semibold">+{{ evaluation.goal_result?.avg_uplift ?? 0 }} poin (Ambang: min 0.5)</span>
+              <span class="font-semibold">+{{ evaluation.goal_result?.avg_uplift ?? 0 }} poin (min 0.5)</span>
             </div>
           </div>
 
-          <div v-else class="space-y-1.5 text-[11px]">
+          <div v-else class="space-y-1.5 text-xs">
             <div class="flex justify-between border-b border-slate-100 py-1">
-              <span class="text-slate-500">Jumlah Mitra/Pelanggan:</span>
-              <span class="font-semibold">{{ evaluation.goal_result?.partner_count ?? 0 }} orang (Ambang: min 5)</span>
+              <span class="text-slate-500">Mitra/Pelanggan:</span>
+              <span class="font-semibold">{{ evaluation.goal_result?.partner_count ?? 0 }} orang (min 5)</span>
             </div>
             <div class="flex justify-between border-b border-slate-100 py-1">
-              <span class="text-slate-500">Rerata Skor Hubungan:</span>
-              <span class="font-semibold">{{ evaluation.goal_result?.avg_relationship_score ?? 0 }}/5.0 (Ambang: min 4.0)</span>
+              <span class="text-slate-500">Skor Hubungan:</span>
+              <span class="font-semibold">{{ evaluation.goal_result?.avg_relationship_score ?? 0 }}/5.0 (min 4.0)</span>
             </div>
           </div>
 
-          <div class="pt-2 text-[10px] text-slate-500">
-            Survei: {{ evaluation.survey.collected }} respons dari min. {{ evaluation.survey.min_required ?? '-' }} kuota. Relevansi audiens: {{ evaluation.survey.relevance_pct ?? '-' }}%.
+          <div class="pt-2 text-xs text-slate-500">
+            Survei: {{ evaluation.survey.collected }}/{{ evaluation.survey.min_required ?? '-' }} kuota &bull; Relevansi: {{ evaluation.survey.relevance_pct ?? '-' }}%
           </div>
         </div>
       </div>
@@ -212,25 +212,25 @@ onMounted(() => {
       <div class="border-2 border-slate-900 rounded-lg p-3 bg-slate-50">
         <div class="grid grid-cols-2 gap-4">
           <div>
-            <span class="text-[9px] font-semibold uppercase tracking-wider text-slate-400 block">Rekomendasi Otomatis Sistem</span>
+            <span class="text-xs font-semibold uppercase tracking-wider text-slate-400 block">Rekomendasi Sistem</span>
             <div class="font-semibold text-sm text-slate-900 mt-0.5">{{ evaluation.recommendation_label }}</div>
-            <p class="text-[10px] text-slate-600 mt-1 leading-snug">{{ evaluation.recommendation_reason }}</p>
+            <p class="text-xs text-slate-600 mt-1 leading-snug">{{ evaluation.recommendation_reason }}</p>
           </div>
 
           <div>
-            <span class="text-[9px] font-semibold uppercase tracking-wider text-[#C8102E] block">Keputusan Akhir & Catatan Direksi (Sheet 01 Kolom X/Y)</span>
+            <span class="text-xs font-semibold uppercase tracking-wider text-[#C8102E] block">Keputusan & Catatan Direksi</span>
             <div class="font-semibold text-sm text-slate-900 mt-0.5">
               {{ event.director_decision || 'Belum Diputuskan Direksi' }}
             </div>
-            <p class="text-[10px] text-slate-700 italic mt-1 leading-snug">
-              "{{ event.director_note || 'Tidak ada catatan khusus.' }}"
+            <p class="text-xs text-slate-700 italic mt-1 leading-snug">
+              "{{ event.director_note || 'Tidak ada catatan.' }}"
             </p>
           </div>
         </div>
       </div>
 
       <!-- Signatures Footer -->
-      <div class="mt-8 pt-4 border-t border-slate-200 grid grid-cols-3 text-center text-[10px]">
+      <div class="mt-8 pt-4 border-t border-slate-200 grid grid-cols-3 text-center text-xs">
         <div>
           <div class="text-slate-400 mb-12">Dibuat oleh (PIC Cabang)</div>
           <div class="font-semibold text-slate-900 underline">{{ event.pic_name }}</div>

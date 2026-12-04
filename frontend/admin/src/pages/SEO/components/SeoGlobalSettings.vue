@@ -83,9 +83,12 @@ const schemaPreview = computed(() => {
   <div class="space-y-5">
     <!-- Header Action Bar -->
     <div class="flex items-center justify-between">
-      <div>
-        <h3 class="text-sm font-semibold text-[#1e293b] dark:text-slate-100">Pengaturan Global SEO</h3>
-        <p class="text-[11px] text-[#64748b] dark:text-slate-400 mt-0.5">Pengaturan ini berlaku untuk seluruh website dan tersimpan di database.</p>
+      <div class="flex items-center gap-2">
+        <h3 class="text-sm font-semibold text-[#1e293b] dark:text-slate-100">Pengaturan Global</h3>
+        <Info
+          class="w-3.5 h-3.5 text-slate-400 cursor-help"
+          v-tooltip.top="'Berlaku untuk seluruh website dan tersimpan di database'"
+        />
       </div>
       <div class="flex items-center gap-2">
         <button
@@ -106,7 +109,7 @@ const schemaPreview = computed(() => {
             : 'bg-gray-100 dark:bg-slate-800 text-gray-400 dark:text-slate-500 cursor-not-allowed'"
         >
           <Save class="w-3.5 h-3.5" />
-          {{ isSaving ? 'Menyimpan...' : isDirty ? 'Simpan Semua Perubahan' : 'Tersimpan' }}
+          {{ isSaving ? 'Menyimpan...' : isDirty ? 'Simpan' : 'Tersimpan' }}
           <CheckCircle2 v-if="!isDirty && !isSaving" class="w-3.5 h-3.5 text-emerald-500" />
         </button>
       </div>
@@ -129,9 +132,13 @@ const schemaPreview = computed(() => {
           <div class="p-2 rounded-lg shrink-0" :class="groupMeta[groupKey]?.color">
             <component :is="groupMeta[groupKey]?.icon" class="w-4 h-4" />
           </div>
-          <div>
+          <div class="flex items-center gap-2">
             <h4 class="text-sm font-semibold text-[#1e293b] dark:text-slate-100">{{ groupMeta[groupKey]?.label }}</h4>
-            <p class="text-[11px] text-[#64748b] dark:text-slate-400 mt-0.5">{{ groupMeta[groupKey]?.desc }}</p>
+            <Info
+              v-if="groupMeta[groupKey]?.desc"
+              class="w-3.5 h-3.5 text-slate-400 cursor-help"
+              v-tooltip.top="groupMeta[groupKey]?.desc"
+            />
           </div>
         </div>
 
@@ -143,10 +150,13 @@ const schemaPreview = computed(() => {
             class="py-4 grid grid-cols-1 md:grid-cols-5 gap-3 items-start"
           >
             <!-- Label & Description -->
-            <div class="md:col-span-2">
-              <label class="text-xs font-semibold text-[#1e293b] dark:text-slate-200 block">{{ setting.label }}</label>
-              <p class="text-[11px] text-[#64748b] dark:text-slate-400 mt-0.5 leading-relaxed">{{ setting.description }}</p>
-              <code class="text-[10px] text-[#94a3b8] dark:text-slate-500 font-mono mt-1 block">{{ setting.key }}</code>
+            <div class="md:col-span-2 flex items-center gap-1.5">
+              <label class="text-xs font-semibold text-[#1e293b] dark:text-slate-200">{{ setting.label }}</label>
+              <Info
+                v-if="setting.description || setting.key"
+                class="w-3.5 h-3.5 text-slate-400 shrink-0 cursor-help"
+                v-tooltip.top="[setting.description, setting.key].filter(Boolean).join(' • ')"
+              />
             </div>
 
             <!-- Input -->
@@ -180,7 +190,7 @@ const schemaPreview = computed(() => {
                   <option value=" - "> - (Hyphen)</option>
                   <option value=" » "> » (Chevron)</option>
                 </select>
-                <p class="text-[11px] text-[#94a3b8] mt-1">
+                <p class="text-xs text-[#94a3b8] mt-1">
                   Preview: <strong class="text-[#1e293b] dark:text-slate-200">Judul Artikel{{ setting.value }}Kencana</strong>
                 </p>
               </template>
@@ -192,10 +202,10 @@ const schemaPreview = computed(() => {
                   @change="emit('update', setting.key, ($event.target as HTMLSelectElement).value)"
                   class="w-full px-3 py-2 text-xs border border-[#e2e8f0] dark:border-slate-700 rounded-lg bg-white dark:bg-slate-800 text-[#1e293b] dark:text-slate-100 outline-none focus:border-[#2271b1] dark:focus:border-blue-500"
                 >
-                  <option value="summary_large_image">summary_large_image (Gambar besar — Rekomendasi)</option>
-                  <option value="summary">summary (Gambar kecil)</option>
-                  <option value="app">app</option>
-                  <option value="player">player</option>
+                  <option value="summary_large_image">Gambar Besar (Rekomendasi)</option>
+                  <option value="summary">Gambar Kecil</option>
+                  <option value="app">App</option>
+                  <option value="player">Player</option>
                 </select>
               </template>
 
@@ -206,10 +216,10 @@ const schemaPreview = computed(() => {
                   @change="emit('update', setting.key, ($event.target as HTMLSelectElement).value)"
                   class="w-full px-3 py-2 text-xs border border-[#e2e8f0] dark:border-slate-700 rounded-lg bg-white dark:bg-slate-800 text-[#1e293b] dark:text-slate-100 outline-none focus:border-[#2271b1] dark:focus:border-blue-500"
                 >
-                  <option value="Organization">Organization (Perusahaan Umum)</option>
-                  <option value="LocalBusiness">LocalBusiness (Bisnis Lokal)</option>
-                  <option value="Corporation">Corporation (Korporasi)</option>
-                  <option value="Store">Store (Toko)</option>
+                  <option value="Organization">Organization</option>
+                  <option value="LocalBusiness">LocalBusiness</option>
+                  <option value="Corporation">Corporation</option>
+                  <option value="Store">Store</option>
                 </select>
               </template>
 
@@ -220,9 +230,9 @@ const schemaPreview = computed(() => {
                   @change="emit('update', setting.key, ($event.target as HTMLSelectElement).value)"
                   class="w-full px-3 py-2 text-xs border border-[#e2e8f0] dark:border-slate-700 rounded-lg bg-white dark:bg-slate-800 text-[#1e293b] dark:text-slate-100 outline-none focus:border-[#2271b1] dark:focus:border-blue-500"
                 >
-                  <option value="large">large (Rekomendasi — Thumbnail di Google)</option>
-                  <option value="standard">standard</option>
-                  <option value="none">none (Tidak ada gambar di Google)</option>
+                  <option value="large">Large (Rekomendasi)</option>
+                  <option value="standard">Standard</option>
+                  <option value="none">None (Tanpa Gambar)</option>
                 </select>
               </template>
 
@@ -254,12 +264,14 @@ const schemaPreview = computed(() => {
       <!-- Schema.org JSON-LD Preview -->
       <div v-if="schemaPreview" class="bg-white dark:bg-slate-900 border border-[#e2e8f0] dark:border-slate-800 rounded-lg shadow-xs overflow-hidden">
         <div class="flex items-center gap-2 px-5 py-3.5 border-b border-gray-100 dark:border-slate-800">
-          <Info class="w-4 h-4 text-[#2271b1]" />
-          <h4 class="text-xs font-semibold text-[#1e293b] dark:text-slate-100">Preview Schema.org JSON-LD (Auto-generated)</h4>
+          <Info
+            class="w-4 h-4 text-[#2271b1] cursor-help"
+            v-tooltip.top="'Otomatis di-inject ke setiap halaman artikel'"
+          />
+          <h4 class="text-xs font-semibold text-[#1e293b] dark:text-slate-100">Preview Schema.org JSON-LD</h4>
         </div>
         <div class="p-5">
-          <pre class="text-[11px] bg-[#0f172a] text-[#e2e8f0] p-4 rounded-lg overflow-x-auto leading-relaxed font-mono">{{ schemaPreview }}</pre>
-          <p class="text-[11px] text-[#64748b] dark:text-slate-400 mt-2">Schema ini otomatis di-inject ke setiap halaman artikel website Anda.</p>
+          <pre class="text-xs bg-[#0f172a] text-[#e2e8f0] p-4 rounded-lg overflow-x-auto leading-relaxed font-mono">{{ schemaPreview }}</pre>
         </div>
       </div>
 
@@ -268,7 +280,7 @@ const schemaPreview = computed(() => {
         <div class="bg-amber-50 dark:bg-amber-950/70 border border-amber-200 dark:border-amber-800/60 rounded-lg px-5 py-3 flex items-center gap-4 shadow-lg">
           <div class="flex items-center gap-2 text-xs text-amber-800 dark:text-amber-200">
             <AlertTriangle class="w-4 h-4 text-amber-600" />
-            Ada perubahan yang belum disimpan
+            Perubahan belum disimpan
           </div>
           <button
             type="button"
@@ -277,7 +289,7 @@ const schemaPreview = computed(() => {
             class="px-4 py-2 text-xs font-semibold rounded-lg bg-[#2271b1] text-white hover:bg-[#1a5a96] flex items-center gap-2 cursor-pointer"
           >
             <Save class="w-3.5 h-3.5" />
-            {{ isSaving ? 'Menyimpan...' : 'Simpan Sekarang' }}
+            {{ isSaving ? 'Menyimpan...' : 'Simpan' }}
           </button>
         </div>
       </div>

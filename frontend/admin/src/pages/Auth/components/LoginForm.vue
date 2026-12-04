@@ -51,7 +51,7 @@ const emit = defineEmits<{
             class="block w-full h-11 sm:h-12 pl-10 pr-3.5 bg-white text-slate-900 placeholder:text-slate-400 text-base sm:text-sm rounded-lg border border-slate-300 focus:border-[#C8102E] focus:ring-1 focus:ring-[#C8102E] outline-none transition-colors duration-150" 
             id="username" 
             name="username" 
-            placeholder="Masukkan username atau email" 
+            placeholder="Username atau email" 
             required 
             type="text"
           />
@@ -77,7 +77,7 @@ const emit = defineEmits<{
             class="block w-full h-11 sm:h-12 pl-10 pr-11 bg-white text-slate-900 placeholder:text-slate-400 text-base sm:text-sm rounded-lg border border-slate-300 focus:border-[#C8102E] focus:ring-1 focus:ring-[#C8102E] outline-none transition-colors duration-150" 
             id="password" 
             name="password" 
-            placeholder="Masukkan kata sandi" 
+            placeholder="Kata sandi"  
             required 
             :type="showPassword ? 'text' : 'password'"
           />
@@ -116,7 +116,7 @@ const emit = defineEmits<{
           @click="emit('forgotPassword')"
           class="text-xs sm:text-sm font-semibold text-[#C8102E] hover:text-[#C90510] hover:underline focus:outline-none shrink-0 cursor-pointer whitespace-nowrap"
         >
-          Lupa password?
+          Lupa kata sandi?
         </button>
       </div>
 

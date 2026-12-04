@@ -228,7 +228,7 @@ const formattedPreview = computed(() => {
       @click="isOpen = !isOpen"
       class="flex items-center justify-between px-3.5 py-2.5 bg-white dark:bg-slate-900 border-b border-[#c3c4c7] dark:border-slate-800 cursor-pointer select-none"
     >
-      <span class="font-semibold text-[13px] text-[#1d2327] dark:text-slate-100">Publish</span>
+      <span class="font-semibold text-[13px] text-[#1d2327] dark:text-slate-100">Publikasi</span>
       <button type="button" class="text-gray-500 hover:text-gray-800 dark:text-slate-400 dark:hover:text-white">
         <ChevronUp v-if="isOpen" class="w-4 h-4 text-[#50575e] dark:text-slate-300" />
         <ChevronDown v-else class="w-4 h-4 text-[#50575e] dark:text-slate-300" />
@@ -245,7 +245,7 @@ const formattedPreview = computed(() => {
           :disabled="isSaving"
           class="border border-[#8c8f94] dark:border-slate-700 bg-[#f6f7f7] dark:bg-slate-800 hover:bg-[#f0f0f1] dark:hover:bg-slate-700 text-[#2c3338] dark:text-slate-200 px-3 py-1 text-[13px] rounded-[3px] font-normal cursor-pointer transition-colors shadow-2xs"
         >
-          Save Draft
+          Simpan Draf
         </button>
         <button
           type="button"
@@ -253,7 +253,7 @@ const formattedPreview = computed(() => {
           class="border border-[#8c8f94] dark:border-slate-700 bg-[#f6f7f7] dark:bg-slate-800 hover:bg-[#f0f0f1] dark:hover:bg-slate-700 text-[#2c3338] dark:text-slate-200 px-3 py-1 text-[13px] rounded-[3px] font-normal flex items-center gap-1.5 cursor-pointer transition-colors shadow-2xs"
         >
           <Eye class="w-4 h-4 text-[#50575e] dark:text-slate-300" />
-          <span>Preview</span>
+          <span>Pratinjau</span>
         </button>
       </div>
 
@@ -272,7 +272,7 @@ const formattedPreview = computed(() => {
               @click="isEditingStatus = !isEditingStatus"
               class="text-[#2271b1] hover:underline cursor-pointer text-[13px]"
             >
-              {{ isEditingStatus ? 'Cancel' : 'Edit' }}
+              {{ isEditingStatus ? 'Batal' : 'Ubah' }}
             </button>
           </div>
 
@@ -282,11 +282,11 @@ const formattedPreview = computed(() => {
               v-model="tempStatus"
               class="w-full border border-[#8c8f94] rounded-[3px] px-2 py-1 text-[13px] bg-white text-[#2c3338] outline-none focus:border-[#2271b1] dark:bg-slate-800 dark:border-slate-700 dark:text-slate-100 text-slate-800 dark:text-slate-100"
             >
-              <option value="Published">Published (Terbit)</option>
-              <option value="Scheduled">Scheduled (Terjadwal)</option>
-              <option value="Pending Review">Pending Review</option>
-              <option value="Draft">Draft</option>
-              <option value="Archived">Archived</option>
+              <option value="Published">Terbit</option>
+              <option value="Scheduled">Terjadwal</option>
+              <option value="Pending Review">Menunggu Review</option>
+              <option value="Draft">Draf</option>
+              <option value="Archived">Arsip</option>
             </select>
             <div class="flex items-center gap-2 pt-1">
               <button
@@ -301,7 +301,7 @@ const formattedPreview = computed(() => {
                 @click="handleCancelStatus"
                 class="text-[#2271b1] hover:underline text-xs cursor-pointer"
               >
-                Cancel
+                Batal
               </button>
             </div>
           </div>
@@ -312,7 +312,7 @@ const formattedPreview = computed(() => {
           <div class="flex items-center justify-between">
             <div class="flex items-center gap-2">
               <Eye class="w-4 h-4 text-[#8c8f94] shrink-0" />
-              <span>Visibility:</span>
+              <span>Visibilitas:</span>
               <strong class="text-[#1d2327] dark:text-slate-100 font-semibold">{{ visibility || 'Public' }}</strong>
             </div>
             <button
@@ -320,7 +320,7 @@ const formattedPreview = computed(() => {
               @click="isEditingVisibility = !isEditingVisibility"
               class="text-[#2271b1] hover:underline cursor-pointer text-[13px]"
             >
-              {{ isEditingVisibility ? 'Cancel' : 'Edit' }}
+              {{ isEditingVisibility ? 'Batal' : 'Ubah' }}
             </button>
           </div>
 
@@ -328,23 +328,23 @@ const formattedPreview = computed(() => {
           <div v-if="isEditingVisibility" class="mt-2 p-2.5 bg-[#f6f7f7] dark:bg-slate-800 border border-[#dcdcde] dark:border-slate-700 rounded-[3px] space-y-2 text-xs">
             <label class="flex items-center gap-2 cursor-pointer text-[#2c3338] dark:text-slate-100">
               <input type="radio" v-model="tempVisibility" value="Public" class="text-[#2271b1] text-slate-800 dark:text-slate-100" />
-              <span>Public</span>
+              <span>Publik</span>
             </label>
             <label class="flex items-center gap-2 cursor-pointer text-[#2c3338] dark:text-slate-100">
               <input type="radio" v-model="tempVisibility" value="Password protected" class="text-[#2271b1] text-slate-800 dark:text-slate-100" />
-              <span>Password protected</span>
+              <span>Dilindungi Sandi</span>
             </label>
             <div v-if="tempVisibility === 'Password protected'" class="pl-5 pt-1">
               <input
                 type="text"
                 v-model="passwordValue"
-                placeholder="Password"
+                placeholder="Kata sandi"
                 class="border border-[#8c8f94] rounded-[3px] px-2 py-0.5 text-xs w-full bg-white dark:bg-slate-800 dark:border-slate-700 text-slate-800 dark:text-slate-100"
               />
             </div>
             <label class="flex items-center gap-2 cursor-pointer text-[#2c3338] dark:text-slate-100">
               <input type="radio" v-model="tempVisibility" value="Private" class="text-[#2271b1] text-slate-800 dark:text-slate-100" />
-              <span>Private</span>
+              <span>Privat</span>
             </label>
 
             <div class="flex items-center gap-2 pt-1">
@@ -360,7 +360,7 @@ const formattedPreview = computed(() => {
                 @click="handleCancelVisibility"
                 class="text-[#2271b1] hover:underline text-xs cursor-pointer"
               >
-                Cancel
+                Batal
               </button>
             </div>
           </div>
@@ -371,7 +371,7 @@ const formattedPreview = computed(() => {
           <div class="flex items-center justify-between">
             <div class="flex items-center gap-2 flex-wrap">
               <Calendar class="w-4 h-4 text-[#8c8f94] shrink-0" />
-              <span>Publish:</span>
+              <span>Tayang:</span>
               <strong class="text-[#1d2327] dark:text-slate-100 font-semibold">{{ publishDate || '16 September 2026' }}</strong>
             </div>
             <button
@@ -379,7 +379,7 @@ const formattedPreview = computed(() => {
               @click="toggleEditDate"
               class="text-[#2271b1] hover:underline cursor-pointer text-[13px] ml-2 shrink-0"
             >
-              {{ isEditingDate ? 'Cancel' : 'Edit' }}
+              {{ isEditingDate ? 'Batal' : 'Ubah' }}
             </button>
           </div>
 
@@ -388,9 +388,9 @@ const formattedPreview = computed(() => {
             <!-- Inputs Grid: Tanggal & Jam -->
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
               <div>
-                <label class="block text-[11px] font-medium text-[#50575e] dark:text-slate-300 mb-1 flex items-center gap-1">
+                <label class="block text-xs font-medium text-[#50575e] dark:text-slate-300 mb-1 flex items-center gap-1">
                   <Calendar class="w-3.5 h-3.5 text-[#2271b1]" />
-                  <span>Tanggal Tayang</span>
+                  <span>Tanggal</span>
                 </label>
                 <input
                   type="date"
@@ -400,9 +400,9 @@ const formattedPreview = computed(() => {
               </div>
 
               <div>
-                <label class="block text-[11px] font-medium text-[#50575e] dark:text-slate-300 mb-1 flex items-center gap-1">
+                <label class="block text-xs font-medium text-[#50575e] dark:text-slate-300 mb-1 flex items-center gap-1">
                   <Clock class="w-3.5 h-3.5 text-[#2271b1]" />
-                  <span>Jam Publikasi</span>
+                  <span>Jam</span>
                 </label>
                 <input
                   type="time"
@@ -415,17 +415,17 @@ const formattedPreview = computed(() => {
             <!-- Spare Jam / Jeda Waktu (Solusi untuk upload beberapa artikel dalam 1 hari) -->
             <div class="pt-1 border-t border-[#e2e4e7] dark:border-slate-700">
               <div class="flex items-center justify-between mb-1.5">
-                <span class="flex items-center gap-1 text-[11px] font-medium text-[#50575e] dark:text-slate-300">
+                <span class="flex items-center gap-1 text-xs font-medium text-[#50575e] dark:text-slate-300">
                   <Timer class="w-3.5 h-3.5 text-amber-600 dark:text-amber-400" />
-                  <span>Jeda / Spare Jam:</span>
+                  <span>Jeda Jam:</span>
                 </span>
                 <button
                   type="button"
                   @click="setNow"
-                  class="text-[11px] text-[#2271b1] hover:underline font-medium cursor-pointer"
+                  class="text-xs text-[#2271b1] hover:underline font-medium cursor-pointer"
                   title="Setel ke tanggal dan jam sekarang"
                 >
-                  ⚡ Set Sekarang
+                  Sekarang
                 </button>
               </div>
 
@@ -436,7 +436,7 @@ const formattedPreview = computed(() => {
                   :key="hours"
                   type="button"
                   @click="addSpareHours(hours)"
-                  class="px-2 py-1 bg-white dark:bg-slate-900 hover:bg-blue-50 dark:hover:bg-blue-950/40 text-[#2271b1] dark:text-blue-400 border border-blue-200 dark:border-blue-800 rounded text-[11px] font-medium cursor-pointer transition-colors shadow-2xs"
+                  class="px-2 py-1 bg-white dark:bg-slate-900 hover:bg-blue-50 dark:hover:bg-blue-950/40 text-[#2271b1] dark:text-blue-400 border border-blue-200 dark:border-blue-800 rounded text-xs font-medium cursor-pointer transition-colors shadow-2xs"
                   :title="`Tambahkan jeda ${hours} jam dari jam saat ini`"
                 >
                   +{{ hours }} Jam
@@ -446,7 +446,7 @@ const formattedPreview = computed(() => {
 
             <!-- Preset Slot Jam Populer -->
             <div>
-              <div class="text-[10px] text-slate-500 dark:text-slate-400 mb-1">Preset Jam Publikasi:</div>
+              <div class="text-xs text-slate-500 dark:text-slate-400 mb-1">Preset Jam:</div>
               <div class="grid grid-cols-4 gap-1">
                 <button
                   type="button"
@@ -461,7 +461,7 @@ const formattedPreview = computed(() => {
                   :class="selectedTime === preset.time 
                     ? 'bg-[#2271b1] text-white border-[#2271b1] font-semibold' 
                     : 'bg-white dark:bg-slate-900 text-[#2c3338] dark:text-slate-300 border-[#c3c4c7] dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800'"
-                  class="px-1.5 py-1 text-[11px] rounded border text-center transition-colors cursor-pointer"
+                  class="px-1.5 py-1 text-xs rounded border text-center transition-colors cursor-pointer"
                 >
                   {{ preset.label }}
                 </button>
@@ -469,8 +469,8 @@ const formattedPreview = computed(() => {
             </div>
 
             <!-- Pratinjau Jadwal Tayang -->
-            <div class="p-2 bg-blue-50/70 dark:bg-blue-950/30 border border-blue-200 dark:border-blue-900 rounded text-[11px] text-blue-900 dark:text-blue-200">
-              <div class="text-[10px] text-blue-600 dark:text-blue-400 font-medium">Pratinjau Jadwal Tayang:</div>
+            <div class="p-2 bg-blue-50/70 dark:bg-blue-950/30 border border-blue-200 dark:border-blue-900 rounded text-xs text-blue-900 dark:text-blue-200">
+              <div class="text-xs text-blue-600 dark:text-blue-400 font-medium">Jadwal Tayang:</div>
               <div class="font-semibold mt-0.5 text-slate-800 dark:text-slate-100">{{ formattedPreview }}</div>
             </div>
 
@@ -481,7 +481,7 @@ const formattedPreview = computed(() => {
                 @click="handleSaveDate"
                 class="bg-[#2271b1] hover:bg-[#135e96] text-white px-3 py-1 text-xs rounded-[3px] font-medium cursor-pointer shadow-2xs transition-colors"
               >
-                Terapkan Jadwal
+                Terapkan
               </button>
               <button
                 type="button"
@@ -501,8 +501,9 @@ const formattedPreview = computed(() => {
           type="button"
           @click="emit('delete')"
           class="text-[#b32d2e] hover:underline cursor-pointer text-[13px]"
+          title="Pindahkan ke sampah"
         >
-          Move to trash
+          Hapus
         </button>
 
         <button
@@ -511,7 +512,7 @@ const formattedPreview = computed(() => {
           :disabled="isSaving"
           class="bg-[#2271b1] hover:bg-[#135e96] text-white text-[13px] font-medium px-4 py-1.5 rounded-[3px] border border-[#2271b1] shadow-2xs cursor-pointer disabled:opacity-50 transition-colors"
         >
-          {{ isSaving ? 'Saving...' : (status === 'Draft' ? (isTargetInFuture ? 'Schedule' : 'Publish') : (isEditMode ? 'Update' : (isTargetInFuture ? 'Schedule' : 'Publish'))) }}
+          {{ isSaving ? 'Menyimpan...' : (status === 'Draft' ? (isTargetInFuture ? 'Jadwalkan' : 'Terbitkan') : (isEditMode ? 'Perbarui' : (isTargetInFuture ? 'Jadwalkan' : 'Terbitkan'))) }}
         </button>
       </div>
     </div>

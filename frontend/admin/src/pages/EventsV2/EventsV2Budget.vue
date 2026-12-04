@@ -66,7 +66,7 @@ function openDetail(evt: EventV2) {
 <template>
   <div class="space-y-5 text-[#263445] dark:text-slate-100">
     <CorpPageHeader
-      eyebrow="Event Marketing · BRD 5.4 (Data Pratinjau)"
+      eyebrow="Event Marketing"
       title="Budget Control"
       description="Pemantauan anggaran diajukan, disetujui, realisasi 8 kategori biaya, selisih (variance), serta rasio omzet terhadap biaya."
       :breadcrumbs="[
@@ -78,47 +78,51 @@ function openDetail(evt: EventV2) {
         <div class="flex flex-wrap items-center gap-3 text-xs">
           <select v-model="filterArea" class="corp-select text-slate-800 dark:text-slate-100">
             <option value="">Semua Area</option>
-            <option value="Indonesia Barat">Indonesia Barat (Staff 1)</option>
-            <option value="Indonesia Timur">Indonesia Timur (Staff 2)</option>
+            <option value="Indonesia Barat">Barat (Staff 1)</option>
+            <option value="Indonesia Timur">Timur (Staff 2)</option>
           </select>
           <label class="inline-flex items-center gap-1.5 px-3 py-2 rounded-md border border-[#E0E5EB] dark:border-slate-700 cursor-pointer">
             <input v-model="onlyOverbudget" type="checkbox" class="accent-[#E05A1E] text-slate-800 dark:text-slate-100" />
-            <span>Hanya Overbudget</span>
+            <span>Overbudget</span>
           </label>
         </div>
       </template>
     </CorpPageHeader>
 
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-      <CorpKpiCard label="Total Diajukan" :value="formatRupiahCompact(totals.proposed)" context="Estimasi awal 8 kategori biaya" />
-      <CorpKpiCard label="Total Disetujui" :value="formatRupiahCompact(totals.approved)" context="Pagu resmi hasil approval Direksi" accent="navy" />
-      <CorpKpiCard label="Total Realisasi" :value="formatRupiahCompact(totals.actual)" :context="`Utilization ${totals.utilization}% terhadap pagu`" accent="orange" />
+      <CorpKpiCard label="Total Diajukan" :value="formatRupiahCompact(totals.proposed)" context="8 kategori biaya" />
+      <CorpKpiCard label="Total Disetujui" :value="formatRupiahCompact(totals.approved)" context="Pagu disetujui Direksi" accent="navy" />
+      <CorpKpiCard label="Total Realisasi" :value="formatRupiahCompact(totals.actual)" :context="`Utilisasi ${totals.utilization}%`" accent="orange" />
       <CorpKpiCard
         label="Budget Variance"
         :value="formatRupiahCompact(totals.variance)"
-        :context="totals.variance > 0 ? 'Realisasi melebihi pagu disetujui' : 'Realisasi dalam batas pagu'"
+        :context="totals.variance > 0 ? 'Melebihi pagu' : 'Dalam batas pagu'"
         :accent="totals.variance > 0 ? 'danger' : 'success'"
       />
     </div>
 
     <div class="corp-surface overflow-hidden">
       <div class="corp-panel-header">
-        <h2 class="text-sm font-semibold text-[#263445] dark:text-white">Kontrol Anggaran per Event</h2>
-        <span class="text-[11px] text-[#64748B]">Klik baris untuk melihat rincian 8 kategori biaya</span>
+        <h2
+          class="text-sm font-semibold text-[#263445] dark:text-white"
+          v-tooltip.top="'Klik baris untuk melihat rincian 8 kategori biaya'"
+        >
+          Anggaran per Event
+        </h2>
       </div>
       <div class="overflow-x-auto">
         <table class="w-full text-xs text-left">
           <thead class="corp-table-head">
             <tr>
-              <th class="px-4 py-3">Kode &amp; Event</th>
-              <th class="px-4 py-3">Cabang / Area</th>
+              <th class="px-4 py-3">Event</th>
+              <th class="px-4 py-3">Cabang</th>
               <th class="px-4 py-3 text-right">Diajukan</th>
               <th class="px-4 py-3 text-right">Disetujui</th>
               <th class="px-4 py-3 text-right">Realisasi</th>
               <th class="px-4 py-3 text-right">Variance</th>
-              <th class="px-4 py-3 text-right">Utilization</th>
+              <th class="px-4 py-3 text-right">Utilisasi</th>
               <th class="px-4 py-3 text-right">Omzet : Biaya</th>
-              <th class="px-4 py-3">Status Biaya</th>
+              <th class="px-4 py-3">Status</th>
             </tr>
           </thead>
           <tbody class="divide-y divide-[#E0E5EB] dark:divide-slate-800">
@@ -129,12 +133,12 @@ function openDetail(evt: EventV2) {
               class="hover:bg-[#F3F5F7]/70 dark:hover:bg-slate-800/40 transition-colors cursor-pointer"
             >
               <td class="px-4 py-3">
-                <span class="font-mono text-[11px] text-[#64748B] block">{{ r.event.code }}</span>
+                <span class="font-mono text-xs text-[#64748B] block">{{ r.event.code }}</span>
                 <span class="font-semibold text-[#263445] dark:text-white">{{ r.event.name }}</span>
               </td>
               <td class="px-4 py-3">
                 <span class="font-medium block">{{ r.event.branchName }}</span>
-                <span class="text-[11px] text-[#64748B]">{{ r.event.staffSlot }}</span>
+                <span class="text-xs text-[#64748B]">{{ r.event.staffSlot }}</span>
               </td>
               <td class="px-4 py-3 text-right tabular-nums">{{ formatRupiahId(r.proposed) }}</td>
               <td class="px-4 py-3 text-right tabular-nums font-medium">{{ formatRupiahId(r.approved) }}</td>
@@ -146,7 +150,7 @@ function openDetail(evt: EventV2) {
               <td class="px-4 py-3 text-right tabular-nums font-semibold">{{ r.omzetRatio }}</td>
               <td class="px-4 py-3">
                 <CorpStatusBadge
-                  :label="r.overbudget ? 'Overbudget' : r.approved === 0 ? 'Menunggu Approval' : 'Sesuai Pagu'"
+                  :label="r.overbudget ? 'Overbudget' : r.approved === 0 ? 'Menunggu' : 'Sesuai Pagu'"
                   :variant="r.overbudget ? 'danger' : r.approved === 0 ? 'neutral' : 'success'"
                 />
               </td>

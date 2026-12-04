@@ -63,7 +63,7 @@ const roleMatrix = [
 <template>
   <div class="space-y-5 text-[#263445] dark:text-slate-100">
     <CorpPageHeader
-      eyebrow="Master Data · BRD v1.3 Lampiran A & B"
+      eyebrow="Master Data"
       title="Master Data & User Management"
       description="Daftar 59 cabang (Barat: 30, Timur: 29), pembagian Staff Event 1 & 2, standar target KPI per Tier, serta matriks peran & hak akses."
       :breadcrumbs="[
@@ -76,15 +76,15 @@ const roleMatrix = [
     <div class="p-3.5 rounded-lg bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800 flex items-start gap-2.5 text-xs text-amber-900 dark:text-amber-200">
       <AlertCircle class="w-4 h-4 shrink-0 mt-0.5 text-amber-700 dark:text-amber-300" />
       <div>
-        <strong>Catatan Sinkronisasi Master Cabang (BRD Bagian 12 #1 vs DB Lama):</strong>
-        Daftar resmi di dokumen berjumlah <strong>59 cabang</strong> (BRD menyebut 60). Dibandingkan <code>branches_source.json</code>: <strong>NGAWI</strong> belum terdaftar di DB lama, <strong>MOJOKERTO</strong> di DB lama terpecah dua (Cabang DC &amp; By Pass), serta <strong>Demak &amp; Pasuruan</strong> belum tercantum di daftar 59 cabang.
+        <strong>Sinkronisasi Master Cabang (59 Cabang):</strong>
+        NGAWI belum di DB lama; MOJOKERTO terpecah (DC &amp; By Pass); Demak &amp; Pasuruan belum di daftar 59 cabang.
       </div>
     </div>
 
     <!-- Target KPI Per Tier (Lampiran B) -->
     <div class="corp-surface overflow-hidden">
       <div class="corp-panel-header">
-        <h2 class="text-sm font-semibold text-[#263445] dark:text-white">Target KPI per Event &amp; per Tier (Lampiran B)</h2>
+        <h2 class="text-sm font-semibold text-[#263445] dark:text-white">Target KPI per Tier</h2>
       </div>
       <div class="overflow-x-auto">
         <table class="w-full text-xs text-left">
@@ -105,7 +105,7 @@ const roleMatrix = [
             <tr v-for="t in Object.values(TIER_KPI_TARGETS)" :key="t.tier">
               <td class="px-4 py-3">
                 <span class="font-semibold block">{{ t.label }}</span>
-                <span class="text-[11px] text-[#64748B]">{{ t.formatDescription }}</span>
+                <span class="text-xs text-[#64748B]">{{ t.formatDescription }}</span>
               </td>
               <td class="px-4 py-3 font-medium">{{ t.staffVisitsPerYear }}</td>
               <td class="px-4 py-3 text-right font-semibold tabular-nums">{{ t.pesertaHadir }}</td>
@@ -128,13 +128,13 @@ const roleMatrix = [
           <h3 class="font-semibold text-sm text-[#263445] dark:text-white">{{ s.staff }}</h3>
           <CorpStatusBadge :label="`${s.branchesCount} Cabang`" variant="navy" />
         </div>
-        <div class="grid grid-cols-3 sm:grid-cols-6 gap-2 tabular-nums">
-          <div class="p-2 rounded bg-[#F3F5F7] dark:bg-slate-800"><span class="text-[#64748B] block text-[10px]">Event</span><strong>{{ s.totalEvent }}</strong></div>
-          <div class="p-2 rounded bg-[#F3F5F7] dark:bg-slate-800"><span class="text-[#64748B] block text-[10px]">Peserta</span><strong>{{ s.peserta.toLocaleString('id-ID') }}</strong></div>
-          <div class="p-2 rounded bg-[#F3F5F7] dark:bg-slate-800"><span class="text-[#64748B] block text-[10px]">Leads</span><strong>{{ s.leads.toLocaleString('id-ID') }}</strong></div>
-          <div class="p-2 rounded bg-[#F3F5F7] dark:bg-slate-800"><span class="text-[#64748B] block text-[10px]">Hot</span><strong>{{ s.leadsHot }}</strong></div>
-          <div class="p-2 rounded bg-[#F3F5F7] dark:bg-slate-800"><span class="text-[#64748B] block text-[10px]">Order H</span><strong>{{ s.orderHariH }}</strong></div>
-          <div class="p-2 rounded bg-[#F3F5F7] dark:bg-slate-800"><span class="text-[#64748B] block text-[10px]">SP 30h</span><strong>{{ s.transaksi30Hari }}</strong></div>
+        <div class="grid grid-cols-3 sm:grid-cols-6 gap-2.5 tabular-nums">
+          <div class="p-2.5 rounded bg-[#F3F5F7] dark:bg-slate-800"><span class="text-[#64748B] block text-xs">Event</span><strong>{{ s.totalEvent }}</strong></div>
+          <div class="p-2.5 rounded bg-[#F3F5F7] dark:bg-slate-800"><span class="text-[#64748B] block text-xs">Peserta</span><strong>{{ s.peserta.toLocaleString('id-ID') }}</strong></div>
+          <div class="p-2.5 rounded bg-[#F3F5F7] dark:bg-slate-800"><span class="text-[#64748B] block text-xs">Leads</span><strong>{{ s.leads.toLocaleString('id-ID') }}</strong></div>
+          <div class="p-2.5 rounded bg-[#F3F5F7] dark:bg-slate-800"><span class="text-[#64748B] block text-xs">Hot</span><strong>{{ s.leadsHot }}</strong></div>
+          <div class="p-2.5 rounded bg-[#F3F5F7] dark:bg-slate-800"><span class="text-[#64748B] block text-xs">Order H</span><strong>{{ s.orderHariH }}</strong></div>
+          <div class="p-2.5 rounded bg-[#F3F5F7] dark:bg-slate-800"><span class="text-[#64748B] block text-xs">SP 30h</span><strong>{{ s.transaksi30Hari }}</strong></div>
         </div>
       </div>
     </div>
@@ -144,12 +144,12 @@ const roleMatrix = [
       <div class="p-4 border-b border-[#E0E5EB] dark:border-slate-800 flex flex-wrap gap-2.5 text-xs">
         <div class="relative flex-1 min-w-[200px]">
           <Search class="w-3.5 h-3.5 text-[#64748B] absolute left-3 top-2.5" />
-          <input v-model="search" type="text" placeholder="Cari nama cabang, kode, atau klaster..." class="corp-input pl-8 text-slate-800 dark:text-slate-100" />
+          <input v-model="search" type="text" placeholder="Cari cabang, kode, klaster..." class="corp-input pl-8 text-slate-800 dark:text-slate-100" />
         </div>
         <select v-model="filterArea" @change="filterCluster = ''" class="corp-select text-slate-800 dark:text-slate-100">
-          <option value="">Semua Area (59)</option>
-          <option value="Indonesia Barat">Staff Event 1 – Barat (30)</option>
-          <option value="Indonesia Timur">Staff Event 2 – Timur (29)</option>
+          <option value="">Semua Area</option>
+          <option value="Indonesia Barat">Barat (Staff 1)</option>
+          <option value="Indonesia Timur">Timur (Staff 2)</option>
         </select>
         <select v-model="filterCluster" class="corp-select text-slate-800 dark:text-slate-100">
           <option value="">Semua Klaster</option>
@@ -172,8 +172,8 @@ const roleMatrix = [
               <th class="px-4 py-2.5">Klaster</th>
               <th class="px-4 py-2.5">Cabang</th>
               <th class="px-4 py-2.5">Tier</th>
-              <th class="px-4 py-2.5">Target Peserta / Leads</th>
-              <th class="px-4 py-2.5">Sinkronisasi DB Lama</th>
+              <th class="px-4 py-2.5">Target (Peserta / Leads)</th>
+              <th class="px-4 py-2.5">Status DB</th>
             </tr>
           </thead>
           <tbody class="divide-y divide-[#E0E5EB] dark:divide-slate-800">
@@ -188,7 +188,7 @@ const roleMatrix = [
               <td class="px-4 py-2">{{ b.cluster }}</td>
               <td class="px-4 py-2 font-semibold text-[#263445] dark:text-white">
                 {{ b.name }}
-                <span class="text-[11px] font-mono font-normal text-[#64748B] ml-1">({{ b.code }})</span>
+                <span class="text-xs font-mono font-normal text-[#64748B] ml-1">({{ b.code }})</span>
               </td>
               <td class="px-4 py-2">
                 <CorpStatusBadge :label="`Tier ${b.tier}`" :variant="b.tier === 'A' ? 'success' : b.tier === 'B' ? 'warning' : 'neutral'" />
@@ -216,7 +216,7 @@ const roleMatrix = [
     <!-- Role & Access Matrix (BRD 4.3) -->
     <div class="corp-surface overflow-hidden">
       <div class="corp-panel-header">
-        <h2 class="text-sm font-semibold text-[#263445] dark:text-white">Matriks Peran &amp; Hak Akses (BRD Bagian 4.3)</h2>
+        <h2 class="text-sm font-semibold text-[#263445] dark:text-white">Matriks Peran &amp; Hak Akses</h2>
       </div>
       <div class="overflow-x-auto">
         <table class="w-full text-xs text-left">

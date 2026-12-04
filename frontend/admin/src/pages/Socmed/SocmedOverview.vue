@@ -304,16 +304,16 @@ onMounted(() => {
       <template #title>
         <div class="flex items-center justify-between gap-2">
           <div class="flex items-center gap-2">
-            <span class="text-sm font-semibold text-slate-900 dark:text-white">Perlu Tindakan &bull; Deadline Terdekat</span>
+            <span class="text-sm font-semibold text-slate-900 dark:text-white">Deadline Terdekat</span>
             <Tag
               v-if="stats.overview.overdue_count > 0"
               :value="`${stats.overview.overdue_count} overdue`"
               severity="danger"
-              class="!text-[10px]"
+              class="!text-xs"
             />
           </div>
           <Button
-            label="Lihat Semua Request"
+            label="Semua Request"
             icon="pi pi-arrow-right"
             iconPos="right"
             size="small"
@@ -330,17 +330,17 @@ onMounted(() => {
             class="py-3 first:pt-0 last:pb-0 flex flex-col sm:flex-row sm:items-center justify-between gap-2"
           >
             <div class="min-w-0">
-              <div class="flex items-center gap-2 text-[11px] text-slate-500 dark:text-slate-400">
+              <div class="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
                 <span class="font-medium uppercase">{{ item.platform }} &bull; {{ item.pillar }}</span>
-                <Tag v-if="item.is_overdue" value="Terlambat" severity="danger" class="!text-[10px] !py-0" />
+                <Tag v-if="item.is_overdue" value="Terlambat" severity="danger" class="!text-xs !py-0" />
               </div>
               <div class="text-xs font-medium text-slate-900 dark:text-white truncate mt-0.5">{{ item.title }}</div>
-              <div class="text-[11px] text-slate-400 mt-0.5">
+              <div class="text-xs text-slate-400 mt-0.5">
                 Deadline: {{ formatDate(item.deadline_at) }} &bull; PIC: {{ item.assignee }}
               </div>
             </div>
             <div class="flex items-center gap-2 shrink-0">
-              <Tag :value="getStatusText(item.status)" :severity="getStatusSeverity(item.status)" class="!text-[10px]" />
+              <Tag :value="getStatusText(item.status)" :severity="getStatusSeverity(item.status)" class="!text-xs" />
               <Button label="Buka" icon="pi pi-arrow-right" iconPos="right" size="small" text @click="router.push('/socmed/requests')" />
             </div>
           </div>
@@ -368,7 +368,7 @@ onMounted(() => {
                 <i class="pi pi-clone text-slate-600 dark:text-slate-300 text-sm" />
               </div>
             </div>
-            <div class="pt-2 border-t border-slate-100 dark:border-slate-800 text-[11px] text-slate-500 flex items-center gap-1.5 flex-wrap dark:text-slate-400">
+            <div class="pt-2 border-t border-slate-100 dark:border-slate-800 text-xs text-slate-500 flex items-center gap-1.5 flex-wrap dark:text-slate-400">
               <span>Proses: <span class="font-medium text-slate-800 dark:text-slate-200">{{ stats.overview.in_progress }}</span></span>
               <span>&bull;</span>
               <span>Ready: <span class="font-medium text-slate-800 dark:text-slate-200">{{ stats.overview.ready_to_post }}</span></span>
@@ -393,9 +393,9 @@ onMounted(() => {
                 <i class="pi pi-chart-line text-slate-600 dark:text-slate-300 text-sm" />
               </div>
             </div>
-            <div class="pt-2 border-t border-slate-100 dark:border-slate-800 text-[11px] text-slate-500 flex items-center justify-between gap-2 dark:text-slate-400">
+            <div class="pt-2 border-t border-slate-100 dark:border-slate-800 text-xs text-slate-500 flex items-center justify-between gap-2 dark:text-slate-400">
               <span>ER Rata-rata: <span class="font-medium text-slate-900 dark:text-white">{{ stats.overview.avg_engagement_rate }}%</span></span>
-              <Tag v-if="stats.overview.views_growth_pct > 0" :value="`+${stats.overview.views_growth_pct}%`" severity="success" class="!text-[10px]" />
+              <Tag v-if="stats.overview.views_growth_pct > 0" :value="`+${stats.overview.views_growth_pct}%`" severity="success" class="!text-xs" />
             </div>
           </div>
         </template>
@@ -416,8 +416,8 @@ onMounted(() => {
                 <i class="pi pi-clock text-slate-600 dark:text-slate-300 text-sm" />
               </div>
             </div>
-            <div class="pt-2 border-t border-slate-100 dark:border-slate-800 text-[11px] text-slate-500 dark:text-slate-400">
-              Monitoring berkala 1–6 jam
+            <div class="pt-2 border-t border-slate-100 dark:border-slate-800 text-xs text-slate-500 dark:text-slate-400">
+              Monitoring tiap 1–6 jam
             </div>
           </div>
         </template>
@@ -437,7 +437,7 @@ onMounted(() => {
                 <i class="pi pi-wallet text-slate-600 dark:text-slate-300 text-sm" />
               </div>
             </div>
-            <div class="pt-2 border-t border-slate-100 dark:border-slate-800 text-[11px] text-slate-500 truncate dark:text-slate-400">
+            <div class="pt-2 border-t border-slate-100 dark:border-slate-800 text-xs text-slate-500 truncate dark:text-slate-400">
               <span class="font-medium text-slate-800 dark:text-slate-200">{{ stats.overview.active_kols }} Influencer</span> &bull; Pagu: {{ formatCurrency(stats.overview.endorsement_budget) }}
             </div>
           </div>
@@ -450,11 +450,8 @@ onMounted(() => {
       <Card class="lg:col-span-2 h-full">
         <template #title>
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-            <div>
-              <div class="text-sm font-semibold text-slate-900 dark:text-white">Tren Pergerakan Views Kumulatif</div>
-              <div class="text-xs font-normal text-slate-500 dark:text-slate-400">
-                Perbandingan akumulasi penayangan bulan ini vs bulan lalu
-              </div>
+            <div class="text-sm font-semibold text-slate-900 dark:text-white" title="Perbandingan akumulasi penayangan bulan ini vs bulan lalu">
+              Tren Views Kumulatif
             </div>
             <div class="flex items-center gap-3 text-xs font-normal">
               <span class="flex items-center gap-1.5 font-medium text-slate-700 dark:text-slate-300">
@@ -480,16 +477,13 @@ onMounted(() => {
 
       <Card class="h-full">
         <template #title>
-          <div class="text-sm font-semibold text-slate-900 dark:text-white">Pangsa Saluran Platform</div>
-          <div class="text-xs font-normal text-slate-500 dark:text-slate-400">
-            Distribusi views per saluran sosmed
-          </div>
+          <div class="text-sm font-semibold text-slate-900 dark:text-white" title="Distribusi views per saluran sosmed">Pangsa Platform</div>
         </template>
         <template #content>
           <div class="h-44 relative flex items-center justify-center">
             <Chart v-if="platformChartData" type="doughnut" :data="platformChartData" :options="platformChartOptions" />
             <div class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none text-center">
-              <span class="text-[10px] uppercase font-semibold text-slate-400">Total Views</span>
+              <span class="text-xs uppercase font-semibold text-slate-400">Total Views</span>
               <span class="text-sm font-semibold text-slate-900 dark:text-white tabular-nums">
                 {{ formatNumber(grandTotalPlatformViews) }}
               </span>
@@ -520,14 +514,11 @@ onMounted(() => {
     <Card v-if="!isProductionTeam && stats.top_content?.length > 0">
       <template #title>
         <div class="flex items-center justify-between gap-2">
-          <div>
-            <div class="text-sm font-semibold text-slate-900 dark:text-white">Konten Performa Tertinggi</div>
-            <div class="text-xs font-normal text-slate-500 dark:text-slate-400">
-              Peringkat konten dengan penayangan dan rasio interaksi tertinggi bulan ini
-            </div>
+          <div class="text-sm font-semibold text-slate-900 dark:text-white" title="Peringkat konten dengan penayangan dan rasio interaksi tertinggi bulan ini">
+            Top Konten
           </div>
           <Button
-            label="Lihat Semua Insight"
+            label="Semua Insight"
             icon="pi pi-arrow-right"
             iconPos="right"
             size="small"
@@ -540,41 +531,41 @@ onMounted(() => {
         <DataTable :value="stats.top_content" size="small" stripedRows class="text-xs">
           <Column header="Rank" style="width: 4rem">
             <template #body="{ data }">
-              <Tag :value="`#${data.rank}`" :severity="data.rank === 1 ? 'warn' : 'secondary'" class="!text-[11px]" />
+              <Tag :value="`#${data.rank}`" :severity="data.rank === 1 ? 'warn' : 'secondary'" class="!text-xs" />
             </template>
           </Column>
-          <Column field="title" header="Judul & Topik Konten">
+          <Column field="title" header="Konten">
             <template #body="{ data }">
               <span class="font-medium text-slate-900 dark:text-white line-clamp-1" :title="data.title">{{ data.title }}</span>
             </template>
           </Column>
-          <Column header="Platform & Format">
+          <Column header="Platform">
             <template #body="{ data }">
-              <Tag :value="`${data.platform} · ${data.format}`" severity="secondary" class="!text-[10px] uppercase" />
+              <Tag :value="`${data.platform} · ${data.format}`" severity="secondary" class="!text-xs uppercase" />
             </template>
           </Column>
-          <Column header="Pilar Marketing">
+          <Column header="Pillar">
             <template #body="{ data }">
               <span
-                class="text-[11px] font-medium px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700"
+                class="text-xs font-medium px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700"
               >
                 {{ data.pillar_name }}
               </span>
             </template>
           </Column>
-          <Column field="posted_at" header="Tanggal Tayang">
+          <Column field="posted_at" header="Tayang">
             <template #body="{ data }">
-              <span class="font-mono text-[11px] text-slate-500 dark:text-slate-400">{{ data.posted_at }}</span>
+              <span class="font-mono text-xs text-slate-500 dark:text-slate-400">{{ data.posted_at }}</span>
             </template>
           </Column>
-          <Column field="views" header="Total Views" sortable :pt="{ columnHeaderContent: { class: 'justify-end' } }" class="text-right">
+          <Column field="views" header="Views" sortable :pt="{ columnHeaderContent: { class: 'justify-end' } }" class="text-right">
             <template #body="{ data }">
               <span class="font-mono font-semibold text-slate-900 dark:text-white">{{ formatNumber(data.views) }}</span>
             </template>
           </Column>
           <Column field="er" header="ER" sortable :pt="{ columnHeaderContent: { class: 'justify-end' } }" class="text-right">
             <template #body="{ data }">
-              <Tag :value="`${data.er}%`" severity="secondary" class="!text-[11px] tabular-nums" />
+              <Tag :value="`${data.er}%`" severity="secondary" class="!text-xs tabular-nums" />
             </template>
           </Column>
           <Column header="Aksi" :pt="{ columnHeaderContent: { class: 'justify-end' } }" class="text-right">
@@ -597,10 +588,7 @@ onMounted(() => {
     <!-- Realisasi Kuota Pillar -->
     <Card v-if="stats.pillars_quota?.length > 0 && !isProductionTeam">
       <template #title>
-        <div class="text-sm font-semibold text-slate-900 dark:text-white">Realisasi Kuota Content Pillar</div>
-        <div class="text-xs font-normal text-slate-500 dark:text-slate-400">
-          Target jumlah konten bulanan per pillar
-        </div>
+        <div class="text-sm font-semibold text-slate-900 dark:text-white" title="Target jumlah konten bulanan per pillar">Kuota Content Pillar</div>
       </template>
       <template #content>
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
@@ -614,10 +602,10 @@ onMounted(() => {
                 <span class="w-2 h-2 rounded-full shrink-0" :style="{ backgroundColor: pillar.color }"></span>
                 <span class="font-medium text-slate-800 dark:text-slate-200 truncate">{{ pillar.name }}</span>
               </div>
-              <span class="text-[11px] font-mono text-slate-500 dark:text-slate-400">{{ pillar.percentage }}%</span>
+              <span class="text-xs font-mono text-slate-500 dark:text-slate-400">{{ pillar.percentage }}%</span>
             </div>
             <ProgressBar :value="Math.min(pillar.percentage, 100)" :showValue="false" style="height: 6px" />
-            <div class="flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400">
+            <div class="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
               <span>Target: {{ pillar.target_quota }}</span>
               <span class="font-medium text-slate-900 dark:text-white">{{ pillar.current_count }} konten</span>
             </div>
@@ -629,7 +617,7 @@ onMounted(() => {
     <!-- Activity Log -->
     <Panel
       v-if="stats.recent_logs?.length > 0"
-      :header="`Aktivitas Perubahan Status (${stats.recent_logs.length})`"
+      :header="`Log Status (${stats.recent_logs.length})`"
       toggleable
       collapsed
     >
@@ -641,9 +629,9 @@ onMounted(() => {
         >
           <div class="flex items-center justify-between">
             <span class="font-medium text-slate-800 dark:text-slate-200">{{ log.user_name }}</span>
-            <span class="text-[11px] text-slate-400">{{ formatDate(log.changed_at) }}</span>
+            <span class="text-xs text-slate-400">{{ formatDate(log.changed_at) }}</span>
           </div>
-          <div class="text-[11px] text-slate-600 dark:text-slate-300">
+          <div class="text-xs text-slate-600 dark:text-slate-300">
             {{ log.request_title }}:
             <span class="text-slate-400">{{ log.from_status }}</span>
             &rarr; <span class="font-medium text-slate-800 dark:text-slate-200">{{ log.to_status }}</span>

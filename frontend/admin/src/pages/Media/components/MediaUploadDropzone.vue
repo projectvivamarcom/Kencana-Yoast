@@ -83,12 +83,9 @@ const emitFiles = (files: File[]) => {
         <UploadCloud v-else class="w-8 h-8" />
       </div>
 
-      <h3 class="text-base font-semibold text-gray-800 dark:text-slate-100 mb-1">
-        {{ isUploading ? 'Mengunggah file ke Media Library...' : 'Drop files to upload' }}
+      <h3 class="text-base font-semibold text-gray-800 dark:text-slate-100 mb-3">
+        {{ isUploading ? 'Mengunggah...' : 'Lepas file di sini' }}
       </h3>
-      <p class="text-xs text-gray-500 dark:text-slate-400 mb-4 max-w-sm">
-        Tarik dan lepas file di sini, atau klik tombol di bawah untuk memilih file dari komputer Anda.
-      </p>
 
       <button
         type="button"
@@ -96,12 +93,12 @@ const emitFiles = (files: File[]) => {
         @click.stop="triggerFileInput"
         class="wp-btn-primary py-2 px-5 text-xs font-medium cursor-pointer shadow-xs disabled:opacity-50"
       >
-        <span v-if="isUploading">Sedang Mengunggah...</span>
-        <span v-else>Select Files</span>
+        <span v-if="isUploading">Mengunggah...</span>
+        <span v-else>Pilih File</span>
       </button>
 
-      <p class="text-[11px] text-gray-400 dark:text-slate-500 mt-4">
-        Maximum upload file size: <strong>50 MB</strong>. Format didukung: JPG, PNG, WEBP, SVG, PDF, DOC, XLS, MP4.
+      <p class="text-xs text-gray-400 dark:text-slate-500 mt-4">
+        Maks. <strong>50 MB</strong> (JPG, PNG, WEBP, SVG, PDF, DOC, XLS, MP4)
       </p>
 
       <!-- Success notification -->

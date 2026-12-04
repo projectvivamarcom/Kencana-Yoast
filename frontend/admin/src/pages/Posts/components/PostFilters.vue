@@ -80,7 +80,7 @@ const resetFilters = () => {
             ? 'bg-blue-600 dark:bg-blue-600 text-white font-semibold shadow-2xs' 
             : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800'"
         >
-          Menunggu Review <span :class="postStore.filters.statusFilter === 'Pending Review' ? 'text-blue-200' : 'text-slate-400 dark:text-slate-500'">({{ postStore.postCountsByStatus.pending }})</span>
+          Review <span :class="postStore.filters.statusFilter === 'Pending Review' ? 'text-blue-200' : 'text-slate-400 dark:text-slate-500'">({{ postStore.postCountsByStatus.pending }})</span>
         </button>
 
         <button 
@@ -102,7 +102,7 @@ const resetFilters = () => {
             type="search" 
             v-model="postStore.filters.search" 
             @keydown.enter="postStore.filters.page = 1"
-            placeholder="Cari judul, penulis, kata kunci..."
+            placeholder="Cari artikel..."
             class="w-full bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 rounded-lg text-xs py-1.5 pl-8 pr-3 text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 focus:bg-white dark:focus:bg-slate-800 focus:outline-none focus:ring-1 focus:ring-[#2271b1] transition-all"
           />
           <Search class="w-3.5 h-3.5 text-slate-400 dark:text-slate-500 absolute left-2.5 top-2.5" />
@@ -124,11 +124,11 @@ const resetFilters = () => {
           v-model="selectedBulkAction" 
           class="bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-lg text-xs py-1.5 px-2.5 text-slate-700 dark:text-slate-200 focus:outline-none focus:ring-1 focus:ring-[#2271b1]"
         >
-          <option value="">Tindakan Masal</option>
-          <option value="publish">Tandai sebagai Terbit</option>
-          <option value="schedule">Tandai sebagai Terjadwal</option>
-          <option value="draft">Ubah ke Draf</option>
-          <option value="delete">Pindahkan ke Sampah</option>
+          <option value="">Aksi Massal</option>
+          <option value="publish">Terbitkan</option>
+          <option value="schedule">Jadwalkan</option>
+          <option value="draft">Jadikan Draf</option>
+          <option value="delete">Hapus</option>
         </select>
         <button 
           @click="applyBulk"
@@ -159,10 +159,10 @@ const resetFilters = () => {
           @change="postStore.filters.page = 1"
           class="bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-lg text-xs py-1.5 px-2.5 text-slate-700 dark:text-slate-200 focus:outline-none focus:ring-1 focus:ring-[#2271b1]"
         >
-          <option value="all">Semua Skor SEO</option>
-          <option value="good">🟢 SEO: Baik (80-100)</option>
-          <option value="improvement">🟡 SEO: Perlu Perbaikan (50-79)</option>
-          <option value="poor">🔴 SEO: Rendah (0-49)</option>
+          <option value="all">Skor SEO</option>
+          <option value="good">🟢 Baik (80-100)</option>
+          <option value="improvement">🟡 Cukup (50-79)</option>
+          <option value="poor">🔴 Rendah (0-49)</option>
         </select>
 
         <!-- Readability Filter -->
@@ -171,10 +171,10 @@ const resetFilters = () => {
           @change="postStore.filters.page = 1"
           class="bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-lg text-xs py-1.5 px-2.5 text-slate-700 dark:text-slate-200 focus:outline-none focus:ring-1 focus:ring-[#2271b1]"
         >
-          <option value="all">Semua Keterbacaan</option>
-          <option value="good">🟢 Keterbacaan: Baik</option>
-          <option value="improvement">🟡 Keterbacaan: Cukup</option>
-          <option value="poor">🔴 Keterbacaan: Rendah</option>
+          <option value="all">Keterbacaan</option>
+          <option value="good">🟢 Baik</option>
+          <option value="improvement">🟡 Cukup</option>
+          <option value="poor">🔴 Rendah</option>
         </select>
 
         <!-- Index Status Filter -->
@@ -183,7 +183,7 @@ const resetFilters = () => {
           @change="postStore.filters.page = 1"
           class="bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-lg text-xs py-1.5 px-2.5 text-slate-700 dark:text-slate-200 focus:outline-none focus:ring-1 focus:ring-[#2271b1]"
         >
-          <option value="all">Status Indeks</option>
+          <option value="all">Indeks</option>
           <option value="Indexed">Indexed</option>
           <option value="Noindex">Noindex</option>
         </select>

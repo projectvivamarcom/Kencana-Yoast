@@ -57,7 +57,7 @@ async function handleConfirmExtend() {
           </div>
           <div>
             <h3 class="font-semibold text-gray-900 dark:text-white text-sm">
-              Perpanjang Batas Waktu Lowongan
+              Perpanjang Batas Waktu
             </h3>
             <p class="text-xs text-gray-500 dark:text-slate-400">
               {{ job.title }}
@@ -79,17 +79,17 @@ async function handleConfirmExtend() {
         </div>
 
         <div>
-          <label class="block font-semibold text-gray-700 dark:text-slate-300 mb-1">
-            Pilih Tanggal Batas Akhir Baru:
+          <label
+            v-tooltip.top="'Lowongan otomatis berstatus Open hingga tanggal ini'"
+            class="block font-semibold text-gray-700 dark:text-slate-300 mb-1"
+          >
+            Batas Akhir Baru
           </label>
           <input 
             v-model="newDeadline"
             type="date"
             class="w-full px-3 py-2 border border-gray-300 dark:border-slate-700 rounded-lg text-xs outline-none focus:ring-2 focus:ring-blue-500 bg-white dark:bg-slate-800 text-gray-900 dark:text-slate-100"
           />
-          <span class="text-[11px] text-gray-500 mt-1 block dark:text-slate-400">
-            Lowongan akan otomatis dibuka kembali (*Status: Open*) dan dapat menerima pelamar hingga tanggal ini.
-          </span>
         </div>
       </div>
 
@@ -109,7 +109,7 @@ async function handleConfirmExtend() {
           class="px-5 py-2 text-xs font-semibold text-white bg-blue-600 hover:bg-blue-700 disabled:opacity-50 rounded-lg shadow-sm hover:shadow transition-all cursor-pointer"
         >
           <span v-if="isSubmitting">Menyimpan...</span>
-          <span v-else>Perpanjang Batas Waktu</span>
+          <span v-else>Perpanjang</span>
         </button>
       </div>
 

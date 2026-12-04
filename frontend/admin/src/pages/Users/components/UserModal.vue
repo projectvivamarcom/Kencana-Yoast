@@ -174,14 +174,9 @@ async function handleSubmit() {
     >
       <!-- Modal Header -->
       <div class="px-6 py-4 bg-slate-50/80 dark:bg-slate-850 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
-        <div>
-          <h3 class="text-base sm:text-lg font-semibold text-slate-800 dark:text-white">
-            {{ isEdit ? 'Edit Pengguna CMS' : 'Tambah Pengguna Baru' }}
-          </h3>
-          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-            {{ isEdit ? 'Perbarui informasi profil dan hak akses pengguna ini' : 'Buat akun staf/admin baru dengan peran dan hak akses tertentu' }}
-          </p>
-        </div>
+        <h3 class="text-base sm:text-lg font-semibold text-slate-800 dark:text-white">
+          {{ isEdit ? 'Edit Pengguna' : 'Tambah Pengguna' }}
+        </h3>
         <button 
           @click="emit('close')"
           class="w-8 h-8 rounded-lg text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-200/60 dark:hover:bg-slate-800 flex items-center justify-center transition-colors cursor-pointer"
@@ -227,7 +222,7 @@ async function handleSubmit() {
           <!-- Email -->
           <div class="space-y-1.5">
             <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 uppercase tracking-wider" for="user-email">
-              Alamat Email <span class="text-red-500">*</span>
+              Email <span class="text-red-500">*</span>
             </label>
             <div class="relative rounded-lg shadow-xs">
               <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
@@ -268,7 +263,7 @@ async function handleSubmit() {
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div class="space-y-1.5">
             <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 uppercase tracking-wider" for="user-phone">
-              Nomor Telepon / WA
+              Telepon / WA
             </label>
             <div class="relative rounded-lg shadow-xs">
               <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
@@ -286,7 +281,7 @@ async function handleSubmit() {
 
           <div class="space-y-1.5">
             <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 uppercase tracking-wider" for="user-division">
-              Asal Divisi / Departemen
+              Divisi
             </label>
             <div class="relative rounded-lg shadow-xs">
               <input 
@@ -303,7 +298,7 @@ async function handleSubmit() {
         <!-- Role Selection -->
         <div class="space-y-2">
           <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 uppercase tracking-wider">
-            Peran &amp; Hak Akses (Role) <span class="text-red-500">*</span>
+            Peran (Role) <span class="text-red-500">*</span>
           </label>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
@@ -325,11 +320,11 @@ async function handleSubmit() {
               <div class="flex-1 min-w-0">
                 <div class="flex items-center justify-between mb-1">
                   <span class="text-xs font-semibold text-slate-800 dark:text-slate-100">{{ r.label }}</span>
-                  <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full border" :class="getRoleBadgeColor(r.name)">
+                  <span class="text-xs font-semibold px-2 py-0.5 rounded-full border" :class="getRoleBadgeColor(r.name)">
                     {{ r.name }}
                   </span>
                 </div>
-                <p class="text-[11px] text-slate-500 line-clamp-2 leading-relaxed dark:text-slate-400">
+                <p class="text-xs text-slate-500 line-clamp-2 leading-relaxed dark:text-slate-400">
                   {{ r.description }}
                 </p>
               </div>
@@ -341,15 +336,18 @@ async function handleSubmit() {
         <div class="pt-2 border-t border-slate-100 dark:border-slate-800">
           <div class="mb-2 flex items-center justify-between">
             <span class="text-xs font-semibold text-slate-700 dark:text-slate-300 uppercase tracking-wider">
-              {{ isEdit ? 'Ubah Kata Sandi (Opsional)' : 'Atur Kata Sandi' }}
+              {{ isEdit ? 'Ubah Kata Sandi (Opsional)' : 'Kata Sandi' }}
             </span>
-            <span class="inline-flex items-center gap-1 text-[11px] text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/40 px-2 py-0.5 rounded-md font-medium border border-emerald-100 dark:border-emerald-900/50">
+            <span
+              class="inline-flex items-center gap-1 text-xs text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/40 px-2 py-0.5 rounded-md font-medium border border-emerald-100 dark:border-emerald-900/50 cursor-help"
+              v-tooltip.top="'Kata sandi di-hash satu arah (Bcrypt) dan tidak pernah ditampilkan polos'"
+            >
               <Lock class="w-3 h-3" />
-              Terenkripsi Bcrypt
+              Bcrypt
             </span>
           </div>
-          <p v-if="isEdit" class="text-[11px] text-slate-400 mb-2">
-            Biarkan kosong jika tidak ingin mengubah kata sandi saat ini.
+          <p v-if="isEdit" class="text-xs text-slate-400 mb-2">
+            Kosongkan jika tidak diubah.
           </p>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -389,11 +387,6 @@ async function handleSubmit() {
               </div>
             </div>
           </div>
-          
-          <p class="text-[11px] text-slate-400 mt-2 flex items-center gap-1.5">
-            <Shield class="w-3.5 h-3.5 text-slate-400 shrink-0" />
-            Kata sandi otomatis di-hash satu arah (Bcrypt) dengan proteksi salt acak dan tidak pernah ditampilkan dalam teks polos.
-          </p>
         </div>
 
         <!-- Modal Footer Actions -->
@@ -412,7 +405,7 @@ async function handleSubmit() {
             class="px-5 py-2.5 rounded-lg bg-[#C8102E] hover:bg-[#C90510] text-white text-xs font-semibold flex items-center gap-2 shadow-sm transition-all cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
           >
             <Loader2 v-if="isSubmitting" class="w-4 h-4 animate-spin" />
-            <span>{{ isEdit ? 'Simpan Perubahan' : 'Tambahkan Pengguna' }}</span>
+            <span>{{ isEdit ? 'Simpan' : 'Tambah Pengguna' }}</span>
           </button>
         </div>
 

@@ -49,13 +49,31 @@ const activeTab = ref<'compose' | 'preview'>('compose')
 
 // Form State
 const selectedPreset = ref<'promo' | 'event' | 'product' | 'custom'>('promo')
-const category = ref<'promo' | 'event' | 'product' | 'announcement'>('promo')
+const category = ref<string>('promo')
+// Kategori kustom (diketik sendiri oleh admin)
+const isCustomCategory = ref(false)
+const customCategory = ref('')
+const categorySelect = computed<string>({
+  get: () => (isCustomCategory.value ? '__custom' : category.value),
+  set: (val) => {
+    if (val === '__custom') {
+      isCustomCategory.value = true
+      category.value = customCategory.value.trim()
+    } else {
+      isCustomCategory.value = false
+      category.value = val
+    }
+  }
+})
+watch(customCategory, (val) => {
+  if (isCustomCategory.value) category.value = val.trim().slice(0, 50)
+})
 const title = ref('')
 const previewText = ref('')
 const body = ref('')
 const ctaText = ref('')
 const ctaUrl = ref('')
-const senderName = ref('PT Kencana Maju Bersama')
+const senderName = ref('KENCANA Baja Ringan')
 const senderEmail = ref('promo@kencanaindonesia.co.id')
 
 // Target Selection
@@ -172,6 +190,8 @@ const presets = {
 const applyPreset = (key: 'promo' | 'event' | 'product' | 'custom') => {
   selectedPreset.value = key
   const p = presets[key]
+  isCustomCategory.value = false
+  customCategory.value = ''
   category.value = p.category
   title.value = p.title
   previewText.value = p.previewText
@@ -318,6 +338,10 @@ const sendTest = async () => {
     testNotice.value = { type: 'error', message: 'Subjek dan isi email tidak boleh kosong.' }
     return
   }
+  if (isCustomCategory.value && !customCategory.value.trim()) {
+    testNotice.value = { type: 'error', message: 'Nama kategori kustom tidak boleh kosong.' }
+    return
+  }
 
   isSendingTest.value = true
   testNotice.value = null
@@ -345,6 +369,10 @@ const sendTest = async () => {
 const handleOpenConfirm = () => {
   if (!title.value.trim()) {
     errorMessage.value = 'Subjek email wajib diisi.'
+    return
+  }
+  if (isCustomCategory.value && !customCategory.value.trim()) {
+    errorMessage.value = 'Nama kategori kustom wajib diisi.'
     return
   }
   if (!body.value.trim() || body.value === '<p><br></p>') {
@@ -420,14 +448,11 @@ const submitCampaign = async () => {
           </div>
           <div>
             <h3 class="text-base font-semibold flex items-center gap-2">
-              Kirim Email Broadcast &amp; Promo
-              <span class="text-[11px] font-medium bg-white/20 px-2 py-0.5 rounded-full uppercase tracking-wider dark:bg-slate-900">
-                Newsletter Kencana
+              Kirim Broadcast
+              <span class="text-xs font-medium bg-white/20 px-2 py-0.5 rounded-full uppercase tracking-wider dark:bg-slate-900">
+                Newsletter
               </span>
             </h3>
-            <p class="text-xs text-red-100 mt-0.5">
-              Kirimkan pengumuman penawaran diskon, undangan event, atau promo otomatis ke pelanggan terdaftar
-            </p>
           </div>
         </div>
 
@@ -450,7 +475,7 @@ const submitCampaign = async () => {
               : 'border-transparent text-slate-500 hover:text-slate-800 dark:hover:text-slate-200'"
           >
             <Edit3 class="w-3.5 h-3.5" />
-            <span>Tulis Konten &amp; Jadwal</span>
+            <span>Tulis Email</span>
           </button>
 
           <button
@@ -461,7 +486,7 @@ const submitCampaign = async () => {
               : 'border-transparent text-slate-500 hover:text-slate-800 dark:hover:text-slate-200'"
           >
             <Eye class="w-3.5 h-3.5" />
-            <span>Pratinjau Email (Live Preview)</span>
+            <span>Pratinjau</span>
           </button>
         </div>
 
@@ -488,9 +513,8 @@ const submitCampaign = async () => {
             <div class="flex items-center justify-between">
               <span class="text-xs font-semibold text-slate-700 dark:text-slate-200 flex items-center gap-1.5">
                 <Sparkles class="w-4 h-4 text-amber-500" />
-                Gunakan Template Cepat (Presets)
+                Template
               </span>
-              <span class="text-[11px] text-slate-400">Pilih format untuk mengisi subjek &amp; konten otomatis</span>
             </div>
 
             <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
@@ -502,12 +526,9 @@ const submitCampaign = async () => {
                   ? 'border-red-500 bg-red-50/50 dark:bg-red-950/20 text-[#C8102E] font-semibold'
                   : 'border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700'"
               >
-                <div class="flex items-center gap-1.5 font-semibold mb-1">
+                <div class="flex items-center gap-1.5 font-semibold">
                   <span>🏷️ Promo Diskon</span>
                 </div>
-                <p class="text-[10px] text-slate-500 dark:text-slate-400 font-normal line-clamp-2">
-                  Potongan harga baja ringan, kode voucher &amp; penawaran
-                </p>
               </button>
 
               <button
@@ -518,12 +539,9 @@ const submitCampaign = async () => {
                   ? 'border-red-500 bg-red-50/50 dark:bg-red-950/20 text-[#C8102E] font-semibold'
                   : 'border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700'"
               >
-                <div class="flex items-center gap-1.5 font-semibold mb-1">
+                <div class="flex items-center gap-1.5 font-semibold">
                   <span>🎪 Undangan Event</span>
                 </div>
-                <p class="text-[10px] text-slate-500 dark:text-slate-400 font-normal line-clamp-2">
-                  Pameran expo, demonstrasi produk, workshop
-                </p>
               </button>
 
               <button
@@ -534,12 +552,9 @@ const submitCampaign = async () => {
                   ? 'border-red-500 bg-red-50/50 dark:bg-red-950/20 text-[#C8102E] font-semibold'
                   : 'border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700'"
               >
-                <div class="flex items-center gap-1.5 font-semibold mb-1">
+                <div class="flex items-center gap-1.5 font-semibold">
                   <span>🚀 Inovasi Produk</span>
                 </div>
-                <p class="text-[10px] text-slate-500 dark:text-slate-400 font-normal line-clamp-2">
-                  Peluncuran atap/reng baru, katalog &amp; keunggulan
-                </p>
               </button>
 
               <button
@@ -550,12 +565,9 @@ const submitCampaign = async () => {
                   ? 'border-red-500 bg-red-50/50 dark:bg-red-950/20 text-[#C8102E] font-semibold'
                   : 'border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700'"
               >
-                <div class="flex items-center gap-1.5 font-semibold mb-1">
+                <div class="flex items-center gap-1.5 font-semibold">
                   <span>✍️ Format Bebas</span>
                 </div>
-                <p class="text-[10px] text-slate-500 dark:text-slate-400 font-normal line-clamp-2">
-                  Buat pesan kustom dari awal sesuai kebutuhan
-                </p>
               </button>
             </div>
           </div>
@@ -567,14 +579,23 @@ const submitCampaign = async () => {
                 Kategori Kampanye
               </label>
               <select
-                v-model="category"
+                v-model="categorySelect"
                 class="w-full px-3 py-2 text-xs rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/60 text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-[#C8102E]/20 focus:border-[#C8102E]"
               >
-                <option value="promo">🏷️ Penawaran Spesial &amp; Promo Diskon</option>
-                <option value="event">🎪 Undangan Acara &amp; Kegiatan Kencana</option>
-                <option value="product">🚀 Info Produk Baru &amp; Katalog</option>
-                <option value="announcement">📢 Pengumuman Resmi Kencana</option>
+                <option value="promo">🏷️ Promo &amp; Diskon</option>
+                <option value="event">🎪 Event &amp; Kegiatan</option>
+                <option value="product">🚀 Produk &amp; Katalog</option>
+                <option value="announcement">📢 Pengumuman</option>
+                <option value="__custom">✏️ Lainnya (Tulis Sendiri)</option>
               </select>
+              <input
+                v-if="isCustomCategory"
+                v-model="customCategory"
+                type="text"
+                maxlength="50"
+                placeholder="Tulis nama kategori, mis. Ucapan Hari Raya"
+                class="mt-2 w-full px-3 py-2 text-xs rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-[#C8102E]/20 focus:border-[#C8102E]"
+              />
             </div>
 
             <div>
@@ -589,7 +610,7 @@ const submitCampaign = async () => {
                     value="all_active"
                     class="text-[#C8102E] focus:ring-[#C8102E]/20 text-slate-800 dark:text-slate-100"
                   />
-                  <span>Semua Subscriber Aktif ({{ totalActiveSubscribers }})</span>
+                  <span>Semua Aktif ({{ totalActiveSubscribers }})</span>
                 </label>
 
                 <label
@@ -602,7 +623,7 @@ const submitCampaign = async () => {
                     value="selected"
                     class="text-[#C8102E] focus:ring-[#C8102E]/20 text-slate-800 dark:text-slate-100"
                   />
-                  <span>Terpilih Saja ({{ selectedSubscribers.length }})</span>
+                  <span>Terpilih ({{ selectedSubscribers.length }})</span>
                 </label>
               </div>
             </div>
@@ -611,19 +632,19 @@ const submitCampaign = async () => {
           <!-- 3. Sender Identity (Nama & Email Pengirim) -->
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 bg-slate-50 dark:bg-slate-800/40 p-3.5 rounded-lg border border-slate-200/70 dark:border-slate-700/70">
             <div>
-              <label class="block text-[11px] font-semibold text-slate-700 dark:text-slate-200 mb-1">
-                Nama Pengirim (Sender Name)
+              <label class="block text-xs font-semibold text-slate-700 dark:text-slate-200 mb-1">
+                Nama Pengirim
               </label>
               <input
                 v-model="senderName"
                 type="text"
-                placeholder="PT Kencana Maju Bersama"
+                placeholder="KENCANA Baja Ringan"
                 class="w-full px-3 py-1.5 text-xs rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-[#C8102E]/20 focus:border-[#C8102E]"
               />
             </div>
             <div>
-              <label class="block text-[11px] font-semibold text-slate-700 dark:text-slate-200 mb-1">
-                Email Balasan (Reply-To)
+              <label class="block text-xs font-semibold text-slate-700 dark:text-slate-200 mb-1">
+                Email Balasan
               </label>
               <input
                 v-model="senderEmail"
@@ -649,14 +670,16 @@ const submitCampaign = async () => {
             </div>
 
             <div>
-              <label class="block text-xs font-semibold text-slate-700 dark:text-slate-200 mb-1.5">
-                Cuplikan Teks Inbox (Preheader Preview Text)
-                <span class="text-[11px] font-normal text-slate-400 ml-1">(Opsional, ringkasan pendek di samping subjek email penerima)</span>
+              <label
+                class="block text-xs font-semibold text-slate-700 dark:text-slate-200 mb-1.5"
+                title="Ringkasan singkat yang muncul di samping subjek email di inbox penerima"
+              >
+                Preheader (Opsional)
               </label>
               <input
                 v-model="previewText"
                 type="text"
-                placeholder="Contoh: Dapatkan penawaran harga terbaik untuk proyek atap dan rangka baja Anda."
+                placeholder="Ringkasan singkat di inbox..."
                 class="w-full px-3.5 py-2 text-xs rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/60 text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-[#C8102E]/20 focus:border-[#C8102E]"
               />
             </div>
@@ -666,16 +689,16 @@ const submitCampaign = async () => {
           <div class="space-y-2">
             <div class="flex items-center justify-between">
               <label class="block text-xs font-semibold text-slate-700 dark:text-slate-200">
-                Isi Konten Email (HTML &amp; Teks) <span class="text-red-500">*</span>
+                Konten Email <span class="text-red-500">*</span>
               </label>
 
               <!-- Variable Pills -->
-              <div class="flex items-center gap-1.5 text-[11px]">
+              <div class="flex items-center gap-1.5 text-xs">
                 <span class="text-slate-400">Variabel:</span>
                 <button
                   type="button"
                   @click="insertVariable('{email}')"
-                  class="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 font-mono text-[10px] cursor-pointer"
+                  class="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 font-mono text-xs cursor-pointer"
                   title="Sisipkan email penerima"
                 >
                   {email}
@@ -683,7 +706,7 @@ const submitCampaign = async () => {
                 <button
                   type="button"
                   @click="isCodeView = !isCodeView"
-                  class="ml-2 inline-flex items-center gap-1 px-2 py-0.5 rounded-md border border-slate-200 dark:border-slate-700 text-[11px] hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 cursor-pointer"
+                  class="ml-2 inline-flex items-center gap-1 px-2 py-0.5 rounded-md border border-slate-200 dark:border-slate-700 text-xs hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 cursor-pointer"
                 >
                   <Code class="w-3 h-3" />
                   <span>{{ isCodeView ? 'Mode Visual' : 'Mode HTML' }}</span>
@@ -785,7 +808,7 @@ const submitCampaign = async () => {
                   type="button"
                   @click="triggerImageUpload"
                   :disabled="isUploadingImage"
-                  class="inline-flex items-center gap-1 px-2 py-1 rounded hover:bg-slate-200 dark:hover:bg-slate-700 cursor-pointer disabled:opacity-50 text-[11px] font-medium text-slate-700 dark:text-slate-200"
+                  class="inline-flex items-center gap-1 px-2 py-1 rounded hover:bg-slate-200 dark:hover:bg-slate-700 cursor-pointer disabled:opacity-50 text-xs font-medium text-slate-700 dark:text-slate-200"
                   title="Upload & Sisipkan Gambar (JPG, PNG, WEBP, GIF, maks 5MB)"
                 >
                   <Loader2 v-if="isUploadingImage" class="w-3.5 h-3.5 animate-spin text-[#C8102E]" />
@@ -833,14 +856,13 @@ const submitCampaign = async () => {
             <div class="flex items-center justify-between">
               <span class="text-xs font-semibold text-slate-700 dark:text-slate-200 flex items-center gap-1.5">
                 <ExternalLink class="w-4 h-4 text-[#C8102E]" />
-                Tombol Aksi (Call To Action / CTA)
+                Tombol CTA
               </span>
-              <span class="text-[11px] text-slate-400">Tombol merah yang akan tampil mencolok di badan email</span>
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <label class="block text-[11px] font-semibold text-slate-600 dark:text-slate-300 mb-1">
+                <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">
                   Teks Tombol
                 </label>
                 <input
@@ -852,8 +874,8 @@ const submitCampaign = async () => {
               </div>
 
               <div>
-                <label class="block text-[11px] font-semibold text-slate-600 dark:text-slate-300 mb-1">
-                  Tautan URL Tombol
+                <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">
+                  URL Tujuan
                 </label>
                 <input
                   v-model="ctaUrl"
@@ -870,10 +892,10 @@ const submitCampaign = async () => {
             <div class="flex items-center justify-between">
               <span class="text-xs font-semibold text-slate-900 dark:text-white flex items-center gap-1.5">
                 <Clock class="w-4 h-4 text-[#C8102E]" />
-                Opsi Jadwal &amp; Waktu Pengiriman
+                Jadwal Pengiriman
               </span>
-              <span class="text-[11px] font-medium text-red-600 dark:text-red-400">
-                Waktu Indonesia Barat (WIB)
+              <span class="text-xs font-medium text-red-600 dark:text-red-400">
+                WIB
               </span>
             </div>
 
@@ -893,10 +915,10 @@ const submitCampaign = async () => {
                 />
                 <div>
                   <p class="text-xs font-semibold text-slate-800 dark:text-slate-100 flex items-center gap-1.5">
-                    <span>⚡ Kirim Sekarang Langsung</span>
+                    <span>⚡ Kirim Sekarang</span>
                   </p>
-                  <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">
-                    Email akan segera diproses dan dikirimkan ke {{ recipientCount }} subscriber saat tombol ditekan.
+                  <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+                    Kirim langsung ke {{ recipientCount }} pelanggan.
                   </p>
                 </div>
               </label>
@@ -915,10 +937,10 @@ const submitCampaign = async () => {
                 />
                 <div>
                   <p class="text-xs font-semibold text-slate-800 dark:text-slate-100 flex items-center gap-1.5">
-                    <span>🕒 Jadwalkan Pengiriman Otomatis</span>
+                    <span>🕒 Jadwalkan</span>
                   </p>
-                  <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">
-                    Tentukan tanggal &amp; jam kirim. Sistem server akan mengirimkan otomatis saat waktu tiba.
+                  <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+                    Kirim otomatis sesuai tanggal &amp; jam.
                   </p>
                 </div>
               </label>
@@ -928,8 +950,8 @@ const submitCampaign = async () => {
             <div v-if="scheduleMode === 'scheduled'" class="pt-2 border-t border-red-100 dark:border-slate-700 space-y-3">
               <div class="flex flex-col sm:flex-row sm:items-center gap-3">
                 <div class="flex-1">
-                  <label class="block text-[11px] font-semibold text-slate-700 dark:text-slate-300 mb-1">
-                    Pilih Tanggal &amp; Jam Kirim (WIB)
+                  <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
+                    Waktu Kirim (WIB)
                   </label>
                   <input
                     v-model="scheduledDateTime"
@@ -941,27 +963,26 @@ const submitCampaign = async () => {
 
                 <!-- Quick Presets -->
                 <div class="sm:pt-5 flex flex-wrap items-center gap-1.5">
-                  <span class="text-[10px] text-slate-400">Pintasan:</span>
                   <button
                     type="button"
                     @click="setScheduleShortcut(1)"
-                    class="px-2.5 py-1 text-[10px] font-medium rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 cursor-pointer"
+                    class="px-2.5 py-1 text-xs font-medium rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 cursor-pointer"
                   >
-                    +1 Jam Lagi
+                    +1 Jam
                   </button>
                   <button
                     type="button"
                     @click="setScheduleShortcut(3)"
-                    class="px-2.5 py-1 text-[10px] font-medium rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 cursor-pointer"
+                    class="px-2.5 py-1 text-xs font-medium rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 cursor-pointer"
                   >
-                    +3 Jam Lagi
+                    +3 Jam
                   </button>
                   <button
                     type="button"
                     @click="setScheduleTomorrowMorning"
-                    class="px-2.5 py-1 text-[10px] font-medium rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 cursor-pointer"
+                    class="px-2.5 py-1 text-xs font-medium rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 cursor-pointer"
                   >
-                    Besok Pagi (09:00 WIB)
+                    Besok 09:00
                   </button>
                 </div>
               </div>
@@ -973,16 +994,15 @@ const submitCampaign = async () => {
             <div class="flex items-center justify-between">
               <span class="text-xs font-semibold text-slate-700 dark:text-slate-200 flex items-center gap-1.5">
                 <Mail class="w-4 h-4 text-slate-500 dark:text-slate-400" />
-                Kirim Uji Coba (Test Send) ke Email Anda
+                Uji Coba Email
               </span>
-              <span class="text-[11px] text-slate-400">Pastikan tampilan email sempurna sebelum diblast</span>
             </div>
 
             <div class="flex flex-col sm:flex-row items-center gap-2">
               <input
                 v-model="testEmail"
                 type="email"
-                placeholder="Masukkan email penguji (contoh: admin@kencanaindonesia.co.id)"
+                placeholder="Email tujuan uji coba..."
                 class="w-full sm:flex-1 px-3 py-1.5 text-xs rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-[#C8102E]/20 focus:border-[#C8102E]"
               />
               <button
@@ -991,7 +1011,7 @@ const submitCampaign = async () => {
                 :disabled="isSendingTest"
                 class="w-full sm:w-auto px-4 py-1.5 text-xs font-semibold rounded-lg bg-slate-800 hover:bg-slate-900 dark:bg-slate-700 dark:hover:bg-slate-600 text-white transition disabled:opacity-60 cursor-pointer shrink-0"
               >
-                <span>{{ isSendingTest ? 'Mengirim Uji Coba...' : 'Kirim Uji Coba' }}</span>
+                <span>{{ isSendingTest ? 'Mengirim...' : 'Kirim Tes' }}</span>
               </button>
             </div>
 
@@ -1012,11 +1032,6 @@ const submitCampaign = async () => {
 
         <!-- TAB 2: LIVE EMAIL PREVIEW -->
         <div v-show="activeTab === 'preview'" class="space-y-4">
-          <div class="p-3 bg-amber-50 dark:bg-amber-950/30 border border-amber-200/80 dark:border-amber-900/40 rounded-lg text-xs text-amber-800 dark:text-amber-200 flex items-center gap-2">
-            <Eye class="w-4 h-4 shrink-0 text-amber-600" />
-            <span>Pratinjau tampilan email asli sesuai yang akan diterima oleh pelanggan di inbox mereka:</span>
-          </div>
-
           <!-- Email Client Container Mockup -->
           <div class="max-w-xl mx-auto bg-white rounded-lg shadow-lg border border-slate-200 overflow-hidden text-slate-800 dark:bg-slate-900 dark:border-slate-700/80 dark:text-slate-100">
             <!-- Simulated Client Header -->
@@ -1031,11 +1046,11 @@ const submitCampaign = async () => {
             <div class="p-6 space-y-4">
               <!-- Banner Header -->
               <div style="background: linear-gradient(135deg, #991b1b 0%, #dc2626 55%, #b91c1c 100%);" class="p-6 rounded-lg text-white">
-                <span class="inline-block bg-white/20 text-white text-[10px] font-semibold uppercase tracking-wider px-2.5 py-1 rounded-full mb-2 dark:bg-slate-900">
-                  {{ category === 'promo' ? '🏷️ PENAWARAN SPESIAL & PROMO DISKON' : (category === 'event' ? '🎪 UNDANGAN EVENT & KEGIATAN KENCANA' : (category === 'product' ? '🚀 INFO PRODUK BARU' : '📢 PENGUMUMAN RESMI')) }}
+                <span class="inline-block bg-white/20 text-white text-xs font-semibold uppercase tracking-wider px-2.5 py-1 rounded-full mb-2 dark:bg-slate-900">
+                  {{ category === 'promo' ? '🏷️ PENAWARAN SPESIAL & PROMO DISKON' : (category === 'event' ? '🎪 UNDANGAN EVENT & KEGIATAN KENCANA' : (category === 'product' ? '🚀 INFO PRODUK BARU' : (category === 'announcement' ? '📢 PENGUMUMAN RESMI' : (category || 'KATEGORI KUSTOM').toUpperCase()))) }}
                 </span>
                 <h1 class="text-lg font-semibold leading-snug">{{ title || 'Judul Email Broadcast' }}</h1>
-                <p class="text-xs text-red-100 mt-1">PT Kencana Maju Bersama • Ahlinya Baja Ringan Indonesia</p>
+                <p class="text-xs text-red-100 mt-1">KENCANA Baja Ringan • Tidak Tipu-Tipu</p>
               </div>
 
               <!-- Main Rich Text Body -->
@@ -1053,8 +1068,8 @@ const submitCampaign = async () => {
               </div>
 
               <!-- Footer Preview -->
-              <div class="pt-6 border-t border-slate-200 text-center text-[10px] text-slate-400 space-y-1 dark:border-slate-700/80">
-                <p class="font-semibold text-slate-600 dark:text-slate-300">PT Kencana Maju Bersama &bull; Ahlinya Baja Ringan Indonesia</p>
+              <div class="pt-6 border-t border-slate-200 text-center text-xs text-slate-400 space-y-1 dark:border-slate-700/80">
+                <p class="font-semibold text-slate-600 dark:text-slate-300">KENCANA Baja Ringan &bull; Tidak Tipu-Tipu</p>
                 <p>
                   <a href="https://www.google.com/maps/place/Gedung+KENCANA/@-7.2459844,112.7341673,17z/data=!4m15!1m8!3m7!1s0x2dd7f96f81e616a1:0x578107d6bd84db1!2sGedung+KENCANA!8m2!3d-7.2459844!4d112.7367422!10e1!16s%2Fg%2F11pb1rsskq!3m5!1s0x2dd7f96f81e616a1:0x578107d6bd84db1!8m2!3d-7.2459844!4d112.7367422!16s%2Fg%2F11pb1rsskq?entry=ttu&amp;g_ep=EgoyMDI2MDkwMi4wIKXMDSoASAFQAw%3D%3D" target="_blank" class="text-slate-400 hover:text-slate-600 underline dark:hover:text-white">
                     Jl. Bubutan No. 127-135 Surabaya
@@ -1077,7 +1092,7 @@ const submitCampaign = async () => {
           @click="emit('close')"
           class="px-4 py-2 text-xs font-semibold rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 transition cursor-pointer"
         >
-          Tutup / Batal
+          Batal
         </button>
 
         <div class="flex items-center gap-2">
@@ -1088,7 +1103,7 @@ const submitCampaign = async () => {
             class="px-3 py-2 text-xs font-semibold rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 transition cursor-pointer flex items-center gap-1.5"
           >
             <component :is="activeTab === 'compose' ? Eye : Edit3" class="w-3.5 h-3.5" />
-            <span>{{ activeTab === 'compose' ? 'Lihat Pratinjau' : 'Kembali Edit' }}</span>
+            <span>{{ activeTab === 'compose' ? 'Pratinjau' : 'Edit' }}</span>
           </button>
 
           <!-- Main Submit Button -->
@@ -1099,7 +1114,7 @@ const submitCampaign = async () => {
             class="px-5 py-2 text-xs font-semibold rounded-lg bg-[#C8102E] hover:bg-red-700 text-white transition shadow-sm flex items-center gap-2 cursor-pointer disabled:opacity-60"
           >
             <component :is="scheduleMode === 'immediate' ? Send : Calendar" class="w-4 h-4" />
-            <span>{{ scheduleMode === 'immediate' ? 'Kirim Sekarang ke ' + recipientCount + ' Pelanggan' : 'Jadwalkan Pengiriman' }}</span>
+            <span>{{ scheduleMode === 'immediate' ? 'Kirim (' + recipientCount + ')' : 'Jadwalkan' }}</span>
           </button>
         </div>
       </div>

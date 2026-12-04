@@ -297,13 +297,12 @@ onMounted(() => {
       <!-- Modal Header -->
       <div class="flex items-start justify-between pb-3.5 border-b border-[#E0E5EB] dark:border-slate-800 mb-4">
         <div>
-          <span class="text-[11px] font-semibold uppercase tracking-wider text-[#203B5B] dark:text-slate-300">
-            {{ isEditMode ? 'Manajemen Event' : 'Tahap 1: Sebelum Event' }}
+          <span class="text-xs font-semibold uppercase tracking-wider text-[#203B5B] dark:text-slate-300">
+            {{ isEditMode ? 'Edit Event' : 'Tahap 1: Pra-Event' }}
           </span>
           <h2 class="text-base font-semibold text-[#263445] dark:text-white mt-0.5">
             {{ isEditMode ? 'Edit Pengajuan Event' : 'Pengajuan Event Baru' }}
           </h2>
-          <p class="text-xs text-[#64748B] mt-0.5">Diisi sebelum event dilaksanakan.</p>
         </div>
         <button @click="emit('close')" class="p-1.5 rounded-md text-[#64748B] hover:bg-[#F3F5F7] cursor-pointer">
           <X class="w-4 h-4" />
@@ -326,8 +325,7 @@ onMounted(() => {
 
         <div class="p-3 bg-[#F3F5F7] dark:bg-slate-800/60 rounded-md border border-[#E0E5EB] dark:border-slate-700 space-y-2">
           <div class="flex items-center justify-between">
-            <label class="block font-semibold text-[#263445] dark:text-slate-300 text-[11px]">Custom URL / Slug Survei</label>
-            <span class="text-[11px] text-[#64748B]">Otomatis dari nama event, dapat diubah</span>
+            <label class="block font-semibold text-[#263445] dark:text-slate-300 text-xs" v-tooltip.top="'Otomatis dari nama event, dapat diubah'">Slug Survei</label>
           </div>
           <div class="relative">
             <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-[#64748B] font-mono text-xs">/event/survei/</div>
@@ -345,12 +343,12 @@ onMounted(() => {
               <AlertCircle v-else-if="slugStatus === 'unavailable'" class="w-3.5 h-3.5 text-red-600" />
             </div>
           </div>
-          <div class="flex items-center justify-between px-3 py-1.5 bg-white dark:bg-slate-900 rounded border border-[#E0E5EB] dark:border-slate-800 text-[11px]">
+          <div class="flex items-center justify-between px-3 py-1.5 bg-white dark:bg-slate-900 rounded border border-[#E0E5EB] dark:border-slate-800 text-xs">
             <span class="font-mono text-[#64748B] truncate">https://kencanaindonesia.co.id/event/survei/<strong class="text-[#263445] dark:text-white">{{ form.slug || '[slug-event]' }}</strong></span>
             <span v-if="slugStatus === 'available'" class="text-emerald-600 font-semibold shrink-0 ml-2">✓ Tersedia</span>
             <span v-else-if="slugStatus === 'unavailable'" class="text-red-600 font-semibold shrink-0 ml-2">✗ Sudah digunakan</span>
           </div>
-          <p v-if="slugStatus === 'unavailable'" class="text-[11px] text-red-600 font-medium">{{ slugMessage }}</p>
+          <p v-if="slugStatus === 'unavailable'" class="text-xs text-red-600 font-medium">{{ slugMessage }}</p>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -389,9 +387,9 @@ onMounted(() => {
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
             <label
               v-for="g in [
-                { val: 'sales', title: 'Sales', desc: 'Fokus omzet penjualan (H+90)' },
-                { val: 'awareness', title: 'Awareness', desc: 'Pengenalan & recall merek via survei' },
-                { val: 'relationship', title: 'Relationship', desc: 'Kemitraan toko & kepuasan rekanan' },
+                { val: 'sales', title: 'Sales', desc: 'Omzet penjualan (H+90)' },
+                { val: 'awareness', title: 'Awareness', desc: 'Brand recall via survei' },
+                { val: 'relationship', title: 'Relationship', desc: 'Kemitraan & kepuasan' },
               ]"
               :key="g.val"
               class="cursor-pointer p-3 rounded-md border transition-colors"
@@ -404,7 +402,7 @@ onMounted(() => {
                   <Check v-if="form.goal === g.val" class="w-2.5 h-2.5" />
                 </span>
               </div>
-              <span class="text-[11px] text-[#64748B] leading-snug block">{{ g.desc }}</span>
+              <span class="text-xs text-[#64748B] leading-snug block">{{ g.desc }}</span>
             </label>
           </div>
         </div>
@@ -460,39 +458,36 @@ onMounted(() => {
 
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
           <div>
-            <label class="block font-semibold text-[#263445] dark:text-slate-300 mb-1">Estimasi Audiens Relevan (%) <span class="text-red-600">*</span></label>
+            <label class="block font-semibold text-[#263445] dark:text-slate-300 mb-1" v-tooltip.top="'Angka 0–100 tanpa %'">Estimasi Audiens Relevan (%) <span class="text-red-600">*</span></label>
             <input v-model.number="form.estimated_relevance_pct" type="number" required min="0" max="100" class="corp-input text-slate-800 dark:text-slate-100" />
-            <span class="text-[11px] text-[#64748B] mt-1 block">Angka 0–100 tanpa %.</span>
           </div>
           <div class="sm:col-span-2">
             <label class="block font-semibold text-[#263445] dark:text-slate-300 mb-1">Dasar Estimasi <span class="text-red-600">*</span></label>
-            <textarea v-model="form.estimated_relevance_basis" required rows="2" placeholder="Contoh: Peserta terdiri dari pemilik toko bahan bangunan dan aplikator baja ringan." class="corp-input text-slate-800 dark:text-slate-100"></textarea>
+            <textarea v-model="form.estimated_relevance_basis" required rows="2" placeholder="Contoh: Pemilik toko bangunan & aplikator..." class="corp-input text-slate-800 dark:text-slate-100"></textarea>
           </div>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 p-3.5 bg-[#F3F5F7] dark:bg-slate-800/60 rounded-md border border-[#E0E5EB] dark:border-slate-700">
           <div>
-            <label class="block font-semibold text-[#263445] dark:text-slate-300 mb-1">Biaya Proposal <span class="text-red-600">*</span></label>
+            <label class="block font-semibold text-[#263445] dark:text-slate-300 mb-1" v-tooltip.top="'Angka rupiah tanpa Rp dan pemisah ribuan'">Biaya Proposal <span class="text-red-600">*</span></label>
             <input v-model="form.proposal_cost" type="number" required min="0" placeholder="10000000" class="corp-input font-semibold text-slate-800 dark:text-slate-100" />
-            <span class="text-[11px] text-[#64748B] mt-1 block">Angka rupiah tanpa Rp dan pemisah ribuan.</span>
           </div>
           <div>
-            <label class="block font-semibold text-[#263445] dark:text-slate-300 mb-1">Budget Tim Event <span class="text-red-600">*</span></label>
+            <label class="block font-semibold text-[#263445] dark:text-slate-300 mb-1" v-tooltip.top="'Angka rupiah tanpa Rp dan pemisah ribuan'">Budget Tim Event <span class="text-red-600">*</span></label>
             <input v-model="form.team_budget" type="number" required min="0" placeholder="2000000" class="corp-input font-semibold text-slate-800 dark:text-slate-100" />
-            <span class="text-[11px] text-[#64748B] mt-1 block">Angka rupiah tanpa Rp dan pemisah ribuan.</span>
           </div>
         </div>
 
         <details class="p-3 bg-[#F3F5F7] dark:bg-slate-800/40 rounded-md border border-[#E0E5EB] dark:border-slate-700 group">
           <summary class="font-semibold text-[#263445] dark:text-slate-300 cursor-pointer list-none flex items-center justify-between text-xs">
-            <span>Opsi Tambahan (Kode Khusus &amp; Dokumen Proposal)</span>
+            <span>Opsi Tambahan (Kode &amp; Dokumen)</span>
             <span class="text-[#64748B] transition group-open:rotate-180">▼</span>
           </summary>
           <div class="mt-3 pt-3 border-t border-[#E0E5EB] dark:border-slate-700 space-y-3">
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
                 <label class="block font-semibold text-[#263445] dark:text-slate-300 mb-1">Kode Event (Opsional)</label>
-                <input v-model="form.code" type="text" placeholder="Otomatis jika dikosongkan" class="corp-input uppercase font-mono text-slate-800 dark:text-slate-100" />
+                <input v-model="form.code" type="text" placeholder="Otomatis jika kosong" class="corp-input uppercase font-mono text-slate-800 dark:text-slate-100" />
               </div>
               <div>
                 <label class="block font-semibold text-[#263445] dark:text-slate-300 mb-1">Tema / Produk Fokus (Opsional)</label>
@@ -510,7 +505,7 @@ onMounted(() => {
           <button type="button" @click="emit('close')" class="corp-btn-secondary">Batal</button>
           <button type="submit" :disabled="submitting || slugStatus === 'unavailable'" class="corp-btn-primary">
             <RefreshCw v-if="submitting" class="w-3.5 h-3.5 animate-spin" />
-            <span>{{ submitting ? 'Menyimpan...' : (isEditMode ? 'Simpan Perubahan' : 'Submit Pengajuan Event') }}</span>
+            <span>{{ submitting ? 'Menyimpan...' : (isEditMode ? 'Simpan Perubahan' : 'Ajukan Event') }}</span>
           </button>
         </div>
       </form>

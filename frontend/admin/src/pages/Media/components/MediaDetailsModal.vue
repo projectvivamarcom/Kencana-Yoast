@@ -204,7 +204,7 @@ const onImageError = (e: Event) => {
       <div class="px-4 py-2.5 border-b border-gray-200 dark:border-slate-800 flex items-center justify-between bg-white dark:bg-slate-850 shrink-0">
         <div class="flex items-center space-x-3">
           <h2 class="text-sm font-semibold text-gray-800 dark:text-white">
-            Attachment details
+            Detail Media
           </h2>
           <!-- Prev / Next arrows -->
           <div class="flex items-center space-x-1 border border-gray-300 dark:border-slate-700 rounded overflow-hidden">
@@ -213,7 +213,7 @@ const onImageError = (e: Event) => {
               :disabled="!hasPrev"
               @click="goPrev"
               class="p-1 hover:bg-gray-100 dark:hover:bg-slate-800 disabled:opacity-30 disabled:hover:bg-transparent transition-colors text-gray-600 dark:text-slate-300"
-              title="Previous media (Left arrow)"
+              title="Sebelumnya (←)"
             >
               <ChevronLeft class="w-4 h-4" />
             </button>
@@ -223,12 +223,12 @@ const onImageError = (e: Event) => {
               :disabled="!hasNext"
               @click="goNext"
               class="p-1 hover:bg-gray-100 dark:hover:bg-slate-800 disabled:opacity-30 disabled:hover:bg-transparent transition-colors text-gray-600 dark:text-slate-300"
-              title="Next media (Right arrow)"
+              title="Berikutnya (→)"
             >
               <ChevronRight class="w-4 h-4" />
             </button>
           </div>
-          <span v-if="saveMessage" class="text-[11px] text-emerald-600 font-medium animate-pulse">
+          <span v-if="saveMessage" class="text-xs text-emerald-600 font-medium animate-pulse">
             {{ saveMessage }}
           </span>
         </div>
@@ -237,7 +237,7 @@ const onImageError = (e: Event) => {
           type="button"
           @click="emit('close')"
           class="p-1 text-gray-400 dark:text-slate-400 hover:text-gray-700 dark:hover:text-slate-200 hover:bg-gray-100 dark:hover:bg-slate-800 rounded transition-colors"
-          title="Tutup dialog (Esc)"
+          title="Tutup (Esc)"
         >
           <X class="w-5 h-5" />
         </button>
@@ -265,7 +265,7 @@ const onImageError = (e: Event) => {
           </div>
 
           <!-- Bottom quick metadata -->
-          <div class="mt-4 pt-3 border-t border-gray-700/80 flex flex-wrap items-center justify-between text-[11px] text-gray-300 gap-2">
+          <div class="mt-4 pt-3 border-t border-gray-700/80 flex flex-wrap items-center justify-between text-xs text-gray-300 gap-2">
             <div class="space-x-2">
               <span class="font-semibold text-white">{{ item.filename }}</span>
               <span>&bull;</span>
@@ -281,7 +281,7 @@ const onImageError = (e: Event) => {
                 class="text-amber-400 hover:text-amber-300 flex items-center space-x-1.5 font-medium hover:underline cursor-pointer"
               >
                 <Crop class="w-3.5 h-3.5" />
-                <span>Edit Image</span>
+                <span>Edit Gambar</span>
               </button>
               <a
                 :href="item.url"
@@ -289,7 +289,7 @@ const onImageError = (e: Event) => {
                 rel="noopener noreferrer"
                 class="text-blue-400 hover:text-blue-300 flex items-center space-x-1 hover:underline"
               >
-                <span>View full size</span>
+                <span>Ukuran Asli</span>
                 <ExternalLink class="w-3 h-3" />
               </a>
             </div>
@@ -299,12 +299,12 @@ const onImageError = (e: Event) => {
         <!-- RIGHT: Metadata & Form Inputs -->
         <div class="md:w-5/12 bg-white dark:bg-slate-900 flex flex-col border-t md:border-t-0 md:border-l border-gray-200 dark:border-slate-800 overflow-y-auto">
           <!-- File info summary -->
-          <div class="p-4 bg-gray-50 dark:bg-slate-850 border-b border-gray-200 dark:border-slate-800 text-[11px] text-gray-600 dark:text-slate-400 space-y-1">
-            <p><strong class="text-gray-700 dark:text-slate-200">File name:</strong> {{ item.filename }}</p>
-            <p><strong class="text-gray-700 dark:text-slate-200">File type:</strong> {{ item.mime_type || (item.fileType === 'image' ? 'image/jpeg' : 'document') }}</p>
-            <p><strong class="text-gray-700 dark:text-slate-200">Uploaded on:</strong> {{ item.date }}</p>
-            <p><strong class="text-gray-700 dark:text-slate-200">File size:</strong> {{ item.size }}</p>
-            <p v-if="item.dimensions"><strong class="text-gray-700 dark:text-slate-200">Dimensions:</strong> {{ item.dimensions }}</p>
+          <div class="p-4 bg-gray-50 dark:bg-slate-850 border-b border-gray-200 dark:border-slate-800 text-xs text-gray-600 dark:text-slate-400 space-y-1">
+            <p><strong class="text-gray-700 dark:text-slate-200">Nama file:</strong> {{ item.filename }}</p>
+            <p><strong class="text-gray-700 dark:text-slate-200">Tipe:</strong> {{ item.mime_type || (item.fileType === 'image' ? 'image/jpeg' : 'document') }}</p>
+            <p><strong class="text-gray-700 dark:text-slate-200">Diunggah:</strong> {{ item.date }}</p>
+            <p><strong class="text-gray-700 dark:text-slate-200">Ukuran:</strong> {{ item.size }}</p>
+            <p v-if="item.dimensions"><strong class="text-gray-700 dark:text-slate-200">Dimensi:</strong> {{ item.dimensions }}</p>
           </div>
 
           <!-- Edit Image button (WordPress-style) -->
@@ -315,7 +315,7 @@ const onImageError = (e: Event) => {
               class="w-full py-1.5 px-3 bg-white dark:bg-slate-800 border border-[#2271b1] dark:border-blue-500 text-[#2271b1] dark:text-blue-400 hover:bg-[#2271b1] hover:text-white rounded text-xs font-semibold flex items-center justify-center space-x-1.5 transition-colors cursor-pointer shadow-xs"
             >
               <Crop class="w-3.5 h-3.5" />
-              <span>Edit Image</span>
+              <span>Edit Gambar</span>
             </button>
           </div>
 
@@ -323,25 +323,25 @@ const onImageError = (e: Event) => {
           <div class="p-4 space-y-4 flex-1">
             <!-- Alternative Text -->
             <div class="space-y-1">
-              <label class="block font-semibold text-gray-700 dark:text-slate-300 text-xs">
-                Alternative Text (Alt Text)
+              <label
+                class="block font-semibold text-gray-700 dark:text-slate-300 text-xs"
+                title="Penting untuk SEO & screen reader: jelaskan isi gambar"
+              >
+                Alt Text
               </label>
               <input
                 v-model="editAltText"
                 type="text"
                 @input="triggerSave"
                 class="w-full px-2.5 py-1.5 border border-gray-300 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:placeholder-slate-500 rounded focus:border-[#2271b1] focus:ring-1 focus:ring-[#2271b1] text-xs outline-none"
-                placeholder="Deskripsikan gambar untuk SEO dan aksesibilitas"
+                placeholder="Deskripsi gambar (SEO)"
               />
-              <p class="text-[10px] text-gray-400">
-                Penting untuk Google SEO & screen reader. Jelaskan apa isi gambar ini.
-              </p>
             </div>
 
             <!-- Title -->
             <div class="space-y-1">
               <label class="block font-semibold text-gray-700 dark:text-slate-300 text-xs">
-                Title
+                Judul
               </label>
               <input
                 v-model="editTitle"
@@ -354,35 +354,35 @@ const onImageError = (e: Event) => {
             <!-- Caption -->
             <div class="space-y-1">
               <label class="block font-semibold text-gray-700 dark:text-slate-300 text-xs">
-                Caption
+                Keterangan
               </label>
               <textarea
                 v-model="editCaption"
                 rows="2"
                 @input="triggerSave"
                 class="w-full px-2.5 py-1.5 border border-gray-300 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:placeholder-slate-500 rounded focus:border-[#2271b1] focus:ring-1 focus:ring-[#2271b1] text-xs outline-none"
-                placeholder="Keterangan teks yang tampil di bawah gambar"
+                placeholder="Keterangan di bawah gambar"
               />
             </div>
 
             <!-- Description -->
             <div class="space-y-1">
               <label class="block font-semibold text-gray-700 dark:text-slate-300 text-xs">
-                Description
+                Deskripsi
               </label>
               <textarea
                 v-model="editDescription"
                 rows="3"
                 @input="triggerSave"
                 class="w-full px-2.5 py-1.5 border border-gray-300 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:placeholder-slate-500 rounded focus:border-[#2271b1] focus:ring-1 focus:ring-[#2271b1] text-xs outline-none"
-                placeholder="Catatan atau deskripsi lengkap tentang media ini"
+                placeholder="Catatan media"
               />
             </div>
 
             <!-- File URL with Copy -->
             <div class="space-y-1 pt-2 border-t border-gray-100 dark:border-slate-800">
               <label class="block font-semibold text-gray-700 dark:text-slate-300 text-xs">
-                File URL
+                URL File
               </label>
               <div class="flex items-center space-x-1.5">
                 <input
@@ -395,24 +395,24 @@ const onImageError = (e: Event) => {
                   type="button"
                   @click="copyUrl"
                   class="px-2.5 py-1.5 border border-gray-300 dark:border-slate-700 hover:bg-gray-100 dark:hover:bg-slate-800 rounded text-gray-700 dark:text-slate-300 flex items-center space-x-1 shrink-0 transition-colors"
-                  :title="isCopied ? 'Copied!' : 'Copy URL'"
+                  :title="isCopied ? 'Tersalin!' : 'Salin URL'"
                 >
                   <Check v-if="isCopied" class="w-3.5 h-3.5 text-emerald-600" />
                   <Copy v-else class="w-3.5 h-3.5" />
-                  <span class="text-[11px]">{{ isCopied ? 'Copied' : 'Copy' }}</span>
+                  <span class="text-xs">{{ isCopied ? 'Tersalin' : 'Salin' }}</span>
                 </button>
               </div>
             </div>
 
             <!-- ATTACHMENT DISPLAY SETTINGS (Only in Picker mode) -->
             <div v-if="isPicker" class="pt-3 border-t border-gray-200 dark:border-slate-800 space-y-2.5 text-xs">
-              <h4 class="text-[10px] font-semibold uppercase tracking-wider text-gray-500 dark:text-slate-400">
-                ATTACHMENT DISPLAY SETTINGS
+              <h4 class="text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-slate-400">
+                Pengaturan Tampilan
               </h4>
 
               <!-- Alignment -->
               <div class="flex items-center justify-between">
-                <label class="text-[11px] text-gray-600 dark:text-slate-400">Alignment</label>
+                <label class="text-xs text-gray-600 dark:text-slate-400">Perataan</label>
                 <select
                   v-model="attachmentAlign"
                   class="bg-white dark:bg-slate-800 border border-gray-300 dark:border-slate-700 rounded px-2 py-0.5 text-xs text-gray-700 dark:text-slate-200 focus:outline-none focus:border-[#2271b1] h-6 w-36 cursor-pointer"
@@ -426,7 +426,7 @@ const onImageError = (e: Event) => {
 
               <!-- Link To -->
               <div class="flex items-center justify-between">
-                <label class="text-[11px] text-gray-600 dark:text-slate-400">Link To</label>
+                <label class="text-xs text-gray-600 dark:text-slate-400">Tautan</label>
                 <select
                   v-model="attachmentLinkTo"
                   class="bg-white dark:bg-slate-800 border border-gray-300 dark:border-slate-700 rounded px-2 py-0.5 text-xs text-gray-700 dark:text-slate-200 focus:outline-none focus:border-[#2271b1] h-6 w-36 cursor-pointer"
@@ -449,7 +449,7 @@ const onImageError = (e: Event) => {
 
               <!-- Size -->
               <div class="flex items-center justify-between">
-                <label class="text-[11px] text-gray-600 dark:text-slate-400">Size</label>
+                <label class="text-xs text-gray-600 dark:text-slate-400">Ukuran</label>
                 <select
                   v-model="attachmentSize"
                   class="bg-white dark:bg-slate-800 border border-gray-300 dark:border-slate-700 rounded px-2 py-0.5 text-xs text-gray-700 dark:text-slate-200 focus:outline-none focus:border-[#2271b1] h-6 w-36 cursor-pointer"
@@ -471,7 +471,7 @@ const onImageError = (e: Event) => {
               class="text-rose-600 hover:text-rose-800 hover:underline flex items-center space-x-1 text-xs cursor-pointer font-medium"
             >
               <Trash2 class="w-3.5 h-3.5" />
-              <span>Delete permanently</span>
+              <span>Hapus</span>
             </button>
 
             <div class="flex items-center space-x-2">
@@ -481,7 +481,7 @@ const onImageError = (e: Event) => {
                 class="px-3 py-1.5 bg-white dark:bg-slate-800 border border-gray-300 dark:border-slate-700 hover:bg-gray-100 dark:hover:bg-slate-700 text-gray-700 dark:text-slate-200 rounded text-xs flex items-center space-x-1 transition-colors"
               >
                 <Download class="w-3.5 h-3.5" />
-                <span>Download file</span>
+                <span>Unduh</span>
               </a>
 
               <button

@@ -202,7 +202,7 @@ const handlePublishNow = async () => {
       <div class="px-5 py-3.5 bg-slate-50 dark:bg-slate-800/80 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
         <div class="flex items-center gap-2">
           <Clock class="w-4 h-4 text-purple-600 dark:text-purple-400" />
-          <span class="font-semibold text-sm text-slate-800 dark:text-slate-100">Atur Ulang Jadwal Publikasi</span>
+          <span class="font-semibold text-sm text-slate-800 dark:text-slate-100">Ubah Jadwal Tayang</span>
           <span class="text-xs text-slate-400 font-mono">#{{ post.id }}</span>
         </div>
         <button 
@@ -220,8 +220,8 @@ const handlePublishNow = async () => {
           <div class="font-semibold text-slate-800 dark:text-slate-100 text-[13px] line-clamp-1">
             {{ post.title }}
           </div>
-          <div class="text-[11px] text-purple-800 dark:text-purple-300 flex items-center gap-1.5 flex-wrap">
-            <span class="font-medium">Jadwal Sebelumnya:</span>
+          <div class="text-xs text-purple-800 dark:text-purple-300 flex items-center gap-1.5 flex-wrap">
+            <span class="font-medium">Saat ini:</span>
             <span class="font-semibold">{{ post.date }}</span>
           </div>
         </div>
@@ -229,9 +229,9 @@ const handlePublishNow = async () => {
         <!-- Date & Time Inputs -->
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
-            <label class="block text-[11px] font-medium text-slate-600 dark:text-slate-300 mb-1 flex items-center gap-1">
+            <label class="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1 flex items-center gap-1">
               <Calendar class="w-3.5 h-3.5 text-[#2271b1]" />
-              <span>Tanggal Tayang Baru</span>
+              <span>Tanggal</span>
             </label>
             <input 
               type="date" 
@@ -241,9 +241,9 @@ const handlePublishNow = async () => {
           </div>
 
           <div>
-            <label class="block text-[11px] font-medium text-slate-600 dark:text-slate-300 mb-1 flex items-center gap-1">
+            <label class="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1 flex items-center gap-1">
               <Clock class="w-3.5 h-3.5 text-[#2271b1]" />
-              <span>Jam Publikasi Baru</span>
+              <span>Jam</span>
             </label>
             <input 
               type="time" 
@@ -256,16 +256,16 @@ const handlePublishNow = async () => {
         <!-- Spare Jam / Jeda Waktu Chips -->
         <div class="pt-2 border-t border-slate-200 dark:border-slate-800">
           <div class="flex items-center justify-between mb-1.5">
-            <span class="flex items-center gap-1 text-[11px] font-medium text-slate-600 dark:text-slate-300">
+            <span class="flex items-center gap-1 text-xs font-medium text-slate-600 dark:text-slate-300">
               <Timer class="w-3.5 h-3.5 text-amber-600 dark:text-amber-400" />
-              <span>Jeda / Spare Jam Tayang:</span>
+              <span>Jeda Jam:</span>
             </span>
             <button
               type="button"
               @click="setNow"
-              class="text-[11px] text-[#2271b1] hover:underline font-medium cursor-pointer"
+              class="text-xs text-[#2271b1] hover:underline font-medium cursor-pointer"
             >
-              ⚡ Set Sekarang
+              Sekarang
             </button>
           </div>
           <div class="flex items-center gap-1.5 flex-wrap">
@@ -274,7 +274,7 @@ const handlePublishNow = async () => {
               :key="hours"
               type="button"
               @click="addSpareHours(hours)"
-              class="px-2 py-1 bg-slate-50 dark:bg-slate-800 hover:bg-blue-50 dark:hover:bg-blue-950/40 text-[#2271b1] dark:text-blue-400 border border-blue-200 dark:border-blue-900 rounded text-[11px] font-medium cursor-pointer transition-colors shadow-2xs"
+              class="px-2 py-1 bg-slate-50 dark:bg-slate-800 hover:bg-blue-50 dark:hover:bg-blue-950/40 text-[#2271b1] dark:text-blue-400 border border-blue-200 dark:border-blue-900 rounded text-xs font-medium cursor-pointer transition-colors shadow-2xs"
             >
               +{{ hours }} Jam
             </button>
@@ -283,22 +283,22 @@ const handlePublishNow = async () => {
 
         <!-- Preset Jam Populer -->
         <div>
-          <div class="text-[10px] text-slate-500 dark:text-slate-400 mb-1">Preset Jam Publikasi:</div>
+          <div class="text-xs text-slate-500 dark:text-slate-400 mb-1">Preset Jam:</div>
           <div class="grid grid-cols-4 gap-1.5">
             <button
               type="button"
               v-for="preset in [
-                { time: '08:00', label: '08:00 (Pagi)' },
-                { time: '12:00', label: '12:00 (Siang)' },
-                { time: '16:00', label: '16:00 (Sore)' },
-                { time: '19:30', label: '19:30 (Malam)' }
+                { time: '08:00', label: '08:00' },
+                { time: '12:00', label: '12:00' },
+                { time: '16:00', label: '16:00' },
+                { time: '19:30', label: '19:30' }
               ]"
               :key="preset.time"
               @click="setPresetSlot(preset.time)"
               :class="selectedTime === preset.time 
                 ? 'bg-purple-600 text-white border-purple-600 font-semibold' 
                 : 'bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:bg-slate-50'"
-              class="px-2 py-1.5 text-[10px] rounded-lg border text-center transition-colors cursor-pointer"
+              class="px-2 py-1.5 text-xs rounded-lg border text-center transition-colors cursor-pointer"
             >
               {{ preset.label }}
             </button>
@@ -307,7 +307,7 @@ const handlePublishNow = async () => {
 
         <!-- Pratinjau Jadwal Baru -->
         <div class="p-2.5 bg-blue-50/70 dark:bg-blue-950/30 border border-blue-200 dark:border-blue-900 rounded-lg text-blue-900 dark:text-blue-200 text-xs">
-          <div class="text-[10px] text-blue-600 dark:text-blue-400 font-medium">Pratinjau Jadwal Tayang Baru:</div>
+          <div class="text-xs text-blue-600 dark:text-blue-400 font-medium">Jadwal Baru:</div>
           <div class="font-semibold text-slate-900 dark:text-slate-100 mt-0.5">{{ formattedPreview }}</div>
         </div>
       </div>
@@ -324,7 +324,7 @@ const handlePublishNow = async () => {
             title="Batalkan jadwal dan ubah artikel kembali menjadi Draf"
           >
             <CalendarX class="w-3.5 h-3.5" />
-            <span>Batalkan Jadwal (Ke Draf)</span>
+            <span>Ke Draf</span>
           </button>
 
           <button 
@@ -335,7 +335,7 @@ const handlePublishNow = async () => {
             title="Terbitkan sekarang juga ke website publik tanpa menunggu"
           >
             <Send class="w-3.5 h-3.5" />
-            <span>Tayangkan Sekarang</span>
+            <span>Tayangkan</span>
           </button>
         </div>
 
@@ -356,7 +356,7 @@ const handlePublishNow = async () => {
             class="px-4 py-1.5 bg-purple-600 hover:bg-purple-700 text-white rounded-lg font-semibold shadow-xs flex items-center gap-1.5 transition-colors cursor-pointer disabled:opacity-50"
           >
             <Check class="w-3.5 h-3.5" />
-            <span>{{ isSubmitting ? 'Menyimpan...' : 'Simpan Jadwal Baru' }}</span>
+            <span>{{ isSubmitting ? 'Menyimpan...' : 'Simpan' }}</span>
           </button>
         </div>
       </div>

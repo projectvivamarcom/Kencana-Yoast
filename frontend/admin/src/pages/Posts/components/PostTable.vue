@@ -195,7 +195,6 @@ const openSurveyModal = (post: Post) => {
     <div class="px-4 py-3 bg-slate-50/80 dark:bg-slate-800/60 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3 text-xs select-none">
       <!-- Left: View Mode Toggle (3 Pilihan Tampilan) -->
       <div class="flex items-center gap-2 flex-wrap">
-        <span class="font-medium text-slate-600 dark:text-slate-300">Pilihan Tampilan:</span>
         <div class="inline-flex rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 p-0.5 shadow-2xs">
           <!-- Mode 1: Ringkas (Pas 1 Layar) -->
           <button 
@@ -208,7 +207,7 @@ const openSurveyModal = (post: Post) => {
             title="Tampilan ringkas, rapi, dan pas 1 layar tanpa scroll ke samping"
           >
             <LayoutList class="w-3.5 h-3.5" />
-            <span>Ringkas (Pas 1 Layar)</span>
+            <span>Ringkas</span>
           </button>
 
           <!-- Mode 2: Detail Vertikal (Kartu SEO) -->
@@ -222,7 +221,7 @@ const openSurveyModal = (post: Post) => {
             title="Tampilkan kartu Google Snippet lengkap ke bawah tanpa scroll samping"
           >
             <Sparkles class="w-3.5 h-3.5" />
-            <span>Kartu SEO (Vertikal)</span>
+            <span>Kartu SEO</span>
           </button>
 
           <!-- Mode 3: View Sebelumnya (Tabel Kolom Lengkap Horizontal) -->
@@ -236,7 +235,7 @@ const openSurveyModal = (post: Post) => {
             title="Tampilkan view kolom tabel lengkap sebelumnya (Kata Kunci, SEO Title, Meta Desc, Tags)"
           >
             <Columns class="w-3.5 h-3.5" />
-            <span>Kolom Lengkap (View Sebelumnya)</span>
+            <span>Kolom Lengkap</span>
           </button>
         </div>
       </div>
@@ -244,7 +243,7 @@ const openSurveyModal = (post: Post) => {
       <!-- Right: Per Page & Selection Counter -->
       <div class="flex items-center gap-4 text-slate-500 dark:text-slate-400">
         <span v-if="postStore.selectedPostIds.length" class="text-blue-600 font-semibold bg-blue-50 px-2.5 py-1 rounded-full border border-blue-200 dark:bg-blue-950/40 dark:border-blue-900/60">
-          ✓ {{ postStore.selectedPostIds.length }} artikel dipilih
+          ✓ {{ postStore.selectedPostIds.length }} dipilih
         </span>
 
         <div class="flex items-center gap-2">
@@ -280,7 +279,7 @@ const openSurveyModal = (post: Post) => {
 
             <!-- Judul Artikel -->
             <th class="px-3 py-3 font-semibold text-slate-800 dark:text-slate-200" :class="viewMode === 'columns' ? 'min-w-[280px]' : ''">
-              Judul Artikel
+              Artikel
             </th>
 
             <!-- Kategori -->
@@ -303,7 +302,7 @@ const openSurveyModal = (post: Post) => {
               <div class="inline-flex items-center justify-center gap-1">
                 <span>Views</span>
                 <Eye class="w-3.5 h-3.5 text-blue-600 group-hover/viewhdr:scale-110 transition-transform" />
-                <span v-if="postStore.filters.sortBy === 'views'" class="text-[11px] text-blue-600 font-semibold">
+                <span v-if="postStore.filters.sortBy === 'views'" class="text-xs text-blue-600 font-semibold">
                   {{ postStore.filters.sortOrder === 'desc' ? '▼' : '▲' }}
                 </span>
                 <ArrowUpDown v-else class="w-3 h-3 text-slate-400 opacity-60 group-hover/viewhdr:opacity-100" />
@@ -331,7 +330,7 @@ const openSurveyModal = (post: Post) => {
             <!-- Kolom Ekstra Khusus View Sebelumnya (Mode Kolom Lengkap) -->
             <template v-if="viewMode === 'columns'">
               <th class="px-3 py-3 font-semibold text-slate-800 min-w-[130px] dark:text-slate-100">
-                Kata Kunci (Focus)
+                Kata Kunci
               </th>
               <th class="px-3 py-3 font-semibold text-slate-800 min-w-[180px] dark:text-slate-100">
                 SEO Title
@@ -346,7 +345,7 @@ const openSurveyModal = (post: Post) => {
 
             <!-- Status Indeks -->
             <th class="px-3 py-3 font-semibold text-slate-800 dark:text-slate-200 text-center" :class="viewMode === 'columns' ? 'w-24' : 'w-24'">
-              Status Indeks
+              Indeks
             </th>
 
             <!-- Tanggal -->
@@ -407,7 +406,7 @@ const openSurveyModal = (post: Post) => {
                       <!-- Status Pill if not Published -->
                       <span 
                         v-if="post.status !== 'Published'" 
-                        class="inline-flex items-center text-[10px] font-semibold px-2 py-0.5 rounded-full shrink-0"
+                        class="inline-flex items-center text-xs font-semibold px-2 py-0.5 rounded-full shrink-0"
                         :class="post.status === 'Scheduled' 
                           ? 'bg-purple-50 dark:bg-purple-950/40 text-purple-700 dark:text-purple-300 border border-purple-200 dark:border-purple-800/60' 
                           : 'bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-300 border border-amber-200 dark:border-amber-800/60'"
@@ -417,14 +416,14 @@ const openSurveyModal = (post: Post) => {
                     </div>
 
                     <!-- Quick Focus Keyword Pill (jika ada) -->
-                    <div v-if="post.focusKeyword && viewMode !== 'columns'" class="flex items-center gap-1.5 text-[11px]">
-                      <span class="inline-flex items-center gap-1 text-[10px] font-medium px-2 py-0.5 bg-blue-50 dark:bg-blue-950/40 text-blue-700 dark:text-blue-300 rounded-md border border-blue-200/80 dark:border-blue-800/60">
+                    <div v-if="post.focusKeyword && viewMode !== 'columns'" class="flex items-center gap-1.5 text-xs">
+                      <span class="inline-flex items-center gap-1 text-xs font-medium px-2 py-0.5 bg-blue-50 dark:bg-blue-950/40 text-blue-700 dark:text-blue-300 rounded-md border border-blue-200/80 dark:border-blue-800/60">
                         🎯 {{ post.focusKeyword }}
                       </span>
                     </div>
 
                     <!-- Quick Row Actions -->
-                    <div class="flex items-center flex-wrap gap-x-2 gap-y-1 text-[11px] text-slate-400 pt-0.5">
+                    <div class="flex items-center flex-wrap gap-x-2 gap-y-1 text-xs text-slate-400 pt-0.5">
                       <button 
                         @click="handleEdit(post)"
                         class="text-[#2271b1] hover:underline font-medium cursor-pointer"
@@ -465,7 +464,7 @@ const openSurveyModal = (post: Post) => {
                           title="Atur ulang tanggal dan jam tayang"
                         >
                           <Clock class="w-3 h-3" />
-                          <span>Atur Ulang Jadwal</span>
+                          <span>Ubah Jadwal</span>
                         </button>
                         <span>|</span>
                         <button 
@@ -474,7 +473,7 @@ const openSurveyModal = (post: Post) => {
                           title="Batalkan jadwal dan kembalikan ke draf"
                         >
                           <CalendarX class="w-3 h-3" />
-                          <span>Batalkan Jadwal</span>
+                          <span>Batalkan</span>
                         </button>
                         <span>|</span>
                         <button 
@@ -483,7 +482,7 @@ const openSurveyModal = (post: Post) => {
                           title="Terbitkan sekarang ke website tanpa menunggu"
                         >
                           <Send class="w-3 h-3" />
-                          <span>Tayang Sekarang</span>
+                          <span>Tayangkan</span>
                         </button>
                       </template>
 
@@ -496,7 +495,7 @@ const openSurveyModal = (post: Post) => {
                           title="Terbitkan draf ini sekarang juga ke website"
                         >
                           <Send class="w-3 h-3" />
-                          <span>Terbitkan Sekarang</span>
+                          <span>Terbitkan</span>
                         </button>
                         <span>|</span>
                         <button 
@@ -532,16 +531,16 @@ const openSurveyModal = (post: Post) => {
                   <span 
                     v-for="cat in post.categories" 
                     :key="cat"
-                    class="inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200/60 dark:border-slate-700"
+                    class="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200/60 dark:border-slate-700"
                   >
                     {{ cat }}
                   </span>
                 </div>
-                <span v-else class="text-slate-400 italic text-[11px]">—</span>
+                <span v-else class="text-slate-400 italic text-xs">—</span>
               </td>
 
               <!-- Penulis -->
-              <td class="px-3 py-3 align-top text-slate-600 text-[11px] dark:text-slate-300" :class="viewMode === 'columns' ? 'whitespace-nowrap' : 'w-28'">
+              <td class="px-3 py-3 align-top text-slate-600 text-xs dark:text-slate-300" :class="viewMode === 'columns' ? 'whitespace-nowrap' : 'w-28'">
                 <span class="font-medium text-slate-700 dark:text-slate-300 block truncate" :title="post.author">
                   {{ post.author }}
                 </span>
@@ -590,7 +589,7 @@ const openSurveyModal = (post: Post) => {
                   <div class="relative group/seo inline-block">
                     <ScoreBadge :score="post.seoScore" type="seo" size="sm" class="cursor-pointer" />
                     <!-- Floating SEO Tooltip -->
-                    <div class="hidden group-hover/seo:block absolute z-30 bottom-full left-1/2 -translate-x-1/2 mb-2 w-64 p-2.5 bg-slate-900/95 text-white text-[11px] rounded-lg shadow-xl backdrop-blur-xs text-left pointer-events-none transition-all">
+                    <div class="hidden group-hover/seo:block absolute z-30 bottom-full left-1/2 -translate-x-1/2 mb-2 w-64 p-2.5 bg-slate-900/95 text-white text-xs rounded-lg shadow-xl backdrop-blur-xs text-left pointer-events-none transition-all">
                       <div class="font-semibold text-emerald-400 mb-1 flex items-center justify-between border-b border-slate-800 pb-1">
                         <span>Skor SEO</span>
                         <span>{{ post.seoScore !== null && post.seoScore !== undefined ? post.seoScore : 'N/A' }}/100</span>
@@ -613,7 +612,7 @@ const openSurveyModal = (post: Post) => {
                   <div class="relative group/read inline-block">
                     <ScoreBadge :score="post.readabilityScore" type="readability" size="sm" class="cursor-pointer" />
                     <!-- Readability Tooltip -->
-                    <div class="hidden group-hover/read:block absolute z-30 bottom-full left-1/2 -translate-x-1/2 mb-2 w-48 p-2 bg-slate-900/95 text-white text-[11px] rounded-lg shadow-xl text-center pointer-events-none">
+                    <div class="hidden group-hover/read:block absolute z-30 bottom-full left-1/2 -translate-x-1/2 mb-2 w-48 p-2 bg-slate-900/95 text-white text-xs rounded-lg shadow-xl text-center pointer-events-none">
                       <span class="text-slate-300">Keterbacaan: </span>
                       <span class="font-semibold text-white">{{ post.readabilityScore || 0 }}/100</span>
                       <div class="absolute top-full left-1/2 -translate-x-1/2 border-4 border-transparent border-t-slate-900/95"></div>
@@ -630,7 +629,7 @@ const openSurveyModal = (post: Post) => {
               <!-- Kolom Tambahan Khusus Mode Kolom Lengkap Sebelumnya -->
               <template v-if="viewMode === 'columns'">
                 <!-- Kata Kunci (Focus) -->
-                <td class="px-3 py-3 align-top text-slate-700 text-[11px] dark:text-slate-300">
+                <td class="px-3 py-3 align-top text-slate-700 text-xs dark:text-slate-300">
                   <span v-if="post.focusKeyword" class="font-medium text-blue-700 dark:text-blue-300 bg-blue-50 dark:bg-blue-950/40 px-2 py-0.5 rounded border border-blue-200 dark:border-blue-800/60">
                     {{ post.focusKeyword }}
                   </span>
@@ -638,14 +637,14 @@ const openSurveyModal = (post: Post) => {
                 </td>
 
                 <!-- SEO Title -->
-                <td class="px-3 py-3 align-top text-slate-700 dark:text-slate-200 text-[11px] leading-relaxed max-w-xs">
+                <td class="px-3 py-3 align-top text-slate-700 dark:text-slate-200 text-xs leading-relaxed max-w-xs">
                   <span class="line-clamp-2 font-medium" :title="post.seoTitle">
                     {{ post.seoTitle || post.title }}
                   </span>
                 </td>
 
                 <!-- Meta Description -->
-                <td class="px-3 py-3 align-top text-slate-500 dark:text-slate-400 text-[11px] leading-relaxed max-w-xs">
+                <td class="px-3 py-3 align-top text-slate-500 dark:text-slate-400 text-xs leading-relaxed max-w-xs">
                   <span class="line-clamp-2" :title="post.metaDescription">
                     {{ post.metaDescription || '—' }}
                   </span>
@@ -657,7 +656,7 @@ const openSurveyModal = (post: Post) => {
                     <span 
                       v-for="t in post.tags" 
                       :key="t"
-                      class="inline-block px-1.5 py-0.5 bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300 rounded text-[10px] border border-slate-200 dark:border-slate-700"
+                      class="inline-block px-1.5 py-0.5 bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300 rounded text-xs border border-slate-200 dark:border-slate-700"
                     >
                       #{{ t }}
                     </span>
@@ -669,7 +668,7 @@ const openSurveyModal = (post: Post) => {
               <!-- Status Indeks -->
               <td class="px-3 py-3 align-top text-center whitespace-nowrap" :class="viewMode === 'columns' ? 'w-24' : 'w-24'">
                 <span 
-                  class="px-2.5 py-0.5 rounded-full text-[10px] font-semibold inline-block"
+                  class="px-2.5 py-0.5 rounded-full text-xs font-semibold inline-block"
                   :class="post.indexStatus === 'Indexed' 
                     ? 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/60' 
                     : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 border border-slate-200 dark:border-slate-700'"
@@ -679,9 +678,9 @@ const openSurveyModal = (post: Post) => {
               </td>
 
               <!-- Tanggal Publikasi -->
-              <td class="px-3 py-3 align-top text-slate-600 text-[11px] whitespace-nowrap dark:text-slate-300" :class="viewMode === 'columns' ? 'min-w-[120px]' : 'w-24'">
+              <td class="px-3 py-3 align-top text-slate-600 text-xs whitespace-nowrap dark:text-slate-300" :class="viewMode === 'columns' ? 'min-w-[120px]' : 'w-24'">
                 <div class="font-medium text-slate-800 dark:text-slate-200">{{ formatDate(post.date) }}</div>
-                <div class="text-[10px]">
+                <div class="text-xs">
                   <span v-if="post.status === 'Scheduled'" class="text-purple-600 dark:text-purple-400 font-semibold">Terjadwal</span>
                   <span v-else-if="post.status === 'Published'" class="text-slate-400">Terbit</span>
                   <span v-else-if="post.status === 'Draft'" class="text-amber-600 dark:text-amber-400 font-medium">Draf</span>
@@ -691,7 +690,7 @@ const openSurveyModal = (post: Post) => {
                 <div v-if="post.status === 'Scheduled'" class="mt-1 flex items-center gap-1">
                   <button
                     @click="openRescheduleModal(post)"
-                    class="px-1.5 py-0.5 text-[10px] bg-purple-50 dark:bg-purple-950/40 text-purple-700 dark:text-purple-300 border border-purple-200 dark:border-purple-800 rounded hover:bg-purple-100 dark:hover:bg-purple-900/40 flex items-center gap-1 cursor-pointer transition-colors"
+                    class="px-1.5 py-0.5 text-xs bg-purple-50 dark:bg-purple-950/40 text-purple-700 dark:text-purple-300 border border-purple-200 dark:border-purple-800 rounded hover:bg-purple-100 dark:hover:bg-purple-900/40 flex items-center gap-1 cursor-pointer transition-colors"
                     title="Ubah jam atau tanggal publikasi"
                   >
                     <Clock class="w-2.5 h-2.5" />
@@ -702,7 +701,7 @@ const openSurveyModal = (post: Post) => {
                 <div v-if="post.status === 'Draft'" class="mt-1 flex items-center gap-1">
                   <button
                     @click="handlePublishNowDirect(post)"
-                    class="px-1.5 py-0.5 text-[10px] bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 rounded hover:bg-emerald-100 dark:hover:bg-emerald-900/40 flex items-center gap-1 cursor-pointer transition-colors font-medium"
+                    class="px-1.5 py-0.5 text-xs bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 rounded hover:bg-emerald-100 dark:hover:bg-emerald-900/40 flex items-center gap-1 cursor-pointer transition-colors font-medium"
                     title="Terbitkan artikel ini sekarang ke website"
                   >
                     <Send class="w-2.5 h-2.5" />
@@ -718,25 +717,25 @@ const openSurveyModal = (post: Post) => {
                 <div class="bg-white dark:bg-slate-800 rounded-lg border border-slate-200 dark:border-slate-700 p-3 shadow-2xs grid grid-cols-1 md:grid-cols-12 gap-3 text-xs">
                   <!-- Left: Google Search Snippet Preview (7 cols) -->
                   <div class="md:col-span-7 space-y-1">
-                    <div class="text-[10px] font-semibold uppercase tracking-wider text-slate-400 flex items-center gap-1.5">
+                    <div class="text-xs font-semibold uppercase tracking-wider text-slate-400 flex items-center gap-1.5">
                       <Sparkles class="w-3 h-3 text-blue-500" />
-                      <span>Pratinjau Google Search</span>
+                      <span>Pratinjau Google</span>
                     </div>
-                    <div class="text-[11px] text-emerald-700 dark:text-emerald-400 font-mono truncate">
+                    <div class="text-xs text-emerald-700 dark:text-emerald-400 font-mono truncate">
                       kencanaindonesia.co.id &rsaquo; berita &rsaquo; {{ post.slug }}
                     </div>
                     <div class="text-xs font-semibold text-blue-700 dark:text-blue-400 leading-snug line-clamp-1">
                       {{ post.seoTitle || post.title }}
                     </div>
-                    <div class="text-[11px] text-slate-600 dark:text-slate-300 leading-relaxed line-clamp-2">
-                      {{ post.metaDescription || 'Belum ada meta description. Mesin pencari akan otomatis mengambil kutipan awal dari isi konten artikel.' }}
+                    <div class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed line-clamp-2">
+                      {{ post.metaDescription || 'Belum ada meta description.' }}
                     </div>
                   </div>
 
                   <!-- Right: Parameters & Tags (5 cols) -->
-                  <div class="md:col-span-5 md:border-l md:border-slate-100 dark:md:border-slate-700 md:pl-3 space-y-1.5 text-[11px]">
+                  <div class="md:col-span-5 md:border-l md:border-slate-100 dark:md:border-slate-700 md:pl-3 space-y-1.5 text-xs">
                     <div class="flex items-center justify-between">
-                      <span class="text-slate-500 dark:text-slate-400">Kata Kunci Utama:</span>
+                      <span class="text-slate-500 dark:text-slate-400">Kata Kunci:</span>
                       <span v-if="post.focusKeyword" class="font-semibold text-blue-700 bg-blue-50 px-2 py-0.5 rounded border border-blue-200 dark:bg-blue-950/40 dark:border-blue-900/60 dark:text-blue-300">
                         🎯 {{ post.focusKeyword }}
                       </span>
@@ -751,7 +750,7 @@ const openSurveyModal = (post: Post) => {
                     <div class="flex items-start justify-between gap-2">
                       <span class="text-slate-500 shrink-0 dark:text-slate-400">Tags:</span>
                       <div v-if="post.tags && post.tags.length" class="flex flex-wrap gap-1 justify-end">
-                        <span v-for="t in post.tags" :key="t" class="px-1.5 py-0.5 bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 rounded text-[10px]">
+                        <span v-for="t in post.tags" :key="t" class="px-1.5 py-0.5 bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 rounded text-xs">
                           #{{ t }}
                         </span>
                       </div>
@@ -786,7 +785,7 @@ const openSurveyModal = (post: Post) => {
     <div class="px-4 py-3 bg-slate-50/80 dark:bg-slate-800/60 border-t border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-slate-600 dark:text-slate-300 select-none">
       <!-- Total items count -->
       <div>
-        <span>Total <strong>{{ postStore.filteredPosts.length }}</strong> artikel ditemukan</span>
+        <span><strong>{{ postStore.filteredPosts.length }}</strong> artikel</span>
       </div>
 
       <!-- Pagination Buttons -->

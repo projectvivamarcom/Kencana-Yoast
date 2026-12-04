@@ -40,7 +40,7 @@ onMounted(async () => {
           class="wp-btn-primary text-xs py-1.5 px-3 flex items-center space-x-1.5 shadow-xs"
         >
           <Plus class="w-3.5 h-3.5" />
-          <span>Add New Post</span>
+          <span>Tulis Artikel</span>
         </router-link>
       </template>
 
@@ -65,7 +65,7 @@ onMounted(async () => {
         <FileText class="w-3.5 h-3.5" />
         <span>Semua Artikel</span>
         <span
-          class="px-1.5 py-0.5 rounded-full text-[10px]"
+          class="px-1.5 py-0.5 rounded-full text-xs"
           :class="activeTab === 'articles' ? 'bg-white/20 text-white' : 'bg-slate-100 dark:bg-slate-800 text-slate-500'"
         >
           {{ postStore.posts.length }}
@@ -81,9 +81,9 @@ onMounted(async () => {
           : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-rose-50/40 dark:hover:bg-slate-800'"
       >
         <ClipboardList class="w-3.5 h-3.5" />
-        <span>Hasil Kuisioner Pembaca</span>
+        <span>Kuisioner Pembaca</span>
         <span
-          class="px-1.5 py-0.5 rounded-full text-[10px]"
+          class="px-1.5 py-0.5 rounded-full text-xs"
           :class="activeTab === 'surveys' ? 'bg-white/20 text-white' : 'bg-rose-50 dark:bg-rose-950/40 text-[#E3000F] border border-rose-200/80 dark:border-rose-800/60'"
         >
           {{ totalSurveyResponses }}

@@ -75,15 +75,12 @@ async function handleSubmit() {
     <div class="corp-modal-panel w-full max-w-lg max-h-[92vh] overflow-y-auto p-5">
       <div class="flex items-start justify-between pb-3.5 border-b border-[#E0E5EB] dark:border-slate-800 mb-4">
         <div>
-          <span class="text-[11px] font-semibold uppercase tracking-wider text-[#203B5B] dark:text-slate-300">
-            Tahap 3: Khusus Sales (H+90)
+          <span class="text-xs font-semibold uppercase tracking-wider text-[#203B5B] dark:text-slate-300" v-tooltip.top="'Diisi H+90 sejak tanggal event, diverifikasi Marketing'">
+            Tahap 3: Sales (H+90)
           </span>
           <h2 class="text-base font-semibold text-[#263445] dark:text-white mt-0.5">
             Pembaruan Omzet H+90
           </h2>
-          <p class="text-xs text-[#64748B] mt-0.5">
-            Diisi setelah 90 hari sejak tanggal event. Marketing akan memverifikasi angka final.
-          </p>
           <div class="mt-2 inline-flex items-center gap-1.5 px-2.5 py-1 bg-[#F3F5F7] dark:bg-slate-800 border border-[#E0E5EB] dark:border-slate-700 rounded text-xs font-mono">
             <span class="font-semibold text-[#203B5B] dark:text-slate-200">{{ event.code }}</span>
             <span class="text-[#64748B]">&bull;</span>
@@ -100,46 +97,41 @@ async function handleSubmit() {
         <span>{{ errorMessage }}</span>
       </div>
 
-      <div class="p-3 bg-[#F3F5F7] dark:bg-slate-800/60 border border-[#E0E5EB] dark:border-slate-700 rounded-md mb-4 text-xs text-[#263445] dark:text-slate-200">
-        <p class="font-semibold mb-0.5">Standar Evaluasi Event Sales:</p>
-        <p class="text-[#64748B]">Ambang batas layak: Rasio Omzet terhadap Biaya Proposal minimal <strong class="text-[#203B5B] dark:text-white">10.0x</strong>.</p>
+      <div class="p-3 bg-[#F3F5F7] dark:bg-slate-800/60 border border-[#E0E5EB] dark:border-slate-700 rounded-md mb-4 text-xs text-[#64748B] dark:text-slate-300">
+        Ambang layak: Rasio Omzet / Biaya Proposal min. <strong class="text-[#203B5B] dark:text-white">10.0x</strong>
       </div>
 
       <form @submit.prevent="handleSubmit" class="space-y-4 text-xs">
         <div>
-          <label class="block font-semibold text-[#263445] dark:text-slate-300 mb-1">
+          <label class="block font-semibold text-[#263445] dark:text-slate-300 mb-1" v-tooltip.top="'Nilai invoice sampai H+90 tanpa Rp dan pemisah ribuan'">
             Omzet Aktual H+90 <span class="text-red-600">*</span>
           </label>
-          <input v-model="form.revenue" type="number" required min="0" placeholder="Nilai invoice sampai H+90 tanpa Rp" class="corp-input font-semibold text-slate-800 dark:text-slate-100" />
-          <span class="text-[11px] text-[#64748B] mt-1 block">
-            Masukkan nilai invoice tercatat sampai H+90 (tanpa Rp dan tanpa pemisah ribuan).
-          </span>
-          <span v-if="event.proposal_cost" class="text-[11px] text-[#203B5B] dark:text-slate-300 mt-0.5 block font-medium tabular-nums">
+          <input v-model="form.revenue" type="number" required min="0" placeholder="Contoh: 120000000" class="corp-input font-semibold text-slate-800 dark:text-slate-100" />
+          <span v-if="event.proposal_cost" class="text-xs text-[#203B5B] dark:text-slate-300 mt-1 block font-medium tabular-nums">
             Biaya proposal: {{ new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', maximumFractionDigits: 0 }).format(event.proposal_cost) }}
             (Target min 10x: {{ new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', maximumFractionDigits: 0 }).format(event.proposal_cost * 10) }})
           </span>
         </div>
 
         <div>
-          <label class="block font-semibold text-[#263445] dark:text-slate-300 mb-1">Catatan Omzet H+90 (Opsional)</label>
-          <textarea v-model="form.notes" rows="3" placeholder="Rincian nomor invoice, nota transaksi, atau catatan rekonsiliasi..." class="corp-input text-slate-800 dark:text-slate-100"></textarea>
+          <label class="block font-semibold text-[#263445] dark:text-slate-300 mb-1">Catatan (Opsional)</label>
+          <textarea v-model="form.notes" rows="3" placeholder="Nomor invoice, nota transaksi, atau catatan..." class="corp-input text-slate-800 dark:text-slate-100"></textarea>
         </div>
 
         <div class="p-3 bg-[#F3F5F7] dark:bg-slate-800/40 rounded-md border border-[#E0E5EB] dark:border-slate-700">
-          <label class="block font-semibold text-[#263445] dark:text-slate-300 mb-1">Upload Laporan SP/Invoice H+90</label>
-          <p class="text-[11px] text-[#64748B] mb-2">
-            Upload laporan Excel jika event menghasilkan SP/Invoice.
+          <label class="block font-semibold text-[#263445] dark:text-slate-300 mb-1">Laporan SP/Invoice H+90</label>
+          <p class="text-xs text-[#64748B] mb-2">
+            Format .xlsx/.xls/.csv (maks 10 MB).
             <a href="/assets/Template_Laporan_SP_Invoice_H90.xlsx" download class="text-[#203B5B] dark:text-slate-200 underline font-semibold">Unduh template</a>
           </p>
           <input type="file" accept=".xlsx,.xls,.csv" @change="handleInvoiceChange" class="w-full text-xs text-[#64748B] file:mr-2 file:py-1 file:px-2.5 file:rounded file:border file:border-[#E0E5EB] file:text-xs file:font-semibold file:bg-white file:text-[#263445] text-slate-800 dark:text-slate-100" />
-          <span class="text-[11px] text-[#64748B] mt-1 block">Maksimal 10 MB (.xlsx, .xls, .csv).</span>
         </div>
 
         <div class="flex items-center justify-end gap-2 pt-3 border-t border-[#E0E5EB] dark:border-slate-800">
           <button type="button" @click="emit('close')" class="corp-btn-secondary">Batal</button>
           <button type="submit" :disabled="submitting" class="corp-btn-primary">
             <RefreshCw v-if="submitting" class="w-3.5 h-3.5 animate-spin" />
-            <span>{{ submitting ? 'Menyimpan...' : 'Simpan Pembaruan Omzet H+90' }}</span>
+            <span>{{ submitting ? 'Menyimpan...' : 'Simpan Omzet H+90' }}</span>
           </button>
         </div>
       </form>

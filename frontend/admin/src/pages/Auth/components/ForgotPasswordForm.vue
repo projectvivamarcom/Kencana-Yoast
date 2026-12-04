@@ -90,22 +90,21 @@ function handleResend() {
           Tautan Terkirim
         </h3>
         <p class="text-xs sm:text-sm text-slate-600 leading-relaxed max-w-sm mx-auto">
-          Instruksi reset kata sandi telah dikirim ke <strong class="text-slate-900 font-semibold">{{ email }}</strong>. Silakan periksa kotak masuk atau spam email Anda.
+          Tautan reset dikirim ke <strong class="text-slate-900 font-semibold">{{ email }}</strong>. Periksa kotak masuk atau spam.
         </p>
       </div>
 
       <!-- Development Quick Link -->
       <div v-if="directResetUrl" class="p-3 bg-amber-50 border border-amber-200 rounded-lg text-left text-xs text-amber-800">
-        <div class="font-semibold flex items-center gap-1.5 mb-1 text-amber-900">
+        <div class="font-semibold flex items-center gap-1.5 mb-2 text-amber-900">
           <ExternalLink class="w-3.5 h-3.5" />
-          <span>Tautan Cepat (Mode Pengembangan):</span>
+          <span>Tautan Cepat (Dev)</span>
         </div>
-        <p class="text-[11px] text-amber-700 mb-2">Anda dapat langsung membuka form reset kata sandi melalui tautan di bawah:</p>
         <a 
           :href="directResetUrl"
           class="inline-flex items-center gap-1.5 text-xs font-semibold text-white bg-amber-600 hover:bg-amber-700 px-3 py-1.5 rounded-md transition-colors"
         >
-          <span>Buka Form Reset Kata Sandi</span>
+          <span>Buka Form Reset</span>
           <ArrowRight class="w-3.5 h-3.5" />
         </a>
       </div>
@@ -118,7 +117,7 @@ function handleResend() {
           class="w-full h-11 sm:h-12 bg-[#C8102E] hover:bg-[#C90510] text-white text-sm sm:text-base font-semibold rounded-lg flex items-center justify-center gap-2 transition-colors cursor-pointer"
         >
           <ArrowLeft class="w-4 h-4" />
-          <span>Kembali ke Halaman Login</span>
+          <span>Kembali ke Login</span>
         </button>
 
         <div class="text-xs sm:text-sm text-slate-500">
@@ -151,7 +150,7 @@ function handleResend() {
       <form @submit.prevent="handleSubmit" class="space-y-4 w-full min-w-0" novalidate>
         
         <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-2">
-          Masukkan alamat email yang terdaftar pada akun internal Anda. Kami akan mengirimkan tautan untuk mengatur ulang kata sandi.
+          Masukkan email terdaftar untuk menerima tautan reset kata sandi.
         </p>
 
         <!-- Email Field -->
@@ -199,7 +198,7 @@ function handleResend() {
             class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 transition-colors focus:outline-none cursor-pointer"
           >
             <ArrowLeft class="w-3.5 h-3.5 sm:w-4 sm:h-4" />
-            <span>Kembali ke Halaman Login</span>
+            <span>Kembali ke Login</span>
           </button>
         </div>
 

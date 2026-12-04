@@ -160,7 +160,7 @@ function formatCurrency(val: number | null | undefined) {
           class="flex items-center gap-1.5 px-3.5 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg font-semibold text-xs shadow-xs transition-colors disabled:opacity-50 cursor-pointer"
         >
           <Download class="w-4 h-4" />
-          <span>Export ke Excel (.xlsx)</span>
+          <span>Export Excel</span>
         </button>
       </template>
       <template #right>
@@ -169,7 +169,7 @@ function formatCurrency(val: number | null | undefined) {
           class="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-semibold text-slate-700 bg-white border border-slate-200 rounded-lg hover:bg-slate-50 shadow-xs cursor-pointer dark:bg-slate-900 dark:border-slate-700 dark:text-slate-300"
         >
           <RotateCcw class="w-3.5 h-3.5 text-slate-500" />
-          <span>Segarkan Data</span>
+          <span>Segarkan</span>
         </button>
       </template>
     </PageHeader>
@@ -178,12 +178,20 @@ function formatCurrency(val: number | null | undefined) {
     <div class="bg-white dark:bg-slate-900 p-4 rounded-lg border border-slate-200/90 dark:border-slate-800 shadow-xs space-y-4">
       <div>
         <div class="flex items-center justify-between mb-1.5">
-          <label class="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">Pilih Jenis Laporan</label>
+          <div class="flex items-center gap-1.5">
+            <label class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Jenis Laporan</label>
+            <i
+              v-if="activeReportMeta?.desc"
+              class="pi pi-info-circle text-slate-400 text-xs cursor-help"
+              v-tooltip.top="activeReportMeta.desc"
+            />
+          </div>
           <span
-            class="px-2 py-0.5 text-[10px] font-bold rounded uppercase"
+            class="px-2 py-0.5 text-xs font-bold rounded uppercase cursor-help"
             :class="reportPhase === 'P1' ? 'bg-slate-200 text-slate-700 dark:bg-slate-800 dark:text-slate-300' : 'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300'"
+            v-tooltip.top="reportPhase === 'P1' ? 'Laporan Fase P1 (bergantung modul PR / Hijacking / Evaluasi Growth).' : 'Laporan Fase P0 MVP aktif penuh.'"
           >
-            {{ reportPhase === 'P1' ? 'Fase P1 (Bertahap)' : 'Fase P0 (MVP Aktif)' }}
+            {{ reportPhase === 'P1' ? 'Fase P1' : 'Fase P0' }}
           </span>
         </div>
         <select
@@ -191,30 +199,29 @@ function formatCurrency(val: number | null | undefined) {
           @change="generateReport"
           class="w-full px-3.5 py-2 text-xs rounded-lg border border-slate-200 bg-slate-50 text-slate-900 font-semibold cursor-pointer dark:bg-slate-800/60 dark:border-slate-700 dark:text-white"
         >
-          <optgroup label="Laporan P0 MVP (Aktif Penuh)">
+          <optgroup label="Laporan P0 MVP">
             <option v-for="r in p0Reports" :key="r.id" :value="r.id">{{ r.name }}</option>
           </optgroup>
-          <optgroup label="Laporan P1 (Aktif Setelah Modul Sumber Rilis)">
+          <optgroup label="Laporan P1">
             <option v-for="r in p1Reports" :key="r.id" :value="r.id">{{ r.name }}</option>
           </optgroup>
         </select>
-        <p class="text-xs text-slate-500 mt-1.5 dark:text-slate-400">{{ activeReportMeta?.desc }}</p>
       </div>
 
       <!-- 5 Filters (BRD 5.5) -->
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-2 pt-3 border-t border-slate-100 dark:border-slate-800 text-xs">
         <select v-model="selectedYear" @change="generateReport" class="px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800">
-          <option :value="2024">Tahun 2024</option>
-          <option :value="2025">Tahun 2025</option>
-          <option :value="2026">Tahun 2026</option>
-          <option :value="2027">Tahun 2027</option>
+          <option :value="2024">2024</option>
+          <option :value="2025">2025</option>
+          <option :value="2026">2026</option>
+          <option :value="2027">2027</option>
         </select>
         <select v-model="selectedMonth" @change="generateReport" class="px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800">
-          <option :value="undefined">Semua Bulan (YTD)</option>
+          <option :value="undefined">Semua Bulan</option>
           <option v-for="m in monthOptions" :key="m.value" :value="m.value">{{ m.label }}</option>
         </select>
         <select v-model="selectedMediaType" @change="generateReport" class="px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800">
-          <option value="">Semua Jenis Media</option>
+          <option value="">Semua Media</option>
           <option value="ooh">OOH (Billboard &amp; Shop Sign)</option>
           <option value="pnt">PNT</option>
           <option value="tv">TV</option>
@@ -230,17 +237,8 @@ function formatCurrency(val: number | null | undefined) {
           <option v-for="b in branches" :key="b.id" :value="b.id">{{ b.name }} ({{ b.code }})</option>
         </select>
         <button @click="generateReport" class="px-3.5 py-1.5 font-semibold text-white bg-red-600 hover:bg-red-700 rounded-lg cursor-pointer">
-          Tampilkan Data
+          Tampilkan
         </button>
-      </div>
-    </div>
-
-    <!-- P1 Notice Banner when P1 Report Selected -->
-    <div v-if="reportPhase === 'P1'" class="p-3.5 rounded-lg bg-slate-100 dark:bg-slate-800/70 border border-slate-300 dark:border-slate-700 flex items-start gap-3 text-xs">
-      <Layers class="w-4 h-4 text-slate-600 dark:text-slate-300 shrink-0 mt-0.5" />
-      <div>
-        <p class="font-semibold">Laporan Fase P1 (Pratinjau / Modul Sumber Bertahap)</p>
-        <p class="text-slate-600 dark:text-slate-400 mt-0.5">Laporan ini bergantung pada modul P1 (PR Management / Hijacking / Evaluasi Growth) sesuai BRD v1.3 Bagian 2 &amp; 5.5.</p>
       </div>
     </div>
 
@@ -248,30 +246,25 @@ function formatCurrency(val: number | null | undefined) {
     <div v-if="selectedReport === 'spend-vs-sales' && reportMeta" class="space-y-3">
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 text-xs">
         <div class="p-3.5 bg-white dark:bg-slate-900 rounded-lg border border-slate-200 dark:border-slate-800">
-          <div class="text-slate-500 uppercase text-[10px] font-semibold">Actual Media Nasional</div>
+          <div class="text-slate-500 uppercase text-xs font-semibold">Actual Media</div>
           <div class="text-base font-bold mt-0.5">{{ formatCurrency(reportMeta.national?.actual_media_rp) }}</div>
         </div>
         <div class="p-3.5 bg-white dark:bg-slate-900 rounded-lg border border-slate-200 dark:border-slate-800">
-          <div class="text-slate-500 uppercase text-[10px] font-semibold">Total Tonase</div>
+          <div class="text-slate-500 uppercase text-xs font-semibold">Total Tonase</div>
           <div class="text-base font-bold mt-0.5">{{ reportMeta.national?.tonnage_ton ?? 0 }} ton</div>
         </div>
         <div class="p-3.5 bg-white dark:bg-slate-900 rounded-lg border border-slate-200 dark:border-slate-800">
-          <div class="text-slate-500 uppercase text-[10px] font-semibold">Total Nilai Penjualan</div>
+          <div class="text-slate-500 uppercase text-xs font-semibold">Nilai Penjualan</div>
           <div class="text-base font-bold text-emerald-600 mt-0.5">{{ formatCurrency(reportMeta.national?.sales_amount_rp) }}</div>
         </div>
         <div class="p-3.5 bg-white dark:bg-slate-900 rounded-lg border border-slate-200 dark:border-slate-800">
-          <div class="text-slate-500 uppercase text-[10px] font-semibold">Cost per Ton</div>
+          <div class="text-slate-500 uppercase text-xs font-semibold">Cost per Ton</div>
           <div class="text-base font-bold mt-0.5">{{ reportMeta.national?.cost_per_ton != null ? formatCurrency(reportMeta.national.cost_per_ton) : 'tidak dapat dihitung' }}</div>
         </div>
         <div class="p-3.5 bg-white dark:bg-slate-900 rounded-lg border border-slate-200 dark:border-slate-800">
-          <div class="text-slate-500 uppercase text-[10px] font-semibold">Media-to-Sales Ratio</div>
+          <div class="text-slate-500 uppercase text-xs font-semibold">Media-to-Sales</div>
           <div class="text-base font-bold text-blue-600 mt-0.5">{{ reportMeta.national?.media_to_sales_ratio_pct != null ? `${reportMeta.national.media_to_sales_ratio_pct}%` : 'tidak dapat dihitung' }}</div>
         </div>
-      </div>
-
-      <div v-if="reportMeta.disclaimer" class="p-3 rounded-lg bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800 text-xs text-amber-800 dark:text-amber-300 flex items-center gap-2">
-        <AlertCircle class="w-4 h-4 shrink-0" />
-        <span>{{ reportMeta.disclaimer }}</span>
       </div>
     </div>
 
@@ -282,22 +275,26 @@ function formatCurrency(val: number | null | undefined) {
           <div class="w-8 h-8 rounded-lg bg-red-50 dark:bg-red-950/40 text-red-600 flex items-center justify-center">
             <FileSpreadsheet class="w-4 h-4" />
           </div>
-          <div>
-            <h2 class="text-sm font-semibold text-slate-900 dark:text-white">Pratinjau Data Laporan</h2>
-            <p class="text-xs text-slate-500 dark:text-slate-400">Data terintegrasi sistem &amp; siap ekspor Excel</p>
+          <div class="flex items-center gap-2">
+            <h2 class="text-sm font-semibold text-slate-900 dark:text-white">Pratinjau Laporan</h2>
+            <i
+              v-if="reportMeta?.disclaimer"
+              class="pi pi-info-circle text-amber-500 text-xs cursor-help"
+              v-tooltip.top="reportMeta.disclaimer"
+            />
           </div>
         </div>
         <span class="text-xs font-semibold text-slate-500 bg-slate-50 px-2.5 py-1 rounded-lg border border-slate-200 dark:bg-slate-800 dark:border-slate-700">
-          {{ Array.isArray(rawData) ? `${rawData.length} Baris Data` : rawData ? 'Dataset Multi-Kategori' : 'Tidak ada data' }}
+          {{ Array.isArray(rawData) ? `${rawData.length} Baris` : rawData ? 'Multi-Kategori' : 'Kosong' }}
         </span>
       </div>
 
-      <div v-if="loading" class="p-8 text-center text-slate-400 text-xs">Menyiapkan dan mengolah data laporan...</div>
-      <div v-else-if="!rawData" class="p-8 text-center text-slate-400 text-xs">Pilih jenis laporan dan klik "Tampilkan Data" untuk memuat pratinjau.</div>
+      <div v-if="loading" class="p-8 text-center text-slate-400 text-xs">Memuat data laporan...</div>
+      <div v-else-if="!rawData" class="p-8 text-center text-slate-400 text-xs">Klik "Tampilkan" untuk memuat pratinjau.</div>
       <div v-else class="p-4">
         <div v-if="Array.isArray(rawData) && rawData.length > 0" class="overflow-x-auto max-h-[500px]">
           <table class="w-full text-left text-xs text-slate-700 dark:text-slate-300">
-            <thead class="bg-slate-50 dark:bg-slate-800/60 uppercase text-[11px] font-semibold text-slate-500 border-b border-slate-200 dark:border-slate-800 sticky top-0">
+            <thead class="bg-slate-50 dark:bg-slate-800/60 uppercase text-xs font-semibold text-slate-500 border-b border-slate-200 dark:border-slate-800 sticky top-0">
               <tr>
                 <th v-for="key in Object.keys(flattenObject(rawData[0])).slice(0, 9)" :key="key" class="px-3 py-2.5">
                   {{ key.replace(/_/g, ' ') }}
@@ -313,7 +310,7 @@ function formatCurrency(val: number | null | undefined) {
             </tbody>
           </table>
           <div v-if="rawData.length > 25" class="text-center py-2 text-xs text-slate-400 italic">
-            Menampilkan 25 baris pertama dari total {{ rawData.length }} baris. Gunakan Export Excel untuk seluruh data.
+            Menampilkan 25 dari {{ rawData.length }} baris. Export Excel untuk semua data.
           </div>
         </div>
 

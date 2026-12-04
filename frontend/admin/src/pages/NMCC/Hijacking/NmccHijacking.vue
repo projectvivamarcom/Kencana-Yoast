@@ -333,13 +333,19 @@ function formatRupiah(val: number) {
           class="flex items-center gap-1.5 px-3.5 py-1.5 bg-red-600 hover:bg-red-700 text-white rounded-lg font-semibold text-xs shadow-xs transition-colors cursor-pointer"
         >
           <Plus class="w-3.5 h-3.5" />
-          <span>Inisiasi Program Baru</span>
+          <span>Tambah Program</span>
         </button>
         <span v-else class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-amber-50 dark:bg-amber-950/30 text-amber-700 dark:text-amber-300 border border-amber-200 dark:border-amber-800 text-xs font-medium">
-          <Lock class="w-3.5 h-3.5" /> Mode Read-Only
+          <Lock class="w-3.5 h-3.5" /> Read-Only
         </span>
       </template>
       <template #right>
+        <span
+          class="px-2 py-1 text-xs font-bold rounded bg-slate-700 text-white cursor-help"
+          v-tooltip.top="'Fase P1: Modul Hijacking & Tactical Media Activation. Tidak tampil sebagai metrik aktif pada Dashboard P0 sampai fase P1 diaktifkan. Approval Direksi/Finance diunggah sebagai dokumen bukti.'"
+        >
+          FASE P1
+        </span>
         <button
           @click="fetchPrograms(currentPage)"
           class="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-semibold text-slate-700 bg-white border border-slate-200 rounded-lg hover:bg-slate-50 transition shadow-xs cursor-pointer dark:bg-slate-900 dark:hover:bg-slate-800 dark:border-slate-700/80 dark:text-slate-300"
@@ -349,16 +355,6 @@ function formatRupiah(val: number) {
         </button>
       </template>
     </PageHeader>
-
-    <!-- Banner Fase P1 -->
-    <div class="p-3.5 rounded-lg bg-slate-100 dark:bg-slate-800/70 border border-slate-300 dark:border-slate-700 flex items-start gap-3 text-xs">
-      <Layers class="w-4 h-4 text-slate-600 dark:text-slate-300 shrink-0 mt-0.5" />
-      <div>
-        <span class="px-1.5 py-0.5 text-[10px] font-bold rounded bg-slate-700 text-white mr-1.5">FASE P1</span>
-        <span class="font-semibold">Modul Hijacking &amp; Tactical Media Activation (Prioritas P1 sesuai BRD v1.3 Bagian 2).</span>
-        <span class="text-slate-600 dark:text-slate-400 ml-1">Tidak ditampilkan sebagai metrik aktif pada Dashboard P0 sampai fase P1 diaktifkan. Approval Direksi/Finance di luar sistem diunggah sebagai dokumen bukti.</span>
-      </div>
-    </div>
 
     <!-- SIGNATURE KPI METRIC CARDS (48x48) -->
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -371,7 +367,6 @@ function formatRupiah(val: number) {
           <h3 class="text-2xl font-semibold text-slate-900 dark:text-white tabular-nums tracking-tight">
             {{ hijackingStats.total }}
           </h3>
-          <p class="text-[11px] text-slate-500 mt-1 dark:text-slate-400">Lifecycle Program Taktis</p>
         </div>
       </div>
 
@@ -384,7 +379,6 @@ function formatRupiah(val: number) {
           <h3 class="text-2xl font-semibold text-emerald-600 dark:text-emerald-400 tabular-nums tracking-tight">
             {{ hijackingStats.live }}
           </h3>
-          <p class="text-[11px] text-emerald-600 mt-1 font-medium">Eksekusi Berjalan</p>
         </div>
       </div>
 
@@ -397,7 +391,6 @@ function formatRupiah(val: number) {
           <h3 class="text-2xl font-semibold text-amber-600 dark:text-amber-400 tabular-nums tracking-tight">
             {{ hijackingStats.waitingApproval }}
           </h3>
-          <p class="text-[11px] text-slate-500 mt-1 dark:text-slate-400">Proposal &amp; Persetujuan</p>
         </div>
       </div>
 
@@ -410,7 +403,6 @@ function formatRupiah(val: number) {
           <h3 class="text-2xl font-semibold text-slate-900 dark:text-white tabular-nums tracking-tight">
             {{ hijackingStats.evaluation }}
           </h3>
-          <p class="text-[11px] text-slate-500 mt-1 dark:text-slate-400">Dampak Terhadap Omzet</p>
         </div>
       </div>
     </div>
@@ -440,25 +432,24 @@ function formatRupiah(val: number) {
             v-model="search"
             @keyup.enter="fetchPrograms(1)"
             type="text"
-            placeholder="Cari momentum, konsep kreatif, target audiens..."
+            placeholder="Cari momentum, konsep, audiens..."
             class="w-full pl-9 pr-3.5 py-2 text-xs rounded-lg border border-slate-200 bg-slate-50/50 text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-1 focus:ring-red-600 transition dark:bg-slate-800/60 dark:border-slate-700 dark:text-slate-100 dark:placeholder-slate-500"
           />
         </div>
         <div class="flex items-center gap-2">
           <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 bg-slate-50 px-2.5 py-1 rounded-lg border border-slate-200 dark:bg-slate-800/60 dark:border-slate-700/80 dark:text-slate-300">
             <span class="w-2 h-2 rounded-full bg-red-600 animate-pulse"></span>
-            Respon Cepat Aktif
+            Respon Cepat
           </span>
         </div>
       </div>
       <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-slate-100 dark:border-slate-800">
-        <span class="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">FILTER:</span>
         <select
           v-model="selectedStatus"
           @change="fetchPrograms(1)"
           class="px-3 py-1.5 text-xs rounded-lg border border-slate-200 bg-slate-50 text-slate-800 font-medium cursor-pointer focus:outline-none focus:ring-1 focus:ring-red-600 dark:bg-slate-800/60 dark:border-slate-700 dark:text-slate-100"
         >
-          <option value="all">Semua Tahapan Lifecycle</option>
+          <option value="all">Semua Tahapan</option>
           <option v-for="st in stages" :key="st.key" :value="st.key">{{ st.label }}</option>
         </select>
         <button
@@ -557,7 +548,7 @@ function formatRupiah(val: number) {
       <div class="bg-white dark:bg-slate-900 rounded-lg max-w-2xl w-full p-5 space-y-4 my-8 border border-slate-200 dark:border-slate-800 shadow-xl max-h-[90vh] overflow-y-auto">
         <div class="flex justify-between items-center border-b pb-3 border-slate-200 dark:border-slate-800">
           <h2 class="text-sm font-semibold text-slate-900 dark:text-white uppercase tracking-wider">
-            {{ isEditing ? 'Edit Program Hijacking Taktikal' : 'Inisiasi Program Hijacking Baru' }}
+            {{ isEditing ? 'Edit Program Hijacking' : 'Tambah Program Hijacking' }}
           </h2>
           <button @click="showFormModal = false" class="text-slate-400 hover:text-slate-600 dark:hover:text-white">
             <X class="w-4 h-4" />
@@ -582,17 +573,17 @@ function formatRupiah(val: number) {
           </div>
 
           <div>
-            <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Konsep Kreatif & Strategi Aktivasi *</label>
-            <textarea v-model="formData.creative_concept" required rows="3" placeholder="Jelaskan hook kreatif, format pesan, dan mekanisme aktivasi..." class="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white text-xs"></textarea>
+            <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Konsep Kreatif *</label>
+            <textarea v-model="formData.creative_concept" required rows="3" placeholder="Hook kreatif, format pesan, mekanisme..." class="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white text-xs"></textarea>
           </div>
 
           <div class="grid grid-cols-2 gap-3.5">
             <div>
-              <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Kanal Media Digunakan</label>
+              <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Kanal Media</label>
               <input v-model="formData.channels" type="text" placeholder="Sosmed, Billboard Taktis, Radio" class="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white" />
             </div>
             <div>
-              <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Tujuan / KPI Utama</label>
+              <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Tujuan / KPI</label>
               <input v-model="formData.goal" type="text" placeholder="Brand awareness, virality 1M reach" class="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white" />
             </div>
             <div>
@@ -601,7 +592,7 @@ function formatRupiah(val: number) {
             </div>
             <div>
               <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Anggaran Disetujui (Rp)</label>
-              <input v-model.number="formData.approved_budget" type="number" placeholder="Kosongkan jika belum disetujui" class="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white tabular-nums font-semibold" />
+              <input v-model.number="formData.approved_budget" type="number" placeholder="Kosong jika belum disetujui" class="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white tabular-nums font-semibold" />
             </div>
             <div>
               <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Tanggal Mulai</label>
@@ -631,7 +622,7 @@ function formatRupiah(val: number) {
         <div class="flex justify-between items-center border-b pb-3 border-slate-200 dark:border-slate-800">
           <h2 class="text-sm font-semibold text-slate-900 dark:text-white flex items-center gap-2 uppercase tracking-wider">
             <Zap class="w-4 h-4 text-[#C8102E]" />
-            <span>Transisi Status &amp; Approval Program</span>
+            <span>Update Tahap Program</span>
           </h2>
           <button @click="showStatusModal = false" class="text-slate-400 hover:text-slate-600 dark:hover:text-white">
             <X class="w-4 h-4" />
@@ -645,7 +636,7 @@ function formatRupiah(val: number) {
           </div>
 
           <div>
-            <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Pilih Tahapan Baru *</label>
+            <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Tahapan Baru *</label>
             <select v-model="newStatus" required class="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white">
               <option v-for="st in stages" :key="st.key" :value="st.key">{{ st.label }}</option>
             </select>
@@ -654,29 +645,30 @@ function formatRupiah(val: number) {
           <div v-if="newStatus === 'approval' || newStatus === 'execution'" class="space-y-3 p-3 bg-red-50/50 dark:bg-red-950/20 border border-red-200 dark:border-red-900/40 rounded-lg">
             <div class="flex items-center gap-1.5 text-xs font-semibold text-[#C8102E]">
               <Zap class="w-4 h-4" />
-              Persetujuan Eksternal Direksi / Finance
+              <span>Persetujuan Direksi / Finance</span>
+              <i
+                class="pi pi-info-circle text-slate-400 text-xs cursor-help"
+                v-tooltip.top="'Persetujuan Direksi & Finance dilakukan via nota dinas/memo fisik dan diunggah sebagai bukti.'"
+              />
             </div>
-            <p class="text-[11px] text-slate-600 dark:text-slate-400 leading-relaxed">
-              Persetujuan Direksi &amp; Finance dilakukan melalui nota dinas/memo fisik dan diunggah sebagai dokumen bukti sah.
-            </p>
 
             <div>
-              <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Anggaran Disetujui (Approved Budget Rp)</label>
+              <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Approved Budget (Rp)</label>
               <input v-model.number="approvalBudget" type="number" placeholder="Masukkan pagu approved" class="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white tabular-nums font-semibold" />
             </div>
 
             <div>
-              <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Nama Pejabat Penyetujui (Direksi / Finance)</label>
-              <input v-model="approvedByName" type="text" placeholder="Contoh: Bpk. Hendra (Direktur Operasional)" class="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white" />
+              <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Penyetujui (Direksi / Finance)</label>
+              <input v-model="approvedByName" type="text" placeholder="Cth: Bpk. Hendra (Direktur Operasional)" class="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white" />
             </div>
 
             <div>
-              <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Tanggal Persetujuan Memo</label>
+              <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Tanggal Persetujuan</label>
               <input v-model="approvalDate" type="date" class="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white" />
             </div>
 
             <div>
-              <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Upload Bukti Scan Memo Direksi/Finance (PDF / Gambar)</label>
+              <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Scan Memo Direksi/Finance</label>
               <input type="file" @change="onApprovalFileSelected" class="w-full text-xs text-slate-500 file:mr-3 file:py-1.5 file:px-3 file:rounded-md file:border-0 file:text-xs file:font-medium file:bg-white dark:file:bg-slate-800 file:text-slate-700 dark:file:text-slate-300 hover:file:bg-slate-100 dark:text-slate-400" />
             </div>
           </div>
@@ -704,7 +696,7 @@ function formatRupiah(val: number) {
         <div class="flex justify-between items-center border-b pb-3 border-slate-200 dark:border-slate-800">
           <h2 class="text-sm font-semibold text-slate-900 dark:text-white flex items-center gap-2 uppercase tracking-wider">
             <Upload class="w-4 h-4 text-emerald-600" />
-            <span>Upload Berkas / Dokumentasi Taktikal</span>
+            <span>Upload Berkas</span>
           </h2>
           <button @click="showDocModal = false" class="text-slate-400 hover:text-slate-600 dark:hover:text-white">
             <X class="w-4 h-4" />

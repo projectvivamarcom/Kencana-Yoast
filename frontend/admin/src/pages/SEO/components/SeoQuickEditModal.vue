@@ -63,8 +63,8 @@ function scoreBadge(score: number | null) {
       <!-- Header -->
       <div class="flex items-center justify-between px-5 py-4 border-b border-[#e2e8f0] dark:border-slate-800 bg-[#f8fafc] dark:bg-slate-800/60">
         <div>
-          <h2 class="text-sm font-semibold text-[#1e293b] dark:text-slate-100">Edit SEO — Quick Edit</h2>
-          <p class="text-[11px] text-[#64748b] dark:text-slate-400 mt-0.5 truncate max-w-80">{{ article.title }}</p>
+          <h2 class="text-sm font-semibold text-[#1e293b] dark:text-slate-100">Edit SEO</h2>
+          <p class="text-xs text-[#64748b] dark:text-slate-400 mt-0.5 truncate max-w-80">{{ article.title }}</p>
         </div>
         <button type="button" @click="emit('close')" class="p-2 rounded-lg hover:bg-gray-200 dark:hover:bg-slate-700 text-gray-500 dark:text-slate-400 cursor-pointer transition-colors">
           <X class="w-4 h-4" />
@@ -84,11 +84,11 @@ function scoreBadge(score: number | null) {
         <div class="ml-auto">
           <router-link
             :to="`/posts/edit/${article.id}`"
-            class="text-[11px] text-[#2271b1] dark:text-blue-400 hover:underline flex items-center gap-1 cursor-pointer font-medium"
+            class="text-xs text-[#2271b1] dark:text-blue-400 hover:underline flex items-center gap-1 cursor-pointer font-medium"
             title="Buka artikel ini di editor lengkap"
           >
             <ExternalLink class="w-3 h-3" />
-            Buka Editor Penuh
+            Editor Penuh
           </router-link>
         </div>
       </div>
@@ -99,11 +99,14 @@ function scoreBadge(score: number | null) {
         <!-- ====== SECTION: SEO Title ====== -->
         <div class="space-y-2">
           <div class="flex items-center justify-between">
-            <label class="font-semibold text-[#1e293b] dark:text-slate-200 flex items-center gap-1.5">
+            <label
+              class="font-semibold text-[#1e293b] dark:text-slate-200 flex items-center gap-1.5"
+              v-tooltip.top="'Optimal 40–65 karakter. Tampil di tab browser & hasil pencarian Google.'"
+            >
               <span class="w-1.5 h-4 bg-[#2271b1] rounded inline-block"></span>
               SEO Title
             </label>
-            <span class="font-mono text-[11px]" :class="titleColor">
+            <span class="font-mono text-xs" :class="titleColor">
               {{ seoTitleLen }}/65
               <CheckCircle2 v-if="seoTitleLen >= 40 && seoTitleLen <= 65" class="inline w-3 h-3 ml-0.5 text-emerald-500" />
               <AlertTriangle v-else-if="seoTitleLen > 0" class="inline w-3 h-3 ml-0.5 text-amber-500" />
@@ -121,20 +124,22 @@ function scoreBadge(score: number | null) {
             type="text"
             :value="article.seo_title || ''"
             @input="update('seo_title', ($event.target as HTMLInputElement).value)"
-            placeholder="Judul halaman untuk Google (40–65 karakter optimal)"
+            placeholder="Judul SEO (40–65 karakter)"
             class="w-full px-3 py-2.5 border border-[#cbd5e1] dark:border-slate-700 rounded-lg bg-white dark:bg-slate-800 text-[#1e293b] dark:text-slate-100 outline-none focus:border-[#2271b1] dark:focus:border-blue-500 focus:ring-1 focus:ring-[#2271b1]/20"
           />
-          <p class="text-[11px] text-[#64748b] dark:text-slate-400">Optimal: 40–65 karakter. Muncul di tab browser & hasil pencarian Google.</p>
         </div>
 
         <!-- ====== SECTION: Meta Description ====== -->
         <div class="space-y-2">
           <div class="flex items-center justify-between">
-            <label class="font-semibold text-[#1e293b] dark:text-slate-200 flex items-center gap-1.5">
+            <label
+              class="font-semibold text-[#1e293b] dark:text-slate-200 flex items-center gap-1.5"
+              v-tooltip.top="'Optimal 110–160 karakter. Tulis jelas dan sertakan kata kunci.'"
+            >
               <span class="w-1.5 h-4 bg-violet-500 rounded inline-block"></span>
               Meta Description
             </label>
-            <span class="font-mono text-[11px]" :class="metaColor">
+            <span class="font-mono text-xs" :class="metaColor">
               {{ metaLen }}/160
               <CheckCircle2 v-if="metaLen >= 110 && metaLen <= 160" class="inline w-3 h-3 ml-0.5 text-emerald-500" />
               <AlertTriangle v-else-if="metaLen > 0" class="inline w-3 h-3 ml-0.5 text-amber-500" />
@@ -151,15 +156,17 @@ function scoreBadge(score: number | null) {
             :value="article.meta_description || ''"
             @input="update('meta_description', ($event.target as HTMLTextAreaElement).value)"
             rows="3"
-            placeholder="Deskripsi yang muncul di hasil pencarian Google (110–160 karakter optimal)"
+            placeholder="Meta description (110–160 karakter)"
             class="w-full px-3 py-2.5 border border-[#cbd5e1] dark:border-slate-700 rounded-lg bg-white dark:bg-slate-800 text-[#1e293b] dark:text-slate-100 outline-none focus:border-[#2271b1] dark:focus:border-blue-500 focus:ring-1 focus:ring-[#2271b1]/20 resize-none"
           />
-          <p class="text-[11px] text-[#64748b] dark:text-slate-400">Optimal: 110–160 karakter. Tulis dengan jelas dan mengandung kata kunci.</p>
         </div>
 
         <!-- ====== SECTION: Focus Keyword ====== -->
         <div class="space-y-2">
-          <label class="font-semibold text-[#1e293b] dark:text-slate-200 flex items-center gap-1.5">
+          <label
+            class="font-semibold text-[#1e293b] dark:text-slate-200 flex items-center gap-1.5"
+            v-tooltip.top="'Kata kunci target untuk peringkat Google (2–4 kata).'"
+          >
             <span class="w-1.5 h-4 bg-amber-500 rounded inline-block"></span>
             Focus Keyphrase
           </label>
@@ -167,10 +174,9 @@ function scoreBadge(score: number | null) {
             type="text"
             :value="article.focus_keyword || ''"
             @input="update('focus_keyword', ($event.target as HTMLInputElement).value)"
-            placeholder="Kata kunci utama artikel (2–4 kata)"
+            placeholder="Kata kunci utama (2–4 kata)"
             class="w-full px-3 py-2.5 border border-[#cbd5e1] dark:border-slate-700 rounded-lg bg-white dark:bg-slate-800 text-[#1e293b] dark:text-slate-100 outline-none focus:border-[#2271b1] dark:focus:border-blue-500 focus:ring-1 focus:ring-[#2271b1]/20"
           />
-          <p class="text-[11px] text-[#64748b] dark:text-slate-400">Kata kunci yang ingin Anda ranking di Google. Gunakan 2–4 kata.</p>
         </div>
 
         <!-- ====== SECTION: Robots ====== -->
@@ -191,7 +197,7 @@ function scoreBadge(score: number | null) {
               <CheckCircle2 class="w-4 h-4" :class="article.robots_index === 'index' ? 'text-emerald-600' : 'text-gray-300'" />
               <div class="text-left">
                 <div class="font-semibold">Index</div>
-                <div class="text-[10px] opacity-70">Tampil di Google</div>
+                <div class="text-xs opacity-70">Tampil di Google</div>
               </div>
             </button>
             <button
@@ -205,7 +211,7 @@ function scoreBadge(score: number | null) {
               <AlertTriangle class="w-4 h-4" :class="article.robots_index === 'noindex' ? 'text-rose-500' : 'text-gray-300'" />
               <div class="text-left">
                 <div class="font-semibold">Noindex</div>
-                <div class="text-[10px] opacity-70">Sembunyikan dari Google</div>
+                <div class="text-xs opacity-70">Disembunyikan</div>
               </div>
             </button>
           </div>
@@ -213,7 +219,10 @@ function scoreBadge(score: number | null) {
 
         <!-- ====== SECTION: Canonical URL ====== -->
         <div class="space-y-2">
-          <label class="font-semibold text-[#1e293b] dark:text-slate-200 flex items-center gap-1.5">
+          <label
+            class="font-semibold text-[#1e293b] dark:text-slate-200 flex items-center gap-1.5"
+            v-tooltip.top="'Kosongkan untuk menggunakan URL default artikel.'"
+          >
             <span class="w-1.5 h-4 bg-teal-500 rounded inline-block"></span>
             Canonical URL
           </label>
@@ -224,12 +233,14 @@ function scoreBadge(score: number | null) {
             :placeholder="`/articles/${article.slug}`"
             class="w-full px-3 py-2.5 border border-[#cbd5e1] dark:border-slate-700 rounded-lg bg-white dark:bg-slate-800 text-[#1e293b] dark:text-slate-100 font-mono outline-none focus:border-[#2271b1] dark:focus:border-blue-500 focus:ring-1 focus:ring-[#2271b1]/20"
           />
-          <p class="text-[11px] text-[#64748b] dark:text-slate-400">Kosongkan untuk menggunakan URL default artikel.</p>
         </div>
 
         <!-- ====== SECTION: OG Image ====== -->
         <div class="space-y-2">
-          <label class="font-semibold text-[#1e293b] dark:text-slate-200 flex items-center gap-1.5">
+          <label
+            class="font-semibold text-[#1e293b] dark:text-slate-200 flex items-center gap-1.5"
+            v-tooltip.top="'Gambar yang muncul saat dibagikan di Facebook, WhatsApp, dan Google.'"
+          >
             <span class="w-1.5 h-4 bg-orange-500 rounded inline-block"></span>
             OG Image URL
           </label>
@@ -237,13 +248,12 @@ function scoreBadge(score: number | null) {
             type="url"
             :value="article.og_image || ''"
             @input="update('og_image', ($event.target as HTMLInputElement).value)"
-            placeholder="/assets/img/... atau URL gambar"
+            placeholder="/assets/img/... atau URL"
             class="w-full px-3 py-2.5 border border-[#cbd5e1] dark:border-slate-700 rounded-lg bg-white dark:bg-slate-800 text-[#1e293b] dark:text-slate-100 outline-none focus:border-[#2271b1] dark:focus:border-blue-500 focus:ring-1 focus:ring-[#2271b1]/20"
           />
           <div v-if="article.og_image" class="rounded-lg overflow-hidden border border-gray-200 dark:border-slate-700">
             <img :src="article.og_image" alt="OG Image Preview" class="w-full h-28 object-cover" @error="($event.target as HTMLImageElement).style.display='none'" />
           </div>
-          <p class="text-[11px] text-[#64748b] dark:text-slate-400">Gambar yang muncul saat artikel dibagikan di Facebook, WhatsApp, Google.</p>
         </div>
 
         <!-- ====== SECTION: Open Graph ====== -->
@@ -253,7 +263,7 @@ function scoreBadge(score: number | null) {
             Open Graph (Facebook / WhatsApp)
           </h4>
           <div class="space-y-2">
-            <label class="text-[11px] font-semibold text-[#475569] dark:text-slate-300">OG Title</label>
+            <label class="text-xs font-semibold text-[#475569] dark:text-slate-300">OG Title</label>
             <input
               type="text"
               :value="article.og_title || ''"
@@ -263,12 +273,12 @@ function scoreBadge(score: number | null) {
             />
           </div>
           <div class="space-y-2">
-            <label class="text-[11px] font-semibold text-[#475569] dark:text-slate-300">OG Description</label>
+            <label class="text-xs font-semibold text-[#475569] dark:text-slate-300">OG Description</label>
             <textarea
               :value="article.og_description || ''"
               @input="update('og_description', ($event.target as HTMLTextAreaElement).value)"
               rows="2"
-              :placeholder="article.meta_description || 'Deskripsi untuk social media...'"
+              :placeholder="article.meta_description || 'Deskripsi untuk media sosial...'"
               class="w-full px-3 py-2 border border-[#cbd5e1] dark:border-slate-700 rounded-lg bg-white dark:bg-slate-800 text-[#1e293b] dark:text-slate-100 outline-none focus:border-[#2271b1] dark:focus:border-blue-500 text-xs resize-none"
             />
           </div>
@@ -292,7 +302,7 @@ function scoreBadge(score: number | null) {
           class="px-5 py-2 rounded-lg text-xs font-semibold bg-[#2271b1] text-white hover:bg-[#1a5a96] disabled:opacity-60 flex items-center gap-2 cursor-pointer transition-colors shadow-sm"
         >
           <Save class="w-3.5 h-3.5" />
-          {{ isSaving ? 'Menyimpan...' : 'Simpan Perubahan SEO' }}
+          {{ isSaving ? 'Menyimpan...' : 'Simpan' }}
         </button>
       </div>
     </div>

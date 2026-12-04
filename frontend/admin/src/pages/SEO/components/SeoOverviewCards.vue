@@ -64,9 +64,9 @@ const distBars = computed(() => {
             <FileText class="w-5 h-5" />
           </div>
           <div>
-            <div class="text-[11px] text-slate-500 dark:text-slate-400 font-medium uppercase tracking-wide">Total Artikel</div>
+            <div class="text-xs text-slate-500 dark:text-slate-400 font-medium uppercase tracking-wide">Total Artikel</div>
             <div class="text-2xl font-semibold text-slate-900 dark:text-white tabular-nums">{{ stats.total }}</div>
-            <div class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">
+            <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
               {{ stats.published }} Published &middot; {{ stats.draft }} Draft
             </div>
           </div>
@@ -78,10 +78,10 @@ const distBars = computed(() => {
             <BarChart2 class="w-5 h-5" />
           </div>
           <div>
-            <div class="text-[11px] text-slate-500 dark:text-slate-400 font-medium uppercase tracking-wide">Rata-rata SEO</div>
+            <div class="text-xs text-slate-500 dark:text-slate-400 font-medium uppercase tracking-wide">Rata-rata SEO</div>
             <div class="text-2xl font-semibold text-slate-900 dark:text-white tabular-nums">{{ stats.avg_score }}<span class="text-sm font-normal text-slate-400">/100</span></div>
-            <div class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">
-              {{ stats.score_good }} Good &middot; {{ stats.score_warn }} Warn
+            <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+              {{ stats.score_good }} Baik &middot; {{ stats.score_warn }} Cukup
             </div>
           </div>
         </div>
@@ -92,10 +92,10 @@ const distBars = computed(() => {
             <AlertTriangle class="w-5 h-5" />
           </div>
           <div>
-            <div class="text-[11px] text-slate-500 dark:text-slate-400 font-medium uppercase tracking-wide">Perlu Perhatian</div>
+            <div class="text-xs text-slate-500 dark:text-slate-400 font-medium uppercase tracking-wide">Perlu Perhatian</div>
             <div class="text-2xl font-semibold text-slate-900 dark:text-white tabular-nums">{{ stats.score_warn + stats.score_none }}</div>
-            <div class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">
-              {{ stats.score_warn }} skor rendah &middot; {{ stats.score_none }} belum di-set
+            <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+              {{ stats.score_warn }} rendah &middot; {{ stats.score_none }} kosong
             </div>
           </div>
         </div>
@@ -106,9 +106,9 @@ const distBars = computed(() => {
             <XCircle class="w-5 h-5" />
           </div>
           <div>
-            <div class="text-[11px] text-slate-500 dark:text-slate-400 font-medium uppercase tracking-wide">Masalah Teknis</div>
+            <div class="text-xs text-slate-500 dark:text-slate-400 font-medium uppercase tracking-wide">Masalah Teknis</div>
             <div class="text-2xl font-semibold tabular-nums" :class="(stats.no_keyword + stats.no_image + stats.noindex) > 0 ? 'text-[#C8102E]' : 'text-slate-900 dark:text-white'">{{ stats.no_keyword + stats.no_image + stats.noindex }}</div>
-            <div class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">
+            <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
               Tanpa keyword / gambar / noindex
             </div>
           </div>
@@ -120,37 +120,43 @@ const distBars = computed(() => {
         <!-- Issue Detail Cards -->
         <div class="lg:col-span-1 grid grid-cols-1 gap-3">
           <!-- No Keyword -->
-          <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg p-3.5 flex items-center gap-3">
+          <div
+            class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg p-3.5 flex items-center gap-3"
+            v-tooltip.top="'Artikel belum memiliki focus keyword'"
+          >
             <div class="p-2 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 shrink-0">
               <KeyRound class="w-4 h-4" />
             </div>
             <div class="flex-1 min-w-0">
               <div class="text-xs font-medium text-slate-800 dark:text-slate-100">Tanpa Focus Keyword</div>
-              <div class="text-[11px] text-slate-500 dark:text-slate-400">Artikel belum punya target kata kunci</div>
             </div>
             <div class="text-base font-semibold text-slate-900 dark:text-white tabular-nums shrink-0">{{ stats.no_keyword }}</div>
           </div>
 
           <!-- No Image -->
-          <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg p-3.5 flex items-center gap-3">
+          <div
+            class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg p-3.5 flex items-center gap-3"
+            v-tooltip.top="'Tidak muncul thumbnail di media sosial & SERP'"
+          >
             <div class="p-2 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 shrink-0">
               <ImageOff class="w-4 h-4" />
             </div>
             <div class="flex-1 min-w-0">
               <div class="text-xs font-medium text-slate-800 dark:text-slate-100">Tanpa OG Image</div>
-              <div class="text-[11px] text-slate-500 dark:text-slate-400">Tidak muncul thumbnail di social & SERP</div>
             </div>
             <div class="text-base font-semibold text-slate-900 dark:text-white tabular-nums shrink-0">{{ stats.no_image }}</div>
           </div>
 
           <!-- Noindex -->
-          <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg p-3.5 flex items-center gap-3">
+          <div
+            class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg p-3.5 flex items-center gap-3"
+            v-tooltip.top="'Artikel diblokir dari hasil pencarian Google'"
+          >
             <div class="p-2 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 shrink-0">
               <EyeOff class="w-4 h-4" />
             </div>
             <div class="flex-1 min-w-0">
-              <div class="text-xs font-medium text-slate-800 dark:text-slate-100">Diblokir Google (Noindex)</div>
-              <div class="text-[11px] text-slate-500 dark:text-slate-400">Artikel tidak muncul di pencarian</div>
+              <div class="text-xs font-medium text-slate-800 dark:text-slate-100">Noindex</div>
             </div>
             <div class="text-base font-semibold tabular-nums shrink-0" :class="stats.noindex > 0 ? 'text-[#C8102E]' : 'text-slate-900 dark:text-white'">{{ stats.noindex }}</div>
           </div>
@@ -161,8 +167,8 @@ const distBars = computed(() => {
               <CheckCircle2 class="w-4 h-4" />
             </div>
             <div class="flex-1 min-w-0">
-              <div class="text-xs font-medium text-slate-800 dark:text-slate-100">SEO Bagus (≥70)</div>
-              <div class="text-[11px] text-slate-500 dark:text-slate-400">{{ scorePercent }}% artikel siap tampil di Google</div>
+              <div class="text-xs font-medium text-slate-800 dark:text-slate-100">SEO Baik (≥70)</div>
+              <div class="text-xs text-slate-500 dark:text-slate-400">{{ scorePercent }}% dari total</div>
             </div>
             <div class="text-base font-semibold text-slate-900 dark:text-white tabular-nums shrink-0">{{ stats.score_good }}</div>
           </div>
@@ -172,36 +178,36 @@ const distBars = computed(() => {
         <div class="lg:col-span-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg p-5">
           <div class="flex items-center justify-between mb-4">
             <h3 class="text-sm font-semibold text-slate-900 dark:text-slate-100">Distribusi SEO Score</h3>
-            <span class="text-[11px] text-slate-500 dark:text-slate-400">Semua {{ stats.total }} artikel</span>
+            <span class="text-xs text-slate-500 dark:text-slate-400">{{ stats.total }} artikel</span>
           </div>
           <div class="space-y-3">
             <div v-for="bar in distBars" :key="bar.label" class="flex items-center gap-3">
-              <div class="w-14 text-[11px] font-mono text-slate-500 text-right shrink-0 dark:text-slate-400">{{ bar.label }}</div>
+              <div class="w-14 text-xs font-mono text-slate-500 text-right shrink-0 dark:text-slate-400">{{ bar.label }}</div>
               <div class="flex-1 bg-slate-100 dark:bg-slate-800 rounded-full h-5 overflow-hidden">
                 <div
                   class="h-full rounded-full flex items-center justify-end pr-2 transition-all duration-700"
                   :class="bar.color"
                   :style="{ width: bar.pct + '%', minWidth: bar.count > 0 ? '24px' : '0' }"
                 >
-                  <span v-if="bar.count > 0" class="text-[10px] text-white font-semibold">{{ bar.count }}</span>
+                  <span v-if="bar.count > 0" class="text-xs text-white font-semibold">{{ bar.count }}</span>
                 </div>
               </div>
-              <div class="w-8 text-[11px] text-slate-500 font-medium shrink-0 dark:text-slate-400">{{ bar.count }}</div>
+              <div class="w-8 text-xs text-slate-500 font-medium shrink-0 dark:text-slate-400">{{ bar.count }}</div>
             </div>
           </div>
 
           <!-- Legend -->
           <div class="flex flex-wrap items-center gap-x-4 gap-y-1 mt-4 pt-3 border-t border-slate-100 dark:border-slate-800">
-            <div class="flex items-center gap-1.5 text-[11px] text-slate-500 dark:text-slate-400">
+            <div class="flex items-center gap-1.5 text-xs text-slate-500 dark:text-slate-400">
               <span class="w-2.5 h-2.5 rounded bg-emerald-500 inline-block"></span> Sangat Baik (86-100)
             </div>
-            <div class="flex items-center gap-1.5 text-[11px] text-slate-500 dark:text-slate-400">
+            <div class="flex items-center gap-1.5 text-xs text-slate-500 dark:text-slate-400">
               <span class="w-2.5 h-2.5 rounded bg-emerald-400 inline-block"></span> Baik (71-85)
             </div>
-            <div class="flex items-center gap-1.5 text-[11px] text-slate-500 dark:text-slate-400">
-              <span class="w-2.5 h-2.5 rounded bg-amber-400 inline-block"></span> Perlu Perbaikan (51-70)
+            <div class="flex items-center gap-1.5 text-xs text-slate-500 dark:text-slate-400">
+              <span class="w-2.5 h-2.5 rounded bg-amber-400 inline-block"></span> Cukup (51-70)
             </div>
-            <div class="flex items-center gap-1.5 text-[11px] text-slate-500 dark:text-slate-400">
+            <div class="flex items-center gap-1.5 text-xs text-slate-500 dark:text-slate-400">
               <span class="w-2.5 h-2.5 rounded bg-rose-500 inline-block"></span> Kritis (0-50)
             </div>
           </div>
@@ -212,7 +218,7 @@ const distBars = computed(() => {
       <div v-if="stats.needs_work?.length" class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg overflow-hidden">
         <div class="px-5 py-3.5 border-b border-slate-100 dark:border-slate-800 flex items-center gap-2">
           <TrendingUp class="w-4 h-4 text-slate-500 dark:text-slate-400" />
-          <h3 class="text-sm font-semibold text-slate-900 dark:text-slate-100">Artikel Prioritas Perbaikan (Skor Terendah)</h3>
+          <h3 class="text-sm font-semibold text-slate-900 dark:text-slate-100">Prioritas Perbaikan</h3>
         </div>
         <div class="divide-y divide-slate-100 dark:divide-slate-800">
           <div
@@ -228,7 +234,7 @@ const distBars = computed(() => {
               >
                 {{ item.title }}
               </router-link>
-              <div class="text-slate-500 text-[11px] mt-0.5 truncate dark:text-slate-400">
+              <div class="text-slate-500 text-xs mt-0.5 truncate dark:text-slate-400">
                 /{{ item.slug }}/
                 <span v-if="!item.focus_keyword" class="text-slate-500 ml-2 dark:text-slate-400">&middot; Tanpa Keyword</span>
                 <span v-if="!item.og_image" class="text-slate-500 ml-2 dark:text-slate-400">&middot; Tanpa OG Image</span>
@@ -237,7 +243,7 @@ const distBars = computed(() => {
             <!-- SEO Score Badge -->
             <div class="shrink-0">
               <span
-                class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-medium"
+                class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium"
                 :class="item.seo_score !== null && item.seo_score >= 76
                   ? 'bg-emerald-50 text-emerald-700'
                   : item.seo_score !== null && item.seo_score >= 50
@@ -249,7 +255,7 @@ const distBars = computed(() => {
             </div>
             <!-- Readability Badge -->
             <div class="shrink-0 hidden sm:block">
-              <span class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-medium bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
+              <span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
                 Read {{ item.readability_score ?? '—' }}
               </span>
             </div>

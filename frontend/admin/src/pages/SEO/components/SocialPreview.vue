@@ -32,7 +32,7 @@ const currentHost = typeof window !== 'undefined' ? window.location.host : 'kenc
         <Share2 class="w-4 h-4 text-blue-600" />
         <span class="text-xs font-semibold text-gray-700 dark:text-slate-200 tracking-wider uppercase">Social Preview</span>
       </div>
-      <span class="text-[10px] bg-indigo-100 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 font-medium px-2 py-0.5 rounded">
+      <span class="text-xs bg-indigo-100 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 font-medium px-2 py-0.5 rounded">
         Facebook &amp; LinkedIn
       </span>
     </div>
@@ -46,15 +46,15 @@ const currentHost = typeof window !== 'undefined' ? window.location.host : 'kenc
           alt="Social Share Thumbnail" 
           class="w-full h-full object-cover"
         />
-        <div class="absolute bottom-2 right-2 bg-black/60 text-white text-[10px] px-2 py-0.5 rounded backdrop-blur-xs flex items-center space-x-1">
+        <div class="absolute bottom-2 right-2 bg-black/60 text-white text-xs px-2 py-0.5 rounded backdrop-blur-xs flex items-center space-x-1">
           <ImageIcon class="w-3 h-3" />
-          <span>OG Image (1200x630)</span>
+          <span>OG 1200×630</span>
         </div>
       </div>
 
       <!-- Content Area -->
       <div class="p-3 bg-white dark:bg-slate-850 border-t border-gray-100 dark:border-slate-700/60 space-y-1">
-        <span class="text-[11px] font-semibold text-gray-500 dark:text-slate-400 uppercase tracking-wider block">
+        <span class="text-xs font-semibold text-gray-500 dark:text-slate-400 uppercase tracking-wider block">
           {{ domain || currentHost }}
         </span>
         <h4 class="font-semibold text-sm text-gray-900 dark:text-slate-100 leading-snug line-clamp-2 hover:underline cursor-pointer">

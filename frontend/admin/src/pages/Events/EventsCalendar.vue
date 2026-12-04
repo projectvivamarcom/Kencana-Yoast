@@ -200,8 +200,8 @@ onMounted(() => {
   <div class="space-y-5 text-[#263445] dark:text-slate-100 pb-8">
     <!-- HEADER -->
     <CorpPageHeader
-      eyebrow="Sistem Evaluasi Event (H+90)"
-      title="Kalender Event Cabang"
+      eyebrow="Evaluasi Event (H+90)"
+      title="Kalender Event"
       description="Pantau agenda pameran, gathering, dan aktivasi pemasaran seluruh cabang."
       :breadcrumbs="[
         { label: 'Event Marketing', to: '/events/dashboard' },
@@ -224,7 +224,7 @@ onMounted(() => {
         <button @click="goToToday" class="corp-btn-secondary">Bulan Ini</button>
         <router-link to="/events" class="corp-btn-secondary">
           <List class="w-3.5 h-3.5" />
-          <span>Daftar Tabel</span>
+          <span>Daftar</span>
         </router-link>
         <button v-if="canCreate" @click="showCreateModal = true" class="corp-btn-primary">
           <Plus class="w-3.5 h-3.5" />
@@ -241,14 +241,14 @@ onMounted(() => {
             </select>
             <select v-model="selectedPortfolio" @change="loadCalendar" class="corp-select w-full sm:w-44 text-slate-800 dark:text-slate-100">
               <option value="all">Semua Portofolio</option>
-              <option value="operational">Operasional Resmi</option>
-              <option value="demo">Simulasi (DEMO)</option>
-              <option value="uat">Uji Sistem (UAT)</option>
+              <option value="operational">Operasional</option>
+              <option value="demo">DEMO</option>
+              <option value="uat">UAT</option>
             </select>
             <select v-model="selectedGoal" @change="loadCalendar" class="corp-select w-full sm:w-44 text-slate-800 dark:text-slate-100">
               <option value="">Semua Tujuan</option>
-              <option value="sales">Penjualan (Sales)</option>
-              <option value="awareness">Brand Awareness</option>
+              <option value="sales">Sales</option>
+              <option value="awareness">Awareness</option>
               <option value="relationship">Kemitraan</option>
             </select>
           </div>
@@ -265,19 +265,18 @@ onMounted(() => {
     <!-- Legend -->
     <div class="corp-surface px-4 py-2.5 flex flex-wrap items-center justify-between gap-3 text-xs">
       <div class="flex flex-wrap items-center gap-4">
-        <span class="text-[11px] font-semibold uppercase tracking-wider text-[#64748B]">Tujuan:</span>
-        <span class="inline-flex items-center gap-1.5 text-[#263445] dark:text-slate-300"><span class="w-2 h-2 rounded-full bg-[#203B5B]"></span>Penjualan (Sales)</span>
-        <span class="inline-flex items-center gap-1.5 text-[#263445] dark:text-slate-300"><span class="w-2 h-2 rounded-full bg-[#E05A1E]"></span>Brand Awareness</span>
-        <span class="inline-flex items-center gap-1.5 text-[#263445] dark:text-slate-300"><span class="w-2 h-2 rounded-full bg-emerald-600"></span>Hubungan Kemitraan</span>
+        <span class="font-semibold uppercase tracking-wider text-[#64748B]">Tujuan:</span>
+        <span class="inline-flex items-center gap-1.5 text-[#263445] dark:text-slate-300"><span class="w-2 h-2 rounded-full bg-[#203B5B]"></span>Sales</span>
+        <span class="inline-flex items-center gap-1.5 text-[#263445] dark:text-slate-300"><span class="w-2 h-2 rounded-full bg-[#E05A1E]"></span>Awareness</span>
+        <span class="inline-flex items-center gap-1.5 text-[#263445] dark:text-slate-300"><span class="w-2 h-2 rounded-full bg-emerald-600"></span>Kemitraan</span>
       </div>
-      <span class="text-[11px] text-[#64748B]">Klik agenda pada tanggal untuk melihat detail evaluasi.</span>
     </div>
 
     <!-- Calendar Grid -->
-    <CorpLoadingState v-if="loading" message="Memuat agenda kalender event..." />
+    <CorpLoadingState v-if="loading" message="Memuat kalender..." />
 
     <div v-else class="corp-surface overflow-hidden">
-      <div class="grid grid-cols-7 border-b border-[#E0E5EB] dark:border-slate-800 bg-[#F3F5F7] dark:bg-slate-800/60 text-center text-[11px] font-semibold uppercase tracking-wider text-[#64748B] py-2.5">
+      <div class="grid grid-cols-7 border-b border-[#E0E5EB] dark:border-slate-800 bg-[#F3F5F7] dark:bg-slate-800/60 text-center text-xs font-semibold uppercase tracking-wider text-[#64748B] py-2.5">
         <div v-for="(d, idx) in daysOfWeek" :key="d" :class="{ 'text-red-600': idx === 0 }">{{ d }}</div>
       </div>
 
@@ -349,32 +348,32 @@ onMounted(() => {
         <div class="p-5 space-y-4 text-xs">
           <div class="grid grid-cols-2 gap-3 p-3 bg-[#F3F5F7] dark:bg-slate-800/60 rounded-md border border-[#E0E5EB] dark:border-slate-700">
             <div>
-              <span class="text-[#64748B] block text-[10px] uppercase font-semibold">Tanggal Event</span>
+              <span class="text-[#64748B] block text-xs uppercase font-semibold">Tanggal</span>
               <span class="font-semibold text-[#263445] dark:text-white mt-0.5 block tabular-nums">{{ selectedEvent.event_date_formatted }}</span>
             </div>
             <div>
-              <span class="text-[#64748B] block text-[10px] uppercase font-semibold">Cabang</span>
+              <span class="text-[#64748B] block text-xs uppercase font-semibold">Cabang</span>
               <span class="font-semibold text-[#263445] dark:text-white mt-0.5 block truncate">{{ selectedEvent.branch_name }}</span>
             </div>
           </div>
 
           <div class="space-y-2 text-[#263445] dark:text-slate-300">
             <div><strong class="text-[#64748B]">Lokasi:</strong> {{ selectedEvent.location || '-' }}</div>
-            <div><strong class="text-[#64748B]">PIC Acara:</strong> {{ selectedEvent.pic_name || '-' }}</div>
+            <div><strong class="text-[#64748B]">PIC:</strong> {{ selectedEvent.pic_name || '-' }}</div>
             <div><strong class="text-[#64748B]">Tema Produk:</strong> {{ selectedEvent.theme_product || '-' }}</div>
-            <div><strong class="text-[#64748B]">Biaya Pengajuan:</strong> <span class="font-semibold tabular-nums">{{ formatRupiah(selectedEvent.proposal_cost) }}</span></div>
+            <div><strong class="text-[#64748B]">Biaya Proposal:</strong> <span class="font-semibold tabular-nums">{{ formatRupiah(selectedEvent.proposal_cost) }}</span></div>
           </div>
 
           <div class="pt-3 border-t border-[#E0E5EB] dark:border-slate-800 space-y-2">
             <div class="flex justify-between items-center">
-              <span class="text-[#64748B]">Status Verifikasi:</span>
+              <span class="text-[#64748B]">Verifikasi:</span>
               <CorpStatusBadge
                 :label="selectedEvent.verification_status_label"
                 :variant="selectedEvent.verification_status === 'terverifikasi' ? 'success' : selectedEvent.verification_status === 'belum_diperiksa' ? 'warning' : 'danger'"
               />
             </div>
             <div v-if="selectedEvent.director_decision" class="flex justify-between items-center">
-              <span class="text-[#64748B]">Keputusan Direksi:</span>
+              <span class="text-[#64748B]">Keputusan:</span>
               <span class="font-semibold text-[#263445] dark:text-white">{{ selectedEvent.director_decision }}</span>
             </div>
           </div>
@@ -385,7 +384,7 @@ onMounted(() => {
           <div class="flex items-center gap-2">
             <router-link :to="`/events/print/${selectedEvent.id}`" class="corp-btn-secondary">Cetak A4</router-link>
             <button @click="router.push(`/events/dashboard?event_id=${selectedEvent.id}`)" class="corp-btn-primary">
-              <span>Detail Evaluasi</span>
+              <span>Evaluasi</span>
               <ExternalLink class="w-3.5 h-3.5" />
             </button>
           </div>
@@ -398,7 +397,7 @@ onMounted(() => {
       <div class="corp-modal-panel w-full max-w-md p-5 space-y-4">
         <div class="flex items-center justify-between border-b border-[#E0E5EB] dark:border-slate-800 pb-3">
           <div>
-            <span class="text-[10px] font-semibold uppercase tracking-wider text-[#64748B]">Agenda Event</span>
+            <span class="text-xs font-semibold uppercase tracking-wider text-[#64748B]">Agenda Event</span>
             <h3 class="text-sm font-semibold text-[#263445] dark:text-white">{{ selectedDayEvents.dayNumber }} {{ currentMonthLabel }}</h3>
           </div>
           <button @click="selectedDayEvents = null" class="p-1.5 rounded-md text-[#64748B] hover:bg-[#F3F5F7] cursor-pointer"><X class="w-4 h-4" /></button>
@@ -416,7 +415,7 @@ onMounted(() => {
                 <CorpStatusBadge :label="ev.goal_label" variant="neutral" />
               </div>
               <p class="text-xs font-semibold text-[#263445] dark:text-slate-200 mt-0.5 truncate max-w-xs">{{ ev.name }}</p>
-              <p class="text-[11px] text-[#64748B]">{{ ev.branch_name }}</p>
+              <p class="text-xs text-[#64748B]">{{ ev.branch_name }}</p>
             </div>
             <ExternalLink class="w-4 h-4 text-[#64748B]" />
           </div>

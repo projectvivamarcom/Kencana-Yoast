@@ -14,7 +14,7 @@ export interface CampaignLog {
 export interface SubscriberCampaign {
   id: number
   title: string
-  category: 'promo' | 'event' | 'product' | 'announcement'
+  category: 'promo' | 'event' | 'product' | 'announcement' | (string & {})
   preview_text?: string
   body: string
   cta_text?: string
@@ -64,7 +64,7 @@ export interface CampaignsResponse {
 
 export interface CreateCampaignPayload {
   title: string
-  category?: 'promo' | 'event' | 'product' | 'announcement'
+  category?: 'promo' | 'event' | 'product' | 'announcement' | (string & {})
   preview_text?: string
   body: string
   cta_text?: string

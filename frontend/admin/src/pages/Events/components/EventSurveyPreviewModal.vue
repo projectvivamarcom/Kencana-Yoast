@@ -112,8 +112,8 @@ async function handleDownloadCsv() {
       <div class="px-5 py-4 border-b border-[#E0E5EB] dark:border-slate-800 flex items-center justify-between bg-[#F3F5F7] dark:bg-slate-900">
         <div>
           <div class="flex items-center gap-2">
-            <span class="text-[11px] font-semibold uppercase tracking-wider text-[#203B5B] dark:text-slate-300">
-              Pratinjau Hasil Survei
+            <span class="text-xs font-semibold uppercase tracking-wider text-[#203B5B] dark:text-slate-300">
+              Hasil Survei
             </span>
             <span v-if="eventCode" class="text-xs font-mono font-semibold text-[#64748B]">{{ eventCode }}</span>
           </div>
@@ -143,7 +143,7 @@ async function handleDownloadCsv() {
 
         <div class="relative w-full sm:w-64">
           <Search class="w-3.5 h-3.5 absolute left-3 top-2.5 text-[#64748B]" />
-          <input v-model="searchQuery" type="text" placeholder="Cari nama, instansi, no hp..." class="corp-input pl-8 text-slate-800 dark:text-slate-100" />
+          <input v-model="searchQuery" type="text" placeholder="Cari nama, instansi, HP..." class="corp-input pl-8 text-slate-800 dark:text-slate-100" />
         </div>
       </div>
 
@@ -189,28 +189,28 @@ async function handleDownloadCsv() {
                 <td class="py-2.5 px-3 text-center font-mono text-[#64748B]">{{ idx + 1 }}</td>
                 <td class="py-2.5 px-3">
                   <div class="font-semibold text-[#263445] dark:text-white">{{ resp.respondent_name || '-' }}</div>
-                  <div class="text-[11px] text-[#64748B] font-mono">{{ resp.respondent_phone || '-' }}</div>
+                  <div class="text-xs text-[#64748B] font-mono">{{ resp.respondent_phone || '-' }}</div>
                 </td>
                 <td class="py-2.5 px-3">
                   <div class="font-medium">{{ resp.respondent_organization || '-' }}</div>
-                  <div class="text-[11px] text-[#64748B]">{{ resp.occupation_category || '-' }}</div>
+                  <div class="text-xs text-[#64748B]">{{ resp.occupation_category || '-' }}</div>
                 </td>
                 <td class="py-2.5 px-3">
-                  <span class="px-2 py-0.5 rounded text-[10px] font-semibold border" :class="resp.counted ? 'bg-emerald-50 text-emerald-700 border-emerald-200' : 'bg-amber-50 text-amber-800 border-amber-200'">
+                  <span class="px-2 py-0.5 rounded text-xs font-semibold border" :class="resp.counted ? 'bg-emerald-50 text-emerald-700 border-emerald-200' : 'bg-amber-50 text-amber-800 border-amber-200'">
                     {{ resp.status_validasi }}
                   </span>
-                  <div v-if="resp.anomaly_note && resp.anomaly_note !== '-'" class="text-[10px] text-red-600 mt-0.5">{{ resp.anomaly_note }}</div>
+                  <div v-if="resp.anomaly_note && resp.anomaly_note !== '-'" class="text-xs text-red-600 mt-0.5">{{ resp.anomaly_note }}</div>
                 </td>
                 <td class="py-2.5 px-3">
                   <div class="font-medium">{{ resp.unaided_brand_recall || '-' }}</div>
-                  <div class="text-[10px] text-[#64748B]">Sebut Kencana: <strong>{{ resp.brand_recalled_kencana }}</strong></div>
+                  <div class="text-xs text-[#64748B]">Sebut Kencana: <strong>{{ resp.brand_recalled_kencana }}</strong></div>
                 </td>
                 <td class="py-2.5 px-3">{{ resp.relationship_status || '-' }}</td>
                 <td class="py-2.5 px-3 font-mono tabular-nums">
                   <strong :class="Number(resp.awareness_uplift) > 0 ? 'text-emerald-600' : ''">{{ resp.awareness_uplift }}</strong>
-                  <span class="text-[10px] text-[#64748B] ml-1">({{ resp.awareness_before }}→{{ resp.awareness_after }})</span>
+                  <span class="text-xs text-[#64748B] ml-1">({{ resp.awareness_before }}→{{ resp.awareness_after }})</span>
                 </td>
-                <td class="py-2.5 px-3 text-[#64748B] font-mono text-[11px] whitespace-nowrap">{{ resp.submitted_at }}</td>
+                <td class="py-2.5 px-3 text-[#64748B] font-mono text-xs whitespace-nowrap">{{ resp.submitted_at }}</td>
               </tr>
             </tbody>
           </table>
@@ -220,7 +220,7 @@ async function handleDownloadCsv() {
       <!-- Footer Modal -->
       <div class="px-5 py-3.5 bg-white dark:bg-slate-900 border-t border-[#E0E5EB] dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
         <span class="text-[#64748B]">
-          {{ responses.length > 0 ? 'Periksa data responden di atas sebelum mengunduh.' : 'Belum ada berkas untuk diunduh.' }}
+          {{ responses.length }} responden
         </span>
         <div class="flex items-center gap-2 shrink-0">
           <button @click="emit('close')" class="corp-btn-secondary">Tutup</button>
@@ -232,7 +232,7 @@ async function handleDownloadCsv() {
           <button @click="handleDownloadExcel" :disabled="isDownloadingExcel || responses.length === 0" class="corp-btn-primary">
             <RefreshCw v-if="isDownloadingExcel" class="w-3.5 h-3.5 animate-spin" />
             <FileSpreadsheet v-else class="w-3.5 h-3.5" />
-            <span>{{ isDownloadingExcel ? 'Mengunduh...' : 'Unduh Excel (.xlsx)' }}</span>
+            <span>{{ isDownloadingExcel ? 'Mengunduh...' : 'Excel (.xlsx)' }}</span>
           </button>
         </div>
       </div>

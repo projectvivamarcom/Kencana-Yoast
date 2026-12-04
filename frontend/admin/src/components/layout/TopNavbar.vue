@@ -223,19 +223,19 @@ function triggerQuickAction(action: 'article' | 'product' | 'career' | 'branch' 
 const newMenuItems = computed<MenuItem[]>(() => {
   const items: MenuItem[] = []
   if (authStore.hasPermission('articles.create')) {
-    items.push({ label: 'Artikel Edukasi', icon: 'pi pi-file-edit', command: () => triggerQuickAction('article') })
+    items.push({ label: 'Artikel', icon: 'pi pi-file-edit', command: () => triggerQuickAction('article') })
   }
   if (authStore.hasPermission('products.create')) {
     items.push({ label: 'Produk SNI', icon: 'pi pi-box', command: () => triggerQuickAction('product') })
   }
   if (authStore.hasPermission('careers.create')) {
-    items.push({ label: 'Lowongan Karir', icon: 'pi pi-briefcase', command: () => triggerQuickAction('career') })
+    items.push({ label: 'Lowongan', icon: 'pi pi-briefcase', command: () => triggerQuickAction('career') })
   }
   if (authStore.hasPermission('branches.create')) {
-    items.push({ label: 'Cabang Baru', icon: 'pi pi-map-marker', command: () => triggerQuickAction('branch') })
+    items.push({ label: 'Cabang', icon: 'pi pi-map-marker', command: () => triggerQuickAction('branch') })
   }
   if (authStore.hasPermission('media.create')) {
-    items.push({ label: 'Unggah Media', icon: 'pi pi-image', command: () => triggerQuickAction('media') })
+    items.push({ label: 'Media', icon: 'pi pi-image', command: () => triggerQuickAction('media') })
   }
   return items
 })
@@ -247,20 +247,20 @@ async function handleLogout() {
 const userMenuItems = computed<MenuItem[]>(() => {
   const navItems: MenuItem[] = []
   if (authStore.hasPermission('settings.view')) {
-    navItems.push({ label: 'Pengaturan Sistem', icon: 'pi pi-cog', command: () => router.push('/settings') })
+    navItems.push({ label: 'Pengaturan', icon: 'pi pi-cog', command: () => router.push('/settings') })
   }
   navItems.push({
-    label: 'Lihat Website Publik',
+    label: 'Website Publik',
     icon: 'pi pi-external-link',
     command: () => window.open(publicWebsiteUrl.value, '_blank', 'noopener')
   })
   if (authStore.hasPermission('seo.analyze')) {
-    navItems.push({ label: 'Kencana SEO Engine', icon: 'pi pi-chart-bar', command: () => router.push('/seo-audit') })
+    navItems.push({ label: 'Kencana SEO', icon: 'pi pi-chart-bar', command: () => router.push('/seo-audit') })
   }
   return [
     ...navItems,
     { separator: true },
-    { label: 'Keluar (Logout)', icon: 'pi pi-sign-out', command: handleLogout }
+    { label: 'Keluar', icon: 'pi pi-sign-out', command: handleLogout }
   ]
 })
 
@@ -332,7 +332,7 @@ onMounted(() => {
 
           <Divider layout="vertical" class="hidden sm:flex !mx-0 !h-5" />
 
-          <Tag value="Admin Portal" severity="secondary" class="hidden sm:inline-flex !text-[10px] uppercase tracking-wider" />
+          <Tag value="Admin Portal" severity="secondary" class="hidden sm:inline-flex !text-xs uppercase tracking-wider" />
         </router-link>
 
         <template v-if="hasQuickCreateAccess">
@@ -367,7 +367,7 @@ onMounted(() => {
             severity="secondary"
             text
             rounded
-            aria-label="Notifikasi Sistem"
+            aria-label="Notifikasi"
             @click="(e) => notifPopoverRef?.toggle(e)"
           />
         </OverlayBadge>
@@ -378,7 +378,7 @@ onMounted(() => {
           severity="secondary"
           text
           rounded
-          aria-label="Notifikasi Sistem"
+          aria-label="Notifikasi"
           @click="(e) => notifPopoverRef?.toggle(e)"
         />
 
@@ -386,7 +386,7 @@ onMounted(() => {
           <div class="flex flex-col">
             <div class="flex items-center justify-between pb-2.5 border-b border-slate-200 dark:border-slate-700">
               <div class="flex items-center gap-2">
-                <span class="font-medium text-sm text-slate-900 dark:text-white">Pemberitahuan</span>
+                <span class="font-medium text-sm text-slate-900 dark:text-white">Notifikasi</span>
                 <Badge v-if="totalUnreadCount > 0" :value="`${totalUnreadCount} baru`" severity="danger" />
               </div>
               <Button
@@ -418,7 +418,7 @@ onMounted(() => {
 
             <div class="max-h-80 overflow-y-auto divide-y divide-slate-100 dark:divide-slate-800 mt-1">
               <div v-if="displayedNotifications.length === 0" class="py-8 text-center text-slate-400 text-xs">
-                Tidak ada notifikasi saat ini.
+                Belum ada notifikasi.
               </div>
               <div
                 v-for="n in displayedNotifications"
@@ -433,15 +433,15 @@ onMounted(() => {
                       v-if="notifTypeLabel(n.type)"
                       :value="notifTypeLabel(n.type)!.text"
                       :severity="notifTypeLabel(n.type)!.severity"
-                      class="!text-[10px] !py-0.5 !px-1.5 shrink-0"
+                      class="!text-xs !py-0.5 !px-1.5 shrink-0"
                     />
                     <span class="font-medium text-slate-800 dark:text-slate-200 text-xs truncate">{{ n.title }}</span>
                   </div>
-                  <span class="text-[10px] text-slate-400 shrink-0">
+                  <span class="text-xs text-slate-400 shrink-0">
                     {{ new Date(n.created_at).toLocaleDateString('id-ID', { hour: '2-digit', minute: '2-digit' }) }}
                   </span>
                 </div>
-                <p class="text-[11px] text-slate-500 dark:text-slate-400 leading-snug">{{ n.message }}</p>
+                <p class="text-xs text-slate-500 dark:text-slate-400 leading-snug">{{ n.message }}</p>
               </div>
             </div>
           </div>
@@ -470,11 +470,11 @@ onMounted(() => {
               <span class="text-xs font-medium text-slate-800 dark:text-slate-200 leading-tight truncate max-w-[130px]">
                 {{ authStore.user?.name || 'Admin Kencana' }}
               </span>
-              <span class="text-[10px] text-slate-400 dark:text-slate-500 font-normal leading-tight">
+              <span class="text-xs text-slate-400 dark:text-slate-500 font-normal leading-tight">
                 {{ authStore.user?.role_label || 'User' }}
               </span>
             </div>
-            <i class="pi pi-chevron-down text-[10px] text-slate-400" />
+            <i class="pi pi-chevron-down text-xs text-slate-400" />
           </div>
         </Button>
 
@@ -484,7 +484,7 @@ onMounted(() => {
               <div class="font-semibold text-slate-900 dark:text-white truncate text-sm">
                 {{ authStore.user?.name || 'Admin Kencana' }}
               </div>
-              <div class="text-slate-500 dark:text-slate-400 text-[11px] truncate mt-0.5">
+              <div class="text-slate-500 dark:text-slate-400 text-xs truncate mt-0.5">
                 {{ authStore.user?.email || 'admin@kencanaindonesia.co.id' }}
               </div>
               <div class="mt-2">
@@ -492,7 +492,7 @@ onMounted(() => {
                   :value="authStore.user?.role_label || authStore.role"
                   :severity="roleTagSeverity"
                   icon="pi pi-shield"
-                  class="!text-[10px]"
+                  class="!text-xs"
                 />
               </div>
             </div>

@@ -71,7 +71,7 @@ const formatDateTime = (iso?: string) => {
             <ClipboardList class="w-5 h-5" />
           </div>
           <div class="min-w-0">
-            <span class="text-[11px] font-semibold uppercase tracking-wider text-[#E3000F]">Hasil Kuisioner Artikel</span>
+            <span class="text-xs font-semibold uppercase tracking-wider text-[#E3000F]">Kuisioner Artikel</span>
             <h3 class="text-sm font-semibold text-slate-900 dark:text-white line-clamp-2">
               {{ data?.article?.title || articleTitle || 'Artikel' }}
             </h3>
@@ -96,7 +96,7 @@ const formatDateTime = (iso?: string) => {
         <template v-else-if="data">
           <div class="p-3.5 rounded-lg bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 flex items-center justify-between gap-3">
             <div class="text-xs font-semibold text-slate-800 dark:text-slate-100">
-              Bersama Menghadirkan Informasi Berkualitas
+              Ringkasan Respon
             </div>
             <span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-[#E3000F] text-white shrink-0">
               {{ data.total_responses }} Respon
@@ -114,7 +114,7 @@ const formatDateTime = (iso?: string) => {
                 :key="item.option"
                 class="p-2 rounded-lg border border-slate-200/80 dark:border-slate-700/80"
               >
-                <div class="flex items-center justify-between gap-2 text-[11px] mb-1">
+                <div class="flex items-center justify-between gap-2 text-xs mb-1">
                   <span class="font-medium text-slate-800 dark:text-slate-200">{{ item.option }}</span>
                   <span class="font-mono font-semibold shrink-0">{{ item.count }} ({{ item.percentage }}%)</span>
                 </div>
@@ -133,7 +133,7 @@ const formatDateTime = (iso?: string) => {
                 :key="item.option"
                 class="p-2 rounded-lg border border-slate-200/80 dark:border-slate-700/80"
               >
-                <div class="flex items-center justify-between gap-2 text-[11px] mb-1">
+                <div class="flex items-center justify-between gap-2 text-xs mb-1">
                   <span class="font-medium text-slate-800 dark:text-slate-200">{{ item.option }}</span>
                   <span class="font-mono font-semibold shrink-0">{{ item.count }} ({{ item.percentage }}%)</span>
                 </div>
@@ -156,7 +156,7 @@ const formatDateTime = (iso?: string) => {
             >
               <div class="flex items-center justify-between gap-2 text-xs mb-1.5">
                 <span class="font-medium text-slate-800 dark:text-slate-200">{{ item.option }}</span>
-                <span class="font-mono text-[11px] font-semibold text-slate-700 dark:text-slate-200 shrink-0">
+                <span class="font-mono text-xs font-semibold text-slate-700 dark:text-slate-200 shrink-0">
                   {{ item.count }} ({{ item.percentage }}%)
                 </span>
               </div>
@@ -196,7 +196,7 @@ const formatDateTime = (iso?: string) => {
                 </tbody>
               </table>
             </div>
-            <p v-else class="text-xs text-slate-400 italic">Belum ada jawaban masuk untuk artikel ini.</p>
+            <p v-else class="text-xs text-slate-400 italic">Belum ada respon.</p>
           </div>
         </template>
       </div>

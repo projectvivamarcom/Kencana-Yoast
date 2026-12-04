@@ -78,7 +78,7 @@
                           'product' => '🚀 Info Produk Baru & Katalog',
                           'announcement' => '📢 Pengumuman Resmi Kencana',
                         ];
-                        $badgeLabel = $categoryLabels[$campaign->category] ?? 'KENCANA NEWSLETTER';
+                        $badgeLabel = $categoryLabels[$campaign->category] ?? (trim((string) $campaign->category) !== '' ? trim((string) $campaign->category) : 'KENCANA NEWSLETTER');
                       @endphp
                       <span style="display: inline-block; background-color: rgba(255, 255, 255, 0.2); backdrop-filter: blur(4px); color: #ffffff; font-size: 10.5px; font-weight: 800; letter-spacing: 0.8px; text-transform: uppercase; padding: 5px 12px; border-radius: 9999px; border: 1px solid rgba(255, 255, 255, 0.25);">
                         {{ $badgeLabel }}
@@ -90,7 +90,7 @@
                     </h1>
                     
                     <p style="color: #fee2e2; margin: 8px 0 0 0; font-size: 12px; font-weight: 500;">
-                      PT Kencana Maju Bersama &bull; Ahlinya Baja Ringan Indonesia
+                      KENCANA Baja Ringan &bull; Tidak Tipu-Tipu
                     </p>
                   </td>
                 </tr>
@@ -119,7 +119,16 @@
                           $realLocalPath = realpath(public_path($relativePath));
                           if ($realLocalPath && str_starts_with($realLocalPath, $uploadsRoot) && is_file($realLocalPath)) {
                             if (!isset($embeddedImages[$realLocalPath])) {
-                              $embeddedImages[$realLocalPath] = $message->embed($realLocalPath);
+                              // Pakai nama file asli (dengan ekstensi) agar lampiran tidak tampil sebagai nama acak.
+                               $baseName = basename($realLocalPath);
+                               $ext = pathinfo($baseName, PATHINFO_EXTENSION);
+                               $usedNames = array_map(fn ($cid) => substr($cid, 4), $embeddedImages);
+                               $embedName = $baseName;
+                               $counter = 2;
+                               while (in_array($embedName, $usedNames, true)) {
+                                 $embedName = pathinfo($baseName, PATHINFO_FILENAME) . '-' . $counter++ . ($ext ? '.' . $ext : '');
+                               }
+                               $embeddedImages[$realLocalPath] = $message->embedData(file_get_contents($realLocalPath), $embedName, mime_content_type($realLocalPath) ?: null);
                             }
                             return $matches[1] . e($embeddedImages[$realLocalPath]) . $matches[3];
                           }
@@ -161,7 +170,7 @@
           <tr>
             <td class="email-footer" style="background-color: #f8fafc; padding: 26px 28px; text-align: center; border-top: 1px solid #e2e8f0;">
               <p style="margin: 0 0 6px 0; font-size: 12px; color: #475569; font-weight: 700;">
-                PT Kencana Maju Bersama &bull; Ahlinya Baja Ringan Indonesia
+                KENCANA Baja Ringan &bull; Tidak Tipu-Tipu
               </p>
               <p style="margin: 0 0 12px 0; font-size: 11px; color: #94a3b8; line-height: 1.5;">
                 <a href="https://www.google.com/maps/place/Gedung+KENCANA/@-7.2459844,112.7341673,17z/data=!4m15!1m8!3m7!1s0x2dd7f96f81e616a1:0x578107d6bd84db1!2sGedung+KENCANA!8m2!3d-7.2459844!4d112.7367422!10e1!16s%2Fg%2F11pb1rsskq!3m5!1s0x2dd7f96f81e616a1:0x578107d6bd84db1!8m2!3d-7.2459844!4d112.7367422!16s%2Fg%2F11pb1rsskq?entry=ttu&amp;g_ep=EgoyMDI2MDkwMi4wIKXMDSoASAFQAw%3D%3D" target="_blank" style="color: #64748b; text-decoration: underline;">

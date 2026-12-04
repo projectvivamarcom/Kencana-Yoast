@@ -604,7 +604,7 @@ const invoiceKpiStats = computed(() => {
       title="Invoice Vendor Marketing"
       subtitle="Pencatatan tagihan vendor, perhitungan pajak otomatis, dan pemantauan jatuh tempo"
       :totalCount="invoiceKpiStats.total"
-      totalLabel="Total Tagihan"
+      totalLabel="Invoice"
     >
       <template #actions>
         <button
@@ -612,7 +612,7 @@ const invoiceKpiStats = computed(() => {
           class="inline-flex items-center space-x-1.5 px-3.5 py-1.5 rounded-lg bg-red-600 hover:bg-red-700 text-white text-xs font-semibold shadow-xs transition-colors cursor-pointer"
         >
           <Plus class="w-4 h-4" />
-          <span>Tambah Invoice</span>
+          <span>Tambah</span>
         </button>
       </template>
 
@@ -659,7 +659,7 @@ const invoiceKpiStats = computed(() => {
         <div>
           <div class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Total Tagihan</div>
           <div class="text-2xl font-semibold text-slate-900 dark:text-white mt-0.5">{{ invoiceKpiStats.total }} <span class="text-xs font-normal text-slate-400">Invoice</span></div>
-          <div class="text-[11px] text-slate-500 mt-1 dark:text-slate-400">Tahun Anggaran {{ selectedYear }}</div>
+          <div class="text-xs text-slate-500 mt-1 dark:text-slate-400">Tahun {{ selectedYear }}</div>
         </div>
       </div>
 
@@ -670,7 +670,7 @@ const invoiceKpiStats = computed(() => {
         <div>
           <div class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Total Nilai DPP</div>
           <div class="text-xl font-semibold text-slate-900 dark:text-white mt-0.5 truncate">{{ formatCurrency(invoiceKpiStats.totalDpp) }}</div>
-          <div class="text-[11px] text-slate-500 mt-1 dark:text-slate-400">Dasar Pengenaan Pajak</div>
+          <div class="text-xs text-slate-500 mt-1 dark:text-slate-400">Dasar Pengenaan Pajak</div>
         </div>
       </div>
 
@@ -681,7 +681,7 @@ const invoiceKpiStats = computed(() => {
         <div>
           <div class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Status Lunas</div>
           <div class="text-2xl font-semibold text-slate-900 dark:text-white mt-0.5">{{ invoiceKpiStats.paidCount }} <span class="text-xs font-normal text-emerald-600 font-semibold">Lunas</span></div>
-          <div class="text-[11px] text-slate-500 mt-1 dark:text-slate-400">Kas telah dibayarkan</div>
+          <div class="text-xs text-slate-500 mt-1 dark:text-slate-400">Kas dibayarkan</div>
         </div>
       </div>
 
@@ -690,9 +690,9 @@ const invoiceKpiStats = computed(() => {
           <AlertTriangle class="w-6 h-6" />
         </div>
         <div>
-          <div class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Outstanding Tagihan</div>
+          <div class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Outstanding</div>
           <div class="text-xl font-semibold text-rose-600 dark:text-rose-400 mt-0.5 truncate">{{ formatCurrency(invoiceKpiStats.totalOutstanding) }}</div>
-          <div class="text-[11px] text-slate-500 mt-1 dark:text-slate-400">{{ invoiceKpiStats.unpaidCount }} invoice belum lunas</div>
+          <div class="text-xs text-slate-500 mt-1 dark:text-slate-400">{{ invoiceKpiStats.unpaidCount }} belum lunas</div>
         </div>
       </div>
     </div>
@@ -706,7 +706,7 @@ const invoiceKpiStats = computed(() => {
           <input
             v-model="searchQuery"
             type="text"
-            placeholder="Cari ID, No. Invoice, vendor, kegiatan..."
+            placeholder="Cari invoice, vendor, kegiatan..."
             class="w-full pl-9 pr-3.5 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800 focus:bg-white dark:focus:bg-slate-850 focus:border-red-500 outline-hidden text-xs text-slate-800 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500"
           />
         </div>
@@ -714,14 +714,12 @@ const invoiceKpiStats = computed(() => {
 
       <!-- Secondary Filters -->
       <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-slate-100 dark:border-slate-800 text-xs">
-        <span class="text-slate-400 font-semibold text-[11px] uppercase tracking-wider mr-1">Filter:</span>
-
         <!-- Year filter -->
         <select
           v-model="selectedYear"
           class="px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 font-medium outline-hidden focus:border-red-500"
         >
-          <option v-for="y in yearOptions" :key="y" :value="y">Tahun Anggaran {{ y }}</option>
+          <option v-for="y in yearOptions" :key="y" :value="y">Tahun {{ y }}</option>
         </select>
 
         <!-- Status filter -->
@@ -729,10 +727,10 @@ const invoiceKpiStats = computed(() => {
           v-model="selectedStatus"
           class="px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 font-medium outline-hidden focus:border-red-500"
         >
-          <option value="">Semua Status Bayar</option>
-          <option value="Unpaid">Belum Dibayar (Unpaid)</option>
-          <option value="Partially Paid">Dibayar Sebagian</option>
-          <option value="Paid">Lunas (Paid)</option>
+          <option value="">Semua Status</option>
+          <option value="Unpaid">Belum Dibayar</option>
+          <option value="Partially Paid">Sebagian</option>
+          <option value="Paid">Lunas</option>
         </select>
       </div>
     </div>
@@ -744,10 +742,7 @@ const invoiceKpiStats = computed(() => {
           <div class="w-8 h-8 rounded-lg bg-red-50 dark:bg-red-950/40 text-red-600 flex items-center justify-center">
             <Receipt class="w-4 h-4" />
           </div>
-          <div>
-            <h3 class="font-semibold text-sm text-slate-900 dark:text-white">Daftar Invoice Vendor</h3>
-            <p class="text-xs text-slate-500 dark:text-slate-400">Pencatatan faktur tagihan dan verifikasi bukti faktur pajak</p>
-          </div>
+          <h3 class="font-semibold text-sm text-slate-900 dark:text-white">Daftar Invoice</h3>
         </div>
       </div>
 
@@ -755,13 +750,13 @@ const invoiceKpiStats = computed(() => {
         <table class="w-full text-left border-collapse text-sm">
           <thead>
             <tr class="bg-slate-50 dark:bg-slate-800/60 text-slate-600 dark:text-slate-400 text-xs uppercase font-semibold border-b border-slate-200 dark:border-slate-800">
-              <th class="py-3 px-4">Invoice ID</th>
-              <th class="py-3 px-4">No. Invoice & Vendor</th>
+              <th class="py-3 px-4">ID</th>
+              <th class="py-3 px-4">Invoice & Vendor</th>
               <th class="py-3 px-4">Program / Kegiatan</th>
               <th class="py-3 px-4">Jatuh Tempo</th>
               <th class="py-3 px-4 text-right">DPP</th>
-              <th class="py-3 px-4 text-right">Tagihan Bersih</th>
-              <th class="py-3 px-4 text-right">Sisa Tagihan</th>
+              <th class="py-3 px-4 text-right">Tagihan</th>
+              <th class="py-3 px-4 text-right">Sisa</th>
               <th class="py-3 px-4 text-center">Status</th>
               <th class="py-3 px-4 text-right">Aksi</th>
             </tr>
@@ -787,10 +782,10 @@ const invoiceKpiStats = computed(() => {
                 <div :class="isOverdue(inv.due_date, inv.status) ? 'text-rose-600 font-semibold' : (isNearDue(inv.due_date, inv.status) ? 'text-amber-600 font-semibold' : 'text-slate-600 dark:text-slate-400')">
                   {{ formatDate(inv.due_date) }}
                 </div>
-                <span v-if="isOverdue(inv.due_date, inv.status)" class="inline-block mt-0.5 px-1.5 py-0.5 rounded text-[10px] font-semibold bg-rose-100 text-rose-700 dark:bg-rose-950/60 dark:text-rose-300">
+                <span v-if="isOverdue(inv.due_date, inv.status)" class="inline-block mt-0.5 px-1.5 py-0.5 rounded text-xs font-semibold bg-rose-100 text-rose-700 dark:bg-rose-950/60 dark:text-rose-300">
                   Lewat tempo
                 </span>
-                <span v-else-if="isNearDue(inv.due_date, inv.status)" class="inline-block mt-0.5 px-1.5 py-0.5 rounded text-[10px] font-semibold bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300">
+                <span v-else-if="isNearDue(inv.due_date, inv.status)" class="inline-block mt-0.5 px-1.5 py-0.5 rounded text-xs font-semibold bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300">
                   H-3 Tempo
                 </span>
               </td>
@@ -848,7 +843,7 @@ const invoiceKpiStats = computed(() => {
             </tr>
             <tr v-if="!filteredInvoices.length">
               <td colspan="9" class="py-8 text-center text-slate-400 text-sm">
-                Tidak ada data invoice vendor yang sesuai.
+                Tidak ada data invoice.
               </td>
             </tr>
           </tbody>
@@ -858,7 +853,7 @@ const invoiceKpiStats = computed(() => {
       <!-- Pagination Bar -->
       <div v-if="filteredInvoices.length > 0" class="p-4 border-t border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500 dark:text-slate-400">
         <div>
-          Menampilkan <span class="font-semibold text-slate-800 dark:text-slate-200">{{ ((currentPage - 1) * pageSize) + 1 }}</span> - <span class="font-semibold text-slate-800 dark:text-slate-200">{{ Math.min(currentPage * pageSize, filteredInvoices.length) }}</span> dari <span class="font-semibold text-slate-800 dark:text-slate-200">{{ filteredInvoices.length }}</span> invoice
+          <span class="font-semibold text-slate-800 dark:text-slate-200">{{ ((currentPage - 1) * pageSize) + 1 }}–{{ Math.min(currentPage * pageSize, filteredInvoices.length) }}</span> dari <span class="font-semibold text-slate-800 dark:text-slate-200">{{ filteredInvoices.length }}</span> invoice
         </div>
 
         <div class="flex items-center gap-1.5">
@@ -892,7 +887,7 @@ const invoiceKpiStats = computed(() => {
       <div class="bg-white dark:bg-slate-900 rounded-lg border border-slate-200 dark:border-slate-800 shadow-xl max-w-2xl w-full p-6 space-y-4 my-8 max-h-[90vh] overflow-y-auto">
         <div class="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-slate-800">
           <h3 class="text-base font-semibold text-slate-900 dark:text-white">
-            {{ editingInvoice ? 'Edit Invoice Vendor' : 'Tambah Invoice Vendor Baru' }}
+            {{ editingInvoice ? 'Edit Invoice' : 'Tambah Invoice' }}
           </h3>
           <button @click="showModal = false" class="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">
             <X class="w-5 h-5" />
@@ -903,14 +898,14 @@ const invoiceKpiStats = computed(() => {
           <!-- Optional link to approved request -->
           <div v-if="!editingInvoice">
             <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
-              Referensi Pengajuan Kegiatan Disetujui (Opsional)
+              Referensi Pengajuan (Opsional)
             </label>
             <select
               v-model="form.request_id"
               @change="onRequestSelect"
               class="w-full px-3 py-2 text-sm rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-2 focus:ring-red-500"
             >
-              <option :value="null">-- Tidak Menggunakan Referensi Pengajuan --</option>
+              <option :value="null">Tanpa Referensi</option>
               <option v-for="req in approvedRequests" :key="req.id" :value="req.id">
                 [{{ req.request_id }}] {{ req.activity_name }} - {{ req.vendor_plan || 'Vendor' }} ({{ formatCurrency(req.approved_amount) }})
               </option>
@@ -918,13 +913,13 @@ const invoiceKpiStats = computed(() => {
           </div>
 
           <div>
-            <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Program Budget *</label>
+            <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Program *</label>
             <select
               v-model.number="form.budget_id"
               required
               class="w-full px-3 py-2 text-sm rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-2 focus:ring-red-500"
             >
-              <option value="0" disabled>Pilih Budget Program</option>
+              <option value="0" disabled>Pilih Program</option>
               <option v-for="b in annualBudgets" :key="b.id" :value="b.id">
                 [{{ b.budget_id }}] {{ b.program?.name }}
               </option>
@@ -943,7 +938,7 @@ const invoiceKpiStats = computed(() => {
               />
             </div>
             <div>
-              <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Nomor Invoice Vendor (Opsional)</label>
+              <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">No. Invoice (Opsional)</label>
               <input
                 v-model="form.invoice_number"
                 type="text"
@@ -964,7 +959,7 @@ const invoiceKpiStats = computed(() => {
               />
             </div>
             <div>
-              <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Jatuh Tempo (Due Date) *</label>
+              <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Jatuh Tempo *</label>
               <input
                 v-model="form.due_date"
                 type="date"
@@ -976,10 +971,10 @@ const invoiceKpiStats = computed(() => {
 
           <!-- Tax Calculation Section -->
           <div class="p-4 bg-slate-50 dark:bg-slate-800/60 rounded-lg border border-slate-200 dark:border-slate-700 space-y-3">
-            <span class="text-xs font-semibold text-slate-900 dark:text-white block">Perhitungan Pajak & Tagihan</span>
+            <span class="text-xs font-semibold text-slate-900 dark:text-white block">Pajak & Tagihan</span>
             <div class="grid grid-cols-2 gap-3">
               <div>
-                <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Nominal Awal Invoice Rp *</label>
+                <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Nominal Awal (Rp) *</label>
                 <input
                   v-model.number="form.initial_amount"
                   type="number"
@@ -989,12 +984,12 @@ const invoiceKpiStats = computed(() => {
                 />
               </div>
               <div>
-                <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Pilih Rumus Pajak</label>
+                <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Rumus Pajak</label>
                 <select
                   v-model.number="form.tax_rule_id"
                   class="w-full px-3 py-2 text-sm rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-2 focus:ring-red-500"
                 >
-                  <option :value="null">Tanpa Pajak (Normal)</option>
+                  <option :value="null">Tanpa Pajak</option>
                   <option v-for="r in taxRules" :key="r.id" :value="r.id">
                     [{{ r.rule_id }}] {{ r.name }}
                   </option>
@@ -1005,19 +1000,19 @@ const invoiceKpiStats = computed(() => {
             <!-- Real-time calculation preview -->
             <div class="grid grid-cols-4 gap-2 pt-2 border-t border-slate-200 dark:border-slate-700 text-xs">
               <div class="p-2 bg-white dark:bg-slate-900 rounded-lg">
-                <span class="text-slate-500 block text-[10px] dark:text-slate-400">DPP</span>
+                <span class="text-slate-500 block text-xs dark:text-slate-400">DPP</span>
                 <span class="font-semibold text-slate-900 dark:text-white">{{ formatCurrency(calculatedTax.dpp) }}</span>
               </div>
               <div class="p-2 bg-white dark:bg-slate-900 rounded-lg">
-                <span class="text-emerald-600 block text-[10px]">(+) PPN</span>
+                <span class="text-emerald-600 block text-xs">(+) PPN</span>
                 <span class="font-semibold text-emerald-600">+ {{ formatCurrency(calculatedTax.ppn) }}</span>
               </div>
               <div class="p-2 bg-white dark:bg-slate-900 rounded-lg">
-                <span class="text-amber-600 block text-[10px]">(-) PPh</span>
+                <span class="text-amber-600 block text-xs">(-) PPh</span>
                 <span class="font-semibold text-amber-600">- {{ formatCurrency(calculatedTax.pph) }}</span>
               </div>
               <div class="p-2 bg-red-50 dark:bg-red-950/40 rounded-lg">
-                <span class="text-red-600 block text-[10px] font-semibold">Tagihan Bersih</span>
+                <span class="text-red-600 block text-xs font-semibold">Tagihan</span>
                 <span class="font-semibold text-red-600">{{ formatCurrency(calculatedTax.bill_amount) }}</span>
               </div>
             </div>
@@ -1025,7 +1020,7 @@ const invoiceKpiStats = computed(() => {
 
           <div class="grid grid-cols-2 gap-3">
             <div>
-              <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Nomor Faktur Pajak</label>
+              <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">No. Faktur Pajak</label>
               <input
                 v-model="form.faktur_number"
                 type="text"
@@ -1078,7 +1073,7 @@ const invoiceKpiStats = computed(() => {
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
-              <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Tanggal Penyerahan ke Purchasing</label>
+              <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Tgl Serah Purchasing</label>
               <input
                 v-model="form.handover_date"
                 type="date"
@@ -1086,7 +1081,7 @@ const invoiceKpiStats = computed(() => {
               />
             </div>
             <div>
-              <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Link Dokumentasi (Opsional)</label>
+              <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Link Dokumentasi</label>
               <input
                 v-model="form.documentation_link"
                 type="url"
@@ -1098,7 +1093,7 @@ const invoiceKpiStats = computed(() => {
 
           <!-- Document Upload -->
           <div>
-            <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Upload File Dokumen Invoice (PDF / Gambar, maks 8MB)</label>
+            <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">File Invoice (PDF/Gambar, maks 8MB)</label>
             <input
               type="file"
               accept=".pdf,.jpg,.jpeg,.png"
@@ -1120,7 +1115,7 @@ const invoiceKpiStats = computed(() => {
               :disabled="actionLoading"
               class="px-4 py-2 text-sm font-semibold rounded-lg bg-red-600 hover:bg-red-700 text-white transition-colors disabled:opacity-50"
             >
-              {{ actionLoading ? 'Menyimpan...' : 'Simpan Invoice' }}
+              {{ actionLoading ? 'Menyimpan...' : 'Simpan' }}
             </button>
           </div>
         </form>
@@ -1145,7 +1140,7 @@ const invoiceKpiStats = computed(() => {
             <div><span class="text-slate-500 dark:text-slate-400">Vendor:</span> <strong class="text-slate-900 dark:text-white">{{ detailInvoice.vendor_name }}</strong></div>
             <div>
               <span class="text-slate-500 dark:text-slate-400">Status: </span>
-              <span :class="['px-2 py-0.5 rounded-full text-[11px] font-semibold', getStatusBadge(detailInvoice.status).class]">
+              <span :class="['px-2 py-0.5 rounded-full text-xs font-semibold', getStatusBadge(detailInvoice.status).class]">
                 {{ getStatusBadge(detailInvoice.status).text }}
               </span>
             </div>
@@ -1155,13 +1150,13 @@ const invoiceKpiStats = computed(() => {
 
           <!-- Rincian Pajak -->
           <div class="p-3.5 bg-slate-50 dark:bg-slate-800/40 rounded-lg border border-slate-200 dark:border-slate-700 space-y-1.5">
-            <div class="font-semibold text-slate-900 dark:text-white text-xs mb-2">Rincian Perhitungan Pajak</div>
+            <div class="font-semibold text-slate-900 dark:text-white text-xs mb-2">Rincian Pajak</div>
             <div class="flex justify-between text-slate-600 dark:text-slate-400">
               <span>Nominal Awal:</span>
               <span class="font-medium text-slate-900 dark:text-white">{{ formatCurrency(detailInvoice.initial_amount) }}</span>
             </div>
             <div class="flex justify-between text-slate-600 dark:text-slate-400">
-              <span>DPP (Dasar Pengenaan Pajak):</span>
+              <span>DPP:</span>
               <span class="font-semibold text-slate-900 dark:text-white">{{ formatCurrency(detailInvoice.dpp) }}</span>
             </div>
             <div class="flex justify-between text-emerald-600 dark:text-emerald-400">
@@ -1173,7 +1168,7 @@ const invoiceKpiStats = computed(() => {
               <span class="font-semibold">- {{ formatCurrency(detailInvoice.pph) }}</span>
             </div>
             <div class="pt-2 border-t border-slate-200 dark:border-slate-700 flex justify-between font-semibold text-sm">
-              <span class="text-slate-900 dark:text-white">Nominal Tagihan Bersih:</span>
+              <span class="text-slate-900 dark:text-white">Tagihan Bersih:</span>
               <span class="text-red-600 dark:text-red-400">{{ formatCurrency(detailInvoice.bill_amount) }}</span>
             </div>
             <div class="flex justify-between text-xs pt-1">
@@ -1187,10 +1182,10 @@ const invoiceKpiStats = computed(() => {
           </div>
 
           <div v-if="detailInvoice.document_path">
-            <span class="text-slate-500 block mb-0.5 dark:text-slate-400">Dokumen Invoice:</span>
+            <span class="text-slate-500 block mb-0.5 dark:text-slate-400">Dokumen:</span>
             <a :href="detailInvoice.document_path" target="_blank" class="inline-flex items-center gap-1 text-red-600 dark:text-red-400 hover:underline">
               <FileText class="w-3.5 h-3.5" />
-              <span>Unduh / Buka Dokumen Invoice</span>
+              <span>Buka Dokumen</span>
               <ExternalLink class="w-3 h-3" />
             </a>
           </div>

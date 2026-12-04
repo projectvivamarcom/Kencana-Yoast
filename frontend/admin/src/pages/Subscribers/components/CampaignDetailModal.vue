@@ -130,11 +130,8 @@ const getCategoryLabel = (cat: string) => {
           </div>
           <div>
             <h3 class="text-base font-semibold text-white flex items-center gap-2">
-              Rincian Kampanye Broadcast
+              Detail Kampanye
             </h3>
-            <p class="text-xs text-slate-300">
-              Laporan status pengiriman, jadwal, dan log penerima newsletter
-            </p>
           </div>
         </div>
 
@@ -155,7 +152,7 @@ const getCategoryLabel = (cat: string) => {
             ? 'border-[#C8102E] text-[#C8102E] bg-white dark:bg-slate-800'
             : 'border-transparent text-slate-500 hover:text-slate-800 dark:hover:text-slate-200'"
         >
-          <span>Ringkasan &amp; Konten</span>
+          <span>Ringkasan</span>
         </button>
 
         <button
@@ -165,7 +162,7 @@ const getCategoryLabel = (cat: string) => {
             ? 'border-[#C8102E] text-[#C8102E] bg-white dark:bg-slate-800'
             : 'border-transparent text-slate-500 hover:text-slate-800 dark:hover:text-slate-200'"
         >
-          <span>Daftar Log Penerima ({{ campaign?.logs?.length || 0 }})</span>
+          <span>Log ({{ campaign?.logs?.length || 0 }})</span>
         </button>
       </div>
 
@@ -174,7 +171,7 @@ const getCategoryLabel = (cat: string) => {
         <!-- Loading -->
         <div v-if="isLoading" class="p-12 text-center space-y-3">
           <RefreshCw class="w-6 h-6 text-slate-400 animate-spin mx-auto" />
-          <p class="text-xs text-slate-500 dark:text-slate-400">Memuat rincian kampanye...</p>
+          <p class="text-xs text-slate-500 dark:text-slate-400">Memuat...</p>
         </div>
 
         <!-- Error -->
@@ -190,7 +187,7 @@ const getCategoryLabel = (cat: string) => {
             <!-- Quick Stats Header Grid -->
             <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
               <div class="p-3 bg-slate-50 dark:bg-slate-800/60 rounded-lg border border-slate-200/80 dark:border-slate-700/80">
-                <span class="text-[11px] text-slate-400">Status</span>
+                <span class="text-xs text-slate-400">Status</span>
                 <div class="mt-1">
                   <span
                     class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold"
@@ -209,21 +206,21 @@ const getCategoryLabel = (cat: string) => {
               </div>
 
               <div class="p-3 bg-slate-50 dark:bg-slate-800/60 rounded-lg border border-slate-200/80 dark:border-slate-700/80">
-                <span class="text-[11px] text-slate-400">Total Target</span>
+                <span class="text-xs text-slate-400">Target</span>
                 <p class="text-lg font-semibold text-slate-800 dark:text-white mt-0.5">
                   {{ campaign.total_recipients }} <span class="text-xs font-normal text-slate-400">penerima</span>
                 </p>
               </div>
 
               <div class="p-3 bg-slate-50 dark:bg-slate-800/60 rounded-lg border border-slate-200/80 dark:border-slate-700/80">
-                <span class="text-[11px] text-slate-400">Berhasil Terkirim</span>
+                <span class="text-xs text-slate-400">Terkirim</span>
                 <p class="text-lg font-semibold text-emerald-600 dark:text-emerald-400 mt-0.5">
                   {{ campaign.total_sent }}
                 </p>
               </div>
 
               <div class="p-3 bg-slate-50 dark:bg-slate-800/60 rounded-lg border border-slate-200/80 dark:border-slate-700/80">
-                <span class="text-[11px] text-slate-400">Waktu Kirim / Jadwal</span>
+                <span class="text-xs text-slate-400">Waktu</span>
                 <p class="text-xs font-semibold text-slate-700 dark:text-slate-200 mt-1 truncate" :title="formatDate(campaign.scheduled_at || campaign.completed_at)">
                   {{ formatDate(campaign.scheduled_at || campaign.completed_at) }}
                 </p>
@@ -249,7 +246,7 @@ const getCategoryLabel = (cat: string) => {
                 <span class="text-slate-600 dark:text-slate-300 italic">{{ campaign.preview_text }}</span>
               </div>
               <div v-if="campaign.cta_text && campaign.cta_url" class="flex items-center justify-between">
-                <span class="text-slate-400">Tombol Aksi (CTA):</span>
+                <span class="text-slate-400">CTA:</span>
                 <a :href="campaign.cta_url" target="_blank" class="text-[#C8102E] hover:underline flex items-center gap-1 font-semibold">
                   <span>{{ campaign.cta_text }}</span>
                   <ExternalLink class="w-3 h-3" />
@@ -259,7 +256,7 @@ const getCategoryLabel = (cat: string) => {
 
             <!-- Content preview -->
             <div class="space-y-2">
-              <h4 class="text-xs font-semibold text-slate-700 dark:text-slate-300">Isi Konten Email:</h4>
+              <h4 class="text-xs font-semibold text-slate-700 dark:text-slate-300">Konten Email</h4>
               <div class="p-4 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/50 text-xs text-slate-700 dark:text-slate-300 prose prose-sm dark:prose-invert max-w-none" v-html="campaign.body"></div>
             </div>
 
@@ -287,10 +284,10 @@ const getCategoryLabel = (cat: string) => {
                 </thead>
                 <tbody class="divide-y divide-slate-100 dark:divide-slate-800 text-slate-700 dark:text-slate-300">
                   <tr v-for="log in campaign.logs" :key="log.id" class="hover:bg-slate-50/50 dark:hover:bg-slate-800/30">
-                    <td class="px-3.5 py-2 font-medium font-mono text-[11px]">{{ log.email }}</td>
+                    <td class="px-3.5 py-2 font-medium font-mono text-xs">{{ log.email }}</td>
                     <td class="px-3 py-2 text-center">
                       <span
-                        class="inline-block px-2 py-0.5 rounded-full text-[10px] font-semibold"
+                        class="inline-block px-2 py-0.5 rounded-full text-xs font-semibold"
                         :class="log.status === 'sent'
                           ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/50 dark:text-emerald-300'
                           : 'bg-red-50 text-red-700 dark:bg-red-950/50 dark:text-red-300'"
@@ -298,8 +295,8 @@ const getCategoryLabel = (cat: string) => {
                         {{ log.status === 'sent' ? 'Terkirim' : 'Gagal' }}
                       </span>
                     </td>
-                    <td class="px-3 py-2 text-slate-500 text-[11px] dark:text-slate-400">{{ formatDate(log.sent_at) }}</td>
-                    <td class="px-3 py-2 text-slate-400 text-[11px] max-w-[200px] truncate" :title="log.error_message || 'OK'">
+                    <td class="px-3 py-2 text-slate-500 text-xs dark:text-slate-400">{{ formatDate(log.sent_at) }}</td>
+                    <td class="px-3 py-2 text-slate-400 text-xs max-w-[200px] truncate" :title="log.error_message || 'OK'">
                       {{ log.error_message || 'Berhasil' }}
                     </td>
                   </tr>
@@ -342,7 +339,7 @@ const getCategoryLabel = (cat: string) => {
             class="px-4 py-2 text-xs font-semibold rounded-lg bg-[#C8102E] hover:bg-red-700 text-white transition flex items-center gap-1.5 cursor-pointer disabled:opacity-60 shadow-xs"
           >
             <Send class="w-3.5 h-3.5" />
-            <span>Kirim Sekarang Juga</span>
+            <span>Kirim Sekarang</span>
           </button>
         </div>
       </div>

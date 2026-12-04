@@ -400,10 +400,10 @@ async function exportDigitalStores() {
           class="inline-flex items-center space-x-1.5 px-3.5 py-1.5 rounded-lg bg-red-600 hover:bg-red-700 text-white text-xs font-semibold shadow-xs transition-colors cursor-pointer"
         >
           <Plus class="w-4 h-4" />
-          <span>Tambah PNT Baru</span>
+          <span>Tambah PNT</span>
         </button>
         <span v-else class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-amber-50 dark:bg-amber-950/30 text-amber-700 dark:text-amber-300 border border-amber-200 dark:border-amber-800 text-xs font-medium">
-          <Lock class="w-3.5 h-3.5" /> Mode Read-Only
+          <Lock class="w-3.5 h-3.5" /> Read-Only
         </span>
       </template>
 
@@ -412,10 +412,10 @@ async function exportDigitalStores() {
           @click="exportDigitalStores"
           :disabled="downloadingDigitalStores"
           class="inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 text-slate-700 dark:text-slate-200 text-xs font-semibold cursor-pointer disabled:opacity-50"
-          title="Fitur P1: Ekspor toko PNT terpasang (bebas data pribadi UU PDP)"
+          v-tooltip.top="'Fitur P1: Ekspor toko PNT terpasang (bebas data pribadi UU PDP)'"
         >
           <ShieldCheck class="w-3.5 h-3.5 text-emerald-600" />
-          <span>Ekspor Saluran Digital (P1 • PDP)</span>
+          <span>Ekspor Digital (P1)</span>
         </button>
 
         <button
@@ -434,28 +434,28 @@ async function exportDigitalStores() {
       <div class="p-4 bg-white dark:bg-slate-900 rounded-lg border border-slate-200/90 dark:border-slate-800 shadow-xs flex items-center space-x-3">
         <div class="w-10 h-10 rounded-lg bg-red-50 text-red-600 flex items-center justify-center shrink-0"><Store class="w-5 h-5" /></div>
         <div>
-          <div class="text-[11px] font-semibold text-slate-500 uppercase">Total PNT</div>
+          <div class="text-xs font-semibold text-slate-500 uppercase">Total PNT</div>
           <div class="text-xl font-bold">{{ summary?.total_items || 0 }}</div>
         </div>
       </div>
       <div class="p-4 bg-white dark:bg-slate-900 rounded-lg border border-slate-200/90 dark:border-slate-800 shadow-xs flex items-center space-x-3">
         <div class="w-10 h-10 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center shrink-0"><Clock class="w-5 h-5" /></div>
         <div>
-          <div class="text-[11px] font-semibold text-slate-500 uppercase">Produksi</div>
+          <div class="text-xs font-semibold text-slate-500 uppercase">Produksi</div>
           <div class="text-xl font-bold">{{ summary?.total_in_production || 0 }}</div>
         </div>
       </div>
       <div class="p-4 bg-white dark:bg-slate-900 rounded-lg border border-slate-200/90 dark:border-slate-800 shadow-xs flex items-center space-x-3">
         <div class="w-10 h-10 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0"><CheckCircle2 class="w-5 h-5" /></div>
         <div>
-          <div class="text-[11px] font-semibold text-slate-500 uppercase">Terpasang &amp; Aktif</div>
+          <div class="text-xs font-semibold text-slate-500 uppercase">Terpasang &amp; Aktif</div>
           <div class="text-xl font-bold text-emerald-600">{{ summary?.total_installed || 0 }}</div>
         </div>
       </div>
       <div class="p-4 bg-white dark:bg-slate-900 rounded-lg border border-slate-200/90 dark:border-slate-800 shadow-xs flex items-center space-x-3">
         <div class="w-10 h-10 rounded-lg bg-rose-50 text-rose-600 flex items-center justify-center shrink-0"><AlertTriangle class="w-5 h-5" /></div>
         <div>
-          <div class="text-[11px] font-semibold text-slate-500 uppercase">Defect / Rusak</div>
+          <div class="text-xs font-semibold text-slate-500 uppercase">Defect / Rusak</div>
           <div class="text-xl font-bold text-rose-600">{{ summary?.total_defect || 0 }}</div>
         </div>
       </div>
@@ -493,13 +493,13 @@ async function exportDigitalStores() {
       <div v-else-if="pntList.length === 0" class="p-8 text-center text-neutral-500">Belum ada data PNT sesuai filter.</div>
       <div v-else class="overflow-x-auto">
         <table class="w-full text-left text-xs text-slate-700 dark:text-slate-300">
-          <thead class="bg-slate-50 dark:bg-slate-800/60 text-[11px] uppercase font-semibold text-slate-500 border-b border-slate-200 dark:border-slate-800">
+          <thead class="bg-slate-50 dark:bg-slate-800/60 text-xs uppercase font-semibold text-slate-500 border-b border-slate-200 dark:border-slate-800">
             <tr>
-              <th class="px-4 py-3">Kode / Master Toko</th>
+              <th class="px-4 py-3">Kode / Toko</th>
               <th class="px-4 py-3">Cabang &amp; Kota</th>
               <th class="px-4 py-3">Spesifikasi &amp; Pajak</th>
               <th class="px-4 py-3">Total Biaya</th>
-              <th class="px-4 py-3">Status &amp; Kondisi Lapangan</th>
+              <th class="px-4 py-3">Status</th>
               <th class="px-4 py-3 text-right">Aksi</th>
             </tr>
           </thead>
@@ -509,34 +509,34 @@ async function exportDigitalStores() {
                 <div class="font-medium text-neutral-900 dark:text-white flex items-center gap-1.5">
                   <Store class="w-4 h-4 text-[#C8102E] shrink-0" />
                   <span>{{ item.store_name }}</span>
-                  <span v-if="item.store?.store_code" class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800">{{ item.store.store_code }}</span>
+                  <span v-if="item.store?.store_code" class="text-xs font-mono px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800">{{ item.store.store_code }}</span>
                 </div>
-                <div class="text-[11px] text-neutral-500 font-mono">{{ item.pnt_code }}</div>
-                <div class="text-[11px] text-neutral-500 mt-0.5 flex items-center gap-1 flex-wrap">
+                <div class="text-xs text-neutral-500 font-mono">{{ item.pnt_code }}</div>
+                <div class="text-xs text-neutral-500 mt-0.5 flex items-center gap-1 flex-wrap">
                   <span>{{ item.store_pic_name || 'Pemilik' }} ({{ item.store_pic_phone || '-' }})</span>
-                  <span v-if="item.store_pic_phone?.includes('****')" class="inline-flex items-center text-[10px] font-semibold text-blue-600 bg-blue-50 px-1.5 py-0.5 rounded">
-                    <ShieldCheck class="w-2.5 h-2.5 mr-0.5" /> PDP
+                  <span v-if="item.store_pic_phone?.includes('****')" class="inline-flex items-center text-xs font-semibold text-blue-600 bg-blue-50 px-1.5 py-0.5 rounded" v-tooltip.top="'Diproteksi UU PDP'">
+                    <ShieldCheck class="w-3 h-3 mr-0.5" /> PDP
                   </span>
                 </div>
               </td>
               <td class="px-4 py-3">
                 <div class="font-semibold">{{ item.branch?.name || '-' }}</div>
-                <div class="text-[11px] text-neutral-500">{{ item.store_city || item.branch?.city || '-' }}</div>
+                <div class="text-xs text-neutral-500">{{ item.store_city || item.branch?.city || '-' }}</div>
               </td>
               <td class="px-4 py-3">
                 <div class="font-medium uppercase">{{ item.pnt_type }} ({{ item.width_m || 0 }}m × {{ item.height_m || 0 }}m)</div>
-                <div class="text-[11px] text-emerald-600">{{ item.tax_borne_by_store ? 'Pajak: Ditanggung Toko' : 'Pajak: Kencana' }}</div>
-                <div class="text-[10px] text-neutral-400">Eligible: {{ item.is_eligible ? 'Ya' : 'Tidak' }}</div>
+                <div class="text-xs text-emerald-600">{{ item.tax_borne_by_store ? 'Pajak: Toko' : 'Pajak: Kencana' }}</div>
+                <div class="text-xs text-neutral-400">Eligible: {{ item.is_eligible ? 'Ya' : 'Tidak' }}</div>
               </td>
               <td class="px-4 py-3">
                 <div class="font-semibold">{{ formatRupiah(item.total_cost) }}</div>
-                <div class="text-[10px] text-neutral-500">Prod: {{ formatRupiah(item.production_cost) }} | Inst: {{ formatRupiah(item.installation_cost) }}</div>
+                <div class="text-xs text-neutral-500">Prod: {{ formatRupiah(item.production_cost) }} | Inst: {{ formatRupiah(item.installation_cost) }}</div>
               </td>
               <td class="px-4 py-3 space-y-1">
-                <span :class="statusLabels[item.status]?.class || 'bg-neutral-100 text-neutral-700'" class="px-2 py-0.5 text-[11px] font-medium rounded-full inline-block">
+                <span :class="statusLabels[item.status]?.class || 'bg-neutral-100 text-neutral-700'" class="px-2 py-0.5 text-xs font-medium rounded-full inline-block">
                   {{ statusLabels[item.status]?.label || item.status }}
                 </span>
-                <div class="text-[10px] text-neutral-500">
+                <div class="text-xs text-neutral-500">
                   Toko: <strong class="capitalize">{{ item.store_status || 'aktif' }}</strong> &bull; Papan: <strong class="capitalize">{{ item.board_status || 'terpasang' }}</strong>
                 </div>
               </td>
@@ -561,37 +561,37 @@ async function exportDigitalStores() {
     <div v-if="showFormModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-xs overflow-y-auto">
       <div class="bg-white dark:bg-slate-900 rounded-lg max-w-2xl w-full p-5 space-y-4 my-8 border border-slate-200 dark:border-slate-800 shadow-xl max-h-[90vh] overflow-y-auto">
         <div class="flex justify-between items-center border-b pb-3 border-slate-200 dark:border-slate-800">
-          <h2 class="text-sm font-semibold uppercase">{{ isEditing ? 'Edit Data PNT' : 'Tambah Pengajuan PNT Baru' }}</h2>
+          <h2 class="text-sm font-semibold uppercase">{{ isEditing ? 'Edit PNT' : 'Tambah PNT' }}</h2>
           <button @click="showFormModal = false" class="text-slate-400 hover:text-slate-600"><X class="w-4 h-4" /></button>
         </div>
 
         <form @submit.prevent="savePnt" class="space-y-3.5 text-xs">
           <div class="p-3 rounded-lg bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700">
-            <label class="block font-semibold mb-1">Pilih dari Master Toko Tunggal (Single ID - BRD 4.7)</label>
+            <label class="block font-semibold mb-1">Master Toko (Single ID)</label>
             <select v-model="formData.store_id" @change="onSelectMasterStore" class="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900">
-              <option value="">-- Input Manual atau Pilih Master Toko --</option>
+              <option value="">Pilih Master Toko (atau isi manual)</option>
               <option v-for="st in stores" :key="st.id" :value="st.id">{{ st.store_code }} - {{ st.store_name }} ({{ st.city || '-' }})</option>
             </select>
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
-              <label class="block font-semibold mb-1">Nama Toko Mitra *</label>
+              <label class="block font-semibold mb-1">Nama Toko *</label>
               <input v-model="formData.store_name" required type="text" class="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800" />
             </div>
             <div>
-              <label class="block font-semibold mb-1">Cabang Kencana *</label>
+              <label class="block font-semibold mb-1">Cabang *</label>
               <select v-model="formData.branch_id" required class="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800">
                 <option value="">Pilih Cabang</option>
                 <option v-for="b in branches" :key="b.id" :value="b.id">{{ b.name }} ({{ b.code }})</option>
               </select>
             </div>
             <div>
-              <label class="block font-semibold mb-1">Nama Pemilik / PIC Toko</label>
+              <label class="block font-semibold mb-1">Pemilik / PIC</label>
               <input v-model="formData.store_pic_name" type="text" class="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800" />
             </div>
             <div>
-              <label class="block font-semibold mb-1">No. HP Pemilik (Diproteksi UU PDP)</label>
+              <label class="block font-semibold mb-1" v-tooltip.top="'Diproteksi UU PDP'">No. HP Pemilik</label>
               <input v-model="formData.store_pic_phone" type="text" class="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800" />
             </div>
             <div class="sm:col-span-2">
@@ -644,7 +644,7 @@ async function exportDigitalStores() {
 
           <div class="border-t pt-3 grid grid-cols-1 sm:grid-cols-3 gap-3">
             <div>
-              <label class="block font-semibold mb-1">Status Lifecycle PNT</label>
+              <label class="block font-semibold mb-1">Status PNT</label>
               <select v-model="formData.status" class="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800">
                 <option value="draft">Draft / Penawaran</option>
                 <option value="design_review">Review Desain</option>
@@ -660,7 +660,7 @@ async function exportDigitalStores() {
               </select>
             </div>
             <div>
-              <label class="block font-semibold mb-1">Status Operasional Toko (Pasca Pasang)</label>
+              <label class="block font-semibold mb-1">Status Toko</label>
               <select v-model="formData.store_status" class="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800">
                 <option value="aktif">Toko Aktif</option>
                 <option value="tutup">Toko Tutup</option>
@@ -668,7 +668,7 @@ async function exportDigitalStores() {
               </select>
             </div>
             <div>
-              <label class="block font-semibold mb-1">Kondisi Papan (Pasca Pasang)</label>
+              <label class="block font-semibold mb-1">Kondisi Papan</label>
               <select v-model="formData.board_status" class="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800">
                 <option value="terpasang">Terpasang Baik</option>
                 <option value="rusak">Rusak / Lampu Mati</option>
@@ -676,7 +676,7 @@ async function exportDigitalStores() {
               </select>
             </div>
             <div>
-              <label class="block font-semibold mb-1">Tgl Inspeksi Berkala Terakhir</label>
+              <label class="block font-semibold mb-1">Inspeksi Terakhir</label>
               <input v-model="formData.last_inspection_date" type="date" class="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800" />
             </div>
             <div class="sm:col-span-2 flex items-center gap-4 pt-4">
@@ -705,14 +705,14 @@ async function exportDigitalStores() {
     <div v-if="showApprovalModal && targetPnt" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-xs">
       <div class="bg-white dark:bg-slate-900 rounded-lg max-w-md w-full p-5 space-y-4 border border-slate-200 dark:border-slate-800 shadow-xl">
         <div class="flex justify-between items-center border-b pb-3 border-slate-200 dark:border-slate-800">
-          <h2 class="text-sm font-semibold uppercase">Proses Approval &amp; Tahap PNT</h2>
+          <h2 class="text-sm font-semibold uppercase">Approval &amp; Tahap PNT</h2>
           <button @click="showApprovalModal = false" class="text-slate-400 hover:text-slate-600"><X class="w-4 h-4" /></button>
         </div>
 
         <div class="space-y-3 text-xs">
           <div class="p-3 bg-slate-50 dark:bg-slate-800/60 rounded-lg border border-slate-200 dark:border-slate-700">
             <div class="font-semibold">{{ targetPnt.store_name }}</div>
-            <div class="text-[11px] text-slate-500 font-mono">{{ targetPnt.pnt_code }}</div>
+            <div class="text-xs text-slate-500 font-mono">{{ targetPnt.pnt_code }}</div>
           </div>
           <div>
             <label class="block font-semibold mb-1">Aksi Tahap Workflow *</label>
@@ -757,7 +757,7 @@ async function exportDigitalStores() {
     <div v-if="showDocModal && targetPnt" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-xs">
       <div class="bg-white dark:bg-slate-900 rounded-lg max-w-md w-full p-5 space-y-4 border border-slate-200 dark:border-slate-800 shadow-xl">
         <div class="flex justify-between items-center border-b pb-3 border-slate-200 dark:border-slate-800">
-          <h2 class="text-sm font-semibold uppercase">Upload Dokumen / Foto PNT (Matriks 4.9)</h2>
+          <h2 class="text-sm font-semibold uppercase">Upload Dokumen PNT</h2>
           <button @click="showDocModal = false" class="text-slate-400 hover:text-slate-600"><X class="w-4 h-4" /></button>
         </div>
 
@@ -798,18 +798,18 @@ async function exportDigitalStores() {
         <div class="flex justify-between items-center border-b pb-3 border-slate-200 dark:border-slate-800">
           <div>
             <h2 class="text-base font-semibold">{{ detailData.store_name }}</h2>
-            <div class="text-[11px] text-slate-500 font-mono">{{ detailData.pnt_code }}</div>
+            <div class="text-xs text-slate-500 font-mono">{{ detailData.pnt_code }}</div>
           </div>
           <button @click="showDetailModal = false" class="text-slate-400 hover:text-slate-600"><X class="w-4 h-4" /></button>
         </div>
 
         <div class="grid grid-cols-2 gap-3 p-3.5 bg-slate-50 dark:bg-slate-800/40 rounded-lg border border-slate-200 dark:border-slate-700 text-xs">
-          <div><div class="text-[11px] text-slate-400">Cabang</div><div class="font-semibold">{{ detailData.branch?.name }}</div></div>
-          <div><div class="text-[11px] text-slate-400">Status Lifecycle</div><div class="font-semibold">{{ statusLabels[detailData.status]?.label || detailData.status }}</div></div>
-          <div><div class="text-[11px] text-slate-400">Pemilik &amp; Kontak</div><div>{{ detailData.store_pic_name || '-' }} ({{ detailData.store_pic_phone || '-' }})</div></div>
-          <div><div class="text-[11px] text-slate-400">Alamat</div><div>{{ detailData.store_address }}, {{ detailData.store_city }}</div></div>
-          <div><div class="text-[11px] text-slate-400">Status Toko / Papan</div><div class="capitalize">{{ detailData.store_status || 'aktif' }} / {{ detailData.board_status || 'terpasang' }}</div></div>
-          <div><div class="text-[11px] text-slate-400">Total Biaya</div><div class="font-semibold">{{ formatRupiah(detailData.total_cost) }}</div></div>
+          <div><div class="text-xs text-slate-400">Cabang</div><div class="font-semibold">{{ detailData.branch?.name }}</div></div>
+          <div><div class="text-xs text-slate-400">Status Lifecycle</div><div class="font-semibold">{{ statusLabels[detailData.status]?.label || detailData.status }}</div></div>
+          <div><div class="text-xs text-slate-400">Pemilik &amp; Kontak</div><div>{{ detailData.store_pic_name || '-' }} ({{ detailData.store_pic_phone || '-' }})</div></div>
+          <div><div class="text-xs text-slate-400">Alamat</div><div>{{ detailData.store_address }}, {{ detailData.store_city }}</div></div>
+          <div><div class="text-xs text-slate-400">Status Toko / Papan</div><div class="capitalize">{{ detailData.store_status || 'aktif' }} / {{ detailData.board_status || 'terpasang' }}</div></div>
+          <div><div class="text-xs text-slate-400">Total Biaya</div><div class="font-semibold">{{ formatRupiah(detailData.total_cost) }}</div></div>
         </div>
 
         <div class="text-xs">

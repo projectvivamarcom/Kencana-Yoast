@@ -330,28 +330,29 @@ onBeforeUnmount(() => {
       <div class="space-y-0.5">
         <div class="flex items-center gap-2.5 flex-wrap">
           <h2 class="text-base font-semibold text-slate-900 dark:text-white m-0">
-            Trafik Pengunjung Website
+            Trafik Pengunjung
           </h2>
           <span
             v-if="analyticsData?.is_live"
-            class="inline-flex items-center gap-1.5 text-[11px] font-medium text-emerald-700 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200/80 dark:border-emerald-800/50 px-2 py-0.5 rounded"
+            class="inline-flex items-center gap-1.5 text-xs font-medium text-emerald-700 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200/80 dark:border-emerald-800/50 px-2 py-0.5 rounded"
           >
             <span class="w-1.5 h-1.5 rounded-full bg-emerald-500" />
-            Live Tracking
+            Live
           </span>
           <Tag
             v-else-if="!analyticsData?.ga_id"
-            value="Mode Pratinjau"
+            value="Pratinjau"
             severity="warn"
-            class="!text-[10px]"
+            class="!text-xs"
+          />
+          <span v-if="analyticsData?.ga_id" class="hidden sm:inline font-mono text-xs text-slate-400">
+            {{ analyticsData.ga_id }}<template v-if="analyticsData?.gtm_id"> / {{ analyticsData.gtm_id }}</template>
+          </span>
+          <i
+            class="pi pi-info-circle text-xs text-slate-400 cursor-help"
+            v-tooltip.top="'Statistik tayangan halaman publik situs resmi Kencana'"
           />
         </div>
-        <p class="text-xs text-slate-500 dark:text-slate-400 m-0">
-          Statistik tayangan halaman publik situs resmi Kencana
-          <span v-if="analyticsData?.ga_id" class="hidden sm:inline font-mono text-[11px] text-slate-400">
-            &middot; {{ analyticsData.ga_id }}<template v-if="analyticsData?.gtm_id"> / {{ analyticsData.gtm_id }}</template>
-          </span>
-        </p>
       </div>
 
       <div class="flex items-center gap-2 flex-wrap shrink-0">
@@ -406,7 +407,7 @@ onBeforeUnmount(() => {
     >
       <div class="px-4 py-3 flex items-center justify-between gap-2">
         <div>
-          <div class="text-[11px] font-medium text-slate-500 dark:text-slate-400">Tayangan Halaman</div>
+          <div class="text-xs font-medium text-slate-500 dark:text-slate-400">Tayangan</div>
           <div class="text-xl font-semibold text-slate-900 dark:text-white mt-0.5 tabular-nums">
             {{ analyticsData?.summary?.pageviews?.toLocaleString('id-ID') || 0 }}
           </div>
@@ -418,7 +419,7 @@ onBeforeUnmount(() => {
 
       <div class="px-4 py-3 flex items-center justify-between gap-2">
         <div>
-          <div class="text-[11px] font-medium text-slate-500 dark:text-slate-400">Pengunjung Unik</div>
+          <div class="text-xs font-medium text-slate-500 dark:text-slate-400">Pengunjung</div>
           <div class="text-xl font-semibold text-slate-900 dark:text-white mt-0.5 tabular-nums">
             {{ analyticsData?.summary?.total_users?.toLocaleString('id-ID') || 0 }}
           </div>
@@ -430,7 +431,7 @@ onBeforeUnmount(() => {
 
       <div class="px-4 py-3 flex items-center justify-between gap-2">
         <div>
-          <div class="text-[11px] font-medium text-slate-500 dark:text-slate-400">Sesi Kunjungan</div>
+          <div class="text-xs font-medium text-slate-500 dark:text-slate-400">Sesi</div>
           <div class="text-xl font-semibold text-slate-900 dark:text-white mt-0.5 tabular-nums">
             {{ analyticsData?.summary?.sessions?.toLocaleString('id-ID') || 0 }}
           </div>
@@ -442,7 +443,7 @@ onBeforeUnmount(() => {
 
       <div class="px-4 py-3 flex items-center justify-between gap-2">
         <div>
-          <div class="text-[11px] font-medium text-slate-500 dark:text-slate-400">Kedalaman Sesi</div>
+          <div class="text-xs font-medium text-slate-500 dark:text-slate-400">Kedalaman Sesi</div>
           <div class="text-xl font-semibold text-slate-900 dark:text-white mt-0.5 tabular-nums">
             {{ analyticsData?.summary?.avg_pages_per_session || 0 }}
             <span class="text-xs font-normal text-slate-400">hlm/sesi</span>
@@ -459,16 +460,11 @@ onBeforeUnmount(() => {
       <Card class="lg:col-span-8 h-full">
         <template #title>
           <div class="flex items-center justify-between gap-2">
-            <div>
-              <div class="text-sm font-semibold text-slate-900 dark:text-white">Tren Trafik Harian</div>
-              <div class="text-xs font-normal text-slate-500 dark:text-slate-400">
-                Perbandingan tayangan halaman dan pengguna aktif
-              </div>
-            </div>
+            <div class="text-sm font-semibold text-slate-900 dark:text-white">Tren Trafik Harian</div>
             <Tag
               :value="activePeriod === '7d' ? '7 Hari' : activePeriod === '14d' ? '14 Hari' : '30 Hari'"
               severity="secondary"
-              class="!text-[11px]"
+              class="!text-xs"
             />
           </div>
         </template>
@@ -486,10 +482,7 @@ onBeforeUnmount(() => {
 
       <Card class="lg:col-span-4 h-full">
         <template #title>
-          <div class="text-sm font-semibold text-slate-900 dark:text-white">Perangkat Pengunjung</div>
-          <div class="text-xs font-normal text-slate-500 dark:text-slate-400">
-            Distribusi platform Mobile, Desktop, dan Tablet
-          </div>
+          <div class="text-sm font-semibold text-slate-900 dark:text-white">Perangkat</div>
         </template>
         <template #content>
           <div class="h-44 relative flex items-center justify-center">
@@ -504,7 +497,7 @@ onBeforeUnmount(() => {
               <span class="text-xl font-semibold text-slate-900 dark:text-white tabular-nums">
                 {{ analyticsData?.devices?.mobile ?? 72 }}%
               </span>
-              <span class="text-[11px] text-slate-400">Mobile</span>
+              <span class="text-xs text-slate-400">Mobile</span>
             </div>
           </div>
 
@@ -512,7 +505,7 @@ onBeforeUnmount(() => {
             <div class="py-2 flex items-center justify-between">
               <div class="flex items-center gap-2 text-slate-700 dark:text-slate-300">
                 <span class="w-2.5 h-2.5 rounded-sm bg-[#1E293B] dark:bg-slate-200 inline-block"></span>
-                <span>Mobile (Smartphone)</span>
+                <span>Mobile</span>
               </div>
               <span class="font-semibold tabular-nums text-slate-900 dark:text-white">
                 {{ analyticsData?.devices?.mobile ?? 72 }}%
@@ -521,7 +514,7 @@ onBeforeUnmount(() => {
             <div class="py-2 flex items-center justify-between">
               <div class="flex items-center gap-2 text-slate-700 dark:text-slate-300">
                 <span class="w-2.5 h-2.5 rounded-sm bg-[#C8102E] dark:bg-red-500 inline-block"></span>
-                <span>Desktop / Laptop</span>
+                <span>Desktop</span>
               </div>
               <span class="font-semibold tabular-nums text-slate-900 dark:text-white">
                 {{ analyticsData?.devices?.desktop ?? 24 }}%
@@ -546,17 +539,12 @@ onBeforeUnmount(() => {
       <Card class="lg:col-span-7 h-full">
         <template #title>
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-            <div>
-              <div class="text-sm font-semibold text-slate-900 dark:text-white">Rincian Trafik per Halaman</div>
-              <div class="text-xs font-normal text-slate-500 dark:text-slate-400">
-                Statistik tayangan dan pembaca unik per URL publik
-              </div>
-            </div>
+            <div class="text-sm font-semibold text-slate-900 dark:text-white">Halaman Terpopuler</div>
             <IconField>
               <InputIcon class="pi pi-search" />
               <InputText
                 v-model="pageSearchQuery"
-                placeholder="Cari URL / judul..."
+                placeholder="Cari halaman..."
                 size="small"
                 class="w-full sm:w-48"
               />
@@ -574,16 +562,16 @@ onBeforeUnmount(() => {
           >
             <template #empty>
               <div class="py-6 text-center text-slate-400 text-xs">
-                Tidak ada halaman yang cocok dengan pencarian "{{ pageSearchQuery }}".
+                Halaman "{{ pageSearchQuery }}" tidak ditemukan.
               </div>
             </template>
-            <Column header="Judul & URL Halaman">
+            <Column header="Halaman">
               <template #body="{ data }">
                 <div class="font-medium text-slate-800 dark:text-slate-100 truncate max-w-[180px] sm:max-w-xs" :title="data.title">
                   {{ data.title }}
                 </div>
                 <div class="flex items-center gap-1.5 mt-0.5">
-                  <span class="text-[11px] text-slate-400 font-mono truncate max-w-[160px] sm:max-w-[220px]">
+                  <span class="text-xs text-slate-400 font-mono truncate max-w-[160px] sm:max-w-[220px]">
                     {{ data.path }}
                   </span>
                   <a
@@ -593,7 +581,7 @@ onBeforeUnmount(() => {
                     class="text-slate-400 hover:text-[#C8102E]"
                     title="Buka halaman"
                   >
-                    <i class="pi pi-external-link text-[10px]" />
+                    <i class="pi pi-external-link text-xs" />
                   </a>
                 </div>
               </template>
@@ -615,13 +603,8 @@ onBeforeUnmount(() => {
       <Card class="lg:col-span-5 h-full">
         <template #title>
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-            <div>
-              <div class="text-sm font-semibold text-slate-900 dark:text-white">
-                {{ sideTab === 'cities' ? 'Asal Wilayah / Kota' : 'Sumber Kunjungan' }}
-              </div>
-              <div class="text-xs font-normal text-slate-500 dark:text-slate-400">
-                {{ sideTab === 'cities' ? 'Persebaran kota pengunjung Indonesia' : 'Saluran akuisisi trafik website' }}
-              </div>
+            <div class="text-sm font-semibold text-slate-900 dark:text-white">
+              {{ sideTab === 'cities' ? 'Kota Pengunjung' : 'Sumber Trafik' }}
             </div>
             <SelectButton
               v-model="sideTab"
@@ -644,7 +627,7 @@ onBeforeUnmount(() => {
               <div class="flex items-center justify-between text-xs">
                 <span class="font-medium text-slate-800 dark:text-slate-200 truncate max-w-[180px]">{{ city.city }}</span>
                 <div class="flex items-center gap-2 shrink-0 tabular-nums">
-                  <span class="text-[11px] text-slate-400">{{ city.users.toLocaleString('id-ID') }} user</span>
+                  <span class="text-xs text-slate-400">{{ city.users.toLocaleString('id-ID') }} user</span>
                   <span class="font-semibold text-slate-900 dark:text-white">{{ city.percentage }}%</span>
                 </div>
               </div>

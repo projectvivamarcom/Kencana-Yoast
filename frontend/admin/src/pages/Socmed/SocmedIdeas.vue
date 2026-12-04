@@ -177,7 +177,7 @@ onMounted(() => {
   <div class="space-y-6 max-w-7xl mx-auto pb-12">
     <!-- Top Page Header -->
     <PageHeader
-      title="Bank Ide Konten (Tips &amp; Trik)"
+      title="Bank Ide Konten"
       subtitle="Koleksi ide kreatif, video viral referensi, dan tombol satu-klik 'Jadikan Request' ke Content Planning"
       :totalCount="ideas.length"
       totalLabel="Ide"
@@ -188,7 +188,7 @@ onMounted(() => {
           class="inline-flex items-center space-x-1.5 px-3.5 py-1.5 rounded-lg bg-red-600 hover:bg-red-700 text-white text-xs font-semibold shadow-xs transition cursor-pointer"
         >
           <Plus class="w-4 h-4" />
-          <span>Tambah Ide Baru</span>
+          <span>Tambah Ide</span>
         </button>
       </template>
 
@@ -215,7 +215,7 @@ onMounted(() => {
           <h3 class="text-2xl font-semibold text-slate-900 dark:text-white tabular-nums tracking-tight">
             {{ ideaStats.total }}
           </h3>
-          <p class="text-[11px] text-slate-500 mt-1 dark:text-slate-400">Koleksi Bank Ide</p>
+          <p class="text-xs text-slate-500 mt-1 dark:text-slate-400">Total tersimpan</p>
         </div>
       </div>
 
@@ -228,7 +228,7 @@ onMounted(() => {
           <h3 class="text-2xl font-semibold text-emerald-600 dark:text-emerald-400 tabular-nums tracking-tight">
             {{ ideaStats.available }}
           </h3>
-          <p class="text-[11px] text-emerald-600 mt-1 font-medium">Siap dijadikan request</p>
+          <p class="text-xs text-emerald-600 mt-1 font-medium">Siap diproses</p>
         </div>
       </div>
 
@@ -241,7 +241,7 @@ onMounted(() => {
           <h3 class="text-2xl font-semibold text-slate-900 dark:text-white tabular-nums tracking-tight">
             {{ ideaStats.used }}
           </h3>
-          <p class="text-[11px] text-slate-500 mt-1 dark:text-slate-400">Terkonversi ke workflow</p>
+          <p class="text-xs text-slate-500 mt-1 dark:text-slate-400">Masuk workflow</p>
         </div>
       </div>
 
@@ -254,57 +254,50 @@ onMounted(() => {
           <h3 class="text-2xl font-semibold text-amber-600 dark:text-amber-400 tabular-nums tracking-tight">
             {{ ideaStats.products }}
           </h3>
-          <p class="text-[11px] text-slate-500 mt-1 dark:text-slate-400">Lini produk SNI</p>
+          <p class="text-xs text-slate-500 mt-1 dark:text-slate-400">Lini produk SNI</p>
         </div>
       </div>
     </div>
 
     <!-- Two-Tier Filter & Toolbar -->
     <div class="bg-white dark:bg-slate-900 p-4 rounded-lg border border-slate-200/90 dark:border-slate-800 shadow-xs space-y-3">
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div class="flex flex-wrap items-center justify-between gap-3">
         <div class="relative w-full sm:w-80">
           <Search class="w-4 h-4 text-slate-400 absolute left-3.5 top-3" />
           <input
             v-model="searchQuery"
             type="text"
-            placeholder="Cari judul ide, konsep, produk, URL..."
+            placeholder="Cari ide, produk, URL..."
             class="w-full pl-9 pr-3.5 py-2 text-xs rounded-lg border border-slate-200 bg-slate-50/50 text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-1 focus:ring-red-600 transition dark:bg-slate-800/60 dark:border-slate-700 dark:text-slate-100 dark:placeholder-slate-500"
           />
         </div>
-        <div class="flex items-center gap-2">
-          <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 bg-slate-50 px-2.5 py-1 rounded-lg border border-slate-200 dark:bg-slate-800/60 dark:border-slate-700/80 dark:text-slate-300">
-            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-            Bank Ide Aktif
-          </span>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <select
+            v-model="selectedStatusFilter"
+            class="px-3 py-1.5 text-xs rounded-lg border border-slate-200 bg-slate-50 text-slate-800 font-medium cursor-pointer focus:outline-none focus:ring-1 focus:ring-red-600 dark:bg-slate-800/60 dark:border-slate-700 dark:text-slate-100"
+          >
+            <option value="all">Semua ({{ ideas.length }})</option>
+            <option value="baru">Tersedia ({{ ideaStats.available }})</option>
+            <option value="dipakai">Dipakai ({{ ideaStats.used }})</option>
+          </select>
+
+          <select
+            v-model="selectedProductFilter"
+            class="px-3 py-1.5 text-xs rounded-lg border border-slate-200 bg-slate-50 text-slate-800 font-medium cursor-pointer focus:outline-none focus:ring-1 focus:ring-red-600 dark:bg-slate-800/60 dark:border-slate-700 dark:text-slate-100"
+          >
+            <option value="all">Semua Produk</option>
+            <option v-for="prod in productOptions" :key="prod" :value="prod">{{ prod }}</option>
+          </select>
+
+          <button
+            v-if="searchQuery || selectedStatusFilter !== 'all' || selectedProductFilter !== 'all'"
+            @click="() => { searchQuery = ''; selectedStatusFilter = 'all'; selectedProductFilter = 'all'; }"
+            class="px-2.5 py-1 text-xs text-red-600 hover:text-red-700 font-semibold cursor-pointer"
+          >
+            Reset
+          </button>
         </div>
-      </div>
-
-      <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-slate-100 dark:border-slate-800">
-        <span class="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">FILTER:</span>
-        <select
-          v-model="selectedStatusFilter"
-          class="px-3 py-1.5 text-xs rounded-lg border border-slate-200 bg-slate-50 text-slate-800 font-medium cursor-pointer focus:outline-none focus:ring-1 focus:ring-red-600 dark:bg-slate-800/60 dark:border-slate-700 dark:text-slate-100"
-        >
-          <option value="all">Semua Status ({{ ideas.length }})</option>
-          <option value="baru">Tersedia ({{ ideaStats.available }})</option>
-          <option value="dipakai">Sudah Digunakan ({{ ideaStats.used }})</option>
-        </select>
-
-        <select
-          v-model="selectedProductFilter"
-          class="px-3 py-1.5 text-xs rounded-lg border border-slate-200 bg-slate-50 text-slate-800 font-medium cursor-pointer focus:outline-none focus:ring-1 focus:ring-red-600 dark:bg-slate-800/60 dark:border-slate-700 dark:text-slate-100"
-        >
-          <option value="all">Semua Target Produk</option>
-          <option v-for="prod in productOptions" :key="prod" :value="prod">{{ prod }}</option>
-        </select>
-
-        <button
-          v-if="searchQuery || selectedStatusFilter !== 'all' || selectedProductFilter !== 'all'"
-          @click="() => { searchQuery = ''; selectedStatusFilter = 'all'; selectedProductFilter = 'all'; }"
-          class="px-2.5 py-1 text-xs text-red-600 hover:text-red-700 font-semibold cursor-pointer"
-        >
-          Reset Filter
-        </button>
       </div>
     </div>
 
@@ -316,12 +309,11 @@ onMounted(() => {
             <Lightbulb class="w-4 h-4" />
           </div>
           <div>
-            <h2 class="text-sm font-semibold text-slate-900 dark:text-white">Daftar Bank Ide Konten</h2>
-            <p class="text-xs text-slate-500 dark:text-slate-400">Koleksi gagasan konten kreatif, konsep tips &amp; trik, serta referensi viral</p>
+            <h2 class="text-sm font-semibold text-slate-900 dark:text-white">Daftar Ide</h2>
           </div>
         </div>
         <span class="text-xs font-semibold text-slate-500 bg-slate-50 px-2.5 py-1 rounded-lg border border-slate-200 tabular-nums dark:bg-slate-800/60 dark:border-slate-700/80 dark:text-slate-400">
-          {{ filteredIdeas.length }} Baris Ide
+          {{ filteredIdeas.length }} Ide
         </span>
       </div>
 
@@ -335,11 +327,11 @@ onMounted(() => {
 
       <div v-else class="overflow-x-auto">
         <table class="w-full text-left text-xs text-slate-700 dark:text-slate-300">
-          <thead class="bg-slate-50 dark:bg-slate-800/60 text-[11px] uppercase font-semibold text-slate-500 dark:text-slate-400 border-b border-slate-200 dark:border-slate-800 tracking-wider">
+          <thead class="bg-slate-50 dark:bg-slate-800/60 text-xs uppercase font-semibold text-slate-500 dark:text-slate-400 border-b border-slate-200 dark:border-slate-800 tracking-wider">
             <tr>
-              <th class="px-4 py-3.5 w-5/12">Judul &amp; Konsep Ide</th>
-              <th class="px-4 py-3.5 w-2/12">Target Produk</th>
-              <th class="px-4 py-3.5 w-2/12">Tautan Referensi</th>
+              <th class="px-4 py-3.5 w-5/12">Ide Konten</th>
+              <th class="px-4 py-3.5 w-2/12">Produk</th>
+              <th class="px-4 py-3.5 w-2/12">Referensi</th>
               <th class="px-4 py-3.5 w-1/12">Status</th>
               <th class="px-4 py-3.5 text-right w-2/12">Aksi</th>
             </tr>
@@ -383,15 +375,15 @@ onMounted(() => {
                     <span class="truncate">{{ idea.reference_urls }}</span>
                   </a>
                 </div>
-                <span v-else class="text-[11px] text-slate-400 italic">
-                  Tidak ada tautan
+                <span v-else class="text-xs text-slate-400">
+                  -
                 </span>
               </td>
 
               <!-- Status -->
               <td class="px-4 py-3.5 align-top whitespace-nowrap">
                 <span
-                  class="inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-semibold border"
+                  class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold border"
                   :class="idea.status === 'baru'
                     ? 'bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-950/40 dark:text-emerald-300 dark:border-emerald-800'
                     : 'bg-slate-100 text-slate-600 border-slate-200 dark:bg-slate-800 dark:text-slate-400 dark:border-slate-700'"
@@ -400,7 +392,7 @@ onMounted(() => {
                     class="w-1.5 h-1.5 rounded-full mr-1.5"
                     :class="idea.status === 'baru' ? 'bg-emerald-500 animate-pulse' : 'bg-slate-400'"
                   ></span>
-                  {{ idea.status === 'baru' ? 'Tersedia' : 'Sudah Digunakan' }}
+                  {{ idea.status === 'baru' ? 'Tersedia' : 'Dipakai' }}
                 </span>
               </td>
 
@@ -414,10 +406,10 @@ onMounted(() => {
                     title="Jadikan Content Request"
                   >
                     <Sparkles class="w-3.5 h-3.5 text-red-600" />
-                    <span>Jadikan Request</span>
+                    <span>Buat Request</span>
                   </button>
 
-                  <span v-else class="text-[11px] text-slate-400 italic font-medium">
+                  <span v-else class="text-xs text-slate-400 italic font-medium">
                     Terkonversi
                   </span>
 
@@ -441,7 +433,7 @@ onMounted(() => {
       <div class="bg-white dark:bg-slate-900 w-full max-w-lg rounded-lg border border-slate-200 dark:border-slate-800 shadow-xl p-6 space-y-4 text-xs">
         <h2 class="text-sm font-semibold text-slate-900 dark:text-white flex items-center space-x-2">
           <Lightbulb class="w-4 h-4 text-amber-500" />
-          <span>Tambah Ide Konten Baru ke Bank Ide</span>
+          <span>Tambah Ide</span>
         </h2>
 
         <div>
@@ -455,12 +447,12 @@ onMounted(() => {
         </div>
 
         <div>
-          <label class="block font-semibold mb-1">Uraian / Konsep Ide Konten *</label>
-          <textarea v-model="ideaForm.idea" rows="4" placeholder="Jelaskan konsep, ide hook, sudut pandang video, atau visual yang menarik..." class="w-full bg-slate-50 p-2.5 rounded-lg border text-xs dark:bg-slate-800/60 text-slate-800 dark:text-slate-100"></textarea>
+          <label class="block font-semibold mb-1">Konsep Ide *</label>
+          <textarea v-model="ideaForm.idea" rows="4" placeholder="Konsep, hook, atau sudut pandang konten..." class="w-full bg-slate-50 p-2.5 rounded-lg border text-xs dark:bg-slate-800/60 text-slate-800 dark:text-slate-100"></textarea>
         </div>
 
         <div>
-          <label class="block font-semibold mb-1">Tautan Referensi URL (TikTok/Instagram)</label>
+          <label class="block font-semibold mb-1">Link Referensi</label>
           <input v-model="ideaForm.reference_urls" type="text" placeholder="https://www.tiktok.com/@..." class="w-full bg-slate-50 p-2.5 rounded-lg border text-xs dark:bg-slate-800/60 text-slate-800 dark:text-slate-100" />
         </div>
 
@@ -478,14 +470,14 @@ onMounted(() => {
       <div class="bg-white dark:bg-slate-900 w-full max-w-md rounded-lg border border-slate-200 dark:border-slate-800 shadow-xl p-6 space-y-4 text-xs">
         <h2 class="text-sm font-semibold text-slate-900 dark:text-white flex items-center space-x-2">
           <Sparkles class="w-4 h-4 text-rose-600" />
-          <span>Jadikan Request Konten</span>
+          <span>Buat Request Konten</span>
         </h2>
         <p class="text-slate-500 dark:text-slate-400">
-          Menyalin ide "<strong>{{ convertTarget?.title }}</strong>" langsung ke workflow produksi tim marketing.
+          Konversi "<strong>{{ convertTarget?.title }}</strong>" ke request produksi.
         </p>
 
         <div>
-          <label class="block font-semibold mb-1">Pilih Platform *</label>
+          <label class="block font-semibold mb-1">Platform *</label>
           <select v-model="convertForm.platform" class="w-full bg-slate-50 p-2.5 rounded-lg border text-xs dark:bg-slate-800/60 text-slate-800 dark:text-slate-100">
             <option value="instagram">Instagram</option>
             <option value="tiktok">TikTok</option>
@@ -494,9 +486,9 @@ onMounted(() => {
         </div>
 
         <div>
-          <label class="block font-semibold mb-1">Target Akun Sosmed *</label>
+          <label class="block font-semibold mb-1">Akun Target *</label>
           <select v-model="convertForm.account_id" class="w-full bg-slate-50 p-2.5 rounded-lg border text-xs dark:bg-slate-800/60 text-slate-800 dark:text-slate-100">
-            <option value="">-- Gunakan Akun Default Platform --</option>
+            <option value="">Default Platform</option>
             <option v-for="acc in filteredAccounts" :key="acc.id" :value="acc.id">
               {{ acc.account_name }} ({{ acc.account_handle }})
             </option>
@@ -504,26 +496,26 @@ onMounted(() => {
         </div>
 
         <div>
-          <label class="block font-semibold mb-1">Pilih Content Pillar *</label>
+          <label class="block font-semibold mb-1">Content Pillar *</label>
           <select v-model="convertForm.pillar_id" class="w-full bg-slate-50 p-2.5 rounded-lg border text-xs dark:bg-slate-800/60 text-slate-800 dark:text-slate-100">
             <option v-for="p in pillars" :key="p.id" :value="p.id">{{ p.name }}</option>
           </select>
         </div>
 
         <div>
-          <label class="block font-semibold mb-1">Format Konten *</label>
+          <label class="block font-semibold mb-1">Format *</label>
           <input v-model="convertForm.format" type="text" placeholder="Reels / TikTok Video" class="w-full bg-slate-50 p-2.5 rounded-lg border text-xs dark:bg-slate-800/60 text-slate-800 dark:text-slate-100" />
         </div>
 
         <div>
-          <label class="block font-semibold mb-1">Deadline Produksi *</label>
+          <label class="block font-semibold mb-1">Deadline *</label>
           <input v-model="convertForm.deadline_at" type="datetime-local" class="w-full bg-slate-50 p-2.5 rounded-lg border text-xs dark:bg-slate-800/60 text-slate-800 dark:text-slate-100" />
         </div>
 
         <div class="flex justify-end space-x-2 pt-2">
           <button @click="showConvertModal = false" class="px-4 py-2 rounded-lg text-slate-600 font-semibold dark:text-slate-300">Batal</button>
           <button @click="submitConvert" :disabled="convertSubmitting" class="bg-[#C8102E] text-white px-5 py-2 rounded-lg font-semibold">
-            Konfirmasi &amp; Terbitkan Request
+            Buat Request
           </button>
         </div>
       </div>

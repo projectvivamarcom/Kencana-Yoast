@@ -137,17 +137,8 @@ function openWhatsApp(est: any) {
 <template>
   <Card>
     <template #title>
-      <div>
-        <div class="text-sm font-semibold text-slate-900 dark:text-white">
-          {{ isHR ? 'Aktivitas Rekrutmen & Berkas Pelamar' : isTelemarketing ? 'Daftar Prospek & Estimasi Leads Masuk' : 'Aktivitas & Konten Terkini' }}
-        </div>
-        <div class="text-xs font-normal text-slate-500 dark:text-slate-400">
-          {{ isHR
-            ? 'Pantau berkas pelamar masuk, progres review, dan lowongan karir aktif Kencana.'
-            : isTelemarketing
-              ? 'Pantau data penawaran kalkulator atap publik dan status follow-up prospek pelanggan.'
-              : 'Pantau data terbaru yang masuk dan aktif di ekosistem Kencana.' }}
-        </div>
+      <div class="text-sm font-semibold text-slate-900 dark:text-white">
+        {{ isHR ? 'Aktivitas Rekrutmen' : isTelemarketing ? 'Prospek & Estimasi' : 'Aktivitas Terkini' }}
       </div>
     </template>
 
@@ -212,7 +203,7 @@ function openWhatsApp(est: any) {
               <template #empty>
                 <div class="py-8 text-center text-slate-400">Belum ada artikel terbaru.</div>
               </template>
-              <Column field="title" header="Judul Artikel">
+              <Column field="title" header="Judul">
                 <template #body="{ data }">
                   <span class="font-medium text-slate-900 dark:text-slate-100 block max-w-xs truncate">
                     {{ data.title }}
@@ -229,16 +220,16 @@ function openWhatsApp(est: any) {
                   <Tag
                     :value="data.status || 'Draft'"
                     :severity="data.status?.toLowerCase() === 'published' ? 'success' : 'warn'"
-                    class="!text-[10px]"
+                    class="!text-xs"
                   />
                 </template>
               </Column>
-              <Column field="seo_score" header="Skor SEO">
+              <Column field="seo_score" header="SEO">
                 <template #body="{ data }">
                   <Tag
                     :value="`${data.seo_score ?? 60}/100`"
                     :severity="(data.seo_score ?? 0) >= 76 ? 'success' : (data.seo_score ?? 0) >= 50 ? 'warn' : 'danger'"
-                    class="!text-[10px] font-mono"
+                    class="!text-xs font-mono"
                   />
                 </template>
               </Column>
@@ -260,9 +251,8 @@ function openWhatsApp(est: any) {
                 </template>
               </Column>
             </DataTable>
-            <div class="pt-3 flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
-              <span>Menampilkan artikel edukasi terbaru</span>
-              <Button label="Lihat Semua Artikel" icon="pi pi-arrow-right" iconPos="right" size="small" text @click="router.push('/posts')" />
+            <div class="pt-3 flex items-center justify-end">
+              <Button label="Semua Artikel" icon="pi pi-arrow-right" iconPos="right" size="small" text @click="router.push('/posts')" />
             </div>
           </TabPanel>
 
@@ -272,7 +262,7 @@ function openWhatsApp(est: any) {
               <template #empty>
                 <div class="py-8 text-center text-slate-400">Belum ada produk terbaru.</div>
               </template>
-              <Column field="name" header="Nama Produk SNI">
+              <Column field="name" header="Produk">
                 <template #body="{ data }">
                   <span class="font-medium text-slate-900 dark:text-slate-100">{{ data.name }}</span>
                 </template>
@@ -291,10 +281,10 @@ function openWhatsApp(est: any) {
               </Column>
               <Column field="status" header="Status">
                 <template #body="{ data }">
-                  <Tag :value="data.status || 'Aktif'" severity="success" class="!text-[10px]" />
+                  <Tag :value="data.status || 'Aktif'" severity="success" class="!text-xs" />
                 </template>
               </Column>
-              <Column field="created_at" header="Tanggal Rilis">
+              <Column field="created_at" header="Tanggal">
                 <template #body="{ data }">
                   <span class="text-slate-500 dark:text-slate-400">{{ formatDate(data.created_at) }}</span>
                 </template>
@@ -305,9 +295,8 @@ function openWhatsApp(est: any) {
                 </template>
               </Column>
             </DataTable>
-            <div class="pt-3 flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
-              <span>Menampilkan produk katalog pilihan Kencana</span>
-              <Button label="Kelola Semua Produk SNI" icon="pi pi-arrow-right" iconPos="right" size="small" text @click="router.push('/products')" />
+            <div class="pt-3 flex items-center justify-end">
+              <Button label="Semua Produk" icon="pi pi-arrow-right" iconPos="right" size="small" text @click="router.push('/products')" />
             </div>
           </TabPanel>
 
@@ -317,28 +306,28 @@ function openWhatsApp(est: any) {
               <template #empty>
                 <div class="py-8 text-center text-slate-400">Belum ada berkas pelamar terbaru.</div>
               </template>
-              <Column field="full_name" header="Nama Pelamar">
+              <Column field="full_name" header="Pelamar">
                 <template #body="{ data }">
                   <span class="font-medium text-slate-900 dark:text-slate-100">{{ data.full_name }}</span>
                 </template>
               </Column>
-              <Column field="job_title" header="Posisi Lowongan" />
+              <Column field="job_title" header="Lowongan" />
               <Column header="Kontak">
                 <template #body="{ data }">
-                  <div class="text-[11px] text-slate-600 dark:text-slate-300">{{ data.email }}</div>
-                  <div class="text-[11px] text-slate-400">{{ data.phone }}</div>
+                  <div class="text-xs text-slate-600 dark:text-slate-300">{{ data.email }}</div>
+                  <div class="text-xs text-slate-400">{{ data.phone }}</div>
                 </template>
               </Column>
-              <Column field="status" header="Status Lamaran">
+              <Column field="status" header="Status">
                 <template #body="{ data }">
                   <Tag
                     :value="data.status || 'Pending'"
                     :severity="data.status === 'reviewed' ? 'info' : data.status === 'rejected' ? 'danger' : 'warn'"
-                    class="!text-[10px] capitalize"
+                    class="!text-xs capitalize"
                   />
                 </template>
               </Column>
-              <Column field="created_at" header="Tanggal Lamar">
+              <Column field="created_at" header="Tanggal">
                 <template #body="{ data }">
                   <span class="text-slate-500 dark:text-slate-400">{{ formatDate(data.created_at) }}</span>
                 </template>
@@ -357,8 +346,8 @@ function openWhatsApp(est: any) {
               </Column>
             </DataTable>
             <div class="pt-3 flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
-              <span>Total {{ totalApplications ?? recentApplications.length }} berkas lamaran tersimpan</span>
-              <Button label="Kelola Semua Pelamar" icon="pi pi-arrow-right" iconPos="right" size="small" text @click="router.push('/careers?tab=applicants')" />
+              <span>Total {{ totalApplications ?? recentApplications.length }} pelamar</span>
+              <Button label="Semua Pelamar" icon="pi pi-arrow-right" iconPos="right" size="small" text @click="router.push('/careers?tab=applicants')" />
             </div>
           </TabPanel>
 
@@ -368,10 +357,10 @@ function openWhatsApp(est: any) {
               <template #empty>
                 <div class="py-8 text-center text-slate-400">Belum ada lowongan karir.</div>
               </template>
-              <Column field="title" header="Posisi Lowongan">
+              <Column field="title" header="Posisi">
                 <template #body="{ data }">
                   <div class="font-medium text-slate-900 dark:text-slate-100">{{ data.title }}</div>
-                  <div class="text-[11px] text-slate-400 font-mono">/karir/{{ data.slug }}</div>
+                  <div class="text-xs text-slate-400 font-mono">/karir/{{ data.slug }}</div>
                 </template>
               </Column>
               <Column header="Departemen">
@@ -388,13 +377,13 @@ function openWhatsApp(est: any) {
               <Column field="status" header="Status">
                 <template #body="{ data }">
                   <Tag
-                    :value="data.status === 'open' ? 'Aktif (Open)' : data.status"
+                    :value="data.status === 'open' ? 'Aktif' : data.status"
                     :severity="data.status === 'open' ? 'success' : data.status === 'draft' ? 'secondary' : 'danger'"
-                    class="!text-[10px] capitalize"
+                    class="!text-xs capitalize"
                   />
                 </template>
               </Column>
-              <Column field="created_at" header="Tanggal Dibuat">
+              <Column field="created_at" header="Tanggal">
                 <template #body="{ data }">
                   <span class="text-slate-500 dark:text-slate-400">{{ formatDate(data.created_at) }}</span>
                 </template>
@@ -412,9 +401,8 @@ function openWhatsApp(est: any) {
                 </template>
               </Column>
             </DataTable>
-            <div class="pt-3 flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
-              <span>Menampilkan lowongan karir aktif Kencana</span>
-              <Button label="Kelola Semua Lowongan" icon="pi pi-arrow-right" iconPos="right" size="small" text @click="router.push('/careers?tab=jobs')" />
+            <div class="pt-3 flex items-center justify-end">
+              <Button label="Semua Lowongan" icon="pi pi-arrow-right" iconPos="right" size="small" text @click="router.push('/careers?tab=jobs')" />
             </div>
           </TabPanel>
 
@@ -423,46 +411,46 @@ function openWhatsApp(est: any) {
             <DataTable :value="recentEstimations" size="small" stripedRows class="text-xs">
               <template #empty>
                 <div class="py-8 text-center text-slate-400">
-                  Belum ada data penawaran estimasi yang tersimpan.
+                  Belum ada data estimasi.
                 </div>
               </template>
-              <Column header="No. Tiket">
+              <Column header="Tiket">
                 <template #body="{ data }">
                   <Tag
                     :value="data.ticket_code || ('EST-' + String(data.id).padStart(5, '0'))"
                     severity="secondary"
-                    class="!font-mono !text-[11px]"
+                    class="!font-mono !text-xs"
                   />
                 </template>
               </Column>
-              <Column header="Pemohon & Kontak">
+              <Column header="Pemohon">
                 <template #body="{ data }">
                   <div class="font-medium text-slate-900 dark:text-white capitalize">
                     {{ data.inputs?.client_name || data.user?.name || 'Tamu Website' }}
                   </div>
-                  <div class="text-[11px] text-slate-500 font-mono mt-0.5 dark:text-slate-400">
-                    {{ data.inputs?.client_phone || data.user?.phone || 'Tanpa nomor telepon' }}
+                  <div class="text-xs text-slate-500 font-mono mt-0.5 dark:text-slate-400">
+                    {{ data.inputs?.client_phone || data.user?.phone || '—' }}
                   </div>
                 </template>
               </Column>
-              <Column header="Kategori & Proyek">
+              <Column header="Proyek">
                 <template #body="{ data }">
                   <div class="flex items-center gap-1.5 mb-0.5">
                     <Tag
                       :value="typeMap[data.calculation_type]?.label || data.calculation_type"
                       :severity="typeMap[data.calculation_type]?.severity || 'secondary'"
-                      class="!text-[10px]"
+                      class="!text-xs"
                     />
-                    <span v-if="data.inputs?.roofType" class="text-[10px] text-slate-500 dark:text-slate-400">
+                    <span v-if="data.inputs?.roofType" class="text-xs text-slate-500 dark:text-slate-400">
                       ({{ data.inputs.roofType }})
                     </span>
                   </div>
-                  <div class="text-[11px] text-slate-600 dark:text-slate-300 truncate max-w-xs">
-                    {{ data.title || 'Penawaran Estimasi Kencana' }}
+                  <div class="text-xs text-slate-600 dark:text-slate-300 truncate max-w-xs">
+                    {{ data.title || 'Estimasi Kencana' }}
                   </div>
                 </template>
               </Column>
-              <Column header="Nilai Estimasi / SP">
+              <Column header="Nilai / SP">
                 <template #body="{ data }">
                   <div
                     class="font-medium font-mono whitespace-nowrap"
@@ -470,17 +458,17 @@ function openWhatsApp(est: any) {
                   >
                     {{ formatCost(data) }}
                   </div>
-                  <div v-if="data.contact_status === 'order' && data.sp_number" class="text-[10px] text-emerald-600">
+                  <div v-if="data.contact_status === 'order' && data.sp_number" class="text-xs text-emerald-600">
                     SP: {{ data.sp_number }}
                   </div>
                 </template>
               </Column>
-              <Column header="Status Kontak">
+              <Column header="Status">
                 <template #body="{ data }">
                   <Tag
                     :value="getEstStatus(data.contact_status).label"
                     :severity="getEstStatus(data.contact_status).severity"
-                    class="!text-[10px]"
+                    class="!text-xs"
                   />
                 </template>
               </Column>
@@ -514,9 +502,8 @@ function openWhatsApp(est: any) {
                 </template>
               </Column>
             </DataTable>
-            <div class="pt-3 flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
-              <span>Menampilkan data estimasi &amp; leads kalkulator Kencana terbaru</span>
-              <Button label="Kelola Semua Estimasi & Leads" icon="pi pi-arrow-right" iconPos="right" size="small" text @click="router.push('/estimations')" />
+            <div class="pt-3 flex items-center justify-end">
+              <Button label="Semua Estimasi" icon="pi pi-arrow-right" iconPos="right" size="small" text @click="router.push('/estimations')" />
             </div>
           </TabPanel>
         </TabPanels>

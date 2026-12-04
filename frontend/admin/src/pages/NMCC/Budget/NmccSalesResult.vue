@@ -5,11 +5,12 @@
       <div>
         <div class="flex items-center gap-2">
           <h1 class="text-2xl font-bold text-gray-900 dark:text-white tracking-tight">Sales Result &amp; Spend vs Sales</h1>
-          <span class="px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider rounded bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300">P0 MVP</span>
+          <span class="px-2 py-0.5 text-xs font-bold uppercase tracking-wider rounded bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300">P0</span>
+          <i
+            class="pi pi-info-circle text-gray-400 text-sm cursor-help"
+            v-tooltip.top="spendVsSales.disclaimer || 'Pencatatan penjualan bulanan per cabang via import Excel. Angka bersifat korelasi antara biaya media aktual dan hasil penjualan, bukan atribusi sebab-akibat langsung.'"
+          />
         </div>
-        <p class="text-sm text-gray-500 dark:text-gray-400 mt-0.5">
-          Pencatatan hasil penjualan bulanan per cabang (tonase &amp; nilai Rp via import Excel) sebagai pembanding belanja media.
-        </p>
       </div>
       <div class="flex flex-wrap items-center gap-2">
         <button
@@ -17,7 +18,7 @@
           class="inline-flex items-center gap-2 px-3.5 py-2 text-xs font-semibold rounded-lg border border-gray-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-zinc-800 transition-colors"
         >
           <Download class="w-4 h-4" />
-          Download Template Excel
+          Template Excel
         </button>
         <button
           @click="exportComparisonExcel"
@@ -25,7 +26,7 @@
           class="inline-flex items-center gap-2 px-3.5 py-2 text-xs font-semibold rounded-lg border border-gray-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-zinc-800 disabled:opacity-50 transition-colors"
         >
           <FileSpreadsheet class="w-4 h-4 text-emerald-600" />
-          Export Perbandingan
+          Export Excel
         </button>
         <button
           v-if="authStore.canNmccWrite"
@@ -33,26 +34,16 @@
           class="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold rounded-lg bg-[#E30613] text-white hover:bg-[#c20510] shadow-sm transition-colors"
         >
           <Upload class="w-4 h-4" />
-          Import Excel Sales Result
+          Import Excel
         </button>
         <span
           v-else
+          v-tooltip.top="`Mode Read-Only (${authStore.isNmccManagement ? 'Management' : 'IT Admin'})`"
           class="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium rounded-lg bg-amber-50 dark:bg-amber-900/20 text-amber-700 dark:text-amber-300 border border-amber-200 dark:border-amber-800"
         >
           <Lock class="w-3.5 h-3.5" />
-          Mode Read-Only ({{ authStore.isNmccManagement ? 'Management' : 'IT Admin' }})
+          Read-Only
         </span>
-      </div>
-    </div>
-
-    <!-- Correlation Disclaimer (BRD 4.12) -->
-    <div class="flex items-start gap-3 p-3.5 rounded-xl bg-amber-50/80 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/70 text-xs text-amber-900 dark:text-amber-200">
-      <AlertCircle class="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
-      <div>
-        <p class="font-semibold">Catatan Interpretasi Data (BRD v1.3 Bagian 4.12):</p>
-        <p class="mt-0.5 text-amber-800 dark:text-amber-300">
-          {{ spendVsSales.disclaimer || 'Angka Spend vs Sales Result bersifat korelasi/perbandingan antara biaya media aktual dan hasil penjualan periode berjalan, bukan atribusi sebab-akibat langsung. Input hanya melalui import Excel berkala dari sistem penjualan/Finance.' }}
-        </p>
       </div>
     </div>
 
@@ -60,34 +51,34 @@
     <div class="bg-white dark:bg-zinc-900 rounded-xl border border-gray-200 dark:border-zinc-800 p-4">
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3">
         <div>
-          <label class="block text-[11px] font-semibold text-gray-500 dark:text-gray-400 uppercase mb-1">Tahun</label>
+          <label class="block text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase mb-1">Tahun</label>
           <select v-model="filters.year" @change="fetchData" class="w-full px-3 py-2 text-xs rounded-lg border border-gray-200 dark:border-zinc-700 bg-gray-50 dark:bg-zinc-800 text-gray-900 dark:text-white">
             <option v-for="y in yearOptions" :key="y" :value="y">{{ y }}</option>
           </select>
         </div>
         <div>
-          <label class="block text-[11px] font-semibold text-gray-500 dark:text-gray-400 uppercase mb-1">Bulan</label>
+          <label class="block text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase mb-1">Bulan</label>
           <select v-model="filters.month" @change="fetchData" class="w-full px-3 py-2 text-xs rounded-lg border border-gray-200 dark:border-zinc-700 bg-gray-50 dark:bg-zinc-800 text-gray-900 dark:text-white">
-            <option :value="undefined">Semua Bulan (YTD)</option>
+            <option :value="undefined">Semua Bulan</option>
             <option v-for="m in monthOptions" :key="m.value" :value="m.value">{{ m.label }}</option>
           </select>
         </div>
         <div>
-          <label class="block text-[11px] font-semibold text-gray-500 dark:text-gray-400 uppercase mb-1">Jenis Media</label>
+          <label class="block text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase mb-1">Jenis Media</label>
           <select v-model="filters.media_type" @change="fetchData" class="w-full px-3 py-2 text-xs rounded-lg border border-gray-200 dark:border-zinc-700 bg-gray-50 dark:bg-zinc-800 text-gray-900 dark:text-white">
-            <option value="">Semua Media P0</option>
+            <option value="">Semua Media</option>
             <option v-for="mt in mediaTypes" :key="mt.code" :value="mt.code">{{ mt.label }}</option>
           </select>
         </div>
         <div>
-          <label class="block text-[11px] font-semibold text-gray-500 dark:text-gray-400 uppercase mb-1">Provinsi</label>
+          <label class="block text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase mb-1">Provinsi</label>
           <select v-model="filters.province" @change="fetchData" class="w-full px-3 py-2 text-xs rounded-lg border border-gray-200 dark:border-zinc-700 bg-gray-50 dark:bg-zinc-800 text-gray-900 dark:text-white">
             <option value="">Semua Provinsi</option>
             <option v-for="prov in provinces" :key="prov" :value="prov">{{ prov }}</option>
           </select>
         </div>
         <div>
-          <label class="block text-[11px] font-semibold text-gray-500 dark:text-gray-400 uppercase mb-1">Cabang</label>
+          <label class="block text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase mb-1">Cabang</label>
           <select v-model="filters.branch_id" @change="fetchData" class="w-full px-3 py-2 text-xs rounded-lg border border-gray-200 dark:border-zinc-700 bg-gray-50 dark:bg-zinc-800 text-gray-900 dark:text-white">
             <option :value="undefined">Semua Cabang</option>
             <option v-for="b in branches" :key="b.id" :value="b.id">{{ b.code }} - {{ b.name }}</option>
@@ -95,7 +86,7 @@
         </div>
         <div class="flex items-end">
           <button @click="resetFilters" class="w-full px-3 py-2 text-xs font-semibold rounded-lg border border-gray-200 dark:border-zinc-700 text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-zinc-800">
-            Reset Filter
+            Reset
           </button>
         </div>
       </div>
@@ -103,39 +94,34 @@
 
     <!-- KPI Summary Strip -->
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-4">
-      <div class="bg-white dark:bg-zinc-900 rounded-xl border border-gray-200 dark:border-zinc-800 p-4">
-        <p class="text-[11px] font-semibold text-gray-500 uppercase">Actual Media Spend</p>
+      <div class="bg-white dark:bg-zinc-900 rounded-xl border border-gray-200 dark:border-zinc-800 p-4" v-tooltip.top="'Cabang + Nasional'">
+        <p class="text-xs font-semibold text-gray-500 uppercase">Actual Media</p>
         <p class="text-lg font-bold text-gray-900 dark:text-white mt-1">{{ formatCurrency(summary.actual_media_rp) }}</p>
-        <p class="text-[11px] text-gray-400 mt-0.5">Cabang + Nasional</p>
       </div>
       <div class="bg-white dark:bg-zinc-900 rounded-xl border border-gray-200 dark:border-zinc-800 p-4">
-        <p class="text-[11px] font-semibold text-gray-500 uppercase">Total Tonase Penjualan</p>
+        <p class="text-xs font-semibold text-gray-500 uppercase">Total Tonase</p>
         <p class="text-lg font-bold text-gray-900 dark:text-white mt-1">{{ formatNumber(summary.tonnage_ton, 2) }} ton</p>
-        <p class="text-[11px] text-gray-400 mt-0.5">{{ records.length }} baris periode terdata</p>
+        <p class="text-xs text-gray-400 mt-0.5">{{ records.length }} baris</p>
       </div>
-      <div class="bg-white dark:bg-zinc-900 rounded-xl border border-gray-200 dark:border-zinc-800 p-4">
-        <p class="text-[11px] font-semibold text-gray-500 uppercase">Total Nilai Penjualan</p>
+      <div class="bg-white dark:bg-zinc-900 rounded-xl border border-gray-200 dark:border-zinc-800 p-4" v-tooltip.top="'Sumber: import Excel'">
+        <p class="text-xs font-semibold text-gray-500 uppercase">Nilai Penjualan</p>
         <p class="text-lg font-bold text-emerald-600 dark:text-emerald-400 mt-1">{{ formatCurrency(summary.sales_amount_rp) }}</p>
-        <p class="text-[11px] text-gray-400 mt-0.5">Sumber: import Excel</p>
       </div>
-      <div class="bg-white dark:bg-zinc-900 rounded-xl border border-gray-200 dark:border-zinc-800 p-4">
-        <p class="text-[11px] font-semibold text-gray-500 uppercase">Cost per Ton</p>
+      <div class="bg-white dark:bg-zinc-900 rounded-xl border border-gray-200 dark:border-zinc-800 p-4" v-tooltip.top="'Actual Media / Tonase'">
+        <p class="text-xs font-semibold text-gray-500 uppercase">Cost per Ton</p>
         <p class="text-lg font-bold text-gray-900 dark:text-white mt-1">
-          {{ summary.cost_per_ton !== null && summary.cost_per_ton !== undefined ? formatCurrency(summary.cost_per_ton) : 'Tidak dapat dihitung' }}
+          {{ summary.cost_per_ton !== null && summary.cost_per_ton !== undefined ? formatCurrency(summary.cost_per_ton) : 'tidak dapat dihitung' }}
         </p>
-        <p class="text-[11px] text-gray-400 mt-0.5">Actual Media / Tonase</p>
       </div>
-      <div class="bg-white dark:bg-zinc-900 rounded-xl border border-gray-200 dark:border-zinc-800 p-4">
-        <p class="text-[11px] font-semibold text-gray-500 uppercase">Media-to-Sales Ratio</p>
+      <div class="bg-white dark:bg-zinc-900 rounded-xl border border-gray-200 dark:border-zinc-800 p-4" v-tooltip.top="'(Actual / Penjualan) × 100%'">
+        <p class="text-xs font-semibold text-gray-500 uppercase">Media-to-Sales</p>
         <p class="text-lg font-bold text-blue-600 dark:text-blue-400 mt-1">
-          {{ summary.media_to_sales_ratio_pct !== null && summary.media_to_sales_ratio_pct !== undefined ? `${summary.media_to_sales_ratio_pct}%` : 'Tidak dapat dihitung' }}
+          {{ summary.media_to_sales_ratio_pct !== null && summary.media_to_sales_ratio_pct !== undefined ? `${summary.media_to_sales_ratio_pct}%` : 'tidak dapat dihitung' }}
         </p>
-        <p class="text-[11px] text-gray-400 mt-0.5">(Actual / Penjualan) × 100%</p>
       </div>
-      <div class="bg-white dark:bg-zinc-900 rounded-xl border border-gray-200 dark:border-zinc-800 p-4">
-        <p class="text-[11px] font-semibold text-gray-500 uppercase">Unallocated "Nasional"</p>
+      <div class="bg-white dark:bg-zinc-900 rounded-xl border border-gray-200 dark:border-zinc-800 p-4" v-tooltip.top="'Media multi-cabang belum dialokasi'">
+        <p class="text-xs font-semibold text-gray-500 uppercase">Unallocated</p>
         <p class="text-lg font-bold text-amber-600 dark:text-amber-400 mt-1">{{ formatCurrency(unallocatedNational.actual_media_rp || 0) }}</p>
-        <p class="text-[11px] text-gray-400 mt-0.5">Media multi-cabang belum dialokasi</p>
       </div>
     </div>
 
@@ -146,21 +132,21 @@
         class="px-4 py-2.5 text-xs font-semibold border-b-2 transition-colors"
         :class="activeTab === 'comparison' ? 'border-[#E30613] text-[#E30613]' : 'border-transparent text-gray-500 hover:text-gray-700 dark:text-gray-400'"
       >
-        Spend vs Sales Result per Cabang ({{ spendVsSales.branches?.length || 0 }})
+        Perbandingan Cabang ({{ spendVsSales.branches?.length || 0 }})
       </button>
       <button
         @click="activeTab = 'records'"
         class="px-4 py-2.5 text-xs font-semibold border-b-2 transition-colors"
         :class="activeTab === 'records' ? 'border-[#E30613] text-[#E30613]' : 'border-transparent text-gray-500 hover:text-gray-700 dark:text-gray-400'"
       >
-        Data Bulanan Terimport ({{ records.length }})
+        Data Bulanan ({{ records.length }})
       </button>
       <button
         @click="activeTab = 'batches'"
         class="px-4 py-2.5 text-xs font-semibold border-b-2 transition-colors"
         :class="activeTab === 'batches' ? 'border-[#E30613] text-[#E30613]' : 'border-transparent text-gray-500 hover:text-gray-700 dark:text-gray-400'"
       >
-        Riwayat Batch Import ({{ batches.length }})
+        Riwayat Import ({{ batches.length }})
       </button>
     </div>
 
@@ -190,7 +176,7 @@
             <tr v-for="row in spendVsSales.branches || []" :key="row.branch_id" class="hover:bg-gray-50/70 dark:hover:bg-zinc-800/40">
               <td class="px-4 py-3">
                 <div class="font-semibold text-gray-900 dark:text-white">{{ row.branch_name }}</div>
-                <div class="text-[11px] text-gray-400">{{ row.branch_code }}</div>
+                <div class="text-xs text-gray-400">{{ row.branch_code }}</div>
               </td>
               <td class="px-4 py-3 text-gray-600 dark:text-gray-300">{{ row.province || '-' }}</td>
               <td class="px-4 py-3 text-right font-medium text-gray-900 dark:text-white">{{ formatCurrency(row.actual_media_rp) }}</td>
@@ -200,13 +186,13 @@
                 <span v-if="row.cost_per_ton !== null && row.cost_per_ton !== undefined" class="font-semibold text-gray-900 dark:text-white">
                   {{ formatCurrency(row.cost_per_ton) }}
                 </span>
-                <span v-else class="text-[11px] italic text-gray-400">{{ row.cost_per_ton_label || 'tidak dapat dihitung' }}</span>
+                <span v-else class="text-xs italic text-gray-400">{{ row.cost_per_ton_label || 'tidak dapat dihitung' }}</span>
               </td>
               <td class="px-4 py-3 text-right">
                 <span v-if="row.media_to_sales_ratio_pct !== null && row.media_to_sales_ratio_pct !== undefined" class="px-2 py-0.5 rounded bg-blue-50 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300 font-semibold">
                   {{ row.media_to_sales_ratio_pct }}%
                 </span>
-                <span v-else class="text-[11px] italic text-gray-400">{{ row.media_to_sales_ratio_label || 'tidak dapat dihitung' }}</span>
+                <span v-else class="text-xs italic text-gray-400">{{ row.media_to_sales_ratio_label || 'tidak dapat dihitung' }}</span>
               </td>
               <td class="px-4 py-3 text-right text-gray-600 dark:text-gray-300">
                 {{ row.sales_per_rp1_media !== null && row.sales_per_rp1_media !== undefined ? `Rp ${formatNumber(row.sales_per_rp1_media, 2)}` : 'tidak dapat dihitung' }}
@@ -215,20 +201,20 @@
             <!-- Unallocated National row -->
             <tr v-if="(unallocatedNational.actual_media_rp || 0) > 0" class="bg-amber-50/50 dark:bg-amber-950/20 font-medium">
               <td class="px-4 py-3">
-                <div class="font-bold text-amber-800 dark:text-amber-300">Nasional (Belum Dialokasikan ke Cabang)</div>
-                <div class="text-[11px] text-amber-600 dark:text-amber-400">Media TV / Radio / Portal / Kontrak Multi-Cabang</div>
+                <div class="font-bold text-amber-800 dark:text-amber-300">Nasional (Unallocated)</div>
+                <div class="text-xs text-amber-600 dark:text-amber-400">TV / Radio / Portal / Multi-Cabang</div>
               </td>
               <td class="px-4 py-3 text-amber-700 dark:text-amber-400">Nasional</td>
               <td class="px-4 py-3 text-right font-bold text-amber-900 dark:text-amber-200">{{ formatCurrency(unallocatedNational.actual_media_rp) }}</td>
               <td class="px-4 py-3 text-right text-gray-400">-</td>
               <td class="px-4 py-3 text-right text-gray-400">-</td>
-              <td class="px-4 py-3 text-right text-[11px] italic text-gray-400">tidak dapat dihitung</td>
-              <td class="px-4 py-3 text-right text-[11px] italic text-gray-400">tidak dapat dihitung</td>
-              <td class="px-4 py-3 text-right text-[11px] italic text-gray-400">tidak dapat dihitung</td>
+              <td class="px-4 py-3 text-right text-xs italic text-gray-400">tidak dapat dihitung</td>
+              <td class="px-4 py-3 text-right text-xs italic text-gray-400">tidak dapat dihitung</td>
+              <td class="px-4 py-3 text-right text-xs italic text-gray-400">tidak dapat dihitung</td>
             </tr>
             <tr v-if="!(spendVsSales.branches || []).length && (unallocatedNational.actual_media_rp || 0) === 0">
               <td colspan="8" class="px-4 py-12 text-center text-gray-400">
-                Belum ada data Sales Result maupun Actual Media pada filter periode ini. Silakan import Excel Sales Result atau catat realisasi media.
+                Belum ada data pada filter periode ini.
               </td>
             </tr>
           </tbody>
@@ -255,7 +241,7 @@
               <td class="px-4 py-3 font-semibold text-gray-900 dark:text-white">{{ formatPeriod(rec.year, rec.month) }}</td>
               <td class="px-4 py-3">
                 <span class="font-medium text-gray-900 dark:text-white">{{ rec.branch?.name || rec.branch_code }}</span>
-                <span class="text-[11px] text-gray-400 ml-1">({{ rec.branch?.code || rec.branch_code }})</span>
+                <span class="text-xs text-gray-400 ml-1">({{ rec.branch?.code || rec.branch_code }})</span>
               </td>
               <td class="px-4 py-3 text-right font-medium text-gray-800 dark:text-gray-200">{{ formatNumber(rec.tonnage_ton, 2) }} ton</td>
               <td class="px-4 py-3 text-right font-semibold text-emerald-700 dark:text-emerald-400">{{ formatCurrency(rec.sales_amount_rp) }}</td>
@@ -291,7 +277,7 @@
               <td class="px-4 py-3 font-medium text-gray-900 dark:text-white">{{ b.file_name }}</td>
               <td class="px-4 py-3 text-gray-500 dark:text-gray-400">
                 <div>{{ b.source_system || '-' }}</div>
-                <div class="text-[11px] text-gray-400">{{ b.pulled_at ? formatDateTime(b.pulled_at) : '-' }}</div>
+                <div class="text-xs text-gray-400">{{ b.pulled_at ? formatDateTime(b.pulled_at) : '-' }}</div>
               </td>
               <td class="px-4 py-3 text-right font-semibold text-emerald-600">{{ b.imported_rows }}</td>
               <td class="px-4 py-3 text-right font-semibold" :class="b.rejected_rows > 0 ? 'text-red-600' : 'text-gray-400'">{{ b.rejected_rows }}</td>
@@ -300,11 +286,11 @@
                 <button
                   v-if="b.rejected_rows > 0 && b.error_summary?.length"
                   @click="selectedBatchErrors = b.error_summary; showBatchErrorModal = true"
-                  class="text-[11px] font-semibold text-red-600 hover:underline"
+                  class="text-xs font-semibold text-red-600 hover:underline"
                 >
-                  Lihat {{ b.rejected_rows }} Baris Ditolak
+                  Lihat {{ b.rejected_rows }} Ditolak
                 </button>
-                <span v-else class="text-[11px] text-gray-400">Semua valid</span>
+                <span v-else class="text-xs text-gray-400">Valid</span>
               </td>
             </tr>
             <tr v-if="!batches.length">
@@ -319,9 +305,12 @@
     <div v-if="showImportModal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
       <div class="bg-white dark:bg-zinc-900 rounded-2xl border border-gray-200 dark:border-zinc-800 max-w-3xl w-full max-h-[90vh] flex flex-col overflow-hidden shadow-xl">
         <div class="px-6 py-4 border-b border-gray-200 dark:border-zinc-800 flex items-center justify-between">
-          <div>
-            <h3 class="text-base font-bold text-gray-900 dark:text-white">Import Excel Sales Result Bulanan</h3>
-            <p class="text-xs text-gray-500 mt-0.5">Format wajib: kode/nama cabang, periode (YYYY-MM atau tahun &amp; bulan), tonase (ton), dan nilai penjualan (Rp).</p>
+          <div class="flex items-center gap-2">
+            <h3 class="text-base font-bold text-gray-900 dark:text-white">Import Excel Sales Result</h3>
+            <i
+              class="pi pi-info-circle text-gray-400 text-xs cursor-help"
+              v-tooltip.top="'Format wajib: kode/nama cabang, periode (YYYY-MM atau tahun & bulan), tonase (ton), dan nilai penjualan (Rp).'"
+            />
           </div>
           <button @click="showImportModal = false" class="p-1.5 rounded-lg text-gray-400 hover:text-gray-600 hover:bg-gray-100 dark:hover:bg-zinc-800">
             <X class="w-4 h-4" />
@@ -331,11 +320,11 @@
         <div class="p-6 overflow-y-auto space-y-4 text-xs">
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label class="block font-semibold text-gray-700 dark:text-gray-300 mb-1">Sistem Sumber Data *</label>
-              <input v-model="importMeta.source_system" type="text" placeholder="Contoh: ERP Penjualan / Laporan Finance" class="w-full px-3 py-2 rounded-lg border border-gray-200 dark:border-zinc-700 bg-white dark:bg-zinc-800 text-gray-900 dark:text-white" />
+              <label class="block font-semibold text-gray-700 dark:text-gray-300 mb-1">Sumber Data *</label>
+              <input v-model="importMeta.source_system" type="text" placeholder="Cth: ERP Penjualan / Finance" class="w-full px-3 py-2 rounded-lg border border-gray-200 dark:border-zinc-700 bg-white dark:bg-zinc-800 text-gray-900 dark:text-white" />
             </div>
             <div>
-              <label class="block font-semibold text-gray-700 dark:text-gray-300 mb-1">Tanggal &amp; Jam Penarikan Data *</label>
+              <label class="block font-semibold text-gray-700 dark:text-gray-300 mb-1">Waktu Tarik Data *</label>
               <input v-model="importMeta.pulled_at" type="datetime-local" class="w-full px-3 py-2 rounded-lg border border-gray-200 dark:border-zinc-700 bg-white dark:bg-zinc-800 text-gray-900 dark:text-white" />
             </div>
           </div>
@@ -346,22 +335,21 @@
             <p class="font-semibold text-gray-700 dark:text-gray-200">
               {{ selectedFileName || 'Pilih file Excel (.xlsx / .xls / .csv)' }}
             </p>
-            <p class="text-[11px] text-gray-400 mt-1">
-              Validasi server menolak kode cabang tidak dikenal, periode kosong/duplikat/terkunci, angka negatif, atau non-numerik.
+            <p class="text-xs text-gray-400 mt-1">
+              Validasi menolak kode/periode invalid, terkunci, atau negatif.
             </p>
             <button @click="fileInputRef?.click()" type="button" class="mt-3 px-4 py-1.5 rounded-lg bg-gray-100 dark:bg-zinc-800 hover:bg-gray-200 dark:hover:bg-zinc-700 font-semibold text-gray-700 dark:text-gray-200">
-              Pilih File Excel
+              Pilih File
             </button>
           </div>
 
           <!-- Preview Parsed Rows -->
           <div v-if="parsedRows.length" class="space-y-2">
             <div class="flex items-center justify-between">
-              <span class="font-semibold text-gray-700 dark:text-gray-300">Preview {{ parsedRows.length }} baris terbaca (menampilkan maks. 10 baris)</span>
-              <span class="text-[11px] text-gray-400">Siap divalidasi &amp; disimpan ke database</span>
+              <span class="font-semibold text-gray-700 dark:text-gray-300">Preview ({{ parsedRows.length }} baris, maks. 10)</span>
             </div>
             <div class="border border-gray-200 dark:border-zinc-800 rounded-lg overflow-x-auto max-h-48">
-              <table class="w-full text-left text-[11px]">
+              <table class="w-full text-left text-xs">
                 <thead class="bg-gray-50 dark:bg-zinc-800 text-gray-500">
                   <tr>
                     <th class="px-3 py-2">#</th>
@@ -387,9 +375,9 @@
           <!-- Import Result Feedback -->
           <div v-if="importResult" class="p-4 rounded-xl border" :class="importResult.rejected_count > 0 ? 'bg-amber-50 dark:bg-amber-950/30 border-amber-200 dark:border-amber-800' : 'bg-emerald-50 dark:bg-emerald-950/30 border-emerald-200 dark:border-emerald-800'">
             <p class="font-bold text-gray-900 dark:text-white">
-              Hasil Import: {{ importResult.imported_count }} baris berhasil disimpan, {{ importResult.rejected_count }} baris ditolak.
+              Hasil: {{ importResult.imported_count }} berhasil, {{ importResult.rejected_count }} ditolak.
             </p>
-            <div v-if="importResult.rejected_rows?.length" class="mt-2 max-h-36 overflow-y-auto space-y-1 text-[11px] text-red-700 dark:text-red-300">
+            <div v-if="importResult.rejected_rows?.length" class="mt-2 max-h-36 overflow-y-auto space-y-1 text-xs text-red-700 dark:text-red-300">
               <div v-for="(err, idx) in importResult.rejected_rows" :key="idx">
                 • Baris {{ err.row_number }} ({{ err.branch_code || err.period || '-' }}): {{ (err.reasons || []).join('; ') }}
               </div>
@@ -406,7 +394,7 @@
             :disabled="!parsedRows.length || importing"
             class="px-4 py-2 text-xs font-semibold rounded-lg bg-[#E30613] text-white hover:bg-[#c20510] disabled:opacity-50"
           >
-            {{ importing ? 'Memvalidasi & Mengimport...' : `Import ${parsedRows.length} Baris` }}
+            {{ importing ? 'Mengimport...' : `Import ${parsedRows.length} Baris` }}
           </button>
         </div>
       </div>

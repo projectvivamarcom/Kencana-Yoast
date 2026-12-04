@@ -630,9 +630,9 @@ const handleSave = async () => {
         <div class="flex items-center space-x-3">
           <h2 class="text-sm font-semibold text-white flex items-center space-x-1.5">
             <Sparkles class="w-4 h-4 text-amber-400" />
-            <span class="truncate max-w-[280px] sm:max-w-md">Edit Image: {{ item.title }}</span>
+            <span class="truncate max-w-[280px] sm:max-w-md">Edit: {{ item.title }}</span>
           </h2>
-          <span class="text-[11px] text-gray-400 font-mono">
+          <span class="text-xs text-gray-400 font-mono">
             ({{ currentWidth }} &times; {{ currentHeight }} px)
           </span>
         </div>
@@ -643,7 +643,7 @@ const handleSave = async () => {
             v-if="history.length > 0"
             type="button"
             @click="undoLastAction"
-            class="px-2.5 py-1 text-[11px] text-sky-300 hover:text-white bg-sky-950/60 border border-sky-800 hover:bg-sky-900/60 rounded transition-colors flex items-center space-x-1 cursor-pointer"
+            class="px-2.5 py-1 text-xs text-sky-300 hover:text-white bg-sky-950/60 border border-sky-800 hover:bg-sky-900/60 rounded transition-colors flex items-center space-x-1 cursor-pointer"
             title="Urungkan aksi sebelumnya"
           >
             <Undo2 class="w-3.5 h-3.5" />
@@ -654,11 +654,11 @@ const handleSave = async () => {
           <button
             type="button"
             @click="resetAll"
-            class="px-2.5 py-1 text-[11px] text-gray-300 hover:text-white bg-gray-800 hover:bg-gray-700 rounded transition-colors flex items-center space-x-1 cursor-pointer border border-gray-700"
+            class="px-2.5 py-1 text-xs text-gray-300 hover:text-white bg-gray-800 hover:bg-gray-700 rounded transition-colors flex items-center space-x-1 cursor-pointer border border-gray-700"
             title="Kembalikan ke gambar asli awal"
           >
             <RefreshCw class="w-3.5 h-3.5" />
-            <span>Reset Asli</span>
+            <span>Reset</span>
           </button>
 
           <!-- Close button -->
@@ -684,7 +684,7 @@ const handleSave = async () => {
           ]"
         >
           <Crop class="w-3.5 h-3.5" />
-          <span>Crop / Pangkas</span>
+          <span>Pangkas</span>
         </button>
 
         <button
@@ -696,7 +696,7 @@ const handleSave = async () => {
           ]"
         >
           <RotateCw class="w-3.5 h-3.5" />
-          <span>Rotate & Flip</span>
+          <span>Putar &amp; Balik</span>
         </button>
 
         <button
@@ -708,7 +708,7 @@ const handleSave = async () => {
           ]"
         >
           <Maximize2 class="w-3.5 h-3.5" />
-          <span>Scale & Resize</span>
+          <span>Ukuran</span>
         </button>
 
         <button
@@ -720,7 +720,7 @@ const handleSave = async () => {
           ]"
         >
           <SlidersHorizontal class="w-3.5 h-3.5" />
-          <span>Adjustments</span>
+          <span>Warna</span>
         </button>
 
         <button
@@ -732,7 +732,7 @@ const handleSave = async () => {
           ]"
         >
           <Sparkles class="w-3.5 h-3.5" />
-          <span>Filters</span>
+          <span>Filter</span>
         </button>
       </div>
 
@@ -744,7 +744,7 @@ const handleSave = async () => {
         >
           <div v-if="isImageLoading" class="flex flex-col items-center justify-center text-gray-400">
             <Loader2 class="w-8 h-8 animate-spin text-[#2271b1] mb-2" />
-            <p class="text-xs">Memuat canvas gambar...</p>
+            <p class="text-xs">Memuat gambar...</p>
           </div>
 
           <!-- Exact Canvas Container Wrapper -->
@@ -790,7 +790,7 @@ const handleSave = async () => {
                 </div>
 
                 <!-- Realtime Dimension Badge -->
-                <div class="absolute -top-7 left-0 bg-black/85 text-white font-mono text-[10px] px-2 py-0.5 rounded shadow pointer-events-none whitespace-nowrap border border-gray-700">
+                <div class="absolute -top-7 left-0 bg-black/85 text-white font-mono text-xs px-2 py-0.5 rounded shadow pointer-events-none whitespace-nowrap border border-gray-700">
                   {{ cropPixelWidth }} &times; {{ cropPixelHeight }} px
                   <span v-if="state.cropRatio !== 'free'" class="text-sky-300 ml-1">({{ state.cropRatio }})</span>
                 </div>
@@ -854,58 +854,60 @@ const handleSave = async () => {
         <div class="w-full md:w-80 bg-gray-900 border-t md:border-t-0 md:border-l border-gray-800 p-4 overflow-y-auto shrink-0 select-none">
           <!-- A. CROP CONTROLS -->
           <div v-if="activeTool === 'crop'" class="space-y-4">
-            <div>
-              <h3 class="font-semibold text-white text-xs mb-1">Aspect Ratio Presets</h3>
-              <p class="text-[11px] text-gray-400">Pilih rasio crop sesuai standar tampilan artikel atau geser kotak pemotong di gambar.</p>
-            </div>
+            <h3
+              class="font-semibold text-white text-xs"
+              title="Pilih rasio atau geser 8 titik sudut kotak di atas gambar"
+            >
+              Rasio Pangkas
+            </h3>
 
             <div class="grid grid-cols-2 gap-2">
               <button
                 type="button"
                 @click="setCropRatio('free')"
                 :class="[
-                  'p-2 rounded border text-left text-xs font-medium transition-colors cursor-pointer',
+                  'p-2.5 rounded border text-left text-xs font-medium transition-colors cursor-pointer',
                   state.cropRatio === 'free' ? 'border-[#2271b1] bg-blue-900/40 text-blue-200' : 'border-gray-700 bg-gray-800/80 text-gray-300 hover:border-gray-600'
                 ]"
               >
-                <div class="font-semibold">Bebas (Free)</div>
-                <div class="text-[10px] text-gray-400">Ukuran custom bebas</div>
+                <div class="font-semibold">Bebas</div>
+                <div class="text-xs text-gray-400">Custom</div>
               </button>
 
               <button
                 type="button"
                 @click="setCropRatio('1:1')"
                 :class="[
-                  'p-2 rounded border text-left text-xs font-medium transition-colors cursor-pointer',
+                  'p-2.5 rounded border text-left text-xs font-medium transition-colors cursor-pointer',
                   state.cropRatio === '1:1' ? 'border-[#2271b1] bg-blue-900/40 text-blue-200' : 'border-gray-700 bg-gray-800/80 text-gray-300 hover:border-gray-600'
                 ]"
               >
-                <div class="font-semibold">1 : 1 (Persegi)</div>
-                <div class="text-[10px] text-gray-400">Avatar / Produk</div>
+                <div class="font-semibold">1 : 1</div>
+                <div class="text-xs text-gray-400">Persegi</div>
               </button>
 
               <button
                 type="button"
                 @click="setCropRatio('16:9')"
                 :class="[
-                  'p-2 rounded border text-left text-xs font-medium transition-colors cursor-pointer',
+                  'p-2.5 rounded border text-left text-xs font-medium transition-colors cursor-pointer',
                   state.cropRatio === '16:9' ? 'border-[#2271b1] bg-blue-900/40 text-blue-200' : 'border-gray-700 bg-gray-800/80 text-gray-300 hover:border-gray-600'
                 ]"
               >
-                <div class="font-semibold">16 : 9 (Widescreen)</div>
-                <div class="text-[10px] text-gray-400">Featured Image Banner</div>
+                <div class="font-semibold">16 : 9</div>
+                <div class="text-xs text-gray-400">Banner</div>
               </button>
 
               <button
                 type="button"
                 @click="setCropRatio('4:3')"
                 :class="[
-                  'p-2 rounded border text-left text-xs font-medium transition-colors cursor-pointer',
+                  'p-2.5 rounded border text-left text-xs font-medium transition-colors cursor-pointer',
                   state.cropRatio === '4:3' ? 'border-[#2271b1] bg-blue-900/40 text-blue-200' : 'border-gray-700 bg-gray-800/80 text-gray-300 hover:border-gray-600'
                 ]"
               >
-                <div class="font-semibold">4 : 3 (Standar)</div>
-                <div class="text-[10px] text-gray-400">Foto artikel edukasi</div>
+                <div class="font-semibold">4 : 3</div>
+                <div class="text-xs text-gray-400">Artikel</div>
               </button>
             </div>
 
@@ -917,7 +919,7 @@ const handleSave = async () => {
                 class="w-full py-2 px-3 rounded bg-[#2271b1] hover:bg-[#135e96] text-white text-xs font-semibold cursor-pointer shadow-xs flex items-center justify-center space-x-1.5 transition-colors"
               >
                 <Crop class="w-3.5 h-3.5" />
-                <span>Terapkan Pangkasan (Apply Crop)</span>
+                <span>Terapkan Pangkas</span>
               </button>
 
               <button
@@ -925,25 +927,17 @@ const handleSave = async () => {
                 @click="setCropRatio('free')"
                 class="w-full py-1.5 px-3 rounded bg-gray-800 hover:bg-gray-700 border border-gray-700 text-gray-300 text-xs font-medium cursor-pointer transition-colors"
               >
-                Reset Kotak Crop
+                Reset Kotak
               </button>
-            </div>
-
-            <div class="p-2.5 rounded bg-gray-800/60 border border-gray-700/60 text-[11px] text-gray-400 flex items-start space-x-2">
-              <span class="text-blue-400 font-semibold shrink-0">Tip:</span>
-              <span>Anda dapat langsung menggeser atau menarik 8 sudut kotak di atas gambar untuk mengatur area potongan.</span>
             </div>
           </div>
 
           <!-- B. ROTATE & FLIP CONTROLS -->
           <div v-else-if="activeTool === 'rotate'" class="space-y-4">
-            <div>
-              <h3 class="font-semibold text-white text-xs mb-1">Putar & Balik Gambar</h3>
-              <p class="text-[11px] text-gray-400">Atur orientasi gambar dengan putaran 90° atau flip horizontal/vertikal.</p>
-            </div>
+            <h3 class="font-semibold text-white text-xs">Orientasi</h3>
 
             <div class="space-y-2">
-              <label class="block text-[11px] font-semibold text-gray-300">Rotasi Derajat</label>
+              <label class="block text-xs font-semibold text-gray-300">Rotasi</label>
               <div class="grid grid-cols-2 gap-2">
                 <button
                   type="button"
@@ -951,7 +945,7 @@ const handleSave = async () => {
                   class="p-2.5 rounded bg-gray-800 hover:bg-gray-700 border border-gray-700 text-gray-200 flex items-center justify-center space-x-1.5 cursor-pointer transition-colors"
                 >
                   <RotateCcw class="w-4 h-4 text-blue-400" />
-                  <span>Kiri (-90°)</span>
+                  <span>-90°</span>
                 </button>
                 <button
                   type="button"
@@ -959,13 +953,13 @@ const handleSave = async () => {
                   class="p-2.5 rounded bg-gray-800 hover:bg-gray-700 border border-gray-700 text-gray-200 flex items-center justify-center space-x-1.5 cursor-pointer transition-colors"
                 >
                   <RotateCw class="w-4 h-4 text-blue-400" />
-                  <span>Kanan (+90°)</span>
+                  <span>+90°</span>
                 </button>
               </div>
             </div>
 
             <div class="space-y-2 pt-2 border-t border-gray-800">
-              <label class="block text-[11px] font-semibold text-gray-300">Pencerminan (Flip Mirror)</label>
+              <label class="block text-xs font-semibold text-gray-300">Balik (Flip)</label>
               <div class="grid grid-cols-2 gap-2">
                 <button
                   type="button"
@@ -976,7 +970,7 @@ const handleSave = async () => {
                   ]"
                 >
                   <FlipHorizontal class="w-4 h-4" />
-                  <span>Flip Horizontal</span>
+                  <span>Horizontal</span>
                 </button>
                 <button
                   type="button"
@@ -987,26 +981,23 @@ const handleSave = async () => {
                   ]"
                 >
                   <FlipVertical class="w-4 h-4" />
-                  <span>Flip Vertical</span>
+                  <span>Vertikal</span>
                 </button>
               </div>
             </div>
 
-            <div class="p-2.5 rounded bg-gray-800/60 border border-gray-700/60 text-[11px] text-gray-400">
-              Rotasi aktif: <strong class="text-white">{{ state.rotation }}°</strong>
+            <div class="p-2.5 rounded bg-gray-800/60 border border-gray-700/60 text-xs text-gray-400">
+              Rotasi: <strong class="text-white">{{ state.rotation }}°</strong>
             </div>
           </div>
 
           <!-- C. SCALE & RESIZE CONTROLS -->
           <div v-else-if="activeTool === 'resize'" class="space-y-4">
-            <div>
-              <h3 class="font-semibold text-white text-xs mb-1">Skala & Resolusi Pixel</h3>
-              <p class="text-[11px] text-gray-400">Ubah ukuran pixel gambar agar lebih ringan dan optimal untuk website.</p>
-            </div>
+            <h3 class="font-semibold text-white text-xs">Ukuran Piksel</h3>
 
             <div class="space-y-3">
               <div>
-                <label class="block text-[11px] text-gray-300 mb-1 font-medium">Width (Lebar px)</label>
+                <label class="block text-xs text-gray-300 mb-1 font-medium">Lebar (px)</label>
                 <input
                   type="number"
                   :value="state.targetWidth"
@@ -1016,7 +1007,7 @@ const handleSave = async () => {
               </div>
 
               <div>
-                <label class="block text-[11px] text-gray-300 mb-1 font-medium">Height (Tinggi px)</label>
+                <label class="block text-xs text-gray-300 mb-1 font-medium">Tinggi (px)</label>
                 <input
                   type="number"
                   :value="state.targetHeight"
@@ -1031,38 +1022,38 @@ const handleSave = async () => {
                   type="checkbox"
                   class="rounded bg-gray-800 border-gray-700 text-[#2271b1] focus:ring-0 cursor-pointer text-slate-800 dark:text-slate-100"
                 />
-                <span>Kunci rasio proporsional (Maintain Aspect Ratio)</span>
+                <span>Kunci rasio</span>
               </label>
 
               <!-- Skala Persen -->
               <div class="pt-3 border-t border-gray-800 space-y-1.5">
-                <span class="text-[11px] text-gray-400 font-semibold block">Skala Persen Cepat:</span>
+                <span class="text-xs text-gray-400 font-semibold block">Skala</span>
                 <div class="grid grid-cols-4 gap-1.5 text-center">
                   <button
                     type="button"
                     @click="scaleByPercent(100)"
-                    class="py-1 px-1.5 rounded bg-gray-800 hover:bg-gray-700 border border-gray-700 text-[11px] text-gray-300 cursor-pointer"
+                    class="py-1 px-1.5 rounded bg-gray-800 hover:bg-gray-700 border border-gray-700 text-xs text-gray-300 cursor-pointer"
                   >
                     100%
                   </button>
                   <button
                     type="button"
                     @click="scaleByPercent(75)"
-                    class="py-1 px-1.5 rounded bg-gray-800 hover:bg-gray-700 border border-gray-700 text-[11px] text-gray-300 cursor-pointer"
+                    class="py-1 px-1.5 rounded bg-gray-800 hover:bg-gray-700 border border-gray-700 text-xs text-gray-300 cursor-pointer"
                   >
                     75%
                   </button>
                   <button
                     type="button"
                     @click="scaleByPercent(50)"
-                    class="py-1 px-1.5 rounded bg-gray-800 hover:bg-gray-700 border border-gray-700 text-[11px] text-gray-300 cursor-pointer"
+                    class="py-1 px-1.5 rounded bg-gray-800 hover:bg-gray-700 border border-gray-700 text-xs text-gray-300 cursor-pointer"
                   >
                     50%
                   </button>
                   <button
                     type="button"
                     @click="scaleByPercent(25)"
-                    class="py-1 px-1.5 rounded bg-gray-800 hover:bg-gray-700 border border-gray-700 text-[11px] text-gray-300 cursor-pointer"
+                    class="py-1 px-1.5 rounded bg-gray-800 hover:bg-gray-700 border border-gray-700 text-xs text-gray-300 cursor-pointer"
                   >
                     25%
                   </button>
@@ -1071,28 +1062,31 @@ const handleSave = async () => {
 
               <!-- Standard Web Resolutions -->
               <div class="pt-2 border-t border-gray-800 space-y-1.5">
-                <span class="text-[11px] text-gray-400 font-semibold block">Preset Resolusi Standar:</span>
+                <span class="text-xs text-gray-400 font-semibold block">Preset</span>
                 <div class="grid grid-cols-3 gap-1.5 text-center">
                   <button
                     type="button"
                     @click="onTargetWidthChange(1920)"
-                    class="py-1 px-2 rounded bg-gray-800 hover:bg-gray-700 border border-gray-700 text-[10px] text-gray-300 cursor-pointer"
+                    class="py-1 px-2 rounded bg-gray-800 hover:bg-gray-700 border border-gray-700 text-xs text-gray-300 cursor-pointer"
+                    title="Full HD (1920px)"
                   >
-                    1920 Full HD
+                    1920px
                   </button>
                   <button
                     type="button"
                     @click="onTargetWidthChange(1280)"
-                    class="py-1 px-2 rounded bg-gray-800 hover:bg-gray-700 border border-gray-700 text-[10px] text-gray-300 cursor-pointer"
+                    class="py-1 px-2 rounded bg-gray-800 hover:bg-gray-700 border border-gray-700 text-xs text-gray-300 cursor-pointer"
+                    title="HD (1280px)"
                   >
-                    1280 HD
+                    1280px
                   </button>
                   <button
                     type="button"
                     @click="onTargetWidthChange(800)"
-                    class="py-1 px-2 rounded bg-gray-800 hover:bg-gray-700 border border-gray-700 text-[10px] text-gray-300 cursor-pointer"
+                    class="py-1 px-2 rounded bg-gray-800 hover:bg-gray-700 border border-gray-700 text-xs text-gray-300 cursor-pointer"
+                    title="Artikel (800px)"
                   >
-                    800 Artikel
+                    800px
                   </button>
                 </div>
               </div>
@@ -1102,16 +1096,13 @@ const handleSave = async () => {
           <!-- D. ADJUSTMENTS CONTROLS (Brightness, Contrast, Saturation) -->
           <div v-else-if="activeTool === 'adjust'" class="space-y-4">
             <div class="flex items-center justify-between">
-              <div>
-                <h3 class="font-semibold text-white text-xs mb-1">Warna & Pencahayaan</h3>
-                <p class="text-[11px] text-gray-400">Sesuaikan kecerahan, kontras, dan saturasi.</p>
-              </div>
+              <h3 class="font-semibold text-white text-xs">Penyesuaian</h3>
               <button
                 type="button"
                 @click="state.brightness = 100; state.contrast = 100; state.saturation = 100; renderPreview()"
-                class="text-[10px] text-blue-400 hover:underline cursor-pointer"
+                class="text-xs text-blue-400 hover:underline cursor-pointer"
               >
-                Reset Nilai
+                Reset
               </button>
             </div>
 
@@ -1120,9 +1111,9 @@ const handleSave = async () => {
               <div class="flex items-center justify-between text-xs">
                 <span class="text-gray-300 flex items-center space-x-1.5">
                   <Sun class="w-3.5 h-3.5 text-amber-400" />
-                  <span>Kecerahan (Brightness)</span>
+                  <span>Kecerahan</span>
                 </span>
-                <span class="text-gray-400 font-mono text-[11px]">{{ state.brightness }}%</span>
+                <span class="text-gray-400 font-mono text-xs">{{ state.brightness }}%</span>
               </div>
               <input
                 v-model.number="state.brightness"
@@ -1139,9 +1130,9 @@ const handleSave = async () => {
               <div class="flex items-center justify-between text-xs">
                 <span class="text-gray-300 flex items-center space-x-1.5">
                   <Contrast class="w-3.5 h-3.5 text-blue-400" />
-                  <span>Kontras (Contrast)</span>
+                  <span>Kontras</span>
                 </span>
-                <span class="text-gray-400 font-mono text-[11px]">{{ state.contrast }}%</span>
+                <span class="text-gray-400 font-mono text-xs">{{ state.contrast }}%</span>
               </div>
               <input
                 v-model.number="state.contrast"
@@ -1158,9 +1149,9 @@ const handleSave = async () => {
               <div class="flex items-center justify-between text-xs">
                 <span class="text-gray-300 flex items-center space-x-1.5">
                   <Droplet class="w-3.5 h-3.5 text-emerald-400" />
-                  <span>Kejenuhan (Saturation)</span>
+                  <span>Saturasi</span>
                 </span>
-                <span class="text-gray-400 font-mono text-[11px]">{{ state.saturation }}%</span>
+                <span class="text-gray-400 font-mono text-xs">{{ state.saturation }}%</span>
               </div>
               <input
                 v-model.number="state.saturation"
@@ -1175,10 +1166,7 @@ const handleSave = async () => {
 
           <!-- E. FILTER PRESETS -->
           <div v-else-if="activeTool === 'filter'" class="space-y-4">
-            <div>
-              <h3 class="font-semibold text-white text-xs mb-1">Preset Filter Estetika</h3>
-              <p class="text-[11px] text-gray-400">Pilih efek visual instan untuk mempercantik nuansa gambar.</p>
-            </div>
+            <h3 class="font-semibold text-white text-xs">Filter</h3>
 
             <div class="grid grid-cols-2 gap-2">
               <button
@@ -1190,10 +1178,9 @@ const handleSave = async () => {
                 ]"
               >
                 <div class="font-semibold flex items-center justify-between">
-                  <span>Original / Asli</span>
+                  <span>Asli</span>
                   <Check v-if="state.filterPreset === 'normal'" class="w-3 h-3 text-[#2271b1]" />
                 </div>
-                <div class="text-[10px] text-gray-400 mt-0.5">Warna natural awal</div>
               </button>
 
               <button
@@ -1208,7 +1195,6 @@ const handleSave = async () => {
                   <span>Hitam Putih</span>
                   <Check v-if="state.filterPreset === 'grayscale'" class="w-3 h-3 text-[#2271b1]" />
                 </div>
-                <div class="text-[10px] text-gray-400 mt-0.5">Monochrome klasik</div>
               </button>
 
               <button
@@ -1220,10 +1206,9 @@ const handleSave = async () => {
                 ]"
               >
                 <div class="font-semibold flex items-center justify-between">
-                  <span>Sepia Vintage</span>
+                  <span>Sepia</span>
                   <Check v-if="state.filterPreset === 'sepia'" class="w-3 h-3 text-[#2271b1]" />
                 </div>
-                <div class="text-[10px] text-gray-400 mt-0.5">Nuansa retro hangat</div>
               </button>
 
               <button
@@ -1235,10 +1220,9 @@ const handleSave = async () => {
                 ]"
               >
                 <div class="font-semibold flex items-center justify-between">
-                  <span>Golden Warm</span>
+                  <span>Hangat</span>
                   <Check v-if="state.filterPreset === 'warm'" class="w-3 h-3 text-[#2271b1]" />
                 </div>
-                <div class="text-[10px] text-gray-400 mt-0.5">Sore hari natural</div>
               </button>
 
               <button
@@ -1250,10 +1234,9 @@ const handleSave = async () => {
                 ]"
               >
                 <div class="font-semibold flex items-center justify-between">
-                  <span>Cool Cyan</span>
+                  <span>Sejuk</span>
                   <Check v-if="state.filterPreset === 'cool'" class="w-3 h-3 text-[#2271b1]" />
                 </div>
-                <div class="text-[10px] text-gray-400 mt-0.5">Nuansa sejuk modern</div>
               </button>
 
               <button
@@ -1265,10 +1248,9 @@ const handleSave = async () => {
                 ]"
               >
                 <div class="font-semibold flex items-center justify-between">
-                  <span>Bold Contrast</span>
+                  <span>Kontras</span>
                   <Check v-if="state.filterPreset === 'contrast'" class="w-3 h-3 text-[#2271b1]" />
                 </div>
-                <div class="text-[10px] text-gray-400 mt-0.5">Kontras arsitektur</div>
               </button>
             </div>
           </div>
@@ -1282,7 +1264,7 @@ const handleSave = async () => {
             {{ errorMessage }}
           </span>
           <span v-else class="text-gray-400">
-            Format keluaran otomatis dioptimalkan ke WebP berkualitas tinggi.
+            Output otomatis WebP
           </span>
         </div>
 
@@ -1304,7 +1286,7 @@ const handleSave = async () => {
           >
             <Loader2 v-if="isSaving" class="w-3.5 h-3.5 animate-spin" />
             <Check v-else class="w-3.5 h-3.5" />
-            <span>{{ isSaving ? 'Menyimpan Gambar...' : 'Simpan Perubahan' }}</span>
+            <span>{{ isSaving ? 'Menyimpan...' : 'Simpan' }}</span>
           </button>
         </div>
       </div>

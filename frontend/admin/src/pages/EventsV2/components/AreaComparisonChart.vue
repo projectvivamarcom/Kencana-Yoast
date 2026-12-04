@@ -47,7 +47,7 @@ function renderChart() {
       labels: ['Event Aktif', 'Peserta Hadir', 'Total Leads', 'SP 30 Hari'],
       datasets: [
         {
-          label: 'Indonesia Barat (Staff 1 · 30 Cabang)',
+          label: 'Barat (30 Cabang)',
           data: [
             props.baratData.events,
             props.baratData.participants,
@@ -60,7 +60,7 @@ function renderChart() {
           categoryPercentage: 0.65,
         },
         {
-          label: 'Indonesia Timur (Staff 2 · 29 Cabang)',
+          label: 'Timur (29 Cabang)',
           data: [
             props.timurData.events,
             props.timurData.participants,
@@ -87,7 +87,7 @@ function renderChart() {
             color: dark ? '#cbd5e1' : '#263445',
             font: {
               family: 'Figtree, sans-serif',
-              size: 11,
+              size: 12,
               weight: 600,
             },
           },
@@ -99,7 +99,7 @@ function renderChart() {
           titleColor: '#f8fafc',
           bodyColor: '#e2e8f0',
           titleFont: { family: 'Figtree, sans-serif', size: 12, weight: 700 },
-          bodyFont: { family: 'Figtree, sans-serif', size: 11 },
+          bodyFont: { family: 'Figtree, sans-serif', size: 12 },
           padding: 10,
           cornerRadius: 6,
         },
@@ -110,7 +110,7 @@ function renderChart() {
           border: { color: dark ? 'rgba(148, 163, 184, 0.16)' : '#E0E5EB' },
           ticks: {
             color: dark ? '#94a3b8' : '#64748B',
-            font: { family: 'Figtree, sans-serif', size: 11, weight: 600 },
+            font: { family: 'Figtree, sans-serif', size: 12, weight: 600 },
           },
         },
         y: {
@@ -119,7 +119,7 @@ function renderChart() {
           border: { display: false },
           ticks: {
             color: dark ? '#94a3b8' : '#64748B',
-            font: { family: 'Figtree, sans-serif', size: 11 },
+            font: { family: 'Figtree, sans-serif', size: 12 },
           },
         },
       },

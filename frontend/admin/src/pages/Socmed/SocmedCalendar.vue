@@ -212,7 +212,7 @@ onMounted(() => {
   <div class="space-y-6 max-w-7xl mx-auto pb-12">
     <!-- Top Page Header -->
     <PageHeader
-      title="Kalender Konten Sosial Media"
+      title="Kalender Konten"
       subtitle="Jadwal rencana posting, deadline produksi tim, dan agenda kolaborasi bulanan"
       :totalCount="calendarEvents.length"
       totalLabel="Agenda"
@@ -223,7 +223,7 @@ onMounted(() => {
           class="inline-flex items-center space-x-1.5 px-3.5 py-1.5 rounded-lg bg-red-600 hover:bg-red-700 text-white text-xs font-semibold shadow-xs transition cursor-pointer"
         >
           <Plus class="w-4 h-4" />
-          <span>Buat Jadwal Lengkap</span>
+          <span>Buat Jadwal</span>
         </router-link>
       </template>
 
@@ -262,13 +262,12 @@ onMounted(() => {
     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs bg-white dark:bg-slate-900 p-4 rounded-lg border border-slate-200/80 dark:border-slate-800 shadow-2xs">
       <!-- Platform Filters -->
       <div class="flex items-center space-x-2 overflow-x-auto">
-        <span class="font-semibold text-slate-400 text-[11px] uppercase tracking-wider mr-1">Filter:</span>
         <button
           @click="selectedPlatformFilter = 'all'"
           class="px-3 py-1 rounded-lg text-xs font-semibold transition"
           :class="selectedPlatformFilter === 'all' ? 'bg-slate-900 text-white dark:bg-white dark:text-slate-900 shadow-xs' : 'bg-slate-100 text-slate-600 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300'"
         >
-          Semua Platform
+          Semua
         </button>
         <button
           @click="selectedPlatformFilter = 'instagram'"
@@ -364,7 +363,7 @@ onMounted(() => {
               v-for="ev in cell.events"
               :key="ev.id"
               @click.stop="openEventDetail(ev)"
-              class="p-1 rounded text-[10px] font-medium leading-tight truncate border cursor-pointer hover:shadow-xs transition transform hover:scale-[1.02]"
+              class="px-1.5 py-1 rounded text-xs font-medium leading-tight truncate border cursor-pointer hover:shadow-xs transition transform hover:scale-[1.02]"
               :style="{ backgroundColor: `${ev.color}15`, borderColor: `${ev.color}40`, color: ev.color }"
               :title="ev.title"
             >
@@ -390,29 +389,29 @@ onMounted(() => {
 
         <div class="space-y-3">
           <div>
-            <span class="text-[10px] font-semibold uppercase text-slate-400">Judul Konten:</span>
+            <span class="text-xs font-semibold uppercase text-slate-400">Judul</span>
             <p class="text-sm font-semibold text-slate-900 dark:text-white mt-0.5">{{ selectedEvent.title }}</p>
           </div>
 
           <div class="grid grid-cols-2 gap-3 pt-1">
             <div class="bg-slate-50 dark:bg-slate-800 p-2.5 rounded-lg">
-              <span class="text-[10px] font-semibold text-slate-400 block">Jadwal Tanggal & Waktu:</span>
+              <span class="text-xs font-semibold text-slate-400 block">Jadwal</span>
               <span class="font-semibold text-slate-800 dark:text-slate-200">{{ selectedEvent.date }} • {{ selectedEvent.time || '17:00' }}</span>
             </div>
             <div class="bg-slate-50 dark:bg-slate-800 p-2.5 rounded-lg">
-              <span class="text-[10px] font-semibold text-slate-400 block">Kategori / Platform:</span>
+              <span class="text-xs font-semibold text-slate-400 block">Platform</span>
               <span class="font-semibold text-slate-800 dark:text-slate-200 capitalize">{{ selectedEvent.platform || selectedEvent.type || '-' }}</span>
             </div>
             <div v-if="selectedEvent.account_handle || selectedEvent.account_name" class="col-span-2 bg-blue-50/60 dark:bg-blue-950/30 p-2.5 rounded-lg border border-blue-200/50 dark:border-blue-800/50">
-              <span class="text-[10px] font-semibold text-blue-600 dark:text-blue-400 block">Akun Target:</span>
+              <span class="text-xs font-semibold text-blue-600 dark:text-blue-400 block">Akun Target</span>
               <span class="font-semibold text-blue-900 dark:text-blue-200">{{ selectedEvent.account_name }} ({{ selectedEvent.account_handle }})</span>
             </div>
           </div>
 
           <div v-if="selectedEvent.post_url" class="p-3 bg-emerald-50 dark:bg-emerald-950/30 rounded-lg border border-emerald-200 dark:border-emerald-800 flex items-center justify-between">
-            <span class="text-emerald-800 dark:text-emerald-300 font-medium">Link Live Postingan Tersedia</span>
+            <span class="text-emerald-800 dark:text-emerald-300 font-medium">Postingan Tayang</span>
             <a :href="selectedEvent.post_url" target="_blank" class="text-emerald-600 font-semibold hover:underline flex items-center space-x-1">
-              <span>Buka Konten</span>
+              <span>Buka</span>
               <ExternalLink class="w-3 h-3" />
             </a>
           </div>
@@ -423,7 +422,7 @@ onMounted(() => {
             :to="`/socmed/planning?search=${encodeURIComponent(selectedEvent.title)}`"
             class="px-4 py-2 bg-slate-900 hover:bg-black text-white dark:bg-white dark:text-slate-900 font-semibold rounded-lg text-xs transition"
           >
-            Buka di Perencanaan
+            Buka Planning
           </router-link>
         </div>
       </div>
@@ -436,8 +435,8 @@ onMounted(() => {
           <div class="flex items-center space-x-2">
             <div class="p-2 rounded-lg bg-rose-50 text-rose-600 dark:bg-red-950/40"><Plus class="w-4 h-4" /></div>
             <div>
-              <h3 class="text-sm font-semibold text-slate-900 dark:text-white">Jadwalkan Konten Cepat</h3>
-              <p class="text-[11px] text-slate-500 dark:text-slate-400">Tanggal terpilih: <strong class="text-slate-800 dark:text-slate-200">{{ quickAddForm.date }}</strong></p>
+              <h3 class="text-sm font-semibold text-slate-900 dark:text-white">Jadwal Cepat</h3>
+              <p class="text-xs text-slate-500 dark:text-slate-400">Tanggal: <strong class="text-slate-800 dark:text-slate-200">{{ quickAddForm.date }}</strong></p>
             </div>
           </div>
           <button @click="showQuickAddModal = false" class="text-slate-400 hover:text-slate-600 dark:hover:text-white"><X class="w-4 h-4" /></button>
@@ -445,11 +444,11 @@ onMounted(() => {
 
         <form @submit.prevent="submitQuickAdd" class="space-y-3.5">
           <div>
-            <label class="block text-slate-700 dark:text-slate-300 font-semibold mb-1">Judul / Topik Konten *</label>
+            <label class="block text-slate-700 dark:text-slate-300 font-semibold mb-1">Judul Konten *</label>
             <input
               v-model="quickAddForm.title"
               type="text"
-              placeholder="Contoh: Tips Cek Ketebalan Kanal C Kencana Asli"
+              placeholder="Mis: Cek ketebalan kanal C Kencana"
               required
               class="w-full bg-slate-50 dark:bg-slate-800 p-2.5 rounded-lg border border-slate-200 dark:border-slate-700 text-xs focus:outline-none text-slate-800 dark:text-slate-100"
             />
@@ -466,7 +465,7 @@ onMounted(() => {
             </div>
 
             <div>
-              <label class="block text-slate-700 dark:text-slate-300 font-semibold mb-1">Format Konten</label>
+              <label class="block text-slate-700 dark:text-slate-300 font-semibold mb-1">Format</label>
               <select v-model="quickAddForm.format" class="w-full bg-slate-50 dark:bg-slate-800 p-2.5 rounded-lg border border-slate-200 dark:border-slate-700 text-xs focus:outline-none text-slate-800 dark:text-slate-100">
                 <option value="Reels">Reels / Video Pendek</option>
                 <option value="Carousel">Carousel Edukasi</option>
@@ -479,14 +478,14 @@ onMounted(() => {
 
           <div class="grid grid-cols-2 gap-3">
             <div>
-              <label class="block text-slate-700 dark:text-slate-300 font-semibold mb-1">Pillar Konten</label>
+              <label class="block text-slate-700 dark:text-slate-300 font-semibold mb-1">Pillar</label>
               <select v-model="quickAddForm.pillar_id" class="w-full bg-slate-50 dark:bg-slate-800 p-2.5 rounded-lg border border-slate-200 dark:border-slate-700 text-xs focus:outline-none text-slate-800 dark:text-slate-100">
                 <option v-for="pil in pillars" :key="pil.id" :value="pil.id">{{ pil.name }} ({{ pil.code }})</option>
               </select>
             </div>
 
             <div>
-              <label class="block text-slate-700 dark:text-slate-300 font-semibold mb-1">Target Jam Posting</label>
+              <label class="block text-slate-700 dark:text-slate-300 font-semibold mb-1">Jam Posting</label>
               <input
                 v-model="quickAddForm.time"
                 type="time"
@@ -496,7 +495,7 @@ onMounted(() => {
           </div>
 
           <div>
-            <label class="block text-slate-700 dark:text-slate-300 font-semibold mb-1">Target Produk Kencana</label>
+            <label class="block text-slate-700 dark:text-slate-300 font-semibold mb-1">Produk Kencana</label>
             <input
               v-model="quickAddForm.target_product"
               type="text"

@@ -98,15 +98,12 @@ async function handleSubmit() {
       <!-- Modal Header -->
       <div class="flex items-start justify-between pb-3.5 border-b border-[#E0E5EB] dark:border-slate-800 mb-4">
         <div>
-          <span class="text-[11px] font-semibold uppercase tracking-wider text-[#203B5B] dark:text-slate-300">
-            Tahap 2: Sesudah Event
+          <span class="text-xs font-semibold uppercase tracking-wider text-[#203B5B] dark:text-slate-300" v-tooltip.top="'Status awal Belum Diperiksa hingga diverifikasi Marketing'">
+            Tahap 2: Pasca-Event
           </span>
           <h2 class="text-base font-semibold text-[#263445] dark:text-white mt-0.5">
-            Laporan Setelah Event
+            Laporan Pasca-Event
           </h2>
-          <p class="text-xs text-[#64748B] mt-0.5">
-            Diisi setelah event selesai. Data berstatus Belum Diperiksa sampai diverifikasi Marketing.
-          </p>
           <div class="mt-2 inline-flex items-center gap-1.5 px-2.5 py-1 bg-[#F3F5F7] dark:bg-slate-800 border border-[#E0E5EB] dark:border-slate-700 rounded text-xs font-mono">
             <span class="font-semibold text-[#203B5B] dark:text-slate-200">{{ event.code }}</span>
             <span class="text-[#64748B]">&bull;</span>
@@ -130,35 +127,32 @@ async function handleSubmit() {
             <label class="block font-semibold text-[#263445] dark:text-slate-300 mb-1">
               Realisasi Peserta <span class="text-red-600">*</span>
             </label>
-            <input v-model.number="form.actual_participants" type="number" required min="0" placeholder="Jumlah peserta hadir" class="corp-input font-semibold text-slate-800 dark:text-slate-100" />
-            <span class="text-[11px] text-[#64748B] mt-1 block">Jumlah peserta yang hadir di lokasi.</span>
+            <input v-model.number="form.actual_participants" type="number" required min="0" placeholder="0" class="corp-input font-semibold text-slate-800 dark:text-slate-100" />
           </div>
 
           <div>
             <label class="block font-semibold text-[#263445] dark:text-slate-300 mb-1">
               Realisasi Lead Valid <span class="text-red-600">*</span>
             </label>
-            <input v-model.number="form.valid_leads" type="number" required min="0" placeholder="Jumlah lead valid" class="corp-input font-semibold text-slate-800 dark:text-slate-100" />
-            <span class="text-[11px] text-[#64748B] mt-1 block">Jumlah lead valid yang diperoleh.</span>
+            <input v-model.number="form.valid_leads" type="number" required min="0" placeholder="0" class="corp-input font-semibold text-slate-800 dark:text-slate-100" />
           </div>
         </div>
 
         <div class="p-3.5 bg-[#F3F5F7] dark:bg-slate-800/60 rounded-md border border-[#E0E5EB] dark:border-slate-700">
-          <label class="block font-semibold text-[#263445] dark:text-slate-300 mb-1">
+          <label class="block font-semibold text-[#263445] dark:text-slate-300 mb-1" v-tooltip.top="'Angka rupiah tanpa Rp dan pemisah ribuan'">
             Biaya Aktual Tim <span class="text-red-600">*</span>
           </label>
-          <input v-model="form.actual_team_cost" type="number" required min="0" placeholder="Angka rupiah tanpa Rp dan pemisah ribuan" class="corp-input font-semibold text-slate-800 dark:text-slate-100" />
-          <span class="text-[11px] text-[#64748B] mt-1 block">Masukkan angka rupiah tanpa Rp dan tanpa pemisah ribuan.</span>
+          <input v-model="form.actual_team_cost" type="number" required min="0" placeholder="Contoh: 2500000" class="corp-input font-semibold text-slate-800 dark:text-slate-100" />
         </div>
 
         <div>
-          <label class="block font-semibold text-[#263445] dark:text-slate-300 mb-1">Catatan Utama</label>
-          <textarea v-model="form.notes" rows="3" placeholder="Ringkasan antusiasme peserta, kendala teknis, atau catatan pengeluaran..." class="corp-input text-slate-800 dark:text-slate-100"></textarea>
+          <label class="block font-semibold text-[#263445] dark:text-slate-300 mb-1">Catatan</label>
+          <textarea v-model="form.notes" rows="3" placeholder="Ringkasan kegiatan, kendala, atau catatan biaya..." class="corp-input text-slate-800 dark:text-slate-100"></textarea>
         </div>
 
         <details class="p-3 bg-[#F3F5F7] dark:bg-slate-800/40 rounded-md border border-[#E0E5EB] dark:border-slate-700 group">
           <summary class="font-semibold text-[#263445] dark:text-slate-300 cursor-pointer list-none flex items-center justify-between text-xs">
-            <span>Lampiran Dokumen Bukti Acara (Presensi &amp; Foto)</span>
+            <span>Lampiran Bukti (Presensi &amp; Foto)</span>
             <span class="text-[#64748B] text-xs transition group-open:rotate-180">▼</span>
           </summary>
           <div class="mt-3 pt-3 border-t border-[#E0E5EB] dark:border-slate-700 grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -177,7 +171,7 @@ async function handleSubmit() {
           <button type="button" @click="emit('close')" class="corp-btn-secondary">Batal</button>
           <button type="submit" :disabled="submitting" class="corp-btn-primary">
             <RefreshCw v-if="submitting" class="w-3.5 h-3.5 animate-spin" />
-            <span>{{ submitting ? 'Menyimpan...' : 'Submit Laporan Setelah Event' }}</span>
+            <span>{{ submitting ? 'Menyimpan...' : 'Simpan Laporan' }}</span>
           </button>
         </div>
       </form>

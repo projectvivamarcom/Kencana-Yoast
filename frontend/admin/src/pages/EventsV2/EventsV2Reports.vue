@@ -80,7 +80,7 @@ function printReport() {
 <template>
   <div class="space-y-5 text-[#263445] dark:text-slate-100">
     <CorpPageHeader
-      eyebrow="Event Marketing · BRD 5.9 (Data Pratinjau)"
+      eyebrow="Event Marketing"
       title="Reports & Export"
       description="Rekapitulasi laporan event nasional, per area/staff, per cabang, per Tier, anggaran vs realisasi, dan ekspor CSV/cetak."
       :breadcrumbs="[
@@ -91,29 +91,29 @@ function printReport() {
       <template #actions>
         <button @click="printReport" class="corp-btn-secondary">
           <Printer class="w-3.5 h-3.5" />
-          <span>Cetak / PDF</span>
+          <span>Cetak</span>
         </button>
         <button @click="exportCsv" class="corp-btn-primary">
           <Download class="w-3.5 h-3.5" />
-          <span>Export Excel / CSV</span>
+          <span>Export CSV</span>
         </button>
       </template>
 
       <template #filters>
         <div class="flex flex-wrap gap-2.5">
           <select v-model="filterArea" class="corp-select text-slate-800 dark:text-slate-100">
-            <option value="">Semua Area (Nasional)</option>
-            <option value="Indonesia Barat">Indonesia Barat (Staff 1)</option>
-            <option value="Indonesia Timur">Indonesia Timur (Staff 2)</option>
+            <option value="">Semua Area</option>
+            <option value="Indonesia Barat">Barat (Staff 1)</option>
+            <option value="Indonesia Timur">Timur (Staff 2)</option>
           </select>
           <select v-model="filterTier" class="corp-select text-slate-800 dark:text-slate-100">
-            <option value="">Semua Tier KPI</option>
+            <option value="">Semua Tier</option>
             <option value="A">Tier A</option>
             <option value="B">Tier B</option>
             <option value="C">Tier C / Event Kit</option>
           </select>
           <select v-model="filterType" class="corp-select text-slate-800 dark:text-slate-100">
-            <option value="">Semua Jenis Event</option>
+            <option value="">Semua Jenis</option>
             <option v-for="t in EVENT_TYPES_V2" :key="t" :value="t">{{ t }}</option>
           </select>
         </div>
@@ -127,8 +127,8 @@ function printReport() {
             <tr>
               <th class="px-4 py-3">Kode</th>
               <th class="px-4 py-3">Nama Event</th>
-              <th class="px-4 py-3">Cabang / Area</th>
-              <th class="px-4 py-3">Tier / Format</th>
+              <th class="px-4 py-3">Cabang</th>
+              <th class="px-4 py-3">Tier</th>
               <th class="px-4 py-3 text-right">Disetujui</th>
               <th class="px-4 py-3 text-right">Realisasi</th>
               <th class="px-4 py-3 text-right">Peserta / Leads</th>

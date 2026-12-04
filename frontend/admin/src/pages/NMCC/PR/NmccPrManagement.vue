@@ -261,7 +261,7 @@ async function deletePitch(id: number) {
             class="flex items-center gap-1.5 px-3.5 py-1.5 bg-red-600 hover:bg-red-700 text-white rounded-lg font-semibold text-xs shadow-xs transition-colors cursor-pointer"
           >
             <Plus class="w-3.5 h-3.5" />
-            <span>Tambah Kontak Media</span>
+            <span>Tambah Kontak</span>
           </button>
           <button
             v-else
@@ -269,14 +269,20 @@ async function deletePitch(id: number) {
             class="flex items-center gap-1.5 px-3.5 py-1.5 bg-red-600 hover:bg-red-700 text-white rounded-lg font-semibold text-xs shadow-xs transition-colors cursor-pointer"
           >
             <Plus class="w-3.5 h-3.5" />
-            <span>Buat Pitch Publikasi</span>
+            <span>Buat Pitch</span>
           </button>
         </template>
         <span v-else class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-amber-50 dark:bg-amber-950/30 text-amber-700 dark:text-amber-300 border border-amber-200 dark:border-amber-800 text-xs font-medium">
-          <Lock class="w-3.5 h-3.5" /> Mode Read-Only
+          <Lock class="w-3.5 h-3.5" /> Read-Only
         </span>
       </template>
       <template #right>
+        <span
+          class="px-2 py-1 text-xs font-bold rounded bg-slate-700 text-white cursor-help"
+          v-tooltip.top="'Fase P1: PR Management untuk publikasi non-berbayar / earned media & database kontak jurnalis (UU PDP). Publikasi berbayar dicatat di Portal Online (P0).'"
+        >
+          FASE P1
+        </span>
         <button
           @click="() => { fetchContacts(); fetchPitches(); }"
           class="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-semibold text-slate-700 bg-white border border-slate-200 rounded-lg hover:bg-slate-50 transition shadow-xs cursor-pointer"
@@ -287,16 +293,6 @@ async function deletePitch(id: number) {
       </template>
     </PageHeader>
 
-    <!-- Banner Fase P1 -->
-    <div class="p-3.5 rounded-lg bg-slate-100 dark:bg-slate-800/70 border border-slate-300 dark:border-slate-700 flex items-start gap-3 text-xs">
-      <Layers class="w-4 h-4 text-slate-600 dark:text-slate-300 shrink-0 mt-0.5" />
-      <div>
-        <span class="px-1.5 py-0.5 text-[10px] font-bold rounded bg-slate-700 text-white mr-1.5">FASE P1</span>
-        <span class="font-semibold">PR Management khusus untuk publikasi non-berbayar / earned media &amp; database kontak jurnalis (UU PDP).</span>
-        <span class="text-slate-600 dark:text-slate-400 ml-1">Publikasi portal berbayar/berkontrak dicatat di modul Portal Online (P0).</span>
-      </div>
-    </div>
-
     <!-- SIGNATURE KPI METRIC CARDS (48x48) -->
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
       <div class="p-5 bg-white dark:bg-slate-900 rounded-lg border border-slate-200/90 dark:border-slate-800 shadow-xs flex items-center space-x-4">
@@ -304,11 +300,10 @@ async function deletePitch(id: number) {
           <Users class="w-6 h-6" />
         </div>
         <div class="min-w-0 flex-1">
-          <p class="text-xs font-semibold uppercase tracking-wider text-slate-500 truncate dark:text-slate-400">Total Kontak Media</p>
+          <p class="text-xs font-semibold uppercase tracking-wider text-slate-500 truncate dark:text-slate-400">Kontak Media</p>
           <h3 class="text-2xl font-semibold text-slate-900 dark:text-white tabular-nums tracking-tight">
             {{ prStats.totalContacts }}
           </h3>
-          <p class="text-[11px] text-slate-500 mt-1 dark:text-slate-400">Jurnalis &amp; Redaktur Aktif</p>
         </div>
       </div>
 
@@ -321,7 +316,6 @@ async function deletePitch(id: number) {
           <h3 class="text-2xl font-semibold text-slate-900 dark:text-white tabular-nums tracking-tight">
             {{ prStats.totalPitches }}
           </h3>
-          <p class="text-[11px] text-slate-500 mt-1 dark:text-slate-400">Distribusi Press Release</p>
         </div>
       </div>
 
@@ -334,7 +328,6 @@ async function deletePitch(id: number) {
           <h3 class="text-2xl font-semibold text-emerald-600 dark:text-emerald-400 tabular-nums tracking-tight">
             {{ prStats.publishedPitches }}
           </h3>
-          <p class="text-[11px] text-emerald-600 mt-1 font-medium">Artikel Berhasil Live</p>
         </div>
       </div>
 
@@ -347,7 +340,6 @@ async function deletePitch(id: number) {
           <h3 class="text-2xl font-semibold text-slate-900 dark:text-white tabular-nums tracking-tight">
             {{ prStats.tier1Contacts }}
           </h3>
-          <p class="text-[11px] text-slate-500 mt-1 dark:text-slate-400">Portal Nasional Ternama</p>
         </div>
       </div>
     </div>
@@ -360,7 +352,7 @@ async function deletePitch(id: number) {
         class="pb-2.5 px-1 border-b-2 flex items-center gap-2 cursor-pointer transition-colors"
       >
         <Users class="w-4 h-4" />
-        <span>Database Kontak Media ({{ contacts.length }})</span>
+        <span>Kontak Media ({{ contacts.length }})</span>
       </button>
       <button
         @click="activeTab = 'pitches'"
@@ -368,7 +360,7 @@ async function deletePitch(id: number) {
         class="pb-2.5 px-1 border-b-2 flex items-center gap-2 cursor-pointer transition-colors"
       >
         <Send class="w-4 h-4" />
-        <span>Pitching &amp; Tracking Publikasi ({{ pitches.length }})</span>
+        <span>Pitching &amp; Publikasi ({{ pitches.length }})</span>
       </button>
     </div>
 
@@ -390,18 +382,17 @@ async function deletePitch(id: number) {
           <div class="flex items-center gap-2">
             <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 bg-slate-50 px-2.5 py-1 rounded-lg border border-slate-200 dark:bg-slate-800/60 dark:border-slate-700/80 dark:text-slate-300">
               <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-              Proteksi PDP Aktif
+              Proteksi PDP
             </span>
           </div>
         </div>
         <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-slate-100 dark:border-slate-800">
-          <span class="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">FILTER:</span>
           <select
             v-model="selectedTier"
             @change="fetchContacts"
             class="px-3 py-1.5 text-xs rounded-lg border border-slate-200 bg-slate-50 text-slate-800 font-medium cursor-pointer focus:outline-none focus:ring-1 focus:ring-red-600 dark:bg-slate-800/60 dark:border-slate-700 dark:text-slate-100"
           >
-            <option value="all">Semua Tier Media</option>
+            <option value="all">Semua Tier</option>
             <option value="Tier 1">Tier 1 (Top National)</option>
             <option value="Tier 2">Tier 2 (Regional Major)</option>
             <option value="Tier 3">Tier 3 (Niche / Lokal)</option>
@@ -422,10 +413,7 @@ async function deletePitch(id: number) {
             <div class="w-8 h-8 rounded-lg bg-red-50 dark:bg-red-950/40 text-red-600 flex items-center justify-center">
               <Users class="w-4 h-4" />
             </div>
-            <div>
-              <h2 class="text-sm font-semibold text-slate-900 dark:text-white">Direktori Kontak Media Jurnalis</h2>
-              <p class="text-xs text-slate-500 dark:text-slate-400">Database media partner nasional, regional, serta PIC redaksi</p>
-            </div>
+            <h2 class="text-sm font-semibold text-slate-900 dark:text-white">Kontak Media</h2>
           </div>
         </div>
         <div v-if="loading" class="p-8 text-center text-slate-400 text-xs">
@@ -436,13 +424,13 @@ async function deletePitch(id: number) {
         </div>
         <div v-else class="overflow-x-auto">
           <table class="w-full text-left text-xs text-slate-700 dark:text-slate-300">
-            <thead class="bg-slate-50 dark:bg-slate-800/60 text-[11px] uppercase font-semibold text-slate-500 dark:text-slate-400 border-b border-slate-200 dark:border-slate-800 tracking-wider">
+            <thead class="bg-slate-50 dark:bg-slate-800/60 text-xs uppercase font-semibold text-slate-500 dark:text-slate-400 border-b border-slate-200 dark:border-slate-800 tracking-wider">
               <tr>
-                <th class="px-4 py-3">Nama Media &amp; Tier</th>
+                <th class="px-4 py-3">Media &amp; Tier</th>
                 <th class="px-4 py-3">Tipe &amp; Wilayah</th>
                 <th class="px-4 py-3">PIC / Jurnalis</th>
-                <th class="px-4 py-3">Otoritas Domain</th>
-                <th class="px-4 py-3">Status Hubungan</th>
+                <th class="px-4 py-3">DA / DR</th>
+                <th class="px-4 py-3">Status</th>
                 <th class="px-4 py-3 text-right">Aksi</th>
               </tr>
             </thead>
@@ -452,7 +440,7 @@ async function deletePitch(id: number) {
                   <div class="font-semibold text-neutral-900 dark:text-white">{{ item.media_name }}</div>
                   <span
                     :class="item.tier === 'Tier 1' ? 'bg-red-100 text-[#C8102E] dark:bg-red-950/40' : 'bg-neutral-100 text-neutral-600 dark:bg-neutral-800'"
-                    class="px-2 py-0.5 text-[11px] font-semibold rounded-full inline-block mt-0.5"
+                    class="px-2 py-0.5 text-xs font-semibold rounded-full inline-block mt-0.5"
                   >
                     {{ item.tier }}
                   </span>
@@ -469,10 +457,10 @@ async function deletePitch(id: number) {
                     <span>{{ item.phone || item.contact_phone || item.email || item.contact_email || '-' }}</span>
                     <span
                       v-if="(item.phone || item.contact_phone || item.email || item.contact_email)?.includes('****')"
-                      class="inline-flex items-center text-[10px] font-semibold text-blue-600 bg-blue-50 dark:bg-blue-950/60 px-1.5 py-0.5 rounded"
-                      title="Nomor telepon/email jurnalis diproteksi sesuai UU No. 27/2022 PDP"
+                      class="inline-flex items-center text-xs font-semibold text-blue-600 bg-blue-50 dark:bg-blue-950/60 px-1.5 py-0.5 rounded"
+                      v-tooltip.top="'Nomor telepon/email jurnalis diproteksi sesuai UU No. 27/2022 PDP'"
                     >
-                      <ShieldCheck class="w-2.5 h-2.5 mr-0.5" /> Proteksi PDP
+                      <ShieldCheck class="w-3 h-3 mr-0.5" /> PDP
                     </span>
                   </div>
                 </td>
@@ -503,7 +491,7 @@ async function deletePitch(id: number) {
                       <Trash2 class="w-4 h-4" />
                     </button>
                   </div>
-                  <span v-else class="text-[11px] text-slate-400">Read-Only</span>
+                  <span v-else class="text-xs text-slate-400">Read-Only</span>
                 </td>
               </tr>
             </tbody>
@@ -535,13 +523,12 @@ async function deletePitch(id: number) {
           </div>
         </div>
         <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-slate-100 dark:border-slate-800">
-          <span class="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">FILTER:</span>
           <select
             v-model="selectedPitchStatus"
             @change="fetchPitches"
             class="px-3 py-1.5 text-xs rounded-lg border border-slate-200 bg-slate-50 text-slate-800 font-medium cursor-pointer focus:outline-none focus:ring-1 focus:ring-red-600 dark:bg-slate-800/60 dark:border-slate-700 dark:text-slate-100"
           >
-            <option value="all">Semua Status Publikasi</option>
+            <option value="all">Semua Status</option>
             <option value="draft">Draft Pitch</option>
             <option value="pitched">Terkirim ke Media</option>
             <option value="in_review">Proses Redaksi</option>
@@ -565,10 +552,7 @@ async function deletePitch(id: number) {
             <div class="w-8 h-8 rounded-lg bg-red-50 dark:bg-red-950/40 text-red-600 flex items-center justify-center">
               <Send class="w-4 h-4" />
             </div>
-            <div>
-              <h2 class="text-sm font-semibold text-slate-900 dark:text-white">Riwayat Pitching &amp; Publikasi</h2>
-              <p class="text-xs text-slate-500 dark:text-slate-400">Status rilis, approval redaksi, tautan artikel, dan backlink</p>
-            </div>
+            <h2 class="text-sm font-semibold text-slate-900 dark:text-white">Riwayat Pitching</h2>
           </div>
         </div>
         <div v-if="pitches.length === 0" class="p-8 text-center text-slate-400 text-xs">
@@ -576,12 +560,12 @@ async function deletePitch(id: number) {
         </div>
         <div v-else class="overflow-x-auto">
           <table class="w-full text-left text-xs text-slate-700 dark:text-slate-300">
-            <thead class="bg-slate-50 dark:bg-slate-800/60 text-[11px] uppercase font-semibold text-slate-500 dark:text-slate-400 border-b border-slate-200 dark:border-slate-800 tracking-wider">
+            <thead class="bg-slate-50 dark:bg-slate-800/60 text-xs uppercase font-semibold text-slate-500 dark:text-slate-400 border-b border-slate-200 dark:border-slate-800 tracking-wider">
               <tr>
                 <th class="px-3 py-2.5">Judul Release / Campaign</th>
-                <th class="px-3 py-2.5">Target Media Partner</th>
-                <th class="px-3 py-2.5">Tanggal Pitch / Rilis</th>
-                <th class="px-3 py-2.5">Status Redaksi</th>
+                <th class="px-3 py-2.5">Media Partner</th>
+                <th class="px-3 py-2.5">Tanggal</th>
+                <th class="px-3 py-2.5">Status</th>
                 <th class="px-3 py-2.5">Tautan &amp; Backlink</th>
                 <th class="px-3 py-2.5 text-right">Aksi</th>
               </tr>
@@ -591,7 +575,7 @@ async function deletePitch(id: number) {
                 <td class="px-4 py-3">
                   <div class="font-semibold text-neutral-900 dark:text-white">{{ item.pitch_title }}</div>
                   <div class="text-xs text-neutral-500">{{ item.press_release_topic }}</div>
-                  <div v-if="item.campaign" class="text-[11px] font-semibold text-[#C8102E] mt-0.5">
+                  <div v-if="item.campaign" class="text-xs font-semibold text-[#C8102E] mt-0.5">
                     Campaign: {{ item.campaign.name }}
                   </div>
                 </td>
@@ -619,7 +603,7 @@ async function deletePitch(id: number) {
                       Buka Berita
                       <ExternalLink class="w-3.5 h-3.5" />
                     </a>
-                    <span v-if="item.has_backlink" class="text-[11px] text-emerald-600 font-semibold block mt-0.5">
+                    <span v-if="item.has_backlink" class="text-xs text-emerald-600 font-semibold block mt-0.5">
                       &check; Backlink Verified
                     </span>
                   </div>
@@ -641,7 +625,7 @@ async function deletePitch(id: number) {
                       <Trash2 class="w-4 h-4" />
                     </button>
                   </div>
-                  <span v-else class="text-[11px] text-slate-400">Read-Only</span>
+                  <span v-else class="text-xs text-slate-400">Read-Only</span>
                 </td>
               </tr>
             </tbody>
@@ -783,7 +767,7 @@ async function deletePitch(id: number) {
             </div>
             <div class="col-span-2 flex items-center gap-2">
               <input v-model="pitchForm.has_backlink" type="checkbox" id="backlinkCheck" class="rounded border-slate-300 text-[#C8102E] bg-white dark:bg-slate-800 dark:border-slate-700 text-slate-800 dark:text-slate-100" />
-              <label for="backlinkCheck" class="text-xs font-semibold text-slate-700 dark:text-slate-300">Artikel Memuat Backlink ke Website Resmi Kencana</label>
+              <label for="backlinkCheck" class="text-xs font-semibold text-slate-700 dark:text-slate-300">Memuat Backlink ke Kencana</label>
             </div>
           </div>
 

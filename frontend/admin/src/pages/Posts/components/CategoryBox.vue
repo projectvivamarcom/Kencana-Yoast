@@ -79,7 +79,7 @@ const addNewCategory = () => {
       @click="isOpen = !isOpen"
       class="flex items-center justify-between px-3.5 py-2.5 bg-white dark:bg-slate-900 border-b border-[#c3c4c7] dark:border-slate-800 cursor-pointer select-none"
     >
-      <span class="font-semibold text-[13px] text-[#1d2327] dark:text-slate-100">Categories</span>
+      <span class="font-semibold text-[13px] text-[#1d2327] dark:text-slate-100">Kategori</span>
       <button type="button" class="text-gray-500 hover:text-gray-800 dark:text-slate-400 dark:hover:text-white">
         <ChevronUp v-if="isOpen" class="w-4 h-4 text-[#50575e] dark:text-slate-300" />
         <ChevronDown v-else class="w-4 h-4 text-[#50575e] dark:text-slate-300" />
@@ -96,7 +96,7 @@ const addNewCategory = () => {
           class="px-2.5 py-1.5 border-b-2 font-normal transition-colors cursor-pointer"
           :class="activeTab === 'all' ? 'border-[#2271b1] text-[#2271b1] font-semibold' : 'border-transparent text-[#50575e] hover:text-[#1d2327]'"
         >
-          All Categories
+          Semua
         </button>
         <button
           type="button"
@@ -104,7 +104,7 @@ const addNewCategory = () => {
           class="px-2.5 py-1.5 border-b-2 font-normal transition-colors cursor-pointer"
           :class="activeTab === 'most_used' ? 'border-[#2271b1] text-[#2271b1] font-semibold' : 'border-transparent text-[#50575e] hover:text-[#1d2327]'"
         >
-          Most Used
+          Sering Dipakai
         </button>
       </div>
 
@@ -135,28 +135,28 @@ const addNewCategory = () => {
           @click="showAddCategory = !showAddCategory"
           class="text-[#2271b1] hover:underline flex items-center gap-1 text-[13px] cursor-pointer"
         >
-          <span>+ + Add New Category</span>
+          <span>+ Tambah Kategori</span>
         </button>
 
         <div v-if="showAddCategory" class="mt-2.5 space-y-2.5 p-3 bg-[#f6f7f7] border border-[#dcdcde] rounded-[3px] dark:bg-slate-800/60">
           <div>
-            <label class="block text-xs font-medium text-[#1d2327] mb-1 dark:text-white">New Category Name</label>
+            <label class="block text-xs font-medium text-[#1d2327] mb-1 dark:text-white">Nama Kategori</label>
             <input
               type="text"
               v-model="newCategoryName"
-              placeholder="e.g. Inovasi Material"
+              placeholder="Nama kategori..."
               class="w-full border border-[#8c8f94] rounded-[3px] px-2 py-1 text-xs bg-white text-[#2c3338] outline-none focus:border-[#2271b1] dark:bg-slate-800 dark:border-slate-700 dark:text-slate-100 text-slate-800 dark:text-slate-100"
               @keyup.enter="addNewCategory"
             />
           </div>
 
           <div>
-            <label class="block text-xs font-medium text-[#1d2327] mb-1 dark:text-white">Parent Category</label>
+            <label class="block text-xs font-medium text-[#1d2327] mb-1 dark:text-white">Induk Kategori</label>
             <select
               v-model="newCategoryParent"
               class="w-full border border-[#8c8f94] rounded-[3px] px-2 py-1 text-xs bg-white text-[#2c3338] outline-none focus:border-[#2271b1] dark:bg-slate-800 dark:border-slate-700 dark:text-slate-100 text-slate-800 dark:text-slate-100"
             >
-              <option :value="null">— Parent Category —</option>
+              <option :value="null">— Tanpa Induk —</option>
               <option v-for="c in postStore.categories" :key="c.id" :value="c.id">
                 {{ c.name }}
               </option>
@@ -168,7 +168,7 @@ const addNewCategory = () => {
             @click="addNewCategory"
             class="bg-[#f6f7f7] hover:bg-[#f0f0f1] text-[#2271b1] border border-[#2271b1] text-xs px-3 py-1 rounded-[3px] cursor-pointer dark:bg-slate-800/60 dark:hover:bg-slate-800"
           >
-            Add New Category
+            Tambah
           </button>
         </div>
       </div>

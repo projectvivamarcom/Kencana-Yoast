@@ -181,18 +181,18 @@ const availableTabs = computed(() => {
 const quickActions = computed(() => {
   if (authStore.isHR) {
     return [
-      { label: 'Daftar Lowongan', icon: 'pi pi-briefcase', to: '/careers?tab=jobs' },
-      { label: 'Daftar Pelamar', icon: 'pi pi-users', to: '/careers?tab=applicants' },
+      { label: 'Lowongan', icon: 'pi pi-briefcase', to: '/careers?tab=jobs' },
+      { label: 'Pelamar', icon: 'pi pi-users', to: '/careers?tab=applicants' },
       { label: 'Buat Lowongan', icon: 'pi pi-plus', to: '/careers?action=create' },
-      { label: 'Analisis Rekrutmen', icon: 'pi pi-chart-line', to: '/careers?tab=analytics' }
+      { label: 'Analitik', icon: 'pi pi-chart-line', to: '/careers?tab=analytics' }
     ]
   }
   if (authStore.isTelemarketing) {
     return [
-      { label: 'Semua Leads', icon: 'pi pi-list', to: '/estimations' },
-      { label: 'Belum Dihubungi', icon: 'pi pi-clock', to: '/estimations?contact_status=pending' },
-      { label: 'Perlu Follow-up', icon: 'pi pi-phone', to: '/estimations?contact_status=follow_up' },
-      { label: 'Order / SP Selesai', icon: 'pi pi-check-circle', to: '/estimations?contact_status=order' }
+      { label: 'Leads', icon: 'pi pi-list', to: '/estimations' },
+      { label: 'Pending', icon: 'pi pi-clock', to: '/estimations?contact_status=pending' },
+      { label: 'Follow-up', icon: 'pi pi-phone', to: '/estimations?contact_status=follow_up' },
+      { label: 'Order / SP', icon: 'pi pi-check-circle', to: '/estimations?contact_status=order' }
     ]
   }
   const list: Array<{ label: string; icon: string; to: string }> = []
@@ -200,22 +200,22 @@ const quickActions = computed(() => {
     list.push({ label: 'Tulis Artikel', icon: 'pi pi-file-edit', to: '/posts/new' })
   }
   if (authStore.hasPermission('products.create') || authStore.hasPermission('products.view')) {
-    list.push({ label: 'Katalog Produk', icon: 'pi pi-box', to: '/products' })
+    list.push({ label: 'Produk', icon: 'pi pi-box', to: '/products' })
   }
   if (authStore.hasPermission('careers.view')) {
-    list.push({ label: 'Kelola Karir', icon: 'pi pi-briefcase', to: '/careers' })
+    list.push({ label: 'Karir', icon: 'pi pi-briefcase', to: '/careers' })
   }
   if (authStore.hasRole(['super_admin', 'admin', 'telemarketing']) || authStore.hasPermission('estimations.view')) {
-    list.push({ label: 'Estimasi & Leads', icon: 'pi pi-calculator', to: '/estimations' })
+    list.push({ label: 'Estimasi', icon: 'pi pi-calculator', to: '/estimations' })
   }
   if (authStore.hasRole(['super_admin', 'admin']) || authStore.hasPermission('settings.view')) {
-    list.push({ label: 'Pengguna & Role', icon: 'pi pi-users', to: '/users' })
+    list.push({ label: 'Pengguna', icon: 'pi pi-users', to: '/users' })
   }
   if (authStore.hasPermission('seo.analyze')) {
     list.push({ label: 'Audit SEO', icon: 'pi pi-chart-bar', to: '/seo-audit' })
   }
   if (authStore.hasPermission('events.view') || authStore.hasRole(['super_admin', 'admin', 'event_pic', 'event_marketing', 'event_direksi'])) {
-    list.push({ label: 'Event Marketing', icon: 'pi pi-calendar', to: '/events/dashboard' })
+    list.push({ label: 'Event', icon: 'pi pi-calendar', to: '/events/dashboard' })
   }
   return list
 })
@@ -247,22 +247,23 @@ const roleTagSeverity = computed<'secondary' | 'info' | 'success' | 'warn' | 'co
               :value="authStore.user?.role_label || authStore.role"
               severity="secondary"
               icon="pi pi-shield"
-              class="!text-[11px]"
+              class="!text-xs"
+            />
+            <i
+              class="pi pi-info-circle text-xs text-slate-400 cursor-help"
+              v-tooltip.top="authStore.isHR
+                ? 'Ringkasan lowongan karir, seleksi kandidat pelamar, dan metrik rekrutmen PT Kencana Maju Bersama.'
+                : authStore.isTelemarketing
+                  ? 'Pemantauan follow-up leads kalkulator proyek, eskalasi sales, dan realisasi Surat Pesanan (SP).'
+                  : 'Ringkasan operasional katalog produk SNI, artikel edukasi, SEO, rekrutmen, dan leads proyek Kencana.'"
             />
           </div>
-          <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 m-0">
-            {{ authStore.isHR
-              ? 'Ringkasan lowongan karir, seleksi kandidat pelamar, dan metrik rekrutmen PT Kencana Maju Bersama.'
-              : authStore.isTelemarketing
-                ? 'Pemantauan follow-up leads kalkulator proyek, eskalasi sales, dan realisasi Surat Pesanan (SP).'
-                : 'Ringkasan operasional katalog produk SNI, artikel edukasi, SEO, rekrutmen, dan leads proyek Kencana.' }}
-          </p>
         </div>
 
         <!-- Header Controls -->
         <div class="flex items-center flex-wrap gap-2 shrink-0">
           <Button
-            :label="isLoadingStats ? 'Memuat...' : 'Segarkan Data'"
+            :label="isLoadingStats ? 'Memuat...' : 'Segarkan'"
             icon="pi pi-refresh"
             :loading="isLoadingStats"
             severity="secondary"
@@ -284,7 +285,6 @@ const roleTagSeverity = computed<'secondary' | 'info' | 'success' | 'warn' | 'co
 
       <!-- Borderless Quick Launch Inline Strip -->
       <div v-if="quickActions.length > 0" class="flex items-center gap-1.5 flex-wrap pt-1">
-        <span class="text-[11px] font-medium text-slate-400 mr-1">Akses Cepat:</span>
         <Button
           v-for="action in quickActions"
           :key="action.to"

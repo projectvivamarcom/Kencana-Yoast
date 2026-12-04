@@ -69,23 +69,23 @@ const handleSave = () => {
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
           <!-- Title -->
           <div class="space-y-1">
-            <label class="font-semibold text-gray-800 dark:text-slate-200">Title</label>
+            <label class="font-semibold text-gray-800 dark:text-slate-200">Judul</label>
             <input 
               type="text" 
               v-model="form.title" 
               class="wp-input text-xs text-slate-800 dark:text-slate-100" 
-              placeholder="Post title"
+              placeholder="Judul artikel"
             />
           </div>
 
           <!-- Slug -->
           <div class="space-y-1">
-            <label class="font-semibold text-gray-800 dark:text-slate-200">Slug (Permalink)</label>
+            <label class="font-semibold text-gray-800 dark:text-slate-200">Slug</label>
             <input 
               type="text" 
               v-model="form.slug" 
               class="wp-input text-xs font-mono text-slate-800 dark:text-slate-100" 
-              placeholder="post-slug"
+              placeholder="slug-artikel"
             />
           </div>
         </div>
@@ -146,7 +146,7 @@ const handleSave = () => {
             <div class="space-y-1">
               <label class="font-semibold text-gray-800 dark:text-slate-200">Robots Meta</label>
               <select v-model="form.robotsMeta" class="wp-select w-full text-xs text-slate-800 dark:text-slate-100">
-                <option value="index, follow">index, follow (Default)</option>
+                <option value="index, follow">index, follow</option>
                 <option value="noindex, follow">noindex, follow</option>
                 <option value="index, nofollow">index, nofollow</option>
                 <option value="noindex, nofollow">noindex, nofollow</option>
@@ -160,10 +160,10 @@ const handleSave = () => {
           <div class="space-y-1">
             <label class="font-semibold text-gray-800 dark:text-slate-200">Status</label>
             <select v-model="form.status" class="wp-select w-full text-xs text-slate-800 dark:text-slate-100">
-              <option value="Published">Published</option>
-              <option value="Scheduled">Scheduled (Terjadwal)</option>
-              <option value="Draft">Draft</option>
-              <option value="Pending Review">Pending Review</option>
+              <option value="Published">Terbit</option>
+              <option value="Scheduled">Terjadwal</option>
+              <option value="Draft">Draf</option>
+              <option value="Pending Review">Menunggu Review</option>
             </select>
           </div>
         </div>
@@ -176,14 +176,14 @@ const handleSave = () => {
           @click="emit('close')"
           class="wp-btn text-xs py-1.5 px-3"
         >
-          Cancel
+          Batal
         </button>
         <button 
           type="button" 
           @click="handleSave"
           class="wp-btn-primary text-xs py-1.5 px-4 shadow-xs"
         >
-          Update
+          Simpan
         </button>
       </div>
     </div>

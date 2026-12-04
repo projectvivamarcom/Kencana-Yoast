@@ -18,13 +18,13 @@ const emit = defineEmits<{
       <table class="w-full text-left border-collapse text-xs">
         <thead class="bg-gray-50 dark:bg-slate-800/80 border-b border-wp-border dark:border-slate-800 text-gray-700 dark:text-slate-300 select-none">
           <tr>
-            <th class="px-4 py-2.5 font-semibold min-w-[240px]">Article Title</th>
-            <th class="px-4 py-2.5 font-semibold">Category</th>
-            <th class="px-4 py-2.5 font-semibold">Author</th>
-            <th class="px-4 py-2.5 font-semibold text-center">SEO Score</th>
-            <th class="px-4 py-2.5 font-semibold text-center">Views</th>
+            <th class="px-4 py-2.5 font-semibold min-w-[240px]">Judul</th>
+            <th class="px-4 py-2.5 font-semibold">Kategori</th>
+            <th class="px-4 py-2.5 font-semibold">Penulis</th>
+            <th class="px-4 py-2.5 font-semibold text-center">SEO</th>
+            <th class="px-4 py-2.5 font-semibold text-center">Tayangan</th>
             <th class="px-4 py-2.5 font-semibold text-center">Status</th>
-            <th class="px-4 py-2.5 font-semibold text-right">Actions</th>
+            <th class="px-4 py-2.5 font-semibold text-right">Aksi</th>
           </tr>
         </thead>
         <tbody class="divide-y divide-gray-100 dark:divide-slate-800/60">
@@ -36,7 +36,7 @@ const emit = defineEmits<{
               </div>
             </td>
             <td class="px-4 py-3 text-gray-700 dark:text-slate-300">
-              <span class="bg-gray-100 dark:bg-slate-800 text-gray-700 dark:text-slate-300 px-2 py-0.5 rounded text-[11px] font-medium border border-gray-200 dark:border-slate-700">
+              <span class="bg-gray-100 dark:bg-slate-800 text-gray-700 dark:text-slate-300 px-2 py-0.5 rounded text-xs font-medium border border-gray-200 dark:border-slate-700">
                 {{ art.category }}
               </span>
             </td>
@@ -51,18 +51,18 @@ const emit = defineEmits<{
             </td>
             <td class="px-4 py-3 text-center">
               <span 
-                class="px-2 py-0.5 rounded-full text-[10px] font-semibold border"
+                class="px-2 py-0.5 rounded-full text-xs font-semibold border"
                 :class="art.status === 'Published' ? 'bg-emerald-50 text-emerald-700 border-emerald-300' : 'bg-gray-100 text-gray-700 border-gray-300'"
               >
-                {{ art.status }}
+                {{ art.status === 'Published' ? 'Terbit' : 'Draf' }}
               </span>
             </td>
             <td class="px-4 py-3 text-right">
               <div class="flex items-center justify-end space-x-2">
-                <router-link :to="'/posts/edit/' + art.id" class="text-blue-600 hover:text-blue-800 p-1 inline-flex items-center" title="Edit Article">
+                <router-link :to="'/posts/edit/' + art.id" class="text-blue-600 hover:text-blue-800 p-1 inline-flex items-center" v-tooltip.top="'Edit'" title="Edit">
                   <Edit class="w-3.5 h-3.5" />
                 </router-link>
-                <button @click="emit('delete', art)" class="text-rose-600 hover:text-rose-800 p-1" title="Delete Article">
+                <button @click="emit('delete', art)" class="text-rose-600 hover:text-rose-800 p-1" v-tooltip.top="'Hapus'" title="Hapus">
                   <Trash2 class="w-3.5 h-3.5" />
                 </button>
               </div>
@@ -70,7 +70,7 @@ const emit = defineEmits<{
           </tr>
           <tr v-if="articles.length === 0">
             <td colspan="7" class="px-4 py-8 text-center text-gray-400">
-              Tidak ada artikel yang cocok dengan pencarian atau filter.
+              Tidak ada artikel yang cocok.
             </td>
           </tr>
         </tbody>

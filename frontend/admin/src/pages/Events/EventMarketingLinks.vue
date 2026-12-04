@@ -168,8 +168,8 @@ onMounted(() => {
   <div class="space-y-5 text-[#263445] dark:text-slate-100">
     <!-- Header -->
     <CorpPageHeader
-      eyebrow="Sistem Evaluasi Event (H+90)"
-      title="Distribusi Survei Peserta & QR Code"
+      eyebrow="Evaluasi Event (H+90)"
+      title="Tautan & QR Survei"
       description="Unduh QR code resmi untuk meja registrasi dan bagikan tautan survei peserta per kode event."
       :breadcrumbs="[
         { label: 'Event Marketing', to: '/events/dashboard' },
@@ -184,7 +184,7 @@ onMounted(() => {
               v-model="search"
               @keyup.enter="loadData"
               type="text"
-              placeholder="Cari kode atau nama event..."
+              placeholder="Cari kode atau nama..."
               class="corp-input pl-8 text-slate-800 dark:text-slate-100"
             />
           </div>
@@ -215,28 +215,21 @@ onMounted(() => {
       <button @click="alertMessage = null" class="text-[#64748B] hover:text-[#263445] font-semibold ml-3 cursor-pointer">×</button>
     </div>
 
-    <!-- Guidelines Strip -->
-    <div class="bg-[#203B5B] text-white rounded-lg p-4 text-xs space-y-1">
-      <p class="font-semibold text-white">Panduan Meja Registrasi Event Marketing:</p>
-      <p class="text-slate-200">• Format file gambar standar: <code class="bg-white/15 px-1.5 py-0.5 rounded font-mono dark:bg-slate-900">QR_SURVEI_[KODE].png</code></p>
-      <p class="text-slate-200">• Cetak pada meja registrasi atau layar presentasi. Setiap responden diverifikasi 1 email valid per kode event.</p>
-    </div>
-
     <!-- Table -->
-    <CorpLoadingState v-if="loading" message="Memuat tautan dan QR survei..." />
+    <CorpLoadingState v-if="loading" message="Memuat data..." />
 
     <div v-else class="corp-surface overflow-hidden">
-      <CorpEmptyState v-if="events.length === 0" title="Tidak ada event ditemukan" description="Coba sesuaikan pencarian atau filter cabang." />
+      <CorpEmptyState v-if="events.length === 0" title="Belum ada event" description="Sesuaikan pencarian atau filter cabang." />
 
       <div v-else class="overflow-x-auto">
         <table class="w-full text-left text-xs">
           <thead class="corp-table-head">
             <tr>
-              <th class="p-3.5">Kode &amp; Event</th>
+              <th class="p-3.5">Event</th>
               <th class="p-3.5">Cabang &amp; Tanggal</th>
-              <th class="p-3.5">Tautan Publik Survei</th>
-              <th class="p-3.5 text-center">Respon</th>
-              <th class="p-3.5 text-right">Aksi QR &amp; Riset</th>
+              <th class="p-3.5">Tautan Survei</th>
+              <th class="p-3.5 text-center" v-tooltip.top="'Diverifikasi 1 email valid per kode event'">Respon</th>
+              <th class="p-3.5 text-right" v-tooltip.top="'Format file PNG: QR_SURVEI_[KODE].png'">Aksi</th>
             </tr>
           </thead>
           <tbody class="divide-y divide-[#E0E5EB] dark:divide-slate-800">
@@ -248,12 +241,12 @@ onMounted(() => {
 
               <td class="p-3.5">
                 <div class="font-medium text-[#263445] dark:text-slate-200">{{ evt.branch_name }}</div>
-                <div class="text-[11px] text-[#64748B] tabular-nums">{{ evt.event_date_formatted }}</div>
+                <div class="text-xs text-[#64748B] tabular-nums">{{ evt.event_date_formatted }}</div>
               </td>
 
               <td class="p-3.5">
                 <div class="flex items-center gap-1.5 bg-[#F3F5F7] dark:bg-slate-800 px-2.5 py-1.5 rounded-md border border-[#E0E5EB] dark:border-slate-700 max-w-xs">
-                  <span class="truncate text-[11px] font-mono text-[#263445] dark:text-slate-300">{{ evt.survey_url }}</span>
+                  <span class="truncate text-xs font-mono text-[#263445] dark:text-slate-300">{{ evt.survey_url }}</span>
                   <button @click="copyLink(evt.id, evt.survey_url)" class="p-1 rounded hover:bg-white text-[#64748B] shrink-0 cursor-pointer" title="Salin Tautan">
                     <Check v-if="copiedId === evt.id" class="w-3.5 h-3.5 text-emerald-600" />
                     <Copy v-else class="w-3.5 h-3.5" />
@@ -268,7 +261,7 @@ onMounted(() => {
                 <button @click="openSurveyPreview(evt)" class="cursor-pointer">
                   <CorpStatusBadge :label="`${evt.counted_responses_count} valid`" :variant="evt.counted_responses_count > 0 ? 'success' : 'neutral'" />
                 </button>
-                <div v-if="evt.responses_count > evt.counted_responses_count" class="text-[10px] text-[#64748B] mt-0.5">
+                <div v-if="evt.responses_count > evt.counted_responses_count" class="text-xs text-[#64748B] mt-0.5">
                   ({{ evt.responses_count }} total)
                 </div>
               </td>
@@ -306,7 +299,7 @@ onMounted(() => {
     <div v-if="previewQrEvent" class="corp-modal-backdrop">
       <div class="corp-modal-panel w-full max-w-sm p-5 text-center space-y-4">
         <div>
-          <span class="text-[11px] font-semibold uppercase tracking-wider text-[#64748B]">QR Code Survei Peserta</span>
+          <span class="text-xs font-semibold uppercase tracking-wider text-[#64748B]">QR Code Survei</span>
           <h2 class="text-sm font-semibold text-[#263445] dark:text-white mt-0.5 font-mono">{{ previewQrEvent.code }}</h2>
           <p class="text-xs text-[#64748B] truncate mt-0.5">{{ previewQrEvent.name }}</p>
         </div>
@@ -315,8 +308,8 @@ onMounted(() => {
           <canvas ref="qrCanvas" class="max-w-full h-auto"></canvas>
         </div>
 
-        <p class="text-[11px] text-[#64748B]">
-          Format unduhan: <strong class="text-[#263445] dark:text-slate-200 font-mono">QR_SURVEI_{{ previewQrEvent.code }}.png</strong>
+        <p class="text-xs text-[#64748B]">
+          <strong class="text-[#263445] dark:text-slate-200 font-mono">QR_SURVEI_{{ previewQrEvent.code }}.png</strong>
         </p>
 
         <div class="flex items-center gap-2 pt-1">

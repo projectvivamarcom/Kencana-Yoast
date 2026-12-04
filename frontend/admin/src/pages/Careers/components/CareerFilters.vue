@@ -22,7 +22,7 @@ const emit = defineEmits<{
         class="wp-select text-xs text-slate-800 dark:text-slate-100"
       >
         <option v-for="dept in departments" :key="dept" :value="dept">
-          {{ dept === 'All' ? 'All Departments' : dept }}
+          {{ dept === 'All' ? 'Semua Departemen' : dept }}
         </option>
       </select>
     </div>
@@ -32,7 +32,7 @@ const emit = defineEmits<{
         type="text" 
         :value="search"
         @input="emit('update:search', ($event.target as HTMLInputElement).value)"
-        placeholder="Search job title or location..." 
+        placeholder="Cari posisi atau lokasi..." 
         class="wp-input pl-8 text-xs py-1.5 text-slate-800 dark:text-slate-100"
       />
       <Search class="w-3.5 h-3.5 text-gray-400 absolute left-2.5 top-2.5 pointer-events-none" />

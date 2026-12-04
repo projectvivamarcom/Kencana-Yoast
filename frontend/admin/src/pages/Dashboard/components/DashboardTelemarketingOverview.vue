@@ -48,28 +48,28 @@ const calcPercent = (count?: number) => {
 const statusList = computed(() => [
   {
     key: 'pending',
-    label: 'Belum Dihubungi (Pending)',
+    label: 'Belum Dihubungi',
     count: props.counts.estimations_pending ?? 0,
     percent: calcPercent(props.counts.estimations_pending),
     icon: 'pi pi-clock'
   },
   {
     key: 'inbound_cs',
-    label: 'Dialihkan ke Halo KENCANA',
+    label: 'Halo KENCANA',
     count: props.counts.estimations_inbound_cs ?? 0,
     percent: calcPercent(props.counts.estimations_inbound_cs),
     icon: 'pi pi-phone'
   },
   {
     key: 'follow_up',
-    label: 'Perlu Follow-up Tambahan',
+    label: 'Follow-up',
     count: props.counts.estimations_follow_up ?? 0,
     percent: calcPercent(props.counts.estimations_follow_up),
     icon: 'pi pi-arrow-right'
   },
   {
     key: 'order',
-    label: 'Closing Order (SP Resmi)',
+    label: 'Order (SP)',
     count: props.counts.estimations_order ?? 0,
     percent: calcPercent(props.counts.estimations_order),
     icon: 'pi pi-shopping-cart'
@@ -148,12 +148,7 @@ const typeChartOptions = {
     <Card class="lg:col-span-7 h-full">
       <template #title>
         <div class="flex items-center justify-between gap-2">
-          <div>
-            <div class="text-sm font-semibold text-slate-900 dark:text-white">Pipeline Konversi Leads &amp; Penawaran</div>
-            <div class="text-xs font-normal text-slate-500 dark:text-slate-400">
-              Status tindak lanjut prospek kalkulator menuju Closing Order (SP)
-            </div>
-          </div>
+          <div class="text-sm font-semibold text-slate-900 dark:text-white">Pipeline Leads</div>
           <Button
             label="Semua Leads"
             icon="pi pi-arrow-right"
@@ -168,13 +163,13 @@ const typeChartOptions = {
       <template #content>
         <div class="grid grid-cols-2 gap-3 mb-5">
           <div class="p-3 rounded-md border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40">
-            <div class="text-[11px] font-medium text-slate-500 dark:text-slate-400">Menunggu Follow-up</div>
+            <div class="text-xs font-medium text-slate-500 dark:text-slate-400">Menunggu Follow-up</div>
             <div class="text-xl font-semibold text-slate-900 dark:text-white mt-0.5 tabular-nums">
               {{ (counts.estimations_pending ?? 0) + (counts.estimations_follow_up ?? 0) }}
             </div>
           </div>
           <div class="p-3 rounded-md border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40">
-            <div class="text-[11px] font-medium text-slate-500 dark:text-slate-400">Closing Order (SP)</div>
+            <div class="text-xs font-medium text-slate-500 dark:text-slate-400">Order (SP)</div>
             <div class="text-xl font-semibold text-emerald-600 dark:text-emerald-400 mt-0.5 tabular-nums">
               {{ counts.estimations_order ?? 0 }}
             </div>
@@ -193,7 +188,7 @@ const typeChartOptions = {
               </router-link>
               <div class="flex items-center gap-2 tabular-nums">
                 <span class="font-semibold text-slate-900 dark:text-white">{{ st.count }}</span>
-                <span class="text-[11px] text-slate-400">({{ st.percent }}%)</span>
+                <span class="text-xs text-slate-400">({{ st.percent }}%)</span>
               </div>
             </div>
             <ProgressBar :value="Math.max(st.percent, st.count > 0 ? 5 : 0)" :showValue="false" style="height: 7px" />
@@ -203,9 +198,9 @@ const typeChartOptions = {
         <div class="mt-5 pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
           <span class="flex items-center gap-1.5 font-medium">
             <i class="pi pi-phone text-slate-400" />
-            Hotline Halo KENCANA: 0811-3115-8000
+            Halo KENCANA: 0811-3115-8000
           </span>
-          <span class="text-[11px] text-slate-400">Koordinasi Sales Cabang</span>
+          <span class="text-xs text-slate-400">Sales Cabang</span>
         </div>
       </template>
     </Card>
@@ -214,13 +209,8 @@ const typeChartOptions = {
     <Card class="lg:col-span-5 h-full">
       <template #title>
         <div class="flex items-center justify-between gap-2">
-          <div>
-            <div class="text-sm font-semibold text-slate-900 dark:text-white">Jenis Kalkulasi Proyek</div>
-            <div class="text-xs font-normal text-slate-500 dark:text-slate-400">
-              Komposisi kebutuhan struktur atap konsumen
-            </div>
-          </div>
-          <Tag :value="`${total} Total`" severity="secondary" class="!text-[11px]" />
+          <div class="text-sm font-semibold text-slate-900 dark:text-white">Jenis Kalkulasi</div>
+          <Tag :value="`${total} Total`" severity="secondary" class="!text-xs" />
         </div>
       </template>
 
@@ -229,7 +219,7 @@ const typeChartOptions = {
           <Chart type="doughnut" :data="typeChartData" :options="typeChartOptions" class="h-full w-full" />
           <div class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
             <span class="text-xl font-semibold text-slate-900 dark:text-white tabular-nums">{{ total }}</span>
-            <span class="text-[11px] text-slate-400">Simulasi</span>
+            <span class="text-xs text-slate-400">Simulasi</span>
           </div>
         </div>
 
@@ -238,6 +228,7 @@ const typeChartOptions = {
             v-for="t in typeList"
             :key="t.key"
             :to="t.link"
+            v-tooltip.top="t.sublabel"
             class="p-2.5 rounded-md border border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700 transition-colors"
           >
             <div class="flex items-center justify-between mb-1">
@@ -245,12 +236,10 @@ const typeChartOptions = {
               <span class="text-base font-semibold text-slate-900 dark:text-white tabular-nums">{{ t.count }}</span>
             </div>
             <div class="font-medium text-xs text-slate-800 dark:text-slate-100 truncate">{{ t.label }}</div>
-            <div class="text-[10px] text-slate-400 truncate">{{ t.sublabel }}</div>
           </router-link>
         </div>
 
-        <div class="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs">
-          <span class="text-slate-400">Simulasi kebutuhan atap:</span>
+        <div class="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-end text-xs">
           <a
             :href="kalkulatorUrl"
             target="_blank"
@@ -258,7 +247,7 @@ const typeChartOptions = {
             class="font-medium text-[#C8102E] hover:underline flex items-center gap-1"
           >
             <span>Kalkulator Publik</span>
-            <i class="pi pi-external-link text-[10px]" />
+            <i class="pi pi-external-link text-xs" />
           </a>
         </div>
       </template>

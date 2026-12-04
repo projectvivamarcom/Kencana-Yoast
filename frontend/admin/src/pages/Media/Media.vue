@@ -187,7 +187,7 @@ const deleteSelected = async () => {
           class="wp-btn-primary text-xs py-1.5 px-3 flex items-center space-x-1.5 cursor-pointer shadow-2xs"
         >
           <Plus class="w-3.5 h-3.5" />
-          <span>{{ showUploadDropzone ? 'Tutup Unggah' : 'Add New Media File' }}</span>
+          <span>{{ showUploadDropzone ? 'Tutup' : 'Unggah Media' }}</span>
         </button>
       </template>
     </PageHeader>
@@ -233,7 +233,7 @@ const deleteSelected = async () => {
     <!-- 4. MEDIA VIEW (GRID OR LIST) -->
     <div v-if="isLoading" class="p-12 text-center text-gray-500 bg-white rounded border border-wp-border dark:bg-slate-900 dark:text-slate-400">
       <div class="inline-block w-6 h-6 border-2 border-[#2271b1] border-t-transparent rounded-full animate-spin mb-2" />
-      <p class="text-xs">Memuat berkas media...</p>
+      <p class="text-xs">Memuat media...</p>
     </div>
 
     <template v-else>

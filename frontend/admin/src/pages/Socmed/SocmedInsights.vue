@@ -228,7 +228,7 @@ onMounted(() => {
   <div class="space-y-6 max-w-7xl mx-auto pb-12">
     <!-- Top Page Header -->
     <PageHeader
-      title="Insight &amp; Pelacakan Konten Otomatis 7 Hari"
+      title="Insight &amp; Tracking 7 Hari"
       subtitle="Pengambilan metrik performa berkala selama tepat 7 x 24 jam (UTC/WIB) dan dikunci otomatis setelah snapshot final"
       :totalCount="pagination.total || posts.length"
       totalLabel="Post"
@@ -266,7 +266,7 @@ onMounted(() => {
         <div>
           <div class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Total Postingan</div>
           <div class="text-2xl font-semibold text-slate-900 dark:text-white mt-0.5">{{ insightsKpiStats.total }} <span class="text-xs font-normal text-slate-400">Konten</span></div>
-          <div class="text-[11px] text-slate-500 mt-1 dark:text-slate-400">
+          <div class="text-xs text-slate-500 mt-1 dark:text-slate-400">
             <span>Seluruh konten terlacak</span>
           </div>
         </div>
@@ -280,8 +280,8 @@ onMounted(() => {
         <div>
           <div class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Tracking Aktif 7 Hari</div>
           <div class="text-2xl font-semibold text-slate-900 dark:text-white mt-0.5">{{ insightsKpiStats.activeTracking }} <span class="text-xs font-normal text-emerald-600 font-semibold">Aktif</span></div>
-          <div class="text-[11px] text-slate-500 mt-1 dark:text-slate-400">
-            <span>Snapshot otomatis tiap 1-6 jam</span>
+          <div class="text-xs text-slate-500 mt-1 dark:text-slate-400">
+            <span>Snapshot tiap 1–6 jam</span>
           </div>
         </div>
       </div>
@@ -294,8 +294,8 @@ onMounted(() => {
         <div>
           <div class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Total Penayangan</div>
           <div class="text-2xl font-semibold text-slate-900 dark:text-white mt-0.5">{{ formatNumber(insightsKpiStats.totalViews) }}</div>
-          <div class="text-[11px] text-slate-500 mt-1 dark:text-slate-400">
-            <span>Akumulasi views organik &amp; paid</span>
+          <div class="text-xs text-slate-500 mt-1 dark:text-slate-400">
+            <span>Views organik &amp; paid</span>
           </div>
         </div>
       </div>
@@ -308,8 +308,8 @@ onMounted(() => {
         <div>
           <div class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Rata-rata ER</div>
           <div class="text-2xl font-semibold text-slate-900 dark:text-white mt-0.5 text-rose-600">{{ insightsKpiStats.avgEr }}%</div>
-          <div class="text-[11px] text-slate-500 mt-1 dark:text-slate-400">
-            <span>Standar optimal industri > 3%</span>
+          <div class="text-xs text-slate-500 mt-1 dark:text-slate-400">
+            <span>Target &gt; 3%</span>
           </div>
         </div>
       </div>
@@ -325,20 +325,21 @@ onMounted(() => {
             v-model="filters.search"
             @input="loadPosts"
             type="text"
-            placeholder="Cari judul postingan..."
+            placeholder="Cari konten..."
             class="w-full bg-slate-50 dark:bg-slate-800 text-xs pl-9 pr-4 py-2 rounded-lg border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-1 focus:ring-red-500 text-slate-800 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder-slate-500"
           />
         </div>
 
-        <div class="text-xs font-mono text-slate-400 bg-slate-50 dark:bg-slate-800 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700">
-          ER = (Likes + Comments + Shares + Saves) ÷ Views &times; 100%
+        <div
+          v-tooltip.top="'ER = (Likes + Comments + Shares + Saves) ÷ Views × 100%'"
+          class="text-xs font-medium text-slate-500 dark:text-slate-400 bg-slate-50 dark:bg-slate-800 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 cursor-help"
+        >
+          Rumus ER
         </div>
       </div>
 
-      <!-- Second Line: Dropdowns with "FILTER:" prefix -->
+      <!-- Second Line: Dropdowns -->
       <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-slate-100 dark:border-slate-800 text-xs">
-        <span class="text-xs font-semibold text-slate-400 uppercase tracking-wider mr-1">FILTER:</span>
-
         <select
           v-model="filters.platform"
           @change="loadPosts"
@@ -355,7 +356,7 @@ onMounted(() => {
           @change="loadPosts"
           class="bg-slate-50 dark:bg-slate-800 text-xs px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 font-medium"
         >
-          <option value="all">Semua Akun Sosmed</option>
+          <option value="all">Semua Akun</option>
           <option v-for="acc in accounts" :key="acc.id" :value="acc.id">
             {{ acc.account_name }} ({{ acc.account_handle }})
           </option>
@@ -366,9 +367,9 @@ onMounted(() => {
           @change="loadPosts"
           class="bg-slate-50 dark:bg-slate-800 text-xs px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 font-medium"
         >
-          <option value="all">Semua Status Tracking</option>
-          <option value="active">Sedang Aktif (7 Hari)</option>
-          <option value="completed">Tracking Selesai (Final Terkunci)</option>
+          <option value="all">Semua Status</option>
+          <option value="active">Aktif (7 Hari)</option>
+          <option value="completed">Selesai (Final)</option>
         </select>
       </div>
     </div>
@@ -382,8 +383,9 @@ onMounted(() => {
             <TrendingUp class="w-4 h-4" />
           </div>
           <div>
-            <h3 class="text-sm font-semibold text-slate-900 dark:text-white">Daftar Konten Terlacak (Siklus 7 Hari)</h3>
-            <p class="text-[11px] text-slate-500 dark:text-slate-400">Hasil pelacakan otomatis per jam, snapshot performa, dan rasio interaksi audiens</p>
+            <h3 class="text-sm font-semibold text-slate-900 dark:text-white" title="Pelacakan otomatis per jam, snapshot performa, dan rasio interaksi">
+              Konten Terlacak (7 Hari)
+            </h3>
           </div>
         </div>
       </div>
@@ -399,15 +401,15 @@ onMounted(() => {
         <table class="w-full text-left text-xs text-slate-600 dark:text-slate-300">
           <thead class="bg-slate-50 dark:bg-slate-800/60 text-slate-500 font-semibold border-b border-slate-200/80 dark:border-slate-800 dark:text-slate-400">
             <tr>
-              <th class="p-3.5">Postingan &amp; Akun</th>
-              <th class="p-3.5">Status Tracking 7 Hari</th>
+              <th class="p-3.5">Konten &amp; Akun</th>
+              <th class="p-3.5">Status 7 Hari</th>
               <th class="p-3.5 text-right">Views</th>
               <th class="p-3.5 text-right">Reach</th>
               <th class="p-3.5 text-right">Likes</th>
               <th class="p-3.5 text-right">Komentar</th>
               <th class="p-3.5 text-right">Shares</th>
               <th class="p-3.5 text-right">Saves</th>
-              <th class="p-3.5 text-right">Engagement Rate</th>
+              <th class="p-3.5 text-right">ER</th>
               <th class="p-3.5 text-right">Aksi</th>
             </tr>
           </thead>
@@ -420,11 +422,11 @@ onMounted(() => {
               <!-- Judul & Akun -->
               <td class="p-3.5">
                 <div class="space-y-1 max-w-xs">
-                  <div class="flex items-center space-x-1.5">
-                    <span class="text-[9.5px] uppercase font-semibold px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300">
+                  <div class="flex flex-wrap items-center gap-1.5">
+                    <span class="text-xs uppercase font-semibold px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300">
                       {{ post.platform }} • {{ post.format }}
                     </span>
-                    <span class="text-[10px] font-semibold" :style="{ color: post.pillar_color }">
+                    <span class="text-xs font-semibold" :style="{ color: post.pillar_color }">
                       {{ post.pillar }}
                     </span>
                   </div>
@@ -435,11 +437,11 @@ onMounted(() => {
                     {{ post.title }}
                   </h3>
                   <div class="flex items-center space-x-1.5 pt-0.5">
-                    <span class="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-semibold bg-blue-50 dark:bg-blue-950/40 text-blue-700 dark:text-blue-300 border border-blue-200/50 dark:border-blue-900/40">
+                    <span class="inline-flex items-center px-1.5 py-0.5 rounded text-xs font-semibold bg-blue-50 dark:bg-blue-950/40 text-blue-700 dark:text-blue-300 border border-blue-200/50 dark:border-blue-900/40">
                       {{ post.account_handle }}
                     </span>
-                    <a :href="post.post_url" target="_blank" class="text-[11px] text-slate-400 hover:text-rose-600 flex items-center space-x-0.5">
-                      <ExternalLink class="w-3 h-3" />
+                    <a :href="post.post_url" target="_blank" class="text-xs text-slate-400 hover:text-rose-600 flex items-center space-x-0.5">
+                      <ExternalLink class="w-3.5 h-3.5" />
                     </a>
                   </div>
                 </div>
@@ -448,17 +450,17 @@ onMounted(() => {
               <!-- Status Tracking & Countdown -->
               <td class="p-3.5">
                 <div class="space-y-1">
-                  <div v-if="post.is_active_tracking" class="flex items-center space-x-1.5 text-emerald-600 dark:text-emerald-400 font-semibold text-[11px]">
+                  <div v-if="post.is_active_tracking" class="flex items-center space-x-1.5 text-emerald-600 dark:text-emerald-400 font-semibold text-xs">
                     <span class="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span>
-                    <span>Aktif Dilacak</span>
+                    <span>Aktif</span>
                   </div>
-                  <div v-else class="flex items-center space-x-1.5 text-slate-500 font-semibold text-[11px] dark:text-slate-400">
+                  <div v-else class="flex items-center space-x-1.5 text-slate-500 font-semibold text-xs dark:text-slate-400">
                     <Lock class="w-3.5 h-3.5" />
-                    <span>Final Terkunci</span>
+                    <span>Final</span>
                   </div>
 
-                  <p class="text-[10.5px] text-slate-400">
-                    {{ post.is_active_tracking ? `Sisa ${post.remaining_hours} jam lagi` : 'Selesai 7×24 Jam' }}
+                  <p class="text-xs text-slate-400">
+                    {{ post.is_active_tracking ? `Sisa ${post.remaining_hours} jam` : '7×24 Jam' }}
                   </p>
                 </div>
               </td>
@@ -490,7 +492,7 @@ onMounted(() => {
                     {{ post.engagement_rate }}%
                   </span>
                   <span
-                    class="text-[9.5px] font-semibold px-1.5 py-0.5 rounded-md border inline-flex items-center whitespace-nowrap"
+                    class="text-xs font-semibold px-1.5 py-0.5 rounded-md border inline-flex items-center whitespace-nowrap"
                     :class="getBenchmarkBadge(post.engagement_rate).class"
                   >
                     {{ getBenchmarkBadge(post.engagement_rate).label }}
@@ -504,7 +506,7 @@ onMounted(() => {
                   @click="openDetailInsight(post.id)"
                   class="bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors"
                 >
-                  Detail Insight &rarr;
+                  Detail
                 </button>
               </td>
             </tr>
@@ -518,12 +520,9 @@ onMounted(() => {
         class="px-5 py-3.5 border-t border-slate-100 dark:border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500"
       >
         <div>
-          Menampilkan
-          <span class="font-semibold text-slate-700 dark:text-slate-300">{{ pagination.from || 1 }}</span>
-          -
-          <span class="font-semibold text-slate-700 dark:text-slate-300">{{ pagination.to || posts.length }}</span>
+          <span class="font-semibold text-slate-700 dark:text-slate-300">{{ pagination.from || 1 }}</span>–<span class="font-semibold text-slate-700 dark:text-slate-300">{{ pagination.to || posts.length }}</span>
           dari
-          <span class="font-semibold text-slate-700 dark:text-slate-300">{{ pagination.total }}</span> konten tayang
+          <span class="font-semibold text-slate-700 dark:text-slate-300">{{ pagination.total }}</span>
         </div>
 
         <div class="flex items-center space-x-2">
@@ -574,14 +573,14 @@ onMounted(() => {
         <!-- Modal Top Bar -->
         <div class="p-5 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
           <div>
-            <div class="flex items-center space-x-2">
-              <span class="text-[10px] font-semibold uppercase px-2 py-0.5 rounded bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="text-xs font-semibold uppercase px-2 py-0.5 rounded bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300">
                 {{ selectedInsight?.post?.platform }} • {{ selectedInsight?.post?.format }}
               </span>
-              <span v-if="selectedInsight?.post?.account_handle" class="text-[10px] font-semibold px-2 py-0.5 rounded bg-blue-50 text-blue-700 dark:bg-blue-950/40 dark:text-blue-300">
+              <span v-if="selectedInsight?.post?.account_handle" class="text-xs font-semibold px-2 py-0.5 rounded bg-blue-50 text-blue-700 dark:bg-blue-950/40 dark:text-blue-300">
                 {{ selectedInsight?.post?.account_handle }}
               </span>
-              <span v-if="selectedInsight?.benchmark?.is_top_performer" class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-amber-500 text-white flex items-center space-x-1">
+              <span v-if="selectedInsight?.benchmark?.is_top_performer" class="text-xs font-semibold px-2 py-0.5 rounded-full bg-amber-500 text-white flex items-center space-x-1">
                 <Award class="w-3 h-3" />
                 <span>TOP PERFORMER</span>
               </span>
@@ -606,16 +605,16 @@ onMounted(() => {
             <div class="space-y-1">
               <div class="flex items-center space-x-2">
                 <Clock class="w-4 h-4 text-rose-600" />
-                <span class="font-semibold text-slate-800 dark:text-slate-200">Window Pelacakan 7 Hari (WIB):</span>
-                <span v-if="selectedInsight?.post?.is_active" class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300">
+                <span class="font-semibold text-slate-800 dark:text-slate-200">Window 7 Hari (WIB):</span>
+                <span v-if="selectedInsight?.post?.is_active" class="text-xs font-semibold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300">
                   AKTIF (Sisa {{ selectedInsight?.post?.remaining_hours }} jam)
                 </span>
-                <span v-else class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-slate-200 text-slate-700 dark:bg-slate-700 dark:text-slate-300">
-                  FINAL TERKUNCI
+                <span v-else class="text-xs font-semibold px-2 py-0.5 rounded-full bg-slate-200 text-slate-700 dark:bg-slate-700 dark:text-slate-300">
+                  FINAL
                 </span>
               </div>
-              <p class="text-[11px] text-slate-500 dark:text-slate-400">
-                Waktu Tayang: <strong>{{ selectedInsight?.post?.posted_at_wib }}</strong> &bull; Batas 7x24 Jam: <strong>{{ selectedInsight?.post?.tracking_end_wib }}</strong>
+              <p class="text-xs text-slate-500 dark:text-slate-400">
+                Tayang: <strong>{{ selectedInsight?.post?.posted_at_wib }}</strong> &bull; Batas: <strong>{{ selectedInsight?.post?.tracking_end_wib }}</strong>
               </p>
             </div>
 
@@ -627,34 +626,34 @@ onMounted(() => {
               class="flex items-center space-x-1.5 bg-rose-600 hover:bg-rose-700 text-white px-3.5 py-2 rounded-lg text-xs font-semibold shadow-xs"
             >
               <RefreshCw class="w-3.5 h-3.5" :class="{ 'animate-spin': snapshotTriggering }" />
-              <span>{{ snapshotTriggering ? 'Mengambil...' : 'Ambil Snapshot Baru' }}</span>
+              <span>{{ snapshotTriggering ? 'Mengambil...' : 'Ambil Snapshot' }}</span>
             </button>
           </div>
 
           <!-- 6 Metric Summary Cards -->
           <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 text-center">
             <div class="p-3 bg-white dark:bg-slate-800 border rounded-lg shadow-2xs">
-              <span class="text-slate-400 text-[10px] block">Views</span>
+              <span class="text-slate-400 text-xs block">Views</span>
               <span class="text-base font-semibold text-slate-900 dark:text-white">{{ formatNumber(selectedInsight?.summary?.views) }}</span>
             </div>
             <div class="p-3 bg-white dark:bg-slate-800 border rounded-lg shadow-2xs">
-              <span class="text-slate-400 text-[10px] block">Reach</span>
+              <span class="text-slate-400 text-xs block">Reach</span>
               <span class="text-base font-semibold text-slate-900 dark:text-white">{{ formatNumber(selectedInsight?.summary?.reach) }}</span>
             </div>
             <div class="p-3 bg-white dark:bg-slate-800 border rounded-lg shadow-2xs">
-              <span class="text-slate-400 text-[10px] block">Likes</span>
+              <span class="text-slate-400 text-xs block">Likes</span>
               <span class="text-base font-semibold text-slate-900 dark:text-white">{{ formatNumber(selectedInsight?.summary?.likes) }}</span>
             </div>
             <div class="p-3 bg-white dark:bg-slate-800 border rounded-lg shadow-2xs">
-              <span class="text-slate-400 text-[10px] block">Komentar</span>
+              <span class="text-slate-400 text-xs block">Komentar</span>
               <span class="text-base font-semibold text-slate-900 dark:text-white">{{ formatNumber(selectedInsight?.summary?.comments) }}</span>
             </div>
             <div class="p-3 bg-white dark:bg-slate-800 border rounded-lg shadow-2xs">
-              <span class="text-slate-400 text-[10px] block">Shares</span>
+              <span class="text-slate-400 text-xs block">Shares</span>
               <span class="text-base font-semibold text-slate-900 dark:text-white">{{ formatNumber(selectedInsight?.summary?.shares) }}</span>
             </div>
             <div class="p-3 bg-rose-50 dark:bg-rose-950/40 border border-rose-200 rounded-lg shadow-2xs dark:border-red-900/60">
-              <span class="text-rose-600 dark:text-rose-400 text-[10px] block font-semibold">Engagement Rate</span>
+              <span class="text-rose-600 dark:text-rose-400 text-xs block font-semibold">ER</span>
               <span class="text-base font-semibold text-rose-600 dark:text-rose-400">{{ selectedInsight?.summary?.engagement_rate }}%</span>
             </div>
           </div>
@@ -663,11 +662,11 @@ onMounted(() => {
           <div class="p-4 rounded-lg bg-slate-50/70 dark:bg-slate-800/40 border border-slate-200/80 dark:border-slate-700 space-y-2">
             <h3 class="font-semibold text-slate-900 dark:text-white flex items-center space-x-2">
               <Award class="w-4 h-4 text-amber-500" />
-              <span>Benchmark vs. Konten Sejenis (Pillar: {{ selectedInsight?.post?.pillar }})</span>
+              <span>Benchmark Pillar: {{ selectedInsight?.post?.pillar }}</span>
             </h3>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs pt-1">
               <div class="p-3 bg-white dark:bg-slate-800 rounded-lg border">
-                <span class="text-slate-400 text-[11px]">Rata-rata Views Pillar Ini:</span>
+                <span class="text-slate-400 text-xs">Rata-rata Views</span>
                 <div class="flex items-baseline space-x-2 mt-1">
                   <span class="text-lg font-semibold">{{ formatNumber(selectedInsight?.benchmark?.similar_avg_views) }}</span>
                   <span
@@ -680,7 +679,7 @@ onMounted(() => {
               </div>
 
               <div class="p-3 bg-white dark:bg-slate-800 rounded-lg border">
-                <span class="text-slate-400 text-[11px]">Rata-rata ER Pillar Ini:</span>
+                <span class="text-slate-400 text-xs">Rata-rata ER</span>
                 <div class="flex items-baseline space-x-2 mt-1">
                   <span class="text-lg font-semibold">{{ selectedInsight?.benchmark?.similar_avg_er }}%</span>
                   <span
@@ -696,9 +695,9 @@ onMounted(() => {
 
           <!-- Snapshot Timeline History Table -->
           <div>
-            <h3 class="font-semibold text-slate-900 dark:text-white mb-2">Riwayat Pertumbuhan Snapshot Kumulatif</h3>
+            <h3 class="font-semibold text-slate-900 dark:text-white mb-2">Riwayat Snapshot</h3>
             <div class="border rounded-lg overflow-hidden">
-              <table class="w-full text-left text-[11px]">
+              <table class="w-full text-left text-xs">
                 <thead class="bg-slate-50 dark:bg-slate-800 text-slate-500 font-semibold border-b dark:text-slate-400">
                   <tr>
                     <th class="p-2.5">Waktu Snapshot (WIB)</th>
@@ -714,7 +713,7 @@ onMounted(() => {
                 <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
                   <tr v-for="snap in selectedInsight?.timeline_snapshots" :key="snap.id" class="hover:bg-slate-50 dark:hover:bg-slate-800">
                     <td class="p-2.5 font-medium flex items-center space-x-1.5">
-                      <span v-if="snap.is_final" class="text-[9px] px-1 rounded bg-slate-200 font-semibold dark:bg-slate-700">FINAL</span>
+                      <span v-if="snap.is_final" class="text-xs px-1.5 py-0.5 rounded bg-slate-200 font-semibold dark:bg-slate-700">FINAL</span>
                       <span>{{ snap.captured_at_wib }}</span>
                     </td>
                     <td class="p-2.5 text-right font-semibold">{{ formatNumber(snap.views) }}</td>

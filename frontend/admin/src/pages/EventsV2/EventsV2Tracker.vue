@@ -105,12 +105,12 @@ function openDetail(evt: EventV2) {
     <div class="corp-surface px-4 py-2.5 flex flex-wrap items-center justify-between gap-3">
       <div class="flex flex-wrap items-center gap-3">
         <h1 class="text-sm font-bold tracking-tight text-[#263445] dark:text-white">Operational Tracker</h1>
-        <div class="flex flex-wrap items-center gap-1.5 text-[11px]">
+        <div class="flex flex-wrap items-center gap-1.5 text-xs">
           <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 font-semibold tabular-nums">
             {{ summary.pct }}% Siap ({{ summary.completed }}/{{ summary.total }})
           </span>
           <span class="px-2 py-0.5 rounded bg-blue-50 dark:bg-blue-950/40 text-blue-700 dark:text-blue-300 font-semibold tabular-nums">
-            Progress: {{ summary.inProgress }}
+            Proses: {{ summary.inProgress }}
           </span>
           <span
             v-if="summary.delayed > 0"
@@ -137,14 +137,14 @@ function openDetail(evt: EventV2) {
         <div class="inline-flex rounded-md border border-[#E0E5EB] dark:border-slate-700 bg-[#F8FAFC] dark:bg-slate-800 p-0.5">
           <button
             @click="viewMode = 'table'"
-            class="inline-flex items-center gap-1 px-2 py-1 rounded text-[11px] font-semibold cursor-pointer"
+            class="inline-flex items-center gap-1 px-2 py-1 rounded text-xs font-semibold cursor-pointer"
             :class="viewMode === 'table' ? 'bg-[#203B5B] text-white' : 'text-[#64748B]'"
           >
             <List class="w-3.5 h-3.5" /> Tabel
           </button>
           <button
             @click="viewMode = 'board'"
-            class="inline-flex items-center gap-1 px-2 py-1 rounded text-[11px] font-semibold cursor-pointer"
+            class="inline-flex items-center gap-1 px-2 py-1 rounded text-xs font-semibold cursor-pointer"
             :class="viewMode === 'board' ? 'bg-[#203B5B] text-white' : 'text-[#64748B]'"
           >
             <Columns3 class="w-3.5 h-3.5" /> Board
@@ -161,9 +161,9 @@ function openDetail(evt: EventV2) {
             <tr>
               <th class="px-3 py-2 w-8"></th>
               <th class="px-3 py-2">Event</th>
-              <th class="px-3 py-2">Cabang &amp; Tanggal</th>
+              <th class="px-3 py-2">Cabang</th>
               <th class="px-3 py-2">Status</th>
-              <th class="px-3 py-2 w-48">Progress Checklist</th>
+              <th class="px-3 py-2 w-48">Progress</th>
               <th class="px-3 py-2 text-right">Aksi</th>
             </tr>
           </thead>
@@ -179,7 +179,7 @@ function openDetail(evt: EventV2) {
                 </td>
                 <td class="px-3 py-2">
                   <div class="flex items-center gap-2">
-                    <span class="font-mono text-[11px] text-[#64748B]">{{ evt.code }}</span>
+                    <span class="font-mono text-xs text-[#64748B]">{{ evt.code }}</span>
                     <span class="font-semibold text-[#263445] dark:text-white">{{ evt.name }}</span>
                   </div>
                 </td>
@@ -189,7 +189,7 @@ function openDetail(evt: EventV2) {
                 <td class="px-3 py-2 whitespace-nowrap">
                   <div class="flex items-center gap-1.5">
                     <EventV2StatusBadge :status="evt.status" />
-                    <span v-if="eventProgress(evt).delayed > 0" class="px-1.5 py-0.5 rounded bg-red-100 text-red-700 dark:bg-red-950/60 dark:text-red-300 text-[10px] font-bold">
+                    <span v-if="eventProgress(evt).delayed > 0" class="px-1.5 py-0.5 rounded bg-red-100 text-red-700 dark:bg-red-950/60 dark:text-red-300 text-xs font-bold">
                       {{ eventProgress(evt).delayed }} Delayed
                     </span>
                   </div>
@@ -203,13 +203,13 @@ function openDetail(evt: EventV2) {
                         :style="{ width: `${eventProgress(evt).pct}%` }"
                       ></div>
                     </div>
-                    <span class="font-bold tabular-nums text-[11px] w-9 text-right">{{ eventProgress(evt).done }}/{{ eventProgress(evt).total }}</span>
+                    <span class="font-bold tabular-nums text-xs w-10 text-right">{{ eventProgress(evt).done }}/{{ eventProgress(evt).total }}</span>
                   </div>
                 </td>
                 <td class="px-3 py-2 text-right whitespace-nowrap">
                   <button
                     @click.stop="openDetail(evt)"
-                    class="inline-flex items-center gap-1 px-2 py-1 rounded border border-[#E0E5EB] dark:border-slate-700 hover:bg-white dark:hover:bg-slate-800 text-[11px] font-medium cursor-pointer"
+                    class="inline-flex items-center gap-1 px-2 py-1 rounded border border-[#E0E5EB] dark:border-slate-700 hover:bg-white dark:hover:bg-slate-800 text-xs font-medium cursor-pointer"
                   >
                     <Eye class="w-3 h-3" /> Detail
                   </button>
@@ -232,12 +232,12 @@ function openDetail(evt: EventV2) {
                           @change="store.toggleChecklistItem(evt.id, item.id)"
                           class="w-3.5 h-3.5 accent-[#203B5B] cursor-pointer shrink-0"
                         />
-                        <span class="truncate text-[11px]" :class="item.status === 'Completed' ? 'line-through text-[#94A3B8]' : 'font-medium'">
+                        <span class="truncate text-xs" :class="item.status === 'Completed' ? 'line-through text-[#94A3B8]' : 'font-medium'">
                           {{ item.activity }}
                         </span>
                       </div>
                       <div class="flex items-center gap-1.5 shrink-0">
-                        <span class="text-[10px] font-mono text-[#64748B]">{{ item.deadline.slice(5) }}</span>
+                        <span class="text-xs font-mono text-[#64748B]">{{ item.deadline.slice(5) }}</span>
                         <CheckCircle2 v-if="item.status === 'Completed'" class="w-3.5 h-3.5 text-emerald-500" />
                         <CorpStatusBadge
                           v-else
@@ -271,9 +271,9 @@ function openDetail(evt: EventV2) {
         <div class="flex items-center justify-between px-1">
           <div class="flex items-center gap-1.5">
             <span class="w-2 h-2 rounded-full" :class="col.dot"></span>
-            <h3 class="text-[11px] font-bold uppercase tracking-wider">{{ col.label }}</h3>
+            <h3 class="text-xs font-bold uppercase tracking-wider">{{ col.label }}</h3>
           </div>
-          <span class="text-[11px] font-bold px-1.5 py-0.5 rounded bg-white dark:bg-slate-800 border border-[#E0E5EB] dark:border-slate-700">{{ col.items.length }}</span>
+          <span class="text-xs font-bold px-1.5 py-0.5 rounded bg-white dark:bg-slate-800 border border-[#E0E5EB] dark:border-slate-700">{{ col.items.length }}</span>
         </div>
 
         <div class="space-y-1.5 max-h-[520px] overflow-y-auto">
@@ -290,13 +290,13 @@ function openDetail(evt: EventV2) {
                 class="w-3.5 h-3.5 accent-[#203B5B] cursor-pointer shrink-0"
               />
               <div class="min-w-0">
-                <div class="truncate font-medium text-[11px]" :class="task.status === 'Completed' ? 'line-through text-[#94A3B8]' : ''">{{ task.activity }}</div>
-                <button @click.prevent="openDetail(task.event)" class="text-[10px] text-[#64748B] hover:underline truncate block">
+                <div class="truncate font-medium text-xs" :class="task.status === 'Completed' ? 'line-through text-[#94A3B8]' : ''">{{ task.activity }}</div>
+                <button @click.prevent="openDetail(task.event)" class="text-xs text-[#64748B] hover:underline truncate block">
                   {{ task.event.code }} · {{ task.event.branchName }}
                 </button>
               </div>
             </label>
-            <span class="text-[10px] font-mono text-[#64748B] shrink-0">{{ task.deadline.slice(5) }}</span>
+            <span class="text-xs font-mono text-[#64748B] shrink-0">{{ task.deadline.slice(5) }}</span>
           </div>
         </div>
       </div>

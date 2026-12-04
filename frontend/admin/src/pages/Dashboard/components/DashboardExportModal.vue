@@ -127,7 +127,7 @@ const handleExport = () => {
   <Dialog
     v-model:visible="dialogVisible"
     modal
-    header="Ekspor Laporan Dashboard ke Excel (.xlsx)"
+    header="Ekspor Excel (.xlsx)"
     :style="{ width: '44rem', maxWidth: '95vw' }"
     :closable="!isExporting"
   >
@@ -136,7 +136,7 @@ const handleExport = () => {
       <div class="space-y-2">
         <label class="text-xs font-semibold text-slate-800 dark:text-slate-200 flex items-center gap-1.5">
           <i class="pi pi-calendar text-slate-500 dark:text-slate-400" />
-          <span>Rentang Periode Data</span>
+          <span>Periode</span>
         </label>
 
         <SelectButton
@@ -154,7 +154,7 @@ const handleExport = () => {
           class="grid grid-cols-1 sm:grid-cols-2 gap-3 p-3 rounded-md border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 mt-2"
         >
           <div class="flex flex-col gap-1">
-            <label class="text-[11px] font-medium text-slate-600 dark:text-slate-300">Dari Tanggal</label>
+            <label class="text-xs font-medium text-slate-600 dark:text-slate-300">Dari</label>
             <DatePicker
               v-model="customStartDate"
               :maxDate="customEndDate"
@@ -165,7 +165,7 @@ const handleExport = () => {
             />
           </div>
           <div class="flex flex-col gap-1">
-            <label class="text-[11px] font-medium text-slate-600 dark:text-slate-300">Sampai Tanggal</label>
+            <label class="text-xs font-medium text-slate-600 dark:text-slate-300">Sampai</label>
             <DatePicker
               v-model="customEndDate"
               :minDate="customStartDate"
@@ -184,10 +184,10 @@ const handleExport = () => {
         <div class="flex items-center justify-between">
           <label class="text-xs font-semibold text-slate-800 dark:text-slate-200 flex items-center gap-1.5">
             <i class="pi pi-table text-slate-500 dark:text-slate-400" />
-            <span>Pilih Lembar Kerja (Sheets)</span>
+            <span>Pilih Sheet</span>
           </label>
           <div class="flex items-center gap-2 text-xs">
-            <Button label="Pilih Semua" size="small" text @click="selectAllSheets" />
+            <Button label="Semua" size="small" text @click="selectAllSheets" />
             <Button label="Kosongkan" size="small" text severity="secondary" @click="clearAllSheets" />
           </div>
         </div>
@@ -197,7 +197,8 @@ const handleExport = () => {
             v-for="sheet in availableSheets"
             :key="sheet.id"
             :for="`sheet_${sheet.id}`"
-            class="p-3 rounded-md border flex items-start gap-2.5 cursor-pointer transition-colors"
+            v-tooltip.top="sheet.desc"
+            class="p-3 rounded-md border flex items-center gap-2.5 cursor-pointer transition-colors"
             :class="selectedSheets.includes(sheet.id)
               ? 'border-[#C8102E]/60 bg-red-50/30 dark:bg-red-950/20'
               : 'border-slate-200 dark:border-slate-800 opacity-75 hover:opacity-100'"
@@ -206,16 +207,10 @@ const handleExport = () => {
               v-model="selectedSheets"
               :inputId="`sheet_${sheet.id}`"
               :value="sheet.id"
-              class="mt-0.5"
             />
-            <div class="min-w-0">
-              <div class="text-xs font-medium text-slate-800 dark:text-slate-100 flex items-center gap-1.5">
-                <i :class="sheet.icon" class="text-[11px] text-slate-500 dark:text-slate-400" />
-                <span class="truncate">{{ sheet.name }}</span>
-              </div>
-              <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 line-clamp-1 m-0">
-                {{ sheet.desc }}
-              </p>
+            <div class="min-w-0 flex items-center gap-1.5 text-xs font-medium text-slate-800 dark:text-slate-100">
+              <i :class="sheet.icon" class="text-xs text-slate-500 dark:text-slate-400 shrink-0" />
+              <span class="truncate">{{ sheet.name }}</span>
             </div>
           </label>
         </div>
@@ -228,7 +223,7 @@ const handleExport = () => {
           <span class="font-medium" :class="selectedSheets.length > 0 ? 'text-slate-900 dark:text-white' : 'text-red-500'">
             {{ selectedSheets.length }}
           </span>
-          dari {{ availableSheets.length }} sheet dipilih
+          / {{ availableSheets.length }} sheet dipilih
         </span>
         <div class="flex items-center gap-2">
           <Button
@@ -240,7 +235,7 @@ const handleExport = () => {
             @click="emit('close')"
           />
           <Button
-            :label="isExporting ? 'Memproses...' : 'Unduh Excel (.xlsx)'"
+            :label="isExporting ? 'Memproses...' : 'Unduh Excel'"
             icon="pi pi-file-excel"
             size="small"
             :loading="isExporting"

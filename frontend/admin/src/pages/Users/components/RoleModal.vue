@@ -357,18 +357,13 @@ onMounted(() => {
     >
       <!-- Modal Header -->
       <div class="px-6 py-4 bg-slate-50/90 dark:bg-slate-850 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between shrink-0">
-        <div>
-          <div class="flex items-center gap-2">
-            <h3 class="text-base sm:text-lg font-semibold text-slate-800 dark:text-white">
-              {{ isEdit ? 'Edit Peran & Hak Akses Halaman' : 'Tambah Peran (Role) Baru' }}
-            </h3>
-            <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-red-50 dark:bg-red-950/50 text-[#C8102E] dark:text-red-400 border border-red-100 dark:border-red-900/50">
-              RBAC
-            </span>
-          </div>
-          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-            Pilih halaman dan fitur apa saja yang dapat dibuka oleh staf dengan peran ini.
-          </p>
+        <div class="flex items-center gap-2">
+          <h3 class="text-base sm:text-lg font-semibold text-slate-800 dark:text-white">
+            {{ isEdit ? 'Edit Peran & Izin' : 'Tambah Peran' }}
+          </h3>
+          <span class="text-xs font-semibold px-2 py-0.5 rounded-full bg-red-50 dark:bg-red-950/50 text-[#C8102E] dark:text-red-400 border border-red-100 dark:border-red-900/50">
+            RBAC
+          </span>
         </div>
         <button 
           @click="emit('close')"
@@ -395,7 +390,7 @@ onMounted(() => {
           <!-- Label Peran -->
           <div class="space-y-1.5">
             <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 uppercase tracking-wider" for="role-label">
-              Nama Label Peran <span class="text-red-500">*</span>
+              Nama Peran <span class="text-red-500">*</span>
             </label>
             <div class="relative rounded-lg shadow-xs">
               <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
@@ -416,7 +411,7 @@ onMounted(() => {
           <!-- Kode Identifier (Name) -->
           <div class="space-y-1.5">
             <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 uppercase tracking-wider" for="role-name">
-              Kode Peran (System ID) <span class="text-red-500">*</span>
+              Kode Peran <span class="text-red-500">*</span>
             </label>
             <div class="relative rounded-lg shadow-xs">
               <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
@@ -429,19 +424,17 @@ onMounted(() => {
                 :disabled="isCoreRole"
                 required
                 placeholder="telemarketing"
+                title="Gunakan huruf kecil dan underscore (contoh: telemarketing)"
                 class="block w-full h-11 pl-10 pr-3 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 text-sm rounded-lg border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-[#C8102E]/25 focus:border-[#C8102E] transition-all disabled:bg-slate-100 disabled:text-slate-500 disabled:cursor-not-allowed"
               />
             </div>
-            <p class="text-[10.5px] text-slate-400">
-              Gunakan huruf kecil dan garis bawah (contoh: <code>telemarketing</code>).
-            </p>
           </div>
         </div>
 
         <!-- Deskripsi Peran -->
         <div class="space-y-1.5">
           <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 uppercase tracking-wider" for="role-desc">
-            Deskripsi Tugas &amp; Tanggung Jawab
+            Deskripsi
           </label>
           <div class="relative rounded-lg shadow-xs">
             <div class="absolute inset-y-0 left-0 pl-3.5 pt-3 pointer-events-none text-slate-400">
@@ -451,7 +444,7 @@ onMounted(() => {
               v-model="description"
               id="role-desc"
               rows="2"
-              placeholder="Contoh: Mengelola leads masuk dari kalkulator atap dan menindaklanjuti calon pembeli."
+              placeholder="Tugas & tanggung jawab peran..."
               class="block w-full pl-10 pr-3 py-2.5 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 text-sm rounded-lg border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-[#C8102E]/25 focus:border-[#C8102E] transition-all resize-none"
             ></textarea>
           </div>
@@ -460,18 +453,13 @@ onMounted(() => {
         <!-- Permissions Configuration Matrix -->
         <div class="space-y-3 pt-3 border-t border-slate-100 dark:border-slate-800">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-            <div>
-              <div class="flex items-center gap-2">
-                <span class="text-xs font-semibold text-slate-800 dark:text-slate-200 uppercase tracking-wider">
-                  Pilih Halaman &amp; Hak Akses Yang Diizinkan
-                </span>
-                <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-red-50 dark:bg-red-950/50 text-[#C8102E] dark:text-red-400 border border-red-100 dark:border-red-900/50">
-                  {{ selectedPermissionIds.length }} izin dipilih
-                </span>
-              </div>
-              <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">
-                Centang halaman mana saja yang boleh dibuka oleh peran ini di menu navigasi.
-              </p>
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-semibold text-slate-800 dark:text-slate-200 uppercase tracking-wider">
+                Hak Akses Modul
+              </span>
+              <span class="px-2 py-0.5 rounded-full text-xs font-semibold bg-red-50 dark:bg-red-950/50 text-[#C8102E] dark:text-red-400 border border-red-100 dark:border-red-900/50">
+                {{ selectedPermissionIds.length }} dipilih
+              </span>
             </div>
             <div class="flex items-center gap-2 shrink-0">
               <button 
@@ -516,7 +504,7 @@ onMounted(() => {
                     <span class="text-xs sm:text-sm font-semibold text-slate-800 dark:text-slate-100 block">
                       {{ groupMetadata[groupKey]?.label || groupKey.toUpperCase() }}
                     </span>
-                    <span class="text-[11px] text-slate-400 block">
+                    <span class="text-xs text-slate-400 block">
                       {{ groupMetadata[groupKey]?.desc || 'Akses modul ' + groupKey }}
                     </span>
                   </div>
@@ -556,7 +544,7 @@ onMounted(() => {
                     <span class="text-xs font-semibold text-slate-800 dark:text-slate-100 block">
                       {{ p.description || p.name }}
                     </span>
-                    <span class="text-[10px] text-slate-400 font-mono block">
+                    <span class="text-xs text-slate-400 font-mono block">
                       {{ p.name }}
                     </span>
                   </div>
@@ -573,7 +561,7 @@ onMounted(() => {
       <!-- Modal Footer Actions (Fixed at bottom) -->
       <div class="p-4 px-6 bg-slate-50/90 dark:bg-slate-850 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-3 shrink-0">
         <div class="text-xs text-slate-500 dark:text-slate-400 hidden sm:block">
-          <span class="font-semibold text-slate-800 dark:text-white">{{ selectedPermissionIds.length }}</span> izin halaman dipilih untuk peran ini.
+          <span class="font-semibold text-slate-800 dark:text-white">{{ selectedPermissionIds.length }}</span> izin dipilih.
         </div>
 
         <div class="flex items-center gap-3 ml-auto">
@@ -592,7 +580,7 @@ onMounted(() => {
             class="px-5 py-2.5 rounded-lg bg-[#C8102E] hover:bg-[#C90510] text-white text-xs font-semibold flex items-center gap-2 shadow-sm transition-all cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
           >
             <Loader2 v-if="isSubmitting" class="w-4 h-4 animate-spin" />
-            <span>{{ isEdit ? 'Simpan Perubahan Peran' : 'Buat Peran Baru' }}</span>
+            <span>{{ isEdit ? 'Simpan' : 'Buat Peran' }}</span>
           </button>
         </div>
       </div>

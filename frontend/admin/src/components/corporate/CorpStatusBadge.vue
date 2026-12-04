@@ -19,5 +19,5 @@ const severity = computed<'success' | 'warn' | 'danger' | 'secondary' | 'contras
 </script>
 
 <template>
-  <Tag :value="label" :severity="severity" class="!text-[11px] whitespace-nowrap" />
+  <Tag :value="label" :severity="severity" class="!text-xs whitespace-nowrap" />
 </template>

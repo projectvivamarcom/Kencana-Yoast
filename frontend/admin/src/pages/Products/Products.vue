@@ -120,10 +120,10 @@ const STATUS_BADGE: Record<string, { label: string; dot: string; cls: string }> 
     <div v-else class="space-y-6">
       <!-- Top Page Header -->
       <PageHeader
-        title="Katalog & Halaman Produk"
+        title="Katalog Produk"
         subtitle="Kelola tampilan landing page, spesifikasi teknis, varian warna, dan brosur seluruh produk Kencana"
         :total-count="stats.total"
-        total-label="Produk Terdaftar"
+        total-label="Produk"
       >
         <template #actions>
           <button
@@ -141,7 +141,7 @@ const STATUS_BADGE: Record<string, { label: string; dot: string; cls: string }> 
             class="inline-flex items-center space-x-2 px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold shadow-md shadow-blue-500/20 transition-all cursor-pointer"
           >
             <Plus class="w-4 h-4" />
-            <span>Tambah Produk Baru</span>
+            <span>Tambah Produk</span>
           </button>
         </template>
       </PageHeader>
@@ -156,7 +156,6 @@ const STATUS_BADGE: Record<string, { label: string; dot: string; cls: string }> 
         <div>
           <div class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Total Produk</div>
           <div class="text-2xl font-semibold text-slate-900 dark:text-white mt-0.5">{{ stats.total }} <span class="text-xs font-normal text-slate-400">Item</span></div>
-          <div class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">Tersimpan di database</div>
         </div>
       </div>
 
@@ -166,9 +165,8 @@ const STATUS_BADGE: Record<string, { label: string; dot: string; cls: string }> 
           <CheckCircle2 class="w-6 h-6" />
         </div>
         <div>
-          <div class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Status Terpublikasi</div>
+          <div class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Produk Aktif</div>
           <div class="text-2xl font-semibold text-slate-900 dark:text-white mt-0.5">{{ stats.active }} <span class="text-xs font-normal text-emerald-600 font-semibold">Aktif</span></div>
-          <div class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">Tampil di halaman website</div>
         </div>
       </div>
 
@@ -178,9 +176,8 @@ const STATUS_BADGE: Record<string, { label: string; dot: string; cls: string }> 
           <Layers class="w-6 h-6" />
         </div>
         <div>
-          <div class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Kategori Produk</div>
+          <div class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Kategori</div>
           <div class="text-2xl font-semibold text-slate-900 dark:text-white mt-0.5">{{ stats.cats }} <span class="text-xs font-normal text-slate-400">Kategori</span></div>
-          <div class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">Template layout terpasang</div>
         </div>
       </div>
 
@@ -190,9 +187,8 @@ const STATUS_BADGE: Record<string, { label: string; dot: string; cls: string }> 
           <Sparkles class="w-6 h-6" />
         </div>
         <div>
-          <div class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Template Tersedia</div>
+          <div class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Template</div>
           <div class="text-2xl font-semibold text-slate-900 dark:text-white mt-0.5">5 <span class="text-xs font-normal text-slate-400">Format</span></div>
-          <div class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">Modular &amp; responsif</div>
         </div>
       </div>
     </div>
@@ -206,7 +202,7 @@ const STATUS_BADGE: Record<string, { label: string; dot: string; cls: string }> 
           <input
             v-model="search"
             type="text"
-            placeholder="Cari produk berdasarkan nama, tagline, spesifikasi..."
+            placeholder="Cari nama, tagline, atau spesifikasi..."
             class="w-full pl-9 pr-8 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800 focus:bg-white dark:focus:bg-slate-850 focus:border-blue-500 outline-hidden text-xs text-slate-800 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 transition-colors"
           />
           <button
@@ -219,16 +215,13 @@ const STATUS_BADGE: Record<string, { label: string; dot: string; cls: string }> 
         </div>
 
         <div class="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400 ml-auto">
-          <span class="font-semibold text-slate-800 dark:text-slate-200">{{ filteredProducts.length }}</span> produk ditemukan
+          <span class="font-semibold text-slate-800 dark:text-slate-200">{{ filteredProducts.length }}</span> produk
         </div>
       </div>
 
       <!-- Category & Status Filters -->
       <div class="flex flex-wrap items-center gap-2 pt-3 border-t border-slate-100 dark:border-slate-800 text-xs">
-        <div class="flex items-center gap-1.5 text-slate-400 font-semibold text-[11px] uppercase tracking-wider mr-1">
-          <Filter class="w-3.5 h-3.5" />
-          <span>Filter:</span>
-        </div>
+        <Filter class="w-3.5 h-3.5 text-slate-400 mr-1" title="Filter" />
 
         <!-- Category Dropdown -->
         <select
@@ -259,7 +252,7 @@ const STATUS_BADGE: Record<string, { label: string; dot: string; cls: string }> 
           class="text-blue-600 dark:text-blue-400 hover:text-blue-800 dark:hover:text-blue-300 font-semibold px-2 py-1 flex items-center gap-1 cursor-pointer transition-colors ml-auto sm:ml-0"
         >
           <RotateCcw class="w-3 h-3" />
-          <span>Reset Filter</span>
+          <span>Reset</span>
         </button>
       </div>
     </div>
@@ -277,23 +270,23 @@ const STATUS_BADGE: Record<string, { label: string; dot: string; cls: string }> 
         <div class="w-14 h-14 bg-slate-100 rounded-lg flex items-center justify-center text-slate-400 mb-3 dark:bg-slate-800">
           <Package class="w-7 h-7" />
         </div>
-        <h3 class="text-sm font-semibold text-slate-800 dark:text-slate-100">Tidak ada produk yang cocok</h3>
+        <h3 class="text-sm font-semibold text-slate-800 dark:text-slate-100">Produk tidak ditemukan</h3>
         <p class="text-xs text-slate-500 max-w-sm mt-1 mb-4 dark:text-slate-400">
-          Coba ubah kata kunci pencarian atau reset filter untuk menampilkan kembali semua produk.
+          Ubah kata kunci atau reset filter.
         </p>
         <button
           v-if="isFilterActive"
           @click="resetFilters"
           class="px-3.5 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-xs font-semibold text-slate-700 cursor-pointer dark:bg-slate-900 dark:hover:bg-slate-800 dark:border-slate-700/80 dark:text-slate-300"
         >
-          Reset Filter
+          Reset
         </button>
         <button
           v-else
           @click="openCreate"
           class="px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold cursor-pointer"
         >
-          Tambah Produk Pertama
+          Tambah Produk
         </button>
       </div>
 
@@ -301,11 +294,11 @@ const STATUS_BADGE: Record<string, { label: string; dot: string; cls: string }> 
       <div v-else class="overflow-x-auto">
         <table class="w-full text-left border-collapse text-xs">
           <thead>
-            <tr class="bg-slate-50/75 dark:bg-slate-800/80 border-b border-slate-200/90 dark:border-slate-800 text-slate-600 dark:text-slate-300 font-semibold uppercase tracking-wider text-[11px] select-none">
+            <tr class="bg-slate-50/75 dark:bg-slate-800/80 border-b border-slate-200/90 dark:border-slate-800 text-slate-600 dark:text-slate-300 font-semibold uppercase tracking-wider text-xs select-none">
               <th class="py-3 px-4 w-12 text-center">#</th>
-              <th class="py-3 px-4 min-w-[280px]">Nama Produk &amp; Informasi</th>
+              <th class="py-3 px-4 min-w-[280px]">Produk</th>
               <th class="py-3 px-4 min-w-[160px]">Kategori</th>
-              <th class="py-3 px-4 min-w-[150px]">Template Layout</th>
+              <th class="py-3 px-4 min-w-[150px]">Template</th>
               <th class="py-3 px-4 text-center min-w-[110px]">Status</th>
               <th class="py-3 px-4 text-right min-w-[160px]">Aksi</th>
             </tr>
@@ -317,7 +310,7 @@ const STATUS_BADGE: Record<string, { label: string; dot: string; cls: string }> 
               class="hover:bg-slate-50/70 dark:hover:bg-slate-800/50 transition-colors group"
             >
               <!-- Index Number -->
-              <td class="py-3.5 px-4 text-center text-slate-400 font-mono text-[11px]">
+              <td class="py-3.5 px-4 text-center text-slate-400 font-mono text-xs">
                 {{ (currentPage - 1) * perPage + idx + 1 }}
               </td>
 
@@ -342,7 +335,7 @@ const STATUS_BADGE: Record<string, { label: string; dot: string; cls: string }> 
                     <div class="font-semibold text-slate-900 dark:text-slate-100 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors text-sm">
                       {{ product.name }}
                     </div>
-                    <div class="text-[11px] text-blue-600/80 dark:text-blue-400 font-mono mt-0.5 truncate max-w-md">
+                    <div class="text-xs text-blue-600/80 dark:text-blue-400 font-mono mt-0.5 truncate max-w-md">
                       {{ product.page_url || `/produk/${product.slug}` }}
                     </div>
                     <div v-if="product.tagline" class="text-xs text-slate-500 dark:text-slate-400 mt-1 line-clamp-1">
@@ -362,7 +355,7 @@ const STATUS_BADGE: Record<string, { label: string; dot: string; cls: string }> 
 
               <!-- Template Layout -->
               <td class="py-3.5 px-4">
-                <span class="inline-flex items-center px-2.5 py-1 rounded-lg bg-blue-50 dark:bg-blue-950/40 text-blue-700 dark:text-blue-300 font-medium text-[11px] border border-blue-200/70 dark:border-blue-900/60">
+                <span class="inline-flex items-center px-2.5 py-1 rounded-lg bg-blue-50 dark:bg-blue-950/40 text-blue-700 dark:text-blue-300 font-medium text-xs border border-blue-200/70 dark:border-blue-900/60">
                   {{ getTemplateLabel(product.category?.template_type) }}
                 </span>
               </td>
@@ -370,7 +363,7 @@ const STATUS_BADGE: Record<string, { label: string; dot: string; cls: string }> 
               <!-- Status -->
               <td class="py-3.5 px-4 text-center">
                 <span
-                  class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold border"
+                  class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold border"
                   :class="STATUS_BADGE[product.status]?.cls || 'bg-slate-50 text-slate-600 border-slate-200'"
                 >
                   <span
@@ -388,8 +381,8 @@ const STATUS_BADGE: Record<string, { label: string; dot: string; cls: string }> 
                   <a
                     :href="product.page_url || `/produk/${product.slug}`"
                     target="_blank"
-                    class="p-1.5 rounded-lg text-slate-500 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-950/40 transition-colors cursor-pointer inline-flex items-center gap-1 text-[11px] font-semibold"
-                    title="Buka tampilan landing page produk di tab baru"
+                    class="p-1.5 rounded-lg text-slate-500 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-950/40 transition-colors cursor-pointer inline-flex items-center gap-1 text-xs font-semibold"
+                    title="Lihat halaman produk"
                   >
                     <ExternalLink class="w-3.5 h-3.5" />
                     <span class="hidden xl:inline">Lihat</span>
@@ -398,8 +391,8 @@ const STATUS_BADGE: Record<string, { label: string; dot: string; cls: string }> 
                   <!-- Edit Button -->
                   <button
                     @click="openEdit(product)"
-                    class="p-1.5 rounded-lg text-slate-600 dark:text-slate-300 hover:text-amber-700 dark:hover:text-amber-400 hover:bg-amber-50 dark:hover:bg-amber-950/40 transition-colors cursor-pointer inline-flex items-center gap-1 text-[11px] font-semibold"
-                    title="Edit konten halaman produk"
+                    class="p-1.5 rounded-lg text-slate-600 dark:text-slate-300 hover:text-amber-700 dark:hover:text-amber-400 hover:bg-amber-50 dark:hover:bg-amber-950/40 transition-colors cursor-pointer inline-flex items-center gap-1 text-xs font-semibold"
+                    title="Edit produk"
                   >
                     <Edit2 class="w-3.5 h-3.5" />
                     <span>Edit</span>
@@ -409,7 +402,7 @@ const STATUS_BADGE: Record<string, { label: string; dot: string; cls: string }> 
                   <button
                     @click="requestDelete(product)"
                     class="p-1.5 rounded-lg text-slate-400 dark:text-slate-500 hover:text-rose-600 dark:hover:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/40 transition-colors cursor-pointer"
-                    title="Hapus produk ini"
+                    title="Hapus produk"
                   >
                     <Trash2 class="w-3.5 h-3.5" />
                   </button>
@@ -423,10 +416,7 @@ const STATUS_BADGE: Record<string, { label: string; dot: string; cls: string }> 
       <!-- Modern Pagination Footer -->
       <div class="p-4 border-t border-slate-200/90 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-850/60 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-600 dark:text-slate-400">
         <div>
-          Menampilkan
-          <span class="font-semibold text-slate-800 dark:text-slate-200">{{ (currentPage - 1) * perPage + 1 }}</span>
-          hingga
-          <span class="font-semibold text-slate-800 dark:text-slate-200">{{ Math.min(currentPage * perPage, filteredProducts.length) }}</span>
+          <span class="font-semibold text-slate-800 dark:text-slate-200">{{ (currentPage - 1) * perPage + 1 }}</span>–<span class="font-semibold text-slate-800 dark:text-slate-200">{{ Math.min(currentPage * perPage, filteredProducts.length) }}</span>
           dari
           <span class="font-semibold text-slate-800 dark:text-slate-200">{{ filteredProducts.length }}</span>
           produk

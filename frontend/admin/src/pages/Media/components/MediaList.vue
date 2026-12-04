@@ -62,8 +62,7 @@ const handleImgError = (e: Event) => {
       class="p-12 text-center text-gray-500 dark:text-slate-400"
     >
       <AlertCircle class="w-10 h-10 text-gray-300 mx-auto mb-2" />
-      <p class="font-medium text-sm text-gray-700 dark:text-slate-300">Tidak ada media yang ditemukan</p>
-      <p class="text-xs text-gray-400 mt-1">Coba sesuaikan kata kunci pencarian atau filter tipe file.</p>
+      <p class="font-medium text-sm text-gray-700 dark:text-slate-300">Media tidak ditemukan</p>
     </div>
 
     <!-- Table -->
@@ -78,7 +77,7 @@ const handleImgError = (e: Event) => {
             <th class="py-2.5 px-3">Tipe</th>
             <th class="py-2.5 px-3">Ukuran</th>
             <th class="py-2.5 px-3">Dimensi</th>
-            <th class="py-2.5 px-3">Tanggal Unggah</th>
+            <th class="py-2.5 px-3">Tanggal</th>
             <th class="py-2.5 px-3 text-right">Aksi</th>
           </tr>
         </thead>
@@ -115,13 +114,13 @@ const handleImgError = (e: Event) => {
                   <p class="font-semibold text-gray-800 truncate group-hover:text-[#2271b1] transition-colors dark:text-slate-100">
                     {{ item.title }}
                   </p>
-                  <p class="text-[11px] text-gray-400 truncate">{{ item.filename }}</p>
+                  <p class="text-xs text-gray-400 truncate">{{ item.filename }}</p>
                 </div>
               </div>
             </td>
 
             <!-- File Type -->
-            <td class="py-2.5 px-3 text-gray-600 uppercase font-medium text-[11px] dark:text-slate-300">
+            <td class="py-2.5 px-3 text-gray-600 uppercase font-medium text-xs dark:text-slate-300">
               {{ item.fileType || 'Doc' }}
             </td>
 
@@ -131,7 +130,7 @@ const handleImgError = (e: Event) => {
             </td>
 
             <!-- Dimensions -->
-            <td class="py-2.5 px-3 text-gray-500 whitespace-nowrap text-[11px] dark:text-slate-400">
+            <td class="py-2.5 px-3 text-gray-500 whitespace-nowrap text-xs dark:text-slate-400">
               {{ item.dimensions || '—' }}
             </td>
 

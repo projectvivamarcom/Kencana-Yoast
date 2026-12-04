@@ -294,16 +294,16 @@ onMounted(() => {
           </div>
           <div>
             <div class="flex items-center gap-2">
-              <h1 class="text-xl sm:text-2xl font-semibold text-slate-900 dark:text-white tracking-tight">
+              <h1
+                class="text-xl sm:text-2xl font-semibold text-slate-900 dark:text-white tracking-tight"
+                v-tooltip.top="'Riwayat percakapan konsultasi member & tamu dengan MiCan AI'"
+              >
                 Percakapan MiCan AI
               </h1>
-              <span class="text-[11px] font-medium px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700">
+              <span class="text-xs font-medium px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700">
                 AI Assistant
               </span>
             </div>
-            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-0.5">
-              Pantau dan audit seluruh riwayat percakapan konsultasi member &amp; calon pelanggan dengan asisten virtual MiCan AI Kencana.
-            </p>
           </div>
         </div>
       </div>
@@ -314,7 +314,7 @@ onMounted(() => {
           type="button"
           @click="fetchChats(pagination.currentPage)"
           class="p-2 rounded-md border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 transition-colors cursor-pointer"
-          title="Segarkan data chat"
+          title="Muat ulang"
         >
           <RefreshCw class="w-4 h-4" :class="{ 'animate-spin': isLoading }" />
         </button>
@@ -337,7 +337,7 @@ onMounted(() => {
       <!-- 1. Total Sesi Chat -->
       <div class="p-4 sm:p-5 bg-white dark:bg-slate-900 rounded-lg border border-slate-200 dark:border-slate-800">
         <div class="flex items-center justify-between mb-2">
-          <span class="text-xs font-medium text-slate-500 dark:text-slate-400">Total Sesi Chat</span>
+          <span class="text-xs font-medium text-slate-500 dark:text-slate-400">Total Sesi</span>
           <div class="w-8 h-8 rounded-md bg-slate-100 dark:bg-slate-800 border border-slate-200/70 dark:border-slate-700/60 text-slate-600 dark:text-slate-300 flex items-center justify-center">
             <Bot class="w-4 h-4" />
           </div>
@@ -345,13 +345,12 @@ onMounted(() => {
         <div class="text-2xl font-semibold text-slate-900 dark:text-white tabular-nums">
           {{ totalSessions }}
         </div>
-        <span class="text-[11px] text-slate-400 mt-1 block">Tersimpan di database</span>
       </div>
 
       <!-- 2. Sesi Member Terdaftar -->
       <div class="p-4 sm:p-5 bg-white dark:bg-slate-900 rounded-lg border border-slate-200 dark:border-slate-800">
         <div class="flex items-center justify-between mb-2">
-          <span class="text-xs font-medium text-slate-500 dark:text-slate-400">Member Terdaftar</span>
+          <span class="text-xs font-medium text-slate-500 dark:text-slate-400" v-tooltip.top="'Akun member terautentikasi'">Member</span>
           <div class="w-8 h-8 rounded-md bg-slate-100 dark:bg-slate-800 border border-slate-200/70 dark:border-slate-700/60 text-slate-600 dark:text-slate-300 flex items-center justify-center">
             <Users class="w-4 h-4" />
           </div>
@@ -359,15 +358,12 @@ onMounted(() => {
         <div class="text-2xl font-semibold text-slate-900 dark:text-white tabular-nums">
           {{ memberSessionsCount }}
         </div>
-        <span class="text-[11px] text-slate-400 mt-1 block">
-          Akun terautentikasi
-        </span>
       </div>
 
       <!-- 3. Pengunjung Tamu -->
       <div class="p-4 sm:p-5 bg-white dark:bg-slate-900 rounded-lg border border-slate-200 dark:border-slate-800">
         <div class="flex items-center justify-between mb-2">
-          <span class="text-xs font-medium text-slate-500 dark:text-slate-400">Pengunjung Tamu</span>
+          <span class="text-xs font-medium text-slate-500 dark:text-slate-400" v-tooltip.top="'Pengunjung non-login'">Tamu</span>
           <div class="w-8 h-8 rounded-md bg-slate-100 dark:bg-slate-800 border border-slate-200/70 dark:border-slate-700/60 text-slate-600 dark:text-slate-300 flex items-center justify-center">
             <User class="w-4 h-4" />
           </div>
@@ -375,13 +371,12 @@ onMounted(() => {
         <div class="text-2xl font-semibold text-slate-900 dark:text-white tabular-nums">
           {{ guestSessionsCount }}
         </div>
-        <span class="text-[11px] text-slate-400 mt-1 block">Tamu non-login</span>
       </div>
 
       <!-- 4. Total Pesan -->
       <div class="p-4 sm:p-5 bg-white dark:bg-slate-900 rounded-lg border border-slate-200 dark:border-slate-800">
         <div class="flex items-center justify-between mb-2">
-          <span class="text-xs font-medium text-slate-500 dark:text-slate-400">Pesan Konsultasi</span>
+          <span class="text-xs font-medium text-slate-500 dark:text-slate-400">Total Pesan</span>
           <div class="w-8 h-8 rounded-md bg-slate-100 dark:bg-slate-800 border border-slate-200/70 dark:border-slate-700/60 text-slate-600 dark:text-slate-300 flex items-center justify-center">
             <MessageSquare class="w-4 h-4" />
           </div>
@@ -389,7 +384,6 @@ onMounted(() => {
         <div class="text-2xl font-semibold text-slate-900 dark:text-white tabular-nums">
           {{ totalMessagesCount }}
         </div>
-        <span class="text-[11px] text-slate-400 mt-1 block">Total pesan tercatat</span>
       </div>
     </div>
 
@@ -403,7 +397,7 @@ onMounted(() => {
         <input 
           v-model="searchKeyword"
           type="text" 
-          placeholder="Cari pesan, nama member, email, kota, atau ID sesi..."
+          placeholder="Cari pesan, nama, email, kota, atau ID..."
           class="block w-full h-10 pl-10 pr-3 bg-slate-50 dark:bg-slate-800 text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 text-xs sm:text-sm rounded-lg border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-[#C8102E]/25 focus:border-[#C8102E] transition-all"
         />
       </div>
@@ -450,11 +444,11 @@ onMounted(() => {
       <div class="overflow-x-auto">
         <table class="w-full text-left border-collapse">
           <thead>
-            <tr class="border-b border-slate-100 text-[11px] font-semibold text-slate-400 uppercase tracking-wider bg-slate-50/50 dark:bg-slate-800/60 dark:border-slate-800">
-              <th class="py-3 px-4">Member / Pengguna</th>
+            <tr class="border-b border-slate-100 text-xs font-semibold text-slate-400 uppercase tracking-wider bg-slate-50/50 dark:bg-slate-800/60 dark:border-slate-800">
+              <th class="py-3 px-4">Pengguna</th>
               <th class="py-3 px-4">Pesan Terakhir</th>
-              <th class="py-3 px-4">Jumlah Chat</th>
-              <th class="py-3 px-4">Waktu Terakhir</th>
+              <th class="py-3 px-4">Pesan</th>
+              <th class="py-3 px-4">Waktu</th>
               <th class="py-3 px-4 text-right">Aksi</th>
             </tr>
           </thead>
@@ -463,7 +457,7 @@ onMounted(() => {
               <td colspan="5" class="py-12 text-center text-slate-400">
                 <div class="flex flex-col items-center justify-center gap-2">
                   <RefreshCw class="w-6 h-6 animate-spin text-[#C8102E]" />
-                  <span>Memuat riwayat chat MiCan...</span>
+                  <span>Memuat data...</span>
                 </div>
               </td>
             </tr>
@@ -472,8 +466,7 @@ onMounted(() => {
               <td colspan="5" class="py-12 text-center text-slate-400">
                 <div class="flex flex-col items-center justify-center gap-2">
                   <Bot class="w-8 h-8 text-slate-300" />
-                  <span class="font-medium text-slate-500 dark:text-slate-400">Belum ada riwayat percakapan MiCan</span>
-                  <span class="text-[11px] text-slate-400">Percakapan otomatis tersimpan saat pengguna berkonsultasi dengan MiCan AI</span>
+                  <span class="font-medium text-slate-500 dark:text-slate-400">Belum ada percakapan</span>
                 </div>
               </td>
             </tr>
@@ -492,15 +485,15 @@ onMounted(() => {
                   <div class="min-w-0">
                     <div class="font-semibold text-slate-800 dark:text-slate-100 text-xs sm:text-sm truncate flex items-center gap-1.5">
                       <span class="truncate">{{ chat.user.name }}</span>
-                      <span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full text-[10px] font-semibold bg-blue-50 text-blue-600 dark:bg-blue-950/60 dark:text-blue-400 border border-blue-200 dark:border-blue-800 shrink-0">
-                        <ShieldCheck class="w-2.5 h-2.5" />
+                      <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-semibold bg-blue-50 text-blue-600 dark:bg-blue-950/60 dark:text-blue-400 border border-blue-200 dark:border-blue-800 shrink-0">
+                        <ShieldCheck class="w-3 h-3" />
                         Member
                       </span>
                     </div>
-                    <div class="text-[11px] text-slate-400 truncate">
+                    <div class="text-xs text-slate-400 truncate">
                       {{ chat.user.email }}
                     </div>
-                    <div v-if="chat.user.phone" class="text-[10.5px] text-slate-400 truncate">
+                    <div v-if="chat.user.phone" class="text-xs text-slate-400 truncate">
                       {{ chat.user.phone }}
                     </div>
                   </div>
@@ -512,26 +505,26 @@ onMounted(() => {
                   <div class="min-w-0">
                     <div class="font-semibold text-slate-700 dark:text-slate-200 text-xs flex items-center gap-1.5 flex-wrap">
                       <span>Pengunjung Tamu</span>
-                      <span class="px-1.5 py-0.5 rounded-full text-[10px] font-semibold bg-amber-50 text-amber-700 dark:bg-amber-950/60 dark:text-amber-400 border border-amber-200 dark:border-amber-800/70">
+                      <span class="px-2 py-0.5 rounded-full text-xs font-semibold bg-amber-50 text-amber-700 dark:bg-amber-950/60 dark:text-amber-400 border border-amber-200 dark:border-amber-800/70">
                         Non-Login
                       </span>
                     </div>
                     <div
                       v-if="chat.city"
-                      class="mt-1 flex items-center gap-1.5 text-[11px] font-medium text-emerald-700 dark:text-emerald-400"
+                      class="mt-1 flex items-center gap-1.5 text-xs font-medium text-emerald-700 dark:text-emerald-400"
                       :title="[chat.city, chat.region, chat.country].filter(Boolean).join(', ')"
                     >
-                      <MapPin class="w-3 h-3 text-emerald-600 dark:text-emerald-400 shrink-0" />
+                      <MapPin class="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400 shrink-0" />
                       <span class="truncate max-w-[210px]">
                         {{ chat.city }}<span v-if="chat.region" class="font-normal text-slate-500 dark:text-slate-400">, {{ chat.region }}</span>
                       </span>
                     </div>
                     <div
                       v-else
-                      class="mt-1 flex items-center gap-1.5 text-[11px] text-slate-400"
+                      class="mt-1 flex items-center gap-1.5 text-xs text-slate-400"
                     >
-                      <MapPin class="w-3 h-3 text-slate-400 shrink-0" />
-                      <span>Kota tidak tercatat</span>
+                      <MapPin class="w-3.5 h-3.5 text-slate-400 shrink-0" />
+                      <span>Lokasi tidak tersedia</span>
                     </div>
                   </div>
                 </div>
@@ -540,11 +533,11 @@ onMounted(() => {
               <!-- Last message preview -->
               <td class="py-3.5 px-4 max-w-xs sm:max-w-md">
                 <p class="text-slate-700 dark:text-slate-300 text-xs line-clamp-2 leading-relaxed">
-                  {{ chat.last_message || 'Tidak ada isi pesan' }}
+                  {{ chat.last_message || '—' }}
                 </p>
                 <div class="flex items-center gap-2 mt-1">
-                  <span class="text-[10px] text-slate-400 font-mono bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 rounded border border-slate-200 dark:border-slate-700">
-                    ID Sesi: {{ chat.session_id }}
+                  <span class="text-xs text-slate-400 font-mono bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 rounded border border-slate-200 dark:border-slate-700">
+                    ID: {{ chat.session_id }}
                   </span>
                 </div>
               </td>
@@ -553,7 +546,7 @@ onMounted(() => {
               <td class="py-3.5 px-4 whitespace-nowrap">
                 <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-red-50 dark:bg-red-950/40 text-[#C8102E] dark:text-red-400 border border-red-200 dark:border-red-900/60 text-xs font-semibold">
                   <Bot class="w-3.5 h-3.5" />
-                  {{ chat.message_count || (chat.messages?.length || 0) }} pesan
+                  {{ chat.message_count || (chat.messages?.length || 0) }}
                 </span>
               </td>
 
@@ -593,18 +586,15 @@ onMounted(() => {
       <div class="p-4 border-t border-slate-100 dark:border-slate-800 flex flex-col lg:flex-row items-center justify-between gap-3 text-xs text-slate-500 dark:text-slate-400">
         <div class="flex flex-wrap items-center justify-center sm:justify-start gap-3">
           <div>
-            Menampilkan data 
-            <span class="font-semibold text-slate-800 dark:text-slate-200">{{ chatsList.length > 0 ? (pagination.currentPage - 1) * pagination.perPage + 1 : 0 }}</span> 
-            sampai 
-            <span class="font-semibold text-slate-800 dark:text-slate-200">{{ (pagination.currentPage - 1) * pagination.perPage + chatsList.length }}</span> 
-            dari total 
-            <span class="font-semibold text-slate-800 dark:text-slate-200">{{ pagination.total }}</span> sesi percakapan
+            <span class="font-semibold text-slate-800 dark:text-slate-200">{{ chatsList.length > 0 ? (pagination.currentPage - 1) * pagination.perPage + 1 : 0 }}</span>–<span class="font-semibold text-slate-800 dark:text-slate-200">{{ (pagination.currentPage - 1) * pagination.perPage + chatsList.length }}</span>
+            dari
+            <span class="font-semibold text-slate-800 dark:text-slate-200">{{ pagination.total }}</span> sesi
           </div>
 
           <div class="flex items-center gap-1.5">
-            <label for="mican-per-page" class="text-slate-500 dark:text-slate-400">Tampilkan:</label>
             <select
               id="mican-per-page"
+              aria-label="Jumlah sesi per halaman"
               v-model.number="pagination.perPage"
               @change="onPerPageChange"
               :disabled="isLoading"
@@ -681,25 +671,24 @@ onMounted(() => {
             </div>
             <div>
               <h3 class="text-sm sm:text-base font-semibold text-slate-800 dark:text-slate-100 leading-tight">
-                Transkrip Percakapan MiCan AI
+                Transkrip MiCan AI
               </h3>
               <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5 flex items-center gap-1.5 flex-wrap">
-                <span>Pengguna:</span>
                 <strong class="text-slate-700 dark:text-slate-200">{{ selectedChat.user?.name || 'Pengunjung Tamu' }}</strong>
                 <span
                   v-if="isMemberChat(selectedChat)"
-                  class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full text-[10px] font-semibold bg-blue-50 text-blue-600 dark:bg-blue-950/60 dark:text-blue-400 border border-blue-200 dark:border-blue-800"
+                  class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-semibold bg-blue-50 text-blue-600 dark:bg-blue-950/60 dark:text-blue-400 border border-blue-200 dark:border-blue-800"
                 >
                   Member
                 </span>
                 <span
                   v-else
-                  class="px-1.5 py-0.5 rounded-full text-[10px] font-semibold bg-amber-50 text-amber-700 dark:bg-amber-950/60 dark:text-amber-400 border border-amber-200 dark:border-amber-800/70"
+                  class="px-2 py-0.5 rounded-full text-xs font-semibold bg-amber-50 text-amber-700 dark:bg-amber-950/60 dark:text-amber-400 border border-amber-200 dark:border-amber-800/70"
                 >
                   Non-Login
                 </span>
                 <span v-if="!isMemberChat(selectedChat) && selectedChat.city" class="inline-flex items-center gap-1 text-emerald-700 dark:text-emerald-400 font-medium">
-                  &bull; <MapPin class="w-3 h-3" /> {{ selectedChat.city }}
+                  &bull; <MapPin class="w-3.5 h-3.5" /> {{ selectedChat.city }}
                 </span>
                 <span>&bull; {{ formatDate(selectedChat.updated_at || selectedChat.created_at) }}</span>
               </div>
@@ -732,7 +721,7 @@ onMounted(() => {
             v-if="!selectedChat.messages || selectedChat.messages.length === 0"
             class="text-center py-8 text-slate-400 text-xs"
           >
-            Tidak ada riwayat pesan dalam sesi ini.
+            Belum ada pesan.
           </div>
 
           <div 
@@ -741,7 +730,7 @@ onMounted(() => {
             class="flex flex-col"
             :class="msg.role === 'user' ? 'items-end' : 'items-start'"
           >
-            <div class="text-[10px] text-slate-400 mb-0.5 font-medium flex items-center gap-1">
+            <div class="text-xs text-slate-400 mb-0.5 font-medium flex items-center gap-1">
               <span v-if="msg.role !== 'user'" class="font-semibold text-[#C8102E]">MiCan AI</span>
               <span v-else class="font-semibold text-slate-700 dark:text-slate-300">{{ selectedChat.user?.name || 'Pengguna' }}</span>
               <span v-if="msg.time">&bull; {{ msg.time }}</span>
@@ -771,7 +760,7 @@ onMounted(() => {
               @click="openDelete(selectedChat)"
               class="px-3 py-2 rounded-lg text-xs font-semibold text-red-600 hover:bg-red-50 dark:hover:bg-red-950/40 transition-colors cursor-pointer"
             >
-              Hapus Sesi
+              Hapus
             </button>
             <button 
               type="button"
@@ -801,12 +790,11 @@ onMounted(() => {
         </div>
 
         <h3 class="text-base font-semibold text-slate-800 dark:text-slate-100 text-center">
-          Hapus Sesi Percakapan?
+          Hapus Sesi?
         </h3>
         <p class="text-xs text-slate-500 text-center mt-2 leading-relaxed dark:text-slate-400">
-          Apakah Anda yakin ingin menghapus sesi percakapan dari 
-          <strong class="text-slate-700 dark:text-slate-200">{{ chatToDelete.user?.name || 'Pengunjung Tamu' }}</strong> (ID: {{ chatToDelete.session_id }})?
-          Data riwayat obrolan yang dihapus tidak dapat dipulihkan kembali.
+          Hapus sesi <strong class="text-slate-700 dark:text-slate-200">{{ chatToDelete.user?.name || 'Pengunjung Tamu' }}</strong> ({{ chatToDelete.session_id }})?
+          Data yang dihapus tidak dapat dipulihkan.
         </p>
 
         <div class="mt-6 flex items-center justify-center gap-3">
@@ -824,7 +812,7 @@ onMounted(() => {
             class="px-5 py-2.5 rounded-lg bg-[#C8102E] hover:bg-[#C90510] text-white text-xs font-semibold flex items-center gap-2 shadow-sm transition-all cursor-pointer disabled:opacity-60"
           >
             <Loader2 v-if="isDeleting" class="w-4 h-4 animate-spin" />
-            <span>Ya, Hapus Sesi</span>
+            <span>Hapus</span>
           </button>
         </div>
       </div>

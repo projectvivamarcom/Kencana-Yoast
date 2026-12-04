@@ -120,7 +120,7 @@ function onImported() {
   <div class="space-y-5 pb-10">
     <!-- Page Header -->
     <PageHeader
-      title="Kelola PIC Cabang"
+      title="PIC Cabang"
       subtitle="Manajemen Person In Charge (PIC) operasional dan event untuk setiap cabang Kencana"
       :totalCount="pagination.total"
       totalLabel="PIC"
@@ -136,7 +136,7 @@ function onImported() {
 
       <template #right>
         <Button
-          label="Unduh Template"
+          label="Template CSV"
           icon="pi pi-download"
           severity="secondary"
           outlined
@@ -163,13 +163,13 @@ function onImported() {
             <InputIcon class="pi pi-search" />
             <InputText
               v-model="searchKeyword"
-              placeholder="Cari nama atau email PIC..."
+              placeholder="Cari PIC..."
               size="small"
               class="w-full"
             />
           </IconField>
           <span class="text-xs font-normal text-slate-500 tabular-nums dark:text-slate-400">
-            Total {{ pagination.total }} PIC terdaftar
+            {{ pagination.total }} PIC
           </span>
         </div>
       </template>
@@ -186,8 +186,8 @@ function onImported() {
             <div class="py-12 text-center space-y-2">
               <i class="pi pi-users text-2xl text-slate-300 block" />
               <div class="font-medium text-slate-600 dark:text-slate-300">Belum ada PIC</div>
-              <div class="text-[11px] text-slate-400">
-                {{ searchKeyword ? 'Tidak ditemukan PIC dengan kata kunci tersebut.' : 'Mulai dengan mengimport PIC dari file CSV.' }}
+              <div class="text-xs text-slate-400">
+                {{ searchKeyword ? 'Tidak ada hasil.' : 'Import dari CSV untuk memulai.' }}
               </div>
               <Button
                 v-if="!searchKeyword"
@@ -221,7 +221,7 @@ function onImported() {
 
           <Column header="Cabang">
             <template #body="{ data }">
-              <Tag v-if="data.branch?.name" :value="data.branch.name" severity="secondary" class="!text-[11px]" />
+              <Tag v-if="data.branch?.name" :value="data.branch.name" severity="secondary" class="!text-xs" />
               <span v-else class="text-slate-400">—</span>
             </template>
           </Column>

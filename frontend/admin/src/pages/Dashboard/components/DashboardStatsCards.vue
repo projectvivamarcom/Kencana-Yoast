@@ -60,22 +60,22 @@ const primaryCards = computed<KpiItem[]>(() => {
     return [
       {
         key: 'hr-jobs',
-        label: 'Lowongan Karir',
+        label: 'Lowongan',
         value: props.counts.jobs,
         icon: 'pi pi-briefcase',
         iconWrapClass: 'bg-amber-50/80 dark:bg-amber-950/40 text-amber-700 dark:text-amber-400 border-amber-200/60 dark:border-amber-800/40',
-        subtext: 'Posisi karir tersedia',
+        subtext: 'Posisi tersedia',
         metaRight: `${props.counts.jobs_active} Aktif`,
         metaClass: 'text-amber-700 dark:text-amber-400',
         to: '/careers?tab=jobs'
       },
       {
         key: 'hr-apps',
-        label: 'Total Berkas Pelamar',
+        label: 'Total Pelamar',
         value: props.counts.applications,
         icon: 'pi pi-users',
         iconWrapClass: 'bg-sky-50/80 dark:bg-sky-950/40 text-sky-700 dark:text-sky-400 border-sky-200/60 dark:border-sky-800/40',
-        subtext: 'Pelamar baru bulan ini',
+        subtext: 'Bulan ini',
         metaRight: `+${props.counts.applications_recent}`,
         metaClass: 'text-sky-700 dark:text-sky-400',
         to: '/careers?tab=applicants'
@@ -86,16 +86,16 @@ const primaryCards = computed<KpiItem[]>(() => {
         value: props.counts.applications_in_process || props.counts.applications,
         icon: 'pi pi-clock',
         iconWrapClass: 'bg-red-50/80 dark:bg-red-950/40 text-[#C8102E] dark:text-red-400 border-red-200/60 dark:border-red-800/40',
-        subtext: 'Review, wawancara & offering',
+        subtext: 'Seleksi aktif',
         to: '/careers?tab=applicants&status=in_process'
       },
       {
         key: 'hr-accepted',
-        label: 'Diterima (Hired)',
+        label: 'Diterima',
         value: props.counts.applications_accepted ?? 0,
         icon: 'pi pi-check-circle',
         iconWrapClass: 'bg-emerald-50/80 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-400 border-emerald-200/60 dark:border-emerald-800/40',
-        subtext: 'Bergabung di tim KMB',
+        subtext: 'Tim KMB',
         metaRight: 'Aktif',
         metaClass: 'text-emerald-700 dark:text-emerald-400',
         to: '/careers?tab=applicants&status=accepted'
@@ -107,11 +107,11 @@ const primaryCards = computed<KpiItem[]>(() => {
     return [
       {
         key: 'tm-total',
-        label: 'Total Leads & Estimasi',
+        label: 'Total Leads',
         value: props.counts.estimations,
         icon: 'pi pi-calculator',
         iconWrapClass: 'bg-sky-50/80 dark:bg-sky-950/40 text-sky-700 dark:text-sky-400 border-sky-200/60 dark:border-sky-800/40',
-        subtext: 'Semua penawaran masuk',
+        subtext: 'Penawaran masuk',
         metaRight: `${props.counts.estimations_recent || props.counts.estimations} bln ini`,
         metaClass: 'text-sky-700 dark:text-sky-400',
         to: '/estimations'
@@ -122,14 +122,14 @@ const primaryCards = computed<KpiItem[]>(() => {
         value: props.counts.estimations_pending ?? 0,
         icon: 'pi pi-clock',
         iconWrapClass: 'bg-amber-50/80 dark:bg-amber-950/40 text-amber-700 dark:text-amber-400 border-amber-200/60 dark:border-amber-800/40',
-        subtext: 'Prospek menunggu respon',
+        subtext: 'Menunggu respon',
         metaRight: 'Pending',
         metaClass: 'text-amber-700 dark:text-amber-400',
         to: '/estimations?contact_status=pending'
       },
       {
         key: 'tm-followup',
-        label: 'Halo Kencana & Follow-Up',
+        label: 'Follow-Up CS',
         value: (props.counts.estimations_inbound_cs ?? 0) + (props.counts.estimations_follow_up ?? 0),
         icon: 'pi pi-phone',
         iconWrapClass: 'bg-red-50/80 dark:bg-red-950/40 text-[#C8102E] dark:text-red-400 border-red-200/60 dark:border-red-800/40',
@@ -142,7 +142,7 @@ const primaryCards = computed<KpiItem[]>(() => {
         value: (props.counts.estimations_order ?? 0) + (props.counts.estimations_completed ?? 0),
         icon: 'pi pi-shopping-cart',
         iconWrapClass: 'bg-emerald-50/80 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-400 border-emerald-200/60 dark:border-emerald-800/40',
-        subtext: `${props.counts.estimations_completed ?? 0} selesai deal`,
+        subtext: `${props.counts.estimations_completed ?? 0} deal`,
         metaRight: `${props.counts.estimations_order ?? 0} SP`,
         metaClass: 'text-emerald-700 dark:text-emerald-400',
         to: '/estimations?contact_status=order'
@@ -159,7 +159,7 @@ const primaryCards = computed<KpiItem[]>(() => {
       value: props.counts.products,
       icon: 'pi pi-box',
       iconWrapClass: 'bg-sky-50/80 dark:bg-sky-950/40 text-sky-700 dark:text-sky-400 border-sky-200/60 dark:border-sky-800/40',
-      subtext: 'Tampil di website publik',
+      subtext: 'Katalog publik',
       metaRight: 'Katalog',
       metaClass: 'text-sky-700 dark:text-sky-400',
       to: '/products'
@@ -173,7 +173,7 @@ const primaryCards = computed<KpiItem[]>(() => {
       value: props.counts.articles,
       icon: 'pi pi-file-edit',
       iconWrapClass: 'bg-emerald-50/80 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-400 border-emerald-200/60 dark:border-emerald-800/40',
-      subtext: `${props.counts.articles_draft} draft tersimpan`,
+      subtext: `${props.counts.articles_draft} draft`,
       metaRight: `${props.counts.articles_published} Live`,
       metaClass: 'text-emerald-700 dark:text-emerald-400',
       to: '/posts'
@@ -187,7 +187,7 @@ const primaryCards = computed<KpiItem[]>(() => {
       value: props.counts.estimations,
       icon: 'pi pi-calculator',
       iconWrapClass: 'bg-red-50/80 dark:bg-red-950/40 text-[#C8102E] dark:text-red-400 border-red-200/60 dark:border-red-800/40',
-      subtext: 'Simulasi kalkulator proyek',
+      subtext: 'Kalkulator proyek',
       metaRight: 'Prospek',
       metaClass: 'text-[#C8102E] dark:text-red-400',
       to: '/estimations'
@@ -197,11 +197,11 @@ const primaryCards = computed<KpiItem[]>(() => {
   if (props.isSuperAdmin || props.hasPermission('careers.view')) {
     list.push({
       key: 'applications',
-      label: 'Berkas Pelamar',
+      label: 'Pelamar',
       value: props.counts.applications,
       icon: 'pi pi-id-card',
       iconWrapClass: 'bg-amber-50/80 dark:bg-amber-950/40 text-amber-700 dark:text-amber-400 border-amber-200/60 dark:border-amber-800/40',
-      subtext: 'Pelamar baru bulan ini',
+      subtext: 'Bulan ini',
       metaRight: `+${props.counts.applications_recent}`,
       metaClass: 'text-amber-700 dark:text-amber-400',
       to: '/careers?tab=applicants'
@@ -220,7 +220,7 @@ const secondaryItems = computed<KpiItem[]>(() => {
     const isOptimal = props.counts.seo_avg >= 76
     list.push({
       key: 'seo',
-      label: 'Skor SEO Rata-rata',
+      label: 'Skor SEO',
       value: props.counts.seo_avg,
       suffix: '/ 100',
       icon: 'pi pi-chart-bar',
@@ -235,7 +235,7 @@ const secondaryItems = computed<KpiItem[]>(() => {
   if (props.hasPermission('careers.view')) {
     list.push({
       key: 'jobs',
-      label: 'Lowongan Karir',
+      label: 'Lowongan',
       value: props.counts.jobs,
       icon: 'pi pi-briefcase',
       iconWrapClass: 'bg-amber-50/70 dark:bg-amber-950/30 text-amber-700 dark:text-amber-400 border-amber-200/50 dark:border-amber-800/40',
@@ -249,11 +249,11 @@ const secondaryItems = computed<KpiItem[]>(() => {
   if (props.hasPermission('branches.view') || props.isSuperAdmin) {
     list.push({
       key: 'branches',
-      label: 'Jaringan Cabang',
+      label: 'Cabang',
       value: props.counts.branches,
       icon: 'pi pi-map-marker',
       iconWrapClass: 'bg-red-50/70 dark:bg-red-950/30 text-[#C8102E] dark:text-red-400 border-red-200/50 dark:border-red-800/40',
-      subtext: 'Lokasi nasional',
+      subtext: 'Nasional',
       metaClass: 'text-slate-500 dark:text-slate-400',
       dotClass: 'bg-[#C8102E]',
       to: '/branches'
@@ -263,11 +263,11 @@ const secondaryItems = computed<KpiItem[]>(() => {
   if (props.isSuperAdmin || props.hasPermission('settings.view')) {
     list.push({
       key: 'users',
-      label: 'Pengguna & Member',
+      label: 'Pengguna',
       value: props.counts.users,
       icon: 'pi pi-users',
       iconWrapClass: 'bg-sky-50/70 dark:bg-sky-950/30 text-sky-700 dark:text-sky-400 border-sky-200/50 dark:border-sky-800/40',
-      subtext: 'Akun terdaftar',
+      subtext: 'Terdaftar',
       metaClass: 'text-slate-500 dark:text-slate-400',
       dotClass: 'bg-sky-600',
       to: '/users'
@@ -307,7 +307,7 @@ const secondaryItems = computed<KpiItem[]>(() => {
               <span v-if="item.suffix" class="text-xs font-normal text-slate-400 ml-0.5">{{ item.suffix }}</span>
             </div>
 
-            <div class="flex items-center justify-between gap-2 pt-2 border-t border-slate-100 dark:border-slate-800 text-[11px]">
+            <div class="flex items-center justify-between gap-2 pt-2 border-t border-slate-100 dark:border-slate-800 text-xs">
               <span class="text-slate-500 dark:text-slate-400 truncate">{{ item.subtext }}</span>
               <span
                 v-if="item.metaRight"
@@ -336,14 +336,14 @@ const secondaryItems = computed<KpiItem[]>(() => {
         <div class="min-w-0">
           <div class="flex items-center gap-1.5">
             <span v-if="item.dotClass" class="w-1.5 h-1.5 rounded-full shrink-0" :class="item.dotClass" />
-            <span class="text-[11px] font-medium text-slate-500 dark:text-slate-400 truncate">{{ item.label }}</span>
+            <span class="text-xs font-medium text-slate-500 dark:text-slate-400 truncate">{{ item.label }}</span>
           </div>
           <div class="flex items-baseline gap-1.5 mt-0.5">
             <span class="text-base font-semibold text-slate-900 dark:text-white tabular-nums">
               {{ typeof item.value === 'number' ? item.value.toLocaleString('id-ID') : item.value }}
             </span>
-            <span v-if="item.suffix" class="text-[11px] text-slate-400">{{ item.suffix }}</span>
-            <span class="text-[11px] truncate font-medium" :class="item.metaClass || 'text-slate-400'">
+            <span v-if="item.suffix" class="text-xs text-slate-400">{{ item.suffix }}</span>
+            <span class="text-xs truncate font-medium" :class="item.metaClass || 'text-slate-400'">
               &middot; {{ item.subtext }}
             </span>
           </div>
@@ -352,7 +352,7 @@ const secondaryItems = computed<KpiItem[]>(() => {
           class="w-7 h-7 rounded-md border flex items-center justify-center shrink-0"
           :class="item.iconWrapClass"
         >
-          <i :class="item.icon" class="text-[11px]" />
+          <i :class="item.icon" class="text-xs" />
         </div>
       </div>
     </div>

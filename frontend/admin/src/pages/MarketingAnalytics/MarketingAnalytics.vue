@@ -373,29 +373,29 @@ const metaTrendChart = computed(() => {
             <TrendingUp class="w-5 h-5" />
           </div>
           <div>
-            <h1 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white m-0">
+            <h1
+              class="text-base sm:text-lg font-bold text-slate-900 dark:text-white m-0 inline-block"
+              v-tooltip.top="'Pusat ringkasan audiens Cookie Accept, GA4, Search Console, dan Meta Pixel / Ads'"
+            >
               Marketing &amp; Analytics Hub
             </h1>
-            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5 mb-0">
-              Pusat ringkasan audiens Cookie Accept, Google Analytics 4, Google Search Console, dan Meta Pixel / Ads
-            </p>
             <!-- Connection status pills -->
-            <div class="flex flex-wrap items-center gap-1.5 mt-2.5">
-              <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/60">
-                <CheckCircle2 class="w-3 h-3" /> Cookie &amp; Pixel Mirror: Live
+            <div class="flex flex-wrap items-center gap-2 mt-2">
+              <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/60">
+                <CheckCircle2 class="w-3.5 h-3.5" /> Pixel Mirror: Live
               </span>
               <span
-                class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold border"
+                class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold border"
                 :class="overview?.integration_status?.ga4_configured
                   ? 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800/60'
                   : 'bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-300 border-amber-200 dark:border-amber-800/60'"
               >
-                <CheckCircle2 v-if="overview?.integration_status?.ga4_configured" class="w-3 h-3" />
-                <AlertCircle v-else class="w-3 h-3" />
+                <CheckCircle2 v-if="overview?.integration_status?.ga4_configured" class="w-3.5 h-3.5" />
+                <AlertCircle v-else class="w-3.5 h-3.5" />
                 GA4: {{ overview?.integration_status?.ga4_configured ? 'Live' : 'Preview' }}
               </span>
               <span
-                class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold border"
+                class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold border"
                 :class="overview?.integration_status?.gsc_configured
                   ? 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800/60'
                   : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700'"
@@ -403,12 +403,12 @@ const metaTrendChart = computed(() => {
                 GSC: {{ overview?.integration_status?.gsc_configured ? 'Live' : 'Belum Diatur' }}
               </span>
               <span
-                class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold border"
+                class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold border"
                 :class="overview?.integration_status?.meta_graph_configured
                   ? 'bg-blue-50 dark:bg-blue-950/40 text-blue-700 dark:text-blue-300 border-blue-200 dark:border-blue-800/60'
                   : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700'"
               >
-                Meta Graph API: {{ overview?.integration_status?.meta_graph_configured ? 'Live' : 'Mirror Internal' }}
+                Meta API: {{ overview?.integration_status?.meta_graph_configured ? 'Live' : 'Mirror' }}
               </span>
             </div>
           </div>
@@ -435,10 +435,11 @@ const metaTrendChart = computed(() => {
             type="button"
             @click="handleExportExcel"
             :disabled="!overview || isExporting"
+            v-tooltip.top="'Export laporan ke Excel (.xlsx)'"
             class="px-3 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-medium inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-40"
           >
             <Download class="w-3.5 h-3.5" />
-            <span>{{ isExporting ? 'Menyiapkan...' : 'Export Excel (.xlsx)' }}</span>
+            <span>{{ isExporting ? 'Menyiapkan...' : 'Export Excel' }}</span>
           </button>
         </div>
       </div>
@@ -448,31 +449,34 @@ const metaTrendChart = computed(() => {
         <button
           type="button"
           @click="activeTab = 'audience'"
+          v-tooltip.top="'Audiens Accept & Cookie Consent'"
           class="px-3.5 py-2 rounded-lg text-xs font-semibold inline-flex items-center gap-1.5 transition-all cursor-pointer"
           :class="activeTab === 'audience' ? 'bg-[#E3000F] text-white shadow-xs' : 'bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-100'"
         >
           <ShieldCheck class="w-3.5 h-3.5" />
-          <span>Audiens Accept &amp; Cookie</span>
+          <span>Audiens Cookie</span>
         </button>
 
         <button
           type="button"
           @click="activeTab = 'ga4'"
+          v-tooltip.top="'Google Analytics 4'"
           class="px-3.5 py-2 rounded-lg text-xs font-semibold inline-flex items-center gap-1.5 transition-all cursor-pointer"
           :class="activeTab === 'ga4' ? 'bg-slate-900 dark:bg-slate-700 text-white shadow-xs' : 'bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-100'"
         >
           <BarChart3 class="w-3.5 h-3.5" />
-          <span>Google Analytics (GA4)</span>
+          <span>GA4</span>
         </button>
 
         <button
           type="button"
           @click="activeTab = 'gsc'"
+          v-tooltip.top="'Google Search Console'"
           class="px-3.5 py-2 rounded-lg text-xs font-semibold inline-flex items-center gap-1.5 transition-all cursor-pointer"
           :class="activeTab === 'gsc' ? 'bg-slate-900 dark:bg-slate-700 text-white shadow-xs' : 'bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-100'"
         >
           <Search class="w-3.5 h-3.5" />
-          <span>Google Search Console</span>
+          <span>Search Console</span>
         </button>
 
         <button
@@ -488,11 +492,12 @@ const metaTrendChart = computed(() => {
         <button
           type="button"
           @click="activeTab = 'settings'"
+          v-tooltip.top="'Pengaturan Integrasi API'"
           class="px-3.5 py-2 rounded-lg text-xs font-semibold inline-flex items-center gap-1.5 transition-all cursor-pointer ml-auto"
           :class="activeTab === 'settings' ? 'bg-slate-900 dark:bg-slate-700 text-white shadow-xs' : 'bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-100'"
         >
           <Settings class="w-3.5 h-3.5" />
-          <span>Pengaturan Integrasi API</span>
+          <span>Integrasi API</span>
         </button>
       </div>
     </div>
@@ -512,11 +517,11 @@ const metaTrendChart = computed(() => {
       <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
         <Card>
           <template #content>
-            <div class="text-[11px] font-medium text-slate-500 dark:text-slate-400">Total Respon Cookie</div>
+            <div class="text-xs font-medium text-slate-500 dark:text-slate-400">Respon Cookie</div>
             <div class="text-2xl font-bold text-slate-900 dark:text-white mt-1 tabular-nums">
               {{ overview.consent_audience.summary.total_events.toLocaleString('id-ID') }}
             </div>
-            <div class="text-[11px] text-slate-400 mt-0.5">
+            <div class="text-xs text-slate-400 mt-0.5">
               {{ overview.consent_audience.summary.unique_visitors }} perangkat unik
             </div>
           </template>
@@ -524,35 +529,45 @@ const metaTrendChart = computed(() => {
 
         <Card>
           <template #content>
-            <div class="text-[11px] font-medium text-slate-500 dark:text-slate-400">Pengunjung Accept (Izin Iklan)</div>
+            <div
+              class="text-xs font-medium text-slate-500 dark:text-slate-400 inline-block"
+              v-tooltip.top="'Pengunjung yang menyetujui cookie iklan'"
+            >
+              Audiens Accept
+            </div>
             <div class="text-2xl font-bold text-emerald-600 mt-1 tabular-nums">
               {{ overview.consent_audience.summary.accepted_count.toLocaleString('id-ID') }}
             </div>
-            <div class="text-[11px] text-emerald-600/80 mt-0.5">
-              Accept Rate: {{ overview.consent_audience.summary.accept_rate }}%
+            <div class="text-xs text-emerald-600/80 mt-0.5">
+              Rate: {{ overview.consent_audience.summary.accept_rate }}%
             </div>
           </template>
         </Card>
 
         <Card>
           <template #content>
-            <div class="text-[11px] font-medium text-slate-500 dark:text-slate-400">Pengunjung Reject</div>
+            <div class="text-xs font-medium text-slate-500 dark:text-slate-400">Audiens Reject</div>
             <div class="text-2xl font-bold text-rose-600 mt-1 tabular-nums">
               {{ overview.consent_audience.summary.declined_count.toLocaleString('id-ID') }}
             </div>
-            <div class="text-[11px] text-rose-600/80 mt-0.5">
-              Reject Rate: {{ overview.consent_audience.summary.decline_rate }}%
+            <div class="text-xs text-rose-600/80 mt-0.5">
+              Rate: {{ overview.consent_audience.summary.decline_rate }}%
             </div>
           </template>
         </Card>
 
         <Card>
           <template #content>
-            <div class="text-[11px] font-medium text-slate-500 dark:text-slate-400">Konversi dari Audiens Accept</div>
+            <div
+              class="text-xs font-medium text-slate-500 dark:text-slate-400 inline-block"
+              v-tooltip.top="'Total konversi Lead & Contact dari audiens Accept'"
+            >
+              Konversi Accept
+            </div>
             <div class="text-2xl font-bold text-blue-600 mt-1 tabular-nums">
               {{ (overview.meta.internal_mirror.funnel.Lead + overview.meta.internal_mirror.funnel.Contact).toLocaleString('id-ID') }}
             </div>
-            <div class="text-[11px] text-slate-400 mt-0.5">
+            <div class="text-xs text-slate-400 mt-0.5">
               {{ overview.meta.internal_mirror.funnel.Lead }} Lead &middot; {{ overview.meta.internal_mirror.funnel.Contact }} Contact
             </div>
           </template>
@@ -562,7 +577,7 @@ const metaTrendChart = computed(() => {
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
         <Card class="lg:col-span-6">
           <template #title>
-            <div class="text-sm font-semibold">Tren Accept vs Reject Harian</div>
+            <div class="text-sm font-semibold">Tren Cookie Harian</div>
           </template>
           <template #content>
             <div class="h-64">
@@ -573,15 +588,19 @@ const metaTrendChart = computed(() => {
 
         <Card class="lg:col-span-6">
           <template #title>
-            <div class="text-sm font-semibold">Sumber Masuk &amp; Perangkat Audiens Accept</div>
-            <div class="text-xs font-normal text-slate-500">Saluran kedatangan &amp; perangkat user yang menyetujui cookie</div>
+            <div
+              class="text-sm font-semibold inline-block"
+              v-tooltip.top="'Saluran kedatangan & perangkat user yang menyetujui cookie'"
+            >
+              Sumber &amp; Perangkat (Accept)
+            </div>
           </template>
           <template #content>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
               <div class="space-y-2.5">
                 <div class="font-semibold text-slate-700 dark:text-slate-200">Channel Akuisisi</div>
                 <div v-if="!overview.consent_audience.profile.channels.length" class="text-slate-400 italic">
-                  Belum ada data channel untuk audiens Accept.
+                  Belum ada data channel.
                 </div>
                 <div v-for="ch in overview.consent_audience.profile.channels" :key="ch.channel" class="space-y-1">
                   <div class="flex justify-between">
@@ -630,12 +649,16 @@ const metaTrendChart = computed(() => {
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
         <Card class="lg:col-span-6">
           <template #title>
-            <div class="text-sm font-semibold">Produk Paling Diminati Audiens Accept</div>
-            <div class="text-xs font-normal text-slate-500">Berdasarkan event ViewContent produk pada user yang Accept</div>
+            <div
+              class="text-sm font-semibold inline-block"
+              v-tooltip.top="'Berdasarkan event ViewContent produk pada user yang Accept'"
+            >
+              Produk Populer (Accept)
+            </div>
           </template>
           <template #content>
             <DataTable :value="overview.consent_audience.profile.top_products" size="small" stripedRows class="text-xs">
-              <template #empty><div class="py-4 text-center text-slate-400">Belum ada data produk dilihat oleh audiens Accept.</div></template>
+              <template #empty><div class="py-4 text-center text-slate-400">Belum ada data produk.</div></template>
               <Column field="product" header="Produk" />
               <Column field="category" header="Kategori" />
               <Column field="views" header="Views" class="text-right" />
@@ -646,12 +669,16 @@ const metaTrendChart = computed(() => {
 
         <Card class="lg:col-span-6">
           <template #title>
-            <div class="text-sm font-semibold">Kampanye UTM &amp; Sumber Iklan</div>
-            <div class="text-xs font-normal text-slate-500">Atribusi link iklan (?utm_source=...&amp;utm_campaign=...)</div>
+            <div
+              class="text-sm font-semibold inline-block"
+              v-tooltip.top="'Atribusi link iklan (?utm_source=...&utm_campaign=...)'"
+            >
+              Kampanye UTM
+            </div>
           </template>
           <template #content>
             <DataTable :value="overview.consent_audience.profile.utm_campaigns" size="small" stripedRows class="text-xs">
-              <template #empty><div class="py-4 text-center text-slate-400">Belum ada trafik dengan parameter UTM pada periode ini.</div></template>
+              <template #empty><div class="py-4 text-center text-slate-400">Belum ada data UTM.</div></template>
               <Column field="utm_source" header="Source" />
               <Column field="utm_medium" header="Medium" />
               <Column field="utm_campaign" header="Campaign" />
@@ -670,7 +697,7 @@ const metaTrendChart = computed(() => {
       <Message v-if="!overview.ga4?.is_live" severity="warn" :closable="false">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
           <span>{{ overview.ga4?.message || 'GA4 Data API belum terhubung — menampilkan mode pratinjau.' }}</span>
-          <Button label="Atur Kredensial GA4" size="small" severity="warning" @click="activeTab = 'settings'" />
+          <Button label="Atur GA4" size="small" severity="warning" @click="activeTab = 'settings'" />
         </div>
       </Message>
 
@@ -678,38 +705,34 @@ const metaTrendChart = computed(() => {
       <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
         <Card class="border-t-2 border-t-[#1a73e8]">
           <template #content>
-            <div class="text-[11px] font-medium text-slate-500 uppercase tracking-wide">Users</div>
+            <div class="text-xs font-medium text-slate-500 uppercase tracking-wide" v-tooltip.top="'Total pengguna aktif'">Users</div>
             <div class="text-2xl font-bold text-slate-900 dark:text-white mt-1 tabular-nums">
               {{ Number(overview.ga4?.summary?.total_users || 0).toLocaleString('id-ID') }}
             </div>
-            <div class="text-[11px] text-slate-400 mt-1">Total pengguna aktif</div>
           </template>
         </Card>
         <Card class="border-t-2 border-t-orange-500">
           <template #content>
-            <div class="text-[11px] font-medium text-slate-500 uppercase tracking-wide">Sessions</div>
+            <div class="text-xs font-medium text-slate-500 uppercase tracking-wide" v-tooltip.top="'Total sesi kunjungan'">Sessions</div>
             <div class="text-2xl font-bold text-slate-900 dark:text-white mt-1 tabular-nums">
               {{ Number(overview.ga4?.summary?.sessions || 0).toLocaleString('id-ID') }}
             </div>
-            <div class="text-[11px] text-slate-400 mt-1">Total sesi kunjungan</div>
           </template>
         </Card>
         <Card class="border-t-2 border-t-emerald-500">
           <template #content>
-            <div class="text-[11px] font-medium text-slate-500 uppercase tracking-wide">Views</div>
+            <div class="text-xs font-medium text-slate-500 uppercase tracking-wide" v-tooltip.top="'Tayangan halaman'">Views</div>
             <div class="text-2xl font-bold text-slate-900 dark:text-white mt-1 tabular-nums">
               {{ Number(overview.ga4?.summary?.pageviews || 0).toLocaleString('id-ID') }}
             </div>
-            <div class="text-[11px] text-slate-400 mt-1">Tayangan halaman</div>
           </template>
         </Card>
         <Card class="border-t-2 border-t-purple-500">
           <template #content>
-            <div class="text-[11px] font-medium text-slate-500 uppercase tracking-wide">Views / Session</div>
+            <div class="text-xs font-medium text-slate-500 uppercase tracking-wide" v-tooltip.top="'Rata-rata halaman per sesi'">Views / Session</div>
             <div class="text-2xl font-bold text-slate-900 dark:text-white mt-1 tabular-nums">
               {{ overview.ga4?.summary?.avg_pages_per_session || 0 }}
             </div>
-            <div class="text-[11px] text-slate-400 mt-1">Rata-rata halaman per sesi</div>
           </template>
         </Card>
       </div>
@@ -719,7 +742,7 @@ const metaTrendChart = computed(() => {
         <Card class="lg:col-span-8">
           <template #title>
             <div class="flex flex-wrap items-center justify-between gap-2">
-              <span class="text-sm font-semibold">Reports Snapshot — Tren Trafik GA4</span>
+              <span class="text-sm font-semibold">Tren Trafik GA4</span>
               <div class="flex items-center gap-1 bg-slate-100 dark:bg-slate-800 p-0.5 rounded-lg text-xs font-normal">
                 <button
                   type="button"
@@ -754,10 +777,10 @@ const metaTrendChart = computed(() => {
         </Card>
 
         <Card class="lg:col-span-4">
-          <template #title><div class="text-sm font-semibold">Demographics &amp; Cities (GA4)</div></template>
+          <template #title><div class="text-sm font-semibold">Demografi &amp; Kota</div></template>
           <template #content>
             <div v-if="!overview.ga4?.demographics?.configured" class="text-xs text-slate-400 py-8 text-center">
-              Aktifkan GA4 Property ID &amp; Service Account untuk melihat usia, gender, dan kota dari Google Analytics.
+              Hubungkan GA4 Property ID &amp; Service Account untuk melihat demografi.
             </div>
             <div v-else class="space-y-4 text-xs">
               <div>
@@ -790,7 +813,7 @@ const metaTrendChart = computed(() => {
       <!-- GA4 Acquisition, Pages & Tech Breakdown -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
         <Card class="lg:col-span-4">
-          <template #title><div class="text-sm font-semibold">Traffic Acquisition (Channels)</div></template>
+          <template #title><div class="text-sm font-semibold">Channel Trafik</div></template>
           <template #content>
             <div v-if="!ga4Channels.length" class="py-6 text-center text-xs text-slate-400">Belum ada data channel.</div>
             <div v-else class="space-y-3 text-xs">
@@ -806,13 +829,13 @@ const metaTrendChart = computed(() => {
         </Card>
 
         <Card class="lg:col-span-5">
-          <template #title><div class="text-sm font-semibold">Pages &amp; Screens (Top Pages)</div></template>
+          <template #title><div class="text-sm font-semibold">Halaman Populer</div></template>
           <template #content>
             <DataTable :value="ga4TopPages" size="small" stripedRows class="text-xs">
               <template #empty><div class="py-4 text-center text-slate-400">Belum ada data halaman.</div></template>
-              <Column field="path" header="Page Path">
+              <Column field="path" header="Path">
                 <template #body="{ data }">
-                  <span class="font-mono text-[11px] block truncate max-w-[200px]" :title="data.path">{{ data.path }}</span>
+                  <span class="font-mono text-xs block truncate max-w-[200px]" :title="data.path">{{ data.path }}</span>
                 </template>
               </Column>
               <Column field="views" header="Views" class="text-right" />
@@ -822,7 +845,7 @@ const metaTrendChart = computed(() => {
         </Card>
 
         <Card class="lg:col-span-3">
-          <template #title><div class="text-sm font-semibold">Tech Details (Devices)</div></template>
+          <template #title><div class="text-sm font-semibold">Perangkat</div></template>
           <template #content>
             <div v-if="!ga4Devices.length" class="py-6 text-center text-xs text-slate-400">Belum ada data perangkat.</div>
             <div v-else class="space-y-3 text-xs">
@@ -846,7 +869,7 @@ const metaTrendChart = computed(() => {
       <Message v-if="!overview.gsc.is_live" severity="info" :closable="false">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
           <span>{{ overview.gsc.message }}</span>
-          <Button label="Hubungkan Search Console" size="small" @click="activeTab = 'settings'" />
+          <Button label="Atur GSC" size="small" @click="activeTab = 'settings'" />
         </div>
       </Message>
 
@@ -860,7 +883,7 @@ const metaTrendChart = computed(() => {
             ? 'bg-[#1a73e8] text-white border-[#1a73e8] shadow-md'
             : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-200 hover:border-[#1a73e8]/60'"
         >
-          <div class="text-[11px] font-medium opacity-85">Total Clicks</div>
+          <div class="text-xs font-medium opacity-85">Total Klik</div>
           <div class="text-2xl font-bold mt-1 tabular-nums">{{ overview.gsc.summary.clicks.toLocaleString('id-ID') }}</div>
         </button>
 
@@ -872,7 +895,7 @@ const metaTrendChart = computed(() => {
             ? 'bg-purple-600 text-white border-purple-600 shadow-md'
             : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-200 hover:border-purple-500/60'"
         >
-          <div class="text-[11px] font-medium opacity-85">Total Impressions</div>
+          <div class="text-xs font-medium opacity-85">Total Impresi</div>
           <div class="text-2xl font-bold mt-1 tabular-nums">{{ overview.gsc.summary.impressions.toLocaleString('id-ID') }}</div>
         </button>
 
@@ -884,7 +907,7 @@ const metaTrendChart = computed(() => {
             ? 'bg-teal-600 text-white border-teal-600 shadow-md'
             : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-200 hover:border-teal-500/60'"
         >
-          <div class="text-[11px] font-medium opacity-85">Average CTR</div>
+          <div class="text-xs font-medium opacity-85">Rata-rata CTR</div>
           <div class="text-2xl font-bold mt-1 tabular-nums">{{ overview.gsc.summary.ctr }}%</div>
         </button>
 
@@ -896,7 +919,7 @@ const metaTrendChart = computed(() => {
             ? 'bg-amber-600 text-white border-amber-600 shadow-md'
             : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-200 hover:border-amber-500/60'"
         >
-          <div class="text-[11px] font-medium opacity-85">Average Position</div>
+          <div class="text-xs font-medium opacity-85">Posisi Rata-rata</div>
           <div class="text-2xl font-bold mt-1 tabular-nums">#{{ overview.gsc.summary.position }}</div>
         </button>
       </div>
@@ -905,8 +928,12 @@ const metaTrendChart = computed(() => {
       <Card v-if="overview.gsc.daily_trend.length">
         <template #title>
           <div class="flex items-center justify-between">
-            <span class="text-sm font-semibold">Performance on Google Search</span>
-            <span class="text-[11px] text-slate-400 font-normal">Klik kartu metrik di atas untuk toggle grafik</span>
+            <span
+              class="text-sm font-semibold"
+              v-tooltip.top="'Klik kartu metrik di atas untuk toggle grafik'"
+            >
+              Performa Google Search
+            </span>
           </div>
         </template>
         <template #content>
@@ -947,41 +974,41 @@ const metaTrendChart = computed(() => {
             <InputText
               v-if="gscSubTab !== 'devices'"
               v-model="gscSearch"
-              placeholder="Filter query atau URL..."
+              placeholder="Cari query/URL..."
               class="w-full sm:w-64 !text-xs !py-1.5"
             />
           </div>
         </template>
         <template #content>
           <DataTable v-if="gscSubTab === 'queries'" :value="filteredGscQueries" paginator :rows="10" size="small" stripedRows class="text-xs">
-            <template #empty><div class="py-4 text-center text-slate-400">Belum ada data keyword Search Console.</div></template>
-            <Column field="query" header="Top Queries" sortable />
-            <Column field="clicks" header="Clicks" sortable class="text-right" />
-            <Column field="impressions" header="Impressions" sortable class="text-right" />
+            <template #empty><div class="py-4 text-center text-slate-400">Belum ada data query.</div></template>
+            <Column field="query" header="Query" sortable />
+            <Column field="clicks" header="Klik" sortable class="text-right" />
+            <Column field="impressions" header="Impresi" sortable class="text-right" />
             <Column field="ctr" header="CTR (%)" sortable class="text-right" />
-            <Column field="position" header="Position" sortable class="text-right" />
+            <Column field="position" header="Posisi" sortable class="text-right" />
           </DataTable>
 
           <DataTable v-else-if="gscSubTab === 'pages'" :value="filteredGscPages" paginator :rows="10" size="small" stripedRows class="text-xs">
-            <template #empty><div class="py-4 text-center text-slate-400">Belum ada data halaman Search Console.</div></template>
-            <Column field="page" header="Top Pages" sortable>
+            <template #empty><div class="py-4 text-center text-slate-400">Belum ada data halaman.</div></template>
+            <Column field="page" header="Halaman" sortable>
               <template #body="{ data }">
-                <span class="font-mono text-[11px] block truncate max-w-[360px]" :title="data.page">{{ data.page }}</span>
+                <span class="font-mono text-xs block truncate max-w-[360px]" :title="data.page">{{ data.page }}</span>
               </template>
             </Column>
-            <Column field="clicks" header="Clicks" sortable class="text-right" />
-            <Column field="impressions" header="Impressions" sortable class="text-right" />
+            <Column field="clicks" header="Klik" sortable class="text-right" />
+            <Column field="impressions" header="Impresi" sortable class="text-right" />
             <Column field="ctr" header="CTR (%)" sortable class="text-right" />
-            <Column field="position" header="Position" sortable class="text-right" />
+            <Column field="position" header="Posisi" sortable class="text-right" />
           </DataTable>
 
           <DataTable v-else :value="overview.gsc.devices" size="small" stripedRows class="text-xs">
-            <template #empty><div class="py-4 text-center text-slate-400">Belum ada data perangkat Search Console.</div></template>
-            <Column field="device" header="Device" sortable />
-            <Column field="clicks" header="Clicks" sortable class="text-right" />
-            <Column field="impressions" header="Impressions" sortable class="text-right" />
+            <template #empty><div class="py-4 text-center text-slate-400">Belum ada data perangkat.</div></template>
+            <Column field="device" header="Perangkat" sortable />
+            <Column field="clicks" header="Klik" sortable class="text-right" />
+            <Column field="impressions" header="Impresi" sortable class="text-right" />
             <Column field="ctr" header="CTR (%)" sortable class="text-right" />
-            <Column field="position" header="Position" sortable class="text-right" />
+            <Column field="position" header="Posisi" sortable class="text-right" />
           </DataTable>
         </template>
       </Card>
@@ -995,16 +1022,16 @@ const metaTrendChart = computed(() => {
       <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
         <Card>
           <template #content>
-            <div class="text-[11px] text-slate-500">Pixel PageView (Mirror Live)</div>
+            <div class="text-xs text-slate-500">PageView (Pixel)</div>
             <div class="text-2xl font-bold text-slate-900 dark:text-white mt-1 tabular-nums">
               {{ overview.meta.internal_mirror.funnel.PageView.toLocaleString('id-ID') }}
             </div>
-            <div class="text-[10px] text-slate-400 mt-0.5">Pixel ID: {{ overview.meta.pixel_id }}</div>
+            <div class="text-xs text-slate-400 mt-0.5">ID: {{ overview.meta.pixel_id }}</div>
           </template>
         </Card>
         <Card>
           <template #content>
-            <div class="text-[11px] text-slate-500">ViewContent (Detail Produk)</div>
+            <div class="text-xs text-slate-500 inline-block" v-tooltip.top="'Detail Produk'">ViewContent</div>
             <div class="text-2xl font-bold text-blue-600 mt-1 tabular-nums">
               {{ overview.meta.internal_mirror.funnel.ViewContent.toLocaleString('id-ID') }}
             </div>
@@ -1012,7 +1039,7 @@ const metaTrendChart = computed(() => {
         </Card>
         <Card>
           <template #content>
-            <div class="text-[11px] text-slate-500">Lead (Form / Newsletter)</div>
+            <div class="text-xs text-slate-500 inline-block" v-tooltip.top="'Form / Newsletter'">Lead</div>
             <div class="text-2xl font-bold text-emerald-600 mt-1 tabular-nums">
               {{ overview.meta.internal_mirror.funnel.Lead.toLocaleString('id-ID') }}
             </div>
@@ -1020,7 +1047,7 @@ const metaTrendChart = computed(() => {
         </Card>
         <Card>
           <template #content>
-            <div class="text-[11px] text-slate-500">Contact (WhatsApp / Sales)</div>
+            <div class="text-xs text-slate-500 inline-block" v-tooltip.top="'WhatsApp / Sales'">Contact</div>
             <div class="text-2xl font-bold text-[#E3000F] mt-1 tabular-nums">
               {{ overview.meta.internal_mirror.funnel.Contact.toLocaleString('id-ID') }}
             </div>
@@ -1030,17 +1057,17 @@ const metaTrendChart = computed(() => {
 
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
         <Card class="lg:col-span-6">
-          <template #title><div class="text-sm font-semibold">Tren Event Meta Pixel Harian</div></template>
+          <template #title><div class="text-sm font-semibold">Tren Event Pixel</div></template>
           <template #content>
             <div class="h-64"><Chart type="bar" :data="metaTrendChart" :options="commonChartOptions" /></div>
           </template>
         </Card>
 
         <Card class="lg:col-span-6">
-          <template #title><div class="text-sm font-semibold">Produk Terbanyak Memicu ViewContent &amp; Lead</div></template>
+          <template #title><div class="text-sm font-semibold">Produk Populer (Pixel)</div></template>
           <template #content>
             <DataTable :value="overview.meta.internal_mirror.top_products" size="small" stripedRows class="text-xs">
-              <template #empty><div class="py-4 text-center text-slate-400">Belum ada event produk tercatat.</div></template>
+              <template #empty><div class="py-4 text-center text-slate-400">Belum ada event produk.</div></template>
               <Column field="content_name" header="Produk / Konten" />
               <Column field="content_category" header="Kategori" />
               <Column field="views" header="ViewContent" class="text-right" />
@@ -1054,21 +1081,21 @@ const metaTrendChart = computed(() => {
       <Message v-if="!overview.meta.graph_api.is_live" severity="info" :closable="false">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
           <span>{{ overview.meta.graph_api.message }}</span>
-          <Button label="Hubungkan Meta Graph API" size="small" @click="activeTab = 'settings'" />
+          <Button label="Atur Meta API" size="small" @click="activeTab = 'settings'" />
         </div>
       </Message>
 
       <template v-else-if="overview.meta.graph_api.summary">
         <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
-          <Card><template #content><div class="text-[11px] text-slate-500">Total Spend Iklan</div><div class="text-xl font-bold mt-1">{{ formatRupiah(overview.meta.graph_api.summary.spend) }}</div></template></Card>
-          <Card><template #content><div class="text-[11px] text-slate-500">Reach &amp; Impresi</div><div class="text-xl font-bold mt-1">{{ overview.meta.graph_api.summary.reach.toLocaleString('id-ID') }} / {{ overview.meta.graph_api.summary.impressions.toLocaleString('id-ID') }}</div></template></Card>
-          <Card><template #content><div class="text-[11px] text-slate-500">Klik &amp; CTR</div><div class="text-xl font-bold mt-1">{{ overview.meta.graph_api.summary.clicks.toLocaleString('id-ID') }} ({{ overview.meta.graph_api.summary.ctr }}%)</div></template></Card>
-          <Card><template #content><div class="text-[11px] text-slate-500">Leads dari Meta Ads</div><div class="text-xl font-bold text-emerald-600 mt-1">{{ overview.meta.graph_api.summary.leads }}</div></template></Card>
+          <Card><template #content><div class="text-xs text-slate-500">Spend Iklan</div><div class="text-xl font-bold mt-1">{{ formatRupiah(overview.meta.graph_api.summary.spend) }}</div></template></Card>
+          <Card><template #content><div class="text-xs text-slate-500">Reach &amp; Impresi</div><div class="text-xl font-bold mt-1">{{ overview.meta.graph_api.summary.reach.toLocaleString('id-ID') }} / {{ overview.meta.graph_api.summary.impressions.toLocaleString('id-ID') }}</div></template></Card>
+          <Card><template #content><div class="text-xs text-slate-500">Klik &amp; CTR</div><div class="text-xl font-bold mt-1">{{ overview.meta.graph_api.summary.clicks.toLocaleString('id-ID') }} ({{ overview.meta.graph_api.summary.ctr }}%)</div></template></Card>
+          <Card><template #content><div class="text-xs text-slate-500">Leads Meta Ads</div><div class="text-xl font-bold text-emerald-600 mt-1">{{ overview.meta.graph_api.summary.leads }}</div></template></Card>
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
           <Card class="lg:col-span-6">
-            <template #title><div class="text-sm font-semibold">Demografi Audiens Iklan (Usia &amp; Gender)</div></template>
+            <template #title><div class="text-sm font-semibold">Demografi Iklan</div></template>
             <template #content>
               <DataTable :value="overview.meta.graph_api.demographics.ages_genders" size="small" stripedRows class="text-xs">
                 <Column field="age" header="Usia" />
@@ -1094,13 +1121,13 @@ const metaTrendChart = computed(() => {
       </template>
 
       <Card>
-        <template #title><div class="text-sm font-semibold">Log Event Pixel Terbaru</div></template>
+        <template #title><div class="text-sm font-semibold">Log Event Pixel</div></template>
         <template #content>
           <DataTable :value="overview.meta.internal_mirror.recent_events" size="small" stripedRows scrollable scrollHeight="250px" class="text-xs">
-            <template #empty><div class="py-4 text-center text-slate-400">Belum ada event Pixel tercatat.</div></template>
+            <template #empty><div class="py-4 text-center text-slate-400">Belum ada event Pixel.</div></template>
             <Column field="event_name" header="Event">
               <template #body="{ data }">
-                <Tag :value="data.event_name" :severity="data.event_name === 'Lead' || data.event_name === 'Contact' ? 'success' : 'info'" class="!text-[10px]" />
+                <Tag :value="data.event_name" :severity="data.event_name === 'Lead' || data.event_name === 'Contact' ? 'success' : 'info'" class="!text-xs" />
               </template>
             </Column>
             <Column field="content_name" header="Produk / Konten" />
@@ -1128,8 +1155,7 @@ const metaTrendChart = computed(() => {
         <!-- Google Analytics & Search Console -->
         <Card>
           <template #title>
-            <div class="text-sm font-semibold">Google Analytics 4 &amp; Search Console</div>
-            <div class="text-xs font-normal text-slate-500">Gunakan Service Account JSON yang diberi akses Viewer di GA4 &amp; User di GSC</div>
+            <div class="text-sm font-semibold">GA4 &amp; Search Console</div>
           </template>
           <template #content>
             <div class="space-y-3 text-xs">
@@ -1139,8 +1165,8 @@ const metaTrendChart = computed(() => {
                   <InputText v-model="form.google_analytics_id" placeholder="G-7BMXTL20L6" class="w-full" size="small" />
                 </div>
                 <div>
-                  <label class="block font-medium mb-1">GA4 Property ID (Angka)</label>
-                  <InputText v-model="form.ga_property_id" placeholder="Contoh: 412345678" class="w-full" size="small" />
+                  <label class="block font-medium mb-1">GA4 Property ID</label>
+                  <InputText v-model="form.ga_property_id" placeholder="412345678" class="w-full" size="small" />
                 </div>
               </div>
 
@@ -1156,22 +1182,25 @@ const metaTrendChart = computed(() => {
               </div>
 
               <div>
-                <label class="block font-medium mb-1">Google Search Console Site URL</label>
-                <InputText v-model="form.gsc_site_url" placeholder="https://kencanaindonesia.co.id/ atau sc-domain:kencanaindonesia.co.id" class="w-full" size="small" />
+                <label class="block font-medium mb-1">GSC Site URL</label>
+                <InputText v-model="form.gsc_site_url" placeholder="https://... atau sc-domain:..." class="w-full" size="small" />
               </div>
 
               <div>
-                <label class="block font-medium mb-1">
+                <label
+                  class="block font-medium mb-1"
+                  v-tooltip.top="'Gunakan Service Account JSON yang diberi akses Viewer di GA4 & User di GSC'"
+                >
                   Google Service Account JSON
                   <span v-if="settingsMeta.has_service_account" class="text-emerald-600 font-semibold ml-1">
-                    (Sudah terpasang: {{ settingsMeta.masked_service_account }})
+                    (Terpasang: {{ settingsMeta.masked_service_account }})
                   </span>
                 </label>
                 <Textarea
                   v-model="form.ga_service_account_json"
                   rows="4"
-                  placeholder="Tempel isi file service-account.json di sini (kosongkan jika tidak ingin mengganti)"
-                  class="w-full font-mono text-[11px]"
+                  placeholder="Tempel JSON Service Account (kosongkan jika tidak diubah)"
+                  class="w-full font-mono text-xs"
                 />
               </div>
             </div>
@@ -1181,8 +1210,12 @@ const metaTrendChart = computed(() => {
         <!-- Meta Pixel & Marketing API -->
         <Card>
           <template #title>
-            <div class="text-sm font-semibold">Meta Pixel &amp; Meta Marketing API</div>
-            <div class="text-xs font-normal text-slate-500">Isi Ad Account ID &amp; System User Token untuk menarik demografi iklan &amp; kampanye dari Meta</div>
+            <div
+              class="text-sm font-semibold inline-block"
+              v-tooltip.top="'Isi Ad Account ID & System User Token untuk menarik demografi iklan & kampanye dari Meta'"
+            >
+              Meta Pixel &amp; Marketing API
+            </div>
           </template>
           <template #content>
             <div class="space-y-3 text-xs">
@@ -1193,27 +1226,27 @@ const metaTrendChart = computed(() => {
 
               <div>
                 <label class="block font-medium mb-1">Meta Ad Account ID</label>
-                <InputText v-model="form.meta_ad_account_id" placeholder="Contoh: 123456789012345 (tanpa act_)" class="w-full" size="small" />
+                <InputText v-model="form.meta_ad_account_id" placeholder="123456789012345 (tanpa act_)" class="w-full" size="small" />
               </div>
 
               <div>
                 <label class="block font-medium mb-1">
-                  Meta System User Access Token
+                  System User Token
                   <span v-if="settingsMeta.has_meta_access_token" class="text-emerald-600 font-semibold ml-1">
-                    (Token tersimpan)
+                    (Tersimpan)
                   </span>
                 </label>
                 <Textarea
                   v-model="form.meta_access_token"
                   rows="4"
-                  placeholder="Tempel System User Token dari Meta Business Manager (kosongkan jika tidak ingin mengganti)"
-                  class="w-full font-mono text-[11px]"
+                  placeholder="Tempel System User Token (kosongkan jika tidak diubah)"
+                  class="w-full font-mono text-xs"
                 />
               </div>
 
               <div class="pt-2 flex justify-end">
                 <Button
-                  label="Simpan &amp; Hubungkan Integrasi"
+                  label="Simpan Pengaturan"
                   icon="pi pi-save"
                   :loading="isSavingSettings"
                   @click="saveSettings"

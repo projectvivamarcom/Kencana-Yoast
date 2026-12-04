@@ -112,7 +112,7 @@ onMounted(() => {
   <div class="space-y-6 max-w-7xl mx-auto pb-12">
     <!-- Top Page Header -->
     <PageHeader
-      title="Analytics Akun Sosial Media"
+      title="Analytics Akun Sosmed"
       subtitle="Pertumbuhan followers, perbandingan periode (hari/minggu/bulan), performa pillar &amp; format, serta evaluasi per akun"
     >
       <template #actions>
@@ -135,10 +135,10 @@ onMounted(() => {
       <template #right>
         <!-- Multi-Account Selector -->
         <div class="flex items-center gap-2 bg-white dark:bg-slate-800 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-xs">
-          <span class="font-semibold text-slate-400 uppercase text-[10px] tracking-wider">Pilih Akun:</span>
           <select
             v-model="selectedAccountId"
             @change="onAccountChange"
+            title="Pilih Akun Sosmed"
             class="font-semibold text-slate-800 dark:text-slate-100 bg-transparent focus:outline-none cursor-pointer"
           >
             <option
@@ -172,7 +172,7 @@ onMounted(() => {
         <div>
           <div class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Followers / Subscribers</div>
           <div class="text-2xl font-semibold text-slate-900 dark:text-white mt-0.5">{{ formatNumber(analyticsData.summary.followers) }}</div>
-          <div class="text-[11px] text-slate-500 mt-1 flex items-center space-x-1 dark:text-slate-400">
+          <div class="text-xs text-slate-500 mt-1 flex items-center space-x-1 dark:text-slate-400">
             <span>Hari ini:</span>
             <span
               class="font-semibold"
@@ -194,8 +194,8 @@ onMounted(() => {
           <div class="text-2xl font-semibold text-slate-900 dark:text-white mt-0.5 text-emerald-600">
             {{ analyticsData.summary.diff_week >= 0 ? '+' : '' }}{{ formatNumber(analyticsData.summary.diff_week) }}
           </div>
-          <div class="text-[11px] text-slate-500 mt-1 dark:text-slate-400">
-            <span>Dibanding 7 hari lalu</span>
+          <div class="text-xs text-slate-500 mt-1 dark:text-slate-400">
+            <span>vs 7 hari lalu</span>
           </div>
         </div>
       </div>
@@ -210,8 +210,8 @@ onMounted(() => {
           <div class="text-2xl font-semibold text-slate-900 dark:text-white mt-0.5 text-blue-600">
             {{ analyticsData.summary.diff_month >= 0 ? '+' : '' }}{{ formatNumber(analyticsData.summary.diff_month) }}
           </div>
-          <div class="text-[11px] text-slate-500 mt-1 dark:text-slate-400">
-            <span>Dibanding 30 hari lalu</span>
+          <div class="text-xs text-slate-500 mt-1 dark:text-slate-400">
+            <span>vs 30 hari lalu</span>
           </div>
         </div>
       </div>
@@ -224,7 +224,7 @@ onMounted(() => {
         <div>
           <div class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Total Penayangan</div>
           <div class="text-2xl font-semibold text-slate-900 dark:text-white mt-0.5">{{ formatNumber(analyticsData.summary.total_views) }}</div>
-          <div class="text-[11px] text-slate-500 mt-1 dark:text-slate-400">
+          <div class="text-xs text-slate-500 mt-1 dark:text-slate-400">
             <span>Dari <strong>{{ analyticsData.summary.total_posts }}</strong> konten terbit</span>
           </div>
         </div>
@@ -236,7 +236,7 @@ onMounted(() => {
       <!-- Performa per Content Pillar -->
       <div class="bg-white dark:bg-slate-900 p-5 rounded-lg border border-slate-200/80 dark:border-slate-800 shadow-2xs space-y-4">
         <h2 class="text-sm font-semibold text-slate-900 dark:text-white">
-          Efektivitas Berdasarkan Content Pillar
+          Performa Content Pillar
         </h2>
         <div class="space-y-3">
           <div
@@ -249,7 +249,7 @@ onMounted(() => {
                 <span class="w-2.5 h-2.5 rounded-full" :style="{ backgroundColor: p.color }"></span>
                 <span class="font-semibold text-slate-800 dark:text-slate-200 text-xs">{{ p.pillar_name }}</span>
               </div>
-              <p class="text-[11px] text-slate-400 mt-0.5">
+              <p class="text-xs text-slate-400 mt-0.5">
                 {{ p.total_posts }} konten &bull; Rata-rata {{ formatNumber(p.avg_views) }} views
               </p>
             </div>
@@ -265,7 +265,7 @@ onMounted(() => {
       <!-- Performa per Format Konten -->
       <div class="bg-white dark:bg-slate-900 p-5 rounded-lg border border-slate-200/80 dark:border-slate-800 shadow-2xs space-y-4">
         <h2 class="text-sm font-semibold text-slate-900 dark:text-white">
-          Efektivitas Berdasarkan Format Konten
+          Performa Format Konten
         </h2>
         <div class="space-y-3">
           <div
@@ -275,7 +275,7 @@ onMounted(() => {
           >
             <div>
               <div class="font-semibold text-slate-800 dark:text-slate-200 text-xs">{{ f.format }}</div>
-              <p class="text-[11px] text-slate-400 mt-0.5">
+              <p class="text-xs text-slate-400 mt-0.5">
                 {{ f.count }} konten &bull; Rata-rata {{ formatNumber(f.avg_views) }} views
               </p>
             </div>
@@ -292,9 +292,9 @@ onMounted(() => {
     <!-- Top Content List -->
     <div class="bg-white dark:bg-slate-900 p-5 rounded-lg border border-slate-200/80 dark:border-slate-800 shadow-2xs space-y-4">
       <div class="flex items-center justify-between">
-        <h2 class="text-sm font-semibold text-slate-900 dark:text-white flex items-center space-x-2">
+        <h2 class="text-sm font-semibold text-slate-900 dark:text-white flex items-center space-x-2" title="Konten dengan Views & Engagement tertinggi">
           <Award class="w-4 h-4 text-amber-500" />
-          <span>Top Performer Konten (Views &amp; Engagement Tertinggi)</span>
+          <span>Top Konten</span>
         </h2>
       </div>
 
@@ -302,12 +302,12 @@ onMounted(() => {
         <table class="w-full text-left text-xs">
           <thead class="bg-slate-50 dark:bg-slate-800 text-slate-500 font-semibold border-b dark:text-slate-400">
             <tr>
-              <th class="p-3">Judul Konten</th>
+              <th class="p-3">Konten</th>
               <th class="p-3">Format</th>
               <th class="p-3">Pillar</th>
               <th class="p-3 text-right">Views</th>
               <th class="p-3 text-right">Likes</th>
-              <th class="p-3 text-right">Engagement Rate</th>
+              <th class="p-3 text-right">ER</th>
               <th class="p-3 text-right">Aksi</th>
             </tr>
           </thead>
@@ -321,7 +321,7 @@ onMounted(() => {
               <td class="p-3 text-right font-semibold text-rose-600">{{ top.er }}%</td>
               <td class="p-3 text-right">
                 <a :href="top.post_url" target="_blank" class="text-rose-600 hover:underline flex items-center justify-end space-x-1">
-                  <span>Lihat Post</span>
+                  <span>Buka</span>
                   <ExternalLink class="w-3 h-3" />
                 </a>
               </td>
@@ -334,15 +334,10 @@ onMounted(() => {
     <!-- Evaluasi & Action Plan (Manual Input Analyst) -->
     <div class="bg-white dark:bg-slate-900 p-5 rounded-lg border border-slate-200/80 dark:border-slate-800 shadow-2xs space-y-4">
       <div class="flex items-center justify-between">
-        <div>
-          <h2 class="text-sm font-semibold text-slate-900 dark:text-white flex items-center space-x-2">
-            <Sparkles class="w-4 h-4 text-rose-600" />
-            <span>Evaluasi &amp; Action Plan Social Media Analyst</span>
-          </h2>
-          <p class="text-xs text-slate-400 mt-0.5">
-            Ditinjau dan diisi manual oleh Social Media Analyst sesuai alur Profesional Dashboard Excel
-          </p>
-        </div>
+        <h2 class="text-sm font-semibold text-slate-900 dark:text-white flex items-center space-x-2" v-tooltip.top="'Diisi manual oleh Social Media Analyst'">
+          <Sparkles class="w-4 h-4 text-rose-600" />
+          <span>Evaluasi &amp; Action Plan</span>
+        </h2>
 
         <button
           @click="saveEvaluationPlan"
@@ -356,26 +351,26 @@ onMounted(() => {
 
       <div v-if="saveSuccess" class="p-3 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs flex items-center space-x-2 dark:bg-emerald-950/40 dark:border-emerald-900/60 dark:text-emerald-300">
         <CheckCircle2 class="w-4 h-4" />
-        <span>Evaluasi dan Action Plan berhasil disimpan untuk akun ini!</span>
+        <span>Evaluasi berhasil disimpan.</span>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
         <div>
-          <label class="block font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Evaluasi Performa Periode Ini:</label>
+          <label class="block font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Evaluasi Performa</label>
           <textarea
             v-model="evalText"
             rows="4"
-            placeholder="Analisis mengenai konten yang berhasil, respon audiens, lonjakan followers, serta kendala yang ditemukan..."
+            placeholder="Catatan konten berhasil, respon audiens, kendala..."
             class="w-full bg-slate-50 dark:bg-slate-800 p-3 rounded-lg border border-slate-200 dark:border-slate-700 focus:outline-hidden text-slate-800 dark:text-slate-100"
           ></textarea>
         </div>
 
         <div>
-          <label class="block font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Action Plan / Rencana Tindak Lanjut:</label>
+          <label class="block font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Action Plan</label>
           <textarea
             v-model="actionPlanText"
             rows="4"
-            placeholder="Rencana penyesuaian strategi, variasi format reels, jam posting optimal, atau tema konten prioritas minggu depan..."
+            placeholder="Penyesuaian strategi, format, jam posting, tema prioritas..."
             class="w-full bg-slate-50 dark:bg-slate-800 p-3 rounded-lg border border-slate-200 dark:border-slate-700 focus:outline-hidden text-slate-800 dark:text-slate-100"
           ></textarea>
         </div>

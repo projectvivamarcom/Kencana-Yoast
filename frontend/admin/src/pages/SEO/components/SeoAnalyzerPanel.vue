@@ -139,10 +139,13 @@ const technicalItems = computed(() => {
     <div class="wp-postbox-header bg-gray-50 dark:bg-slate-800/80 border-b border-wp-border dark:border-slate-800 flex items-center justify-between py-2.5 px-4">
       <div class="flex items-center space-x-2.5">
         <BarChart2 class="w-4 h-4 text-[#2271b1]" />
-        <span class="font-semibold text-gray-800 dark:text-slate-100 text-sm">Kencana SEO Analysis</span>
-        <span class="text-[10px] bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-800 font-semibold px-2 py-0.5 rounded-full flex items-center space-x-1">
+        <span class="font-semibold text-gray-800 dark:text-slate-100 text-sm">Analisis SEO</span>
+        <span
+          class="text-xs bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-800 font-semibold px-2 py-0.5 rounded-full flex items-center space-x-1"
+          v-tooltip.top="'Kencana SEO Engine Active'"
+        >
           <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 inline-block"></span>
-          <span>Kencana SEO Engine Active</span>
+          <span>Engine Aktif</span>
         </span>
       </div>
 
@@ -153,7 +156,7 @@ const technicalItems = computed(() => {
         class="wp-btn flex items-center space-x-1 text-xs py-1 px-2.5 dark:bg-slate-800 dark:border-slate-700 dark:text-slate-200 hover:border-wp-blue dark:hover:border-blue-500 cursor-pointer"
       >
         <RotateCw class="w-3.5 h-3.5" :class="{ 'animate-spin text-wp-blue': isAnalyzing }" />
-        <span>{{ isAnalyzing ? 'Analyzing...' : 'Re-analyze' }}</span>
+        <span>{{ isAnalyzing ? 'Menganalisis...' : 'Analisis Ulang' }}</span>
       </button>
     </div>
 
@@ -166,7 +169,7 @@ const technicalItems = computed(() => {
             <BarChart2 class="w-5 h-5" />
           </div>
           <div class="space-y-0.5">
-            <div class="text-[11px] uppercase tracking-wider text-gray-500 dark:text-slate-400 font-semibold">Kencana SEO Score</div>
+            <div class="text-xs uppercase tracking-wider text-gray-500 dark:text-slate-400 font-semibold">Skor SEO</div>
             <div class="text-base font-semibold text-gray-800 dark:text-slate-100 tabular-nums">
               {{ seoScore !== null ? seoScore : '—' }} / 100
             </div>
@@ -182,7 +185,7 @@ const technicalItems = computed(() => {
             <FileCheck class="w-5 h-5" />
           </div>
           <div class="space-y-0.5">
-            <div class="text-[11px] uppercase tracking-wider text-gray-500 dark:text-slate-400 font-semibold">Readability Score</div>
+            <div class="text-xs uppercase tracking-wider text-gray-500 dark:text-slate-400 font-semibold">Keterbacaan</div>
             <div class="text-base font-semibold text-gray-800 dark:text-slate-100 tabular-nums">
               {{ readabilityScore !== null ? readabilityScore : '—' }} / 100
             </div>
@@ -194,16 +197,15 @@ const technicalItems = computed(() => {
 
         <!-- Focus Keyphrase Quick Input -->
         <div class="sm:col-span-2 lg:col-span-1 bg-white dark:bg-slate-900 p-3 rounded border border-gray-200 dark:border-slate-800 shadow-xs flex flex-col justify-center">
-          <label class="text-[11px] uppercase tracking-wider text-gray-500 dark:text-slate-400 font-semibold mb-1 flex items-center justify-between">
-            <span>Focus Keyphrase</span>
-            <span class="text-[10px] text-gray-400 font-normal">Target keyword</span>
+          <label class="text-xs uppercase tracking-wider text-gray-500 dark:text-slate-400 font-semibold mb-1.5 block">
+            Focus Keyphrase
           </label>
           <div class="relative">
             <input 
               type="text"
               :value="focusKeyphrase"
               @input="emit('update:focusKeyphrase', ($event.target as HTMLInputElement).value)"
-              placeholder="e.g. kencana hills surabaya"
+              placeholder="Contoh: baja ringan SNI"
               class="w-full text-xs px-2.5 py-1.5 border border-gray-300 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:placeholder-slate-500 rounded focus:ring-1 focus:ring-wp-blue focus:outline-none"
             />
           </div>
@@ -218,7 +220,7 @@ const technicalItems = computed(() => {
           :class="activeTab === 'content' ? 'border-wp-blue text-wp-blue dark:border-blue-400 dark:text-blue-400' : 'border-transparent text-gray-600 dark:text-slate-400 hover:text-gray-900 dark:hover:text-slate-200'"
         >
           <FileCheck class="w-3.5 h-3.5" />
-          <span>CONTENT SEO ({{ contentItems.length }})</span>
+          <span>KONTEN SEO ({{ contentItems.length }})</span>
         </button>
 
         <button 
@@ -227,7 +229,7 @@ const technicalItems = computed(() => {
           :class="activeTab === 'technical' ? 'border-wp-blue text-wp-blue dark:border-blue-400 dark:text-blue-400' : 'border-transparent text-gray-600 dark:text-slate-400 hover:text-gray-900 dark:hover:text-slate-200'"
         >
           <ShieldCheck class="w-3.5 h-3.5" />
-          <span>TECHNICAL SEO ({{ technicalItems.length }})</span>
+          <span>TEKNIS SEO ({{ technicalItems.length }})</span>
         </button>
 
         <button 
@@ -236,7 +238,7 @@ const technicalItems = computed(() => {
           :class="activeTab === 'search' ? 'border-wp-blue text-wp-blue dark:border-blue-400 dark:text-blue-400' : 'border-transparent text-gray-600 dark:text-slate-400 hover:text-gray-900 dark:hover:text-slate-200'"
         >
           <Search class="w-3.5 h-3.5" />
-          <span>SEARCH PREVIEW</span>
+          <span>PRATINJAU GOOGLE</span>
         </button>
 
         <button 
@@ -245,26 +247,26 @@ const technicalItems = computed(() => {
           :class="activeTab === 'social' ? 'border-wp-blue text-wp-blue dark:border-blue-400 dark:text-blue-400' : 'border-transparent text-gray-600 dark:text-slate-400 hover:text-gray-900 dark:hover:text-slate-200'"
         >
           <Share2 class="w-3.5 h-3.5" />
-          <span>SOCIAL PREVIEW</span>
+          <span>SOSIAL</span>
         </button>
       </div>
 
       <!-- Tab 1: CONTENT SEO -->
       <div v-show="activeTab === 'content'" class="border border-gray-200 dark:border-slate-800 rounded-md bg-white dark:bg-slate-900 divide-y divide-gray-100 dark:divide-slate-800">
         <div class="p-2.5 bg-gray-50/70 dark:bg-slate-800/60 text-xs font-semibold text-gray-700 dark:text-slate-300 flex items-center justify-between">
-          <span class="tracking-wide uppercase text-[11px]">CONTENT SEO Results &amp; Checks</span>
-          <div class="flex items-center space-x-3 text-[11px]">
+          <span class="tracking-wide uppercase text-xs">Hasil Konten SEO</span>
+          <div class="flex items-center space-x-3 text-xs">
             <span class="flex items-center space-x-1 text-emerald-700 dark:text-emerald-400">
               <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
-              <span>Good ({{ contentItems.filter(i => i.status === 'good').length }})</span>
+              <span>Baik ({{ contentItems.filter(i => i.status === 'good').length }})</span>
             </span>
             <span class="flex items-center space-x-1 text-amber-700 dark:text-amber-400">
               <span class="w-2 h-2 rounded-full bg-amber-500"></span>
-              <span>Improvement ({{ contentItems.filter(i => i.status === 'improvement').length }})</span>
+              <span>Cukup ({{ contentItems.filter(i => i.status === 'improvement').length }})</span>
             </span>
             <span class="flex items-center space-x-1 text-rose-700 dark:text-rose-400">
               <span class="w-2 h-2 rounded-full bg-rose-500"></span>
-              <span>Problems ({{ contentItems.filter(i => i.status === 'problem').length }})</span>
+              <span>Masalah ({{ contentItems.filter(i => i.status === 'problem').length }})</span>
             </span>
           </div>
         </div>
@@ -281,8 +283,8 @@ const technicalItems = computed(() => {
 
       <!-- Tab 2: TECHNICAL SEO -->
       <div v-show="activeTab === 'technical'" class="border border-gray-200 dark:border-slate-800 rounded-md bg-white dark:bg-slate-900 divide-y divide-gray-100 dark:divide-slate-800">
-        <div class="p-2.5 bg-gray-50/70 dark:bg-slate-800/60 text-xs font-semibold text-gray-700 dark:text-slate-300 tracking-wide uppercase text-[11px]">
-          TECHNICAL SEO Parameters &amp; Crawlability
+        <div class="p-2.5 bg-gray-50/70 dark:bg-slate-800/60 text-xs font-semibold text-gray-700 dark:text-slate-300 tracking-wide uppercase">
+          Parameter Teknis SEO
         </div>
         <AnalysisItemRow 
           v-for="(item, idx) in technicalItems"

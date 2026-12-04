@@ -44,9 +44,9 @@ const formattedContent = computed(() => {
       <div class="px-6 py-3.5 bg-gray-50 dark:bg-slate-850 border-b border-gray-200 dark:border-slate-800 flex items-center justify-between">
         <div class="flex items-center gap-2">
           <Eye class="w-4 h-4 text-[#2271b1]" />
-          <span class="font-semibold text-sm text-[#1d2327] dark:text-slate-100">Post Preview</span>
+          <span class="font-semibold text-sm text-[#1d2327] dark:text-slate-100">Pratinjau Artikel</span>
           <span class="text-xs bg-amber-100 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800/60 px-2 py-0.5 rounded-full font-medium">
-            Draft Preview Mode
+            Pratinjau
           </span>
         </div>
         <button
@@ -73,7 +73,7 @@ const formattedContent = computed(() => {
 
         <!-- Title -->
         <h1 class="text-2xl sm:text-3xl font-semibold text-gray-900 dark:text-white leading-[1.25] font-sans tracking-normal">
-          {{ title || 'Untitled Post' }}
+          {{ title || 'Tanpa Judul' }}
         </h1>
 
         <!-- Post Meta -->
@@ -129,7 +129,7 @@ const formattedContent = computed(() => {
           @click="emit('close')"
           class="bg-[#2271b1] hover:bg-[#135e96] text-white text-xs px-4 py-2 rounded font-medium cursor-pointer"
         >
-          Close Preview
+          Tutup
         </button>
       </div>
     </div>

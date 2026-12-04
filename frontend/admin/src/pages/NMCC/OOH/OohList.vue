@@ -348,10 +348,10 @@ onMounted(() => {
           class="inline-flex items-center space-x-1.5 px-3.5 py-1.5 rounded-lg bg-red-600 hover:bg-red-700 text-white text-xs font-semibold shadow-xs transition-colors cursor-pointer"
         >
           <Plus class="w-4 h-4" />
-          <span>Tambah Titik OOH</span>
+          <span>Tambah OOH</span>
         </button>
         <span v-else class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-amber-50 dark:bg-amber-950/30 text-amber-700 dark:text-amber-300 border border-amber-200 dark:border-amber-800 text-xs font-medium">
-          <Lock class="w-3.5 h-3.5" /> Mode Read-Only
+          <Lock class="w-3.5 h-3.5" /> Read-Only
         </span>
       </template>
 
@@ -378,7 +378,6 @@ onMounted(() => {
         <div>
           <div class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Total Titik Aktif</div>
           <div class="text-2xl font-semibold text-slate-900 dark:text-white mt-0.5">{{ summary?.total_active || 0 }} <span class="text-xs font-normal text-slate-400">Titik</span></div>
-          <div class="text-[11px] text-slate-500 mt-1 dark:text-slate-400">Tersebar di jaringan cabang</div>
         </div>
       </div>
 
@@ -392,7 +391,6 @@ onMounted(() => {
           <div class="text-xl font-semibold text-slate-900 dark:text-white mt-0.5">
             {{ summary?.billboard_count || 0 }} BB &bull; {{ summary?.shop_sign_count || 0 }} Sign
           </div>
-          <div class="text-[11px] text-slate-500 mt-1 dark:text-slate-400">Billboard &amp; Shop Sign Toko</div>
         </div>
       </div>
 
@@ -404,7 +402,7 @@ onMounted(() => {
         <div>
           <div class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Mendekati Habis</div>
           <div class="text-2xl font-semibold text-amber-600 dark:text-amber-400 mt-0.5">{{ summary?.total_expiring || 0 }} <span class="text-xs font-normal text-amber-600 font-semibold">Titik</span></div>
-          <div class="text-[11px] text-slate-500 mt-1 dark:text-slate-400">Jatuh tempo &le; 30 hari</div>
+          <div class="text-xs text-slate-500 mt-1 dark:text-slate-400">Exp &le; 30 hari</div>
         </div>
       </div>
 
@@ -416,7 +414,6 @@ onMounted(() => {
         <div>
           <div class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Nilai Kontrak OOH</div>
           <div class="text-xl font-semibold text-slate-900 dark:text-white mt-0.5 truncate">{{ formatRupiah(summary?.total_cost) }}</div>
-          <div class="text-[11px] text-slate-500 mt-1 dark:text-slate-400">Total komitmen sewa media</div>
         </div>
       </div>
     </div>
@@ -439,16 +436,14 @@ onMounted(() => {
 
       <!-- Secondary Filters -->
       <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-slate-100 dark:border-slate-800 text-xs">
-        <span class="text-slate-400 font-semibold text-[11px] uppercase tracking-wider mr-1">Filter:</span>
-
         <select
           v-model="selectedSubType"
           @change="fetchData(1)"
           class="px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 font-medium outline-hidden focus:border-red-500"
         >
-          <option value="all">Semua Sub-Tipe OOH</option>
+          <option value="all">Semua Sub-Tipe</option>
           <option value="billboard">Billboard</option>
-          <option value="shop_sign">Shop Sign (Sewa Toko 1 Thn)</option>
+          <option value="shop_sign">Shop Sign (Sewa 1 Thn)</option>
           <option value="videotron">Videotron / Megatron</option>
           <option value="baliho">Baliho</option>
         </select>
@@ -496,15 +491,12 @@ onMounted(() => {
           <div class="w-8 h-8 rounded-lg bg-red-50 dark:bg-red-950/40 text-red-600 flex items-center justify-center">
             <Layers class="w-4 h-4" />
           </div>
-          <div>
-            <h3 class="font-semibold text-sm text-slate-900 dark:text-white">Daftar Titik Penempatan OOH</h3>
-            <p class="text-xs text-slate-500 dark:text-slate-400">Monitoring status fisik, masa berlaku sewa, dan bukti foto lapangan</p>
-          </div>
+          <h3 class="font-semibold text-sm text-slate-900 dark:text-white">Daftar Titik OOH</h3>
         </div>
       </div>
       <div class="overflow-x-auto">
         <table class="w-full text-left text-xs">
-          <thead class="bg-slate-50 dark:bg-slate-800/60 border-b border-slate-200 dark:border-slate-800 text-[11px] font-semibold text-slate-500 uppercase tracking-wider dark:text-slate-400">
+          <thead class="bg-slate-50 dark:bg-slate-800/60 border-b border-slate-200 dark:border-slate-800 text-xs font-semibold text-slate-500 uppercase tracking-wider dark:text-slate-400">
             <tr>
               <th class="py-2.5 px-3">Kode &amp; Foto</th>
               <th class="py-2.5 px-3">Lokasi &amp; Alamat</th>
@@ -540,18 +532,18 @@ onMounted(() => {
                   </div>
                   <div>
                     <span class="font-semibold text-slate-900 dark:text-slate-100 block">{{ item.ooh_code }}</span>
-                    <span class="text-[10px] text-slate-400 font-mono">{{ item.ooh_type }}</span>
+                    <span class="text-xs text-slate-400 font-mono">{{ item.ooh_type }}</span>
                     <div class="mt-0.5">
                       <span
                         v-if="item.ooh_sub_type === 'shop_sign'"
-                        class="inline-block px-1.5 py-0.5 rounded text-[9px] font-semibold uppercase tracking-wider bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300"
-                        title="Shop Sign Toko: Pajak reklame tahunan ditanggung toko"
+                        class="inline-block px-1.5 py-0.5 rounded text-xs font-semibold uppercase tracking-wider bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300"
+                        v-tooltip.top="'Shop Sign Toko: Pajak reklame tahunan ditanggung toko'"
                       >
                         Shop Sign
                       </span>
                       <span
                         v-else
-                        class="inline-block px-1.5 py-0.5 rounded text-[9px] font-semibold uppercase tracking-wider bg-blue-100 text-blue-800 dark:bg-blue-950/60 dark:text-blue-300"
+                        class="inline-block px-1.5 py-0.5 rounded text-xs font-semibold uppercase tracking-wider bg-blue-100 text-blue-800 dark:bg-blue-950/60 dark:text-blue-300"
                       >
                         Billboard
                       </span>
@@ -563,35 +555,35 @@ onMounted(() => {
               <!-- Lokasi -->
               <td class="py-3 px-4 max-w-[200px]">
                 <span class="font-semibold text-slate-800 dark:text-slate-200 block truncate" :title="item.location_name">{{ item.location_name }}</span>
-                <span class="text-[11px] text-slate-400 truncate block" :title="item.address">{{ item.address || '-' }}</span>
+                <span class="text-xs text-slate-400 truncate block" :title="item.address">{{ item.address || '-' }}</span>
               </td>
 
               <!-- Cabang -->
               <td class="py-3 px-4 whitespace-nowrap">
                 <span class="font-semibold text-slate-800 dark:text-slate-200 block">{{ item.branch?.name }}</span>
-                <span class="text-[10px] text-slate-400">{{ item.branch?.city }}</span>
+                <span class="text-xs text-slate-400">{{ item.branch?.city }}</span>
               </td>
 
               <!-- Spesifikasi -->
               <td class="py-3 px-4 whitespace-nowrap">
                 <span class="block">{{ item.width_m || '-' }}m &times; {{ item.height_m || '-' }}m</span>
-                <span class="text-[10px] text-slate-400">{{ item.side_count }} Muka &bull; {{ item.orientation }}</span>
+                <span class="text-xs text-slate-400">{{ item.side_count }} Muka &bull; {{ item.orientation }}</span>
               </td>
 
               <!-- Vendor & PO -->
               <td class="py-3 px-4 whitespace-nowrap">
                 <span class="font-semibold text-slate-800 dark:text-slate-200 block">{{ item.vendor?.name || '-' }}</span>
-                <span class="text-[10px] text-slate-400 font-mono">PO: {{ item.po_number || '-' }}</span>
+                <span class="text-xs text-slate-400 font-mono">PO: {{ item.po_number || '-' }}</span>
               </td>
 
               <!-- Masa Kontrak & Izin Reklame -->
               <td class="py-3 px-4 whitespace-nowrap">
                 <span class="block">{{ item.contract_start ? item.contract_start.slice(0, 10) : '-' }} s/d {{ item.contract_end ? item.contract_end.slice(0, 10) : '-' }}</span>
-                <span v-if="item.ooh_sub_type !== 'shop_sign' && item.permit_expiry_date" class="text-[10px] text-amber-600 dark:text-amber-400 block">
+                <span v-if="item.ooh_sub_type !== 'shop_sign' && item.permit_expiry_date" class="text-xs text-amber-600 dark:text-amber-400 block">
                   Izin Exp: {{ String(item.permit_expiry_date).slice(0, 10) }}
                 </span>
-                <span v-if="item.ooh_sub_type === 'shop_sign'" class="text-[10px] text-emerald-600 block">
-                  Pajak: Ditanggung Toko
+                <span v-if="item.ooh_sub_type === 'shop_sign'" class="text-xs text-emerald-600 block">
+                  Pajak: Toko
                 </span>
               </td>
 
@@ -602,7 +594,7 @@ onMounted(() => {
 
               <!-- Status -->
               <td class="py-3 px-4 whitespace-nowrap">
-                <span :class="['px-2 py-0.5 rounded-md text-[10px] font-semibold', getStatusBadge(item.status).class]">
+                <span :class="['px-2 py-0.5 rounded-md text-xs font-semibold', getStatusBadge(item.status).class]">
                   {{ getStatusBadge(item.status).label }}
                 </span>
               </td>
@@ -647,7 +639,7 @@ onMounted(() => {
                     <Trash2 class="w-3.5 h-3.5" />
                   </button>
                 </div>
-                <span v-else class="text-[11px] text-slate-400">Read-Only</span>
+                <span v-else class="text-xs text-slate-400">Read-Only</span>
               </td>
             </tr>
           </tbody>
@@ -684,8 +676,8 @@ onMounted(() => {
       <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg w-full max-w-2xl shadow-xl p-5 space-y-4">
         <div class="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800">
           <div>
-            <span class="text-[11px] font-semibold text-slate-500 uppercase tracking-wider dark:text-slate-400">Form Titik OOH</span>
-            <h3 class="text-sm font-semibold text-slate-900 dark:text-slate-100">{{ isEditing ? 'Edit Data OOH' : 'Tambah Titik OOH Baru' }}</h3>
+            <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider dark:text-slate-400">Form Titik OOH</span>
+            <h3 class="text-sm font-semibold text-slate-900 dark:text-slate-100">{{ isEditing ? 'Edit Data OOH' : 'Tambah Titik OOH' }}</h3>
           </div>
           <button @click="showFormModal = false" class="text-slate-400 hover:text-slate-600 cursor-pointer dark:hover:text-white">
             <X class="w-4 h-4" />
@@ -720,44 +712,44 @@ onMounted(() => {
           <!-- Sub-Tipe OOH (Billboard vs Shop Sign) -->
           <div class="p-3.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800/40 space-y-3">
             <div>
-              <label class="block text-xs font-semibold text-slate-800 dark:text-slate-200 mb-1">Klasifikasi Sub-Tipe OOH *</label>
+              <label class="block text-xs font-semibold text-slate-800 dark:text-slate-200 mb-1">Sub-Tipe OOH *</label>
               <div class="flex gap-4">
                 <label class="inline-flex items-center gap-1.5 text-xs font-medium cursor-pointer">
                   <input type="radio" v-model="formData.ooh_sub_type" value="billboard" class="text-[#C8102E] text-slate-800 dark:text-slate-100" />
-                  <span>Billboard / Baliho Reguler</span>
+                  <span>Billboard / Baliho</span>
                 </label>
                 <label class="inline-flex items-center gap-1.5 text-xs font-medium cursor-pointer text-emerald-700 dark:text-emerald-400">
                   <input type="radio" v-model="formData.ooh_sub_type" value="shop_sign" class="text-emerald-600 text-slate-800 dark:text-slate-100" />
-                  <span>Shop Sign (Sewa Ruang Toko 1 Thn)</span>
+                  <span>Shop Sign (Sewa 1 Thn)</span>
+                  <i
+                    class="pi pi-info-circle text-slate-400 text-xs cursor-help"
+                    v-tooltip.top="'SOP Kencana (BRD 4.2 & 4.7): Shop Sign menggunakan Master Toko tunggal dan dicatat sebagai Vendor sewa 1 tahun. Pajak reklame ditanggung Toko.'"
+                  />
                 </label>
               </div>
             </div>
 
             <!-- Khusus Shop Sign -->
             <div v-if="formData.ooh_sub_type === 'shop_sign'" class="space-y-3 pt-2 border-t border-slate-200 dark:border-slate-700">
-              <div class="text-[11px] text-slate-600 dark:text-slate-400 bg-white dark:bg-slate-900 p-2.5 rounded-lg border border-slate-200 dark:border-slate-700">
-                <strong>Ketentuan SOP Kencana (BRD 4.2 &amp; 4.7):</strong> Shop Sign menggunakan Master Toko tunggal dan dicatat sebagai Vendor sewa 1 tahun. Pajak reklame tahunan ditanggung oleh pihak Toko.
-              </div>
-
               <div>
-                <label class="block text-xs font-semibold mb-1">Toko dari Master Toko (Single ID)</label>
+                <label class="block text-xs font-semibold mb-1">Master Toko (Single ID)</label>
                 <select v-model="formData.store_id" @change="onSelectShopSignStore" class="w-full px-3 py-2 text-xs bg-white dark:bg-slate-900 rounded-lg border border-slate-300 dark:border-slate-700">
-                  <option value="">Pilih Toko dari Master Toko...</option>
+                  <option value="">Pilih Toko...</option>
                   <option v-for="st in stores" :key="st.id" :value="st.id">{{ st.store_code }} - {{ st.store_name }} ({{ st.city || '-' }})</option>
                 </select>
               </div>
 
               <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
                 <div>
-                  <label class="block text-xs font-semibold mb-1">Biaya Sewa Toko 1 Thn (Rp) *</label>
+                  <label class="block text-xs font-semibold mb-1">Sewa Toko 1 Thn (Rp) *</label>
                   <input v-model.number="formData.shop_sign_rental_cost" type="number" placeholder="Rp" class="w-full px-3 py-2 text-xs bg-white dark:bg-slate-900 rounded-lg border border-slate-300 dark:border-slate-700 font-semibold tabular-nums text-slate-800 dark:text-slate-100" />
                 </div>
                 <div>
-                  <label class="block text-xs font-semibold mb-1">Mulai Sewa Toko</label>
+                  <label class="block text-xs font-semibold mb-1">Mulai Sewa</label>
                   <input v-model="formData.shop_sign_start_date" type="date" class="w-full px-3 py-2 text-xs bg-white dark:bg-slate-900 rounded-lg border border-slate-300 dark:border-slate-700 text-slate-800 dark:text-slate-100" />
                 </div>
                 <div>
-                  <label class="block text-xs font-semibold mb-1">Akhir Sewa Toko</label>
+                  <label class="block text-xs font-semibold mb-1">Akhir Sewa</label>
                   <input v-model="formData.shop_sign_end_date" type="date" class="w-full px-3 py-2 text-xs bg-white dark:bg-slate-900 rounded-lg border border-slate-300 dark:border-slate-700 text-slate-800 dark:text-slate-100" />
                 </div>
               </div>
@@ -765,7 +757,7 @@ onMounted(() => {
               <div class="flex items-center gap-2">
                 <input type="checkbox" id="tax_borne_by_store" v-model="formData.tax_borne_by_store" class="rounded text-emerald-600 text-slate-800 dark:text-slate-100" />
                 <label for="tax_borne_by_store" class="text-xs font-medium text-slate-700 dark:text-slate-300 cursor-pointer">
-                  Pajak reklame tahunan ditanggung oleh Toko (Klausul Perjanjian Standar)
+                  Pajak reklame ditanggung Toko
                 </label>
               </div>
             </div>
@@ -925,7 +917,7 @@ onMounted(() => {
       <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg w-full max-w-md shadow-xl p-5 space-y-4">
         <div class="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800">
           <div>
-            <span class="text-[11px] font-semibold text-slate-500 uppercase tracking-wider dark:text-slate-400">Unggah Berkas OOH</span>
+            <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider dark:text-slate-400">Unggah Berkas OOH</span>
             <h3 class="text-sm font-semibold text-slate-900 dark:text-slate-100 font-mono">{{ targetOoh.ooh_code }}</h3>
           </div>
           <button @click="showUploadModal = false" class="text-slate-400 hover:text-slate-600 cursor-pointer dark:hover:text-white">
@@ -999,7 +991,7 @@ onMounted(() => {
       <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg w-full max-w-md shadow-xl p-5 space-y-4">
         <div class="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800">
           <div>
-            <span class="text-[11px] font-semibold text-slate-500 uppercase tracking-wider dark:text-slate-400">Inspeksi Lapangan</span>
+            <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider dark:text-slate-400">Inspeksi Lapangan</span>
             <h3 class="text-sm font-semibold text-slate-900 dark:text-slate-100 font-mono">{{ targetOoh.ooh_code }}</h3>
           </div>
           <button @click="showInspectionModal = false" class="text-slate-400 hover:text-slate-600 cursor-pointer dark:hover:text-white">

@@ -261,10 +261,10 @@ onMounted(() => {
           class="inline-flex items-center space-x-1.5 px-3.5 py-1.5 rounded-lg bg-red-600 hover:bg-red-700 text-white text-xs font-semibold shadow-xs transition-colors cursor-pointer"
         >
           <Plus class="w-4 h-4" />
-          <span>Tambah Kontrak TV</span>
+          <span>Tambah TV</span>
         </button>
         <span v-else class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-amber-50 dark:bg-amber-950/30 text-amber-700 dark:text-amber-300 border border-amber-200 dark:border-amber-800 text-xs font-medium">
-          <Lock class="w-3.5 h-3.5" /> Mode Read-Only
+          <Lock class="w-3.5 h-3.5" /> Read-Only
         </span>
       </template>
 
@@ -288,9 +288,8 @@ onMounted(() => {
           <Tv class="w-6 h-6" />
         </div>
         <div>
-          <div class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Stasiun TV Aktif</div>
+          <div class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Stasiun Aktif</div>
           <div class="text-2xl font-semibold text-slate-900 dark:text-white mt-0.5">{{ summary?.total_active || 0 }} <span class="text-xs font-normal text-slate-400">Kontrak</span></div>
-          <div class="text-[11px] text-slate-500 mt-1 dark:text-slate-400">Stasiun TV mitra</div>
         </div>
       </div>
 
@@ -299,9 +298,8 @@ onMounted(() => {
           <Video class="w-6 h-6" />
         </div>
         <div>
-          <div class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Target Total Spot</div>
+          <div class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Target Spot</div>
           <div class="text-2xl font-semibold text-slate-900 dark:text-white mt-0.5">{{ summary?.total_target_spots || 0 }} <span class="text-xs font-normal text-slate-400">Spot</span></div>
-          <div class="text-[11px] text-slate-500 mt-1 dark:text-slate-400">Komitmen jadwal penayangan</div>
         </div>
       </div>
 
@@ -312,7 +310,7 @@ onMounted(() => {
         <div>
           <div class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Realisasi Tayang</div>
           <div class="text-2xl font-semibold text-emerald-600 dark:text-emerald-400 mt-0.5">{{ summary?.total_actual_spots || 0 }} <span class="text-xs font-normal text-emerald-600 font-semibold">Spot</span></div>
-          <div class="text-[11px] text-slate-500 mt-1 dark:text-slate-400">Delivery Rate: {{ summary?.delivery_rate || 0 }}%</div>
+          <div class="text-xs text-slate-500 mt-1 dark:text-slate-400">Delivery: {{ summary?.delivery_rate || 0 }}%</div>
         </div>
       </div>
 
@@ -321,9 +319,8 @@ onMounted(() => {
           <Wallet class="w-6 h-6" />
         </div>
         <div>
-          <div class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Biaya Kontrak TV</div>
+          <div class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Biaya TV</div>
           <div class="text-xl font-semibold text-slate-900 dark:text-white mt-0.5 truncate">{{ formatRupiah(summary?.total_cost) }}</div>
-          <div class="text-[11px] text-slate-500 mt-1 dark:text-slate-400">Total nilai sewa penyiaran</div>
         </div>
       </div>
     </div>
@@ -346,8 +343,6 @@ onMounted(() => {
 
       <!-- Secondary Filters -->
       <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-slate-100 dark:border-slate-800 text-xs">
-        <span class="text-slate-400 font-semibold text-[11px] uppercase tracking-wider mr-1">Filter:</span>
-
         <select
           v-model="selectedCoverage"
           @change="fetchData(1)"
@@ -379,23 +374,20 @@ onMounted(() => {
           <div class="w-8 h-8 rounded-lg bg-red-50 dark:bg-red-950/40 text-red-600 flex items-center justify-center">
             <Tv class="w-4 h-4" />
           </div>
-          <div>
-            <h3 class="font-semibold text-sm text-slate-900 dark:text-white">Daftar Kontrak Iklan Televisi</h3>
-            <p class="text-xs text-slate-500 dark:text-slate-400">Monitoring realisasi spot tayang, rating slot program, dan arsip rekaman siar</p>
-          </div>
+          <h3 class="font-semibold text-sm text-slate-900 dark:text-white">Daftar Kontrak TV</h3>
         </div>
       </div>
       <div class="overflow-x-auto">
         <table class="w-full text-left text-xs">
-          <thead class="bg-slate-50 dark:bg-slate-800/60 border-b border-slate-200 dark:border-slate-800 text-[11px] font-semibold text-slate-500 uppercase tracking-wider dark:text-slate-400">
+          <thead class="bg-slate-50 dark:bg-slate-800/60 border-b border-slate-200 dark:border-slate-800 text-xs font-semibold text-slate-500 uppercase tracking-wider dark:text-slate-400">
             <tr>
-              <th class="py-2.5 px-3">Kode &amp; Stasiun TV</th>
+              <th class="py-2.5 px-3">Stasiun TV</th>
               <th class="py-2.5 px-3">Program &amp; Slot</th>
-              <th class="py-2.5 px-3">Durasi Iklan</th>
+              <th class="py-2.5 px-3">Durasi</th>
               <th class="py-2.5 px-3">Jangkauan</th>
-              <th class="py-2.5 px-3">Periode Tayang</th>
-              <th class="py-2.5 px-3">Capaian Spot (Realisasi)</th>
-              <th class="py-2.5 px-3">Nilai Biaya</th>
+              <th class="py-2.5 px-3">Periode</th>
+              <th class="py-2.5 px-3">Realisasi Spot</th>
+              <th class="py-2.5 px-3">Biaya</th>
               <th class="py-2.5 px-3 text-center">Aksi</th>
             </tr>
           </thead>
@@ -413,28 +405,28 @@ onMounted(() => {
             >
               <td class="py-3 px-4">
                 <span class="font-semibold text-slate-900 dark:text-slate-100 block">{{ item.station_name }}</span>
-                <span class="text-[10px] text-slate-400 font-mono">{{ item.tv_code }}</span>
+                <span class="text-xs text-slate-400 font-mono">{{ item.tv_code }}</span>
               </td>
               <td class="py-3 px-4">
                 <span class="font-semibold block">{{ item.program_name || '-' }}</span>
-                <span class="text-[10px] text-slate-400 capitalize">{{ item.program_slot || '-' }}</span>
+                <span class="text-xs text-slate-400 capitalize">{{ item.program_slot || '-' }}</span>
               </td>
               <td class="py-3 px-4 whitespace-nowrap">
-                <span class="px-2 py-0.5 rounded-md text-[10px] font-semibold bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-300">
+                <span class="px-2 py-0.5 rounded-md text-xs font-semibold bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-300">
                   {{ item.ad_duration_seconds || '30s' }}
                 </span>
               </td>
-              <td class="py-3 px-4 whitespace-nowrap uppercase font-semibold text-[10px]">
+              <td class="py-3 px-4 whitespace-nowrap uppercase font-semibold text-xs">
                 <span :class="item.station_coverage === 'nasional' ? 'text-slate-900 dark:text-white' : 'text-slate-600 dark:text-slate-400'">
                   {{ item.station_coverage }}
                 </span>
               </td>
               <td class="py-3 px-4 whitespace-nowrap">
                 <span>{{ item.start_date ? item.start_date.slice(0, 10) : '-' }}</span>
-                <span class="text-[10px] text-slate-400 block">s/d {{ item.end_date ? item.end_date.slice(0, 10) : '-' }}</span>
+                <span class="text-xs text-slate-400 block">s/d {{ item.end_date ? item.end_date.slice(0, 10) : '-' }}</span>
               </td>
               <td class="py-3 px-4 min-w-[140px]">
-                <div class="flex items-center justify-between font-semibold text-[11px] mb-1">
+                <div class="flex items-center justify-between font-semibold text-xs mb-1">
                   <span>{{ item.actual_spots }} / {{ item.target_spots }} Spot</span>
                   <span :class="(item.delivery_rate || 0) >= 100 ? 'text-emerald-600' : 'text-amber-600'">
                     {{ item.delivery_rate || 0 }}%
@@ -476,7 +468,7 @@ onMounted(() => {
                     <Trash2 class="w-3.5 h-3.5" />
                   </button>
                 </div>
-                <span v-else class="text-[11px] text-slate-400">Read-Only</span>
+                <span v-else class="text-xs text-slate-400">Read-Only</span>
               </td>
             </tr>
           </tbody>

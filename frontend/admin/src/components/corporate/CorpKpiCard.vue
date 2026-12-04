@@ -33,7 +33,7 @@ defineProps<{
           </span>
         </div>
 
-        <div v-if="context" class="text-[11px] text-slate-500 dark:text-slate-400 pt-2 border-t border-slate-100 dark:border-slate-800 leading-snug">
+        <div v-if="context" class="text-xs text-slate-500 dark:text-slate-400 pt-2 border-t border-slate-100 dark:border-slate-800 leading-snug">
           {{ context }}
         </div>
       </div>

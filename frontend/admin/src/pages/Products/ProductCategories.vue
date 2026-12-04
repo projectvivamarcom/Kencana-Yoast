@@ -38,6 +38,7 @@ function getTemplateLabel(val: string): string {
     <!-- Header -->
     <PageHeader
       title="Kategori Produk"
+      subtitle="Setiap kategori menentukan template layout tampilan halaman produk di website"
       :total-count="categories.length"
       total-label="Kategori"
     >
@@ -67,14 +68,6 @@ function getTemplateLabel(val: string): string {
       @dismiss="noticeMessage = null"
     />
 
-    <!-- Info box -->
-    <div class="wp-card p-4 bg-blue-50 dark:bg-blue-950/40 border-blue-200 dark:border-blue-900/60 text-sm text-blue-800 dark:text-blue-300">
-      <p class="font-medium mb-1">📋 Tentang Kategori Produk</p>
-      <p>Setiap kategori memiliki <strong>template layout</strong> yang menentukan tampilan halaman produk di website.
-        Admin dapat menambah kategori baru dan memilih template yang paling sesuai.
-      </p>
-    </div>
-
     <!-- Table -->
     <div class="wp-card overflow-hidden">
       <div v-if="isLoading" class="flex items-center justify-center py-16 text-gray-400">
@@ -86,7 +79,7 @@ function getTemplateLabel(val: string): string {
         <Layers class="w-10 h-10 text-gray-300 mx-auto mb-3" />
         <p class="text-gray-400 text-sm mb-3">Belum ada kategori produk</p>
         <button @click="openCreate" class="wp-btn-primary text-xs py-1.5 px-3">
-          <Plus class="w-3.5 h-3.5 inline mr-1" /> Buat Kategori Pertama
+          <Plus class="w-3.5 h-3.5 inline mr-1" /> Tambah Kategori
         </button>
       </div>
 

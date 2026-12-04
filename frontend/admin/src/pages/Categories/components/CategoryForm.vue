@@ -28,11 +28,11 @@ const colorTextInput = ref<HTMLInputElement | null>(null)
 
 <template>
   <form @submit.prevent="emit('submit')" class="space-y-4">
-    <h2 class="text-[14px] font-semibold text-[#1d2327] dark:text-white">Add Category</h2>
+    <h2 class="text-[14px] font-semibold text-[#1d2327] dark:text-white">Tambah Kategori</h2>
 
     <!-- Name -->
     <div>
-      <label for="cat-name" class="block text-[13px] font-medium text-[#1d2327] dark:text-slate-200 mb-1">Name</label>
+      <label for="cat-name" class="block text-[13px] font-medium text-[#1d2327] dark:text-slate-200 mb-1">Nama</label>
       <input
         id="cat-name"
         type="text"
@@ -40,12 +40,24 @@ const colorTextInput = ref<HTMLInputElement | null>(null)
         @input="emit('update:name', ($event.target as HTMLInputElement).value)"
         class="w-full border border-[#8c8f94] dark:border-slate-700 rounded-[4px] px-2.5 py-1 text-[13px] bg-white dark:bg-slate-800 text-[#2c3338] dark:text-slate-100 focus:border-[#2271b1] dark:focus:border-blue-500 focus:ring-1 focus:ring-[#2271b1] outline-none"
       />
-      <p class="text-[12px] text-[#646970] dark:text-slate-400 mt-1">The name is how it appears on your site.</p>
     </div>
 
     <!-- Slug -->
     <div>
-      <label for="cat-slug" class="block text-[13px] font-medium text-[#1d2327] dark:text-slate-200 mb-1">Slug</label>
+      <div class="flex items-center gap-1.5 mb-1">
+        <label for="cat-slug" class="text-[13px] font-medium text-[#1d2327] dark:text-slate-200">Slug</label>
+        <span
+          v-tooltip.top="'Versi ramah-URL dari nama (huruf kecil, angka, dan tanda hubung).'"
+          title="Versi ramah-URL dari nama (huruf kecil, angka, dan tanda hubung)."
+          class="inline-flex items-center text-slate-400 hover:text-slate-600 dark:hover:text-slate-300 cursor-help"
+        >
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="12" y1="16" x2="12" y2="12"></line>
+            <line x1="12" y1="8" x2="12.01" y2="8"></line>
+          </svg>
+        </span>
+      </div>
       <input
         id="cat-slug"
         type="text"
@@ -53,48 +65,52 @@ const colorTextInput = ref<HTMLInputElement | null>(null)
         @input="emit('update:slug', ($event.target as HTMLInputElement).value)"
         class="w-full border border-[#8c8f94] dark:border-slate-700 rounded-[4px] px-2.5 py-1 text-[13px] bg-white dark:bg-slate-800 text-[#2c3338] dark:text-slate-100 focus:border-[#2271b1] dark:focus:border-blue-500 focus:ring-1 focus:ring-[#2271b1] outline-none"
       />
-      <p class="text-[12px] text-[#646970] mt-1 leading-relaxed dark:text-slate-300">
-        The “slug” is the URL-friendly version of the name. It is usually all lowercase and contains only letters, numbers, and hyphens.
-      </p>
     </div>
 
     <!-- Parent Category -->
     <div>
-      <label for="cat-parent" class="block text-[13px] font-medium text-[#1d2327] dark:text-slate-200 mb-1">Parent Category</label>
+      <div class="flex items-center gap-1.5 mb-1">
+        <label for="cat-parent" class="text-[13px] font-medium text-[#1d2327] dark:text-slate-200">Kategori Induk</label>
+        <span
+          v-tooltip.top="'Opsional. Pilih induk untuk membuat hierarki kategori.'"
+          title="Opsional. Pilih induk untuk membuat hierarki kategori."
+          class="inline-flex items-center text-slate-400 hover:text-slate-600 dark:hover:text-slate-300 cursor-help"
+        >
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="12" y1="16" x2="12" y2="12"></line>
+            <line x1="12" y1="8" x2="12.01" y2="8"></line>
+          </svg>
+        </span>
+      </div>
       <select
         id="cat-parent"
         :value="parent === null ? '' : parent"
         @change="emit('update:parent', ($event.target as HTMLSelectElement).value ? Number(($event.target as HTMLSelectElement).value) : null)"
         class="w-full border border-[#8c8f94] rounded-[4px] px-2.5 py-1.5 text-[13px] bg-white text-[#2c3338] focus:border-[#2271b1] focus:ring-1 focus:ring-[#2271b1] outline-none dark:bg-slate-800 dark:border-slate-700 dark:text-slate-100 text-slate-800 dark:text-slate-100"
       >
-        <option value="">None</option>
+        <option value="">Tidak ada</option>
         <option v-for="cat in categories" :key="cat.id" :value="cat.id">
           {{ cat.name }}
         </option>
       </select>
-      <p class="text-[12px] text-[#646970] mt-1 leading-relaxed dark:text-slate-300">
-        Categories, unlike tags, can have a hierarchy. You might have a Jazz category, and under that have children categories for Bebop and Big Band. Totally optional.
-      </p>
     </div>
 
     <!-- Description -->
     <div>
-      <label for="cat-desc" class="block text-[13px] font-medium text-[#1d2327] dark:text-slate-200 mb-1">Description</label>
+      <label for="cat-desc" class="block text-[13px] font-medium text-[#1d2327] dark:text-slate-200 mb-1">Deskripsi</label>
       <textarea
         id="cat-desc"
         :value="description"
         @input="emit('update:description', ($event.target as HTMLTextAreaElement).value)"
-        rows="5"
+        rows="4"
         class="w-full border border-[#8c8f94] rounded-[4px] px-2.5 py-1.5 text-[13px] bg-white text-[#2c3338] focus:border-[#2271b1] focus:ring-1 focus:ring-[#2271b1] outline-none dark:bg-slate-800 dark:border-slate-700 dark:text-slate-100 text-slate-800 dark:text-slate-100"
       ></textarea>
-      <p class="text-[12px] text-[#646970] mt-1 leading-relaxed dark:text-slate-300">
-        The description is not prominent by default; however, some themes may show it.
-      </p>
     </div>
 
     <!-- Fancy category background -->
     <div>
-      <label class="block text-[13px] font-medium text-[#1d2327] dark:text-slate-200 mb-1">Fancy category background</label>
+      <label class="block text-[13px] font-medium text-[#1d2327] dark:text-slate-200 mb-1">Warna Latar</label>
       <div class="flex items-center gap-2">
         <button
           type="button"
@@ -107,7 +123,7 @@ const colorTextInput = ref<HTMLInputElement | null>(null)
           @click="colorBgInput?.click()"
           class="bg-[#f6f7f7] hover:bg-[#f0f0f1] text-[#2271b1] border border-[#2271b1] text-xs px-2.5 py-1 rounded-[3px] font-normal cursor-pointer dark:bg-slate-800/60 dark:hover:bg-slate-800"
         >
-          Select Color
+          Pilih Warna
         </button>
         <input
           ref="colorBgInput"
@@ -121,7 +137,7 @@ const colorTextInput = ref<HTMLInputElement | null>(null)
 
     <!-- Fancy category text color -->
     <div>
-      <label class="block text-[13px] font-medium text-[#1d2327] dark:text-slate-200 mb-1">Fancy category text color</label>
+      <label class="block text-[13px] font-medium text-[#1d2327] dark:text-slate-200 mb-1">Warna Teks</label>
       <div class="flex items-center gap-2">
         <button
           type="button"
@@ -134,7 +150,7 @@ const colorTextInput = ref<HTMLInputElement | null>(null)
           @click="colorTextInput?.click()"
           class="bg-[#f6f7f7] hover:bg-[#f0f0f1] text-[#2271b1] border border-[#2271b1] text-xs px-2.5 py-1 rounded-[3px] font-normal cursor-pointer dark:bg-slate-800/60 dark:hover:bg-slate-800"
         >
-          Select Color
+          Pilih Warna
         </button>
         <input
           ref="colorTextInput"
@@ -152,7 +168,7 @@ const colorTextInput = ref<HTMLInputElement | null>(null)
         type="submit"
         class="bg-[#2271b1] hover:bg-[#135e96] text-white text-[13px] font-medium px-3.5 py-1.5 rounded-[3px] border border-[#2271b1] shadow-xs cursor-pointer"
       >
-        Add Category
+        Tambah Kategori
       </button>
     </div>
   </form>

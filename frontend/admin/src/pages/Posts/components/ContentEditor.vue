@@ -248,7 +248,7 @@ const charCount = computed(() => {
 
 const readingTime = computed(() => {
   const minutes = Math.ceil(wordCount.value / 200) || 1
-  return `${minutes} min read`
+  return `${minutes} mnt baca`
 })
 
 // Refs for editors & container
@@ -1888,7 +1888,7 @@ const cleanHtmlFormatting = () => {
             : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'"
         >
           <span class="text-sm">🇮🇩</span>
-          <span>Bahasa Indonesia</span>
+          <span>Indonesia</span>
           <span class="w-1.5 h-1.5 rounded-full bg-emerald-500" title="Bahasa Utama"></span>
         </button>
 
@@ -1901,7 +1901,7 @@ const cleanHtmlFormatting = () => {
             : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'"
         >
           <span class="text-sm">🇬🇧</span>
-          <span>English (Global)</span>
+          <span>English</span>
           <span 
             v-if="props.titleEn || props.contentEn" 
             class="w-1.5 h-1.5 rounded-full bg-emerald-500" 
@@ -1917,8 +1917,8 @@ const cleanHtmlFormatting = () => {
 
       <!-- Action Button: AI Translation -->
       <div class="flex items-center space-x-2.5">
-        <span v-if="props.translatedAt" class="text-[11px] text-gray-500 dark:text-slate-400 hidden md:inline">
-          Terakhir di-generate: {{ new Date(props.translatedAt).toLocaleDateString('id-ID', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' }) }}
+        <span v-if="props.translatedAt" class="text-xs text-gray-500 dark:text-slate-400 hidden md:inline">
+          Diterjemahkan: {{ new Date(props.translatedAt).toLocaleDateString('id-ID', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' }) }}
         </span>
 
         <button
@@ -1933,7 +1933,7 @@ const cleanHtmlFormatting = () => {
         >
           <Sparkles v-if="!props.isTranslating" class="w-3.5 h-3.5" />
           <RotateCw v-else class="w-3.5 h-3.5 animate-spin" />
-          <span>{{ props.isTranslating ? 'Menerjemahkan AI...' : (props.titleEn ? '✨ Re-translate ke Inggris (AI)' : '✨ Generate ke Inggris (AI)') }}</span>
+          <span>{{ props.isTranslating ? 'Menerjemahkan...' : (props.titleEn ? 'Terjemahkan Ulang (AI)' : 'Terjemahkan ke EN (AI)') }}</span>
         </button>
       </div>
     </div>
@@ -1941,18 +1941,16 @@ const cleanHtmlFormatting = () => {
     <!-- Active English Mode Notice Banner -->
     <div 
       v-if="currentLocaleTab === 'en'" 
-      class="flex items-center justify-between text-xs px-3.5 py-2.5 rounded-lg bg-blue-50 dark:bg-blue-950/40 border border-blue-200 dark:border-blue-800/60 text-blue-800 dark:text-blue-300 shadow-xs"
+      class="flex items-center justify-between text-xs px-3.5 py-2 rounded-lg bg-blue-50 dark:bg-blue-950/40 border border-blue-200 dark:border-blue-800/60 text-blue-800 dark:text-blue-300 shadow-xs"
     >
       <div class="flex items-center space-x-2">
         <Globe class="w-4 h-4 text-blue-600 dark:text-blue-400 shrink-0" />
-        <span>
-          Anda sedang mengedit <strong>Versi Bahasa Inggris</strong>. Hasil terjemahan AI dapat Anda sesuaikan secara manual di sini.
-        </span>
+        <span class="font-medium">Mode Edit English</span>
       </div>
       <button 
         type="button" 
         @click="currentLocaleTab = 'id'" 
-        class="text-blue-600 dark:text-blue-400 hover:underline font-semibold text-[11px] shrink-0 ml-2 cursor-pointer"
+        class="text-blue-600 dark:text-blue-400 hover:underline font-semibold text-xs shrink-0 ml-2 cursor-pointer"
       >
         Kembali ke ID &rarr;
       </button>
@@ -1964,7 +1962,7 @@ const cleanHtmlFormatting = () => {
         type="text"
         :value="currentLocaleTab === 'en' ? (titleEn || '') : title"
         @input="currentLocaleTab === 'en' ? emit('update:titleEn', ($event.target as HTMLInputElement).value) : emit('update:title', ($event.target as HTMLInputElement).value)"
-        :placeholder="currentLocaleTab === 'en' ? 'Add English title (e.g. Advantages of Kencana Lightweight Steel for Roof Framing)' : 'Add title'"
+        :placeholder="currentLocaleTab === 'en' ? 'Judul artikel (English)...' : 'Judul artikel...'"
         class="w-full text-xl sm:text-2xl font-semibold sm:font-semibold font-sans tracking-normal px-3 py-2 bg-white dark:bg-slate-900 border border-wp-border dark:border-slate-800 rounded shadow-xs focus:outline-none focus:border-wp-blue focus:ring-1 focus:ring-wp-blue placeholder-gray-400 dark:placeholder-slate-500 text-slate-900 dark:text-slate-100"
       />
     </div>
@@ -1981,9 +1979,9 @@ const cleanHtmlFormatting = () => {
         </span>
         <button
           @click="startEditSlug"
-          class="wp-btn py-0.5 px-2 ml-1 text-[11px]"
+          class="wp-btn py-0.5 px-2 ml-1 text-xs"
         >
-          Edit
+          Ubah
         </button>
       </template>
 
@@ -1995,11 +1993,11 @@ const cleanHtmlFormatting = () => {
             @keyup.enter="saveSlug"
             class="text-xs px-2 py-0.5 border border-wp-blue rounded focus:outline-none bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100"
           />
-          <button @click="saveSlug" class="wp-btn-primary py-0.5 px-2 text-[11px]">
+          <button @click="saveSlug" class="wp-btn-primary py-0.5 px-2 text-xs">
             OK
           </button>
-          <button @click="cancelEditSlug" class="wp-btn py-0.5 px-2 text-[11px]">
-            Cancel
+          <button @click="cancelEditSlug" class="wp-btn py-0.5 px-2 text-xs">
+            Batal
           </button>
         </div>
       </template>
@@ -2013,7 +2011,7 @@ const cleanHtmlFormatting = () => {
         class="wp-btn flex items-center space-x-1 text-xs py-1 px-2.5 font-medium"
       >
         <Paperclip class="w-3.5 h-3.5 text-wp-blue" />
-        <span>Add Media</span>
+        <span>Tambah Media</span>
       </button>
     </div>
 
@@ -2087,7 +2085,7 @@ const cleanHtmlFormatting = () => {
                 @mousedown.prevent
                 @click="stepFontSize(-2)"
                 title="Kecilkan Font (2px) [Ctrl+[]"
-                class="h-7 px-1.5 bg-gray-100 hover:bg-gray-200 dark:bg-slate-700 dark:hover:bg-slate-600 border-t border-b border-r border-gray-300 dark:border-slate-700 text-gray-700 dark:text-slate-200 text-[10px] font-semibold flex items-center justify-center transition-colors cursor-pointer"
+                class="h-7 px-1.5 bg-gray-100 hover:bg-gray-200 dark:bg-slate-700 dark:hover:bg-slate-600 border-t border-b border-r border-gray-300 dark:border-slate-700 text-gray-700 dark:text-slate-200 text-xs font-semibold flex items-center justify-center transition-colors cursor-pointer"
               >
                 A-
               </button>
@@ -2096,7 +2094,7 @@ const cleanHtmlFormatting = () => {
                 @mousedown.prevent
                 @click="stepFontSize(2)"
                 title="Besarkan Font (2px) [Ctrl+]]"
-                class="h-7 px-1.5 bg-gray-100 hover:bg-gray-200 dark:bg-slate-700 dark:hover:bg-slate-600 border-t border-b border-r border-gray-300 dark:border-slate-700 rounded-r text-gray-700 dark:text-slate-200 text-[11px] font-semibold flex items-center justify-center transition-colors cursor-pointer"
+                class="h-7 px-1.5 bg-gray-100 hover:bg-gray-200 dark:bg-slate-700 dark:hover:bg-slate-600 border-t border-b border-r border-gray-300 dark:border-slate-700 rounded-r text-gray-700 dark:text-slate-200 text-xs font-semibold flex items-center justify-center transition-colors cursor-pointer"
               >
                 A+
               </button>
@@ -2273,7 +2271,7 @@ const cleanHtmlFormatting = () => {
               class="px-2.5 py-1 rounded transition-colors"
               :class="mode === 'code' ? 'bg-wp-blue text-white font-medium shadow-xs' : 'text-gray-600 dark:text-slate-400 hover:text-gray-900 dark:hover:text-white'"
             >
-              Code (HTML)
+              HTML
             </button>
           </div>
         </div>
@@ -2289,7 +2287,7 @@ const cleanHtmlFormatting = () => {
             title="Strikethrough (Shift+Alt+D)"
             class="w-7 h-7 flex items-center justify-center rounded hover:bg-gray-200 dark:hover:bg-slate-700 transition-colors"
           >
-            <span class="font-semibold text-[11px] tracking-tighter line-through font-sans">ABC</span>
+            <span class="font-semibold text-xs tracking-tighter line-through font-sans">ABC</span>
           </button>
 
           <!-- 2. Horizontal Line (—) -->
@@ -2364,7 +2362,7 @@ const cleanHtmlFormatting = () => {
                 :key="hc"
                 type="button"
                 @click="applyHighlightColor(hc)"
-                class="h-6 rounded border border-gray-200 dark:border-slate-700 hover:scale-110 transition-transform shadow-2xs flex items-center justify-center text-[10px]"
+                class="h-6 rounded border border-gray-200 dark:border-slate-700 hover:scale-110 transition-transform shadow-2xs flex items-center justify-center text-xs"
                 :style="{ backgroundColor: hc === 'transparent' ? '#ffffff' : hc }"
                 :title="hc === 'transparent' ? 'Hapus Stabilo (None)' : hc"
               >
@@ -2375,7 +2373,6 @@ const cleanHtmlFormatting = () => {
 
           <!-- 5. Line Height (Spasi Baris) Dropdown -->
           <div class="relative flex items-center mr-1 ml-1">
-            <span class="text-[10px] text-gray-500 dark:text-slate-400 mr-1 font-medium hidden sm:inline">Spasi:</span>
             <select
               v-model="selectedLineHeight"
               @change="handleLineHeightChange(selectedLineHeight)"
@@ -2507,7 +2504,7 @@ const cleanHtmlFormatting = () => {
             class="p-1 rounded text-amber-600 hover:bg-amber-100 flex items-center space-x-1 text-xs px-1.5 ml-auto dark:hover:bg-amber-950/60"
           >
             <Sparkles class="w-3.5 h-3.5" />
-            <span class="text-[11px] font-medium hidden sm:inline">Rapikan HTML</span>
+            <span class="text-xs font-medium hidden sm:inline">Rapikan HTML</span>
           </button>
         </div>
       </div>
@@ -2528,7 +2525,7 @@ const cleanHtmlFormatting = () => {
           @mouseup="onVisualMouseUp"
           @keyup="onVisualKeyUp"
           @scroll="updateOverlayPosition"
-          data-placeholder="Mulai tulis artikel atau konten seputar properti dan baja ringan Kencana di sini..."
+          data-placeholder="Tulis isi artikel di sini..."
           class="wp-visual-editor article-content w-full p-4 min-h-[380px] max-h-[650px] overflow-y-auto focus:outline-none text-gray-800 dark:text-slate-100 text-base leading-normal font-sans tracking-normal bg-white dark:bg-slate-900"
         ></div>
 
@@ -2553,7 +2550,7 @@ const cleanHtmlFormatting = () => {
 
           <!-- Label text from WordPress Classic Editor -->
           <div class="text-[13px] text-[#3c434a] font-normal leading-tight select-none">
-            Paste URL or type to search
+            Tempel URL atau cari artikel
           </div>
 
           <!-- Input + Submit (↵) + Options (⚙) -->
@@ -2666,13 +2663,12 @@ const cleanHtmlFormatting = () => {
             @click.stop
           >
             <div class="flex items-center space-x-1 border-r border-slate-700 pr-2">
-              <span class="text-[10px] text-slate-400 font-semibold uppercase mr-0.5">Ukuran:</span>
               <button
                 v-for="p in [25, 50, 75, 100]"
                 :key="p"
                 type="button"
                 @click="applyImageWidthPreset(p)"
-                class="px-2 py-0.5 rounded text-[11px] font-semibold transition-all"
+                class="px-2 py-0.5 rounded text-xs font-semibold transition-all"
                 :class="currentWidthPct === p ? 'bg-blue-600 text-white shadow-xs' : 'bg-slate-800 hover:bg-slate-700 text-slate-200'"
               >
                 {{ p }}%
@@ -2684,12 +2680,12 @@ const cleanHtmlFormatting = () => {
                 type="number"
                 :value="customWidthPx"
                 @change="applyImageWidthPx(Number(($event.target as HTMLInputElement).value))"
-                class="w-14 px-1 py-0.5 text-[11px] bg-slate-800 border border-slate-700 rounded text-center text-white focus:outline-none focus:border-blue-500 font-mono font-medium"
+                class="w-14 px-1 py-0.5 text-xs bg-slate-800 border border-slate-700 rounded text-center text-white focus:outline-none focus:border-blue-500 font-mono font-medium"
                 min="50"
                 max="1600"
                 step="10"
               />
-              <span class="text-[10px] text-slate-400">px</span>
+              <span class="text-xs text-slate-400">px</span>
             </div>
 
             <div class="flex items-center space-x-0.5 border-r border-slate-700 pr-2">
@@ -2779,11 +2775,11 @@ const cleanHtmlFormatting = () => {
       <!-- Editor Footer: Word Count, Char Count, Reading Time -->
       <div class="bg-gray-50 dark:bg-slate-800/80 border-t border-wp-border dark:border-slate-800 px-4 py-2 flex items-center justify-between text-xs text-wp-textMuted dark:text-slate-400 select-none">
         <div class="flex items-center space-x-4">
-          <span>Word count: <strong class="text-gray-800 dark:text-slate-200 font-semibold">{{ wordCount }}</strong></span>
-          <span>Characters: <strong class="text-gray-800 dark:text-slate-200 font-semibold">{{ charCount }}</strong></span>
+          <span>Kata: <strong class="text-gray-800 dark:text-slate-200 font-semibold">{{ wordCount }}</strong></span>
+          <span>Karakter: <strong class="text-gray-800 dark:text-slate-200 font-semibold">{{ charCount }}</strong></span>
         </div>
         <div class="text-gray-500 font-medium dark:text-slate-400">
-          Reading time: <strong class="text-gray-700 dark:text-slate-300">{{ readingTime }}</strong>
+          Waktu baca: <strong class="text-gray-700 dark:text-slate-300">{{ readingTime }}</strong>
         </div>
       </div>
     </div>
@@ -2798,7 +2794,7 @@ const cleanHtmlFormatting = () => {
     >
       <div class="link-modal-dialog bg-white dark:bg-slate-900 rounded-lg shadow-2xl max-w-lg w-full overflow-hidden border border-gray-300 dark:border-slate-800 animate-in fade-in zoom-in-95 duration-150">
         <div class="bg-gray-100/80 dark:bg-slate-800/80 px-4 py-2.5 border-b border-gray-200 dark:border-slate-800 flex items-center justify-between">
-          <h3 class="font-semibold text-gray-800 dark:text-slate-100 text-sm">Insert/edit link</h3>
+          <h3 class="font-semibold text-gray-800 dark:text-slate-100 text-sm">Sisipkan Tautan</h3>
           <button 
             type="button"
             @click="showLinkModal = false" 
@@ -2809,8 +2805,6 @@ const cleanHtmlFormatting = () => {
         </div>
 
         <div class="p-5 space-y-4 text-xs">
-          <div class="text-gray-600 font-medium dark:text-slate-300">Enter the destination URL</div>
-
           <div class="grid grid-cols-4 items-center gap-3">
             <label class="col-span-1 text-right font-medium text-gray-600 dark:text-slate-300">URL</label>
             <div class="col-span-3">
@@ -2824,7 +2818,7 @@ const cleanHtmlFormatting = () => {
           </div>
 
           <div class="grid grid-cols-4 items-center gap-3">
-            <label class="col-span-1 text-right font-medium text-gray-600 dark:text-slate-300">Link Text</label>
+            <label class="col-span-1 text-right font-medium text-gray-600 dark:text-slate-300">Teks</label>
             <div class="col-span-3">
               <input
                 v-model="linkModalData.text"
@@ -2844,21 +2838,21 @@ const cleanHtmlFormatting = () => {
                   type="checkbox"
                   class="rounded border-gray-300 text-wp-blue focus:ring-wp-blue w-3.5 h-3.5 bg-white dark:bg-slate-800 dark:border-slate-700 text-slate-800 dark:text-slate-100"
                 />
-                <span class="text-xs">Open link in a new tab</span>
+                <span class="text-xs">Buka di tab baru</span>
               </label>
             </div>
           </div>
 
           <div class="pt-3 border-t border-gray-200 dark:border-slate-700/80">
-            <div class="font-medium text-gray-700 mb-2 dark:text-slate-300">Or link to existing content</div>
+            <div class="font-medium text-gray-700 mb-2 dark:text-slate-300">Atau pilih artikel</div>
 
             <div class="grid grid-cols-4 items-center gap-3 mb-2.5">
-              <label class="col-span-1 text-right font-medium text-gray-600 dark:text-slate-300">Search</label>
+              <label class="col-span-1 text-right font-medium text-gray-600 dark:text-slate-300">Cari</label>
               <div class="col-span-3 relative">
                 <input
                   v-model="linkSearchQuery"
                   type="text"
-                  placeholder="Search articles..."
+                  placeholder="Cari artikel..."
                   class="w-full text-xs px-2.5 py-1.5 pr-8 bg-white border border-gray-300 rounded focus:outline-none focus:border-wp-blue dark:bg-slate-800 dark:border-slate-700 text-slate-800 dark:text-slate-100"
                 />
                 <Search class="w-3.5 h-3.5 text-gray-400 absolute right-2.5 top-2.5 pointer-events-none" />
@@ -2874,10 +2868,10 @@ const cleanHtmlFormatting = () => {
                 :class="{ 'bg-blue-100/70 font-semibold text-blue-950': linkModalData.url.includes(p.slug) }"
               >
                 <span class="truncate pr-2 text-gray-800 dark:text-slate-100">{{ p.title }}</span>
-                <span class="text-[10px] text-gray-400 shrink-0 font-mono">{{ (p.date || '').split(' at')[0] }}</span>
+                <span class="text-xs text-gray-400 shrink-0 font-mono">{{ (p.date || '').split(' at')[0] }}</span>
               </div>
               <div v-if="filteredExistingPosts.length === 0" class="p-3 text-center text-gray-400 text-xs italic">
-                No matching posts found.
+                Tidak ada artikel cocok.
               </div>
             </div>
           </div>
@@ -2889,14 +2883,14 @@ const cleanHtmlFormatting = () => {
             @click="showLinkModal = false"
             class="wp-btn py-1 px-3 text-xs"
           >
-            Cancel
+            Batal
           </button>
           <button
             type="button"
             @click="applyModalLink"
             class="wp-btn-primary py-1 px-4 text-xs font-semibold"
           >
-            {{ activeLinkElement ? 'Update' : 'Add Link' }}
+            {{ activeLinkElement ? 'Perbarui' : 'Tambahkan' }}
           </button>
         </div>
       </div>
@@ -2914,7 +2908,7 @@ const cleanHtmlFormatting = () => {
         <div class="bg-gray-100/80 dark:bg-slate-800/80 px-4 py-2.5 border-b border-gray-200 dark:border-slate-800 flex items-center justify-between">
           <h3 class="font-semibold text-gray-800 text-sm flex items-center space-x-1.5 dark:text-slate-100">
             <HelpCircle class="w-4 h-4 text-wp-blue" />
-            <span>Keyboard Shortcuts</span>
+            <span>Pintasan Keyboard</span>
           </h3>
           <button 
             type="button"
@@ -2927,57 +2921,57 @@ const cleanHtmlFormatting = () => {
 
         <div class="p-4 text-xs max-h-[70vh] overflow-y-auto space-y-3">
           <div>
-            <h4 class="font-semibold text-gray-700 mb-1.5 text-[11px] uppercase tracking-wider dark:text-slate-300">Default Shortcuts</h4>
+            <h4 class="font-semibold text-gray-700 mb-1.5 text-xs uppercase tracking-wider dark:text-slate-300">Pintasan Umum</h4>
             <div class="space-y-1">
               <div class="flex justify-between py-1 border-b border-gray-100 dark:border-slate-800">
                 <span class="text-gray-600 dark:text-slate-300">Bold</span>
-                <kbd class="px-1.5 py-0.5 bg-gray-100 border border-gray-300 rounded text-[11px] font-mono dark:bg-slate-800 dark:border-slate-700/80">Ctrl + B</kbd>
+                <kbd class="px-1.5 py-0.5 bg-gray-100 border border-gray-300 rounded text-xs font-mono dark:bg-slate-800 dark:border-slate-700/80">Ctrl + B</kbd>
               </div>
               <div class="flex justify-between py-1 border-b border-gray-100 dark:border-slate-800">
                 <span class="text-gray-600 dark:text-slate-300">Italic</span>
-                <kbd class="px-1.5 py-0.5 bg-gray-100 border border-gray-300 rounded text-[11px] font-mono dark:bg-slate-800 dark:border-slate-700/80">Ctrl + I</kbd>
+                <kbd class="px-1.5 py-0.5 bg-gray-100 border border-gray-300 rounded text-xs font-mono dark:bg-slate-800 dark:border-slate-700/80">Ctrl + I</kbd>
               </div>
               <div class="flex justify-between py-1 border-b border-gray-100 dark:border-slate-800">
                 <span class="text-gray-600 dark:text-slate-300">Underline</span>
-                <kbd class="px-1.5 py-0.5 bg-gray-100 border border-gray-300 rounded text-[11px] font-mono dark:bg-slate-800 dark:border-slate-700/80">Ctrl + U</kbd>
+                <kbd class="px-1.5 py-0.5 bg-gray-100 border border-gray-300 rounded text-xs font-mono dark:bg-slate-800 dark:border-slate-700/80">Ctrl + U</kbd>
               </div>
               <div class="flex justify-between py-1 border-b border-gray-100 dark:border-slate-800">
                 <span class="text-gray-600 dark:text-slate-300">Besarkan / Kecilkan Font</span>
-                <kbd class="px-1.5 py-0.5 bg-gray-100 border border-gray-300 rounded text-[11px] font-mono dark:bg-slate-800 dark:border-slate-700/80">Ctrl + ] / [</kbd>
+                <kbd class="px-1.5 py-0.5 bg-gray-100 border border-gray-300 rounded text-xs font-mono dark:bg-slate-800 dark:border-slate-700/80">Ctrl + ] / [</kbd>
               </div>
               <div class="flex justify-between py-1 border-b border-gray-100 dark:border-slate-800">
-                <span class="text-gray-600 dark:text-slate-300">Insert/edit link</span>
-                <kbd class="px-1.5 py-0.5 bg-gray-100 border border-gray-300 rounded text-[11px] font-mono dark:bg-slate-800 dark:border-slate-700/80">Ctrl + K</kbd>
+                <span class="text-gray-600 dark:text-slate-300">Sisipkan Tautan</span>
+                <kbd class="px-1.5 py-0.5 bg-gray-100 border border-gray-300 rounded text-xs font-mono dark:bg-slate-800 dark:border-slate-700/80">Ctrl + K</kbd>
               </div>
               <div class="flex justify-between py-1 border-b border-gray-100 dark:border-slate-800">
                 <span class="text-gray-600 dark:text-slate-300">Undo</span>
-                <kbd class="px-1.5 py-0.5 bg-gray-100 border border-gray-300 rounded text-[11px] font-mono dark:bg-slate-800 dark:border-slate-700/80">Ctrl + Z</kbd>
+                <kbd class="px-1.5 py-0.5 bg-gray-100 border border-gray-300 rounded text-xs font-mono dark:bg-slate-800 dark:border-slate-700/80">Ctrl + Z</kbd>
               </div>
               <div class="flex justify-between py-1 border-b border-gray-100 dark:border-slate-800">
                 <span class="text-gray-600 dark:text-slate-300">Redo</span>
-                <kbd class="px-1.5 py-0.5 bg-gray-100 border border-gray-300 rounded text-[11px] font-mono dark:bg-slate-800 dark:border-slate-700/80">Ctrl + Y</kbd>
+                <kbd class="px-1.5 py-0.5 bg-gray-100 border border-gray-300 rounded text-xs font-mono dark:bg-slate-800 dark:border-slate-700/80">Ctrl + Y</kbd>
               </div>
             </div>
           </div>
 
           <div>
-            <h4 class="font-semibold text-gray-700 mb-1.5 text-[11px] uppercase tracking-wider dark:text-slate-300">Headings & Formatting</h4>
+            <h4 class="font-semibold text-gray-700 mb-1.5 text-xs uppercase tracking-wider dark:text-slate-300">Heading &amp; Format</h4>
             <div class="space-y-1">
               <div class="flex justify-between py-1 border-b border-gray-100 dark:border-slate-800">
-                <span class="text-gray-600 dark:text-slate-300">Heading 1 to 6</span>
-                <kbd class="px-1.5 py-0.5 bg-gray-100 border border-gray-300 rounded text-[11px] font-mono dark:bg-slate-800 dark:border-slate-700/80">Shift + Alt + 1-6</kbd>
+                <span class="text-gray-600 dark:text-slate-300">Heading 1 - 6</span>
+                <kbd class="px-1.5 py-0.5 bg-gray-100 border border-gray-300 rounded text-xs font-mono dark:bg-slate-800 dark:border-slate-700/80">Shift + Alt + 1-6</kbd>
               </div>
               <div class="flex justify-between py-1 border-b border-gray-100 dark:border-slate-800">
-                <span class="text-gray-600 dark:text-slate-300">Paragraph</span>
-                <kbd class="px-1.5 py-0.5 bg-gray-100 border border-gray-300 rounded text-[11px] font-mono dark:bg-slate-800 dark:border-slate-700/80">Shift + Alt + 7</kbd>
+                <span class="text-gray-600 dark:text-slate-300">Paragraf</span>
+                <kbd class="px-1.5 py-0.5 bg-gray-100 border border-gray-300 rounded text-xs font-mono dark:bg-slate-800 dark:border-slate-700/80">Shift + Alt + 7</kbd>
               </div>
               <div class="flex justify-between py-1 border-b border-gray-100 dark:border-slate-800">
-                <span class="text-gray-600 dark:text-slate-300">Align Left / Center / Right</span>
-                <kbd class="px-1.5 py-0.5 bg-gray-100 border border-gray-300 rounded text-[11px] font-mono dark:bg-slate-800 dark:border-slate-700/80">Shift + Alt + L/C/R</kbd>
+                <span class="text-gray-600 dark:text-slate-300">Rata Kiri / Tengah / Kanan</span>
+                <kbd class="px-1.5 py-0.5 bg-gray-100 border border-gray-300 rounded text-xs font-mono dark:bg-slate-800 dark:border-slate-700/80">Shift + Alt + L/C/R</kbd>
               </div>
               <div class="flex justify-between py-1 border-b border-gray-100 dark:border-slate-800">
-                <span class="text-gray-600 dark:text-slate-300">Toolbar Toggle</span>
-                <kbd class="px-1.5 py-0.5 bg-gray-100 border border-gray-300 rounded text-[11px] font-mono dark:bg-slate-800 dark:border-slate-700/80">Shift + Alt + Z</kbd>
+                <span class="text-gray-600 dark:text-slate-300">Toggle Toolbar</span>
+                <kbd class="px-1.5 py-0.5 bg-gray-100 border border-gray-300 rounded text-xs font-mono dark:bg-slate-800 dark:border-slate-700/80">Shift + Alt + Z</kbd>
               </div>
             </div>
           </div>
@@ -2989,7 +2983,7 @@ const cleanHtmlFormatting = () => {
             @click="showHelpModal = false"
             class="wp-btn py-1 px-4 text-xs font-semibold"
           >
-            Close
+            Tutup
           </button>
         </div>
       </div>
