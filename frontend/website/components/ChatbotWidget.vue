@@ -1961,7 +1961,7 @@ const copyToClipboard = async (msg: ChatMessage) => {
             @click="redirectToWhatsApp"
             class="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl font-bold text-[11px] text-white bg-emerald-600 hover:bg-emerald-700 active:scale-95 transition-all shadow-xs shrink-0 cursor-pointer"
           >
-            <span>Chat WA</span>
+            <span>Chat Halo KENCANA</span>
             <ChevronRight class="w-3.5 h-3.5" />
           </button>
         </div>
