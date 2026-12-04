@@ -17,15 +17,19 @@ class SubscriberCampaignService
      */
     public function processCampaign(SubscriberCampaign $campaign): bool
     {
-        // Don't process if already sending, sent, or cancelled
-        if (in_array($campaign->status, ['sending', 'sent', 'cancelled'])) {
+        // Atomically claim the campaign so concurrent scheduler/polling requests cannot double-send
+        $claimed = SubscriberCampaign::where('id', $campaign->id)
+            ->whereNotIn('status', ['sending', 'sent', 'cancelled'])
+            ->update([
+                'status' => 'sending',
+                'started_at' => now(),
+            ]);
+
+        if ($claimed === 0) {
             return false;
         }
 
-        $campaign->update([
-            'status' => 'sending',
-            'started_at' => now(),
-        ]);
+        $campaign->refresh();
 
         try {
             // Determine recipients

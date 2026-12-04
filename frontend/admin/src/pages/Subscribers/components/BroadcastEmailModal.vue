@@ -26,7 +26,9 @@ import {
   Quote,
   Link as LinkIcon,
   Eraser,
-  Code
+  Code,
+  ImagePlus,
+  Loader2
 } from 'lucide-vue-next'
 import { subscriberCampaignService, type CreateCampaignPayload } from '../../../services/subscriberCampaignService'
 import type { SubscriberItem } from '../../../services/subscriberService'
@@ -76,6 +78,17 @@ const showConfirmModal = ref(false)
 // Editor View Mode
 const isCodeView = ref(false)
 const editorRef = ref<HTMLDivElement | null>(null)
+const imageInputRef = ref<HTMLInputElement | null>(null)
+const isUploadingImage = ref(false)
+
+const toLocalDateTimeInput = (date: Date): string => {
+  const pad = (n: number) => String(n).padStart(2, '0')
+  return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}T${pad(date.getHours())}:${pad(date.getMinutes())}`
+}
+
+const minScheduleDateTime = computed(() => {
+  return toLocalDateTimeInput(new Date())
+})
 
 // Templates Presets
 const presets = {
@@ -185,10 +198,10 @@ watch(() => props.isOpen, (open) => {
       targetType.value = 'all_active'
     }
 
-    // Schedule default (set min to current time + 10 mins formatted as YYYY-MM-DDTHH:MM)
+    // Schedule default (set min to current local time + 15 mins formatted as YYYY-MM-DDTHH:MM)
     const now = new Date()
     now.setMinutes(now.getMinutes() + 15)
-    scheduledDateTime.value = now.toISOString().slice(0, 16)
+    scheduledDateTime.value = toLocalDateTimeInput(now)
 
     // Load initial preset if empty
     if (!title.value) {
@@ -223,11 +236,59 @@ const insertVariable = (variable: string) => {
   formatDoc('insertText', variable)
 }
 
+const triggerImageUpload = () => {
+  imageInputRef.value?.click()
+}
+
+const handleImageUpload = async (event: Event) => {
+  const target = event.target as HTMLInputElement
+  const file = target.files?.[0]
+  if (!file) return
+
+  // Reset input so the same file can be selected again if needed
+  target.value = ''
+
+  const allowedTypes = ['image/jpeg', 'image/png', 'image/webp', 'image/gif']
+  if (!allowedTypes.includes(file.type)) {
+    errorMessage.value = 'Format gambar harus JPG, PNG, WEBP, atau GIF.'
+    return
+  }
+  if (file.size > 5 * 1024 * 1024) {
+    errorMessage.value = 'Ukuran gambar maksimal 5MB.'
+    return
+  }
+
+  isUploadingImage.value = true
+  errorMessage.value = null
+  try {
+    const res = await subscriberCampaignService.uploadImage(file)
+    const imageSrc = res.relative_url || res.url
+    const imgHtml = `<p style="text-align: center; margin: 16px 0;"><img src="${imageSrc}" alt="Gambar Newsletter Kencana" style="max-width: 100%; height: auto; border-radius: 8px; display: inline-block;" /></p>`
+
+    if (isCodeView.value) {
+      body.value = `${body.value}\n${imgHtml}`
+    } else if (editorRef.value) {
+      editorRef.value.focus()
+      const inserted = document.execCommand('insertHTML', false, imgHtml)
+      if (!inserted) {
+        editorRef.value.innerHTML += imgHtml
+      }
+      body.value = editorRef.value.innerHTML
+    } else {
+      body.value += imgHtml
+    }
+  } catch (err: any) {
+    errorMessage.value = err?.response?.data?.message || 'Gagal mengunggah gambar.'
+  } finally {
+    isUploadingImage.value = false
+  }
+}
+
 // Quick schedule shortcuts
 const setScheduleShortcut = (hoursFromNow: number) => {
   const d = new Date()
   d.setHours(d.getHours() + hoursFromNow)
-  scheduledDateTime.value = d.toISOString().slice(0, 16)
+  scheduledDateTime.value = toLocalDateTimeInput(d)
   scheduleMode.value = 'scheduled'
 }
 
@@ -235,7 +296,7 @@ const setScheduleTomorrowMorning = () => {
   const d = new Date()
   d.setDate(d.getDate() + 1)
   d.setHours(9, 0, 0, 0)
-  scheduledDateTime.value = d.toISOString().slice(0, 16)
+  scheduledDateTime.value = toLocalDateTimeInput(d)
   scheduleMode.value = 'scheduled'
 }
 
@@ -290,9 +351,20 @@ const handleOpenConfirm = () => {
     errorMessage.value = 'Isi konten email tidak boleh kosong.'
     return
   }
-  if (scheduleMode.value === 'scheduled' && !scheduledDateTime.value) {
-    errorMessage.value = 'Silakan pilih tanggal dan jam pengiriman email yang dijadwalkan.'
-    return
+  if (scheduleMode.value === 'scheduled') {
+    if (!scheduledDateTime.value) {
+      errorMessage.value = 'Silakan pilih tanggal dan jam pengiriman email yang dijadwalkan.'
+      return
+    }
+    const parsedSchedule = new Date(scheduledDateTime.value)
+    if (isNaN(parsedSchedule.getTime())) {
+      errorMessage.value = 'Format tanggal dan jam jadwal pengiriman tidak valid.'
+      return
+    }
+    if (parsedSchedule.getTime() < Date.now() - 60000) {
+      errorMessage.value = 'Waktu jadwal pengiriman harus lebih besar dari waktu saat ini.'
+      return
+    }
   }
   if (recipientCount.value === 0) {
     errorMessage.value = 'Tidak ada penerima aktif yang dipilih untuk menerima email ini.'
@@ -711,6 +783,24 @@ const submitCampaign = async () => {
                 </button>
                 <button
                   type="button"
+                  @click="triggerImageUpload"
+                  :disabled="isUploadingImage"
+                  class="inline-flex items-center gap-1 px-2 py-1 rounded hover:bg-slate-200 dark:hover:bg-slate-700 cursor-pointer disabled:opacity-50 text-[11px] font-medium text-slate-700 dark:text-slate-200"
+                  title="Upload & Sisipkan Gambar (JPG, PNG, WEBP, GIF, maks 5MB)"
+                >
+                  <Loader2 v-if="isUploadingImage" class="w-3.5 h-3.5 animate-spin text-[#C8102E]" />
+                  <ImagePlus v-else class="w-3.5 h-3.5 text-[#C8102E]" />
+                  <span>{{ isUploadingImage ? 'Mengunggah...' : 'Gambar' }}</span>
+                </button>
+                <input
+                  ref="imageInputRef"
+                  type="file"
+                  accept="image/jpeg,image/png,image/webp,image/gif"
+                  class="hidden"
+                  @change="handleImageUpload"
+                />
+                <button
+                  type="button"
                   @click="formatDoc('removeFormat')"
                   class="p-1.5 rounded hover:bg-slate-200 dark:hover:bg-slate-700 cursor-pointer ml-auto"
                   title="Hapus Format"
@@ -844,6 +934,7 @@ const submitCampaign = async () => {
                   <input
                     v-model="scheduledDateTime"
                     type="datetime-local"
+                    :min="minScheduleDateTime"
                     class="w-full px-3 py-2 text-xs rounded-lg border border-red-300 dark:border-red-800 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-[#C8102E]/20 focus:border-[#C8102E] font-semibold"
                   />
                 </div>

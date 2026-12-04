@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, onMounted, computed, watch } from 'vue'
+import { ref, onMounted, onUnmounted, computed, watch } from 'vue'
 import {
   Mail,
   Send,
@@ -181,8 +181,8 @@ watch(selectedStatus, () => {
 // ==========================================
 // 5. Fetch Campaigns & Schedules
 // ==========================================
-const fetchCampaigns = async () => {
-  isCampaignsLoading.value = true
+const fetchCampaigns = async (silent = false) => {
+  if (!silent) isCampaignsLoading.value = true
   try {
     const res = await subscriberCampaignService.getCampaigns({
       page: campaignsCurrentPage.value,
@@ -201,9 +201,11 @@ const fetchCampaigns = async () => {
       campaignStats.value = res.stats
     }
   } catch (err: any) {
-    showNotice('error', err?.response?.data?.message || 'Gagal memuat riwayat kampanye broadcast.')
+    if (!silent) {
+      showNotice('error', err?.response?.data?.message || 'Gagal memuat riwayat kampanye broadcast.')
+    }
   } finally {
-    isCampaignsLoading.value = false
+    if (!silent) isCampaignsLoading.value = false
   }
 }
 
@@ -439,9 +441,27 @@ const getCategoryLabel = (cat: string) => {
   return map[cat] || cat
 }
 
+let campaignPollingTimer: ReturnType<typeof setInterval> | null = null
+
 onMounted(() => {
   fetchSubscribers()
   fetchCampaigns()
+
+  // Poll every 15s while there are scheduled/sending campaigns so due schedules execute & refresh automatically
+  campaignPollingTimer = setInterval(() => {
+    const hasPending = campaignStats.value.scheduled > 0 ||
+      campaigns.value.some(c => c.status === 'scheduled' || c.status === 'sending')
+    if (hasPending) {
+      fetchCampaigns(true)
+    }
+  }, 15000)
+})
+
+onUnmounted(() => {
+  if (campaignPollingTimer) {
+    clearInterval(campaignPollingTimer)
+    campaignPollingTimer = null
+  }
 })
 </script>
 

@@ -22,6 +22,7 @@
     h4 { margin: 14px 0 6px 0; font-size: 14px; color: #1e293b; font-weight: 700; }
     blockquote { border-left: 4px solid #dc2626; padding: 10px 14px; margin: 16px 0; color: #475569; font-style: italic; background-color: #fef2f2; border-radius: 0 8px 8px 0; }
     a { color: #dc2626; text-decoration: underline; font-weight: 600; }
+    img { max-width: 100%; height: auto; border-radius: 8px; }
     strong, b { font-weight: 700; color: #0f172a; }
     table { border-collapse: collapse; }
     .btn-cta {
@@ -103,6 +104,32 @@
               @php
                 $renderedBody = str_replace('{email}', e($recipientEmail), $campaign->body);
                 $renderedBody = str_replace('{unsubscribe_url}', e($unsubscribeUrl), $renderedBody);
+
+                if (isset($message) && strip_tags($renderedBody) !== $renderedBody) {
+                  $uploadsRoot = realpath(public_path('uploads'));
+                  $embeddedImages = [];
+                  $renderedBody = preg_replace_callback(
+                    '/(<img\b[^>]*?\bsrc=["\'])([^"\']+)(["\'][^>]*>)/i',
+                    function ($matches) use ($message, $uploadsRoot, &$embeddedImages) {
+                      $src = html_entity_decode($matches[2], ENT_QUOTES, 'UTF-8');
+                      $path = parse_url($src, PHP_URL_PATH);
+                      if ($path && $uploadsRoot) {
+                        $relativePath = ltrim($path, '/');
+                        if (str_starts_with($relativePath, 'uploads/')) {
+                          $realLocalPath = realpath(public_path($relativePath));
+                          if ($realLocalPath && str_starts_with($realLocalPath, $uploadsRoot) && is_file($realLocalPath)) {
+                            if (!isset($embeddedImages[$realLocalPath])) {
+                              $embeddedImages[$realLocalPath] = $message->embed($realLocalPath);
+                            }
+                            return $matches[1] . e($embeddedImages[$realLocalPath]) . $matches[3];
+                          }
+                        }
+                      }
+                      return $matches[0];
+                    },
+                    $renderedBody
+                  );
+                }
               @endphp
 
               @if(strip_tags($renderedBody) !== $renderedBody)

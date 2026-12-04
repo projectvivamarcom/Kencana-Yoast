@@ -132,6 +132,16 @@ export const subscriberCampaignService = {
   async sendTestEmail(payload: TestEmailPayload): Promise<{ status: string; message: string }> {
     const res = await laravelClient.post('/admin/subscribers/campaigns/test-send', payload)
     return res.data
+  },
+
+  async uploadImage(file: File): Promise<{ status: string; url: string; relative_url: string; message: string }> {
+    const formData = new FormData()
+    formData.append('image', file)
+    const res = await laravelClient.post('/admin/subscribers/campaigns/upload-image', formData, {
+      headers: { 'Content-Type': 'multipart/form-data' },
+      timeout: 30000
+    })
+    return res.data
   }
 }
 

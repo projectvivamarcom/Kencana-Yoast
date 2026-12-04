@@ -10,7 +10,9 @@ use Carbon\Carbon;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
+use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Validator;
+use Illuminate\Support\Str;
 use Throwable;
 
 class SubscriberCampaignController extends Controller
@@ -119,9 +121,17 @@ class SubscriberCampaignController extends Controller
         $sendImmediately = filter_var($request->input('send_immediately', false), FILTER_VALIDATE_BOOLEAN);
         $scheduledAt = null;
 
-        if (!$sendImmediately && $request->filled('scheduled_at')) {
-            $scheduledAt = Carbon::parse($request->input('scheduled_at'));
-        } elseif ($sendImmediately) {
+        if (!$sendImmediately) {
+            if (!$request->filled('scheduled_at')) {
+                return response()->json([
+                    'status' => 'error',
+                    'message' => 'Tanggal dan jam jadwal pengiriman wajib diisi.',
+                ], 422);
+            }
+
+            $scheduledAt = Carbon::parse($request->input('scheduled_at'))
+                ->setTimezone(config('app.timezone', 'Asia/Jakarta'));
+        } else {
             $scheduledAt = now();
         }
 
@@ -305,6 +315,54 @@ class SubscriberCampaignController extends Controller
                 'message' => 'Gagal mengirim email uji coba: ' . $e->getMessage()
             ], 500);
         }
+    }
+
+    /**
+     * Upload an image for newsletter email content
+     */
+    public function uploadImage(Request $request): JsonResponse
+    {
+        $validator = Validator::make($request->all(), [
+            'image' => ['required', 'file', 'image', 'mimes:jpg,jpeg,png,webp,gif', 'max:5120'],
+        ], [
+            'image.required' => 'Pilih file gambar terlebih dahulu.',
+            'image.image' => 'File harus berupa gambar yang valid.',
+            'image.mimes' => 'Format gambar yang didukung: JPG, JPEG, PNG, WEBP, atau GIF.',
+            'image.max' => 'Ukuran gambar maksimal 5MB.',
+        ]);
+
+        if ($validator->fails()) {
+            return response()->json([
+                'status' => 'error',
+                'message' => $validator->errors()->first(),
+                'errors' => $validator->errors(),
+            ], 422);
+        }
+
+        $file = $request->file('image');
+        $uploadSubDir = 'uploads/newsletter/' . date('Y/m');
+        $targetDir = public_path($uploadSubDir);
+
+        if (!File::isDirectory($targetDir)) {
+            File::makeDirectory($targetDir, 0755, true, true);
+        }
+
+        $originalName = $file->getClientOriginalName();
+        $ext = strtolower($file->getClientOriginalExtension());
+        $nameWithoutExt = pathinfo($originalName, PATHINFO_FILENAME);
+        $cleanBaseName = Str::slug($nameWithoutExt) ?: 'newsletter-image';
+        $uniqueFilename = $cleanBaseName . '-' . time() . '-' . Str::random(4) . '.' . $ext;
+
+        $file->move($targetDir, $uniqueFilename);
+
+        $relativeUrl = '/' . $uploadSubDir . '/' . $uniqueFilename;
+
+        return response()->json([
+            'status' => 'success',
+            'url' => url($relativeUrl),
+            'relative_url' => $relativeUrl,
+            'message' => 'Gambar berhasil diunggah.',
+        ]);
     }
 
     /**

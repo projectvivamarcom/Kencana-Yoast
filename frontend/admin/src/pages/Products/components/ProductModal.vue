@@ -1,4 +1,4 @@
-<script setup lang="ts">
+  <script setup lang="ts">
 import { ref, computed, watch } from 'vue'
 import {
   X, Package, Image as ImageIcon, Sliders,
