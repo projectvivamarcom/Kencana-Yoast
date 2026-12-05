@@ -4,7 +4,6 @@ import {
   X,
   Scissors,
   Plus,
-  Trash2,
   Loader2,
   AlertCircle,
   ImagePlus,
@@ -37,9 +36,9 @@ const quickLinkPresets = [
   { label: 'Kalkulator', url: 'https://kencanaindonesia.co.id/kalkulator-kencana' },
   { label: 'Promo', url: 'https://kencanaindonesia.co.id/promo' },
   { label: 'Beranda', url: 'https://kencanaindonesia.co.id' },
-  { label: 'IG', url: 'https://www.instagram.com' },
-  { label: 'YT', url: 'https://www.youtube.com' },
-  { label: 'LI', url: 'https://www.linkedin.com' }
+  { label: 'Instagram', url: 'https://www.instagram.com' },
+  { label: 'YouTube', url: 'https://www.youtube.com' },
+  { label: 'LinkedIn', url: 'https://www.linkedin.com' }
 ]
 
 const fileInputRef = ref<HTMLInputElement | null>(null)
@@ -50,12 +49,10 @@ const previewUrl = ref<string>('')
 const naturalWidth = ref(0)
 const naturalHeight = ref(0)
 
-// Horizontal cut percentages (0..100, excluding 0 and 100)
 const cutPcts = ref<number[]>([])
 const draggingCutIndex = ref<number | null>(null)
-
-// Per-band configuration keyed by band index (0..cutPcts.length)
 const bandConfigs = ref<BandConfig[]>([])
+const showWidthAdjuster = ref<Record<number, boolean>>({})
 
 const isProcessing = ref(false)
 const progressText = ref('')
@@ -85,7 +82,7 @@ const syncBandConfigsCount = (targetCount: number) => {
 const loadFile = (file: File) => {
   const allowed = ['image/jpeg', 'image/png', 'image/webp']
   if (!allowed.includes(file.type)) {
-    errorMessage.value = 'Gunakan gambar format PNG, JPG, atau WEBP.'
+    errorMessage.value = 'Gunakan gambar berformat PNG, JPG, atau WEBP.'
     return
   }
   errorMessage.value = null
@@ -94,6 +91,7 @@ const loadFile = (file: File) => {
   previewUrl.value = URL.createObjectURL(file)
   cutPcts.value = []
   bandConfigs.value = [makeDefaultBand()]
+  showWidthAdjuster.value = {}
 }
 
 watch(
@@ -148,7 +146,7 @@ watch(
 
 const addCutAt = (pct: number) => {
   if (cutPcts.value.length >= 11) {
-    errorMessage.value = 'Maksimal 12 baris potongan (11 garis potong).'
+    errorMessage.value = 'Maksimal 12 bagian potongan dalam satu email.'
     return
   }
   const clamped = Math.round(Math.min(97, Math.max(3, pct)) * 10) / 10
@@ -230,7 +228,7 @@ const getColBoundariesPct = (bandIndex: number): number[] => {
 
 const cropAndUpload = async () => {
   if (!sourceFile.value || !previewUrl.value || naturalWidth.value === 0 || naturalHeight.value === 0) {
-    errorMessage.value = 'Pilih gambar desain dari Figma/Canva terlebih dahulu.'
+    errorMessage.value = 'Pilih gambar desain terlebih dahulu.'
     return
   }
 
@@ -241,7 +239,7 @@ const cropAndUpload = async () => {
     const img = await new Promise<HTMLImageElement>((resolve, reject) => {
       const el = new Image()
       el.onload = () => resolve(el)
-      el.onerror = () => reject(new Error('Gagal memuat gambar untuk dipotong.'))
+      el.onerror = () => reject(new Error('Gagal memuat gambar.'))
       el.src = previewUrl.value
     })
 
@@ -257,12 +255,12 @@ const cropAndUpload = async () => {
       canvas.width = Math.max(1, Math.round(sw))
       canvas.height = Math.max(1, Math.round(sh))
       const ctx = canvas.getContext('2d')
-      if (!ctx) throw new Error('Browser tidak mendukung canvas 2D.')
+      if (!ctx) throw new Error('Browser tidak mendukung pemotongan gambar.')
       ctx.drawImage(img, sx, sy, sw, sh, 0, 0, canvas.width, canvas.height)
 
       const blob = await new Promise<Blob>((resolve, reject) => {
         canvas.toBlob(
-          (b) => (b ? resolve(b) : reject(new Error('Gagal membuat file potongan gambar.'))),
+          (b) => (b ? resolve(b) : reject(new Error('Gagal memproses potongan gambar.'))),
           outputMime,
           isJpeg ? 0.92 : undefined
         )
@@ -279,7 +277,7 @@ const cropAndUpload = async () => {
 
       if (cfg.colsCount <= 1) {
         processedCount++
-        progressText.value = `Memotong & mengunggah ${processedCount} / ${totalSlices}...`
+        progressText.value = `Menyiapkan bagian ${processedCount} dari ${totalSlices}...`
         const sliceFile = await cropSliceToFile(
           0,
           sy,
@@ -300,7 +298,7 @@ const cropAndUpload = async () => {
 
         for (let c = 0; c < cfg.colsCount; c++) {
           processedCount++
-          progressText.value = `Memotong & mengunggah ${processedCount} / ${totalSlices}...`
+          progressText.value = `Menyiapkan bagian ${processedCount} dari ${totalSlices}...`
           const colW = c === cfg.colsCount - 1
             ? naturalWidth.value - cursorX
             : (normWidths[c] / 100) * naturalWidth.value
@@ -330,7 +328,7 @@ const cropAndUpload = async () => {
     emit('applied', resultBlocks)
     emit('close')
   } catch (err: any) {
-    errorMessage.value = err?.response?.data?.message || err?.message || 'Gagal memotong dan mengunggah gambar.'
+    errorMessage.value = err?.response?.data?.message || err?.message || 'Gagal memotong gambar.'
   } finally {
     isProcessing.value = false
     progressText.value = ''
@@ -339,97 +337,104 @@ const cropAndUpload = async () => {
 </script>
 
 <template>
-  <div v-if="isOpen" class="fixed inset-0 z-[70] flex items-center justify-center p-3 sm:p-5 bg-black/70 backdrop-blur-xs">
-    <div class="w-full max-w-5xl bg-white dark:bg-slate-900 rounded-xl shadow-2xl border border-slate-200 dark:border-slate-800 overflow-hidden flex flex-col max-h-[92vh]">
-      <!-- Header -->
-      <div class="px-5 py-3.5 bg-slate-900 text-white flex items-center justify-between shrink-0">
-        <div class="flex items-center gap-2.5">
-          <Scissors class="w-5 h-5 text-red-400" />
+  <div v-if="isOpen" class="fixed inset-0 z-[70] flex items-center justify-center p-3 sm:p-6 bg-slate-950/60 backdrop-blur-xs">
+    <div class="w-full max-w-5xl bg-white dark:bg-slate-900 rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-800 overflow-hidden flex flex-col max-h-[92vh]">
+      <!-- Clean Timeless Header -->
+      <div class="px-6 py-4 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between shrink-0">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-xl bg-red-50 dark:bg-red-950/50 text-[#C8102E] flex items-center justify-center border border-red-100 dark:border-red-900/40">
+            <Scissors class="w-4 h-4" />
+          </div>
           <div>
-            <h3 class="text-sm font-semibold">Potong 1 Gambar Utuh Jadi Beberapa Link &amp; Kolom</h3>
-            <p class="text-[11px] text-slate-300">
-              100% lokal di browser tanpa batas kuota API — klik pada gambar untuk menambah garis potong, atau geser garis merah.
+            <h3 class="text-sm font-semibold text-slate-900 dark:text-white">Potong Desain &amp; Pasang Link</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400">
+              Pisahkan bagian gambar supaya setiap tombol atau produk bisa diklik ke halaman berbeda.
             </p>
           </div>
         </div>
-        <button @click="emit('close')" class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 cursor-pointer">
+        <button @click="emit('close')" class="p-2 rounded-xl text-slate-400 hover:text-slate-700 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition cursor-pointer">
           <X class="w-5 h-5" />
         </button>
       </div>
 
+      <!-- Simple 3-Step Guide Strip -->
+      <div class="px-6 py-2.5 bg-slate-50 dark:bg-slate-800/40 border-b border-slate-200/80 dark:border-slate-800 flex flex-wrap items-center gap-x-6 gap-y-1 text-xs text-slate-600 dark:text-slate-300 shrink-0">
+        <span><strong class="text-slate-900 dark:text-white">1.</strong> Klik pada gambar untuk menambah garis potong</span>
+        <span><strong class="text-slate-900 dark:text-white">2.</strong> Pilih jumlah kolom jika ada tombol/produk sejajar</span>
+        <span><strong class="text-slate-900 dark:text-white">3.</strong> Pilih link tujuan tiap bagian</span>
+      </div>
+
       <!-- Body -->
-      <div class="p-5 overflow-y-auto flex-1 space-y-4">
-        <div v-if="errorMessage" class="p-3 rounded-lg bg-red-50 dark:bg-red-950/40 border border-red-200 text-xs text-red-700 dark:text-red-300 flex items-center gap-2">
+      <div class="p-6 overflow-y-auto flex-1 space-y-4">
+        <div v-if="errorMessage" class="p-3 rounded-xl bg-red-50 dark:bg-red-950/40 border border-red-200 text-xs text-red-700 dark:text-red-300 flex items-center gap-2">
           <AlertCircle class="w-4 h-4 shrink-0" />
           <span>{{ errorMessage }}</span>
         </div>
 
-        <!-- Upload trigger if no file yet -->
         <div
           v-if="!previewUrl"
           @click="fileInputRef?.click()"
-          class="border-2 border-dashed border-slate-300 dark:border-slate-700 rounded-xl p-12 text-center cursor-pointer hover:border-[#C8102E] transition bg-slate-50 dark:bg-slate-800/40"
+          class="border-2 border-dashed border-slate-300 dark:border-slate-700 rounded-2xl p-14 text-center cursor-pointer hover:border-[#C8102E] transition bg-slate-50/70 dark:bg-slate-800/30"
         >
-          <ImagePlus class="w-10 h-10 text-[#C8102E] mx-auto mb-2" />
-          <p class="text-sm font-semibold text-slate-800 dark:text-slate-100">
-            Pilih Gambar Utuh dari Figma / Canva (PNG / JPG)
+          <ImagePlus class="w-10 h-10 text-[#C8102E] mx-auto mb-3" />
+          <p class="text-sm font-semibold text-slate-900 dark:text-white">
+            Pilih Gambar Desain dari Komputer Anda
           </p>
           <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">
-            Export desain dari Figma sebagai PNG/JPG, lalu buka di sini untuk dipotong per tombol/produk.
+            Mendukung file PNG, JPG, atau WEBP hasil export dari Figma maupun Canva.
           </p>
         </div>
 
-        <div v-else class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
-          <!-- Left: Interactive Image with Cut Lines -->
-          <div class="lg:col-span-6 space-y-2">
+        <div v-else class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <!-- Left: Interactive Image Canvas -->
+          <div class="lg:col-span-6 space-y-2.5">
             <div class="flex items-center justify-between text-xs">
-              <span class="font-semibold text-slate-700 dark:text-slate-200">
-                Klik gambar untuk tambah garis potong ({{ bands.length }} baris)
+              <span class="font-medium text-slate-600 dark:text-slate-300">
+                Klik gambar untuk memotong ({{ bands.length }} bagian)
               </span>
               <button
                 type="button"
                 @click="fileInputRef?.click()"
                 class="text-xs font-semibold text-[#C8102E] hover:underline cursor-pointer"
               >
-                Ganti Gambar
+                Ganti gambar
               </button>
             </div>
 
-            <div class="bg-slate-100 dark:bg-slate-950 p-3 rounded-xl border border-slate-200 dark:border-slate-800 max-h-[60vh] overflow-y-auto">
+            <div class="bg-slate-100 dark:bg-slate-950 p-3.5 rounded-2xl border border-slate-200 dark:border-slate-800 max-h-[58vh] overflow-y-auto">
               <div
                 ref="imageContainerRef"
                 @click="handleCanvasClick"
                 @pointermove="onPointerMove"
                 @pointerup="stopDragCut"
                 @pointerleave="stopDragCut"
-                class="relative w-full select-none cursor-crosshair shadow-sm bg-white overflow-hidden"
+                class="relative w-full select-none cursor-crosshair shadow-sm bg-white overflow-hidden rounded-lg"
               >
                 <img
                   :src="previewUrl"
-                  alt="Design to slice"
+                  alt="Pratinjau gambar yang akan dipotong"
                   @load="onImageLoaded"
                   class="w-full h-auto block pointer-events-none"
                 />
 
-                <!-- Band labels & vertical column split guides -->
+                <!-- Band labels & vertical guides -->
                 <div
                   v-for="band in bands"
                   :key="'band-' + band.index"
-                  class="absolute left-0 right-0 pointer-events-none border-b border-transparent"
+                  class="absolute left-0 right-0 pointer-events-none"
                   :style="{ top: band.startPct + '%', height: band.heightPct + '%' }"
                 >
-                  <span class="inline-block m-1.5 px-2 py-0.5 rounded bg-slate-900/75 text-white text-[10px] font-bold">
-                    Baris #{{ band.index + 1 }}
+                  <span class="inline-block m-2 px-2 py-0.5 rounded-md bg-slate-900/80 text-white text-[10px] font-semibold">
+                    Bagian {{ band.index + 1 }}
                     <template v-if="(bandConfigs[band.index]?.colsCount || 1) > 1">
-                      ({{ bandConfigs[band.index]?.colsCount }} kolom)
+                      &bull; {{ bandConfigs[band.index]?.colsCount }} kolom
                     </template>
                   </span>
 
-                  <!-- Vertical column divider dashed lines -->
                   <div
                     v-for="(xPct, vIdx) in getColBoundariesPct(band.index)"
                     :key="'v-' + vIdx"
-                    class="absolute top-0 bottom-0 border-l-2 border-dashed border-blue-500/80"
+                    class="absolute top-0 bottom-0 border-l-2 border-dashed border-sky-500/80"
                     :style="{ left: xPct + '%' }"
                   ></div>
                 </div>
@@ -440,16 +445,16 @@ const cropAndUpload = async () => {
                   :key="'cut-' + cIdx"
                   @pointerdown="startDragCut(cIdx, $event)"
                   @click.stop
-                  class="absolute left-0 right-0 h-3 -mt-1.5 cursor-ns-resize flex items-center group z-10"
+                  class="absolute left-0 right-0 h-3 -mt-1.5 cursor-ns-resize flex items-center z-10"
                   :style="{ top: pct + '%' }"
                 >
-                  <div class="w-full border-t-2 border-dashed border-[#C8102E] shadow-xs"></div>
+                  <div class="w-full border-t-2 border-dashed border-[#C8102E]"></div>
                   <button
                     type="button"
                     @pointerdown.stop
                     @click.stop="removeCut(cIdx)"
-                    class="absolute right-1 px-1.5 py-0.5 rounded bg-[#C8102E] text-white text-[10px] font-bold shadow cursor-pointer hover:bg-red-700"
-                    title="Hapus garis potong ini"
+                    class="absolute right-1.5 px-1.5 py-0.5 rounded-md bg-[#C8102E] text-white text-[10px] font-bold shadow cursor-pointer hover:bg-red-700"
+                    title="Hapus garis potong"
                   >
                     &times;
                   </button>
@@ -458,77 +463,88 @@ const cropAndUpload = async () => {
             </div>
           </div>
 
-          <!-- Right: Band Link & Column Configuration -->
-          <div class="lg:col-span-6 space-y-3 max-h-[64vh] overflow-y-auto pr-1">
+          <!-- Right: Band Link & Column Controls -->
+          <div class="lg:col-span-6 space-y-3 max-h-[62vh] overflow-y-auto pr-1">
             <div class="flex items-center justify-between">
-              <span class="text-xs font-semibold text-slate-700 dark:text-slate-200">
-                Atur Kolom &amp; Link Tiap Baris
+              <span class="text-xs font-semibold text-slate-800 dark:text-slate-100">
+                Pengaturan Tiap Bagian
               </span>
               <button
                 type="button"
                 @click="addCutAt(50)"
-                class="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-semibold rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer"
+                class="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-medium rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 cursor-pointer"
               >
-                <Plus class="w-3.5 h-3.5" /> Tambah Garis di Tengah
+                <Plus class="w-3.5 h-3.5" /> Tambah Garis Potong
               </button>
             </div>
 
             <div
               v-for="band in bands"
               :key="'cfg-' + band.index"
-              class="p-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/50 space-y-2.5"
+              class="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-800/40 space-y-3"
             >
-              <div class="flex items-center justify-between gap-2">
-                <span class="text-xs font-bold text-slate-900 dark:text-white">
-                  Baris #{{ band.index + 1 }}
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="text-xs font-semibold text-slate-900 dark:text-white">
+                  Bagian {{ band.index + 1 }}
                 </span>
 
-                <!-- Column count selector -->
                 <div class="flex items-center gap-1">
-                  <span class="text-[11px] text-slate-500 mr-1">Kolom:</span>
+                  <span class="text-[11px] text-slate-500 mr-1">Bagi sejajar:</span>
                   <button
                     v-for="n in [1, 2, 3, 4, 5]"
                     :key="n"
                     type="button"
                     @click="setBandCols(band.index, n)"
-                    class="w-6 h-6 rounded text-xs font-bold cursor-pointer transition"
+                    class="px-2 py-1 rounded-md text-[11px] font-semibold cursor-pointer transition"
                     :class="(bandConfigs[band.index]?.colsCount || 1) === n
                       ? 'bg-[#C8102E] text-white'
-                      : 'bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100'"
+                      : 'bg-slate-100 dark:bg-slate-900 text-slate-600 dark:text-slate-300 hover:bg-slate-200'"
                   >
-                    {{ n }}
+                    {{ n === 1 ? 'Utuh' : `${n} Kolom` }}
                   </button>
                 </div>
               </div>
 
+              <div v-if="(bandConfigs[band.index]?.colsCount || 1) > 1" class="flex justify-end">
+                <button
+                  type="button"
+                  @click="showWidthAdjuster[band.index] = !showWidthAdjuster[band.index]"
+                  class="text-[11px] text-slate-500 hover:text-[#C8102E] underline cursor-pointer"
+                >
+                  {{ showWidthAdjuster[band.index] ? 'Sembunyikan lebar kolom' : 'Sesuaikan lebar tiap kolom' }}
+                </button>
+              </div>
+
               <!-- Column Links -->
-              <div class="space-y-2">
+              <div class="space-y-2.5">
                 <div
                   v-for="cIdx in (bandConfigs[band.index]?.colsCount || 1)"
                   :key="cIdx"
-                  class="p-2 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 space-y-1.5"
+                  class="p-2.5 rounded-lg bg-slate-50 dark:bg-slate-900 border border-slate-200/80 dark:border-slate-700/80 space-y-2"
                 >
                   <div class="flex items-center gap-2">
                     <span
                       v-if="(bandConfigs[band.index]?.colsCount || 1) > 1"
-                      class="text-[11px] font-semibold text-slate-500 shrink-0"
+                      class="text-[11px] font-semibold text-slate-600 dark:text-slate-300 shrink-0"
                     >
                       Kolom {{ cIdx }}
                     </span>
                     <input
                       v-model="bandConfigs[band.index].colUrls[cIdx - 1]"
                       type="url"
-                      placeholder="Link saat diklik (opsional, https://...)"
-                      class="flex-1 px-2.5 py-1 text-xs rounded border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-800 dark:text-slate-100"
+                      placeholder="Link tujuan saat diklik (opsional, mis. https://kencanaindonesia.co.id/produk)"
+                      class="flex-1 px-2.5 py-1.5 text-xs rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100"
                     />
-                    <div v-if="(bandConfigs[band.index]?.colsCount || 1) > 1" class="flex items-center gap-1 shrink-0">
+                    <div
+                      v-if="(bandConfigs[band.index]?.colsCount || 1) > 1 && showWidthAdjuster[band.index]"
+                      class="flex items-center gap-1 shrink-0"
+                    >
                       <input
                         v-model.number="bandConfigs[band.index].colWidths[cIdx - 1]"
                         type="number"
                         min="5"
                         max="90"
-                        class="w-12 px-1.5 py-1 text-xs text-center rounded border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800"
-                        title="Persentase lebar kolom"
+                        class="w-12 px-1.5 py-1 text-xs text-center rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800"
                       />
                       <span class="text-[11px] text-slate-400">%</span>
                     </div>
@@ -536,12 +552,13 @@ const cropAndUpload = async () => {
 
                   <!-- Quick link pills -->
                   <div class="flex flex-wrap items-center gap-1">
+                    <span class="text-[10px] text-slate-400 mr-1">Tujuan cepat:</span>
                     <button
                       v-for="preset in quickLinkPresets"
                       :key="preset.label"
                       type="button"
                       @click="bandConfigs[band.index].colUrls[cIdx - 1] = preset.url"
-                      class="px-1.5 py-0.5 text-[10px] rounded border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 hover:bg-slate-100 cursor-pointer"
+                      class="px-2 py-0.5 text-[10px] rounded-md border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-100 text-slate-600 dark:text-slate-300 cursor-pointer"
                     >
                       {{ preset.label }}
                     </button>
@@ -549,9 +566,9 @@ const cropAndUpload = async () => {
                       v-if="bandConfigs[band.index]?.colUrls[cIdx - 1]"
                       type="button"
                       @click="bandConfigs[band.index].colUrls[cIdx - 1] = ''"
-                      class="px-1.5 py-0.5 text-[10px] text-red-500 hover:bg-red-50 rounded cursor-pointer"
+                      class="px-2 py-0.5 text-[10px] text-red-600 hover:bg-red-50 rounded-md cursor-pointer"
                     >
-                      Hapus
+                      Kosongkan
                     </button>
                   </div>
                 </div>
@@ -570,12 +587,12 @@ const cropAndUpload = async () => {
       </div>
 
       <!-- Footer -->
-      <div class="px-5 py-3.5 bg-slate-50 dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between shrink-0">
+      <div class="px-6 py-4 bg-slate-50 dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between shrink-0">
         <button
           type="button"
           @click="emit('close')"
           :disabled="isProcessing"
-          class="px-4 py-2 text-xs font-semibold rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-100 text-slate-700 dark:text-slate-300 cursor-pointer"
+          class="px-4 py-2 text-xs font-semibold rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-100 text-slate-700 dark:text-slate-300 cursor-pointer"
         >
           Batal
         </button>
@@ -588,11 +605,11 @@ const cropAndUpload = async () => {
             type="button"
             @click="cropAndUpload"
             :disabled="!previewUrl || isProcessing"
-            class="px-5 py-2 text-xs font-semibold rounded-lg bg-[#C8102E] hover:bg-red-700 text-white transition shadow-xs inline-flex items-center gap-2 cursor-pointer disabled:opacity-50"
+            class="px-5 py-2 text-xs font-semibold rounded-xl bg-[#C8102E] hover:bg-red-700 text-white transition shadow-xs inline-flex items-center gap-2 cursor-pointer disabled:opacity-50"
           >
             <Loader2 v-if="isProcessing" class="w-4 h-4 animate-spin" />
             <CheckCircle2 v-else class="w-4 h-4" />
-            <span>{{ isProcessing ? 'Memproses...' : `Potong & Masukkan (${bands.length} Baris)` }}</span>
+            <span>{{ isProcessing ? 'Memproses...' : `Terapkan ke Email (${bands.length} Bagian)` }}</span>
           </button>
         </div>
       </div>

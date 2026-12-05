@@ -117,6 +117,8 @@ const showFigmaApiBox = ref(false)
 const showSlicerModal = ref(false)
 const slicerInitialFile = ref<File | null>(null)
 const slicerFileInputRef = ref<HTMLInputElement | null>(null)
+const showSenderSettings = ref(false)
+const showBlockDetails = ref<Record<number, boolean>>({})
 const senderName = ref('KENCANA Baja Ringan')
 const senderEmail = ref('promo@kencanaindonesia.co.id')
 
@@ -1062,150 +1064,263 @@ const submitCampaign = async () => {
 </script>
 
 <template>
-  <div v-if="isOpen" class="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 overflow-y-auto bg-black/60 backdrop-blur-xs">
-    <div class="relative w-full max-w-4xl bg-white dark:bg-slate-900 rounded-lg shadow-2xl border border-slate-200 dark:border-slate-800 overflow-hidden flex flex-col max-h-[92vh]">
+  <div v-if="isOpen" class="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 overflow-y-auto bg-slate-950/60 backdrop-blur-xs">
+    <div class="relative w-full max-w-4xl bg-white dark:bg-slate-900 rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-800 overflow-hidden flex flex-col max-h-[92vh]">
 
-      <!-- Modal Header -->
-      <div class="px-6 py-4 bg-gradient-to-r from-red-600 via-[#C8102E] to-red-700 text-white flex items-center justify-between shrink-0">
+      <!-- Timeless Modal Header -->
+      <div class="px-6 py-4 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between shrink-0">
         <div class="flex items-center gap-3">
-          <div class="w-10 h-10 rounded-lg bg-white/15 backdrop-blur-xs flex items-center justify-center border border-white/20">
-            <Send class="w-5 h-5 text-white" />
+          <div class="w-10 h-10 rounded-xl bg-red-50 dark:bg-red-950/50 text-[#C8102E] flex items-center justify-center border border-red-100 dark:border-red-900/40">
+            <Send class="w-5 h-5" />
           </div>
           <div>
-            <h3 class="text-base font-semibold flex items-center gap-2">
-              Kirim Broadcast
-              <span class="text-xs font-medium bg-white/20 px-2 py-0.5 rounded-full uppercase tracking-wider">
-                Newsletter
-              </span>
+            <h3 class="text-base font-semibold text-slate-900 dark:text-white">
+              Buat Broadcast Newsletter
             </h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400">
+              Susun pesan, cek tampilan di HP &amp; desktop, lalu kirim atau jadwalkan.
+            </p>
           </div>
         </div>
 
         <button
           @click="emit('close')"
-          class="p-2 rounded-lg text-white/80 hover:text-white hover:bg-white/15 transition cursor-pointer"
+          class="p-2 rounded-xl text-slate-400 hover:text-slate-700 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition cursor-pointer"
         >
           <X class="w-5 h-5" />
         </button>
       </div>
 
       <!-- Navigation Tabs -->
-      <div class="px-6 pt-3 border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/60 flex items-center justify-between shrink-0">
+      <div class="px-6 pt-3 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/60 flex items-center justify-between shrink-0">
         <div class="flex items-center space-x-2">
           <button
             @click="activeTab = 'compose'"
-            class="flex items-center gap-2 px-4 py-2 text-xs font-semibold rounded-t-xl transition-colors cursor-pointer border-b-2"
+            class="flex items-center gap-2 px-4 py-2.5 text-xs font-semibold rounded-t-xl transition-colors cursor-pointer border-b-2"
             :class="activeTab === 'compose'
-              ? 'border-[#C8102E] text-[#C8102E] bg-white dark:bg-slate-800'
+              ? 'border-[#C8102E] text-[#C8102E] bg-white dark:bg-slate-900'
               : 'border-transparent text-slate-500 hover:text-slate-800 dark:hover:text-slate-200'"
           >
             <Edit3 class="w-3.5 h-3.5" />
-            <span>Tulis Email</span>
+            <span>1. Isi &amp; Desain Email</span>
           </button>
 
           <button
             @click="activeTab = 'preview'"
-            class="flex items-center gap-2 px-4 py-2 text-xs font-semibold rounded-t-xl transition-colors cursor-pointer border-b-2"
+            class="flex items-center gap-2 px-4 py-2.5 text-xs font-semibold rounded-t-xl transition-colors cursor-pointer border-b-2"
             :class="activeTab === 'preview'
-              ? 'border-[#C8102E] text-[#C8102E] bg-white dark:bg-slate-800'
+              ? 'border-[#C8102E] text-[#C8102E] bg-white dark:bg-slate-900'
               : 'border-transparent text-slate-500 hover:text-slate-800 dark:hover:text-slate-200'"
           >
             <Eye class="w-3.5 h-3.5" />
-            <span>Pratinjau</span>
+            <span>2. Cek Tampilan</span>
           </button>
         </div>
 
-        <div class="hidden sm:flex items-center gap-1.5 text-xs text-slate-600 dark:text-slate-300 pb-2">
+        <div class="hidden sm:flex items-center gap-1.5 text-xs text-slate-500 dark:text-slate-300 pb-2.5">
           <Users class="w-3.5 h-3.5 text-[#C8102E]" />
-          <span>Target: <strong class="text-slate-900 dark:text-white">{{ recipientCount }}</strong> pelanggan</span>
+          <span>Penerima: <strong class="text-slate-900 dark:text-white">{{ recipientCount }}</strong> pelanggan</span>
         </div>
       </div>
 
       <!-- Modal Body -->
-      <div class="p-6 overflow-y-auto space-y-5 flex-1">
-        <div v-if="errorMessage" class="p-3.5 rounded-lg bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-900/60 flex items-start gap-2.5 text-xs text-red-700 dark:text-red-300">
+      <div class="p-6 overflow-y-auto space-y-6 flex-1 bg-white dark:bg-slate-900">
+        <div v-if="errorMessage" class="p-3.5 rounded-xl bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-900/60 flex items-start gap-2.5 text-xs text-red-700 dark:text-red-300">
           <AlertCircle class="w-4 h-4 shrink-0 mt-0.5 text-red-500" />
           <div class="flex-1">{{ errorMessage }}</div>
         </div>
 
         <!-- TAB 1: COMPOSE -->
-        <div v-show="activeTab === 'compose'" class="space-y-5">
+        <div v-show="activeTab === 'compose'" class="space-y-6">
 
-          <!-- 0. Mode Pembuatan Email -->
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-            <button
-              type="button"
-              @click="selectDesignMode('visual')"
-              class="flex items-start gap-3 p-3.5 rounded-lg border text-left transition cursor-pointer"
-              :class="designMode === 'visual'
-                ? 'border-[#C8102E] bg-red-50/40 dark:bg-red-950/20 shadow-xs'
-                : 'border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800/60 hover:bg-slate-50'"
-            >
-              <div class="w-8 h-8 rounded-lg flex items-center justify-center shrink-0" :class="designMode === 'visual' ? 'bg-[#C8102E] text-white' : 'bg-slate-100 dark:bg-slate-700 text-slate-500'">
-                <LayoutTemplate class="w-4 h-4" />
+          <!-- BAGIAN 1: JUDUL & PENERIMA -->
+          <div class="p-4 sm:p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-800/30 space-y-4">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-semibold text-slate-900 dark:text-white uppercase tracking-wider">
+                Informasi Email
+              </span>
+              <button
+                type="button"
+                @click="showSenderSettings = !showSenderSettings"
+                class="text-[11px] font-medium text-slate-500 hover:text-[#C8102E] cursor-pointer"
+              >
+                {{ showSenderSettings ? 'Tutup pengaturan pengirim' : `Pengirim: ${senderName} • Ubah` }}
+              </button>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 dark:text-slate-200 mb-1.5">
+                  Judul Email (Subjek) <span class="text-red-500">*</span>
+                </label>
+                <input
+                  v-model="title"
+                  type="text"
+                  placeholder="Contoh: Promo Spesial Baja Ringan Kencana"
+                  class="w-full px-3.5 py-2 text-xs rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-[#C8102E]/15 focus:border-[#C8102E]"
+                />
+              </div>
+
+              <div v-if="designMode !== 'custom_html'">
+                <label class="block text-xs font-semibold text-slate-700 dark:text-slate-200 mb-1.5">
+                  Ringkasan di Inbox (Opsional)
+                </label>
+                <input
+                  v-model="previewText"
+                  type="text"
+                  placeholder="Teks singkat yang tampil di sebelah judul email..."
+                  class="w-full px-3.5 py-2 text-xs rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-[#C8102E]/15 focus:border-[#C8102E]"
+                />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 dark:text-slate-200 mb-1.5">
+                  Kategori
+                </label>
+                <select
+                  v-model="categorySelect"
+                  class="w-full px-3 py-2 text-xs rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-[#C8102E]/15 focus:border-[#C8102E]"
+                >
+                  <option value="promo">🏷️ Promo &amp; Diskon</option>
+                  <option value="event">🎪 Acara &amp; Kegiatan</option>
+                  <option value="product">🚀 Produk &amp; Katalog</option>
+                  <option value="announcement">📢 Pengumuman</option>
+                  <option value="__custom">✏️ Lainnya (Tulis Sendiri)</option>
+                </select>
+                <input
+                  v-if="isCustomCategory"
+                  v-model="customCategory"
+                  type="text"
+                  maxlength="50"
+                  placeholder="Tulis nama kategori, mis. Ucapan Hari Raya"
+                  class="mt-2 w-full px-3 py-2 text-xs rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100"
+                />
+              </div>
+
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 dark:text-slate-200 mb-1.5">
+                  Kirim Kepada
+                </label>
+                <div class="flex items-center gap-4 pt-2">
+                  <label class="inline-flex items-center gap-2 text-xs text-slate-700 dark:text-slate-200 cursor-pointer">
+                    <input type="radio" v-model="targetType" value="all_active" class="text-[#C8102E] focus:ring-[#C8102E]/20" />
+                    <span>Semua pelanggan aktif ({{ totalActiveSubscribers }})</span>
+                  </label>
+
+                  <label v-if="selectedSubscribers && selectedSubscribers.length > 0" class="inline-flex items-center gap-2 text-xs text-slate-700 dark:text-slate-200 cursor-pointer">
+                    <input type="radio" v-model="targetType" value="selected" class="text-[#C8102E] focus:ring-[#C8102E]/20" />
+                    <span>Pelanggan terpilih ({{ selectedSubscribers.length }})</span>
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <!-- Collapsible Sender Identity -->
+            <div v-if="showSenderSettings" class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-3 border-t border-slate-200/80 dark:border-slate-700/80">
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 dark:text-slate-200 mb-1">Nama Pengirim</label>
+                <input
+                  v-model="senderName"
+                  type="text"
+                  placeholder="KENCANA Baja Ringan"
+                  class="w-full px-3 py-1.5 text-xs rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100"
+                />
               </div>
               <div>
-                <p class="text-xs font-semibold text-slate-900 dark:text-white">Template Visual</p>
-                <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Header logo, hero, teks, CTA &amp; 3 kartu.</p>
+                <label class="block text-xs font-semibold text-slate-700 dark:text-slate-200 mb-1">Email Balasan</label>
+                <input
+                  v-model="senderEmail"
+                  type="email"
+                  placeholder="promo@kencanaindonesia.co.id"
+                  class="w-full px-3 py-1.5 text-xs rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100"
+                />
               </div>
-            </button>
+            </div>
+          </div>
 
-            <button
-              type="button"
-              @click="selectDesignMode('image_blocks')"
-              class="flex items-start gap-3 p-3.5 rounded-lg border text-left transition cursor-pointer"
-              :class="designMode === 'image_blocks'
-                ? 'border-[#C8102E] bg-red-50/40 dark:bg-red-950/20 shadow-xs'
-                : 'border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800/60 hover:bg-slate-50'"
-            >
-              <div class="w-8 h-8 rounded-lg flex items-center justify-center shrink-0" :class="designMode === 'image_blocks' ? 'bg-[#C8102E] text-white' : 'bg-slate-100 dark:bg-slate-700 text-slate-500'">
-                <Layers class="w-4 h-4" />
-              </div>
-              <div>
-                <p class="text-xs font-semibold text-slate-900 dark:text-white">Blok Gambar / Figma</p>
-                <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Import link Figma otomatis atau susun potongan gambar.</p>
-              </div>
-            </button>
+          <!-- BAGIAN 2: PILIH CARA BUAT DESAIN -->
+          <div class="space-y-3">
+            <span class="block text-xs font-semibold text-slate-900 dark:text-white uppercase tracking-wider">
+              Pilih Cara Membuat Desain Email
+            </span>
 
-            <button
-              type="button"
-              @click="selectDesignMode('custom_html')"
-              class="flex items-start gap-3 p-3.5 rounded-lg border text-left transition cursor-pointer"
-              :class="designMode === 'custom_html'
-                ? 'border-[#C8102E] bg-red-50/40 dark:bg-red-950/20 shadow-xs'
-                : 'border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800/60 hover:bg-slate-50'"
-            >
-              <div class="w-8 h-8 rounded-lg flex items-center justify-center shrink-0" :class="designMode === 'custom_html' ? 'bg-[#C8102E] text-white' : 'bg-slate-100 dark:bg-slate-700 text-slate-500'">
-                <FileCode2 class="w-4 h-4" />
-              </div>
-              <div>
-                <p class="text-xs font-semibold text-slate-900 dark:text-white">Full Custom HTML</p>
-                <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Paste kode HTML lengkap secara bebas.</p>
-              </div>
-            </button>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <button
+                type="button"
+                @click="selectDesignMode('visual')"
+                class="flex items-start gap-3 p-3.5 rounded-xl border text-left transition cursor-pointer"
+                :class="designMode === 'visual'
+                  ? 'border-[#C8102E] bg-red-50/40 dark:bg-red-950/20 shadow-xs'
+                  : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-800/40 hover:border-slate-300'"
+              >
+                <div class="w-8 h-8 rounded-lg flex items-center justify-center shrink-0" :class="designMode === 'visual' ? 'bg-[#C8102E] text-white' : 'bg-slate-100 dark:bg-slate-700 text-slate-500'">
+                  <LayoutTemplate class="w-4 h-4" />
+                </div>
+                <div>
+                  <p class="text-xs font-semibold text-slate-900 dark:text-white">Template Siap Pakai</p>
+                  <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Isi teks, gambar banner, dan tombol aksi.</p>
+                </div>
+              </button>
+
+              <button
+                type="button"
+                @click="selectDesignMode('image_blocks')"
+                class="flex items-start gap-3 p-3.5 rounded-xl border text-left transition cursor-pointer"
+                :class="designMode === 'image_blocks'
+                  ? 'border-[#C8102E] bg-red-50/40 dark:bg-red-950/20 shadow-xs'
+                  : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-800/40 hover:border-slate-300'"
+              >
+                <div class="w-8 h-8 rounded-lg flex items-center justify-center shrink-0" :class="designMode === 'image_blocks' ? 'bg-[#C8102E] text-white' : 'bg-slate-100 dark:bg-slate-700 text-slate-500'">
+                  <Layers class="w-4 h-4" />
+                </div>
+                <div>
+                  <p class="text-xs font-semibold text-slate-900 dark:text-white">Dari Desain Gambar</p>
+                  <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Upload &amp; potong gambar dari Figma atau Canva.</p>
+                </div>
+              </button>
+
+              <button
+                type="button"
+                @click="selectDesignMode('custom_html')"
+                class="flex items-start gap-3 p-3.5 rounded-xl border text-left transition cursor-pointer"
+                :class="designMode === 'custom_html'
+                  ? 'border-[#C8102E] bg-red-50/40 dark:bg-red-950/20 shadow-xs'
+                  : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-800/40 hover:border-slate-300'"
+              >
+                <div class="w-8 h-8 rounded-lg flex items-center justify-center shrink-0" :class="designMode === 'custom_html' ? 'bg-[#C8102E] text-white' : 'bg-slate-100 dark:bg-slate-700 text-slate-500'">
+                  <FileCode2 class="w-4 h-4" />
+                </div>
+                <div>
+                  <p class="text-xs font-semibold text-slate-900 dark:text-white">Kode HTML</p>
+                  <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Khusus file HTML jadi dari desainer / IT.</p>
+                </div>
+              </button>
+            </div>
           </div>
 
           <!-- 1. Preset Template & Warna Header (Mode Visual) -->
-          <div v-if="designMode === 'visual'" class="bg-slate-50 dark:bg-slate-800/60 p-4 rounded-lg border border-slate-200/80 dark:border-slate-700/80 space-y-3.5">
+          <div v-if="designMode === 'visual'" class="bg-slate-50/70 dark:bg-slate-800/40 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 space-y-3.5">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div class="flex items-center gap-2">
                 <span class="text-xs font-semibold text-slate-700 dark:text-slate-200 flex items-center gap-1.5">
                   <Sparkles class="w-4 h-4 text-amber-500" />
-                  Template Konten
+                  Pilih Contoh Tulisan
                 </span>
                 <button
                   type="button"
                   @click="loadVisualExample"
-                  class="px-2.5 py-1 text-[11px] font-semibold rounded-md bg-white dark:bg-slate-700 border border-slate-200 dark:border-slate-600 hover:bg-slate-100 text-[#C8102E] dark:text-red-300 cursor-pointer transition"
+                  class="px-2.5 py-1 text-[11px] font-semibold rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:bg-slate-100 text-[#C8102E] dark:text-red-300 cursor-pointer transition"
                 >
-                  ✨ Isi Contoh Lengkap (Banner + 3 Kartu)
+                  Isi Contoh Lengkap
                 </button>
               </div>
 
               <!-- Warna Header Bar -->
               <div class="flex items-center gap-2">
                 <span class="text-xs text-slate-500 dark:text-slate-400 flex items-center gap-1">
-                  <Palette class="w-3.5 h-3.5" /> Warna Brand:
+                  <Palette class="w-3.5 h-3.5" /> Warna Tema:
                 </span>
                 <div class="flex items-center gap-1.5">
                   <button
@@ -1232,9 +1347,9 @@ const submitCampaign = async () => {
               <button
                 type="button"
                 @click="applyPreset('promo')"
-                class="p-2.5 text-left rounded-lg border text-xs transition cursor-pointer"
+                class="p-2.5 text-left rounded-xl border text-xs transition cursor-pointer"
                 :class="selectedPreset === 'promo'
-                  ? 'border-red-500 bg-red-50/50 dark:bg-red-950/20 text-[#C8102E] font-semibold'
+                  ? 'border-[#C8102E] bg-red-50/50 dark:bg-red-950/20 text-[#C8102E] font-semibold'
                   : 'border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-100'"
               >
                 🏷️ Promo Diskon
@@ -1242,126 +1357,33 @@ const submitCampaign = async () => {
               <button
                 type="button"
                 @click="applyPreset('event')"
-                class="p-2.5 text-left rounded-lg border text-xs transition cursor-pointer"
+                class="p-2.5 text-left rounded-xl border text-xs transition cursor-pointer"
                 :class="selectedPreset === 'event'
-                  ? 'border-red-500 bg-red-50/50 dark:bg-red-950/20 text-[#C8102E] font-semibold'
+                  ? 'border-[#C8102E] bg-red-50/50 dark:bg-red-950/20 text-[#C8102E] font-semibold'
                   : 'border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-100'"
               >
-                🎪 Undangan Event
+                🎪 Undangan Acara
               </button>
               <button
                 type="button"
                 @click="applyPreset('product')"
-                class="p-2.5 text-left rounded-lg border text-xs transition cursor-pointer"
+                class="p-2.5 text-left rounded-xl border text-xs transition cursor-pointer"
                 :class="selectedPreset === 'product'
-                  ? 'border-red-500 bg-red-50/50 dark:bg-red-950/20 text-[#C8102E] font-semibold'
+                  ? 'border-[#C8102E] bg-red-50/50 dark:bg-red-950/20 text-[#C8102E] font-semibold'
                   : 'border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-100'"
               >
-                🚀 Inovasi Produk
+                🚀 Info Produk Baru
               </button>
               <button
                 type="button"
                 @click="applyPreset('custom')"
-                class="p-2.5 text-left rounded-lg border text-xs transition cursor-pointer"
+                class="p-2.5 text-left rounded-xl border text-xs transition cursor-pointer"
                 :class="selectedPreset === 'custom'
-                  ? 'border-red-500 bg-red-50/50 dark:bg-red-950/20 text-[#C8102E] font-semibold'
+                  ? 'border-[#C8102E] bg-red-50/50 dark:bg-red-950/20 text-[#C8102E] font-semibold'
                   : 'border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-100'"
               >
-                ✍️ Format Bebas
+                ✍️ Tulis Bebas
               </button>
-            </div>
-          </div>
-
-          <!-- 2. Campaign Category & Target Selection -->
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div>
-              <label class="block text-xs font-semibold text-slate-700 dark:text-slate-200 mb-1.5">
-                Kategori Kampanye
-              </label>
-              <select
-                v-model="categorySelect"
-                class="w-full px-3 py-2 text-xs rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/60 text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-[#C8102E]/20 focus:border-[#C8102E]"
-              >
-                <option value="promo">🏷️ Promo &amp; Diskon</option>
-                <option value="event">🎪 Event &amp; Kegiatan</option>
-                <option value="product">🚀 Produk &amp; Katalog</option>
-                <option value="announcement">📢 Pengumuman</option>
-                <option value="__custom">✏️ Lainnya (Tulis Sendiri)</option>
-              </select>
-              <input
-                v-if="isCustomCategory"
-                v-model="customCategory"
-                type="text"
-                maxlength="50"
-                placeholder="Tulis nama kategori, mis. Ucapan Hari Raya"
-                class="mt-2 w-full px-3 py-2 text-xs rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-[#C8102E]/20 focus:border-[#C8102E]"
-              />
-            </div>
-
-            <div>
-              <label class="block text-xs font-semibold text-slate-700 dark:text-slate-200 mb-1.5">
-                Target Penerima
-              </label>
-              <div class="flex items-center gap-3 pt-1">
-                <label class="inline-flex items-center gap-2 text-xs cursor-pointer">
-                  <input type="radio" v-model="targetType" value="all_active" class="text-[#C8102E] focus:ring-[#C8102E]/20" />
-                  <span>Semua Aktif ({{ totalActiveSubscribers }})</span>
-                </label>
-
-                <label v-if="selectedSubscribers && selectedSubscribers.length > 0" class="inline-flex items-center gap-2 text-xs cursor-pointer">
-                  <input type="radio" v-model="targetType" value="selected" class="text-[#C8102E] focus:ring-[#C8102E]/20" />
-                  <span>Terpilih ({{ selectedSubscribers.length }})</span>
-                </label>
-              </div>
-            </div>
-          </div>
-
-          <!-- 3. Sender Identity -->
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 bg-slate-50 dark:bg-slate-800/40 p-3.5 rounded-lg border border-slate-200/70 dark:border-slate-700/70">
-            <div>
-              <label class="block text-xs font-semibold text-slate-700 dark:text-slate-200 mb-1">Nama Pengirim</label>
-              <input
-                v-model="senderName"
-                type="text"
-                placeholder="KENCANA Baja Ringan"
-                class="w-full px-3 py-1.5 text-xs rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-[#C8102E]/20 focus:border-[#C8102E]"
-              />
-            </div>
-            <div>
-              <label class="block text-xs font-semibold text-slate-700 dark:text-slate-200 mb-1">Email Balasan</label>
-              <input
-                v-model="senderEmail"
-                type="email"
-                placeholder="promo@kencanaindonesia.co.id"
-                class="w-full px-3 py-1.5 text-xs rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-[#C8102E]/20 focus:border-[#C8102E]"
-              />
-            </div>
-          </div>
-
-          <!-- 4. Subject & Preheader -->
-          <div class="space-y-3">
-            <div>
-              <label class="block text-xs font-semibold text-slate-700 dark:text-slate-200 mb-1.5">
-                Subjek / Judul Utama <span class="text-red-500">*</span>
-              </label>
-              <input
-                v-model="title"
-                type="text"
-                placeholder="Contoh: Diskon Eksklusif Baja Ringan Kencana: Hemat Hingga 20%!"
-                class="w-full px-3.5 py-2 text-xs rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/60 text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-[#C8102E]/20 focus:border-[#C8102E]"
-              />
-            </div>
-
-            <div v-if="designMode !== 'custom_html'">
-              <label class="block text-xs font-semibold text-slate-700 dark:text-slate-200 mb-1.5">
-                Preheader (Opsional)
-              </label>
-              <input
-                v-model="previewText"
-                type="text"
-                placeholder="Ringkasan singkat yang muncul di samping subjek email di inbox..."
-                class="w-full px-3.5 py-2 text-xs rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/60 text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-[#C8102E]/20 focus:border-[#C8102E]"
-              />
             </div>
           </div>
 
@@ -1636,18 +1658,18 @@ const submitCampaign = async () => {
             </div>
           </template>
 
-          <!-- MODE IMAGE BLOCKS: POTONG 1 GAMBAR UTUH (UNLIMITED) + IMPORT FIGMA API + SUSUN GAMBAR -->
+          <!-- MODE IMAGE BLOCKS: POTONG 1 GAMBAR UTUH + SUSUN GAMBAR -->
           <template v-else-if="designMode === 'image_blocks'">
-            <!-- 1. Potong 1 Gambar Utuh dari Figma / Canva (Tanpa Batas Kuota, Kapan Saja) -->
-            <div class="bg-gradient-to-br from-red-50/70 via-white to-slate-50 dark:from-red-950/20 dark:via-slate-900 dark:to-slate-800/60 p-4 rounded-lg border border-red-200 dark:border-red-900/50 space-y-3">
+            <!-- 1. Potong 1 Gambar Utuh dari Figma / Canva -->
+            <div class="p-4 sm:p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/30 space-y-3">
               <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div>
                   <span class="text-xs font-semibold text-slate-900 dark:text-white flex items-center gap-1.5">
                     <Scissors class="w-4 h-4 text-[#C8102E]" />
-                    Potong 1 Gambar Utuh dari Figma / Canva (Bisa Kapan Saja &amp; Tanpa Batas)
+                    Potong dari 1 Gambar Utuh
                   </span>
                   <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-                    Export 1 gambar PNG/JPG dari Figma (`Export` di kanan bawah), lalu klik tombol di samping untuk memotong per tombol &amp; kolom dengan link masing-masing.
+                    Export desain dari Figma/Canva sebagai 1 file PNG/JPG, lalu tentukan bagian yang bisa diklik di sini.
                   </p>
                 </div>
 
@@ -1655,18 +1677,10 @@ const submitCampaign = async () => {
                   <button
                     type="button"
                     @click="slicerFileInputRef?.click()"
-                    class="px-4 py-2 text-xs font-semibold rounded-lg bg-[#C8102E] hover:bg-red-700 text-white transition cursor-pointer inline-flex items-center gap-1.5 shadow-xs"
+                    class="px-4 py-2 text-xs font-semibold rounded-xl bg-[#C8102E] hover:bg-red-700 text-white transition cursor-pointer inline-flex items-center gap-1.5 shadow-xs"
                   >
                     <Scissors class="w-3.5 h-3.5" />
                     <span>Pilih Gambar &amp; Potong</span>
-                  </button>
-                  <button
-                    v-if="imageBlocks.length === 0"
-                    type="button"
-                    @click="openSlicerBlank"
-                    class="px-3 py-2 text-xs font-semibold rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-100 text-slate-700 dark:text-slate-200 transition cursor-pointer"
-                  >
-                    Buka Alat Potong
                   </button>
                   <input
                     ref="slicerFileInputRef"
@@ -1678,15 +1692,15 @@ const submitCampaign = async () => {
                 </div>
               </div>
 
-              <!-- Optional Collapsible: Import via Figma API (for paid Figma Dev/Full seat) -->
-              <div class="pt-2 border-t border-red-100 dark:border-slate-800">
+              <!-- Optional Collapsible: Import via Figma API -->
+              <div class="pt-2 border-t border-slate-200/80 dark:border-slate-800">
                 <button
                   type="button"
                   @click="showFigmaApiBox = !showFigmaApiBox"
-                  class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-slate-500 dark:text-slate-400 hover:text-[#C8102E] cursor-pointer"
+                  class="inline-flex items-center gap-1 text-[11px] font-medium text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 cursor-pointer"
                 >
                   <ChevronDown class="w-3.5 h-3.5 transition-transform" :class="showFigmaApiBox ? 'rotate-180' : ''" />
-                  <span>Opsional: Import Langsung via Link Figma API (khusus akun Figma berbayar / kuota API tersedia)</span>
+                  <span>Gunakan link Figma langsung (khusus akun Figma berbayar)</span>
                 </button>
 
                 <div v-if="showFigmaApiBox" class="mt-3 space-y-2.5">
@@ -1695,28 +1709,28 @@ const submitCampaign = async () => {
                       v-model="figmaUrl"
                       type="url"
                       placeholder="https://www.figma.com/design/...?node-id=..."
-                      class="w-full sm:flex-1 px-3 py-2 text-xs rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100"
+                      class="w-full sm:flex-1 px-3 py-2 text-xs rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100"
                     />
                     <button
                       type="button"
                       @click="importFromFigma"
                       :disabled="isImportingFigma"
-                      class="w-full sm:w-auto px-4 py-2 text-xs font-semibold rounded-lg bg-slate-800 hover:bg-slate-900 text-white transition disabled:opacity-60 cursor-pointer shrink-0 inline-flex items-center justify-center gap-1.5"
+                      class="w-full sm:w-auto px-4 py-2 text-xs font-semibold rounded-xl bg-slate-800 hover:bg-slate-900 text-white transition disabled:opacity-60 cursor-pointer shrink-0 inline-flex items-center justify-center gap-1.5"
                     >
                       <Loader2 v-if="isImportingFigma" class="w-3.5 h-3.5 animate-spin" />
                       <Sparkles v-else class="w-3.5 h-3.5" />
-                      <span>{{ isImportingFigma ? 'Mengimpor Figma...' : 'Ambil Desain' }}</span>
+                      <span>{{ isImportingFigma ? 'Mengambil...' : 'Ambil Desain' }}</span>
                     </button>
                   </div>
 
                   <label class="inline-flex items-center gap-2 text-xs text-slate-600 dark:text-slate-300 cursor-pointer">
                     <input type="checkbox" v-model="figmaSingleImage" class="rounded text-[#C8102E] focus:ring-[#C8102E]/20" />
-                    <span>Impor sebagai <strong>1 gambar utuh</strong></span>
+                    <span>Ambil sebagai 1 gambar utuh</span>
                   </label>
 
                   <div
                     v-if="figmaNotice"
-                    class="p-2.5 rounded-lg text-xs flex items-center gap-2"
+                    class="p-2.5 rounded-xl text-xs flex items-center gap-2"
                     :class="figmaNotice.type === 'success'
                       ? 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 border border-emerald-200'
                       : 'bg-red-50 dark:bg-red-950/40 text-red-700 dark:text-red-300 border border-red-200'"
@@ -1729,22 +1743,22 @@ const submitCampaign = async () => {
               </div>
             </div>
 
-            <div class="bg-slate-50 dark:bg-slate-800/60 p-4 rounded-lg border border-slate-200/80 dark:border-slate-700/80 space-y-4">
+            <div class="bg-slate-50/70 dark:bg-slate-800/30 p-4 sm:p-5 rounded-2xl border border-slate-200 dark:border-slate-800 space-y-4">
               <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                 <div>
-                  <span class="text-xs font-semibold text-slate-700 dark:text-slate-200 flex items-center gap-1.5">
+                  <span class="text-xs font-semibold text-slate-900 dark:text-white flex items-center gap-1.5">
                     <Layers class="w-4 h-4 text-[#C8102E]" />
-                    Susunan Baris &amp; Potongan Gambar ({{ imageBlocks.length }}/12)
+                    Susunan Gambar di Email ({{ imageBlocks.length }})
                   </span>
                   <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-                    Upload manual beberapa potongan gambar atau atur hasil import dari Figma di sini.
+                    Atur urutan dari atas ke bawah dan isi halaman tujuan saat gambar diklik.
                   </p>
                 </div>
                 <div class="flex flex-wrap items-center gap-1.5 shrink-0">
                   <button
                     type="button"
                     @click="loadImageBlocksExample"
-                    class="inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-semibold rounded-lg border border-slate-200 dark:border-slate-600 bg-white dark:bg-slate-800 hover:bg-slate-100 text-[#C8102E] dark:text-red-300 cursor-pointer"
+                    class="inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-medium rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-100 text-[#C8102E] dark:text-red-300 cursor-pointer"
                   >
                     <Sparkles class="w-3.5 h-3.5" />
                     <span>Contoh</span>
@@ -1753,19 +1767,19 @@ const submitCampaign = async () => {
                     type="button"
                     @click="addEmptyImageBlock"
                     :disabled="imageBlocks.length >= 12"
-                    class="inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-semibold rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 hover:bg-slate-100 text-slate-700 dark:text-slate-200 cursor-pointer disabled:opacity-40"
+                    class="inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-medium rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-100 text-slate-700 dark:text-slate-200 cursor-pointer disabled:opacity-40"
                   >
                     <Plus class="w-3.5 h-3.5" />
-                    <span>1 Kolom</span>
+                    <span>1 Bagian</span>
                   </button>
                   <button
                     type="button"
                     @click="addMultiColumnBlock"
                     :disabled="imageBlocks.length >= 12"
-                    class="inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-semibold rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 hover:bg-slate-100 text-slate-700 dark:text-slate-200 cursor-pointer disabled:opacity-40"
+                    class="inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-medium rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-100 text-slate-700 dark:text-slate-200 cursor-pointer disabled:opacity-40"
                   >
                     <Plus class="w-3.5 h-3.5" />
-                    <span>Multi-Kolom</span>
+                    <span>Sejajar</span>
                   </button>
                 </div>
               </div>
@@ -1779,15 +1793,15 @@ const submitCampaign = async () => {
                 class="border-2 border-dashed rounded-xl p-5 text-center cursor-pointer transition"
                 :class="isDraggingImageBlocks
                   ? 'border-[#C8102E] bg-red-50/50 dark:bg-red-950/20'
-                  : 'border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900/60 hover:border-[#C8102E]/60'"
+                  : 'border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900/60 hover:border-[#C8102E]/60'"
               >
                 <Loader2 v-if="isUploadingImageBlocks" class="w-6 h-6 animate-spin text-[#C8102E] mx-auto mb-1.5" />
                 <ImagePlus v-else class="w-6 h-6 text-[#C8102E] mx-auto mb-1.5" />
                 <p class="text-xs font-semibold text-slate-800 dark:text-slate-100">
-                  {{ isUploadingImageBlocks ? 'Sedang mengunggah potongan gambar...' : 'Klik atau tarik beberapa gambar sekaligus ke sini' }}
+                  {{ isUploadingImageBlocks ? 'Sedang mengunggah gambar...' : 'Sudah punya beberapa potongan? Klik atau tarik gambar ke sini' }}
                 </p>
                 <p class="text-[11px] text-slate-400 mt-0.5">
-                  JPG / PNG / GIF (maks 5MB per file)
+                  Format JPG atau PNG (maksimal 5MB per file)
                 </p>
                 <input
                   ref="imageBlocksInputRef"
@@ -1804,32 +1818,33 @@ const submitCampaign = async () => {
                 <div
                   v-for="(block, idx) in imageBlocks"
                   :key="idx"
-                  class="p-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 space-y-3"
+                  class="p-3.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 space-y-3"
                 >
                   <!-- Row Header -->
                   <div class="flex items-center justify-between gap-2">
                     <div class="flex items-center gap-2 flex-wrap">
-                      <span class="px-2 py-0.5 rounded bg-red-50 dark:bg-red-950/50 text-[#C8102E] text-xs font-bold">
-                        Baris #{{ idx + 1 }}
+                      <span class="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 text-xs font-semibold">
+                        Bagian {{ idx + 1 }}
                       </span>
-                      <span class="text-xs font-medium text-slate-500">
-                        {{ block.columns && block.columns.length > 0 ? `${block.columns.length} Kolom Sejajar` : '1 Kolom Penuh' }}
-                      </span>
-                      <span
-                        v-if="!block.columns && block.detected_text"
-                        class="text-[11px] text-slate-400 truncate max-w-[260px]"
-                        :title="block.detected_text"
-                      >
-                        Teks: "{{ block.detected_text }}"
+                      <span class="text-xs text-slate-500">
+                        {{ block.columns && block.columns.length > 0 ? `${block.columns.length} gambar sejajar` : '1 gambar penuh' }}
                       </span>
                     </div>
 
                     <div class="flex items-center gap-1">
                       <button
+                        v-if="!block.columns"
+                        type="button"
+                        @click="showBlockDetails[idx] = !showBlockDetails[idx]"
+                        class="px-2 py-1 text-[11px] text-slate-500 hover:text-slate-800 dark:hover:text-slate-200 cursor-pointer"
+                      >
+                        {{ showBlockDetails[idx] ? 'Tutup detail' : 'Detail' }}
+                      </button>
+                      <button
                         v-if="block.columns && block.columns.length < 5"
                         type="button"
                         @click="addColumnToBlock(idx)"
-                        class="px-2 py-1 text-[11px] font-semibold rounded border border-slate-200 dark:border-slate-700 hover:bg-slate-100 cursor-pointer"
+                        class="px-2 py-1 text-[11px] font-medium rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-100 cursor-pointer"
                       >
                         + Kolom
                       </button>
@@ -1837,8 +1852,8 @@ const submitCampaign = async () => {
                         type="button"
                         @click="moveImageBlock(idx, -1)"
                         :disabled="idx === 0"
-                        class="p-1 rounded border border-slate-200 dark:border-slate-700 hover:bg-slate-100 disabled:opacity-30 cursor-pointer"
-                        title="Geser ke atas"
+                        class="p-1.5 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-100 disabled:opacity-30 cursor-pointer"
+                        title="Naikkan"
                       >
                         <ArrowUp class="w-3.5 h-3.5" />
                       </button>
@@ -1846,16 +1861,16 @@ const submitCampaign = async () => {
                         type="button"
                         @click="moveImageBlock(idx, 1)"
                         :disabled="idx === imageBlocks.length - 1"
-                        class="p-1 rounded border border-slate-200 dark:border-slate-700 hover:bg-slate-100 disabled:opacity-30 cursor-pointer"
-                        title="Geser ke bawah"
+                        class="p-1.5 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-100 disabled:opacity-30 cursor-pointer"
+                        title="Turunkan"
                       >
                         <ArrowDown class="w-3.5 h-3.5" />
                       </button>
                       <button
                         type="button"
                         @click="removeImageBlock(idx)"
-                        class="p-1 rounded border border-red-200 text-red-600 hover:bg-red-50 cursor-pointer"
-                        title="Hapus baris"
+                        class="p-1.5 rounded-lg border border-red-200 text-red-600 hover:bg-red-50 cursor-pointer"
+                        title="Hapus bagian"
                       >
                         <Trash2 class="w-3.5 h-3.5" />
                       </button>
@@ -1870,7 +1885,7 @@ const submitCampaign = async () => {
                     <div
                       v-for="(col, cIdx) in block.columns"
                       :key="cIdx"
-                      class="p-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 space-y-2"
+                      class="p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-800/50 space-y-2"
                     >
                       <div class="flex items-center justify-between text-[11px] font-semibold text-slate-600 dark:text-slate-300">
                         <span>Kolom {{ cIdx + 1 }}</span>
@@ -1878,18 +1893,15 @@ const submitCampaign = async () => {
                           <Trash2 class="w-3 h-3" />
                         </button>
                       </div>
-                      <div class="h-20 rounded border border-slate-200 dark:border-slate-700 bg-white overflow-hidden flex items-center justify-center">
+                      <div class="h-20 rounded-lg border border-slate-200 dark:border-slate-700 bg-white overflow-hidden flex items-center justify-center">
                         <img v-if="col.image" :src="col.image" :alt="col.alt || `Kolom ${cIdx + 1}`" class="max-h-full max-w-full object-contain" />
-                        <span v-else class="text-[11px] text-slate-400">Kosong</span>
+                        <span v-else class="text-[11px] text-slate-400">Belum ada gambar</span>
                       </div>
-                      <p v-if="col.detected_text" class="text-[10px] text-slate-400 truncate" :title="col.detected_text">
-                        "{{ col.detected_text }}"
-                      </p>
                       <input
                         v-model="col.url"
                         type="url"
-                        placeholder="Link tujuan (https://...)"
-                        class="w-full px-2 py-1 text-xs rounded border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900"
+                        placeholder="Link saat diklik (opsional)"
+                        class="w-full px-2.5 py-1.5 text-xs rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900"
                       />
                       <div class="flex flex-wrap gap-1">
                         <button
@@ -1897,50 +1909,39 @@ const submitCampaign = async () => {
                           :key="preset.label"
                           type="button"
                           @click="col.url = preset.url"
-                          class="px-1.5 py-0.5 text-[10px] rounded border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:bg-slate-100 cursor-pointer"
+                          class="px-1.5 py-0.5 text-[10px] rounded-md border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:bg-slate-100 cursor-pointer"
                         >
                           {{ preset.label }}
                         </button>
                       </div>
-                      <input
-                        v-model="col.image"
-                        type="text"
-                        placeholder="Path gambar..."
-                        class="w-full px-2 py-0.5 text-[10px] font-mono rounded border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-500"
-                      />
                     </div>
                   </div>
 
                   <!-- Single-Column Row Editor -->
                   <div v-else class="flex flex-col sm:flex-row gap-3 items-start">
                     <div class="w-full sm:w-36 h-24 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 overflow-hidden shrink-0 flex items-center justify-center">
-                      <img v-if="block.image" :src="block.image" :alt="block.alt || `Baris ${idx + 1}`" class="w-full h-full object-contain" />
+                      <img v-if="block.image" :src="block.image" :alt="block.alt || `Bagian ${idx + 1}`" class="w-full h-full object-contain" />
                       <span v-else class="text-xs text-slate-400">Belum ada gambar</span>
                     </div>
 
                     <div class="flex-1 w-full space-y-2">
-                      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                      <div>
+                        <label class="block text-[11px] font-medium text-slate-500 mb-1">Link saat gambar diklik (opsional)</label>
                         <input
                           v-model="block.url"
                           type="url"
-                          placeholder="Link saat gambar diklik (opsional, https://...)"
-                          class="w-full px-2.5 py-1.5 text-xs rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-800 dark:text-slate-100"
-                        />
-                        <input
-                          v-model="block.alt"
-                          type="text"
-                          placeholder="Keterangan gambar / Alt text (opsional)"
-                          class="w-full px-2.5 py-1.5 text-xs rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-800 dark:text-slate-100"
+                          placeholder="https://kencanaindonesia.co.id/..."
+                          class="w-full px-3 py-1.5 text-xs rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-800 dark:text-slate-100"
                         />
                       </div>
                       <div class="flex flex-wrap items-center gap-1">
-                        <span class="text-[10px] text-slate-400 mr-1">Link cepat:</span>
+                        <span class="text-[10px] text-slate-400 mr-1">Tujuan cepat:</span>
                         <button
                           v-for="preset in quickLinkPresets"
                           :key="preset.label"
                           type="button"
                           @click="block.url = preset.url"
-                          class="px-2 py-0.5 text-[10px] rounded border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 hover:bg-slate-100 cursor-pointer"
+                          class="px-2 py-0.5 text-[10px] rounded-md border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 hover:bg-slate-100 cursor-pointer"
                         >
                           {{ preset.label }}
                         </button>
@@ -1948,17 +1949,26 @@ const submitCampaign = async () => {
                           v-if="block.url"
                           type="button"
                           @click="block.url = ''"
-                          class="px-2 py-0.5 text-[10px] rounded text-red-500 hover:bg-red-50 cursor-pointer"
+                          class="px-2 py-0.5 text-[10px] rounded-md text-red-500 hover:bg-red-50 cursor-pointer"
                         >
                           Kosongkan
                         </button>
                       </div>
-                      <input
-                        v-model="block.image"
-                        type="text"
-                        placeholder="Path / URL gambar (/uploads/... atau https://...)"
-                        class="w-full px-2.5 py-1 text-[11px] font-mono rounded border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-500"
-                      />
+
+                      <div v-if="showBlockDetails[idx]" class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
+                        <input
+                          v-model="block.alt"
+                          type="text"
+                          placeholder="Keterangan gambar (opsional)"
+                          class="w-full px-2.5 py-1 text-xs rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-200"
+                        />
+                        <input
+                          v-model="block.image"
+                          type="text"
+                          placeholder="URL / path gambar..."
+                          class="w-full px-2.5 py-1 text-[11px] font-mono rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-500"
+                        />
+                      </div>
                     </div>
                   </div>
                 </div>
@@ -1966,23 +1976,23 @@ const submitCampaign = async () => {
             </div>
 
             <!-- Optional Bottom CTA Button -->
-            <div class="bg-slate-50 dark:bg-slate-800/60 p-4 rounded-lg border border-slate-200/80 dark:border-slate-700/80 space-y-3">
-              <span class="text-xs font-semibold text-slate-700 dark:text-slate-200 flex items-center gap-1.5">
+            <div class="bg-slate-50/70 dark:bg-slate-800/30 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 space-y-3">
+              <span class="text-xs font-semibold text-slate-800 dark:text-slate-200 flex items-center gap-1.5">
                 <ExternalLink class="w-4 h-4 text-[#C8102E]" />
-                Tombol CTA Bawah (Opsional)
+                Tombol Tambahan di Bawah Gambar (Opsional)
               </span>
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <input
                   v-model="ctaText"
                   type="text"
                   placeholder="Teks tombol (kosongkan jika sudah ada di gambar)"
-                  class="w-full px-3 py-1.5 text-xs rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100"
+                  class="w-full px-3 py-1.5 text-xs rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100"
                 />
                 <input
                   v-model="ctaUrl"
                   type="url"
                   placeholder="https://kencanaindonesia.co.id/produk"
-                  class="w-full px-3 py-1.5 text-xs rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100"
+                  class="w-full px-3 py-1.5 text-xs rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100"
                 />
               </div>
             </div>
@@ -2074,84 +2084,89 @@ const submitCampaign = async () => {
           </template>
 
           <!-- 6. JADWAL PENGIRIMAN -->
-          <div class="bg-gradient-to-br from-red-50/50 via-slate-50 to-amber-50/40 dark:from-red-950/20 dark:via-slate-800/60 dark:to-amber-950/20 p-4 rounded-lg border-2 border-red-200 dark:border-red-900/40 space-y-3.5">
+          <div class="bg-slate-50/70 dark:bg-slate-800/30 p-4 sm:p-5 rounded-2xl border border-slate-200 dark:border-slate-800 space-y-3.5">
             <div class="flex items-center justify-between">
-              <span class="text-xs font-semibold text-slate-900 dark:text-white flex items-center gap-1.5">
+              <span class="text-xs font-semibold text-slate-900 dark:text-white flex items-center gap-1.5 uppercase tracking-wider">
                 <Clock class="w-4 h-4 text-[#C8102E]" />
-                Jadwal Pengiriman
+                Waktu Pengiriman
               </span>
-              <span class="text-xs font-medium text-red-600 dark:text-red-400">WIB</span>
+              <span class="text-[11px] font-medium text-slate-400">Zona Waktu WIB</span>
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <label
-                class="flex items-start gap-3 p-3 rounded-lg border transition cursor-pointer"
+                class="flex items-start gap-3 p-3.5 rounded-xl border transition cursor-pointer"
                 :class="scheduleMode === 'immediate'
                   ? 'border-[#C8102E] bg-white dark:bg-slate-800 shadow-xs'
                   : 'border-slate-200 dark:border-slate-700 bg-white/70 dark:bg-slate-800/50'"
               >
                 <input type="radio" v-model="scheduleMode" value="immediate" class="mt-0.5 text-[#C8102E] focus:ring-[#C8102E]/20" />
                 <div>
-                  <p class="text-xs font-semibold text-slate-800 dark:text-slate-100">⚡ Kirim Sekarang</p>
-                  <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Kirim langsung ke {{ recipientCount }} pelanggan.</p>
+                  <p class="text-xs font-semibold text-slate-800 dark:text-slate-100">Kirim Sekarang</p>
+                  <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Langsung dikirim ke {{ recipientCount }} pelanggan.</p>
                 </div>
               </label>
 
               <label
-                class="flex items-start gap-3 p-3 rounded-lg border transition cursor-pointer"
+                class="flex items-start gap-3 p-3.5 rounded-xl border transition cursor-pointer"
                 :class="scheduleMode === 'scheduled'
                   ? 'border-[#C8102E] bg-white dark:bg-slate-800 shadow-xs'
                   : 'border-slate-200 dark:border-slate-700 bg-white/70 dark:bg-slate-800/50'"
               >
                 <input type="radio" v-model="scheduleMode" value="scheduled" class="mt-0.5 text-[#C8102E] focus:ring-[#C8102E]/20" />
                 <div>
-                  <p class="text-xs font-semibold text-slate-800 dark:text-slate-100">🕒 Jadwalkan</p>
-                  <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Kirim otomatis sesuai tanggal &amp; jam.</p>
+                  <p class="text-xs font-semibold text-slate-800 dark:text-slate-100">Jadwalkan Nanti</p>
+                  <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Terkirim otomatis sesuai tanggal &amp; jam pilihan.</p>
                 </div>
               </label>
             </div>
 
-            <div v-if="scheduleMode === 'scheduled'" class="pt-2 border-t border-red-100 dark:border-slate-700 space-y-3">
+            <div v-if="scheduleMode === 'scheduled'" class="pt-3 border-t border-slate-200/80 dark:border-slate-700 space-y-3">
               <div class="flex flex-col sm:flex-row sm:items-center gap-3">
                 <div class="flex-1">
-                  <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Waktu Kirim (WIB)</label>
+                  <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Tanggal &amp; Jam Kirim (WIB)</label>
                   <input
                     v-model="scheduledDateTime"
                     type="datetime-local"
                     :min="minScheduleDateTime"
-                    class="w-full px-3 py-2 text-xs rounded-lg border border-red-300 dark:border-red-800 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 font-semibold"
+                    class="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 font-semibold"
                   />
                 </div>
                 <div class="sm:pt-5 flex flex-wrap items-center gap-1.5">
-                  <button type="button" @click="setScheduleShortcut(1)" class="px-2.5 py-1 text-xs font-medium rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-100 cursor-pointer">+1 Jam</button>
-                  <button type="button" @click="setScheduleShortcut(3)" class="px-2.5 py-1 text-xs font-medium rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-100 cursor-pointer">+3 Jam</button>
-                  <button type="button" @click="setScheduleTomorrowMorning" class="px-2.5 py-1 text-xs font-medium rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-100 cursor-pointer">Besok 09:00</button>
+                  <button type="button" @click="setScheduleShortcut(1)" class="px-2.5 py-1.5 text-xs font-medium rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-100 cursor-pointer">+1 Jam</button>
+                  <button type="button" @click="setScheduleShortcut(3)" class="px-2.5 py-1.5 text-xs font-medium rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-100 cursor-pointer">+3 Jam</button>
+                  <button type="button" @click="setScheduleTomorrowMorning" class="px-2.5 py-1.5 text-xs font-medium rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-100 cursor-pointer">Besok 09:00</button>
                 </div>
               </div>
             </div>
           </div>
 
           <!-- 7. UJI COBA EMAIL -->
-          <div class="bg-slate-50 dark:bg-slate-800/60 p-4 rounded-lg border border-slate-200/80 dark:border-slate-700/80 space-y-2.5">
-            <span class="text-xs font-semibold text-slate-700 dark:text-slate-200 flex items-center gap-1.5">
-              <Mail class="w-4 h-4 text-slate-500 dark:text-slate-400" />
-              Uji Coba Email
-            </span>
+          <div class="bg-slate-50/70 dark:bg-slate-800/30 p-4 sm:p-5 rounded-2xl border border-slate-200 dark:border-slate-800 space-y-2.5">
+            <div>
+              <span class="text-xs font-semibold text-slate-900 dark:text-white flex items-center gap-1.5">
+                <Mail class="w-4 h-4 text-[#C8102E]" />
+                Kirim Contoh ke Email Saya Dulu
+              </span>
+              <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">
+                Sangat disarankan untuk memeriksa hasil akhirnya di inbox Anda sebelum dikirim ke semua pelanggan.
+              </p>
+            </div>
 
             <div class="flex flex-col sm:flex-row items-center gap-2">
               <input
                 v-model="testEmail"
                 type="email"
-                placeholder="Email tujuan uji coba..."
-                class="w-full sm:flex-1 px-3 py-1.5 text-xs rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100"
+                placeholder="Masukkan alamat email Anda..."
+                class="w-full sm:flex-1 px-3 py-2 text-xs rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100"
               />
               <button
                 type="button"
                 @click="sendTest"
                 :disabled="isSendingTest"
-                class="w-full sm:w-auto px-4 py-1.5 text-xs font-semibold rounded-lg bg-slate-800 hover:bg-slate-900 text-white transition disabled:opacity-60 cursor-pointer shrink-0"
+                class="w-full sm:w-auto px-4 py-2 text-xs font-semibold rounded-xl bg-slate-900 hover:bg-slate-800 dark:bg-slate-700 dark:hover:bg-slate-600 text-white transition disabled:opacity-60 cursor-pointer shrink-0"
               >
-                {{ isSendingTest ? 'Mengirim...' : 'Kirim Tes' }}
+                {{ isSendingTest ? 'Mengirim...' : 'Kirim Contoh' }}
               </button>
             </div>
 
@@ -2367,17 +2382,17 @@ const submitCampaign = async () => {
           <button
             type="button"
             @click="activeTab = activeTab === 'compose' ? 'preview' : 'compose'"
-            class="px-3 py-2 text-xs font-semibold rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 transition cursor-pointer flex items-center gap-1.5"
+            class="px-3.5 py-2 text-xs font-semibold rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 transition cursor-pointer flex items-center gap-1.5"
           >
             <component :is="activeTab === 'compose' ? Eye : Edit3" class="w-3.5 h-3.5" />
-            <span>{{ activeTab === 'compose' ? 'Pratinjau' : 'Edit' }}</span>
+            <span>{{ activeTab === 'compose' ? 'Cek Tampilan' : 'Kembali Edit' }}</span>
           </button>
 
           <button
             type="button"
             @click="handleOpenConfirm"
             :disabled="isSubmitting"
-            class="px-5 py-2 text-xs font-semibold rounded-lg bg-[#C8102E] hover:bg-red-700 text-white transition shadow-sm flex items-center gap-2 cursor-pointer disabled:opacity-60"
+            class="px-5 py-2 text-xs font-semibold rounded-xl bg-[#C8102E] hover:bg-red-700 text-white transition shadow-xs flex items-center gap-2 cursor-pointer disabled:opacity-60"
           >
             <component :is="scheduleMode === 'immediate' ? Send : Calendar" class="w-4 h-4" />
             <span>{{ scheduleMode === 'immediate' ? 'Kirim (' + recipientCount + ')' : 'Jadwalkan' }}</span>
