@@ -396,4 +396,81 @@ class SubscriberCampaignDesignTest extends TestCase
         $res->assertJsonPath('data.blocks.0.url', 'https://kencanaindonesia.co.id/produk');
         $this->assertNotEmpty($res->json('data.notice'));
     }
+
+    public function test_image_blocks_supports_expanded_rows_and_footer_icon_columns_without_duplicate_footer(): void
+    {
+        $this->actingAsAdmin();
+        Mail::fake();
+
+        Subscriber::create([
+            'email' => 'footer-grid@example.com',
+            'status' => 'subscribed',
+        ]);
+
+        // 15 rows (> old 12 limit) including a 9-column proportional footer icon row (> old 5 limit)
+        $blocks = [];
+        for ($i = 1; $i <= 14; $i++) {
+            $blocks[] = [
+                'image' => '/images/logo-kencana-white.png',
+                'url' => $i === 4 ? 'https://kencanaindonesia.co.id/tentang-kami' : null,
+                'alt' => "Section {$i}",
+            ];
+        }
+        $blocks[] = [
+            'columns' => [
+                ['image' => '/images/logo-kencana-white.png', 'alt' => 'Left Margin', 'width_pct' => 10],
+                ['image' => '/images/logo-kencana-white.png', 'url' => 'https://kencanaindonesia.co.id', 'alt' => 'Website Icon', 'width_pct' => 7.5],
+                ['image' => '/images/logo-kencana-white.png', 'alt' => 'Gap 1', 'width_pct' => 1.5],
+                ['image' => '/images/logo-kencana-white.png', 'url' => 'https://www.tiktok.com/@kencanaindonesia', 'alt' => 'TikTok Icon', 'width_pct' => 7.5],
+                ['image' => '/images/logo-kencana-white.png', 'alt' => 'Gap 2', 'width_pct' => 1.5],
+                ['image' => '/images/logo-kencana-white.png', 'url' => 'https://www.instagram.com/kencanaindonesia.id', 'alt' => 'Instagram Icon', 'width_pct' => 7.5],
+                ['image' => '/images/logo-kencana-white.png', 'alt' => 'Gap 3', 'width_pct' => 1.5],
+                ['image' => '/images/logo-kencana-white.png', 'url' => 'https://www.youtube.com/@KENCANABajaRingan', 'alt' => 'YouTube Icon', 'width_pct' => 7.5],
+                ['image' => '/images/logo-kencana-white.png', 'alt' => 'Right Margin', 'width_pct' => 55.5],
+            ],
+        ];
+
+        $response = $this->postJson('/api/v1/admin/subscribers/campaigns', [
+            'title' => 'Newsletter Lengkap Hotspot 15 Baris',
+            'design_mode' => 'image_blocks',
+            'image_blocks' => $blocks,
+            'send_immediately' => true,
+        ]);
+
+        $response->assertStatus(201);
+        $this->assertCount(15, $response->json('data.image_blocks'));
+
+        Mail::assertSent(SubscriberBroadcastMail::class, function (SubscriberBroadcastMail $mail) {
+            $rendered = $mail->render();
+            return str_contains($rendered, 'https://www.tiktok.com/@kencanaindonesia')
+                && str_contains($rendered, 'https://www.instagram.com/kencanaindonesia.id')
+                && str_contains($rendered, 'https://www.youtube.com/@KENCANABajaRingan')
+                && str_contains($rendered, 'width="55.5%"')
+                && str_contains($rendered, 'Berhenti Berlangganan (Unsubscribe)')
+                && !str_contains($rendered, 'Katalog Produk');
+        });
+    }
+
+    public function test_public_app_url_uses_https_urls_without_cid_attachments_and_pads_preheader(): void
+    {
+        config()->set('app.url', 'https://kencanaindonesia.co.id');
+
+        $campaign = new \App\Models\SubscriberCampaign([
+            'title' => 'Newsletter Publik Tanpa Attachment',
+            'preview_text' => 'Promo spesial bulan ini untuk Anda.',
+            'design_mode' => 'image_blocks',
+            'image_blocks' => [
+                ['image' => '/images/logo-kencana-white.png', 'alt' => ''],
+                ['image' => '/uploads/newsletter/samples/hero-promo.jpg', 'url' => 'https://kencanaindonesia.co.id/promo', 'alt' => 'Promo Hero'],
+            ],
+        ]);
+
+        $sent = Mail::mailer('array')->to('public@example.com')->send(new SubscriberBroadcastMail($campaign, 'public@example.com'));
+        $rawMime = $sent->getSymfonySentMessage()->getOriginalMessage()->toString();
+
+        $this->assertStringNotContainsString('Content-ID:', $rawMime);
+        $this->assertStringNotContainsString('Content-Disposition:', $rawMime);
+        $this->assertStringContainsString('https://kencanaindonesia.co.id/images/logo-kencana-white.png', quoted_printable_decode($rawMime));
+        $this->assertStringContainsString('&#847;&zwnj;&nbsp;', quoted_printable_decode($rawMime));
+    }
 }

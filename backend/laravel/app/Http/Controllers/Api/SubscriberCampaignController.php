@@ -312,15 +312,15 @@ class SubscriberCampaignController extends Controller
             'promo_cards.*.image' => ['nullable', 'string', 'max:500'],
             'promo_cards.*.title' => ['nullable', 'string', 'max:100'],
             'promo_cards.*.url' => ['nullable', 'url', 'max:500'],
-            'image_blocks' => ['required_if:design_mode,image_blocks', 'nullable', 'array', 'max:12'],
+            'image_blocks' => ['required_if:design_mode,image_blocks', 'nullable', 'array', 'max:30'],
             'image_blocks.*.image' => ['required_without:image_blocks.*.columns', 'nullable', 'string', 'max:500'],
             'image_blocks.*.url' => ['nullable', 'url', 'max:500'],
             'image_blocks.*.alt' => ['nullable', 'string', 'max:150'],
-            'image_blocks.*.columns' => ['nullable', 'array', 'max:5'],
+            'image_blocks.*.columns' => ['nullable', 'array', 'max:10'],
             'image_blocks.*.columns.*.image' => ['required_with:image_blocks.*.columns.*', 'string', 'max:500'],
             'image_blocks.*.columns.*.url' => ['nullable', 'url', 'max:500'],
             'image_blocks.*.columns.*.alt' => ['nullable', 'string', 'max:150'],
-            'image_blocks.*.columns.*.width_pct' => ['nullable', 'numeric', 'min:5', 'max:100'],
+            'image_blocks.*.columns.*.width_pct' => ['nullable', 'numeric', 'min:0.5', 'max:100'],
             'sender_name' => ['nullable', 'string', 'max:100'],
             'sender_email' => ['nullable', 'email', 'max:100'],
         ];
@@ -337,10 +337,10 @@ class SubscriberCampaignController extends Controller
             'promo_cards.max' => 'Maksimal 3 kartu promo yang dapat ditampilkan.',
             'promo_cards.*.url.url' => 'Format URL pada kartu promo tidak valid.',
             'image_blocks.required_if' => 'Tambahkan minimal 1 potongan gambar pada mode Blok Gambar.',
-            'image_blocks.max' => 'Maksimal 12 baris blok gambar yang dapat disusun.',
+            'image_blocks.max' => 'Maksimal 30 baris blok gambar yang dapat disusun.',
             'image_blocks.*.image.required_without' => 'Setiap blok gambar wajib memiliki file atau URL gambar.',
             'image_blocks.*.url.url' => 'Format URL tujuan pada blok gambar tidak valid.',
-            'image_blocks.*.columns.max' => 'Maksimal 5 kolom gambar dalam 1 baris.',
+            'image_blocks.*.columns.max' => 'Maksimal 10 kolom gambar dalam 1 baris.',
             'image_blocks.*.columns.*.image.required_with' => 'Setiap kolom gambar wajib memiliki file atau URL gambar.',
             'image_blocks.*.columns.*.url.url' => 'Format URL tujuan pada kolom gambar tidak valid.',
         ];
@@ -398,7 +398,7 @@ class SubscriberCampaignController extends Controller
                         'alt' => trim((string) ($col['alt'] ?? '')) ?: null,
                         'width_pct' => isset($col['width_pct']) ? (float) $col['width_pct'] : null,
                     ];
-                    if (count($cols) >= 5) {
+                    if (count($cols) >= 10) {
                         break;
                     }
                 }
@@ -419,7 +419,7 @@ class SubscriberCampaignController extends Controller
                 ];
             }
 
-            if (count($imageBlocks) >= 12) {
+            if (count($imageBlocks) >= 30) {
                 break;
             }
         }

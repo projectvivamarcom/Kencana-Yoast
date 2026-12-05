@@ -24,6 +24,37 @@ const markerMap = new Map<number, any>()
 const DEFAULT_CENTER: [number, number] = [-2.5489, 118.0149]
 const DEFAULT_ZOOM = 5
 
+const getPinScaleForZoom = (zoom: number): number => {
+  const stops: [number, number][] = [
+    [3, 0.3],
+    [4, 0.38],
+    [5, 0.48],
+    [6, 0.64],
+    [7, 0.82],
+    [8, 1]
+  ]
+  if (zoom <= stops[0][0]) return stops[0][1]
+  const last = stops[stops.length - 1]
+  if (zoom >= last[0]) return last[1]
+
+  for (let i = 0; i < stops.length - 1; i++) {
+    const [z0, s0] = stops[i]
+    const [z1, s1] = stops[i + 1]
+    if (zoom >= z0 && zoom <= z1) {
+      const t = (zoom - z0) / (z1 - z0)
+      return Number((s0 + t * (s1 - s0)).toFixed(3))
+    }
+  }
+  return 1
+}
+
+const updatePinScale = (zoom?: number) => {
+  if (!mapContainer.value || !mapInstance) return
+  const currentZoom = typeof zoom === 'number' ? zoom : mapInstance.getZoom()
+  const scale = getPinScaleForZoom(currentZoom)
+  mapContainer.value.style.setProperty('--pin-scale', String(scale))
+}
+
 const createPinIcon = (isSelected: boolean, isPusat: boolean) => {
   if (!L) return null
   const pinColor = isPusat ? '#990000' : isSelected ? '#B3000B' : '#E3000F'
@@ -31,12 +62,14 @@ const createPinIcon = (isSelected: boolean, isPusat: boolean) => {
   const height = isSelected ? 44 : 34
 
   const svg = `
-    <div style="position:relative; width:${width}px; height:${height}px; display:flex; justify-content:center; align-items:center; filter:drop-shadow(0 3px 6px rgba(0,0,0,0.35)); cursor:pointer; transform: translateY(${isSelected ? '-4px' : '0'}); transition: all 0.2s ease;">
-      <svg viewBox="0 0 24 32" width="${width}" height="${height}" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M12 0C5.37258 0 0 5.37258 0 12C0 20.25 10.5 31.05 11.25 31.8C11.65 32.2 12.35 32.2 12.75 31.8C13.5 31.05 24 20.25 24 12C24 5.37258 18.6274 0 12 0Z" fill="${pinColor}"/>
-        <circle cx="12" cy="12" r="5" fill="#FFFFFF"/>
-        ${isPusat ? '<circle cx="12" cy="12" r="2.5" fill="#990000"/>' : ''}
-      </svg>
+    <div class="kencana-pin-scale-wrap" style="width:${width}px; height:${height}px; transform-origin: 50% 100%; transform: scale(var(--pin-scale, 1)); transition: transform 0.2s ease; pointer-events: auto;">
+      <div style="position:relative; width:${width}px; height:${height}px; display:flex; justify-content:center; align-items:center; filter:drop-shadow(0 3px 6px rgba(0,0,0,0.35)); cursor:pointer; transform: translateY(${isSelected ? '-4px' : '0'}); transition: all 0.2s ease;">
+        <svg viewBox="0 0 24 32" width="${width}" height="${height}" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12 0C5.37258 0 0 5.37258 0 12C0 20.25 10.5 31.05 11.25 31.8C11.65 32.2 12.35 32.2 12.75 31.8C13.5 31.05 24 20.25 24 12C24 5.37258 18.6274 0 12 0Z" fill="${pinColor}"/>
+          <circle cx="12" cy="12" r="5" fill="#FFFFFF"/>
+          ${isPusat ? '<circle cx="12" cy="12" r="2.5" fill="#990000"/>' : ''}
+        </svg>
+      </div>
     </div>
   `
 
@@ -288,7 +321,17 @@ onMounted(async () => {
 
     markersLayer = L.layerGroup().addTo(mapInstance)
 
+    mapInstance.on('zoomanim', (e: any) => {
+      if (typeof e?.zoom === 'number') {
+        updatePinScale(e.zoom)
+      }
+    })
+    mapInstance.on('zoom zoomend', () => {
+      updatePinScale()
+    })
+
     renderMarkers()
+    updatePinScale()
     if (props.selectedBranchId) {
       highlightSelectedBranch(props.selectedBranchId)
     }
@@ -421,9 +464,10 @@ defineExpose({
 .kencana-leaflet-popup .leaflet-popup-tip {
   background: #ffffff;
 }
-.kencana-custom-marker {
+.leaflet-marker-icon.kencana-custom-marker {
   background: transparent !important;
   border: none !important;
+  pointer-events: none;
 }
 
 </style>

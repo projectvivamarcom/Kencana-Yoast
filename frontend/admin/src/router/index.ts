@@ -21,6 +21,7 @@ import Branches from '../pages/Branches/Branches.vue'
 import ResetPassword from '../pages/Auth/ResetPassword.vue'
 import Users from '../pages/Users/Users.vue'
 import Subscribers from '../pages/Subscribers/Subscribers.vue'
+import NewsletterCompose from '../pages/Subscribers/NewsletterCompose.vue'
 import MicanChats from '../pages/MicanChats/MicanChats.vue'
 import EventsDashboard from '../pages/Events/EventsDashboard.vue'
 import EventsList from '../pages/Events/EventsList.vue'
@@ -180,6 +181,12 @@ const routes = [
     name: 'Subscribers',
     component: Subscribers,
     meta: { requiresAuth: true, permission: 'subscribers.view', title: 'Pelanggan Newsletter - Kencana Admin' }
+  },
+  {
+    path: '/subscribers/compose',
+    name: 'NewsletterCompose',
+    component: NewsletterCompose,
+    meta: { requiresAuth: true, permission: 'subscribers.view', title: 'Buat Broadcast Newsletter - Kencana Admin' }
   },
   {
     path: '/mican-chats',

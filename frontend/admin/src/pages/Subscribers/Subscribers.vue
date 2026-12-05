@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { ref, onMounted, onUnmounted, computed, watch } from 'vue'
+import { useRoute, useRouter } from 'vue-router'
 import {
   Mail,
   Send,
@@ -35,8 +36,10 @@ import {
 import PageHeader from '../../components/common/PageHeader.vue'
 import AdminNotice from '../../components/common/AdminNotice.vue'
 import ConfirmDeleteModal from '../../components/common/ConfirmDeleteModal.vue'
-import BroadcastEmailModal from './components/BroadcastEmailModal.vue'
 import CampaignDetailModal from './components/CampaignDetailModal.vue'
+
+const route = useRoute()
+const router = useRouter()
 
 // ==========================================
 // 1. Top View Tabs: Subscribers vs Campaigns
@@ -95,10 +98,6 @@ const campaignsTotal = ref(0)
 const campaignsLastPage = ref(1)
 
 // Modals for Campaigns
-const isBroadcastModalOpen = ref(false)
-const broadcastSelectedSubscribers = ref<SubscriberItem[]>([])
-const campaignToDuplicate = ref<SubscriberCampaign | null>(null)
-
 const isDetailModalOpen = ref(false)
 const detailCampaignId = ref<number | null>(null)
 
@@ -343,24 +342,15 @@ const exportSubscribers = async () => {
 // 6. Campaign Actions
 // ==========================================
 const openBroadcastModal = (targetSubs?: SubscriberItem[]) => {
-  campaignToDuplicate.value = null
-  broadcastSelectedSubscribers.value = targetSubs || []
-  isBroadcastModalOpen.value = true
+  const query =
+    targetSubs && targetSubs.length > 0
+      ? { selected: targetSubs.map((s) => s.id).join(',') }
+      : undefined
+  router.push({ name: 'NewsletterCompose', query })
 }
 
 const duplicateCampaign = (camp: SubscriberCampaign) => {
-  campaignToDuplicate.value = camp
-  broadcastSelectedSubscribers.value = []
-  isBroadcastModalOpen.value = true
-}
-
-const onCampaignCreated = (campaign: SubscriberCampaign) => {
-  showNotice('success', campaign.status === 'sent'
-    ? `Email broadcast berhasil dikirim ke ${campaign.total_sent} pelanggan!`
-    : 'Email broadcast berhasil dijadwalkan!'
-  )
-  fetchCampaigns()
-  currentMainTab.value = 'campaigns'
+  router.push({ name: 'NewsletterCompose', query: { duplicate: String(camp.id) } })
 }
 
 const openCampaignDetail = (id: number) => {
@@ -452,6 +442,15 @@ const getCategoryLabel = (cat: string) => {
 let campaignPollingTimer: ReturnType<typeof setInterval> | null = null
 
 onMounted(() => {
+  if (route.query.tab === 'campaigns') {
+    currentMainTab.value = 'campaigns'
+  }
+  if (route.query.notice === 'sent') {
+    showNotice('success', `Email broadcast berhasil dikirim ke ${route.query.sent_count || 0} pelanggan!`)
+  } else if (route.query.notice === 'scheduled') {
+    showNotice('success', 'Email broadcast berhasil dijadwalkan!')
+  }
+
   fetchSubscribers()
   fetchCampaigns()
 
@@ -1195,17 +1194,7 @@ onUnmounted(() => {
     <!-- MODALS                                     -->
     <!-- ========================================== -->
 
-    <!-- 1. Broadcast / Promo Compose & Schedule Modal -->
-    <BroadcastEmailModal
-      :isOpen="isBroadcastModalOpen"
-      :totalActiveSubscribers="stats.subscribed"
-      :selectedSubscribers="broadcastSelectedSubscribers"
-      :initialCampaign="campaignToDuplicate"
-      @close="isBroadcastModalOpen = false; broadcastSelectedSubscribers = []; campaignToDuplicate = null"
-      @created="onCampaignCreated"
-    />
-
-    <!-- 2. Campaign Detail Modal -->
+    <!-- 1. Campaign Detail Modal -->
     <CampaignDetailModal
       :isOpen="isDetailModalOpen"
       :campaignId="detailCampaignId"

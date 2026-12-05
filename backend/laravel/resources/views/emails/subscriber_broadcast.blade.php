@@ -66,7 +66,7 @@
             $cols[] = [
               'image' => $resolvedColImg,
               'url' => trim((string) ($col['url'] ?? '')) ?: null,
-              'alt' => trim((string) ($col['alt'] ?? '')) ?: $campaign->title,
+              'alt' => trim((string) ($col['alt'] ?? '')),
               'width_pct' => !empty($col['width_pct']) ? (float) $col['width_pct'] : null,
             ];
           }
@@ -82,7 +82,7 @@
           $resolvedImageBlocks[] = [
             'image' => $resolvedBlockImg,
             'url' => trim((string) ($block['url'] ?? '')) ?: null,
-            'alt' => trim((string) ($block['alt'] ?? '')) ?: $campaign->title,
+            'alt' => trim((string) ($block['alt'] ?? '')),
           ];
         }
       }
@@ -132,6 +132,9 @@
   @if(!empty($campaign->preview_text))
   <div style="display: none; font-size: 1px; color: #f1f5f9; line-height: 1px; max-height: 0px; max-width: 0px; opacity: 0; overflow: hidden;">
     {{ $campaign->preview_text }}
+  </div>
+  <div style="display: none; max-height: 0px; overflow: hidden;">
+    {!! str_repeat('&#847;&zwnj;&nbsp;', 90) !!}
   </div>
   @endif
 
@@ -305,7 +308,8 @@
         <!-- FOOTER CARD -->
         <table role="presentation" class="email-container" width="600" style="width: 100%; max-width: 600px; background-color: #f8fafc; border-radius: 14px; overflow: hidden; border: 1px solid #e2e8f0;" cellspacing="0" cellpadding="0">
           <tr>
-            <td class="email-footer" style="padding: 22px 24px; text-align: center;">
+            <td class="email-footer" style="padding: {{ $designMode === 'image_blocks' ? '14px 20px' : '22px 24px' }}; text-align: center;">
+              @if($designMode !== 'image_blocks')
               <p style="margin: 0 0 4px 0; font-size: 12px; color: #475569; font-weight: 700;">
                 KENCANA Baja Ringan &bull; Tidak Tipu-Tipu
               </p>
@@ -322,6 +326,7 @@
                 <span style="color: #cbd5e1;">&bull;</span>
                 <a href="https://kencanaindonesia.co.id/kalkulator-kencana" target="_blank" style="color: {{ $headerColor }}; text-decoration: none; font-weight: 600; margin: 0 8px;">Kalkulator Baja</a>
               </div>
+              @endif
 
               <div style="background-color: #f1f5f9; border-radius: 8px; padding: 10px 14px; font-size: 11px; color: #64748b; line-height: 1.5;">
                 Anda menerima email ini karena alamat <strong>{{ $recipientEmail }}</strong> terdaftar dalam program newsletter resmi Kencana.<br>
@@ -329,7 +334,7 @@
                 <a href="{{ $unsubscribeUrl }}" target="_blank" style="color: {{ $headerColor }}; text-decoration: underline; font-weight: 600;">Berhenti Berlangganan (Unsubscribe)</a>.
               </div>
 
-              <p style="margin: 12px 0 0 0; font-size: 10px; color: #94a3b8;">
+              <p style="margin: 10px 0 0 0; font-size: 10px; color: #94a3b8;">
                 &copy; {{ date('Y') }} PT Kencana Maju Bersama. Hak Cipta Dilindungi.
               </p>
             </td>
