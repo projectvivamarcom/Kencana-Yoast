@@ -16,10 +16,17 @@ class SubscriberCampaign extends Model
     protected $fillable = [
         'title',
         'category',
+        'design_mode',
+        'header_color',
         'preview_text',
+        'hero_image',
         'body',
+        'custom_html',
         'cta_text',
         'cta_url',
+        'promo_section_title',
+        'promo_cards',
+        'image_blocks',
         'sender_name',
         'sender_email',
         'target_type',
@@ -37,6 +44,8 @@ class SubscriberCampaign extends Model
 
     protected $casts = [
         'target_ids' => 'array',
+        'promo_cards' => 'array',
+        'image_blocks' => 'array',
         'total_recipients' => 'integer',
         'total_sent' => 'integer',
         'total_failed' => 'integer',

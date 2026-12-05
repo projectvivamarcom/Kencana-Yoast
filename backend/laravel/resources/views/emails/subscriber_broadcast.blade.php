@@ -1,3 +1,94 @@
+@php
+  use App\Mail\SubscriberBroadcastMail;
+
+  $embeddedImages = [];
+  $mailMessage = $message ?? null;
+  $designMode = $campaign->design_mode ?? 'visual';
+@endphp
+
+@if($designMode === 'custom_html' && !empty($campaign->custom_html))
+{!! SubscriberBroadcastMail::prepareCustomHtml($campaign->custom_html, $recipientEmail, $unsubscribeUrl, $mailMessage, $embeddedImages) !!}
+@else
+@php
+  $headerColor = preg_match('/^#[0-9A-Fa-f]{6}$/', (string) ($campaign->header_color ?? ''))
+    ? strtoupper((string) $campaign->header_color)
+    : '#C8102E';
+
+  $categoryLabels = [
+    'promo' => 'Promo Diskon',
+    'event' => 'Undangan Acara',
+    'product' => 'Produk Baru',
+    'announcement' => 'Pengumuman',
+  ];
+  $rawCat = trim((string) ($campaign->category ?? ''));
+  $badgeLabel = $categoryLabels[$rawCat] ?? ($rawCat !== '' ? $rawCat : 'Newsletter');
+
+  $logoSrc = SubscriberBroadcastMail::resolveImageSrc('/images/logo-kencana-white.png', $mailMessage, $embeddedImages);
+  $heroImageSrc = SubscriberBroadcastMail::resolveImageSrc($campaign->hero_image ?? null, $mailMessage, $embeddedImages);
+
+  $renderedBody = str_replace(
+    ['{email}', '{unsubscribe_url}'],
+    [e($recipientEmail), e($unsubscribeUrl)],
+    (string) ($campaign->body ?? '')
+  );
+  if (strip_tags($renderedBody) !== $renderedBody) {
+    $renderedBody = SubscriberBroadcastMail::embedHtmlImages($renderedBody, $mailMessage, $embeddedImages);
+  }
+
+  $promoCards = [];
+  foreach ((array) ($campaign->promo_cards ?? []) as $card) {
+    if (!is_array($card)) continue;
+    $resolvedCardImg = SubscriberBroadcastMail::resolveImageSrc($card['image'] ?? null, $mailMessage, $embeddedImages);
+    $cardTitle = trim((string) ($card['title'] ?? ''));
+    $cardUrl = trim((string) ($card['url'] ?? '')) ?: 'https://kencanaindonesia.co.id/produk';
+    if ($resolvedCardImg || $cardTitle !== '') {
+      $promoCards[] = [
+        'image' => $resolvedCardImg,
+        'title' => $cardTitle,
+        'url' => $cardUrl,
+      ];
+    }
+  }
+  $promoCount = count($promoCards);
+  $promoColWidth = $promoCount === 1 ? '100%' : ($promoCount === 2 ? '50%' : '33.33%');
+
+  $resolvedImageBlocks = [];
+  if ($designMode === 'image_blocks') {
+    foreach ((array) ($campaign->image_blocks ?? []) as $block) {
+      if (!is_array($block)) continue;
+
+      if (!empty($block['columns']) && is_array($block['columns'])) {
+        $cols = [];
+        foreach ($block['columns'] as $col) {
+          if (!is_array($col)) continue;
+          $resolvedColImg = SubscriberBroadcastMail::resolveImageSrc($col['image'] ?? null, $mailMessage, $embeddedImages);
+          if ($resolvedColImg) {
+            $cols[] = [
+              'image' => $resolvedColImg,
+              'url' => trim((string) ($col['url'] ?? '')) ?: null,
+              'alt' => trim((string) ($col['alt'] ?? '')) ?: $campaign->title,
+              'width_pct' => !empty($col['width_pct']) ? (float) $col['width_pct'] : null,
+            ];
+          }
+        }
+        if (count($cols) === 1) {
+          $resolvedImageBlocks[] = $cols[0];
+        } elseif (count($cols) > 1) {
+          $resolvedImageBlocks[] = ['columns' => $cols];
+        }
+      } else {
+        $resolvedBlockImg = SubscriberBroadcastMail::resolveImageSrc($block['image'] ?? null, $mailMessage, $embeddedImages);
+        if ($resolvedBlockImg) {
+          $resolvedImageBlocks[] = [
+            'image' => $resolvedBlockImg,
+            'url' => trim((string) ($block['url'] ?? '')) ?: null,
+            'alt' => trim((string) ($block['alt'] ?? '')) ?: $campaign->title,
+          ];
+        }
+      }
+    }
+  }
+@endphp
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -11,151 +102,152 @@
       color: #334155;
       background-color: #f1f5f9;
       margin: 0;
-      padding: 32px 16px;
+      padding: 0;
       -webkit-font-smoothing: antialiased;
     }
     p { margin: 0 0 14px 0; }
     ul, ol { margin: 0 0 14px 0; padding-left: 22px; }
     li { margin-bottom: 6px; }
-    h2 { margin: 20px 0 10px 0; font-size: 18px; color: #0f172a; font-weight: 700; line-height: 1.3; }
-    h3 { margin: 18px 0 8px 0; font-size: 16px; color: #0f172a; font-weight: 700; }
+    h2 { margin: 18px 0 10px 0; font-size: 18px; color: #0f172a; font-weight: 700; line-height: 1.3; }
+    h3 { margin: 16px 0 8px 0; font-size: 16px; color: #0f172a; font-weight: 700; }
     h4 { margin: 14px 0 6px 0; font-size: 14px; color: #1e293b; font-weight: 700; }
-    blockquote { border-left: 4px solid #dc2626; padding: 10px 14px; margin: 16px 0; color: #475569; font-style: italic; background-color: #fef2f2; border-radius: 0 8px 8px 0; }
-    a { color: #dc2626; text-decoration: underline; font-weight: 600; }
-    img { max-width: 100%; height: auto; border-radius: 8px; }
+    blockquote { border-left: 4px solid {{ $headerColor }}; padding: 10px 14px; margin: 16px 0; color: #475569; font-style: italic; background-color: #f8fafc; border-radius: 0 8px 8px 0; }
+    a { color: {{ $headerColor }}; text-decoration: underline; font-weight: 600; }
+    img { max-width: 100%; height: auto; }
     strong, b { font-weight: 700; color: #0f172a; }
     table { border-collapse: collapse; }
-    .btn-cta {
-      display: inline-block;
-      background-color: #dc2626;
-      color: #ffffff !important;
-      font-weight: 700;
-      font-size: 14px;
-      padding: 13px 28px;
-      border-radius: 10px;
-      text-decoration: none !important;
-      letter-spacing: 0.2px;
-      text-align: center;
-      transition: background-color 0.2s;
-    }
-    .btn-cta:hover {
-      background-color: #b91c1c;
-    }
     @media only screen and (max-width: 620px) {
+      .email-wrapper { padding: 16px 10px !important; }
       .email-container { width: 100% !important; border-radius: 12px !important; }
-      .email-header { padding: 24px 20px !important; }
-      .email-body { padding: 24px 20px !important; }
+      .email-header { padding: 16px 20px !important; }
+      .email-body { padding: 22px 20px !important; }
       .email-footer { padding: 20px 16px !important; }
-      .btn-cta { display: block !important; width: 100% !important; box-sizing: border-box !important; }
+      .btn-cta { display: block !important; width: 100% !important; box-sizing: border-box !important; text-align: center !important; }
+      .promo-col { display: block !important; width: 100% !important; padding: 0 0 14px 0 !important; }
     }
   </style>
 </head>
-<body style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; line-height: 1.6; color: #334155; background-color: #f1f5f9; margin: 0; padding: 32px 16px;">
-  
+<body style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; line-height: 1.6; color: #334155; background-color: #f1f5f9; margin: 0; padding: 0;">
+
   @if(!empty($campaign->preview_text))
-  <!-- Preheader preview text for email clients -->
   <div style="display: none; font-size: 1px; color: #f1f5f9; line-height: 1px; max-height: 0px; max-width: 0px; opacity: 0; overflow: hidden;">
     {{ $campaign->preview_text }}
   </div>
   @endif
 
-  <table role="presentation" width="100%" border="0" cellspacing="0" cellpadding="0">
+  <table role="presentation" width="100%" border="0" cellspacing="0" cellpadding="0" bgcolor="#f1f5f9">
     <tr>
-      <td align="center">
-        <table role="presentation" class="email-container" width="100%" style="max-width: 600px; background-color: #ffffff; border-radius: 16px; overflow: hidden; border: 1px solid #e2e8f0; box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.04);" cellspacing="0" cellpadding="0">
-          
-          <!-- Header Banner -->
+      <td align="center" class="email-wrapper" style="padding: 28px 14px;">
+
+        @if($designMode === 'image_blocks')
+        <!-- MODE IMAGE BLOCKS (Potongan Desain dari Figma) -->
+        <table role="presentation" class="email-container" width="600" style="width: 100%; max-width: 600px; background-color: #ffffff; border-radius: 14px; overflow: hidden; border: 1px solid #e2e8f0;" cellspacing="0" cellpadding="0">
+          @foreach($resolvedImageBlocks as $block)
           <tr>
-            <td class="email-header" style="background: linear-gradient(135deg, #991b1b 0%, #dc2626 55%, #b91c1c 100%); padding: 32px 28px; text-align: left;">
+            <td style="padding: 0; line-height: 0; font-size: 0; background-color: #ffffff;">
+              @if(!empty($block['columns']))
+                @php
+                  $colCount = count($block['columns']);
+                  $defaultColWidth = round(100 / $colCount, 2);
+                @endphp
+                <table role="presentation" width="100%" border="0" cellspacing="0" cellpadding="0">
+                  <tr>
+                    @foreach($block['columns'] as $col)
+                    <td width="{{ ($col['width_pct'] ?? $defaultColWidth) . '%' }}" valign="middle" style="padding: 0; line-height: 0; font-size: 0;">
+                      @if($col['url'])
+                        <a href="{{ $col['url'] }}" target="_blank" rel="noopener noreferrer" style="display: block; text-decoration: none; border: 0;">
+                          <img src="{{ $col['image'] }}" alt="{{ $col['alt'] }}" style="display: block; width: 100%; height: auto; border: 0;" />
+                        </a>
+                      @else
+                        <img src="{{ $col['image'] }}" alt="{{ $col['alt'] }}" style="display: block; width: 100%; height: auto; border: 0;" />
+                      @endif
+                    </td>
+                    @endforeach
+                  </tr>
+                </table>
+              @elseif($block['url'])
+                <a href="{{ $block['url'] }}" target="_blank" rel="noopener noreferrer" style="display: block; text-decoration: none; border: 0;">
+                  <img src="{{ $block['image'] }}" alt="{{ $block['alt'] }}" width="600" style="display: block; width: 100%; max-width: 600px; height: auto; border: 0;" />
+                </a>
+              @else
+                <img src="{{ $block['image'] }}" alt="{{ $block['alt'] }}" width="600" style="display: block; width: 100%; max-width: 600px; height: auto; border: 0;" />
+              @endif
+            </td>
+          </tr>
+          @endforeach
+
+          @if(!empty($campaign->cta_text) && !empty($campaign->cta_url))
+          <tr>
+            <td align="center" style="padding: 22px 24px 26px 24px; background-color: #ffffff;">
+              <table role="presentation" border="0" cellspacing="0" cellpadding="0">
+                <tr>
+                  <td align="center" style="border-radius: 9999px; background-color: {{ $headerColor }};">
+                    <a href="{{ $campaign->cta_url }}" target="_blank" rel="noopener noreferrer" class="btn-cta" style="display: inline-block; background-color: {{ $headerColor }}; color: #ffffff !important; font-weight: 700; font-size: 13.5px; padding: 12px 28px; border-radius: 9999px; text-decoration: none !important;">
+                      {{ $campaign->cta_text }} &rarr;
+                    </a>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+          @endif
+        </table>
+        @else
+        <!-- CARD 1: Header Brand Bar + Full-Width Hero Banner + Copy + CTA -->
+        <table role="presentation" class="email-container" width="600" style="width: 100%; max-width: 600px; background-color: #ffffff; border-radius: 14px; overflow: hidden; border: 1px solid #e2e8f0;" cellspacing="0" cellpadding="0">
+
+          <!-- Brand Header Bar -->
+          <tr>
+            <td class="email-header" style="background-color: {{ $headerColor }}; padding: 18px 26px;">
               <table role="presentation" width="100%" border="0" cellspacing="0" cellpadding="0">
                 <tr>
-                  <td>
-                    <div style="margin-bottom: 10px;">
-                      @php
-                        $categoryLabels = [
-                          'promo' => '🏷️ Penawaran Spesial & Promo Diskon',
-                          'event' => '🎪 Undangan Acara & Kegiatan Kencana',
-                          'product' => '🚀 Info Produk Baru & Katalog',
-                          'announcement' => '📢 Pengumuman Resmi Kencana',
-                        ];
-                        $badgeLabel = $categoryLabels[$campaign->category] ?? (trim((string) $campaign->category) !== '' ? trim((string) $campaign->category) : 'KENCANA NEWSLETTER');
-                      @endphp
-                      <span style="display: inline-block; background-color: rgba(255, 255, 255, 0.2); backdrop-filter: blur(4px); color: #ffffff; font-size: 10.5px; font-weight: 800; letter-spacing: 0.8px; text-transform: uppercase; padding: 5px 12px; border-radius: 9999px; border: 1px solid rgba(255, 255, 255, 0.25);">
-                        {{ $badgeLabel }}
-                      </span>
-                    </div>
-
-                    <h1 style="color: #ffffff; margin: 0; font-size: 22px; font-weight: 800; letter-spacing: -0.3px; line-height: 1.3;">
-                      {{ $campaign->title }}
-                    </h1>
-                    
-                    <p style="color: #fee2e2; margin: 8px 0 0 0; font-size: 12px; font-weight: 500;">
-                      KENCANA Baja Ringan &bull; Tidak Tipu-Tipu
-                    </p>
+                  <td align="left" valign="middle">
+                    @if($logoSrc)
+                      <img src="{{ $logoSrc }}" alt="KENCANA Baja Ringan" height="30" style="display: block; height: 30px; width: auto; border: 0;" />
+                    @else
+                      <span style="color: #ffffff; font-size: 18px; font-weight: 800; letter-spacing: 0.5px;">KENCANA</span>
+                    @endif
+                  </td>
+                  <td align="right" valign="middle">
+                    <span style="display: inline-block; background-color: rgba(255, 255, 255, 0.18); color: #ffffff; font-size: 10px; font-weight: 700; letter-spacing: 0.7px; text-transform: uppercase; padding: 4px 10px; border-radius: 9999px;">
+                      {{ $badgeLabel }}
+                    </span>
                   </td>
                 </tr>
               </table>
             </td>
           </tr>
 
-          <!-- Main Content Body -->
+          <!-- Full-Width Hero Banner -->
+          @if($heroImageSrc)
           <tr>
-            <td class="email-body" style="padding: 34px 28px; font-size: 14.5px; color: #1e293b; line-height: 1.75;">
-              @php
-                $renderedBody = str_replace('{email}', e($recipientEmail), $campaign->body);
-                $renderedBody = str_replace('{unsubscribe_url}', e($unsubscribeUrl), $renderedBody);
+            <td style="padding: 0; line-height: 0; font-size: 0; background-color: #f8fafc;">
+              <img src="{{ $heroImageSrc }}" alt="{{ $campaign->title }}" width="600" style="display: block; width: 100%; max-width: 600px; height: auto; border: 0;" />
+            </td>
+          </tr>
+          @endif
 
-                if (isset($message) && strip_tags($renderedBody) !== $renderedBody) {
-                  $uploadsRoot = realpath(public_path('uploads'));
-                  $embeddedImages = [];
-                  $renderedBody = preg_replace_callback(
-                    '/(<img\b[^>]*?\bsrc=["\'])([^"\']+)(["\'][^>]*>)/i',
-                    function ($matches) use ($message, $uploadsRoot, &$embeddedImages) {
-                      $src = html_entity_decode($matches[2], ENT_QUOTES, 'UTF-8');
-                      $path = parse_url($src, PHP_URL_PATH);
-                      if ($path && $uploadsRoot) {
-                        $relativePath = ltrim($path, '/');
-                        if (str_starts_with($relativePath, 'uploads/')) {
-                          $realLocalPath = realpath(public_path($relativePath));
-                          if ($realLocalPath && str_starts_with($realLocalPath, $uploadsRoot) && is_file($realLocalPath)) {
-                            if (!isset($embeddedImages[$realLocalPath])) {
-                              // Pakai nama file asli (dengan ekstensi) agar lampiran tidak tampil sebagai nama acak.
-                               $baseName = basename($realLocalPath);
-                               $ext = pathinfo($baseName, PATHINFO_EXTENSION);
-                               $usedNames = array_map(fn ($cid) => substr($cid, 4), $embeddedImages);
-                               $embedName = $baseName;
-                               $counter = 2;
-                               while (in_array($embedName, $usedNames, true)) {
-                                 $embedName = pathinfo($baseName, PATHINFO_FILENAME) . '-' . $counter++ . ($ext ? '.' . $ext : '');
-                               }
-                               $embeddedImages[$realLocalPath] = $message->embedData(file_get_contents($realLocalPath), $embedName, mime_content_type($realLocalPath) ?: null);
-                            }
-                            return $matches[1] . e($embeddedImages[$realLocalPath]) . $matches[3];
-                          }
-                        }
-                      }
-                      return $matches[0];
-                    },
-                    $renderedBody
-                  );
-                }
-              @endphp
+          <!-- Main Headline + Body + CTA -->
+          <tr>
+            <td class="email-body" style="padding: 28px 28px 30px 28px; font-size: 14.5px; color: #334155; line-height: 1.7;">
+              <h1 style="margin: 0 0 14px 0; font-size: 22px; font-weight: 800; color: {{ $headerColor }}; line-height: 1.3; letter-spacing: -0.2px;">
+                {{ $campaign->title }}
+              </h1>
 
               @if(strip_tags($renderedBody) !== $renderedBody)
-                {!! $renderedBody !!}
+                <div>{!! $renderedBody !!}</div>
               @else
-                <div style="font-size: 14.5px; line-height: 1.75; color: #334155;">
+                <div style="font-size: 14.5px; line-height: 1.7; color: #334155;">
                   {!! nl2br(e($renderedBody)) !!}
                 </div>
               @endif
 
               @if(!empty($campaign->cta_text) && !empty($campaign->cta_url))
-              <!-- Call to Action Button -->
-              <div style="margin: 28px 0 16px 0; text-align: center;">
-                <table role="presentation" border="0" cellspacing="0" cellpadding="0" style="margin: 0 auto;">
+              <div style="margin: 22px 0 4px 0;">
+                <table role="presentation" border="0" cellspacing="0" cellpadding="0">
                   <tr>
-                    <td align="center" style="border-radius: 10px; background-color: #dc2626;">
-                      <a href="{{ $campaign->cta_url }}" target="_blank" rel="noopener noreferrer" class="btn-cta" style="display: inline-block; background-color: #dc2626; color: #ffffff !important; font-weight: 700; font-size: 14px; padding: 13px 30px; border-radius: 10px; text-decoration: none !important; box-shadow: 0 4px 12px rgba(220, 38, 38, 0.28);">
+                    <td align="center" style="border-radius: 8px; background-color: {{ $headerColor }};">
+                      <a href="{{ $campaign->cta_url }}" target="_blank" rel="noopener noreferrer" class="btn-cta" style="display: inline-block; background-color: {{ $headerColor }}; color: #ffffff !important; font-weight: 700; font-size: 13.5px; padding: 12px 26px; border-radius: 8px; text-decoration: none !important; letter-spacing: 0.3px;">
                         {{ $campaign->cta_text }} &rarr;
                       </a>
                     </td>
@@ -165,11 +257,56 @@
               @endif
             </td>
           </tr>
+        </table>
 
-          <!-- Footer -->
+        @if($promoCount > 0)
+        <!-- Spacer -->
+        <table role="presentation" width="600" style="width: 100%; max-width: 600px;" cellspacing="0" cellpadding="0">
+          <tr><td style="height: 14px; font-size: 14px; line-height: 14px;">&nbsp;</td></tr>
+        </table>
+
+        <!-- CARD 2: Multi-Column Promo / Product Cards -->
+        <table role="presentation" class="email-container" width="600" style="width: 100%; max-width: 600px; background-color: #ffffff; border-radius: 14px; overflow: hidden; border: 1px solid #e2e8f0;" cellspacing="0" cellpadding="0">
           <tr>
-            <td class="email-footer" style="background-color: #f8fafc; padding: 26px 28px; text-align: center; border-top: 1px solid #e2e8f0;">
-              <p style="margin: 0 0 6px 0; font-size: 12px; color: #475569; font-weight: 700;">
+            <td style="padding: 24px 22px 22px 22px;">
+              <h2 style="margin: 0 0 16px 6px; font-size: 17px; font-weight: 800; color: #0f172a; line-height: 1.3;">
+                {{ $campaign->promo_section_title ?: 'Pilihan Terbaik untuk Proyek Anda' }}
+              </h2>
+
+              <table role="presentation" width="100%" border="0" cellspacing="0" cellpadding="0">
+                <tr>
+                  @foreach($promoCards as $card)
+                  <td class="promo-col" width="{{ $promoColWidth }}" valign="top" style="padding: 0 6px;">
+                    <a href="{{ $card['url'] }}" target="_blank" rel="noopener noreferrer" style="display: block; text-decoration: none; color: #0f172a; border: 1px solid #e2e8f0; border-radius: 10px; overflow: hidden; background-color: #ffffff;">
+                      @if($card['image'])
+                        <img src="{{ $card['image'] }}" alt="{{ $card['title'] ?: 'Promo Kencana' }}" style="display: block; width: 100%; height: auto; border: 0;" />
+                      @endif
+                      @if($card['title'] !== '')
+                        <div style="padding: 10px 10px 12px 10px; font-size: 12.5px; font-weight: 700; color: #0f172a; line-height: 1.35;">
+                          {{ $card['title'] }}
+                        </div>
+                      @endif
+                    </a>
+                  </td>
+                  @endforeach
+                </tr>
+              </table>
+            </td>
+          </tr>
+        </table>
+        @endif
+        @endif
+
+        <!-- Spacer -->
+        <table role="presentation" width="600" style="width: 100%; max-width: 600px;" cellspacing="0" cellpadding="0">
+          <tr><td style="height: 14px; font-size: 14px; line-height: 14px;">&nbsp;</td></tr>
+        </table>
+
+        <!-- FOOTER CARD -->
+        <table role="presentation" class="email-container" width="600" style="width: 100%; max-width: 600px; background-color: #f8fafc; border-radius: 14px; overflow: hidden; border: 1px solid #e2e8f0;" cellspacing="0" cellpadding="0">
+          <tr>
+            <td class="email-footer" style="padding: 22px 24px; text-align: center;">
+              <p style="margin: 0 0 4px 0; font-size: 12px; color: #475569; font-weight: 700;">
                 KENCANA Baja Ringan &bull; Tidak Tipu-Tipu
               </p>
               <p style="margin: 0 0 12px 0; font-size: 11px; color: #94a3b8; line-height: 1.5;">
@@ -178,18 +315,18 @@
                 </a>
               </p>
 
-              <div style="margin-bottom: 14px; font-size: 11px;">
-                <a href="https://kencanaindonesia.co.id" target="_blank" style="color: #dc2626; text-decoration: none; font-weight: 600; margin: 0 8px;">Website Resmi</a>
+              <div style="margin-bottom: 12px; font-size: 11px;">
+                <a href="https://kencanaindonesia.co.id" target="_blank" style="color: {{ $headerColor }}; text-decoration: none; font-weight: 600; margin: 0 8px;">Website Resmi</a>
                 <span style="color: #cbd5e1;">&bull;</span>
-                <a href="https://kencanaindonesia.co.id/produk" target="_blank" style="color: #dc2626; text-decoration: none; font-weight: 600; margin: 0 8px;">Katalog Produk</a>
+                <a href="https://kencanaindonesia.co.id/produk" target="_blank" style="color: {{ $headerColor }}; text-decoration: none; font-weight: 600; margin: 0 8px;">Katalog Produk</a>
                 <span style="color: #cbd5e1;">&bull;</span>
-                <a href="https://kencanaindonesia.co.id/kalkulator-kencana" target="_blank" style="color: #dc2626; text-decoration: none; font-weight: 600; margin: 0 8px;">Kalkulator Baja</a>
+                <a href="https://kencanaindonesia.co.id/kalkulator-kencana" target="_blank" style="color: {{ $headerColor }}; text-decoration: none; font-weight: 600; margin: 0 8px;">Kalkulator Baja</a>
               </div>
 
-              <div style="background-color: #f1f5f9; border-radius: 8px; padding: 10px 14px; margin-top: 12px; font-size: 11px; color: #64748b; line-height: 1.5;">
-                Anda menerima email ini karena alamat <strong>{{ $recipientEmail }}</strong> terdaftar dalam program newsletter / promo resmi Kencana.<br>
-                Jika Anda tidak ingin menerima informasi promo ini lagi, silakan 
-                <a href="{{ $unsubscribeUrl }}" target="_blank" style="color: #dc2626; text-decoration: underline; font-weight: 600;">Berhenti Berlangganan (Unsubscribe)</a>.
+              <div style="background-color: #f1f5f9; border-radius: 8px; padding: 10px 14px; font-size: 11px; color: #64748b; line-height: 1.5;">
+                Anda menerima email ini karena alamat <strong>{{ $recipientEmail }}</strong> terdaftar dalam program newsletter resmi Kencana.<br>
+                Jika tidak ingin menerima info promo lagi, silakan
+                <a href="{{ $unsubscribeUrl }}" target="_blank" style="color: {{ $headerColor }}; text-decoration: underline; font-weight: 600;">Berhenti Berlangganan (Unsubscribe)</a>.
               </div>
 
               <p style="margin: 12px 0 0 0; font-size: 10px; color: #94a3b8;">
@@ -198,9 +335,10 @@
             </td>
           </tr>
         </table>
+
       </td>
     </tr>
   </table>
 </body>
 </html>
-
+@endif

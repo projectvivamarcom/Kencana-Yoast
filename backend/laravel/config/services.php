@@ -35,4 +35,8 @@ return [
         ],
     ],
 
+    'figma' => [
+        'token' => env('FIGMA_ACCESS_TOKEN'),
+    ],
+
 ];

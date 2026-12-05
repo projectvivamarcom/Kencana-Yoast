@@ -11,14 +11,48 @@ export interface CampaignLog {
   created_at: string
 }
 
+export interface PromoCardItem {
+  image: string
+  title: string
+  url: string
+}
+
+export interface EmailImageBlock {
+  image?: string
+  url?: string | null
+  alt?: string | null
+  detected_text?: string | null
+  columns?: {
+    image: string
+    url?: string | null
+    alt?: string | null
+    detected_text?: string | null
+    width_pct?: number | null
+  }[]
+}
+
+export interface FigmaImportResult {
+  frame_name: string
+  blocks: EmailImageBlock[]
+  exported_count: number
+  notice?: string | null
+}
+
 export interface SubscriberCampaign {
   id: number
   title: string
   category: 'promo' | 'event' | 'product' | 'announcement' | (string & {})
+  design_mode?: 'visual' | 'image_blocks' | 'custom_html'
+  header_color?: string
   preview_text?: string
+  hero_image?: string
   body: string
+  custom_html?: string
   cta_text?: string
   cta_url?: string
+  promo_section_title?: string
+  promo_cards?: PromoCardItem[]
+  image_blocks?: EmailImageBlock[]
   sender_name: string
   sender_email: string
   target_type: 'all_active' | 'selected'
@@ -65,10 +99,17 @@ export interface CampaignsResponse {
 export interface CreateCampaignPayload {
   title: string
   category?: 'promo' | 'event' | 'product' | 'announcement' | (string & {})
+  design_mode?: 'visual' | 'image_blocks' | 'custom_html'
+  header_color?: string
   preview_text?: string
-  body: string
+  hero_image?: string
+  body?: string
+  custom_html?: string
   cta_text?: string
   cta_url?: string
+  promo_section_title?: string
+  promo_cards?: PromoCardItem[]
+  image_blocks?: EmailImageBlock[]
   sender_name?: string
   sender_email?: string
   target_type?: 'all_active' | 'selected'
@@ -80,11 +121,18 @@ export interface CreateCampaignPayload {
 export interface TestEmailPayload {
   test_email: string
   title: string
-  body: string
+  body?: string
+  custom_html?: string
+  design_mode?: 'visual' | 'image_blocks' | 'custom_html'
+  header_color?: string
   category?: string
   preview_text?: string
+  hero_image?: string
   cta_text?: string
   cta_url?: string
+  promo_section_title?: string
+  promo_cards?: PromoCardItem[]
+  image_blocks?: EmailImageBlock[]
   sender_name?: string
   sender_email?: string
 }
@@ -141,6 +189,15 @@ export const subscriberCampaignService = {
       headers: { 'Content-Type': 'multipart/form-data' },
       timeout: 30000
     })
+    return res.data
+  },
+
+  async importFigma(figmaUrl: string, singleImage = false): Promise<{ status: string; data: FigmaImportResult; message: string }> {
+    const res = await laravelClient.post(
+      '/admin/subscribers/campaigns/import-figma',
+      { figma_url: figmaUrl, single_image: singleImage },
+      { timeout: 120000 }
+    )
     return res.data
   }
 }

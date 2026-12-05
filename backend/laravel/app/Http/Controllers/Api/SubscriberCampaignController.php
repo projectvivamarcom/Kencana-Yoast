@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Api;
 use App\Http\Controllers\Controller;
 use App\Models\Subscriber;
 use App\Models\SubscriberCampaign;
+use App\Services\FigmaNewsletterImportService;
 use App\Services\SubscriberCampaignService;
 use Carbon\Carbon;
 use Illuminate\Http\JsonResponse;
@@ -54,6 +55,7 @@ class SubscriberCampaignController extends Controller
             $query->where(function ($q) use ($search) {
                 $q->where('title', 'like', "%{$search}%")
                   ->orWhere('body', 'like', "%{$search}%")
+                  ->orWhere('custom_html', 'like', "%{$search}%")
                   ->orWhere('preview_text', 'like', "%{$search}%");
             });
         }
@@ -90,25 +92,15 @@ class SubscriberCampaignController extends Controller
      */
     public function store(Request $request): JsonResponse
     {
-        $validator = Validator::make($request->all(), [
-            'title' => ['required', 'string', 'max:255'],
-            'body' => ['required', 'string'],
-            'category' => ['nullable', 'string', 'max:50'], // preset (promo/event/product/announcement) atau teks kustom
-            'preview_text' => ['nullable', 'string', 'max:255'],
-            'cta_text' => ['nullable', 'string', 'max:100'],
-            'cta_url' => ['nullable', 'url', 'max:500'],
-            'sender_name' => ['nullable', 'string', 'max:100'],
-            'sender_email' => ['nullable', 'email', 'max:100'],
+        $rules = array_merge($this->campaignContentRules(), [
             'target_type' => ['nullable', 'string', 'in:all_active,selected'],
             'target_ids' => ['nullable', 'array'],
             'target_ids.*' => ['integer', 'exists:subscribers,id'],
             'send_immediately' => ['nullable', 'boolean'],
             'scheduled_at' => ['nullable', 'date'],
-        ], [
-            'title.required' => 'Subjek email wajib diisi.',
-            'body.required' => 'Konten email wajib diisi.',
-            'cta_url.url' => 'Format URL Tombol Aksi (CTA) tidak valid.',
         ]);
+
+        $validator = Validator::make($request->all(), $rules, $this->campaignValidationMessages());
 
         if ($validator->fails()) {
             return response()->json([
@@ -145,22 +137,17 @@ class SubscriberCampaignController extends Controller
             $recipientCount = Subscriber::where('status', 'subscribed')->count();
         }
 
-        $campaign = SubscriberCampaign::create([
-            'title' => trim($request->input('title')),
-            'category' => trim((string) $request->input('category')) ?: 'promo',
-            'preview_text' => $request->input('preview_text'),
-            'body' => $request->input('body'),
-            'cta_text' => $request->input('cta_text'),
-            'cta_url' => $request->input('cta_url'),
-            'sender_name' => $request->input('sender_name') ?: 'KENCANA Baja Ringan',
-            'sender_email' => $request->input('sender_email') ?: 'promo@kencanaindonesia.co.id',
-            'target_type' => $targetType,
-            'target_ids' => $targetIds,
-            'total_recipients' => $recipientCount,
-            'status' => 'scheduled',
-            'scheduled_at' => $scheduledAt,
-            'created_by_user_id' => $request->user()?->id,
-        ]);
+        $campaign = SubscriberCampaign::create(array_merge(
+            $this->extractCampaignContentAttributes($request),
+            [
+                'target_type' => $targetType,
+                'target_ids' => $targetIds,
+                'total_recipients' => $recipientCount,
+                'status' => 'scheduled',
+                'scheduled_at' => $scheduledAt,
+                'created_by_user_id' => $request->user()?->id,
+            ]
+        ));
 
         // If send immediately, execute right away
         if ($sendImmediately) {
@@ -271,17 +258,11 @@ class SubscriberCampaignController extends Controller
      */
     public function sendTest(Request $request): JsonResponse
     {
-        $validator = Validator::make($request->all(), [
+        $rules = array_merge($this->campaignContentRules(), [
             'test_email' => ['required', 'email:rfc,filter'],
-            'title' => ['required', 'string', 'max:255'],
-            'body' => ['required', 'string'],
-            'category' => ['nullable', 'string', 'max:50'], // preset (promo/event/product/announcement) atau teks kustom
-            'preview_text' => ['nullable', 'string', 'max:255'],
-            'cta_text' => ['nullable', 'string', 'max:100'],
-            'cta_url' => ['nullable', 'url', 'max:500'],
-            'sender_name' => ['nullable', 'string', 'max:100'],
-            'sender_email' => ['nullable', 'email', 'max:100'],
         ]);
+
+        $validator = Validator::make($request->all(), $rules, $this->campaignValidationMessages());
 
         if ($validator->fails()) {
             return response()->json([
@@ -292,16 +273,9 @@ class SubscriberCampaignController extends Controller
         }
 
         try {
-            $campaign = new SubscriberCampaign([
-                'title' => '[UJI COBA] ' . trim($request->input('title')),
-                'category' => trim((string) $request->input('category')) ?: 'promo',
-                'preview_text' => $request->input('preview_text'),
-                'body' => $request->input('body'),
-                'cta_text' => $request->input('cta_text'),
-                'cta_url' => $request->input('cta_url'),
-                'sender_name' => $request->input('sender_name') ?: 'KENCANA Baja Ringan',
-                'sender_email' => $request->input('sender_email') ?: 'promo@kencanaindonesia.co.id',
-            ]);
+            $attributes = $this->extractCampaignContentAttributes($request);
+            $attributes['title'] = '[UJI COBA] ' . $attributes['title'];
+            $campaign = new SubscriberCampaign($attributes);
 
             $this->campaignService->sendTestEmail($campaign, $request->input('test_email'));
 
@@ -315,6 +289,158 @@ class SubscriberCampaignController extends Controller
                 'message' => 'Gagal mengirim email uji coba: ' . $e->getMessage()
             ], 500);
         }
+    }
+
+    /**
+     * Shared validation rules for campaign design and content fields.
+     */
+    private function campaignContentRules(): array
+    {
+        return [
+            'title' => ['required', 'string', 'max:255'],
+            'category' => ['nullable', 'string', 'max:50'],
+            'design_mode' => ['nullable', 'string', 'in:visual,image_blocks,custom_html'],
+            'header_color' => ['nullable', 'string', 'regex:/^#[0-9A-Fa-f]{6}$/'],
+            'preview_text' => ['nullable', 'string', 'max:255'],
+            'hero_image' => ['nullable', 'string', 'max:500'],
+            'body' => ['required_unless:design_mode,custom_html,image_blocks', 'nullable', 'string'],
+            'custom_html' => ['required_if:design_mode,custom_html', 'nullable', 'string'],
+            'cta_text' => ['nullable', 'string', 'max:100'],
+            'cta_url' => ['nullable', 'url', 'max:500'],
+            'promo_section_title' => ['nullable', 'string', 'max:150'],
+            'promo_cards' => ['nullable', 'array', 'max:3'],
+            'promo_cards.*.image' => ['nullable', 'string', 'max:500'],
+            'promo_cards.*.title' => ['nullable', 'string', 'max:100'],
+            'promo_cards.*.url' => ['nullable', 'url', 'max:500'],
+            'image_blocks' => ['required_if:design_mode,image_blocks', 'nullable', 'array', 'max:12'],
+            'image_blocks.*.image' => ['required_without:image_blocks.*.columns', 'nullable', 'string', 'max:500'],
+            'image_blocks.*.url' => ['nullable', 'url', 'max:500'],
+            'image_blocks.*.alt' => ['nullable', 'string', 'max:150'],
+            'image_blocks.*.columns' => ['nullable', 'array', 'max:5'],
+            'image_blocks.*.columns.*.image' => ['required_with:image_blocks.*.columns.*', 'string', 'max:500'],
+            'image_blocks.*.columns.*.url' => ['nullable', 'url', 'max:500'],
+            'image_blocks.*.columns.*.alt' => ['nullable', 'string', 'max:150'],
+            'image_blocks.*.columns.*.width_pct' => ['nullable', 'numeric', 'min:5', 'max:100'],
+            'sender_name' => ['nullable', 'string', 'max:100'],
+            'sender_email' => ['nullable', 'email', 'max:100'],
+        ];
+    }
+
+    private function campaignValidationMessages(): array
+    {
+        return [
+            'title.required' => 'Subjek email wajib diisi.',
+            'body.required_unless' => 'Konten email wajib diisi.',
+            'custom_html.required_if' => 'Kode HTML email wajib diisi pada mode Custom HTML.',
+            'cta_url.url' => 'Format URL Tombol Aksi (CTA) tidak valid.',
+            'header_color.regex' => 'Warna header harus menggunakan format hex, contoh #C8102E.',
+            'promo_cards.max' => 'Maksimal 3 kartu promo yang dapat ditampilkan.',
+            'promo_cards.*.url.url' => 'Format URL pada kartu promo tidak valid.',
+            'image_blocks.required_if' => 'Tambahkan minimal 1 potongan gambar pada mode Blok Gambar.',
+            'image_blocks.max' => 'Maksimal 12 baris blok gambar yang dapat disusun.',
+            'image_blocks.*.image.required_without' => 'Setiap blok gambar wajib memiliki file atau URL gambar.',
+            'image_blocks.*.url.url' => 'Format URL tujuan pada blok gambar tidak valid.',
+            'image_blocks.*.columns.max' => 'Maksimal 5 kolom gambar dalam 1 baris.',
+            'image_blocks.*.columns.*.image.required_with' => 'Setiap kolom gambar wajib memiliki file atau URL gambar.',
+            'image_blocks.*.columns.*.url.url' => 'Format URL tujuan pada kolom gambar tidak valid.',
+        ];
+    }
+
+    private function extractCampaignContentAttributes(Request $request): array
+    {
+        $rawMode = (string) $request->input('design_mode', 'visual');
+        $designMode = in_array($rawMode, ['visual', 'image_blocks', 'custom_html'], true) ? $rawMode : 'visual';
+        $headerColor = (string) $request->input('header_color', '#C8102E');
+        if (!preg_match('/^#[0-9A-Fa-f]{6}$/', $headerColor)) {
+            $headerColor = '#C8102E';
+        }
+
+        $promoCards = [];
+        foreach ((array) $request->input('promo_cards', []) as $card) {
+            if (!is_array($card)) {
+                continue;
+            }
+            $cardTitle = trim((string) ($card['title'] ?? ''));
+            $cardImage = trim((string) ($card['image'] ?? ''));
+            $cardUrl = trim((string) ($card['url'] ?? ''));
+            if ($cardTitle === '' && $cardImage === '') {
+                continue;
+            }
+            $promoCards[] = [
+                'image' => $cardImage,
+                'title' => $cardTitle,
+                'url' => $cardUrl ?: 'https://kencanaindonesia.co.id/produk',
+            ];
+            if (count($promoCards) >= 3) {
+                break;
+            }
+        }
+
+        $imageBlocks = [];
+        foreach ((array) $request->input('image_blocks', []) as $block) {
+            if (!is_array($block)) {
+                continue;
+            }
+
+            if (!empty($block['columns']) && is_array($block['columns'])) {
+                $cols = [];
+                foreach ($block['columns'] as $col) {
+                    if (!is_array($col)) {
+                        continue;
+                    }
+                    $colImg = trim((string) ($col['image'] ?? ''));
+                    if ($colImg === '') {
+                        continue;
+                    }
+                    $cols[] = [
+                        'image' => $colImg,
+                        'url' => trim((string) ($col['url'] ?? '')) ?: null,
+                        'alt' => trim((string) ($col['alt'] ?? '')) ?: null,
+                        'width_pct' => isset($col['width_pct']) ? (float) $col['width_pct'] : null,
+                    ];
+                    if (count($cols) >= 5) {
+                        break;
+                    }
+                }
+                if (count($cols) === 1) {
+                    $imageBlocks[] = $cols[0];
+                } elseif (count($cols) > 1) {
+                    $imageBlocks[] = ['columns' => $cols];
+                }
+            } else {
+                $blockImage = trim((string) ($block['image'] ?? ''));
+                if ($blockImage === '') {
+                    continue;
+                }
+                $imageBlocks[] = [
+                    'image' => $blockImage,
+                    'url' => trim((string) ($block['url'] ?? '')) ?: null,
+                    'alt' => trim((string) ($block['alt'] ?? '')) ?: null,
+                ];
+            }
+
+            if (count($imageBlocks) >= 12) {
+                break;
+            }
+        }
+
+        return [
+            'title' => trim((string) $request->input('title')),
+            'category' => trim((string) $request->input('category')) ?: 'promo',
+            'design_mode' => $designMode,
+            'header_color' => strtoupper($headerColor),
+            'preview_text' => $request->input('preview_text'),
+            'hero_image' => trim((string) $request->input('hero_image')) ?: null,
+            'body' => $designMode === 'visual' ? (string) ($request->input('body') ?? '') : '',
+            'custom_html' => $designMode === 'custom_html' ? (string) $request->input('custom_html') : null,
+            'cta_text' => $request->input('cta_text'),
+            'cta_url' => $request->input('cta_url'),
+            'promo_section_title' => trim((string) $request->input('promo_section_title')) ?: null,
+            'promo_cards' => $designMode === 'visual' && count($promoCards) > 0 ? $promoCards : null,
+            'image_blocks' => $designMode === 'image_blocks' && count($imageBlocks) > 0 ? $imageBlocks : null,
+            'sender_name' => $request->input('sender_name') ?: 'KENCANA Baja Ringan',
+            'sender_email' => $request->input('sender_email') ?: 'promo@kencanaindonesia.co.id',
+        ];
     }
 
     /**
@@ -363,6 +489,50 @@ class SubscriberCampaignController extends Controller
             'relative_url' => $relativeUrl,
             'message' => 'Gambar berhasil diunggah.',
         ]);
+    }
+
+    /**
+     * Import newsletter image blocks and auto-detected links from a Figma Frame URL
+     */
+    public function importFigma(Request $request, FigmaNewsletterImportService $figmaService): JsonResponse
+    {
+        $validator = Validator::make($request->all(), [
+            'figma_url' => ['required', 'url', 'max:1000'],
+            'single_image' => ['nullable', 'boolean'],
+        ], [
+            'figma_url.required' => 'Masukkan link Frame Figma terlebih dahulu.',
+            'figma_url.url' => 'Format link Figma tidak valid.',
+        ]);
+
+        if ($validator->fails()) {
+            return response()->json([
+                'status' => 'error',
+                'message' => $validator->errors()->first(),
+                'errors' => $validator->errors(),
+            ], 422);
+        }
+
+        try {
+            if (function_exists('set_time_limit')) {
+                @set_time_limit(120);
+            }
+            $singleImage = filter_var($request->input('single_image', false), FILTER_VALIDATE_BOOLEAN);
+            $result = $figmaService->importFromUrl((string) $request->input('figma_url'), $singleImage);
+
+            $baseMsg = "Berhasil mengimpor {$result['exported_count']} gambar dari Figma ({$result['frame_name']}).";
+            $message = !empty($result['notice']) ? $baseMsg . ' ' . $result['notice'] : $baseMsg;
+
+            return response()->json([
+                'status' => 'success',
+                'data' => $result,
+                'message' => $message,
+            ]);
+        } catch (Throwable $e) {
+            return response()->json([
+                'status' => 'error',
+                'message' => $e->getMessage(),
+            ], 422);
+        }
     }
 
     /**

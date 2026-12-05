@@ -97,6 +97,7 @@ const campaignsLastPage = ref(1)
 // Modals for Campaigns
 const isBroadcastModalOpen = ref(false)
 const broadcastSelectedSubscribers = ref<SubscriberItem[]>([])
+const campaignToDuplicate = ref<SubscriberCampaign | null>(null)
 
 const isDetailModalOpen = ref(false)
 const detailCampaignId = ref<number | null>(null)
@@ -342,7 +343,14 @@ const exportSubscribers = async () => {
 // 6. Campaign Actions
 // ==========================================
 const openBroadcastModal = (targetSubs?: SubscriberItem[]) => {
+  campaignToDuplicate.value = null
   broadcastSelectedSubscribers.value = targetSubs || []
+  isBroadcastModalOpen.value = true
+}
+
+const duplicateCampaign = (camp: SubscriberCampaign) => {
+  campaignToDuplicate.value = camp
+  broadcastSelectedSubscribers.value = []
   isBroadcastModalOpen.value = true
 }
 
@@ -1125,6 +1133,15 @@ onUnmounted(() => {
                       <Eye class="w-3.5 h-3.5" />
                     </button>
 
+                    <!-- Duplicate -->
+                    <button
+                      @click="duplicateCampaign(camp)"
+                      class="p-1.5 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 transition cursor-pointer"
+                      title="Duplikat kampanye"
+                    >
+                      <Copy class="w-3.5 h-3.5" />
+                    </button>
+
                     <!-- Delete -->
                     <button
                       @click="openDeleteCampaignModal(camp)"
@@ -1183,7 +1200,8 @@ onUnmounted(() => {
       :isOpen="isBroadcastModalOpen"
       :totalActiveSubscribers="stats.subscribed"
       :selectedSubscribers="broadcastSelectedSubscribers"
-      @close="isBroadcastModalOpen = false; broadcastSelectedSubscribers = []"
+      :initialCampaign="campaignToDuplicate"
+      @close="isBroadcastModalOpen = false; broadcastSelectedSubscribers = []; campaignToDuplicate = null"
       @created="onCampaignCreated"
     />
 
@@ -1193,6 +1211,7 @@ onUnmounted(() => {
       :campaignId="detailCampaignId"
       @close="isDetailModalOpen = false; detailCampaignId = null"
       @updated="fetchCampaigns"
+      @duplicate="duplicateCampaign"
     />
 
     <!-- 3. Single Confirm Delete Subscriber Modal -->

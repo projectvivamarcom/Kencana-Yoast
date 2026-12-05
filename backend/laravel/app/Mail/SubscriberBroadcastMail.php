@@ -52,5 +52,133 @@ class SubscriberBroadcastMail extends Mailable
             ]
         );
     }
-}
 
+    /**
+     * Resolve an image URL/path, embedding local public uploads/images as CID attachments when sending mail.
+     */
+    public static function resolveImageSrc(?string $src, mixed $message, array &$embeddedImages): ?string
+    {
+        $src = trim((string) $src);
+        if ($src === '') {
+            return null;
+        }
+
+        $decodedSrc = html_entity_decode($src, ENT_QUOTES, 'UTF-8');
+        $parsed = parse_url($decodedSrc);
+        $path = $parsed['path'] ?? null;
+        $host = strtolower((string) ($parsed['host'] ?? ''));
+
+        $appHost = strtolower((string) parse_url((string) config('app.url'), PHP_URL_HOST));
+        $isLocalSource = $host === '' || in_array($host, array_filter(['localhost', '127.0.0.1', $appHost]), true);
+
+        if ($path && $isLocalSource) {
+            $relativePath = ltrim($path, '/');
+            $allowedRoots = array_filter([
+                'uploads/' => realpath(public_path('uploads')),
+                'images/' => realpath(public_path('images')),
+            ]);
+
+            foreach ($allowedRoots as $prefix => $rootPath) {
+                if (str_starts_with($relativePath, $prefix) && $rootPath) {
+                    $realLocalPath = realpath(public_path($relativePath));
+                    if ($realLocalPath && str_starts_with($realLocalPath, $rootPath) && is_file($realLocalPath)) {
+                        if ($message) {
+                            return self::embedLocalFile($realLocalPath, $message, $embeddedImages);
+                        }
+                        return url('/' . $relativePath);
+                    }
+                }
+            }
+        }
+
+        if (str_starts_with($decodedSrc, '/')) {
+            return url($decodedSrc);
+        }
+
+        return $decodedSrc;
+    }
+
+    /**
+     * Embed all local upload/image <img> sources inside an HTML snippet.
+     */
+    public static function embedHtmlImages(string $html, mixed $message, array &$embeddedImages): string
+    {
+        if (!$message || $html === '') {
+            return $html;
+        }
+
+        return (string) preg_replace_callback(
+            '/(<img\b[^>]*?\bsrc=["\'])([^"\']+)(["\'][^>]*>)/i',
+            function ($matches) use ($message, &$embeddedImages) {
+                $resolved = self::resolveImageSrc($matches[2], $message, $embeddedImages);
+                if ($resolved !== null && $resolved !== '') {
+                    return $matches[1] . e($resolved) . $matches[3];
+                }
+                return $matches[0];
+            },
+            $html
+        );
+    }
+
+    /**
+     * Prepare a full custom HTML document with variable substitution, embedded images, and unsubscribe footer fallback.
+     */
+    public static function prepareCustomHtml(
+        string $html,
+        string $recipientEmail,
+        string $unsubscribeUrl,
+        mixed $message,
+        array &$embeddedImages
+    ): string {
+        $hasUnsubscribeToken = str_contains($html, '{unsubscribe_url}');
+
+        $rendered = str_replace(
+            ['{email}', '{unsubscribe_url}'],
+            [e($recipientEmail), e($unsubscribeUrl)],
+            $html
+        );
+
+        $rendered = self::embedHtmlImages($rendered, $message, $embeddedImages);
+
+        if (!$hasUnsubscribeToken && !str_contains($rendered, $unsubscribeUrl)) {
+            $footerHtml = '<div style="background-color:#f8fafc;border-top:1px solid #e2e8f0;padding:18px 24px;text-align:center;font-family:-apple-system,BlinkMacSystemFont,\'Segoe UI\',Roboto,Arial,sans-serif;font-size:11px;color:#64748b;line-height:1.6;">'
+                . 'Email ini dikirim ke <strong>' . e($recipientEmail) . '</strong> melalui newsletter resmi PT Kencana Maju Bersama.<br>'
+                . '<a href="' . e($unsubscribeUrl) . '" target="_blank" style="color:#C8102E;text-decoration:underline;font-weight:600;">Berhenti Berlangganan (Unsubscribe)</a>'
+                . '</div>';
+
+            if (stripos($rendered, '</body>') !== false) {
+                $rendered = preg_replace('/<\/body>/i', $footerHtml . '</body>', $rendered, 1) ?? ($rendered . $footerHtml);
+            } else {
+                $rendered .= $footerHtml;
+            }
+        }
+
+        return $rendered;
+    }
+
+    /**
+     * Embed a local file once per message and return its CID URI.
+     */
+    public static function embedLocalFile(string $realLocalPath, mixed $message, array &$embeddedImages): string
+    {
+        if (!isset($embeddedImages[$realLocalPath])) {
+            $baseName = basename($realLocalPath);
+            $ext = pathinfo($baseName, PATHINFO_EXTENSION);
+            $usedNames = array_map(fn ($cid) => substr($cid, 4), $embeddedImages);
+            $embedName = $baseName;
+            $counter = 2;
+
+            while (in_array($embedName, $usedNames, true)) {
+                $embedName = pathinfo($baseName, PATHINFO_FILENAME) . '-' . $counter++ . ($ext ? '.' . $ext : '');
+            }
+
+            $embeddedImages[$realLocalPath] = $message->embedData(
+                file_get_contents($realLocalPath),
+                $embedName,
+                mime_content_type($realLocalPath) ?: null
+            );
+        }
+
+        return $embeddedImages[$realLocalPath];
+    }
+}

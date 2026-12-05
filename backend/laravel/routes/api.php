@@ -717,6 +717,7 @@ Route::prefix('v1')->group(function () {
         Route::get('/campaigns', [\App\Http\Controllers\Api\SubscriberCampaignController::class, 'index']);
         Route::post('/campaigns', [\App\Http\Controllers\Api\SubscriberCampaignController::class, 'store']);
         Route::post('/campaigns/upload-image', [\App\Http\Controllers\Api\SubscriberCampaignController::class, 'uploadImage']);
+        Route::post('/campaigns/import-figma', [\App\Http\Controllers\Api\SubscriberCampaignController::class, 'importFigma']);
         Route::post('/campaigns/test-send', [\App\Http\Controllers\Api\SubscriberCampaignController::class, 'sendTest']);
         Route::get('/campaigns/{id}', [\App\Http\Controllers\Api\SubscriberCampaignController::class, 'show']);
         Route::post('/campaigns/{id}/send-now', [\App\Http\Controllers\Api\SubscriberCampaignController::class, 'sendNow']);
