@@ -57,7 +57,7 @@ const canViewEvent = computed(() => {
 
 const canViewSocmed = computed(() => {
   if (authStore.isEventOnlyUser) return false
-  return authStore.isSuperAdmin || authStore.isAdmin || authStore.isSocialMediaAnalyst || authStore.isProductionTeam
+  return authStore.isSuperAdmin || authStore.isAdmin || authStore.isSocialMediaAnalyst || authStore.isProductionTeam || authStore.hasAnySocmedPermission
 })
 
 const unreadSocmedCount = computed(() => socmedNotifications.value.filter(n => !n.is_read).length)

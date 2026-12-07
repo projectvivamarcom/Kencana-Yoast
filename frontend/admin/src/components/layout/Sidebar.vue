@@ -135,20 +135,31 @@ function iconCls(isActive: boolean) {
     : 'w-4 h-4 text-slate-500 dark:text-slate-400 flex-shrink-0 group-hover:text-slate-800 dark:group-hover:text-slate-200'
 }
 
+const socmedHomePath = computed(() => {
+  if (authStore.isProductionTeam || authStore.isContentRequester) return '/socmed/requests'
+  if (authStore.hasPermission('socmed.analytics') || authStore.isSuperAdmin || authStore.isAdmin || authStore.isSocialMediaAnalyst) {
+    return '/socmed/overview'
+  }
+  if (authStore.hasPermission('socmed.manage')) return '/socmed/planning'
+  if (authStore.hasPermission('socmed.calendar')) return '/socmed/calendar'
+  if (authStore.hasPermission('socmed.endorsement')) return '/socmed/endorsements'
+  return '/socmed/requests'
+})
+
 const moduleOptions = computed(() => {
   const opts: Array<{ label: string; value: 'main' | 'socmed' | 'budget' | 'event' | 'nmcc'; icon: string; path: string }> = []
   if (authStore.hasPermission('dashboard.view') && !authStore.isEventOnlyUser && !authStore.isSocmedOnlyUser && !authStore.isBudgetOnlyUser) {
     opts.push({ label: 'Website & Konten', value: 'main', icon: 'pi pi-globe', path: '/dashboard' })
   }
-  if (authStore.hasPermission('socmed.view') || authStore.isSocmedOnlyUser || authStore.isSuperAdmin || authStore.isAdmin) {
+  if (authStore.hasAnySocmedPermission || authStore.isSocmedOnlyUser || authStore.isSuperAdmin || authStore.isAdmin) {
     opts.push({
       label: 'Sosial Media',
       value: 'socmed',
       icon: 'pi pi-share-alt',
-      path: authStore.isProductionTeam ? '/socmed/requests' : '/socmed/overview'
+      path: socmedHomePath.value
     })
   }
-  if (!authStore.isSocmedOnlyUser && (authStore.hasPermission('budget.view') || authStore.isBudgetOnlyUser || authStore.isSuperAdmin)) {
+  if (!authStore.isSocmedOnlyUser && (authStore.hasPermission('budget.view') || authStore.hasAnyBudgetPermission || authStore.isBudgetOnlyUser || authStore.isSuperAdmin)) {
     opts.push({ label: 'Budget Marketing', value: 'budget', icon: 'pi pi-wallet', path: '/budget/dashboard' })
   }
   if (!authStore.isSocmedOnlyUser && (authStore.hasPermission('events.view') || authStore.isEventOnlyUser || authStore.isSuperAdmin)) {
@@ -218,9 +229,9 @@ const productsOpen = ref(true)
     <nav class="p-2 overflow-y-auto flex-1 overflow-x-hidden">
 
       <!-- ══ MODULE SWITCHER ══════════════════════════════════════════════ -->
-      <!-- Show only when user has access to multiple modules and not production team or content requester -->
+      <!-- Show when user has access to multiple modules (or non-default module) and is not production team or content requester -->
       <div
-        v-if="!authStore.isProductionTeam && !authStore.isContentRequester && (authStore.hasPermission('socmed.view') || authStore.hasPermission('budget.view') || authStore.hasPermission('events.view') || authStore.isEventOnlyUser || authStore.isSocmedOnlyUser || authStore.isBudgetOnlyUser || authStore.isSuperAdmin)"
+        v-if="!authStore.isProductionTeam && !authStore.isContentRequester && (moduleOptions.length > 1 || activeModule !== 'main')"
         class="mb-3"
       >
         <template v-if="!collapsed">
@@ -272,7 +283,7 @@ const productsOpen = ref(true)
       </div>
 
       <!-- ══ SOSIAL MEDIA MENU ═════════════════════════════════════════════ -->
-      <div v-if="activeModule === 'socmed' && (authStore.hasPermission('socmed.view') || authStore.isSuperAdmin || authStore.isAdmin || authStore.isSocialMediaAnalyst || authStore.isProductionTeam || authStore.isContentRequester)">
+      <div v-if="activeModule === 'socmed' && (authStore.hasAnySocmedPermission || authStore.isSuperAdmin || authStore.isAdmin || authStore.isSocialMediaAnalyst || authStore.isProductionTeam || authStore.isContentRequester)">
         <!-- Khusus Tim Produksi: HANYA AKSES KONTEN PRODUKSI -->
         <ul v-if="authStore.isProductionTeam" class="space-y-0.5">
           <li v-if="!collapsed">
