@@ -600,6 +600,15 @@ export const router = createRouter({
 router.beforeEach(async (to, from, next) => {
   const authStore = useAuthStore()
 
+  // Sinkronkan role & permission terbaru dari server agar perubahan akses langsung aktif tanpa logout-login ulang
+  if (authStore.token && !to.meta.guestOnly) {
+    if (!authStore.hasSyncedSession || !authStore.user) {
+      await authStore.fetchCurrentUser({ force: true })
+    } else {
+      void authStore.fetchCurrentUser()
+    }
+  }
+
   // Helper for role-aware home path
   const getHomePath = () => {
     if (authStore.isNmccMarketing || authStore.isNmccOnlyUser) return '/nmcc/dashboard'

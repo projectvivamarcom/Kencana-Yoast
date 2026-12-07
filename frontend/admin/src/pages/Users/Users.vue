@@ -17,6 +17,7 @@ import Avatar from 'primevue/avatar'
 import Dialog from 'primevue/dialog'
 
 import PageHeader from '../../components/common/PageHeader.vue'
+import { useAuthStore } from '../../stores/authStore'
 import userService, {
   type UserItem,
   type RoleItem,
@@ -29,6 +30,7 @@ import MemberDetailModal from './components/MemberDetailModal.vue'
 import DeleteConfirmModal from './components/DeleteConfirmModal.vue'
 
 const toast = useToast()
+const authStore = useAuthStore()
 
 // State
 const activeTab = ref<'staff' | 'members' | 'roles'>('staff')
@@ -178,6 +180,7 @@ function onUserSaved() {
   notify(userToEdit.value ? 'Data pengguna berhasil diperbarui!' : 'Pengguna baru berhasil ditambahkan!')
   fetchStatsAndRoles()
   fetchUsers(pagination.value.currentPage)
+  void authStore.fetchCurrentUser({ force: true })
 }
 
 function onUserDeleted() {
@@ -222,6 +225,7 @@ async function confirmDeleteRole() {
 function onRoleSaved() {
   notify(roleToEdit.value ? 'Peran berhasil diperbarui!' : 'Peran baru berhasil dibuat!')
   fetchStatsAndRoles()
+  void authStore.fetchCurrentUser({ force: true })
 }
 
 function formatDate(dateStr?: string) {

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, reactive, computed, onMounted } from 'vue'
+import { ref, reactive, computed, onMounted, nextTick } from 'vue'
 import { useRoute } from 'vue-router'
 import {
   Layers,
@@ -241,8 +241,10 @@ const statusNote = ref('')
 const statusSubmitting = ref(false)
 const statusError = ref<string | null>(null)
 
-// Modal Upload Hasil Produksi
+// Modal & Inline Drawer Upload Hasil Produksi
 const showUploadModal = ref(false)
+const showDrawerUploadPanel = ref(false)
+const drawerUploadSectionRef = ref<HTMLElement | null>(null)
 const uploadTarget = ref<any>(null)
 const uploadLink = ref('')
 const uploadFile = ref<File | null>(null)
@@ -508,11 +510,20 @@ async function submitStatusChange() {
   }
 }
 
-function openUploadResult(item: any) {
+function openUploadResult(item: any, inlineInDrawer = false) {
   uploadTarget.value = item
   uploadLink.value = item.result_link || ''
   uploadFile.value = null
-  showUploadModal.value = true
+  if (inlineInDrawer) {
+    showUploadModal.value = false
+    showDrawerUploadPanel.value = true
+    nextTick(() => {
+      drawerUploadSectionRef.value?.scrollIntoView({ behavior: 'smooth', block: 'nearest' })
+    })
+  } else {
+    showDrawerUploadPanel.value = false
+    showUploadModal.value = true
+  }
 }
 
 function handleFileChange(e: any) {
@@ -536,6 +547,7 @@ async function submitUploadResult() {
 
     await socmedApi.uploadResult(uploadTarget.value.id, formData)
     showUploadModal.value = false
+    showDrawerUploadPanel.value = false
     loadRequests()
     if (showDetailDrawer.value && selectedRequest.value?.id === uploadTarget.value.id) {
       try {
@@ -565,6 +577,7 @@ async function handleDownloadResult(item: any) {
 
 async function openDetail(item: any) {
   selectedRequest.value = item
+  showDrawerUploadPanel.value = false
   showDetailDrawer.value = true
   detailLoading.value = true
   try {
@@ -1810,7 +1823,7 @@ onMounted(() => {
     <!-- ============================================================= -->
     <!-- 5. MODAL UPLOAD HASIL PRODUKSI -->
     <!-- ============================================================= -->
-    <div v-if="showUploadModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs">
+    <div v-if="showUploadModal" class="fixed inset-0 z-60 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs">
       <div class="bg-white dark:bg-slate-900 w-full max-w-lg rounded-lg border border-slate-200 dark:border-slate-800 shadow-xl p-6 space-y-4">
         <h2 class="text-sm font-semibold text-slate-900 dark:text-white flex items-center space-x-2">
           <Upload class="w-4 h-4 text-rose-600" />
@@ -2126,7 +2139,7 @@ onMounted(() => {
               <!-- Tombol Upload untuk Tim Produksi / Analyst -->
               <button
                 v-if="!authStore.isContentRequester"
-                @click="openUploadResult(selectedRequest)"
+                @click="openUploadResult(selectedRequest, true)"
                 class="inline-flex items-center space-x-1 px-3 py-1.5 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:bg-slate-100 text-slate-700 dark:text-slate-200 font-semibold text-xs transition cursor-pointer dark:hover:bg-slate-800"
               >
                 <Upload class="w-3.5 h-3.5 text-slate-500 dark:text-slate-400" />
@@ -2221,11 +2234,78 @@ onMounted(() => {
             </div>
 
             <!-- Hasil Karya / File Upload Link -->
-            <div>
+            <div ref="drawerUploadSectionRef" class="space-y-2.5">
               <h3 class="font-semibold text-slate-900 dark:text-white mb-1.5 flex items-center space-x-1.5">
                 <Upload class="w-4 h-4 text-teal-600" />
                 <span>Hasil Produksi</span>
               </h3>
+
+              <!-- Form Upload Inline di Sidebar/Drawer -->
+              <div
+                v-if="showDrawerUploadPanel && !authStore.isContentRequester"
+                class="p-4 rounded-lg border border-rose-200 dark:border-rose-900/50 bg-rose-50/40 dark:bg-slate-800/80 space-y-3"
+              >
+                <div class="flex items-center justify-between">
+                  <span class="font-semibold text-xs text-slate-900 dark:text-white flex items-center space-x-1.5">
+                    <Upload class="w-3.5 h-3.5 text-rose-600" />
+                    <span>Upload Hasil Produksi</span>
+                  </span>
+                  <button
+                    type="button"
+                    @click="showDrawerUploadPanel = false"
+                    class="p-1 rounded text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 cursor-pointer"
+                    title="Tutup Form Upload"
+                  >
+                    <X class="w-4 h-4" />
+                  </button>
+                </div>
+
+                <div class="space-y-2.5 text-xs">
+                  <div>
+                    <label class="block font-semibold mb-1 text-slate-700 dark:text-slate-300">Link Drive / Cloud</label>
+                    <input
+                      v-model="uploadLink"
+                      type="url"
+                      placeholder="https://drive.google.com/drive/folders/..."
+                      class="w-full bg-white dark:bg-slate-900 p-2.5 rounded-lg border border-slate-200 dark:border-slate-700 text-xs text-slate-800 dark:text-slate-100 focus:outline-hidden focus:ring-2 focus:ring-rose-500"
+                    />
+                  </div>
+
+                  <div class="text-center font-semibold text-slate-400 py-0.5">— ATAU —</div>
+
+                  <div>
+                    <label class="block font-semibold mb-1 text-slate-700 dark:text-slate-300">Upload File (maks 50MB)</label>
+                    <input
+                      type="file"
+                      @change="handleFileChange"
+                      accept="video/*,image/*,.pdf,.zip"
+                      class="w-full bg-white dark:bg-slate-900 p-2 rounded-lg border border-slate-200 dark:border-slate-700 text-xs text-slate-800 dark:text-slate-100"
+                    />
+                    <p v-if="uploadFile" class="mt-1 text-[11px] text-teal-600 dark:text-teal-400 font-medium truncate">
+                      File dipilih: {{ uploadFile.name }}
+                    </p>
+                  </div>
+                </div>
+
+                <div class="flex justify-end space-x-2 pt-1">
+                  <button
+                    type="button"
+                    @click="showDrawerUploadPanel = false"
+                    class="px-3.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 cursor-pointer"
+                  >
+                    Batal
+                  </button>
+                  <button
+                    type="button"
+                    @click="submitUploadResult"
+                    :disabled="uploadSubmitting"
+                    class="bg-[#C8102E] hover:bg-red-700 text-white px-4 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer disabled:opacity-50"
+                  >
+                    {{ uploadSubmitting ? 'Mengunggah...' : 'Simpan' }}
+                  </button>
+                </div>
+              </div>
+
               <div v-if="selectedRequest.result_link || selectedRequest.result_file_path" class="p-3.5 rounded-lg bg-teal-50 dark:bg-teal-950/20 border border-teal-200 dark:border-teal-800 text-teal-800 dark:text-teal-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div class="flex items-center space-x-2 min-w-0">
                   <CheckCircle2 class="w-4 h-4 text-teal-600 shrink-0" />
@@ -2256,18 +2336,18 @@ onMounted(() => {
                   </a>
                   <button
                     v-if="!authStore.isContentRequester"
-                    @click="openUploadResult(selectedRequest)"
+                    @click="openUploadResult(selectedRequest, true)"
                     class="px-2.5 py-1.5 rounded-lg border border-teal-300 dark:border-teal-700 bg-white dark:bg-slate-800 text-teal-700 dark:text-teal-300 font-semibold text-xs hover:bg-teal-50 cursor-pointer"
                   >
                     Ganti
                   </button>
                 </div>
               </div>
-              <div v-else class="p-4 rounded-lg border border-dashed border-slate-300 dark:border-slate-700 text-center space-y-2 bg-slate-50/50 dark:bg-slate-800/30">
+              <div v-else-if="!showDrawerUploadPanel" class="p-4 rounded-lg border border-dashed border-slate-300 dark:border-slate-700 text-center space-y-2 bg-slate-50/50 dark:bg-slate-800/30">
                 <p class="text-slate-400 text-xs">Belum ada file karya atau link hasil produksi yang diunggah.</p>
                 <button
                   v-if="!authStore.isContentRequester"
-                  @click="openUploadResult(selectedRequest)"
+                  @click="openUploadResult(selectedRequest, true)"
                   class="inline-flex items-center space-x-1.5 px-3 py-1.5 bg-[#C8102E] hover:bg-red-700 text-white rounded-lg text-xs font-semibold transition cursor-pointer"
                 >
                   <Upload class="w-3.5 h-3.5" />

@@ -106,13 +106,13 @@ const fallbackPermissions: RolePermission[] = [
   { id: 52, name: 'events.decision', group: 'events', description: 'Mengambil dan mencatat keputusan akhir Direksi' },
   { id: 53, name: 'events.manage', group: 'events', description: 'Mengelola seluruh siklus event, export & QR survei' },
   // NMCC BRD v1.3
-  { id: 54, name: 'nmcc.dashboard.view', group: 'nmcc', description: 'Melihat Executive Dashboard & Area Mapping NMCC' },
-  { id: 55, name: 'nmcc.media.manage', group: 'nmcc', description: 'Input & kelola OOH, PNT, TV, Radio, Portal Online (Marketing)' },
-  { id: 56, name: 'nmcc.sales.import', group: 'nmcc', description: 'Import Excel Sales Result bulanan per cabang (Marketing)' },
-  { id: 57, name: 'nmcc.document.verify', group: 'nmcc', description: 'Verifikasi bukti wajib dokumen & QC (Supervisor/Manager)' },
-  { id: 58, name: 'nmcc.budget.approve', group: 'nmcc', description: 'Approval internal, terminasi kontrak, & penguncian periode (Manager)' },
+  { id: 68, name: 'nmcc.dashboard.view', group: 'nmcc', description: 'Melihat Executive Dashboard & Area Mapping NMCC' },
+  { id: 69, name: 'nmcc.media.manage', group: 'nmcc', description: 'Input & kelola OOH, PNT, TV, Radio, Portal Online (Marketing)' },
+  { id: 70, name: 'nmcc.sales.import', group: 'nmcc', description: 'Import Excel Sales Result bulanan per cabang (Marketing)' },
+  { id: 71, name: 'nmcc.document.verify', group: 'nmcc', description: 'Verifikasi bukti wajib dokumen & QC (Supervisor/Manager)' },
+  { id: 72, name: 'nmcc.budget.approve', group: 'nmcc', description: 'Approval internal, terminasi kontrak, & penguncian periode (Manager)' },
   // Marketing & Analytics Hub
-  { id: 59, name: 'marketing_analytics.view', group: 'marketing_analytics', description: 'Melihat Marketing & Analytics Hub (Cookie Consent, GA4, GSC, Meta Pixel)' },
+  { id: 73, name: 'marketing_analytics.view', group: 'marketing_analytics', description: 'Melihat Marketing & Analytics Hub (Cookie Consent, GA4, GSC, Meta Pixel)' },
 ]
 
 const permissionsList = ref<RolePermission[]>([])

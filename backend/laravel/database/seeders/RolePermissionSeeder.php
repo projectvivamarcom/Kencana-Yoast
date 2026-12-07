@@ -176,10 +176,10 @@ class RolePermissionSeeder extends Seeder
             ['label' => 'Direksi', 'description' => 'Meninjau dashboard evaluasi dan memberikan keputusan akhir event']
         );
 
-        // 3. Assign Permissions to Roles
+        // 3. Assign Default Permissions to Roles (syncWithoutDetaching agar permission tambahan via UI tidak tertimpa)
 
         // Super Admin gets all permissions
-        $superAdminRole->permissions()->sync(
+        $superAdminRole->permissions()->syncWithoutDetaching(
             collect($createdPermissions)->pluck('id')->toArray()
         );
 
@@ -188,7 +188,7 @@ class RolePermissionSeeder extends Seeder
             ->reject(fn($perm, $name) => str_starts_with($name, 'articles.') || str_starts_with($name, 'careers.'))
             ->pluck('id')
             ->toArray();
-        $adminRole->permissions()->sync($adminPermissions);
+        $adminRole->permissions()->syncWithoutDetaching($adminPermissions);
 
         // Content Writer gets dashboard, articles.*, seo.analyze, and media view/create/update/delete
         $writerPermissions = collect($createdPermissions)
@@ -206,7 +206,7 @@ class RolePermissionSeeder extends Seeder
             ]))
             ->pluck('id')
             ->toArray();
-        $contentWriterRole->permissions()->sync($writerPermissions);
+        $contentWriterRole->permissions()->syncWithoutDetaching($writerPermissions);
 
         // HR gets dashboard and careers.*
         $hrPermissions = collect($createdPermissions)
@@ -219,7 +219,7 @@ class RolePermissionSeeder extends Seeder
             ]))
             ->pluck('id')
             ->toArray();
-        $hrRole->permissions()->sync($hrPermissions);
+        $hrRole->permissions()->syncWithoutDetaching($hrPermissions);
 
         // Telemarketing gets dashboard and estimations.*
         $telemarketingPermissions = collect($createdPermissions)
@@ -230,7 +230,7 @@ class RolePermissionSeeder extends Seeder
             ]))
             ->pluck('id')
             ->toArray();
-        $telemarketingRole->permissions()->sync($telemarketingPermissions);
+        $telemarketingRole->permissions()->syncWithoutDetaching($telemarketingPermissions);
 
         // Event PIC gets events.view, events.create, events.report, events.sales_update
         $eventPicPermissions = collect($createdPermissions)
@@ -242,7 +242,7 @@ class RolePermissionSeeder extends Seeder
             ]))
             ->pluck('id')
             ->toArray();
-        $eventPicRole->permissions()->sync($eventPicPermissions);
+        $eventPicRole->permissions()->syncWithoutDetaching($eventPicPermissions);
 
         // Staf Event Marketing gets events.* and media upload for documents
         $eventMarketingPermissions = collect($createdPermissions)
@@ -258,7 +258,7 @@ class RolePermissionSeeder extends Seeder
             ]))
             ->pluck('id')
             ->toArray();
-        $eventMarketingRole->permissions()->sync($eventMarketingPermissions);
+        $eventMarketingRole->permissions()->syncWithoutDetaching($eventMarketingPermissions);
 
         // Event Direksi gets events.view, events.decision
         $eventDireksiPermissions = collect($createdPermissions)
@@ -268,7 +268,7 @@ class RolePermissionSeeder extends Seeder
             ]))
             ->pluck('id')
             ->toArray();
-        $eventDireksiRole->permissions()->sync($eventDireksiPermissions);
+        $eventDireksiRole->permissions()->syncWithoutDetaching($eventDireksiPermissions);
 
         // 4. Assign Production Roles to Official Users
         $adminKmb = User::where('email', 'vivakencana.marcom@gmail.com')->first();

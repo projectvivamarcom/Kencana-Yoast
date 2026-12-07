@@ -20,6 +20,9 @@ export const useAuthStore = defineStore('auth', () => {
   const user = ref<User | null>(null)
   const isLoading = ref<boolean>(false)
   const authError = ref<string | null>(null)
+  const hasSyncedSession = ref<boolean>(false)
+  let lastSyncedAt = 0
+  let inFlightFetch: Promise<void> | null = null
 
   // Try to parse cached user on initial load
   try {
@@ -134,6 +137,8 @@ export const useAuthStore = defineStore('auth', () => {
 
       localStorage.setItem(TOKEN_KEY, response.token)
       localStorage.setItem(USER_KEY, JSON.stringify(response.user))
+      hasSyncedSession.value = true
+      lastSyncedAt = Date.now()
 
       return true
     } catch (err: any) {
@@ -148,18 +153,30 @@ export const useAuthStore = defineStore('auth', () => {
   /**
    * Fetch current user profile and permissions from backend to stay in sync
    */
-  async function fetchCurrentUser(): Promise<void> {
+  async function fetchCurrentUser(options: { force?: boolean } = {}): Promise<void> {
     if (!token.value) return
+    if (inFlightFetch) return inFlightFetch
 
-    try {
-      const freshUser = await fetchCurrentUserApi()
-      user.value = freshUser
-      localStorage.setItem(USER_KEY, JSON.stringify(freshUser))
-    } catch (err: any) {
-      if (err.response?.status === 401) {
-        logout()
+    const isFresh = hasSyncedSession.value && Date.now() - lastSyncedAt < 10_000
+    if (!options.force && isFresh) return
+
+    inFlightFetch = (async () => {
+      try {
+        const freshUser = await fetchCurrentUserApi()
+        user.value = freshUser
+        localStorage.setItem(USER_KEY, JSON.stringify(freshUser))
+        hasSyncedSession.value = true
+        lastSyncedAt = Date.now()
+      } catch (err: any) {
+        if (err.response?.status === 401) {
+          logout()
+        }
+      } finally {
+        inFlightFetch = null
       }
-    }
+    })()
+
+    return inFlightFetch
   }
 
   /**
@@ -175,6 +192,8 @@ export const useAuthStore = defineStore('auth', () => {
     } finally {
       token.value = null
       user.value = null
+      hasSyncedSession.value = false
+      lastSyncedAt = 0
       localStorage.removeItem(TOKEN_KEY)
       localStorage.removeItem(USER_KEY)
       router.push('/login')
@@ -187,6 +206,7 @@ export const useAuthStore = defineStore('auth', () => {
     user,
     isLoading,
     authError,
+    hasSyncedSession,
 
     // Getters
     isAuthenticated,

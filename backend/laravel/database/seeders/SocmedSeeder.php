@@ -61,7 +61,7 @@ class SocmedSeeder extends Seeder
         }
 
         // Analyst Permissions
-        $analystRole->permissions()->sync(
+        $analystRole->permissions()->syncWithoutDetaching(
             collect($createdPerms)->pluck('id')->toArray()
         );
 
@@ -70,7 +70,7 @@ class SocmedSeeder extends Seeder
             ->filter(fn($p, $key) => in_array($key, ['socmed.view', 'socmed.production']))
             ->pluck('id')
             ->toArray();
-        $productionRole->permissions()->sync($prodPermIds);
+        $productionRole->permissions()->syncWithoutDetaching($prodPermIds);
 
         // 3. Demo Users
         $analystUser = User::firstOrCreate(
