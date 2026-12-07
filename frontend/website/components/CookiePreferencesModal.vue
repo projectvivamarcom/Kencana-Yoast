@@ -1,10 +1,10 @@
 <script setup lang="ts">
 import { reactive, watch, onMounted, onUnmounted } from 'vue'
-import { X, ChevronDown, ChevronUp, Lock } from 'lucide-vue-next'
+import { X, Lock } from 'lucide-vue-next'
 import { useI18n } from '~/composables/useI18n'
 import { useCookieConsent } from '~/composables/useCookieConsent'
 
-const { t, locale } = useI18n()
+const { t } = useI18n()
 const {
   preferences,
   isPreferencesModalOpen,
@@ -17,27 +17,14 @@ const draft = reactive({
   marketing: false
 })
 
-const expanded = reactive<{
-  essential: boolean
-  marketing: boolean
-  analytics: boolean
-}>({
-  essential: false,
-  marketing: false,
-  analytics: false
-})
-
-const resetAndSyncDraft = () => {
+const syncDraft = () => {
   draft.analytics = Boolean(preferences.value.analytics)
   draft.marketing = Boolean(preferences.value.marketing)
-  expanded.essential = false
-  expanded.marketing = false
-  expanded.analytics = false
 }
 
 watch(isPreferencesModalOpen, (open) => {
   if (open) {
-    resetAndSyncDraft()
+    syncDraft()
     if (import.meta.client) {
       document.body.style.overflow = 'hidden'
     }
@@ -68,96 +55,6 @@ const handleDone = () => {
     analytics: draft.analytics,
     marketing: draft.marketing
   })
-}
-
-interface CookieDetailRow {
-  name: string
-  provider: string
-  purposeId: string
-  purposeEn: string
-  expiryId: string
-  expiryEn: string
-}
-
-const cookieDetails: Record<'essential' | 'marketing' | 'analytics', CookieDetailRow[]> = {
-  essential: [
-    {
-      name: 'kencana_cookie_consent / kencana_cookie_prefs',
-      provider: 'KENCANA',
-      purposeId: 'Menyimpan pilihan pengaturan cookie Anda.',
-      purposeEn: 'Stores your cookie preference selections.',
-      expiryId: '1 tahun',
-      expiryEn: '1 year'
-    },
-    {
-      name: 'kencana_locale',
-      provider: 'KENCANA',
-      purposeId: 'Menyimpan pilihan bahasa situs (Indonesia / English).',
-      purposeEn: 'Remembers your selected site language (ID / EN).',
-      expiryId: 'Persisten',
-      expiryEn: 'Persistent'
-    },
-    {
-      name: 'kencana_member_token',
-      provider: 'KENCANA',
-      purposeId: 'Menjaga sesi login akun member & riwayat kalkulator.',
-      purposeEn: 'Maintains member login session & calculator history.',
-      expiryId: 'Selama sesi login',
-      expiryEn: 'While signed in'
-    },
-    {
-      name: 'kencana_vid',
-      provider: 'KENCANA',
-      purposeId: 'Pengenal perangkat teknis untuk konsistensi log persetujuan.',
-      purposeEn: 'Technical device identifier for consent record consistency.',
-      expiryId: 'Persisten',
-      expiryEn: 'Persistent'
-    }
-  ],
-  marketing: [
-    {
-      name: '_fbp, _fbc',
-      provider: 'Meta (Facebook)',
-      purposeId: 'Mengukur efektivitas iklan dan menayangkan konten relevan.',
-      purposeEn: 'Measures ad performance and delivers relevant campaigns.',
-      expiryId: '90 hari',
-      expiryEn: '90 days'
-    },
-    {
-      name: '_gcl_au',
-      provider: 'Google Ads',
-      purposeId: 'Menghitung konversi dan efektivitas kampanye iklan Google.',
-      purposeEn: 'Tracks ad click conversions for Google Ads.',
-      expiryId: '90 hari',
-      expiryEn: '90 days'
-    },
-    {
-      name: 'kencana_utm_ctx',
-      provider: 'KENCANA',
-      purposeId: 'Menyimpan parameter sumber kampanye (UTM) selama kunjungan.',
-      purposeEn: 'Stores campaign attribution (UTM) parameters during session.',
-      expiryId: 'Sesi browser',
-      expiryEn: 'Browser session'
-    }
-  ],
-  analytics: [
-    {
-      name: '_ga, _gid, _gat',
-      provider: 'Google Analytics / GTM',
-      purposeId: 'Membedakan pengunjung dan menyusun statistik kunjungan halaman.',
-      purposeEn: 'Distinguishes visitors and compiles aggregated traffic stats.',
-      expiryId: '1 menit – 2 tahun',
-      expiryEn: '1 minute – 2 years'
-    },
-    {
-      name: 'Visitor Page Analytics',
-      provider: 'KENCANA',
-      purposeId: 'Mencatat statistik halaman populer & performa situs internal.',
-      purposeEn: 'Records aggregated page popularity and internal site metrics.',
-      expiryId: 'Statistik teragregasi',
-      expiryEn: 'Aggregated stats'
-    }
-  ]
 }
 </script>
 
@@ -233,42 +130,6 @@ const cookieDetails: Record<'essential' | 'marketing' | 'analytics', CookieDetai
               <p class="mt-2 text-xs sm:text-[13px] text-slate-600 leading-relaxed">
                 {{ t('cookie_consent.groups.essential.description') }}
               </p>
-
-              <button
-                type="button"
-                @click="expanded.essential = !expanded.essential"
-                class="cookie-info-link mt-2.5 inline-flex items-center gap-1 cursor-pointer"
-              >
-                <span>{{ expanded.essential ? t('cookie_consent.hide_info') : t('cookie_consent.more_info') }}</span>
-                <ChevronUp v-if="expanded.essential" class="w-3.5 h-3.5" />
-                <ChevronDown v-else class="w-3.5 h-3.5" />
-              </button>
-
-              <div
-                v-if="expanded.essential"
-                class="mt-3 rounded-lg border border-slate-200 bg-slate-50 overflow-hidden"
-              >
-                <div class="overflow-x-auto">
-                  <table class="w-full text-left text-xs">
-                    <thead class="bg-slate-100 text-slate-600 font-semibold">
-                      <tr>
-                        <th class="px-3 py-2">{{ t('cookie_consent.col_cookie') }}</th>
-                        <th class="px-3 py-2">{{ t('cookie_consent.col_provider') }}</th>
-                        <th class="px-3 py-2">{{ t('cookie_consent.col_purpose') }}</th>
-                        <th class="px-3 py-2 whitespace-nowrap">{{ t('cookie_consent.col_expiry') }}</th>
-                      </tr>
-                    </thead>
-                    <tbody class="divide-y divide-slate-200 text-slate-700">
-                      <tr v-for="row in cookieDetails.essential" :key="row.name">
-                        <td class="px-3 py-2 font-mono text-[11px] font-medium text-slate-900">{{ row.name }}</td>
-                        <td class="px-3 py-2 whitespace-nowrap">{{ row.provider }}</td>
-                        <td class="px-3 py-2">{{ locale === 'en' ? row.purposeEn : row.purposeId }}</td>
-                        <td class="px-3 py-2 whitespace-nowrap text-slate-500">{{ locale === 'en' ? row.expiryEn : row.expiryId }}</td>
-                      </tr>
-                    </tbody>
-                  </table>
-                </div>
-              </div>
             </section>
 
             <!-- 2. MARKETING -->
@@ -301,42 +162,6 @@ const cookieDetails: Record<'essential' | 'marketing' | 'analytics', CookieDetai
               <p class="mt-2 text-xs sm:text-[13px] text-slate-600 leading-relaxed">
                 {{ t('cookie_consent.groups.marketing.description') }}
               </p>
-
-              <button
-                type="button"
-                @click="expanded.marketing = !expanded.marketing"
-                class="cookie-info-link mt-2.5 inline-flex items-center gap-1 cursor-pointer"
-              >
-                <span>{{ expanded.marketing ? t('cookie_consent.hide_info') : t('cookie_consent.more_info') }}</span>
-                <ChevronUp v-if="expanded.marketing" class="w-3.5 h-3.5" />
-                <ChevronDown v-else class="w-3.5 h-3.5" />
-              </button>
-
-              <div
-                v-if="expanded.marketing"
-                class="mt-3 rounded-lg border border-slate-200 bg-slate-50 overflow-hidden"
-              >
-                <div class="overflow-x-auto">
-                  <table class="w-full text-left text-xs">
-                    <thead class="bg-slate-100 text-slate-600 font-semibold">
-                      <tr>
-                        <th class="px-3 py-2">{{ t('cookie_consent.col_cookie') }}</th>
-                        <th class="px-3 py-2">{{ t('cookie_consent.col_provider') }}</th>
-                        <th class="px-3 py-2">{{ t('cookie_consent.col_purpose') }}</th>
-                        <th class="px-3 py-2 whitespace-nowrap">{{ t('cookie_consent.col_expiry') }}</th>
-                      </tr>
-                    </thead>
-                    <tbody class="divide-y divide-slate-200 text-slate-700">
-                      <tr v-for="row in cookieDetails.marketing" :key="row.name">
-                        <td class="px-3 py-2 font-mono text-[11px] font-medium text-slate-900">{{ row.name }}</td>
-                        <td class="px-3 py-2 whitespace-nowrap">{{ row.provider }}</td>
-                        <td class="px-3 py-2">{{ locale === 'en' ? row.purposeEn : row.purposeId }}</td>
-                        <td class="px-3 py-2 whitespace-nowrap text-slate-500">{{ locale === 'en' ? row.expiryEn : row.expiryId }}</td>
-                      </tr>
-                    </tbody>
-                  </table>
-                </div>
-              </div>
             </section>
 
             <!-- 3. ANALYTICS -->
@@ -369,42 +194,6 @@ const cookieDetails: Record<'essential' | 'marketing' | 'analytics', CookieDetai
               <p class="mt-2 text-xs sm:text-[13px] text-slate-600 leading-relaxed">
                 {{ t('cookie_consent.groups.analytics.description') }}
               </p>
-
-              <button
-                type="button"
-                @click="expanded.analytics = !expanded.analytics"
-                class="cookie-info-link mt-2.5 inline-flex items-center gap-1 cursor-pointer"
-              >
-                <span>{{ expanded.analytics ? t('cookie_consent.hide_info') : t('cookie_consent.more_info') }}</span>
-                <ChevronUp v-if="expanded.analytics" class="w-3.5 h-3.5" />
-                <ChevronDown v-else class="w-3.5 h-3.5" />
-              </button>
-
-              <div
-                v-if="expanded.analytics"
-                class="mt-3 rounded-lg border border-slate-200 bg-slate-50 overflow-hidden"
-              >
-                <div class="overflow-x-auto">
-                  <table class="w-full text-left text-xs">
-                    <thead class="bg-slate-100 text-slate-600 font-semibold">
-                      <tr>
-                        <th class="px-3 py-2">{{ t('cookie_consent.col_cookie') }}</th>
-                        <th class="px-3 py-2">{{ t('cookie_consent.col_provider') }}</th>
-                        <th class="px-3 py-2">{{ t('cookie_consent.col_purpose') }}</th>
-                        <th class="px-3 py-2 whitespace-nowrap">{{ t('cookie_consent.col_expiry') }}</th>
-                      </tr>
-                    </thead>
-                    <tbody class="divide-y divide-slate-200 text-slate-700">
-                      <tr v-for="row in cookieDetails.analytics" :key="row.name">
-                        <td class="px-3 py-2 font-mono text-[11px] font-medium text-slate-900">{{ row.name }}</td>
-                        <td class="px-3 py-2 whitespace-nowrap">{{ row.provider }}</td>
-                        <td class="px-3 py-2">{{ locale === 'en' ? row.purposeEn : row.purposeId }}</td>
-                        <td class="px-3 py-2 whitespace-nowrap text-slate-500">{{ locale === 'en' ? row.expiryEn : row.expiryId }}</td>
-                      </tr>
-                    </tbody>
-                  </table>
-                </div>
-              </div>
             </section>
           </div>
 
@@ -484,20 +273,6 @@ const cookieDetails: Record<'essential' | 'marketing' | 'analytics', CookieDetai
 .cookie-pill--off {
   background-color: #f1f5f9;
   color: #64748b;
-}
-
-.cookie-info-link {
-  font-size: 0.75rem;
-  font-weight: 600;
-  color: #2563eb;
-  background: transparent;
-  border: 0;
-  padding: 0;
-}
-
-.cookie-info-link:hover {
-  color: #1d4ed8;
-  text-decoration: underline;
 }
 
 .cookie-switch {

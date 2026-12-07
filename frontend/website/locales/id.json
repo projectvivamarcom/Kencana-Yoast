@@ -605,13 +605,7 @@
     "always_active": "Selalu Aktif",
     "active": "Aktif",
     "inactive": "Nonaktif",
-    "more_info": "Informasi Lebih Lanjut",
-    "hide_info": "Sembunyikan Informasi",
     "done": "Simpan Preferensi",
-    "col_cookie": "Nama Cookie / Storage",
-    "col_provider": "Penyedia",
-    "col_purpose": "Tujuan",
-    "col_expiry": "Masa Simpan",
     "groups": {
       "essential": {
         "title": "COOKIE ESENSIAL",

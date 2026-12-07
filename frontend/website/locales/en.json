@@ -605,13 +605,7 @@
     "always_active": "Always Active",
     "active": "Active",
     "inactive": "Inactive",
-    "more_info": "More Information",
-    "hide_info": "Hide Information",
     "done": "Save Preferences",
-    "col_cookie": "Cookie / Storage Name",
-    "col_provider": "Provider",
-    "col_purpose": "Purpose",
-    "col_expiry": "Retention",
     "groups": {
       "essential": {
         "title": "ESSENTIAL COOKIES",
