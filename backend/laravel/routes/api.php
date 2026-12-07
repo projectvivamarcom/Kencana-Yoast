@@ -898,6 +898,9 @@ Route::prefix('v1')->group(function () {
         Route::put('/pillars/{id}', [\App\Http\Controllers\Api\SocmedSupportController::class, 'updatePillar']);
         Route::delete('/pillars/{id}', [\App\Http\Controllers\Api\SocmedSupportController::class, 'deletePillar']);
 
+        Route::get('/formats', [\App\Http\Controllers\Api\SocmedSupportController::class, 'listFormats']);
+        Route::post('/formats', [\App\Http\Controllers\Api\SocmedSupportController::class, 'storeFormat']);
+
         Route::get('/accounts', [\App\Http\Controllers\Api\SocmedSupportController::class, 'listAccounts']);
         Route::post('/accounts', [\App\Http\Controllers\Api\SocmedSupportController::class, 'storeAccount']);
         Route::put('/accounts/{id}', [\App\Http\Controllers\Api\SocmedSupportController::class, 'updateAccount']);

@@ -346,6 +346,16 @@ export const socmedApi = {
     return res.data
   },
 
+  async getFormats() {
+    const res = await laravelClient.get('/admin/socmed/formats')
+    return res.data.data
+  },
+
+  async storeFormat(payload: { platform: string; name: string }) {
+    const res = await laravelClient.post('/admin/socmed/formats', payload)
+    return res.data
+  },
+
   async getAccounts() {
     const res = await laravelClient.get('/admin/socmed/accounts')
     return res.data.data

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, reactive, onMounted, computed } from 'vue'
+import { ref, reactive, onMounted, computed, nextTick } from 'vue'
 import {
   FileText,
   Plus,
@@ -122,15 +122,105 @@ const filteredAccountsByPlatform = computed(() => {
   return matched.length > 0 ? matched : accounts.value
 })
 
+const DEFAULT_FORMATS_BY_PLATFORM: Record<string, string[]> = {
+  instagram: ['Reels', 'Motion', 'Feed Design', 'Feed Mix', 'Carousel', 'Stories', 'Collab Post'],
+  tiktok: ['TikTok Video', 'Trending Sound', 'Tutorial Singkat', 'TikTok Carousel'],
+  youtube: ['YouTube Video', 'Shorts', 'Webinar / Podcast', 'Vlog Pabrik'],
+}
+
+const formatsByPlatform = ref<Record<string, string[]>>({ ...DEFAULT_FORMATS_BY_PLATFORM })
+
 // Format options per platform
 const formatOptions = computed(() => {
-  switch (formData.platform) {
-    case 'instagram': return ['Reels', 'Motion', 'Feed Design', 'Carousel', 'Stories', 'Collab Post']
-    case 'tiktok': return ['TikTok Video', 'Trending Sound', 'Tutorial Singkat', 'TikTok Carousel']
-    case 'youtube': return ['YouTube Video', 'Shorts', 'Webinar / Podcast', 'Vlog Pabrik']
-    default: return ['Reels', 'Feed', 'Video']
+  const plat = (formData.platform || '').toLowerCase()
+  const base = formatsByPlatform.value[plat] || DEFAULT_FORMATS_BY_PLATFORM[plat] || ['Reels', 'Feed', 'Video']
+  const list = [...base]
+  if (formData.format && formData.format !== '__add_new__' && !list.includes(formData.format)) {
+    list.push(formData.format)
   }
+  return list
 })
+
+// Quick Add Format State
+const showAddFormatInput = ref(false)
+const newFormatName = ref('')
+const savingNewFormat = ref(false)
+const newFormatInputRef = ref<HTMLInputElement | null>(null)
+const previousFormat = ref('Reels')
+
+function openAddFormatInput() {
+  previousFormat.value = formData.format && formData.format !== '__add_new__'
+    ? formData.format
+    : (formatOptions.value[0] || 'Reels')
+  newFormatName.value = ''
+  showAddFormatInput.value = true
+  nextTick(() => {
+    newFormatInputRef.value?.focus()
+  })
+}
+
+function cancelAddFormat() {
+  showAddFormatInput.value = false
+  newFormatName.value = ''
+  if (formData.format === '__add_new__') {
+    formData.format = previousFormat.value || formatOptions.value[0] || 'Reels'
+  }
+}
+
+function onFormatSelectChange() {
+  if (formData.format === '__add_new__') {
+    openAddFormatInput()
+  } else {
+    previousFormat.value = formData.format
+  }
+}
+
+async function submitQuickFormat() {
+  const name = newFormatName.value.trim()
+  if (!name) {
+    showToast('Nama format baru wajib diisi.', 'error')
+    return
+  }
+
+  savingNewFormat.value = true
+  try {
+    const plat = (formData.platform || 'instagram').toLowerCase()
+    const res = await socmedApi.storeFormat({ platform: plat, name })
+    const updatedMap = res.data?.formats
+    const addedName = res.data?.added || name
+
+    if (updatedMap && typeof updatedMap === 'object') {
+      formatsByPlatform.value = updatedMap
+    } else {
+      const current = formatsByPlatform.value[plat] || []
+      if (!current.some(f => f.toLowerCase() === addedName.toLowerCase())) {
+        formatsByPlatform.value = {
+          ...formatsByPlatform.value,
+          [plat]: [...current, addedName],
+        }
+      }
+    }
+
+    formData.format = addedName
+    previousFormat.value = addedName
+    showAddFormatInput.value = false
+    newFormatName.value = ''
+    showToast(res.message || `Format "${addedName}" berhasil ditambahkan.`)
+  } catch (e: any) {
+    showToast(e.response?.data?.message || 'Gagal menambahkan format baru.', 'error')
+  } finally {
+    savingNewFormat.value = false
+  }
+}
+
+function selectPlatform(plat: string) {
+  formData.platform = plat
+  const available = formatsByPlatform.value[plat] || DEFAULT_FORMATS_BY_PLATFORM[plat] || ['Reels', 'Feed', 'Video']
+  if (!available.includes(formData.format)) {
+    formData.format = available[0] || 'Reels'
+  }
+  previousFormat.value = formData.format
+}
 
 // Modal Duplikasi State
 const showDuplicateModal = ref(false)
@@ -305,14 +395,18 @@ function formatDateTimeLocal(dateStr: string) {
 
 async function loadPillarsAndAccounts() {
   try {
-    const [pRes, aRes, teamRes] = await Promise.all([
+    const [pRes, aRes, teamRes, fmtRes] = await Promise.all([
       socmedApi.getPillars(),
       socmedApi.getAccounts(),
-      socmedApi.getProductionTeam().catch(() => [])
+      socmedApi.getProductionTeam().catch(() => []),
+      socmedApi.getFormats().catch(() => null),
     ])
     pillars.value = pRes
     accounts.value = aRes
     productionTeam.value = teamRes || []
+    if (fmtRes && typeof fmtRes === 'object') {
+      formatsByPlatform.value = fmtRes
+    }
     if (pillars.value.length > 0 && !formData.pillar_id) {
       formData.pillar_id = pillars.value[0].id
     }
@@ -385,6 +479,9 @@ function openCreateModal() {
   formData.brief = ''
   formData.objective = ''
   formData.format = 'Reels'
+  previousFormat.value = 'Reels'
+  showAddFormatInput.value = false
+  newFormatName.value = ''
   formData.references = ['']
   formData.deadline_at = ''
   formData.planned_post_at = ''
@@ -415,6 +512,9 @@ function openEditModal(item: any) {
   formData.brief = item.brief || ''
   formData.objective = item.objective || ''
   formData.format = item.format || 'Reels'
+  previousFormat.value = formData.format
+  showAddFormatInput.value = false
+  newFormatName.value = ''
   formData.target_product = item.target_product || ''
   formData.priority = item.priority || 'normal'
   formData.status = item.status || 'request_baru'
@@ -1123,7 +1223,7 @@ onMounted(() => {
                   type="button"
                   v-for="plat in ['instagram', 'tiktok', 'youtube']"
                   :key="plat"
-                  @click="formData.platform = plat"
+                  @click="selectPlatform(plat)"
                   class="p-3 rounded-lg border text-center capitalize transition-all cursor-pointer"
                   :class="formData.platform === plat ? 'border-rose-500 bg-rose-50/40 dark:bg-rose-950/20 text-rose-700 dark:text-rose-300 font-semibold' : 'border-slate-200 dark:border-slate-700 text-slate-600'"
                 >
@@ -1237,13 +1337,59 @@ onMounted(() => {
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <label class="block font-semibold text-slate-700 dark:text-slate-300 mb-1">Format *</label>
+                <div class="flex items-center justify-between mb-1">
+                  <label class="block font-semibold text-slate-700 dark:text-slate-300">Format *</label>
+                  <button
+                    type="button"
+                    @click="openAddFormatInput"
+                    class="text-xs text-rose-600 hover:text-rose-700 dark:text-rose-400 font-semibold flex items-center gap-0.5 cursor-pointer"
+                  >
+                    <Plus class="w-3 h-3" />
+                    <span>Tambah Format</span>
+                  </button>
+                </div>
                 <select
                   v-model="formData.format"
+                  @change="onFormatSelectChange"
                   class="w-full bg-slate-50 dark:bg-slate-800 p-2.5 rounded-lg border border-slate-200 dark:border-slate-700 text-xs focus:outline-hidden text-slate-800 dark:text-slate-200"
                 >
                   <option v-for="f in formatOptions" :key="f" :value="f">{{ f }}</option>
+                  <option value="__add_new__">+ Tambah Format Baru...</option>
                 </select>
+                <div
+                  v-if="showAddFormatInput"
+                  class="mt-2 p-2.5 rounded-lg border border-rose-200 dark:border-rose-900/50 bg-rose-50/50 dark:bg-rose-950/20 space-y-2"
+                >
+                  <label class="block text-[11px] font-semibold text-slate-700 dark:text-slate-300">
+                    Tambah Format Baru ({{ formData.platform }})
+                  </label>
+                  <div class="flex items-center gap-1.5">
+                    <input
+                      ref="newFormatInputRef"
+                      v-model="newFormatName"
+                      type="text"
+                      placeholder="Mis. Feed Mix, IG Live..."
+                      @keydown.enter.prevent="submitQuickFormat"
+                      @keydown.esc.prevent="cancelAddFormat"
+                      class="flex-1 bg-white dark:bg-slate-800 px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-xs text-slate-900 dark:text-white focus:outline-hidden focus:ring-2 focus:ring-rose-500"
+                    />
+                    <button
+                      type="button"
+                      @click="submitQuickFormat"
+                      :disabled="savingNewFormat"
+                      class="px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold cursor-pointer disabled:opacity-50"
+                    >
+                      {{ savingNewFormat ? '...' : 'Simpan' }}
+                    </button>
+                    <button
+                      type="button"
+                      @click="cancelAddFormat"
+                      class="px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-xs font-semibold hover:bg-slate-50 dark:hover:bg-slate-700 cursor-pointer"
+                    >
+                      Batal
+                    </button>
+                  </div>
+                </div>
               </div>
               <div>
                 <label class="block font-semibold text-slate-700 dark:text-slate-300 mb-1">Target Produk</label>

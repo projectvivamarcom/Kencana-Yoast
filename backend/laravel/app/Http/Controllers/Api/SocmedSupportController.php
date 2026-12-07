@@ -11,6 +11,7 @@ use App\Models\ContentRequest;
 use App\Models\ContentStatusLog;
 use App\Models\MonthlyNote;
 use App\Models\PlatformAccount;
+use App\Models\SeoSetting;
 use App\Models\SocmedNotification;
 use Carbon\Carbon;
 use Illuminate\Http\JsonResponse;
@@ -669,5 +670,121 @@ class SocmedSupportController extends Controller
             'status' => 'success',
             'data' => $events,
         ]);
+    }
+
+    // ==========================================
+    // 6. FORMAT KONTEN (DEFAULT + CUSTOM)
+    // ==========================================
+
+    private const DEFAULT_CONTENT_FORMATS = [
+        'instagram' => ['Reels', 'Motion', 'Feed Design', 'Feed Mix', 'Carousel', 'Stories', 'Collab Post'],
+        'tiktok' => ['TikTok Video', 'Trending Sound', 'Tutorial Singkat', 'TikTok Carousel'],
+        'youtube' => ['YouTube Video', 'Shorts', 'Webinar / Podcast', 'Vlog Pabrik'],
+    ];
+
+    private function buildFormatsMap(): array
+    {
+        $raw = SeoSetting::getValue('socmed_custom_formats');
+        $custom = is_string($raw) ? (json_decode($raw, true) ?: []) : [];
+        if (!is_array($custom)) {
+            $custom = [];
+        }
+
+        $merged = [];
+        $platforms = array_unique(array_merge(array_keys(self::DEFAULT_CONTENT_FORMATS), array_keys($custom)));
+
+        foreach ($platforms as $platform) {
+            $defaults = self::DEFAULT_CONTENT_FORMATS[$platform] ?? [];
+            $extras = isset($custom[$platform]) && is_array($custom[$platform]) ? $custom[$platform] : [];
+            $seen = [];
+            $list = [];
+
+            foreach (array_merge($defaults, $extras) as $item) {
+                $name = trim((string) $item);
+                if ($name === '') {
+                    continue;
+                }
+                $key = mb_strtolower($name);
+                if (!isset($seen[$key])) {
+                    $seen[$key] = true;
+                    $list[] = $name;
+                }
+            }
+
+            $merged[$platform] = $list;
+        }
+
+        return $merged;
+    }
+
+    public function listFormats(): JsonResponse
+    {
+        return response()->json([
+            'status' => 'success',
+            'data' => $this->buildFormatsMap(),
+        ]);
+    }
+
+    public function storeFormat(Request $request): JsonResponse
+    {
+        $validated = $request->validate([
+            'platform' => ['required', 'string', 'max:50'],
+            'name' => ['required', 'string', 'max:100'],
+        ]);
+
+        $platform = strtolower(trim($validated['platform']));
+        $name = trim(preg_replace('/\s+/', ' ', $validated['name']) ?? '');
+
+        if ($name === '') {
+            return response()->json([
+                'status' => 'error',
+                'message' => 'Nama format wajib diisi.',
+            ], 422);
+        }
+
+        $raw = SeoSetting::getValue('socmed_custom_formats');
+        $custom = is_string($raw) ? (json_decode($raw, true) ?: []) : [];
+        if (!is_array($custom)) {
+            $custom = [];
+        }
+
+        $currentMap = $this->buildFormatsMap();
+        $existingForPlatform = $currentMap[$platform] ?? [];
+        foreach ($existingForPlatform as $existing) {
+            if (mb_strtolower($existing) === mb_strtolower($name)) {
+                return response()->json([
+                    'status' => 'success',
+                    'message' => "Format \"{$existing}\" sudah tersedia.",
+                    'data' => [
+                        'added' => $existing,
+                        'formats' => $currentMap,
+                    ],
+                ]);
+            }
+        }
+
+        $platformExtras = isset($custom[$platform]) && is_array($custom[$platform]) ? $custom[$platform] : [];
+        $platformExtras[] = $name;
+        $custom[$platform] = array_values($platformExtras);
+
+        SeoSetting::updateOrCreate(
+            ['key' => 'socmed_custom_formats'],
+            [
+                'value' => json_encode($custom, JSON_UNESCAPED_UNICODE),
+                'type' => 'json',
+                'group' => 'socmed',
+                'label' => 'Custom Content Formats Sosmed',
+                'description' => 'Daftar format konten tambahan per platform untuk dashboard sosial media.',
+            ]
+        );
+
+        return response()->json([
+            'status' => 'success',
+            'message' => "Format \"{$name}\" berhasil ditambahkan.",
+            'data' => [
+                'added' => $name,
+                'formats' => $this->buildFormatsMap(),
+            ],
+        ], 201);
     }
 }

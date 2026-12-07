@@ -470,6 +470,7 @@ onMounted(() => {
                 <option value="Reels">Reels / Video Pendek</option>
                 <option value="Carousel">Carousel Edukasi</option>
                 <option value="Feed Design">Feed Banner / Infografis</option>
+                <option value="Feed Mix">Feed Mix</option>
                 <option value="Stories">Stories Interaktif</option>
                 <option value="YouTube Shorts">Shorts / Video Panjang</option>
               </select>
