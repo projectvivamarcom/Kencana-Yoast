@@ -17,12 +17,16 @@ class CookieConsentController extends Controller
     ) {}
 
     /**
-     * Record a public visitor's cookie consent click (accepted or declined).
+     * Record a public visitor's cookie consent click (accepted, custom, or declined).
      */
     public function store(Request $request): JsonResponse
     {
         $request->validate([
-            'status' => ['required', 'string', 'in:accepted,declined'],
+            'status' => ['required', 'string', 'in:accepted,declined,custom'],
+            'preferences' => ['nullable', 'array'],
+            'preferences.essential' => ['nullable', 'boolean'],
+            'preferences.analytics' => ['nullable', 'boolean'],
+            'preferences.marketing' => ['nullable', 'boolean'],
             'device_id' => ['nullable', 'string', 'max:64'],
             'path' => ['nullable', 'string', 'max:255'],
             'locale' => ['nullable', 'string', 'max:10'],
@@ -71,7 +75,7 @@ class CookieConsentController extends Controller
 
         $query = CookieConsentLog::where('consented_at', '>=', $startDate);
 
-        if ($request->filled('status') && in_array($request->input('status'), ['accepted', 'declined'], true)) {
+        if ($request->filled('status') && in_array($request->input('status'), ['accepted', 'declined', 'custom'], true)) {
             $query->where('status', $request->input('status'));
         }
 

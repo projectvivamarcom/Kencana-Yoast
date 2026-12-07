@@ -1,4 +1,4 @@
-import { getOrCreateVisitorId, isCookieTrackingAllowed } from '~/composables/useCookieConsent'
+import { getOrCreateVisitorId, isMarketingTrackingAllowed } from '~/composables/useCookieConsent'
 
 export const META_PIXEL_ID = '623854014991132'
 
@@ -127,7 +127,7 @@ const shouldSkipDuplicateBurst = (key: string, cooldownMs: number): boolean => {
  * Safely invokes `fbq('track', ...)` on the browser client.
  */
 export const trackPixelEvent = (eventName: string, params?: Record<string, any>) => {
-  if (!import.meta.client || typeof window === 'undefined' || !isCookieTrackingAllowed()) return
+  if (!import.meta.client || typeof window === 'undefined' || !isMarketingTrackingAllowed()) return
   const fbq = window.fbq
   if (typeof fbq === 'function') {
     if (params && Object.keys(params).length > 0) {

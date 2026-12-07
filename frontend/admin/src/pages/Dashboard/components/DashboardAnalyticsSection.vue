@@ -40,7 +40,7 @@ const trendChartData = ref<any>(null)
 const deviceChartData = ref<any>(null)
 const consentChartData = ref<any>(null)
 
-const cookieStatusFilter = ref<'all' | 'accepted' | 'declined'>('all')
+const cookieStatusFilter = ref<'all' | 'accepted' | 'custom' | 'declined'>('all')
 const cookieSearchQuery = ref('')
 const cookieLogs = ref<any[]>([])
 const cookiePagination = ref({ current_page: 1, last_page: 1, total: 0 })
@@ -250,6 +250,7 @@ watch(isDark, () => {
 const cookieStatusOptions = [
   { label: 'Semua', value: 'all' },
   { label: 'Terima', value: 'accepted' },
+  { label: 'Sebagian', value: 'custom' },
   { label: 'Tolak', value: 'declined' }
 ]
 

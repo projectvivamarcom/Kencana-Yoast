@@ -595,9 +595,36 @@
   },
   "cookie_consent": {
     "title": "Kami Menggunakan Cookie",
-    "description": "Situs web KENCANA menggunakan cookie untuk meningkatkan pengalaman menjelajahi situs, menganalisis penggunaan situs, dan mendukung aktivitas pemasaran kami. Dengan memilih \"Terima Semua Cookie\", Anda menyetujui penggunaan cookie sesuai Kebijakan Privasi kami.",
+    "description": "Situs web KENCANA menggunakan cookie untuk memastikan fungsi inti berjalan optimal, menganalisis statistik kunjungan, dan mendukung aktivitas pemasaran. Anda dapat menyetujui semua atau mengatur preferensi cookie Anda.",
     "accept_all": "Terima Semua",
-    "decline_all": "Tolak Semua",
-    "footer_settings": "Cookie Settings"
+    "manage_cookies": "Atur Cookie",
+    "close_banner": "Tutup sementara",
+    "footer_settings": "Cookie Settings",
+    "modal_title": "Pengaturan Preferensi Cookie",
+    "modal_subtitle": "Pilih kategori cookie yang ingin Anda izinkan saat mengakses situs web KENCANA.",
+    "always_active": "Selalu Aktif",
+    "active": "Aktif",
+    "inactive": "Nonaktif",
+    "more_info": "Detail Cookie",
+    "hide_info": "Tutup Detail",
+    "done": "Simpan Preferensi",
+    "col_cookie": "Nama Cookie / Storage",
+    "col_provider": "Penyedia",
+    "col_purpose": "Tujuan",
+    "col_expiry": "Masa Simpan",
+    "groups": {
+      "essential": {
+        "title": "Cookie Wajib (Essential)",
+        "description": "Diperlukan untuk menjalankan fungsi dasar situs web, seperti menyimpan preferensi bahasa, status persetujuan cookie, dan menjaga sesi akun member Anda tetap aman."
+      },
+      "marketing": {
+        "title": "Cookie Pemasaran (Marketing)",
+        "description": "Digunakan untuk mengukur efektivitas kampanye iklan (Meta Pixel & Google Ads) serta membantu kami menyajikan informasi produk yang lebih relevan dengan kebutuhan proyek Anda."
+      },
+      "analytics": {
+        "title": "Cookie Analitik (Analytics)",
+        "description": "Mengumpulkan data statistik kunjungan secara teragregasi (Google Analytics & analitik internal) untuk membantu kami meningkatkan performa dan kenyamanan situs web."
+      }
+    }
   }
 }

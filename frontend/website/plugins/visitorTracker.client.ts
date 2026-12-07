@@ -1,4 +1,4 @@
-import { getOrCreateVisitorId, isCookieTrackingAllowed } from '~/composables/useCookieConsent'
+import { getOrCreateVisitorId, isAnalyticsTrackingAllowed } from '~/composables/useCookieConsent'
 
 export default defineNuxtPlugin((nuxtApp) => {
   // Only execute on browser client
@@ -9,7 +9,7 @@ export default defineNuxtPlugin((nuxtApp) => {
   let throttleTimer: any = null
 
   const trackCurrentPage = (path: string) => {
-    if (!isCookieTrackingAllowed()) return
+    if (!isAnalyticsTrackingAllowed()) return
     if (path === lastTrackedPath) return
     lastTrackedPath = path
 

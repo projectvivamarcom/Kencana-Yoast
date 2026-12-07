@@ -18,6 +18,7 @@ class CookieConsentLog extends Model
         'visitor_email',
         'device_id',
         'status',
+        'preferences',
         'locale',
         'path',
         'device_category',
@@ -35,6 +36,7 @@ class CookieConsentLog extends Model
     protected function casts(): array
     {
         return [
+            'preferences' => 'array',
             'consented_at' => 'datetime',
         ];
     }

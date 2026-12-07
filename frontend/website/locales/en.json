@@ -595,9 +595,36 @@
   },
   "cookie_consent": {
     "title": "We Use Cookies",
-    "description": "The KENCANA website uses cookies to improve your browsing experience, analyze website usage, and support our marketing activities. By selecting \"Accept All Cookies\", you consent to our use of cookies as described in our Privacy Policy.",
+    "description": "The KENCANA website uses cookies to ensure core functionality, analyze site traffic, and support our marketing activities. You can accept all cookies or customize your preferences.",
     "accept_all": "Accept All",
-    "decline_all": "Reject All",
-    "footer_settings": "Cookie Settings"
+    "manage_cookies": "Manage Cookie",
+    "close_banner": "Close temporarily",
+    "footer_settings": "Cookie Settings",
+    "modal_title": "Cookie Preference Settings",
+    "modal_subtitle": "Select the cookie categories you would like to allow while browsing KENCANA.",
+    "always_active": "Always Active",
+    "active": "Active",
+    "inactive": "Inactive",
+    "more_info": "Cookie Details",
+    "hide_info": "Hide Details",
+    "done": "Save Preferences",
+    "col_cookie": "Cookie / Storage Name",
+    "col_provider": "Provider",
+    "col_purpose": "Purpose",
+    "col_expiry": "Retention",
+    "groups": {
+      "essential": {
+        "title": "Essential Cookies",
+        "description": "Required for core website functionality, including language preferences, cookie consent status, and secure member login sessions."
+      },
+      "marketing": {
+        "title": "Marketing Cookies",
+        "description": "Used to measure advertising campaign effectiveness (Meta Pixel & Google Ads) and help deliver product information more relevant to your project needs."
+      },
+      "analytics": {
+        "title": "Analytics Cookies",
+        "description": "Collect aggregated usage statistics (Google Analytics & internal visitor analytics) to help us improve website performance and user experience."
+      }
+    }
   }
 }

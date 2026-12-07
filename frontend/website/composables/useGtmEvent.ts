@@ -1,11 +1,12 @@
-import { isCookieTrackingAllowed } from '~/composables/useCookieConsent'
+import { isAnalyticsTrackingAllowed, isMarketingTrackingAllowed } from '~/composables/useCookieConsent'
 
 /**
  * Composable untuk mengirim event konversi dan analitik ke Google Tag Manager / Google Ads / dataLayer
  */
 export const useGtmEvent = () => {
-  const trackEvent = (eventName: string, params: Record<string, any> = {}) => {
-    if (!import.meta.client || !isCookieTrackingAllowed()) return
+  const trackEvent = (eventName: string, params: Record<string, any> = {}, category: 'analytics' | 'marketing' = 'analytics') => {
+    const allowed = category === 'marketing' ? isMarketingTrackingAllowed() : isAnalyticsTrackingAllowed()
+    if (!import.meta.client || !allowed) return
     try {
       if (typeof (window as any).gtag === 'function') {
         (window as any).gtag('event', eventName, params)
@@ -26,7 +27,7 @@ export const useGtmEvent = () => {
       send_to: 'GTM-T2WBP736',
       conversion_name: conversionName,
       ...details
-    })
+    }, 'marketing')
   }
 
   const trackWhatsAppClick = (source: string = 'floating_button') => {

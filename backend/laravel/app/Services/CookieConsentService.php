@@ -18,7 +18,7 @@ class CookieConsentService
     ) {}
 
     /**
-     * Record a visitor's cookie consent choice (accepted / declined).
+     * Record a visitor's cookie consent choice (accepted / custom / declined).
      */
     public function recordConsent(Request $request): array
     {
@@ -28,8 +28,28 @@ class CookieConsentService
         }
 
         $choice = strtolower(trim((string) $request->input('status', '')));
-        if (!in_array($choice, ['accepted', 'declined'], true)) {
+        if (!in_array($choice, ['accepted', 'declined', 'custom'], true)) {
             return ['status' => 'ignored', 'reason' => 'invalid_status'];
+        }
+
+        $rawPrefs = $request->input('preferences');
+        $preferences = match ($choice) {
+            'accepted' => ['essential' => true, 'analytics' => true, 'marketing' => true],
+            'declined' => ['essential' => true, 'analytics' => false, 'marketing' => false],
+            default => [
+                'essential' => true,
+                'analytics' => filter_var(is_array($rawPrefs) ? ($rawPrefs['analytics'] ?? false) : false, FILTER_VALIDATE_BOOLEAN),
+                'marketing' => filter_var(is_array($rawPrefs) ? ($rawPrefs['marketing'] ?? false) : false, FILTER_VALIDATE_BOOLEAN),
+            ],
+        };
+
+        // Normalize pure all-on / all-off custom submissions into accepted / declined
+        if ($choice === 'custom') {
+            if ($preferences['analytics'] && $preferences['marketing']) {
+                $choice = 'accepted';
+            } elseif (!$preferences['analytics'] && !$preferences['marketing']) {
+                $choice = 'declined';
+            }
         }
 
         $ip = $request->ip() ?: '127.0.0.1';
@@ -76,7 +96,7 @@ class CookieConsentService
             }
         }
 
-        $log = CookieConsentLog::create([
+        $payload = [
             'user_id' => $userId,
             'visitor_name' => $visitorName ? Str::limit($visitorName, 120, '') : null,
             'visitor_email' => $visitorEmail ? Str::limit($visitorEmail, 160, '') : null,
@@ -90,12 +110,19 @@ class CookieConsentService
             'ip_address' => Str::limit($ip, 45, ''),
             'ip_hash' => $ipHash,
             'consented_at' => now(),
-        ]);
+        ];
+
+        if (Schema::hasColumn('cookie_consent_logs', 'preferences')) {
+            $payload['preferences'] = $preferences;
+        }
+
+        $log = CookieConsentLog::create($payload);
 
         return [
             'status' => 'recorded',
             'id' => $log->id,
             'choice' => $log->status,
+            'preferences' => $preferences,
             'device_id' => $log->device_id,
         ];
     }
@@ -121,19 +148,21 @@ class CookieConsentService
         $baseQuery = CookieConsentLog::where('consented_at', '>=', $startDate);
 
         $acceptedCount = (clone $baseQuery)->where('status', 'accepted')->count();
+        $customCount = (clone $baseQuery)->where('status', 'custom')->count();
         $declinedCount = (clone $baseQuery)->where('status', 'declined')->count();
-        $totalEvents = $acceptedCount + $declinedCount;
+        $totalEvents = $acceptedCount + $customCount + $declinedCount;
 
         $uniqueVisitors = (clone $baseQuery)->distinct('device_id')->count('device_id');
         $uniqueAccepted = (clone $baseQuery)->where('status', 'accepted')->distinct('device_id')->count('device_id');
+        $uniqueCustom = (clone $baseQuery)->where('status', 'custom')->distinct('device_id')->count('device_id');
         $uniqueDeclined = (clone $baseQuery)->where('status', 'declined')->distinct('device_id')->count('device_id');
 
         $acceptRate = $totalEvents > 0 ? round(($acceptedCount / $totalEvents) * 100, 1) : 0.0;
         $declineRate = $totalEvents > 0 ? round(($declinedCount / $totalEvents) * 100, 1) : 0.0;
 
-        // Daily trend for accepted vs declined
+        // Daily trend for accepted vs custom vs declined
         $rawDaily = (clone $baseQuery)
-            ->selectRaw("DATE(consented_at) as date, SUM(CASE WHEN status = 'accepted' THEN 1 ELSE 0 END) as accepted, SUM(CASE WHEN status = 'declined' THEN 1 ELSE 0 END) as declined")
+            ->selectRaw("DATE(consented_at) as date, SUM(CASE WHEN status = 'accepted' THEN 1 ELSE 0 END) as accepted, SUM(CASE WHEN status = 'custom' THEN 1 ELSE 0 END) as custom, SUM(CASE WHEN status = 'declined' THEN 1 ELSE 0 END) as declined")
             ->groupBy(DB::raw('DATE(consented_at)'))
             ->orderBy('date', 'ASC')
             ->get()
@@ -147,6 +176,7 @@ class CookieConsentService
                 'date' => $dateStr,
                 'label' => $dt->locale('id')->isoFormat('D MMM'),
                 'accepted' => isset($rawDaily[$dateStr]) ? (int) $rawDaily[$dateStr]->accepted : 0,
+                'custom' => isset($rawDaily[$dateStr]) ? (int) $rawDaily[$dateStr]->custom : 0,
                 'declined' => isset($rawDaily[$dateStr]) ? (int) $rawDaily[$dateStr]->declined : 0,
             ];
         }
@@ -158,12 +188,12 @@ class CookieConsentService
             ->get();
 
         $byLocale = [
-            'id' => ['accepted' => 0, 'declined' => 0],
-            'en' => ['accepted' => 0, 'declined' => 0],
+            'id' => ['accepted' => 0, 'custom' => 0, 'declined' => 0],
+            'en' => ['accepted' => 0, 'custom' => 0, 'declined' => 0],
         ];
         foreach ($localeCounts as $row) {
             $loc = in_array($row->locale, ['id', 'en'], true) ? $row->locale : 'id';
-            if ($row->status === 'accepted' || $row->status === 'declined') {
+            if (in_array($row->status, ['accepted', 'custom', 'declined'], true)) {
                 $byLocale[$loc][$row->status] += (int) $row->total;
             }
         }
@@ -180,9 +210,11 @@ class CookieConsentService
             'period' => $period,
             'total_events' => $totalEvents,
             'accepted_count' => $acceptedCount,
+            'custom_count' => $customCount,
             'declined_count' => $declinedCount,
             'unique_visitors' => $uniqueVisitors,
             'unique_accepted' => $uniqueAccepted,
+            'unique_custom' => $uniqueCustom,
             'unique_declined' => $uniqueDeclined,
             'accept_rate' => $acceptRate,
             'decline_rate' => $declineRate,
@@ -202,6 +234,7 @@ class CookieConsentService
             'is_member' => $item->user_id !== null,
             'device_id' => $item->device_id,
             'status' => $item->status,
+            'preferences' => $item->preferences,
             'locale' => $item->locale,
             'path' => $item->path,
             'device_category' => $item->device_category,
@@ -218,15 +251,17 @@ class CookieConsentService
             'period' => $period,
             'total_events' => 0,
             'accepted_count' => 0,
+            'custom_count' => 0,
             'declined_count' => 0,
             'unique_visitors' => 0,
             'unique_accepted' => 0,
+            'unique_custom' => 0,
             'unique_declined' => 0,
             'accept_rate' => 0.0,
             'decline_rate' => 0.0,
             'by_locale' => [
-                'id' => ['accepted' => 0, 'declined' => 0],
-                'en' => ['accepted' => 0, 'declined' => 0],
+                'id' => ['accepted' => 0, 'custom' => 0, 'declined' => 0],
+                'en' => ['accepted' => 0, 'custom' => 0, 'declined' => 0],
             ],
             'daily_trend' => [],
             'recent_logs' => [],
