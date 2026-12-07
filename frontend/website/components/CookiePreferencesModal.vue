@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { reactive, watch, onMounted, onUnmounted } from 'vue'
-import { X, ChevronDown, ChevronUp, Lock, ShieldCheck } from 'lucide-vue-next'
+import { X, ChevronDown, ChevronUp, Lock } from 'lucide-vue-next'
 import { useI18n } from '~/composables/useI18n'
 import { useCookieConsent } from '~/composables/useCookieConsent'
 
@@ -177,31 +177,26 @@ const cookieDetails: Record<'essential' | 'marketing' | 'analytics', CookieDetai
         aria-labelledby="cookie-modal-title"
         @click.self="closePreferencesModal"
       >
-        <div class="cookie-modal-card w-full bg-white text-slate-800 rounded-2xl flex flex-col overflow-hidden border border-slate-200">
+        <div class="cookie-modal-card w-full bg-white text-slate-800 rounded-xl flex flex-col overflow-hidden border border-slate-200">
           <!-- Header -->
-          <div class="px-6 sm:px-7 py-5 flex items-start justify-between gap-4 border-b border-slate-200 bg-slate-50/70 shrink-0">
-            <div class="flex items-start gap-3">
-              <div class="cookie-modal-badge shrink-0">
-                <ShieldCheck class="w-5 h-5" />
-              </div>
-              <div>
-                <h2
-                  id="cookie-modal-title"
-                  class="text-base sm:text-lg font-bold text-slate-900 leading-snug"
-                >
-                  {{ t('cookie_consent.modal_title') }}
-                </h2>
-                <p class="mt-0.5 text-xs sm:text-[13px] text-slate-500 leading-relaxed">
-                  {{ t('cookie_consent.modal_subtitle') }}
-                </p>
-              </div>
+          <div class="px-6 sm:px-7 py-5 flex items-start justify-between gap-4 border-b border-slate-200 bg-white shrink-0">
+            <div class="cookie-modal-header-copy">
+              <h2
+                id="cookie-modal-title"
+                class="text-base sm:text-lg font-bold text-slate-900 leading-snug"
+              >
+                {{ t('cookie_consent.modal_title') }}
+              </h2>
+              <p class="mt-0.5 text-xs sm:text-[13px] text-slate-500 leading-relaxed">
+                {{ t('cookie_consent.modal_subtitle') }}
+              </p>
             </div>
 
             <button
               type="button"
               @click="closePreferencesModal"
               :aria-label="t('common.close')"
-              class="w-8 h-8 inline-flex items-center justify-center rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-200/70 transition-colors cursor-pointer shrink-0"
+              class="w-8 h-8 inline-flex items-center justify-center rounded-md text-slate-400 hover:text-slate-800 hover:bg-slate-100 transition-colors cursor-pointer shrink-0"
             >
               <X class="w-4 h-4" />
             </button>
@@ -418,7 +413,7 @@ const cookieDetails: Record<'essential' | 'marketing' | 'analytics', CookieDetai
             <button
               type="button"
               @click="handleDone"
-              class="cookie-done-btn w-full py-2.5 rounded-lg text-white font-bold text-sm tracking-wide transition-colors cursor-pointer"
+              class="cookie-done-btn w-full py-2.5 rounded-md text-white font-bold text-sm tracking-wide transition-colors cursor-pointer"
             >
               {{ t('cookie_consent.done') }}
             </button>
@@ -440,19 +435,12 @@ const cookieDetails: Record<'essential' | 'marketing' | 'analytics', CookieDetai
 .cookie-modal-card {
   max-width: 620px;
   max-height: 88vh;
-  box-shadow: 0 24px 60px rgba(15, 23, 42, 0.35);
+  box-shadow: 0 24px 60px rgba(15, 23, 42, 0.28);
 }
 
-.cookie-modal-badge {
-  width: 2.375rem;
-  height: 2.375rem;
-  border-radius: 0.625rem;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: rgba(227, 0, 15, 0.08);
-  border: 1px solid rgba(227, 0, 15, 0.2);
-  color: #e3000f;
+.cookie-modal-header-copy {
+  border-left: 3px solid #e3000f;
+  padding-left: 0.875rem;
 }
 
 .cookie-modal-body {
@@ -559,14 +547,13 @@ const cookieDetails: Record<'essential' | 'marketing' | 'analytics', CookieDetai
 
 .cookie-done-btn {
   background-color: #e3000f;
-  box-shadow: 0 4px 12px rgba(227, 0, 15, 0.25);
 }
 
 .cookie-done-btn:hover {
-  background-color: #c8000d;
+  background-color: #b3000b;
 }
 
 .cookie-done-btn:active {
-  background-color: #b0000b;
+  background-color: #990009;
 }
 </style>

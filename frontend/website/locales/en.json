@@ -601,12 +601,12 @@
     "close_banner": "Close temporarily",
     "footer_settings": "Cookie Settings",
     "modal_title": "Cookie Preference Settings",
-    "modal_subtitle": "Select the cookie categories you would like to allow while browsing KENCANA.",
+    "modal_subtitle": "Select and manage cookie usage according to your preferences. Cookies help the KENCANA website function properly and deliver a more optimal experience.",
     "always_active": "Always Active",
     "active": "Active",
     "inactive": "Inactive",
-    "more_info": "Cookie Details",
-    "hide_info": "Hide Details",
+    "more_info": "More Information",
+    "hide_info": "Hide Information",
     "done": "Save Preferences",
     "col_cookie": "Cookie / Storage Name",
     "col_provider": "Provider",
@@ -614,16 +614,16 @@
     "col_expiry": "Retention",
     "groups": {
       "essential": {
-        "title": "Essential Cookies",
-        "description": "Required for core website functionality, including language preferences, cookie consent status, and secure member login sessions."
+        "title": "ESSENTIAL COOKIES",
+        "description": "Cookies required for the main functions of the website to operate properly. These cookies support basic features and cannot be disabled."
       },
       "marketing": {
-        "title": "Marketing Cookies",
-        "description": "Used to measure advertising campaign effectiveness (Meta Pixel & Google Ads) and help deliver product information more relevant to your project needs."
+        "title": "MARKETING COOKIES",
+        "description": "Cookies that help understand visitor activity to support marketing efforts and display more relevant content."
       },
       "analytics": {
-        "title": "Analytics Cookies",
-        "description": "Collect aggregated usage statistics (Google Analytics & internal visitor analytics) to help us improve website performance and user experience."
+        "title": "ANALYTICS COOKIES",
+        "description": "Cookies used to collect visit statistics and understand how visitors use the website."
       }
     }
   }

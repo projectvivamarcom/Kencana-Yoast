@@ -601,12 +601,12 @@
     "close_banner": "Tutup sementara",
     "footer_settings": "Cookie Settings",
     "modal_title": "Pengaturan Preferensi Cookie",
-    "modal_subtitle": "Pilih kategori cookie yang ingin Anda izinkan saat mengakses situs web KENCANA.",
+    "modal_subtitle": "Pilih dan atur penggunaan cookie sesuai preferensi Anda. Cookie membantu website KENCANA berfungsi dengan baik serta memberikan pengalaman yang lebih optimal.",
     "always_active": "Selalu Aktif",
     "active": "Aktif",
     "inactive": "Nonaktif",
-    "more_info": "Detail Cookie",
-    "hide_info": "Tutup Detail",
+    "more_info": "Informasi Lebih Lanjut",
+    "hide_info": "Sembunyikan Informasi",
     "done": "Simpan Preferensi",
     "col_cookie": "Nama Cookie / Storage",
     "col_provider": "Penyedia",
@@ -614,16 +614,16 @@
     "col_expiry": "Masa Simpan",
     "groups": {
       "essential": {
-        "title": "Cookie Wajib (Essential)",
-        "description": "Diperlukan untuk menjalankan fungsi dasar situs web, seperti menyimpan preferensi bahasa, status persetujuan cookie, dan menjaga sesi akun member Anda tetap aman."
+        "title": "COOKIE ESENSIAL",
+        "description": "Cookie yang diperlukan agar fungsi utama website berjalan dengan baik. Cookie ini mendukung fitur dasar dan tidak dapat dinonaktifkan."
       },
       "marketing": {
-        "title": "Cookie Pemasaran (Marketing)",
-        "description": "Digunakan untuk mengukur efektivitas kampanye iklan (Meta Pixel & Google Ads) serta membantu kami menyajikan informasi produk yang lebih relevan dengan kebutuhan proyek Anda."
+        "title": "COOKIE PEMASARAN",
+        "description": "Cookie yang membantu memahami aktivitas pengunjung untuk mendukung pemasaran dan menampilkan konten yang lebih relevan."
       },
       "analytics": {
-        "title": "Cookie Analitik (Analytics)",
-        "description": "Mengumpulkan data statistik kunjungan secara teragregasi (Google Analytics & analitik internal) untuk membantu kami meningkatkan performa dan kenyamanan situs web."
+        "title": "COOKIE ANALITIK",
+        "description": "Cookie yang digunakan untuk mengumpulkan data statistik kunjungan dan memahami bagaimana pengunjung menggunakan website."
       }
     }
   }
