@@ -604,6 +604,9 @@ onMounted(() => {
               </div>
               <span class="text-xs font-mono text-slate-500 dark:text-slate-400">{{ pillar.percentage }}%</span>
             </div>
+            <div v-if="pillar.account_handle && selectedAccountId === 'all'" class="text-[11px] text-slate-400 truncate">
+              {{ pillar.account_handle }}
+            </div>
             <ProgressBar :value="Math.min(pillar.percentage, 100)" :showValue="false" style="height: 6px" />
             <div class="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
               <span>Target: {{ pillar.target_quota }}</span>

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, reactive, computed, onMounted } from 'vue'
+import { ref, reactive, computed, onMounted, watch } from 'vue'
 import {
   Lightbulb,
   Plus,
@@ -17,6 +17,7 @@ import {
   Package
 } from 'lucide-vue-next'
 import { socmedApi } from '../../services/socmedApi'
+import { filterPillarsByAccount } from '../../utils/socmedPillars'
 import PageHeader from '../../components/common/PageHeader.vue'
 
 const loading = ref(true)
@@ -54,6 +55,23 @@ const convertForm = reactive({
 const filteredAccounts = computed(() => {
   if (!convertForm.platform) return accounts.value
   return accounts.value.filter(a => a.platform?.toLowerCase() === convertForm.platform.toLowerCase())
+})
+
+const filteredConvertPillars = computed(() =>
+  filterPillarsByAccount(pillars.value, convertForm.account_id, convertForm.platform, accounts.value)
+)
+
+watch(() => convertForm.platform, () => {
+  const list = filteredAccounts.value
+  if (!list.some(a => Number(a.id) === Number(convertForm.account_id))) {
+    convertForm.account_id = list[0]?.id ?? ''
+  }
+})
+
+watch(filteredConvertPillars, (list) => {
+  if (!list.some(p => Number(p.id) === Number(convertForm.pillar_id))) {
+    convertForm.pillar_id = list[0]?.id ?? ''
+  }
 })
 
 const productOptions = computed(() => {
@@ -140,6 +158,10 @@ async function submitCreate() {
 
 function openConvert(item: any) {
   convertTarget.value = item
+  if (!convertForm.account_id && filteredAccounts.value.length > 0) {
+    convertForm.account_id = filteredAccounts.value[0].id
+  }
+  convertForm.pillar_id = filteredConvertPillars.value[0]?.id ?? ''
   showConvertModal.value = true
 }
 
@@ -498,7 +520,7 @@ onMounted(() => {
         <div>
           <label class="block font-semibold mb-1">Content Pillar *</label>
           <select v-model="convertForm.pillar_id" class="w-full bg-slate-50 p-2.5 rounded-lg border text-xs dark:bg-slate-800/60 text-slate-800 dark:text-slate-100">
-            <option v-for="p in pillars" :key="p.id" :value="p.id">{{ p.name }}</option>
+            <option v-for="p in filteredConvertPillars" :key="p.id" :value="p.id">{{ p.name }}</option>
           </select>
         </div>
 

@@ -312,12 +312,13 @@ export const socmedApi = {
   },
 
   // 8. Master Data: Pillars & Accounts
-  async getPillars() {
-    const res = await laravelClient.get('/admin/socmed/pillars')
+  async getPillars(params?: { account_id?: number | string; strict?: boolean; active_only?: boolean }) {
+    const res = await laravelClient.get('/admin/socmed/pillars', { params })
     return res.data.data
   },
 
   async storePillar(payload: {
+    account_id?: number | null
     name: string
     code: string
     description?: string
@@ -330,6 +331,7 @@ export const socmedApi = {
   },
 
   async updatePillar(id: number | string, payload: {
+    account_id?: number | null
     name?: string
     code?: string
     description?: string

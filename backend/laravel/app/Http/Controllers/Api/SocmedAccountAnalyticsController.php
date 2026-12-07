@@ -88,8 +88,17 @@ class SocmedAccountAnalyticsController extends Controller
                 'reach' => $item->extra_json['reach'] ?? 0,
             ]);
 
-        // 3. Performa Berdasarkan Content Pillar
-        $pillarStats = ContentPillar::where('is_active', true)->get()->map(function ($pillar) use ($account) {
+        // 3. Performa Berdasarkan Content Pillar (prioritaskan pillar spesifik akun, fallback ke pillar global)
+        $accountPillars = ContentPillar::where('is_active', true)
+            ->where('account_id', $account->id)
+            ->get();
+        if ($accountPillars->isEmpty()) {
+            $accountPillars = ContentPillar::where('is_active', true)
+                ->whereNull('account_id')
+                ->get();
+        }
+
+        $pillarStats = $accountPillars->map(function ($pillar) use ($account) {
             $posts = ContentPost::where('account_id', $account->id)
                 ->whereHas('request', fn($q) => $q->where('pillar_id', $pillar->id))
                 ->with('latestSnapshot')

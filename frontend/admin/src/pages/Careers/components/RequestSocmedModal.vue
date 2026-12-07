@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, reactive, watch, onMounted } from 'vue'
+import { ref, reactive, watch, onMounted, computed } from 'vue'
 import {
   X,
   Share2,
@@ -14,6 +14,7 @@ import {
 } from 'lucide-vue-next'
 import type { JobPosting } from '../types/career.types'
 import { socmedApi } from '../../../services/socmedApi'
+import { filterPillarsByAccount } from '../../../utils/socmedPillars'
 
 const props = defineProps<{
   isOpen: boolean
@@ -28,9 +29,11 @@ const emit = defineEmits<{
 const isSubmitting = ref(false)
 const errorMessage = ref<string | null>(null)
 const pillars = ref<any[]>([])
+const accounts = ref<any[]>([])
 
 const form = reactive({
   platform: 'instagram',
+  account_id: '' as string | number,
   format: 'Feed Poster (1:1 / 4:5)',
   pillar_id: '' as string | number,
   priority: 'normal',
@@ -102,16 +105,46 @@ function initDefaultDates() {
   form.planned_post_at = postDate.toISOString().split('T')[0]
 }
 
+const filteredAccountsByPlatform = computed(() => {
+  const plat = (form.platform || '').toLowerCase()
+  return accounts.value.filter(a => !plat || a.platform?.toLowerCase() === plat)
+})
+
+const filteredPillars = computed(() =>
+  filterPillarsByAccount(pillars.value, form.account_id, form.platform, accounts.value)
+)
+
+watch(() => form.platform, () => {
+  const list = filteredAccountsByPlatform.value
+  if (!list.some(a => Number(a.id) === Number(form.account_id))) {
+    form.account_id = list[0]?.id ?? ''
+  }
+})
+
+watch(filteredPillars, (list) => {
+  if (!list.some(p => Number(p.id) === Number(form.pillar_id))) {
+    const defaultPillar = list.find(p => p.code?.toLowerCase() === 'informasi' || p.code?.toLowerCase() === 'promosi')
+    form.pillar_id = defaultPillar?.id ?? list[0]?.id ?? ''
+  }
+})
+
 async function fetchPillars() {
   try {
-    const res = await socmedApi.getPillars()
-    pillars.value = res || []
-    // Cari pillar informasi atau promosi sebagai default
-    const defaultPillar = pillars.value.find(p => p.code === 'informasi' || p.code === 'promosi')
+    const [pRes, aRes] = await Promise.all([
+      socmedApi.getPillars(),
+      socmedApi.getAccounts().catch(() => [])
+    ])
+    pillars.value = pRes || []
+    accounts.value = aRes || []
+    if (!form.account_id && filteredAccountsByPlatform.value.length > 0) {
+      form.account_id = filteredAccountsByPlatform.value[0].id
+    }
+    const list = filteredPillars.value
+    const defaultPillar = list.find(p => p.code?.toLowerCase() === 'informasi' || p.code?.toLowerCase() === 'promosi')
     if (defaultPillar) {
       form.pillar_id = defaultPillar.id
-    } else if (pillars.value.length > 0) {
-      form.pillar_id = pillars.value[0].id
+    } else if (list.length > 0) {
+      form.pillar_id = list[0].id
     }
   } catch (e) {
     console.error('Gagal mengambil content pillars:', e)
@@ -154,6 +187,7 @@ async function submitRequest() {
     const payload = {
       content_type: 'organik',
       platform: form.platform,
+      account_id: form.account_id ? Number(form.account_id) : null,
       format: form.format,
       pillar_id: form.pillar_id ? Number(form.pillar_id) : null,
       priority: form.priority,
@@ -241,8 +275,8 @@ async function submitRequest() {
           </div>
         </div>
 
-        <!-- Settings Bar (Grid 3 Kolom) -->
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <!-- Settings Bar (Grid 4 Kolom) -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
           <!-- Platform -->
           <div class="space-y-1.5">
             <label class="font-semibold text-slate-700 dark:text-slate-300">
@@ -256,6 +290,22 @@ async function submitRequest() {
               <option value="linkedin">LinkedIn</option>
               <option value="tiktok">TikTok</option>
               <option value="youtube">YouTube</option>
+            </select>
+          </div>
+
+          <!-- Akun Target -->
+          <div class="space-y-1.5">
+            <label class="font-semibold text-slate-700 dark:text-slate-300">
+              Akun Target
+            </label>
+            <select
+              v-model="form.account_id"
+              class="w-full bg-slate-50 dark:bg-slate-800 p-2.5 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200 focus:outline-hidden focus:border-[#C8102E]"
+            >
+              <option value="">Default Platform</option>
+              <option v-for="acc in filteredAccountsByPlatform" :key="acc.id" :value="acc.id">
+                {{ acc.account_name }} ({{ acc.account_handle }})
+              </option>
             </select>
           </div>
 
@@ -284,7 +334,7 @@ async function submitRequest() {
               v-model="form.pillar_id"
               class="w-full bg-slate-50 dark:bg-slate-800 p-2.5 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200 focus:outline-hidden focus:border-[#C8102E]"
             >
-              <option v-for="pil in pillars" :key="pil.id" :value="pil.id">
+              <option v-for="pil in filteredPillars" :key="pil.id" :value="pil.id">
                 {{ pil.name }} ({{ pil.code }})
               </option>
             </select>

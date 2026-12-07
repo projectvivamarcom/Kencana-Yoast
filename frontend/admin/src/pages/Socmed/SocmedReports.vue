@@ -362,7 +362,10 @@ onMounted(() => {
               </thead>
               <tbody class="divide-y divide-slate-100">
                 <tr v-for="p in overview?.pillars_quota" :key="p.id">
-                  <td class="p-2 font-semibold" :style="{ color: p.color }">{{ p.name }}</td>
+                  <td class="p-2 font-semibold" :style="{ color: p.color }">
+                    <div>{{ p.name }}</div>
+                    <div v-if="p.account_handle" class="text-[11px] font-normal text-slate-400">{{ p.account_handle }}</div>
+                  </td>
                   <td class="p-2 text-center font-mono">{{ p.target_quota }}</td>
                   <td class="p-2 text-center font-semibold text-slate-800">{{ p.current_count }}</td>
                   <td class="p-2 text-right">

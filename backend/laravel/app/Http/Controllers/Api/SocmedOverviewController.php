@@ -80,12 +80,37 @@ class SocmedOverviewController extends Controller
         $startOfMonth = $monthDate->copy()->startOfMonth();
         $endOfMonth = $monthDate->copy()->endOfMonth();
 
-        $pillars = ContentPillar::where('is_active', true)->get()->map(function ($pillar) use ($startOfMonth, $endOfMonth) {
-            $count = ContentRequest::where('pillar_id', $pillar->id)
-                ->whereBetween('created_at', [$startOfMonth, $endOfMonth])
-                ->count();
+        $pillarQuery = ContentPillar::with('account:id,platform,account_name,account_handle')
+            ->where('is_active', true);
+
+        if ($accountId && $accountId !== 'all') {
+            $hasAccountPillars = ContentPillar::where('is_active', true)
+                ->where('account_id', $accountId)
+                ->exists();
+            if ($hasAccountPillars) {
+                $pillarQuery->where('account_id', $accountId);
+            } else {
+                $pillarQuery->whereNull('account_id');
+            }
+        }
+
+        $pillars = $pillarQuery->get()->map(function ($pillar) use ($startOfMonth, $endOfMonth, $accountId) {
+            $reqCountQuery = ContentRequest::where('pillar_id', $pillar->id)
+                ->whereBetween('created_at', [$startOfMonth, $endOfMonth]);
+
+            if ($accountId && $accountId !== 'all') {
+                $reqCountQuery->where('account_id', $accountId);
+            } elseif ($pillar->account_id) {
+                $reqCountQuery->where('account_id', $pillar->account_id);
+            }
+
+            $count = $reqCountQuery->count();
             return [
                 'id' => $pillar->id,
+                'account_id' => $pillar->account_id,
+                'account_name' => $pillar->account?->account_name,
+                'account_handle' => $pillar->account?->account_handle,
+                'platform' => $pillar->account?->platform,
                 'name' => $pillar->name,
                 'code' => $pillar->code,
                 'color' => $pillar->color,

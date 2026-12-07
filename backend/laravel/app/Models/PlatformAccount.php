@@ -26,6 +26,11 @@ class PlatformAccount extends Model
         'is_active' => 'boolean',
     ];
 
+    public function pillars(): HasMany
+    {
+        return $this->hasMany(ContentPillar::class, 'account_id');
+    }
+
     public function posts(): HasMany
     {
         return $this->hasMany(ContentPost::class, 'account_id');

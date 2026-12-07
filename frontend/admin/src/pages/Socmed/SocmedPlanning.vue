@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, reactive, onMounted, computed, nextTick } from 'vue'
+import { ref, reactive, onMounted, computed, nextTick, watch } from 'vue'
 import {
   FileText,
   Plus,
@@ -28,6 +28,7 @@ import {
   RotateCcw
 } from 'lucide-vue-next'
 import { socmedApi } from '../../services/socmedApi'
+import { filterPillarsByAccount, formatPillarLabel } from '../../utils/socmedPillars'
 import { useAuthStore } from '../../stores/authStore'
 import PageHeader from '../../components/common/PageHeader.vue'
 
@@ -120,6 +121,31 @@ const filteredAccountsByPlatform = computed(() => {
   const plat = formData.platform.toLowerCase()
   const matched = accounts.value.filter(a => a.platform && a.platform.toLowerCase() === plat)
   return matched.length > 0 ? matched : accounts.value
+})
+
+const filteredPillarsForForm = computed(() =>
+  filterPillarsByAccount(pillars.value, formData.account_id, formData.platform, accounts.value)
+)
+
+const filteredPillarsForFilter = computed(() =>
+  filterPillarsByAccount(pillars.value, filters.account_id, filters.platform, accounts.value)
+)
+
+watch(filteredPillarsForForm, (list) => {
+  if (formData.content_type !== 'organik') return
+  const exists = list.some(p => Number(p.id) === Number(formData.pillar_id))
+  if (!exists) {
+    formData.pillar_id = list[0]?.id ?? ''
+  }
+})
+
+watch(() => [filters.account_id, filters.platform], () => {
+  if (filters.pillar_id !== 'all') {
+    const exists = filteredPillarsForFilter.value.some(p => Number(p.id) === Number(filters.pillar_id))
+    if (!exists) {
+      filters.pillar_id = 'all'
+    }
+  }
 })
 
 const DEFAULT_FORMATS_BY_PLATFORM: Record<string, string[]> = {
@@ -215,6 +241,16 @@ async function submitQuickFormat() {
 
 function selectPlatform(plat: string) {
   formData.platform = plat
+  const platLower = plat.toLowerCase()
+  const platAccounts = accounts.value.filter(a => a.platform && a.platform.toLowerCase() === platLower)
+  if (platAccounts.length > 0) {
+    const currentStillValid = platAccounts.some(a => Number(a.id) === Number(formData.account_id))
+    if (!currentStillValid) {
+      formData.account_id = platAccounts[0].id
+    }
+  } else {
+    formData.account_id = ''
+  }
   const available = formatsByPlatform.value[plat] || DEFAULT_FORMATS_BY_PLATFORM[plat] || ['Reels', 'Feed', 'Video']
   if (!available.includes(formData.format)) {
     formData.format = available[0] || 'Reels'
@@ -249,6 +285,7 @@ const deleting = ref(false)
 const showQuickPillarModal = ref(false)
 const quickPillarLoading = ref(false)
 const quickPillarForm = reactive({
+  account_id: null as number | null,
   name: '',
   code: '',
   description: '',
@@ -257,6 +294,7 @@ const quickPillarForm = reactive({
 })
 
 function openQuickAddPillar() {
+  quickPillarForm.account_id = formData.account_id ? Number(formData.account_id) : null
   quickPillarForm.name = ''
   quickPillarForm.code = ''
   quickPillarForm.description = ''
@@ -273,6 +311,7 @@ async function submitQuickPillar() {
   quickPillarLoading.value = true
   try {
     const res = await socmedApi.storePillar({
+      account_id: quickPillarForm.account_id ? Number(quickPillarForm.account_id) : null,
       name: quickPillarForm.name.trim(),
       code: quickPillarForm.code.trim().toUpperCase(),
       description: quickPillarForm.description.trim(),
@@ -473,8 +512,8 @@ function openCreateModal() {
   formError.value = null
   formData.content_type = 'organik'
   formData.platform = 'instagram'
-  formData.account_id = ''
-  formData.pillar_id = pillars.value.length > 0 ? pillars.value[0].id : ''
+  formData.account_id = filteredAccountsByPlatform.value[0]?.id ?? ''
+  formData.pillar_id = filteredPillarsForForm.value[0]?.id ?? ''
   formData.title = ''
   formData.brief = ''
   formData.objective = ''
@@ -901,7 +940,9 @@ onMounted(() => {
           class="bg-slate-50 dark:bg-slate-800 text-xs px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 font-medium"
         >
           <option value="all">Semua Pillar</option>
-          <option v-for="p in pillars" :key="p.id" :value="p.id">{{ p.name }}</option>
+          <option v-for="p in filteredPillarsForFilter" :key="p.id" :value="p.id">
+            {{ filters.account_id !== 'all' ? p.name : formatPillarLabel(p) }}
+          </option>
         </select>
 
         <!-- Status Filter -->
@@ -1262,10 +1303,10 @@ onMounted(() => {
                 </button>
               </div>
 
-              <div v-if="pillars.length > 0" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <div v-if="filteredPillarsForForm.length > 0" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                 <button
                   type="button"
-                  v-for="p in pillars"
+                  v-for="p in filteredPillarsForForm"
                   :key="p.id"
                   @click="formData.pillar_id = p.id"
                   class="p-3 rounded-lg border text-left transition-all flex items-center justify-between cursor-pointer"
@@ -1867,6 +1908,19 @@ onMounted(() => {
         </div>
 
         <form @submit.prevent="submitQuickPillar" class="space-y-3 text-xs">
+          <div>
+            <label class="block font-semibold mb-1 text-slate-700 dark:text-slate-300">Akun Sosial Media</label>
+            <select
+              v-model="quickPillarForm.account_id"
+              class="w-full bg-slate-50 dark:bg-slate-800 p-2.5 rounded-lg border border-slate-200 dark:border-slate-700 text-xs text-slate-900 dark:text-white focus:outline-hidden focus:ring-2 focus:ring-rose-500"
+            >
+              <option :value="null">Umum / Semua Akun (Global)</option>
+              <option v-for="acc in accounts" :key="acc.id" :value="acc.id">
+                {{ acc.account_name }} ({{ acc.account_handle }}) — {{ acc.platform }}
+              </option>
+            </select>
+          </div>
+
           <div>
             <label class="block font-semibold mb-1 text-slate-700 dark:text-slate-300">Nama Pillar *</label>
             <input

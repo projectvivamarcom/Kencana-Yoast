@@ -61,12 +61,20 @@ const filteredAccounts = computed(() => {
 // SEARCH, FILTER & PAGINATION: CONTENT PILLARS
 // ==========================================
 const pillarSearch = ref('')
+const pillarAccountFilter = ref<string>('all')
 const pillarStatusFilter = ref('all')
 const pillarCurrentPage = ref(1)
 const pillarPerPage = ref(8)
 
 const filteredPillars = computed(() => {
   return pillars.value.filter(pil => {
+    if (pillarAccountFilter.value !== 'all') {
+      if (pillarAccountFilter.value === 'global') {
+        if (pil.account_id != null) return false
+      } else if (Number(pil.account_id) !== Number(pillarAccountFilter.value)) {
+        return false
+      }
+    }
     if (pillarStatusFilter.value !== 'all') {
       const wantActive = pillarStatusFilter.value === 'active'
       if (pil.is_active !== wantActive) return false
@@ -76,7 +84,8 @@ const filteredPillars = computed(() => {
       const nameMatch = pil.name?.toLowerCase().includes(q)
       const codeMatch = pil.code?.toLowerCase().includes(q)
       const descMatch = pil.description?.toLowerCase().includes(q)
-      if (!nameMatch && !codeMatch && !descMatch) return false
+      const accMatch = pil.account?.account_handle?.toLowerCase().includes(q) || pil.account?.account_name?.toLowerCase().includes(q)
+      if (!nameMatch && !codeMatch && !descMatch && !accMatch) return false
     }
     return true
   })
@@ -91,7 +100,7 @@ const paginatedPillars = computed(() => {
   return filteredPillars.value.slice(start, start + pillarPerPage.value)
 })
 
-watch([pillarSearch, pillarStatusFilter], () => {
+watch([pillarSearch, pillarAccountFilter, pillarStatusFilter], () => {
   pillarCurrentPage.value = 1
 })
 
@@ -118,6 +127,7 @@ const isEditingPillar = ref(false)
 const savingPillar = ref(false)
 const pillarForm = reactive({
   id: null as number | null,
+  account_id: null as number | null,
   name: '',
   code: '',
   description: '',
@@ -284,6 +294,11 @@ async function deleteAccount(acc: any) {
 function openCreatePillar() {
   isEditingPillar.value = false
   pillarForm.id = null
+  if (pillarAccountFilter.value !== 'all' && pillarAccountFilter.value !== 'global') {
+    pillarForm.account_id = Number(pillarAccountFilter.value)
+  } else {
+    pillarForm.account_id = accounts.value[0]?.id ?? null
+  }
   pillarForm.name = ''
   pillarForm.code = ''
   pillarForm.description = ''
@@ -296,6 +311,7 @@ function openCreatePillar() {
 function openEditPillar(pil: any) {
   isEditingPillar.value = true
   pillarForm.id = pil.id
+  pillarForm.account_id = pil.account_id ?? null
   pillarForm.name = pil.name
   pillarForm.code = pil.code
   pillarForm.description = pil.description || ''
@@ -312,25 +328,20 @@ async function savePillar() {
   }
   savingPillar.value = true
   try {
+    const payload = {
+      account_id: pillarForm.account_id ? Number(pillarForm.account_id) : null,
+      name: pillarForm.name.trim(),
+      code: pillarForm.code.trim().toUpperCase(),
+      description: pillarForm.description.trim(),
+      target_quota: Number(pillarForm.target_quota),
+      color: pillarForm.color,
+      is_active: pillarForm.is_active
+    }
     if (isEditingPillar.value && pillarForm.id) {
-      await socmedApi.updatePillar(pillarForm.id, {
-        name: pillarForm.name.trim(),
-        code: pillarForm.code.trim().toUpperCase(),
-        description: pillarForm.description.trim(),
-        target_quota: Number(pillarForm.target_quota),
-        color: pillarForm.color,
-        is_active: pillarForm.is_active
-      })
+      await socmedApi.updatePillar(pillarForm.id, payload)
       showToast('Content Pillar berhasil diperbarui.')
     } else {
-      await socmedApi.storePillar({
-        name: pillarForm.name.trim(),
-        code: pillarForm.code.trim().toUpperCase(),
-        description: pillarForm.description.trim(),
-        target_quota: Number(pillarForm.target_quota),
-        color: pillarForm.color,
-        is_active: pillarForm.is_active
-      })
+      await socmedApi.storePillar(payload)
       showToast('Content Pillar baru berhasil ditambahkan.')
     }
     showPillarModal.value = false
@@ -711,25 +722,39 @@ onMounted(() => {
           <input
             v-model="pillarSearch"
             type="text"
-            placeholder="Cari pillar..."
+            placeholder="Cari pillar atau akun..."
             class="w-full bg-slate-50 dark:bg-slate-800/80 pl-8 pr-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 focus:outline-hidden text-xs text-slate-800 dark:text-slate-100"
           />
         </div>
 
-        <select
-          v-model="pillarStatusFilter"
-          class="w-full sm:w-auto bg-slate-50 dark:bg-slate-800/80 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-xs text-slate-800 dark:text-slate-100"
-        >
-          <option value="all">Semua ({{ pillars.length }})</option>
-          <option value="active">Aktif</option>
-          <option value="inactive">Nonaktif</option>
-        </select>
+        <div class="flex flex-wrap items-center gap-2 w-full sm:w-auto">
+          <select
+            v-model="pillarAccountFilter"
+            class="flex-1 sm:flex-initial bg-slate-50 dark:bg-slate-800/80 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-xs text-slate-800 dark:text-slate-100"
+          >
+            <option value="all">Semua Akun</option>
+            <option v-for="acc in accounts" :key="acc.id" :value="String(acc.id)">
+              {{ acc.account_handle }} ({{ acc.platform }})
+            </option>
+            <option value="global">Umum / Global</option>
+          </select>
+
+          <select
+            v-model="pillarStatusFilter"
+            class="flex-1 sm:flex-initial bg-slate-50 dark:bg-slate-800/80 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-xs text-slate-800 dark:text-slate-100"
+          >
+            <option value="all">Semua ({{ pillars.length }})</option>
+            <option value="active">Aktif</option>
+            <option value="inactive">Nonaktif</option>
+          </select>
+        </div>
       </div>
 
       <div class="overflow-x-auto">
         <table class="w-full text-left text-xs text-slate-600 dark:text-slate-300">
           <thead class="bg-slate-50 dark:bg-slate-800 text-slate-500 font-semibold border-b border-slate-200 dark:border-slate-700 dark:text-slate-400">
             <tr>
+              <th class="p-3">Akun</th>
               <th class="p-3">Pillar</th>
               <th class="p-3">Kode</th>
               <th class="p-3">Deskripsi</th>
@@ -741,11 +766,23 @@ onMounted(() => {
           </thead>
           <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
             <tr v-if="filteredPillars.length === 0">
-              <td colspan="7" class="p-6 text-center text-xs text-slate-400">
+              <td colspan="8" class="p-6 text-center text-xs text-slate-400">
                 Tidak ada content pillar yang sesuai.
               </td>
             </tr>
             <tr v-for="pil in paginatedPillars" :key="pil.id" class="hover:bg-slate-50/60 dark:hover:bg-slate-800/40 transition">
+              <td class="p-3 whitespace-nowrap">
+                <span
+                  v-if="pil.account"
+                  class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold"
+                  :class="getPlatformBadgeClass(pil.account.platform)"
+                >
+                  {{ pil.account.account_handle }}
+                </span>
+                <span v-else class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-medium bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400">
+                  Umum (Global)
+                </span>
+              </td>
               <td class="p-3 font-semibold" :style="{ color: pil.color }">{{ pil.name }}</td>
               <td class="p-3 font-mono text-xs uppercase">{{ pil.code }}</td>
               <td class="p-3 text-slate-500 dark:text-slate-400 max-w-sm">{{ pil.description || '-' }}</td>
@@ -1208,6 +1245,16 @@ onMounted(() => {
         </div>
 
         <form @submit.prevent="savePillar" class="space-y-3">
+          <div>
+            <label class="block font-semibold text-slate-700 dark:text-slate-300 mb-1">Akun Sosial Media</label>
+            <select v-model="pillarForm.account_id" class="w-full bg-slate-50 dark:bg-slate-800 p-2.5 rounded-lg border text-xs focus:outline-none text-slate-800 dark:text-slate-100">
+              <option :value="null">Umum / Semua Akun (Global)</option>
+              <option v-for="acc in accounts" :key="acc.id" :value="acc.id">
+                {{ acc.account_name }} ({{ acc.account_handle }}) — {{ acc.platform }}
+              </option>
+            </select>
+          </div>
+
           <div>
             <label class="block font-semibold text-slate-700 dark:text-slate-300 mb-1">Nama Pillar *</label>
             <input v-model="pillarForm.name" type="text" placeholder="Mis. Edukasi Baja Ringan" required class="w-full bg-slate-50 dark:bg-slate-800 p-2.5 rounded-lg border text-xs focus:outline-none text-slate-800 dark:text-slate-100" />

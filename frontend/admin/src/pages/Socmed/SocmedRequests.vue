@@ -22,8 +22,6 @@ import {
   X,
   Send,
   Eye,
-  Table as TableIcon,
-  LayoutGrid,
   Calendar,
   User as UserIcon,
   Tag,
@@ -65,9 +63,6 @@ const newPicForm = reactive({
   password: '',
   phone: '',
 })
-
-// View Mode: Table (default) vs Grid / Cards
-const viewMode = ref<'table' | 'grid'>('table')
 
 const statusOptions = [
   { value: 'request_baru', label: 'Request Baru' },
@@ -804,30 +799,6 @@ onMounted(() => {
             <input type="checkbox" v-model="filters.overdue_only" @change="onFilterChange" class="rounded text-red-600 focus:ring-red-500 text-slate-800 dark:text-slate-100" />
             <span>Overdue</span>
           </label>
-
-          <!-- View Switcher (Table vs Grid) -->
-          <div class="flex items-center bg-slate-100 dark:bg-slate-800 p-1 rounded-lg border border-slate-200/80 dark:border-slate-700">
-            <button
-              type="button"
-              @click="viewMode = 'table'"
-              :class="viewMode === 'table' ? 'bg-white dark:bg-slate-700 text-[#C8102E] shadow-xs' : 'text-slate-500 hover:text-slate-800 dark:hover:text-slate-200'"
-              class="px-2.5 py-1.5 rounded-lg text-xs font-semibold flex items-center space-x-1.5 transition cursor-pointer"
-              title="Tampilan Tabel"
-            >
-              <TableIcon class="w-3.5 h-3.5" />
-              <span>Tabel</span>
-            </button>
-            <button
-              type="button"
-              @click="viewMode = 'grid'"
-              :class="viewMode === 'grid' ? 'bg-white dark:bg-slate-700 text-[#C8102E] shadow-xs' : 'text-slate-500 hover:text-slate-800 dark:hover:text-slate-200'"
-              class="px-2.5 py-1.5 rounded-lg text-xs font-semibold flex items-center space-x-1.5 transition cursor-pointer"
-              title="Tampilan Kartu / Grid"
-            >
-              <LayoutGrid class="w-3.5 h-3.5" />
-              <span>Kartu</span>
-            </button>
-          </div>
         </div>
       </div>
 
@@ -988,7 +959,7 @@ onMounted(() => {
     <!-- ============================================================= -->
     <!-- 1. TAMPILAN TABEL (PRIMARY VIEW DENGAN STATUS DROPDOWN) -->
     <!-- ============================================================= -->
-    <div v-if="viewMode === 'table'" class="bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 rounded-lg shadow-xs overflow-hidden">
+    <div class="bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 rounded-lg shadow-xs overflow-hidden">
       <!-- Card Header -->
       <div class="p-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
         <div class="flex items-center space-x-3">
@@ -1289,180 +1260,7 @@ onMounted(() => {
     </div>
 
     <!-- ============================================================= -->
-    <!-- 2. TAMPILAN KARTU (GRID VIEW ALTERNATE DENGAN DROPDOWN STATUS) -->
-    <!-- ============================================================= -->
-    <div v-else-if="viewMode === 'grid'">
-      <div v-if="loading" class="p-12 text-center text-xs text-slate-400 bg-white dark:bg-slate-900 rounded-lg border border-slate-200 dark:border-slate-800">
-        Memuat daftar pengerjaan konten...
-      </div>
-
-      <div v-else-if="requests.length === 0" class="p-12 text-center text-xs text-slate-400 bg-white dark:bg-slate-900 rounded-lg border border-slate-200 dark:border-slate-800">
-        Tidak ada request produksi yang ditemukan.
-      </div>
-
-      <div v-else class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-        <div
-          v-for="item in requests"
-          :key="item.id"
-          class="bg-white dark:bg-slate-900 rounded-lg border transition-all shadow-2xs hover:shadow-md flex flex-col justify-between"
-          :class="isOverdue(item) 
-            ? 'border-red-300 dark:border-red-900/60 bg-red-50/10' 
-            : 'border-slate-200/80 dark:border-slate-800'"
-        >
-          <!-- Card Top -->
-          <div class="p-5 space-y-3">
-            <div class="flex items-center justify-between gap-2">
-              <div class="flex items-center gap-1.5 flex-wrap">
-                <span v-if="item.division" class="text-xs font-semibold px-1.5 py-0.5 rounded-full bg-rose-50 text-rose-700 dark:bg-rose-950/40 dark:text-rose-300 border border-rose-200/60 dark:border-rose-900/60">
-                  {{ item.division }}
-                </span>
-                <span class="text-xs font-semibold uppercase px-2 py-0.5 rounded-full" :style="{ backgroundColor: `${item.pillar?.color}15`, color: item.pillar?.color }">
-                  {{ item.platform }} • {{ item.pillar?.name }}
-                </span>
-                <span v-if="item.account" class="text-xs font-semibold px-1.5 py-0.5 rounded-full bg-blue-50 text-blue-700 dark:bg-blue-950/40 dark:text-blue-300 border border-blue-200/60 dark:border-blue-800">
-                  {{ item.account.account_handle }}
-                </span>
-              </div>
-
-              <!-- Status di Kartu: Statis untuk Requester, Dropdown untuk Staff -->
-              <span
-                v-if="authStore.isContentRequester"
-                class="text-xs font-semibold py-1 px-2.5 rounded-lg border shadow-2xs shrink-0"
-                :class="getStatusBadge(item.status).color"
-              >
-                {{ getStatusBadge(item.status).text }}
-              </span>
-              <div v-else class="relative inline-flex items-center shrink-0">
-                <select
-                  :value="item.status"
-                  @change="handleStatusDropdownChange(item, $event)"
-                  :disabled="item.updatingStatus"
-                  class="text-xs font-semibold py-1 pl-2 pr-6 rounded-lg border cursor-pointer focus:outline-hidden transition-all appearance-none bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100"
-                  :class="[
-                    getStatusBadge(item.status).color,
-                    item.updatingStatus ? 'opacity-50 cursor-wait' : 'hover:brightness-95'
-                  ]"
-                  title="Klik untuk mengubah status"
-                >
-                  <option
-                    v-for="opt in statusOptions"
-                    :key="opt.value"
-                    :value="opt.value"
-                    class="bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-200 py-1"
-                  >
-                    {{ opt.label }}
-                  </option>
-                </select>
-                <ChevronDown class="w-3 h-3 absolute right-1.5 pointer-events-none opacity-60" />
-              </div>
-            </div>
-
-            <div>
-              <h3 @click="openDetail(item)" class="font-semibold text-sm text-slate-900 dark:text-white hover:text-rose-600 cursor-pointer line-clamp-2">
-                {{ item.title }}
-              </h3>
-              <p class="text-xs text-slate-400 mt-1 line-clamp-2">
-                {{ item.objective }}
-              </p>
-            </div>
-
-            <!-- Brief Preview Snippet -->
-            <div class="p-3 bg-slate-50 dark:bg-slate-800/60 rounded-lg text-xs text-slate-600 dark:text-slate-300 space-y-1.5">
-              <div class="font-semibold text-xs text-slate-500 uppercase tracking-wider dark:text-slate-400">Brief</div>
-              <p class="line-clamp-3 italic">{{ item.brief }}</p>
-            </div>
-
-            <!-- Meta Info -->
-            <div class="grid grid-cols-2 gap-2 text-xs text-slate-500 dark:text-slate-400">
-              <div>
-                <span class="text-slate-400">Format:</span>
-                <p class="font-medium text-slate-700 dark:text-slate-300">{{ item.format }}</p>
-              </div>
-              <div>
-                <span class="text-slate-400">PIC:</span>
-                <select
-                  :value="item.assigned_to || ''"
-                  @change="handlePicChange(item, $event)"
-                  class="w-full mt-0.5 text-xs bg-slate-50 dark:bg-slate-800 py-1 px-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 font-medium cursor-pointer"
-                >
-                  <option value="">Belum Ditugaskan</option>
-                  <option v-for="member in productionTeam" :key="member.id" :value="member.id">
-                    {{ member.name }} ({{ member.active_tasks_count ?? 0 }} aktif)
-                  </option>
-                </select>
-              </div>
-              <div>
-                <span class="text-slate-400">Deadline:</span>
-                <p class="font-semibold" :class="isOverdue(item) ? 'text-rose-600 font-semibold' : 'text-slate-700 dark:text-slate-300'">
-                  {{ formatDate(item.deadline_at) }}
-                </p>
-              </div>
-              <div>
-                <span class="text-slate-400">Produk:</span>
-                <p class="font-medium text-slate-700 dark:text-slate-300">{{ item.target_product || '-' }}</p>
-              </div>
-            </div>
-
-            <!-- Hasil link jika ada -->
-            <div v-if="item.result_link || item.result_file_path" class="p-2.5 rounded-lg bg-teal-50 dark:bg-teal-950/20 border border-teal-200 text-teal-700 dark:text-teal-300 text-xs flex items-center justify-between gap-2 flex-wrap">
-              <span class="font-semibold flex items-center space-x-1.5">
-                <CheckCircle2 class="w-3.5 h-3.5" />
-                <span>Hasil Siap</span>
-              </span>
-              <div class="flex items-center gap-2">
-                <button
-                  v-if="item.result_file_path"
-                  type="button"
-                  @click="handleDownloadResult(item)"
-                  class="inline-flex items-center gap-1 font-semibold bg-teal-600 hover:bg-teal-700 text-white px-2 py-1 rounded-md cursor-pointer"
-                >
-                  <Download class="w-3 h-3" />
-                  <span>Unduh</span>
-                </button>
-                <a
-                  v-if="item.result_link"
-                  :href="item.result_link"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="font-semibold underline hover:no-underline"
-                >
-                  Link &rarr;
-                </a>
-              </div>
-            </div>
-          </div>
-
-          <!-- Workflow Action Bar (Footer) -->
-          <div class="p-3.5 bg-slate-50/70 dark:bg-slate-800/40 border-t border-slate-100 dark:border-slate-800 rounded-b-2xl flex items-center justify-between text-xs">
-            <button
-              v-if="!authStore.isContentRequester"
-              @click="openUploadResult(item)"
-              class="flex items-center space-x-1 text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-200 font-medium p-1.5 rounded-lg hover:bg-slate-200/50 dark:hover:bg-slate-700"
-              title="Unggah Hasil Produksi"
-            >
-              <Upload class="w-3.5 h-3.5" />
-              <span>Upload</span>
-            </button>
-            <span v-else class="text-xs text-slate-400 font-medium">
-              {{ (item.result_link || item.result_file_path) ? 'Siap diambil' : 'Diproses' }}
-            </span>
-
-            <!-- Tombol Detail -->
-            <button
-              @click="openDetail(item)"
-              class="inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-semibold text-xs border border-slate-200 dark:border-slate-700"
-              title="Lihat Detail Lengkap"
-            >
-              <Eye class="w-3.5 h-3.5 text-slate-500 dark:text-slate-400" />
-              <span>Detail</span>
-            </button>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- ============================================================= -->
-    <!-- 3. PAGINATION BAR (JELAS, LENGKAP & MUDAH DIKLIK) -->
+    <!-- 2. PAGINATION BAR (JELAS, LENGKAP & MUDAH DIKLIK) -->
     <!-- ============================================================= -->
     <div
       v-if="pagination.total > 0"

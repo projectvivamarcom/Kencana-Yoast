@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, reactive, onMounted, computed } from 'vue'
+import { ref, reactive, onMounted, computed, watch } from 'vue'
 import {
   Calendar as CalendarIcon,
   ChevronLeft,
@@ -16,6 +16,7 @@ import {
   AlertCircle
 } from 'lucide-vue-next'
 import { socmedApi } from '../../services/socmedApi'
+import { filterPillarsByAccount } from '../../utils/socmedPillars'
 import PageHeader from '../../components/common/PageHeader.vue'
 
 const currentYear = ref(new Date().getFullYear())
@@ -38,6 +39,7 @@ const quickAddSubmitting = ref(false)
 const quickAddForm = reactive({
   title: '',
   platform: 'instagram',
+  account_id: '' as any,
   format: 'Reels',
   pillar_id: '' as any,
   target_product: 'Baja Ringan SNI',
@@ -45,6 +47,28 @@ const quickAddForm = reactive({
   date: '',
   time: '17:00',
   brief: ''
+})
+
+const filteredQuickAddAccounts = computed(() => {
+  const plat = (quickAddForm.platform || '').toLowerCase()
+  return accounts.value.filter(a => !plat || a.platform?.toLowerCase() === plat)
+})
+
+const filteredQuickAddPillars = computed(() =>
+  filterPillarsByAccount(pillars.value, quickAddForm.account_id, quickAddForm.platform, accounts.value)
+)
+
+watch(() => quickAddForm.platform, () => {
+  const list = filteredQuickAddAccounts.value
+  if (!list.some(a => Number(a.id) === Number(quickAddForm.account_id))) {
+    quickAddForm.account_id = list[0]?.id ?? ''
+  }
+})
+
+watch(filteredQuickAddPillars, (list) => {
+  if (!list.some(p => Number(p.id) === Number(quickAddForm.pillar_id))) {
+    quickAddForm.pillar_id = list[0]?.id ?? ''
+  }
 })
 
 const monthNames = [
@@ -165,8 +189,10 @@ function openQuickAdd(dateStr: string) {
   quickAddForm.date = dateStr
   quickAddForm.title = ''
   quickAddForm.platform = 'instagram'
+  const firstAcc = accounts.value.find(a => a.platform?.toLowerCase() === 'instagram')
+  quickAddForm.account_id = firstAcc?.id ?? ''
   quickAddForm.format = 'Reels'
-  quickAddForm.pillar_id = pillars.value[0]?.id || ''
+  quickAddForm.pillar_id = filteredQuickAddPillars.value[0]?.id || ''
   quickAddForm.target_product = 'Baja Ringan SNI'
   quickAddForm.priority = 'normal'
   quickAddForm.time = '17:00'
@@ -184,6 +210,7 @@ async function submitQuickAdd() {
     await socmedApi.createRequest({
       content_type: 'organik',
       platform: quickAddForm.platform,
+      account_id: quickAddForm.account_id ? Number(quickAddForm.account_id) : null,
       format: quickAddForm.format,
       pillar_id: quickAddForm.pillar_id || null,
       title: quickAddForm.title,
@@ -477,13 +504,23 @@ onMounted(() => {
             </div>
           </div>
 
-          <div class="grid grid-cols-2 gap-3">
             <div>
-              <label class="block text-slate-700 dark:text-slate-300 font-semibold mb-1">Pillar</label>
-              <select v-model="quickAddForm.pillar_id" class="w-full bg-slate-50 dark:bg-slate-800 p-2.5 rounded-lg border border-slate-200 dark:border-slate-700 text-xs focus:outline-none text-slate-800 dark:text-slate-100">
-                <option v-for="pil in pillars" :key="pil.id" :value="pil.id">{{ pil.name }} ({{ pil.code }})</option>
+              <label class="block text-slate-700 dark:text-slate-300 font-semibold mb-1">Akun Target</label>
+              <select v-model="quickAddForm.account_id" class="w-full bg-slate-50 dark:bg-slate-800 p-2.5 rounded-lg border border-slate-200 dark:border-slate-700 text-xs focus:outline-none text-slate-800 dark:text-slate-100">
+                <option value="">Default Platform</option>
+                <option v-for="acc in filteredQuickAddAccounts" :key="acc.id" :value="acc.id">
+                  {{ acc.account_name }} ({{ acc.account_handle }})
+                </option>
               </select>
             </div>
+
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block text-slate-700 dark:text-slate-300 font-semibold mb-1">Pillar</label>
+                <select v-model="quickAddForm.pillar_id" class="w-full bg-slate-50 dark:bg-slate-800 p-2.5 rounded-lg border border-slate-200 dark:border-slate-700 text-xs focus:outline-none text-slate-800 dark:text-slate-100">
+                  <option v-for="pil in filteredQuickAddPillars" :key="pil.id" :value="pil.id">{{ pil.name }} ({{ pil.code }})</option>
+                </select>
+              </div>
 
             <div>
               <label class="block text-slate-700 dark:text-slate-300 font-semibold mb-1">Jam Posting</label>

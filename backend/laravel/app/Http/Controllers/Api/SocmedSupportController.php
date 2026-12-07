@@ -255,9 +255,33 @@ class SocmedSupportController extends Controller
     // 3. MASTER PILLARS & ACCOUNTS
     // ==========================================
 
-    public function listPillars(): JsonResponse
+    public function listPillars(Request $request): JsonResponse
     {
-        $pillars = ContentPillar::orderBy('id', 'asc')->get();
+        $query = ContentPillar::with('account:id,platform,account_name,account_handle')
+            ->orderBy('id', 'asc');
+
+        if ($request->boolean('active_only')) {
+            $query->where('is_active', true);
+        }
+
+        if ($request->filled('account_id') && $request->account_id !== 'all') {
+            if ($request->account_id === 'global') {
+                $query->whereNull('account_id');
+            } else {
+                $accountId = (int) $request->account_id;
+                $strict = $request->boolean('strict', false);
+                $hasAccountPillars = ContentPillar::where('account_id', $accountId)->exists();
+
+                if ($hasAccountPillars || $strict) {
+                    $query->where('account_id', $accountId);
+                } else {
+                    $query->whereNull('account_id');
+                }
+            }
+        }
+
+        $pillars = $query->get();
+
         return response()->json([
             'status' => 'success',
             'data' => $pillars,
@@ -266,16 +290,27 @@ class SocmedSupportController extends Controller
 
     public function storePillar(Request $request): JsonResponse
     {
+        $accountId = $request->filled('account_id') ? (int) $request->input('account_id') : null;
+
         $validated = $request->validate([
+            'account_id' => ['nullable', 'integer', 'exists:platform_accounts,id'],
             'name' => ['required', 'string', 'max:255'],
-            'code' => ['required', 'string', 'max:50', 'unique:content_pillars,code'],
+            'code' => [
+                'required',
+                'string',
+                'max:50',
+                Rule::unique('content_pillars', 'code')->where(function ($q) use ($accountId) {
+                    return $accountId ? $q->where('account_id', $accountId) : $q->whereNull('account_id');
+                }),
+            ],
             'description' => ['nullable', 'string'],
             'target_quota' => ['required', 'integer', 'min:1'],
             'color' => ['required', 'string', 'max:20'],
             'is_active' => ['nullable', 'boolean'],
         ]);
 
-        $pillar = ContentPillar::create($validated);
+        $validated['account_id'] = $accountId;
+        $pillar = ContentPillar::create($validated)->load('account:id,platform,account_name,account_handle');
 
         return response()->json([
             'status' => 'success',
@@ -287,17 +322,35 @@ class SocmedSupportController extends Controller
     public function updatePillar(Request $request, $id): JsonResponse
     {
         $pillar = ContentPillar::findOrFail($id);
+        $accountId = $request->has('account_id')
+            ? ($request->filled('account_id') ? (int) $request->input('account_id') : null)
+            : $pillar->account_id;
 
         $validated = $request->validate([
+            'account_id' => ['nullable', 'integer', 'exists:platform_accounts,id'],
             'name' => ['sometimes', 'string', 'max:255'],
-            'code' => ['sometimes', 'string', 'max:50', Rule::unique('content_pillars')->ignore($pillar->id)],
+            'code' => [
+                'sometimes',
+                'string',
+                'max:50',
+                Rule::unique('content_pillars', 'code')
+                    ->ignore($pillar->id)
+                    ->where(function ($q) use ($accountId) {
+                        return $accountId ? $q->where('account_id', $accountId) : $q->whereNull('account_id');
+                    }),
+            ],
             'description' => ['nullable', 'string'],
             'target_quota' => ['sometimes', 'integer', 'min:1'],
             'color' => ['sometimes', 'string', 'max:20'],
             'is_active' => ['nullable', 'boolean'],
         ]);
 
+        if ($request->has('account_id')) {
+            $validated['account_id'] = $accountId;
+        }
+
         $pillar->update($validated);
+        $pillar->load('account:id,platform,account_name,account_handle');
 
         return response()->json([
             'status' => 'success',
