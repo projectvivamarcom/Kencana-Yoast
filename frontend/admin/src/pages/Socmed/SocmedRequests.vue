@@ -1032,24 +1032,22 @@ onMounted(() => {
                 <div v-if="item.objective || item.brief" class="text-xs text-slate-400 line-clamp-1 mt-0.5" :title="item.objective || item.brief">
                   {{ item.objective || item.brief }}
                 </div>
-                <div class="flex items-center gap-1.5 mt-1 flex-wrap">
+                <div
+                  v-if="item.source === 'request_divisi' || item.division || item.target_product || (item.priority && item.priority !== 'normal')"
+                  class="flex items-center gap-1.5 mt-1 text-xs text-slate-400 dark:text-slate-500 truncate"
+                >
+                  <span v-if="item.source === 'request_divisi' || item.division" class="text-rose-600 dark:text-rose-400 font-medium">
+                    {{ item.division || 'Request Divisi' }}
+                  </span>
+                  <span v-if="(item.source === 'request_divisi' || item.division) && item.target_product">·</span>
+                  <span v-if="item.target_product" class="truncate">{{ item.target_product }}</span>
                   <span
-                    v-if="!authStore.isContentRequester"
-                    class="inline-flex items-center text-xs font-semibold px-1.5 py-0.5 rounded border"
-                    :class="(item.source === 'request_divisi' || item.division)
-                      ? 'text-rose-700 dark:text-rose-300 bg-rose-50 dark:bg-rose-950/40 border-rose-200/60 dark:border-rose-900/60'
-                      : 'text-indigo-700 dark:text-indigo-300 bg-indigo-50 dark:bg-indigo-950/40 border-indigo-200/60 dark:border-indigo-900/60'"
+                    v-if="item.priority && item.priority !== 'normal'"
+                    class="inline-flex items-center gap-1 capitalize font-medium"
+                    :class="['high', 'urgent'].includes(item.priority) ? 'text-amber-600 dark:text-amber-400' : 'text-slate-400'"
+                    :title="'Prioritas ' + item.priority"
                   >
-                    {{ (item.source === 'request_divisi' || item.division) ? `Request Divisi${item.division ? ' · ' + item.division : ''}` : 'Planning Sosmed' }}
-                  </span>
-                  <span v-else-if="item.division" class="inline-flex items-center text-xs font-semibold text-rose-700 dark:text-rose-300 bg-rose-50 dark:bg-rose-950/40 border border-rose-200/60 dark:border-rose-900/60 px-1.5 py-0.5 rounded">
-                    {{ item.division }}
-                  </span>
-                  <span v-if="item.target_product" class="inline-flex items-center gap-1 text-xs text-slate-500 dark:text-slate-400 bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 rounded font-medium">
-                    <Package class="w-3 h-3 text-slate-400" />
-                    <span>{{ item.target_product }}</span>
-                  </span>
-                  <span v-if="item.priority && item.priority !== 'normal'" class="inline-flex items-center text-xs uppercase px-1.5 py-0.5 rounded border" :class="getPriorityBadge(item.priority).color">
+                    <span class="w-1.5 h-1.5 rounded-full" :class="item.priority === 'urgent' ? 'bg-rose-500' : item.priority === 'high' ? 'bg-amber-500' : 'bg-slate-300'"></span>
                     {{ item.priority }}
                   </span>
                 </div>
@@ -1057,27 +1055,14 @@ onMounted(() => {
 
               <!-- Platform & Pilar -->
               <td class="px-4 py-3.5">
-                <div class="flex flex-col gap-1 items-start">
-                  <div class="flex items-center gap-1 flex-wrap">
-                    <span class="text-xs font-semibold uppercase px-2 py-0.5 rounded-md border" :class="getPlatformBadge(item.platform).class">
-                      {{ item.platform }}
-                    </span>
-                    <span
-                      v-if="item.account"
-                      class="text-xs font-semibold px-1.5 py-0.5 rounded-md bg-blue-50 text-blue-700 dark:bg-blue-950/40 dark:text-blue-300 border border-blue-200/60 dark:border-blue-800"
-                      :title="item.account.account_name"
-                    >
-                      {{ item.account.account_handle }}
-                    </span>
+                <div class="text-xs leading-snug max-w-[170px]">
+                  <div class="font-medium text-slate-700 dark:text-slate-200 capitalize truncate" :title="item.account?.account_name">
+                    {{ item.platform }}<span v-if="item.account" class="font-normal text-slate-400"> · {{ item.account.account_handle }}</span>
                   </div>
-                  <span
-                    v-if="item.pillar?.name"
-                    class="text-xs font-semibold px-2 py-0.5 rounded-md truncate max-w-[130px]"
-                    :style="{ backgroundColor: `${item.pillar?.color || '#64748b'}15`, color: item.pillar?.color || '#64748b' }"
-                    :title="item.pillar?.name"
-                  >
-                    {{ item.pillar?.name }}
-                  </span>
+                  <div v-if="item.pillar?.name" class="flex items-center gap-1.5 mt-0.5 text-slate-500 dark:text-slate-400 truncate" :title="item.pillar?.name">
+                    <span class="w-1.5 h-1.5 rounded-full shrink-0" :style="{ backgroundColor: item.pillar?.color || '#64748b' }"></span>
+                    <span class="truncate">{{ item.pillar?.name }}</span>
+                  </div>
                 </div>
               </td>
 
@@ -1144,9 +1129,9 @@ onMounted(() => {
                 <div class="text-xs font-medium" :class="isOverdue(item) ? 'text-rose-600 font-semibold' : 'text-slate-700 dark:text-slate-300'">
                   {{ formatDate(item.deadline_at) }}
                 </div>
-                <span v-if="isOverdue(item)" class="inline-block text-xs font-semibold px-1.5 py-0.5 rounded bg-rose-600 text-white mt-0.5">
-                  OVERDUE
-                </span>
+                <div v-if="isOverdue(item)" class="text-[11px] text-rose-500 mt-0.5">
+                  Terlambat
+                </div>
               </td>
 
               <!-- ============================================================= -->

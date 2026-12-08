@@ -549,7 +549,25 @@ class ContentRequestController extends Controller
             $contentRequest->result_link = $request->result_link;
         }
 
+        // Otomatis tandai "selesai" saat hasil diunggah (hanya jika masih tahap produksi)
+        $oldStatus = $contentRequest->status;
+        $hasResult = $request->hasFile('result_file') || $request->filled('result_link');
+        if ($hasResult && in_array($oldStatus, ['request_baru', 'proses', 'revisi'], true)) {
+            $contentRequest->status = 'selesai';
+        }
+
         $contentRequest->save();
+
+        if ($contentRequest->status !== $oldStatus) {
+            ContentStatusLog::create([
+                'request_id' => $contentRequest->id,
+                'from_status' => $oldStatus,
+                'to_status' => $contentRequest->status,
+                'changed_by' => $user?->id,
+                'note' => 'Otomatis selesai setelah hasil produksi diunggah',
+                'changed_at' => now(),
+            ]);
+        }
 
         // Notifikasi otomatis ke pemilik request bahwa hasil sudah tersedia untuk diambil
         if ($contentRequest->created_by && (int) $contentRequest->created_by !== (int) $user?->id) {

@@ -581,6 +581,10 @@ function nextStep() {
     formError.value = 'Platform wajib dipilih.'
     return
   }
+  if (filteredAccountsByPlatform.value.length > 0 && !formData.account_id) {
+    formError.value = 'Akun Target wajib dipilih agar konten muncul saat difilter per akun.'
+    return
+  }
   if (formData.content_type === 'organik' && !formData.pillar_id) {
     formError.value = 'Content Pillar wajib dipilih.'
     return
@@ -600,6 +604,11 @@ function removeReferenceUrl(index: number) {
 async function submitForm() {
   if (!formData.title || !formData.brief || !formData.objective || !formData.deadline_at) {
     formError.value = 'Judul, Brief, Objective, dan Deadline wajib diisi.'
+    return
+  }
+  if (filteredAccountsByPlatform.value.length > 0 && !formData.account_id) {
+    formError.value = 'Akun Target wajib dipilih (kembali ke tahap 1).'
+    modalStep.value = 1
     return
   }
 
@@ -1012,36 +1021,22 @@ onMounted(() => {
             >
               <!-- Konten & Platform -->
               <td class="p-3.5">
-                <div class="space-y-1 max-w-sm">
-                  <div class="flex items-center gap-1.5 flex-wrap">
-                    <span class="text-xs uppercase font-semibold px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
-                      {{ item.platform }}
+                <div class="space-y-0.5 max-w-sm">
+                  <div class="flex items-center gap-1.5 text-xs text-slate-400 dark:text-slate-500 truncate">
+                    <span class="capitalize font-medium text-slate-500 dark:text-slate-400">{{ item.platform }}</span>
+                    <span v-if="item.account">· {{ item.account.account_handle || item.account.account_name }}</span>
+                    <span v-else class="text-amber-600 dark:text-amber-400 font-medium" title="Edit plan ini dan pilih Akun Target">· Akun belum diisi</span>
+                    <span v-if="item.content_type === 'paid'" class="text-amber-600 dark:text-amber-400 font-medium">· Paid</span>
+                    <span v-if="item.source === 'request_divisi' || item.division" class="text-rose-600 dark:text-rose-400 font-medium">
+                      · {{ item.division || 'Request Divisi' }}
                     </span>
                     <span
-                      v-if="item.account"
-                      class="text-xs font-semibold px-1.5 py-0.5 rounded bg-blue-50 text-blue-700 dark:bg-blue-950 dark:text-blue-300"
+                      v-if="item.priority === 'urgent' || item.priority === 'high'"
+                      class="inline-flex items-center gap-1 font-medium"
+                      :class="item.priority === 'urgent' ? 'text-rose-600 dark:text-rose-400' : 'text-amber-600 dark:text-amber-400'"
                     >
-                      {{ item.account.account_handle || item.account.account_name }}
-                    </span>
-                    <span
-                      v-if="item.content_type === 'paid'"
-                      class="text-xs font-semibold px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300"
-                    >
-                      PAID
-                    </span>
-                    <span
-                      class="text-xs font-semibold px-1.5 py-0.5 rounded border"
-                      :class="(item.source === 'request_divisi' || item.division)
-                        ? 'bg-rose-50 text-rose-700 border-rose-200/70 dark:bg-rose-950/40 dark:text-rose-300 dark:border-rose-800/60'
-                        : 'bg-indigo-50 text-indigo-700 border-indigo-200/70 dark:bg-indigo-950/40 dark:text-indigo-300 dark:border-indigo-800/60'"
-                    >
-                      {{ (item.source === 'request_divisi' || item.division) ? `Request Divisi${item.division ? ' · ' + item.division : ''}` : 'Planning Sosmed' }}
-                    </span>
-                    <span v-if="item.priority === 'urgent'" class="text-xs font-semibold px-1.5 py-0.5 rounded bg-red-600 text-white">
-                      URGENT
-                    </span>
-                    <span v-else-if="item.priority === 'high'" class="text-xs font-semibold px-1.5 py-0.5 rounded bg-amber-500 text-white">
-                      TINGGI
+                      <span class="w-1.5 h-1.5 rounded-full" :class="item.priority === 'urgent' ? 'bg-rose-500' : 'bg-amber-500'"></span>
+                      {{ item.priority === 'urgent' ? 'Urgent' : 'Tinggi' }}
                     </span>
                   </div>
                   <h3
@@ -1056,12 +1051,11 @@ onMounted(() => {
 
               <!-- Content Pillar -->
               <td class="p-3.5">
-                <span
-                  class="text-xs font-semibold px-2.5 py-1 rounded-full border shadow-2xs whitespace-nowrap"
-                  :style="{ backgroundColor: `${item.pillar?.color}15`, color: item.pillar?.color, borderColor: `${item.pillar?.color}30` }"
-                >
-                  {{ item.pillar?.name || '-' }}
+                <span v-if="item.pillar?.name" class="inline-flex items-center gap-1.5 text-xs text-slate-600 dark:text-slate-300 whitespace-nowrap">
+                  <span class="w-1.5 h-1.5 rounded-full shrink-0" :style="{ backgroundColor: item.pillar?.color || '#64748b' }"></span>
+                  {{ item.pillar.name }}
                 </span>
+                <span v-else class="text-xs text-slate-400">-</span>
               </td>
 
               <!-- Format & Produk -->
@@ -1274,12 +1268,12 @@ onMounted(() => {
             </div>
 
             <div>
-              <label class="block font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Akun Target</label>
+              <label class="block font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Akun Target *</label>
               <select
                 v-model="formData.account_id"
                 class="w-full px-3 py-2.5 text-xs rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 font-medium cursor-pointer"
               >
-                <option value="">Default Platform</option>
+                <option value="" disabled>— Pilih akun —</option>
                 <option
                   v-for="acc in filteredAccountsByPlatform"
                   :key="acc.id"
