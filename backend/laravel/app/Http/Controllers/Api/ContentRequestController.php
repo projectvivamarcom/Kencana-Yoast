@@ -490,27 +490,40 @@ class ContentRequestController extends Controller
             'changed_at' => now(),
         ]);
 
-        $recipientId = ($user?->id === $contentRequest->created_by)
-            ? $contentRequest->assigned_to
-            : $contentRequest->created_by;
+        $productionTeamIds = User::whereHas('roles', fn($q) => $q->where('name', 'production_team'))
+            ->pluck('id')
+            ->all();
 
-        if ($recipientId) {
+        $recipientIds = collect(array_merge(
+            $productionTeamIds,
+            [$contentRequest->created_by, $contentRequest->assigned_to]
+        ))
+            ->filter()
+            ->map(fn($id) => (int) $id)
+            ->unique()
+            ->reject(fn($id) => $id === (int) $user?->id)
+            ->values();
+
+        if ($recipientIds->isNotEmpty()) {
             $statusLabels = [
                 'proses' => 'Sedang Diproses',
                 'selesai' => 'Selesai Diproduksi',
                 'revisi' => 'Perlu Revisi',
                 'ready_to_post' => 'Ready to Post',
+                'sudah_diposting' => 'Sudah Diposting',
                 'dibatalkan' => 'Dibatalkan',
             ];
             $label = $statusLabels[$newStatus] ?? $newStatus;
 
-            SocmedNotification::create([
-                'user_id' => $recipientId,
-                'title' => "Status Konten Diubah: {$label}",
-                'message' => "Konten '{$contentRequest->title}' diubah statusnya menjadi {$label} oleh {$user->name}." . (!empty($validated['note']) ? " Catatan: {$validated['note']}" : ""),
-                'type' => $newStatus === 'revisi' ? 'warning' : 'info',
-                'link' => "/socmed/requests",
-            ]);
+            foreach ($recipientIds as $recipientId) {
+                SocmedNotification::create([
+                    'user_id' => $recipientId,
+                    'title' => "Status Konten Diubah: {$label}",
+                    'message' => "Konten '{$contentRequest->title}' diubah statusnya menjadi {$label} oleh {$user->name}." . (!empty($validated['note']) ? " Catatan: {$validated['note']}" : ""),
+                    'type' => $newStatus === 'revisi' ? 'warning' : 'info',
+                    'link' => "/socmed/requests",
+                ]);
+            }
         }
 
         return response()->json([
