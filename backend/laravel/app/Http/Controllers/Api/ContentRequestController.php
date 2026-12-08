@@ -22,7 +22,7 @@ class ContentRequestController extends Controller
 {
     private function isRestrictedRequester(?User $user): bool
     {
-        return (bool) ($user && $user->hasRole('content_requester') && !$user->hasRole(['super_admin', 'admin', 'social_media_analyst']));
+        return (bool) ($user && $user->hasRole('content_requester') && !$user->hasRole(['super_admin', 'admin', 'social_media_analyst', 'content_writer']));
     }
 
     /**
@@ -120,7 +120,15 @@ class ContentRequestController extends Controller
                 $q->where('title', 'like', "%{$s}%")
                   ->orWhere('brief', 'like', "%{$s}%")
                   ->orWhere('caption', 'like', "%{$s}%")
-                  ->orWhere('target_product', 'like', "%{$s}%");
+                  ->orWhere('target_product', 'like', "%{$s}%")
+                  ->orWhere('objective', 'like', "%{$s}%")
+                  ->orWhere('headline', 'like', "%{$s}%")
+                  ->orWhere('format', 'like', "%{$s}%")
+                  ->orWhere('division', 'like', "%{$s}%")
+                  ->orWhereHas('assignee', fn ($a) => $a->where('name', 'like', "%{$s}%"));
+                if (ctype_digit($s)) {
+                    $q->orWhere('id', (int) $s);
+                }
             });
         }
 

@@ -862,7 +862,7 @@ onMounted(() => {
             v-model="filters.search"
             @input="onSearchInput"
             type="text"
-            placeholder="Cari judul, brief, produk..."
+            placeholder="Cari judul, brief, caption, produk, PIC..."
             class="w-full bg-slate-50 dark:bg-slate-800 text-xs pl-9 pr-8 py-2 rounded-lg border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-1 focus:ring-red-500 text-slate-800 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder-slate-500"
           />
           <button
