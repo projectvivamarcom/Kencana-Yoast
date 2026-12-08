@@ -47,7 +47,7 @@ const onCollapsedChange = (val: boolean) => {
 
       <!-- Main Content Area — margin adapts to sidebar collapsed state -->
       <main
-        class="flex-1 p-4 sm:p-6 max-w-full overflow-x-hidden min-h-[calc(100vh-4rem)] transition-all duration-200 print:p-0 print:m-0 print:min-h-0 print:max-w-none print:w-full"
+        class="flex-1 p-4 sm:p-6 max-w-full overflow-x-clip min-h-[calc(100vh-4rem)] transition-all duration-200 print:p-0 print:m-0 print:min-h-0 print:max-w-none print:w-full"
         :class="sidebarCollapsed ? 'md:ml-14 print:md:ml-0' : 'md:ml-64 print:md:ml-0'"
       >
         <div class="max-w-7xl mx-auto w-full print:max-w-none print:w-full print:m-0 print:p-0">

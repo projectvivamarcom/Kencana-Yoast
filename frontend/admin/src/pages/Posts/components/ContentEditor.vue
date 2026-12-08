@@ -2003,25 +2003,44 @@ const cleanHtmlFormatting = () => {
       </template>
     </div>
 
-    <!-- WordPress Action Toolbar: Add Media -->
-    <div class="flex items-center flex-wrap gap-2 pt-1">
-      <button
-        @click="addMediaModal"
-        type="button"
-        class="wp-btn flex items-center space-x-1 text-xs py-1 px-2.5 font-medium"
-      >
-        <Paperclip class="w-3.5 h-3.5 text-wp-blue" />
-        <span>Tambah Media</span>
-      </button>
-    </div>
-
-    <!-- Content Editor Container -->
-    <div class="bg-white dark:bg-slate-900 border border-wp-border dark:border-slate-800 rounded shadow-xs overflow-hidden">
+    <!-- Content Editor Container (no overflow-hidden so sticky toolbar works while scrolling) -->
+    <div class="bg-white dark:bg-slate-900 border border-wp-border dark:border-slate-800 rounded shadow-xs">
       
       <!-- ==================================================== -->
-      <!-- WORDPRESS CLASSIC EDITOR 2-ROW TOOLBAR (User Image)  -->
+      <!-- STICKY EDITOR TOOLBAR (FREEZE SAAT SCROLL HALAMAN)   -->
       <!-- ==================================================== -->
-      <div class="wp-editor-toolbar bg-gray-50 dark:bg-slate-800/80 border-b border-wp-border dark:border-slate-800 divide-y divide-gray-200 dark:divide-slate-700 select-none">
+      <div class="wp-editor-toolbar sticky top-16 z-30 bg-gray-50/95 dark:bg-slate-800/95 backdrop-blur-xs border-b border-wp-border dark:border-slate-800 divide-y divide-gray-200 dark:divide-slate-700 select-none rounded-t shadow-xs">
+        
+        <!-- ROW 0: Add Media & Quick Locale Indicator -->
+        <div class="px-3 py-1.5 flex items-center justify-between gap-2 bg-white/95 dark:bg-slate-900/95 rounded-t">
+          <button
+            @click="addMediaModal"
+            type="button"
+            class="wp-btn flex items-center space-x-1 text-xs py-1 px-2.5 font-medium"
+          >
+            <Paperclip class="w-3.5 h-3.5 text-wp-blue" />
+            <span>Tambah Media</span>
+          </button>
+
+          <div class="flex items-center space-x-1 bg-gray-100 dark:bg-slate-800 p-0.5 rounded text-[11px]">
+            <button
+              type="button"
+              @click="currentLocaleTab = 'id'"
+              class="px-2 py-0.5 rounded font-medium transition-colors cursor-pointer"
+              :class="currentLocaleTab === 'id' ? 'bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-2xs font-semibold' : 'text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200'"
+            >
+              🇮🇩 ID
+            </button>
+            <button
+              type="button"
+              @click="currentLocaleTab = 'en'"
+              class="px-2 py-0.5 rounded font-medium transition-colors cursor-pointer"
+              :class="currentLocaleTab === 'en' ? 'bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-2xs font-semibold' : 'text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200'"
+            >
+              🇬🇧 EN
+            </button>
+          </div>
+        </div>
         
         <!-- ROW 1: Standard Formatting Toolbar -->
         <div class="px-3 py-1.5 flex items-center justify-between flex-wrap gap-1.5">
@@ -2773,7 +2792,7 @@ const cleanHtmlFormatting = () => {
       </div>
 
       <!-- Editor Footer: Word Count, Char Count, Reading Time -->
-      <div class="bg-gray-50 dark:bg-slate-800/80 border-t border-wp-border dark:border-slate-800 px-4 py-2 flex items-center justify-between text-xs text-wp-textMuted dark:text-slate-400 select-none">
+      <div class="bg-gray-50 dark:bg-slate-800/80 border-t border-wp-border dark:border-slate-800 px-4 py-2 flex items-center justify-between text-xs text-wp-textMuted dark:text-slate-400 select-none rounded-b">
         <div class="flex items-center space-x-4">
           <span>Kata: <strong class="text-gray-800 dark:text-slate-200 font-semibold">{{ wordCount }}</strong></span>
           <span>Karakter: <strong class="text-gray-800 dark:text-slate-200 font-semibold">{{ charCount }}</strong></span>
