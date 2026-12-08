@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, computed, watch, onMounted } from 'vue'
+import { ref, computed, watch, onMounted, onUnmounted } from 'vue'
 import {
   BarChart2,
   RotateCw,
@@ -124,9 +124,45 @@ const toggleCheckDetails = (id: string) => {
   expandedChecks.value[id] = !expandedChecks.value[id]
 }
 
+// Debounced analysis snapshot so heavy SEO/readability checks never block typing
+const analyzedContent = ref(props.content || '')
+const analyzedTitle = ref(props.title || '')
+const analyzedSeoTitle = ref(props.seoTitle || '')
+const analyzedMetaDescription = ref(props.metaDescription || '')
+const analyzedSlug = ref(props.slug || '')
+const analyzedFocusKeyphrase = ref(props.focusKeyphrase || '')
+
+let seoDebounceTimer: ReturnType<typeof setTimeout> | null = null
+const syncAnalyzedFieldsNow = () => {
+  analyzedContent.value = props.content || ''
+  analyzedTitle.value = props.title || ''
+  analyzedSeoTitle.value = props.seoTitle || ''
+  analyzedMetaDescription.value = props.metaDescription || ''
+  analyzedSlug.value = props.slug || ''
+  analyzedFocusKeyphrase.value = props.focusKeyphrase || ''
+}
+
+watch(
+  () => [props.content, props.title, props.seoTitle, props.metaDescription, props.slug, props.focusKeyphrase],
+  () => {
+    if (seoDebounceTimer) clearTimeout(seoDebounceTimer)
+    seoDebounceTimer = setTimeout(() => {
+      seoDebounceTimer = null
+      syncAnalyzedFieldsNow()
+    }, 250)
+  }
+)
+
+onUnmounted(() => {
+  if (seoDebounceTimer) {
+    clearTimeout(seoDebounceTimer)
+    seoDebounceTimer = null
+  }
+})
+
 // Clean plain text representation
 const cleanContentText = computed(() => {
-  return (props.content || '')
+  return (analyzedContent.value || '')
     .replace(/<[^>]*>/g, ' ')
     .replace(/\s+/g, ' ')
     .trim()
@@ -137,9 +173,9 @@ const wordCount = computed(() => {
   return text ? text.split(/\s+/).filter(Boolean).length : 0
 })
 
-const effectiveTitle = computed(() => props.seoTitle || props.title || '')
+const effectiveTitle = computed(() => analyzedSeoTitle.value || analyzedTitle.value || '')
 const titleLength = computed(() => effectiveTitle.value.length)
-const metaLength = computed(() => props.metaDescription.length)
+const metaLength = computed(() => analyzedMetaDescription.value.length)
 
 // Snippet Editor Progress Bar
 const titleBarPercentage = computed(() => Math.min(100, (titleLength.value / 65) * 100))
@@ -171,7 +207,7 @@ export interface CheckItem {
 
 // Keyphrase count & density calculation
 const keyphraseOccurrences = computed(() => {
-  const kw = props.focusKeyphrase.trim().toLowerCase()
+  const kw = analyzedFocusKeyphrase.value.trim().toLowerCase()
   if (!kw) return 0
   const text = cleanContentText.value.toLowerCase()
   const matches = text.split(kw).length - 1
@@ -180,7 +216,7 @@ const keyphraseOccurrences = computed(() => {
 
 const keyphraseDensityPercentage = computed(() => {
   if (wordCount.value === 0) return 0
-  const kwWordLength = props.focusKeyphrase.trim().split(/\s+/).length
+  const kwWordLength = analyzedFocusKeyphrase.value.trim().split(/\s+/).length
   const totalKwWords = keyphraseOccurrences.value * kwWordLength
   const density = (totalKwWords / wordCount.value) * 100
   return Number(density.toFixed(1))
@@ -201,7 +237,7 @@ const sentences = computed(() => {
 })
 
 const paragraphs = computed(() => {
-  const raw = props.content || ''
+  const raw = analyzedContent.value || ''
   if (!raw) return []
   return raw
     .split(/<\/p>|<br\s*\/?>/i)
@@ -211,9 +247,9 @@ const paragraphs = computed(() => {
 
 // Check if first paragraph contains keyphrase
 const keyphraseInFirstParagraph = computed(() => {
-  const kw = props.focusKeyphrase.trim().toLowerCase()
+  const kw = analyzedFocusKeyphrase.value.trim().toLowerCase()
   if (!kw || wordCount.value === 0) return false
-  const rawContent = props.content || ''
+  const rawContent = analyzedContent.value || ''
   // Support rich-text <p class="..."> and evaluate opening paragraphs
   const pMatches = Array.from(rawContent.matchAll(/<p[^>]*>([\s\S]*?)<\/p>/gi))
   let introText = ''
@@ -228,24 +264,24 @@ const keyphraseInFirstParagraph = computed(() => {
 // Check if content has internal links
 const hasInternalLink = computed(() => {
   if (wordCount.value === 0) return false
-  const raw = props.content || ''
+  const raw = analyzedContent.value || ''
   return raw.includes('<a') && (raw.includes('kencana') || raw.includes('href="/"') || raw.includes("href='/") || raw.includes('href="../'))
 })
 
 // Subheadings extracted from content (supports h1-h4 headings in rich text or markdown)
 const contentSubheadings = computed(() => {
-  const raw = props.content || ''
+  const raw = analyzedContent.value || ''
   const matches = raw.match(/<h[1-4][^>]*>([\s\S]*?)<\/h[1-4]>/gi) || []
   return matches.map((h) => h.replace(/<[^>]*>/g, '').toLowerCase().trim()).filter(Boolean)
 })
 
 // ================= 1. CONTENT SEO CHECKS (13 Items) =================
 const contentSeoChecks = computed<CheckItem[]>(() => {
-  const kw = props.focusKeyphrase.trim().toLowerCase()
+  const kw = analyzedFocusKeyphrase.value.trim().toLowerCase()
   const titleText = effectiveTitle.value.trim().toLowerCase()
-  const slugText = (props.slug || '').trim().toLowerCase()
-  const metaText = (props.metaDescription || '').trim().toLowerCase()
-  const contentRaw = props.content || ''
+  const slugText = (analyzedSlug.value || '').trim().toLowerCase()
+  const metaText = (analyzedMetaDescription.value || '').trim().toLowerCase()
+  const contentRaw = analyzedContent.value || ''
 
   const kwInTitle = Boolean(kw && titleText && titleText.includes(kw))
   const kwAtStartOfTitle = Boolean(kwInTitle && (titleText.startsWith(kw) || (titleText.indexOf(kw) >= 0 && titleText.indexOf(kw) <= 20)))
@@ -471,6 +507,12 @@ const NON_PASSIVE_WORDS = new Set([
   'dialog', 'dimensi', 'diploma', 'direktur', 'direksi', 'diskusi'
 ])
 
+// Pre-compile single transition regex once instead of 34x per sentence
+const TRANSITION_REGEX = new RegExp(
+  `\\b(?:${INDONESIAN_TRANSITIONS.map(tw => tw.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|')})\\b`,
+  'i'
+)
+
 const readabilityChecks = computed<CheckItem[]>(() => {
   const sentenceList = sentences.value
   const paraList = paragraphs.value
@@ -478,12 +520,7 @@ const readabilityChecks = computed<CheckItem[]>(() => {
   const totalWords = wordCount.value
 
   // 1. Transition words (Check for Indonesian transition phrases)
-  const transitionCount = sentenceList.filter(s =>
-    INDONESIAN_TRANSITIONS.some(tw => {
-      const escaped = tw.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
-      return new RegExp(`\\b${escaped}\\b`, 'i').test(s)
-    })
-  ).length
+  const transitionCount = sentenceList.filter(s => TRANSITION_REGEX.test(s)).length
   const transitionPercent = totalSentences > 0 ? Math.round((transitionCount / totalSentences) * 100) : 0
 
   // 2. Passive voice (Detect Indonesian passive prefixes 'di-' excluding non-verb words)

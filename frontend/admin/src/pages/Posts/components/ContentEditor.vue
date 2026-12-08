@@ -81,11 +81,15 @@ watch(() => props.activeLocaleTab, (newTab) => {
 })
 
 const emitContentUpdate = (val: string) => {
+  isInternalContentEmit = true
   if (currentLocaleTab.value === 'en') {
     emit('update:contentEn', val)
   } else {
     emit('update:content', val)
   }
+  nextTick(() => {
+    isInternalContentEmit = false
+  })
 }
 
 // Visual vs Code mode
@@ -231,11 +235,11 @@ const cancelEditSlug = () => {
   isEditingSlug.value = false
 }
 
-// Word & Character count computation
 const activeContent = computed(() => {
   return currentLocaleTab.value === 'en' ? (props.contentEn || '') : (props.content || '')
 })
 
+// Local cached counters updated when content emits (avoids heavy regex on every keystroke)
 const wordCount = computed(() => {
   const text = (activeContent.value || '').replace(/<[^>]*>/g, ' ').trim()
   if (!text) return 0
@@ -529,21 +533,36 @@ const selectLinkElement = (linkEl: HTMLAnchorElement) => {
   }
 }
 
-// Store the last known range inside the editor for when clicks blur focus
+// Store the last known range inside the editor for when clicks/selects blur focus
 const lastEditorSelectionRange = ref<Range | null>(null)
+let isInternalContentEmit = false
+
+const isNodeInsideEditor = (node: Node | null): boolean => {
+  return Boolean(node && visualEditorRef.value && visualEditorRef.value.contains(node))
+}
 
 const saveCurrentEditorSelection = () => {
+  if (mode.value !== 'visual' || !visualEditorRef.value) return
   const sel = window.getSelection()
   if (sel && sel.rangeCount > 0) {
     const r = sel.getRangeAt(0)
-    if (visualEditorRef.value?.contains(r.commonAncestorContainer)) {
+    if (isNodeInsideEditor(r.commonAncestorContainer)) {
       lastEditorSelectionRange.value = r.cloneRange()
     }
   }
 }
 
+const onDocumentSelectionChange = () => {
+  if (mode.value !== 'visual' || !visualEditorRef.value) return
+  const active = document.activeElement
+  if (active && active !== visualEditorRef.value && !visualEditorRef.value.contains(active)) {
+    return
+  }
+  saveCurrentEditorSelection()
+}
+
 const restoreSelection = () => {
-  if (lastEditorSelectionRange.value) {
+  if (lastEditorSelectionRange.value && isNodeInsideEditor(lastEditorSelectionRange.value.commonAncestorContainer)) {
     const sel = window.getSelection()
     if (sel) {
       sel.removeAllRanges()
@@ -552,7 +571,46 @@ const restoreSelection = () => {
   }
 }
 
-// Bi-directional font sync: when user clicks or moves cursor, detect active font styles
+/**
+ * Ensures focus and a valid selection Range inside the visual editor before running formatting commands.
+ * Preserves live selection when already focused, or restores saved selection after dropdown/toolbar blur.
+ */
+const ensureVisualSelection = (): Range | null => {
+  const editor = visualEditorRef.value
+  if (!editor) return null
+
+  const sel = window.getSelection()
+  const hasLiveRange = Boolean(
+    sel &&
+    sel.rangeCount > 0 &&
+    isNodeInsideEditor(sel.getRangeAt(0).commonAncestorContainer)
+  )
+
+  if (document.activeElement !== editor) {
+    editor.focus({ preventScroll: true })
+    if (lastEditorSelectionRange.value && isNodeInsideEditor(lastEditorSelectionRange.value.commonAncestorContainer)) {
+      restoreSelection()
+    } else if (!hasLiveRange && sel) {
+      const fallbackRange = document.createRange()
+      fallbackRange.selectNodeContents(editor)
+      fallbackRange.collapse(false)
+      sel.removeAllRanges()
+      sel.addRange(fallbackRange)
+    }
+  } else if (!hasLiveRange) {
+    restoreSelection()
+  }
+
+  const activeSel = window.getSelection()
+  if (activeSel && activeSel.rangeCount > 0 && isNodeInsideEditor(activeSel.getRangeAt(0).commonAncestorContainer)) {
+    const r = activeSel.getRangeAt(0)
+    lastEditorSelectionRange.value = r.cloneRange()
+    return r
+  }
+  return null
+}
+
+// Bi-directional font & block sync: when user clicks or moves cursor, detect active styles
 const syncActiveFontSettings = () => {
   const sel = window.getSelection()
   if (!sel || sel.rangeCount === 0 || !visualEditorRef.value) return
@@ -562,8 +620,28 @@ const syncActiveFontSettings = () => {
     const el = node as HTMLElement
     const computed = window.getComputedStyle(el)
 
-    // Sync Font Family
-    const family = (el.style.fontFamily || computed.fontFamily || '').toLowerCase()
+    // Sync Block Format (p, h1-h6, pre)
+    let blockEl: HTMLElement | null = el
+    while (blockEl && blockEl !== visualEditorRef.value && !['P', 'H1', 'H2', 'H3', 'H4', 'H5', 'H6', 'PRE'].includes(blockEl.tagName)) {
+      blockEl = blockEl.parentElement
+    }
+    if (blockEl && blockEl !== visualEditorRef.value) {
+      currentBlockFormat.value = blockEl.tagName.toLowerCase()
+    } else {
+      currentBlockFormat.value = 'p'
+    }
+
+    // Sync Font Family (prefer explicit inline style up the tree over computed fallback)
+    let inlineFamily = ''
+    let walkerEl: HTMLElement | null = el
+    while (walkerEl && walkerEl !== visualEditorRef.value) {
+      if (walkerEl.style?.fontFamily) {
+        inlineFamily = walkerEl.style.fontFamily
+        break
+      }
+      walkerEl = walkerEl.parentElement
+    }
+    const family = (inlineFamily || computed.fontFamily || '').toLowerCase()
     if (family) {
       const match = fontFamilies.find((f) => {
         const primary = f.value.split(',')[0].replace(/['"]/g, '').trim().toLowerCase()
@@ -575,7 +653,16 @@ const syncActiveFontSettings = () => {
     }
 
     // Sync Font Size
-    const size = el.style.fontSize || computed.fontSize
+    let inlineSize = ''
+    let sizeWalker: HTMLElement | null = el
+    while (sizeWalker && sizeWalker !== visualEditorRef.value) {
+      if (sizeWalker.style?.fontSize) {
+        inlineSize = sizeWalker.style.fontSize
+        break
+      }
+      sizeWalker = sizeWalker.parentElement
+    }
+    const size = inlineSize || computed.fontSize
     if (size) {
       const px = parseInt(size)
       if (!isNaN(px)) {
@@ -911,8 +998,14 @@ const placeCaretAfterLink = (a: HTMLAnchorElement) => {
   lastEditorSelectionRange.value = newRange.cloneRange()
 }
 
+let contentEmitTimer: ReturnType<typeof setTimeout> | null = null
+
 // Clean HTML helper before emitting
 const emitCleanContent = () => {
+  if (contentEmitTimer) {
+    clearTimeout(contentEmitTimer)
+    contentEmitTimer = null
+  }
   if (!visualEditorRef.value) return
   let html = visualEditorRef.value.innerHTML
   if (tempHighlightEl.value) {
@@ -923,6 +1016,20 @@ const emitCleanContent = () => {
     .replace(/\s*\bwp-active-link-editing\b/gi, '')
     .replace(/\sclass=""/gi, '')
   emitContentUpdate(html)
+}
+
+const scheduleCleanContentEmit = () => {
+  if (contentEmitTimer) clearTimeout(contentEmitTimer)
+  contentEmitTimer = setTimeout(() => {
+    contentEmitTimer = null
+    emitCleanContent()
+  }, 260)
+}
+
+const flushPendingContentEmit = () => {
+  if (contentEmitTimer) {
+    emitCleanContent()
+  }
 }
 
 // Apply Link from inline input bar
@@ -1119,6 +1226,15 @@ const onVisualClick = (e: MouseEvent) => {
   syncActiveFontSettings()
 }
 
+let syncFontTimer: ReturnType<typeof setTimeout> | null = null
+const scheduleSyncActiveFontSettings = () => {
+  if (syncFontTimer) clearTimeout(syncFontTimer)
+  syncFontTimer = setTimeout(() => {
+    syncFontTimer = null
+    syncActiveFontSettings()
+  }, 140)
+}
+
 const onVisualMouseUp = () => {
   saveCurrentEditorSelection()
   syncActiveFontSettings()
@@ -1126,7 +1242,7 @@ const onVisualMouseUp = () => {
 
 const onVisualKeyUp = () => {
   saveCurrentEditorSelection()
-  syncActiveFontSettings()
+  scheduleSyncActiveFontSettings()
 }
 
 const handleGlobalClick = (e: MouseEvent) => {
@@ -1197,7 +1313,7 @@ const syncVisualEditorFromProps = () => {
 watch(
   () => props.content,
   (newContent) => {
-    if (currentLocaleTab.value === 'id' && !isVisualFocused.value && !isEditingLink() && visualEditorRef.value) {
+    if (!isInternalContentEmit && currentLocaleTab.value === 'id' && !isVisualFocused.value && !isEditingLink() && visualEditorRef.value) {
       if (visualEditorRef.value.innerHTML !== (newContent || '')) {
         visualEditorRef.value.innerHTML = formatContentForVisual(newContent || '')
       }
@@ -1209,7 +1325,7 @@ watch(
 watch(
   () => props.contentEn,
   (newContentEn) => {
-    if (currentLocaleTab.value === 'en' && !isVisualFocused.value && !isEditingLink() && visualEditorRef.value) {
+    if (!isInternalContentEmit && currentLocaleTab.value === 'en' && !isVisualFocused.value && !isEditingLink() && visualEditorRef.value) {
       if (visualEditorRef.value.innerHTML !== (newContentEn || '')) {
         visualEditorRef.value.innerHTML = formatContentForVisual(newContentEn || '')
       }
@@ -1217,6 +1333,14 @@ watch(
     nextTick(() => updateOverlayPosition())
   }
 )
+
+const switchLocaleTab = (newTab: 'id' | 'en') => {
+  if (newTab === currentLocaleTab.value) return
+  if (mode.value === 'visual') {
+    flushPendingContentEmit()
+  }
+  currentLocaleTab.value = newTab
+}
 
 watch(currentLocaleTab, (newTab) => {
   deselectImage()
@@ -1265,11 +1389,23 @@ onMounted(() => {
   syncVisualEditorFromProps()
   window.addEventListener('resize', updateOverlayPosition)
   document.addEventListener('click', handleGlobalClick)
+  document.addEventListener('selectionchange', onDocumentSelectionChange)
 })
 
 onUnmounted(() => {
+  if (syncFontTimer) {
+    clearTimeout(syncFontTimer)
+    syncFontTimer = null
+  }
+  if (mode.value === 'visual') {
+    flushPendingContentEmit()
+  } else if (contentEmitTimer) {
+    clearTimeout(contentEmitTimer)
+    contentEmitTimer = null
+  }
   window.removeEventListener('resize', updateOverlayPosition)
   document.removeEventListener('click', handleGlobalClick)
+  document.removeEventListener('selectionchange', onDocumentSelectionChange)
 })
 
 const onVisualInput = (_e: Event) => {
@@ -1289,15 +1425,19 @@ const onVisualInput = (_e: Event) => {
       sel.addRange(r)
     }
   }
-  emitCleanContent()
+  scheduleCleanContentEmit()
 }
 
 const onVisualFocus = () => {
   isVisualFocused.value = true
 }
 
-const onVisualBlur = () => {
+const onVisualBlur = (e: FocusEvent) => {
   isVisualFocused.value = false
+  const related = e.relatedTarget as HTMLElement | null
+  if (related && related.closest('.wp-editor-toolbar')) {
+    return
+  }
   if (!isEditingLink() && visualEditorRef.value) {
     const walker = document.createTreeWalker(visualEditorRef.value, NodeFilter.SHOW_TEXT)
     const toClean: Text[] = []
@@ -1354,6 +1494,9 @@ const onCodeInput = (e: Event) => {
 
 const setMode = (newMode: 'visual' | 'code') => {
   if (newMode === mode.value) return
+  if (mode.value === 'visual') {
+    flushPendingContentEmit()
+  }
   deselectImage()
   closeInlineLink()
   mode.value = newMode
@@ -1369,11 +1512,16 @@ const setMode = (newMode: 'visual' | 'code') => {
 
 // Visual formatting execution
 const formatVisual = (command: string, value: string | undefined = undefined) => {
-  if (visualEditorRef.value) {
-    visualEditorRef.value.focus()
-    document.execCommand(command, false, value)
-    emitContentUpdate(visualEditorRef.value.innerHTML)
-  }
+  const editor = visualEditorRef.value
+  if (!editor) return
+  ensureVisualSelection()
+  try {
+    document.execCommand('styleWithCSS', false, 'false')
+  } catch {}
+  document.execCommand(command, false, value)
+  saveCurrentEditorSelection()
+  syncActiveFontSettings()
+  emitCleanContent()
 }
 
 // Code mode text insertion helper
@@ -1418,47 +1566,98 @@ const handleFormatBlock = (tag: string) => {
   }
 }
 
+// Shared helper to apply inline font-family / font-size cleanly while preserving selection
+const applyInlineTextStyle = (styleProp: 'fontFamily' | 'fontSize', styleValue: string) => {
+  const editor = visualEditorRef.value
+  if (!editor) return
+
+  const range = ensureVisualSelection()
+  const sel = window.getSelection()
+  if (!range || !sel) return
+
+  // Collapsed cursor: update placeholder span or insert a styled span at caret for upcoming typing
+  if (range.collapsed) {
+    let el = sel.anchorNode as HTMLElement | null
+    if (el?.nodeType === Node.TEXT_NODE) el = el.parentElement
+    if (el && el !== editor && editor.contains(el) && el.tagName === 'SPAN') {
+      const onlyPlaceholder = (el.textContent || '').replace(/\u200B/g, '').length === 0
+      if (onlyPlaceholder) {
+        el.style[styleProp] = styleValue
+        emitCleanContent()
+        return
+      }
+    }
+
+    const span = document.createElement('span')
+    if (el && el !== editor && editor.contains(el) && el.tagName === 'SPAN') {
+      if (el.style.fontFamily) span.style.fontFamily = el.style.fontFamily
+      if (el.style.fontSize) span.style.fontSize = el.style.fontSize
+    }
+    span.style[styleProp] = styleValue
+    const zwsp = document.createTextNode('\u200B')
+    span.appendChild(zwsp)
+
+    range.insertNode(span)
+    const caretRange = document.createRange()
+    caretRange.setStart(zwsp, 1)
+    caretRange.collapse(true)
+    sel.removeAllRanges()
+    sel.addRange(caretRange)
+    lastEditorSelectionRange.value = caretRange.cloneRange()
+    emitCleanContent()
+    return
+  }
+
+  // Non-collapsed selection: use semantic <font> marker then swap to <span style> while keeping selection intact
+  try {
+    document.execCommand('styleWithCSS', false, 'false')
+  } catch {}
+
+  const markerAttr = styleProp === 'fontFamily' ? 'face' : 'size'
+  const markerVal = styleProp === 'fontFamily' ? '__kencana_font_marker__' : '7'
+  document.execCommand(styleProp === 'fontFamily' ? 'fontName' : 'fontSize', false, markerVal)
+
+  const fontEls = Array.from(editor.querySelectorAll(`font[${markerAttr}="${markerVal}"]`))
+  const createdSpans: HTMLElement[] = []
+
+  fontEls.forEach((f) => {
+    const span = document.createElement('span')
+    span.style[styleProp] = styleValue
+    while (f.firstChild) {
+      span.appendChild(f.firstChild)
+    }
+    // Clear conflicting nested inline style so the new font/size wins cleanly
+    span.querySelectorAll('span, font').forEach((child) => {
+      const cEl = child as HTMLElement
+      cEl.style[styleProp] = ''
+      if (cEl.tagName === 'FONT') {
+        cEl.removeAttribute(markerAttr)
+      }
+    })
+    f.parentNode?.replaceChild(span, f)
+    createdSpans.push(span)
+  })
+
+  if (createdSpans.length > 0) {
+    const newRange = document.createRange()
+    newRange.setStartBefore(createdSpans[0])
+    newRange.setEndAfter(createdSpans[createdSpans.length - 1])
+    sel.removeAllRanges()
+    sel.addRange(newRange)
+    lastEditorSelectionRange.value = newRange.cloneRange()
+  } else {
+    saveCurrentEditorSelection()
+  }
+
+  syncActiveFontSettings()
+  emitCleanContent()
+}
+
 // Font Family Action
 const handleFontFamilyChange = (fontVal: string) => {
   selectedFontFamily.value = fontVal
   if (mode.value === 'visual') {
-    if (!visualEditorRef.value) return
-    visualEditorRef.value.focus()
-    restoreSelection()
-
-    const sel = window.getSelection()
-    if (!sel || sel.rangeCount === 0) return
-    const range = sel.getRangeAt(0)
-
-    try {
-      document.execCommand('styleWithCSS', false, 'true')
-    } catch {}
-
-    if (range.collapsed) {
-      let el = sel.anchorNode as HTMLElement | null
-      if (el?.nodeType === Node.TEXT_NODE) el = el.parentElement
-      if (el && el !== visualEditorRef.value && visualEditorRef.value.contains(el)) {
-        if (el.tagName === 'SPAN') {
-          el.style.fontFamily = fontVal
-          emitCleanContent()
-          return
-        }
-      }
-    }
-
-    document.execCommand('fontName', false, fontVal)
-
-    // Normalize any <font face="..."> to <span style="font-family: ...">
-    if (visualEditorRef.value) {
-      const fontEls = visualEditorRef.value.querySelectorAll('font[face]')
-      fontEls.forEach((f) => {
-        const span = document.createElement('span')
-        span.style.fontFamily = f.getAttribute('face') || fontVal
-        span.innerHTML = f.innerHTML
-        f.parentNode?.replaceChild(span, f)
-      })
-    }
-    emitCleanContent()
+    applyInlineTextStyle('fontFamily', fontVal)
   } else {
     insertTextInCode(`<span style="font-family: ${fontVal};">`, '</span>', 'Teks Berfont')
   }
@@ -1468,43 +1667,7 @@ const handleFontFamilyChange = (fontVal: string) => {
 const handleFontSizeChange = (sizeVal: string) => {
   selectedFontSize.value = sizeVal
   if (mode.value === 'visual') {
-    if (!visualEditorRef.value) return
-    visualEditorRef.value.focus()
-    restoreSelection()
-
-    const sel = window.getSelection()
-    if (!sel || sel.rangeCount === 0) return
-    const range = sel.getRangeAt(0)
-
-    try {
-      document.execCommand('styleWithCSS', false, 'true')
-    } catch {}
-
-    if (range.collapsed) {
-      let el = sel.anchorNode as HTMLElement | null
-      if (el?.nodeType === Node.TEXT_NODE) el = el.parentElement
-      if (el && el !== visualEditorRef.value && visualEditorRef.value.contains(el)) {
-        if (el.tagName === 'SPAN') {
-          el.style.fontSize = sizeVal
-          emitCleanContent()
-          return
-        }
-      }
-    }
-
-    document.execCommand('fontSize', false, '7')
-
-    if (visualEditorRef.value) {
-      const styledEls = visualEditorRef.value.querySelectorAll(
-        'font[size="7"], span[style*="xxx-large"], span[style*="-webkit-xxx-large"]'
-      )
-      styledEls.forEach((el) => {
-        const hEl = el as HTMLElement
-        hEl.style.fontSize = sizeVal
-        hEl.removeAttribute('size')
-      })
-    }
-    emitCleanContent()
+    applyInlineTextStyle('fontSize', sizeVal)
   } else {
     insertTextInCode(`<span style="font-size: ${sizeVal};">`, '</span>', 'Teks Berukuran')
   }
@@ -1580,13 +1743,9 @@ const handleAlign = (align: 'left' | 'center' | 'right' | 'justify') => {
 const handleLineHeightChange = (lhVal: string) => {
   selectedLineHeight.value = lhVal
   if (mode.value === 'visual') {
-    if (!visualEditorRef.value) return
-    visualEditorRef.value.focus()
-    restoreSelection()
-
+    const range = ensureVisualSelection()
     const sel = window.getSelection()
-    if (!sel || sel.rangeCount === 0) return
-    const range = sel.getRangeAt(0)
+    if (!visualEditorRef.value || !range || !sel) return
 
     let node: Node | null = range.commonAncestorContainer
     if (node?.nodeType === Node.TEXT_NODE) node = node.parentElement
@@ -1606,6 +1765,7 @@ const handleLineHeightChange = (lhVal: string) => {
         }
       })
     }
+    saveCurrentEditorSelection()
     emitCleanContent()
   } else {
     insertTextInCode(`\n<p style="line-height: ${lhVal};">`, '</p>\n', 'Teks dengan spasi baris')
@@ -1656,8 +1816,7 @@ const applyHighlightColor = (color: string) => {
   showHighlightPicker.value = false
   if (mode.value === 'visual') {
     if (!visualEditorRef.value) return
-    visualEditorRef.value.focus()
-    restoreSelection()
+    ensureVisualSelection()
     try {
       document.execCommand('styleWithCSS', false, 'true')
     } catch {}
@@ -1666,6 +1825,10 @@ const applyHighlightColor = (color: string) => {
     } else {
       document.execCommand('hiliteColor', false, color)
     }
+    try {
+      document.execCommand('styleWithCSS', false, 'false')
+    } catch {}
+    saveCurrentEditorSelection()
     emitCleanContent()
   } else {
     if (color === 'transparent') {
@@ -1680,8 +1843,10 @@ const applyHighlightColor = (color: string) => {
 const handleClearFormatting = () => {
   if (mode.value === 'visual') {
     if (visualEditorRef.value) {
-      visualEditorRef.value.focus()
-      restoreSelection()
+      ensureVisualSelection()
+      try {
+        document.execCommand('styleWithCSS', false, 'false')
+      } catch {}
       document.execCommand('removeFormat', false)
 
       const sel = window.getSelection()
@@ -1881,7 +2046,7 @@ const cleanHtmlFormatting = () => {
       <div class="flex items-center space-x-1.5 bg-gray-100 dark:bg-slate-800 p-1 rounded-lg">
         <button
           type="button"
-          @click="currentLocaleTab = 'id'"
+          @click="switchLocaleTab('id')"
           class="flex items-center space-x-2 px-3 py-1.5 rounded-md text-xs font-medium transition-all cursor-pointer"
           :class="currentLocaleTab === 'id' 
             ? 'bg-white dark:bg-slate-900 text-slate-900 dark:text-white font-semibold shadow-xs' 
@@ -1894,7 +2059,7 @@ const cleanHtmlFormatting = () => {
 
         <button
           type="button"
-          @click="currentLocaleTab = 'en'"
+          @click="switchLocaleTab('en')"
           class="flex items-center space-x-2 px-3 py-1.5 rounded-md text-xs font-medium transition-all cursor-pointer relative"
           :class="currentLocaleTab === 'en' 
             ? 'bg-white dark:bg-slate-900 text-slate-900 dark:text-white font-semibold shadow-xs' 
@@ -2025,7 +2190,7 @@ const cleanHtmlFormatting = () => {
           <div class="flex items-center space-x-1 bg-gray-100 dark:bg-slate-800 p-0.5 rounded text-[11px]">
             <button
               type="button"
-              @click="currentLocaleTab = 'id'"
+              @click="switchLocaleTab('id')"
               class="px-2 py-0.5 rounded font-medium transition-colors cursor-pointer"
               :class="currentLocaleTab === 'id' ? 'bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-2xs font-semibold' : 'text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200'"
             >
@@ -2033,7 +2198,7 @@ const cleanHtmlFormatting = () => {
             </button>
             <button
               type="button"
-              @click="currentLocaleTab = 'en'"
+              @click="switchLocaleTab('en')"
               class="px-2 py-0.5 rounded font-medium transition-colors cursor-pointer"
               :class="currentLocaleTab === 'en' ? 'bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-2xs font-semibold' : 'text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200'"
             >
@@ -2545,7 +2710,7 @@ const cleanHtmlFormatting = () => {
           @keyup="onVisualKeyUp"
           @scroll="updateOverlayPosition"
           data-placeholder="Tulis isi artikel di sini..."
-          class="wp-visual-editor article-content w-full p-4 min-h-[380px] max-h-[650px] overflow-y-auto focus:outline-none text-gray-800 dark:text-slate-100 text-base leading-normal font-sans tracking-normal bg-white dark:bg-slate-900"
+          class="wp-visual-editor w-full p-4 min-h-[380px] max-h-[650px] overflow-y-auto focus:outline-none text-gray-800 dark:text-slate-100 text-base leading-normal tracking-normal bg-white dark:bg-slate-900"
         ></div>
 
         <!-- ==================================================== -->
@@ -3226,8 +3391,27 @@ const cleanHtmlFormatting = () => {
 
 .wp-visual-editor :deep(strong),
 .wp-visual-editor :deep(b) {
-  font-weight: 700;
-  color: #111827;
+  font-weight: 700 !important;
+  color: inherit;
+}
+
+:global(.dark) .wp-visual-editor :deep(p),
+:global(.dark) .wp-visual-editor :deep(li) {
+  color: #e2e8f0;
+}
+
+:global(.dark) .wp-visual-editor :deep(h1),
+:global(.dark) .wp-visual-editor :deep(h2),
+:global(.dark) .wp-visual-editor :deep(h3),
+:global(.dark) .wp-visual-editor :deep(h4),
+:global(.dark) .wp-visual-editor :deep(h5),
+:global(.dark) .wp-visual-editor :deep(h6) {
+  color: #f8fafc;
+}
+
+:global(.dark) .wp-visual-editor :deep(blockquote) {
+  background-color: rgba(30, 41, 59, 0.7);
+  color: #cbd5e1;
 }
 
 .wp-visual-editor :deep(em),
