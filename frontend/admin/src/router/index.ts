@@ -77,6 +77,7 @@ import NmccMaster from '../pages/NMCC/Master/NmccMaster.vue'
 import NmccSalesResult from '../pages/NMCC/Budget/NmccSalesResult.vue'
 import NmccDocuments from '../pages/NMCC/Documents/NmccDocuments.vue'
 import MarketingAnalytics from '../pages/MarketingAnalytics/MarketingAnalytics.vue'
+import TelemarketingDashboard from '../pages/Telemarketing/TelemarketingDashboard.vue'
 
 const routes = [
   {
@@ -121,6 +122,12 @@ const routes = [
     name: 'MarketingAnalytics',
     component: MarketingAnalytics,
     meta: { requiresAuth: true, permission: 'dashboard.view', title: 'Marketing & Analytics Hub ‹ Kencana Admin' }
+  },
+  {
+    path: '/telemarketing',
+    name: 'TelemarketingDashboard',
+    component: TelemarketingDashboard,
+    meta: { requiresAuth: true, permission: 'dashboard.view', title: 'CRM & Sales Performance Telemarketing ‹ Kencana Admin' }
   },
   {
     path: '/posts',

@@ -108,7 +108,8 @@ onUnmounted(() => {
 
 // ── Active module detection ────────────────────────────────────────────────
 // Automatically detect active module based on current route
-const activeModule = computed<'main' | 'socmed' | 'budget' | 'event' | 'nmcc'>(() => {
+const activeModule = computed<'main' | 'socmed' | 'budget' | 'event' | 'nmcc' | 'telemarketing'>(() => {
+  if (route.path.startsWith('/telemarketing')) return 'telemarketing'
   if (route.path.startsWith('/socmed')) return 'socmed'
   if (route.path.startsWith('/budget')) return 'budget'
   if (route.path.startsWith('/events')) return 'event'
@@ -147,7 +148,7 @@ const socmedHomePath = computed(() => {
 })
 
 const moduleOptions = computed(() => {
-  const opts: Array<{ label: string; value: 'main' | 'socmed' | 'budget' | 'event' | 'nmcc'; icon: string; path: string }> = []
+  const opts: Array<{ label: string; value: 'main' | 'socmed' | 'budget' | 'event' | 'nmcc' | 'telemarketing'; icon: string; path: string }> = []
   if (authStore.hasPermission('dashboard.view') && !authStore.isEventOnlyUser && !authStore.isSocmedOnlyUser && !authStore.isBudgetOnlyUser) {
     opts.push({ label: 'Website & Konten', value: 'main', icon: 'pi pi-globe', path: '/dashboard' })
   }
@@ -173,10 +174,13 @@ const moduleOptions = computed(() => {
   if (!authStore.isSocmedOnlyUser && (authStore.hasPermission('nmcc.dashboard.view') || authStore.isNmccMarketing || authStore.isNmccManagement || authStore.isNmccSuperAdmin || authStore.isSuperAdmin)) {
     opts.push({ label: 'Media NMCC', value: 'nmcc', icon: 'pi pi-megaphone', path: '/nmcc/dashboard' })
   }
+  if (authStore.hasPermission('dashboard.view') || authStore.hasRole(['super_admin', 'admin', 'telemarketing'])) {
+    opts.push({ label: 'Telemarketing', value: 'telemarketing', icon: 'pi pi-phone', path: '/telemarketing' })
+  }
   return opts
 })
 
-function onModuleSelect(val: 'main' | 'socmed' | 'budget' | 'event' | 'nmcc') {
+function onModuleSelect(val: 'main' | 'socmed' | 'budget' | 'event' | 'nmcc' | 'telemarketing') {
   const found = moduleOptions.value.find(m => m.value === val)
   if (found) {
     router.push(found.path)
@@ -744,6 +748,18 @@ const productsOpen = ref(true)
                 <span>Evaluasi</span>
                 <span class="text-[9px] px-1.5 py-0.5 rounded bg-slate-200/80 dark:bg-slate-700 text-slate-600 dark:text-slate-300 font-semibold">P1</span>
               </span>
+            </router-link>
+          </li>
+        </ul>
+      </div>
+
+      <!-- ══ TELEMARKETING MENU ═════════════════════════════════════════════ -->
+      <div v-else-if="activeModule === 'telemarketing'">
+        <ul class="space-y-0.5">
+          <li>
+            <router-link to="/telemarketing" @click="emit('close')" :class="navCls(route.path === '/telemarketing')" :title="collapsed ? 'Dashboard Telemarketing' : ''" class="group">
+              <TrendingUp :class="iconCls(route.path === '/telemarketing')" />
+              <span v-if="!collapsed">Dashboard Telemarketing</span>
             </router-link>
           </li>
         </ul>

@@ -461,20 +461,20 @@ const resetForm = () => {
 
     <!-- Promo Left + Floating Form Right (Overlapping Hero Photo on Tablet & Desktop) -->
     <section class="relative z-20 max-w-[980px] w-full mx-auto px-4 sm:px-6 pb-12 sm:pb-16 lg:pb-20">
-      <div class="grid grid-cols-1 md:grid-cols-12 gap-8 lg:gap-10 items-start">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-6 sm:gap-8 lg:gap-10 items-start">
         <!-- Left Column: Red Spesial Card, Consultation Card, SNI Badges -->
-        <div class="md:col-span-5 pt-6 md:pt-8 space-y-4 flex flex-col items-center text-center">
+        <div class="md:col-span-5 pt-4 sm:pt-6 md:pt-8 space-y-3.5 sm:space-y-4 flex flex-col items-center text-center">
           <!-- Promo Boxes Group (Tight vertical spacing & matching Figma proportions) -->
           <div class="w-full max-w-[340px] space-y-2.5">
             <!-- Red Promo Card: Figma 534x311 ratio, radius 35 scaled, #E52D27, Figtree 40/50 & 120 Bold -->
             <div
-              class="w-full aspect-[534/311] rounded-[22px] bg-[#E52D27] text-white px-5 py-5 shadow-[0_6px_18px_rgba(0,0,0,0.14)] flex items-center justify-center"
+              class="w-full aspect-[534/311] rounded-[20px] sm:rounded-[22px] bg-[#E52D27] text-white px-4 sm:px-5 py-4 sm:py-5 shadow-[0_6px_18px_rgba(0,0,0,0.14)] flex items-center justify-center"
             >
               <h1 class="font-figtree text-left tracking-normal">
-                <span class="block text-[22px] sm:text-[25.5px] font-normal text-white leading-[1.25]">
+                <span class="block text-[19px] min-[375px]:text-[22px] sm:text-[25.5px] font-normal text-white leading-[1.25]">
                   Isi formulir untuk<br />dapatkan penawaran
                 </span>
-                <span class="block mt-1.5 text-[66px] sm:text-[76px] font-bold text-white leading-[0.95]">
+                <span class="block mt-1 sm:mt-1.5 text-[58px] min-[375px]:text-[66px] sm:text-[76px] font-bold text-white leading-[0.95]">
                   spesial
                 </span>
               </h1>
@@ -482,20 +482,20 @@ const resetForm = () => {
 
             <!-- White Consultation Card: Figma 534x177 ratio, radius 35 scaled, Figtree 40/50 #FF0000 -->
             <div
-              class="w-full aspect-[534/177] rounded-[22px] bg-white border border-slate-100/80 px-5 py-4 shadow-[0_4px_18px_rgba(0,0,0,0.08)] flex items-center justify-center"
+              class="w-full aspect-[534/177] rounded-[20px] sm:rounded-[22px] bg-white border border-slate-100/80 px-4 sm:px-5 py-3.5 sm:py-4 shadow-[0_4px_18px_rgba(0,0,0,0.08)] flex items-center justify-center"
             >
-              <p class="font-figtree text-left tracking-normal text-[21px] sm:text-[25.5px] font-normal text-[#FF0000] leading-[1.25]">
+              <p class="font-figtree text-left tracking-normal text-[18px] min-[375px]:text-[21px] sm:text-[25.5px] font-normal text-[#FF0000] leading-[1.25]">
                 Gratis konsultasi dan<br />perhitungan konstruksi
               </p>
             </div>
           </div>
 
           <!-- SNI & Certifications Strip -->
-          <div class="w-full max-w-[340px] flex flex-col items-start gap-2 pt-1">
+          <div class="w-full max-w-[340px] flex flex-col items-start gap-2 pt-0.5 sm:pt-1">
             <img
               :src="imgSniGroup"
               alt="Sertifikasi Green Label, SNI, MAXI, KAN"
-              class="h-10 sm:h-12 w-full object-contain"
+              class="h-9 sm:h-12 w-full object-contain object-left"
             />
             <button
               type="button"
@@ -508,9 +508,9 @@ const resetForm = () => {
         </div>
 
         <!-- Right Column: Floating White Form Card overlapping hero on tablet & desktop -->
-        <div id="form-penawaran" class="md:col-span-7 mt-2 md:-mt-24 lg:-mt-28">
+        <div id="form-penawaran" class="md:col-span-7 mt-1 md:-mt-24 lg:-mt-28">
           <div
-            class="max-w-md md:max-w-[490px] w-full mx-auto md:ml-auto bg-white rounded-2xl shadow-[0_14px_45px_rgba(0,0,0,0.12)] border border-slate-100/90 p-6 sm:p-8 lg:p-10"
+            class="max-w-md md:max-w-[490px] w-full mx-auto md:ml-auto bg-white rounded-2xl shadow-[0_14px_45px_rgba(0,0,0,0.12)] border border-slate-100/90 p-5 sm:p-8 lg:p-10"
           >
             <!-- Success State -->
             <div v-if="isSubmitted" class="py-6 text-center space-y-5">
@@ -870,11 +870,11 @@ const resetForm = () => {
     </section>
 
     <!-- 2x2 Product Category Cards (Matching Figma 705x550 & 320x195 Proportions) -->
-    <section class="max-w-[980px] w-full mx-auto px-4 sm:px-6 pb-12 sm:pb-16 lg:pb-20">
+    <section class="max-w-[980px] w-full mx-auto px-4 sm:px-6 pb-10 sm:pb-16 lg:pb-20">
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
         <!-- Card 1: Rangka Atap (Kanal C & Reng Asimetris) -->
         <div
-          class="relative aspect-[705/550] rounded-[22px] overflow-hidden shadow-md border border-slate-200/70 flex flex-col justify-end px-3.5 pb-4 sm:px-4 sm:pb-5 group"
+          class="relative aspect-[705/550] rounded-[20px] sm:rounded-[22px] overflow-hidden shadow-md border border-slate-200/70 flex flex-col justify-end px-3 pb-3.5 sm:px-4 sm:pb-5 group"
         >
           <img
             :src="imgBgRangkaAtap"
@@ -884,16 +884,16 @@ const resetForm = () => {
           <div class="relative z-10 grid grid-cols-2 gap-2 sm:gap-2.5">
             <div
               @click="selectProductAndScroll('Kanal C')"
-              class="aspect-[320/195] bg-white rounded-[14px] px-2.5 pt-2.5 pb-2 sm:pt-3 sm:pb-2.5 shadow-md hover:shadow-lg transition-all cursor-pointer flex flex-col items-center text-center justify-between overflow-hidden"
+              class="aspect-[320/195] bg-white rounded-[12px] sm:rounded-[14px] px-2 pt-2 pb-1.5 sm:px-2.5 sm:pt-3 sm:pb-2.5 shadow-md hover:shadow-lg transition-all cursor-pointer flex flex-col items-center text-center justify-between overflow-hidden"
             >
-              <span class="font-figtree text-[13px] sm:text-[15px] font-normal text-slate-900 leading-tight">Kanal C</span>
+              <span class="font-figtree text-[11px] min-[375px]:text-[12.5px] sm:text-[15px] font-normal text-slate-900 leading-tight whitespace-nowrap">Kanal C</span>
               <img :src="imgKanalC" alt="Kanal C" class="h-[60%] w-auto max-w-[82%] object-contain" />
             </div>
             <div
               @click="selectProductAndScroll('Reng Asimetris')"
-              class="aspect-[320/195] bg-white rounded-[14px] px-2.5 pt-2.5 pb-2 sm:pt-3 sm:pb-2.5 shadow-md hover:shadow-lg transition-all cursor-pointer flex flex-col items-center text-center justify-between overflow-hidden"
+              class="aspect-[320/195] bg-white rounded-[12px] sm:rounded-[14px] px-2 pt-2 pb-1.5 sm:px-2.5 sm:pt-3 sm:pb-2.5 shadow-md hover:shadow-lg transition-all cursor-pointer flex flex-col items-center text-center justify-between overflow-hidden"
             >
-              <span class="font-figtree text-[13px] sm:text-[15px] font-normal text-slate-900 leading-tight">Reng Asimetris</span>
+              <span class="font-figtree text-[11px] min-[375px]:text-[12.5px] sm:text-[15px] font-normal text-slate-900 leading-tight whitespace-nowrap">Reng Asimetris</span>
               <img :src="imgReng" alt="Reng Asimetris" class="h-[64%] w-[86%] object-contain" />
             </div>
           </div>
@@ -901,7 +901,7 @@ const resetForm = () => {
 
         <!-- Card 2: Plafon & Dekoratif (Ceiling 3D & Para-Para) -->
         <div
-          class="relative aspect-[705/550] rounded-[22px] overflow-hidden shadow-md border border-slate-200/70 flex flex-col justify-end px-3.5 pb-4 sm:px-4 sm:pb-5 group"
+          class="relative aspect-[705/550] rounded-[20px] sm:rounded-[22px] overflow-hidden shadow-md border border-slate-200/70 flex flex-col justify-end px-3 pb-3.5 sm:px-4 sm:pb-5 group"
         >
           <img
             :src="imgBgCeiling"
@@ -911,16 +911,16 @@ const resetForm = () => {
           <div class="relative z-10 grid grid-cols-2 gap-2 sm:gap-2.5">
             <div
               @click="selectProductAndScroll('Ceiling 3D')"
-              class="aspect-[320/195] bg-white rounded-[14px] px-2.5 sm:px-3 shadow-md hover:shadow-lg transition-all cursor-pointer flex items-center justify-between gap-1.5 overflow-hidden relative"
+              class="aspect-[320/195] bg-white rounded-[12px] sm:rounded-[14px] px-2 sm:px-3 shadow-md hover:shadow-lg transition-all cursor-pointer flex items-center justify-between gap-1.5 overflow-hidden relative"
             >
               <img :src="imgCeiling3d" alt="Ceiling 3D" class="h-[92%] w-[46%] object-contain object-bottom self-end shrink-0" />
-              <span class="font-figtree text-[13px] sm:text-[15px] font-normal text-slate-900 leading-tight text-left flex-1">Ceiling 3D</span>
+              <span class="font-figtree text-[11px] min-[375px]:text-[12.5px] sm:text-[15px] font-normal text-slate-900 leading-tight text-left flex-1">Ceiling 3D</span>
             </div>
             <div
               @click="selectProductAndScroll('Para-Para')"
-              class="aspect-[320/195] bg-white rounded-[14px] shadow-md hover:shadow-lg transition-all cursor-pointer overflow-hidden relative"
+              class="aspect-[320/195] bg-white rounded-[12px] sm:rounded-[14px] shadow-md hover:shadow-lg transition-all cursor-pointer overflow-hidden relative"
             >
-              <span class="font-figtree text-[13px] sm:text-[15px] font-normal text-slate-900 leading-tight absolute top-[22%] right-[8%] z-10">Para-Para</span>
+              <span class="font-figtree text-[11px] min-[375px]:text-[12.5px] sm:text-[15px] font-normal text-slate-900 leading-tight absolute top-[18%] sm:top-[22%] right-[7%] sm:right-[8%] z-10">Para-Para</span>
               <img
                 :src="imgParaPara"
                 alt="Para-Para"
@@ -932,7 +932,7 @@ const resetForm = () => {
 
         <!-- Card 3: Atap & Dinding (Ecosnap 450 & AirClad) -->
         <div
-          class="relative aspect-[705/550] rounded-[22px] overflow-hidden shadow-md border border-slate-200/70 flex flex-col justify-end px-3.5 pb-4 sm:px-4 sm:pb-5 group"
+          class="relative aspect-[705/550] rounded-[20px] sm:rounded-[22px] overflow-hidden shadow-md border border-slate-200/70 flex flex-col justify-end px-3 pb-3.5 sm:px-4 sm:pb-5 group"
         >
           <img
             :src="imgBgAtap"
@@ -943,24 +943,24 @@ const resetForm = () => {
           <div class="relative z-10 grid grid-cols-2 gap-2 sm:gap-2.5">
             <div
               @click="selectProductAndScroll('Ecosnap 450')"
-              class="aspect-[320/195] bg-white rounded-[14px] px-2.5 sm:px-3 py-2 shadow-md hover:shadow-lg transition-all cursor-pointer flex items-center justify-between gap-1.5 overflow-hidden"
+              class="aspect-[320/195] bg-white rounded-[12px] sm:rounded-[14px] px-2 sm:px-3 py-1.5 sm:py-2 shadow-md hover:shadow-lg transition-all cursor-pointer flex items-center justify-between gap-1 sm:gap-1.5 overflow-hidden"
             >
-              <div class="w-[56%] h-full flex items-center justify-center shrink-0 overflow-hidden">
+              <div class="w-[54%] h-full flex items-center justify-center shrink-0 overflow-hidden">
                 <img
                   src="/images/products/atap-kalkulator/ecosnap.png"
                   alt="Ecosnap 450"
                   class="w-[95%] max-w-none -rotate-[50deg] object-contain"
                 />
               </div>
-              <span class="font-figtree text-[13px] sm:text-[15px] font-normal text-slate-900 leading-[1.35] text-left flex-1">
+              <span class="font-figtree text-[11px] min-[375px]:text-[12.5px] sm:text-[15px] font-normal text-slate-900 leading-[1.3] text-left flex-1">
                 Ecosnap<br />450
               </span>
             </div>
             <div
               @click="selectProductAndScroll('AirClad')"
-              class="aspect-[320/195] bg-white rounded-[14px] pt-2.5 sm:pt-3 shadow-md hover:shadow-lg transition-all cursor-pointer flex flex-col items-center text-center overflow-hidden relative"
+              class="aspect-[320/195] bg-white rounded-[12px] sm:rounded-[14px] pt-2 sm:pt-3 shadow-md hover:shadow-lg transition-all cursor-pointer flex flex-col items-center text-center overflow-hidden relative"
             >
-              <span class="font-figtree text-[13px] sm:text-[15px] font-normal text-slate-900 leading-tight relative z-10">AirClad</span>
+              <span class="font-figtree text-[11px] min-[375px]:text-[12.5px] sm:text-[15px] font-normal text-slate-900 leading-tight relative z-10">AirClad</span>
               <img
                 :src="imgAirclad"
                 alt="AirClad"
@@ -972,7 +972,7 @@ const resetForm = () => {
 
         <!-- Card 4: Struktural Decking (Ecodeck NT 1000 & Ecodeck 1000) -->
         <div
-          class="relative aspect-[705/550] rounded-[22px] overflow-hidden shadow-md border border-slate-200/70 flex flex-col justify-end px-3.5 pb-4 sm:px-4 sm:pb-5 group"
+          class="relative aspect-[705/550] rounded-[20px] sm:rounded-[22px] overflow-hidden shadow-md border border-slate-200/70 flex flex-col justify-end px-3 pb-3.5 sm:px-4 sm:pb-5 group"
         >
           <img
             :src="imgBgDecking"
@@ -982,16 +982,16 @@ const resetForm = () => {
           <div class="relative z-10 grid grid-cols-2 gap-2 sm:gap-2.5">
             <div
               @click="selectProductAndScroll('Ecodeck NT 1000')"
-              class="aspect-[320/195] bg-white rounded-[14px] px-2 pt-2.5 pb-2 sm:pt-3 sm:pb-2.5 shadow-md hover:shadow-lg transition-all cursor-pointer flex flex-col items-center text-center justify-between overflow-hidden"
+              class="aspect-[320/195] bg-white rounded-[12px] sm:rounded-[14px] px-1.5 pt-2 pb-1.5 sm:px-2 sm:pt-3 sm:pb-2.5 shadow-md hover:shadow-lg transition-all cursor-pointer flex flex-col items-center text-center justify-between overflow-hidden"
             >
-              <span class="font-figtree text-[13px] sm:text-[15px] font-normal text-slate-900 leading-tight relative z-10">Ecodeck NT 1000</span>
+              <span class="font-figtree text-[11px] min-[375px]:text-[12.5px] sm:text-[15px] font-normal text-slate-900 leading-tight relative z-10 whitespace-nowrap">Ecodeck NT 1000</span>
               <img :src="imgEcodeckNt" alt="Ecodeck NT 1000" class="w-[84%] max-h-[62%] object-contain" />
             </div>
             <div
               @click="selectProductAndScroll('Ecodeck 1000')"
-              class="aspect-[320/195] bg-white rounded-[14px] px-2 pt-2.5 pb-2 sm:pt-3 sm:pb-2.5 shadow-md hover:shadow-lg transition-all cursor-pointer flex flex-col items-center text-center justify-between overflow-hidden"
+              class="aspect-[320/195] bg-white rounded-[12px] sm:rounded-[14px] px-1.5 pt-2 pb-1.5 sm:px-2 sm:pt-3 sm:pb-2.5 shadow-md hover:shadow-lg transition-all cursor-pointer flex flex-col items-center text-center justify-between overflow-hidden"
             >
-              <span class="font-figtree text-[13px] sm:text-[15px] font-normal text-slate-900 leading-tight relative z-10">Ecodeck 1000</span>
+              <span class="font-figtree text-[11px] min-[375px]:text-[12.5px] sm:text-[15px] font-normal text-slate-900 leading-tight relative z-10 whitespace-nowrap">Ecodeck 1000</span>
               <img :src="imgEcodeck1000" alt="Ecodeck 1000" class="w-[92%] max-h-[58%] object-contain" />
             </div>
           </div>
@@ -1000,86 +1000,87 @@ const resetForm = () => {
     </section>
 
     <!-- 3 Red Pillars: Tebal PASTI, Berat PASTI, Sertifikasi SNI & TKDN -->
-    <section class="w-full pb-3">
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-3.5 px-4 md:px-0">
+    <section class="w-full pt-4 sm:pt-8 pb-3">
+      <div class="grid grid-cols-1 md:grid-cols-[1fr_1.18fr_1fr] gap-4 sm:gap-6 md:gap-3 lg:gap-3.5 px-4 md:px-0">
         <!-- Card 1: Tebal PASTI -->
         <div
-          class="relative rounded-2xl md:rounded-l-none md:rounded-r-2xl bg-[#EC0000] text-white overflow-hidden h-56 sm:h-64"
+          class="relative rounded-[20px] sm:rounded-[22px] md:rounded-l-none md:rounded-r-[22px] bg-[#EC0000] text-white overflow-hidden h-60 min-[390px]:h-64 sm:h-72 lg:h-[310px]"
         >
-          <!-- Real Micrometer & Kanal C Photo -->
-          <img
-            :src="imgTebalPhoto"
-            alt="Tebal PASTI Pengukuran Mikrometer Kanal C Kencana"
-            class="absolute bottom-1 left-0 h-[80%] w-auto max-w-[72%] object-contain object-left-bottom pointer-events-none"
-          />
-
-          <!-- Tebal PASTI Icon + Label with attached callout line -->
-          <div class="absolute z-20 top-[14%] right-[8%] sm:right-[10%] flex items-center gap-2.5">
-            <!-- Attached White Callout L-Line -->
-            <div class="relative flex items-center pointer-events-none">
-              <span class="w-px h-24 bg-white/90 absolute right-11 top-1/2"></span>
-              <span class="w-11 h-px bg-white/90"></span>
-              <span class="w-1.5 h-1.5 rounded-full bg-white"></span>
-            </div>
-            <img :src="imgTebalIcon" alt="" class="w-10 h-10 sm:w-11 sm:h-11 object-contain shrink-0" />
-            <div class="leading-tight text-left">
-              <p class="text-[14px] sm:text-[15px] font-normal">Tebal</p>
-              <p class="text-[16px] sm:text-[17px] font-bold tracking-wide">PASTI</p>
+          <!-- Real Micrometer & Kanal C Photo + Anchored Callout onto 0.720 LCD -->
+          <div class="absolute bottom-[2%] left-0 h-[50%] min-[390px]:h-[58%] sm:h-[60%] md:h-[42%] lg:h-[50%] xl:h-[62%] 2xl:h-[66%] aspect-[5358/3135]">
+            <img
+              :src="imgTebalPhoto"
+              alt="Tebal PASTI Pengukuran Mikrometer Kanal C Kencana"
+              class="w-full h-full object-contain pointer-events-none"
+            />
+            <div class="absolute left-[64.5%] -top-[46%] min-[390px]:-top-[30%] sm:-top-[26%] md:-top-[76%] lg:-top-[50%] xl:-top-[30%] 2xl:-top-[24%] bottom-[37%] z-20 pointer-events-none">
+              <span class="absolute left-0 top-0 bottom-0 w-px bg-white"></span>
+              <div class="absolute left-0 top-0 -translate-y-1/2 flex items-center">
+                <span class="w-4 min-[390px]:w-6 sm:w-8 md:w-4 lg:w-6 xl:w-10 2xl:w-14 h-px bg-white"></span>
+                <span class="w-2 h-2 rounded-full bg-white shrink-0"></span>
+                <div class="ml-1.5 min-[390px]:ml-2 xl:ml-3 flex items-center gap-1.5 min-[390px]:gap-2 xl:gap-3">
+                  <img :src="imgTebalIcon" alt="" class="w-9 h-9 min-[390px]:w-10 min-[390px]:h-10 md:w-9 md:h-9 lg:w-12 lg:h-12 xl:w-[52px] xl:h-[52px] 2xl:w-14 2xl:h-14 object-contain shrink-0" />
+                  <div class="font-figtree leading-[1.15] text-left whitespace-nowrap">
+                    <p class="text-[12px] min-[390px]:text-[14px] lg:text-[17px] xl:text-[19px] font-normal">Tebal</p>
+                    <p class="text-[13px] min-[390px]:text-[15px] lg:text-[19px] xl:text-[21px] font-bold tracking-wide">PASTI</p>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
         </div>
 
         <!-- Card 2: Berat PASTI -->
         <div
-          class="relative rounded-2xl bg-[#EC0000] text-white overflow-hidden h-56 sm:h-64"
+          class="relative rounded-[20px] sm:rounded-[22px] bg-[#EC0000] text-white overflow-visible h-60 min-[390px]:h-64 sm:h-72 lg:h-[310px]"
         >
-          <!-- Real Crane Scale & Kanal C Photo -->
-          <img
-            :src="imgBeratPhoto"
-            alt="Berat PASTI Crane Scale Kanal C Kencana"
-            class="absolute bottom-1 left-3 sm:left-4 h-[97%] w-auto max-w-[66%] object-contain object-bottom pointer-events-none"
-          />
-
-          <!-- Berat PASTI Icon + Label with attached callout line -->
-          <div class="absolute z-20 top-[37%] right-[7%] sm:right-[9%] flex items-center gap-2.5">
-            <!-- Attached White Callout L-Line -->
-            <div class="relative flex items-center pointer-events-none">
-              <span class="w-px h-14 bg-white/90 absolute right-12 bottom-0"></span>
-              <span class="w-12 h-px bg-white/90"></span>
-              <span class="w-1.5 h-1.5 rounded-full bg-white"></span>
-            </div>
-            <img :src="imgBeratIcon" alt="" class="w-10 h-10 sm:w-11 sm:h-11 object-contain shrink-0" />
-            <div class="leading-tight text-left">
-              <p class="text-[14px] sm:text-[15px] font-normal">Berat</p>
-              <p class="text-[16px] sm:text-[17px] font-bold tracking-wide">PASTI</p>
+          <!-- Real Crane Scale & Kanal C Photo + Anchored Callout onto red 9 -->
+          <div class="absolute bottom-[1.5%] left-[3%] sm:left-[5%] h-[96%] aspect-[2405/3321]">
+            <img
+              :src="imgBeratPhoto"
+              alt="Berat PASTI Crane Scale Kanal C Kencana"
+              class="w-full h-full object-contain pointer-events-none"
+            />
+            <div class="absolute left-[46.4%] top-[24.6%] h-[11.5%] z-20 pointer-events-none">
+              <span class="absolute left-0 top-0 bottom-0 w-px bg-white"></span>
+              <div class="absolute left-0 bottom-0 translate-y-1/2 flex items-center">
+                <span class="w-10 min-[390px]:w-14 md:w-12 lg:w-28 h-px bg-white"></span>
+                <span class="w-2 h-2 rounded-full bg-white shrink-0"></span>
+                <div class="ml-1.5 min-[390px]:ml-2 lg:ml-3 flex items-center gap-1.5 min-[390px]:gap-2 lg:gap-3">
+                  <img :src="imgBeratIcon" alt="" class="w-9 h-9 min-[390px]:w-10 min-[390px]:h-10 lg:w-14 lg:h-14 object-contain shrink-0" />
+                  <div class="font-figtree leading-[1.15] text-left whitespace-nowrap">
+                    <p class="text-[12px] min-[390px]:text-[14px] lg:text-[19px] font-normal">Berat</p>
+                    <p class="text-[13px] min-[390px]:text-[15px] lg:text-[21px] font-bold tracking-wide">PASTI</p>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
         </div>
 
         <!-- Card 3: Sertifikasi SNI & TKDN -->
         <div
-          class="relative rounded-2xl md:rounded-l-2xl md:rounded-r-none bg-[#EC0000] text-white overflow-hidden h-56 sm:h-64"
+          class="relative rounded-[20px] sm:rounded-[22px] md:rounded-l-[22px] md:rounded-r-none bg-[#EC0000] text-white overflow-hidden h-60 min-[390px]:h-64 sm:h-72 lg:h-[310px]"
         >
-          <!-- Real Magnifying Glass & Printed Kanal C Photo -->
-          <img
-            :src="imgSniPhoto"
-            alt="Sertifikasi SNI dan TKDN Kanal C Kencana"
-            class="absolute bottom-0 right-0 h-[78%] w-auto max-w-full object-contain object-right-bottom pointer-events-none z-10"
-          />
-
-          <!-- Top SNI Icon + Label -->
-          <div class="relative z-20 flex items-center gap-2.5 pt-4 pl-[24%] sm:pl-[26%]">
-            <div class="relative flex flex-col items-center shrink-0">
-              <img :src="imgSniIcon" alt="" class="w-10 h-10 sm:w-11 sm:h-11 object-contain" />
-              <!-- White Vertical Callout Line from SNI Icon straight down -->
-              <div class="flex flex-col items-center pointer-events-none mt-1">
-                <span class="w-1.5 h-1.5 rounded-full bg-white"></span>
-                <span class="w-px h-14 bg-white/90"></span>
+          <!-- Real Magnifying Glass & Printed Kanal C Photo + Anchored Callout onto SNI print -->
+          <div class="absolute bottom-[1.5%] left-[2%] sm:left-[4%] h-[82%] aspect-[3002/1905]">
+            <img
+              :src="imgSniPhoto"
+              alt="Sertifikasi SNI dan TKDN Kanal C Kencana"
+              class="w-full h-full object-contain pointer-events-none"
+            />
+            <div class="absolute left-[31.2%] top-[10%] bottom-[74%] z-20 pointer-events-none">
+              <span class="absolute left-0 top-0 bottom-0 w-px bg-white"></span>
+              <span class="absolute left-0 top-0 -translate-x-1/2 -translate-y-1/2 w-2 h-2 rounded-full bg-white"></span>
+              <div class="absolute left-0 top-0 -translate-x-1/2 -translate-y-full pb-1.5">
+                <div class="relative flex items-center">
+                  <img :src="imgSniIcon" alt="" class="w-9 h-9 min-[390px]:w-10 min-[390px]:h-10 lg:w-14 lg:h-14 object-contain shrink-0" />
+                  <div class="absolute left-full ml-1.5 min-[390px]:ml-2 lg:ml-3 font-figtree leading-[1.15] text-left whitespace-nowrap">
+                    <p class="text-[12px] min-[390px]:text-[14px] lg:text-[19px] font-normal">Sertifikasi</p>
+                    <p class="text-[13px] min-[390px]:text-[15px] lg:text-[21px] font-bold tracking-wide">SNI &amp; TKDN</p>
+                  </div>
+                </div>
               </div>
-            </div>
-            <div class="leading-tight text-left self-start pt-0.5">
-              <p class="text-[14px] sm:text-[15px] font-normal">Sertifikasi</p>
-              <p class="text-[16px] sm:text-[17px] font-bold tracking-wide">SNI &amp; TKDN</p>
             </div>
           </div>
         </div>
@@ -1087,41 +1088,66 @@ const resetForm = () => {
     </section>
 
     <!-- Full-Width Red #tidakTIPUTIPU Banner -->
-    <section class="bg-[#EC0000] text-white py-6 sm:py-8 text-center">
+    <section class="bg-[#EC0000] text-white py-8 sm:py-12 md:py-14 text-center">
       <div class="max-w-5xl mx-auto px-4 flex justify-center">
         <img
           :src="imgLogoTidakTipuTipu"
           alt="#tidakTIPUTIPU"
-          class="h-8 sm:h-11 w-auto object-contain"
+          class="w-[240px] sm:w-[380px] md:w-[460px] h-auto object-contain"
         />
       </div>
     </section>
 
     <!-- Black Bottom Contact Bar -->
-    <footer class="bg-black text-white py-4 mt-auto">
+    <footer class="bg-black text-white py-5 sm:py-6 mt-auto font-figtree">
       <div
-        class="max-w-5xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row flex-wrap items-center justify-center sm:justify-around gap-3 sm:gap-6 text-xs sm:text-sm"
+        class="max-w-4xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row flex-wrap items-center justify-center gap-3.5 sm:gap-10 md:gap-14 text-[13px] sm:text-[15px] font-normal"
       >
-        <a
-          href="https://www.instagram.com/kencana.bajaringan/"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="inline-flex items-center gap-2 text-slate-200 hover:text-white transition-colors"
-        >
-          <Instagram class="w-4 h-4 text-white" />
-          <span>kencana.bajaringan</span>
-        </a>
+        <div class="inline-flex items-center gap-2.5 text-white">
+          <div class="inline-flex items-center gap-1.5">
+            <a
+              href="https://www.tiktok.com/@kencana.bajaringan"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="TikTok Kencana Baja Ringan"
+              class="w-6 h-6 rounded-full bg-white text-black flex items-center justify-center hover:scale-105 transition-transform"
+            >
+              <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1v-3.5a6.37 6.37 0 0 0-.79-.05A6.34 6.34 0 0 0 3.15 15.2a6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.34-6.34V8.73a8.19 8.19 0 0 0 4.76 1.52v-3.4a4.85 4.85 0 0 1-1-.16z" />
+              </svg>
+            </a>
+            <a
+              href="https://www.instagram.com/kencana.bajaringan/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Instagram Kencana Baja Ringan"
+              class="w-6 h-6 rounded-full bg-white text-black flex items-center justify-center hover:scale-105 transition-transform"
+            >
+              <Instagram class="w-3.5 h-3.5 stroke-[2.2]" />
+            </a>
+          </div>
+          <a
+            href="https://www.instagram.com/kencana.bajaringan/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-white hover:text-slate-200 transition-colors"
+          >
+            kencana.bajaringan
+          </a>
+        </div>
 
         <NuxtLink
           to="/"
-          class="inline-flex items-center gap-2 text-slate-200 hover:text-white transition-colors"
+          class="inline-flex items-center gap-2.5 text-white hover:text-slate-200 transition-colors"
         >
-          <Globe class="w-4 h-4 text-white" />
+          <Globe class="w-6 h-6 text-white stroke-[1.75] shrink-0" />
           <span>kencanaindonesia.co.id</span>
         </NuxtLink>
 
-        <span class="inline-flex items-center gap-2 text-slate-200">
-          <MapPin class="w-4 h-4 text-white" />
+        <span class="inline-flex items-center gap-2.5 text-white">
+          <span class="w-6 h-6 rounded-full bg-white text-black flex items-center justify-center shrink-0">
+            <MapPin class="w-3.5 h-3.5 stroke-[2.4]" />
+          </span>
           <span>Jl. Bubutan No. 127</span>
         </span>
       </div>
