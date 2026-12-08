@@ -20,11 +20,15 @@ const emit = defineEmits<{
 // Convert line breaks and basic formatting for preview if plain text
 const formattedContent = computed(() => {
   if (!props.content) return '<p class="text-gray-400 italic">No content written yet.</p>'
+  const cleaned = props.content.replace(
+    /<mark\b[^>]*\bdata-review-comment-id=(["'])[^"']*\1[^>]*>([\s\S]*?)<\/mark>/gi,
+    '$2'
+  )
   // If content contains HTML tags, return directly; otherwise wrap paragraphs
-  if (/<[a-z][\s\S]*>/i.test(props.content)) {
-    return props.content
+  if (/<[a-z][\s\S]*>/i.test(cleaned)) {
+    return cleaned
   }
-  return props.content
+  return cleaned
     .split('\n\n')
     .map((p) => `<p class="mb-4 leading-relaxed">${p.replace(/\n/g, '<br/>')}</p>`)
     .join('')

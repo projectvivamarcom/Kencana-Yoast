@@ -38,7 +38,8 @@ import {
   Globe,
   Underline,
   Highlighter,
-  AlignJustify
+  AlignJustify,
+  MessageSquarePlus
 } from 'lucide-vue-next'
 import { generateSlug } from '../../../utils/slug'
 import { usePostStore } from '../../../stores/postStore'
@@ -54,6 +55,8 @@ interface Props {
   activeLocaleTab?: 'id' | 'en'
   isTranslating?: boolean
   translatedAt?: string | null
+  enableReviewComments?: boolean
+  activeCommentMarkerId?: string | null
 }
 
 interface Emits {
@@ -64,6 +67,8 @@ interface Emits {
   (e: 'update:contentEn', val: string): void
   (e: 'update:activeLocaleTab', val: 'id' | 'en'): void
   (e: 'translateToEnglish'): void
+  (e: 'requestAddComment', payload: { quoteText: string; markerId: string; locale: 'id' | 'en' }): void
+  (e: 'focusCommentMarker', markerId: string): void
 }
 
 const props = defineProps<Props>()
@@ -1209,6 +1214,13 @@ const applyModalLink = () => {
 // ==========================================
 const onVisualClick = (e: MouseEvent) => {
   const target = e.target as HTMLElement
+  const commentMark = target?.closest('mark[data-review-comment-id]') as HTMLElement | null
+  if (commentMark && visualEditorRef.value?.contains(commentMark)) {
+    const markerId = commentMark.getAttribute('data-review-comment-id')
+    if (markerId) {
+      emit('focusCommentMarker', markerId)
+    }
+  }
   if (target && target.tagName === 'IMG') {
     e.stopPropagation()
     closeInlineLink()
@@ -2023,6 +2035,116 @@ const addFormModal = () => {
   }
 }
 
+// ==========================================
+// GOOGLE DOCS-STYLE REVIEW COMMENT MARKERS
+// ==========================================
+const syncActiveReviewMarkerClass = (activeId: string | null | undefined) => {
+  if (!visualEditorRef.value) return
+  visualEditorRef.value.querySelectorAll('mark[data-review-comment-id]').forEach((m) => {
+    if (activeId && m.getAttribute('data-review-comment-id') === activeId) {
+      m.classList.add('is-active')
+    } else {
+      m.classList.remove('is-active')
+    }
+  })
+}
+
+watch(
+  () => props.activeCommentMarkerId,
+  (newId) => {
+    syncActiveReviewMarkerClass(newId)
+  }
+)
+
+const handleAddReviewComment = () => {
+  if (!props.enableReviewComments) return
+  const locale = currentLocaleTab.value
+  if (mode.value !== 'visual' || !visualEditorRef.value) {
+    emit('requestAddComment', { quoteText: '', markerId: '', locale })
+    return
+  }
+
+  const range = ensureVisualSelection()
+  const sel = window.getSelection()
+  const selectedStr = range && !range.collapsed ? range.toString().trim() : ''
+
+  if (!range || range.collapsed || !selectedStr || !sel) {
+    emit('requestAddComment', { quoteText: '', markerId: '', locale })
+    return
+  }
+
+  const markerId = `rc_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`
+  const markerToken = `__kencana_comment_${markerId}__`
+
+  try {
+    document.execCommand('styleWithCSS', false, 'false')
+  } catch {}
+  document.execCommand('fontName', false, markerToken)
+
+  const fontEls = Array.from(visualEditorRef.value.querySelectorAll(`font[face="${markerToken}"]`))
+  if (fontEls.length > 0) {
+    fontEls.forEach((f) => {
+      const mark = document.createElement('mark')
+      mark.className = 'wp-review-highlight'
+      mark.setAttribute('data-review-comment-id', markerId)
+      while (f.firstChild) {
+        mark.appendChild(f.firstChild)
+      }
+      f.parentNode?.replaceChild(mark, f)
+    })
+  } else {
+    // Fallback if execCommand did not split across a complex node
+    const mark = document.createElement('mark')
+    mark.className = 'wp-review-highlight'
+    mark.setAttribute('data-review-comment-id', markerId)
+    try {
+      range.surroundContents(mark)
+    } catch {
+      const fragment = range.extractContents()
+      mark.appendChild(fragment)
+      range.insertNode(mark)
+    }
+  }
+
+  syncActiveReviewMarkerClass(markerId)
+  emitCleanContent()
+  emit('requestAddComment', {
+    quoteText: selectedStr.slice(0, 500),
+    markerId,
+    locale
+  })
+}
+
+const unwrapCommentMarker = (markerId: string) => {
+  if (!markerId || !visualEditorRef.value) return
+  const marks = visualEditorRef.value.querySelectorAll(`mark[data-review-comment-id="${markerId}"]`)
+  if (marks.length === 0) return
+
+  marks.forEach((mark) => {
+    const parent = mark.parentNode
+    if (!parent) return
+    while (mark.firstChild) {
+      parent.insertBefore(mark.firstChild, mark)
+    }
+    mark.remove()
+  })
+  emitCleanContent()
+}
+
+const scrollToCommentMarker = (markerId: string | null) => {
+  if (!markerId || !visualEditorRef.value) return
+  syncActiveReviewMarkerClass(markerId)
+  const mark = visualEditorRef.value.querySelector(`mark[data-review-comment-id="${markerId}"]`) as HTMLElement | null
+  if (mark) {
+    mark.scrollIntoView({ behavior: 'smooth', block: 'center' })
+  }
+}
+
+defineExpose({
+  unwrapCommentMarker,
+  scrollToCommentMarker
+})
+
 // Clean HTML Formatting
 const cleanHtmlFormatting = () => {
   const currentVal = currentLocaleTab.value === 'en' ? (props.contentEn || '') : (props.content || '')
@@ -2176,16 +2298,29 @@ const cleanHtmlFormatting = () => {
       <!-- ==================================================== -->
       <div class="wp-editor-toolbar sticky top-16 z-30 bg-gray-50/95 dark:bg-slate-800/95 backdrop-blur-xs border-b border-wp-border dark:border-slate-800 divide-y divide-gray-200 dark:divide-slate-700 select-none rounded-t shadow-xs">
         
-        <!-- ROW 0: Add Media & Quick Locale Indicator -->
+        <!-- ROW 0: Add Media, Review Comment & Quick Locale Indicator -->
         <div class="px-3 py-1.5 flex items-center justify-between gap-2 bg-white/95 dark:bg-slate-900/95 rounded-t">
-          <button
-            @click="addMediaModal"
-            type="button"
-            class="wp-btn flex items-center space-x-1 text-xs py-1 px-2.5 font-medium"
-          >
-            <Paperclip class="w-3.5 h-3.5 text-wp-blue" />
-            <span>Tambah Media</span>
-          </button>
+          <div class="flex items-center gap-2">
+            <button
+              @click="addMediaModal"
+              type="button"
+              class="wp-btn flex items-center space-x-1 text-xs py-1 px-2.5 font-medium"
+            >
+              <Paperclip class="w-3.5 h-3.5 text-wp-blue" />
+              <span>Tambah Media</span>
+            </button>
+
+            <button
+              v-if="enableReviewComments && mode === 'visual'"
+              @mousedown.prevent
+              @click="handleAddReviewComment"
+              type="button"
+              class="wp-btn flex items-center space-x-1 text-xs py-1 px-2.5 font-medium text-amber-700 dark:text-amber-300 border-amber-300/80 bg-amber-50/70 hover:bg-amber-100/80 dark:bg-amber-950/30 dark:border-amber-800/60"
+            >
+              <MessageSquarePlus class="w-3.5 h-3.5 text-amber-600 dark:text-amber-400" />
+              <span>Komentar</span>
+            </button>
+          </div>
 
           <div class="flex items-center space-x-1 bg-gray-100 dark:bg-slate-800 p-0.5 rounded text-[11px]">
             <button
@@ -3412,6 +3547,27 @@ const cleanHtmlFormatting = () => {
 :global(.dark) .wp-visual-editor :deep(blockquote) {
   background-color: rgba(30, 41, 59, 0.7);
   color: #cbd5e1;
+}
+
+.wp-visual-editor :deep(mark.wp-review-highlight) {
+  background-color: #fef08a;
+  color: inherit;
+  border-bottom: 2px solid #eab308;
+  border-radius: 2px;
+  padding: 0 2px;
+  cursor: pointer;
+  transition: background-color 0.15s ease, outline 0.15s ease;
+}
+
+.wp-visual-editor :deep(mark.wp-review-highlight:hover),
+.wp-visual-editor :deep(mark.wp-review-highlight.is-active) {
+  background-color: #fde047;
+  outline: 2px solid #ca8a04;
+}
+
+:global(.dark) .wp-visual-editor :deep(mark.wp-review-highlight) {
+  background-color: rgba(234, 179, 8, 0.28);
+  border-bottom-color: #facc15;
 }
 
 .wp-visual-editor :deep(em),

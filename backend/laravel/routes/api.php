@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Api\ArticleReviewCommentController;
 use App\Http\Controllers\Api\ArticleSurveyController;
 use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\CookieConsentController;
@@ -71,6 +72,8 @@ Route::prefix('v1')->group(function () {
             ->orWhere('canonical_url', 'LIKE', '%' . $slug)
             ->firstOrFail();
         $article->makeHidden(['views']);
+        $article->content = \App\Models\Article::stripReviewMarkers($article->content);
+        $article->content_en = \App\Models\Article::stripReviewMarkers($article->content_en);
         return response()->json([
             'status' => 'success',
             'data' => $article
@@ -307,6 +310,21 @@ Route::prefix('v1')->group(function () {
             ->whereNumber('id')
             ->middleware('permission:articles.view');
 
+        Route::get('/articles/{id}/review-comments', [ArticleReviewCommentController::class, 'index'])
+            ->whereNumber('id')
+            ->middleware('permission:articles.view');
+        Route::post('/articles/{id}/review-comments', [ArticleReviewCommentController::class, 'store'])
+            ->whereNumber('id')
+            ->middleware('permission:articles.view');
+        Route::put('/articles/{id}/review-comments/{commentId}', [ArticleReviewCommentController::class, 'update'])
+            ->whereNumber('id')
+            ->whereNumber('commentId')
+            ->middleware('permission:articles.view');
+        Route::delete('/articles/{id}/review-comments/{commentId}', [ArticleReviewCommentController::class, 'destroy'])
+            ->whereNumber('id')
+            ->whereNumber('commentId')
+            ->middleware('permission:articles.view');
+
         Route::get('/articles/{id}', function ($id) {
             $article = \App\Models\Article::findOrFail($id);
             return response()->json([
@@ -326,7 +344,7 @@ Route::prefix('v1')->group(function () {
 
             $payload = [
                 'title' => $title,
-                'content' => $request->input('content', ''),
+                'content' => \App\Models\Article::stripReviewMarkers($request->input('content', '')),
                 'excerpt' => $request->input('excerpt', ''),
                 'focus_keyword' => $request->input('focus_keyword', ''),
                 'seo_title' => $request->input('seo_title', ''),

@@ -73,6 +73,35 @@ class Article extends Model
         return $this->hasMany(ArticleSurveyResponse::class);
     }
 
+    public function reviewComments()
+    {
+        return $this->hasMany(ArticleReviewComment::class);
+    }
+
+    /**
+     * Strip internal admin review comment highlight markers (<mark data-review-comment-id="...">)
+     * so public website visitors never see draft review highlights.
+     */
+    public static function stripReviewMarkers(?string $html): ?string
+    {
+        if ($html === null || $html === '' || !str_contains($html, 'data-review-comment-id')) {
+            return $html;
+        }
+
+        $cleaned = $html;
+        do {
+            $cleaned = preg_replace(
+                '/<mark\b[^>]*\bdata-review-comment-id=(["\'])[^"\']*\1[^>]*>(.*?)<\/mark>/is',
+                '$2',
+                $cleaned,
+                -1,
+                $count
+            );
+        } while ($count > 0);
+
+        return $cleaned;
+    }
+
     public function setPublishedAtAttribute($value)
     {
         if (empty($value)) {

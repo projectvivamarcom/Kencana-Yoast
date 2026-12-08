@@ -31,7 +31,7 @@ import imgBgDecking from '~/assets/landingpage/Mask group (4).png'
 import imgKanalC from '~/assets/landingpage/Kanal 2.png'
 import imgReng from '~/assets/landingpage/reng 4.png'
 import imgCeiling3d from '~/assets/landingpage/ceiling 3d gabungan@2x 2.png'
-import imgParaPara from '~/assets/landingpage/Mask group (5).png'
+import imgParaPara from '~/assets/landingpage/para-para-promo.png'
 import imgTebalPhoto from '~/assets/landingpage/pengukuran ketebalan@3x 3.png'
 import imgTebalIcon from '~/assets/landingpage/Group 1000003592.png'
 import imgBeratPhoto from '~/assets/landingpage/berat kanal c 1.png'
@@ -39,20 +39,21 @@ import imgBeratIcon from '~/assets/landingpage/Group 1000003591.png'
 import imgSniPhoto from '~/assets/landingpage/Group 1000003608.png'
 import imgSniIcon from '~/assets/landingpage/Group 1000003593.png'
 
-import imgEcodeckNt from '~/assets/img/decking-transparent.png'
-import imgAirclad from '~/assets/img/airclad.png'
+import imgEcodeckNt from '~/assets/landingpage/ecodeck-nt-1000-promo.png'
+import imgEcodeck1000 from '~/assets/landingpage/ecodeck-1000-promo.png'
+import imgAirclad from '~/assets/landingpage/airclad-promo.png'
 
 definePageMeta({
   layout: false
 })
 
 useSeoMeta({
-  title: 'Penawaran Spesial Baja Ringan Kencana | Potongan Hingga 5% & Gratis Konsultasi',
+  title: 'Penawaran Spesial Baja Ringan Kencana | Gratis Konsultasi Konstruksi',
   description:
-    'Isi formulir penawaran spesial Kencana Indonesia. Dapatkan potongan pembelian hingga 5%*, gratis konsultasi & perhitungan konstruksi baja ringan SNI & TKDN.',
+    'Isi formulir penawaran spesial Kencana Indonesia. Dapatkan penawaran spesial, gratis konsultasi & perhitungan konstruksi baja ringan SNI & TKDN.',
   ogTitle: 'Penawaran Spesial Baja Ringan Kencana | #tidakTIPUTIPU',
   ogDescription:
-    'Potongan pembelian hingga 5%* dan gratis konsultasi perhitungan konstruksi untuk produk baja ringan berstandar SNI & TKDN.',
+    'Dapatkan penawaran spesial dan gratis konsultasi perhitungan konstruksi untuk produk baja ringan berstandar SNI & TKDN.',
   ogUrl: 'https://kencanaindonesia.co.id/penawaran',
   ogType: 'website'
 })
@@ -346,7 +347,7 @@ const buildWhatsappUrl = () => {
   const lines = [
     'Halo KENCANA 👋',
     '',
-    'Saya ingin mengklaim *Penawaran Spesial (Potongan hingga 5%* & Gratis Konsultasi Konstruksi)* melalui halaman /penawaran:',
+    'Saya ingin mengklaim *Penawaran Spesial & Gratis Konsultasi Konstruksi* melalui halaman /penawaran:',
     `• Nama: ${fullName || '-'}`,
     `• No. Telepon: ${form.value.phone || '-'}`,
     `• Email: ${form.value.email || '-'}`,
@@ -461,46 +462,36 @@ const resetForm = () => {
     <!-- Promo Left + Floating Form Right (Overlapping Hero Photo on Tablet & Desktop) -->
     <section class="relative z-20 max-w-[980px] w-full mx-auto px-4 sm:px-6 pb-12 sm:pb-16 lg:pb-20">
       <div class="grid grid-cols-1 md:grid-cols-12 gap-8 lg:gap-10 items-start">
-        <!-- Left Column: Promo Copy, Red 5% Card, Consultation Card, SNI Badges -->
-        <div class="md:col-span-5 pt-6 md:pt-9 space-y-4 flex flex-col items-center text-center">
-          <h1 class="text-lg sm:text-[21px] font-normal text-slate-900 leading-[1.35] max-w-[300px]">
-            Isi formulir untuk dapatkan penawaran spesial
-          </h1>
-
-          <!-- Promo Boxes Group (Tight vertical spacing & matching left padding) -->
-          <div class="w-full max-w-[320px] space-y-2.5">
-            <!-- Red Discount Card: Potongan pembelian hingga 5%* -->
+        <!-- Left Column: Red Spesial Card, Consultation Card, SNI Badges -->
+        <div class="md:col-span-5 pt-6 md:pt-8 space-y-4 flex flex-col items-center text-center">
+          <!-- Promo Boxes Group (Tight vertical spacing & matching Figma proportions) -->
+          <div class="w-full max-w-[340px] space-y-2.5">
+            <!-- Red Promo Card: Figma 534x311 ratio, radius 35 scaled, #E52D27, Figtree 40/50 & 120 Bold -->
             <div
-              class="w-full rounded-[18px] bg-[#EC1F24] text-white px-8 py-6 shadow-[0_6px_18px_rgba(0,0,0,0.14)]"
+              class="w-full aspect-[534/311] rounded-[22px] bg-[#E52D27] text-white px-5 py-5 shadow-[0_6px_18px_rgba(0,0,0,0.14)] flex items-center justify-center"
             >
-              <div class="text-left">
-                <p class="text-[17px] sm:text-[18px] font-normal text-white leading-snug">
-                  Potongan pembelian
-                </p>
-                <div class="flex items-start gap-3 mt-0.5">
-                  <span class="text-[17px] sm:text-[18px] font-normal text-white leading-snug">
-                    hingga
-                  </span>
-                  <div class="flex items-start leading-[0.88] pt-1">
-                    <span class="text-[58px] sm:text-[64px] font-extrabold tracking-tight">5%</span>
-                    <span class="text-xl sm:text-2xl font-bold ml-1 -mt-1">*</span>
-                  </div>
-                </div>
-              </div>
+              <h1 class="font-figtree text-left tracking-normal">
+                <span class="block text-[22px] sm:text-[25.5px] font-normal text-white leading-[1.25]">
+                  Isi formulir untuk<br />dapatkan penawaran
+                </span>
+                <span class="block mt-1.5 text-[66px] sm:text-[76px] font-bold text-white leading-[0.95]">
+                  spesial
+                </span>
+              </h1>
             </div>
 
-            <!-- White Consultation Card -->
+            <!-- White Consultation Card: Figma 534x177 ratio, radius 35 scaled, Figtree 40/50 #FF0000 -->
             <div
-              class="w-full rounded-[18px] bg-white border border-slate-100/80 px-8 py-5 shadow-[0_4px_18px_rgba(0,0,0,0.08)] text-left"
+              class="w-full aspect-[534/177] rounded-[22px] bg-white border border-slate-100/80 px-5 py-4 shadow-[0_4px_18px_rgba(0,0,0,0.08)] flex items-center justify-center"
             >
-              <p class="text-[16px] sm:text-[17px] font-normal text-[#EC1F24] leading-[1.35]">
-                Gratis konsultasi dan perhitungan konstruksi
+              <p class="font-figtree text-left tracking-normal text-[21px] sm:text-[25.5px] font-normal text-[#FF0000] leading-[1.25]">
+                Gratis konsultasi dan<br />perhitungan konstruksi
               </p>
             </div>
           </div>
 
           <!-- SNI & Certifications Strip -->
-          <div class="w-full max-w-[320px] flex flex-col items-start gap-2 pt-1">
+          <div class="w-full max-w-[340px] flex flex-col items-start gap-2 pt-1">
             <img
               :src="imgSniGroup"
               alt="Sertifikasi Green Label, SNI, MAXI, KAN"
@@ -878,12 +869,12 @@ const resetForm = () => {
       </div>
     </section>
 
-    <!-- 2x2 Product Category Cards (Matching Screenshot Proportions) -->
-    <section class="max-w-[820px] w-full mx-auto px-4 sm:px-6 pb-12 sm:pb-16 lg:pb-20">
+    <!-- 2x2 Product Category Cards (Matching Figma 705x550 & 320x195 Proportions) -->
+    <section class="max-w-[980px] w-full mx-auto px-4 sm:px-6 pb-12 sm:pb-16 lg:pb-20">
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
         <!-- Card 1: Rangka Atap (Kanal C & Reng Asimetris) -->
         <div
-          class="relative rounded-2xl overflow-hidden shadow-md border border-slate-200/70 h-64 sm:h-72 lg:h-80 flex flex-col justify-end p-2.5 sm:p-3 group"
+          class="relative aspect-[705/550] rounded-[22px] overflow-hidden shadow-md border border-slate-200/70 flex flex-col justify-end px-3.5 pb-4 sm:px-4 sm:pb-5 group"
         >
           <img
             :src="imgBgRangkaAtap"
@@ -893,24 +884,24 @@ const resetForm = () => {
           <div class="relative z-10 grid grid-cols-2 gap-2 sm:gap-2.5">
             <div
               @click="selectProductAndScroll('Kanal C')"
-              class="bg-white rounded-xl p-2 sm:p-2.5 shadow-md hover:shadow-lg transition-all cursor-pointer flex flex-col items-center text-center h-28 justify-between overflow-hidden"
+              class="aspect-[320/195] bg-white rounded-[14px] px-2.5 pt-2.5 pb-2 sm:pt-3 sm:pb-2.5 shadow-md hover:shadow-lg transition-all cursor-pointer flex flex-col items-center text-center justify-between overflow-hidden"
             >
-              <span class="text-xs font-semibold text-slate-900">Kanal C</span>
-              <img :src="imgKanalC" alt="Kanal C" class="h-16 w-auto max-w-full object-contain" />
+              <span class="font-figtree text-[13px] sm:text-[15px] font-normal text-slate-900 leading-tight">Kanal C</span>
+              <img :src="imgKanalC" alt="Kanal C" class="h-[60%] w-auto max-w-[82%] object-contain" />
             </div>
             <div
               @click="selectProductAndScroll('Reng Asimetris')"
-              class="bg-white rounded-xl p-2 sm:p-2.5 shadow-md hover:shadow-lg transition-all cursor-pointer flex flex-col items-center text-center h-28 justify-between overflow-hidden"
+              class="aspect-[320/195] bg-white rounded-[14px] px-2.5 pt-2.5 pb-2 sm:pt-3 sm:pb-2.5 shadow-md hover:shadow-lg transition-all cursor-pointer flex flex-col items-center text-center justify-between overflow-hidden"
             >
-              <span class="text-xs font-semibold text-slate-900">Reng Asimetris</span>
-              <img :src="imgReng" alt="Reng Asimetris" class="h-16 w-auto max-w-full object-contain" />
+              <span class="font-figtree text-[13px] sm:text-[15px] font-normal text-slate-900 leading-tight">Reng Asimetris</span>
+              <img :src="imgReng" alt="Reng Asimetris" class="h-[64%] w-[86%] object-contain" />
             </div>
           </div>
         </div>
 
         <!-- Card 2: Plafon & Dekoratif (Ceiling 3D & Para-Para) -->
         <div
-          class="relative rounded-2xl overflow-hidden shadow-md border border-slate-200/70 h-64 sm:h-72 lg:h-80 flex flex-col justify-end p-2.5 sm:p-3 group"
+          class="relative aspect-[705/550] rounded-[22px] overflow-hidden shadow-md border border-slate-200/70 flex flex-col justify-end px-3.5 pb-4 sm:px-4 sm:pb-5 group"
         >
           <img
             :src="imgBgCeiling"
@@ -920,20 +911,20 @@ const resetForm = () => {
           <div class="relative z-10 grid grid-cols-2 gap-2 sm:gap-2.5">
             <div
               @click="selectProductAndScroll('Ceiling 3D')"
-              class="bg-white rounded-xl p-2 sm:p-2.5 shadow-md hover:shadow-lg transition-all cursor-pointer flex items-center justify-between gap-1.5 h-28 overflow-hidden"
+              class="aspect-[320/195] bg-white rounded-[14px] px-2.5 sm:px-3 shadow-md hover:shadow-lg transition-all cursor-pointer flex items-center justify-between gap-1.5 overflow-hidden relative"
             >
-              <img :src="imgCeiling3d" alt="Ceiling 3D" class="h-22 max-h-24 w-[48%] object-contain shrink-0" />
-              <span class="text-xs font-semibold text-slate-900 leading-tight text-left flex-1">Ceiling 3D</span>
+              <img :src="imgCeiling3d" alt="Ceiling 3D" class="h-[92%] w-[46%] object-contain object-bottom self-end shrink-0" />
+              <span class="font-figtree text-[13px] sm:text-[15px] font-normal text-slate-900 leading-tight text-left flex-1">Ceiling 3D</span>
             </div>
             <div
               @click="selectProductAndScroll('Para-Para')"
-              class="bg-white rounded-xl p-2 sm:p-2.5 shadow-md hover:shadow-lg transition-all cursor-pointer flex flex-col justify-between h-28 overflow-hidden relative"
+              class="aspect-[320/195] bg-white rounded-[14px] shadow-md hover:shadow-lg transition-all cursor-pointer overflow-hidden relative"
             >
-              <span class="text-xs font-semibold text-slate-900 text-left relative z-10">Para-Para</span>
+              <span class="font-figtree text-[13px] sm:text-[15px] font-normal text-slate-900 leading-tight absolute top-[22%] right-[8%] z-10">Para-Para</span>
               <img
                 :src="imgParaPara"
                 alt="Para-Para"
-                class="w-full h-18 max-h-20 object-contain object-right-bottom self-end"
+                class="absolute bottom-0 left-0 w-[88%] max-h-full object-contain object-left-bottom pointer-events-none"
               />
             </div>
           </div>
@@ -941,39 +932,47 @@ const resetForm = () => {
 
         <!-- Card 3: Atap & Dinding (Ecosnap 450 & AirClad) -->
         <div
-          class="relative rounded-2xl overflow-hidden shadow-md border border-slate-200/70 h-64 sm:h-72 lg:h-80 flex flex-col justify-end p-2.5 sm:p-3 group"
+          class="relative aspect-[705/550] rounded-[22px] overflow-hidden shadow-md border border-slate-200/70 flex flex-col justify-end px-3.5 pb-4 sm:px-4 sm:pb-5 group"
         >
           <img
             :src="imgBgAtap"
             alt="Atap Ecosnap 450 dan AirClad"
-            class="absolute bottom-0 left-0 object-cover object-left-bottom"
+            class="absolute bottom-0 left-0 object-cover object-left-bottom group-hover:scale-105 transition-transform duration-500"
             style="width: 200%; height: 142%; max-width: none;"
           />
           <div class="relative z-10 grid grid-cols-2 gap-2 sm:gap-2.5">
             <div
               @click="selectProductAndScroll('Ecosnap 450')"
-              class="bg-white rounded-xl p-2 sm:p-2.5 shadow-md hover:shadow-lg transition-all cursor-pointer flex items-center justify-between gap-1.5 h-28 overflow-hidden"
+              class="aspect-[320/195] bg-white rounded-[14px] px-2.5 sm:px-3 py-2 shadow-md hover:shadow-lg transition-all cursor-pointer flex items-center justify-between gap-1.5 overflow-hidden"
             >
-              <img
-                src="/images/products/atap-kalkulator/ecosnap.png"
-                alt="Ecosnap 450"
-                class="max-h-20 w-[56%] object-contain shrink-0"
-              />
-              <span class="text-[11px] font-semibold text-slate-900 leading-tight text-right flex-1">Ecosnap 450</span>
+              <div class="w-[56%] h-full flex items-center justify-center shrink-0 overflow-hidden">
+                <img
+                  src="/images/products/atap-kalkulator/ecosnap.png"
+                  alt="Ecosnap 450"
+                  class="w-[95%] max-w-none -rotate-[50deg] object-contain"
+                />
+              </div>
+              <span class="font-figtree text-[13px] sm:text-[15px] font-normal text-slate-900 leading-[1.35] text-left flex-1">
+                Ecosnap<br />450
+              </span>
             </div>
             <div
               @click="selectProductAndScroll('AirClad')"
-              class="bg-white rounded-xl p-2 sm:p-2.5 shadow-md hover:shadow-lg transition-all cursor-pointer flex flex-col items-center text-center h-28 justify-between overflow-hidden"
+              class="aspect-[320/195] bg-white rounded-[14px] pt-2.5 sm:pt-3 shadow-md hover:shadow-lg transition-all cursor-pointer flex flex-col items-center text-center overflow-hidden relative"
             >
-              <span class="text-xs font-semibold text-slate-900">AirClad</span>
-              <img :src="imgAirclad" alt="AirClad" class="h-16 w-auto max-w-full object-contain" />
+              <span class="font-figtree text-[13px] sm:text-[15px] font-normal text-slate-900 leading-tight relative z-10">AirClad</span>
+              <img
+                :src="imgAirclad"
+                alt="AirClad"
+                class="absolute bottom-0 inset-x-0 mx-auto w-[96%] max-h-[84%] object-contain object-bottom pointer-events-none"
+              />
             </div>
           </div>
         </div>
 
         <!-- Card 4: Struktural Decking (Ecodeck NT 1000 & Ecodeck 1000) -->
         <div
-          class="relative rounded-2xl overflow-hidden shadow-md border border-slate-200/70 h-64 sm:h-72 lg:h-80 flex flex-col justify-end p-2.5 sm:p-3 group"
+          class="relative aspect-[705/550] rounded-[22px] overflow-hidden shadow-md border border-slate-200/70 flex flex-col justify-end px-3.5 pb-4 sm:px-4 sm:pb-5 group"
         >
           <img
             :src="imgBgDecking"
@@ -983,23 +982,17 @@ const resetForm = () => {
           <div class="relative z-10 grid grid-cols-2 gap-2 sm:gap-2.5">
             <div
               @click="selectProductAndScroll('Ecodeck NT 1000')"
-              class="bg-white rounded-xl p-2 sm:p-2.5 shadow-md hover:shadow-lg transition-all cursor-pointer flex flex-col items-center text-center h-28 justify-between overflow-hidden"
+              class="aspect-[320/195] bg-white rounded-[14px] px-2 pt-2.5 pb-2 sm:pt-3 sm:pb-2.5 shadow-md hover:shadow-lg transition-all cursor-pointer flex flex-col items-center text-center justify-between overflow-hidden"
             >
-              <span class="text-[11px] font-semibold text-slate-900 relative z-10">Ecodeck NT 1000</span>
-              <div class="h-16 w-full flex items-center justify-center overflow-hidden">
-                <img :src="imgEcodeckNt" alt="Ecodeck NT 1000" class="h-28 w-auto max-w-none object-contain scale-125" />
-              </div>
+              <span class="font-figtree text-[13px] sm:text-[15px] font-normal text-slate-900 leading-tight relative z-10">Ecodeck NT 1000</span>
+              <img :src="imgEcodeckNt" alt="Ecodeck NT 1000" class="w-[84%] max-h-[62%] object-contain" />
             </div>
             <div
               @click="selectProductAndScroll('Ecodeck 1000')"
-              class="bg-white rounded-xl p-2 sm:p-2.5 shadow-md hover:shadow-lg transition-all cursor-pointer flex flex-col items-center text-center h-28 justify-between overflow-hidden"
+              class="aspect-[320/195] bg-white rounded-[14px] px-2 pt-2.5 pb-2 sm:pt-3 sm:pb-2.5 shadow-md hover:shadow-lg transition-all cursor-pointer flex flex-col items-center text-center justify-between overflow-hidden"
             >
-              <span class="text-[11px] font-semibold text-slate-900">Ecodeck 1000</span>
-              <img
-                src="/images/articles/content/6e6231ba_ECODECK_1-800x455-1.png"
-                alt="Ecodeck 1000"
-                class="h-16 w-auto max-w-full object-contain"
-              />
+              <span class="font-figtree text-[13px] sm:text-[15px] font-normal text-slate-900 leading-tight relative z-10">Ecodeck 1000</span>
+              <img :src="imgEcodeck1000" alt="Ecodeck 1000" class="w-[92%] max-h-[58%] object-contain" />
             </div>
           </div>
         </div>
@@ -1195,7 +1188,7 @@ const resetForm = () => {
             </button>
           </div>
           <ul class="text-xs sm:text-sm text-slate-600 space-y-2 list-disc pl-5 leading-relaxed">
-            <li>Potongan pembelian hingga 5% berlaku untuk produk pilihan sesuai ketersediaan stok cabang.</li>
+            <li>Penawaran spesial berlaku untuk produk pilihan sesuai ketersediaan stok cabang.</li>
             <li>Promo berlaku selama periode kampanye berlangsung dan tidak dapat digabungkan dengan promo lain.</li>
             <li>Gratis konsultasi &amp; perhitungan konstruksi dilakukan oleh tim teknis resmi KENCANA.</li>
             <li>Konfirmasi akhir diskon akan diinformasikan oleh tim sales resmi KENCANA setelah verifikasi kebutuhan proyek.</li>

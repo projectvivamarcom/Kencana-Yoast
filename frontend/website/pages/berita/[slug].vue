@@ -392,6 +392,9 @@ const formattedContent = computed(() => {
   // 1. Bersihkan escaping slashes bawaan database/JSON (seperti \" atau \')
   raw = raw.replace(/\\"/g, '"').replace(/\\'/g, "'")
 
+  // Pastikan marker komentar review internal admin tidak pernah tampil di publik
+  raw = raw.replace(/<mark\b[^>]*\bdata-review-comment-id=(["'])[^"']*\1[^>]*>([\s\S]*?)<\/mark>/gi, '$2')
+
   // Hapus atribut srcset bawaan WordPress agar browser tidak memuat ukuran thumbnail yang tidak ada
   raw = raw.replace(/\ssrcset=["'][^"']*["']/gi, '')
 

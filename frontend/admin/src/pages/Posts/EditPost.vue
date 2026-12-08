@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, onMounted } from 'vue'
+import { ref, onMounted, nextTick } from 'vue'
 import { useRoute } from 'vue-router'
 import ContentEditor from './components/ContentEditor.vue'
 import PublishBox from './components/PublishBox.vue'
@@ -7,11 +7,13 @@ import CategoryBox from './components/CategoryBox.vue'
 import TagBox from './components/TagBox.vue'
 import FeaturedImageBox from './components/FeaturedImageBox.vue'
 import ArticleSurveySidebarBox from './components/ArticleSurveySidebarBox.vue'
+import ArticleReviewCommentsBox from './components/ArticleReviewCommentsBox.vue'
 import PreviewModal from './components/PreviewModal.vue'
 import KencanaModernSeoPanel from '../SEO/components/KencanaModernSeoPanel.vue'
 import AdminNotice from '../../components/common/AdminNotice.vue'
 import PageHeader from '../../components/common/PageHeader.vue'
 import { usePostEditor } from './composables/usePostEditor'
+import { laravelClient } from '../../services/http/laravelClient'
 
 const route = useRoute()
 const postId = ref(Number(route.params.id))
@@ -79,6 +81,80 @@ const handlePublishClick = (id: number) => {
   }
   handleUpdateExisting(id)
 }
+
+// Google Docs-style Review Comments State & Handlers
+const contentEditorRef = ref<InstanceType<typeof ContentEditor> | null>(null)
+const activeCommentMarkerId = ref<string | null>(null)
+const pendingCommentQuote = ref<{
+  quoteText: string
+  markerId: string
+  locale: 'id' | 'en'
+} | null>(null)
+
+const syncContentMarkersSilently = async () => {
+  if (!postId.value) return
+  try {
+    await laravelClient.put(`/articles/${postId.value}`, {
+      content: content.value,
+      content_en: contentEn.value
+    })
+  } catch {
+    // Reviewer without articles.update permission still keeps comment & quote_text safely in DB
+  }
+}
+
+const handleRequestAddComment = (payload: { quoteText: string; markerId: string; locale: 'id' | 'en' }) => {
+  // If there was an unsubmitted previous quote marker, unwrap it first
+  if (pendingCommentQuote.value?.markerId && pendingCommentQuote.value.markerId !== payload.markerId) {
+    contentEditorRef.value?.unwrapCommentMarker(pendingCommentQuote.value.markerId)
+  }
+  pendingCommentQuote.value = payload
+  if (payload.markerId) {
+    activeCommentMarkerId.value = payload.markerId
+  }
+}
+
+const handleClearPendingQuote = (cancelledMarkerId?: string) => {
+  if (cancelledMarkerId) {
+    contentEditorRef.value?.unwrapCommentMarker(cancelledMarkerId)
+    if (activeCommentMarkerId.value === cancelledMarkerId) {
+      activeCommentMarkerId.value = null
+    }
+  }
+  pendingCommentQuote.value = null
+}
+
+const handleCommentCreated = (payload: { markerId?: string | null; locale: 'id' | 'en' }) => {
+  if (payload.markerId) {
+    activeCommentMarkerId.value = payload.markerId
+    nextTick(() => syncContentMarkersSilently())
+  }
+}
+
+const handleCommentResolvedOrDeleted = (markerId: string | null) => {
+  if (!markerId) return
+  contentEditorRef.value?.unwrapCommentMarker(markerId)
+  if (activeCommentMarkerId.value === markerId) {
+    activeCommentMarkerId.value = null
+  }
+  nextTick(() => syncContentMarkersSilently())
+}
+
+const handleFocusCommentMarker = (markerId: string) => {
+  activeCommentMarkerId.value = markerId
+}
+
+const handleSelectMarkerFromBox = (payload: { markerId: string | null; quoteText?: string | null; locale?: 'id' | 'en' }) => {
+  if (payload.locale && payload.locale !== activeLocaleTab.value) {
+    activeLocaleTab.value = payload.locale
+  }
+  activeCommentMarkerId.value = payload.markerId
+  if (payload.markerId) {
+    nextTick(() => {
+      contentEditorRef.value?.scrollToCommentMarker(payload.markerId)
+    })
+  }
+}
 </script>
 
 <template>
@@ -111,6 +187,7 @@ const handlePublishClick = (id: number) => {
       <!-- Left Column: Title, Editor, Kencana Modern SEO Panel -->
       <div class="lg:col-span-8 space-y-4">
         <ContentEditor 
+          ref="contentEditorRef"
           v-model:title="title"
           v-model:slug="slug"
           v-model:content="content"
@@ -119,7 +196,11 @@ const handlePublishClick = (id: number) => {
           v-model:active-locale-tab="activeLocaleTab"
           :is-translating="isTranslating"
           :translated-at="translatedAt"
+          :enable-review-comments="true"
+          :active-comment-marker-id="activeCommentMarkerId"
           @translate-to-english="handleTranslateToEnglish"
+          @request-add-comment="handleRequestAddComment"
+          @focus-comment-marker="handleFocusCommentMarker"
         />
 
         <!-- Modern Kencana SEO Panel with Accurate Scores & AI Assistant -->
@@ -180,6 +261,19 @@ const handlePublishClick = (id: number) => {
           @publish="handlePublishClick(postId)"
           @preview="showPreviewModal = true"
           @delete="handleDeletePost(postId)"
+        />
+
+        <!-- 2. Google Docs-style Internal Review Comments -->
+        <ArticleReviewCommentsBox
+          :article-id="postId"
+          :active-locale-tab="activeLocaleTab"
+          :active-marker-id="activeCommentMarkerId"
+          :pending-quote="pendingCommentQuote"
+          @clear-pending-quote="handleClearPendingQuote"
+          @comment-created="handleCommentCreated"
+          @comment-resolved="handleCommentResolvedOrDeleted"
+          @comment-deleted="handleCommentResolvedOrDeleted"
+          @select-marker="handleSelectMarkerFromBox"
         />
 
         <!-- 2. Categories Box -->
