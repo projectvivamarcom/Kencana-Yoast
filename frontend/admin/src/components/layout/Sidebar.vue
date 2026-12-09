@@ -762,6 +762,12 @@ const productsOpen = ref(true)
               <span v-if="!collapsed">Dashboard Telemarketing</span>
             </router-link>
           </li>
+          <li>
+            <router-link to="/telemarketing/penawaran-leads" @click="emit('close')" :class="navCls(route.path === '/telemarketing/penawaran-leads')" :title="collapsed ? 'Leads Penawaran' : ''" class="group">
+              <FileText :class="iconCls(route.path === '/telemarketing/penawaran-leads')" />
+              <span v-if="!collapsed">Leads Penawaran</span>
+            </router-link>
+          </li>
         </ul>
       </div>
 

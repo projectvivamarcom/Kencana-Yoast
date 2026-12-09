@@ -207,6 +207,36 @@ const selectProductAndScroll = (productName: string) => {
   }
 }
 
+const config = useRuntimeConfig()
+const apiBase = (config.public?.apiBase || '').replace(/\/$/, '')
+
+const readUtmParams = (): { utm_source?: string; utm_medium?: string; utm_campaign?: string } => {
+  if (typeof window === 'undefined') return {}
+  try {
+    const params = new URLSearchParams(window.location.search || '')
+    const fromQuery = {
+      utm_source: params.get('utm_source')?.trim() || undefined,
+      utm_medium: params.get('utm_medium')?.trim() || undefined,
+      utm_campaign: params.get('utm_campaign')?.trim() || undefined
+    }
+    if (fromQuery.utm_source || fromQuery.utm_medium || fromQuery.utm_campaign) {
+      return fromQuery
+    }
+    const saved = sessionStorage.getItem('kencana_utm_ctx')
+    if (saved) {
+      const parsed = JSON.parse(saved)
+      return {
+        utm_source: parsed?.utm_source || undefined,
+        utm_medium: parsed?.utm_medium || undefined,
+        utm_campaign: parsed?.utm_campaign || undefined
+      }
+    }
+  } catch {
+    // Ignore storage/URL parsing errors
+  }
+  return {}
+}
+
 const handleSubmit = async () => {
   formError.value = ''
 
@@ -232,8 +262,24 @@ const handleSubmit = async () => {
   }
 
   const resolvedProduct = getResolvedProduct()
+  const utm = readUtmParams()
   isSubmitting.value = true
   try {
+    await $fetch(`${apiBase}/api/v1/public/penawaran`, {
+      method: 'POST',
+      body: {
+        name: form.value.firstName.trim(),
+        phone: form.value.phone.trim(),
+        email: form.value.email.trim(),
+        city: form.value.city || null,
+        product: form.value.product || null,
+        custom_product: form.value.product === 'Lainnya' ? customProduct.value.trim() : null,
+        agreed_privacy: form.value.agreedPrivacy,
+        source_path: typeof window !== 'undefined' ? window.location.pathname : '/penawaran',
+        ...utm
+      }
+    })
+
     trackPixelLead({
       content_name: resolvedProduct || 'Penawaran Spesial Kencana',
       content_category: 'Landing Page Penawaran',
@@ -250,6 +296,14 @@ const handleSubmit = async () => {
     }
 
     isSubmitted.value = true
+  } catch (err: any) {
+    const serverMsg =
+      err?.data?.message ||
+      (err?.data?.errors ? Object.values(err.data.errors).flat()[0] : null)
+    formError.value =
+      typeof serverMsg === 'string' && serverMsg.trim()
+        ? serverMsg
+        : 'Gagal mengirim permintaan penawaran. Silakan coba lagi.'
   } finally {
     isSubmitting.value = false
   }

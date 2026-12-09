@@ -78,6 +78,7 @@ import NmccSalesResult from '../pages/NMCC/Budget/NmccSalesResult.vue'
 import NmccDocuments from '../pages/NMCC/Documents/NmccDocuments.vue'
 import MarketingAnalytics from '../pages/MarketingAnalytics/MarketingAnalytics.vue'
 import TelemarketingDashboard from '../pages/Telemarketing/TelemarketingDashboard.vue'
+import PenawaranLeads from '../pages/Telemarketing/PenawaranLeads.vue'
 
 const routes = [
   {
@@ -128,6 +129,12 @@ const routes = [
     name: 'TelemarketingDashboard',
     component: TelemarketingDashboard,
     meta: { requiresAuth: true, permission: 'dashboard.view', title: 'CRM & Sales Performance Telemarketing ‹ Kencana Admin' }
+  },
+  {
+    path: '/telemarketing/penawaran-leads',
+    name: 'TelemarketingPenawaranLeads',
+    component: PenawaranLeads,
+    meta: { requiresAuth: true, permission: 'dashboard.view', title: 'Leads Penawaran Website ‹ Kencana Admin' }
   },
   {
     path: '/posts',

@@ -96,6 +96,10 @@ Route::prefix('v1')->group(function () {
     Route::post('/public/pixel-event', [MarketingHubController::class, 'storePixelEvent'])
         ->middleware('throttle:120,1');
 
+    // Public Landing Page Penawaran Lead Submission
+    Route::post('/public/penawaran', [\App\Http\Controllers\Api\PenawaranLeadController::class, 'storePublic'])
+        ->middleware('throttle:30,1');
+
     Route::post('/public/articles/{slug}/view', function (Request $request, $slug) {
         // 1. Bot & Crawler detection
         $userAgent = strtolower($request->header('User-Agent', ''));
@@ -529,6 +533,11 @@ Route::prefix('v1')->group(function () {
         Route::post('/admin/estimations/{id}/send-email', [\App\Http\Controllers\Api\AdminEstimationController::class, 'sendQuotationEmail']);
         Route::post('/admin/estimations/bulk-delete', [\App\Http\Controllers\Api\AdminEstimationController::class, 'bulkDelete']);
         Route::post('/admin/estimations/bulk-contact-status', [\App\Http\Controllers\Api\AdminEstimationController::class, 'bulkContactStatus']);
+
+        // Admin Penawaran Website Leads
+        Route::get('/admin/penawaran-leads', [\App\Http\Controllers\Api\PenawaranLeadController::class, 'index']);
+        Route::patch('/admin/penawaran-leads/{id}', [\App\Http\Controllers\Api\PenawaranLeadController::class, 'update']);
+        Route::delete('/admin/penawaran-leads/{id}', [\App\Http\Controllers\Api\PenawaranLeadController::class, 'destroy']);
     });
 
     // ==========================================
