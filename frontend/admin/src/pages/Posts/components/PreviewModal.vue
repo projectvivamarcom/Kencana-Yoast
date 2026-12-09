@@ -282,4 +282,16 @@ const formattedContent = computed(() => {
   margin: 1.75rem auto;
   display: block;
 }
+
+.article-content :deep([align="center"]) {
+  text-align: center;
+}
+
+.article-content :deep([align="right"]) {
+  text-align: right;
+}
+
+.article-content :deep([align="left"]) {
+  text-align: left;
+}
 </style>

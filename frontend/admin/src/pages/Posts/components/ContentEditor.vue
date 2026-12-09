@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { ref, computed, watch, onMounted, onUnmounted, nextTick } from 'vue'
+import { mediaService } from '../../Media/services/media.service'
 import {
   Bold,
   Italic,
@@ -1472,13 +1473,50 @@ const onVisualBlur = (e: FocusEvent) => {
   emitCleanContent()
 }
 
-// Paste handling: support "Paste as Text"
-const onVisualPaste = (e: ClipboardEvent) => {
+// Paste handling: support "Paste as Text" and auto-upload pasted images (avoid Base64 bloat)
+const onVisualPaste = async (e: ClipboardEvent) => {
   if (pasteAsPlainText.value) {
     e.preventDefault()
     const text = e.clipboardData?.getData('text/plain') || ''
     document.execCommand('insertText', false, text)
     emitCleanContent()
+    return
+  }
+
+  const items = e.clipboardData?.items
+  if (!items) return
+
+  const imageFiles: File[] = []
+  for (let i = 0; i < items.length; i++) {
+    const item = items[i]
+    if (item.type.startsWith('image/')) {
+      const file = item.getAsFile()
+      if (file) imageFiles.push(file)
+    }
+  }
+
+  if (imageFiles.length === 0) return
+
+  e.preventDefault()
+  const range = ensureVisualSelection()
+  try {
+    const uploaded = await mediaService.uploadMedia(imageFiles)
+    if (!uploaded || uploaded.length === 0) return
+
+    if (range) {
+      const sel = window.getSelection()
+      sel?.removeAllRanges()
+      sel?.addRange(range)
+    }
+
+    const htmlToInsert = uploaded
+      .map((item) => `<img src="${item.url}" alt="${item.altText || ''}" />`)
+      .join('')
+    document.execCommand('insertHTML', false, htmlToInsert)
+    saveCurrentEditorSelection()
+    emitCleanContent()
+  } catch (err) {
+    console.error('Failed to upload pasted image:', err)
   }
 }
 
@@ -1506,7 +1544,22 @@ const onCodeInput = (e: Event) => {
 
 const setMode = (newMode: 'visual' | 'code') => {
   if (newMode === mode.value) return
+  let codeCursorOffset: number | null = null
   if (mode.value === 'visual') {
+    if (newMode === 'code' && visualEditorRef.value) {
+      const range = ensureVisualSelection()
+      if (range && visualEditorRef.value.contains(range.startContainer)) {
+        const marker = document.createComment('__CURSOR__')
+        const collapsed = range.cloneRange()
+        collapsed.collapse(true)
+        collapsed.insertNode(marker)
+        const markerIdx = visualEditorRef.value.innerHTML.indexOf('<!--__CURSOR__-->')
+        marker.parentNode?.removeChild(marker)
+        if (markerIdx !== -1) {
+          codeCursorOffset = markerIdx
+        }
+      }
+    }
     flushPendingContentEmit()
   }
   deselectImage()
@@ -1517,6 +1570,18 @@ const setMode = (newMode: 'visual' | 'code') => {
       if (visualEditorRef.value) {
         const target = currentLocaleTab.value === 'en' ? (props.contentEn || '') : (props.content || '')
         visualEditorRef.value.innerHTML = formatContentForVisual(target)
+      }
+    })
+  } else if (newMode === 'code' && codeCursorOffset !== null) {
+    nextTick(() => {
+      const textarea = textareaRef.value
+      if (textarea) {
+        const pos = Math.min(codeCursorOffset!, textarea.value.length)
+        textarea.focus()
+        textarea.setSelectionRange(pos, pos)
+        const linesBefore = textarea.value.slice(0, pos).split('\n').length - 1
+        const lineHeight = parseFloat(getComputedStyle(textarea).lineHeight) || 20
+        textarea.scrollTop = Math.max(0, linesBefore * lineHeight - textarea.clientHeight / 2)
       }
     })
   }
@@ -1816,7 +1881,25 @@ const applyTextColor = (color: string) => {
   selectedColor.value = color
   showColorPicker.value = false
   if (mode.value === 'visual') {
+    const range = ensureVisualSelection()
     formatVisual('foreColor', color)
+    if (range && !range.collapsed && visualEditorRef.value) {
+      const root = range.commonAncestorContainer.nodeType === Node.ELEMENT_NODE
+        ? (range.commonAncestorContainer as Element)
+        : visualEditorRef.value
+      root.querySelectorAll('[style*="color"], font[color]').forEach((node) => {
+        if (range.intersectsNode(node)) {
+          const el = node as HTMLElement
+          if (el.tagName === 'FONT') {
+            el.removeAttribute('color')
+          }
+          if (el.style.color) {
+            el.style.color = color
+          }
+        }
+      })
+      emitCleanContent()
+    }
   } else {
     insertTextInCode(`<span style="color: ${color};">`, '</span>', 'colored text')
   }

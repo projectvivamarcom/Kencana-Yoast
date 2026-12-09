@@ -62,11 +62,76 @@ export const mediaService = {
   },
 
   async uploadMedia(files: File[]): Promise<MediaItem[]> {
+    const sanitizeFilename = (name: string): string => {
+      const dotIdx = name.lastIndexOf('.')
+      const base = (dotIdx > 0 ? name.slice(0, dotIdx) : name)
+        .toLowerCase()
+        .replace(/[^a-z0-9-_]+/g, '-')
+        .replace(/-+/g, '-')
+        .replace(/^-|-$/g, '') || 'image'
+      const ext = dotIdx > 0 ? name.slice(dotIdx).toLowerCase() : '.jpg'
+      return `${base}${ext}`
+    }
+
+    const compressImageIfNeeded = async (file: File, maxBytes = 280 * 1024, maxDim = 1200): Promise<File> => {
+      if (!file.type.startsWith('image/') || file.type === 'image/svg+xml' || file.type === 'image/gif') {
+        return file
+      }
+      const cleanName = sanitizeFilename(file.name)
+      if (file.size <= maxBytes) {
+        return cleanName === file.name ? file : new File([file], cleanName, { type: file.type })
+      }
+
+      try {
+        const img = await new Promise<HTMLImageElement>((resolve, reject) => {
+          const url = URL.createObjectURL(file)
+          const image = new Image()
+          image.onload = () => {
+            URL.revokeObjectURL(url)
+            resolve(image)
+          }
+          image.onerror = (err) => {
+            URL.revokeObjectURL(url)
+            reject(err)
+          }
+          image.src = url
+        })
+
+        let { width, height } = img
+        if (width > maxDim || height > maxDim) {
+          const ratio = Math.min(maxDim / width, maxDim / height)
+          width = Math.round(width * ratio)
+          height = Math.round(height * ratio)
+        }
+
+        const canvas = document.createElement('canvas')
+        canvas.width = width
+        canvas.height = height
+        const ctx = canvas.getContext('2d')
+        if (!ctx) return file
+        ctx.drawImage(img, 0, 0, width, height)
+
+        const outName = cleanName.replace(/\.[^.]+$/, '.jpg')
+        for (const quality of [0.85, 0.75, 0.65]) {
+          const blob = await new Promise<Blob | null>((resolve) =>
+            canvas.toBlob(resolve, 'image/jpeg', quality)
+          )
+          if (blob && (blob.size <= maxBytes || quality === 0.65)) {
+            return new File([blob], outName, { type: 'image/jpeg' })
+          }
+        }
+        return file
+      } catch {
+        return file
+      }
+    }
+
+    const processedFiles = await Promise.all(files.map((f) => compressImageIfNeeded(f)))
     const formData = new FormData()
-    if (files.length === 1) {
-      formData.append('file', files[0])
+    if (processedFiles.length === 1) {
+      formData.append('file', processedFiles[0])
     } else {
-      files.forEach((file) => {
+      processedFiles.forEach((file) => {
         formData.append('files[]', file)
       })
     }
