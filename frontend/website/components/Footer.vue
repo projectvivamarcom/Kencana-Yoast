@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { MapPin, Phone, Mail, Instagram, Facebook, Linkedin, Loader2, CheckCircle, AlertCircle } from 'lucide-vue-next'
+import { MapPin, Mail, Instagram, Facebook, Linkedin, Loader2, CheckCircle, AlertCircle } from 'lucide-vue-next'
 import { useI18n } from '~/composables/useI18n'
 import { trackPixelLead } from '~/composables/useMetaPixel'
 import { useCookieConsent } from '~/composables/useCookieConsent'
@@ -139,16 +139,6 @@ const subscribe = async () => {
                 </a>
               </div>
               <div class="flex items-center space-x-2">
-                <Phone class="w-3.5 h-3.5 shrink-0" />
-                <span>031-9921-0000</span>
-              </div>
-              <div class="flex items-center space-x-2">
-                <Phone class="w-3.5 h-3.5 shrink-0" />
-                <a href="https://wa.me/6281131158000" target="_blank" class="hover:underline font-medium">
-                  0811-3115-8000
-                </a>
-              </div>
-              <div class="flex items-center space-x-2">
                 <Mail class="w-3.5 h-3.5 shrink-0" />
                 <a href="mailto:info@kencanaindonesia.co.id" class="hover:underline">
                   info@kencanaindonesia.co.id
@@ -186,6 +176,16 @@ const subscribe = async () => {
                 >
                   <Linkedin class="w-3.5 h-3.5 sm:w-4 sm:h-4" />
                 </a>
+                <a 
+                  href="https://wa.me/6281131158000" 
+                  target="_blank" 
+                  class="w-7 h-7 sm:w-8 sm:h-8 rounded-full border border-white hover:bg-white hover:text-red-600 flex items-center justify-center transition-colors" 
+                  aria-label="WhatsApp"
+                >
+                  <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.156 5.281-1.375c1.469.797 3.109 1.219 4.75 1.219 5.516 0 9.969-4.453 9.969-9.969S17.547 2 12.031 2zm5.813 14.125c-.25.703-1.438 1.344-2 1.422-.516.078-1.188.109-1.922-.125-.453-.141-1.031-.344-1.766-.656-3.094-1.344-5.109-4.469-5.266-4.672-.156-.203-1.266-1.688-1.266-3.219s.797-2.281 1.078-2.594c.281-.313.609-.391.813-.391.203 0 .406.016.578.016.188 0 .438-.078.688.516.25.609.859 2.094.938 2.25.078.156.125.344.031.547-.094.203-.141.328-.281.5-.141.172-.297.375-.422.5-.141.141-.281.297-.125.578.156.281.703 1.156 1.516 1.875 1.047.938 1.922 1.234 2.203 1.375.281.141.438.109.609-.078.172-.188.719-.844.906-1.125.188-.281.375-.234.641-.141.266.094 1.688.797 1.969.938.281.141.469.203.547.328.078.125.078.719-.172 1.422z"/>
+                  </svg>
+                </a>
               </div>
             </div>
           </div>
@@ -199,7 +199,6 @@ const subscribe = async () => {
               </h3>
               <ul class="space-y-1.5 sm:space-y-2 text-white/95">
                 <li><NuxtLink to="/perusahaan" class="hover:underline">{{ t('footer.our_company') }}</NuxtLink></li>
-                <li><a href="https://wa.me/6281131158000" target="_blank" class="hover:underline">{{ t('footer.contact_halo') }}</a></li>
                 <li><NuxtLink to="/berita" class="hover:underline">{{ t('footer.news_events') }}</NuxtLink></li>
                 <li><NuxtLink to="/distributor-kencana" class="hover:underline">{{ t('footer.branches_title') }}</NuxtLink></li>
               </ul>
@@ -225,7 +224,6 @@ const subscribe = async () => {
                 <ul class="space-y-1.5 text-white/95">
                   <li><NuxtLink to="/#faqs" class="hover:underline">{{ t('footer.faqs') }}</NuxtLink></li>
                   <li><NuxtLink to="/distributor-kencana" class="hover:underline">{{ t('footer.branch_network') }}</NuxtLink></li>
-                  <li><a href="https://wa.me/6281131158000" target="_blank" rel="noopener noreferrer" class="hover:underline">{{ t('footer.contact_us_link') }}</a></li>
                 </ul>
               </div>
             </div>
@@ -238,7 +236,6 @@ const subscribe = async () => {
               <ul class="space-y-2 text-white/95">
                 <li><NuxtLink to="/#faqs" class="hover:underline">{{ t('footer.faqs') }}</NuxtLink></li>
                 <li><NuxtLink to="/distributor-kencana" class="hover:underline">{{ t('footer.branch_network') }}</NuxtLink></li>
-                <li><a href="https://wa.me/6281131158000" target="_blank" rel="noopener noreferrer" class="hover:underline">{{ t('footer.contact_us_link') }}</a></li>
               </ul>
             </div>
           </div>
