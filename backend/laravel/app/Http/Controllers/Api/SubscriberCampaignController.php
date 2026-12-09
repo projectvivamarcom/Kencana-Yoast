@@ -439,7 +439,7 @@ class SubscriberCampaignController extends Controller
             'promo_cards' => $designMode === 'visual' && count($promoCards) > 0 ? $promoCards : null,
             'image_blocks' => $designMode === 'image_blocks' && count($imageBlocks) > 0 ? $imageBlocks : null,
             'sender_name' => $request->input('sender_name') ?: 'KENCANA Baja Ringan',
-            'sender_email' => $request->input('sender_email') ?: 'promo@kencanaindonesia.co.id',
+            'sender_email' => $request->input('sender_email') ?: 'noreply@kencanaindonesia.co.id',
         ];
     }
 

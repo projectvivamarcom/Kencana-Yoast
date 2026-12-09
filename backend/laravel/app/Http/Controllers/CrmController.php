@@ -119,11 +119,50 @@ class CrmController extends Controller
 
         $merged = $leads->concat($penawaranLeads)->values();
 
+        $pics = [];
+        try {
+            $pics = \App\Models\User::whereHas('roles', function ($q) {
+                $q->whereIn('name', ['telemarketing', 'supervisor_tele']);
+            })
+                ->select('id', 'name')
+                ->orderBy('name')
+                ->get();
+        } catch (\Throwable $e) {
+            $pics = DB::table('users')->select('id', 'name')->orderBy('name')->get();
+        }
+
         return response()->json([
             'total' => $total + $penawaranLeads->count(),
             'page' => $page,
             'pageSize' => $pageSize,
             'leads' => $merged,
+            'pics' => $pics,
+        ]);
+    }
+
+    public function updateLeadPic(Request $request, $id)
+    {
+        $validated = $request->validate([
+            'pic_id' => 'nullable|integer|exists:users,id',
+        ]);
+
+        $picId = $validated['pic_id'] ?? null;
+        $updated = DB::table('crm_leads')
+            ->where('id', $id)
+            ->update([
+                'pic_id' => $picId,
+                'updated_at' => now(),
+            ]);
+
+        if (!$updated) {
+            return response()->json(['error' => 'Lead tidak ditemukan'], 404);
+        }
+
+        $pic = $picId ? DB::table('users')->select('id', 'name')->where('id', $picId)->first() : null;
+
+        return response()->json([
+            'id' => (int) $id,
+            'pic' => $pic ? ['id' => $pic->id, 'name' => $pic->name] : null,
         ]);
     }
 

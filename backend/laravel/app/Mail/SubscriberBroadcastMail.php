@@ -30,9 +30,9 @@ class SubscriberBroadcastMail extends Mailable
 
     public function envelope(): Envelope
     {
-        $fromEmail = config('mail.from.address') ?: 'promo@kencanaindonesia.co.id';
+        $fromEmail = config('mail.from.address') ?: 'noreply@kencanaindonesia.co.id';
         $senderName = $this->campaign->sender_name ?: 'KENCANA Baja Ringan';
-        $replyTo = $this->campaign->sender_email ?: 'promo@kencanaindonesia.co.id';
+        $replyTo = $this->campaign->sender_email ?: 'noreply@kencanaindonesia.co.id';
 
         return new Envelope(
             from: new Address($fromEmail, $senderName),

@@ -286,7 +286,19 @@
                 <td class="p-2.5 text-slate-700">{{ l.phoneNormalized || 'Perlu dilengkapi' }}</td>
                 <td class="p-2.5 text-slate-600">{{ l.location || '-' }}</td>
                 <td class="p-2.5 text-slate-600">{{ l.source?.name || '-' }}</td>
-                <td class="p-2.5 text-slate-700">{{ l.pic?.name || '-' }}</td>
+                <td class="p-2.5">
+                  <select
+                    :value="l.pic?.id || ''"
+                    @change="updateLeadPic(l, ($event.target as HTMLSelectElement).value)"
+                    :disabled="updatingLeadId === l.id || l.isPenawaran"
+                    class="px-2 py-1 rounded-lg text-[11px] font-medium border border-slate-200 bg-white text-slate-700 cursor-pointer focus:outline-none focus:ring-2 focus:ring-blue-500 disabled:opacity-50"
+                  >
+                    <option value="">- Pilih PIC -</option>
+                    <option v-for="p in leadsData.pics || []" :key="p.id" :value="p.id">
+                      {{ p.name }}
+                    </option>
+                  </select>
+                </td>
                 <td class="p-2.5">
                   <select
                     :value="l.isFinished ? 'Selesai' : l.status"
@@ -492,42 +504,61 @@
       </div>
 
       <div class="bg-white rounded-xl p-4 md:p-5 shadow-sm border border-slate-100 space-y-3">
-        <div class="text-xs text-slate-500">
-          Target bulanan: <span class="font-semibold text-slate-700">Rp 150.000.000</span> &amp;
-          <span class="font-semibold text-slate-700">2.500 Call</span> (Bobot 50:50)
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-sm font-bold text-slate-800">Rincian KPI &amp; Insentif per PIC</h2>
+            <p class="text-xs text-slate-500 mt-0.5">
+              Target bulanan: <span class="font-semibold text-slate-700">Rp 150.000.000</span> &amp;
+              <span class="font-semibold text-slate-700">2.500 Call</span> (Bobot 50:50 • Syarat insentif: AR Sales &ge; 70% &amp; Poin &ge; 85)
+            </p>
+          </div>
+          <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-700">
+            {{ kpiData.rows.length }} PIC
+          </span>
         </div>
         <div class="overflow-x-auto">
-          <table class="w-full text-xs text-left border-collapse min-w-[780px]">
+          <table class="w-full text-xs text-left border-collapse min-w-[820px]">
             <thead>
               <tr class="bg-slate-50 text-slate-600 border-b border-slate-200">
                 <th class="p-2.5">PIC</th>
-                <th class="p-2.5">Realisasi Sales</th>
+                <th class="p-2.5 text-right">Realisasi Sales</th>
                 <th class="p-2.5">AR Sales</th>
-                <th class="p-2.5">Realisasi Call</th>
-                <th class="p-2.5">AR Call</th>
-                <th class="p-2.5">Poin</th>
-                <th class="p-2.5">Insentif (Rp)</th>
+                <th class="p-2.5 text-right">Realisasi Call</th>
+                <th class="p-2.5 text-right">AR Call</th>
+                <th class="p-2.5 text-right">Poin</th>
+                <th class="p-2.5">Status</th>
+                <th class="p-2.5 text-right">Insentif (Rp)</th>
               </tr>
             </thead>
             <tbody>
               <tr v-if="!kpiData.rows.length">
-                <td colspan="7" class="text-center py-8 text-slate-400">Belum ada data KPI.</td>
+                <td colspan="8" class="text-center py-8 text-slate-400">Belum ada data KPI.</td>
               </tr>
               <tr v-for="r in kpiData.rows" :key="r.picId" class="border-b border-slate-100 hover:bg-slate-50">
                 <td class="p-2.5 font-semibold text-slate-800">{{ r.picName }}</td>
-                <td class="p-2.5">Rp {{ Number(r.salesRealization).toLocaleString('id-ID') }}</td>
+                <td class="p-2.5 text-right font-medium text-slate-800">Rp {{ Number(r.salesRealization).toLocaleString('id-ID') }}</td>
                 <td class="p-2.5">
                   <div class="flex items-center gap-2">
                     <div class="w-16 h-1.5 bg-slate-100 rounded-full overflow-hidden">
                       <div class="h-full bg-blue-600 rounded-full" :style="{ width: `${Math.min(100, r.arSales)}%` }" />
                     </div>
-                    <span>{{ r.arSales }}%</span>
+                    <span class="font-medium text-slate-700">{{ r.arSales }}%</span>
                   </div>
                 </td>
-                <td class="p-2.5">{{ r.callRealization }} / {{ r.callTarget }}</td>
-                <td class="p-2.5">{{ r.arCall }}%</td>
-                <td class="p-2.5 font-bold text-slate-900">{{ r.poin }}</td>
-                <td class="p-2.5 font-semibold text-green-700">
+                <td class="p-2.5 text-right text-slate-700">{{ r.callRealization }} / {{ r.callTarget }}</td>
+                <td class="p-2.5 text-right text-slate-700">{{ r.arCall }}%</td>
+                <td class="p-2.5 text-right font-bold text-slate-900">{{ r.poin }}</td>
+                <td class="p-2.5">
+                  <span
+                    :class="[
+                      'px-2 py-0.5 rounded-full text-[11px] font-semibold',
+                      Number(r.incentiveAmount) > 0 ? 'bg-emerald-100 text-emerald-700' : 'bg-slate-100 text-slate-600',
+                    ]"
+                  >
+                    {{ Number(r.incentiveAmount) > 0 ? 'Layak Insentif' : 'Belum Memenuhi' }}
+                  </span>
+                </td>
+                <td class="p-2.5 text-right font-semibold text-green-700">
                   Rp {{ Number(r.incentiveAmount).toLocaleString('id-ID') }}
                 </td>
               </tr>
@@ -1146,6 +1177,22 @@ const filteredQueueItems = computed(() => {
     return true
   })
 })
+
+async function updateLeadPic(lead: any, picIdStr: string) {
+  updatingLeadId.value = lead.id
+  errorMsg.value = ''
+  const pic_id = picIdStr ? Number(picIdStr) : null
+  const r = await crmFetch(`/leads/${lead.id}/pic`, {
+    method: 'PATCH',
+    body: JSON.stringify({ pic_id }),
+  })
+  updatingLeadId.value = null
+  if (r.ok) {
+    lead.pic = (r.data as any)?.pic || null
+  } else {
+    errorMsg.value = (r.data as any)?.error || 'Gagal memperbarui PIC lead'
+  }
+}
 
 onMounted(loadData)
 watch(crmPath, loadData)

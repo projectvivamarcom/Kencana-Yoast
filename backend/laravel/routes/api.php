@@ -544,6 +544,7 @@ Route::prefix('v1')->group(function () {
         Route::get('/admin/crm/leads', [\App\Http\Controllers\CrmController::class, 'leads']);
         Route::get('/admin/crm/leads/{id}', [\App\Http\Controllers\CrmController::class, 'leadDetail']);
         Route::patch('/admin/crm/leads/{id}/status', [\App\Http\Controllers\CrmController::class, 'updateLeadStatus']);
+        Route::patch('/admin/crm/leads/{id}/pic', [\App\Http\Controllers\CrmController::class, 'updateLeadPic']);
         Route::post('/admin/crm/leads/{id}/call', [\App\Http\Controllers\CrmController::class, 'recordCall']);
         Route::post('/admin/crm/leads/{id}/order', [\App\Http\Controllers\CrmController::class, 'recordOrder']);
         Route::get('/admin/crm/dashboards/digital', [\App\Http\Controllers\CrmController::class, 'digitalDashboard']);
