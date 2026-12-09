@@ -549,6 +549,11 @@ Route::prefix('v1')->group(function () {
         Route::get('/admin/crm/dashboards/digital', [\App\Http\Controllers\CrmController::class, 'digitalDashboard']);
         Route::get('/admin/crm/dashboards/event', [\App\Http\Controllers\CrmController::class, 'eventDashboard']);
         Route::get('/admin/crm/kpi', [\App\Http\Controllers\CrmController::class, 'kpi']);
+        Route::get('/admin/crm/settings', [\App\Http\Controllers\CrmController::class, 'getSettings']);
+        Route::put('/admin/crm/settings', [\App\Http\Controllers\CrmController::class, 'updateSettings']);
+        Route::post('/admin/crm/import/preview', [\App\Http\Controllers\CrmController::class, 'importPreview']);
+        Route::post('/admin/crm/import/commit', [\App\Http\Controllers\CrmController::class, 'importCommit']);
+        Route::get('/admin/crm/audit-logs', [\App\Http\Controllers\CrmController::class, 'auditLogs']);
     });
 
     // ==========================================

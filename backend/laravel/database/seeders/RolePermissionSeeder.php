@@ -89,6 +89,13 @@ class RolePermissionSeeder extends Seeder
             ['name' => 'estimations.manage', 'group' => 'estimations', 'description' => 'Mengelola status dan rincian leads estimasi'],
             ['name' => 'estimations.delete', 'group' => 'estimations', 'description' => 'Menghapus data riwayat estimasi'],
 
+            // CRM Telemarketing, Digital Marketing & Event
+            ['name' => 'crm.view', 'group' => 'crm', 'description' => 'Melihat antrean & daftar leads CRM'],
+            ['name' => 'crm.leads.manage', 'group' => 'crm', 'description' => 'Mencatat call, order, dan mengubah status lead CRM'],
+            ['name' => 'crm.kpi.view_own', 'group' => 'crm', 'description' => 'Melihat KPI & insentif milik sendiri (per PIC)'],
+            ['name' => 'crm.kpi.view_all', 'group' => 'crm', 'description' => 'Melihat KPI & insentif seluruh tim telemarketing'],
+            ['name' => 'crm.settings.manage', 'group' => 'crm', 'description' => 'Mengelola pengaturan target & parameter CRM'],
+
             // Users & Roles Management
             ['name' => 'users.view', 'group' => 'users', 'description' => 'Melihat daftar pengguna dan hak akses peran'],
             ['name' => 'users.manage', 'group' => 'users', 'description' => 'Membuat, mengedit, dan menghapus pengguna serta peran'],

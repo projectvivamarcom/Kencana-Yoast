@@ -530,11 +530,12 @@ async function loadData() {
         demo.kpi = {
           ...demo.kpi,
           totalLeads,
-          totalOrders,
-          totalOmset,
-          winRate: totalLeads > 0 ? Math.round((orderLeads / totalLeads) * 1000) / 10 : 0,
+          totalTransactions: totalOrders,
+          totalSales: totalOmset,
+          leadsClosing: orderLeads,
+          winRate: String(totalLeads > 0 ? Math.round((orderLeads / totalLeads) * 1000) / 10 : 0),
         }
-        demo.leads = rows.slice(0, 50).map((l: any) => ({
+        ;(demo as any).leads = rows.slice(0, 50).map((l: any) => ({
           id: l.leadCode || String(l.id),
           name: l.name,
           phone: l.phoneNormalized || '-',
@@ -546,7 +547,7 @@ async function loadData() {
           notes: l.need || '-',
         }))
         if (kpiRows.length) {
-          demo.ownerPerformance = kpiRows.map((r: any) => ({
+          ;(demo as any).ownerPerformance = kpiRows.map((r: any) => ({
             owner: r.picName,
             leadsCount: totalLeads,
             ordersCount: totalOrders,

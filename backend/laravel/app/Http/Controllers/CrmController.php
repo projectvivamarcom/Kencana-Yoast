@@ -435,4 +435,212 @@ class CrmController extends Controller
             'isInvalid' => $isInvalid,
         ]);
     }
+
+    private function defaultSettings(): array
+    {
+        return [
+            'follow_up_interval_months' => 3,
+            'max_orders_before_stop' => 3,
+            'daily_call_target' => 100,
+            'monthly_call_target' => 2500,
+            'monthly_sales_target' => 150000000,
+            'kpi_weight_sales' => 50,
+            'kpi_weight_call' => 50,
+            'incentive_min_ar' => 85,
+            'incentive_zero_below' => 70,
+            'incentive_index' => 0.10,
+            'max_reasonable_order_amount' => 5000000000,
+        ];
+    }
+
+    public function getSettings()
+    {
+        $defaults = $this->defaultSettings();
+        try {
+            if (\Illuminate\Support\Facades\Schema::hasTable('crm_settings')) {
+                $rows = DB::table('crm_settings')->pluck('value', 'key')->toArray();
+                foreach ($defaults as $k => $v) {
+                    if (isset($rows[$k])) {
+                        $defaults[$k] = is_float($v) ? (float) $rows[$k] : (int) $rows[$k];
+                    }
+                }
+            }
+        } catch (\Throwable $e) {
+            // fallback to defaults
+        }
+
+        return response()->json(['settings' => $defaults]);
+    }
+
+    public function updateSettings(Request $request)
+    {
+        $validated = $request->validate([
+            'follow_up_interval_months' => 'required|integer|min:1|max:24',
+            'max_orders_before_stop' => 'required|integer|min:1|max:20',
+            'daily_call_target' => 'required|integer|min:1',
+            'monthly_call_target' => 'required|integer|min:1',
+            'monthly_sales_target' => 'required|numeric|min:1',
+            'kpi_weight_sales' => 'required|integer|min:0|max:100',
+            'kpi_weight_call' => 'required|integer|min:0|max:100',
+            'incentive_min_ar' => 'required|numeric|min:0|max:100',
+            'incentive_zero_below' => 'required|numeric|min:0|max:100',
+            'incentive_index' => 'required|numeric|min:0|max:10',
+            'max_reasonable_order_amount' => 'required|numeric|min:1000',
+        ]);
+
+        try {
+            if (\Illuminate\Support\Facades\Schema::hasTable('crm_settings')) {
+                foreach ($validated as $k => $v) {
+                    DB::table('crm_settings')->updateOrInsert(
+                        ['key' => $k],
+                        ['value' => (string) $v, 'updated_at' => now()]
+                    );
+                }
+            }
+        } catch (\Throwable $e) {
+            // ignore if table not migrated yet
+        }
+
+        return response()->json(['ok' => true, 'settings' => $validated]);
+    }
+
+    private function normalizePhone(?string $raw): string
+    {
+        $digits = preg_replace('/\D+/', '', (string) $raw);
+        if ($digits === '') {
+            return '';
+        }
+        if (str_starts_with($digits, '0062')) {
+            $digits = '0' . substr($digits, 4);
+        } elseif (str_starts_with($digits, '62')) {
+            $digits = '0' . substr($digits, 2);
+        } elseif (str_starts_with($digits, '8')) {
+            $digits = '0' . $digits;
+        }
+        return $digits;
+    }
+
+    public function importPreview(Request $request)
+    {
+        $rows = $request->input('rows', []);
+        if (!is_array($rows)) {
+            return response()->json(['error' => 'Format rows tidak valid'], 422);
+        }
+
+        $existingPhones = DB::table('crm_leads')
+            ->whereNotNull('phone_normalized')
+            ->pluck('id', 'phone_normalized')
+            ->toArray();
+
+        $seenInBatch = [];
+        $valid = [];
+        $duplicates = [];
+        $invalid = [];
+
+        foreach ($rows as $idx => $row) {
+            $name = trim((string) ($row['name'] ?? $row['nama'] ?? ''));
+            $phoneRaw = trim((string) ($row['phone'] ?? $row['no_hp'] ?? $row['telepon'] ?? ''));
+            $normalized = $this->normalizePhone($phoneRaw);
+
+            if ($normalized === '') {
+                $invalid[] = [
+                    'row' => $idx + 1,
+                    'name' => $name ?: '-',
+                    'phone' => $phoneRaw,
+                    'reason' => 'Nomor telepon kosong atau tidak valid',
+                ];
+                continue;
+            }
+
+            if (isset($existingPhones[$normalized]) || isset($seenInBatch[$normalized])) {
+                $duplicates[] = [
+                    'row' => $idx + 1,
+                    'name' => $name ?: '-',
+                    'phone' => $normalized,
+                    'reason' => isset($existingPhones[$normalized]) ? 'Sudah ada di database' : 'Duplikat di file import',
+                ];
+                continue;
+            }
+
+            $seenInBatch[$normalized] = true;
+            $valid[] = [
+                'row' => $idx + 1,
+                'name' => $name ?: 'Tanpa Nama',
+                'phone' => $normalized,
+                'location' => trim((string) ($row['location'] ?? $row['kota'] ?? '')),
+                'need' => trim((string) ($row['need'] ?? $row['kebutuhan'] ?? '')),
+            ];
+        }
+
+        return response()->json([
+            'summary' => [
+                'total' => count($rows),
+                'valid' => count($valid),
+                'duplicates' => count($duplicates),
+                'invalid' => count($invalid),
+            ],
+            'valid' => $valid,
+            'duplicates' => $duplicates,
+            'invalid' => $invalid,
+        ]);
+    }
+
+    public function importCommit(Request $request)
+    {
+        $rows = $request->input('rows', []);
+        if (!is_array($rows) || count($rows) === 0) {
+            return response()->json(['error' => 'Tidak ada baris valid untuk disimpan'], 422);
+        }
+
+        $inserted = 0;
+        $maxId = (int) DB::table('crm_leads')->max('id');
+
+        foreach ($rows as $row) {
+            $normalized = $this->normalizePhone($row['phone'] ?? '');
+            if ($normalized === '') {
+                continue;
+            }
+            $exists = DB::table('crm_leads')->where('phone_normalized', $normalized)->exists();
+            if ($exists) {
+                continue;
+            }
+
+            $maxId++;
+            DB::table('crm_leads')->insert([
+                'lead_code' => 'LEAD-' . str_pad((string) $maxId, 6, '0', STR_PAD_LEFT),
+                'phone_normalized' => $normalized,
+                'name' => $row['name'] ?? 'Tanpa Nama',
+                'location' => $row['location'] ?? null,
+                'need' => $row['need'] ?? null,
+                'status' => 'Follow Up',
+                'entry_date' => now()->toDateString(),
+                'next_follow_up_at' => now()->toDateString(),
+                'order_count' => 0,
+                'is_finished' => false,
+                'is_invalid' => false,
+                'created_at' => now(),
+                'updated_at' => now(),
+            ]);
+            $inserted++;
+        }
+
+        return response()->json(['ok' => true, 'inserted' => $inserted]);
+    }
+
+    public function auditLogs()
+    {
+        try {
+            if (\Illuminate\Support\Facades\Schema::hasTable('crm_audit_logs')) {
+                $logs = DB::table('crm_audit_logs')
+                    ->orderByDesc('created_at')
+                    ->limit(100)
+                    ->get();
+                return response()->json(['logs' => $logs]);
+            }
+        } catch (\Throwable $e) {
+            // fallback
+        }
+
+        return response()->json(['logs' => []]);
+    }
 }

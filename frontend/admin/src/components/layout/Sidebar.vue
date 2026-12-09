@@ -111,7 +111,7 @@ onUnmounted(() => {
 // ── Active module detection ────────────────────────────────────────────────
 // Automatically detect active module based on current route
 const activeModule = computed<'main' | 'socmed' | 'budget' | 'event' | 'nmcc' | 'telemarketing'>(() => {
-  if (route.path.startsWith('/telemarketing')) return 'telemarketing'
+  if (route.path.startsWith('/telemarketing') || route.path.startsWith('/estimations')) return 'telemarketing'
   if (route.path.startsWith('/socmed')) return 'socmed'
   if (route.path.startsWith('/budget')) return 'budget'
   if (route.path.startsWith('/events')) return 'event'
@@ -770,6 +770,12 @@ const productsOpen = ref(true)
               <span v-if="!collapsed">Leads</span>
             </router-link>
           </li>
+          <li v-if="authStore.hasPermission('estimations.view') || authStore.hasRole(['super_admin', 'admin'])">
+            <router-link to="/estimations" @click="emit('close')" :class="navCls(route.path === '/estimations')" :title="collapsed ? 'Estimasi & Leads' : ''" class="group">
+              <Calculator :class="iconCls(route.path === '/estimations')" />
+              <span v-if="!collapsed">Estimasi &amp; Leads</span>
+            </router-link>
+          </li>
         </ul>
       </div>
 
@@ -899,13 +905,6 @@ const productsOpen = ref(true)
               <router-link to="/branches" @click="emit('close')" :class="navCls(route.path === '/branches')" :title="collapsed ? 'Jaringan Cabang' : ''" class="group">
                 <MapPin :class="iconCls(route.path === '/branches')" />
                 <span v-if="!collapsed">Cabang</span>
-              </router-link>
-            </li>
-
-            <li v-if="authStore.hasPermission('estimations.view') || authStore.hasRole(['super_admin', 'admin'])">
-              <router-link to="/estimations" @click="emit('close')" :class="navCls(route.path === '/estimations')" :title="collapsed ? 'Estimasi & Leads' : ''" class="group">
-                <Calculator :class="iconCls(route.path === '/estimations')" />
-                <span v-if="!collapsed">Estimasi &amp; Leads</span>
               </router-link>
             </li>
 

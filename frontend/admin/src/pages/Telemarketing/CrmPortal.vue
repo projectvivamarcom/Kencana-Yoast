@@ -89,25 +89,52 @@
         </div>
       </div>
 
-      <div
-        v-for="group in [
-          { title: 'Terlambat', items: queueData.terlambat, badge: 'bg-red-100 text-red-700' },
-          { title: 'Hari Ini', items: queueData.hariIni, badge: 'bg-amber-100 text-amber-700' },
-          { title: 'Terjadwal', items: queueData.terjadwal, badge: 'bg-blue-100 text-blue-700' },
-        ]"
-        :key="group.title"
-        class="bg-white rounded-xl p-4 md:p-5 shadow-sm border border-slate-100 space-y-3"
-      >
-        <div class="flex items-center justify-between">
-          <h2 class="text-sm font-bold text-slate-800">{{ group.title }}</h2>
-          <span :class="['px-2.5 py-0.5 rounded-full text-[11px] font-semibold', group.badge]">
-            {{ group.items.length }} Lead
-          </span>
+      <div class="bg-white rounded-xl p-4 md:p-5 shadow-sm border border-slate-100 space-y-4">
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+          <div class="flex items-center gap-2 flex-wrap">
+            <h2 class="text-sm font-bold text-slate-800">Antrean Follow-Up</h2>
+            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-700">
+              {{ filteredQueueItems.length }} Lead
+            </span>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 text-xs">
+            <input
+              v-model="queueSearch"
+              type="text"
+              placeholder="Cari nama / HP / kode..."
+              class="px-3 py-1.5 rounded-lg border border-slate-200 bg-white text-slate-700 w-48 focus:outline-none focus:ring-2 focus:ring-blue-500"
+            />
+            <select
+              v-model="queueBucketFilter"
+              class="px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-slate-700"
+            >
+              <option value="all">Semua Jadwal</option>
+              <option value="terlambat">Terlambat ({{ queueData.terlambat.length }})</option>
+              <option value="hariIni">Hari Ini ({{ queueData.hariIni.length }})</option>
+              <option value="terjadwal">Terjadwal ({{ queueData.terjadwal.length }})</option>
+            </select>
+            <select
+              v-model="queueSourceFilter"
+              class="px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-slate-700"
+            >
+              <option value="all">Semua Source</option>
+              <option v-for="src in queueSources" :key="src" :value="src">{{ src }}</option>
+            </select>
+            <select
+              v-model="queueStatusFilter"
+              class="px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-slate-700"
+            >
+              <option value="all">Semua Status</option>
+              <option v-for="opt in STATUS_OPTIONS" :key="opt" :value="opt">{{ opt }}</option>
+            </select>
+          </div>
         </div>
+
         <div class="overflow-x-auto">
-          <table class="w-full text-xs text-left border-collapse min-w-[760px]">
+          <table class="w-full text-xs text-left border-collapse min-w-[820px]">
             <thead>
               <tr class="bg-slate-50 text-slate-600 border-b border-slate-200">
+                <th class="p-2.5">Jadwal</th>
                 <th class="p-2.5">Kode</th>
                 <th class="p-2.5">Nama</th>
                 <th class="p-2.5">No. HP</th>
@@ -118,10 +145,15 @@
               </tr>
             </thead>
             <tbody>
-              <tr v-if="group.items.length === 0">
-                <td colspan="7" class="text-center py-6 text-slate-400">Tidak ada lead pada kelompok ini.</td>
+              <tr v-if="filteredQueueItems.length === 0">
+                <td colspan="8" class="text-center py-8 text-slate-400">Tidak ada lead yang sesuai filter.</td>
               </tr>
-              <tr v-for="l in group.items" :key="l.id" class="border-b border-slate-100 hover:bg-slate-50">
+              <tr v-for="l in filteredQueueItems" :key="l.id" class="border-b border-slate-100 hover:bg-slate-50">
+                <td class="p-2.5">
+                  <span :class="['px-2 py-0.5 rounded-full text-[11px] font-semibold whitespace-nowrap', l._bucketBadge]">
+                    {{ l._bucketLabel }}
+                  </span>
+                </td>
                 <td class="p-2.5 font-mono text-[11px] text-slate-500">{{ l.leadCode }}</td>
                 <td class="p-2.5 font-semibold text-slate-800">{{ l.name }}</td>
                 <td class="p-2.5 text-slate-700">{{ l.phoneNormalized || '-' }}</td>
@@ -206,8 +238,22 @@
               v-model="leadSearch"
               type="search"
               placeholder="Cari kode / nama / HP / lokasi..."
-              class="px-3 py-1.5 text-xs border border-slate-300 rounded-lg min-w-[240px]"
+              class="px-3 py-1.5 rounded-lg border border-slate-200 bg-white text-xs text-slate-700 w-52 focus:outline-none focus:ring-2 focus:ring-blue-500"
             />
+            <select
+              v-model="leadSourceFilter"
+              class="px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-xs text-slate-700"
+            >
+              <option value="ALL">Semua Source</option>
+              <option v-for="src in leadSources" :key="src" :value="src">{{ src }}</option>
+            </select>
+            <select
+              v-model="leadPicFilter"
+              class="px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-xs text-slate-700"
+            >
+              <option value="ALL">Semua PIC</option>
+              <option v-for="pic in leadPics" :key="pic" :value="pic">{{ pic }}</option>
+            </select>
             <select v-model="leadStatusFilter" class="px-2.5 py-1.5 text-xs border border-slate-300 rounded-lg">
               <option value="ALL">Semua Status</option>
               <option v-for="opt in STATUS_OPTIONS" :key="opt" :value="opt">{{ opt }}</option>
@@ -285,35 +331,70 @@
 
     <!-- 3. DASHBOARD DIGITAL MARKETING -->
     <template v-else-if="crmPath === '/dashboards/digital' && dmData">
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-        <div
-          v-for="s in dmData.bySource"
-          :key="s.sourceId"
-          class="bg-white rounded-xl p-3.5 shadow-sm border border-slate-100 border-l-4 border-l-blue-600"
-        >
-          <div class="text-[11px] font-semibold uppercase tracking-wide text-slate-500">{{ s.sourceName }}</div>
-          <div class="text-xl font-bold text-slate-900 mt-1">{{ s.totalLeads }} Lead</div>
-          <div class="text-xs text-green-700 font-medium mt-1">
-            {{ s.totalOrders }} Order • Rp {{ Number(s.omset).toLocaleString('id-ID') }}
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+        <div class="bg-white rounded-xl p-3.5 shadow-sm border border-slate-100 border-l-4 border-l-blue-600">
+          <div class="text-[11px] font-semibold uppercase tracking-wide text-slate-500">Total Lead DM</div>
+          <div class="text-xl font-bold text-slate-900 mt-1">
+            {{ dmData.bySource.reduce((s: number, x: any) => s + Number(x.totalLeads || 0), 0) }}
           </div>
+        </div>
+        <div class="bg-white rounded-xl p-3.5 shadow-sm border border-slate-100 border-l-4 border-l-emerald-600">
+          <div class="text-[11px] font-semibold uppercase tracking-wide text-slate-500">Total Order</div>
+          <div class="text-xl font-bold text-emerald-700 mt-1">
+            {{ dmData.bySource.reduce((s: number, x: any) => s + Number(x.totalOrders || 0), 0) }}
+          </div>
+        </div>
+        <div class="bg-white rounded-xl p-3.5 shadow-sm border border-slate-100 border-l-4 border-l-amber-500">
+          <div class="text-[11px] font-semibold uppercase tracking-wide text-slate-500">Total Omset</div>
+          <div class="text-xl font-bold text-slate-900 mt-1">
+            Rp {{ dmData.bySource.reduce((s: number, x: any) => s + Number(x.omset || 0), 0).toLocaleString('id-ID') }}
+          </div>
+        </div>
+        <div class="bg-white rounded-xl p-3.5 shadow-sm border border-slate-100 border-l-4 border-l-slate-600">
+          <div class="text-[11px] font-semibold uppercase tracking-wide text-slate-500">Channel Aktif</div>
+          <div class="text-xl font-bold text-slate-900 mt-1">{{ dmData.bySource.length }}</div>
         </div>
       </div>
 
-      <div class="bg-white rounded-xl p-4 md:p-5 shadow-sm border border-slate-100 space-y-4">
-        <h2 class="text-sm font-bold text-slate-800">Perbandingan Omset per Source</h2>
-        <div class="space-y-3">
-          <div v-for="s in dmData.bySource" :key="s.sourceId" class="space-y-1">
-            <div class="flex items-center justify-between text-xs">
-              <span class="font-medium text-slate-700">{{ s.sourceName }}</span>
-              <span class="font-semibold text-slate-900">Rp {{ Number(s.omset).toLocaleString('id-ID') }}</span>
-            </div>
-            <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
-              <div
-                class="h-full bg-blue-600 rounded-full transition-all"
-                :style="{ width: `${maxDmOmset > 0 ? Math.max(4, (Number(s.omset) / maxDmOmset) * 100) : 0}%` }"
-              />
-            </div>
-          </div>
+      <div class="bg-white rounded-xl p-4 md:p-5 shadow-sm border border-slate-100 space-y-3">
+        <div class="flex items-center justify-between">
+          <h2 class="text-sm font-bold text-slate-800">Performa per Source Digital Marketing</h2>
+          <span class="text-xs text-slate-500">{{ dmData.bySource.length }} Source</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs text-left border-collapse min-w-[680px]">
+            <thead>
+              <tr class="bg-slate-50 text-slate-600 border-b border-slate-200">
+                <th class="p-2.5">Source</th>
+                <th class="p-2.5 text-right">Total Lead</th>
+                <th class="p-2.5 text-right">Total Order</th>
+                <th class="p-2.5 text-right">Konversi</th>
+                <th class="p-2.5 text-right">Omset (Rp)</th>
+                <th class="p-2.5 w-40">Kontribusi Omset</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr v-for="s in dmData.bySource" :key="s.sourceId" class="border-b border-slate-100 hover:bg-slate-50">
+                <td class="p-2.5 font-semibold text-slate-800">{{ s.sourceName }}</td>
+                <td class="p-2.5 text-right text-slate-700">{{ s.totalLeads }}</td>
+                <td class="p-2.5 text-right font-semibold text-emerald-700">{{ s.totalOrders }}</td>
+                <td class="p-2.5 text-right text-slate-600">
+                  {{ s.totalLeads > 0 ? ((s.totalOrders / s.totalLeads) * 100).toFixed(1) : '0.0' }}%
+                </td>
+                <td class="p-2.5 text-right font-semibold text-slate-900">
+                  Rp {{ Number(s.omset || 0).toLocaleString('id-ID') }}
+                </td>
+                <td class="p-2.5">
+                  <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+                    <div
+                      class="h-full bg-blue-600 rounded-full"
+                      :style="{ width: `${maxDmOmset > 0 ? Math.max(4, (Number(s.omset) / maxDmOmset) * 100) : 0}%` }"
+                    />
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
         </div>
       </div>
     </template>
@@ -484,6 +565,77 @@
       </div>
     </template>
 
+    <template v-else-if="crmPath === '/settings'">
+      <div class="bg-white rounded-xl p-5 shadow-sm border border-slate-100 space-y-4">
+        <div class="flex items-center justify-between">
+          <div>
+            <h2 class="text-sm font-bold text-slate-800">Pengaturan Parameter Bisnis & KPI</h2>
+            <p class="text-xs text-slate-500 mt-0.5">
+              Semua target dan aturan follow-up disimpan di server tanpa hardcode.
+            </p>
+          </div>
+          <button
+            @click="saveSettings"
+            :disabled="settingsSaving"
+            class="px-4 py-2 text-xs font-medium rounded-lg bg-blue-700 text-white hover:bg-blue-800 disabled:opacity-50"
+          >
+            {{ settingsSaving ? 'Menyimpan...' : 'Simpan Pengaturan' }}
+          </button>
+        </div>
+
+        <div v-if="settingsMsg" class="text-xs px-3 py-2 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200">
+          {{ settingsMsg }}
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+          <div>
+            <label class="block font-medium text-slate-700 mb-1">Target Sales Bulanan (Rp)</label>
+            <input v-model.number="settingsForm.monthly_sales_target" type="number" class="w-full px-3 py-2 rounded-lg border border-slate-200" />
+          </div>
+          <div>
+            <label class="block font-medium text-slate-700 mb-1">Target Call Bulanan</label>
+            <input v-model.number="settingsForm.monthly_call_target" type="number" class="w-full px-3 py-2 rounded-lg border border-slate-200" />
+          </div>
+          <div>
+            <label class="block font-medium text-slate-700 mb-1">Target Call Harian</label>
+            <input v-model.number="settingsForm.daily_call_target" type="number" class="w-full px-3 py-2 rounded-lg border border-slate-200" />
+          </div>
+          <div>
+            <label class="block font-medium text-slate-700 mb-1">Siklus Follow-Up (Bulan)</label>
+            <input v-model.number="settingsForm.follow_up_interval_months" type="number" class="w-full px-3 py-2 rounded-lg border border-slate-200" />
+          </div>
+          <div>
+            <label class="block font-medium text-slate-700 mb-1">Maksimal Order Sebelum Selesai</label>
+            <input v-model.number="settingsForm.max_orders_before_stop" type="number" class="w-full px-3 py-2 rounded-lg border border-slate-200" />
+          </div>
+          <div>
+            <label class="block font-medium text-slate-700 mb-1">Batas Wajar Omset Order (Rp)</label>
+            <input v-model.number="settingsForm.max_reasonable_order_amount" type="number" class="w-full px-3 py-2 rounded-lg border border-slate-200" />
+          </div>
+          <div>
+            <label class="block font-medium text-slate-700 mb-1">Bobot KPI Sales (%)</label>
+            <input v-model.number="settingsForm.kpi_weight_sales" type="number" class="w-full px-3 py-2 rounded-lg border border-slate-200" />
+          </div>
+          <div>
+            <label class="block font-medium text-slate-700 mb-1">Bobot KPI Call (%)</label>
+            <input v-model.number="settingsForm.kpi_weight_call" type="number" class="w-full px-3 py-2 rounded-lg border border-slate-200" />
+          </div>
+          <div>
+            <label class="block font-medium text-slate-700 mb-1">Min. Poin Insentif</label>
+            <input v-model.number="settingsForm.incentive_min_ar" type="number" step="0.1" class="w-full px-3 py-2 rounded-lg border border-slate-200" />
+          </div>
+          <div>
+            <label class="block font-medium text-slate-700 mb-1">Batas Bawah AR Sales (%)</label>
+            <input v-model.number="settingsForm.incentive_zero_below" type="number" step="0.1" class="w-full px-3 py-2 rounded-lg border border-slate-200" />
+          </div>
+          <div>
+            <label class="block font-medium text-slate-700 mb-1">Indeks Insentif (%)</label>
+            <input v-model.number="settingsForm.incentive_index" type="number" step="0.01" class="w-full px-3 py-2 rounded-lg border border-slate-200" />
+          </div>
+        </div>
+      </div>
+    </template>
+
     <!-- MODAL CATAT CALL -->
     <div v-if="callModalLead" class="fixed inset-0 z-50 bg-slate-900/40 flex items-center justify-center p-4">
       <div class="bg-white rounded-xl shadow-xl border border-slate-200 w-full max-w-md p-5 space-y-4">
@@ -627,6 +779,7 @@ import {
   RefreshCw,
   Upload,
   Users,
+  Settings,
 } from 'lucide-vue-next'
 import { crmExportUrl, crmFetch, crmTemplateUrl } from '@/services/crmApi'
 
@@ -638,6 +791,7 @@ const TABS = [
   { path: '/dashboards/event', label: 'Event', icon: Calendar },
   { path: '/kpi', label: 'KPI & Insentif', icon: Award },
   { path: '/import', label: 'Import Excel', icon: Upload },
+  { path: '/settings', label: 'Pengaturan', icon: Settings },
 ]
 const activeTab = ref((route.meta?.crmPath as string) || '/')
 watch(
@@ -740,12 +894,37 @@ const avgKpiPoin = computed(() => {
   return (total / rows.length).toFixed(1)
 })
 
+const leadSourceFilter = ref('ALL')
+const leadPicFilter = ref('ALL')
+
+const leadSources = computed(() => {
+  const set = new Set<string>()
+  for (const l of leadsData.value?.leads || []) {
+    if (l.source?.name) set.add(l.source.name)
+  }
+  return Array.from(set).sort()
+})
+
+const leadPics = computed(() => {
+  const set = new Set<string>()
+  for (const l of leadsData.value?.leads || []) {
+    if (l.pic?.name) set.add(l.pic.name)
+  }
+  return Array.from(set).sort()
+})
+
 const filteredLeads = computed(() => {
   const list = leadsData.value?.leads || []
   const q = leadSearch.value.trim().toLowerCase()
   return list.filter((l: any) => {
     const statusText = l.isFinished ? 'Selesai' : l.status
     if (leadStatusFilter.value !== 'ALL' && statusText !== leadStatusFilter.value) {
+      return false
+    }
+    if (leadSourceFilter.value !== 'ALL' && (l.source?.name || '-') !== leadSourceFilter.value) {
+      return false
+    }
+    if (leadPicFilter.value !== 'ALL' && (l.pic?.name || '-') !== leadPicFilter.value) {
       return false
     }
     if (!q) return true
@@ -873,10 +1052,100 @@ async function loadData() {
     const r = await crmFetch('/kpi')
     if (r.ok) kpiData.value = r.data
     else errorMsg.value = (r.data as any)?.error || 'Gagal memuat KPI'
+  } else if (path === '/settings') {
+    const r = await crmFetch('/settings')
+    if (r.ok && (r.data as any)?.settings) {
+      settingsForm.value = { ...settingsForm.value, ...(r.data as any).settings }
+    } else {
+      errorMsg.value = (r.data as any)?.error || 'Gagal memuat pengaturan'
+    }
   }
 
   loading.value = false
 }
+
+const settingsForm = ref({
+  follow_up_interval_months: 3,
+  max_orders_before_stop: 3,
+  daily_call_target: 100,
+  monthly_call_target: 2500,
+  monthly_sales_target: 150000000,
+  kpi_weight_sales: 50,
+  kpi_weight_call: 50,
+  incentive_min_ar: 85,
+  incentive_zero_below: 70,
+  incentive_index: 0.10,
+  max_reasonable_order_amount: 5000000000,
+})
+const settingsSaving = ref(false)
+const settingsMsg = ref('')
+
+async function saveSettings() {
+  settingsSaving.value = true
+  settingsMsg.value = ''
+  const r = await crmFetch('/settings', {
+    method: 'PUT',
+    body: JSON.stringify(settingsForm.value),
+  })
+  settingsSaving.value = false
+  if (r.ok) {
+    settingsMsg.value = 'Pengaturan berhasil disimpan.'
+  } else {
+    errorMsg.value = (r.data as any)?.error || 'Gagal menyimpan pengaturan'
+  }
+}
+
+const queueSearch = ref('')
+const queueBucketFilter = ref<'all' | 'terlambat' | 'hariIni' | 'terjadwal'>('all')
+const queueSourceFilter = ref('all')
+const queueStatusFilter = ref('all')
+
+const allQueueItems = computed(() => {
+  if (!queueData.value) return []
+  return [
+    ...queueData.value.terlambat.map((l: any) => ({
+      ...l,
+      _bucket: 'terlambat',
+      _bucketLabel: 'Terlambat',
+      _bucketBadge: 'bg-red-100 text-red-700',
+    })),
+    ...queueData.value.hariIni.map((l: any) => ({
+      ...l,
+      _bucket: 'hariIni',
+      _bucketLabel: 'Hari Ini',
+      _bucketBadge: 'bg-amber-100 text-amber-700',
+    })),
+    ...queueData.value.terjadwal.map((l: any) => ({
+      ...l,
+      _bucket: 'terjadwal',
+      _bucketLabel: 'Terjadwal',
+      _bucketBadge: 'bg-blue-100 text-blue-700',
+    })),
+  ]
+})
+
+const queueSources = computed(() => {
+  const set = new Set<string>()
+  for (const item of allQueueItems.value) {
+    if (item.source?.name) set.add(item.source.name)
+  }
+  return Array.from(set).sort()
+})
+
+const filteredQueueItems = computed(() => {
+  const q = queueSearch.value.trim().toLowerCase()
+  return allQueueItems.value.filter((l: any) => {
+    if (queueBucketFilter.value !== 'all' && l._bucket !== queueBucketFilter.value) return false
+    if (queueSourceFilter.value !== 'all' && (l.source?.name || '-') !== queueSourceFilter.value) return false
+    const st = l.isFinished ? 'Selesai' : l.status
+    if (queueStatusFilter.value !== 'all' && st !== queueStatusFilter.value) return false
+    if (q) {
+      const hay = `${l.leadCode || ''} ${l.name || ''} ${l.phoneNormalized || ''}`.toLowerCase()
+      if (!hay.includes(q)) return false
+    }
+    return true
+  })
+})
 
 onMounted(loadData)
 watch(crmPath, loadData)
