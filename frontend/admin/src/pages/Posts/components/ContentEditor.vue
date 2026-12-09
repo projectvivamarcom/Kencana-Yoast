@@ -1881,8 +1881,8 @@ const applyTextColor = (color: string) => {
   selectedColor.value = color
   showColorPicker.value = false
   if (mode.value === 'visual') {
-    const range = ensureVisualSelection()
     formatVisual('foreColor', color)
+    const range = ensureVisualSelection()
     if (range && !range.collapsed && visualEditorRef.value) {
       const root = range.commonAncestorContainer.nodeType === Node.ELEMENT_NODE
         ? (range.commonAncestorContainer as Element)
@@ -1893,9 +1893,7 @@ const applyTextColor = (color: string) => {
           if (el.tagName === 'FONT') {
             el.removeAttribute('color')
           }
-          if (el.style.color) {
-            el.style.color = color
-          }
+          el.style.color = color
         }
       })
       emitCleanContent()

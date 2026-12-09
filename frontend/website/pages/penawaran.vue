@@ -64,7 +64,6 @@ useHead({
 
 interface OfferForm {
   firstName: string
-  lastName: string
   phone: string
   email: string
   city: string
@@ -184,7 +183,6 @@ const STATIC_PRODUCT_CATEGORIES: ProductCategoryGroup[] = [
 
 const form = ref<OfferForm>({
   firstName: '',
-  lastName: '',
   phone: '',
   email: '',
   city: '',
@@ -343,7 +341,7 @@ const CARD_TO_WEBSITE_PRODUCT_MAP: Record<string, string> = {
 }
 
 const buildWhatsappUrl = () => {
-  const fullName = `${form.value.firstName} ${form.value.lastName}`.trim()
+  const fullName = form.value.firstName.trim()
   const lines = [
     'Halo KENCANA 👋',
     '',
@@ -371,8 +369,8 @@ const selectProductAndScroll = (productName: string) => {
 const handleSubmit = async () => {
   formError.value = ''
 
-  if (!form.value.firstName.trim() || !form.value.lastName.trim()) {
-    formError.value = 'Mohon lengkapi Nama Awal dan Nama Akhir Anda.'
+  if (!form.value.firstName.trim()) {
+    formError.value = 'Mohon lengkapi Nama Anda.'
     return
   }
   if (!form.value.phone.trim() || form.value.phone.trim().length < 8) {
@@ -420,7 +418,7 @@ const resetForm = () => {
 <template>
   <div class="min-h-screen bg-white text-slate-900 font-sans antialiased flex flex-col overflow-x-hidden">
     <!-- Hero Photo with Top Header Overlaid on Sky -->
-    <section class="relative w-full min-h-[300px] sm:min-h-[440px] lg:min-h-[600px] aspect-[4/3] sm:aspect-[16/9] max-h-[760px] bg-white overflow-hidden">
+    <section class="relative w-full min-h-[220px] sm:min-h-[440px] lg:min-h-[600px] aspect-[16/10] sm:aspect-[16/9] max-h-[760px] bg-white overflow-hidden">
       <img
         :src="imgHeroProject"
         alt="Proyek Konstruksi Baja Ringan KENCANA #tidakTIPUTIPU"
@@ -459,22 +457,22 @@ const resetForm = () => {
       </header>
     </section>
 
-    <!-- Promo Left + Floating Form Right (Overlapping Hero Photo on Tablet & Desktop) -->
-    <section class="relative z-20 max-w-[980px] w-full mx-auto px-4 sm:px-6 pb-12 sm:pb-16 lg:pb-20">
-      <div class="grid grid-cols-1 md:grid-cols-12 gap-6 sm:gap-8 lg:gap-10 items-start">
+    <!-- Promo Left + Floating Form Right (Side-by-side & Overlapping Hero on Mobile, Tablet & Desktop) -->
+    <section class="relative z-20 max-w-[980px] w-full mx-auto px-2.5 sm:px-6 pb-8 sm:pb-16 lg:pb-20">
+      <div class="grid grid-cols-12 gap-2 sm:gap-6 md:gap-8 lg:gap-10 items-start">
         <!-- Left Column: Red Spesial Card, Consultation Card, SNI Badges -->
-        <div class="md:col-span-5 pt-4 sm:pt-6 md:pt-8 space-y-3.5 sm:space-y-4 flex flex-col items-center text-center">
+        <div class="col-span-5 pt-3 sm:pt-6 md:pt-8 space-y-2 sm:space-y-4 flex flex-col items-center text-center">
           <!-- Promo Boxes Group (Tight vertical spacing & matching Figma proportions) -->
-          <div class="w-full max-w-[340px] space-y-2.5">
+          <div class="w-full max-w-[340px] space-y-1.5 sm:space-y-2.5">
             <!-- Red Promo Card: Figma 534x311 ratio, radius 35 scaled, #E52D27, Figtree 40/50 & 120 Bold -->
             <div
-              class="w-full aspect-[534/311] rounded-[20px] sm:rounded-[22px] bg-[#E52D27] text-white px-4 sm:px-5 py-4 sm:py-5 shadow-[0_6px_18px_rgba(0,0,0,0.14)] flex items-center justify-center"
+              class="w-full aspect-[534/311] rounded-[10px] sm:rounded-[22px] bg-[#E52D27] text-white px-2 py-2 sm:px-5 sm:py-5 shadow-[0_4px_12px_rgba(0,0,0,0.14)] sm:shadow-[0_6px_18px_rgba(0,0,0,0.14)] flex items-center justify-center"
             >
               <h1 class="font-figtree text-left tracking-normal">
-                <span class="block text-[19px] min-[375px]:text-[22px] sm:text-[25.5px] font-normal text-white leading-[1.25]">
+                <span class="block text-[9.5px] min-[400px]:text-[11px] sm:text-[18px] md:text-[21px] lg:text-[25.5px] font-normal text-white leading-[1.25]">
                   Isi formulir untuk<br />dapatkan penawaran
                 </span>
-                <span class="block mt-1 sm:mt-1.5 text-[58px] min-[375px]:text-[66px] sm:text-[76px] font-bold text-white leading-[0.95]">
+                <span class="block mt-0.5 sm:mt-1.5 text-[28px] min-[400px]:text-[32px] sm:text-[54px] md:text-[62px] lg:text-[76px] font-bold text-white leading-[0.95]">
                   spesial
                 </span>
               </h1>
@@ -482,57 +480,57 @@ const resetForm = () => {
 
             <!-- White Consultation Card: Figma 534x177 ratio, radius 35 scaled, Figtree 40/50 #FF0000 -->
             <div
-              class="w-full aspect-[534/177] rounded-[20px] sm:rounded-[22px] bg-white border border-slate-100/80 px-4 sm:px-5 py-3.5 sm:py-4 shadow-[0_4px_18px_rgba(0,0,0,0.08)] flex items-center justify-center"
+              class="w-full aspect-[534/177] rounded-[10px] sm:rounded-[22px] bg-white border border-slate-100/80 px-2 py-1.5 sm:px-5 sm:py-4 shadow-[0_3px_10px_rgba(0,0,0,0.08)] sm:shadow-[0_4px_18px_rgba(0,0,0,0.08)] flex items-center justify-center"
             >
-              <p class="font-figtree text-left tracking-normal text-[18px] min-[375px]:text-[21px] sm:text-[25.5px] font-normal text-[#FF0000] leading-[1.25]">
+              <p class="font-figtree text-left tracking-normal text-[9px] min-[400px]:text-[10px] sm:text-[17px] md:text-[21px] lg:text-[25.5px] font-normal text-[#FF0000] leading-[1.25]">
                 Gratis konsultasi dan<br />perhitungan konstruksi
               </p>
             </div>
           </div>
 
           <!-- SNI & Certifications Strip -->
-          <div class="w-full max-w-[340px] flex flex-col items-start gap-2 pt-0.5 sm:pt-1">
+          <div class="w-full max-w-[340px] flex flex-col items-start gap-1 sm:gap-2 pt-0.5 sm:pt-1">
             <img
               :src="imgSniGroup"
               alt="Sertifikasi Green Label, SNI, MAXI, KAN"
-              class="h-9 sm:h-12 w-full object-contain object-left"
+              class="h-5 min-[400px]:h-6 sm:h-10 md:h-12 w-full object-contain object-left"
             />
             <button
               type="button"
               @click="showTermsModal = true"
-              class="text-[11px] font-normal text-slate-700 hover:text-red-600 underline-offset-2 hover:underline"
+              class="text-[8px] sm:text-[11px] font-normal text-slate-700 hover:text-red-600 underline-offset-2 hover:underline"
             >
               *S&amp;K Berlaku
             </button>
           </div>
         </div>
 
-        <!-- Right Column: Floating White Form Card overlapping hero on tablet & desktop -->
-        <div id="form-penawaran" class="md:col-span-7 mt-1 md:-mt-24 lg:-mt-28">
+        <!-- Right Column: Floating White Form Card overlapping hero on mobile, tablet & desktop -->
+        <div id="form-penawaran" class="col-span-7 -mt-10 sm:-mt-20 md:-mt-24 lg:-mt-28">
           <div
-            class="max-w-md md:max-w-[490px] w-full mx-auto md:ml-auto bg-white rounded-2xl shadow-[0_14px_45px_rgba(0,0,0,0.12)] border border-slate-100/90 p-5 sm:p-8 lg:p-10"
+            class="max-w-md md:max-w-[490px] w-full mx-auto md:ml-auto bg-white rounded-xl sm:rounded-2xl shadow-[0_10px_30px_rgba(0,0,0,0.12)] sm:shadow-[0_14px_45px_rgba(0,0,0,0.12)] border border-slate-100/90 px-3.5 pt-4 pb-3.5 sm:p-6 md:p-8 lg:p-10"
           >
             <!-- Success State -->
-            <div v-if="isSubmitted" class="py-6 text-center space-y-5">
+            <div v-if="isSubmitted" class="py-4 sm:py-6 text-center space-y-3 sm:space-y-5">
               <div
-                class="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto"
+                class="w-12 h-12 sm:w-16 sm:h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto"
               >
-                <CheckCircle2 class="w-9 h-9" />
+                <CheckCircle2 class="w-7 h-7 sm:w-9 sm:h-9" />
               </div>
-              <div class="space-y-2">
-                <h2 class="text-xl font-bold text-slate-900">
+              <div class="space-y-1.5 sm:space-y-2">
+                <h2 class="text-base sm:text-xl font-bold text-slate-900">
                   Terima Kasih, {{ form.firstName }}!
                 </h2>
-                <p class="text-sm text-slate-600 max-w-md mx-auto">
+                <p class="text-[11px] sm:text-sm text-slate-600 max-w-md mx-auto">
                   Data permintaan penawaran Anda telah kami terima. Klik tombol di bawah untuk langsung terhubung dengan tim WhatsApp Halo KENCANA.
                 </p>
               </div>
-              <div class="flex flex-col sm:flex-row gap-3 justify-center pt-2">
+              <div class="flex flex-col sm:flex-row gap-2 sm:gap-3 justify-center pt-1 sm:pt-2">
                 <a
                   :href="buildWhatsappUrl()"
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-lg transition-all"
+                  class="inline-flex items-center justify-center gap-1.5 sm:gap-2 px-4 py-2.5 sm:px-6 sm:py-3 rounded-lg sm:rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm shadow-lg transition-all"
                 >
                   <MessageCircle class="w-4 h-4" />
                   <span>Lanjut ke WhatsApp KENCANA</span>
@@ -540,7 +538,7 @@ const resetForm = () => {
                 <button
                   type="button"
                   @click="resetForm"
-                  class="inline-flex items-center justify-center px-5 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-sm transition-colors"
+                  class="inline-flex items-center justify-center px-4 py-2.5 sm:px-5 sm:py-3 rounded-lg sm:rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-xs sm:text-sm transition-colors"
                 >
                   Ubah Data
                 </button>
@@ -548,48 +546,30 @@ const resetForm = () => {
             </div>
 
             <!-- Form with On-Border Inset Labels -->
-            <form v-else @submit.prevent="handleSubmit" class="space-y-5">
-              <!-- Nama Awal & Nama Akhir -->
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div class="relative">
-                  <label
-                    for="firstName"
-                    class="absolute -top-2 left-3.5 bg-white px-1 text-[11px] font-medium text-slate-800 z-10"
-                  >
-                    Nama Awal <span class="text-red-600">*</span>
-                  </label>
-                  <input
-                    id="firstName"
-                    v-model="form.firstName"
-                    type="text"
-                    required
-                    placeholder="Your name"
-                    class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-white text-xs sm:text-[13px] text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-red-600 focus:border-red-600 transition-all"
-                  />
-                </div>
-                <div class="relative">
-                  <label
-                    for="lastName"
-                    class="absolute -top-2 left-3.5 bg-white px-1 text-[11px] font-medium text-slate-800 z-10"
-                  >
-                    Nama Akhir <span class="text-red-600">*</span>
-                  </label>
-                  <input
-                    id="lastName"
-                    v-model="form.lastName"
-                    type="text"
-                    required
-                    placeholder="Your last name"
-                    class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-white text-xs sm:text-[13px] text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-red-600 focus:border-red-600 transition-all"
-                  />
-                </div>
+            <form v-else @submit.prevent="handleSubmit" class="space-y-3 sm:space-y-5">
+              <!-- Nama -->
+              <div class="relative">
+                <label
+                  for="firstName"
+                  class="absolute -top-1.5 sm:-top-2 left-2 sm:left-3.5 bg-white px-0.5 sm:px-1 text-[7px] sm:text-[11px] font-medium text-slate-800 z-10"
+                >
+                  Nama <span class="text-red-600">*</span>
+                </label>
+                <input
+                  id="firstName"
+                  v-model="form.firstName"
+                  type="text"
+                  required
+                  placeholder="Your name"
+                  class="penawaran-input w-full px-2.5 py-1.5 sm:px-4 sm:py-3 rounded-lg sm:rounded-xl border border-slate-200 bg-white text-[8.5px] sm:text-xs md:text-[13px] leading-[1.35] text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-red-600 focus:border-red-600 transition-all"
+                />
               </div>
 
               <!-- Nomer Telepon -->
               <div class="relative">
                 <label
                   for="phone"
-                  class="absolute -top-2 left-3.5 bg-white px-1 text-[11px] font-medium text-slate-800 z-10"
+                  class="absolute -top-1.5 sm:-top-2 left-2 sm:left-3.5 bg-white px-0.5 sm:px-1 text-[7px] sm:text-[11px] font-medium text-slate-800 z-10"
                 >
                   Nomer Telepon <span class="text-red-600">*</span>
                 </label>
@@ -599,10 +579,10 @@ const resetForm = () => {
                   type="tel"
                   required
                   placeholder="+62845889459"
-                  class="w-full pl-4 pr-10 py-3 rounded-xl border border-slate-200 bg-white text-xs sm:text-[13px] text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-red-600 focus:border-red-600 transition-all"
+                  class="penawaran-input w-full pl-2.5 pr-6 py-1.5 sm:pl-4 sm:pr-10 sm:py-3 rounded-lg sm:rounded-xl border border-slate-200 bg-white text-[8.5px] sm:text-xs md:text-[13px] leading-[1.35] text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-red-600 focus:border-red-600 transition-all"
                 />
                 <Mail
-                  class="w-4 h-4 text-slate-500 absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
+                  class="w-3 h-3 sm:w-4 sm:h-4 text-slate-500 absolute right-2 sm:right-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
                 />
               </div>
 
@@ -610,7 +590,7 @@ const resetForm = () => {
               <div class="relative">
                 <label
                   for="email"
-                  class="absolute -top-2 left-3.5 bg-white px-1 text-[11px] font-medium text-slate-800 z-10"
+                  class="absolute -top-1.5 sm:-top-2 left-2 sm:left-3.5 bg-white px-0.5 sm:px-1 text-[7px] sm:text-[11px] font-medium text-slate-800 z-10"
                 >
                   E-mail <span class="text-red-600">*</span>
                 </label>
@@ -620,17 +600,17 @@ const resetForm = () => {
                   type="email"
                   required
                   placeholder="yourmail@gmail.com"
-                  class="w-full pl-4 pr-10 py-3 rounded-xl border border-slate-200 bg-white text-xs sm:text-[13px] text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-red-600 focus:border-red-600 transition-all"
+                  class="penawaran-input w-full pl-2.5 pr-6 py-1.5 sm:pl-4 sm:pr-10 sm:py-3 rounded-lg sm:rounded-xl border border-slate-200 bg-white text-[8.5px] sm:text-xs md:text-[13px] leading-[1.35] text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-red-600 focus:border-red-600 transition-all"
                 />
                 <Mail
-                  class="w-4 h-4 text-slate-500 absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
+                  class="w-3 h-3 sm:w-4 sm:h-4 text-slate-500 absolute right-2 sm:right-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
                 />
               </div>
 
               <!-- Kota (Searchable All Indonesia Cities) -->
               <div ref="cityDropdownRef" class="relative">
                 <label
-                  class="absolute -top-2 left-3.5 bg-white px-1 text-[11px] font-medium text-slate-800 z-10 pointer-events-none"
+                  class="absolute -top-1.5 sm:-top-2 left-2 sm:left-3.5 bg-white px-0.5 sm:px-1 text-[7px] sm:text-[11px] font-medium text-slate-800 z-10 pointer-events-none"
                 >
                   Kota
                 </label>
@@ -639,10 +619,10 @@ const resetForm = () => {
                   @click="toggleCityDropdown"
                   aria-haspopup="listbox"
                   :aria-expanded="isCityOpen"
-                  class="w-full flex items-center justify-between pl-3.5 pr-3.5 py-3 rounded-xl border border-slate-200 bg-white text-xs sm:text-[13px] text-left focus:outline-none focus:ring-2 focus:ring-red-600 focus:border-red-600 transition-all cursor-pointer"
+                  class="w-full flex items-center justify-between pl-2.5 pr-2 py-1.5 sm:pl-3.5 sm:pr-3.5 sm:py-3 rounded-lg sm:rounded-xl border border-slate-200 bg-white text-[8.5px] sm:text-xs md:text-[13px] leading-[1.35] text-left focus:outline-none focus:ring-2 focus:ring-red-600 focus:border-red-600 transition-all cursor-pointer"
                 >
-                  <span class="flex items-center gap-2 min-w-0">
-                    <MapPin class="w-4 h-4 text-slate-500 shrink-0" />
+                  <span class="flex items-center gap-1 sm:gap-2 min-w-0">
+                    <MapPin class="w-3 h-3 sm:w-4 sm:h-4 text-slate-500 shrink-0" />
                     <span
                       class="truncate"
                       :class="form.city ? 'text-slate-900 font-medium' : 'text-slate-400'"
@@ -651,7 +631,7 @@ const resetForm = () => {
                     </span>
                   </span>
                   <ChevronDown
-                    class="w-4 h-4 text-slate-500 shrink-0 transition-transform duration-200"
+                    class="w-3 h-3 sm:w-4 sm:h-4 text-slate-500 shrink-0 transition-transform duration-200"
                     :class="isCityOpen ? 'rotate-180' : ''"
                   />
                 </button>
@@ -659,7 +639,7 @@ const resetForm = () => {
                 <!-- Searchable Cities Panel -->
                 <div
                   v-if="isCityOpen"
-                  class="absolute left-0 right-0 top-full mt-1.5 z-50 bg-white rounded-xl border border-slate-200 shadow-2xl overflow-hidden"
+                  class="absolute right-0 w-[240px] sm:w-auto sm:left-0 top-full mt-1.5 z-50 bg-white rounded-xl border border-slate-200 shadow-2xl overflow-hidden"
                 >
                   <div class="p-2 border-b border-slate-100 bg-slate-50/70">
                     <div class="relative">
@@ -709,7 +689,7 @@ const resetForm = () => {
               <!-- Produk yang dibutuhkan (Category -> Expandable Products + Search) -->
               <div ref="productDropdownRef" class="relative">
                 <label
-                  class="absolute -top-2 left-3.5 bg-white px-1 text-[11px] font-medium text-slate-800 z-10 pointer-events-none"
+                  class="absolute -top-1.5 sm:-top-2 left-2 sm:left-3.5 bg-white px-0.5 sm:px-1 text-[7px] sm:text-[11px] font-medium text-slate-800 z-10 pointer-events-none whitespace-nowrap"
                 >
                   Produk yang dibutuhkan
                 </label>
@@ -718,16 +698,16 @@ const resetForm = () => {
                   @click="toggleProductDropdown"
                   aria-haspopup="listbox"
                   :aria-expanded="isProductOpen"
-                  class="w-full flex items-center justify-between px-4 py-3 rounded-xl border border-slate-200 bg-white text-xs sm:text-[13px] text-left focus:outline-none focus:ring-2 focus:ring-red-600 focus:border-red-600 transition-all cursor-pointer"
+                  class="w-full flex items-center justify-between px-2.5 py-1.5 sm:px-4 sm:py-3 rounded-lg sm:rounded-xl border border-slate-200 bg-white text-[8.5px] sm:text-xs md:text-[13px] leading-[1.35] text-left focus:outline-none focus:ring-2 focus:ring-red-600 focus:border-red-600 transition-all cursor-pointer"
                 >
                   <span
-                    class="truncate pr-2"
+                    class="truncate pr-1 sm:pr-2"
                     :class="form.product ? 'text-slate-900 font-medium' : 'text-slate-400'"
                   >
                     {{ form.product || 'Product' }}
                   </span>
                   <ChevronDown
-                    class="w-4 h-4 text-slate-500 shrink-0 transition-transform duration-200"
+                    class="w-3 h-3 sm:w-4 sm:h-4 text-slate-500 shrink-0 transition-transform duration-200"
                     :class="isProductOpen ? 'rotate-180' : ''"
                   />
                 </button>
@@ -735,7 +715,7 @@ const resetForm = () => {
                 <!-- Searchable Category -> Product Panel -->
                 <div
                   v-if="isProductOpen"
-                  class="absolute left-0 right-0 top-full mt-1.5 z-50 bg-white rounded-xl border border-slate-200 shadow-2xl overflow-hidden"
+                  class="absolute right-0 w-[250px] sm:w-auto sm:left-0 top-full mt-1.5 z-50 bg-white rounded-xl border border-slate-200 shadow-2xl overflow-hidden"
                 >
                   <div class="p-2 border-b border-slate-100 bg-slate-50/70">
                     <div class="relative">
@@ -827,14 +807,14 @@ const resetForm = () => {
               </div>
 
               <!-- Checkbox Kebijakan Privasi -->
-              <div class="flex items-start gap-3 pt-1">
+              <div class="flex items-start gap-1.5 sm:gap-3 pt-0.5 sm:pt-1">
                 <input
                   id="agreedPrivacy"
                   v-model="form.agreedPrivacy"
                   type="checkbox"
-                  class="mt-0.5 h-4 w-4 rounded border-slate-300 text-blue-600 focus:ring-blue-500 cursor-pointer shrink-0"
+                  class="mt-0.5 h-3 w-3 sm:h-4 sm:w-4 rounded border-slate-300 text-blue-600 focus:ring-blue-500 cursor-pointer shrink-0"
                 />
-                <label for="agreedPrivacy" class="text-[11px] sm:text-xs text-slate-700 leading-[1.45] cursor-pointer">
+                <label for="agreedPrivacy" class="text-[8px] sm:text-[11px] md:text-xs text-slate-700 leading-[1.35] sm:leading-[1.45] cursor-pointer">
                   Dengan ini saya menyetujui bahwa data diri yang saya berikan akan dikumpulkan dan diproses sesuai dengan
                   <button
                     type="button"
@@ -850,7 +830,7 @@ const resetForm = () => {
               <!-- Error Alert -->
               <div
                 v-if="formError"
-                class="p-2.5 rounded-lg bg-red-50 border border-red-200 text-red-700 text-xs font-medium"
+                class="p-1.5 sm:p-2.5 rounded-lg bg-red-50 border border-red-200 text-red-700 text-[9px] sm:text-xs font-medium"
               >
                 {{ formError }}
               </div>
@@ -859,7 +839,7 @@ const resetForm = () => {
               <button
                 type="submit"
                 :disabled="isSubmitting"
-                class="w-full py-3.5 px-6 rounded-xl bg-[#D92328] hover:bg-red-700 disabled:opacity-60 text-white font-semibold text-base shadow-sm transition-all cursor-pointer"
+                class="w-full py-2 px-3 sm:py-3.5 sm:px-6 rounded-lg sm:rounded-xl bg-[#D92328] hover:bg-red-700 disabled:opacity-60 text-white font-semibold text-[10px] sm:text-base shadow-sm transition-all cursor-pointer"
               >
                 {{ isSubmitting ? 'Memproses...' : 'Dapatkan Penawaran' }}
               </button>
@@ -869,31 +849,31 @@ const resetForm = () => {
       </div>
     </section>
 
-    <!-- 2x2 Product Category Cards (Matching Figma 705x550 & 320x195 Proportions) -->
-    <section class="max-w-[980px] w-full mx-auto px-4 sm:px-6 pb-10 sm:pb-16 lg:pb-20">
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
+    <!-- 2x2 Product Category Cards (2x2 Grid on Mobile, Tablet & Desktop) -->
+    <section class="max-w-[980px] w-full mx-auto px-2.5 sm:px-6 pb-8 sm:pb-16 lg:pb-20">
+      <div class="grid grid-cols-2 gap-2 sm:gap-6">
         <!-- Card 1: Rangka Atap (Kanal C & Reng Asimetris) -->
         <div
-          class="relative aspect-[705/550] rounded-[20px] sm:rounded-[22px] overflow-hidden shadow-md border border-slate-200/70 flex flex-col justify-end px-3 pb-3.5 sm:px-4 sm:pb-5 group"
+          class="relative aspect-[705/550] rounded-[12px] sm:rounded-[22px] overflow-hidden shadow-md border border-slate-200/70 flex flex-col justify-end px-1.5 pb-1.5 sm:px-4 sm:pb-5 group"
         >
           <img
             :src="imgBgRangkaAtap"
             alt="Rangka Atap Baja Ringan"
             class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
           />
-          <div class="relative z-10 grid grid-cols-2 gap-2 sm:gap-2.5">
+          <div class="relative z-10 grid grid-cols-2 gap-1 sm:gap-2.5">
             <div
               @click="selectProductAndScroll('Kanal C')"
-              class="aspect-[320/195] bg-white rounded-[12px] sm:rounded-[14px] px-2 pt-2 pb-1.5 sm:px-2.5 sm:pt-3 sm:pb-2.5 shadow-md hover:shadow-lg transition-all cursor-pointer flex flex-col items-center text-center justify-between overflow-hidden"
+              class="aspect-[320/195] bg-white rounded-[8px] sm:rounded-[14px] px-1 pt-1 pb-0.5 sm:px-2.5 sm:pt-3 sm:pb-2.5 shadow-md hover:shadow-lg transition-all cursor-pointer flex flex-col items-center text-center justify-between overflow-hidden"
             >
-              <span class="font-figtree text-[11px] min-[375px]:text-[12.5px] sm:text-[15px] font-normal text-slate-900 leading-tight whitespace-nowrap">Kanal C</span>
+              <span class="font-figtree text-[6.5px] min-[400px]:text-[7.5px] sm:text-[13px] md:text-[15px] font-normal text-slate-900 leading-tight whitespace-nowrap">Kanal C</span>
               <img :src="imgKanalC" alt="Kanal C" class="h-[60%] w-auto max-w-[82%] object-contain" />
             </div>
             <div
               @click="selectProductAndScroll('Reng Asimetris')"
-              class="aspect-[320/195] bg-white rounded-[12px] sm:rounded-[14px] px-2 pt-2 pb-1.5 sm:px-2.5 sm:pt-3 sm:pb-2.5 shadow-md hover:shadow-lg transition-all cursor-pointer flex flex-col items-center text-center justify-between overflow-hidden"
+              class="aspect-[320/195] bg-white rounded-[8px] sm:rounded-[14px] px-1 pt-1 pb-0.5 sm:px-2.5 sm:pt-3 sm:pb-2.5 shadow-md hover:shadow-lg transition-all cursor-pointer flex flex-col items-center text-center justify-between overflow-hidden"
             >
-              <span class="font-figtree text-[11px] min-[375px]:text-[12.5px] sm:text-[15px] font-normal text-slate-900 leading-tight whitespace-nowrap">Reng Asimetris</span>
+              <span class="font-figtree text-[6.5px] min-[400px]:text-[7.5px] sm:text-[13px] md:text-[15px] font-normal text-slate-900 leading-tight whitespace-nowrap">Reng Asimetris</span>
               <img :src="imgReng" alt="Reng Asimetris" class="h-[64%] w-[86%] object-contain" />
             </div>
           </div>
@@ -901,26 +881,26 @@ const resetForm = () => {
 
         <!-- Card 2: Plafon & Dekoratif (Ceiling 3D & Para-Para) -->
         <div
-          class="relative aspect-[705/550] rounded-[20px] sm:rounded-[22px] overflow-hidden shadow-md border border-slate-200/70 flex flex-col justify-end px-3 pb-3.5 sm:px-4 sm:pb-5 group"
+          class="relative aspect-[705/550] rounded-[12px] sm:rounded-[22px] overflow-hidden shadow-md border border-slate-200/70 flex flex-col justify-end px-1.5 pb-1.5 sm:px-4 sm:pb-5 group"
         >
           <img
             :src="imgBgCeiling"
             alt="Ceiling 3D dan Para-Para"
             class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
           />
-          <div class="relative z-10 grid grid-cols-2 gap-2 sm:gap-2.5">
+          <div class="relative z-10 grid grid-cols-2 gap-1 sm:gap-2.5">
             <div
               @click="selectProductAndScroll('Ceiling 3D')"
-              class="aspect-[320/195] bg-white rounded-[12px] sm:rounded-[14px] px-2 sm:px-3 shadow-md hover:shadow-lg transition-all cursor-pointer flex items-center justify-between gap-1.5 overflow-hidden relative"
+              class="aspect-[320/195] bg-white rounded-[8px] sm:rounded-[14px] px-1 sm:px-3 shadow-md hover:shadow-lg transition-all cursor-pointer flex items-center justify-between gap-0.5 sm:gap-1.5 overflow-hidden relative"
             >
               <img :src="imgCeiling3d" alt="Ceiling 3D" class="h-[92%] w-[46%] object-contain object-bottom self-end shrink-0" />
-              <span class="font-figtree text-[11px] min-[375px]:text-[12.5px] sm:text-[15px] font-normal text-slate-900 leading-tight text-left flex-1">Ceiling 3D</span>
+              <span class="font-figtree text-[6.5px] min-[400px]:text-[7.5px] sm:text-[13px] md:text-[15px] font-normal text-slate-900 leading-tight text-left flex-1">Ceiling 3D</span>
             </div>
             <div
               @click="selectProductAndScroll('Para-Para')"
-              class="aspect-[320/195] bg-white rounded-[12px] sm:rounded-[14px] shadow-md hover:shadow-lg transition-all cursor-pointer overflow-hidden relative"
+              class="aspect-[320/195] bg-white rounded-[8px] sm:rounded-[14px] shadow-md hover:shadow-lg transition-all cursor-pointer overflow-hidden relative"
             >
-              <span class="font-figtree text-[11px] min-[375px]:text-[12.5px] sm:text-[15px] font-normal text-slate-900 leading-tight absolute top-[18%] sm:top-[22%] right-[7%] sm:right-[8%] z-10">Para-Para</span>
+              <span class="font-figtree text-[6.5px] min-[400px]:text-[7.5px] sm:text-[13px] md:text-[15px] font-normal text-slate-900 leading-tight absolute top-[16%] sm:top-[22%] right-[6%] sm:right-[8%] z-10">Para-Para</span>
               <img
                 :src="imgParaPara"
                 alt="Para-Para"
@@ -932,7 +912,7 @@ const resetForm = () => {
 
         <!-- Card 3: Atap & Dinding (Ecosnap 450 & AirClad) -->
         <div
-          class="relative aspect-[705/550] rounded-[20px] sm:rounded-[22px] overflow-hidden shadow-md border border-slate-200/70 flex flex-col justify-end px-3 pb-3.5 sm:px-4 sm:pb-5 group"
+          class="relative aspect-[705/550] rounded-[12px] sm:rounded-[22px] overflow-hidden shadow-md border border-slate-200/70 flex flex-col justify-end px-1.5 pb-1.5 sm:px-4 sm:pb-5 group"
         >
           <img
             :src="imgBgAtap"
@@ -940,10 +920,10 @@ const resetForm = () => {
             class="absolute bottom-0 left-0 object-cover object-left-bottom group-hover:scale-105 transition-transform duration-500"
             style="width: 200%; height: 142%; max-width: none;"
           />
-          <div class="relative z-10 grid grid-cols-2 gap-2 sm:gap-2.5">
+          <div class="relative z-10 grid grid-cols-2 gap-1 sm:gap-2.5">
             <div
               @click="selectProductAndScroll('Ecosnap 450')"
-              class="aspect-[320/195] bg-white rounded-[12px] sm:rounded-[14px] px-2 sm:px-3 py-1.5 sm:py-2 shadow-md hover:shadow-lg transition-all cursor-pointer flex items-center justify-between gap-1 sm:gap-1.5 overflow-hidden"
+              class="aspect-[320/195] bg-white rounded-[8px] sm:rounded-[14px] px-1 sm:px-3 py-1 sm:py-2 shadow-md hover:shadow-lg transition-all cursor-pointer flex items-center justify-between gap-0.5 sm:gap-1.5 overflow-hidden"
             >
               <div class="w-[54%] h-full flex items-center justify-center shrink-0 overflow-hidden">
                 <img
@@ -952,15 +932,15 @@ const resetForm = () => {
                   class="w-[95%] max-w-none -rotate-[50deg] object-contain"
                 />
               </div>
-              <span class="font-figtree text-[11px] min-[375px]:text-[12.5px] sm:text-[15px] font-normal text-slate-900 leading-[1.3] text-left flex-1">
+              <span class="font-figtree text-[6.5px] min-[400px]:text-[7.5px] sm:text-[13px] md:text-[15px] font-normal text-slate-900 leading-[1.25] sm:leading-[1.3] text-left flex-1">
                 Ecosnap<br />450
               </span>
             </div>
             <div
               @click="selectProductAndScroll('AirClad')"
-              class="aspect-[320/195] bg-white rounded-[12px] sm:rounded-[14px] pt-2 sm:pt-3 shadow-md hover:shadow-lg transition-all cursor-pointer flex flex-col items-center text-center overflow-hidden relative"
+              class="aspect-[320/195] bg-white rounded-[8px] sm:rounded-[14px] pt-1 sm:pt-3 shadow-md hover:shadow-lg transition-all cursor-pointer flex flex-col items-center text-center overflow-hidden relative"
             >
-              <span class="font-figtree text-[11px] min-[375px]:text-[12.5px] sm:text-[15px] font-normal text-slate-900 leading-tight relative z-10">AirClad</span>
+              <span class="font-figtree text-[6.5px] min-[400px]:text-[7.5px] sm:text-[13px] md:text-[15px] font-normal text-slate-900 leading-tight relative z-10">AirClad</span>
               <img
                 :src="imgAirclad"
                 alt="AirClad"
@@ -972,26 +952,26 @@ const resetForm = () => {
 
         <!-- Card 4: Struktural Decking (Ecodeck NT 1000 & Ecodeck 1000) -->
         <div
-          class="relative aspect-[705/550] rounded-[20px] sm:rounded-[22px] overflow-hidden shadow-md border border-slate-200/70 flex flex-col justify-end px-3 pb-3.5 sm:px-4 sm:pb-5 group"
+          class="relative aspect-[705/550] rounded-[12px] sm:rounded-[22px] overflow-hidden shadow-md border border-slate-200/70 flex flex-col justify-end px-1.5 pb-1.5 sm:px-4 sm:pb-5 group"
         >
           <img
             :src="imgBgDecking"
             alt="Ecodeck NT 1000 dan Ecodeck 1000"
             class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
           />
-          <div class="relative z-10 grid grid-cols-2 gap-2 sm:gap-2.5">
+          <div class="relative z-10 grid grid-cols-2 gap-1 sm:gap-2.5">
             <div
               @click="selectProductAndScroll('Ecodeck NT 1000')"
-              class="aspect-[320/195] bg-white rounded-[12px] sm:rounded-[14px] px-1.5 pt-2 pb-1.5 sm:px-2 sm:pt-3 sm:pb-2.5 shadow-md hover:shadow-lg transition-all cursor-pointer flex flex-col items-center text-center justify-between overflow-hidden"
+              class="aspect-[320/195] bg-white rounded-[8px] sm:rounded-[14px] px-0.5 pt-1 pb-0.5 sm:px-2 sm:pt-3 sm:pb-2.5 shadow-md hover:shadow-lg transition-all cursor-pointer flex flex-col items-center text-center justify-between overflow-hidden"
             >
-              <span class="font-figtree text-[11px] min-[375px]:text-[12.5px] sm:text-[15px] font-normal text-slate-900 leading-tight relative z-10 whitespace-nowrap">Ecodeck NT 1000</span>
+              <span class="font-figtree text-[6.5px] min-[400px]:text-[7.5px] sm:text-[13px] md:text-[15px] font-normal text-slate-900 leading-tight relative z-10 whitespace-nowrap">Ecodeck NT 1000</span>
               <img :src="imgEcodeckNt" alt="Ecodeck NT 1000" class="w-[84%] max-h-[62%] object-contain" />
             </div>
             <div
               @click="selectProductAndScroll('Ecodeck 1000')"
-              class="aspect-[320/195] bg-white rounded-[12px] sm:rounded-[14px] px-1.5 pt-2 pb-1.5 sm:px-2 sm:pt-3 sm:pb-2.5 shadow-md hover:shadow-lg transition-all cursor-pointer flex flex-col items-center text-center justify-between overflow-hidden"
+              class="aspect-[320/195] bg-white rounded-[8px] sm:rounded-[14px] px-0.5 pt-1 pb-0.5 sm:px-2 sm:pt-3 sm:pb-2.5 shadow-md hover:shadow-lg transition-all cursor-pointer flex flex-col items-center text-center justify-between overflow-hidden"
             >
-              <span class="font-figtree text-[11px] min-[375px]:text-[12.5px] sm:text-[15px] font-normal text-slate-900 leading-tight relative z-10 whitespace-nowrap">Ecodeck 1000</span>
+              <span class="font-figtree text-[6.5px] min-[400px]:text-[7.5px] sm:text-[13px] md:text-[15px] font-normal text-slate-900 leading-tight relative z-10 whitespace-nowrap">Ecodeck 1000</span>
               <img :src="imgEcodeck1000" alt="Ecodeck 1000" class="w-[92%] max-h-[58%] object-contain" />
             </div>
           </div>
@@ -999,30 +979,30 @@ const resetForm = () => {
       </div>
     </section>
 
-    <!-- 3 Red Pillars: Tebal PASTI, Berat PASTI, Sertifikasi SNI & TKDN -->
-    <section class="w-full pt-4 sm:pt-8 pb-3">
-      <div class="grid grid-cols-1 md:grid-cols-[1fr_1.18fr_1fr] gap-4 sm:gap-6 md:gap-3 lg:gap-3.5 px-4 md:px-0">
+    <!-- 3 Red Pillars: Always 1 Row Edge-to-Edge on Mobile, Tablet & Desktop -->
+    <section class="w-full pt-3 sm:pt-6 md:pt-8 pb-1.5 sm:pb-2.5 md:pb-3">
+      <div class="grid grid-cols-[1fr_1.18fr_1fr] gap-1 sm:gap-2 md:gap-3 lg:gap-3.5 px-0">
         <!-- Card 1: Tebal PASTI -->
         <div
-          class="relative rounded-[20px] sm:rounded-[22px] md:rounded-l-none md:rounded-r-[22px] bg-[#EC0000] text-white overflow-hidden h-60 min-[390px]:h-64 sm:h-72 lg:h-[310px]"
+          class="relative rounded-l-none rounded-r-[10px] sm:rounded-r-[16px] md:rounded-r-[22px] bg-[#EC0000] text-white overflow-hidden h-[24vw] min-h-[84px] sm:h-[160px] md:h-[220px] lg:h-[280px] xl:h-[310px]"
         >
           <!-- Real Micrometer & Kanal C Photo + Anchored Callout onto 0.720 LCD -->
-          <div class="absolute bottom-[2%] left-0 h-[50%] min-[390px]:h-[58%] sm:h-[60%] md:h-[42%] lg:h-[50%] xl:h-[62%] 2xl:h-[66%] aspect-[5358/3135]">
+          <div class="absolute bottom-[2%] left-0 h-[58%] md:h-[48%] lg:h-[50%] xl:h-[62%] aspect-[5358/3135]">
             <img
               :src="imgTebalPhoto"
               alt="Tebal PASTI Pengukuran Mikrometer Kanal C Kencana"
               class="w-full h-full object-contain pointer-events-none"
             />
-            <div class="absolute left-[64.5%] -top-[46%] min-[390px]:-top-[30%] sm:-top-[26%] md:-top-[76%] lg:-top-[50%] xl:-top-[30%] 2xl:-top-[24%] bottom-[37%] z-20 pointer-events-none">
+            <div class="absolute left-[64.5%] -top-[28%] md:-top-[50%] lg:-top-[46%] xl:-top-[30%] bottom-[37%] z-20 pointer-events-none">
               <span class="absolute left-0 top-0 bottom-0 w-px bg-white"></span>
               <div class="absolute left-0 top-0 -translate-y-1/2 flex items-center">
-                <span class="w-4 min-[390px]:w-6 sm:w-8 md:w-4 lg:w-6 xl:w-10 2xl:w-14 h-px bg-white"></span>
-                <span class="w-2 h-2 rounded-full bg-white shrink-0"></span>
-                <div class="ml-1.5 min-[390px]:ml-2 xl:ml-3 flex items-center gap-1.5 min-[390px]:gap-2 xl:gap-3">
-                  <img :src="imgTebalIcon" alt="" class="w-9 h-9 min-[390px]:w-10 min-[390px]:h-10 md:w-9 md:h-9 lg:w-12 lg:h-12 xl:w-[52px] xl:h-[52px] 2xl:w-14 2xl:h-14 object-contain shrink-0" />
-                  <div class="font-figtree leading-[1.15] text-left whitespace-nowrap">
-                    <p class="text-[12px] min-[390px]:text-[14px] lg:text-[17px] xl:text-[19px] font-normal">Tebal</p>
-                    <p class="text-[13px] min-[390px]:text-[15px] lg:text-[19px] xl:text-[21px] font-bold tracking-wide">PASTI</p>
+                <span class="w-2.5 sm:w-5 md:w-4 lg:w-6 xl:w-8 2xl:w-12 h-px bg-white"></span>
+                <span class="w-1 h-1 sm:w-1.5 sm:h-1.5 md:w-2 md:h-2 rounded-full bg-white shrink-0"></span>
+                <div class="ml-0.5 sm:ml-1.5 md:ml-2 xl:ml-3 flex items-center gap-1 sm:gap-1.5 md:gap-2 xl:gap-3">
+                  <img :src="imgTebalIcon" alt="" class="w-4 h-4 sm:w-7 sm:h-7 md:w-9 md:h-9 lg:w-12 lg:h-12 xl:w-14 xl:h-14 object-contain shrink-0" />
+                  <div class="font-figtree leading-[1.1] text-left whitespace-nowrap">
+                    <span class="block text-[6px] sm:text-[10px] md:text-[13px] lg:text-[17px] xl:text-[19px] font-normal">Tebal</span>
+                    <span class="block text-[6.5px] sm:text-[11px] md:text-[14px] lg:text-[19px] xl:text-[21px] font-bold tracking-wide">PASTI</span>
                   </div>
                 </div>
               </div>
@@ -1032,7 +1012,7 @@ const resetForm = () => {
 
         <!-- Card 2: Berat PASTI -->
         <div
-          class="relative rounded-[20px] sm:rounded-[22px] bg-[#EC0000] text-white overflow-visible h-60 min-[390px]:h-64 sm:h-72 lg:h-[310px]"
+          class="relative rounded-[10px] sm:rounded-[16px] md:rounded-[22px] bg-[#EC0000] text-white overflow-hidden h-[24vw] min-h-[84px] sm:h-[160px] md:h-[220px] lg:h-[280px] xl:h-[310px]"
         >
           <!-- Real Crane Scale & Kanal C Photo + Anchored Callout onto red 9 -->
           <div class="absolute bottom-[1.5%] left-[3%] sm:left-[5%] h-[96%] aspect-[2405/3321]">
@@ -1044,13 +1024,13 @@ const resetForm = () => {
             <div class="absolute left-[46.4%] top-[24.6%] h-[11.5%] z-20 pointer-events-none">
               <span class="absolute left-0 top-0 bottom-0 w-px bg-white"></span>
               <div class="absolute left-0 bottom-0 translate-y-1/2 flex items-center">
-                <span class="w-10 min-[390px]:w-14 md:w-12 lg:w-28 h-px bg-white"></span>
-                <span class="w-2 h-2 rounded-full bg-white shrink-0"></span>
-                <div class="ml-1.5 min-[390px]:ml-2 lg:ml-3 flex items-center gap-1.5 min-[390px]:gap-2 lg:gap-3">
-                  <img :src="imgBeratIcon" alt="" class="w-9 h-9 min-[390px]:w-10 min-[390px]:h-10 lg:w-14 lg:h-14 object-contain shrink-0" />
-                  <div class="font-figtree leading-[1.15] text-left whitespace-nowrap">
-                    <p class="text-[12px] min-[390px]:text-[14px] lg:text-[19px] font-normal">Berat</p>
-                    <p class="text-[13px] min-[390px]:text-[15px] lg:text-[21px] font-bold tracking-wide">PASTI</p>
+                <span class="w-5 sm:w-9 md:w-12 lg:w-20 xl:w-28 h-px bg-white"></span>
+                <span class="w-1 h-1 sm:w-1.5 sm:h-1.5 md:w-2 md:h-2 rounded-full bg-white shrink-0"></span>
+                <div class="ml-0.5 sm:ml-1.5 md:ml-2 lg:ml-3 flex items-center gap-1 sm:gap-1.5 md:gap-2 lg:gap-3">
+                  <img :src="imgBeratIcon" alt="" class="w-4 h-4 sm:w-7 sm:h-7 md:w-9 md:h-9 lg:w-12 lg:h-12 xl:w-14 xl:h-14 object-contain shrink-0" />
+                  <div class="font-figtree leading-[1.1] text-left whitespace-nowrap">
+                    <span class="block text-[6px] sm:text-[10px] md:text-[13px] lg:text-[17px] xl:text-[19px] font-normal">Berat</span>
+                    <span class="block text-[6.5px] sm:text-[11px] md:text-[14px] lg:text-[19px] xl:text-[21px] font-bold tracking-wide">PASTI</span>
                   </div>
                 </div>
               </div>
@@ -1060,10 +1040,10 @@ const resetForm = () => {
 
         <!-- Card 3: Sertifikasi SNI & TKDN -->
         <div
-          class="relative rounded-[20px] sm:rounded-[22px] md:rounded-l-[22px] md:rounded-r-none bg-[#EC0000] text-white overflow-hidden h-60 min-[390px]:h-64 sm:h-72 lg:h-[310px]"
+          class="relative rounded-l-[10px] sm:rounded-l-[16px] md:rounded-l-[22px] rounded-r-none bg-[#EC0000] text-white overflow-hidden h-[24vw] min-h-[84px] sm:h-[160px] md:h-[220px] lg:h-[280px] xl:h-[310px]"
         >
           <!-- Real Magnifying Glass & Printed Kanal C Photo + Anchored Callout onto SNI print -->
-          <div class="absolute bottom-[1.5%] left-[2%] sm:left-[4%] h-[82%] aspect-[3002/1905]">
+          <div class="absolute bottom-[1.5%] left-[2%] sm:left-[4%] h-[78%] sm:h-[80%] md:h-[82%] aspect-[3002/1905]">
             <img
               :src="imgSniPhoto"
               alt="Sertifikasi SNI dan TKDN Kanal C Kencana"
@@ -1071,13 +1051,13 @@ const resetForm = () => {
             />
             <div class="absolute left-[31.2%] top-[10%] bottom-[74%] z-20 pointer-events-none">
               <span class="absolute left-0 top-0 bottom-0 w-px bg-white"></span>
-              <span class="absolute left-0 top-0 -translate-x-1/2 -translate-y-1/2 w-2 h-2 rounded-full bg-white"></span>
-              <div class="absolute left-0 top-0 -translate-x-1/2 -translate-y-full pb-1.5">
+              <span class="absolute left-0 top-0 -translate-x-1/2 -translate-y-1/2 w-1 h-1 sm:w-1.5 sm:h-1.5 md:w-2 md:h-2 rounded-full bg-white"></span>
+              <div class="absolute left-0 top-0 -translate-x-1/2 -translate-y-full pb-0.5 sm:pb-1 md:pb-1.5">
                 <div class="relative flex items-center">
-                  <img :src="imgSniIcon" alt="" class="w-9 h-9 min-[390px]:w-10 min-[390px]:h-10 lg:w-14 lg:h-14 object-contain shrink-0" />
-                  <div class="absolute left-full ml-1.5 min-[390px]:ml-2 lg:ml-3 font-figtree leading-[1.15] text-left whitespace-nowrap">
-                    <p class="text-[12px] min-[390px]:text-[14px] lg:text-[19px] font-normal">Sertifikasi</p>
-                    <p class="text-[13px] min-[390px]:text-[15px] lg:text-[21px] font-bold tracking-wide">SNI &amp; TKDN</p>
+                  <img :src="imgSniIcon" alt="" class="w-4 h-4 sm:w-7 sm:h-7 md:w-9 md:h-9 lg:w-12 lg:h-12 xl:w-14 xl:h-14 object-contain shrink-0" />
+                  <div class="absolute left-full ml-1 sm:ml-1.5 md:ml-2 lg:ml-3 font-figtree leading-[1.1] text-left whitespace-nowrap">
+                    <span class="block text-[6px] sm:text-[10px] md:text-[13px] lg:text-[17px] xl:text-[19px] font-normal">Sertifikasi</span>
+                    <span class="block text-[6.5px] sm:text-[11px] md:text-[14px] lg:text-[19px] xl:text-[21px] font-bold tracking-wide">SNI &amp; TKDN</span>
                   </div>
                 </div>
               </div>
@@ -1088,31 +1068,31 @@ const resetForm = () => {
     </section>
 
     <!-- Full-Width Red #tidakTIPUTIPU Banner -->
-    <section class="bg-[#EC0000] text-white py-8 sm:py-12 md:py-14 text-center">
+    <section class="bg-[#EC0000] text-white py-5 sm:py-9 md:py-12 lg:py-14 text-center">
       <div class="max-w-5xl mx-auto px-4 flex justify-center">
         <img
           :src="imgLogoTidakTipuTipu"
           alt="#tidakTIPUTIPU"
-          class="w-[240px] sm:w-[380px] md:w-[460px] h-auto object-contain"
+          class="w-[150px] sm:w-[280px] md:w-[400px] lg:w-[460px] h-auto object-contain"
         />
       </div>
     </section>
 
     <!-- Black Bottom Contact Bar -->
-    <footer class="bg-black text-white py-5 sm:py-6 mt-auto font-figtree">
+    <footer class="bg-black text-white py-3 sm:py-5 md:py-6 mt-auto font-figtree">
       <div
-        class="max-w-4xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row flex-wrap items-center justify-center gap-3.5 sm:gap-10 md:gap-14 text-[13px] sm:text-[15px] font-normal"
+        class="max-w-4xl mx-auto px-2 sm:px-6 flex flex-row flex-nowrap items-center justify-center gap-3 sm:gap-8 md:gap-14 text-[8.5px] min-[400px]:text-[9.5px] sm:text-[13px] md:text-[15px] font-normal whitespace-nowrap"
       >
-        <div class="inline-flex items-center gap-2.5 text-white">
-          <div class="inline-flex items-center gap-1.5">
+        <div class="inline-flex items-center gap-1 sm:gap-2.5 text-white">
+          <div class="inline-flex items-center gap-0.5 sm:gap-1.5">
             <a
               href="https://www.tiktok.com/@kencana.bajaringan"
               target="_blank"
               rel="noopener noreferrer"
               aria-label="TikTok Kencana Baja Ringan"
-              class="w-6 h-6 rounded-full bg-white text-black flex items-center justify-center hover:scale-105 transition-transform"
+              class="w-3.5 h-3.5 sm:w-5 sm:h-5 md:w-6 md:h-6 rounded-full bg-white text-black flex items-center justify-center hover:scale-105 transition-transform"
             >
-              <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+              <svg class="w-2 h-2 sm:w-3 sm:h-3 md:w-3.5 md:h-3.5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1v-3.5a6.37 6.37 0 0 0-.79-.05A6.34 6.34 0 0 0 3.15 15.2a6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.34-6.34V8.73a8.19 8.19 0 0 0 4.76 1.52v-3.4a4.85 4.85 0 0 1-1-.16z" />
               </svg>
             </a>
@@ -1121,9 +1101,9 @@ const resetForm = () => {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Instagram Kencana Baja Ringan"
-              class="w-6 h-6 rounded-full bg-white text-black flex items-center justify-center hover:scale-105 transition-transform"
+              class="w-3.5 h-3.5 sm:w-5 sm:h-5 md:w-6 md:h-6 rounded-full bg-white text-black flex items-center justify-center hover:scale-105 transition-transform"
             >
-              <Instagram class="w-3.5 h-3.5 stroke-[2.2]" />
+              <Instagram class="w-2 h-2 sm:w-3 sm:h-3 md:w-3.5 md:h-3.5 stroke-[2.2]" />
             </a>
           </div>
           <a
@@ -1138,15 +1118,15 @@ const resetForm = () => {
 
         <NuxtLink
           to="/"
-          class="inline-flex items-center gap-2.5 text-white hover:text-slate-200 transition-colors"
+          class="inline-flex items-center gap-1 sm:gap-2.5 text-white hover:text-slate-200 transition-colors"
         >
-          <Globe class="w-6 h-6 text-white stroke-[1.75] shrink-0" />
+          <Globe class="w-3.5 h-3.5 sm:w-5 sm:h-5 md:w-6 md:h-6 text-white stroke-[1.75] shrink-0" />
           <span>kencanaindonesia.co.id</span>
         </NuxtLink>
 
-        <span class="inline-flex items-center gap-2.5 text-white">
-          <span class="w-6 h-6 rounded-full bg-white text-black flex items-center justify-center shrink-0">
-            <MapPin class="w-3.5 h-3.5 stroke-[2.4]" />
+        <span class="inline-flex items-center gap-1 sm:gap-2.5 text-white">
+          <span class="w-3.5 h-3.5 sm:w-5 sm:h-5 md:w-6 md:h-6 rounded-full bg-white text-black flex items-center justify-center shrink-0">
+            <MapPin class="w-2 h-2 sm:w-3 sm:h-3 md:w-3.5 md:h-3.5 stroke-[2.4]" />
           </span>
           <span>Jl. Bubutan No. 127</span>
         </span>
@@ -1233,3 +1213,13 @@ const resetForm = () => {
     </Teleport>
   </div>
 </template>
+
+<style scoped>
+@media screen and (max-width: 640px) {
+  #form-penawaran .penawaran-input,
+  #form-penawaran .penawaran-input::placeholder {
+    font-size: 8.5px !important;
+    line-height: 1.35 !important;
+  }
+}
+</style>
