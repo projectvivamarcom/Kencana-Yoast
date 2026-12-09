@@ -1,0 +1,883 @@
+<template>
+  <div class="p-4 md:p-6 space-y-5 bg-slate-50 min-h-screen">
+    <!-- Header -->
+    <div class="flex flex-wrap items-center justify-between gap-3">
+      <div>
+        <h1 class="text-xl md:text-2xl font-bold text-slate-800 flex items-center gap-2">
+          <component :is="pageIcon" class="w-6 h-6 text-blue-700" />
+          {{ pageTitle }}
+        </h1>
+        <p class="text-xs text-slate-500 mt-0.5">{{ pageSubtitle }}</p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <button
+          @click="loadData"
+          :disabled="loading"
+          class="px-3 py-1.5 text-xs font-medium rounded-lg border border-slate-300 bg-white text-slate-700 hover:bg-slate-100 flex items-center gap-1.5 disabled:opacity-50"
+        >
+          <Loader2 v-if="loading" class="w-3.5 h-3.5 animate-spin text-blue-600" />
+          <RefreshCw v-else class="w-3.5 h-3.5" />
+          {{ loading ? 'Memuat...' : 'Muat Ulang' }}
+        </button>
+        <a
+          v-if="crmPath !== '/import'"
+          :href="exportUrl"
+          target="_blank"
+          class="px-3 py-1.5 text-xs font-medium rounded-lg bg-blue-700 text-white hover:bg-blue-800 flex items-center gap-1.5"
+        >
+          <Download class="w-3.5 h-3.5" />
+          Ekspor Excel
+        </a>
+      </div>
+    </div>
+
+    <!-- Navigation Tabs -->
+    <div class="bg-white rounded-xl p-1.5 shadow-sm border border-slate-100 flex flex-wrap gap-1">
+      <button
+        v-for="tab in TABS"
+        :key="tab.path"
+        @click="activeTab = tab.path"
+        :class="[
+          'px-3.5 py-2 rounded-lg text-xs font-medium flex items-center gap-1.5 transition-colors',
+          activeTab === tab.path
+            ? 'bg-blue-700 text-white shadow-sm'
+            : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900',
+        ]"
+      >
+        <component :is="tab.icon" class="w-3.5 h-3.5" />
+        {{ tab.label }}
+      </button>
+    </div>
+
+    <!-- Error Banner -->
+    <div v-if="errorMsg" class="bg-red-50 border border-red-200 text-red-700 rounded-xl p-3 text-xs">
+      {{ errorMsg }}
+    </div>
+
+    <!-- Loading Skeleton -->
+    <div
+      v-if="loading && !hasCurrentData"
+      class="bg-white rounded-xl p-8 shadow-sm border border-slate-100 text-center text-xs text-slate-400"
+    >
+      Memuat data CRM...
+    </div>
+
+    <!-- 1. ANTREAN TELEMARKETING -->
+    <template v-else-if="crmPath === '/' && queueData">
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+        <div class="bg-white rounded-xl p-3.5 shadow-sm border border-slate-100 border-l-4 border-l-slate-600">
+          <div class="text-[11px] font-semibold uppercase tracking-wide text-slate-500">Call Hari Ini</div>
+          <div class="text-xl font-bold text-slate-900 mt-1">
+            {{ queueData.summary.callsToday }}
+            <span class="text-xs font-normal text-slate-400">/ {{ queueData.summary.dailyCallTarget }}</span>
+          </div>
+        </div>
+        <div class="bg-white rounded-xl p-3.5 shadow-sm border border-slate-100 border-l-4 border-l-green-600">
+          <div class="text-[11px] font-semibold uppercase tracking-wide text-slate-500">Order Hari Ini</div>
+          <div class="text-xl font-bold text-green-700 mt-1">{{ queueData.summary.ordersToday }}</div>
+        </div>
+        <div class="bg-white rounded-xl p-3.5 shadow-sm border border-slate-100 border-l-4 border-l-red-500">
+          <div class="text-[11px] font-semibold uppercase tracking-wide text-slate-500">Terlambat</div>
+          <div class="text-xl font-bold text-red-700 mt-1">{{ queueData.terlambat.length }}</div>
+        </div>
+        <div class="bg-white rounded-xl p-3.5 shadow-sm border border-slate-100 border-l-4 border-l-blue-600">
+          <div class="text-[11px] font-semibold uppercase tracking-wide text-slate-500">Hari Ini &amp; Terjadwal</div>
+          <div class="text-xl font-bold text-blue-700 mt-1">
+            {{ queueData.hariIni.length + queueData.terjadwal.length }}
+          </div>
+        </div>
+      </div>
+
+      <div
+        v-for="group in [
+          { title: 'Terlambat', items: queueData.terlambat, badge: 'bg-red-100 text-red-700' },
+          { title: 'Hari Ini', items: queueData.hariIni, badge: 'bg-amber-100 text-amber-700' },
+          { title: 'Terjadwal', items: queueData.terjadwal, badge: 'bg-blue-100 text-blue-700' },
+        ]"
+        :key="group.title"
+        class="bg-white rounded-xl p-4 md:p-5 shadow-sm border border-slate-100 space-y-3"
+      >
+        <div class="flex items-center justify-between">
+          <h2 class="text-sm font-bold text-slate-800">{{ group.title }}</h2>
+          <span :class="['px-2.5 py-0.5 rounded-full text-[11px] font-semibold', group.badge]">
+            {{ group.items.length }} Lead
+          </span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs text-left border-collapse min-w-[760px]">
+            <thead>
+              <tr class="bg-slate-50 text-slate-600 border-b border-slate-200">
+                <th class="p-2.5">Kode</th>
+                <th class="p-2.5">Nama</th>
+                <th class="p-2.5">No. HP</th>
+                <th class="p-2.5">Source</th>
+                <th class="p-2.5">Status</th>
+                <th class="p-2.5">Order</th>
+                <th class="p-2.5 text-right">Aksi</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr v-if="group.items.length === 0">
+                <td colspan="7" class="text-center py-6 text-slate-400">Tidak ada lead pada kelompok ini.</td>
+              </tr>
+              <tr v-for="l in group.items" :key="l.id" class="border-b border-slate-100 hover:bg-slate-50">
+                <td class="p-2.5 font-mono text-[11px] text-slate-500">{{ l.leadCode }}</td>
+                <td class="p-2.5 font-semibold text-slate-800">{{ l.name }}</td>
+                <td class="p-2.5 text-slate-700">{{ l.phoneNormalized || '-' }}</td>
+                <td class="p-2.5 text-slate-600">{{ l.source?.name || '-' }}</td>
+                <td class="p-2.5">
+                  <select
+                    :value="l.isFinished ? 'Selesai' : l.status"
+                    @change="updateLeadStatus(l, ($event.target as HTMLSelectElement).value)"
+                    :disabled="updatingLeadId === l.id"
+                    :class="['px-2 py-1 rounded-lg text-[11px] font-semibold border border-transparent cursor-pointer focus:outline-none focus:ring-2 focus:ring-blue-500 disabled:opacity-50', statusBadge(l.status, l.isFinished)]"
+                  >
+                    <option v-for="opt in STATUS_OPTIONS" :key="opt" :value="opt" class="bg-white text-slate-800">
+                      {{ opt }}
+                    </option>
+                  </select>
+                </td>
+                <td class="p-2.5 font-medium text-slate-700">{{ l.orderCount }}x</td>
+                <td class="p-2.5 text-right">
+                  <div class="inline-flex items-center gap-1.5">
+                    <button
+                      @click="openCallModal(l)"
+                      class="px-2.5 py-1 rounded-md bg-blue-50 text-blue-700 hover:bg-blue-100 font-medium"
+                    >
+                      Call
+                    </button>
+                    <button
+                      @click="openOrderModal(l)"
+                      class="px-2.5 py-1 rounded-md bg-green-50 text-green-700 hover:bg-green-100 font-medium"
+                    >
+                      Order
+                    </button>
+                    <button
+                      @click="openDetailModal(l)"
+                      class="px-2.5 py-1 rounded-md bg-slate-100 text-slate-700 hover:bg-slate-200 font-medium"
+                    >
+                      Detail
+                    </button>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </template>
+
+    <!-- 2. DAFTAR LEAD CRM -->
+    <template v-else-if="crmPath === '/leads' && leadsData">
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+        <div class="bg-white rounded-xl p-3.5 shadow-sm border border-slate-100 border-l-4 border-l-slate-600">
+          <div class="text-[11px] font-semibold uppercase tracking-wide text-slate-500">Total Lead</div>
+          <div class="text-xl font-bold text-slate-900 mt-1">{{ leadsData.leads.length }}</div>
+        </div>
+        <div class="bg-white rounded-xl p-3.5 shadow-sm border border-slate-100 border-l-4 border-l-amber-500">
+          <div class="text-[11px] font-semibold uppercase tracking-wide text-slate-500">Follow Up</div>
+          <div class="text-xl font-bold text-amber-700 mt-1">
+            {{ leadsData.leads.filter((l: any) => l.status === 'Follow Up' && !l.isFinished).length }}
+          </div>
+        </div>
+        <div class="bg-white rounded-xl p-3.5 shadow-sm border border-slate-100 border-l-4 border-l-green-600">
+          <div class="text-[11px] font-semibold uppercase tracking-wide text-slate-500">Order / Selesai</div>
+          <div class="text-xl font-bold text-green-700 mt-1">
+            {{ leadsData.leads.filter((l: any) => l.orderCount > 0 || l.isFinished).length }}
+          </div>
+        </div>
+        <div class="bg-white rounded-xl p-3.5 shadow-sm border border-slate-100 border-l-4 border-l-blue-600">
+          <div class="text-[11px] font-semibold uppercase tracking-wide text-slate-500">Total Order</div>
+          <div class="text-xl font-bold text-blue-700 mt-1">
+            {{ leadsData.leads.reduce((s: number, l: any) => s + (l.orderCount || 0), 0) }}
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-xl p-4 md:p-5 shadow-sm border border-slate-100 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="text-xs text-slate-500">
+            Menampilkan <span class="font-semibold text-slate-700">{{ filteredLeads.length }}</span> dari
+            <span class="font-semibold text-slate-700">{{ leadsData.leads.length }}</span> lead
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <input
+              v-model="leadSearch"
+              type="search"
+              placeholder="Cari kode / nama / HP / lokasi..."
+              class="px-3 py-1.5 text-xs border border-slate-300 rounded-lg min-w-[240px]"
+            />
+            <select v-model="leadStatusFilter" class="px-2.5 py-1.5 text-xs border border-slate-300 rounded-lg">
+              <option value="ALL">Semua Status</option>
+              <option v-for="opt in STATUS_OPTIONS" :key="opt" :value="opt">{{ opt }}</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs text-left border-collapse min-w-[960px]">
+            <thead>
+              <tr class="bg-slate-50 text-slate-600 border-b border-slate-200">
+                <th class="p-2.5">Kode</th>
+                <th class="p-2.5">Nama</th>
+                <th class="p-2.5">No. HP</th>
+                <th class="p-2.5">Lokasi</th>
+                <th class="p-2.5">Source</th>
+                <th class="p-2.5">PIC</th>
+                <th class="p-2.5">Status</th>
+                <th class="p-2.5">Order</th>
+                <th class="p-2.5 text-right">Aksi</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr v-if="!filteredLeads.length">
+                <td colspan="9" class="text-center py-8 text-slate-400">Tidak ada data lead yang cocok.</td>
+              </tr>
+              <tr v-for="l in filteredLeads" :key="l.id" class="border-b border-slate-100 hover:bg-slate-50">
+                <td class="p-2.5 font-mono text-[11px] text-slate-500">{{ l.leadCode }}</td>
+                <td class="p-2.5 font-semibold text-slate-800">{{ l.name }}</td>
+                <td class="p-2.5 text-slate-700">{{ l.phoneNormalized || 'Perlu dilengkapi' }}</td>
+                <td class="p-2.5 text-slate-600">{{ l.location || '-' }}</td>
+                <td class="p-2.5 text-slate-600">{{ l.source?.name || '-' }}</td>
+                <td class="p-2.5 text-slate-700">{{ l.pic?.name || '-' }}</td>
+                <td class="p-2.5">
+                  <select
+                    :value="l.isFinished ? 'Selesai' : l.status"
+                    @change="updateLeadStatus(l, ($event.target as HTMLSelectElement).value)"
+                    :disabled="updatingLeadId === l.id"
+                    :class="['px-2 py-1 rounded-lg text-[11px] font-semibold border border-transparent cursor-pointer focus:outline-none focus:ring-2 focus:ring-blue-500 disabled:opacity-50', statusBadge(l.status, l.isFinished)]"
+                  >
+                    <option v-for="opt in STATUS_OPTIONS" :key="opt" :value="opt" class="bg-white text-slate-800">
+                      {{ opt }}
+                    </option>
+                  </select>
+                </td>
+                <td class="p-2.5 font-medium text-slate-700">{{ l.orderCount }}x</td>
+                <td class="p-2.5 text-right">
+                  <div class="inline-flex items-center gap-1.5">
+                    <button
+                      @click="openCallModal(l)"
+                      class="px-2.5 py-1 rounded-md bg-blue-50 text-blue-700 hover:bg-blue-100 font-medium"
+                    >
+                      Call
+                    </button>
+                    <button
+                      @click="openOrderModal(l)"
+                      class="px-2.5 py-1 rounded-md bg-green-50 text-green-700 hover:bg-green-100 font-medium"
+                    >
+                      Order
+                    </button>
+                    <button
+                      @click="openDetailModal(l)"
+                      class="px-2.5 py-1 rounded-md bg-slate-100 text-slate-700 hover:bg-slate-200 font-medium"
+                    >
+                      Detail
+                    </button>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </template>
+
+    <!-- 3. DASHBOARD DIGITAL MARKETING -->
+    <template v-else-if="crmPath === '/dashboards/digital' && dmData">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+        <div
+          v-for="s in dmData.bySource"
+          :key="s.sourceId"
+          class="bg-white rounded-xl p-3.5 shadow-sm border border-slate-100 border-l-4 border-l-blue-600"
+        >
+          <div class="text-[11px] font-semibold uppercase tracking-wide text-slate-500">{{ s.sourceName }}</div>
+          <div class="text-xl font-bold text-slate-900 mt-1">{{ s.totalLeads }} Lead</div>
+          <div class="text-xs text-green-700 font-medium mt-1">
+            {{ s.totalOrders }} Order • Rp {{ Number(s.omset).toLocaleString('id-ID') }}
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-xl p-4 md:p-5 shadow-sm border border-slate-100 space-y-4">
+        <h2 class="text-sm font-bold text-slate-800">Perbandingan Omset per Source</h2>
+        <div class="space-y-3">
+          <div v-for="s in dmData.bySource" :key="s.sourceId" class="space-y-1">
+            <div class="flex items-center justify-between text-xs">
+              <span class="font-medium text-slate-700">{{ s.sourceName }}</span>
+              <span class="font-semibold text-slate-900">Rp {{ Number(s.omset).toLocaleString('id-ID') }}</span>
+            </div>
+            <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+              <div
+                class="h-full bg-blue-600 rounded-full transition-all"
+                :style="{ width: `${maxDmOmset > 0 ? Math.max(4, (Number(s.omset) / maxDmOmset) * 100) : 0}%` }"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+    </template>
+
+    <!-- 4. DASHBOARD EVENT -->
+    <template v-else-if="crmPath === '/dashboards/event' && eventData">
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+        <div class="bg-white rounded-xl p-3.5 shadow-sm border border-slate-100 border-l-4 border-l-slate-600">
+          <div class="text-[11px] font-semibold uppercase tracking-wide text-slate-500">Total Event</div>
+          <div class="text-xl font-bold text-slate-900 mt-1">{{ eventData.events.length }}</div>
+        </div>
+        <div class="bg-white rounded-xl p-3.5 shadow-sm border border-slate-100 border-l-4 border-l-blue-600">
+          <div class="text-[11px] font-semibold uppercase tracking-wide text-slate-500">Total Lead Event</div>
+          <div class="text-xl font-bold text-blue-700 mt-1">
+            {{ eventData.events.reduce((s: number, e: any) => s + Number(e.totalLeads || 0), 0) }}
+          </div>
+        </div>
+        <div class="bg-white rounded-xl p-3.5 shadow-sm border border-slate-100 border-l-4 border-l-amber-500">
+          <div class="text-[11px] font-semibold uppercase tracking-wide text-slate-500">Total Order</div>
+          <div class="text-xl font-bold text-amber-700 mt-1">
+            {{ eventData.events.reduce((s: number, e: any) => s + Number(e.totalOrders || 0), 0) }}
+          </div>
+        </div>
+        <div class="bg-white rounded-xl p-3.5 shadow-sm border border-slate-100 border-l-4 border-l-green-600">
+          <div class="text-[11px] font-semibold uppercase tracking-wide text-slate-500">Total Omset Event</div>
+          <div class="text-xl font-bold text-green-700 mt-1">
+            Rp {{ eventData.events.reduce((s: number, e: any) => s + Number(e.omset || 0), 0).toLocaleString('id-ID') }}
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-xl p-4 md:p-5 shadow-sm border border-slate-100 space-y-3">
+        <div class="text-xs text-slate-500">
+          Menampilkan <span class="font-semibold text-slate-700">{{ eventData.events.length }}</span> event terdaftar
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs text-left border-collapse min-w-[700px]">
+            <thead>
+              <tr class="bg-slate-50 text-slate-600 border-b border-slate-200">
+                <th class="p-2.5">Nama Event</th>
+                <th class="p-2.5">Total Lead</th>
+                <th class="p-2.5">Lead Order</th>
+                <th class="p-2.5">Total Order</th>
+                <th class="p-2.5">Omset (Rp)</th>
+                <th class="p-2.5">Konversi</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr v-if="!eventData.events.length">
+                <td colspan="6" class="text-center py-8 text-slate-400">Belum ada data event.</td>
+              </tr>
+              <tr v-for="ev in eventData.events" :key="ev.eventId" class="border-b border-slate-100 hover:bg-slate-50">
+                <td class="p-2.5 font-semibold text-slate-800">{{ ev.eventName }}</td>
+                <td class="p-2.5">{{ ev.totalLeads }}</td>
+                <td class="p-2.5">{{ ev.orderedLeads }}</td>
+                <td class="p-2.5">{{ ev.totalOrders }}</td>
+                <td class="p-2.5 font-medium text-slate-800">Rp {{ Number(ev.omset).toLocaleString('id-ID') }}</td>
+                <td class="p-2.5">
+                  <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-blue-100 text-blue-700">
+                    {{ ev.conversionRate }}%
+                  </span>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </template>
+
+    <!-- 5. KPI & INSENTIF -->
+    <template v-else-if="crmPath === '/kpi' && kpiData">
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+        <div class="bg-white rounded-xl p-3.5 shadow-sm border border-slate-100 border-l-4 border-l-blue-600">
+          <div class="text-[11px] font-semibold uppercase tracking-wide text-slate-500">Total Realisasi Sales</div>
+          <div class="text-xl font-bold text-slate-900 mt-1">
+            Rp {{ kpiData.rows.reduce((s: number, r: any) => s + Number(r.salesRealization || 0), 0).toLocaleString('id-ID') }}
+          </div>
+        </div>
+        <div class="bg-white rounded-xl p-3.5 shadow-sm border border-slate-100 border-l-4 border-l-slate-600">
+          <div class="text-[11px] font-semibold uppercase tracking-wide text-slate-500">Total Call</div>
+          <div class="text-xl font-bold text-slate-900 mt-1">
+            {{ kpiData.rows.reduce((s: number, r: any) => s + Number(r.callRealization || 0), 0).toLocaleString('id-ID') }}
+          </div>
+        </div>
+        <div class="bg-white rounded-xl p-3.5 shadow-sm border border-slate-100 border-l-4 border-l-amber-500">
+          <div class="text-[11px] font-semibold uppercase tracking-wide text-slate-500">Rata-rata Poin</div>
+          <div class="text-xl font-bold text-amber-700 mt-1">{{ avgKpiPoin }}</div>
+        </div>
+        <div class="bg-white rounded-xl p-3.5 shadow-sm border border-slate-100 border-l-4 border-l-green-600">
+          <div class="text-[11px] font-semibold uppercase tracking-wide text-slate-500">Total Insentif</div>
+          <div class="text-xl font-bold text-green-700 mt-1">
+            Rp {{ kpiData.rows.reduce((s: number, r: any) => s + Number(r.incentiveAmount || 0), 0).toLocaleString('id-ID') }}
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-xl p-4 md:p-5 shadow-sm border border-slate-100 space-y-3">
+        <div class="text-xs text-slate-500">
+          Target bulanan: <span class="font-semibold text-slate-700">Rp 150.000.000</span> &amp;
+          <span class="font-semibold text-slate-700">2.500 Call</span> (Bobot 50:50)
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs text-left border-collapse min-w-[780px]">
+            <thead>
+              <tr class="bg-slate-50 text-slate-600 border-b border-slate-200">
+                <th class="p-2.5">PIC</th>
+                <th class="p-2.5">Realisasi Sales</th>
+                <th class="p-2.5">AR Sales</th>
+                <th class="p-2.5">Realisasi Call</th>
+                <th class="p-2.5">AR Call</th>
+                <th class="p-2.5">Poin</th>
+                <th class="p-2.5">Insentif (Rp)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr v-if="!kpiData.rows.length">
+                <td colspan="7" class="text-center py-8 text-slate-400">Belum ada data KPI.</td>
+              </tr>
+              <tr v-for="r in kpiData.rows" :key="r.picId" class="border-b border-slate-100 hover:bg-slate-50">
+                <td class="p-2.5 font-semibold text-slate-800">{{ r.picName }}</td>
+                <td class="p-2.5">Rp {{ Number(r.salesRealization).toLocaleString('id-ID') }}</td>
+                <td class="p-2.5">
+                  <div class="flex items-center gap-2">
+                    <div class="w-16 h-1.5 bg-slate-100 rounded-full overflow-hidden">
+                      <div class="h-full bg-blue-600 rounded-full" :style="{ width: `${Math.min(100, r.arSales)}%` }" />
+                    </div>
+                    <span>{{ r.arSales }}%</span>
+                  </div>
+                </td>
+                <td class="p-2.5">{{ r.callRealization }} / {{ r.callTarget }}</td>
+                <td class="p-2.5">{{ r.arCall }}%</td>
+                <td class="p-2.5 font-bold text-slate-900">{{ r.poin }}</td>
+                <td class="p-2.5 font-semibold text-green-700">
+                  Rp {{ Number(r.incentiveAmount).toLocaleString('id-ID') }}
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </template>
+
+    <!-- 6. IMPORT EXCEL -->
+    <template v-else-if="crmPath === '/import'">
+      <div class="bg-white rounded-xl p-5 shadow-sm border border-slate-100 space-y-4">
+        <div>
+          <h2 class="text-sm font-bold text-slate-800">Unduh Template Excel (.xlsx)</h2>
+          <p class="text-xs text-slate-500 mt-0.5">
+            Gunakan template resmi untuk mengunggah data prospek Digital Marketing atau Event.
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <a
+            :href="templateDmUrl"
+            class="px-3.5 py-2 text-xs font-medium rounded-lg bg-blue-700 text-white hover:bg-blue-800 inline-flex items-center gap-1.5"
+          >
+            <Download class="w-3.5 h-3.5" />
+            Unduh Template DM (.xlsx)
+          </a>
+          <a
+            :href="templateEventUrl"
+            class="px-3.5 py-2 text-xs font-medium rounded-lg border border-slate-300 bg-white text-slate-700 hover:bg-slate-100 inline-flex items-center gap-1.5"
+          >
+            <Download class="w-3.5 h-3.5" />
+            Unduh Template Event (.xlsx)
+          </a>
+        </div>
+      </div>
+    </template>
+
+    <!-- MODAL CATAT CALL -->
+    <div v-if="callModalLead" class="fixed inset-0 z-50 bg-slate-900/40 flex items-center justify-center p-4">
+      <div class="bg-white rounded-xl shadow-xl border border-slate-200 w-full max-w-md p-5 space-y-4">
+        <div class="flex items-center justify-between">
+          <h3 class="text-sm font-bold text-slate-800">Catat Call — {{ callModalLead.name }}</h3>
+          <button @click="callModalLead = null" class="text-xs text-slate-400 hover:text-slate-600">Tutup</button>
+        </div>
+        <div class="space-y-3 text-xs">
+          <div>
+            <label class="block font-medium text-slate-700 mb-1">Hasil Call</label>
+            <select v-model="callForm.result" class="w-full px-3 py-2 border border-slate-300 rounded-lg">
+              <option value="Follow Up">Follow Up</option>
+              <option value="Tanya Harga">Tanya Harga</option>
+              <option value="Visit">Visit</option>
+              <option value="Waiting">Waiting</option>
+              <option value="No Order">No Order</option>
+              <option value="Invalid">Invalid</option>
+              <option value="Order">Order</option>
+            </select>
+          </div>
+          <div>
+            <label class="block font-medium text-slate-700 mb-1">Catatan</label>
+            <textarea
+              v-model="callForm.note"
+              rows="3"
+              placeholder="Ringkasan hasil pembicaraan..."
+              class="w-full px-3 py-2 border border-slate-300 rounded-lg"
+            />
+          </div>
+        </div>
+        <div class="flex justify-end gap-2">
+          <button @click="callModalLead = null" class="px-3 py-1.5 text-xs rounded-lg border border-slate-300 text-slate-700">
+            Batal
+          </button>
+          <button
+            @click="submitCall"
+            :disabled="submittingModal"
+            class="px-3.5 py-1.5 text-xs font-medium rounded-lg bg-blue-700 text-white hover:bg-blue-800 disabled:opacity-50"
+          >
+            {{ submittingModal ? 'Menyimpan...' : 'Simpan Call' }}
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODAL CATAT ORDER -->
+    <div v-if="orderModalLead" class="fixed inset-0 z-50 bg-slate-900/40 flex items-center justify-center p-4">
+      <div class="bg-white rounded-xl shadow-xl border border-slate-200 w-full max-w-md p-5 space-y-4">
+        <div class="flex items-center justify-between">
+          <h3 class="text-sm font-bold text-slate-800">Catat Order — {{ orderModalLead.name }}</h3>
+          <button @click="orderModalLead = null" class="text-xs text-slate-400 hover:text-slate-600">Tutup</button>
+        </div>
+        <div v-if="modalError" class="bg-red-50 border border-red-200 text-red-700 rounded-lg p-2.5 text-xs">
+          {{ modalError }}
+        </div>
+        <div class="space-y-3 text-xs">
+          <div>
+            <label class="block font-medium text-slate-700 mb-1">No. SP (Wajib &amp; Unik)</label>
+            <input v-model="orderForm.spNumber" type="text" placeholder="Contoh: SP-2026-0099" class="w-full px-3 py-2 border border-slate-300 rounded-lg" />
+          </div>
+          <div>
+            <label class="block font-medium text-slate-700 mb-1">Omset (Rp)</label>
+            <input v-model.number="orderForm.amount" type="number" min="1" placeholder="Contoh: 25000000" class="w-full px-3 py-2 border border-slate-300 rounded-lg" />
+          </div>
+          <div>
+            <label class="block font-medium text-slate-700 mb-1">Kebutuhan / Produk</label>
+            <input v-model="orderForm.need" type="text" placeholder="Contoh: Rangka Atap + Genteng Metal" class="w-full px-3 py-2 border border-slate-300 rounded-lg" />
+          </div>
+        </div>
+        <div class="flex justify-end gap-2">
+          <button @click="orderModalLead = null" class="px-3 py-1.5 text-xs rounded-lg border border-slate-300 text-slate-700">
+            Batal
+          </button>
+          <button
+            @click="submitOrder"
+            :disabled="submittingModal"
+            class="px-3.5 py-1.5 text-xs font-medium rounded-lg bg-green-700 text-white hover:bg-green-800 disabled:opacity-50"
+          >
+            {{ submittingModal ? 'Menyimpan...' : 'Simpan Order' }}
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODAL DETAIL RIWAYAT -->
+    <div v-if="detailModalLead" class="fixed inset-0 z-50 bg-slate-900/40 flex items-center justify-center p-4">
+      <div class="bg-white rounded-xl shadow-xl border border-slate-200 w-full max-w-2xl p-5 space-y-4 max-h-[85vh] overflow-y-auto">
+        <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+          <div>
+            <h3 class="text-sm font-bold text-slate-800">{{ detailModalLead.name }}</h3>
+            <p class="text-[11px] text-slate-500">{{ detailModalLead.leadCode }} • {{ detailModalLead.phoneNormalized || '-' }}</p>
+          </div>
+          <button @click="detailModalLead = null" class="text-xs text-slate-400 hover:text-slate-600">Tutup</button>
+        </div>
+
+        <div v-if="detailLoading" class="text-center py-6 text-xs text-slate-400">Memuat riwayat...</div>
+        <div v-else-if="detailData" class="space-y-4 text-xs">
+          <div>
+            <h4 class="font-bold text-slate-700 mb-2">Riwayat Order ({{ detailData.orders.length }})</h4>
+            <div v-if="!detailData.orders.length" class="text-slate-400">Belum ada order.</div>
+            <div v-else class="space-y-1.5">
+              <div v-for="o in detailData.orders" :key="o.id" class="p-2.5 rounded-lg bg-slate-50 border border-slate-100 flex justify-between">
+                <div>
+                  <span class="font-semibold text-slate-800">{{ o.sp_number }}</span>
+                  <span class="text-slate-500 ml-2">{{ o.need || '-' }}</span>
+                </div>
+                <span class="font-bold text-green-700">Rp {{ Number(o.amount).toLocaleString('id-ID') }}</span>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <h4 class="font-bold text-slate-700 mb-2">Riwayat Call ({{ detailData.contactLogs.length }})</h4>
+            <div v-if="!detailData.contactLogs.length" class="text-slate-400">Belum ada riwayat call.</div>
+            <div v-else class="space-y-1.5">
+              <div v-for="c in detailData.contactLogs" :key="c.id" class="p-2.5 rounded-lg bg-slate-50 border border-slate-100">
+                <div class="flex justify-between font-semibold text-slate-700">
+                  <span>{{ c.result }}</span>
+                  <span class="text-slate-400">{{ c.call_date }}</span>
+                </div>
+                <p v-if="c.note" class="text-slate-600 mt-1">{{ c.note }}</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</template>
+
+<script setup lang="ts">
+import { computed, onMounted, ref, watch } from 'vue'
+import { useRoute } from 'vue-router'
+import {
+  Award,
+  Calendar,
+  Download,
+  Loader2,
+  Megaphone,
+  PhoneCall,
+  RefreshCw,
+  Upload,
+  Users,
+} from 'lucide-vue-next'
+import { crmExportUrl, crmFetch, crmTemplateUrl } from '@/services/crmApi'
+
+const route = useRoute()
+const TABS = [
+  { path: '/', label: 'Antrean Harian', icon: PhoneCall },
+  { path: '/leads', label: 'Daftar Lead', icon: Users },
+  { path: '/dashboards/digital', label: 'Digital Marketing', icon: Megaphone },
+  { path: '/dashboards/event', label: 'Event', icon: Calendar },
+  { path: '/kpi', label: 'KPI & Insentif', icon: Award },
+  { path: '/import', label: 'Import Excel', icon: Upload },
+]
+const activeTab = ref((route.meta?.crmPath as string) || '/')
+watch(
+  () => route.meta?.crmPath,
+  (val) => {
+    if (val) activeTab.value = val as string
+  }
+)
+const crmPath = computed(() => activeTab.value)
+const pageTitle = computed(() => 'Dashboard Telemarketing & CRM')
+
+const pageIcon = computed(() => {
+  switch (crmPath.value) {
+    case '/leads':
+      return Users
+    case '/dashboards/digital':
+      return Megaphone
+    case '/dashboards/event':
+      return Calendar
+    case '/kpi':
+      return Award
+    case '/import':
+      return Upload
+    default:
+      return PhoneCall
+  }
+})
+
+const pageSubtitle = computed(() => {
+  switch (crmPath.value) {
+    case '/leads':
+      return 'Daftar seluruh prospek CRM beserta nomor ternormalisasi, PIC, dan riwayat order'
+    case '/dashboards/digital':
+      return 'Ringkasan performa lead, order, dan omset per source Digital Marketing'
+    case '/dashboards/event':
+      return 'Performa lead, konversi, dan omset per event offline'
+    case '/kpi':
+      return 'Perhitungan AR Sales, AR Call, poin KPI, dan estimasi insentif telemarketing'
+    case '/import':
+      return 'Unduh template dan kelola impor data prospek dari file Excel'
+    default:
+      return 'Antrean follow-up harian berdasarkan jadwal terlambat, hari ini, dan terjadwal'
+  }
+})
+
+const exportUrl = crmExportUrl()
+const templateDmUrl = crmTemplateUrl('DM')
+const templateEventUrl = crmTemplateUrl('EVENT')
+
+const loading = ref(true)
+const errorMsg = ref('')
+
+const queueData = ref<any>(null)
+const leadsData = ref<any>(null)
+const dmData = ref<any>(null)
+const eventData = ref<any>(null)
+const kpiData = ref<any>(null)
+
+const leadSearch = ref('')
+const leadStatusFilter = ref('ALL')
+const updatingLeadId = ref<number | null>(null)
+const STATUS_OPTIONS = ['Follow Up', 'Order', 'No Order', 'Visit', 'Waiting', 'Tanya Harga', 'Invalid', 'Selesai']
+
+const callModalLead = ref<any>(null)
+const callForm = ref({ result: 'Follow Up', note: '' })
+const orderModalLead = ref<any>(null)
+const orderForm = ref({ spNumber: '', amount: 0, need: '' })
+const detailModalLead = ref<any>(null)
+const detailData = ref<any>(null)
+const detailLoading = ref(false)
+const submittingModal = ref(false)
+const modalError = ref('')
+
+const hasCurrentData = computed(() => {
+  switch (crmPath.value) {
+    case '/':
+      return !!queueData.value
+    case '/leads':
+      return !!leadsData.value
+    case '/dashboards/digital':
+      return !!dmData.value
+    case '/dashboards/event':
+      return !!eventData.value
+    case '/kpi':
+      return !!kpiData.value
+    default:
+      return true
+  }
+})
+
+const maxDmOmset = computed(() => {
+  const list = dmData.value?.bySource || []
+  return list.reduce((m: number, s: any) => Math.max(m, Number(s.omset || 0)), 0)
+})
+
+const avgKpiPoin = computed(() => {
+  const rows = kpiData.value?.rows || []
+  if (!rows.length) return 0
+  const total = rows.reduce((s: number, r: any) => s + Number(r.poin || 0), 0)
+  return (total / rows.length).toFixed(1)
+})
+
+const filteredLeads = computed(() => {
+  const list = leadsData.value?.leads || []
+  const q = leadSearch.value.trim().toLowerCase()
+  return list.filter((l: any) => {
+    const statusText = l.isFinished ? 'Selesai' : l.status
+    if (leadStatusFilter.value !== 'ALL' && statusText !== leadStatusFilter.value) {
+      return false
+    }
+    if (!q) return true
+    return (
+      (l.leadCode || '').toLowerCase().includes(q) ||
+      (l.name || '').toLowerCase().includes(q) ||
+      (l.phoneNormalized || '').toLowerCase().includes(q) ||
+      (l.location || '').toLowerCase().includes(q) ||
+      (l.source?.name || '').toLowerCase().includes(q)
+    )
+  })
+})
+
+function statusBadge(status: string, isFinished?: boolean) {
+  if (isFinished) return 'bg-green-100 text-green-700'
+  switch (status) {
+    case 'Order':
+      return 'bg-green-100 text-green-700'
+    case 'Follow Up':
+      return 'bg-amber-100 text-amber-700'
+    case 'Visit':
+    case 'Waiting':
+      return 'bg-blue-100 text-blue-700'
+    case 'Invalid':
+      return 'bg-red-100 text-red-700'
+    default:
+      return 'bg-slate-100 text-slate-700'
+  }
+}
+
+async function updateLeadStatus(lead: any, newStatus: string) {
+  updatingLeadId.value = lead.id
+  errorMsg.value = ''
+  const r = await crmFetch(`/leads/${lead.id}/status`, {
+    method: 'PATCH',
+    body: JSON.stringify({ status: newStatus }),
+  })
+  if (r.ok && r.data) {
+    lead.status = (r.data as any).status
+    lead.isFinished = (r.data as any).isFinished
+    lead.isInvalid = (r.data as any).isInvalid
+  } else {
+    errorMsg.value = (r.data as any)?.error || 'Gagal mengubah status lead'
+  }
+  updatingLeadId.value = null
+}
+
+function openCallModal(lead: any) {
+  callModalLead.value = lead
+  callForm.value = { result: 'Follow Up', note: '' }
+}
+
+async function submitCall() {
+  if (!callModalLead.value) return
+  submittingModal.value = true
+  const r = await crmFetch(`/leads/${callModalLead.value.id}/call`, {
+    method: 'POST',
+    body: JSON.stringify(callForm.value),
+  })
+  submittingModal.value = false
+  if (r.ok) {
+    callModalLead.value = null
+    await loadData()
+  } else {
+    errorMsg.value = (r.data as any)?.error || 'Gagal mencatat call'
+  }
+}
+
+function openOrderModal(lead: any) {
+  orderModalLead.value = lead
+  modalError.value = ''
+  orderForm.value = { spNumber: '', amount: 0, need: lead.need || '' }
+}
+
+async function submitOrder() {
+  if (!orderModalLead.value) return
+  submittingModal.value = true
+  modalError.value = ''
+  const r = await crmFetch(`/leads/${orderModalLead.value.id}/order`, {
+    method: 'POST',
+    body: JSON.stringify(orderForm.value),
+  })
+  submittingModal.value = false
+  if (r.ok) {
+    orderModalLead.value = null
+    await loadData()
+  } else {
+    modalError.value = (r.data as any)?.error || 'Gagal mencatat order'
+  }
+}
+
+async function openDetailModal(lead: any) {
+  detailModalLead.value = lead
+  detailData.value = null
+  detailLoading.value = true
+  const r = await crmFetch(`/leads/${lead.id}`)
+  detailLoading.value = false
+  if (r.ok) {
+    detailData.value = r.data
+  }
+}
+
+async function loadData() {
+  loading.value = true
+  errorMsg.value = ''
+
+  const path = crmPath.value
+  if (path === '/') {
+    const r = await crmFetch('/telemarketing/queue')
+    if (r.ok) queueData.value = r.data
+    else errorMsg.value = (r.data as any)?.error || 'Gagal memuat antrean'
+  } else if (path === '/leads') {
+    const r = await crmFetch('/leads?page=1&pageSize=25')
+    if (r.ok) leadsData.value = r.data
+    else errorMsg.value = (r.data as any)?.error || 'Gagal memuat daftar lead'
+  } else if (path === '/dashboards/digital') {
+    const r = await crmFetch('/dashboards/digital')
+    if (r.ok) dmData.value = r.data
+    else errorMsg.value = (r.data as any)?.error || 'Gagal memuat dashboard DM'
+  } else if (path === '/dashboards/event') {
+    const r = await crmFetch('/dashboards/event')
+    if (r.ok) eventData.value = r.data
+    else errorMsg.value = (r.data as any)?.error || 'Gagal memuat dashboard Event'
+  } else if (path === '/kpi') {
+    const r = await crmFetch('/kpi')
+    if (r.ok) kpiData.value = r.data
+    else errorMsg.value = (r.data as any)?.error || 'Gagal memuat KPI'
+  }
+
+  loading.value = false
+}
+
+onMounted(loadData)
+watch(crmPath, loadData)
+</script>

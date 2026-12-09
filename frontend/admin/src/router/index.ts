@@ -133,8 +133,44 @@ const routes = [
   {
     path: '/telemarketing/penawaran-leads',
     name: 'TelemarketingPenawaranLeads',
-    component: PenawaranLeads,
-    meta: { requiresAuth: true, permission: 'dashboard.view', title: 'Leads Penawaran Website ‹ Kencana Admin' }
+    component: () => import('@/pages/Telemarketing/CrmPortal.vue'),
+    meta: { requiresAuth: true, permission: 'dashboard.view', title: 'Leads Telemarketing ‹ Kencana Admin', crmPath: '/leads' }
+  },
+  {
+    path: '/telemarketing/crm-antrean',
+    name: 'CrmAntrean',
+    component: () => import('@/pages/Telemarketing/CrmPortal.vue'),
+    meta: { requiresAuth: true, permission: 'dashboard.view', crmPath: '/', title: 'Antrean CRM Telemarketing ‹ Kencana Admin' }
+  },
+  {
+    path: '/telemarketing/crm-leads',
+    name: 'CrmLeads',
+    component: () => import('@/pages/Telemarketing/CrmPortal.vue'),
+    meta: { requiresAuth: true, permission: 'dashboard.view', crmPath: '/leads', title: 'Daftar Lead CRM ‹ Kencana Admin' }
+  },
+  {
+    path: '/telemarketing/crm-dm',
+    name: 'CrmDigitalMarketing',
+    component: () => import('@/pages/Telemarketing/CrmPortal.vue'),
+    meta: { requiresAuth: true, permission: 'dashboard.view', crmPath: '/dashboards/digital', title: 'Dashboard Digital Marketing ‹ Kencana Admin' }
+  },
+  {
+    path: '/telemarketing/crm-event',
+    name: 'CrmEvent',
+    component: () => import('@/pages/Telemarketing/CrmPortal.vue'),
+    meta: { requiresAuth: true, permission: 'dashboard.view', crmPath: '/dashboards/event', title: 'Dashboard Event ‹ Kencana Admin' }
+  },
+  {
+    path: '/telemarketing/crm-kpi',
+    name: 'CrmKpi',
+    component: () => import('@/pages/Telemarketing/CrmPortal.vue'),
+    meta: { requiresAuth: true, permission: 'dashboard.view', crmPath: '/kpi', title: 'KPI & Insentif Telemarketing ‹ Kencana Admin' }
+  },
+  {
+    path: '/telemarketing/crm-import',
+    name: 'CrmImport',
+    component: () => import('@/pages/Telemarketing/CrmPortal.vue'),
+    meta: { requiresAuth: true, permission: 'dashboard.view', crmPath: '/import', title: 'Import Excel CRM ‹ Kencana Admin' }
   },
   {
     path: '/posts',

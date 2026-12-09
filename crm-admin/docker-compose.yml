@@ -1,0 +1,16 @@
+services:
+  crm-postgres:
+    image: postgres:16-alpine
+    container_name: kencana_crm_postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: kencana_crm
+      POSTGRES_USER: crm_user
+      POSTGRES_PASSWORD: crm_password_2026
+    ports:
+      - "5433:5432"
+    volumes:
+      - crm_pgdata:/var/lib/postgresql/data
+
+volumes:
+  crm_pgdata:

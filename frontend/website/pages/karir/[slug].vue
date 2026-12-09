@@ -286,7 +286,14 @@ const shareToWhatsapp = () => {
         ? `Career Opportunity at PT Kencana Maju Bersama: ${job.value?.title}. More information: `
         : `Lowongan Kerja di PT Kencana Maju Bersama: ${job.value?.title}. Informasi selengkapnya: `
     )
-    window.open(`https://api.whatsapp.com/send?text=${text}${url}`, '_blank')
+    const waShareUrl = `https://api.whatsapp.com/send?text=${text}${url}`
+    const w = window as any
+    w.dataLayer = w.dataLayer || []
+    w.dataLayer.push({
+      event: 'whatsapp_share_click',
+      wa_url: waShareUrl
+    })
+    window.open(waShareUrl, '_blank', 'noopener')
   }
 }
 

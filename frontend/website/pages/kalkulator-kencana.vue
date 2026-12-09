@@ -861,6 +861,12 @@ Terima kasih.`
 
   // Buka WhatsApp
   if (typeof window !== 'undefined') {
+    const w = window as any
+    w.dataLayer = w.dataLayer || []
+    w.dataLayer.push({
+      event: 'whatsapp_form_submit',
+      wa_url: waUrl
+    })
     if (isMobile) {
       // Di HP (iOS Safari / Android), window.location.href langsung memicu Universal Link
       // ke aplikasi WhatsApp native tanpa diblokir pop-up blocker

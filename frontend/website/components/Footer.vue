@@ -155,6 +155,7 @@ const subscribe = async () => {
                 <a 
                   href="https://www.facebook.com/ahlinyabajaringan/" 
                   target="_blank" 
+                  rel="noopener"
                   class="w-7 h-7 sm:w-8 sm:h-8 rounded-full border border-white hover:bg-white hover:text-red-600 flex items-center justify-center transition-colors" 
                   aria-label="Facebook"
                 >
@@ -163,6 +164,7 @@ const subscribe = async () => {
                 <a 
                   href="https://www.instagram.com/kencana.bajaringan/?hl=en" 
                   target="_blank" 
+                  rel="noopener"
                   class="w-7 h-7 sm:w-8 sm:h-8 rounded-full border border-white hover:bg-white hover:text-red-600 flex items-center justify-center transition-colors" 
                   aria-label="Instagram"
                 >
@@ -171,6 +173,7 @@ const subscribe = async () => {
                 <a 
                   href="https://www.linkedin.com/company/pt-kencana-maju-bersama/" 
                   target="_blank" 
+                  rel="noopener"
                   class="w-7 h-7 sm:w-8 sm:h-8 rounded-full border border-white hover:bg-white hover:text-red-600 flex items-center justify-center transition-colors" 
                   aria-label="LinkedIn"
                 >
@@ -179,6 +182,7 @@ const subscribe = async () => {
                 <a 
                   href="https://wa.me/6281131158000" 
                   target="_blank" 
+                  rel="noopener"
                   class="w-7 h-7 sm:w-8 sm:h-8 rounded-full border border-white hover:bg-white hover:text-red-600 flex items-center justify-center transition-colors" 
                   aria-label="WhatsApp"
                 >

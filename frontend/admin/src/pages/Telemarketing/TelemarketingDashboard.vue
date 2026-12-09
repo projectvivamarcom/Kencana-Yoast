@@ -337,6 +337,7 @@
 
 <script setup lang="ts">
 import { ref, reactive, computed, onMounted, nextTick } from 'vue'
+import { crmFetch } from '@/services/crmApi'
 import Chart from 'chart.js/auto'
 import { PhoneCall, Loader2, Settings, Download, Printer } from 'lucide-vue-next'
 
@@ -511,7 +512,55 @@ function getDemoData(): DashboardData {
 async function loadData() {
   errorMsg.value = ''
   if (!gasUrl.value) {
-    dashboardData.value = getDemoData()
+    loading.value = true
+    try {
+      const [leadsRes, kpiRes] = await Promise.all([
+        crmFetch<{ leads: any[] }>('/leads?page=1&pageSize=100'),
+        crmFetch<{ rows: any[] }>('/kpi'),
+      ])
+      const demo = getDemoData()
+      if (leadsRes.ok && Array.isArray(leadsRes.data?.leads)) {
+        const rows = leadsRes.data.leads
+        const totalLeads = rows.length
+        const orderLeads = rows.filter((l: any) => l.status === 'Order' || l.orderCount > 0 || l.isFinished).length
+        const kpiRows = kpiRes.ok && Array.isArray(kpiRes.data?.rows) ? kpiRes.data.rows : []
+        const totalOmset = kpiRows.reduce((s: number, r: any) => s + Number(r.salesRealization || 0), 0)
+        const totalOrders = rows.reduce((s: number, l: any) => s + Number(l.orderCount || 0), 0)
+
+        demo.kpi = {
+          ...demo.kpi,
+          totalLeads,
+          totalOrders,
+          totalOmset,
+          winRate: totalLeads > 0 ? Math.round((orderLeads / totalLeads) * 1000) / 10 : 0,
+        }
+        demo.leads = rows.slice(0, 50).map((l: any) => ({
+          id: l.leadCode || String(l.id),
+          name: l.name,
+          phone: l.phoneNormalized || '-',
+          owner: l.pic?.name || '-',
+          prospekType: l.source?.name || '-',
+          stage: l.isFinished ? 'Selesai' : l.status,
+          omset: 0,
+          followUpDate: l.nextFollowUpAt ? String(l.nextFollowUpAt).slice(0, 10) : '-',
+          notes: l.need || '-',
+        }))
+        if (kpiRows.length) {
+          demo.ownerPerformance = kpiRows.map((r: any) => ({
+            owner: r.picName,
+            leadsCount: totalLeads,
+            ordersCount: totalOrders,
+            omset: Number(r.salesRealization || 0),
+            target: Number(r.salesTarget || 150000000),
+          }))
+        }
+      }
+      dashboardData.value = demo
+    } catch {
+      dashboardData.value = getDemoData()
+    } finally {
+      loading.value = false
+    }
     await nextTick()
     renderCharts()
     return

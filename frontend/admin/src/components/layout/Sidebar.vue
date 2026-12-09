@@ -54,6 +54,8 @@ import {
   Megaphone,
   ListChecks,
   ClipboardCheck,
+  PhoneCall,
+  Upload,
 } from 'lucide-vue-next'
 import { usePostStore } from '../../stores/postStore'
 import { useAuthStore } from '../../stores/authStore'
@@ -763,9 +765,9 @@ const productsOpen = ref(true)
             </router-link>
           </li>
           <li>
-            <router-link to="/telemarketing/penawaran-leads" @click="emit('close')" :class="navCls(route.path === '/telemarketing/penawaran-leads')" :title="collapsed ? 'Leads Penawaran' : ''" class="group">
-              <FileText :class="iconCls(route.path === '/telemarketing/penawaran-leads')" />
-              <span v-if="!collapsed">Leads Penawaran</span>
+            <router-link to="/telemarketing/penawaran-leads" @click="emit('close')" :class="navCls(route.path === '/telemarketing/penawaran-leads')" :title="collapsed ? 'Leads' : ''" class="group">
+              <Users :class="iconCls(route.path === '/telemarketing/penawaran-leads')" />
+              <span v-if="!collapsed">Leads</span>
             </router-link>
           </li>
         </ul>

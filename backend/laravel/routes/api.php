@@ -538,6 +538,17 @@ Route::prefix('v1')->group(function () {
         Route::get('/admin/penawaran-leads', [\App\Http\Controllers\Api\PenawaranLeadController::class, 'index']);
         Route::patch('/admin/penawaran-leads/{id}', [\App\Http\Controllers\Api\PenawaranLeadController::class, 'update']);
         Route::delete('/admin/penawaran-leads/{id}', [\App\Http\Controllers\Api\PenawaranLeadController::class, 'destroy']);
+
+        // CRM Telemarketing, Digital Marketing & Event
+        Route::get('/admin/crm/telemarketing/queue', [\App\Http\Controllers\CrmController::class, 'queue']);
+        Route::get('/admin/crm/leads', [\App\Http\Controllers\CrmController::class, 'leads']);
+        Route::get('/admin/crm/leads/{id}', [\App\Http\Controllers\CrmController::class, 'leadDetail']);
+        Route::patch('/admin/crm/leads/{id}/status', [\App\Http\Controllers\CrmController::class, 'updateLeadStatus']);
+        Route::post('/admin/crm/leads/{id}/call', [\App\Http\Controllers\CrmController::class, 'recordCall']);
+        Route::post('/admin/crm/leads/{id}/order', [\App\Http\Controllers\CrmController::class, 'recordOrder']);
+        Route::get('/admin/crm/dashboards/digital', [\App\Http\Controllers\CrmController::class, 'digitalDashboard']);
+        Route::get('/admin/crm/dashboards/event', [\App\Http\Controllers\CrmController::class, 'eventDashboard']);
+        Route::get('/admin/crm/kpi', [\App\Http\Controllers\CrmController::class, 'kpi']);
     });
 
     // ==========================================

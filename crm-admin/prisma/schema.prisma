@@ -1,0 +1,259 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  SUPER_ADMIN
+  MANAJER
+  SUPERVISOR_TELE
+  TELEMARKETING
+  TIM_DIGITAL_MARKETING
+  TIM_EVENT
+}
+
+model Team {
+  id          Int      @id @default(autoincrement())
+  name        String   @unique
+  description String?
+  users       User[]
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  @@map("teams")
+}
+
+model User {
+  id           Int       @id @default(autoincrement())
+  name         String
+  email        String    @unique
+  passwordHash String    @map("password_hash")
+  role         Role
+  teamId       Int?      @map("team_id")
+  team         Team?     @relation(fields: [teamId], references: [id])
+  isActive     Boolean   @default(true) @map("is_active")
+  googleId     String?   @unique @map("google_id")
+  createdAt    DateTime  @default(now()) @map("created_at")
+  updatedAt    DateTime  @updatedAt @map("updated_at")
+
+  leads               Lead[]              @relation("LeadPic")
+  contactLogs         ContactLog[]
+  orders              Order[]
+  dailyCallActivities DailyCallActivity[]
+  monthlyTargets      MonthlyTarget[]
+  importBatches       ImportBatch[]
+  auditLogs           AuditLog[]
+
+  @@map("users")
+}
+
+model Source {
+  id            Int            @id @default(autoincrement())
+  name          String         @unique
+  category      String         // "DIGITAL", "EVENT", "DATABASE"
+  isActive      Boolean        @default(true) @map("is_active")
+  prospectTypes ProspectType[]
+  leads         Lead[]
+  orders        Order[]
+
+  @@map("sources")
+}
+
+model ProspectType {
+  id       Int     @id @default(autoincrement())
+  name     String  @unique
+  sourceId Int     @map("source_id")
+  source   Source  @relation(fields: [sourceId], references: [id])
+  isActive Boolean @default(true) @map("is_active")
+  leads    Lead[]
+
+  @@map("prospect_types")
+}
+
+model Event {
+  id        Int       @id @default(autoincrement())
+  name      String    @unique
+  eventDate DateTime? @map("event_date")
+  location  String?
+  isActive  Boolean   @default(true) @map("is_active")
+  leads     Lead[]
+  orders    Order[]
+  createdAt DateTime  @default(now()) @map("created_at")
+
+  @@map("events")
+}
+
+model Area {
+  id       Int     @id @default(autoincrement())
+  name     String  @unique
+  region   String?
+  picName  String? @map("pic_name")
+  isActive Boolean @default(true) @map("is_active")
+
+  @@map("areas")
+}
+
+model CallStatus {
+  id          Int     @id @default(autoincrement())
+  name        String  @unique
+  isFinal     Boolean @default(false) @map("is_final")
+  isActive    Boolean @default(true) @map("is_active")
+  sortOrder   Int     @default(0) @map("sort_order")
+
+  @@map("call_statuses")
+}
+
+model Lead {
+  id              Int       @id @default(autoincrement())
+  leadCode        String    @unique @map("lead_code")
+  phoneRaw        String?   @map("phone_raw")
+  phoneNormalized String?   @unique @map("phone_normalized")
+  name            String
+  location        String?
+  need            String?
+  sourceId        Int?      @map("source_id")
+  source          Source?   @relation(fields: [sourceId], references: [id])
+  prospectTypeId  Int?      @map("prospect_type_id")
+  prospectType    ProspectType? @relation(fields: [prospectTypeId], references: [id])
+  eventId         Int?      @map("event_id")
+  event           Event?    @relation(fields: [eventId], references: [id])
+  picId           Int?      @map("pic_id")
+  pic             User?     @relation("LeadPic", fields: [picId], references: [id])
+  status          String    @default("Follow Up")
+  entryDate       DateTime  @default(now()) @map("entry_date")
+  lastFollowUpAt  DateTime? @map("last_follow_up_at")
+  nextFollowUpAt  DateTime? @map("next_follow_up_at")
+  orderCount      Int       @default(0) @map("order_count")
+  isFinished      Boolean   @default(false) @map("is_finished")
+  isInvalid       Boolean   @default(false) @map("is_invalid")
+  needsCompletion Boolean   @default(false) @map("needs_completion")
+  notes           String?
+  createdAt       DateTime  @default(now()) @map("created_at")
+  updatedAt       DateTime  @updatedAt @map("updated_at")
+
+  contactLogs ContactLog[]
+  orders      Order[]
+
+  @@index([phoneNormalized])
+  @@index([picId])
+  @@index([nextFollowUpAt])
+  @@index([sourceId])
+  @@index([eventId])
+  @@map("leads")
+}
+
+model ContactLog {
+  id        Int      @id @default(autoincrement())
+  leadId    Int      @map("lead_id")
+  lead      Lead     @relation(fields: [leadId], references: [id], onDelete: Cascade)
+  callDate  DateTime @map("call_date")
+  picId     Int      @map("pic_id")
+  pic       User     @relation(fields: [picId], references: [id])
+  result    String
+  note      String?
+  createdAt DateTime @default(now()) @map("created_at")
+
+  @@index([leadId])
+  @@index([picId])
+  @@index([callDate])
+  @@map("contact_logs")
+}
+
+model Order {
+  id             Int      @id @default(autoincrement())
+  leadId         Int      @map("lead_id")
+  lead           Lead     @relation(fields: [leadId], references: [id], onDelete: Cascade)
+  orderDate      DateTime @map("order_date")
+  spNumber       String   @unique @map("sp_number")
+  customerIdText String?  @map("customer_id_text")
+  amount         Decimal  @db.Decimal(18, 2)
+  need           String?
+  note           String?
+  picId          Int      @map("pic_id")
+  pic            User     @relation(fields: [picId], references: [id])
+  sourceId       Int?     @map("source_id")
+  source         Source?  @relation(fields: [sourceId], references: [id])
+  eventId        Int?     @map("event_id")
+  event          Event?   @relation(fields: [eventId], references: [id])
+  createdAt      DateTime @default(now()) @map("created_at")
+
+  @@index([leadId])
+  @@index([picId])
+  @@index([orderDate])
+  @@index([sourceId])
+  @@index([eventId])
+  @@map("orders")
+}
+
+model DailyCallActivity {
+  id        Int      @id @default(autoincrement())
+  picId     Int      @map("pic_id")
+  pic       User     @relation(fields: [picId], references: [id])
+  date      DateTime @db.Date
+  callCount Int      @default(0) @map("call_count")
+  isHoliday Boolean  @default(false) @map("is_holiday")
+  note      String?
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@unique([picId, date])
+  @@map("daily_call_activities")
+}
+
+model MonthlyTarget {
+  id          Int      @id @default(autoincrement())
+  picId       Int      @map("pic_id")
+  pic         User     @relation(fields: [picId], references: [id])
+  year        Int
+  month       Int
+  salesTarget Decimal  @db.Decimal(18, 2) @map("sales_target")
+  callTarget  Int      @map("call_target")
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  @@unique([picId, year, month])
+  @@map("monthly_targets")
+}
+
+model ImportBatch {
+  id        Int      @id @default(autoincrement())
+  fileName  String   @map("file_name")
+  importType String  @map("import_type") // "DM" | "EVENT"
+  userId    Int      @map("user_id")
+  user      User     @relation(fields: [userId], references: [id])
+  okCount   Int      @default(0) @map("ok_count")
+  failCount Int      @default(0) @map("fail_count")
+  createdAt DateTime @default(now()) @map("created_at")
+
+  @@map("import_batches")
+}
+
+model AuditLog {
+  id        Int      @id @default(autoincrement())
+  userId    Int?     @map("user_id")
+  user      User?    @relation(fields: [userId], references: [id])
+  action    String   // LOGIN, IMPORT, ORDER, CHANGE_PIC, CHANGE_STATUS, EXPORT, SETTING_UPDATE, USER_UPDATE
+  entity    String?
+  entityId  String?  @map("entity_id")
+  detail    Json?
+  ipAddress String?  @map("ip_address")
+  createdAt DateTime @default(now()) @map("created_at")
+
+  @@index([userId])
+  @@index([action])
+  @@index([createdAt])
+  @@map("audit_logs")
+}
+
+model Setting {
+  key         String   @id
+  value       String
+  description String?
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  @@map("settings")
+}
