@@ -816,28 +816,32 @@ const resetForm = () => {
 
     <!-- 3 Red Pillars: Always 1 Row Edge-to-Edge with Subtle Horizontal Image Glide -->
     <section class="w-full pt-3 sm:pt-6 md:pt-8 pb-1.5 sm:pb-2.5 md:pb-3">
-      <div class="grid grid-cols-[1fr_1.18fr_1fr] gap-1 sm:gap-2 md:gap-3 lg:gap-3.5 px-0">
+      <div class="grid grid-cols-[1fr_1.18fr_1fr] gap-[1.2vw] sm:gap-[0.95vw] px-0">
         <!-- Card 1: Tebal PASTI -->
         <div
-          class="pillar-card relative rounded-l-none rounded-r-[10px] sm:rounded-r-[16px] md:rounded-r-[22px] bg-[#EC0000] text-white overflow-hidden h-[24vw] min-h-[84px] sm:h-[160px] md:h-[220px] lg:h-[280px] xl:h-[310px]"
+          class="pillar-card relative rounded-l-none rounded-r-[10px] sm:rounded-r-[16px] md:rounded-r-[22px] bg-[#EC0000] text-white overflow-hidden h-[24vw] min-h-[84px] sm:h-[23vw] lg:h-[22.5vw]"
         >
           <!-- Real Micrometer & Kanal C Photo + Anchored Callout onto 0.720 LCD -->
-          <div class="absolute bottom-[2%] left-0 h-[58%] md:h-[48%] lg:h-[50%] xl:h-[62%] aspect-[5358/3135]">
+          <div class="absolute bottom-[3%] left-0 w-[68%] aspect-[5358/3135]">
             <img
               :src="imgTebalPhoto"
               alt="Tebal PASTI Pengukuran Mikrometer Kanal C Kencana"
               class="kencana-pillar-glide-left w-full h-full object-contain pointer-events-none"
             />
-            <div class="absolute left-[64.5%] -top-[28%] md:-top-[50%] lg:-top-[46%] xl:-top-[30%] bottom-[37%] z-20 pointer-events-none">
+            <div class="absolute left-[64.5%] -top-[40%] bottom-[37%] z-20 pointer-events-none">
               <span class="absolute left-0 top-0 bottom-0 w-px bg-white"></span>
               <div class="absolute left-0 top-0 -translate-y-1/2 flex items-center">
-                <span class="w-2.5 sm:w-5 md:w-4 lg:w-6 xl:w-8 2xl:w-12 h-px bg-white"></span>
-                <span class="w-1 h-1 sm:w-1.5 sm:h-1.5 md:w-2 md:h-2 rounded-full bg-white shrink-0"></span>
-                <div class="ml-0.5 sm:ml-1.5 md:ml-2 xl:ml-3 flex items-center gap-1 sm:gap-1.5 md:gap-2 xl:gap-3">
-                  <img :src="imgTebalIcon" alt="" class="w-4 h-4 sm:w-7 sm:h-7 md:w-9 md:h-9 lg:w-12 lg:h-12 xl:w-14 xl:h-14 object-contain shrink-0" />
+                <span class="w-[8cqw] h-px bg-white"></span>
+                <span class="w-[clamp(4px,1.5cqw,9px)] h-[clamp(4px,1.5cqw,9px)] rounded-full bg-white shrink-0"></span>
+                <div class="ml-[2.5cqw] flex items-center gap-[2.2cqw]">
+                  <img
+                    :src="imgTebalIcon"
+                    alt=""
+                    class="w-[clamp(16px,12.5cqw,68px)] h-[clamp(16px,12.5cqw,68px)] object-contain shrink-0"
+                  />
                   <div class="font-figtree leading-[1.1] text-left whitespace-nowrap">
-                    <span class="block text-[6px] sm:text-[10px] md:text-[13px] lg:text-[17px] xl:text-[19px] font-normal">Tebal</span>
-                    <span class="block text-[6.5px] sm:text-[11px] md:text-[14px] lg:text-[19px] xl:text-[21px] font-bold tracking-wide">PASTI</span>
+                    <span class="block text-[clamp(6px,3.8cqw,22px)] font-normal">Tebal</span>
+                    <span class="block text-[clamp(6.5px,4.2cqw,24px)] font-bold tracking-wide">PASTI</span>
                   </div>
                 </div>
               </div>
@@ -847,10 +851,10 @@ const resetForm = () => {
 
         <!-- Card 2: Berat PASTI -->
         <div
-          class="pillar-card relative rounded-[10px] sm:rounded-[16px] md:rounded-[22px] bg-[#EC0000] text-white overflow-hidden h-[24vw] min-h-[84px] sm:h-[160px] md:h-[220px] lg:h-[280px] xl:h-[310px]"
+          class="pillar-card relative rounded-[10px] sm:rounded-[16px] md:rounded-[22px] bg-[#EC0000] text-white overflow-hidden h-[24vw] min-h-[84px] sm:h-[23vw] lg:h-[22.5vw]"
         >
           <!-- Real Crane Scale & Kanal C Photo + Anchored Callout onto red 9 -->
-          <div class="absolute bottom-[1.5%] left-[3%] sm:left-[5%] h-[96%] aspect-[2405/3321]">
+          <div class="absolute bottom-[1.5%] left-[5%] h-[95%] aspect-[2405/3321]">
             <img
               :src="imgBeratPhoto"
               alt="Berat PASTI Crane Scale Kanal C Kencana"
@@ -859,13 +863,17 @@ const resetForm = () => {
             <div class="absolute left-[46.4%] top-[24.6%] h-[11.5%] z-20 pointer-events-none">
               <span class="absolute left-0 top-0 bottom-0 w-px bg-white"></span>
               <div class="absolute left-0 bottom-0 translate-y-1/2 flex items-center">
-                <span class="w-5 sm:w-9 md:w-12 lg:w-20 xl:w-28 h-px bg-white"></span>
-                <span class="w-1 h-1 sm:w-1.5 sm:h-1.5 md:w-2 md:h-2 rounded-full bg-white shrink-0"></span>
-                <div class="ml-0.5 sm:ml-1.5 md:ml-2 lg:ml-3 flex items-center gap-1 sm:gap-1.5 md:gap-2 lg:gap-3">
-                  <img :src="imgBeratIcon" alt="" class="w-4 h-4 sm:w-7 sm:h-7 md:w-9 md:h-9 lg:w-12 lg:h-12 xl:w-14 xl:h-14 object-contain shrink-0" />
+                <span class="w-[26cqw] h-px bg-white"></span>
+                <span class="w-[clamp(4px,1.27cqw,9px)] h-[clamp(4px,1.27cqw,9px)] rounded-full bg-white shrink-0"></span>
+                <div class="ml-[2.1cqw] flex items-center gap-[1.86cqw]">
+                  <img
+                    :src="imgBeratIcon"
+                    alt=""
+                    class="w-[clamp(16px,10.6cqw,68px)] h-[clamp(16px,10.6cqw,68px)] object-contain shrink-0"
+                  />
                   <div class="font-figtree leading-[1.1] text-left whitespace-nowrap">
-                    <span class="block text-[6px] sm:text-[10px] md:text-[13px] lg:text-[17px] xl:text-[19px] font-normal">Berat</span>
-                    <span class="block text-[6.5px] sm:text-[11px] md:text-[14px] lg:text-[19px] xl:text-[21px] font-bold tracking-wide">PASTI</span>
+                    <span class="block text-[clamp(6px,3.22cqw,22px)] font-normal">Berat</span>
+                    <span class="block text-[clamp(6.5px,3.56cqw,24px)] font-bold tracking-wide">PASTI</span>
                   </div>
                 </div>
               </div>
@@ -875,10 +883,10 @@ const resetForm = () => {
 
         <!-- Card 3: Sertifikasi SNI & TKDN -->
         <div
-          class="pillar-card relative rounded-l-[10px] sm:rounded-l-[16px] md:rounded-l-[22px] rounded-r-none bg-[#EC0000] text-white overflow-hidden h-[24vw] min-h-[84px] sm:h-[160px] md:h-[220px] lg:h-[280px] xl:h-[310px]"
+          class="pillar-card relative rounded-l-[10px] sm:rounded-l-[16px] md:rounded-l-[22px] rounded-r-none bg-[#EC0000] text-white overflow-hidden h-[24vw] min-h-[84px] sm:h-[23vw] lg:h-[22.5vw]"
         >
           <!-- Real Magnifying Glass & Printed Kanal C Photo + Anchored Callout onto SNI print -->
-          <div class="absolute bottom-[1.5%] left-[2%] sm:left-[4%] h-[78%] sm:h-[80%] md:h-[82%] aspect-[3002/1905]">
+          <div class="absolute bottom-[2%] left-[4%] w-[94%] aspect-[3002/1905]">
             <img
               :src="imgSniPhoto"
               alt="Sertifikasi SNI dan TKDN Kanal C Kencana"
@@ -886,13 +894,17 @@ const resetForm = () => {
             />
             <div class="absolute left-[31.2%] top-[10%] bottom-[74%] z-20 pointer-events-none">
               <span class="absolute left-0 top-0 bottom-0 w-px bg-white"></span>
-              <span class="absolute left-0 top-0 -translate-x-1/2 -translate-y-1/2 w-1 h-1 sm:w-1.5 sm:h-1.5 md:w-2 md:h-2 rounded-full bg-white"></span>
-              <div class="absolute left-0 top-0 -translate-x-1/2 -translate-y-full pb-0.5 sm:pb-1 md:pb-1.5">
+              <span class="absolute left-0 top-0 -translate-x-1/2 -translate-y-1/2 w-[clamp(4px,1.5cqw,9px)] h-[clamp(4px,1.5cqw,9px)] rounded-full bg-white"></span>
+              <div class="absolute left-0 top-0 -translate-x-1/2 -translate-y-full pb-[1cqw]">
                 <div class="relative flex items-center">
-                  <img :src="imgSniIcon" alt="" class="w-4 h-4 sm:w-7 sm:h-7 md:w-9 md:h-9 lg:w-12 lg:h-12 xl:w-14 xl:h-14 object-contain shrink-0" />
-                  <div class="absolute left-full ml-1 sm:ml-1.5 md:ml-2 lg:ml-3 font-figtree leading-[1.1] text-left whitespace-nowrap">
-                    <span class="block text-[6px] sm:text-[10px] md:text-[13px] lg:text-[17px] xl:text-[19px] font-normal">Sertifikasi</span>
-                    <span class="block text-[6.5px] sm:text-[11px] md:text-[14px] lg:text-[19px] xl:text-[21px] font-bold tracking-wide">SNI &amp; TKDN</span>
+                  <img
+                    :src="imgSniIcon"
+                    alt=""
+                    class="w-[clamp(16px,12.5cqw,68px)] h-[clamp(16px,12.5cqw,68px)] object-contain shrink-0"
+                  />
+                  <div class="absolute left-full ml-[2.5cqw] font-figtree leading-[1.1] text-left whitespace-nowrap">
+                    <span class="block text-[clamp(6px,3.8cqw,22px)] font-normal">Sertifikasi</span>
+                    <span class="block text-[clamp(6.5px,4.2cqw,24px)] font-bold tracking-wide">SNI &amp; TKDN</span>
                   </div>
                 </div>
               </div>
@@ -1088,6 +1100,10 @@ const resetForm = () => {
 </style>
 
 <style scoped>
+.pillar-card {
+  container-type: inline-size;
+}
+
 @media screen and (max-width: 640px) {
   #form-penawaran .penawaran-input,
   #form-penawaran .penawaran-input::placeholder {
