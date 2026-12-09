@@ -149,7 +149,7 @@ const subscribe = async () => {
             <!-- Social Links (Inline) -->
             <div class="pt-1.5 sm:pt-2 flex items-center gap-3">
               <span class="text-xs font-bold text-white shrink-0">
-                {{ t('footer.find_us') }}:
+                {{ t('footer.find_us') }}
               </span>
               <div class="flex items-center space-x-2 text-white">
                 <a 
