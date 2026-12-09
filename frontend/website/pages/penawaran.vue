@@ -4,18 +4,15 @@ import {
   Mail,
   MapPin,
   ChevronDown,
-  ChevronRight,
   CheckCircle2,
   Check,
   Search,
-  MessageCircle,
   Instagram,
   Globe,
   X,
   FileCheck2
 } from 'lucide-vue-next'
 import { INDONESIA_CITIES } from '~/data/indonesiaCities'
-import { usePublicProducts } from '~/composables/usePublicProducts'
 import { trackPixelLead } from '~/composables/useMetaPixel'
 
 import imgHeaderBanner from '~/assets/landingpage/Group 1000003606.png'
@@ -41,6 +38,7 @@ import imgSniIcon from '~/assets/landingpage/Group 1000003593.png'
 
 import imgEcodeckNt from '~/assets/landingpage/ecodeck-nt-1000-promo.png'
 import imgEcodeck1000 from '~/assets/landingpage/ecodeck-1000-promo.png'
+import imgEcosnap450 from '~/assets/landingpage/ecosnap-450-promo.png'
 import imgAirclad from '~/assets/landingpage/airclad-promo.png'
 
 definePageMeta({
@@ -71,115 +69,15 @@ interface OfferForm {
   agreedPrivacy: boolean
 }
 
-interface ProductCategoryGroup {
-  id: number | string
-  name: string
-  slug: string
-  products: string[]
-}
-
-const STATIC_PRODUCT_CATEGORIES: ProductCategoryGroup[] = [
-  {
-    id: 1,
-    name: 'Rangka Baja Ringan',
-    slug: 'rangka-baja-ringan',
-    products: ['Kanal C (Truss)', 'Reng Asimetris']
-  },
-  {
-    id: 2,
-    name: 'Rangka Baja Berat',
-    slug: 'rangka-baja-berat',
-    products: ['CNP Baja Hitam', 'Kanalum (Kanal C Galvalum Berat)', 'Wide Flange (WF)']
-  },
-  {
-    id: 3,
-    name: 'Rangka Partisi',
-    slug: 'rangka-partisi',
-    products: ['Metal Stud', 'U-Runner']
-  },
-  {
-    id: 4,
-    name: 'Rangka Plafon',
-    slug: 'rangka-plafon',
-    products: ['Hollow Plafon Kencana', 'Furing System', 'Wall Angle', 'Shadow Line']
-  },
-  {
-    id: 5,
-    name: 'Struktural Decking',
-    slug: 'struktural-decking',
-    products: ['Floor Deck Bondek KF-620', 'Ecodeck', 'Ecodeck NT', 'Endstop Bondek', 'Wiremesh']
-  },
-  {
-    id: 6,
-    name: 'Roofing & Atap Spandek',
-    slug: 'roofing-atap',
-    products: [
-      'Atap Spandek KR3 760',
-      'Atap Spandek KR5 750',
-      'Atap Spandek KR9 680 / KR10 760 / KR12 930',
-      'Ecoclip (690 & 1000)',
-      'Ecosnap',
-      'Ecospan (750 & 1000)',
-      'Ecotrim (1060)',
-      'Econine',
-      'Gelombang Bulat',
-      'Trimlock',
-      'Atap Lengkung',
-      'Atap Lengkung Flora',
-      'Airclad',
-      'Atap UPVC Kencana'
-    ]
-  },
-  {
-    id: 7,
-    name: 'Genteng Metal',
-    slug: 'genteng-metal',
-    products: [
-      'Genteng Klasik Kencana',
-      'Genteng Cakra Kencana',
-      'Genteng Rocky Kencana',
-      'Genteng Tora-Tora Kencana'
-    ]
-  },
-  {
-    id: 8,
-    name: 'Aksesoris Atap',
-    slug: 'aksesoris-atap',
-    products: [
-      'Nok Standar (Segitiga)',
-      'Nok Bulat',
-      'Nok Genteng Kencana',
-      'Nok Cropping',
-      'Nok SPC',
-      'Turbin Ventilator Kencana'
-    ]
-  },
-  {
-    id: 9,
-    name: 'Dekoratif & Pintu',
-    slug: 'dekoratif-pintu',
-    products: [
-      'Pintu Ruangan Kencana',
-      'Pintu Kamar Mandi Kencana',
-      'Pintu Classic Kencana',
-      'Ceiling 3D & Plafon Dekoratif',
-      'Louvre (Kisi-Kisi Baja)',
-      'Para-Para Kencana'
-    ]
-  },
-  {
-    id: 10,
-    name: 'Pendukung & Insulasi',
-    slug: 'pendukung-insulasi',
-    products: [
-      'Bubble Insulation Kencana',
-      'Self Drilling Screw (SDS)',
-      'Talang System Kencana',
-      'Pipa Galvanis Kotak & Bulat',
-      'Spring Clip Green House'
-    ]
-  }
-]
+const PRODUCT_OPTIONS = [
+  'Rangka Atap',
+  'Rangka Plafon',
+  'Genteng Metal',
+  'Struktur Decking',
+  'Ceiling',
+  'Pintu',
+  'Lainnya'
+] as const
 
 const form = ref<OfferForm>({
   firstName: '',
@@ -224,77 +122,34 @@ const selectCity = (cityName: string) => {
   citySearch.value = ''
 }
 
-// Searchable Expandable Product Category Dropdown State (Data from Website API + Fallback)
+// Product Dropdown State + Custom Input for "Lainnya"
 const productDropdownRef = ref<HTMLElement | null>(null)
-const productSearchInputRef = ref<HTMLInputElement | null>(null)
+const customProductInputRef = ref<HTMLInputElement | null>(null)
 const isProductOpen = ref(false)
-const productSearch = ref('')
-const expandedCategoryId = ref<number | string | null>(null)
-const productCategories = ref<ProductCategoryGroup[]>(STATIC_PRODUCT_CATEGORIES)
-
-const { getCategories, getAllProducts } = usePublicProducts()
-
-const loadWebsiteProducts = async () => {
-  try {
-    const [cats, prods] = await Promise.all([getCategories(), getAllProducts()])
-    if (Array.isArray(cats) && cats.length > 0 && Array.isArray(prods) && prods.length > 0) {
-      const activeProds = prods.filter((p) => p.status !== 'discontinued')
-      const grouped: ProductCategoryGroup[] = cats
-        .filter((c) => c.is_active !== false)
-        .sort((a, b) => (a.sort_order ?? 0) - (b.sort_order ?? 0))
-        .map((cat) => ({
-          id: cat.id,
-          name: cat.name,
-          slug: cat.slug,
-          products: activeProds
-            .filter((p) => p.product_category_id === cat.id)
-            .sort((a, b) => (a.sort_order ?? 0) - (b.sort_order ?? 0))
-            .map((p) => p.name)
-        }))
-        .filter((g) => g.products.length > 0)
-
-      if (grouped.length > 0) {
-        productCategories.value = grouped
-      }
-    }
-  } catch {
-    // Keep static website catalog fallback
-  }
-}
-
-const filteredProductSearchResults = computed(() => {
-  const q = productSearch.value.trim().toLowerCase()
-  if (!q) return []
-  const matches: Array<{ productName: string; categoryName: string }> = []
-  for (const cat of productCategories.value) {
-    const catMatches = cat.name.toLowerCase().includes(q)
-    for (const prod of cat.products) {
-      if (catMatches || prod.toLowerCase().includes(q)) {
-        matches.push({ productName: prod, categoryName: cat.name })
-      }
-    }
-  }
-  return matches
-})
+const customProduct = ref('')
 
 const toggleProductDropdown = () => {
   isCityOpen.value = false
   isProductOpen.value = !isProductOpen.value
-  if (isProductOpen.value) {
-    nextTick(() => {
-      productSearchInputRef.value?.focus()
-    })
-  }
-}
-
-const toggleCategoryExpand = (catId: number | string) => {
-  expandedCategoryId.value = expandedCategoryId.value === catId ? null : catId
 }
 
 const selectProductItem = (productName: string) => {
   form.value.product = productName
   isProductOpen.value = false
-  productSearch.value = ''
+  if (productName === 'Lainnya') {
+    nextTick(() => {
+      customProductInputRef.value?.focus()
+    })
+  } else {
+    customProduct.value = ''
+  }
+}
+
+const getResolvedProduct = () => {
+  if (form.value.product === 'Lainnya') {
+    return customProduct.value.trim() || 'Lainnya'
+  }
+  return form.value.product.trim()
 }
 
 const handleDocumentClick = (e: MouseEvent) => {
@@ -315,7 +170,6 @@ const handleEscapeKey = (e: KeyboardEvent) => {
 }
 
 onMounted(() => {
-  loadWebsiteProducts()
   if (typeof document !== 'undefined') {
     document.addEventListener('click', handleDocumentClick)
     document.addEventListener('keydown', handleEscapeKey)
@@ -330,35 +184,22 @@ onUnmounted(() => {
 })
 
 const CARD_TO_WEBSITE_PRODUCT_MAP: Record<string, string> = {
-  'Kanal C': 'Kanal C (Truss)',
-  'Reng Asimetris': 'Reng Asimetris',
-  'Ceiling 3D': 'Ceiling 3D & Plafon Dekoratif',
-  'Para-Para': 'Para-Para Kencana',
-  'Ecosnap 450': 'Ecosnap',
-  AirClad: 'Airclad',
-  'Ecodeck NT 1000': 'Ecodeck NT',
-  'Ecodeck 1000': 'Ecodeck'
-}
-
-const buildWhatsappUrl = () => {
-  const fullName = form.value.firstName.trim()
-  const lines = [
-    'Halo KENCANA 👋',
-    '',
-    'Saya ingin mengklaim *Penawaran Spesial & Gratis Konsultasi Konstruksi* melalui halaman /penawaran:',
-    `• Nama: ${fullName || '-'}`,
-    `• No. Telepon: ${form.value.phone || '-'}`,
-    `• Email: ${form.value.email || '-'}`,
-    `• Kota: ${form.value.city || '-'}`,
-    `• Produk yang dibutuhkan: ${form.value.product || 'Konsultasi Umum'}`,
-    '',
-    'Mohon dibantu informasi harga resmi dan perhitungannya. Terima kasih!'
-  ]
-  return `https://api.whatsapp.com/send/?phone=6281131158000&text=${encodeURIComponent(lines.join('\n'))}`
+  'Kanal C': 'Rangka Atap',
+  'Reng Asimetris': 'Rangka Atap',
+  'Ceiling 3D': 'Ceiling',
+  'Ecodeck NT 1000': 'Struktur Decking',
+  'Ecodeck 1000': 'Struktur Decking'
 }
 
 const selectProductAndScroll = (productName: string) => {
-  form.value.product = CARD_TO_WEBSITE_PRODUCT_MAP[productName] || productName
+  const mapped = CARD_TO_WEBSITE_PRODUCT_MAP[productName]
+  if (mapped) {
+    form.value.product = mapped
+    customProduct.value = ''
+  } else {
+    form.value.product = 'Lainnya'
+    customProduct.value = productName
+  }
   isSubmitted.value = false
   if (typeof document !== 'undefined') {
     const el = document.getElementById('form-penawaran')
@@ -381,15 +222,20 @@ const handleSubmit = async () => {
     formError.value = 'Mohon masukkan alamat email yang valid.'
     return
   }
+  if (form.value.product === 'Lainnya' && !customProduct.value.trim()) {
+    formError.value = 'Mohon tuliskan produk yang Anda butuhkan.'
+    return
+  }
   if (!form.value.agreedPrivacy) {
     formError.value = 'Anda harus menyetujui Kebijakan Privasi sebelum mengirim formulir.'
     return
   }
 
+  const resolvedProduct = getResolvedProduct()
   isSubmitting.value = true
   try {
     trackPixelLead({
-      content_name: form.value.product || 'Penawaran Spesial Kencana',
+      content_name: resolvedProduct || 'Penawaran Spesial Kencana',
       content_category: 'Landing Page Penawaran',
       city: form.value.city || undefined
     })
@@ -398,7 +244,7 @@ const handleSubmit = async () => {
       ;(window as any).dataLayer.push({
         event: 'generate_lead',
         lead_source: 'landing_page_penawaran',
-        product_interest: form.value.product || 'general',
+        product_interest: resolvedProduct || 'general',
         city: form.value.city || 'unspecified'
       })
     }
@@ -511,7 +357,7 @@ const resetForm = () => {
             class="max-w-md md:max-w-[490px] w-full mx-auto md:ml-auto bg-white rounded-xl sm:rounded-2xl shadow-[0_10px_30px_rgba(0,0,0,0.12)] sm:shadow-[0_14px_45px_rgba(0,0,0,0.12)] border border-slate-100/90 px-3.5 pt-4 pb-3.5 sm:p-6 md:p-8 lg:p-10"
           >
             <!-- Success State -->
-            <div v-if="isSubmitted" class="py-4 sm:py-6 text-center space-y-3 sm:space-y-5">
+            <div v-if="isSubmitted" class="py-4 sm:py-8 text-center space-y-3 sm:space-y-5">
               <div
                 class="w-12 h-12 sm:w-16 sm:h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto"
               >
@@ -521,24 +367,15 @@ const resetForm = () => {
                 <h2 class="text-base sm:text-xl font-bold text-slate-900">
                   Terima Kasih, {{ form.firstName }}!
                 </h2>
-                <p class="text-[11px] sm:text-sm text-slate-600 max-w-md mx-auto">
-                  Data permintaan penawaran Anda telah kami terima. Klik tombol di bawah untuk langsung terhubung dengan tim WhatsApp Halo KENCANA.
+                <p class="text-[11px] sm:text-sm text-slate-600 max-w-md mx-auto leading-relaxed">
+                  Data permintaan penawaran Anda telah kami terima. Tim Halo KENCANA akan segera menghubungi Anda melalui telepon atau email.
                 </p>
               </div>
-              <div class="flex flex-col sm:flex-row gap-2 sm:gap-3 justify-center pt-1 sm:pt-2">
-                <a
-                  :href="buildWhatsappUrl()"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="inline-flex items-center justify-center gap-1.5 sm:gap-2 px-4 py-2.5 sm:px-6 sm:py-3 rounded-lg sm:rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm shadow-lg transition-all"
-                >
-                  <MessageCircle class="w-4 h-4" />
-                  <span>Lanjut ke WhatsApp KENCANA</span>
-                </a>
+              <div class="flex justify-center pt-1 sm:pt-2">
                 <button
                   type="button"
                   @click="resetForm"
-                  class="inline-flex items-center justify-center px-4 py-2.5 sm:px-5 sm:py-3 rounded-lg sm:rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-xs sm:text-sm transition-colors"
+                  class="inline-flex items-center justify-center px-4 py-2 sm:px-6 sm:py-2.5 rounded-lg sm:rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-xs sm:text-sm transition-colors cursor-pointer"
                 >
                   Ubah Data
                 </button>
@@ -639,46 +476,46 @@ const resetForm = () => {
                 <!-- Searchable Cities Panel -->
                 <div
                   v-if="isCityOpen"
-                  class="absolute right-0 w-[240px] sm:w-auto sm:left-0 top-full mt-1.5 z-50 bg-white rounded-xl border border-slate-200 shadow-2xl overflow-hidden"
+                  class="absolute left-0 right-0 top-full mt-1 sm:mt-1.5 z-50 bg-white rounded-lg sm:rounded-xl border border-slate-200 shadow-2xl overflow-hidden"
                 >
-                  <div class="p-2 border-b border-slate-100 bg-slate-50/70">
+                  <div class="p-1.5 sm:p-2 border-b border-slate-100 bg-slate-50/70">
                     <div class="relative">
                       <Search
-                        class="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
+                        class="w-3 h-3 sm:w-3.5 sm:h-3.5 text-slate-400 absolute left-2 sm:left-3 top-1/2 -translate-y-1/2 pointer-events-none"
                       />
                       <input
                         ref="citySearchInputRef"
                         v-model="citySearch"
                         type="text"
-                        placeholder="Cari kota / kabupaten di Indonesia..."
-                        class="w-full pl-8 pr-7 py-2 rounded-lg border border-slate-200 bg-white text-xs text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-red-600 focus:border-red-600"
+                        placeholder="Cari kota / kabupaten..."
+                        class="penawaran-input w-full pl-6 pr-5 py-1 sm:pl-8 sm:pr-7 sm:py-2 rounded-md sm:rounded-lg border border-slate-200 bg-white text-[8.5px] sm:text-xs text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-red-600 focus:border-red-600"
                       />
                       <button
                         v-if="citySearch"
                         type="button"
                         @click="citySearch = ''"
-                        class="absolute right-2 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600"
+                        class="absolute right-1.5 sm:right-2 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600"
                       >
-                        <X class="w-3.5 h-3.5" />
+                        <X class="w-3 h-3 sm:w-3.5 sm:h-3.5" />
                       </button>
                     </div>
                   </div>
 
-                  <div class="max-h-56 overflow-y-auto divide-y divide-slate-50">
+                  <div class="max-h-44 sm:max-h-56 overflow-y-auto divide-y divide-slate-50">
                     <button
                       v-for="c in filteredCities"
                       :key="c"
                       type="button"
                       @click="selectCity(c)"
-                      class="w-full px-3.5 py-2.5 text-left text-xs flex items-center justify-between gap-2 hover:bg-red-50 hover:text-red-700 transition-colors cursor-pointer"
+                      class="w-full px-2.5 py-1.5 sm:px-3.5 sm:py-2.5 text-left text-[9.5px] sm:text-xs flex items-center justify-between gap-1.5 sm:gap-2 hover:bg-red-50 hover:text-red-700 transition-colors cursor-pointer"
                       :class="form.city === c ? 'bg-red-50/80 text-red-700 font-semibold' : 'text-slate-700'"
                     >
                       <span class="truncate">{{ c }}</span>
-                      <Check v-if="form.city === c" class="w-3.5 h-3.5 text-red-600 shrink-0" />
+                      <Check v-if="form.city === c" class="w-3 h-3 sm:w-3.5 sm:h-3.5 text-red-600 shrink-0" />
                     </button>
                     <div
                       v-if="filteredCities.length === 0"
-                      class="px-4 py-6 text-center text-xs text-slate-400"
+                      class="px-3 py-4 sm:px-4 sm:py-6 text-center text-[9.5px] sm:text-xs text-slate-400"
                     >
                       Kota "{{ citySearch }}" tidak ditemukan.
                     </div>
@@ -712,98 +549,44 @@ const resetForm = () => {
                   />
                 </button>
 
-                <!-- Searchable Category -> Product Panel -->
+                <!-- Product Options List -->
                 <div
                   v-if="isProductOpen"
-                  class="absolute right-0 w-[250px] sm:w-auto sm:left-0 top-full mt-1.5 z-50 bg-white rounded-xl border border-slate-200 shadow-2xl overflow-hidden"
+                  class="absolute left-0 right-0 top-full mt-1 sm:mt-1.5 z-50 bg-white rounded-lg sm:rounded-xl border border-slate-200 shadow-2xl overflow-hidden"
                 >
-                  <div class="p-2 border-b border-slate-100 bg-slate-50/70">
-                    <div class="relative">
-                      <Search
-                        class="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
-                      />
-                      <input
-                        ref="productSearchInputRef"
-                        v-model="productSearch"
-                        type="text"
-                        placeholder="Cari kategori atau nama produk..."
-                        class="w-full pl-8 pr-7 py-2 rounded-lg border border-slate-200 bg-white text-xs text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-red-600 focus:border-red-600"
-                      />
-                      <button
-                        v-if="productSearch"
-                        type="button"
-                        @click="productSearch = ''"
-                        class="absolute right-2 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600"
-                      >
-                        <X class="w-3.5 h-3.5" />
-                      </button>
-                    </div>
-                  </div>
-
-                  <!-- Search Mode: Matching Products & Categories -->
-                  <div v-if="productSearch.trim()" class="max-h-64 overflow-y-auto divide-y divide-slate-50">
+                  <div class="max-h-56 sm:max-h-64 overflow-y-auto divide-y divide-slate-50">
                     <button
-                      v-for="item in filteredProductSearchResults"
-                      :key="`${item.categoryName}-${item.productName}`"
+                      v-for="option in PRODUCT_OPTIONS"
+                      :key="option"
                       type="button"
-                      @click="selectProductItem(item.productName)"
-                      class="w-full px-3.5 py-2.5 text-left hover:bg-red-50 transition-colors flex items-center justify-between gap-2 cursor-pointer"
-                      :class="form.product === item.productName ? 'bg-red-50/80 text-red-700 font-semibold' : 'text-slate-800'"
+                      @click="selectProductItem(option)"
+                      class="w-full px-2.5 py-1.5 sm:px-3.5 sm:py-2.5 text-left text-[9.5px] sm:text-xs flex items-center justify-between gap-1.5 sm:gap-2 hover:bg-red-50 hover:text-red-700 transition-colors cursor-pointer"
+                      :class="form.product === option ? 'bg-red-50/80 text-red-700 font-semibold' : 'text-slate-700'"
                     >
-                      <span class="text-xs truncate">{{ item.productName }}</span>
-                      <span class="text-[10px] px-2 py-0.5 rounded-full bg-slate-100 text-slate-500 shrink-0">
-                        {{ item.categoryName }}
-                      </span>
+                      <span class="truncate">{{ option }}</span>
+                      <Check v-if="form.product === option" class="w-3 h-3 sm:w-3.5 sm:h-3.5 text-red-600 shrink-0" />
                     </button>
-                    <div
-                      v-if="filteredProductSearchResults.length === 0"
-                      class="px-4 py-6 text-center text-xs text-slate-400"
-                    >
-                      Produk "{{ productSearch }}" tidak ditemukan.
-                    </div>
-                  </div>
-
-                  <!-- Default Mode: Categories List (Click category to reveal its products) -->
-                  <div v-else class="max-h-64 overflow-y-auto divide-y divide-slate-100">
-                    <div v-for="cat in productCategories" :key="cat.id">
-                      <button
-                        type="button"
-                        @click="toggleCategoryExpand(cat.id)"
-                        class="w-full px-3.5 py-2.5 text-left flex items-center justify-between gap-2 hover:bg-slate-50 transition-colors cursor-pointer"
-                        :class="expandedCategoryId === cat.id ? 'bg-red-50/50 text-red-700' : 'text-slate-800'"
-                      >
-                        <span class="text-xs font-semibold truncate">{{ cat.name }}</span>
-                        <span class="flex items-center gap-1.5 shrink-0">
-                          <span class="text-[10px] text-slate-400 font-medium">
-                            {{ cat.products.length }} produk
-                          </span>
-                          <ChevronRight
-                            class="w-3.5 h-3.5 text-slate-400 transition-transform duration-200"
-                            :class="expandedCategoryId === cat.id ? 'rotate-90 text-red-600' : ''"
-                          />
-                        </span>
-                      </button>
-
-                      <!-- Products inside expanded category -->
-                      <div
-                        v-if="expandedCategoryId === cat.id"
-                        class="bg-slate-50/70 border-t border-slate-100 divide-y divide-slate-100/80"
-                      >
-                        <button
-                          v-for="prodName in cat.products"
-                          :key="prodName"
-                          type="button"
-                          @click="selectProductItem(prodName)"
-                          class="w-full pl-6 pr-3.5 py-2 text-left text-xs flex items-center justify-between gap-2 hover:bg-red-50 hover:text-red-700 transition-colors cursor-pointer"
-                          :class="form.product === prodName ? 'text-red-700 font-semibold bg-red-50/80' : 'text-slate-700'"
-                        >
-                          <span class="truncate">{{ prodName }}</span>
-                          <Check v-if="form.product === prodName" class="w-3.5 h-3.5 text-red-600 shrink-0" />
-                        </button>
-                      </div>
-                    </div>
                   </div>
                 </div>
+              </div>
+
+              <!-- Custom Product Input when "Lainnya" is selected -->
+              <div v-if="form.product === 'Lainnya'" class="relative">
+                <label
+                  for="customProduct"
+                  class="absolute -top-1.5 sm:-top-2 left-2 sm:left-3.5 bg-white px-0.5 sm:px-1 text-[7px] sm:text-[11px] font-medium text-slate-800 z-10 whitespace-nowrap"
+                >
+                  Produk Lainnya <span class="text-red-600">*</span>
+                </label>
+                <input
+                  id="customProduct"
+                  ref="customProductInputRef"
+                  v-model="customProduct"
+                  type="text"
+                  required
+                  placeholder="Ketik produk yang dibutuhkan..."
+                  class="penawaran-input w-full px-2.5 py-1.5 sm:px-4 sm:py-3 rounded-lg sm:rounded-xl border border-slate-200 bg-white text-[8.5px] sm:text-xs md:text-[13px] leading-[1.35] text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-red-600 focus:border-red-600 transition-all"
+                />
               </div>
 
               <!-- Checkbox Kebijakan Privasi -->
@@ -854,7 +637,7 @@ const resetForm = () => {
       <div class="grid grid-cols-2 gap-2 sm:gap-6">
         <!-- Card 1: Rangka Atap (Kanal C & Reng Asimetris) -->
         <div
-          class="relative aspect-[705/550] rounded-[12px] sm:rounded-[22px] overflow-hidden shadow-md border border-slate-200/70 flex flex-col justify-end px-1.5 pb-1.5 sm:px-4 sm:pb-5 group"
+          class="relative aspect-[705/550] rounded-[12px] sm:rounded-[22px] overflow-hidden shadow-md border border-slate-200/70 flex flex-col justify-end px-1.5 pb-1.5 sm:px-4 sm:pb-5 group transition-all duration-300 ease-out hover:-translate-y-1.5 hover:shadow-xl"
         >
           <img
             :src="imgBgRangkaAtap"
@@ -864,24 +647,24 @@ const resetForm = () => {
           <div class="relative z-10 grid grid-cols-2 gap-1 sm:gap-2.5">
             <div
               @click="selectProductAndScroll('Kanal C')"
-              class="aspect-[320/195] bg-white rounded-[8px] sm:rounded-[14px] px-1 pt-1 pb-0.5 sm:px-2.5 sm:pt-3 sm:pb-2.5 shadow-md hover:shadow-lg transition-all cursor-pointer flex flex-col items-center text-center justify-between overflow-hidden"
+              class="group/card aspect-[320/195] bg-white rounded-[8px] sm:rounded-[14px] px-1 pt-1 pb-0.5 sm:px-2.5 sm:pt-3 sm:pb-2.5 shadow-md hover:shadow-xl hover:-translate-y-1.5 hover:scale-[1.06] hover:z-20 active:scale-[0.98] transition-all duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] cursor-pointer flex flex-col items-center text-center justify-between overflow-hidden"
             >
-              <span class="font-figtree text-[6.5px] min-[400px]:text-[7.5px] sm:text-[13px] md:text-[15px] font-normal text-slate-900 leading-tight whitespace-nowrap">Kanal C</span>
-              <img :src="imgKanalC" alt="Kanal C" class="h-[60%] w-auto max-w-[82%] object-contain" />
+              <span class="font-figtree text-[6.5px] min-[400px]:text-[7.5px] sm:text-[13px] md:text-[15px] font-normal text-slate-900 group-hover/card:text-[#E52D27] transition-colors duration-200 leading-tight whitespace-nowrap">Kanal C</span>
+              <img :src="imgKanalC" alt="Kanal C" class="h-[60%] w-auto max-w-[82%] object-contain transition-transform duration-300 group-hover/card:scale-105" />
             </div>
             <div
               @click="selectProductAndScroll('Reng Asimetris')"
-              class="aspect-[320/195] bg-white rounded-[8px] sm:rounded-[14px] px-1 pt-1 pb-0.5 sm:px-2.5 sm:pt-3 sm:pb-2.5 shadow-md hover:shadow-lg transition-all cursor-pointer flex flex-col items-center text-center justify-between overflow-hidden"
+              class="group/card aspect-[320/195] bg-white rounded-[8px] sm:rounded-[14px] px-1 pt-1 pb-0.5 sm:px-2.5 sm:pt-3 sm:pb-2.5 shadow-md hover:shadow-xl hover:-translate-y-1.5 hover:scale-[1.06] hover:z-20 active:scale-[0.98] transition-all duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] cursor-pointer flex flex-col items-center text-center justify-between overflow-hidden"
             >
-              <span class="font-figtree text-[6.5px] min-[400px]:text-[7.5px] sm:text-[13px] md:text-[15px] font-normal text-slate-900 leading-tight whitespace-nowrap">Reng Asimetris</span>
-              <img :src="imgReng" alt="Reng Asimetris" class="h-[64%] w-[86%] object-contain" />
+              <span class="font-figtree text-[6.5px] min-[400px]:text-[7.5px] sm:text-[13px] md:text-[15px] font-normal text-slate-900 group-hover/card:text-[#E52D27] transition-colors duration-200 leading-tight whitespace-nowrap">Reng Asimetris</span>
+              <img :src="imgReng" alt="Reng Asimetris" class="h-[64%] w-[86%] object-contain transition-transform duration-300 group-hover/card:scale-105" />
             </div>
           </div>
         </div>
 
         <!-- Card 2: Plafon & Dekoratif (Ceiling 3D & Para-Para) -->
         <div
-          class="relative aspect-[705/550] rounded-[12px] sm:rounded-[22px] overflow-hidden shadow-md border border-slate-200/70 flex flex-col justify-end px-1.5 pb-1.5 sm:px-4 sm:pb-5 group"
+          class="relative aspect-[705/550] rounded-[12px] sm:rounded-[22px] overflow-hidden shadow-md border border-slate-200/70 flex flex-col justify-end px-1.5 pb-1.5 sm:px-4 sm:pb-5 group transition-all duration-300 ease-out hover:-translate-y-1.5 hover:shadow-xl"
         >
           <img
             :src="imgBgCeiling"
@@ -891,20 +674,20 @@ const resetForm = () => {
           <div class="relative z-10 grid grid-cols-2 gap-1 sm:gap-2.5">
             <div
               @click="selectProductAndScroll('Ceiling 3D')"
-              class="aspect-[320/195] bg-white rounded-[8px] sm:rounded-[14px] px-1 sm:px-3 shadow-md hover:shadow-lg transition-all cursor-pointer flex items-center justify-between gap-0.5 sm:gap-1.5 overflow-hidden relative"
+              class="group/card aspect-[320/195] bg-white rounded-[8px] sm:rounded-[14px] px-1 sm:px-3 shadow-md hover:shadow-xl hover:-translate-y-1.5 hover:scale-[1.06] hover:z-20 active:scale-[0.98] transition-all duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] cursor-pointer flex items-center justify-between gap-0.5 sm:gap-1.5 overflow-hidden relative"
             >
-              <img :src="imgCeiling3d" alt="Ceiling 3D" class="h-[92%] w-[46%] object-contain object-bottom self-end shrink-0" />
-              <span class="font-figtree text-[6.5px] min-[400px]:text-[7.5px] sm:text-[13px] md:text-[15px] font-normal text-slate-900 leading-tight text-left flex-1">Ceiling 3D</span>
+              <img :src="imgCeiling3d" alt="Ceiling 3D" class="h-[92%] w-[46%] object-contain object-bottom self-end shrink-0 transition-transform duration-300 group-hover/card:scale-105" />
+              <span class="font-figtree text-[6.5px] min-[400px]:text-[7.5px] sm:text-[13px] md:text-[15px] font-normal text-slate-900 group-hover/card:text-[#E52D27] transition-colors duration-200 leading-tight text-left flex-1">Ceiling 3D</span>
             </div>
             <div
               @click="selectProductAndScroll('Para-Para')"
-              class="aspect-[320/195] bg-white rounded-[8px] sm:rounded-[14px] shadow-md hover:shadow-lg transition-all cursor-pointer overflow-hidden relative"
+              class="group/card aspect-[320/195] bg-white rounded-[8px] sm:rounded-[14px] shadow-md hover:shadow-xl hover:-translate-y-1.5 hover:scale-[1.06] hover:z-20 active:scale-[0.98] transition-all duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] cursor-pointer overflow-hidden relative"
             >
-              <span class="font-figtree text-[6.5px] min-[400px]:text-[7.5px] sm:text-[13px] md:text-[15px] font-normal text-slate-900 leading-tight absolute top-[16%] sm:top-[22%] right-[6%] sm:right-[8%] z-10">Para-Para</span>
+              <span class="font-figtree text-[6.5px] min-[400px]:text-[7.5px] sm:text-[13px] md:text-[15px] font-normal text-slate-900 group-hover/card:text-[#E52D27] transition-colors duration-200 leading-tight absolute top-[16%] sm:top-[22%] right-[6%] sm:right-[8%] z-10">Para-Para</span>
               <img
                 :src="imgParaPara"
                 alt="Para-Para"
-                class="absolute bottom-0 left-0 w-[88%] max-h-full object-contain object-left-bottom pointer-events-none"
+                class="absolute bottom-0 left-0 w-[88%] max-h-full object-contain object-left-bottom pointer-events-none transition-transform duration-300 group-hover/card:scale-105"
               />
             </div>
           </div>
@@ -912,7 +695,7 @@ const resetForm = () => {
 
         <!-- Card 3: Atap & Dinding (Ecosnap 450 & AirClad) -->
         <div
-          class="relative aspect-[705/550] rounded-[12px] sm:rounded-[22px] overflow-hidden shadow-md border border-slate-200/70 flex flex-col justify-end px-1.5 pb-1.5 sm:px-4 sm:pb-5 group"
+          class="relative aspect-[705/550] rounded-[12px] sm:rounded-[22px] overflow-hidden shadow-md border border-slate-200/70 flex flex-col justify-end px-1.5 pb-1.5 sm:px-4 sm:pb-5 group transition-all duration-300 ease-out hover:-translate-y-1.5 hover:shadow-xl"
         >
           <img
             :src="imgBgAtap"
@@ -923,28 +706,26 @@ const resetForm = () => {
           <div class="relative z-10 grid grid-cols-2 gap-1 sm:gap-2.5">
             <div
               @click="selectProductAndScroll('Ecosnap 450')"
-              class="aspect-[320/195] bg-white rounded-[8px] sm:rounded-[14px] px-1 sm:px-3 py-1 sm:py-2 shadow-md hover:shadow-lg transition-all cursor-pointer flex items-center justify-between gap-0.5 sm:gap-1.5 overflow-hidden"
+              class="group/card aspect-[320/195] bg-white rounded-[8px] sm:rounded-[14px] px-1.5 sm:px-3 py-1 sm:py-2.5 shadow-md hover:shadow-xl hover:-translate-y-1.5 hover:scale-[1.06] hover:z-20 active:scale-[0.98] transition-all duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] cursor-pointer flex items-center justify-between gap-1 sm:gap-2 overflow-hidden"
             >
-              <div class="w-[54%] h-full flex items-center justify-center shrink-0 overflow-hidden">
-                <img
-                  src="/images/products/atap-kalkulator/ecosnap.png"
-                  alt="Ecosnap 450"
-                  class="w-[95%] max-w-none -rotate-[50deg] object-contain"
-                />
-              </div>
-              <span class="font-figtree text-[6.5px] min-[400px]:text-[7.5px] sm:text-[13px] md:text-[15px] font-normal text-slate-900 leading-[1.25] sm:leading-[1.3] text-left flex-1">
+              <img
+                :src="imgEcosnap450"
+                alt="Ecosnap 450"
+                class="w-[56%] max-h-[88%] object-contain shrink-0 transition-transform duration-300 group-hover/card:scale-105"
+              />
+              <span class="font-figtree text-[6.5px] min-[400px]:text-[7.5px] sm:text-[13px] md:text-[15px] font-normal text-slate-900 group-hover/card:text-[#E52D27] transition-colors duration-200 leading-[1.35] sm:leading-[1.5] text-left self-start pt-1 sm:pt-2 flex-1">
                 Ecosnap<br />450
               </span>
             </div>
             <div
               @click="selectProductAndScroll('AirClad')"
-              class="aspect-[320/195] bg-white rounded-[8px] sm:rounded-[14px] pt-1 sm:pt-3 shadow-md hover:shadow-lg transition-all cursor-pointer flex flex-col items-center text-center overflow-hidden relative"
+              class="group/card aspect-[320/195] bg-white rounded-[8px] sm:rounded-[14px] pt-1 sm:pt-3 shadow-md hover:shadow-xl hover:-translate-y-1.5 hover:scale-[1.06] hover:z-20 active:scale-[0.98] transition-all duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] cursor-pointer flex flex-col items-center text-center overflow-hidden relative"
             >
-              <span class="font-figtree text-[6.5px] min-[400px]:text-[7.5px] sm:text-[13px] md:text-[15px] font-normal text-slate-900 leading-tight relative z-10">AirClad</span>
+              <span class="font-figtree text-[6.5px] min-[400px]:text-[7.5px] sm:text-[13px] md:text-[15px] font-normal text-slate-900 group-hover/card:text-[#E52D27] transition-colors duration-200 leading-tight relative z-10">AirClad</span>
               <img
                 :src="imgAirclad"
                 alt="AirClad"
-                class="absolute bottom-0 inset-x-0 mx-auto w-[96%] max-h-[84%] object-contain object-bottom pointer-events-none"
+                class="absolute bottom-0 inset-x-0 mx-auto w-[96%] max-h-[84%] object-contain object-bottom pointer-events-none transition-transform duration-300 group-hover/card:scale-105"
               />
             </div>
           </div>
@@ -952,7 +733,7 @@ const resetForm = () => {
 
         <!-- Card 4: Struktural Decking (Ecodeck NT 1000 & Ecodeck 1000) -->
         <div
-          class="relative aspect-[705/550] rounded-[12px] sm:rounded-[22px] overflow-hidden shadow-md border border-slate-200/70 flex flex-col justify-end px-1.5 pb-1.5 sm:px-4 sm:pb-5 group"
+          class="relative aspect-[705/550] rounded-[12px] sm:rounded-[22px] overflow-hidden shadow-md border border-slate-200/70 flex flex-col justify-end px-1.5 pb-1.5 sm:px-4 sm:pb-5 group transition-all duration-300 ease-out hover:-translate-y-1.5 hover:shadow-xl"
         >
           <img
             :src="imgBgDecking"
@@ -962,36 +743,36 @@ const resetForm = () => {
           <div class="relative z-10 grid grid-cols-2 gap-1 sm:gap-2.5">
             <div
               @click="selectProductAndScroll('Ecodeck NT 1000')"
-              class="aspect-[320/195] bg-white rounded-[8px] sm:rounded-[14px] px-0.5 pt-1 pb-0.5 sm:px-2 sm:pt-3 sm:pb-2.5 shadow-md hover:shadow-lg transition-all cursor-pointer flex flex-col items-center text-center justify-between overflow-hidden"
+              class="group/card aspect-[320/195] bg-white rounded-[8px] sm:rounded-[14px] px-0.5 pt-1 pb-0.5 sm:px-2 sm:pt-3 sm:pb-2.5 shadow-md hover:shadow-xl hover:-translate-y-1.5 hover:scale-[1.06] hover:z-20 active:scale-[0.98] transition-all duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] cursor-pointer flex flex-col items-center text-center justify-between overflow-hidden"
             >
-              <span class="font-figtree text-[6.5px] min-[400px]:text-[7.5px] sm:text-[13px] md:text-[15px] font-normal text-slate-900 leading-tight relative z-10 whitespace-nowrap">Ecodeck NT 1000</span>
-              <img :src="imgEcodeckNt" alt="Ecodeck NT 1000" class="w-[84%] max-h-[62%] object-contain" />
+              <span class="font-figtree text-[6.5px] min-[400px]:text-[7.5px] sm:text-[13px] md:text-[15px] font-normal text-slate-900 group-hover/card:text-[#E52D27] transition-colors duration-200 leading-tight relative z-10 whitespace-nowrap">Ecodeck NT 1000</span>
+              <img :src="imgEcodeckNt" alt="Ecodeck NT 1000" class="w-[84%] max-h-[62%] object-contain transition-transform duration-300 group-hover/card:scale-105" />
             </div>
             <div
               @click="selectProductAndScroll('Ecodeck 1000')"
-              class="aspect-[320/195] bg-white rounded-[8px] sm:rounded-[14px] px-0.5 pt-1 pb-0.5 sm:px-2 sm:pt-3 sm:pb-2.5 shadow-md hover:shadow-lg transition-all cursor-pointer flex flex-col items-center text-center justify-between overflow-hidden"
+              class="group/card aspect-[320/195] bg-white rounded-[8px] sm:rounded-[14px] px-0.5 pt-1 pb-0.5 sm:px-2 sm:pt-3 sm:pb-2.5 shadow-md hover:shadow-xl hover:-translate-y-1.5 hover:scale-[1.06] hover:z-20 active:scale-[0.98] transition-all duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] cursor-pointer flex flex-col items-center text-center justify-between overflow-hidden"
             >
-              <span class="font-figtree text-[6.5px] min-[400px]:text-[7.5px] sm:text-[13px] md:text-[15px] font-normal text-slate-900 leading-tight relative z-10 whitespace-nowrap">Ecodeck 1000</span>
-              <img :src="imgEcodeck1000" alt="Ecodeck 1000" class="w-[92%] max-h-[58%] object-contain" />
+              <span class="font-figtree text-[6.5px] min-[400px]:text-[7.5px] sm:text-[13px] md:text-[15px] font-normal text-slate-900 group-hover/card:text-[#E52D27] transition-colors duration-200 leading-tight relative z-10 whitespace-nowrap">Ecodeck 1000</span>
+              <img :src="imgEcodeck1000" alt="Ecodeck 1000" class="w-[92%] max-h-[58%] object-contain transition-transform duration-300 group-hover/card:scale-105" />
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 3 Red Pillars: Always 1 Row Edge-to-Edge on Mobile, Tablet & Desktop -->
+    <!-- 3 Red Pillars: Always 1 Row Edge-to-Edge with Subtle Horizontal Image Glide -->
     <section class="w-full pt-3 sm:pt-6 md:pt-8 pb-1.5 sm:pb-2.5 md:pb-3">
       <div class="grid grid-cols-[1fr_1.18fr_1fr] gap-1 sm:gap-2 md:gap-3 lg:gap-3.5 px-0">
         <!-- Card 1: Tebal PASTI -->
         <div
-          class="relative rounded-l-none rounded-r-[10px] sm:rounded-r-[16px] md:rounded-r-[22px] bg-[#EC0000] text-white overflow-hidden h-[24vw] min-h-[84px] sm:h-[160px] md:h-[220px] lg:h-[280px] xl:h-[310px]"
+          class="pillar-card relative rounded-l-none rounded-r-[10px] sm:rounded-r-[16px] md:rounded-r-[22px] bg-[#EC0000] text-white overflow-hidden h-[24vw] min-h-[84px] sm:h-[160px] md:h-[220px] lg:h-[280px] xl:h-[310px]"
         >
           <!-- Real Micrometer & Kanal C Photo + Anchored Callout onto 0.720 LCD -->
           <div class="absolute bottom-[2%] left-0 h-[58%] md:h-[48%] lg:h-[50%] xl:h-[62%] aspect-[5358/3135]">
             <img
               :src="imgTebalPhoto"
               alt="Tebal PASTI Pengukuran Mikrometer Kanal C Kencana"
-              class="w-full h-full object-contain pointer-events-none"
+              class="kencana-pillar-glide-left w-full h-full object-contain pointer-events-none"
             />
             <div class="absolute left-[64.5%] -top-[28%] md:-top-[50%] lg:-top-[46%] xl:-top-[30%] bottom-[37%] z-20 pointer-events-none">
               <span class="absolute left-0 top-0 bottom-0 w-px bg-white"></span>
@@ -1012,14 +793,14 @@ const resetForm = () => {
 
         <!-- Card 2: Berat PASTI -->
         <div
-          class="relative rounded-[10px] sm:rounded-[16px] md:rounded-[22px] bg-[#EC0000] text-white overflow-hidden h-[24vw] min-h-[84px] sm:h-[160px] md:h-[220px] lg:h-[280px] xl:h-[310px]"
+          class="pillar-card relative rounded-[10px] sm:rounded-[16px] md:rounded-[22px] bg-[#EC0000] text-white overflow-hidden h-[24vw] min-h-[84px] sm:h-[160px] md:h-[220px] lg:h-[280px] xl:h-[310px]"
         >
           <!-- Real Crane Scale & Kanal C Photo + Anchored Callout onto red 9 -->
           <div class="absolute bottom-[1.5%] left-[3%] sm:left-[5%] h-[96%] aspect-[2405/3321]">
             <img
               :src="imgBeratPhoto"
               alt="Berat PASTI Crane Scale Kanal C Kencana"
-              class="w-full h-full object-contain pointer-events-none"
+              class="kencana-pillar-glide kencana-pillar-delay-1 w-full h-full object-contain pointer-events-none"
             />
             <div class="absolute left-[46.4%] top-[24.6%] h-[11.5%] z-20 pointer-events-none">
               <span class="absolute left-0 top-0 bottom-0 w-px bg-white"></span>
@@ -1040,14 +821,14 @@ const resetForm = () => {
 
         <!-- Card 3: Sertifikasi SNI & TKDN -->
         <div
-          class="relative rounded-l-[10px] sm:rounded-l-[16px] md:rounded-l-[22px] rounded-r-none bg-[#EC0000] text-white overflow-hidden h-[24vw] min-h-[84px] sm:h-[160px] md:h-[220px] lg:h-[280px] xl:h-[310px]"
+          class="pillar-card relative rounded-l-[10px] sm:rounded-l-[16px] md:rounded-l-[22px] rounded-r-none bg-[#EC0000] text-white overflow-hidden h-[24vw] min-h-[84px] sm:h-[160px] md:h-[220px] lg:h-[280px] xl:h-[310px]"
         >
           <!-- Real Magnifying Glass & Printed Kanal C Photo + Anchored Callout onto SNI print -->
           <div class="absolute bottom-[1.5%] left-[2%] sm:left-[4%] h-[78%] sm:h-[80%] md:h-[82%] aspect-[3002/1905]">
             <img
               :src="imgSniPhoto"
               alt="Sertifikasi SNI dan TKDN Kanal C Kencana"
-              class="w-full h-full object-contain pointer-events-none"
+              class="kencana-pillar-glide kencana-pillar-delay-2 w-full h-full object-contain pointer-events-none"
             />
             <div class="absolute left-[31.2%] top-[10%] bottom-[74%] z-20 pointer-events-none">
               <span class="absolute left-0 top-0 bottom-0 w-px bg-white"></span>
@@ -1213,6 +994,44 @@ const resetForm = () => {
     </Teleport>
   </div>
 </template>
+
+<style>
+@keyframes kencanaPillarGlideLeft {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-5%);
+  }
+}
+
+@keyframes kencanaPillarGlide {
+  0% {
+    transform: translateX(-4.5%);
+  }
+  100% {
+    transform: translateX(4.5%);
+  }
+}
+
+.kencana-pillar-glide-left {
+  animation: kencanaPillarGlideLeft 4.8s cubic-bezier(0.45, 0, 0.55, 1) infinite alternate;
+  will-change: transform;
+}
+
+.kencana-pillar-glide {
+  animation: kencanaPillarGlide 4.8s cubic-bezier(0.45, 0, 0.55, 1) infinite alternate;
+  will-change: transform;
+}
+
+.kencana-pillar-delay-1 {
+  animation-delay: 0.8s;
+}
+
+.kencana-pillar-delay-2 {
+  animation-delay: 1.6s;
+}
+</style>
 
 <style scoped>
 @media screen and (max-width: 640px) {
