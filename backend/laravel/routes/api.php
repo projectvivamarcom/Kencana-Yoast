@@ -786,6 +786,16 @@ Route::prefix('v1')->group(function () {
         // Dashboard
         Route::get('/dashboard', [\App\Http\Controllers\Api\EventDashboardController::class, 'index']);
 
+        // Budget Control — Sistem Saldo Anggaran (Bank/ATM Ledger)
+        Route::prefix('budget-ledger')->group(function () {
+            Route::get('/dashboard', [\App\Http\Controllers\Api\EventBudgetLedgerController::class, 'dashboard']);
+            Route::post('/topup', [\App\Http\Controllers\Api\EventBudgetLedgerController::class, 'topUp']);
+            Route::post('/expense', [\App\Http\Controllers\Api\EventBudgetLedgerController::class, 'expense']);
+            Route::post('/transactions/{id}/reverse', [\App\Http\Controllers\Api\EventBudgetLedgerController::class, 'reverse']);
+            Route::get('/transactions', [\App\Http\Controllers\Api\EventBudgetLedgerController::class, 'transactions']);
+            Route::get('/transactions/export', [\App\Http\Controllers\Api\EventBudgetLedgerController::class, 'export']);
+        });
+
         // Master Events
         Route::get('/branches', [\App\Http\Controllers\Api\EventController::class, 'branches']);
         Route::get('/calendar', [\App\Http\Controllers\Api\EventController::class, 'calendar']);
@@ -1100,6 +1110,26 @@ Route::prefix('v1')->group(function () {
         Route::delete('/pnt/{id}', [\App\Http\Controllers\Api\Nmcc\NmccPortalPntController::class, 'pntDestroy']);
         Route::post('/pnt/{id}/approve', [\App\Http\Controllers\Api\Nmcc\NmccPortalPntController::class, 'pntApprove']);
         Route::post('/pnt/{id}/documents', [\App\Http\Controllers\Api\Nmcc\NmccPortalPntController::class, 'pntUploadDocument']);
+
+        // Wilayah Indonesia (Dependent Dropdown)
+        Route::get('/wilayah/provinces', [\App\Http\Controllers\Api\Nmcc\NmccWilayahController::class, 'provinces']);
+        Route::get('/wilayah/regencies/{provinceId}', [\App\Http\Controllers\Api\Nmcc\NmccWilayahController::class, 'regencies']);
+        Route::get('/wilayah/districts/{regencyId}', [\App\Http\Controllers\Api\Nmcc\NmccWilayahController::class, 'districts']);
+        Route::get('/wilayah/villages/{districtId}', [\App\Http\Controllers\Api\Nmcc\NmccWilayahController::class, 'villages']);
+
+        // Store Complaints (Pencatatan Komplain Toko)
+        Route::get('/pnt-complaints', [\App\Http\Controllers\Api\Nmcc\NmccPortalPntController::class, 'pntComplaintsIndex']);
+        Route::post('/pnt-complaints', [\App\Http\Controllers\Api\Nmcc\NmccPortalPntController::class, 'pntComplaintsStore']);
+        Route::put('/pnt-complaints/{id}', [\App\Http\Controllers\Api\Nmcc\NmccPortalPntController::class, 'pntComplaintsUpdate']);
+
+        // Branch Event Submissions (Pengajuan Event PIC Cabang)
+        Route::get('/event-submissions', [\App\Http\Controllers\Api\Nmcc\NmccEventSubmissionController::class, 'index']);
+        Route::post('/event-submissions', [\App\Http\Controllers\Api\Nmcc\NmccEventSubmissionController::class, 'store']);
+        Route::get('/event-submissions/{id}', [\App\Http\Controllers\Api\Nmcc\NmccEventSubmissionController::class, 'show']);
+        Route::put('/event-submissions/{id}', [\App\Http\Controllers\Api\Nmcc\NmccEventSubmissionController::class, 'update']);
+        Route::post('/event-submissions/{id}/status', [\App\Http\Controllers\Api\Nmcc\NmccEventSubmissionController::class, 'changeStatus']);
+        Route::post('/event-submissions/{id}/evaluate', [\App\Http\Controllers\Api\Nmcc\NmccEventSubmissionController::class, 'evaluate']);
+        Route::delete('/event-submissions/{id}', [\App\Http\Controllers\Api\Nmcc\NmccEventSubmissionController::class, 'destroy']);
 
         // 8. Budget & Contracts
         Route::get('/budget/overview', [\App\Http\Controllers\Api\Nmcc\NmccBudgetContractController::class, 'budgetOverview']);

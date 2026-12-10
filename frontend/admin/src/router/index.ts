@@ -76,6 +76,8 @@ import NmccReports from '../pages/NMCC/Reports/NmccReports.vue'
 import NmccMaster from '../pages/NMCC/Master/NmccMaster.vue'
 import NmccSalesResult from '../pages/NMCC/Budget/NmccSalesResult.vue'
 import NmccDocuments from '../pages/NMCC/Documents/NmccDocuments.vue'
+import BranchPntSubmission from '../pages/NMCC/Branch/BranchPntSubmission.vue'
+import BranchEventSubmission from '../pages/NMCC/Branch/BranchEventSubmission.vue'
 import MarketingAnalytics from '../pages/MarketingAnalytics/MarketingAnalytics.vue'
 import TelemarketingDashboard from '../pages/Telemarketing/TelemarketingDashboard.vue'
 import PenawaranLeads from '../pages/Telemarketing/PenawaranLeads.vue'
@@ -519,6 +521,18 @@ const routes = [
     meta: { requiresAuth: true, title: 'Laporan & Rekapitulasi Budget ‹ Kencana Admin' }
   },
   // NMCC (National Media Control Center)
+  {
+    path: '/nmcc/branch/pnt',
+    name: 'BranchPntSubmission',
+    component: BranchPntSubmission,
+    meta: { requiresAuth: true, permission: 'nmcc.branch.pnt.submit', title: 'Pengajuan PNT Cabang ‹ Kencana Admin' }
+  },
+  {
+    path: '/nmcc/branch/events',
+    name: 'BranchEventSubmission',
+    component: BranchEventSubmission,
+    meta: { requiresAuth: true, permission: 'nmcc.branch.event.view', title: 'Pengajuan Event Cabang ‹ Kencana Admin' }
+  },
   {
     path: '/nmcc/dashboard',
     name: 'NmccDashboard',

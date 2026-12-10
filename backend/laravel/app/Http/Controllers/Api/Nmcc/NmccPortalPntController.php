@@ -10,6 +10,8 @@ use App\Models\NmccPntDocument;
 use App\Models\NmccPntItem;
 use App\Models\NmccPortalPublication;
 use App\Models\NmccStore;
+use App\Models\NmccStoreComplaint;
+use App\Models\Branch;
 use App\Traits\NmccAccessControl;
 use App\Traits\NmccPdpProtection;
 use Illuminate\Http\JsonResponse;
@@ -287,11 +289,19 @@ class NmccPortalPntController extends Controller
         $branchId = $request->input('branch_id');
         $vendorId = $request->input('vendor_id');
         $status = $request->input('status');
+        $submissionType = $request->input('submission_type');
+        $dateFrom = $request->input('date_from');
+        $dateTo = $request->input('date_to');
+        $picUserId = $request->input('pic_user_id');
         $search = $request->input('search');
 
-        $query = NmccPntItem::with(['branch', 'store', 'vendor', 'campaign', 'pic', 'documents'])
+        $query = NmccPntItem::with(['branch', 'store', 'vendor', 'campaign', 'pic', 'documents', 'complaints'])
             ->when($branchId, fn($q) => $q->where('branch_id', $branchId))
             ->when($vendorId, fn($q) => $q->where('vendor_id', $vendorId))
+            ->when($submissionType && $submissionType !== 'all', fn($q) => $q->where('submission_type', $submissionType))
+            ->when($picUserId, fn($q) => $q->where('pic_user_id', $picUserId))
+            ->when($dateFrom, fn($q) => $q->whereDate('request_date', '>=', $dateFrom))
+            ->when($dateTo, fn($q) => $q->whereDate('request_date', '<=', $dateTo))
             ->when($status && $status !== 'all', fn($q) => $q->where('status', $status))
             ->when($search, function ($q) use ($search) {
                 $q->where(function ($sub) use ($search) {
@@ -678,6 +688,77 @@ class NmccPortalPntController extends Controller
             'status'  => 'success',
             'message' => 'Daftar toko PNT untuk saluran digital berhasil diekstrak dengan kepatuhan UU PDP (tanpa data pribadi kontak).',
             'data'    => $stores,
+        ]);
+    }
+
+    // ==========================================
+    // STORE COMPLAINTS (Pencatatan Komplain Toko)
+    // ==========================================
+
+    public function pntComplaintsIndex(Request $request): JsonResponse
+    {
+        $query = NmccStoreComplaint::with(['store', 'pntItem', 'branch', 'reporter', 'resolver'])
+            ->when($request->store_id, fn($q, $v) => $q->where('store_id', $v))
+            ->when($request->pnt_item_id, fn($q, $v) => $q->where('pnt_item_id', $v))
+            ->when($request->branch_id, fn($q, $v) => $q->where('branch_id', $v))
+            ->when($request->status, fn($q, $v) => $q->where('status', $v))
+            ->orderByDesc('complaint_date')
+            ->orderByDesc('id');
+
+        return response()->json([
+            'status' => 'success',
+            'data'   => $query->paginate($request->integer('per_page', 20)),
+        ]);
+    }
+
+    public function pntComplaintsStore(Request $request): JsonResponse
+    {
+        $validated = $request->validate([
+            'store_id'       => 'nullable|exists:nmcc_stores,id',
+            'pnt_item_id'    => 'nullable|exists:nmcc_pnt_items,id',
+            'branch_id'      => 'nullable|exists:branches,id',
+            'complaint_date' => 'required|date',
+            'category'       => 'required|string|max:80',
+            'description'    => 'required|string',
+        ]);
+
+        $complaint = NmccStoreComplaint::create([
+            'store_id'       => $validated['store_id'] ?? null,
+            'pnt_item_id'    => $validated['pnt_item_id'] ?? null,
+            'branch_id'      => $validated['branch_id'] ?? null,
+            'complaint_date' => $validated['complaint_date'],
+            'category'       => $validated['category'],
+            'description'    => $validated['description'],
+            'status'         => 'open',
+            'reported_by'    => $request->user()?->id,
+        ]);
+
+        return response()->json([
+            'status'  => 'success',
+            'message' => 'Komplain toko berhasil dicatat.',
+            'data'    => $complaint->load(['store', 'pntItem', 'branch', 'reporter']),
+        ], 201);
+    }
+
+    public function pntComplaintsUpdate(Request $request, int $id): JsonResponse
+    {
+        $complaint = NmccStoreComplaint::findOrFail($id);
+        $validated = $request->validate([
+            'status'           => 'required|in:open,in_progress,resolved,closed',
+            'resolution_notes' => 'nullable|string',
+        ]);
+
+        $complaint->update([
+            'status'           => $validated['status'],
+            'resolution_notes' => $validated['resolution_notes'] ?? $complaint->resolution_notes,
+            'resolved_by'      => in_array($validated['status'], ['resolved', 'closed']) ? $request->user()?->id : $complaint->resolved_by,
+            'resolved_at'      => in_array($validated['status'], ['resolved', 'closed']) ? now() : $complaint->resolved_at,
+        ]);
+
+        return response()->json([
+            'status'  => 'success',
+            'message' => 'Status komplain berhasil diperbarui.',
+            'data'    => $complaint->fresh(['store', 'pntItem', 'branch', 'reporter', 'resolver']),
         ]);
     }
 }

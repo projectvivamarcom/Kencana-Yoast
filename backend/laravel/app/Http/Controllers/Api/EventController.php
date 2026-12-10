@@ -281,22 +281,30 @@ class EventController extends Controller
             'code' => ['nullable', 'string', 'max:50', 'unique:events,code'],
             'name' => ['required', 'string', 'max:255'],
             'slug' => ['nullable', 'string', 'max:191', 'unique:events,slug'],
-            'type' => ['required', 'string', 'in:gathering_internal,join_external'],
-            'event_date' => ['required', 'date'],
+            'type' => ['nullable', 'string', 'in:gathering_internal,join_external'],
+            'event_category' => ['nullable', 'string', 'in:Gathering Customer,Exhibition,Sponsorship,CSR,Event Media,Lainnya'],
+            'custom_event_type' => ['required_if:event_category,Lainnya', 'nullable', 'string', 'max:150'],
+            'event_date' => ['nullable', 'date'],
+            'start_date' => ['required_without:event_date', 'nullable', 'date'],
+            'end_date' => ['nullable', 'date', 'after_or_equal:start_date'],
             'branch_id' => ['required', 'exists:branches,id'],
+            'area' => ['nullable', 'string', 'max:64'],
+            'pic_staff_code' => ['nullable', 'string', 'max:32'],
             'location' => ['required', 'string', 'max:255'],
             'pic_name' => ['required', 'string', 'max:100'],
             'goal' => ['required', 'string', 'in:sales,awareness,relationship,Sales,Awareness,Relationship'],
-            'theme_industry_fit' => ['required', 'string', 'in:ya,tidak,belum_diketahui,Ya,Tidak,Belum Diketahui'],
-            'can_introduce_product' => ['required', 'string', 'in:ya,tidak,belum_diketahui,Ya,Tidak,Belum Diketahui'],
+            'theme_industry_fit' => ['nullable', 'string', 'in:ya,tidak,belum_diketahui,Ya,Tidak,Belum Diketahui'],
+            'can_introduce_product' => ['nullable', 'string', 'in:ya,tidak,belum_diketahui,Ya,Tidak,Belum Diketahui'],
             'theme_product' => ['nullable', 'string', 'max:255'],
             'target_participants' => ['required', 'integer', 'min:0'],
             'target_leads' => ['required', 'integer', 'min:0'],
-            'estimated_relevance_pct' => ['required', 'numeric', 'between:0,100'],
-            'estimated_relevance_basis' => ['required', 'string'],
+            'estimated_relevance_pct' => ['nullable', 'numeric', 'between:0,100'],
+            'estimated_relevance_basis' => ['nullable', 'string'],
             'proposal_cost' => ['required', 'numeric', 'min:0'],
-            'team_budget' => ['required', 'numeric', 'min:0'],
+            'benefit' => ['nullable', 'string'],
+            'team_budget' => ['nullable', 'numeric', 'min:0'],
             'proposal_doc' => ['nullable', 'file', 'mimes:pdf,doc,docx,jpg,png,webp', 'max:10240'],
+            'supporting_doc' => ['nullable', 'file', 'mimes:pdf,doc,docx,jpg,png,webp', 'max:10240'],
         ]);
 
         // If user is PIC and assigned to branch, enforce branch_id
@@ -308,6 +316,14 @@ class EventController extends Controller
         if ($request->hasFile('proposal_doc')) {
             $proposalDocPath = $request->file('proposal_doc')->store('events/proposals', 'public');
         }
+        $supportingDocPath = null;
+        if ($request->hasFile('supporting_doc')) {
+            $supportingDocPath = $request->file('supporting_doc')->store('events/supporting', 'public');
+        }
+
+        $startDate = $validated['start_date'] ?? $validated['event_date'];
+        $endDate = $validated['end_date'] ?? $startDate;
+        $eventType = $validated['type'] ?? (in_array($validated['event_category'] ?? '', ['Gathering Customer', 'CSR'], true) ? 'gathering_internal' : 'join_external');
 
         $slug = !empty($validated['slug'])
             ? Str::slug($validated['slug'])
@@ -317,8 +333,8 @@ class EventController extends Controller
         if (empty($code)) {
             $branch = Branch::find($validated['branch_id']);
             $branchCode = $branch ? strtoupper($branch->code ?: substr($branch->city ?? 'KCN', 0, 3)) : 'KCN';
-            $typePrefix = $validated['type'] === 'gathering_internal' ? 'GATH' : 'JOIN';
-            $datePart = date('ymd', strtotime($validated['event_date']));
+            $typePrefix = $eventType === 'gathering_internal' ? 'GATH' : 'JOIN';
+            $datePart = date('ymd', strtotime($startDate));
             $count = Event::where('branch_id', $validated['branch_id'])->count() + 1;
             $code = sprintf('%s-%s-%s-%02d', $branchCode, $typePrefix, $datePart, $count);
         }
@@ -332,9 +348,15 @@ class EventController extends Controller
             'code' => $code,
             'name' => $validated['name'],
             'slug' => $slug,
-            'type' => $validated['type'],
-            'event_date' => $validated['event_date'],
+            'type' => $eventType,
+            'event_category' => $validated['event_category'] ?? null,
+            'custom_event_type' => $validated['custom_event_type'] ?? null,
+            'event_date' => $startDate,
+            'start_date' => $startDate,
+            'end_date' => $endDate,
             'branch_id' => $validated['branch_id'],
+            'area' => $validated['area'] ?? null,
+            'pic_staff_code' => $validated['pic_staff_code'] ?? null,
             'location' => $validated['location'],
             'pic_name' => $validated['pic_name'],
             'pic_user_id' => $user?->id ?? 1,
@@ -343,6 +365,14 @@ class EventController extends Controller
             'can_introduce_product' => $canIntroduceProduct,
             'theme_product' => $themeProduct,
             'target_participants' => $validated['target_participants'],
+            'target_leads' => $validated['target_leads'],
+            'estimated_relevance_pct' => $validated['estimated_relevance_pct'] ?? 80,
+            'estimated_relevance_basis' => $validated['estimated_relevance_basis'] ?? ($validated['benefit'] ?? '-'),
+            'proposal_cost' => $validated['proposal_cost'],
+            'benefit' => $validated['benefit'] ?? null,
+            'team_budget' => $validated['team_budget'] ?? 0,
+            'proposal_doc_path' => $proposalDocPath,
+            'supporting_doc_path' => $supportingDocPath,
             'target_leads' => $validated['target_leads'],
             'estimated_relevance_pct' => $validated['estimated_relevance_pct'],
             'estimated_relevance_basis' => $validated['estimated_relevance_basis'],
@@ -372,22 +402,30 @@ class EventController extends Controller
             'code' => ['nullable', 'string', 'max:50', Rule::unique('events', 'code')->ignore($event->id)],
             'name' => ['required', 'string', 'max:255'],
             'slug' => ['nullable', 'string', 'max:191', Rule::unique('events', 'slug')->ignore($event->id)],
-            'type' => ['required', 'string', 'in:gathering_internal,join_external'],
-            'event_date' => ['required', 'date'],
+            'type' => ['nullable', 'string', 'in:gathering_internal,join_external'],
+            'event_category' => ['nullable', 'string', 'in:Gathering Customer,Exhibition,Sponsorship,CSR,Event Media,Lainnya'],
+            'custom_event_type' => ['required_if:event_category,Lainnya', 'nullable', 'string', 'max:150'],
+            'event_date' => ['nullable', 'date'],
+            'start_date' => ['required_without:event_date', 'nullable', 'date'],
+            'end_date' => ['nullable', 'date', 'after_or_equal:start_date'],
             'branch_id' => ['required', 'exists:branches,id'],
+            'area' => ['nullable', 'string', 'max:64'],
+            'pic_staff_code' => ['nullable', 'string', 'max:32'],
             'location' => ['required', 'string', 'max:255'],
             'pic_name' => ['required', 'string', 'max:100'],
             'goal' => ['required', 'string', 'in:sales,awareness,relationship,Sales,Awareness,Relationship'],
-            'theme_industry_fit' => ['required', 'string', 'in:ya,tidak,belum_diketahui,Ya,Tidak,Belum Diketahui'],
-            'can_introduce_product' => ['required', 'string', 'in:ya,tidak,belum_diketahui,Ya,Tidak,Belum Diketahui'],
+            'theme_industry_fit' => ['nullable', 'string', 'in:ya,tidak,belum_diketahui,Ya,Tidak,Belum Diketahui'],
+            'can_introduce_product' => ['nullable', 'string', 'in:ya,tidak,belum_diketahui,Ya,Tidak,Belum Diketahui'],
             'theme_product' => ['nullable', 'string', 'max:255'],
             'target_participants' => ['required', 'integer', 'min:0'],
             'target_leads' => ['required', 'integer', 'min:0'],
-            'estimated_relevance_pct' => ['required', 'numeric', 'between:0,100'],
-            'estimated_relevance_basis' => ['required', 'string'],
+            'estimated_relevance_pct' => ['nullable', 'numeric', 'between:0,100'],
+            'estimated_relevance_basis' => ['nullable', 'string'],
             'proposal_cost' => ['required', 'numeric', 'min:0'],
-            'team_budget' => ['required', 'numeric', 'min:0'],
+            'benefit' => ['nullable', 'string'],
+            'team_budget' => ['nullable', 'numeric', 'min:0'],
             'proposal_doc' => ['nullable', 'file', 'mimes:pdf,doc,docx,jpg,png,webp', 'max:10240'],
+            'supporting_doc' => ['nullable', 'file', 'mimes:pdf,doc,docx,jpg,png,webp', 'max:10240'],
         ]);
 
         if ($request->hasFile('proposal_doc')) {

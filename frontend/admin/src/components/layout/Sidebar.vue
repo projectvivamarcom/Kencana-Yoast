@@ -582,34 +582,6 @@ const productsOpen = ref(true)
               <span v-if="!collapsed">Master Data</span>
             </router-link>
           </li>
-
-          <li v-if="!collapsed">
-            <p class="nav-group-label mt-3">Evaluasi H+90</p>
-          </li>
-          <li>
-            <router-link to="/events/dashboard" @click="emit('close')" :class="navCls(route.path === '/events/dashboard')" :title="collapsed ? 'Dashboard Evaluasi V1' : ''" class="group">
-              <Award :class="iconCls(route.path === '/events/dashboard')" />
-              <span v-if="!collapsed">Dashboard Evaluasi</span>
-            </router-link>
-          </li>
-          <li>
-            <router-link to="/events" @click="emit('close')" :class="navCls(route.path === '/events')" :title="collapsed ? 'Master Event V1' : ''" class="group">
-              <CalendarCheck :class="iconCls(route.path === '/events')" />
-              <span v-if="!collapsed">Master Event</span>
-            </router-link>
-          </li>
-          <li>
-            <router-link to="/events/calendar" @click="emit('close')" :class="navCls(route.path === '/events/calendar')" :title="collapsed ? 'Kalender Event V1' : ''" class="group">
-              <Calendar :class="iconCls(route.path === '/events/calendar')" />
-              <span v-if="!collapsed">Kalender Event</span>
-            </router-link>
-          </li>
-          <li v-if="authStore.hasPermission('events.manage') || authStore.hasRole(['super_admin', 'admin', 'event_marketing'])">
-            <router-link to="/events/links" @click="emit('close')" :class="navCls(route.path === '/events/links')" :title="collapsed ? 'Tautan & QR Survei V1' : ''" class="group">
-              <QrCode :class="iconCls(route.path === '/events/links')" />
-              <span v-if="!collapsed">Tautan &amp; QR</span>
-            </router-link>
-          </li>
         </ul>
       </div>
 
