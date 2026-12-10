@@ -147,7 +147,7 @@
         <table role="presentation" class="email-container" width="600" style="width: 100%; max-width: 600px; background-color: #ffffff; border-radius: 14px; overflow: hidden; border: 1px solid #e2e8f0;" cellspacing="0" cellpadding="0">
           @foreach($resolvedImageBlocks as $block)
           <tr>
-            <td style="padding: 0; line-height: 0; font-size: 0; background-color: #ffffff;">
+            <td style="padding: 0; line-height: 0; font-size: 0; background-color: {{ $block['bg_color'] ?? '#ffffff' }};">
               @if(!empty($block['columns']))
                 @php
                   $colCount = count($block['columns']);
