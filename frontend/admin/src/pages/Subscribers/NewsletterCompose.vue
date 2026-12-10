@@ -1626,16 +1626,16 @@ const saveAsDraft = async () => {
                   Upload atau potong gambar di sebelah kiri untuk melihat hasilnya langsung di sini.
                 </div>
                 <template v-else>
-                  <div v-for="(block, idx) in validImageBlocks" :key="idx">
-                    <div v-if="block.columns && block.columns.length > 0" class="flex items-stretch w-full">
-                      <div v-for="(col, cIdx) in block.columns" :key="cIdx" :style="{ width: col.width_pct ? `${col.width_pct}%` : `${100 / block.columns.length}%` }">
-                        <a v-if="col.url" :href="col.url" target="_blank" class="block"><img :src="col.image" class="w-full h-auto block" /></a>
-                        <img v-else :src="col.image" class="w-full h-auto block" />
+                  <div v-for="(block, idx) in validImageBlocks" :key="idx" class="leading-[0] text-[0px]">
+                    <div v-if="block.columns && block.columns.length > 0" class="flex items-stretch w-full leading-[0] text-[0px]">
+                      <div v-for="(col, cIdx) in block.columns" :key="cIdx" class="leading-[0] text-[0px]" :style="{ width: col.width_pct ? `${col.width_pct}%` : `${100 / block.columns.length}%` }">
+                        <a v-if="col.url" :href="col.url" target="_blank" class="block leading-[0]"><img :src="col.image" class="w-full h-auto block align-top" /></a>
+                        <img v-else :src="col.image" class="w-full h-auto block align-top" />
                       </div>
                     </div>
                     <template v-else>
-                      <a v-if="block.url" :href="block.url" target="_blank" class="block"><img :src="block.image" class="w-full h-auto block" /></a>
-                      <img v-else :src="block.image" class="w-full h-auto block" />
+                      <a v-if="block.url" :href="block.url" target="_blank" class="block leading-[0]"><img :src="block.image" class="w-full h-auto block align-top" /></a>
+                      <img v-else :src="block.image" class="w-full h-auto block align-top" />
                     </template>
                   </div>
                 </template>
