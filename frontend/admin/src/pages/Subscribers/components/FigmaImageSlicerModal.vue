@@ -333,6 +333,7 @@
 
 <script setup lang="ts">
 import { ref, computed, watch, nextTick, onBeforeUnmount } from 'vue'
+import { laravelApi } from '../../../services/api'
 import {
   X,
   Upload,
@@ -411,6 +412,41 @@ const progressLabel = ref('Memproses...')
 const errorMsg = ref<string | null>(null)
 
 const linkSearchQuery = ref('')
+const dynamicLinkResults = ref<{ label: string; url: string }[]>([])
+let linkSearchTimer: ReturnType<typeof setTimeout> | null = null
+
+watch(linkSearchQuery, (val) => {
+  if (linkSearchTimer) clearTimeout(linkSearchTimer)
+  const q = val.trim()
+  if (q.length < 2) {
+    dynamicLinkResults.value = []
+    return
+  }
+  linkSearchTimer = setTimeout(async () => {
+    try {
+      const [prodRes, artRes] = await Promise.allSettled([
+        laravelApi.get('/products', { params: { search: q, per_page: 5 } }),
+        laravelApi.get('/articles', { params: { search: q, per_page: 5 } }),
+      ])
+      const results: { label: string; url: string }[] = []
+      if (prodRes.status === 'fulfilled') {
+        const items = prodRes.value.data?.data?.data || prodRes.value.data?.data || []
+        for (const p of items.slice(0, 5)) {
+          if (p.slug) results.push({ label: `Produk: ${p.name || p.title}`, url: `https://kencanaindonesia.co.id/produk/${p.slug}` })
+        }
+      }
+      if (artRes.status === 'fulfilled') {
+        const items = artRes.value.data?.data?.data || artRes.value.data?.data || []
+        for (const a of items.slice(0, 5)) {
+          if (a.slug) results.push({ label: `Artikel: ${a.title}`, url: `https://kencanaindonesia.co.id/artikel/${a.slug}` })
+        }
+      }
+      dynamicLinkResults.value = results
+    } catch {
+      dynamicLinkResults.value = []
+    }
+  }, 300)
+})
 
 const linkPresets = [
   { label: 'Beranda', url: 'https://kencanaindonesia.co.id' },
@@ -424,15 +460,36 @@ const linkPresets = [
   { label: 'Instagram', url: 'https://www.instagram.com/kencana.bajaringan/' },
   { label: 'TikTok', url: 'https://www.tiktok.com/@kencana.bajaringan' },
   { label: 'YouTube', url: 'https://www.youtube.com/@kencanabajaringan' },
-  { label: 'WhatsApp MiCan', url: 'https://wa.me/6281131158000?text=Halo%20MiCan%2C%20saya%20mengunjungi%20website%20KENCANA%20dan%20ingin%20mendapatkan%20informasi%20mengenai%20produk%20KENCANA%20Baja%20Ringan.' }
+  { label: 'WhatsApp MiCan', url: 'https://wa.me/6281131158000?text=Halo%20MiCan%2C%20saya%20mengunjungi%20website%20KENCANA%20dan%20ingin%20mendapatkan%20informasi%20mengenai%20produk%20KENCANA%20Baja%20Ringan.' },
+  // Halaman Produk Website Kencana
+  { label: 'Atap KR5 750', url: 'https://kencanaindonesia.co.id/detail-produk-roofingwailing-atap-kr5-750' },
+  { label: 'Atap KR3 760', url: 'https://kencanaindonesia.co.id/detail-produk-roofingwailing-atap-kr3-760' },
+  { label: 'Atap KR10 760', url: 'https://kencanaindonesia.co.id/detail-produk-roofing-wailing-atap-kr10-760' },
+  { label: 'Atap KR12 930', url: 'https://kencanaindonesia.co.id/detail-produk-roofing-wailing-atap-kr12-930' },
+  { label: 'Atap Ecosnap', url: 'https://kencanaindonesia.co.id/detail-produk-roofing-wailing-atap-ecosnap' },
+  { label: 'Atap Ecolip', url: 'https://kencanaindonesia.co.id/detail-produk-roofingwailing-atap-ecolip' },
+  { label: 'Atap Econine', url: 'https://kencanaindonesia.co.id/detail-produk-roofingwailing-atap-econine' },
+  { label: 'Atap Ecospan', url: 'https://kencanaindonesia.co.id/detail-produk-roofingwailing-atap-ecospan-7501000' },
+  { label: 'Atap Ecotrim 1060', url: 'https://kencanaindonesia.co.id/detail-produk-roofingwailing-atap-ecotrim-1060' },
+  { label: 'Atap Trimlock', url: 'https://kencanaindonesia.co.id/detail-produk-roofing-wailing-atap-trimlock' },
+  { label: 'Atap Airclad', url: 'https://kencanaindonesia.co.id/detail-produk-roofing-wailing-atap-airclad' },
+  { label: 'Genteng Cakra', url: 'https://kencanaindonesia.co.id/detail-produk-roofing-wailing-genteng-genteng-cakra' },
+  { label: 'Genteng Klasik', url: 'https://kencanaindonesia.co.id/detail-produk-roofing-wailing-genteng-genteng-klasik' },
+  { label: 'Genteng Rocky', url: 'https://kencanaindonesia.co.id/detail-produk-roofing-wailing-genteng-genteng-rocky' },
+  { label: 'Genteng Tora-Tora', url: 'https://kencanaindonesia.co.id/detail-produk-roofing-wailing-genteng-genteng-tora-tora' },
+  { label: 'Decking Wiremesh', url: 'https://kencanaindonesia.co.id/detail-produk-struktural-struktural-decking-wiremesh' },
+  { label: 'Bubble Insulation', url: 'https://kencanaindonesia.co.id/detail-produk-pendukung-bubble-insulation' },
+  { label: 'Talang', url: 'https://kencanaIndonesia.co.id/detail-produk-pendukung-talang' },
+  { label: 'Pintu Ruangan', url: 'https://kencanaindonesia.co.id/detail-produk-dekoratif-pintu-ruangan' },
+  { label: 'Para-Para', url: 'https://kencanaindonesia.co.id/detail-produk-dekoratif-para-para' }
 ]
 
 const filteredLinkPresets = computed(() => {
   const q = linkSearchQuery.value.trim().toLowerCase()
-  if (!q) return linkPresets
-  return linkPresets.filter(
-    (p) => p.label.toLowerCase().includes(q) || p.url.toLowerCase().includes(q)
-  )
+  const base = !q
+    ? linkPresets
+    : linkPresets.filter((p) => p.label.toLowerCase().includes(q) || p.url.toLowerCase().includes(q))
+  return [...base, ...dynamicLinkResults.value]
 })
 
 const selectedHotspotIndex = computed(() =>
