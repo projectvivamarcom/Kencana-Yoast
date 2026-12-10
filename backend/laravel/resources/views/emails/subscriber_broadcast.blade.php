@@ -144,10 +144,10 @@
 
         @if($designMode === 'image_blocks')
         <!-- MODE IMAGE BLOCKS (Potongan Desain dari Figma) -->
-        <table role="presentation" class="email-container" width="600" style="width: 100%; max-width: 600px; background-color: #ffffff; border-radius: 14px; overflow: hidden; border: 1px solid #e2e8f0; border-collapse: collapse;" cellspacing="0" cellpadding="0">
+        <table role="presentation" class="email-container" width="600" style="width: 100%; max-width: 600px; background-color: transparent; border-radius: 14px; overflow: hidden; border: 1px solid #e2e8f0; border-collapse: collapse;" cellspacing="0" cellpadding="0">
           @foreach($resolvedImageBlocks as $block)
           <tr>
-            <td style="padding: 0; line-height: 0; font-size: 0; background-color: {{ $block['bg_color'] ?? '#ffffff' }};">
+            <td style="padding: 0; line-height: 0; font-size: 0; background-color: {{ $block['bg_color'] ?? 'transparent' }};">
               @if(!empty($block['columns']))
                 @php
                   $colCount = count($block['columns']);
@@ -158,7 +158,7 @@
                     @foreach($block['columns'] as $col)
                     <td width="{{ ($col['width_pct'] ?? $defaultColWidth) . '%' }}" valign="top" style="padding: 0; line-height: 0; font-size: 0; vertical-align: top;">
                       @if($col['url'])
-                        <a href="{{ $col['url'] }}" target="_blank" rel="noopener noreferrer" style="display: block; text-decoration: none; border: 0;">
+                        <a href="{{ $col['url'] }}" target="_blank" rel="noopener noreferrer" style="display: block; text-decoration: none; border: 0; font-size: 0; line-height: 0;">
                           <img src="{{ $col['image'] }}" alt="{{ $col['alt'] }}" style="display: block; width: 100%; height: auto; border: 0;" />
                         </a>
                       @else
@@ -197,7 +197,7 @@
         </table>
         @else
         <!-- CARD 1: Header Brand Bar + Full-Width Hero Banner + Copy + CTA -->
-        <table role="presentation" class="email-container" width="600" style="width: 100%; max-width: 600px; background-color: #ffffff; border-radius: 14px; overflow: hidden; border: 1px solid #e2e8f0; border-collapse: collapse;" cellspacing="0" cellpadding="0">
+        <table role="presentation" class="email-container" width="600" style="width: 100%; max-width: 600px; background-color: transparent; border-radius: 14px; overflow: hidden; border: 1px solid #e2e8f0; border-collapse: collapse;" cellspacing="0" cellpadding="0">
 
           <!-- Brand Header Bar -->
           <tr>
@@ -269,7 +269,7 @@
         </table>
 
         <!-- CARD 2: Multi-Column Promo / Product Cards -->
-        <table role="presentation" class="email-container" width="600" style="width: 100%; max-width: 600px; background-color: #ffffff; border-radius: 14px; overflow: hidden; border: 1px solid #e2e8f0; border-collapse: collapse;" cellspacing="0" cellpadding="0">
+        <table role="presentation" class="email-container" width="600" style="width: 100%; max-width: 600px; background-color: transparent; border-radius: 14px; overflow: hidden; border: 1px solid #e2e8f0; border-collapse: collapse;" cellspacing="0" cellpadding="0">
           <tr>
             <td style="padding: 24px 22px 22px 22px;">
               <h2 style="margin: 0 0 16px 6px; font-size: 17px; font-weight: 800; color: #0f172a; line-height: 1.3;">

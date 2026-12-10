@@ -461,7 +461,7 @@ const linkPresets = [
   { label: 'Instagram', url: 'https://www.instagram.com/kencana.bajaringan/' },
   { label: 'TikTok', url: 'https://www.tiktok.com/@kencana.bajaringan' },
   { label: 'YouTube', url: 'https://www.youtube.com/@kencanabajaringan' },
-  { label: 'WhatsApp MiCan', url: 'https://wa.me/6281131158000?text=Halo%20MiCan%2C%20saya%20menerima%20newsletter%20email%20dari%20KENCANA%20dan%20ingin%20mendapatkan%20informasi%20lebih%20lanjut%20mengenai%20produk%20%26%20promo%20KENCANA%20Baja%20Ringan.' },
+  { label: 'WhatsApp MiCan', url: 'https://wa.me/6281131158000?text=Halo%20MiCan%21%20Aku%20baru%20baca%20Info%20KENCANA%20nih.%20Jadi%20penasaran%20dan%20ingin%20tahu%20lebih%20banyak.%20Bisa%20bantu%20informasinya%20lebih%20lanjut%20%F0%9F%98%8A' },
   // Halaman Produk & Sub-Produk Website Kencana (sesuai slug pages/)
   { label: 'Atap KR5 750', url: 'https://kencanaindonesia.co.id/detail-produk-roofingwailing-atap-kr5-750' },
   { label: 'Atap KR3 760', url: 'https://kencanaindonesia.co.id/detail-produk-roofingwailing-atap-kr3-760' },
