@@ -150,6 +150,7 @@ const isUploadingHero = ref(false)
 const isUploadingCustomAsset = ref(false)
 const isUploadingImageBlocks = ref(false)
 const isDraggingImageBlocks = ref(false)
+const showImageBlocksList = ref(false)
 const uploadingCardIndex = ref<number | null>(null)
 const uploadedAssets = ref<{ name: string; url: string }[]>([])
 const copiedAssetUrl = ref<string | null>(null)
@@ -1148,22 +1149,6 @@ const saveAsDraft = async () => {
                 </div>
               </button>
 
-              <button
-                type="button"
-                @click="selectDesignMode('custom_html')"
-                class="flex items-start gap-2.5 p-3 rounded-xl border text-left transition cursor-pointer"
-                :class="designMode === 'custom_html'
-                  ? 'border-[#C8102E] bg-red-50/40 dark:bg-red-950/20'
-                  : 'border-slate-200 dark:border-slate-800 hover:border-slate-300'"
-              >
-                <div class="w-7 h-7 rounded-lg flex items-center justify-center shrink-0" :class="designMode === 'custom_html' ? 'bg-[#C8102E] text-white' : 'bg-slate-100 dark:bg-slate-800 text-slate-500'">
-                  <FileCode2 class="w-3.5 h-3.5" />
-                </div>
-                <div>
-                  <p class="text-xs font-semibold text-slate-900 dark:text-white">Kode HTML</p>
-                  <p class="text-[11px] text-slate-500 mt-0.5">File HTML jadi</p>
-                </div>
-              </button>
             </div>
           </div>
 
@@ -1368,32 +1353,18 @@ const saveAsDraft = async () => {
                 </p>
                 <input ref="slicerFileInputRef" type="file" accept="image/jpeg,image/png,image/webp" class="hidden" @change="openSlicerFromInput" />
               </button>
-
-              <div
-                @dragover.prevent="isDraggingImageBlocks = true"
-                @dragleave.prevent="isDraggingImageBlocks = false"
-                @drop.prevent="handleImageBlocksDrop"
-                @click="imageBlocksInputRef?.click()"
-                class="p-4 rounded-xl border-2 border-dashed text-left transition cursor-pointer space-y-1.5"
-                :class="isDraggingImageBlocks ? 'border-[#C8102E] bg-red-50/40' : 'border-slate-300 dark:border-slate-700 hover:border-[#C8102E]'"
-              >
-                <div class="inline-flex items-center gap-2 text-xs font-semibold text-slate-800 dark:text-slate-100">
-                  <Loader2 v-if="isUploadingImageBlocks" class="w-4 h-4 animate-spin text-[#C8102E]" />
-                  <ImagePlus v-else class="w-4 h-4 text-[#C8102E]" />
-                  <span>{{ isUploadingImageBlocks ? 'Mengunggah...' : 'Tarik Potongan Gambar ke Sini' }}</span>
-                </div>
-                <p class="text-[11px] text-slate-500 dark:text-slate-400">
-                  Jika sudah punya beberapa file potongan gambar, pilih sekaligus di sini.
-                </p>
-                <input ref="imageBlocksInputRef" type="file" multiple accept="image/jpeg,image/png,image/webp,image/gif" class="hidden" @change="handleImageBlocksUpload" />
-              </div>
             </div>
 
             <!-- Quick Actions row -->
             <div class="flex flex-wrap items-center justify-between gap-2">
-              <span class="text-xs font-semibold text-slate-800 dark:text-slate-200">
-                Susunan Bagian ({{ imageBlocks.length }})
-              </span>
+              <button
+                type="button"
+                @click="showImageBlocksList = !showImageBlocksList"
+                class="text-xs font-semibold text-slate-800 dark:text-slate-200 hover:text-[#C8102E] flex items-center gap-1.5 cursor-pointer"
+              >
+                <span>Susunan Bagian ({{ imageBlocks.length }})</span>
+                <span class="text-[11px] font-normal text-slate-500">({{ showImageBlocksList ? 'Sembunyikan' : 'Tampilkan' }})</span>
+              </button>
               <div class="flex items-center gap-1.5">
                 <button type="button" @click="loadImageBlocksExample" class="px-2.5 py-1 text-[11px] font-medium rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-50 text-[#C8102E] cursor-pointer">
                   ✨ Contoh
@@ -1408,7 +1379,7 @@ const saveAsDraft = async () => {
             </div>
 
             <!-- Image Rows List -->
-            <div v-if="imageBlocks.length > 0" class="space-y-3">
+            <div v-if="showImageBlocksList && imageBlocks.length > 0" class="space-y-3">
               <div
                 v-for="(block, idx) in imageBlocks"
                 :key="idx"
@@ -1448,11 +1419,6 @@ const saveAsDraft = async () => {
                       <span v-else class="text-[11px] text-slate-400">Kosong</span>
                     </div>
                     <input v-model="col.url" type="url" placeholder="Link saat diklik..." class="w-full px-2 py-1 text-xs rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800" />
-                    <div class="flex flex-wrap gap-1">
-                      <button v-for="preset in quickLinkPresets" :key="preset.label" type="button" @click="col.url = preset.url" class="px-1.5 py-0.5 text-[10px] rounded border border-slate-200 hover:bg-slate-100 cursor-pointer">
-                        {{ preset.label }}
-                      </button>
-                    </div>
                   </div>
                 </div>
 
@@ -1464,13 +1430,6 @@ const saveAsDraft = async () => {
                   </div>
                   <div class="flex-1 w-full space-y-1.5">
                     <input v-model="block.url" type="url" placeholder="Link saat gambar diklik (opsional, https://...)" class="w-full px-3 py-1.5 text-xs rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900" />
-                    <div class="flex flex-wrap items-center gap-1">
-                      <span class="text-[10px] text-slate-400 mr-1">Tujuan cepat:</span>
-                      <button v-for="preset in quickLinkPresets" :key="preset.label" type="button" @click="block.url = preset.url" class="px-2 py-0.5 text-[10px] rounded border border-slate-200 bg-white hover:bg-slate-100 cursor-pointer">
-                        {{ preset.label }}
-                      </button>
-                      <button v-if="block.url" type="button" @click="block.url = ''" class="px-2 py-0.5 text-[10px] text-red-500 hover:bg-red-50 rounded cursor-pointer">Kosongkan</button>
-                    </div>
                     <div v-if="showBlockDetails[idx]" class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
                       <input v-model="block.alt" type="text" placeholder="Keterangan gambar..." class="w-full px-2.5 py-1 text-xs rounded-lg border border-slate-200 bg-white" />
                       <input v-model="block.image" type="text" placeholder="URL / path gambar..." class="w-full px-2.5 py-1 text-[11px] font-mono rounded-lg border border-slate-200 bg-white text-slate-500" />
