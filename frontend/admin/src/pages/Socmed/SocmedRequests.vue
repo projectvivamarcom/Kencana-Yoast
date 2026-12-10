@@ -168,7 +168,8 @@ function openCreateModal() {
   requestForm.priority = 'normal'
   const nextWeek = new Date()
   nextWeek.setDate(nextWeek.getDate() + 7)
-  requestForm.deadline_at = nextWeek.toISOString().slice(0, 10)
+  const pad = (n: number) => String(n).padStart(2, '0')
+  requestForm.deadline_at = `${nextWeek.getFullYear()}-${pad(nextWeek.getMonth() + 1)}-${pad(nextWeek.getDate())}T17:00`
   requestForm.brief = ''
   requestForm.references = ['']
   createError.value = null
@@ -599,6 +600,14 @@ function formatDate(dateStr?: string) {
     day: 'numeric',
     month: 'short',
     year: 'numeric'
+  })
+}
+
+function formatTime(dateStr?: string) {
+  if (!dateStr) return ''
+  return new Date(dateStr).toLocaleTimeString('id-ID', {
+    hour: '2-digit',
+    minute: '2-digit'
   })
 }
 
@@ -1129,6 +1138,9 @@ onMounted(() => {
                 <div class="text-xs font-medium" :class="isOverdue(item) ? 'text-rose-600 font-semibold' : 'text-slate-700 dark:text-slate-300'">
                   {{ formatDate(item.deadline_at) }}
                 </div>
+                <div v-if="item.deadline_at" class="text-[11px] text-slate-400 mt-0.5">
+                  {{ formatTime(item.deadline_at) }} WIB
+                </div>
                 <div v-if="isOverdue(item)" class="text-[11px] text-rose-500 mt-0.5">
                   Terlambat
                 </div>
@@ -1481,7 +1493,7 @@ onMounted(() => {
               </label>
               <input
                 v-model="requestForm.deadline_at"
-                type="date"
+                type="datetime-local"
                 required
                 class="w-full bg-slate-50 dark:bg-slate-800 px-3.5 py-2 rounded-lg border border-slate-200 dark:border-slate-700 text-xs focus:ring-1 focus:ring-red-500 font-medium text-slate-800 dark:text-slate-100"
               />
@@ -1942,6 +1954,9 @@ onMounted(() => {
               <div class="text-xs uppercase font-semibold text-slate-400 mb-0.5">Deadline</div>
               <div class="font-semibold" :class="isOverdue(selectedRequest) ? 'text-rose-600 font-semibold' : 'text-slate-800 dark:text-slate-200'">
                 {{ formatDate(selectedRequest.deadline_at) }}
+                <span v-if="selectedRequest.deadline_at" class="text-xs font-normal text-slate-500 dark:text-slate-400 ml-1">
+                  ({{ formatTime(selectedRequest.deadline_at) }} WIB)
+                </span>
               </div>
             </div>
 

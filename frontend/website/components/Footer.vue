@@ -180,7 +180,7 @@ const subscribe = async () => {
                   <Linkedin class="w-3.5 h-3.5 sm:w-4 sm:h-4" />
                 </a>
                 <a 
-                  href="https://wa.me/6281131158000" 
+                  href="https://wa.me/6281131158000?text=Halo%20MiCan%2C%20saya%20ingin%20mendapatkan%20informasi%20mengenai%20produk%20KENCANA%20Baja%20Ringan" 
                   target="_blank" 
                   rel="noopener"
                   class="w-7 h-7 sm:w-8 sm:h-8 rounded-full border border-white hover:bg-white hover:text-red-600 flex items-center justify-center transition-colors" 
