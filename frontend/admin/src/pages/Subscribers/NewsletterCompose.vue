@@ -119,7 +119,7 @@ const showSenderSettings = ref(false)
 const showBlockDetails = ref<Record<number, boolean>>({})
 const showRecentPicker = ref(false)
 const senderName = ref('KENCANA Baja Ringan')
-const senderEmail = ref('promo@kencanaindonesia.co.id')
+const senderEmail = ref('noreply@kencanaindonesia.co.id')
 
 // Target & Schedule
 const targetType = ref<'all_active' | 'selected'>('all_active')
@@ -327,7 +327,7 @@ const populateFromCampaign = (camp: SubscriberCampaign) => {
       )
     : []
   senderName.value = camp.sender_name || 'KENCANA Baja Ringan'
-  senderEmail.value = camp.sender_email || 'promo@kencanaindonesia.co.id'
+  senderEmail.value = camp.sender_email || 'noreply@kencanaindonesia.co.id'
   showRecentPicker.value = false
 
   if (editorRef.value) {
@@ -892,6 +892,33 @@ const submitCampaign = async () => {
     })
   } catch (err: any) {
     errorMessage.value = err?.response?.data?.message || 'Gagal memproses broadcast newsletter.'
+    showConfirmModal.value = false
+  } finally {
+    isSubmitting.value = false
+  }
+}
+
+const saveAsDraft = async () => {
+  isSubmitting.value = true
+  errorMessage.value = null
+  try {
+    const payload: any = {
+      ...buildContentPayload(),
+      target_type: targetType.value,
+      target_ids: targetType.value === 'selected' ? selectedSubscriberIds.value : undefined,
+      is_draft: true,
+    }
+    await subscriberCampaignService.createCampaign(payload)
+    showConfirmModal.value = false
+    router.push({
+      path: '/subscribers',
+      query: {
+        tab: 'campaigns',
+        notice: 'draft',
+      }
+    })
+  } catch (err: any) {
+    errorMessage.value = err?.response?.data?.message || 'Gagal menyimpan draft newsletter.'
     showConfirmModal.value = false
   } finally {
     isSubmitting.value = false
@@ -1744,6 +1771,9 @@ const submitCampaign = async () => {
         <div class="flex items-center gap-2 pt-1">
           <button type="button" @click="showConfirmModal = false" class="flex-1 py-2 text-xs font-semibold rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer">
             Periksa Lagi
+          </button>
+          <button type="button" @click="saveAsDraft" :disabled="isSubmitting" class="px-3 py-2 text-xs font-semibold rounded-xl border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer disabled:opacity-60">
+            Simpan Draft
           </button>
           <button type="button" @click="submitCampaign" :disabled="isSubmitting" class="flex-1 py-2 text-xs font-semibold rounded-xl bg-[#C8102E] hover:bg-red-700 text-white cursor-pointer disabled:opacity-60">
             {{ isSubmitting ? 'Memproses...' : (scheduleMode === 'immediate' ? 'Ya, Kirim Sekarang' : 'Ya, Jadwalkan') }}

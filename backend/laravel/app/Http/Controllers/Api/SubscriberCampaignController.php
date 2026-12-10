@@ -97,6 +97,7 @@ class SubscriberCampaignController extends Controller
             'target_ids' => ['nullable', 'array'],
             'target_ids.*' => ['integer', 'exists:subscribers,id'],
             'send_immediately' => ['nullable', 'boolean'],
+            'is_draft' => ['nullable', 'boolean'],
             'scheduled_at' => ['nullable', 'date'],
         ]);
 
@@ -110,10 +111,11 @@ class SubscriberCampaignController extends Controller
             ], 422);
         }
 
-        $sendImmediately = filter_var($request->input('send_immediately', false), FILTER_VALIDATE_BOOLEAN);
+        $isDraft = filter_var($request->input('is_draft', false), FILTER_VALIDATE_BOOLEAN);
+        $sendImmediately = !$isDraft && filter_var($request->input('send_immediately', false), FILTER_VALIDATE_BOOLEAN);
         $scheduledAt = null;
 
-        if (!$sendImmediately) {
+        if (!$isDraft && !$sendImmediately) {
             if (!$request->filled('scheduled_at')) {
                 return response()->json([
                     'status' => 'error',
@@ -123,7 +125,7 @@ class SubscriberCampaignController extends Controller
 
             $scheduledAt = Carbon::parse($request->input('scheduled_at'))
                 ->setTimezone(config('app.timezone', 'Asia/Jakarta'));
-        } else {
+        } elseif ($sendImmediately) {
             $scheduledAt = now();
         }
 
@@ -143,11 +145,19 @@ class SubscriberCampaignController extends Controller
                 'target_type' => $targetType,
                 'target_ids' => $targetIds,
                 'total_recipients' => $recipientCount,
-                'status' => 'scheduled',
+                'status' => $isDraft ? 'draft' : 'scheduled',
                 'scheduled_at' => $scheduledAt,
                 'created_by_user_id' => $request->user()?->id,
             ]
         ));
+
+        if ($isDraft) {
+            return response()->json([
+                'status' => 'success',
+                'message' => 'Draft newsletter berhasil disimpan.',
+                'data' => $campaign
+            ], 201);
+        }
 
         // If send immediately, execute right away
         if ($sendImmediately) {

@@ -197,9 +197,15 @@
                 <span class="block text-[10px] font-semibold uppercase tracking-wide text-slate-500 mb-1.5">
                   Pilih Cepat Halaman Website &amp; Sosmed KENCANA:
                 </span>
-                <div class="flex flex-wrap gap-1.5">
+                <input
+                  v-model="linkSearchQuery"
+                  type="text"
+                  placeholder="Cari halaman website atau sosmed..."
+                  class="w-full mb-2 px-2.5 py-1.5 text-xs rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 focus:outline-none focus:border-[#C8102E]"
+                />
+                <div class="flex flex-wrap gap-1.5 max-h-32 overflow-y-auto">
                   <button
-                    v-for="preset in linkPresets"
+                    v-for="preset in filteredLinkPresets"
                     :key="preset.label"
                     type="button"
                     @click="applyPresetToSelected(preset)"
@@ -404,17 +410,30 @@ const isProcessing = ref(false)
 const progressLabel = ref('Memproses...')
 const errorMsg = ref<string | null>(null)
 
+const linkSearchQuery = ref('')
+
 const linkPresets = [
   { label: 'Beranda', url: 'https://kencanaindonesia.co.id' },
   { label: 'Produk', url: 'https://kencanaindonesia.co.id/produk' },
-  { label: 'Tentang', url: 'https://kencanaindonesia.co.id/tentang-kami' },
-  { label: 'Cabang', url: 'https://kencanaindonesia.co.id/kontak' },
-  { label: 'Kalkulator', url: 'https://kencanaindonesia.co.id/kalkulator-kencana' },
+  { label: 'Tentang Kami', url: 'https://kencanaindonesia.co.id/tentang-kami' },
+  { label: 'Cabang / Kontak', url: 'https://kencanaindonesia.co.id/kontak' },
+  { label: 'Kalkulator Kencana', url: 'https://kencanaindonesia.co.id/kalkulator-kencana' },
   { label: 'Promo', url: 'https://kencanaindonesia.co.id/promo' },
-  { label: 'TikTok', url: 'https://www.tiktok.com/@kencanaindonesia' },
-  { label: 'Instagram', url: 'https://www.instagram.com/kencanaindonesia.id' },
-  { label: 'YouTube', url: 'https://www.youtube.com/@KENCANABajaRingan' }
+  { label: 'Artikel / Blog', url: 'https://kencanaindonesia.co.id/artikel' },
+  { label: 'Karir', url: 'https://kencanaindonesia.co.id/karir' },
+  { label: 'Instagram', url: 'https://www.instagram.com/kencana.bajaringan/' },
+  { label: 'TikTok', url: 'https://www.tiktok.com/@kencana.bajaringan' },
+  { label: 'YouTube', url: 'https://www.youtube.com/@kencanabajaringan' },
+  { label: 'WhatsApp MiCan', url: 'https://wa.me/6281131158000?text=Halo%20MiCan%2C%20saya%20mengunjungi%20website%20KENCANA%20dan%20ingin%20mendapatkan%20informasi%20mengenai%20produk%20KENCANA%20Baja%20Ringan.' }
 ]
+
+const filteredLinkPresets = computed(() => {
+  const q = linkSearchQuery.value.trim().toLowerCase()
+  if (!q) return linkPresets
+  return linkPresets.filter(
+    (p) => p.label.toLowerCase().includes(q) || p.url.toLowerCase().includes(q)
+  )
+})
 
 const selectedHotspotIndex = computed(() =>
   hotspots.value.findIndex((s) => s.id === selectedHotspotId.value)
