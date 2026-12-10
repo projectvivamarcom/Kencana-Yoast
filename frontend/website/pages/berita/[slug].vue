@@ -578,11 +578,11 @@ async function trackArticleView(slug: string) {
     }
   } catch {}
 
-  // 3. Client-side 24-hour cache guard (prevents redundant network hits)
+  // 3. Client-side 30s anti-spam debounce (prevents redundant network hits on rapid refresh)
   const cacheKey = `kcn_view_${slug}`
   try {
     const lastView = localStorage.getItem(cacheKey)
-    if (lastView && Date.now() - parseInt(lastView, 10) < 24 * 60 * 60 * 1000) {
+    if (lastView && Date.now() - parseInt(lastView, 10) < 30 * 1000) {
       return
     }
   } catch {}

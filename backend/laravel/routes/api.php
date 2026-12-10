@@ -151,18 +151,18 @@ Route::prefix('v1')->group(function () {
             ], 404);
         }
 
-        // 5. Strict 24-hour Unique Window: user hanya dihitung 1x per 24 jam per artikel
-        $window24h = now()->subHours(24);
+        // 5. Anti-spam refresh debounce: batasi spam refresh bertubi-tubi dalam 30 detik dari perangkat yang sama
+        $cooldown = now()->subSeconds(30);
         $alreadyViewed = \App\Models\ArticleViewLog::where('article_id', $article->id)
             ->where('device_id', $deviceId)
-            ->where('viewed_at', '>=', $window24h)
+            ->where('viewed_at', '>=', $cooldown)
             ->exists();
 
         if ($alreadyViewed) {
             return response()->json([
                 'status' => 'success',
                 'counted' => false,
-                'message' => 'Already counted within 24h window',
+                'message' => 'Debounced within 30s',
                 'views' => (int) $article->views
             ]);
         }
