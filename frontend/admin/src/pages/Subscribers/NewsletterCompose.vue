@@ -925,6 +925,33 @@ const saveAsDraft = async () => {
     isSubmitting.value = false
   }
 }
+
+const saveAsWelcomeEmail = async () => {
+  isSubmitting.value = true
+  errorMessage.value = null
+  try {
+    const payload: any = {
+      ...buildContentPayload(),
+      target_type: targetType.value,
+      target_ids: targetType.value === 'selected' ? selectedSubscriberIds.value : undefined,
+      is_welcome: true,
+    }
+    await subscriberCampaignService.createCampaign(payload)
+    showConfirmModal.value = false
+    router.push({
+      path: '/subscribers',
+      query: {
+        tab: 'campaigns',
+        notice: 'welcome_saved',
+      }
+    })
+  } catch (err: any) {
+    errorMessage.value = err?.response?.data?.message || 'Gagal menyimpan template Welcome Email.'
+    showConfirmModal.value = false
+  } finally {
+    isSubmitting.value = false
+  }
+}
 </script>
 
 <template>
@@ -1730,6 +1757,9 @@ const saveAsDraft = async () => {
         <div class="flex items-center gap-2 pt-1">
           <button type="button" @click="showConfirmModal = false" class="flex-1 py-2 text-xs font-semibold rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer">
             Periksa Lagi
+          </button>
+          <button type="button" @click="saveAsWelcomeEmail" :disabled="isSubmitting" class="px-3 py-2 text-xs font-semibold rounded-xl border border-emerald-600 text-emerald-700 dark:text-emerald-400 hover:bg-emerald-50 dark:hover:bg-emerald-950/30 cursor-pointer disabled:opacity-60">
+            Jadikan Welcome Email
           </button>
           <button type="button" @click="saveAsDraft" :disabled="isSubmitting" class="px-3 py-2 text-xs font-semibold rounded-xl border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer disabled:opacity-60">
             Simpan Draft

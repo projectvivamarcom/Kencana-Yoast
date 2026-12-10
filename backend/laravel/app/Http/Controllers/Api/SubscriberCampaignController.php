@@ -98,6 +98,7 @@ class SubscriberCampaignController extends Controller
             'target_ids.*' => ['integer', 'exists:subscribers,id'],
             'send_immediately' => ['nullable', 'boolean'],
             'is_draft' => ['nullable', 'boolean'],
+            'is_welcome' => ['nullable', 'boolean'],
             'scheduled_at' => ['nullable', 'date'],
         ]);
 
@@ -111,11 +112,12 @@ class SubscriberCampaignController extends Controller
             ], 422);
         }
 
-        $isDraft = filter_var($request->input('is_draft', false), FILTER_VALIDATE_BOOLEAN);
-        $sendImmediately = !$isDraft && filter_var($request->input('send_immediately', false), FILTER_VALIDATE_BOOLEAN);
+        $isWelcome = filter_var($request->input('is_welcome', false), FILTER_VALIDATE_BOOLEAN);
+        $isDraft = !$isWelcome && filter_var($request->input('is_draft', false), FILTER_VALIDATE_BOOLEAN);
+        $sendImmediately = !$isWelcome && !$isDraft && filter_var($request->input('send_immediately', false), FILTER_VALIDATE_BOOLEAN);
         $scheduledAt = null;
 
-        if (!$isDraft && !$sendImmediately) {
+        if (!$isWelcome && !$isDraft && !$sendImmediately) {
             if (!$request->filled('scheduled_at')) {
                 return response()->json([
                     'status' => 'error',
@@ -139,17 +141,29 @@ class SubscriberCampaignController extends Controller
             $recipientCount = Subscriber::where('status', 'subscribed')->count();
         }
 
+        if ($isWelcome) {
+            SubscriberCampaign::where('status', 'welcome_template')->update(['status' => 'draft']);
+        }
+
         $campaign = SubscriberCampaign::create(array_merge(
             $this->extractCampaignContentAttributes($request),
             [
                 'target_type' => $targetType,
                 'target_ids' => $targetIds,
                 'total_recipients' => $recipientCount,
-                'status' => $isDraft ? 'draft' : 'scheduled',
+                'status' => $isWelcome ? 'welcome_template' : ($isDraft ? 'draft' : 'scheduled'),
                 'scheduled_at' => $scheduledAt,
                 'created_by_user_id' => $request->user()?->id,
             ]
         ));
+
+        if ($isWelcome) {
+            return response()->json([
+                'status' => 'success',
+                'message' => 'Template Welcome Email berhasil disimpan dan diaktifkan.',
+                'data' => $campaign
+            ], 201);
+        }
 
         if ($isDraft) {
             return response()->json([

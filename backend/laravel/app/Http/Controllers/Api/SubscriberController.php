@@ -3,7 +3,11 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
+use App\Mail\SubscriberBroadcastMail;
+use App\Mail\SubscriberWelcomeMail;
 use App\Models\Subscriber;
+use App\Models\SubscriberCampaign;
+use Illuminate\Support\Facades\Mail;
 use App\Services\GeoIpService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -67,6 +71,17 @@ class SubscriberController extends Controller
 
                 $subscriber->update($updateData);
 
+                try {
+                    $welcomeCampaign = SubscriberCampaign::where('status', 'welcome_template')->latest()->first();
+                    if ($welcomeCampaign) {
+                        Mail::to($subscriber->email)->send(new SubscriberBroadcastMail($welcomeCampaign, $subscriber));
+                    } else {
+                        Mail::to($subscriber->email)->send(new SubscriberWelcomeMail($subscriber));
+                    }
+                } catch (\Throwable $e) {
+                    // Jangan gagalkan proses subscribe jika SMTP bermasalah
+                }
+
                 return response()->json([
                     'status' => 'success',
                     'message' => 'Terima kasih! Anda telah berlangganan kembali newsletter Kencana.',
@@ -86,6 +101,12 @@ class SubscriberController extends Controller
             'country_code' => $location['country_code'] ?? null,
             'user_agent' => $request->userAgent(),
         ]);
+
+        try {
+            Mail::to($subscriber->email)->send(new SubscriberWelcomeMail($subscriber));
+        } catch (\Throwable $e) {
+            // Jangan gagalkan proses subscribe jika SMTP bermasalah
+        }
 
         return response()->json([
             'status' => 'success',
