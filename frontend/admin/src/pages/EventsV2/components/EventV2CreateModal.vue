@@ -185,7 +185,7 @@ async function submitForm() {
             <label class="block text-xs font-semibold text-gray-700 mb-1">3. Cabang & Area *</label>
             <select v-model="branchNo" class="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm">
               <option v-for="b in BRANCHES_V2" :key="b.no" :value="b.no">
-                {{ b.name }} — {{ b.area }}
+                {{ b.name }}
               </option>
             </select>
           </div>
