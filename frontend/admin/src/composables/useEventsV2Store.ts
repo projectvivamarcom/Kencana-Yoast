@@ -97,9 +97,12 @@ function mapApiEventToV2(item: EventV2ApiItem): EventV2 {
       recommendations: '',
       photosCount: 0,
     },
-    leads: [],
-    surveyResponses: 0,
-    surveyScore: 0,
+    survey: {
+      enabled: true,
+      surveyUrl: '',
+      minRequired: 10,
+      responses: [],
+    },
     auditTrail: [],
   }
 }
