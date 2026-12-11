@@ -1031,6 +1031,7 @@ Route::prefix('v1')->group(function () {
         Route::get('/invoices/outstanding', [\App\Http\Controllers\Api\BudgetMarketingController::class, 'listOutstandingInvoices']);
         Route::get('/invoices', [\App\Http\Controllers\Api\BudgetMarketingController::class, 'listInvoices']);
         Route::post('/invoices', [\App\Http\Controllers\Api\BudgetMarketingController::class, 'storeInvoice']);
+        Route::post('/invoices/import', [\App\Http\Controllers\Api\BudgetMarketingController::class, 'importInvoices']);
         Route::get('/invoices/{id}', [\App\Http\Controllers\Api\BudgetMarketingController::class, 'showInvoice']);
         Route::put('/invoices/{id}', [\App\Http\Controllers\Api\BudgetMarketingController::class, 'updateInvoice']);
         Route::delete('/invoices/{id}', [\App\Http\Controllers\Api\BudgetMarketingController::class, 'deleteInvoice']);

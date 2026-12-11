@@ -442,13 +442,6 @@ const productsOpen = ref(true)
             </router-link>
           </li>
 
-          <li>
-            <router-link to="/budget/requests" @click="emit('close')" :class="navCls(route.path === '/budget/requests')" :title="collapsed ? 'Pengajuan Kegiatan' : ''" class="group">
-              <FileCheck2 :class="iconCls(route.path === '/budget/requests')" />
-              <span v-if="!collapsed">Pengajuan</span>
-            </router-link>
-          </li>
-
           <!-- Group: Transaksi -->
           <li v-if="!collapsed">
             <p class="nav-group-label">Transaksi</p>

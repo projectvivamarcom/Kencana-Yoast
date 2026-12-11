@@ -960,16 +960,8 @@ async function exportDashboardToExcel() {
         <div class="flex flex-wrap items-center gap-2">
           <template v-if="authStore.isAuthenticated">
             <Button
-              label="Pengajuan"
-              icon="pi pi-plus"
-              size="small"
-              @click="router.push('/budget/requests?action=new')"
-            />
-            <Button
               label="Invoice"
-              icon="pi pi-receipt"
-              severity="secondary"
-              outlined
+              icon="pi pi-plus"
               size="small"
               @click="router.push('/budget/invoices?action=new')"
             />

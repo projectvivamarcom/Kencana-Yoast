@@ -19,6 +19,7 @@ class BudgetInvoice extends Model
         'vendor_name',
         'invoice_number',
         'invoice_date',
+        'activity_end_date',
         'due_date',
         'initial_amount',
         'dpp',
@@ -45,6 +46,7 @@ class BudgetInvoice extends Model
 
     protected $casts = [
         'invoice_date' => 'date',
+        'activity_end_date' => 'date',
         'due_date' => 'date',
         'handover_date' => 'date',
         'initial_amount' => 'decimal:2',

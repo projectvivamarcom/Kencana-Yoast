@@ -484,9 +484,7 @@ const routes = [
   },
   {
     path: '/budget/requests',
-    name: 'BudgetRequests',
-    component: BudgetRequests,
-    meta: { requiresAuth: true, title: 'Pengajuan Kegiatan Marketing ‹ Kencana Admin' }
+    redirect: '/budget/invoices'
   },
   {
     path: '/budget/invoices',

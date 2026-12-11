@@ -97,6 +97,7 @@ export interface BudgetInvoice {
   vendor_name: string
   invoice_number: string | null
   invoice_date: string
+  activity_end_date?: string | null
   due_date: string
   initial_amount: number
   dpp: number

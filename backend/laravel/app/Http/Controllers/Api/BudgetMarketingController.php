@@ -699,12 +699,15 @@ class BudgetMarketingController extends Controller
     public function storeInvoice(Request $request): JsonResponse
     {
         $validated = $request->validate([
-            'budget_id' => ['required', 'exists:budget_annual_budgets,id'],
+            'budget_id' => ['nullable', 'exists:budget_annual_budgets,id'],
+            'program_id' => ['nullable', 'exists:budget_programs,id'],
+            'year' => ['nullable', 'integer', 'min:2000', 'max:2100'],
             'request_id' => ['nullable', 'exists:budget_requests,id'],
             'tax_rule_id' => ['nullable', 'exists:budget_tax_rules,id'],
             'vendor_name' => ['required', 'string', 'max:150'],
             'invoice_number' => ['nullable', 'string', 'max:100'],
             'invoice_date' => ['required', 'date'],
+            'activity_end_date' => ['nullable', 'date'],
             'due_date' => ['required', 'date'],
             'initial_amount' => ['required', 'numeric', 'min:0'],
             'dpp' => ['nullable', 'numeric', 'min:0'],
@@ -766,6 +769,26 @@ class BudgetMarketingController extends Controller
         $invCarbon = Carbon::parse($validated['invoice_date']);
         $quarter = 'Q' . (int)ceil($invCarbon->month / 3) . ' ' . $invCarbon->year;
 
+        $budgetId = $validated['budget_id'] ?? null;
+        if (!$budgetId) {
+            if (empty($validated['program_id'])) {
+                return response()->json([
+                    'status' => 'error',
+                    'message' => 'Program atau Budget Tahunan wajib dipilih.',
+                ], 422);
+            }
+            $targetYear = (int)($validated['year'] ?? $invCarbon->year);
+            $annualBudget = BudgetAnnualBudget::firstOrCreate(
+                ['program_id' => $validated['program_id'], 'year' => $targetYear],
+                [
+                    'budget_id' => sprintf('BUD-%d-%04d', $targetYear, BudgetAnnualBudget::where('year', $targetYear)->count() + 1),
+                    'total_budget' => 0,
+                    'monthly_plan' => array_fill(0, 12, 0),
+                ]
+            );
+            $budgetId = $annualBudget->id;
+        }
+
         $year = date('Y');
         $count = BudgetInvoice::whereYear('created_at', $year)->count() + 1;
         $invoiceId = sprintf("INV-%s-%04d", $year, $count);
@@ -777,12 +800,13 @@ class BudgetMarketingController extends Controller
 
         $invoice = BudgetInvoice::create([
             'invoice_id' => $invoiceId,
-            'budget_id' => $validated['budget_id'],
+            'budget_id' => $budgetId,
             'request_id' => $validated['request_id'] ?? null,
             'tax_rule_id' => $validated['tax_rule_id'] ?? null,
             'vendor_name' => $validated['vendor_name'],
             'invoice_number' => $invNo !== '' ? $invNo : null,
             'invoice_date' => $validated['invoice_date'],
+            'activity_end_date' => $validated['activity_end_date'] ?? null,
             'due_date' => $validated['due_date'],
             'initial_amount' => $nominal,
             'dpp' => $dpp,
@@ -834,6 +858,7 @@ class BudgetMarketingController extends Controller
             'vendor_name' => ['sometimes', 'string', 'max:150'],
             'invoice_number' => ['nullable', 'string', 'max:100'],
             'invoice_date' => ['sometimes', 'date'],
+            'activity_end_date' => ['nullable', 'date'],
             'due_date' => ['sometimes', 'date'],
             'initial_amount' => ['sometimes', 'numeric', 'min:0'],
             'dpp' => ['nullable', 'numeric', 'min:0'],
@@ -1502,6 +1527,94 @@ class BudgetMarketingController extends Controller
         return response()->json([
             'status' => 'success',
             'message' => 'Data billboard berhasil dihapus.',
+        ]);
+    }
+
+    public function importInvoices(Request $request): JsonResponse
+    {
+        $validated = $request->validate([
+            'rows' => ['required', 'array', 'min:1', 'max:500'],
+            'rows.*.program_name' => ['required', 'string'],
+            'rows.*.vendor_name' => ['required', 'string', 'max:150'],
+            'rows.*.invoice_number' => ['nullable', 'string', 'max:100'],
+            'rows.*.invoice_date' => ['required', 'date'],
+            'rows.*.activity_end_date' => ['nullable', 'date'],
+            'rows.*.due_date' => ['nullable', 'date'],
+            'rows.*.initial_amount' => ['required', 'numeric', 'min:0'],
+            'rows.*.activity_name' => ['nullable', 'string', 'max:200'],
+            'rows.*.branch' => ['nullable', 'string', 'max:100'],
+            'rows.*.execution_location' => ['nullable', 'string', 'max:200'],
+            'rows.*.status' => ['nullable', 'in:Unpaid,Paid,Partial'],
+        ]);
+
+        $created = 0;
+        $errors = [];
+        $programs = BudgetProgram::all();
+
+        foreach ($validated['rows'] as $idx => $row) {
+            $progName = trim($row['program_name']);
+            $program = $programs->first(function ($p) use ($progName) {
+                return strcasecmp($p->name, $progName) === 0 || strcasecmp($p->program_id, $progName) === 0;
+            });
+
+            if (!$program) {
+                $errors[] = "Baris " . ($idx + 1) . ": Program '{$progName}' tidak ditemukan di Master Data.";
+                continue;
+            }
+
+            $invCarbon = Carbon::parse($row['invoice_date']);
+            $targetYear = $invCarbon->year;
+            $quarter = 'Q' . (int)ceil($invCarbon->month / 3) . ' ' . $targetYear;
+
+            $annualBudget = BudgetAnnualBudget::firstOrCreate(
+                ['program_id' => $program->id, 'year' => $targetYear],
+                [
+                    'budget_id' => sprintf('BUD-%d-%04d', $targetYear, BudgetAnnualBudget::where('year', $targetYear)->count() + 1),
+                    'total_budget' => 0,
+                    'monthly_plan' => array_fill(0, 12, 0),
+                ]
+            );
+
+            $invNo = trim((string)($row['invoice_number'] ?? ''));
+            if ($invNo !== '' && BudgetInvoice::where('invoice_number', $invNo)->exists()) {
+                $errors[] = "Baris " . ($idx + 1) . ": No. Invoice '{$invNo}' sudah terdaftar.";
+                continue;
+            }
+
+            $nominal = (float)$row['initial_amount'];
+            $count = BudgetInvoice::whereYear('created_at', date('Y'))->count() + 1;
+            $invoiceId = sprintf("INV-%s-%04d", date('Y'), $count);
+            $status = $row['status'] ?? 'Unpaid';
+            $paidAmount = $status === 'Paid' ? $nominal : 0;
+
+            BudgetInvoice::create([
+                'invoice_id' => $invoiceId,
+                'budget_id' => $annualBudget->id,
+                'vendor_name' => $row['vendor_name'],
+                'invoice_number' => $invNo !== '' ? $invNo : null,
+                'invoice_date' => $row['invoice_date'],
+                'activity_end_date' => $row['activity_end_date'] ?? null,
+                'due_date' => $row['due_date'] ?? $row['invoice_date'],
+                'initial_amount' => $nominal,
+                'dpp' => $nominal,
+                'ppn' => 0,
+                'pph' => 0,
+                'bill_amount' => $nominal,
+                'paid_amount' => $paidAmount,
+                'status' => $status,
+                'activity_name' => $row['activity_name'] ?? null,
+                'branch' => $row['branch'] ?? null,
+                'execution_location' => $row['execution_location'] ?? null,
+                'quarter' => $quarter,
+                'created_by' => $request->user()?->id,
+            ]);
+            $created++;
+        }
+
+        return response()->json([
+            'status' => 'success',
+            'message' => "{$created} invoice berhasil diimpor." . (count($errors) ? ' ' . count($errors) . ' baris dilewati.' : ''),
+            'data' => ['created' => $created, 'errors' => $errors],
         ]);
     }
 }
