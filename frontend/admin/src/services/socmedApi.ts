@@ -123,6 +123,11 @@ export const socmedApi = {
     return res.data
   },
 
+  async syncInstagram() {
+    const res = await laravelClient.post('/admin/socmed/instagram/sync')
+    return res.data
+  },
+
   // 5. KOLs & Endorsement (Paid Module)
   async getKols(params: any = {}) {
     const res = await laravelClient.get('/admin/socmed/kols', { params })

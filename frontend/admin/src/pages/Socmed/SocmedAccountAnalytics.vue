@@ -55,15 +55,7 @@ const syncingIg = ref(false)
 async function syncInstagram() {
   syncingIg.value = true
   try {
-    const token = localStorage.getItem('token') || localStorage.getItem('auth_token')
-    const baseUrl = import.meta.env.VITE_API_BASE_URL || 'http://localhost:8000/api'
-    await fetch(`${baseUrl}/admin/socmed/instagram/sync`, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        ...(token ? { Authorization: `Bearer ${token}` } : {}),
-      },
-    })
+    await socmedApi.syncInstagram()
     await loadAnalytics()
   } catch (e) {
     console.error('Failed to sync Instagram:', e)

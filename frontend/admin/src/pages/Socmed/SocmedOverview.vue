@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, computed, onMounted } from 'vue'
+import { ref, computed, onMounted, onUnmounted } from 'vue'
 import { useRouter } from 'vue-router'
 import Card from 'primevue/card'
 import Chart from 'primevue/chart'
@@ -246,8 +246,30 @@ function openExternal(url: string) {
   window.open(url, '_blank', 'noopener,noreferrer')
 }
 
+let refreshTimer: ReturnType<typeof setInterval> | null = null
+
+function handleVisibilityChange() {
+  if (document.visibilityState === 'visible' && !loading.value) {
+    loadData()
+  }
+}
+
 onMounted(() => {
   loadData()
+  document.addEventListener('visibilitychange', handleVisibilityChange)
+  refreshTimer = setInterval(() => {
+    if (document.visibilityState === 'visible' && !loading.value) {
+      loadData()
+    }
+  }, 30000)
+})
+
+onUnmounted(() => {
+  document.removeEventListener('visibilitychange', handleVisibilityChange)
+  if (refreshTimer) {
+    clearInterval(refreshTimer)
+    refreshTimer = null
+  }
 })
 </script>
 

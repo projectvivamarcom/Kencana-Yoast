@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, reactive, onMounted, computed, nextTick, watch } from 'vue'
+import { ref, reactive, onMounted, onUnmounted, computed, nextTick, watch } from 'vue'
 import {
   FileText,
   Plus,
@@ -757,9 +757,31 @@ function getStatusBadge(status: string) {
   }
 }
 
+let refreshTimer: ReturnType<typeof setInterval> | null = null
+
+function handleVisibilityChange() {
+  if (document.visibilityState === 'visible' && !loading.value) {
+    loadRequests()
+  }
+}
+
 onMounted(() => {
   loadPillarsAndAccounts()
   loadRequests()
+  document.addEventListener('visibilitychange', handleVisibilityChange)
+  refreshTimer = setInterval(() => {
+    if (document.visibilityState === 'visible' && !loading.value) {
+      loadRequests()
+    }
+  }, 30000)
+})
+
+onUnmounted(() => {
+  document.removeEventListener('visibilitychange', handleVisibilityChange)
+  if (refreshTimer) {
+    clearInterval(refreshTimer)
+    refreshTimer = null
+  }
 })
 </script>
 

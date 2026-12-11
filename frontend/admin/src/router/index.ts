@@ -110,7 +110,7 @@ const routes = [
       if (authStore.isProductionTeam || authStore.isContentRequester) return '/socmed/requests'
       if (authStore.isSocialMediaAnalyst) return '/socmed/overview'
       if (authStore.isEventPic) return '/events'
-      if (authStore.isEventStaff || authStore.isEventDireksi || authStore.isEventOnlyUser) return '/events/dashboard'
+      if (authStore.isEventStaff || authStore.isEventDireksi || authStore.isEventOnlyUser) return '/events-v2/dashboard'
       return '/dashboard'
     }
   },
@@ -249,9 +249,7 @@ const routes = [
   },
   {
     path: '/events/dashboard',
-    name: 'EventsDashboard',
-    component: EventsDashboard,
-    meta: { requiresAuth: true, permission: 'events.view', title: 'Dashboard Evaluasi Event ‹ Kencana Admin' }
+    redirect: '/events-v2/dashboard',
   },
   {
     path: '/events',
@@ -680,7 +678,7 @@ router.beforeEach(async (to, from, next) => {
     if (authStore.isProductionTeam || authStore.isContentRequester) return '/socmed/requests'
     if (authStore.isSocialMediaAnalyst) return '/socmed/overview'
     if (authStore.isEventPic) return '/events'
-    if (authStore.isEventStaff || authStore.isEventDireksi || authStore.isEventOnlyUser) return '/events/dashboard'
+    if (authStore.isEventStaff || authStore.isEventDireksi || authStore.isEventOnlyUser) return '/events-v2/dashboard'
     return '/dashboard'
   }
 
