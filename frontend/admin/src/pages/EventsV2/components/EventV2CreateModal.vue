@@ -31,11 +31,11 @@ const location = ref('')
 const startDate = ref(new Date().toISOString().slice(0, 10))
 const endDate = ref(new Date().toISOString().slice(0, 10))
 const goal = ref<'sales' | 'awareness' | 'relationship'>('sales')
-const targetParticipants = ref<number>(100)
-const targetLeads = ref<number>(30)
-const productsInput = ref('Kencana Truss, Spandek Kencana')
+const targetParticipants = ref<number | ''>('')
+const targetLeads = ref<number | ''>('')
+const productsInput = ref('')
 const picName = ref('')
-const proposalCost = ref<number>(0)
+const proposalCost = ref<number | ''>('')
 const benefit = ref('')
 const proposalFile = ref<File | null>(null)
 const supportingFile = ref<File | null>(null)
@@ -185,7 +185,7 @@ async function submitForm() {
             <label class="block text-xs font-semibold text-gray-700 mb-1">3. Cabang & Area *</label>
             <select v-model="branchNo" class="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm">
               <option v-for="b in BRANCHES_V2" :key="b.no" :value="b.no">
-                {{ b.name }} — {{ b.area }} ({{ b.area === 'Indonesia Barat' ? 'Staff Event 1' : 'Staff Event 2' }})
+                {{ b.name }} — {{ b.area }}
               </option>
             </select>
           </div>
@@ -267,8 +267,8 @@ async function submitForm() {
         <div class="rounded-xl bg-blue-50 border border-blue-200 p-3 flex items-start gap-2.5 text-xs text-blue-800">
           <Info class="w-4 h-4 shrink-0 mt-0.5 text-blue-600" />
           <div>
-            <span class="font-semibold">Cabang {{ selectedBranch.name }} (Tier {{ selectedBranch.tier }}):</span>
-            Area {{ selectedBranch.area }} • {{ selectedBranch.area === 'Indonesia Barat' ? 'Staff Event 1' : 'Staff Event 2' }}.
+            <span class="font-semibold">Cabang {{ selectedBranch.name }}:</span>
+            Area {{ selectedBranch.area }}.
           </div>
         </div>
       </div>
