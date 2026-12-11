@@ -250,4 +250,55 @@ class SocmedAccountAnalyticsController extends Controller
             'data' => $snap,
         ]);
     }
+
+    /**
+     * Sinkronisasi data profil & snapshot harian dari Instagram Graph API.
+     */
+    public function syncInstagram(Request $request, \App\Services\InstagramGraphService $igService): JsonResponse
+    {
+        $igId = $request->input('ig_business_id') ?: env('INSTAGRAM_BUSINESS_ACCOUNT_ID');
+
+        try {
+            $profile = $igService->getProfile($igId);
+        } catch (\Throwable $e) {
+            return response()->json([
+                'status' => 'error',
+                'message' => $e->getMessage(),
+            ], 422);
+        }
+
+        $handle = '@' . ltrim((string) ($profile['username'] ?? ''), '@');
+        $account = PlatformAccount::firstOrCreate(
+            ['platform' => 'instagram', 'account_handle' => $handle],
+            [
+                'account_name' => $profile['name'] ?? $profile['username'] ?? 'Instagram Business',
+                'avatar_url' => $profile['profile_picture_url'] ?? null,
+                'is_active' => true,
+            ]
+        );
+
+        if (!empty($profile['profile_picture_url'])) {
+            $account->avatar_url = $profile['profile_picture_url'];
+            $account->save();
+        }
+
+        $todayStr = Carbon::today()->format('Y-m-d');
+        $snap = AccountSnapshot::firstOrNew([
+            'account_id' => $account->id,
+            'snapshot_date' => $todayStr,
+        ]);
+        $snap->followers = (int) ($profile['followers_count'] ?? $snap->followers ?? 0);
+        $snap->total_posts = (int) ($profile['media_count'] ?? $snap->total_posts ?? 0);
+        $snap->save();
+
+        return response()->json([
+            'status' => 'success',
+            'message' => "Berhasil sinkronisasi akun {$handle}.",
+            'data' => [
+                'account' => $account,
+                'profile' => $profile,
+                'snapshot' => $snap,
+            ],
+        ]);
+    }
 }

@@ -902,6 +902,7 @@ Route::prefix('v1')->group(function () {
         // Account Analytics
         Route::get('/analytics/account', [\App\Http\Controllers\Api\SocmedAccountAnalyticsController::class, 'index']);
         Route::post('/analytics/evaluation', [\App\Http\Controllers\Api\SocmedAccountAnalyticsController::class, 'saveEvaluation']);
+        Route::post('/instagram/sync', [\App\Http\Controllers\Api\SocmedAccountAnalyticsController::class, 'syncInstagram']);
 
         // Endorsement & KOL (Modul Paid)
         Route::get('/kols', [\App\Http\Controllers\Api\SocmedEndorsementController::class, 'listKols']);

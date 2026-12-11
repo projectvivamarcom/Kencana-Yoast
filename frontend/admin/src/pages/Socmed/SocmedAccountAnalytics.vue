@@ -50,6 +50,27 @@ const evalText = ref('')
 const actionPlanText = ref('')
 const savingNotes = ref(false)
 const saveSuccess = ref(false)
+const syncingIg = ref(false)
+
+async function syncInstagram() {
+  syncingIg.value = true
+  try {
+    const token = localStorage.getItem('token') || localStorage.getItem('auth_token')
+    const baseUrl = import.meta.env.VITE_API_BASE_URL || 'http://localhost:8000/api'
+    await fetch(`${baseUrl}/admin/socmed/instagram/sync`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        ...(token ? { Authorization: `Bearer ${token}` } : {}),
+      },
+    })
+    await loadAnalytics()
+  } catch (e) {
+    console.error('Failed to sync Instagram:', e)
+  } finally {
+    syncingIg.value = false
+  }
+}
 
 async function loadAnalytics() {
   loading.value = true
@@ -130,6 +151,14 @@ onMounted(() => {
             {{ plat }}
           </button>
         </div>
+        <button
+          v-if="activePlatform === 'instagram'"
+          @click="syncInstagram"
+          :disabled="syncingIg"
+          class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#C8102E] text-white hover:bg-red-700 disabled:opacity-50 transition-all cursor-pointer"
+        >
+          {{ syncingIg ? 'Syncing...' : 'Sync Instagram' }}
+        </button>
       </template>
 
       <template #right>
