@@ -62,10 +62,10 @@ class SocmedAccountAnalyticsController extends Controller
         $lastMonthSnap = AccountSnapshot::where('account_id', $account->id)->where('snapshot_date', '<=', $lastMonthStr)->latest('snapshot_date')->first();
 
         // Followers & Growth
-        $currentFollowers = $todaySnap?->followers ?? 25000;
-        $yesterdayFollowers = $yesterdaySnap?->followers ?? ($currentFollowers - 25);
-        $lastWeekFollowers = $lastWeekSnap?->followers ?? ($currentFollowers - 175);
-        $lastMonthFollowers = $lastMonthSnap?->followers ?? ($currentFollowers - 800);
+        $currentFollowers = $todaySnap?->followers ?? 0;
+        $yesterdayFollowers = $yesterdaySnap?->followers ?? $currentFollowers;
+        $lastWeekFollowers = $lastWeekSnap?->followers ?? $currentFollowers;
+        $lastMonthFollowers = $lastMonthSnap?->followers ?? $currentFollowers;
 
         $diffDay = $currentFollowers - $yesterdayFollowers;
         $diffWeek = $currentFollowers - $lastWeekFollowers;
@@ -73,7 +73,7 @@ class SocmedAccountAnalyticsController extends Controller
 
         // Total Posts & Views
         $totalPosts = $todaySnap?->total_posts ?? ContentPost::where('account_id', $account->id)->count();
-        $totalViews = $todaySnap?->total_views ?? 185000;
+        $totalViews = $todaySnap?->total_views ?? 0;
 
         // 2. Timeline Chart Data (30 Hari Terakhir)
         $timelineHistory = AccountSnapshot::where('account_id', $account->id)

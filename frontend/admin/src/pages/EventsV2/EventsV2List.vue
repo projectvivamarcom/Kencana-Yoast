@@ -1,7 +1,8 @@
 <script setup lang="ts">
-import { ref, computed, watch } from 'vue'
+import { ref, computed, watch, onMounted } from 'vue'
 import { Plus, Search, QrCode, AlertTriangle, Eye, FileSpreadsheet } from 'lucide-vue-next'
 import { useAuthStore } from '../../stores/authStore'
+import { eventsV2Api } from '../../services/eventsV2Api'
 import {
   EVENT_STATUS_FLOW,
   formatRupiahCompact,
@@ -9,7 +10,6 @@ import {
   type EventStatusV2,
   type EventV2,
 } from '../../data/eventsV2Mock'
-import { useEventsV2Store } from '../../composables/useEventsV2Store'
 import CorpPageHeader from '../../components/corporate/CorpPageHeader.vue'
 import CorpEmptyState from '../../components/corporate/CorpEmptyState.vue'
 import CorpPagination from '../../components/corporate/CorpPagination.vue'
@@ -18,7 +18,45 @@ import EventV2DetailModal from './components/EventV2DetailModal.vue'
 import EventV2CreateModal from './components/EventV2CreateModal.vue'
 
 const authStore = useAuthStore()
-const store = useEventsV2Store()
+
+const apiEvents = ref<EventV2[]>([])
+const loading = ref(false)
+
+function mapApiToEventV2(item: any): EventV2 {
+  return {
+    id: String(item.id),
+    code: item.event_code || item.code || `EVT-${item.id}`,
+    name: item.name || '-',
+    eventType: item.event_type || 'Joint Event',
+    format: item.event_format || 'Offline',
+    area: item.area || '-',
+    staffSlot: item.staff_slot || '-',
+    branchName: item.branch?.name || '-',
+    branchCode: item.branch?.code || '-',
+    effectiveKpiTier: item.effective_kpi_tier || 'Tier 1',
+    date: item.event_date ? String(item.event_date).slice(0, 10) : '-',
+    status: (item.status as EventStatusV2) || 'submitted',
+    picName: item.pic_name || '-',
+    isBranchOverlap: Boolean(item.is_branch_overlap),
+    budgets: item.budgets || [],
+    survey: item.survey || { responses: [] },
+  } as unknown as EventV2
+}
+
+async function loadEvents() {
+  loading.value = true
+  try {
+    const res = await eventsV2Api.getEvents({ per_page: 200 })
+    const raw: any[] = res?.data?.data ?? res?.data ?? res ?? []
+    apiEvents.value = Array.isArray(raw) ? raw.map(mapApiToEventV2) : []
+  } catch (e) {
+    console.error('Failed to load events-v2:', e)
+  } finally {
+    loading.value = false
+  }
+}
+
+onMounted(loadEvents)
 
 const search = ref('')
 const selectedStatus = ref<'' | EventStatusV2>('')
@@ -41,7 +79,7 @@ const canCreate = computed(() =>
 
 const filteredEvents = computed(() => {
   const q = search.value.trim().toLowerCase()
-  return store.allEvents.value.filter((e) => {
+  return apiEvents.value.filter((e) => {
     if (selectedStatus.value && e.status !== selectedStatus.value) return false
     if (selectedArea.value && e.area !== selectedArea.value) return false
     if (q) {
@@ -124,13 +162,13 @@ function exportCsvPreview() {
             <input v-model="search" type="text" placeholder="Cari kode, event, cabang, PIC..." class="corp-input pl-8 text-slate-800 dark:text-slate-100" />
           </div>
           <select v-model="selectedStatus" class="corp-select text-slate-800 dark:text-slate-100">
-            <option value="">Semua ({{ store.allEvents.value.length }})</option>
+            <option value="">Semua ({{ apiEvents.length }})</option>
             <option
-              v-for="st in EVENT_STATUS_FLOW.filter(s => store.allEvents.value.some(e => e.status === s))"
+              v-for="st in EVENT_STATUS_FLOW.filter(s => apiEvents.some(e => e.status === s))"
               :key="st"
               :value="st"
             >
-              {{ st }} ({{ store.allEvents.value.filter(e => e.status === st).length }})
+              {{ st }} ({{ apiEvents.filter(e => e.status === st).length }})
             </option>
           </select>
           <select v-model="selectedArea" class="corp-select text-slate-800 dark:text-slate-100">
@@ -173,7 +211,7 @@ function exportCsvPreview() {
               <td class="px-4 py-3">
                 <span class="font-mono text-xs text-[#64748B] block">{{ evt.code }} · {{ evt.date }}</span>
                 <span class="font-semibold text-[#263445] dark:text-white">{{ evt.name }}</span>
-                <span v-if="store.hasAreaScheduleConflict(evt)" class="inline-flex items-center gap-1 ml-1.5 text-xs font-semibold text-amber-800 bg-amber-50 border border-amber-200 px-1.5 py-0.5 rounded dark:bg-amber-950/40 dark:border-amber-900/60 dark:text-amber-300">
+                <span v-if="(evt as any).isBranchOverlap" class="inline-flex items-center gap-1 ml-1.5 text-xs font-semibold text-amber-800 bg-amber-50 border border-amber-200 px-1.5 py-0.5 rounded dark:bg-amber-950/40 dark:border-amber-900/60 dark:text-amber-300">
                   <AlertTriangle class="w-3 h-3" /> Bentrok
                 </span>
               </td>
@@ -220,7 +258,7 @@ function exportCsvPreview() {
     <EventV2CreateModal
       :is-open="showCreateModal"
       @close="showCreateModal = false"
-      @created="(id) => { const found = store.allEvents.value.find(e => e.id === id); if (found) openDetail(found) }"
+      @created="(id) => { loadEvents().then(() => { const found = apiEvents.find(e => String(e.id) === String(id)); if (found) openDetail(found) }) }"
     />
   </div>
 </template>
