@@ -896,6 +896,7 @@ Route::prefix('v1')->group(function () {
         // Content Posts & 7-Day Tracking
         Route::get('/posts', [\App\Http\Controllers\Api\ContentPostController::class, 'index']);
         Route::post('/posts/{requestId}/mark-as-posted', [\App\Http\Controllers\Api\ContentPostController::class, 'markAsPosted']);
+        Route::put('/posts/{id}', [\App\Http\Controllers\Api\ContentPostController::class, 'updatePost']);
         Route::get('/posts/{id}/insight', [\App\Http\Controllers\Api\ContentPostController::class, 'getInsight']);
         Route::post('/posts/{id}/snapshot', [\App\Http\Controllers\Api\ContentPostController::class, 'triggerSnapshot']);
 

@@ -102,6 +102,11 @@ export const socmedApi = {
     return res.data
   },
 
+  async updatePost(id: number | string, payload: { posted_at: string; post_url?: string }) {
+    const res = await laravelClient.put(`/admin/socmed/posts/${id}`, payload)
+    return res.data
+  },
+
   async getPostInsight(id: number | string) {
     const res = await laravelClient.get(`/admin/socmed/posts/${id}/insight`)
     return res.data.data

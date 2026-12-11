@@ -22,7 +22,8 @@ import {
   ChevronsRight,
   Download,
   RotateCcw,
-  Layers
+  Layers,
+  Pencil
 } from 'lucide-vue-next'
 import { socmedApi } from '../../services/socmedApi'
 import * as XLSX from 'xlsx'
@@ -70,6 +71,53 @@ const showInsightModal = ref(false)
 const selectedInsight = ref<any>(null)
 const insightLoading = ref(false)
 const snapshotTriggering = ref(false)
+
+// Modal Edit Tanggal Posting & URL
+const showEditPostModal = ref(false)
+const editPostSaving = ref(false)
+const editPostForm = reactive({
+  id: 0 as number,
+  title: '',
+  posted_at: '',
+  post_url: '',
+})
+
+function toLocalDateTimeInput(isoStr: string): string {
+  if (!isoStr) return ''
+  const d = new Date(isoStr)
+  if (isNaN(d.getTime())) return ''
+  const pad = (n: number) => String(n).padStart(2, '0')
+  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`
+}
+
+function openEditPostModal(post: any) {
+  editPostForm.id = post.id
+  editPostForm.title = post.title || ''
+  editPostForm.posted_at = toLocalDateTimeInput(post.posted_at)
+  editPostForm.post_url = post.post_url || ''
+  showEditPostModal.value = true
+}
+
+async function submitEditPost() {
+  if (!editPostForm.id || !editPostForm.posted_at) return
+  editPostSaving.value = true
+  try {
+    await socmedApi.updatePost(editPostForm.id, {
+      posted_at: editPostForm.posted_at,
+      post_url: editPostForm.post_url || undefined,
+    })
+    showEditPostModal.value = false
+    await loadPosts()
+    if (showInsightModal.value && selectedInsight.value?.post?.id === editPostForm.id) {
+      const res = await socmedApi.getInsight(editPostForm.id)
+      selectedInsight.value = res
+    }
+  } catch (e: any) {
+    alert(e?.response?.data?.message || 'Gagal memperbarui tanggal posting')
+  } finally {
+    editPostSaving.value = false
+  }
+}
 
 async function loadAccounts() {
   try {
@@ -618,16 +666,27 @@ onMounted(() => {
               </p>
             </div>
 
-            <!-- Trigger Snapshot Button -->
-            <button
-              v-if="selectedInsight?.post?.is_active"
-              @click="triggerSnapshot(selectedInsight.post.id)"
-              :disabled="snapshotTriggering"
-              class="flex items-center space-x-1.5 bg-rose-600 hover:bg-rose-700 text-white px-3.5 py-2 rounded-lg text-xs font-semibold shadow-xs"
-            >
-              <RefreshCw class="w-3.5 h-3.5" :class="{ 'animate-spin': snapshotTriggering }" />
-              <span>{{ snapshotTriggering ? 'Mengambil...' : 'Ambil Snapshot' }}</span>
-            </button>
+            <!-- Action Buttons -->
+            <div class="flex items-center gap-2">
+              <button
+                @click="openEditPostModal(selectedInsight.post)"
+                class="flex items-center space-x-1.5 bg-slate-100 hover:bg-slate-200 dark:bg-slate-700 dark:hover:bg-slate-600 text-slate-700 dark:text-slate-200 px-3 py-2 rounded-lg text-xs font-semibold"
+              >
+                <Pencil class="w-3.5 h-3.5" />
+                <span>Edit Tanggal</span>
+              </button>
+
+              <!-- Trigger Snapshot Button -->
+              <button
+                v-if="selectedInsight?.post?.is_active"
+                @click="triggerSnapshot(selectedInsight.post.id)"
+                :disabled="snapshotTriggering"
+                class="flex items-center space-x-1.5 bg-rose-600 hover:bg-rose-700 text-white px-3.5 py-2 rounded-lg text-xs font-semibold shadow-xs"
+              >
+                <RefreshCw class="w-3.5 h-3.5" :class="{ 'animate-spin': snapshotTriggering }" />
+                <span>{{ snapshotTriggering ? 'Mengambil...' : 'Ambil Snapshot' }}</span>
+              </button>
+            </div>
           </div>
 
           <!-- 6 Metric Summary Cards -->
@@ -736,6 +795,55 @@ onMounted(() => {
             Tutup
           </button>
         </div>
+      </div>
+    </div>
+
+    <!-- Modal Edit Tanggal Posting -->
+    <div v-if="showEditPostModal" class="fixed inset-0 z-[60] flex items-center justify-center p-4 bg-black/50 backdrop-blur-xs">
+      <div class="bg-white dark:bg-slate-900 rounded-2xl w-full max-w-md shadow-xl border border-slate-200 dark:border-slate-800 overflow-hidden">
+        <div class="p-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
+          <h3 class="font-semibold text-sm text-slate-900 dark:text-white">Edit Tanggal Posting</h3>
+          <button @click="showEditPostModal = false" class="p-1 text-slate-400 hover:text-slate-600 dark:hover:text-slate-300">
+            <X class="w-4 h-4" />
+          </button>
+        </div>
+        <form @submit.prevent="submitEditPost" class="p-4 space-y-4">
+          <div>
+            <label class="block text-xs font-medium text-slate-600 dark:text-slate-400 mb-1">Tanggal & Jam Tayang</label>
+            <input
+              v-model="editPostForm.posted_at"
+              type="datetime-local"
+              required
+              class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg px-3 py-2 text-sm text-slate-900 dark:text-white"
+            />
+            <p class="text-[11px] text-slate-500 mt-1">Jendela tracking 7 hari akan dihitung ulang dari tanggal ini.</p>
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-slate-600 dark:text-slate-400 mb-1">URL Postingan</label>
+            <input
+              v-model="editPostForm.post_url"
+              type="url"
+              required
+              class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg px-3 py-2 text-sm text-slate-900 dark:text-white"
+            />
+          </div>
+          <div class="flex justify-end gap-2 pt-2">
+            <button
+              type="button"
+              @click="showEditPostModal = false"
+              class="px-4 py-2 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800"
+            >
+              Batal
+            </button>
+            <button
+              type="submit"
+              :disabled="editPostSaving"
+              class="px-4 py-2 rounded-lg text-xs font-semibold bg-rose-600 hover:bg-rose-700 text-white disabled:opacity-50"
+            >
+              {{ editPostSaving ? 'Menyimpan...' : 'Simpan' }}
+            </button>
+          </div>
+        </form>
       </div>
     </div>
   </div>
