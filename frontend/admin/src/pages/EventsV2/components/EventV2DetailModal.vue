@@ -170,9 +170,35 @@ function triggerStatus(status: EventStatusV2) {
     alert(`Isi alasan singkat untuk status ${status}.`)
     return
   }
-  store.changeStatus(props.event.id, status, actionNote.value.trim())
+  store.changeStatus(Number(props.event.id), status, actionNote.value.trim())
+  props.event.status = status
   actionNote.value = ''
   showNoteInput.value = false
+}
+
+const newChecklistTitle = ref('')
+function addChecklistItem() {
+  if (!props.event || !newChecklistTitle.value.trim()) return
+  props.event.checklist.push({
+    id: `chk-${Date.now()}`,
+    activity: newChecklistTitle.value.trim(),
+    pic: props.event.picName || 'PIC Event',
+    deadline: props.event.date || new Date().toISOString().slice(0, 10),
+    status: 'Not Started',
+  })
+  newChecklistTitle.value = ''
+}
+
+function toggleChecklist(item: any) {
+  item.status = item.status === 'Completed' ? 'Pending' : 'Completed'
+  if (props.event && props.event.checklist.length > 0) {
+    const allDone = props.event.checklist.every((c) => c.status === 'Completed')
+    if (allDone && props.event.status === 'Preparation') {
+      props.event.status = 'Ready'
+    } else if (!allDone && props.event.status === 'Ready') {
+      props.event.status = 'Preparation'
+    }
+  }
 }
 </script>
 
@@ -430,8 +456,22 @@ function triggerStatus(status: EventStatusV2) {
                 <tr v-for="b in event.budgets" :key="b.category">
                   <td class="px-4 py-2 font-medium">{{ b.label }}</td>
                   <td class="px-4 py-2 text-right tabular-nums">{{ formatRupiahId(b.proposed) }}</td>
-                  <td class="px-4 py-2 text-right tabular-nums">{{ formatRupiahId(b.approved) }}</td>
-                  <td class="px-4 py-2 text-right font-semibold tabular-nums">{{ formatRupiahId(b.actual) }}</td>
+                  <td class="px-4 py-2 text-right tabular-nums">
+                    <input
+                      v-model.number="b.approved"
+                      type="number"
+                      min="0"
+                      class="w-32 px-2 py-1 text-right text-xs rounded border border-[#E0E5EB] bg-white dark:bg-slate-900 dark:border-slate-700 tabular-nums"
+                    />
+                  </td>
+                  <td class="px-4 py-2 text-right font-semibold tabular-nums">
+                    <input
+                      v-model.number="b.actual"
+                      type="number"
+                      min="0"
+                      class="w-32 px-2 py-1 text-right text-xs rounded border border-[#E0E5EB] bg-white dark:bg-slate-900 dark:border-slate-700 tabular-nums font-semibold"
+                    />
+                  </td>
                   <td class="px-4 py-2 text-right font-semibold tabular-nums" :class="b.actual - b.approved > 0 ? 'text-red-600' : 'text-emerald-700'">
                     {{ b.actual - b.approved > 0 ? '+' : '' }}{{ formatRupiahId(b.actual - b.approved) }}
                   </td>
@@ -453,6 +493,19 @@ function triggerStatus(status: EventStatusV2) {
             <CorpStatusBadge :label="`${checklistDone} / ${checklistTotal} Selesai`" variant="navy" />
           </div>
 
+          <div class="flex items-center gap-2">
+            <input
+              v-model="newChecklistTitle"
+              type="text"
+              placeholder="Tambah item checklist persiapan (mis. Konfirmasi venue)..."
+              @keyup.enter="addChecklistItem"
+              class="flex-1 px-3 py-1.5 text-xs rounded-lg border border-[#E0E5EB] bg-white dark:bg-slate-900 dark:border-slate-700"
+            />
+            <button type="button" @click="addChecklistItem" class="corp-btn-primary text-xs py-1.5 px-3">
+              + Tambah
+            </button>
+          </div>
+
           <div v-if="event.checklist.length === 0" class="p-6 text-center text-[#64748B] border border-dashed border-[#E0E5EB] rounded-lg dark:border-slate-700">
             Checklist aktif setelah event disetujui.
           </div>
@@ -460,7 +513,7 @@ function triggerStatus(status: EventStatusV2) {
           <div v-else class="divide-y divide-[#E0E5EB] dark:divide-slate-800 rounded-lg border border-[#E0E5EB] dark:border-slate-800">
             <div v-for="item in event.checklist" :key="item.id" class="flex items-center justify-between gap-4 p-3">
               <div class="flex items-center gap-3">
-                <input type="checkbox" :checked="item.status === 'Completed'" @change="store.toggleChecklistItem(event.id, item.id)" class="w-4 h-4 rounded accent-[#203B5B] cursor-pointer" />
+                <input type="checkbox" :checked="item.status === 'Completed'" @change="toggleChecklist(item)" class="w-4 h-4 rounded accent-[#203B5B] cursor-pointer" />
                 <div>
                   <p class="font-semibold" :class="{ 'line-through text-[#64748B]': item.status === 'Completed' }">{{ item.activity }}</p>
                   <p class="text-xs text-[#64748B]">{{ item.pic }} · {{ item.deadline }}</p>
@@ -519,6 +572,15 @@ function triggerStatus(status: EventStatusV2) {
         <div v-else-if="activeTab === 'qr'" class="grid grid-cols-1 md:grid-cols-3 gap-4">
           <div class="p-4 rounded-lg border border-[#E0E5EB] dark:border-slate-800 flex flex-col items-center text-center bg-[#F3F5F7] dark:bg-slate-800/40">
             <canvas ref="qrCanvas" class="rounded border border-[#E0E5EB] bg-white p-2 dark:bg-slate-900 dark:border-slate-700"></canvas>
+            <a
+              v-if="props.event?.survey?.surveyUrl"
+              :href="props.event?.survey?.surveyUrl"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="mt-2.5 w-full px-2.5 py-1.5 text-[11px] rounded border border-[#E0E5EB] bg-white dark:bg-slate-900 dark:border-slate-700 text-[#203B5B] dark:text-sky-300 hover:underline break-all text-left"
+            >
+              {{ props.event?.survey?.surveyUrl }}
+            </a>
             <div class="flex flex-wrap justify-center gap-2 mt-3">
               <button @click="copySurveyLink" class="corp-btn-secondary">
                 <Check v-if="copied" class="w-3.5 h-3.5 text-emerald-600" />

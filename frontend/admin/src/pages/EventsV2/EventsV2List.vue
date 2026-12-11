@@ -33,13 +33,52 @@ function mapApiToEventV2(item: any): EventV2 {
     staffSlot: item.staff_slot || '-',
     branchName: item.branch?.name || '-',
     branchCode: item.branch?.code || '-',
-    effectiveKpiTier: item.effective_kpi_tier || 'Tier 1',
+    effectiveKpiTier: (['A', 'B', 'C'].includes(item.effective_kpi_tier) ? item.effective_kpi_tier : 'B'),
     date: item.event_date ? String(item.event_date).slice(0, 10) : '-',
-    status: (item.status as EventStatusV2) || 'submitted',
+    status: ((() => {
+      const s = String(item.verification_status || item.status || '').toLowerCase()
+      if (s === 'approved' || s === 'terverifikasi') return 'Approved'
+      if (s === 'rejected' || s === 'cancelled' || s === 'ditolak') return 'Cancelled'
+      if (s === 'completed' || s === 'selesai') return 'Completed'
+      if (s === 'review') return 'Review'
+      if (s === 'preparation') return 'Preparation'
+      if (s === 'ready') return 'Ready'
+      if (s === 'in progress') return 'In Progress'
+      if (s === 'evaluation') return 'Evaluation'
+      if (s === 'closed') return 'Closed'
+      return 'Submitted'
+    })() as EventStatusV2),
     picName: item.pic_name || '-',
     isBranchOverlap: Boolean(item.is_branch_overlap),
-    budgets: item.budgets || [],
-    survey: item.survey || { responses: [] },
+    budgets: Array.isArray(item.budgets) && item.budgets.length > 0
+      ? item.budgets
+      : Number(item.proposal_cost || 0) > 0
+        ? [{ category: 'venue', label: 'Pengajuan Anggaran', proposed: Number(item.proposal_cost), approved: 0, actual: 0 }]
+        : [],
+    checklist: item.checklist || [],
+    execution: item.execution || {
+      invitationsSent: 0,
+      confirmedParticipants: 0,
+      actualParticipants: 0,
+      newParticipants: 0,
+      existingCustomers: 0,
+      dayHOrders: 0,
+      totalLeads: 0,
+      contactedLeads: 0,
+      qualifiedLeads: 0,
+      hotLeads: 0,
+      wonOrders30d: 0,
+      revenue30d: 0,
+      summary: '',
+      obstacles: '',
+      recommendations: '',
+      photosCount: 0,
+    },
+    products: item.products || (item.theme_product ? [item.theme_product] : []),
+    location: item.location || '-',
+    goal: item.goal || '-',
+    auditTrail: item.auditTrail || [],
+    survey: item.survey || { enabled: true, surveyUrl: item.survey_url || '', minRequired: 10, responses: [] },
   } as unknown as EventV2
 }
 
@@ -227,12 +266,12 @@ function exportCsvPreview() {
                 {{ formatRupiahCompact(sumBudgetProposed(evt.budgets)) }}
               </td>
               <td class="px-4 py-3 tabular-nums">
-                <span v-if="evt.checklist.length === 0" class="text-[#64748B]">-</span>
+                <span v-if="!evt.checklist || evt.checklist.length === 0" class="text-[#64748B]">-</span>
                 <span v-else class="font-medium">{{ evt.checklist.filter(c => c.status === 'Completed').length }}/{{ evt.checklist.length }}</span>
               </td>
               <td class="px-4 py-3 tabular-nums">
                 <span class="inline-flex items-center gap-1 text-[#203B5B] dark:text-slate-200 font-medium">
-                  <QrCode class="w-3.5 h-3.5 text-[#64748B]" /> {{ evt.survey.responses.length }}
+                  <QrCode class="w-3.5 h-3.5 text-[#64748B]" /> {{ evt.survey?.responses?.length || 0 }}
                 </span>
               </td>
               <td class="px-4 py-3"><EventV2StatusBadge :status="evt.status" /></td>
