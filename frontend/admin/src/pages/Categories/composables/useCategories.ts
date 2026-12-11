@@ -28,6 +28,7 @@ export function useCategories() {
 
   // Add Form state
   const newName = ref('')
+  const nameError = ref('')
   const newSlug = ref('')
   const newParent = ref<number | null>(null)
   const newDescription = ref('')
@@ -64,7 +65,11 @@ export function useCategories() {
 
   // Add category
   const handleAdd = () => {
-    if (!newName.value.trim()) return
+    if (!newName.value.trim()) {
+      nameError.value = 'Nama kategori wajib diisi.'
+      return
+    }
+    nameError.value = ''
     const slug = newSlug.value.trim() || generateSlug(newName.value)
 
     postStore.categories.push({
@@ -177,6 +182,7 @@ export function useCategories() {
     isAllSelected,
     // Add form
     newName,
+    nameError,
     newSlug,
     newParent,
     newDescription,

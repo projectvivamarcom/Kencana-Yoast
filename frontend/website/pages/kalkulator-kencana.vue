@@ -1825,7 +1825,7 @@ Terima kasih.`
                         stroke-width="2.5"
                         stroke-linejoin="round"
                       />
-                      <line x1="110" y1="140" x2="110" y2="140 - roofHeightPx" stroke="#1e293b" stroke-width="1.5" stroke-dasharray="3 3" />
+                      <line x1="110" y1="140" x2="110" :y2="140 - roofHeightPx" stroke="#1e293b" stroke-width="1.5" stroke-dasharray="3 3" />
                       <text x="110" y="215" fill="#1e293b" font-size="9" font-weight="bold" text-anchor="middle">{{ locale === 'en' ? 'FRONT VIEW' : 'TAMPAK DEPAN' }} ({{ roofInputs.sudutKemiringan }}°)</text>
                     </g>
                     <g transform="translate(250, 20)">

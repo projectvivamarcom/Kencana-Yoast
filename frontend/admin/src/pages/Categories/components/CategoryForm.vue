@@ -4,6 +4,7 @@ import type { Category } from '../types/category.types'
 
 defineProps<{
   name: string
+  nameError?: string
   slug: string
   parent: number | null
   description: string
@@ -38,8 +39,10 @@ const colorTextInput = ref<HTMLInputElement | null>(null)
         type="text"
         :value="name"
         @input="emit('update:name', ($event.target as HTMLInputElement).value)"
-        class="w-full border border-[#8c8f94] dark:border-slate-700 rounded-[4px] px-2.5 py-1 text-[13px] bg-white dark:bg-slate-800 text-[#2c3338] dark:text-slate-100 focus:border-[#2271b1] dark:focus:border-blue-500 focus:ring-1 focus:ring-[#2271b1] outline-none"
+        class="w-full border rounded-[4px] px-2.5 py-1 text-[13px] bg-white dark:bg-slate-800 text-[#2c3338] dark:text-slate-100 focus:border-[#2271b1] dark:focus:border-blue-500 focus:ring-1 focus:ring-[#2271b1] outline-none"
+        :class="nameError ? 'border-red-500 dark:border-red-500' : 'border-[#8c8f94] dark:border-slate-700'"
       />
+      <p v-if="nameError" class="mt-1 text-xs text-red-600 dark:text-red-400">{{ nameError }}</p>
     </div>
 
     <!-- Slug -->

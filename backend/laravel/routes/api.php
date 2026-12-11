@@ -803,9 +803,9 @@ Route::prefix('v1')->group(function () {
         Route::get('/export', [\App\Http\Controllers\Api\EventController::class, 'export']);
         Route::get('/', [\App\Http\Controllers\Api\EventController::class, 'index']);
         Route::post('/', [\App\Http\Controllers\Api\EventController::class, 'store']);
-        Route::get('/{id}', [\App\Http\Controllers\Api\EventController::class, 'show']);
-        Route::post('/{id}', [\App\Http\Controllers\Api\EventController::class, 'update']);
-        Route::delete('/{id}', [\App\Http\Controllers\Api\EventController::class, 'destroy']);
+        Route::get('/{id}', [\App\Http\Controllers\Api\EventController::class, 'show'])->whereNumber('id');
+        Route::post('/{id}', [\App\Http\Controllers\Api\EventController::class, 'update'])->whereNumber('id');
+        Route::delete('/{id}', [\App\Http\Controllers\Api\EventController::class, 'destroy'])->whereNumber('id');
 
         // Stage 2: Post-event Report
         Route::post('/{id}/report', [\App\Http\Controllers\Api\EventReportController::class, 'storeOrUpdate']);

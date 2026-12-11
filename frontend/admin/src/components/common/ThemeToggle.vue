@@ -22,6 +22,7 @@ const selectedMode = computed({
   <SelectButton
     v-model="selectedMode"
     :options="modeOptions"
+    optionLabel="label"
     optionValue="value"
     :allowEmpty="false"
     aria-label="Pengaturan Tema"

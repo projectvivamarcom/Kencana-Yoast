@@ -400,9 +400,15 @@ export const usePostStore = defineStore('posts', {
       const catCounts: Record<string, number> = {}
       const tagCounts: Record<string, number> = {}
 
+      const decodeHtml = (str: string) =>
+        str.replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#039;/g, "'")
+
       this.posts.forEach((p) => {
-        p.categories?.forEach((c) => {
-          if (c) catCounts[c] = (catCounts[c] || 0) + 1
+        p.categories?.forEach((raw) => {
+          if (!raw) return
+          decodeHtml(raw).split(',').map((s) => s.trim()).filter(Boolean).forEach((c) => {
+            catCounts[c] = (catCounts[c] || 0) + 1
+          })
         })
         p.tags?.forEach((t) => {
           if (t) tagCounts[t] = (tagCounts[t] || 0) + 1

@@ -731,7 +731,9 @@ const handleKeydown = (e: KeyboardEvent) => {
       class="lg:hidden bg-white text-slate-900 border-t border-slate-100 px-6 py-5 space-y-3 shadow-2xl max-h-[85vh] overflow-y-auto animate-fadeIn"
     >
       <!-- Mobile Language Switcher -->
-      <LanguageSwitcher variant="drawer" class="mb-3" />
+      <div class="mb-3">
+        <LanguageSwitcher variant="drawer" />
+      </div>
 
       <!-- Mobile Member Profile / Login Card -->
       <div class="p-4 rounded-2xl bg-slate-50 border border-slate-100 mb-2">
