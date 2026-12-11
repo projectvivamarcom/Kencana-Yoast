@@ -391,7 +391,7 @@ function resetDrilldown() {
             >
               <div class="flex items-center justify-between gap-2">
                 <div>
-                  <div class="text-xs font-semibold text-slate-900 dark:text-white">{{ row.staff }}</div>
+                  <div class="text-xs font-semibold text-slate-900 dark:text-white">{{ row.area }}</div>
                   <div class="text-xs text-slate-500 dark:text-slate-400">{{ row.branchesCount }} cabang · Target {{ row.totalEvent }}</div>
                 </div>
                 <Tag :value="`${row.executed}/${row.scheduled} event`" severity="secondary" class="!text-xs tabular-nums" />
