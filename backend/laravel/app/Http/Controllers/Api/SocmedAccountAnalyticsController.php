@@ -256,49 +256,65 @@ class SocmedAccountAnalyticsController extends Controller
      */
     public function syncInstagram(Request $request, \App\Services\InstagramGraphService $igService): JsonResponse
     {
-        $igId = $request->input('ig_business_id') ?: env('INSTAGRAM_BUSINESS_ACCOUNT_ID');
+        $rawIds = $request->input('ig_business_id')
+            ?: env('INSTAGRAM_BUSINESS_ACCOUNT_IDS')
+            ?: env('INSTAGRAM_BUSINESS_ACCOUNT_ID', '');
 
-        try {
-            $profile = $igService->getProfile($igId);
-        } catch (\Throwable $e) {
+        $igIds = array_values(array_filter(array_map('trim', explode(',', (string) $rawIds))));
+        if (empty($igIds)) {
             return response()->json([
                 'status' => 'error',
-                'message' => $e->getMessage(),
+                'message' => 'INSTAGRAM_BUSINESS_ACCOUNT_IDS belum dikonfigurasi di .env.',
             ], 422);
         }
 
-        $handle = '@' . ltrim((string) ($profile['username'] ?? ''), '@');
-        $account = PlatformAccount::firstOrCreate(
-            ['platform' => 'instagram', 'account_handle' => $handle],
-            [
-                'account_name' => $profile['name'] ?? $profile['username'] ?? 'Instagram Business',
-                'avatar_url' => $profile['profile_picture_url'] ?? null,
-                'is_active' => true,
-            ]
-        );
+        $synced = [];
+        $errors = [];
 
-        if (!empty($profile['profile_picture_url'])) {
-            $account->avatar_url = $profile['profile_picture_url'];
-            $account->save();
+        foreach ($igIds as $igId) {
+            try {
+                $profile = $igService->getProfile($igId);
+            } catch (\Throwable $e) {
+                $errors[] = "{$igId}: {$e->getMessage()}";
+                continue;
+            }
+
+            $handle = '@' . ltrim((string) ($profile['username'] ?? ''), '@');
+            $account = PlatformAccount::firstOrCreate(
+                ['platform' => 'instagram', 'account_handle' => $handle],
+                [
+                    'account_name' => $profile['name'] ?? $profile['username'] ?? 'Instagram Business',
+                    'avatar_url' => $profile['profile_picture_url'] ?? null,
+                    'is_active' => true,
+                ]
+            );
+
+            if (!empty($profile['profile_picture_url'])) {
+                $account->avatar_url = $profile['profile_picture_url'];
+                $account->save();
+            }
+
+            $todayStr = Carbon::today()->format('Y-m-d');
+            $snap = AccountSnapshot::firstOrNew([
+                'account_id' => $account->id,
+                'snapshot_date' => $todayStr,
+            ]);
+            $snap->followers = (int) ($profile['followers_count'] ?? $snap->followers ?? 0);
+            $snap->total_posts = (int) ($profile['media_count'] ?? $snap->total_posts ?? 0);
+            $snap->save();
+
+            $synced[] = [
+                'handle' => $handle,
+                'followers' => $snap->followers,
+                'total_posts' => $snap->total_posts,
+            ];
         }
 
-        $todayStr = Carbon::today()->format('Y-m-d');
-        $snap = AccountSnapshot::firstOrNew([
-            'account_id' => $account->id,
-            'snapshot_date' => $todayStr,
-        ]);
-        $snap->followers = (int) ($profile['followers_count'] ?? $snap->followers ?? 0);
-        $snap->total_posts = (int) ($profile['media_count'] ?? $snap->total_posts ?? 0);
-        $snap->save();
-
         return response()->json([
-            'status' => 'success',
-            'message' => "Berhasil sinkronisasi akun {$handle}.",
-            'data' => [
-                'account' => $account,
-                'profile' => $profile,
-                'snapshot' => $snap,
-            ],
-        ]);
+            'status' => count($synced) > 0 ? 'success' : 'error',
+            'message' => count($synced) . ' akun Instagram berhasil disinkronkan.',
+            'data' => $synced,
+            'errors' => $errors,
+        ], count($synced) > 0 ? 200 : 422);
     }
 }
