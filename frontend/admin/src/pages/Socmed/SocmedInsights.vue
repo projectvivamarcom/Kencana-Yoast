@@ -109,7 +109,7 @@ async function submitEditPost() {
     showEditPostModal.value = false
     await loadPosts()
     if (showInsightModal.value && selectedInsight.value?.post?.id === editPostForm.id) {
-      const res = await socmedApi.getInsight(editPostForm.id)
+      const res = await socmedApi.getPostInsight(editPostForm.id)
       selectedInsight.value = res
     }
   } catch (e: any) {
