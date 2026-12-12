@@ -77,17 +77,19 @@ class SocmedInsightTrackerService
                 ]);
                 if ($response->successful()) {
                     $data = $response->json('data', []);
-                    $keyed = collect($data)->mapWithKeys(fn($item) => [$item['name'] => $item['values'][0]['value'] ?? 0]);
-                    return [
-                        'views' => $keyed['impressions'] ?? 0,
-                        'reach' => $keyed['reach'] ?? 0,
-                        'likes' => $keyed['likes'] ?? 0,
-                        'comments' => $keyed['comments'] ?? 0,
-                        'shares' => $keyed['shares'] ?? 0,
-                        'saves' => $keyed['saved'] ?? 0,
-                        'watch_time' => ($keyed['impressions'] ?? 0) * 8,
-                        'extra' => ['api_source' => 'Meta Graph API v19.0'],
-                    ];
+                    if (!empty($data)) {
+                        $keyed = collect($data)->mapWithKeys(fn($item) => [$item['name'] => $item['values'][0]['value'] ?? 0]);
+                        return [
+                            'views' => $keyed['impressions'] ?? 0,
+                            'reach' => $keyed['reach'] ?? 0,
+                            'likes' => $keyed['likes'] ?? 0,
+                            'comments' => $keyed['comments'] ?? 0,
+                            'shares' => $keyed['shares'] ?? 0,
+                            'saves' => $keyed['saved'] ?? 0,
+                            'watch_time' => ($keyed['impressions'] ?? 0) * 8,
+                            'extra' => ['api_source' => 'Meta Graph API v19.0'],
+                        ];
+                    }
                 }
             } catch (\Throwable $e) {
                 Log::warning("Instagram API fetch failed: " . $e->getMessage());

@@ -54,8 +54,8 @@ class TrackSocmedInsightsCommand extends Command
                 if (!$lastSnapshot) {
                     $shouldCapture = true;
                 } else {
-                    $hoursSincePosted = $now->diffInHours(Carbon::parse($post->posted_at));
-                    $hoursSinceLastSnap = $now->diffInHours(Carbon::parse($lastSnapshot->captured_at));
+                    $hoursSincePosted = Carbon::parse($post->posted_at)->diffInHours($now);
+                    $hoursSinceLastSnap = Carbon::parse($lastSnapshot->captured_at)->diffInHours($now);
 
                     // 24 jam pertama: ambil tiap 1 jam
                     if ($hoursSincePosted <= 24 && $hoursSinceLastSnap >= 1) {
