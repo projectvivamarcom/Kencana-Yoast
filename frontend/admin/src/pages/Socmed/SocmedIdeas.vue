@@ -399,7 +399,7 @@ onMounted(() => {
               <td class="px-4 py-3.5 align-top">
                 <div class="space-y-1.5">
                   <div v-if="idea.account" class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md text-[11px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700/80">
-                    <span>{{ idea.account.handle || idea.account.name }}</span>
+                    <span>{{ idea.account.account_handle || idea.account.account_name }}</span>
                   </div>
                   <div v-if="idea.pillar" class="flex items-center gap-1.5 text-[11px] font-medium text-slate-600 dark:text-slate-300">
                     <span class="w-2 h-2 rounded-full bg-red-500 shrink-0"></span>
@@ -495,7 +495,7 @@ onMounted(() => {
             <select v-model="ideaForm.account_id" class="w-full bg-slate-50 p-2.5 rounded-lg border text-xs dark:bg-slate-800/60 text-slate-800 dark:text-slate-100">
               <option value="">Semua / Umum</option>
               <option v-for="acc in accounts" :key="acc.id" :value="acc.id">
-                {{ acc.handle || acc.name }} ({{ acc.platform }})
+                {{ acc.account_name }} ({{ acc.account_handle }})
               </option>
             </select>
           </div>
