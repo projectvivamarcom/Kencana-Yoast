@@ -290,21 +290,8 @@ const productsOpen = ref(true)
 
       <!-- ══ SOSIAL MEDIA MENU ═════════════════════════════════════════════ -->
       <div v-if="activeModule === 'socmed' && (authStore.hasAnySocmedPermission || authStore.isSuperAdmin || authStore.isAdmin || authStore.isSocialMediaAnalyst || authStore.isProductionTeam || authStore.isContentRequester)">
-        <!-- Khusus Tim Produksi: HANYA AKSES KONTEN PRODUKSI -->
-        <ul v-if="authStore.isProductionTeam" class="space-y-0.5">
-          <li v-if="!collapsed">
-            <p class="nav-group-label mt-1">Produksi Konten</p>
-          </li>
-          <li>
-            <router-link to="/socmed/requests" @click="emit('close')" :class="navCls(route.path === '/socmed/requests')" :title="collapsed ? 'Request Produksi' : ''" class="group">
-              <Layers :class="iconCls(route.path === '/socmed/requests')" />
-              <span v-if="!collapsed">Request Produksi</span>
-            </router-link>
-          </li>
-        </ul>
-
         <!-- Khusus Pemohon Konten Divisi: HANYA AKSES PENGAJUAN & TRACKING KONTEN -->
-        <ul v-else-if="authStore.isContentRequester" class="space-y-0.5">
+        <ul v-if="authStore.isContentRequester" class="space-y-0.5">
           <li v-if="!collapsed">
             <p class="nav-group-label mt-1">Pengajuan</p>
           </li>
