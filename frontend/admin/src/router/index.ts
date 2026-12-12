@@ -690,9 +690,14 @@ router.beforeEach(async (to, from, next) => {
     return next({ path: '/login', query: { redirect: to.fullPath } })
   }
 
-  // Khusus Tim Produksi & Pemohon Divisi: Hanya diperbolehkan mengakses konten request (/socmed/requests)
-  if (authStore.isAuthenticated && (authStore.isProductionTeam || authStore.isContentRequester) && to.path !== '/socmed/requests' && !to.meta.guestOnly) {
-    return next('/socmed/requests')
+  // Khusus Tim Produksi & Pemohon Divisi: Hanya diperbolehkan mengakses konten request (/socmed/requests),
+  // serta kalender (/socmed/calendar) dan bank ide (/socmed/ideas) jika memiliki izin socmed.calendar / socmed.manage
+  if (authStore.isAuthenticated && (authStore.isProductionTeam || authStore.isContentRequester) && !to.meta.guestOnly) {
+    const canAccessCalendar = to.path === '/socmed/calendar' && authStore.hasPermission('socmed.calendar')
+    const canAccessIdeas = to.path === '/socmed/ideas' && (authStore.hasPermission('socmed.calendar') || authStore.hasPermission('socmed.manage'))
+    if (to.path !== '/socmed/requests' && !canAccessCalendar && !canAccessIdeas) {
+      return next('/socmed/requests')
+    }
   }
 
   // 3. Intercept general /dashboard for Event-only, Socmed-only, Budget-only, and NMCC-only roles

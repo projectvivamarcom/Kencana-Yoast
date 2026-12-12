@@ -80,4 +80,32 @@ class InstagramGraphService
 
         return $response->json('data', []);
     }
+
+    /**
+     * Ambil total views/impressions dari postingan terbaru akun Instagram Business.
+     */
+    public function getRecentMediaViews(?string $igId = null, int $limit = 50): int
+    {
+        $id = $igId ?: $this->defaultIgId;
+        $response = $this->client()->get("{$this->baseUrl}/{$id}/media", [
+            'fields' => 'id,insights.metric(views,impressions)',
+            'limit' => $limit,
+            'access_token' => $this->accessToken,
+        ]);
+
+        if ($response->failed()) {
+            Log::warning('InstagramGraphService getRecentMediaViews failed', ['body' => $response->json()]);
+            return 0;
+        }
+
+        $totalViews = 0;
+        foreach ($response->json('data', []) as $media) {
+            $insights = collect($media['insights']['data'] ?? [])->mapWithKeys(
+                fn($item) => [$item['name'] => (int) ($item['values'][0]['value'] ?? 0)]
+            );
+            $totalViews += $insights['views'] ?? $insights['impressions'] ?? 0;
+        }
+
+        return $totalViews;
+    }
 }

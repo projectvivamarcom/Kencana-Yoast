@@ -339,7 +339,7 @@ const productsOpen = ref(true)
             </router-link>
           </li>
 
-          <li v-if="authStore.hasPermission('socmed.manage') || authStore.isSuperAdmin || authStore.isAdmin || authStore.isSocialMediaAnalyst">
+          <li v-if="authStore.hasPermission('socmed.calendar') || authStore.hasPermission('socmed.manage') || authStore.isSuperAdmin || authStore.isAdmin || authStore.isSocialMediaAnalyst">
             <router-link to="/socmed/ideas" @click="emit('close')" :class="navCls(route.path === '/socmed/ideas')" :title="collapsed ? 'Bank Ide' : ''" class="group">
               <Lightbulb :class="iconCls(route.path === '/socmed/ideas')" />
               <span v-if="!collapsed">Bank Ide</span>

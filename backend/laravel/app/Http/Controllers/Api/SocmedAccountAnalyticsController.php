@@ -307,6 +307,10 @@ class SocmedAccountAnalyticsController extends Controller
             ]);
             $snap->followers = (int) ($profile['followers_count'] ?? $snap->followers ?? 0);
             $snap->total_posts = (int) ($profile['media_count'] ?? $snap->total_posts ?? 0);
+            $recentViews = $igService->getRecentMediaViews($igId, 50);
+            if ($recentViews > 0) {
+                $snap->total_views = $recentViews;
+            }
             $snap->save();
 
             $synced[] = [
