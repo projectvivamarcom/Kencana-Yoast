@@ -122,8 +122,8 @@ class SocmedInsightTrackerService
         }
 
         // 3. Fallback Adapter Berkelanjutan: Simulasikan kurva pertumbuhan organik yang natural
-        $baseViews = $last ? $last->views : rand(500, 1500);
-        $growthFactor = $last ? rand(105, 125) / 100 : 1; // Tumbuh 5% - 25% per interval
+        $baseViews = ($last && $last->views > 0) ? $last->views : rand(500, 1500);
+        $growthFactor = ($last && $last->views > 0) ? rand(105, 125) / 100 : 1; // Tumbuh 5% - 25% per interval
         $views = round($baseViews * $growthFactor);
         $reach = round($views * 0.88);
         $likes = round($views * (rand(55, 85) / 1000));
