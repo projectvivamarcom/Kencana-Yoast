@@ -27,7 +27,7 @@ class SocmedSupportController extends Controller
 
     public function listIdeas(Request $request): JsonResponse
     {
-        $query = ContentIdea::with('creator');
+        $query = ContentIdea::with(['creator', 'account', 'pillar']);
 
         if ($request->filled('status') && $request->status !== 'all') {
             $query->where('status', $request->status);
@@ -57,6 +57,8 @@ class SocmedSupportController extends Controller
             'idea' => ['required', 'string'],
             'reference_urls' => ['nullable', 'string'],
             'target_product' => ['nullable', 'string', 'max:255'],
+            'account_id' => ['nullable', 'exists:platform_accounts,id'],
+            'pillar_id' => ['nullable', 'exists:content_pillars,id'],
         ]);
 
         $idea = ContentIdea::create(array_merge($validated, [
@@ -80,6 +82,8 @@ class SocmedSupportController extends Controller
             'idea' => ['sometimes', 'string'],
             'reference_urls' => ['nullable', 'string'],
             'target_product' => ['nullable', 'string', 'max:255'],
+            'account_id' => ['nullable', 'exists:platform_accounts,id'],
+            'pillar_id' => ['nullable', 'exists:content_pillars,id'],
             'status' => ['sometimes', Rule::in(['baru', 'dipakai'])],
         ]);
 

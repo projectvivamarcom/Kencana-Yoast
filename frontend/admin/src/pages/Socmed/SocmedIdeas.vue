@@ -37,7 +37,22 @@ const ideaForm = reactive({
   title: '',
   idea: '',
   reference_urls: '',
-  target_product: 'Baja Ringan SNI',
+  target_product: '',
+  account_id: '' as any,
+  pillar_id: '' as any,
+})
+
+const filteredCreatePillars = computed(() =>
+  ideaForm.account_id
+    ? filterPillarsByAccount(pillars.value, ideaForm.account_id, undefined, accounts.value)
+    : pillars.value
+)
+
+watch(() => ideaForm.account_id, () => {
+  const list = filteredCreatePillars.value
+  if (ideaForm.pillar_id && !list.some(p => Number(p.id) === Number(ideaForm.pillar_id))) {
+    ideaForm.pillar_id = ''
+  }
 })
 
 // Modal Jadikan Request
@@ -158,10 +173,15 @@ async function submitCreate() {
 
 function openConvert(item: any) {
   convertTarget.value = item
-  if (!convertForm.account_id && filteredAccounts.value.length > 0) {
+  if (item.account?.platform) {
+    convertForm.platform = item.account.platform.toLowerCase()
+  }
+  if (item.account_id) {
+    convertForm.account_id = item.account_id
+  } else if (!convertForm.account_id && filteredAccounts.value.length > 0) {
     convertForm.account_id = filteredAccounts.value[0].id
   }
-  convertForm.pillar_id = filteredConvertPillars.value[0]?.id ?? ''
+  convertForm.pillar_id = item.pillar_id || filteredConvertPillars.value[0]?.id || ''
   showConvertModal.value = true
 }
 
@@ -352,7 +372,7 @@ onMounted(() => {
           <thead class="bg-slate-50 dark:bg-slate-800/60 text-xs uppercase font-semibold text-slate-500 dark:text-slate-400 border-b border-slate-200 dark:border-slate-800 tracking-wider">
             <tr>
               <th class="px-4 py-3.5 w-5/12">Ide Konten</th>
-              <th class="px-4 py-3.5 w-2/12">Produk</th>
+              <th class="px-4 py-3.5 w-2/12">Akun & Pilar</th>
               <th class="px-4 py-3.5 w-2/12">Referensi</th>
               <th class="px-4 py-3.5 w-1/12">Status</th>
               <th class="px-4 py-3.5 text-right w-2/12">Aksi</th>
@@ -375,12 +395,18 @@ onMounted(() => {
                 </div>
               </td>
 
-              <!-- Target Produk -->
+              <!-- Akun & Pilar -->
               <td class="px-4 py-3.5 align-top">
-                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700/80">
-                  <Package class="w-3.5 h-3.5 text-slate-400" />
-                  <span>{{ idea.target_product || 'Umum' }}</span>
-                </span>
+                <div class="space-y-1.5">
+                  <div v-if="idea.account" class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md text-[11px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700/80">
+                    <span>{{ idea.account.handle || idea.account.name }}</span>
+                  </div>
+                  <div v-if="idea.pillar" class="flex items-center gap-1.5 text-[11px] font-medium text-slate-600 dark:text-slate-300">
+                    <span class="w-2 h-2 rounded-full bg-red-500 shrink-0"></span>
+                    <span>{{ idea.pillar.name }}</span>
+                  </div>
+                  <span v-if="!idea.account && !idea.pillar" class="text-xs text-slate-400 italic">-</span>
+                </div>
               </td>
 
               <!-- Referensi URL -->
@@ -463,9 +489,23 @@ onMounted(() => {
           <input v-model="ideaForm.title" type="text" placeholder="Mis. Tips Ukur Sudut Kemiringan Atap Pasir" class="w-full bg-slate-50 p-2.5 rounded-lg border text-xs dark:bg-slate-800/60 text-slate-800 dark:text-slate-100" />
         </div>
 
-        <div>
-          <label class="block font-semibold mb-1">Target Produk</label>
-          <input v-model="ideaForm.target_product" type="text" placeholder="Mis. Genteng Metal Pasir Klasik" class="w-full bg-slate-50 p-2.5 rounded-lg border text-xs dark:bg-slate-800/60 text-slate-800 dark:text-slate-100" />
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block font-semibold mb-1">Akun</label>
+            <select v-model="ideaForm.account_id" class="w-full bg-slate-50 p-2.5 rounded-lg border text-xs dark:bg-slate-800/60 text-slate-800 dark:text-slate-100">
+              <option value="">Semua / Umum</option>
+              <option v-for="acc in accounts" :key="acc.id" :value="acc.id">
+                {{ acc.handle || acc.name }} ({{ acc.platform }})
+              </option>
+            </select>
+          </div>
+          <div>
+            <label class="block font-semibold mb-1">Pilar Konten</label>
+            <select v-model="ideaForm.pillar_id" class="w-full bg-slate-50 p-2.5 rounded-lg border text-xs dark:bg-slate-800/60 text-slate-800 dark:text-slate-100">
+              <option value="">Pilih Pilar</option>
+              <option v-for="p in filteredCreatePillars" :key="p.id" :value="p.id">{{ p.name }}</option>
+            </select>
+          </div>
         </div>
 
         <div>
