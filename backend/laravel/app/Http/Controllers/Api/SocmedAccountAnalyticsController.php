@@ -73,7 +73,13 @@ class SocmedAccountAnalyticsController extends Controller
 
         // Total Posts & Views
         $totalPosts = $todaySnap?->total_posts ?? ContentPost::where('account_id', $account->id)->count();
-        $totalViews = $todaySnap?->total_views ?? 0;
+        $totalViews = (int) ($todaySnap?->total_views ?? 0);
+        if ($totalViews === 0) {
+            $totalViews = (int) ContentPost::where('account_id', $account->id)
+                ->with('latestSnapshot')
+                ->get()
+                ->sum(fn($p) => (int) ($p->latestSnapshot?->views ?? 0));
+        }
 
         // 2. Timeline Chart Data (30 Hari Terakhir)
         $timelineHistory = AccountSnapshot::where('account_id', $account->id)
