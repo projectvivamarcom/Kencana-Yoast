@@ -33,11 +33,13 @@ class ProductionQueueController extends Controller
     public function index(Request $request): JsonResponse
     {
         $user = $request->user();
-        if (!$user?->hasPermission(P::PRODUCTION)) {
+        $canProd = (bool) $user?->hasPermission(P::PRODUCTION);
+        $canPurchaseView = (bool) $user?->hasPermission('purchase_request.view');
+        if (!$canProd && !$canPurchaseView) {
             return response()->json(['status' => 'error', 'message' => 'Akses antrean produksi ditolak.'], 403);
         }
 
-        $source = $request->input('source', 'all');         // all | hr_request | content_request
+        $source = !$canProd && $canPurchaseView ? 'purchase_request' : $request->input('source', 'all');
         $status = $request->input('status', 'all');         // unified status
         $search = trim((string) $request->input('search', ''));
         $mine = $request->boolean('assigned_to_me');

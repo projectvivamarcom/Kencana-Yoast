@@ -1110,6 +1110,16 @@ Route::prefix('v1')->group(function () {
     Route::get('/public/budget/programs/{programId}/detail', [\App\Http\Controllers\Api\BudgetMarketingController::class, 'programDetail']);
     Route::get('/admin/budget/programs/{programId}/detail', [\App\Http\Controllers\Api\BudgetMarketingController::class, 'programDetail']);
 
+    // Department Budget Ledger (Digital Marketing & Media NMCC)
+    Route::prefix('admin/department-budget/{department}')->middleware(['auth:sanctum'])->group(function () {
+        Route::get('/dashboard', [\App\Http\Controllers\Api\DepartmentBudgetLedgerController::class, 'dashboard']);
+        Route::post('/topup', [\App\Http\Controllers\Api\DepartmentBudgetLedgerController::class, 'topUp']);
+        Route::post('/expense', [\App\Http\Controllers\Api\DepartmentBudgetLedgerController::class, 'expense']);
+        Route::post('/transactions/{id}/reverse', [\App\Http\Controllers\Api\DepartmentBudgetLedgerController::class, 'reverse']);
+        Route::get('/transactions', [\App\Http\Controllers\Api\DepartmentBudgetLedgerController::class, 'transactions']);
+        Route::get('/transactions/export', [\App\Http\Controllers\Api\DepartmentBudgetLedgerController::class, 'export']);
+    });
+
     Route::prefix('admin/budget')->middleware(['auth:sanctum'])->group(function () {
         // 2. Master Categories (Divisi & Sub Divisi)
         Route::get('/categories', [\App\Http\Controllers\Api\BudgetMarketingController::class, 'listCategories']);

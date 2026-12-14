@@ -317,6 +317,12 @@ const productsOpen = ref(true)
               <span v-if="!collapsed">Overview</span>
             </router-link>
           </li>
+          <li v-if="authStore.hasPermission('socmed.analytics') || authStore.isSuperAdmin || authStore.isAdmin || authStore.isSocialMediaAnalyst">
+            <router-link to="/socmed/budget" @click="emit('close')" :class="navCls(route.path === '/socmed/budget')" :title="collapsed ? 'Saldo Anggaran' : ''" class="group">
+              <Wallet :class="iconCls(route.path === '/socmed/budget')" />
+              <span v-if="!collapsed">Saldo Anggaran</span>
+            </router-link>
+          </li>
 
           <li v-if="authStore.hasPermission('socmed.manage') || authStore.isSuperAdmin || authStore.isAdmin || authStore.isSocialMediaAnalyst">
             <router-link to="/socmed/planning" @click="emit('close')" :class="navCls(route.path === '/socmed/planning')" :title="collapsed ? 'Content Planning' : ''" class="group">
@@ -638,6 +644,12 @@ const productsOpen = ref(true)
             </router-link>
           </li>
           <li>
+            <router-link to="/nmcc/budget-ledger" @click="emit('close')" :class="navCls(route.path === '/nmcc/budget-ledger')" :title="collapsed ? 'Saldo Anggaran' : ''" class="group">
+              <Wallet :class="iconCls(route.path === '/nmcc/budget-ledger')" />
+              <span v-if="!collapsed">Saldo Anggaran</span>
+            </router-link>
+          </li>
+          <li>
             <router-link to="/nmcc/contracts" @click="emit('close')" :class="navCls(route.path === '/nmcc/contracts')" :title="collapsed ? 'Kontrak & PO' : ''" class="group">
               <FileCheck2 :class="iconCls(route.path === '/nmcc/contracts')" />
               <span v-if="!collapsed">Kontrak &amp; PO</span>
@@ -864,10 +876,16 @@ const productsOpen = ref(true)
                 <span v-if="!collapsed">HR Request Desain</span>
               </router-link>
             </li>
-            <li v-if="authStore.hasPermission('purchase_request.view') || authStore.isSuperAdmin || authStore.isAdmin">
+            <li v-if="authStore.hasPermission('purchase_request.view') || authStore.isPurchase || authStore.isSuperAdmin || authStore.isAdmin">
               <router-link to="/purchase/requests" @click="emit('close')" :class="navCls(route.path === '/purchase/requests')" :title="collapsed ? 'Purchase Request Desain' : ''" class="group">
                 <FileText :class="iconCls(route.path === '/purchase/requests')" />
                 <span v-if="!collapsed">Purchase Request Desain</span>
+              </router-link>
+            </li>
+            <li v-if="authStore.hasPermission('purchase_request.view') || authStore.isPurchase">
+              <router-link to="/production/queue?source=purchase_request" @click="emit('close')" :class="navCls(route.path === '/production/queue' && route.query.source === 'purchase_request')" :title="collapsed ? 'Antrean Produksi Purchase' : ''" class="group">
+                <ListChecks :class="iconCls(route.path === '/production/queue' && route.query.source === 'purchase_request')" />
+                <span v-if="!collapsed">Antrean Produksi</span>
               </router-link>
             </li>
 

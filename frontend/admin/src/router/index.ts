@@ -34,6 +34,8 @@ import EventsV2Calendar from '../pages/EventsV2/EventsV2Calendar.vue'
 import EventsV2Branches from '../pages/EventsV2/EventsV2Branches.vue'
 import EventsV2SurveyQr from '../pages/EventsV2/EventsV2SurveyQr.vue'
 import EventsV2Budget from '../pages/EventsV2/EventsV2Budget.vue'
+import DigitalMarketingBudget from '../pages/Socmed/DigitalMarketingBudget.vue'
+import NmccBudgetLedger from '../pages/NMCC/Budget/NmccBudgetLedger.vue'
 import EventsV2Tracker from '../pages/EventsV2/EventsV2Tracker.vue'
 import EventsV2Execution from '../pages/EventsV2/EventsV2Execution.vue'
 import EventsV2Leads from '../pages/EventsV2/EventsV2Leads.vue'
@@ -399,6 +401,12 @@ const routes = [
     meta: { requiresAuth: true, title: 'Overview Digital Marketing ‹ Kencana Admin' }
   },
   {
+    path: '/socmed/budget',
+    name: 'DigitalMarketingBudget',
+    component: DigitalMarketingBudget,
+    meta: { requiresAuth: true, title: 'Saldo Anggaran Digital Marketing ‹ Kencana Admin' }
+  },
+  {
     path: '/socmed/planning',
     name: 'SocmedPlanning',
     component: SocmedPlanning,
@@ -600,6 +608,12 @@ const routes = [
     meta: { requiresAuth: true, permission: 'nmcc.budget.view', title: 'Alokasi & Realisasi Anggaran Media ‹ Kencana Admin' }
   },
   {
+    path: '/nmcc/budget-ledger',
+    name: 'NmccBudgetLedger',
+    component: NmccBudgetLedger,
+    meta: { requiresAuth: true, permission: 'nmcc.budget.view', title: 'Saldo Anggaran Media NMCC ‹ Kencana Admin' }
+  },
+  {
     path: '/nmcc/contracts',
     name: 'NmccContracts',
     component: NmccContracts,
@@ -712,10 +726,14 @@ router.beforeEach(async (to, from, next) => {
     return next({ path: '/login', query: { redirect: to.fullPath } })
   }
 
-  // Khusus Role Purchase: hanya diperbolehkan mengakses /purchase/requests
+  // Khusus Role Purchase: hanya diperbolehkan mengakses /purchase/requests dan antrean khusus purchase
   const isPurchaseOnly = authStore.isPurchase || (authStore.hasPermission('purchase_request.view') && !authStore.hasPermission('dashboard.view') && !authStore.isProductionTeam && !authStore.isSuperAdmin && !authStore.isAdmin)
   if (authStore.isAuthenticated && isPurchaseOnly && !to.meta.guestOnly) {
-    if (to.path !== '/purchase/requests') {
+    if (to.path === '/production/queue') {
+      if (to.query.source !== 'purchase_request') {
+        return next({ path: '/production/queue', query: { source: 'purchase_request' } })
+      }
+    } else if (to.path !== '/purchase/requests') {
       return next('/purchase/requests')
     }
   }
