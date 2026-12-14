@@ -88,6 +88,9 @@ class SocmedInsightTrackerService
                     if (!empty($data)) {
                         $keyed = collect($data)->mapWithKeys(fn($item) => [$item['name'] => $item['values'][0]['value'] ?? 0]);
                         $views = $keyed['views'] ?? $keyed['impressions'] ?? 0;
+                        if ($views === 0 && $last && $last->views > 0) {
+                            $views = $last->views;
+                        }
                         return [
                             'views' => $views,
                             'reach' => $keyed['reach'] ?? 0,
