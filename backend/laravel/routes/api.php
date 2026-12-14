@@ -877,6 +877,7 @@ Route::prefix('v1')->group(function () {
         Route::post('/', [\App\Http\Controllers\Api\EventController::class, 'store']);
         Route::get('/{id}', [\App\Http\Controllers\Api\EventController::class, 'show'])->whereNumber('id');
         Route::post('/{id}', [\App\Http\Controllers\Api\EventController::class, 'update'])->whereNumber('id');
+        Route::put('/{id}/checklist', [\App\Http\Controllers\Api\EventController::class, 'updateChecklist'])->whereNumber('id');
         Route::delete('/{id}', [\App\Http\Controllers\Api\EventController::class, 'destroy'])->whereNumber('id');
 
         // Stage 2: Post-event Report

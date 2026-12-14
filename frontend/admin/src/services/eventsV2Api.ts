@@ -27,6 +27,13 @@ export interface EventV2ApiItem {
   supporting_doc_path?: string | null
   verification_status: string
   director_decision?: string | null
+  checklist?: Array<{
+    id: string
+    activity: string
+    pic?: string
+    deadline?: string
+    status: string
+  }> | null
 }
 
 export interface BudgetAccountSummary {
@@ -174,6 +181,14 @@ export const eventsV2Api = {
 
   async getSurveyResponses(id: number) {
     const res = await api.get(`/admin/events/marketing/${id}/responses`)
+    return res.data
+  },
+
+  async updateChecklist(
+    id: number,
+    checklist: Array<{ id: string; activity: string; pic?: string; deadline?: string; status: string }>
+  ) {
+    const res = await api.put(`/admin/events/${id}/checklist`, { checklist })
     return res.data
   },
 }

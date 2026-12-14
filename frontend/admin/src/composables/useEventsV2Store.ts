@@ -78,7 +78,7 @@ function mapApiEventToV2(item: EventV2ApiItem): EventV2 {
         actual: 0,
       },
     ],
-    checklist: [],
+    checklist: Array.isArray(item.checklist) ? (item.checklist as any[]) : [],
     execution: {
       invitationsSent: 0,
       confirmedParticipants: 0,
@@ -199,6 +199,7 @@ export function useEventsV2Store() {
     const item = evt.checklist.find((c) => c.id === itemId)
     if (!item) return
     item.status = item.status === 'Completed' ? 'In Progress' : 'Completed'
+    void eventsV2Api.updateChecklist(eventId, evt.checklist).catch(() => {})
 
     // BRD 6: Sistem otomatis mengubah Preparation -> Ready saat seluruh checklist Completed
     if (

@@ -162,4 +162,3 @@ useHead({
     />
   </div>
 </template>
-  ``

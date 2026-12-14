@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import { ref, computed, watch, nextTick } from 'vue'
 import QRCode from 'qrcode'
+import { eventsV2Api } from '../../../services/eventsV2Api'
+import { socmedApi } from '../../../services/socmedApi'
 import {
   X,
   AlertTriangle,
@@ -179,14 +181,32 @@ function triggerStatus(status: EventStatusV2) {
 const newChecklistTitle = ref('')
 function addChecklistItem() {
   if (!props.event || !newChecklistTitle.value.trim()) return
+  const activity = newChecklistTitle.value.trim()
+  const deadline = props.event.date || new Date().toISOString().slice(0, 10)
   props.event.checklist.push({
     id: `chk-${Date.now()}`,
-    activity: newChecklistTitle.value.trim(),
+    activity,
     pic: props.event.picName || 'PIC Event',
-    deadline: props.event.date || new Date().toISOString().slice(0, 10),
+    deadline,
     status: 'Not Started',
   })
   newChecklistTitle.value = ''
+  void eventsV2Api.updateChecklist(props.event.id, props.event.checklist).catch(() => {})
+  void socmedApi
+    .createRequest({
+      content_type: 'organik',
+      title: `[Event] ${props.event.name} - ${activity}`,
+      division: 'Event',
+      objective: props.event.goal || 'Awareness',
+      platform: 'Instagram',
+      format: 'Feed',
+      target_product: props.event.products?.[0] || '',
+      priority: 'normal',
+      deadline_at: deadline,
+      brief: `Kebutuhan event ${props.event.name} (${props.event.code}) di ${props.event.location} pada ${deadline}: ${activity}`,
+      references: [],
+    })
+    .catch(() => {})
 }
 
 function toggleChecklist(item: any) {
@@ -198,6 +218,9 @@ function toggleChecklist(item: any) {
     } else if (!allDone && props.event.status === 'Ready') {
       props.event.status = 'Preparation'
     }
+  }
+  if (props.event) {
+    void eventsV2Api.updateChecklist(props.event.id, props.event.checklist).catch(() => {})
   }
 }
 </script>
