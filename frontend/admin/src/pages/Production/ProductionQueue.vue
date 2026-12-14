@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref, reactive, onMounted } from 'vue'
 import {
-  Search, Eye, ExternalLink, Play, CheckCircle2, AlertCircle, X, MessageSquarePlus, Link2
+  Search, Eye, ExternalLink, Play, CheckCircle2, AlertCircle, X, MessageSquarePlus, Link2, Pencil, Trash2
 } from 'lucide-vue-next'
 import CorpPageHeader from '../../components/corporate/CorpPageHeader.vue'
 import CorpPagination from '../../components/corporate/CorpPagination.vue'
@@ -15,6 +15,7 @@ interface QueueRow {
   code: string
   source: 'hr_request' | 'content_request'
   source_label: string
+  type: string
   type_label: string
   division: string
   requester: string | null
@@ -44,6 +45,17 @@ const actionStatus = ref('in_progress')
 const actionNote = ref('')
 const actionResultLink = ref('')
 const saving = ref(false)
+
+// Edit modal
+const editModalOpen = ref(false)
+const editRow = ref<QueueRow | null>(null)
+const editForm = reactive({
+  title_or_position: '',
+  brief_or_qualifications: '',
+  deadline_at: '',
+  priority: 'normal',
+  notes: '',
+})
 
 const STATUS_LABELS: Record<string, string> = {
   pending: 'Pending',
@@ -132,6 +144,76 @@ async function takeJob() {
   }
 }
 
+async function openEdit(row: QueueRow) {
+  editRow.value = row
+  const d = row.source === 'hr_request'
+    ? await hrRequestApi.getRequest(row.id)
+    : await socmedApi.getRequest(row.id)
+  if (row.source === 'hr_request') {
+    editForm.title_or_position = d.position_title || ''
+    editForm.brief_or_qualifications = d.qualifications || ''
+    editForm.deadline_at = d.deadline_at || ''
+    editForm.priority = d.priority || 'normal'
+    editForm.notes = d.notes || ''
+  } else {
+    editForm.title_or_position = d.title || ''
+    editForm.brief_or_qualifications = d.brief || ''
+    editForm.deadline_at = d.deadline_at ? String(d.deadline_at).slice(0, 10) : ''
+    editForm.priority = d.priority || 'normal'
+    editForm.notes = d.objective || ''
+  }
+  editModalOpen.value = true
+}
+
+async function submitEdit() {
+  if (!editRow.value) return
+  saving.value = true
+  try {
+    if (editRow.value.source === 'hr_request') {
+      const payload: Record<string, any> = {
+        deadline_at: editForm.deadline_at || null,
+        priority: editForm.priority,
+        notes: editForm.notes,
+      }
+      if (editRow.value.type === 'design_loker') {
+        payload.position_title = editForm.title_or_position
+        payload.qualifications = editForm.brief_or_qualifications
+      }
+      await hrRequestApi.updateRequest(editRow.value.id, payload)
+    } else {
+      await socmedApi.updateRequest(editRow.value.id, {
+        title: editForm.title_or_position,
+        brief: editForm.brief_or_qualifications,
+        deadline_at: editForm.deadline_at || undefined,
+        priority: editForm.priority,
+        objective: editForm.notes,
+      })
+    }
+    feedback.value = { type: 'success', text: `Request ${editRow.value.code} berhasil diperbarui.` }
+    editModalOpen.value = false
+    await fetchQueue(pagination.current_page)
+  } catch (err: any) {
+    feedback.value = { type: 'error', text: err.response?.data?.message || 'Gagal memperbarui request.' }
+  } finally {
+    saving.value = false
+  }
+}
+
+async function deleteRow(row: QueueRow) {
+  if (!window.confirm(`Hapus request ${row.code} (${row.description})? Tindakan ini tidak dapat dibatalkan.`)) return
+  try {
+    if (row.source === 'hr_request') {
+      await hrRequestApi.deleteRequest(row.id)
+    } else {
+      await socmedApi.deleteRequest(row.id)
+    }
+    feedback.value = { type: 'success', text: `Request ${row.code} berhasil dihapus.` }
+    await fetchQueue(pagination.current_page)
+  } catch (err: any) {
+    feedback.value = { type: 'error', text: err.response?.data?.message || 'Gagal menghapus request.' }
+  }
+}
+
 async function submitStatusUpdate() {
   if (!activeRow.value) return
   saving.value = true
@@ -157,6 +239,8 @@ async function submitStatusUpdate() {
   }
 }
 
+
+
 async function addNoteOnly() {
   if (!activeRow.value || !actionNote.value.trim()) return
   saving.value = true
@@ -170,6 +254,8 @@ async function addNoteOnly() {
     saving.value = false
   }
 }
+
+
 
 onMounted(() => fetchQueue(1))
 </script>
@@ -302,9 +388,17 @@ onMounted(() => fetchQueue(1))
                 <span v-else class="text-slate-400">-</span>
               </td>
               <td class="px-4 py-3 text-right">
-                <button @click="openDetail(r)" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 font-semibold">
-                  <Eye class="w-3.5 h-3.5" /> Kelola
-                </button>
+                <div class="inline-flex items-center gap-1">
+                  <button @click="openDetail(r)" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 font-semibold">
+                    <Eye class="w-3.5 h-3.5" /> Kelola
+                  </button>
+                  <button @click="openEdit(r)" title="Edit" class="p-1.5 rounded-md border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300">
+                    <Pencil class="w-3.5 h-3.5" />
+                  </button>
+                  <button @click="deleteRow(r)" title="Hapus" class="p-1.5 rounded-md border border-slate-200 dark:border-slate-700 hover:bg-rose-50 dark:hover:bg-rose-950/30 text-rose-600">
+                    <Trash2 class="w-3.5 h-3.5" />
+                  </button>
+                </div>
               </td>
             </tr>
           </tbody>
@@ -404,6 +498,53 @@ onMounted(() => fetchQueue(1))
               </button>
             </div>
           </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal Edit Request -->
+    <div v-if="editModalOpen && editRow" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60">
+      <div class="bg-white dark:bg-slate-900 w-full max-w-lg rounded-xl border border-slate-200 dark:border-slate-800 shadow-2xl p-5 space-y-4 text-xs">
+        <div class="flex items-center justify-between">
+          <h3 class="text-sm font-semibold">Edit {{ editRow.code }} ({{ editRow.source_label }})</h3>
+          <button @click="editModalOpen = false"><X class="w-4 h-4 text-slate-400" /></button>
+        </div>
+
+        <div class="space-y-3">
+          <div v-if="editRow.source === 'content_request' || editRow.type === 'design_loker'">
+            <label class="block font-semibold mb-1">{{ editRow.source === 'hr_request' ? 'Jabatan' : 'Judul Konten' }}</label>
+            <input v-model="editForm.title_or_position" type="text" class="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800" />
+          </div>
+          <div v-if="editRow.source === 'content_request' || editRow.type === 'design_loker'">
+            <label class="block font-semibold mb-1">{{ editRow.source === 'hr_request' ? 'Kualifikasi' : 'Brief' }}</label>
+            <textarea v-model="editForm.brief_or_qualifications" rows="4" class="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800"></textarea>
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block font-semibold mb-1">Deadline</label>
+              <input v-model="editForm.deadline_at" type="date" class="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800" />
+            </div>
+            <div>
+              <label class="block font-semibold mb-1">Prioritas</label>
+              <select v-model="editForm.priority" class="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800">
+                <option value="low">Low</option>
+                <option value="normal">Normal</option>
+                <option value="high">High</option>
+                <option value="urgent">Urgent</option>
+              </select>
+            </div>
+          </div>
+          <div>
+            <label class="block font-semibold mb-1">{{ editRow.source === 'hr_request' ? 'Catatan' : 'Objective' }}</label>
+            <textarea v-model="editForm.notes" rows="2" class="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800"></textarea>
+          </div>
+        </div>
+
+        <div class="flex justify-end gap-2 pt-2">
+          <button @click="editModalOpen = false" class="px-3.5 py-2 rounded-lg border border-slate-200 font-semibold">Batal</button>
+          <button @click="submitEdit" :disabled="saving" class="px-4 py-2 rounded-lg bg-[#C8102E] text-white font-semibold">
+            {{ saving ? 'Menyimpan...' : 'Simpan' }}
+          </button>
         </div>
       </div>
     </div>

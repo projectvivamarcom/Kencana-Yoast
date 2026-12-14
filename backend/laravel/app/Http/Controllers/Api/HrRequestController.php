@@ -377,8 +377,9 @@ class HrRequestController extends Controller
     public function update(Request $request, $id): JsonResponse
     {
         $row = HrDesignRequest::findOrFail($id);
-        if (!$this->can($request, P::CREATE)) return $this->deny();
-        if (!in_array($row->status, ['pending', 'revision'], true)) {
+        $isProd = $this->canProduce($request);
+        if (!$this->can($request, P::CREATE) && !$isProd) return $this->deny();
+        if (!$isProd && !in_array($row->status, ['pending', 'revision'], true)) {
             return $this->deny('Request yang sedang dikerjakan / selesai tidak dapat diedit.');
         }
         $data = $this->fillSnapshots($request->validate($this->rules($row->request_type, true)));
