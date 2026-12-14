@@ -370,15 +370,87 @@ Route::prefix('v1')->group(function () {
 
         Route::post('/articles', [VerificationController::class, 'createArticle'])
             ->middleware('permission:articles.create');
+
+        // Idempotent publish endpoint — selalu memperbarui artikel yang ADA (tidak pernah membuat duplikat)
+        Route::post('/articles/{id}/publish', function ($id) {
+            $article = \App\Models\Article::findOrFail($id);
+            $now = now();
+
+            $article->status = 'published';
+            $article->published_at = $now;
+            $article->date_published = $now->translatedFormat('d F Y');
+            $article->robots_index = 'index';
+            $article->robots_follow = 'follow';
+            $article->save();
+
+            return response()->json([
+                'status' => 'success',
+                'message' => 'Artikel berhasil diterbitkan',
+                'data' => $article->fresh()
+            ]);
+        })->middleware('permission:articles.update');
+
         Route::put('/articles/{id}', function (Request $request, $id) {
             $article = \App\Models\Article::findOrFail($id);
-            $article->update($request->all());
+            $data = $request->all();
+
+            // Normalisasi status agar konsisten dengan nilai di database
+            if (isset($data['status'])) {
+                $data['status'] = strtolower((string) $data['status']);
+            }
+
+            // Jaga keunikan slug saat update — mencegah QueryException (500)
+            // yang selama ini membuat frontend membuat artikel duplikat sebagai fallback.
+            if (array_key_exists('slug', $data)) {
+                $baseSlug = \Illuminate\Support\Str::slug((string) $data['slug']);
+                if ($baseSlug === '') {
+                    $baseSlug = \Illuminate\Support\Str::slug($data['title'] ?? $article->title) ?: 'artikel-' . $article->id;
+                }
+                $slug = $baseSlug;
+                $suffix = 1;
+                while (
+                    \App\Models\Article::where('slug', $slug)
+                        ->where('id', '!=', $article->id)
+                        ->exists()
+                ) {
+                    $slug = "{$baseSlug}-{$suffix}";
+                    $suffix++;
+                }
+                $data['slug'] = $slug;
+            }
+
+            $finalStatus = $data['status'] ?? $article->status;
+
+            if (in_array($finalStatus, ['published', 'scheduled'], true)) {
+                // Pastikan tanggal terbit selalu terisi
+                if (empty($data['published_at'])) {
+                    $existing = $article->published_at;
+                    if ($finalStatus === 'scheduled') {
+                        if (!$existing || $existing->isPast()) {
+                            $data['published_at'] = now()->addDay();
+                        }
+                    } elseif (!$existing || $existing->isFuture()) {
+                        $data['published_at'] = now();
+                    }
+                }
+
+                if (empty($data['date_published'])) {
+                    $publishAt = !empty($data['published_at'])
+                        ? \Carbon\Carbon::parse($data['published_at'])
+                        : ($article->published_at ?: now());
+                    $data['date_published'] = $publishAt->translatedFormat('d F Y');
+                }
+            }
+
+            $article->update($data);
+
             return response()->json([
                 'status' => 'success',
                 'message' => 'Artikel berhasil diperbarui',
-                'data' => $article
+                'data' => $article->fresh()
             ]);
         })->middleware('permission:articles.update');
+
         Route::delete('/articles/{id}', function ($id) {
             $article = \App\Models\Article::findOrFail($id);
             $article->delete();

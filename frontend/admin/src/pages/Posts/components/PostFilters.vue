@@ -17,9 +17,9 @@ const refreshData = async () => {
   }
 }
 
-const applyBulk = () => {
+const applyBulk = async () => {
   if (selectedBulkAction.value) {
-    postStore.applyBulkAction(selectedBulkAction.value)
+    await postStore.applyBulkAction(selectedBulkAction.value)
     selectedBulkAction.value = ''
   }
 }

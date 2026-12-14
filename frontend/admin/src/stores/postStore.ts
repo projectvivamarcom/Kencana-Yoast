@@ -512,28 +512,39 @@ export const usePostStore = defineStore('posts', {
       }
     },
 
-    // Bulk actions
-    applyBulkAction(action: string) {
+    // Bulk actions — selalu disinkronkan ke database agar status tidak kembali
+    // ke draf setelah halaman di-refresh, dan agar hapus benar-benar tersimpan.
+    async applyBulkAction(action: string) {
       if (!this.selectedPostIds.length) return
-      if (action === 'delete') {
-        this.posts = this.posts.filter((p) => !this.selectedPostIds.includes(p.id))
-        this.selectedPostIds = []
-      } else if (action === 'publish') {
-        this.posts.forEach((p) => {
-          if (this.selectedPostIds.includes(p.id)) p.status = 'Published'
-        })
-        this.selectedPostIds = []
-      } else if (action === 'schedule') {
-        this.posts.forEach((p) => {
-          if (this.selectedPostIds.includes(p.id)) p.status = 'Scheduled'
-        })
-        this.selectedPostIds = []
-      } else if (action === 'draft') {
-        this.posts.forEach((p) => {
-          if (this.selectedPostIds.includes(p.id)) p.status = 'Draft'
-        })
-        this.selectedPostIds = []
+      const ids = [...this.selectedPostIds]
+
+      try {
+        if (action === 'delete') {
+          const results = await Promise.allSettled(
+            ids.map((id) => laravelClient.delete(`/articles/${id}`))
+          )
+          const deletedIds = ids.filter((_, i) => results[i].status === 'fulfilled')
+          this.posts = this.posts.filter((p) => !deletedIds.includes(p.id))
+        } else if (action === 'publish') {
+          await Promise.allSettled(
+            ids.map((id) => laravelClient.post(`/articles/${id}/publish`))
+          )
+        } else if (action === 'draft') {
+          await Promise.allSettled(
+            ids.map((id) => laravelClient.put(`/articles/${id}`, { status: 'draft' }))
+          )
+        } else if (action === 'schedule') {
+          await Promise.allSettled(
+            ids.map((id) => laravelClient.put(`/articles/${id}`, { status: 'scheduled' }))
+          )
+        }
+      } catch (e) {
+        console.warn('Could not sync bulk action to backend:', e)
       }
+
+      this.selectedPostIds = []
+      // Ambil ulang data dari server supaya status yang tampil = status di database
+      await this.fetchPosts(true)
     },
 
     // Add new post
@@ -609,53 +620,15 @@ export const usePostStore = defineStore('posts', {
     },
 
     async publishNow(id: number) {
-      const idx = this.posts.findIndex((p) => p.id === id)
-      if (idx !== -1) {
-        const post = this.posts[idx]
-        const now = new Date()
-        const pad2 = (n: number) => String(n).padStart(2, '0')
-        const nowStandard = `${now.getFullYear()}-${pad2(now.getMonth() + 1)}-${pad2(now.getDate())} ${pad2(now.getHours())}:${pad2(now.getMinutes())}:00`
-        const INDO_MONTHS = [
-          'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni',
-          'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'
-        ]
-        const nowDisplay = `${now.getDate()} ${INDO_MONTHS[now.getMonth()]} ${now.getFullYear()} pukul ${pad2(now.getHours())}:${pad2(now.getMinutes())} WIB`
-
-        this.posts[idx].status = 'Published'
-        this.posts[idx].date = nowDisplay
-        this.posts[idx].publishedAt = nowStandard
-        this.posts[idx].robotsMeta = 'index, follow'
-        this.posts[idx].indexStatus = 'Indexed'
-
-        try {
-          await laravelClient.put(`/articles/${id}`, {
-            published_at: nowStandard,
-            date_published: nowDisplay,
-            status: 'published'
-          })
-          await this.fetchPosts(true)
-        } catch (e: any) {
-          // If 404 or backend hasn't stored it yet (e.g. was a client-side draft), create it via POST
-          try {
-            await laravelClient.post('/articles', {
-              title: post.title,
-              title_en: post.titleEn || '',
-              slug: post.slug,
-              content: post.content || '',
-              status: 'published',
-              published_at: nowStandard,
-              date_published: nowDisplay,
-              category: post.categories?.[0] || 'Branding',
-              image: post.featuredImage || '',
-              seo_title: post.seoTitle || post.title,
-              meta_description: post.metaDescription || '',
-              focus_keyword: post.focusKeyword || ''
-            })
-            await this.fetchPosts(true)
-          } catch (createErr) {
-            console.warn('Could not create article during publishNow:', createErr)
-          }
-        }
+      // Publikasikan artikel yang SUDAH ADA melalui endpoint idempoten.
+      // Tidak ada lagi fallback POST yang membuat artikel duplikat ketika request gagal.
+      try {
+        await laravelClient.post(`/articles/${id}/publish`)
+        await this.fetchPosts(true)
+        return true
+      } catch (e: any) {
+        console.warn('Could not publish article:', e)
+        return false
       }
     },
 

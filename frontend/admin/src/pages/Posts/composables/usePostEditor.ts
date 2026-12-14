@@ -93,6 +93,12 @@ export function usePostEditor(initialPostId?: number) {
   // Scores from Database & Live Editor
   const seoScore = ref<number | null>(null)
   const readabilityScore = ref<number | null>(null)
+  // Skor asli dari database, dipakai agar skor tersimpan (mis. 100) tidak
+  // tiba-tiba turun menjadi merah hanya karena kalkulasi live yang berbeda.
+  const dbSeoScore = ref<number | null>(null)
+  const dbReadabilityScore = ref<number | null>(null)
+  const scoresDirty = ref(false)
+  const postLoaded = ref(!initialPostId)
   const isSaving = ref(false)
   const notification = ref<{ type: 'success' | 'error'; message: string } | null>(null)
 
@@ -139,14 +145,45 @@ export function usePostEditor(initialPostId?: number) {
     }
   })
 
-  // Handle score updates from YoastSeoMetaBox
+  // Handle score updates from KencanaModernSeoPanel
   const handleScoresChanged = (scores: { seoScore: number; readabilityScore: number }) => {
+    // Abaikan emit panel saat artikel lama belum selesai dimuat supaya tidak menimpa skor DB
+    if (initialPostId && !postLoaded.value) return
+
+    if (initialPostId) {
+      const baseSeo = dbSeoScore.value
+      const baseRead = dbReadabilityScore.value
+      // Tandai "diubah user" HANYA jika skor baru benar-benar berbeda dari skor database
+      if (
+        (baseSeo !== null && baseSeo !== undefined && scores.seoScore !== baseSeo) ||
+        (baseRead !== null && baseRead !== undefined && scores.readabilityScore !== baseRead)
+      ) {
+        scoresDirty.value = true
+      }
+    } else {
+      scoresDirty.value = true
+    }
+
     seoScore.value = scores.seoScore
     readabilityScore.value = scores.readabilityScore
   }
 
   // Kalkulasi skor fallback saat save — jika panel belum emit (misal artikel baru langsung langsung di-Publish)
   const getEffectiveScores = () => {
+    // Untuk artikel lama yang tidak dimodifikasi skornya: pertahankan skor database.
+    if (initialPostId && !scoresDirty.value) {
+      const savedSeo = (dbSeoScore.value !== null && dbSeoScore.value !== undefined && dbSeoScore.value > 0)
+        ? dbSeoScore.value
+        : ((seoScore.value !== null && seoScore.value !== undefined && seoScore.value > 0) ? seoScore.value : null)
+      const savedRead = (dbReadabilityScore.value !== null && dbReadabilityScore.value !== undefined && dbReadabilityScore.value > 0)
+        ? dbReadabilityScore.value
+        : ((readabilityScore.value !== null && readabilityScore.value !== undefined && readabilityScore.value > 0) ? readabilityScore.value : null)
+
+      if (savedSeo !== null && savedRead !== null) {
+        return { seo: savedSeo, read: savedRead }
+      }
+    }
+
     if (seoScore.value !== null && seoScore.value !== undefined && seoScore.value > 0 &&
         readabilityScore.value !== null && readabilityScore.value !== undefined && readabilityScore.value > 0) {
       return { seo: seoScore.value, read: readabilityScore.value }
@@ -232,6 +269,10 @@ export function usePostEditor(initialPostId?: number) {
     // Exact database scores
     seoScore.value = post.seoScore !== null && post.seoScore !== undefined ? post.seoScore : null
     readabilityScore.value = post.readabilityScore !== null && post.readabilityScore !== undefined ? post.readabilityScore : null
+    dbSeoScore.value = seoScore.value
+    dbReadabilityScore.value = readabilityScore.value
+    scoresDirty.value = false
+    postLoaded.value = true
 
     return true
   }
