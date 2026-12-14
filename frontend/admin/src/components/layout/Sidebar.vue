@@ -112,7 +112,7 @@ onUnmounted(() => {
 // Automatically detect active module based on current route
 const activeModule = computed<'main' | 'socmed' | 'budget' | 'event' | 'nmcc' | 'telemarketing'>(() => {
   if (route.path.startsWith('/telemarketing') || route.path.startsWith('/estimations')) return 'telemarketing'
-  if (route.path.startsWith('/socmed')) return 'socmed'
+  if (route.path.startsWith('/socmed') || route.path.startsWith('/production')) return 'socmed'
   if (route.path.startsWith('/budget')) return 'budget'
   if (route.path.startsWith('/events')) return 'event'
   if (route.path.startsWith('/nmcc')) return 'nmcc'
