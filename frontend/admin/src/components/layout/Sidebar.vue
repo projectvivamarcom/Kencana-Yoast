@@ -111,7 +111,7 @@ onUnmounted(() => {
 // ── Active module detection ────────────────────────────────────────────────
 // Automatically detect active module based on current route
 const activeModule = computed<'main' | 'socmed' | 'budget' | 'event' | 'nmcc' | 'telemarketing'>(() => {
-  if (route.path.startsWith('/telemarketing') || route.path.startsWith('/estimations')) return 'telemarketing'
+  if (route.path.startsWith('/telemarketing') || route.path.startsWith('/estimations') || (route.path.startsWith('/mican') && authStore.role === 'telemarketing')) return 'telemarketing'
   if (route.path.startsWith('/socmed') || (route.path.startsWith('/production') && !route.query.source)) return 'socmed'
   if (route.path.startsWith('/budget')) return 'budget'
   if (route.path.startsWith('/events')) return 'event'
@@ -151,7 +151,7 @@ const socmedHomePath = computed(() => {
 
 const moduleOptions = computed(() => {
   const opts: Array<{ label: string; value: 'main' | 'socmed' | 'budget' | 'event' | 'nmcc' | 'telemarketing'; icon: string; path: string }> = []
-  if (authStore.hasPermission('dashboard.view') && !authStore.isEventOnlyUser && !authStore.isSocmedOnlyUser && !authStore.isBudgetOnlyUser) {
+  if (authStore.hasPermission('dashboard.view') && !authStore.isEventOnlyUser && !authStore.isSocmedOnlyUser && !authStore.isBudgetOnlyUser && authStore.role !== 'telemarketing') {
     opts.push({ label: 'Website & Konten', value: 'main', icon: 'pi pi-globe', path: '/dashboard' })
   }
   if (authStore.hasAnySocmedPermission || authStore.isSocmedOnlyUser || authStore.isSuperAdmin || authStore.isAdmin) {
@@ -744,6 +744,12 @@ const productsOpen = ref(true)
             <router-link to="/estimations" @click="emit('close')" :class="navCls(route.path === '/estimations')" :title="collapsed ? 'Estimasi & Leads' : ''" class="group">
               <Calculator :class="iconCls(route.path === '/estimations')" />
               <span v-if="!collapsed">Estimasi &amp; Leads</span>
+            </router-link>
+          </li>
+          <li v-if="authStore.hasPermission('users.view') || authStore.hasRole(['super_admin', 'admin', 'telemarketing'])">
+            <router-link to="/mican-chats" @click="emit('close')" :class="navCls(route.path.startsWith('/mican'))" :title="collapsed ? 'Percakapan MiCan AI' : ''" class="group">
+              <Bot :class="iconCls(route.path.startsWith('/mican'))" />
+              <span v-if="!collapsed">MiCan AI</span>
             </router-link>
           </li>
         </ul>
