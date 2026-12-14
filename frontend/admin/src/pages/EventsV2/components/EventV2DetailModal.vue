@@ -328,7 +328,7 @@ function toggleChecklist(item: any) {
           </div>
 
           <!-- Compact Icon Info Strip (No prose wall) -->
-          <div class="p-3.5 rounded-lg border border-[#E0E5EB] dark:border-slate-800 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 bg-white dark:bg-slate-900/40">
+          <div class="p-3.5 rounded-lg border border-[#E0E5EB] dark:border-slate-800 grid grid-cols-2 lg:grid-cols-4 gap-3 bg-white dark:bg-slate-900/40">
             <div>
               <span class="text-xs uppercase tracking-wider text-[#64748B] block">Jenis &amp; Format</span>
               <span class="font-semibold text-[#263445] dark:text-white">{{ event.eventType }} · {{ event.format }}</span>

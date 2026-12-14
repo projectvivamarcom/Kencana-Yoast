@@ -132,49 +132,49 @@ const routes = [
     path: '/telemarketing',
     name: 'TelemarketingDashboard',
     component: TelemarketingDashboard,
-    meta: { requiresAuth: true, permission: 'dashboard.view', title: 'CRM & Sales Performance Telemarketing ‹ Kencana Admin' }
+    meta: { requiresAuth: true, permission: 'estimations.view', title: 'CRM & Sales Performance Telemarketing ‹ Kencana Admin' }
   },
   {
     path: '/telemarketing/penawaran-leads',
     name: 'TelemarketingPenawaranLeads',
     component: () => import('@/pages/Telemarketing/CrmPortal.vue'),
-    meta: { requiresAuth: true, permission: 'dashboard.view', title: 'Leads Telemarketing ‹ Kencana Admin', crmPath: '/leads' }
+    meta: { requiresAuth: true, permission: 'estimations.view', title: 'Leads Telemarketing ‹ Kencana Admin', crmPath: '/leads' }
   },
   {
     path: '/telemarketing/crm-antrean',
     name: 'CrmAntrean',
     component: () => import('@/pages/Telemarketing/CrmPortal.vue'),
-    meta: { requiresAuth: true, permission: 'dashboard.view', crmPath: '/', title: 'Antrean CRM Telemarketing ‹ Kencana Admin' }
+    meta: { requiresAuth: true, permission: 'estimations.view', crmPath: '/', title: 'Antrean CRM Telemarketing ‹ Kencana Admin' }
   },
   {
     path: '/telemarketing/crm-leads',
     name: 'CrmLeads',
     component: () => import('@/pages/Telemarketing/CrmPortal.vue'),
-    meta: { requiresAuth: true, permission: 'dashboard.view', crmPath: '/leads', title: 'Daftar Lead CRM ‹ Kencana Admin' }
+    meta: { requiresAuth: true, permission: 'estimations.view', crmPath: '/leads', title: 'Daftar Lead CRM ‹ Kencana Admin' }
   },
   {
     path: '/telemarketing/crm-dm',
     name: 'CrmDigitalMarketing',
     component: () => import('@/pages/Telemarketing/CrmPortal.vue'),
-    meta: { requiresAuth: true, permission: 'dashboard.view', crmPath: '/dashboards/digital', title: 'Dashboard Digital Marketing ‹ Kencana Admin' }
+    meta: { requiresAuth: true, permission: 'estimations.view', crmPath: '/dashboards/digital', title: 'Dashboard Digital Marketing ‹ Kencana Admin' }
   },
   {
     path: '/telemarketing/crm-event',
     name: 'CrmEvent',
     component: () => import('@/pages/Telemarketing/CrmPortal.vue'),
-    meta: { requiresAuth: true, permission: 'dashboard.view', crmPath: '/dashboards/event', title: 'Dashboard Event ‹ Kencana Admin' }
+    meta: { requiresAuth: true, permission: 'estimations.view', crmPath: '/dashboards/event', title: 'Dashboard Event ‹ Kencana Admin' }
   },
   {
     path: '/telemarketing/crm-kpi',
     name: 'CrmKpi',
     component: () => import('@/pages/Telemarketing/CrmPortal.vue'),
-    meta: { requiresAuth: true, permission: 'dashboard.view', crmPath: '/kpi', title: 'KPI & Insentif Telemarketing ‹ Kencana Admin' }
+    meta: { requiresAuth: true, permission: 'estimations.view', crmPath: '/kpi', title: 'KPI & Insentif Telemarketing ‹ Kencana Admin' }
   },
   {
     path: '/telemarketing/crm-import',
     name: 'CrmImport',
     component: () => import('@/pages/Telemarketing/CrmPortal.vue'),
-    meta: { requiresAuth: true, permission: 'dashboard.view', crmPath: '/import', title: 'Import Excel CRM ‹ Kencana Admin' }
+    meta: { requiresAuth: true, permission: 'estimations.view', crmPath: '/import', title: 'Import Excel CRM ‹ Kencana Admin' }
   },
   {
     path: '/posts',
@@ -394,7 +394,7 @@ const routes = [
     path: '/socmed/overview',
     name: 'SocmedOverview',
     component: SocmedOverview,
-    meta: { requiresAuth: true, title: 'Overview Sosial Media ‹ Kencana Admin' }
+    meta: { requiresAuth: true, title: 'Overview Digital Marketing ‹ Kencana Admin' }
   },
   {
     path: '/socmed/planning',
@@ -424,7 +424,7 @@ const routes = [
     path: '/socmed/analytics',
     name: 'SocmedAccountAnalytics',
     component: SocmedAccountAnalytics,
-    meta: { requiresAuth: true, title: 'Analytics Akun Sosial Media ‹ Kencana Admin' }
+    meta: { requiresAuth: true, title: 'Analytics Akun Digital Marketing ‹ Kencana Admin' }
   },
   {
     path: '/socmed/ideas',
@@ -448,13 +448,13 @@ const routes = [
     path: '/socmed/reports',
     name: 'SocmedReports',
     component: SocmedReports,
-    meta: { requiresAuth: true, title: 'Laporan Sosial Media ‹ Kencana Admin' }
+    meta: { requiresAuth: true, title: 'Laporan Digital Marketing ‹ Kencana Admin' }
   },
   {
     path: '/socmed/master',
     name: 'SocmedMaster',
     component: SocmedMaster,
-    meta: { requiresAuth: true, title: 'Master Data Sosial Media ‹ Kencana Admin' }
+    meta: { requiresAuth: true, title: 'Master Data Digital Marketing ‹ Kencana Admin' }
   },
   {
     path: '/hr/requests',

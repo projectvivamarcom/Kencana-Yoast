@@ -279,7 +279,7 @@ function formatRupiah(val: number) {
     </PageHeader>
 
     <!-- KPI Cards -->
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
       <div class="p-4 bg-white dark:bg-slate-900 rounded-lg border border-slate-200/90 dark:border-slate-800 shadow-xs flex items-center space-x-3">
         <div class="w-10 h-10 rounded-lg bg-red-50 text-red-600 flex items-center justify-center shrink-0"><Building2 class="w-5 h-5" /></div>
         <div><p class="text-xs font-semibold uppercase text-slate-500">Vendor Media</p><h3 class="text-xl font-bold">{{ masterStats.totalVendors }} ({{ masterStats.activeVendors }} aktif)</h3></div>

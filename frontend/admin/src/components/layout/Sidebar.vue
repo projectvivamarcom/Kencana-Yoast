@@ -156,7 +156,7 @@ const moduleOptions = computed(() => {
   }
   if (authStore.hasAnySocmedPermission || authStore.isSocmedOnlyUser || authStore.isSuperAdmin || authStore.isAdmin) {
     opts.push({
-      label: 'Sosial Media',
+      label: 'Digital Marketing',
       value: 'socmed',
       icon: 'pi pi-share-alt',
       path: socmedHomePath.value
@@ -176,7 +176,7 @@ const moduleOptions = computed(() => {
   if (!authStore.isSocmedOnlyUser && (authStore.hasPermission('nmcc.dashboard.view') || authStore.isNmccMarketing || authStore.isNmccManagement || authStore.isNmccSuperAdmin || authStore.isSuperAdmin)) {
     opts.push({ label: 'Media NMCC', value: 'nmcc', icon: 'pi pi-megaphone', path: '/nmcc/dashboard' })
   }
-  if (authStore.hasPermission('dashboard.view') || authStore.hasRole(['super_admin', 'admin', 'telemarketing'])) {
+  if (authStore.hasPermission('estimations.view') || authStore.hasRole(['super_admin', 'admin', 'telemarketing'])) {
     opts.push({ label: 'Telemarketing', value: 'telemarketing', icon: 'pi pi-phone', path: '/telemarketing' })
   }
   return opts

@@ -1254,7 +1254,7 @@ async function exportDashboardToExcel() {
     </Message>
 
     <!-- Quarters Overview -->
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
       <Card v-for="(qData, qKey) in dashboardData?.charts.quarters" :key="qKey" class="h-full">
         <template #content>
           <div class="space-y-2.5">

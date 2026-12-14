@@ -345,7 +345,7 @@ function formatRupiah(val: number) {
     <!-- TAB 1: 2x2 GROWTH MATRIX & SCORECARD -->
     <div v-if="activeTab === 'matrix'" class="space-y-6">
       <!-- SIGNATURE 4-LEVEL PROGRAM SCORECARD (48x48) -->
-      <div v-if="matrixData?.scorecard_4_level" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div v-if="matrixData?.scorecard_4_level" class="grid grid-cols-2 lg:grid-cols-4 gap-4">
         <!-- Level 1: Delivery -->
         <div class="p-5 bg-white dark:bg-slate-900 rounded-lg border border-slate-200/90 dark:border-slate-800 shadow-xs flex items-center space-x-4">
           <div class="w-12 h-12 rounded-lg bg-blue-50 dark:bg-blue-900/30 text-blue-600 flex items-center justify-center shrink-0">
