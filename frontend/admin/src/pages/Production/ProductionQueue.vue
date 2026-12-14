@@ -347,7 +347,7 @@ onMounted(() => {
     <div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 shadow-xs overflow-hidden">
       <div class="p-4 border-b border-slate-100 dark:border-slate-800 flex flex-col md:flex-row md:items-center justify-between gap-3 text-xs">
         <div class="flex flex-wrap items-center gap-2">
-          <select v-model="filters.source" @change="fetchQueue(1)" class="px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 font-semibold">
+          <select v-if="!authStore.isPurchase && !authStore.isHR" v-model="filters.source" @change="fetchQueue(1)" class="px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 font-semibold">
             <option value="all">Semua Sumber</option>
             <option value="hr_request">HR Request</option>
             <option value="purchase_request">Purchase Request</option>

@@ -726,6 +726,13 @@ router.beforeEach(async (to, from, next) => {
     return next({ path: '/login', query: { redirect: to.fullPath } })
   }
 
+  // Khusus Role HR: jika membuka /production/queue, kunci ke source=hr_request
+  if (authStore.isAuthenticated && authStore.isHR && !authStore.isProductionTeam && !authStore.isSuperAdmin && !authStore.isAdmin) {
+    if (to.path === '/production/queue' && to.query.source !== 'hr_request') {
+      return next({ path: '/production/queue', query: { source: 'hr_request' } })
+    }
+  }
+
   // Khusus Role Purchase: hanya diperbolehkan mengakses /purchase/requests dan antrean khusus purchase
   const isPurchaseOnly = authStore.isPurchase || (authStore.hasPermission('purchase_request.view') && !authStore.hasPermission('dashboard.view') && !authStore.isProductionTeam && !authStore.isSuperAdmin && !authStore.isAdmin)
   if (authStore.isAuthenticated && isPurchaseOnly && !to.meta.guestOnly) {

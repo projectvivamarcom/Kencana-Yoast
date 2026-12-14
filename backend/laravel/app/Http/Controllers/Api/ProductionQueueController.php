@@ -34,12 +34,17 @@ class ProductionQueueController extends Controller
     {
         $user = $request->user();
         $canProd = (bool) $user?->hasPermission(P::PRODUCTION);
+        $canHrView = (bool) $user?->hasPermission(P::VIEW);
         $canPurchaseView = (bool) $user?->hasPermission('purchase_request.view');
-        if (!$canProd && !$canPurchaseView) {
+        if (!$canProd && !$canHrView && !$canPurchaseView) {
             return response()->json(['status' => 'error', 'message' => 'Akses antrean produksi ditolak.'], 403);
         }
 
-        $source = !$canProd && $canPurchaseView ? 'purchase_request' : $request->input('source', 'all');
+        if (!$canProd) {
+            $source = $canHrView ? 'hr_request' : 'purchase_request';
+        } else {
+            $source = $request->input('source', 'all');
+        }
         $status = $request->input('status', 'all');         // unified status
         $search = trim((string) $request->input('search', ''));
         $mine = $request->boolean('assigned_to_me');
