@@ -237,7 +237,7 @@ const productsOpen = ref(true)
       <!-- ══ MODULE SWITCHER ══════════════════════════════════════════════ -->
       <!-- Show when user has access to multiple modules (or non-default module) and is not production team or content requester -->
       <div
-        v-if="!authStore.isProductionTeam && !authStore.isContentRequester && (moduleOptions.length > 1 || activeModule !== 'main')"
+        v-if="!authStore.isProductionTeam && !authStore.isContentRequester && moduleOptions.length > 1"
         class="mb-3"
       >
         <template v-if="!collapsed">
