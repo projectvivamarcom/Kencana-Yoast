@@ -466,7 +466,7 @@ const routes = [
     path: '/production/queue',
     name: 'ProductionQueue',
     component: ProductionQueue,
-    meta: { requiresAuth: true, permission: 'production.manage', title: 'Antrean Tim Produksi ‹ Kencana Admin' }
+    meta: { requiresAuth: true, permissions: ['production.manage', 'hr_request.view'], title: 'Antrean Tim Produksi ‹ Kencana Admin' }
   },
   {
     path: '/budget',

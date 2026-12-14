@@ -331,7 +331,7 @@ const productsOpen = ref(true)
               <span v-if="!collapsed">Request Produksi</span>
             </router-link>
           </li>
-          <li v-if="authStore.hasPermission('production.manage') || authStore.isProductionTeam || authStore.isSuperAdmin || authStore.isAdmin">
+          <li v-if="authStore.hasPermission('production.manage') || authStore.isProductionTeam || authStore.isSuperAdmin || authStore.isAdmin || authStore.hasPermission('hr_request.view') || authStore.isHR">
             <router-link to="/production/queue" @click="emit('close')" :class="navCls(route.path === '/production/queue')" :title="collapsed ? 'Antrean Produksi' : ''" class="group">
               <ListChecks :class="iconCls(route.path === '/production/queue')" />
               <span v-if="!collapsed">Antrean Produksi</span>
