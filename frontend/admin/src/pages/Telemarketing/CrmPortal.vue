@@ -266,6 +266,7 @@
             <thead>
               <tr class="bg-slate-50 text-slate-600 border-b border-slate-200">
                 <th class="p-2.5">Kode</th>
+                <th class="p-2.5">Tanggal</th>
                 <th class="p-2.5">Nama</th>
                 <th class="p-2.5">No. HP</th>
                 <th class="p-2.5">Lokasi</th>
@@ -278,10 +279,11 @@
             </thead>
             <tbody>
               <tr v-if="!filteredLeads.length">
-                <td colspan="9" class="text-center py-8 text-slate-400">Tidak ada data lead yang cocok.</td>
+                <td colspan="10" class="text-center py-8 text-slate-400">Tidak ada data lead yang cocok.</td>
               </tr>
               <tr v-for="l in filteredLeads" :key="l.id" class="border-b border-slate-100 hover:bg-slate-50">
                 <td class="p-2.5 font-mono text-[11px] text-slate-500">{{ l.leadCode }}</td>
+                <td class="p-2.5 text-slate-500 whitespace-nowrap">{{ (l.createdAt || l.created_at) ? new Date(l.createdAt || l.created_at).toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric' }) : '-' }}</td>
                 <td class="p-2.5 font-semibold text-slate-800">{{ l.name }}</td>
                 <td class="p-2.5 text-slate-700">{{ l.phoneNormalized || 'Perlu dilengkapi' }}</td>
                 <td class="p-2.5 text-slate-600">{{ l.location || '-' }}</td>
@@ -884,7 +886,7 @@ const kpiData = ref<any>(null)
 const leadSearch = ref('')
 const leadStatusFilter = ref('ALL')
 const updatingLeadId = ref<number | null>(null)
-const STATUS_OPTIONS = ['Follow Up', 'Order', 'No Order', 'Visit', 'Waiting', 'Tanya Harga', 'Invalid', 'Selesai']
+const STATUS_OPTIONS = ['Follow Up', 'Order', 'Valid', 'Invalid', 'Selesai']
 
 const callModalLead = ref<any>(null)
 const callForm = ref({ result: 'Follow Up', note: '' })
@@ -978,6 +980,8 @@ function statusBadge(status: string, isFinished?: boolean) {
       return 'bg-amber-100 text-amber-700'
     case 'Visit':
     case 'Waiting':
+      return 'bg-blue-100 text-blue-700'
+    case 'Valid':
       return 'bg-blue-100 text-blue-700'
     case 'Invalid':
       return 'bg-red-100 text-red-700'
