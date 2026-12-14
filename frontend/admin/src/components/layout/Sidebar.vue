@@ -849,7 +849,7 @@ const productsOpen = ref(true)
           </template>
 
           <!-- Operasional -->
-          <template v-if="!authStore.isSocmedOnlyUser && (authStore.hasPermission('careers.view') || authStore.hasPermission('branches.view') || authStore.hasPermission('estimations.view') || authStore.hasPermission('subscribers.view') || authStore.hasRole(['super_admin', 'admin']))">
+          <template v-if="!authStore.isSocmedOnlyUser && (authStore.hasPermission('careers.view') || authStore.hasPermission('branches.view') || authStore.hasPermission('estimations.view') || authStore.hasPermission('subscribers.view') || authStore.hasPermission('purchase_request.view') || authStore.isPurchase || authStore.hasRole(['super_admin', 'admin']))">
             <li v-if="!collapsed"><p class="nav-group-label">Operasional</p></li>
 
             <li v-if="authStore.hasPermission('careers.view')">

@@ -713,7 +713,8 @@ router.beforeEach(async (to, from, next) => {
   }
 
   // Khusus Role Purchase: hanya diperbolehkan mengakses /purchase/requests
-  if (authStore.isAuthenticated && authStore.isPurchase && !to.meta.guestOnly) {
+  const isPurchaseOnly = authStore.isPurchase || (authStore.hasPermission('purchase_request.view') && !authStore.hasPermission('dashboard.view') && !authStore.isProductionTeam && !authStore.isSuperAdmin && !authStore.isAdmin)
+  if (authStore.isAuthenticated && isPurchaseOnly && !to.meta.guestOnly) {
     if (to.path !== '/purchase/requests') {
       return next('/purchase/requests')
     }
