@@ -86,44 +86,6 @@ class ProductionQueueController extends Controller
             ]));
         }
 
-        if ($source === 'all' || $source === 'content_request') {
-            $q = ContentRequest::with(['creator:id,name,division', 'assignee:id,name']);
-            if ($status !== 'all') {
-                $raw = array_keys(array_filter(self::CONTENT_STATUS_MAP, fn ($v) => $v === $status));
-                $q->whereIn('status', $raw ?: ['__none__']);
-            }
-            if ($mine) $q->where('assigned_to', $user->id);
-            if ($search !== '') {
-                $q->where(function ($w) use ($search) {
-                    $w->where('title', 'like', "%{$search}%")
-                        ->orWhere('brief', 'like', "%{$search}%")
-                        ->orWhere('division', 'like', "%{$search}%")
-                        ->orWhereHas('creator', fn ($c) => $c->where('name', 'like', "%{$search}%"));
-                    if (preg_match('/^(?:CR-)?(\d+)$/i', $search, $m)) $w->orWhere('id', (int) $m[1]);
-                });
-            }
-            $items = $items->concat($q->latest()->limit(500)->get()->map(fn (ContentRequest $r) => [
-                'key' => 'content_request-' . $r->id,
-                'id' => $r->id,
-                'code' => 'CR-' . str_pad((string) $r->id, 5, '0', STR_PAD_LEFT),
-                'source' => 'content_request',
-                'source_label' => 'Request Konten',
-                'type' => $r->format,
-                'type_label' => trim(ucfirst((string) $r->platform) . ' · ' . ($r->format ?? '')),
-                'division' => $r->division ?: ($r->source === 'planning_internal' ? 'Social Media (Internal)' : ($r->creator?->division ?: '-')),
-                'requester' => $r->creator?->name,
-                'assignee' => $r->assignee?->name,
-                'assigned_to' => $r->assigned_to,
-                'created_at' => $r->created_at?->toIso8601String(),
-                'deadline_at' => $r->deadline_at?->format('Y-m-d'),
-                'description' => $r->title,
-                'status' => self::CONTENT_STATUS_MAP[$r->status] ?? 'pending',
-                'raw_status' => $r->status,
-                'result_link' => $r->result_link ?: $r->result_file_path,
-                'priority' => $r->priority,
-            ]));
-        }
-
         if ($source === 'all' || $source === 'purchase_request') {
             $q = PurchaseDesignRequest::with(['creator:id,name,division', 'assignee:id,name']);
             if ($status !== 'all') $q->where('status', $status);

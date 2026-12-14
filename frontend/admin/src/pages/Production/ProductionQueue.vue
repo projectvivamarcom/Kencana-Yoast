@@ -351,7 +351,6 @@ onMounted(() => {
             <option value="all">Semua Sumber</option>
             <option value="hr_request">HR Request</option>
             <option value="purchase_request">Purchase Request</option>
-            <option value="content_request">Request Konten</option>
           </select>
           <select v-model="filters.status" @change="fetchQueue(1)" class="px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 font-semibold">
             <option value="all">Semua Status</option>
