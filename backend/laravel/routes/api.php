@@ -982,6 +982,42 @@ Route::prefix('v1')->group(function () {
     });
 
     // ================================================================
+    // HR REQUEST (Design Loker / Design ID Card) & ANTREAN PRODUKSI
+    // Permission dicek di controller (hr_request.* / production.manage)
+    // ================================================================
+    Route::middleware('auth:sanctum')->prefix('admin/hr-requests')->group(function () {
+        $c = \App\Http\Controllers\Api\HrRequestController::class;
+        Route::get('/options/branches', [$c, 'branchOptions']);
+
+        Route::get('/emails', [$c, 'listEmails']);
+        Route::post('/emails', [$c, 'storeEmail']);
+        Route::put('/emails/{id}', [$c, 'updateEmail']);
+        Route::delete('/emails/{id}', [$c, 'deleteEmail']);
+
+        Route::get('/phones', [$c, 'listPhones']);
+        Route::post('/phones', [$c, 'storePhone']);
+        Route::put('/phones/{id}', [$c, 'updatePhone']);
+        Route::delete('/phones/{id}', [$c, 'deletePhone']);
+
+        Route::get('/templates', [$c, 'listTemplates']);
+        Route::post('/templates', [$c, 'storeTemplate']);
+        Route::put('/templates/{id}', [$c, 'updateTemplate']);
+        Route::delete('/templates/{id}', [$c, 'deleteTemplate']);
+
+        Route::get('/', [$c, 'index']);
+        Route::post('/', [$c, 'store']);
+        Route::get('/{id}', [$c, 'show'])->whereNumber('id');
+        Route::put('/{id}', [$c, 'update'])->whereNumber('id');
+        Route::delete('/{id}', [$c, 'destroy'])->whereNumber('id');
+        Route::post('/{id}/take', [$c, 'take'])->whereNumber('id');
+        Route::post('/{id}/status', [$c, 'updateStatus'])->whereNumber('id');
+        Route::post('/{id}/notes', [$c, 'addNote'])->whereNumber('id');
+        Route::post('/{id}/result', [$c, 'saveResult'])->whereNumber('id');
+    });
+
+    Route::middleware('auth:sanctum')->get('/admin/production/queue', [\App\Http\Controllers\Api\ProductionQueueController::class, 'index']);
+
+    // ================================================================
     // BUDGET MARKETING MANAGEMENT ROUTES
     // ================================================================
     // 1. Dashboard Monitoring (Public Executive Aggregate & Admin View)

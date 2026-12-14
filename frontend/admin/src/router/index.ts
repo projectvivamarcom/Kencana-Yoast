@@ -50,6 +50,8 @@ import SocmedEndorsements from '../pages/Socmed/SocmedEndorsements.vue'
 import SocmedKols from '../pages/Socmed/SocmedKols.vue'
 import SocmedReports from '../pages/Socmed/SocmedReports.vue'
 import SocmedMaster from '../pages/Socmed/SocmedMaster.vue'
+import HrRequests from '../pages/HR/HrRequests.vue'
+import ProductionQueue from '../pages/Production/ProductionQueue.vue'
 import BudgetDashboard from '../pages/Budget/BudgetDashboard.vue'
 import BudgetMaster from '../pages/Budget/BudgetMaster.vue'
 import BudgetTaxRules from '../pages/Budget/BudgetTaxRules.vue'
@@ -455,6 +457,18 @@ const routes = [
     meta: { requiresAuth: true, title: 'Master Data Sosial Media ‹ Kencana Admin' }
   },
   {
+    path: '/hr/requests',
+    name: 'HrRequests',
+    component: HrRequests,
+    meta: { requiresAuth: true, permission: 'hr_request.view', title: 'HR Request Desain ‹ Kencana Admin' }
+  },
+  {
+    path: '/production/queue',
+    name: 'ProductionQueue',
+    component: ProductionQueue,
+    meta: { requiresAuth: true, permission: 'production.manage', title: 'Antrean Tim Produksi ‹ Kencana Admin' }
+  },
+  {
     path: '/budget',
     redirect: '/budget/dashboard'
   },
@@ -695,7 +709,8 @@ router.beforeEach(async (to, from, next) => {
   if (authStore.isAuthenticated && (authStore.isProductionTeam || authStore.isContentRequester) && !to.meta.guestOnly) {
     const canAccessCalendar = to.path === '/socmed/calendar' && authStore.hasPermission('socmed.calendar')
     const canAccessIdeas = to.path === '/socmed/ideas' && (authStore.hasPermission('socmed.calendar') || authStore.hasPermission('socmed.manage'))
-    if (to.path !== '/socmed/requests' && !canAccessCalendar && !canAccessIdeas) {
+    const canAccessProdQueue = to.path === '/production/queue' && authStore.isProductionTeam
+    if (to.path !== '/socmed/requests' && !canAccessCalendar && !canAccessIdeas && !canAccessProdQueue) {
       return next('/socmed/requests')
     }
   }

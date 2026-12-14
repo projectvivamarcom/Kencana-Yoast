@@ -331,6 +331,12 @@ const productsOpen = ref(true)
               <span v-if="!collapsed">Request Produksi</span>
             </router-link>
           </li>
+          <li v-if="authStore.hasPermission('production.manage') || authStore.isProductionTeam || authStore.isSuperAdmin || authStore.isAdmin">
+            <router-link to="/production/queue" @click="emit('close')" :class="navCls(route.path === '/production/queue')" :title="collapsed ? 'Antrean Produksi' : ''" class="group">
+              <ListChecks :class="iconCls(route.path === '/production/queue')" />
+              <span v-if="!collapsed">Antrean Produksi</span>
+            </router-link>
+          </li>
 
           <li v-if="authStore.hasPermission('socmed.calendar') || authStore.isSuperAdmin || authStore.isAdmin || authStore.isSocialMediaAnalyst">
             <router-link to="/socmed/calendar" @click="emit('close')" :class="navCls(route.path === '/socmed/calendar')" :title="collapsed ? 'Kalender Konten' : ''" class="group">
@@ -850,6 +856,12 @@ const productsOpen = ref(true)
               <router-link to="/careers" @click="emit('close')" :class="navCls(route.path === '/careers')" :title="collapsed ? 'Karir & Rekrutmen' : ''" class="group">
                 <Briefcase :class="iconCls(route.path === '/careers')" />
                 <span v-if="!collapsed">Karir</span>
+              </router-link>
+            </li>
+            <li v-if="authStore.hasPermission('hr_request.view') || authStore.isHR || authStore.isSuperAdmin || authStore.isAdmin">
+              <router-link to="/hr/requests" @click="emit('close')" :class="navCls(route.path === '/hr/requests')" :title="collapsed ? 'HR Request Desain' : ''" class="group">
+                <FileText :class="iconCls(route.path === '/hr/requests')" />
+                <span v-if="!collapsed">HR Request Desain</span>
               </router-link>
             </li>
 

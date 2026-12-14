@@ -376,5 +376,8 @@ class RolePermissionSeeder extends Seeder
         if ($surabayaBranch && empty($picSurabaya->branch_id)) {
             $picSurabaya->update(['branch_id' => $surabayaBranch->id]);
         }
+
+        // HR Request & Antrean Produksi permissions
+        \App\Support\HrRequestPermissions::sync();
     }
 }
