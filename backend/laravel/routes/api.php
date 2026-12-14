@@ -875,9 +875,9 @@ Route::prefix('v1')->group(function () {
         Route::get('/export', [\App\Http\Controllers\Api\EventController::class, 'export']);
         Route::get('/', [\App\Http\Controllers\Api\EventController::class, 'index']);
         Route::post('/', [\App\Http\Controllers\Api\EventController::class, 'store']);
-        Route::get('/{id}', [\App\Http\Controllers\Api\EventController::class, 'show']);
-        Route::post('/{id}', [\App\Http\Controllers\Api\EventController::class, 'update']);
-        Route::delete('/{id}', [\App\Http\Controllers\Api\EventController::class, 'destroy']);
+        Route::get('/{id}', [\App\Http\Controllers\Api\EventController::class, 'show'])->whereNumber('id');
+        Route::post('/{id}', [\App\Http\Controllers\Api\EventController::class, 'update'])->whereNumber('id');
+        Route::delete('/{id}', [\App\Http\Controllers\Api\EventController::class, 'destroy'])->whereNumber('id');
 
         // Stage 2: Post-event Report
         Route::post('/{id}/report', [\App\Http\Controllers\Api\EventReportController::class, 'storeOrUpdate']);
@@ -968,6 +968,7 @@ Route::prefix('v1')->group(function () {
         // Content Posts & 7-Day Tracking
         Route::get('/posts', [\App\Http\Controllers\Api\ContentPostController::class, 'index']);
         Route::post('/posts/{requestId}/mark-as-posted', [\App\Http\Controllers\Api\ContentPostController::class, 'markAsPosted']);
+        Route::put('/posts/{id}', [\App\Http\Controllers\Api\ContentPostController::class, 'updatePost']);
         Route::get('/posts/{id}/insight', [\App\Http\Controllers\Api\ContentPostController::class, 'getInsight']);
         Route::post('/posts/{id}/snapshot', [\App\Http\Controllers\Api\ContentPostController::class, 'triggerSnapshot']);
 
@@ -1053,6 +1054,54 @@ Route::prefix('v1')->group(function () {
     });
 
     // ================================================================
+    // HR REQUEST (Design Loker / Design ID Card) & ANTREAN PRODUKSI
+    // Permission dicek di controller (hr_request.* / production.manage)
+    // ================================================================
+    Route::middleware('auth:sanctum')->prefix('admin/hr-requests')->group(function () {
+        $c = \App\Http\Controllers\Api\HrRequestController::class;
+        Route::get('/options/branches', [$c, 'branchOptions']);
+
+        Route::get('/emails', [$c, 'listEmails']);
+        Route::post('/emails', [$c, 'storeEmail']);
+        Route::put('/emails/{id}', [$c, 'updateEmail']);
+        Route::delete('/emails/{id}', [$c, 'deleteEmail']);
+
+        Route::get('/phones', [$c, 'listPhones']);
+        Route::post('/phones', [$c, 'storePhone']);
+        Route::put('/phones/{id}', [$c, 'updatePhone']);
+        Route::delete('/phones/{id}', [$c, 'deletePhone']);
+
+        Route::get('/templates', [$c, 'listTemplates']);
+        Route::post('/templates', [$c, 'storeTemplate']);
+        Route::put('/templates/{id}', [$c, 'updateTemplate']);
+        Route::delete('/templates/{id}', [$c, 'deleteTemplate']);
+
+        Route::get('/', [$c, 'index']);
+        Route::post('/', [$c, 'store']);
+        Route::get('/{id}', [$c, 'show'])->whereNumber('id');
+        Route::put('/{id}', [$c, 'update'])->whereNumber('id');
+        Route::delete('/{id}', [$c, 'destroy'])->whereNumber('id');
+        Route::post('/{id}/take', [$c, 'take'])->whereNumber('id');
+        Route::post('/{id}/status', [$c, 'updateStatus'])->whereNumber('id');
+        Route::post('/{id}/notes', [$c, 'addNote'])->whereNumber('id');
+        Route::post('/{id}/result', [$c, 'saveResult'])->whereNumber('id');
+    });
+
+    Route::middleware('auth:sanctum')->get('/admin/production/queue', [\App\Http\Controllers\Api\ProductionQueueController::class, 'index']);
+
+    Route::middleware('auth:sanctum')->prefix('admin/purchase-requests')->group(function () {
+        $p = \App\Http\Controllers\Api\PurchaseRequestController::class;
+        Route::get('/', [$p, 'index']);
+        Route::post('/', [$p, 'store']);
+        Route::get('/{id}', [$p, 'show'])->whereNumber('id');
+        Route::put('/{id}', [$p, 'update'])->whereNumber('id');
+        Route::delete('/{id}', [$p, 'destroy'])->whereNumber('id');
+        Route::post('/{id}/take', [$p, 'take'])->whereNumber('id');
+        Route::post('/{id}/status', [$p, 'updateStatus'])->whereNumber('id');
+        Route::post('/{id}/notes', [$p, 'addNote'])->whereNumber('id');
+    });
+
+    // ================================================================
     // BUDGET MARKETING MANAGEMENT ROUTES
     // ================================================================
     // 1. Dashboard Monitoring (Public Executive Aggregate & Admin View)
@@ -1103,6 +1152,7 @@ Route::prefix('v1')->group(function () {
         Route::get('/invoices/outstanding', [\App\Http\Controllers\Api\BudgetMarketingController::class, 'listOutstandingInvoices']);
         Route::get('/invoices', [\App\Http\Controllers\Api\BudgetMarketingController::class, 'listInvoices']);
         Route::post('/invoices', [\App\Http\Controllers\Api\BudgetMarketingController::class, 'storeInvoice']);
+        Route::post('/invoices/import', [\App\Http\Controllers\Api\BudgetMarketingController::class, 'importInvoices']);
         Route::get('/invoices/{id}', [\App\Http\Controllers\Api\BudgetMarketingController::class, 'showInvoice']);
         Route::put('/invoices/{id}', [\App\Http\Controllers\Api\BudgetMarketingController::class, 'updateInvoice']);
         Route::delete('/invoices/{id}', [\App\Http\Controllers\Api\BudgetMarketingController::class, 'deleteInvoice']);

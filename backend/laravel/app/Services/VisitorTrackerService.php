@@ -145,7 +145,7 @@ class VisitorTrackerService
     /**
      * Detect traffic acquisition channel from referrer.
      */
-    protected function detectChannel(?string $referrer): string
+    public function detectChannel(?string $referrer): string
     {
         if (empty($referrer)) {
             return 'Direct';

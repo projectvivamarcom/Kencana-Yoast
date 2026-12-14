@@ -47,6 +47,7 @@ const errorMessage = ref('')
 
 const invoices = ref<BudgetInvoice[]>([])
 const annualBudgets = ref<BudgetAnnualBudget[]>([])
+const programs = ref<any[]>([])
 const taxRules = ref<BudgetTaxRule[]>([])
 const approvedRequests = ref<BudgetRequest[]>([])
 
@@ -57,11 +58,13 @@ const invoiceFile = ref<File | null>(null)
 
 const form = ref({
   budget_id: 0,
+  program_id: 0,
   request_id: null as number | null,
   tax_rule_id: null as number | null,
   vendor_name: '',
   invoice_number: '',
   invoice_date: new Date().toISOString().substring(0, 10),
+  activity_end_date: '',
   due_date: new Date(Date.now() + 14 * 24 * 60 * 60 * 1000).toISOString().substring(0, 10),
   initial_amount: 0,
   faktur_number: '',
@@ -144,19 +147,19 @@ async function loadData() {
   loading.value = true
   errorMessage.value = ''
   try {
-    const [invRes, budRes, taxRes, reqRes] = await Promise.all([
+    const [invRes, budRes, progRes, taxRes] = await Promise.all([
       budgetApi.getInvoices({
         year: selectedYear.value,
         status: selectedStatus.value || undefined
       }),
       budgetApi.getAnnualBudgets({ year: selectedYear.value }),
-      budgetApi.getTaxRules({ status: 'Aktif' }),
-      budgetApi.getRequests({ year: selectedYear.value, status: 'Disetujui' })
+      budgetApi.getPrograms({ status: 'Aktif' }),
+      budgetApi.getTaxRules({ status: 'Aktif' })
     ])
     invoices.value = invRes
     annualBudgets.value = budRes
+    programs.value = progRes
     taxRules.value = taxRes
-    approvedRequests.value = reqRes
   } catch (err: any) {
     errorMessage.value = err?.response?.data?.message || 'Gagal memuat data invoice'
   } finally {
@@ -238,11 +241,13 @@ function openModal(inv?: BudgetInvoice) {
     editingInvoice.value = inv
     form.value = {
       budget_id: inv.budget_id,
+      program_id: inv.budget?.program_id || 0,
       request_id: inv.request_id,
       tax_rule_id: inv.tax_rule_id,
       vendor_name: inv.vendor_name,
       invoice_number: inv.invoice_number || '',
       invoice_date: inv.invoice_date,
+      activity_end_date: inv.activity_end_date || '',
       due_date: inv.due_date,
       initial_amount: inv.initial_amount,
       faktur_number: inv.faktur_number || '',
@@ -260,14 +265,17 @@ function openModal(inv?: BudgetInvoice) {
   } else {
     editingInvoice.value = null
     const firstBud = annualBudgets.value[0]?.id || 0
+    const firstProg = programs.value[0]?.id || 0
     const firstTax = taxRules.value[0]?.id || null
     form.value = {
       budget_id: firstBud,
+      program_id: firstProg,
       request_id: null,
       tax_rule_id: firstTax,
       vendor_name: '',
       invoice_number: '',
       invoice_date: new Date().toISOString().substring(0, 10),
+      activity_end_date: '',
       due_date: new Date(Date.now() + 14 * 24 * 60 * 60 * 1000).toISOString().substring(0, 10),
       initial_amount: 0,
       faktur_number: '',
@@ -287,7 +295,7 @@ function openModal(inv?: BudgetInvoice) {
 }
 
 async function saveInvoice() {
-  if (!form.value.budget_id) {
+  if (!form.value.program_id && !form.value.budget_id) {
     errorMessage.value = 'Program Budget wajib dipilih'
     return
   }
@@ -304,12 +312,21 @@ async function saveInvoice() {
   errorMessage.value = ''
   try {
     const formData = new FormData()
-    formData.append('budget_id', String(form.value.budget_id))
+    const matchedBudget = annualBudgets.value.find(b => b.program_id === form.value.program_id)
+    if (matchedBudget) {
+      formData.append('budget_id', String(matchedBudget.id))
+    } else if (form.value.program_id) {
+      formData.append('program_id', String(form.value.program_id))
+      formData.append('year', String(selectedYear.value))
+    } else {
+      formData.append('budget_id', String(form.value.budget_id))
+    }
     if (form.value.request_id) formData.append('request_id', String(form.value.request_id))
     if (form.value.tax_rule_id) formData.append('tax_rule_id', String(form.value.tax_rule_id))
     formData.append('vendor_name', form.value.vendor_name)
     if (form.value.invoice_number.trim()) formData.append('invoice_number', form.value.invoice_number.trim())
     formData.append('invoice_date', form.value.invoice_date)
+    if (form.value.activity_end_date) formData.append('activity_end_date', form.value.activity_end_date)
     formData.append('due_date', form.value.due_date)
     formData.append('initial_amount', String(form.value.initial_amount))
     if (form.value.faktur_number) formData.append('faktur_number', form.value.faktur_number)
@@ -595,6 +612,121 @@ const invoiceKpiStats = computed(() => {
   const totalOutstanding = invoices.value.reduce((sum, inv) => sum + (Number(inv.remaining_due ?? (inv.bill_amount - inv.paid_amount)) || 0), 0)
   return { total, totalDpp, paidCount, unpaidCount, totalOutstanding }
 })
+// Import Excel state
+const showImportModal = ref(false)
+const importRows = ref<any[]>([])
+const importLoading = ref(false)
+const importError = ref('')
+
+function openImportModal() {
+  importRows.value = []
+  importError.value = ''
+  showImportModal.value = true
+}
+
+async function downloadImportTemplate() {
+  const wb = new ExcelJS.Workbook()
+  const ws = wb.addWorksheet('Template Import Invoice')
+  ws.addRow([
+    'Program',
+    'Vendor',
+    'No Invoice',
+    'Tgl Mulai (YYYY-MM-DD)',
+    'Tgl Selesai (YYYY-MM-DD)',
+    'Jatuh Tempo (YYYY-MM-DD)',
+    'Nominal',
+    'Nama Kegiatan',
+    'Cabang',
+    'Lokasi',
+    'Status (Unpaid/Paid)'
+  ])
+  ws.addRow([
+    programs.value[0]?.name || 'Nama Program di Master Data',
+    'PT Contoh Vendor',
+    'INV-2024-001',
+    '2024-03-10',
+    '2024-03-12',
+    '2024-03-24',
+    15000000,
+    'Pameran Produk',
+    'Pusat',
+    'Jakarta',
+    'Paid'
+  ])
+  const buf = await wb.xlsx.writeBuffer()
+  const blob = new Blob([buf], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' })
+  const url = URL.createObjectURL(blob)
+  const a = document.createElement('a')
+  a.href = url
+  a.download = 'template_import_invoice_budget.xlsx'
+  a.click()
+  URL.revokeObjectURL(url)
+}
+
+async function handleImportFile(e: Event) {
+  const file = (e.target as HTMLInputElement).files?.[0]
+  if (!file) return
+  importError.value = ''
+  importRows.value = []
+  try {
+    const buf = await file.arrayBuffer()
+    const wb = new ExcelJS.Workbook()
+    await wb.xlsx.load(buf)
+    const ws = wb.worksheets[0]
+    if (!ws) {
+      importError.value = 'Sheet Excel tidak ditemukan.'
+      return
+    }
+    const parsed: any[] = []
+    ws.eachRow((row, rowNumber) => {
+      if (rowNumber === 1) return
+      const prog = String(row.getCell(1).value || '').trim()
+      const vendor = String(row.getCell(2).value || '').trim()
+      if (!prog || !vendor) return
+      const formatExcelDate = (val: any) => {
+        if (!val) return ''
+        if (val instanceof Date) return val.toISOString().substring(0, 10)
+        return String(val).trim().substring(0, 10)
+      }
+      parsed.push({
+        program_name: prog,
+        vendor_name: vendor,
+        invoice_number: String(row.getCell(3).value || '').trim() || undefined,
+        invoice_date: formatExcelDate(row.getCell(4).value) || new Date().toISOString().substring(0, 10),
+        activity_end_date: formatExcelDate(row.getCell(5).value) || undefined,
+        due_date: formatExcelDate(row.getCell(6).value) || undefined,
+        initial_amount: Number(row.getCell(7).value) || 0,
+        activity_name: String(row.getCell(8).value || '').trim() || undefined,
+        branch: String(row.getCell(9).value || '').trim() || undefined,
+        execution_location: String(row.getCell(10).value || '').trim() || undefined,
+        status: String(row.getCell(11).value || '').trim() === 'Paid' ? 'Paid' : 'Unpaid'
+      })
+    })
+    if (!parsed.length) {
+      importError.value = 'Tidak ada baris data valid yang ditemukan di file Excel.'
+      return
+    }
+    importRows.value = parsed
+  } catch (err: any) {
+    importError.value = err?.message || 'Gagal membaca file Excel.'
+  }
+}
+
+async function submitImport() {
+  if (!importRows.value.length) return
+  importLoading.value = true
+  importError.value = ''
+  try {
+    const res = await budgetApi.importInvoices(importRows.value)
+    successMessage.value = res.message || 'Import berhasil'
+    showImportModal.value = false
+    await loadData()
+  } catch (err: any) {
+    importError.value = err?.response?.data?.message || 'Gagal mengimpor data invoice'
+  } finally {
+    importLoading.value = false
+  }
+}
 </script>
 
 <template>
@@ -607,13 +739,22 @@ const invoiceKpiStats = computed(() => {
       totalLabel="Invoice"
     >
       <template #actions>
-        <button
-          @click="openModal()"
-          class="inline-flex items-center space-x-1.5 px-3.5 py-1.5 rounded-lg bg-red-600 hover:bg-red-700 text-white text-xs font-semibold shadow-xs transition-colors cursor-pointer"
-        >
-          <Plus class="w-4 h-4" />
-          <span>Tambah</span>
-        </button>
+        <div class="flex items-center gap-2">
+          <button
+            @click="openImportModal()"
+            class="inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-semibold shadow-xs transition-colors cursor-pointer"
+          >
+            <FileSpreadsheet class="w-4 h-4 text-emerald-600" />
+            <span>Import Excel</span>
+          </button>
+          <button
+            @click="openModal()"
+            class="inline-flex items-center space-x-1.5 px-3.5 py-1.5 rounded-lg bg-red-600 hover:bg-red-700 text-white text-xs font-semibold shadow-xs transition-colors cursor-pointer"
+          >
+            <Plus class="w-4 h-4" />
+            <span>Tambah</span>
+          </button>
+        </div>
       </template>
 
       <template #right>
@@ -651,7 +792,7 @@ const invoiceKpiStats = computed(() => {
     </div>
 
     <!-- 4 KPI Metric Cards Grid -->
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
       <div class="p-5 bg-white dark:bg-slate-900 rounded-lg border border-slate-200/90 dark:border-slate-800 shadow-xs flex items-center space-x-4">
         <div class="w-12 h-12 rounded-lg bg-red-50 dark:bg-red-950/40 text-red-600 dark:text-red-400 flex items-center justify-center shrink-0">
           <Receipt class="w-6 h-6" />
@@ -896,32 +1037,16 @@ const invoiceKpiStats = computed(() => {
 
         <form @submit.prevent="saveInvoice" class="space-y-4">
           <!-- Optional link to approved request -->
-          <div v-if="!editingInvoice">
-            <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
-              Referensi Pengajuan (Opsional)
-            </label>
-            <select
-              v-model="form.request_id"
-              @change="onRequestSelect"
-              class="w-full px-3 py-2 text-sm rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-2 focus:ring-red-500"
-            >
-              <option :value="null">Tanpa Referensi</option>
-              <option v-for="req in approvedRequests" :key="req.id" :value="req.id">
-                [{{ req.request_id }}] {{ req.activity_name }} - {{ req.vendor_plan || 'Vendor' }} ({{ formatCurrency(req.approved_amount) }})
-              </option>
-            </select>
-          </div>
-
           <div>
             <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Program *</label>
             <select
-              v-model.number="form.budget_id"
+              v-model.number="form.program_id"
               required
               class="w-full px-3 py-2 text-sm rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-2 focus:ring-red-500"
             >
               <option value="0" disabled>Pilih Program</option>
-              <option v-for="b in annualBudgets" :key="b.id" :value="b.id">
-                [{{ b.budget_id }}] {{ b.program?.name }}
+              <option v-for="p in programs" :key="p.id" :value="p.id">
+                [{{ p.program_id }}] {{ p.name }}
               </option>
             </select>
           </div>
@@ -948,13 +1073,21 @@ const invoiceKpiStats = computed(() => {
             </div>
           </div>
 
-          <div class="grid grid-cols-2 gap-3">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <div>
-              <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Tanggal Invoice *</label>
+              <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Tgl Pelaksanaan (Awal) *</label>
               <input
                 v-model="form.invoice_date"
                 type="date"
                 required
+                class="w-full px-3 py-2 text-sm rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-2 focus:ring-red-500"
+              />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Tgl Pelaksanaan (Akhir)</label>
+              <input
+                v-model="form.activity_end_date"
+                type="date"
                 class="w-full px-3 py-2 text-sm rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-2 focus:ring-red-500"
               />
             </div>
@@ -1144,7 +1277,7 @@ const invoiceKpiStats = computed(() => {
                 {{ getStatusBadge(detailInvoice.status).text }}
               </span>
             </div>
-            <div><span class="text-slate-500 dark:text-slate-400">Tgl Invoice:</span> <strong class="text-slate-900 dark:text-white">{{ formatDate(detailInvoice.invoice_date) }}</strong></div>
+            <div><span class="text-slate-500 dark:text-slate-400">Tgl Pelaksanaan:</span> <strong class="text-slate-900 dark:text-white">{{ formatDate(detailInvoice.invoice_date) }}<template v-if="detailInvoice.activity_end_date"> s/d {{ formatDate(detailInvoice.activity_end_date) }}</template></strong></div>
             <div><span class="text-slate-500 dark:text-slate-400">Jatuh Tempo:</span> <strong :class="isOverdue(detailInvoice.due_date, detailInvoice.status) ? 'text-rose-600 font-semibold' : 'text-slate-900 dark:text-white'">{{ formatDate(detailInvoice.due_date) }}</strong></div>
           </div>
 
@@ -1229,6 +1362,83 @@ const invoiceKpiStats = computed(() => {
             class="px-3.5 py-1.5 text-xs font-medium rounded-lg bg-rose-600 hover:bg-rose-700 text-white transition-colors disabled:opacity-50 shadow-2xs cursor-pointer"
           >
             {{ actionLoading ? 'Menghapus...' : 'Ya, Hapus' }}
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Import Excel Modal -->
+    <div v-if="showImportModal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
+      <div class="bg-white dark:bg-slate-900 rounded-xl shadow-xl border border-slate-200 dark:border-slate-800 w-full max-w-2xl p-5 space-y-4">
+        <div class="flex items-center justify-between">
+          <h3 class="text-sm font-semibold text-slate-900 dark:text-white">Import Data Invoice dari Excel (Tahun Sebelumnya / Massal)</h3>
+          <button @click="showImportModal = false" class="text-slate-400 hover:text-slate-600">
+            <X class="w-4 h-4" />
+          </button>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2 p-3 rounded-lg bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+          <span class="text-xs text-slate-600 dark:text-slate-300">Gunakan template Excel agar format kolom sesuai.</span>
+          <button
+            type="button"
+            @click="downloadImportTemplate"
+            class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white cursor-pointer"
+          >
+            <FileSpreadsheet class="w-3.5 h-3.5" />
+            Download Template
+          </button>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Pilih File Excel (.xlsx)</label>
+          <input
+            type="file"
+            accept=".xlsx,.xls"
+            @change="handleImportFile"
+            class="w-full text-xs text-slate-600 dark:text-slate-300 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-red-50 file:text-red-700 hover:file:bg-red-100"
+          />
+        </div>
+
+        <div v-if="importError" class="p-2.5 rounded-lg bg-rose-50 dark:bg-rose-900/20 text-rose-600 dark:text-rose-400 text-xs">
+          {{ importError }}
+        </div>
+
+        <div v-if="importRows.length" class="max-h-56 overflow-auto border border-slate-200 dark:border-slate-700 rounded-lg">
+          <table class="w-full text-xs text-left">
+            <thead class="bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
+              <tr>
+                <th class="px-2.5 py-1.5">Program</th>
+                <th class="px-2.5 py-1.5">Vendor</th>
+                <th class="px-2.5 py-1.5">Tgl Pelaksanaan</th>
+                <th class="px-2.5 py-1.5 text-right">Nominal</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+              <tr v-for="(r, i) in importRows" :key="i">
+                <td class="px-2.5 py-1.5">{{ r.program_name }}</td>
+                <td class="px-2.5 py-1.5">{{ r.vendor_name }}</td>
+                <td class="px-2.5 py-1.5">{{ r.invoice_date }}<span v-if="r.activity_end_date"> s/d {{ r.activity_end_date }}</span></td>
+                <td class="px-2.5 py-1.5 text-right">{{ formatCurrency(r.initial_amount) }}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="flex items-center justify-end gap-2 pt-2">
+          <button
+            type="button"
+            @click="showImportModal = false"
+            class="px-3.5 py-1.5 text-xs font-medium rounded-lg border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300"
+          >
+            Batal
+          </button>
+          <button
+            type="button"
+            @click="submitImport"
+            :disabled="!importRows.length || importLoading"
+            class="px-3.5 py-1.5 text-xs font-medium rounded-lg bg-red-600 hover:bg-red-700 text-white disabled:opacity-50"
+          >
+            {{ importLoading ? 'Mengimpor...' : `Import ${importRows.length} Baris` }}
           </button>
         </div>
       </div>

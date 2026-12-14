@@ -281,7 +281,7 @@ const secondaryItems = computed<KpiItem[]>(() => {
 <template>
   <div class="space-y-3">
     <!-- 4 Primary KPI Cards -->
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
       <Card
         v-for="item in primaryCards"
         :key="item.key"

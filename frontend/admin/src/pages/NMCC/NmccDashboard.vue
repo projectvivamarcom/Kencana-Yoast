@@ -272,7 +272,7 @@ onMounted(async () => {
     </Card>
 
     <!-- LOADING STATE -->
-    <div v-if="loading" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+    <div v-if="loading" class="grid grid-cols-2 lg:grid-cols-4 gap-4">
       <Skeleton v-for="i in 4" :key="i" height="7rem" />
     </div>
 
@@ -309,7 +309,7 @@ onMounted(async () => {
       </Card>
 
       <!-- 4 EXECUTIVE KEY PERFORMANCE INDICATORS (P0) -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
         <!-- 1. Active Media (P0) -->
         <Card class="h-full">
           <template #content>

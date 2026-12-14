@@ -277,7 +277,7 @@ onUnmounted(() => {
   <div class="space-y-5 pb-10">
     <!-- Top Page Header -->
     <PageHeader
-      title="Overview Sosial Media"
+      title="Overview Digital Marketing"
       subtitle="Perencanaan konten, pelacakan performa tayang, dan target kuota marketing"
       :totalCount="stats.overview.total_requests"
       totalLabel="Request"
@@ -371,10 +371,10 @@ onUnmounted(() => {
     </Card>
 
     <!-- 4 KPI Metric Cards -->
-    <div v-if="loading && !stats.overview.total_requests" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+    <div v-if="loading && !stats.overview.total_requests" class="grid grid-cols-2 lg:grid-cols-4 gap-4">
       <Skeleton v-for="i in 4" :key="i" height="7rem" />
     </div>
-    <div v-else class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+    <div v-else class="grid grid-cols-2 lg:grid-cols-4 gap-4">
       <Card class="h-full">
         <template #content>
           <div class="flex flex-col justify-between h-full gap-3">

@@ -43,6 +43,7 @@ export const useAuthStore = defineStore('auth', () => {
   const isAdmin = computed<boolean>(() => role.value === 'admin')
   const isContentWriter = computed<boolean>(() => role.value === 'content_writer')
   const isHR = computed<boolean>(() => role.value === 'hr')
+  const isPurchase = computed<boolean>(() => role.value === 'purchase')
   const isTelemarketing = computed<boolean>(() => role.value === 'telemarketing')
   const isEventPic = computed<boolean>(() => role.value === 'event_pic')
   const isEventStaff = computed<boolean>(() => role.value === 'event_marketing')
@@ -219,6 +220,7 @@ export const useAuthStore = defineStore('auth', () => {
     isAdmin,
     isContentWriter,
     isHR,
+    isPurchase,
     isTelemarketing,
     isEventPic,
     isEventStaff,

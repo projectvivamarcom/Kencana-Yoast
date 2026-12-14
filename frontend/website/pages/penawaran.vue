@@ -359,54 +359,54 @@ const resetForm = () => {
 
     <!-- Promo Left + Floating Form Right (Side-by-side & Overlapping Hero on Mobile, Tablet & Desktop) -->
     <section class="relative z-20 max-w-[980px] w-full mx-auto px-2.5 sm:px-6 pb-8 sm:pb-16 lg:pb-20">
-      <div class="grid grid-cols-12 gap-2 sm:gap-6 md:gap-8 lg:gap-10 items-start">
+      <div class="grid grid-cols-12 gap-4 sm:gap-6 md:gap-8 lg:gap-10 items-start">
         <!-- Left Column: Red Spesial Card, Consultation Card, SNI Badges -->
-        <div class="col-span-5 pt-3 sm:pt-6 md:pt-8 space-y-2 sm:space-y-4 flex flex-col items-center text-center">
-          <!-- Promo Boxes Group (Tight vertical spacing & matching Figma proportions) -->
-          <div class="w-full max-w-[340px] space-y-1.5 sm:space-y-2.5">
-            <!-- Red Promo Card: Figma 534x311 ratio, radius 35 scaled, #E52D27, Figtree 40/50 & 120 Bold -->
+        <div class="col-span-12 sm:col-span-5 -mt-6 sm:-mt-10 md:-mt-20 lg:-mt-32 xl:-mt-40 space-y-2 sm:space-y-4 flex flex-col items-center text-center">
+          <!-- Promo Boxes Group (Compact on mobile, Figma proportions on sm+) -->
+          <div class="w-full max-w-[340px] space-y-2 sm:space-y-2.5">
+            <!-- Red Promo Card -->
             <div
-              class="w-full aspect-[534/311] rounded-[10px] sm:rounded-[22px] bg-[#E52D27] text-white px-2 py-2 sm:px-5 sm:py-5 shadow-[0_4px_12px_rgba(0,0,0,0.14)] sm:shadow-[0_6px_18px_rgba(0,0,0,0.14)] flex items-center justify-center"
+              class="w-full sm:aspect-[534/311] rounded-[14px] sm:rounded-[22px] bg-[#E52D27] text-white px-5 py-3.5 sm:px-5 sm:py-5 shadow-[0_4px_12px_rgba(0,0,0,0.14)] sm:shadow-[0_6px_18px_rgba(0,0,0,0.14)] flex items-center justify-center"
             >
-              <h1 class="font-figtree text-left tracking-normal">
-                <span class="block text-[9.5px] min-[400px]:text-[11px] sm:text-[18px] md:text-[21px] lg:text-[25.5px] font-normal text-white leading-[1.25]">
-                  Isi formulir untuk<br />dapatkan penawaran
+              <h1 class="font-figtree text-center sm:text-left tracking-normal">
+                <span class="block text-sm sm:text-[18px] md:text-[21px] lg:text-[25.5px] font-normal text-white leading-[1.25]">
+                  Isi formulir untuk <br class="hidden sm:inline" />dapatkan penawaran
                 </span>
-                <span class="block mt-0.5 sm:mt-1.5 text-[28px] min-[400px]:text-[32px] sm:text-[54px] md:text-[62px] lg:text-[76px] font-bold text-white leading-[0.95]">
+                <span class="block mt-0.5 sm:mt-1.5 text-3xl sm:text-[54px] md:text-[62px] lg:text-[76px] font-bold text-white leading-[0.95]">
                   spesial
                 </span>
               </h1>
             </div>
 
-            <!-- White Consultation Card: Figma 534x177 ratio, radius 35 scaled, Figtree 40/50 #FF0000 -->
+            <!-- White Consultation Card -->
             <div
-              class="w-full aspect-[534/177] rounded-[10px] sm:rounded-[22px] bg-white border border-slate-100/80 px-2 py-1.5 sm:px-5 sm:py-4 shadow-[0_3px_10px_rgba(0,0,0,0.08)] sm:shadow-[0_4px_18px_rgba(0,0,0,0.08)] flex items-center justify-center"
+              class="w-full sm:aspect-[534/177] rounded-[14px] sm:rounded-[22px] bg-white border border-slate-100/80 px-4 py-2.5 sm:px-5 sm:py-4 shadow-[0_3px_10px_rgba(0,0,0,0.08)] sm:shadow-[0_4px_18px_rgba(0,0,0,0.08)] flex items-center justify-center"
             >
-              <p class="font-figtree text-left tracking-normal text-[9px] min-[400px]:text-[10px] sm:text-[17px] md:text-[21px] lg:text-[25.5px] font-normal text-[#FF0000] leading-[1.25]">
-                Gratis konsultasi dan<br />perhitungan konstruksi
+              <p class="font-figtree text-center sm:text-left tracking-normal text-xs sm:text-[17px] md:text-[21px] lg:text-[25.5px] font-medium sm:font-normal text-[#FF0000] leading-[1.3]">
+                Gratis konsultasi dan perhitungan konstruksi
               </p>
             </div>
           </div>
 
           <!-- SNI & Certifications Strip -->
-          <div class="w-full max-w-[340px] flex flex-col items-start gap-1 sm:gap-2 pt-0.5 sm:pt-1">
+          <div class="w-full max-w-[340px] flex flex-row sm:flex-col items-center sm:items-start justify-between sm:justify-start gap-2 pt-0.5 sm:pt-1">
             <img
               :src="imgSniGroup"
               alt="Sertifikasi Green Label, SNI, MAXI, KAN"
-              class="h-5 min-[400px]:h-6 sm:h-10 md:h-12 w-full object-contain object-left"
+              class="h-6 sm:h-10 md:h-12 w-auto sm:w-full object-contain object-left"
             />
             <button
               type="button"
               @click="showTermsModal = true"
-              class="text-[8px] sm:text-[11px] font-normal text-slate-700 hover:text-red-600 underline-offset-2 hover:underline"
+              class="text-[10px] sm:text-[11px] font-normal text-slate-700 hover:text-red-600 underline-offset-2 hover:underline shrink-0"
             >
               *S&amp;K Berlaku
             </button>
           </div>
         </div>
 
-        <!-- Right Column: Floating White Form Card overlapping hero on mobile, tablet & desktop -->
-        <div id="form-penawaran" class="col-span-7 -mt-10 sm:-mt-20 md:-mt-24 lg:-mt-28">
+        <!-- Right Column: Floating White Form Card overlapping hero on tablet & desktop, stacked below promo on mobile -->
+        <div id="form-penawaran" class="col-span-12 sm:col-span-7 mt-2 sm:-mt-20 md:-mt-36 lg:-mt-48 xl:-mt-56">
           <div
             class="max-w-md md:max-w-[490px] w-full mx-auto md:ml-auto bg-white rounded-xl sm:rounded-2xl shadow-[0_10px_30px_rgba(0,0,0,0.12)] sm:shadow-[0_14px_45px_rgba(0,0,0,0.12)] border border-slate-100/90 px-3.5 pt-4 pb-3.5 sm:p-6 md:p-8 lg:p-10"
           >

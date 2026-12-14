@@ -50,6 +50,9 @@ import SocmedEndorsements from '../pages/Socmed/SocmedEndorsements.vue'
 import SocmedKols from '../pages/Socmed/SocmedKols.vue'
 import SocmedReports from '../pages/Socmed/SocmedReports.vue'
 import SocmedMaster from '../pages/Socmed/SocmedMaster.vue'
+import HrRequests from '../pages/HR/HrRequests.vue'
+import PurchaseRequests from '../pages/Purchase/PurchaseRequests.vue'
+import ProductionQueue from '../pages/Production/ProductionQueue.vue'
 import BudgetDashboard from '../pages/Budget/BudgetDashboard.vue'
 import BudgetMaster from '../pages/Budget/BudgetMaster.vue'
 import BudgetTaxRules from '../pages/Budget/BudgetTaxRules.vue'
@@ -108,6 +111,7 @@ const routes = [
       if (authStore.isNmccMarketing || authStore.isNmccOnlyUser) return '/nmcc/dashboard'
       if (authStore.isBudgetAdmin || authStore.isBranding || authStore.isBudgetOnlyUser || (!authStore.hasPermission('dashboard.view') && authStore.hasAnyBudgetPermission)) return '/budget/dashboard'
       if (authStore.isProductionTeam || authStore.isContentRequester) return '/socmed/requests'
+      if (authStore.isPurchase) return '/purchase/requests'
       if (authStore.isSocialMediaAnalyst) return '/socmed/overview'
       if (authStore.isEventPic) return '/events'
       if (authStore.isEventStaff || authStore.isEventDireksi || authStore.isEventOnlyUser) return '/events-v2/dashboard'
@@ -130,49 +134,49 @@ const routes = [
     path: '/telemarketing',
     name: 'TelemarketingDashboard',
     component: TelemarketingDashboard,
-    meta: { requiresAuth: true, permission: 'dashboard.view', title: 'CRM & Sales Performance Telemarketing ‹ Kencana Admin' }
+    meta: { requiresAuth: true, permission: 'estimations.view', title: 'CRM & Sales Performance Telemarketing ‹ Kencana Admin' }
   },
   {
     path: '/telemarketing/penawaran-leads',
     name: 'TelemarketingPenawaranLeads',
     component: () => import('@/pages/Telemarketing/CrmPortal.vue'),
-    meta: { requiresAuth: true, permission: 'dashboard.view', title: 'Leads Telemarketing ‹ Kencana Admin', crmPath: '/leads' }
+    meta: { requiresAuth: true, permission: 'estimations.view', title: 'Leads Telemarketing ‹ Kencana Admin', crmPath: '/leads' }
   },
   {
     path: '/telemarketing/crm-antrean',
     name: 'CrmAntrean',
     component: () => import('@/pages/Telemarketing/CrmPortal.vue'),
-    meta: { requiresAuth: true, permission: 'dashboard.view', crmPath: '/', title: 'Antrean CRM Telemarketing ‹ Kencana Admin' }
+    meta: { requiresAuth: true, permission: 'estimations.view', crmPath: '/', title: 'Antrean CRM Telemarketing ‹ Kencana Admin' }
   },
   {
     path: '/telemarketing/crm-leads',
     name: 'CrmLeads',
     component: () => import('@/pages/Telemarketing/CrmPortal.vue'),
-    meta: { requiresAuth: true, permission: 'dashboard.view', crmPath: '/leads', title: 'Daftar Lead CRM ‹ Kencana Admin' }
+    meta: { requiresAuth: true, permission: 'estimations.view', crmPath: '/leads', title: 'Daftar Lead CRM ‹ Kencana Admin' }
   },
   {
     path: '/telemarketing/crm-dm',
     name: 'CrmDigitalMarketing',
     component: () => import('@/pages/Telemarketing/CrmPortal.vue'),
-    meta: { requiresAuth: true, permission: 'dashboard.view', crmPath: '/dashboards/digital', title: 'Dashboard Digital Marketing ‹ Kencana Admin' }
+    meta: { requiresAuth: true, permission: 'estimations.view', crmPath: '/dashboards/digital', title: 'Dashboard Digital Marketing ‹ Kencana Admin' }
   },
   {
     path: '/telemarketing/crm-event',
     name: 'CrmEvent',
     component: () => import('@/pages/Telemarketing/CrmPortal.vue'),
-    meta: { requiresAuth: true, permission: 'dashboard.view', crmPath: '/dashboards/event', title: 'Dashboard Event ‹ Kencana Admin' }
+    meta: { requiresAuth: true, permission: 'estimations.view', crmPath: '/dashboards/event', title: 'Dashboard Event ‹ Kencana Admin' }
   },
   {
     path: '/telemarketing/crm-kpi',
     name: 'CrmKpi',
     component: () => import('@/pages/Telemarketing/CrmPortal.vue'),
-    meta: { requiresAuth: true, permission: 'dashboard.view', crmPath: '/kpi', title: 'KPI & Insentif Telemarketing ‹ Kencana Admin' }
+    meta: { requiresAuth: true, permission: 'estimations.view', crmPath: '/kpi', title: 'KPI & Insentif Telemarketing ‹ Kencana Admin' }
   },
   {
     path: '/telemarketing/crm-import',
     name: 'CrmImport',
     component: () => import('@/pages/Telemarketing/CrmPortal.vue'),
-    meta: { requiresAuth: true, permission: 'dashboard.view', crmPath: '/import', title: 'Import Excel CRM ‹ Kencana Admin' }
+    meta: { requiresAuth: true, permission: 'estimations.view', crmPath: '/import', title: 'Import Excel CRM ‹ Kencana Admin' }
   },
   {
     path: '/posts',
@@ -392,7 +396,7 @@ const routes = [
     path: '/socmed/overview',
     name: 'SocmedOverview',
     component: SocmedOverview,
-    meta: { requiresAuth: true, title: 'Overview Sosial Media ‹ Kencana Admin' }
+    meta: { requiresAuth: true, title: 'Overview Digital Marketing ‹ Kencana Admin' }
   },
   {
     path: '/socmed/planning',
@@ -422,7 +426,7 @@ const routes = [
     path: '/socmed/analytics',
     name: 'SocmedAccountAnalytics',
     component: SocmedAccountAnalytics,
-    meta: { requiresAuth: true, title: 'Analytics Akun Sosial Media ‹ Kencana Admin' }
+    meta: { requiresAuth: true, title: 'Analytics Akun Digital Marketing ‹ Kencana Admin' }
   },
   {
     path: '/socmed/ideas',
@@ -446,13 +450,31 @@ const routes = [
     path: '/socmed/reports',
     name: 'SocmedReports',
     component: SocmedReports,
-    meta: { requiresAuth: true, title: 'Laporan Sosial Media ‹ Kencana Admin' }
+    meta: { requiresAuth: true, title: 'Laporan Digital Marketing ‹ Kencana Admin' }
   },
   {
     path: '/socmed/master',
     name: 'SocmedMaster',
     component: SocmedMaster,
-    meta: { requiresAuth: true, title: 'Master Data Sosial Media ‹ Kencana Admin' }
+    meta: { requiresAuth: true, title: 'Master Data Digital Marketing ‹ Kencana Admin' }
+  },
+  {
+    path: '/hr/requests',
+    name: 'HrRequests',
+    component: HrRequests,
+    meta: { requiresAuth: true, permission: 'hr_request.view', title: 'HR Request Desain ‹ Kencana Admin' }
+  },
+  {
+    path: '/purchase/requests',
+    name: 'PurchaseRequests',
+    component: PurchaseRequests,
+    meta: { requiresAuth: true, permission: 'purchase_request.view', title: 'Purchase Request Desain ‹ Kencana Admin' }
+  },
+  {
+    path: '/production/queue',
+    name: 'ProductionQueue',
+    component: ProductionQueue,
+    meta: { requiresAuth: true, permissions: ['production.manage', 'hr_request.view'], title: 'Antrean Tim Produksi ‹ Kencana Admin' }
   },
   {
     path: '/budget',
@@ -484,9 +506,7 @@ const routes = [
   },
   {
     path: '/budget/requests',
-    name: 'BudgetRequests',
-    component: BudgetRequests,
-    meta: { requiresAuth: true, title: 'Pengajuan Kegiatan Marketing ‹ Kencana Admin' }
+    redirect: '/budget/invoices'
   },
   {
     path: '/budget/invoices',
@@ -692,9 +712,22 @@ router.beforeEach(async (to, from, next) => {
     return next({ path: '/login', query: { redirect: to.fullPath } })
   }
 
-  // Khusus Tim Produksi & Pemohon Divisi: Hanya diperbolehkan mengakses konten request (/socmed/requests)
-  if (authStore.isAuthenticated && (authStore.isProductionTeam || authStore.isContentRequester) && to.path !== '/socmed/requests' && !to.meta.guestOnly) {
-    return next('/socmed/requests')
+  // Khusus Role Purchase: hanya diperbolehkan mengakses /purchase/requests
+  if (authStore.isAuthenticated && authStore.isPurchase && !to.meta.guestOnly) {
+    if (to.path !== '/purchase/requests') {
+      return next('/purchase/requests')
+    }
+  }
+
+  // Khusus Tim Produksi & Pemohon Divisi: Hanya diperbolehkan mengakses konten request (/socmed/requests),
+  // serta kalender (/socmed/calendar) dan bank ide (/socmed/ideas) jika memiliki izin socmed.calendar / socmed.manage
+  if (authStore.isAuthenticated && (authStore.isProductionTeam || authStore.isContentRequester) && !to.meta.guestOnly) {
+    const canAccessCalendar = to.path === '/socmed/calendar' && authStore.hasPermission('socmed.calendar')
+    const canAccessIdeas = to.path === '/socmed/ideas' && (authStore.hasPermission('socmed.calendar') || authStore.hasPermission('socmed.manage'))
+    const canAccessProdQueue = to.path === '/production/queue' && authStore.isProductionTeam
+    if (to.path !== '/socmed/requests' && !canAccessCalendar && !canAccessIdeas && !canAccessProdQueue) {
+      return next('/socmed/requests')
+    }
   }
 
   // 3. Intercept general /dashboard for Event-only, Socmed-only, Budget-only, and NMCC-only roles

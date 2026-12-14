@@ -29,7 +29,7 @@
     </div>
 
     <!-- Matrix Summary KPIs -->
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
       <div class="bg-white dark:bg-zinc-900 rounded-xl border border-gray-200 dark:border-zinc-800 p-4" v-tooltip.top="'Dievaluasi terhadap Matriks 4.9'">
         <p class="text-xs font-semibold text-gray-500 uppercase">Total Record</p>
         <p class="text-2xl font-bold text-gray-900 dark:text-white mt-1">{{ matrixEval.total_records || 0 }}</p>

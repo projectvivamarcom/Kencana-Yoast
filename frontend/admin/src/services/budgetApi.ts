@@ -171,6 +171,11 @@ export const budgetApi = {
     return res.data
   },
 
+  async importInvoices(rows: any[]) {
+    const res = await laravelClient.post('/admin/budget/invoices/import', { rows })
+    return res.data
+  },
+
   // 8. Payments
   async getPayments(params: any = {}) {
     const res = await laravelClient.get('/admin/budget/payments', { params })

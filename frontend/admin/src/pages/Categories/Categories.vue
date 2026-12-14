@@ -16,6 +16,7 @@ const {
   isAllSelected,
   // Add form
   newName,
+  nameError,
   newSlug,
   newParent,
   newDescription,
@@ -167,13 +168,14 @@ const {
       <div class="lg:col-span-4 xl:col-span-4 bg-transparent">
         <CategoryForm
           :name="newName"
+          :name-error="nameError"
           :slug="newSlug"
           :parent="newParent"
           :description="newDescription"
           :color-bg="newColorBg"
           :color-text="newColorText"
           :categories="categories"
-          @update:name="newName = $event"
+          @update:name="newName = $event; nameError = ''"
           @update:slug="newSlug = $event"
           @update:parent="newParent = $event"
           @update:description="newDescription = $event"

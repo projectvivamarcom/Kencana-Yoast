@@ -38,6 +38,13 @@ class ContentRequestController extends Controller
         // Isolasi ketat per akun untuk Content Requester: hanya melihat request miliknya sendiri
         if ($isRequester) {
             $query->where('created_by', $user->id);
+        } elseif ($user && !$user->hasRole(['super_admin', 'admin', 'social_media_analyst', 'content_writer', 'production_team'])) {
+            // Divisi lain (misal HR): hanya melihat request dari divisinya sendiri
+            if (!empty($user->division)) {
+                $query->where('division', $user->division);
+            } else {
+                $query->where('created_by', $user->id);
+            }
         } else {
             // Filter: Sumber (planning_internal / request_divisi)
             if ($request->filled('source') && $request->source !== 'all') {

@@ -34,7 +34,15 @@ class SocmedInsightTrackerService
         // Ambil snapshot terakhir sebagai baseline agar data realistis dan kumulatif
         $lastSnapshot = $post->snapshots()->latest('captured_at')->first();
 
-        $metrics = $this->fetchFromPlatformApi($platform, $post->external_post_id ?: $post->post_url, $account?->access_token, $lastSnapshot);
+        if ($platform === 'instagram' && empty($post->external_post_id) && !empty($post->post_url)) {
+            $resolvedId = app(InstagramGraphService::class)->findMediaIdByUrl($post->post_url);
+            if ($resolvedId) {
+                $post->external_post_id = $resolvedId;
+                $post->save();
+            }
+        }
+
+        $metrics = $this->fetchFromPlatformApi($platform, $post->external_post_id ?: $post->post_url, $account?->access_token ?: env('INSTAGRAM_ACCESS_TOKEN'), $lastSnapshot);
 
         $snapshot = PostInsightSnapshot::create([
             'post_id' => $post->id,
@@ -70,24 +78,30 @@ class SocmedInsightTrackerService
     protected function fetchFromPlatformApi(string $platform, string $postIdentifier, ?string $token, ?PostInsightSnapshot $last): array
     {
         // 1. Meta / Instagram Business Graph API
-        if ($platform === 'instagram' && $token && !str_starts_with($token, 'dummy')) {
+        if ($platform === 'instagram' && $token && !str_starts_with($token, 'dummy') && ctype_digit((string) $postIdentifier)) {
             try {
-                $response = Http::withToken($token)->get("https://graph.facebook.com/v19.0/{$postIdentifier}/insights", [
-                    'metric' => 'impressions,reach,likes,comments,shares,saved',
+                $response = Http::withToken($token)->get("https://graph.facebook.com/v21.0/{$postIdentifier}/insights", [
+                    'metric' => 'views,reach,likes,comments,shares,saved',
                 ]);
                 if ($response->successful()) {
                     $data = $response->json('data', []);
-                    $keyed = collect($data)->mapWithKeys(fn($item) => [$item['name'] => $item['values'][0]['value'] ?? 0]);
-                    return [
-                        'views' => $keyed['impressions'] ?? 0,
-                        'reach' => $keyed['reach'] ?? 0,
-                        'likes' => $keyed['likes'] ?? 0,
-                        'comments' => $keyed['comments'] ?? 0,
-                        'shares' => $keyed['shares'] ?? 0,
-                        'saves' => $keyed['saved'] ?? 0,
-                        'watch_time' => ($keyed['impressions'] ?? 0) * 8,
-                        'extra' => ['api_source' => 'Meta Graph API v19.0'],
-                    ];
+                    if (!empty($data)) {
+                        $keyed = collect($data)->mapWithKeys(fn($item) => [$item['name'] => $item['values'][0]['value'] ?? 0]);
+                        $views = $keyed['views'] ?? $keyed['impressions'] ?? 0;
+                        if ($views === 0 && $last && $last->views > 0) {
+                            $views = $last->views;
+                        }
+                        return [
+                            'views' => $views,
+                            'reach' => $keyed['reach'] ?? 0,
+                            'likes' => $keyed['likes'] ?? 0,
+                            'comments' => $keyed['comments'] ?? 0,
+                            'shares' => $keyed['shares'] ?? 0,
+                            'saves' => $keyed['saved'] ?? 0,
+                            'watch_time' => $views * 8,
+                            'extra' => ['api_source' => 'Meta Graph API v21.0'],
+                        ];
+                    }
                 }
             } catch (\Throwable $e) {
                 Log::warning("Instagram API fetch failed: " . $e->getMessage());
@@ -120,8 +134,8 @@ class SocmedInsightTrackerService
         }
 
         // 3. Fallback Adapter Berkelanjutan: Simulasikan kurva pertumbuhan organik yang natural
-        $baseViews = $last ? $last->views : rand(500, 1500);
-        $growthFactor = $last ? rand(105, 125) / 100 : 1; // Tumbuh 5% - 25% per interval
+        $baseViews = ($last && $last->views > 0) ? $last->views : rand(500, 1500);
+        $growthFactor = ($last && $last->views > 0) ? rand(105, 125) / 100 : 1; // Tumbuh 5% - 25% per interval
         $views = round($baseViews * $growthFactor);
         $reach = round($views * 0.88);
         $likes = round($views * (rand(55, 85) / 1000));

@@ -15,6 +15,8 @@ class ContentIdea extends Model
         'idea',
         'reference_urls',
         'target_product',
+        'account_id',
+        'pillar_id',
         'status',
         'created_by',
     ];
@@ -22,5 +24,15 @@ class ContentIdea extends Model
     public function creator(): BelongsTo
     {
         return $this->belongsTo(User::class, 'created_by');
+    }
+
+    public function account(): BelongsTo
+    {
+        return $this->belongsTo(PlatformAccount::class, 'account_id');
+    }
+
+    public function pillar(): BelongsTo
+    {
+        return $this->belongsTo(ContentPillar::class, 'pillar_id');
     }
 }

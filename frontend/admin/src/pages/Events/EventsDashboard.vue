@@ -341,7 +341,7 @@ onMounted(() => {
     <!-- KONTEN DASHBOARD UTAMA -->
     <template v-else-if="dashboardData">
       <!-- 4 KARTU KPI UTAMA -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
         <CorpKpiCard
           label="Event Terverifikasi"
           :value="dashboardData.kpi.verified_events"

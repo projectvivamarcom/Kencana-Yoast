@@ -193,6 +193,80 @@ class ContentPostController extends Controller
     }
 
     /**
+     * Update tanggal posting (posted_at) dan/atau post_url pada ContentPost
+     * Menghitung ulang jendela tracking 7 hari berdasarkan posted_at yang baru.
+     */
+    public function updatePost(Request $request, $id): JsonResponse
+    {
+        $post = ContentPost::with('request')->findOrFail($id);
+
+        $validated = $request->validate([
+            'posted_at' => ['required', 'date'],
+            'post_url' => ['sometimes', 'required', 'url'],
+        ]);
+
+        $postedAtUtc = Carbon::parse($validated['posted_at'])->utc();
+        $trackingEndUtc = (clone $postedAtUtc)->addDays(7);
+        $now = Carbon::now('UTC');
+
+        $isStillActive = $now->lt($trackingEndUtc);
+
+        DB::beginTransaction();
+        try {
+            $updateData = [
+                'posted_at' => $postedAtUtc,
+                'tracking_start_at' => $postedAtUtc,
+                'tracking_end_at' => $trackingEndUtc,
+                'tracking_status' => $isStillActive ? 'active' : 'completed',
+                'is_locked' => !$isStillActive,
+            ];
+
+            if (isset($validated['post_url'])) {
+                $updateData['post_url'] = $validated['post_url'];
+            }
+
+            $post->update($updateData);
+
+            if ($post->request) {
+                $post->request->update([
+                    'planned_post_at' => $postedAtUtc,
+                    'status' => $isStillActive ? 'sudah_diposting' : 'tracking_selesai',
+                ]);
+
+                ContentStatusLog::create([
+                    'request_id' => $post->request->id,
+                    'from_status' => $post->request->status,
+                    'to_status' => $isStillActive ? 'sudah_diposting' : 'tracking_selesai',
+                    'changed_by' => $request->user()?->id,
+                    'note' => "Tanggal posting diperbarui ke " . $postedAtUtc->setTimezone('Asia/Jakarta')->format('d M Y H:i') . " WIB. Tracking 7 hari hingga " . $trackingEndUtc->setTimezone('Asia/Jakarta')->format('d M Y H:i') . " WIB.",
+                    'changed_at' => now(),
+                ]);
+            }
+
+            DB::commit();
+
+            return response()->json([
+                'status' => 'success',
+                'message' => 'Tanggal posting berhasil diperbarui dan jendela tracking 7 hari telah disesuaikan.',
+                'data' => [
+                    'post_id' => $post->id,
+                    'posted_at' => $post->posted_at->toIso8601String(),
+                    'tracking_start_at' => $post->tracking_start_at->toIso8601String(),
+                    'tracking_end_at' => $post->tracking_end_at->toIso8601String(),
+                    'tracking_status' => $post->tracking_status,
+                    'is_locked' => $post->is_locked,
+                ],
+            ]);
+        } catch (\Throwable $e) {
+            DB::rollBack();
+            return response()->json([
+                'status' => 'error',
+                'message' => 'Gagal memperbarui tanggal posting: ' . $e->getMessage(),
+            ], 500);
+        }
+    }
+
+    /**
      * Detail Dashboard Insight Per Post
      * Termasuk: Kartu ringkasan, Grafik pertumbuhan, Benchmark pillar/format, Status tracking
      */

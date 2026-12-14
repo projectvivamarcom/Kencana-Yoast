@@ -80,4 +80,67 @@ class InstagramGraphService
 
         return $response->json('data', []);
     }
+
+    /**
+     * Ambil total views/impressions dari postingan terbaru akun Instagram Business.
+     */
+    public function getRecentMediaViews(?string $igId = null, int $limit = 50): int
+    {
+        $id = $igId ?: $this->defaultIgId;
+        $response = $this->client()->get("{$this->baseUrl}/{$id}/media", [
+            'fields' => 'id,insights.metric(views,impressions)',
+            'limit' => $limit,
+            'access_token' => $this->accessToken,
+        ]);
+
+        if ($response->failed()) {
+            Log::warning('InstagramGraphService getRecentMediaViews failed', ['body' => $response->json()]);
+            return 0;
+        }
+
+        $totalViews = 0;
+        foreach ($response->json('data', []) as $media) {
+            $insights = collect($media['insights']['data'] ?? [])->mapWithKeys(
+                fn($item) => [$item['name'] => (int) ($item['values'][0]['value'] ?? 0)]
+            );
+            $totalViews += $insights['views'] ?? $insights['impressions'] ?? 0;
+        }
+
+        return $totalViews;
+    }
+
+    /**
+     * Cari Instagram Media ID numerik berdasarkan shortcode dari post_url.
+     */
+    public function findMediaIdByUrl(string $postUrl, ?string $igId = null): ?string
+    {
+        if (!preg_match('#instagram\.com/(?:p|reel|tv)/([A-Za-z0-9_-]+)#i', $postUrl, $matches)) {
+            return null;
+        }
+        $shortcode = $matches[1];
+
+        $ids = $igId
+            ? [$igId]
+            : array_values(array_filter(array_map('trim', explode(',', (string) (env('INSTAGRAM_BUSINESS_ACCOUNT_IDS') ?: $this->defaultIgId)))));
+
+        foreach ($ids as $id) {
+            $response = $this->client()->get("{$this->baseUrl}/{$id}/media", [
+                'fields' => 'id,permalink',
+                'limit' => 50,
+                'access_token' => $this->accessToken,
+            ]);
+
+            if ($response->failed()) {
+                continue;
+            }
+
+            foreach ($response->json('data', []) as $media) {
+                if (!empty($media['permalink']) && str_contains($media['permalink'], $shortcode)) {
+                    return (string) $media['id'];
+                }
+            }
+        }
+
+        return null;
+    }
 }

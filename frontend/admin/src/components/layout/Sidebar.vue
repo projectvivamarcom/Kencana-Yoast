@@ -112,7 +112,7 @@ onUnmounted(() => {
 // Automatically detect active module based on current route
 const activeModule = computed<'main' | 'socmed' | 'budget' | 'event' | 'nmcc' | 'telemarketing'>(() => {
   if (route.path.startsWith('/telemarketing') || route.path.startsWith('/estimations')) return 'telemarketing'
-  if (route.path.startsWith('/socmed')) return 'socmed'
+  if (route.path.startsWith('/socmed') || route.path.startsWith('/production')) return 'socmed'
   if (route.path.startsWith('/budget')) return 'budget'
   if (route.path.startsWith('/events')) return 'event'
   if (route.path.startsWith('/nmcc')) return 'nmcc'
@@ -156,7 +156,7 @@ const moduleOptions = computed(() => {
   }
   if (authStore.hasAnySocmedPermission || authStore.isSocmedOnlyUser || authStore.isSuperAdmin || authStore.isAdmin) {
     opts.push({
-      label: 'Sosial Media',
+      label: 'Digital Marketing',
       value: 'socmed',
       icon: 'pi pi-share-alt',
       path: socmedHomePath.value
@@ -176,7 +176,7 @@ const moduleOptions = computed(() => {
   if (!authStore.isSocmedOnlyUser && (authStore.hasPermission('nmcc.dashboard.view') || authStore.isNmccMarketing || authStore.isNmccManagement || authStore.isNmccSuperAdmin || authStore.isSuperAdmin)) {
     opts.push({ label: 'Media NMCC', value: 'nmcc', icon: 'pi pi-megaphone', path: '/nmcc/dashboard' })
   }
-  if (authStore.hasPermission('dashboard.view') || authStore.hasRole(['super_admin', 'admin', 'telemarketing'])) {
+  if (authStore.hasPermission('estimations.view') || authStore.hasRole(['super_admin', 'admin', 'telemarketing'])) {
     opts.push({ label: 'Telemarketing', value: 'telemarketing', icon: 'pi pi-phone', path: '/telemarketing' })
   }
   return opts
@@ -290,21 +290,8 @@ const productsOpen = ref(true)
 
       <!-- ══ SOSIAL MEDIA MENU ═════════════════════════════════════════════ -->
       <div v-if="activeModule === 'socmed' && (authStore.hasAnySocmedPermission || authStore.isSuperAdmin || authStore.isAdmin || authStore.isSocialMediaAnalyst || authStore.isProductionTeam || authStore.isContentRequester)">
-        <!-- Khusus Tim Produksi: HANYA AKSES KONTEN PRODUKSI -->
-        <ul v-if="authStore.isProductionTeam" class="space-y-0.5">
-          <li v-if="!collapsed">
-            <p class="nav-group-label mt-1">Produksi Konten</p>
-          </li>
-          <li>
-            <router-link to="/socmed/requests" @click="emit('close')" :class="navCls(route.path === '/socmed/requests')" :title="collapsed ? 'Request Produksi' : ''" class="group">
-              <Layers :class="iconCls(route.path === '/socmed/requests')" />
-              <span v-if="!collapsed">Request Produksi</span>
-            </router-link>
-          </li>
-        </ul>
-
         <!-- Khusus Pemohon Konten Divisi: HANYA AKSES PENGAJUAN & TRACKING KONTEN -->
-        <ul v-else-if="authStore.isContentRequester" class="space-y-0.5">
+        <ul v-if="authStore.isContentRequester" class="space-y-0.5">
           <li v-if="!collapsed">
             <p class="nav-group-label mt-1">Pengajuan</p>
           </li>
@@ -344,6 +331,12 @@ const productsOpen = ref(true)
               <span v-if="!collapsed">Request Produksi</span>
             </router-link>
           </li>
+          <li v-if="authStore.hasPermission('production.manage') || authStore.isProductionTeam || authStore.isSuperAdmin || authStore.isAdmin || authStore.hasPermission('hr_request.view') || authStore.isHR">
+            <router-link to="/production/queue" @click="emit('close')" :class="navCls(route.path === '/production/queue')" :title="collapsed ? 'Antrean Produksi' : ''" class="group">
+              <ListChecks :class="iconCls(route.path === '/production/queue')" />
+              <span v-if="!collapsed">Antrean Produksi</span>
+            </router-link>
+          </li>
 
           <li v-if="authStore.hasPermission('socmed.calendar') || authStore.isSuperAdmin || authStore.isAdmin || authStore.isSocialMediaAnalyst">
             <router-link to="/socmed/calendar" @click="emit('close')" :class="navCls(route.path === '/socmed/calendar')" :title="collapsed ? 'Kalender Konten' : ''" class="group">
@@ -352,7 +345,7 @@ const productsOpen = ref(true)
             </router-link>
           </li>
 
-          <li v-if="authStore.hasPermission('socmed.manage') || authStore.isSuperAdmin || authStore.isAdmin || authStore.isSocialMediaAnalyst">
+          <li v-if="authStore.hasPermission('socmed.calendar') || authStore.hasPermission('socmed.manage') || authStore.isSuperAdmin || authStore.isAdmin || authStore.isSocialMediaAnalyst">
             <router-link to="/socmed/ideas" @click="emit('close')" :class="navCls(route.path === '/socmed/ideas')" :title="collapsed ? 'Bank Ide' : ''" class="group">
               <Lightbulb :class="iconCls(route.path === '/socmed/ideas')" />
               <span v-if="!collapsed">Bank Ide</span>
@@ -439,13 +432,6 @@ const productsOpen = ref(true)
             <router-link to="/budget/annual" @click="emit('close')" :class="navCls(route.path === '/budget/annual')" :title="collapsed ? 'Budget Tahunan' : ''" class="group">
               <Layers :class="iconCls(route.path === '/budget/annual')" />
               <span v-if="!collapsed">Budget Tahunan</span>
-            </router-link>
-          </li>
-
-          <li>
-            <router-link to="/budget/requests" @click="emit('close')" :class="navCls(route.path === '/budget/requests')" :title="collapsed ? 'Pengajuan Kegiatan' : ''" class="group">
-              <FileCheck2 :class="iconCls(route.path === '/budget/requests')" />
-              <span v-if="!collapsed">Pengajuan</span>
             </router-link>
           </li>
 
@@ -870,6 +856,18 @@ const productsOpen = ref(true)
               <router-link to="/careers" @click="emit('close')" :class="navCls(route.path === '/careers')" :title="collapsed ? 'Karir & Rekrutmen' : ''" class="group">
                 <Briefcase :class="iconCls(route.path === '/careers')" />
                 <span v-if="!collapsed">Karir</span>
+              </router-link>
+            </li>
+            <li v-if="authStore.hasPermission('hr_request.view') || authStore.isHR || authStore.isSuperAdmin || authStore.isAdmin">
+              <router-link to="/hr/requests" @click="emit('close')" :class="navCls(route.path === '/hr/requests')" :title="collapsed ? 'HR Request Desain' : ''" class="group">
+                <FileText :class="iconCls(route.path === '/hr/requests')" />
+                <span v-if="!collapsed">HR Request Desain</span>
+              </router-link>
+            </li>
+            <li v-if="authStore.hasPermission('purchase_request.view') || authStore.isSuperAdmin || authStore.isAdmin">
+              <router-link to="/purchase/requests" @click="emit('close')" :class="navCls(route.path === '/purchase/requests')" :title="collapsed ? 'Purchase Request Desain' : ''" class="group">
+                <FileText :class="iconCls(route.path === '/purchase/requests')" />
+                <span v-if="!collapsed">Purchase Request Desain</span>
               </router-link>
             </li>
 

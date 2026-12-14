@@ -71,16 +71,18 @@ class SubscriberController extends Controller
 
                 $subscriber->update($updateData);
 
-                try {
-                    $welcomeCampaign = SubscriberCampaign::where('status', 'welcome_template')->latest()->first();
-                    if ($welcomeCampaign) {
-                        Mail::to($subscriber->email)->send(new SubscriberBroadcastMail($welcomeCampaign, $subscriber));
-                    } else {
-                        Mail::to($subscriber->email)->send(new SubscriberWelcomeMail($subscriber));
+                dispatch(function () use ($subscriber) {
+                    try {
+                        $welcomeCampaign = SubscriberCampaign::where('status', 'welcome_template')->latest()->first();
+                        if ($welcomeCampaign) {
+                            Mail::to($subscriber->email)->send(new SubscriberBroadcastMail($welcomeCampaign, $subscriber));
+                        } else {
+                            Mail::to($subscriber->email)->send(new SubscriberWelcomeMail($subscriber));
+                        }
+                    } catch (\Throwable $e) {
+                        // Jangan gagalkan proses subscribe jika SMTP bermasalah
                     }
-                } catch (\Throwable $e) {
-                    // Jangan gagalkan proses subscribe jika SMTP bermasalah
-                }
+                })->afterResponse();
 
                 return response()->json([
                     'status' => 'success',
@@ -102,11 +104,13 @@ class SubscriberController extends Controller
             'user_agent' => $request->userAgent(),
         ]);
 
-        try {
-            Mail::to($subscriber->email)->send(new SubscriberWelcomeMail($subscriber));
-        } catch (\Throwable $e) {
-            // Jangan gagalkan proses subscribe jika SMTP bermasalah
-        }
+        dispatch(function () use ($subscriber) {
+            try {
+                Mail::to($subscriber->email)->send(new SubscriberWelcomeMail($subscriber));
+            } catch (\Throwable $e) {
+                // Jangan gagalkan proses subscribe jika SMTP bermasalah
+            }
+        })->afterResponse();
 
         return response()->json([
             'status' => 'success',

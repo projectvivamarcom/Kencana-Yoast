@@ -99,7 +99,7 @@ function mapApiEventToV2(item: EventV2ApiItem): EventV2 {
     },
     survey: {
       enabled: true,
-      surveyUrl: '',
+      surveyUrl: `${typeof window !== 'undefined' ? window.location.origin : 'https://kencanaindonesia.co.id'}/survei-event/${item.slug || `event-${item.id}`}`,
       minRequired: 10,
       responses: [],
     },
@@ -113,11 +113,13 @@ async function fetchEvents(force = false) {
   loadErrorRef.value = null
   try {
     const res = await eventsV2Api.getEvents({ per_page: 200 })
-    const rows: EventV2ApiItem[] = Array.isArray(res?.data)
-      ? res.data
-      : Array.isArray(res)
-        ? res
-        : []
+    const rows: EventV2ApiItem[] = Array.isArray(res?.data?.data)
+      ? res.data.data
+      : Array.isArray(res?.data)
+        ? res.data
+        : Array.isArray(res)
+          ? res
+          : []
     eventsRef.value = rows.map(mapApiEventToV2)
     hasLoadedRef.value = true
   } catch (err: any) {
@@ -184,6 +186,11 @@ export function useEventsV2Store() {
       toStatus: newStatus,
       note: note || `Perubahan status ke ${newStatus}`,
     })
+
+    if (newStatus === 'Approved' || newStatus === 'Cancelled') {
+      const apiStatus = newStatus === 'Approved' ? 'approved' : 'rejected'
+      void eventsV2Api.verifyEvent(eventId, apiStatus, note).catch(() => {})
+    }
   }
 
   function toggleChecklistItem(eventId: number, itemId: string) {

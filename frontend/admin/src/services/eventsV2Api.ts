@@ -145,4 +145,35 @@ export const eventsV2Api = {
     })
     return `/api/admin/events/budget-ledger/transactions/export?${qs.toString()}`
   },
+
+  async verifyEvent(id: number, status: 'approved' | 'rejected' | 'pending', note?: string) {
+    const res = await api.post(`/admin/events/${id}/verify`, {
+      verification_status: status,
+      notes: note,
+    })
+    return res.data
+  },
+
+  async submitDecision(id: number, decision: string, note?: string) {
+    const res = await api.post(`/admin/events/${id}/decision`, {
+      director_decision: decision,
+      notes: note,
+    })
+    return res.data
+  },
+
+  async submitReport(id: number, payload: Record<string, any>) {
+    const res = await api.post(`/admin/events/${id}/report`, payload)
+    return res.data
+  },
+
+  async submitSalesUpdate(id: number, payload: Record<string, any>) {
+    const res = await api.post(`/admin/events/${id}/sales`, payload)
+    return res.data
+  },
+
+  async getSurveyResponses(id: number) {
+    const res = await api.get(`/admin/events/marketing/${id}/responses`)
+    return res.data
+  },
 }
