@@ -108,4 +108,39 @@ class InstagramGraphService
 
         return $totalViews;
     }
+
+    /**
+     * Cari Instagram Media ID numerik berdasarkan shortcode dari post_url.
+     */
+    public function findMediaIdByUrl(string $postUrl, ?string $igId = null): ?string
+    {
+        if (!preg_match('#instagram\.com/(?:p|reel|tv)/([A-Za-z0-9_-]+)#i', $postUrl, $matches)) {
+            return null;
+        }
+        $shortcode = $matches[1];
+
+        $ids = $igId
+            ? [$igId]
+            : array_values(array_filter(array_map('trim', explode(',', (string) (env('INSTAGRAM_BUSINESS_ACCOUNT_IDS') ?: $this->defaultIgId)))));
+
+        foreach ($ids as $id) {
+            $response = $this->client()->get("{$this->baseUrl}/{$id}/media", [
+                'fields' => 'id,permalink',
+                'limit' => 50,
+                'access_token' => $this->accessToken,
+            ]);
+
+            if ($response->failed()) {
+                continue;
+            }
+
+            foreach ($response->json('data', []) as $media) {
+                if (!empty($media['permalink']) && str_contains($media['permalink'], $shortcode)) {
+                    return (string) $media['id'];
+                }
+            }
+        }
+
+        return null;
+    }
 }

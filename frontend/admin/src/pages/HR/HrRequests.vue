@@ -88,14 +88,20 @@ const detailItem = ref<HrRequestItem | null>(null)
 const newNote = ref('')
 const savingNote = ref(false)
 
-watch(() => lokerForm.template_id, (id) => {
+const templateOptions = computed<SelectOption[]>(() =>
+  templates.value.map((t) => ({ value: t.id, label: t.name, sublabel: t.position_title }))
+)
+
+function applyTemplate(id: number | string | null) {
   if (!id) return
   const tpl = templates.value.find((t) => t.id === Number(id))
   if (tpl) {
     lokerForm.position_title = tpl.position_title
     lokerForm.qualifications = tpl.qualifications
   }
-})
+}
+
+watch(() => lokerForm.template_id, (id) => applyTemplate(id))
 
 async function fetchBranches(q = '') {
   loadingBranches.value = true
@@ -184,11 +190,16 @@ async function saveTemplate() {
   try {
     if (editingTemplateId.value) {
       await hrRequestApi.updateTemplate(editingTemplateId.value, templateDraft)
+      await fetchTemplates()
+      applyTemplate(editingTemplateId.value)
     } else {
       const res = await hrRequestApi.createTemplate(templateDraft)
-      if (res.data?.id) lokerForm.template_id = res.data.id
+      await fetchTemplates()
+      if (res.data?.id) {
+        lokerForm.template_id = res.data.id
+        applyTemplate(res.data.id)
+      }
     }
-    await fetchTemplates()
     templateModalOpen.value = false
     feedback.value = { type: 'success', text: 'Template berhasil disimpan.' }
   } catch (err: any) {
@@ -426,13 +437,13 @@ onMounted(() => {
             </div>
           </div>
 
-          <select
+          <SearchableSelect
             v-model="lokerForm.template_id"
-            class="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs"
-          >
-            <option :value="null">-- Pilih Template (opsional, otomatis mengisi Jabatan &amp; Kualifikasi) --</option>
-            <option v-for="t in templates" :key="t.id" :value="t.id">{{ t.name }} ({{ t.position_title }})</option>
-          </select>
+            :options="templateOptions"
+            :show-search-button="false"
+            placeholder="-- Pilih / Cari Template (opsional, atau ketik langsung di bawah) --"
+            search-placeholder="Ketik nama template atau jabatan..."
+          />
 
           <div class="grid grid-cols-1 gap-3">
             <div>
