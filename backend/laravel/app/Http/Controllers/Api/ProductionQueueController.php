@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Api;
 use App\Http\Controllers\Controller;
 use App\Models\ContentRequest;
 use App\Models\HrDesignRequest;
+use App\Models\PurchaseDesignRequest;
 use App\Support\HrRequestPermissions as P;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -112,6 +113,38 @@ class ProductionQueueController extends Controller
                 'status' => self::CONTENT_STATUS_MAP[$r->status] ?? 'pending',
                 'raw_status' => $r->status,
                 'result_link' => $r->result_link ?: $r->result_file_path,
+                'priority' => $r->priority,
+            ]));
+        }
+
+        if ($source === 'all' || $source === 'purchase_request') {
+            $q = PurchaseDesignRequest::with(['creator:id,name,division', 'assignee:id,name']);
+            if ($status !== 'all') $q->where('status', $status);
+            if ($mine) $q->where('assigned_to', $user->id);
+            if ($search !== '') {
+                $q->where(fn ($w) => $w->where('request_code', 'like', "%{$search}%")
+                    ->orWhere('title', 'like', "%{$search}%")
+                    ->orWhere('description', 'like', "%{$search}%")
+                    ->orWhereHas('creator', fn ($c) => $c->where('name', 'like', "%{$search}%")));
+            }
+            $items = $items->concat($q->latest()->limit(500)->get()->map(fn (PurchaseDesignRequest $r) => [
+                'key' => 'purchase_request-' . $r->id,
+                'id' => $r->id,
+                'code' => $r->request_code,
+                'source' => 'purchase_request',
+                'source_label' => 'Purchase Request',
+                'type' => $r->request_type,
+                'type_label' => $r->type_label,
+                'division' => $r->division ?: ($r->creator?->division ?: 'Purchase'),
+                'requester' => $r->creator?->name,
+                'assignee' => $r->assignee?->name,
+                'assigned_to' => $r->assigned_to,
+                'created_at' => $r->created_at?->toIso8601String(),
+                'deadline_at' => $r->deadline_at?->format('Y-m-d'),
+                'description' => $r->title,
+                'status' => $r->status,
+                'raw_status' => $r->status,
+                'result_link' => $r->result_link,
                 'priority' => $r->priority,
             ]));
         }

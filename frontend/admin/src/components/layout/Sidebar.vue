@@ -864,6 +864,12 @@ const productsOpen = ref(true)
                 <span v-if="!collapsed">HR Request Desain</span>
               </router-link>
             </li>
+            <li v-if="authStore.hasPermission('purchase_request.view') || authStore.isSuperAdmin || authStore.isAdmin">
+              <router-link to="/purchase/requests" @click="emit('close')" :class="navCls(route.path === '/purchase/requests')" :title="collapsed ? 'Purchase Request Desain' : ''" class="group">
+                <FileText :class="iconCls(route.path === '/purchase/requests')" />
+                <span v-if="!collapsed">Purchase Request Desain</span>
+              </router-link>
+            </li>
 
             <li v-if="authStore.hasPermission('branches.view') || authStore.hasRole(['super_admin', 'admin'])">
               <router-link to="/branches" @click="emit('close')" :class="navCls(route.path === '/branches')" :title="collapsed ? 'Jaringan Cabang' : ''" class="group">

@@ -51,6 +51,7 @@ import SocmedKols from '../pages/Socmed/SocmedKols.vue'
 import SocmedReports from '../pages/Socmed/SocmedReports.vue'
 import SocmedMaster from '../pages/Socmed/SocmedMaster.vue'
 import HrRequests from '../pages/HR/HrRequests.vue'
+import PurchaseRequests from '../pages/Purchase/PurchaseRequests.vue'
 import ProductionQueue from '../pages/Production/ProductionQueue.vue'
 import BudgetDashboard from '../pages/Budget/BudgetDashboard.vue'
 import BudgetMaster from '../pages/Budget/BudgetMaster.vue'
@@ -110,6 +111,7 @@ const routes = [
       if (authStore.isNmccMarketing || authStore.isNmccOnlyUser) return '/nmcc/dashboard'
       if (authStore.isBudgetAdmin || authStore.isBranding || authStore.isBudgetOnlyUser || (!authStore.hasPermission('dashboard.view') && authStore.hasAnyBudgetPermission)) return '/budget/dashboard'
       if (authStore.isProductionTeam || authStore.isContentRequester) return '/socmed/requests'
+      if (authStore.isPurchase) return '/purchase/requests'
       if (authStore.isSocialMediaAnalyst) return '/socmed/overview'
       if (authStore.isEventPic) return '/events'
       if (authStore.isEventStaff || authStore.isEventDireksi || authStore.isEventOnlyUser) return '/events-v2/dashboard'
@@ -463,6 +465,12 @@ const routes = [
     meta: { requiresAuth: true, permission: 'hr_request.view', title: 'HR Request Desain ‹ Kencana Admin' }
   },
   {
+    path: '/purchase/requests',
+    name: 'PurchaseRequests',
+    component: PurchaseRequests,
+    meta: { requiresAuth: true, permission: 'purchase_request.view', title: 'Purchase Request Desain ‹ Kencana Admin' }
+  },
+  {
     path: '/production/queue',
     name: 'ProductionQueue',
     component: ProductionQueue,
@@ -702,6 +710,13 @@ router.beforeEach(async (to, from, next) => {
   // 2. Protected routes -> redirect to /login if not authenticated
   if (to.meta.requiresAuth && !authStore.isAuthenticated) {
     return next({ path: '/login', query: { redirect: to.fullPath } })
+  }
+
+  // Khusus Role Purchase: hanya diperbolehkan mengakses /purchase/requests
+  if (authStore.isAuthenticated && authStore.isPurchase && !to.meta.guestOnly) {
+    if (to.path !== '/purchase/requests') {
+      return next('/purchase/requests')
+    }
   }
 
   // Khusus Tim Produksi & Pemohon Divisi: Hanya diperbolehkan mengakses konten request (/socmed/requests),

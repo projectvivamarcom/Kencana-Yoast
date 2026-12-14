@@ -1017,6 +1017,18 @@ Route::prefix('v1')->group(function () {
 
     Route::middleware('auth:sanctum')->get('/admin/production/queue', [\App\Http\Controllers\Api\ProductionQueueController::class, 'index']);
 
+    Route::middleware('auth:sanctum')->prefix('admin/purchase-requests')->group(function () {
+        $p = \App\Http\Controllers\Api\PurchaseRequestController::class;
+        Route::get('/', [$p, 'index']);
+        Route::post('/', [$p, 'store']);
+        Route::get('/{id}', [$p, 'show'])->whereNumber('id');
+        Route::put('/{id}', [$p, 'update'])->whereNumber('id');
+        Route::delete('/{id}', [$p, 'destroy'])->whereNumber('id');
+        Route::post('/{id}/take', [$p, 'take'])->whereNumber('id');
+        Route::post('/{id}/status', [$p, 'updateStatus'])->whereNumber('id');
+        Route::post('/{id}/notes', [$p, 'addNote'])->whereNumber('id');
+    });
+
     // ================================================================
     // BUDGET MARKETING MANAGEMENT ROUTES
     // ================================================================

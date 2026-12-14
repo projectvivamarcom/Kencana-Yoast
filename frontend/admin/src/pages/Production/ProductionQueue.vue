@@ -1,11 +1,13 @@
 <script setup lang="ts">
-import { ref, reactive, onMounted } from 'vue'
+import { ref, reactive, onMounted, watch } from 'vue'
+import { useRoute } from 'vue-router'
 import {
   Search, Eye, ExternalLink, Play, CheckCircle2, AlertCircle, X, MessageSquarePlus, Link2, Pencil, Trash2
 } from 'lucide-vue-next'
 import CorpPageHeader from '../../components/corporate/CorpPageHeader.vue'
 import CorpPagination from '../../components/corporate/CorpPagination.vue'
 import { hrRequestApi } from '../../services/hrRequestApi'
+import { purchaseRequestApi } from '../../services/purchaseRequestApi'
 import { socmedApi } from '../../services/socmedApi'
 import { useAuthStore } from '../../stores/authStore'
 
@@ -13,7 +15,7 @@ interface QueueRow {
   key: string
   id: number
   code: string
-  source: 'hr_request' | 'content_request'
+  source: 'hr_request' | 'purchase_request' | 'content_request'
   source_label: string
   type: string
   type_label: string
@@ -29,6 +31,7 @@ interface QueueRow {
   result_link: string | null
 }
 
+const route = useRoute()
 const authStore = useAuthStore()
 const rows = ref<QueueRow[]>([])
 const summary = ref<Record<string, number>>({})
@@ -113,7 +116,9 @@ async function openDetail(row: QueueRow) {
   modalOpen.value = true
   detail.value = row.source === 'hr_request'
     ? await hrRequestApi.getRequest(row.id)
-    : await socmedApi.getRequest(row.id)
+    : row.source === 'purchase_request'
+      ? await purchaseRequestApi.getRequest(row.id)
+      : await socmedApi.getRequest(row.id)
 }
 
 async function takeJob() {
@@ -122,6 +127,8 @@ async function takeJob() {
   try {
     if (activeRow.value.source === 'hr_request') {
       await hrRequestApi.takeRequest(activeRow.value.id)
+    } else if (activeRow.value.source === 'purchase_request') {
+      await purchaseRequestApi.takeRequest(activeRow.value.id)
     } else {
       const fresh = await socmedApi.getRequest(activeRow.value.id)
       if (fresh?.assigned_to) {
@@ -148,13 +155,21 @@ async function openEdit(row: QueueRow) {
   editRow.value = row
   const d = row.source === 'hr_request'
     ? await hrRequestApi.getRequest(row.id)
-    : await socmedApi.getRequest(row.id)
+    : row.source === 'purchase_request'
+      ? await purchaseRequestApi.getRequest(row.id)
+      : await socmedApi.getRequest(row.id)
   if (row.source === 'hr_request') {
     editForm.title_or_position = d.position_title || ''
     editForm.brief_or_qualifications = d.qualifications || ''
     editForm.deadline_at = d.deadline_at || ''
     editForm.priority = d.priority || 'normal'
     editForm.notes = d.notes || ''
+  } else if (row.source === 'purchase_request') {
+    editForm.title_or_position = d.title || ''
+    editForm.brief_or_qualifications = d.description || ''
+    editForm.deadline_at = d.deadline_at || ''
+    editForm.priority = d.priority || 'normal'
+    editForm.notes = d.reference_link || ''
   } else {
     editForm.title_or_position = d.title || ''
     editForm.brief_or_qualifications = d.brief || ''
@@ -180,6 +195,14 @@ async function submitEdit() {
         payload.qualifications = editForm.brief_or_qualifications
       }
       await hrRequestApi.updateRequest(editRow.value.id, payload)
+    } else if (editRow.value.source === 'purchase_request') {
+      await purchaseRequestApi.updateRequest(editRow.value.id, {
+        title: editForm.title_or_position,
+        description: editForm.brief_or_qualifications,
+        deadline_at: editForm.deadline_at || null,
+        priority: editForm.priority,
+        reference_link: editForm.notes || null,
+      })
     } else {
       await socmedApi.updateRequest(editRow.value.id, {
         title: editForm.title_or_position,
@@ -204,6 +227,8 @@ async function deleteRow(row: QueueRow) {
   try {
     if (row.source === 'hr_request') {
       await hrRequestApi.deleteRequest(row.id)
+    } else if (row.source === 'purchase_request') {
+      await purchaseRequestApi.deleteRequest(row.id)
     } else {
       await socmedApi.deleteRequest(row.id)
     }
@@ -220,6 +245,8 @@ async function submitStatusUpdate() {
   try {
     if (activeRow.value.source === 'hr_request') {
       await hrRequestApi.updateStatus(activeRow.value.id, actionStatus.value, actionNote.value, actionResultLink.value)
+    } else if (activeRow.value.source === 'purchase_request') {
+      await purchaseRequestApi.updateStatus(activeRow.value.id, actionStatus.value, actionNote.value, actionResultLink.value)
     } else {
       if (actionResultLink.value && actionResultLink.value !== activeRow.value.result_link) {
         const fd = new FormData()
@@ -249,6 +276,10 @@ async function addNoteOnly() {
       await hrRequestApi.addNote(activeRow.value.id, actionNote.value.trim())
       detail.value = await hrRequestApi.getRequest(activeRow.value.id)
       actionNote.value = ''
+    } else if (activeRow.value.source === 'purchase_request') {
+      await purchaseRequestApi.addNote(activeRow.value.id, actionNote.value.trim())
+      detail.value = await purchaseRequestApi.getRequest(activeRow.value.id)
+      actionNote.value = ''
     }
   } finally {
     saving.value = false
@@ -257,7 +288,17 @@ async function addNoteOnly() {
 
 
 
-onMounted(() => fetchQueue(1))
+watch(() => route.query.source, (s) => {
+  filters.source = typeof s === 'string' && s ? s : 'all'
+  fetchQueue(1)
+})
+
+onMounted(() => {
+  if (typeof route.query.source === 'string' && route.query.source) {
+    filters.source = route.query.source
+  }
+  fetchQueue(1)
+})
 </script>
 
 <template>
@@ -309,6 +350,7 @@ onMounted(() => fetchQueue(1))
           <select v-model="filters.source" @change="fetchQueue(1)" class="px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 font-semibold">
             <option value="all">Semua Sumber</option>
             <option value="hr_request">HR Request</option>
+            <option value="purchase_request">Purchase Request</option>
             <option value="content_request">Request Konten</option>
           </select>
           <select v-model="filters.status" @change="fetchQueue(1)" class="px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 font-semibold">
