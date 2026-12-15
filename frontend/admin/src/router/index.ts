@@ -232,7 +232,7 @@ const routes = [
     path: '/estimations',
     name: 'Estimations',
     component: Estimations,
-    meta: { requiresAuth: true, permission: 'estimations.view', title: 'Estimasi & Penawaran ‹ Kencana Admin' }
+    meta: { requiresAuth: true, permission: 'estimations.view', title: 'Kalkulator ‹ Kencana Admin' }
   },
   {
     path: '/subscribers',

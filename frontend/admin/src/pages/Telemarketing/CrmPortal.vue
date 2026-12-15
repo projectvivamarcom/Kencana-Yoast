@@ -289,17 +289,20 @@
                 <td class="p-2.5 text-slate-600">{{ l.location || '-' }}</td>
                 <td class="p-2.5 text-slate-600">{{ l.source?.name || '-' }}</td>
                 <td class="p-2.5">
-                  <select
-                    :value="l.pic?.id || ''"
-                    @change="updateLeadPic(l, ($event.target as HTMLSelectElement).value)"
-                    :disabled="updatingLeadId === l.id || l.isPenawaran"
-                    class="px-2 py-1 rounded-lg text-[11px] font-medium border border-slate-200 bg-white text-slate-700 cursor-pointer focus:outline-none focus:ring-2 focus:ring-blue-500 disabled:opacity-50"
+                  <span
+                    v-if="l.pic?.name"
+                    :class="['inline-flex items-center px-3 py-1 rounded-full text-[11px] font-semibold border', picBadgeClass(l.pic.name)]"
                   >
-                    <option value="">- Pilih PIC -</option>
-                    <option v-for="p in leadsData.pics || []" :key="p.id" :value="p.id">
-                      {{ p.name }}
-                    </option>
-                  </select>
+                    {{ l.pic.name }}
+                  </span>
+                  <button
+                    v-else
+                    @click="claimLead(l)"
+                    :disabled="updatingLeadId === l.id"
+                    class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-amber-50 text-amber-700 border border-amber-200 hover:bg-amber-100 cursor-pointer disabled:opacity-50"
+                  >
+                    {{ updatingLeadId === l.id ? 'Mengambil...' : 'Ambil Lead' }}
+                  </button>
                 </td>
                 <td class="p-2.5">
                   <select
@@ -480,92 +483,160 @@
 
     <!-- 5. KPI & INSENTIF -->
     <template v-else-if="crmPath === '/kpi' && kpiData">
-      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-        <div class="bg-white rounded-xl p-3.5 shadow-sm border border-slate-100 border-l-4 border-l-blue-600">
-          <div class="text-[11px] font-semibold uppercase tracking-wide text-slate-500">Total Realisasi Sales</div>
-          <div class="text-xl font-bold text-slate-900 mt-1">
-            Rp {{ kpiData.rows.reduce((s: number, r: any) => s + Number(r.salesRealization || 0), 0).toLocaleString('id-ID') }}
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80 flex items-start justify-between">
+          <div>
+            <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Total Realisasi Sales</div>
+            <div class="text-xl font-bold text-slate-900 mt-1.5 tabular-nums">
+              Rp {{ kpiData.rows.reduce((s: number, r: any) => s + Number(r.salesRealization || 0), 0).toLocaleString('id-ID') }}
+            </div>
+            <div class="text-[11px] text-slate-500 mt-1">Target Rp 150.000.000 / PIC</div>
+          </div>
+          <div class="w-9 h-9 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center shrink-0">
+            <TrendingUp class="w-4 h-4" />
           </div>
         </div>
-        <div class="bg-white rounded-xl p-3.5 shadow-sm border border-slate-100 border-l-4 border-l-slate-600">
-          <div class="text-[11px] font-semibold uppercase tracking-wide text-slate-500">Total Call</div>
-          <div class="text-xl font-bold text-slate-900 mt-1">
-            {{ kpiData.rows.reduce((s: number, r: any) => s + Number(r.callRealization || 0), 0).toLocaleString('id-ID') }}
+
+        <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80 flex items-start justify-between">
+          <div>
+            <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Total Call</div>
+            <div class="text-xl font-bold text-slate-900 mt-1.5 tabular-nums">
+              {{ kpiData.rows.reduce((s: number, r: any) => s + Number(r.callRealization || 0), 0).toLocaleString('id-ID') }}
+            </div>
+            <div class="text-[11px] text-slate-500 mt-1">Target 2.500 call / PIC</div>
+          </div>
+          <div class="w-9 h-9 rounded-xl bg-slate-100 text-slate-600 flex items-center justify-center shrink-0">
+            <PhoneCall class="w-4 h-4" />
           </div>
         </div>
-        <div class="bg-white rounded-xl p-3.5 shadow-sm border border-slate-100 border-l-4 border-l-amber-500">
-          <div class="text-[11px] font-semibold uppercase tracking-wide text-slate-500">Rata-rata Poin</div>
-          <div class="text-xl font-bold text-amber-700 mt-1">{{ avgKpiPoin }}</div>
+
+        <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80 flex items-start justify-between">
+          <div>
+            <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Rata-rata Poin</div>
+            <div class="text-xl font-bold text-amber-600 mt-1.5 tabular-nums">{{ avgKpiPoin }}</div>
+            <div class="text-[11px] text-slate-500 mt-1">Minimal 85 poin untuk insentif</div>
+          </div>
+          <div class="w-9 h-9 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center shrink-0">
+            <Award class="w-4 h-4" />
+          </div>
         </div>
-        <div class="bg-white rounded-xl p-3.5 shadow-sm border border-slate-100 border-l-4 border-l-green-600">
-          <div class="text-[11px] font-semibold uppercase tracking-wide text-slate-500">Total Insentif</div>
-          <div class="text-xl font-bold text-green-700 mt-1">
-            Rp {{ kpiData.rows.reduce((s: number, r: any) => s + Number(r.incentiveAmount || 0), 0).toLocaleString('id-ID') }}
+
+        <div class="bg-white rounded-2xl p-4 shadow-sm border border-emerald-200/80 bg-gradient-to-br from-white to-emerald-50/40 flex items-start justify-between">
+          <div>
+            <div class="text-[11px] font-semibold uppercase tracking-wider text-emerald-700/80">Total Insentif</div>
+            <div class="text-xl font-bold text-emerald-700 mt-1.5 tabular-nums">
+              Rp {{ kpiData.rows.reduce((s: number, r: any) => s + Number(r.incentiveAmount || 0), 0).toLocaleString('id-ID') }}
+            </div>
+            <div class="text-[11px] text-emerald-600/80 mt-1">Estimasi pencairan periode ini</div>
+          </div>
+          <div class="w-9 h-9 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0">
+            <Award class="w-4 h-4" />
           </div>
         </div>
       </div>
 
-      <div class="bg-white rounded-xl p-4 md:p-5 shadow-sm border border-slate-100 space-y-3">
-        <div class="flex flex-wrap items-center justify-between gap-2">
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 overflow-hidden">
+        <div class="p-4 md:p-5 border-b border-slate-100 flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h2 class="text-sm font-bold text-slate-800">Rincian KPI &amp; Insentif per PIC</h2>
+            <h2 class="text-sm font-bold text-slate-800">KPI Telemarketing 2026</h2>
             <p class="text-xs text-slate-500 mt-0.5">
-              Target bulanan: <span class="font-semibold text-slate-700">Rp 150.000.000</span> &amp;
-              <span class="font-semibold text-slate-700">2.500 Call</span> (Bobot 50:50 • Syarat insentif: AR Sales &ge; 70% &amp; Poin &ge; 85)
+              Jabatan: <strong class="text-slate-700">Telemarketing</strong> • Masa Evaluasi Scheme KPI Per Semester • Indeks Insentif: <strong class="text-emerald-700">0.10%</strong>
             </p>
           </div>
-          <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-700">
+          <span class="px-3 py-1 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-700 border border-slate-200">
             {{ kpiData.rows.length }} PIC
           </span>
         </div>
-        <div class="overflow-x-auto">
-          <table class="w-full text-xs text-left border-collapse min-w-[820px]">
-            <thead>
-              <tr class="bg-slate-50 text-slate-600 border-b border-slate-200">
-                <th class="p-2.5">PIC</th>
-                <th class="p-2.5 text-right">Realisasi Sales</th>
-                <th class="p-2.5">AR Sales</th>
-                <th class="p-2.5 text-right">Realisasi Call</th>
-                <th class="p-2.5 text-right">AR Call</th>
-                <th class="p-2.5 text-right">Poin</th>
-                <th class="p-2.5">Status</th>
-                <th class="p-2.5 text-right">Insentif (Rp)</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr v-if="!kpiData.rows.length">
-                <td colspan="8" class="text-center py-8 text-slate-400">Belum ada data KPI.</td>
-              </tr>
-              <tr v-for="r in kpiData.rows" :key="r.picId" class="border-b border-slate-100 hover:bg-slate-50">
-                <td class="p-2.5 font-semibold text-slate-800">{{ r.picName }}</td>
-                <td class="p-2.5 text-right font-medium text-slate-800">Rp {{ Number(r.salesRealization).toLocaleString('id-ID') }}</td>
-                <td class="p-2.5">
-                  <div class="flex items-center gap-2">
-                    <div class="w-16 h-1.5 bg-slate-100 rounded-full overflow-hidden">
-                      <div class="h-full bg-blue-600 rounded-full" :style="{ width: `${Math.min(100, r.arSales)}%` }" />
-                    </div>
-                    <span class="font-medium text-slate-700">{{ r.arSales }}%</span>
-                  </div>
-                </td>
-                <td class="p-2.5 text-right text-slate-700">{{ r.callRealization }} / {{ r.callTarget }}</td>
-                <td class="p-2.5 text-right text-slate-700">{{ r.arCall }}%</td>
-                <td class="p-2.5 text-right font-bold text-slate-900">{{ r.poin }}</td>
-                <td class="p-2.5">
-                  <span
-                    :class="[
-                      'px-2 py-0.5 rounded-full text-[11px] font-semibold',
-                      Number(r.incentiveAmount) > 0 ? 'bg-emerald-100 text-emerald-700' : 'bg-slate-100 text-slate-600',
-                    ]"
-                  >
-                    {{ Number(r.incentiveAmount) > 0 ? 'Layak Insentif' : 'Belum Memenuhi' }}
-                  </span>
-                </td>
-                <td class="p-2.5 text-right font-semibold text-green-700">
-                  Rp {{ Number(r.incentiveAmount).toLocaleString('id-ID') }}
-                </td>
-              </tr>
-            </tbody>
-          </table>
+
+        <div class="px-4 md:px-5 py-3 bg-slate-50/70 border-b border-slate-100 flex flex-wrap items-center gap-2 text-[11px]">
+          <span class="font-semibold text-slate-600 mr-1">Ketentuan:</span>
+          <span class="px-2.5 py-0.5 rounded-md bg-white border border-slate-200 text-slate-700">
+            Syarat AR Sales min <strong>85%</strong> (di bawah <strong>70%</strong> insentif Rp 0)
+          </span>
+          <span class="px-2.5 py-0.5 rounded-md bg-white border border-slate-200 text-slate-700">
+            Maksimal Poin Pencapaian: <strong>100</strong>
+          </span>
+          <span class="px-2.5 py-0.5 rounded-md bg-white border border-slate-200 text-slate-700">
+            Bobot: <strong>50% Sales / 50% Call</strong>
+          </span>
+        </div>
+
+        <div v-if="!kpiData.rows.length" class="text-center py-10 text-xs text-slate-400">
+          Belum ada data KPI.
+        </div>
+
+        <div v-else class="p-4 md:p-5 space-y-4">
+          <div
+            v-for="r in kpiData.rows"
+            :key="r.picId"
+            class="rounded-xl border border-slate-200 overflow-hidden bg-white"
+          >
+            <div class="px-4 py-3 bg-slate-900 text-white flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2.5">
+                <div class="w-7 h-7 rounded-full bg-white/15 text-white font-bold text-xs flex items-center justify-center">
+                  {{ (r.picName || '?').charAt(0).toUpperCase() }}
+                </div>
+                <div>
+                  <div class="text-xs font-bold">{{ r.picName }}</div>
+                  <div class="text-[10px] text-slate-300">Telemarketing</div>
+                </div>
+              </div>
+              <div class="flex items-center gap-2">
+                <span
+                  :class="[
+                    'px-2.5 py-0.5 rounded-full text-[11px] font-semibold',
+                    Number(r.incentiveAmount) > 0
+                      ? 'bg-emerald-500/20 text-emerald-200 border border-emerald-400/30'
+                      : 'bg-white/10 text-slate-200 border border-white/15',
+                  ]"
+                >
+                  {{ Number(r.incentiveAmount) > 0 ? 'Layak Insentif' : 'Belum Memenuhi' }}
+                </span>
+                <span class="text-xs font-bold text-emerald-300 tabular-nums">
+                  Insentif: Rp {{ Number(r.incentiveAmount).toLocaleString('id-ID') }}
+                </span>
+              </div>
+            </div>
+
+            <div class="overflow-x-auto">
+              <table class="w-full text-xs text-left border-collapse min-w-[680px]">
+                <thead>
+                  <tr class="bg-slate-50 text-slate-500 uppercase tracking-wider text-[10px] font-semibold border-b border-slate-200">
+                    <th class="px-4 py-2.5">Performance</th>
+                    <th class="px-4 py-2.5 text-right">Target</th>
+                    <th class="px-4 py-2.5 text-right">Realisasi</th>
+                    <th class="px-4 py-2.5 text-right">Target AchRasio (AR)</th>
+                    <th class="px-4 py-2.5 text-center">Bobot (%)</th>
+                    <th class="px-4 py-2.5 text-right">Poin</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                  <tr>
+                    <td class="px-4 py-3 font-medium text-slate-800">Total Sales Revenue (Rp)</td>
+                    <td class="px-4 py-3 text-right text-slate-500 tabular-nums">Rp {{ Number(r.salesTarget).toLocaleString('id-ID') }}</td>
+                    <td class="px-4 py-3 text-right font-semibold text-slate-900 tabular-nums">Rp {{ Number(r.salesRealization).toLocaleString('id-ID') }}</td>
+                    <td class="px-4 py-3 text-right font-semibold text-blue-700 tabular-nums">{{ r.arSales }}%</td>
+                    <td class="px-4 py-3 text-center text-slate-600 tabular-nums">50%</td>
+                    <td class="px-4 py-3 text-right font-bold text-slate-800 tabular-nums">{{ Math.round(r.arSales * 0.5) }}</td>
+                  </tr>
+                  <tr>
+                    <td class="px-4 py-3 font-medium text-slate-800">Aktif Call / Hari</td>
+                    <td class="px-4 py-3 text-right text-slate-500 tabular-nums">{{ Number(r.callTarget).toLocaleString('id-ID') }}</td>
+                    <td class="px-4 py-3 text-right font-semibold text-slate-900 tabular-nums">{{ Number(r.callRealization).toLocaleString('id-ID') }}</td>
+                    <td class="px-4 py-3 text-right font-semibold text-amber-700 tabular-nums">{{ r.arCall }}%</td>
+                    <td class="px-4 py-3 text-center text-slate-600 tabular-nums">50%</td>
+                    <td class="px-4 py-3 text-right font-bold text-slate-800 tabular-nums">{{ Math.round(r.arCall * 0.5) }}</td>
+                  </tr>
+                </tbody>
+                <tfoot>
+                  <tr class="bg-slate-50/90 border-t border-slate-200 font-bold text-slate-900">
+                    <td colspan="5" class="px-4 py-2.5 text-right uppercase text-[11px] tracking-wider text-slate-600">Jumlah Poin (Maks. 100)</td>
+                    <td class="px-4 py-2.5 text-right text-sm text-blue-700 tabular-nums">{{ r.poin }}</td>
+                  </tr>
+                </tfoot>
+              </table>
+            </div>
+          </div>
         </div>
       </div>
     </template>
@@ -766,6 +837,32 @@
 
         <div v-if="detailLoading" class="text-center py-6 text-xs text-slate-400">Memuat riwayat...</div>
         <div v-else-if="detailData" class="space-y-4 text-xs">
+          <div v-if="detailData.isPenawaran || detailModalLead.isPenawaran" class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-2.5">
+            <h4 class="font-bold text-slate-700">Detail Form Penawaran</h4>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <div>
+                <span class="text-[11px] text-slate-400 block">Nama</span>
+                <span class="font-semibold text-slate-800">{{ detailData.lead?.name || detailModalLead.name || '-' }}</span>
+              </div>
+              <div>
+                <span class="text-[11px] text-slate-400 block">Nomor Telepon</span>
+                <span class="font-semibold text-slate-800">{{ detailData.lead?.phone || detailModalLead.phoneNormalized || '-' }}</span>
+              </div>
+              <div>
+                <span class="text-[11px] text-slate-400 block">E-mail</span>
+                <span class="font-semibold text-slate-800">{{ detailData.lead?.email || '-' }}</span>
+              </div>
+              <div>
+                <span class="text-[11px] text-slate-400 block">Kota</span>
+                <span class="font-semibold text-slate-800">{{ detailData.lead?.city || detailModalLead.location || '-' }}</span>
+              </div>
+              <div class="sm:col-span-2">
+                <span class="text-[11px] text-slate-400 block">Produk yang dibutuhkan</span>
+                <span class="font-semibold text-slate-800">{{ detailData.lead?.product || detailModalLead.need || '-' }}</span>
+              </div>
+            </div>
+          </div>
+
           <div>
             <h4 class="font-bold text-slate-700 mb-2">Riwayat Order ({{ detailData.orders.length }})</h4>
             <div v-if="!detailData.orders.length" class="text-slate-400">Belum ada order.</div>
@@ -813,6 +910,7 @@ import {
   Upload,
   Users,
   Settings,
+  TrendingUp,
 } from 'lucide-vue-next'
 import { crmExportUrl, crmFetch, crmTemplateUrl } from '@/services/crmApi'
 
@@ -1181,6 +1279,45 @@ const filteredQueueItems = computed(() => {
     return true
   })
 })
+
+const PIC_BADGE_COLORS = [
+  'bg-blue-100 text-blue-800 border-blue-200',
+  'bg-pink-100 text-pink-800 border-pink-200',
+  'bg-purple-100 text-purple-800 border-purple-200',
+  'bg-emerald-100 text-emerald-800 border-emerald-200',
+  'bg-cyan-100 text-cyan-800 border-cyan-200',
+  'bg-amber-100 text-amber-800 border-amber-200',
+  'bg-teal-100 text-teal-800 border-teal-200',
+  'bg-orange-100 text-orange-800 border-orange-200',
+]
+
+function picBadgeClass(name?: string | null) {
+  if (!name) return PIC_BADGE_COLORS[0]
+  const lower = name.toLowerCase()
+  if (lower.includes('adel')) return PIC_BADGE_COLORS[0]
+  if (lower.includes('wawa')) return PIC_BADGE_COLORS[1]
+  if (lower.includes('acha')) return PIC_BADGE_COLORS[2]
+  let hash = 0
+  for (let i = 0; i < name.length; i++) {
+    hash = (hash * 31 + name.charCodeAt(i)) >>> 0
+  }
+  return PIC_BADGE_COLORS[hash % PIC_BADGE_COLORS.length]
+}
+
+async function claimLead(lead: any) {
+  updatingLeadId.value = lead.id
+  errorMsg.value = ''
+  const r = await crmFetch(`/leads/${lead.id}/claim`, {
+    method: 'POST',
+  })
+  updatingLeadId.value = null
+  if (r.ok) {
+    lead.pic = (r.data as any)?.pic || null
+  } else {
+    errorMsg.value = (r.data as any)?.error || 'Gagal mengambil lead'
+    await loadData()
+  }
+}
 
 async function updateLeadPic(lead: any, picIdStr: string) {
   updatingLeadId.value = lead.id

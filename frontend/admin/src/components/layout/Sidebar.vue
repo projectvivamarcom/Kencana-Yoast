@@ -741,9 +741,9 @@ const productsOpen = ref(true)
             </router-link>
           </li>
           <li v-if="authStore.hasPermission('estimations.view') || authStore.hasRole(['super_admin', 'admin'])">
-            <router-link to="/estimations" @click="emit('close')" :class="navCls(route.path === '/estimations')" :title="collapsed ? 'Estimasi & Leads' : ''" class="group">
+            <router-link to="/estimations" @click="emit('close')" :class="navCls(route.path === '/estimations')" :title="collapsed ? 'Kalkulator' : ''" class="group">
               <Calculator :class="iconCls(route.path === '/estimations')" />
-              <span v-if="!collapsed">Estimasi &amp; Leads</span>
+              <span v-if="!collapsed">Kalkulator</span>
             </router-link>
           </li>
           <li v-if="authStore.hasPermission('users.view') || authStore.hasRole(['super_admin', 'admin', 'telemarketing'])">

@@ -24,6 +24,7 @@ class CrmController extends Controller
             ->get()
             ->map(function ($l) {
                 $l->source = $l->source_name ? ['name' => $l->source_name] : null;
+                $l->pic = $l->pic_id ? ['id' => $l->pic_id, 'name' => $l->pic_name ?: ('PIC #' . $l->pic_id)] : null;
                 $l->leadCode = $l->lead_code;
                 $l->phoneNormalized = $l->phone_normalized;
                 $l->orderCount = $l->order_count;
@@ -62,7 +63,8 @@ class CrmController extends Controller
 
         $query = DB::table('crm_leads as l')
             ->leftJoin('crm_sources as s', 's.id', '=', 'l.source_id')
-            ->select('l.*', 's.name as source_name');
+            ->leftJoin('users as u', 'u.id', '=', 'l.pic_id')
+            ->select('l.*', 's.name as source_name', 'u.name as pic_name');
 
         if ($q !== '') {
             $query->where(function ($sub) use ($q) {
@@ -79,6 +81,7 @@ class CrmController extends Controller
             ->get()
             ->map(function ($l) {
                 $l->source = $l->source_name ? ['name' => $l->source_name] : null;
+                $l->pic = $l->pic_id ? ['id' => $l->pic_id, 'name' => $l->pic_name ?: ('PIC #' . $l->pic_id)] : null;
                 $l->leadCode = $l->lead_code;
                 $l->phoneNormalized = $l->phone_normalized;
                 $l->orderCount = $l->order_count;
@@ -166,6 +169,69 @@ class CrmController extends Controller
         ]);
     }
 
+    public function claimLead(Request $request, $id)
+    {
+        $user = $request->user();
+        if (!$user) {
+            return response()->json(['error' => 'Unauthorized'], 401);
+        }
+
+        if (is_string($id) && str_starts_with($id, 'pnw-')) {
+            $pnwId = (int) substr($id, 4);
+            $lead = DB::table('penawaran_leads')->where('id', $pnwId)->first();
+            if (!$lead) {
+                return response()->json(['error' => 'Lead tidak ditemukan'], 404);
+            }
+            if (!empty($lead->pic_name)) {
+                return response()->json(['error' => 'Lead ini sudah diambil PIC lain dan tidak dapat diambil ulang.'], 409);
+            }
+
+            $affected = DB::table('penawaran_leads')
+                ->where('id', $pnwId)
+                ->where(function ($q) {
+                    $q->whereNull('pic_name')->orWhere('pic_name', '');
+                })
+                ->update([
+                    'pic_name' => $user->name,
+                    'updated_at' => now(),
+                ]);
+
+            if (!$affected) {
+                return response()->json(['error' => 'Lead ini sudah diambil PIC lain dan tidak dapat diambil ulang.'], 409);
+            }
+
+            return response()->json([
+                'id' => $id,
+                'pic' => ['id' => $user->id, 'name' => $user->name],
+            ]);
+        }
+
+        $lead = DB::table('crm_leads')->where('id', $id)->first();
+        if (!$lead) {
+            return response()->json(['error' => 'Lead tidak ditemukan'], 404);
+        }
+        if (!empty($lead->pic_id)) {
+            return response()->json(['error' => 'Lead ini sudah diambil PIC lain dan tidak dapat diambil ulang.'], 409);
+        }
+
+        $affected = DB::table('crm_leads')
+            ->where('id', $id)
+            ->whereNull('pic_id')
+            ->update([
+                'pic_id' => $user->id,
+                'updated_at' => now(),
+            ]);
+
+        if (!$affected) {
+            return response()->json(['error' => 'Lead ini sudah diambil PIC lain dan tidak dapat diambil ulang.'], 409);
+        }
+
+        return response()->json([
+            'id' => (int) $id,
+            'pic' => ['id' => $user->id, 'name' => $user->name],
+        ]);
+    }
+
     public function digitalDashboard()
     {
         $sources = DB::table('crm_sources')
@@ -209,7 +275,7 @@ class CrmController extends Controller
         return response()->json(['events' => $events]);
     }
 
-    public function kpi()
+    public function kpi(Request $request)
     {
         $salesTarget = 150000000;
         $callTarget = 2500;
@@ -219,15 +285,34 @@ class CrmController extends Controller
         $zeroBelow = 70;
         $incentiveIndex = 0.10;
 
-        $pics = DB::table('users')
-            ->whereIn('id', function ($q) {
-                $q->select('pic_id')->from('crm_leads')->whereNotNull('pic_id');
-            })
-            ->orWhereIn('id', function ($q) {
-                $q->select('pic_id')->from('crm_orders')->whereNotNull('pic_id');
-            })
-            ->select('id', 'name')
-            ->get();
+        $user = $request->user();
+        $canViewAll = false;
+        if ($user) {
+            try {
+                $canViewAll = method_exists($user, 'hasAnyRole')
+                    ? $user->hasAnyRole(['super_admin', 'admin', 'supervisor_tele'])
+                    : in_array($user->role ?? '', ['super_admin', 'admin', 'supervisor_tele'], true);
+            } catch (\Throwable $e) {
+                $canViewAll = false;
+            }
+        }
+
+        if ($user && !$canViewAll) {
+            $pics = DB::table('users')
+                ->where('id', $user->id)
+                ->select('id', 'name')
+                ->get();
+        } else {
+            $pics = DB::table('users')
+                ->whereIn('id', function ($q) {
+                    $q->select('pic_id')->from('crm_leads')->whereNotNull('pic_id');
+                })
+                ->orWhereIn('id', function ($q) {
+                    $q->select('pic_id')->from('crm_orders')->whereNotNull('pic_id');
+                })
+                ->select('id', 'name')
+                ->get();
+        }
 
         $rows = $pics->map(function ($pic) use ($salesTarget, $callTarget, $weightSales, $weightCall, $minAr, $zeroBelow, $incentiveIndex) {
             $salesRealization = (float) DB::table('crm_orders')
@@ -270,6 +355,21 @@ class CrmController extends Controller
 
     public function leadDetail($id)
     {
+        if (is_string($id) && str_starts_with($id, 'pnw-')) {
+            $pnwId = (int) substr($id, 4);
+            $lead = DB::table('penawaran_leads')->where('id', $pnwId)->first();
+            if (!$lead) {
+                return response()->json(['error' => 'Lead tidak ditemukan'], 404);
+            }
+
+            return response()->json([
+                'lead' => $lead,
+                'isPenawaran' => true,
+                'contactLogs' => [],
+                'orders' => [],
+            ]);
+        }
+
         $lead = DB::table('crm_leads')->where('id', $id)->first();
         if (!$lead) {
             return response()->json(['error' => 'Lead tidak ditemukan'], 404);

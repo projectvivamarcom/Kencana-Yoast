@@ -602,6 +602,7 @@ Route::prefix('v1')->group(function () {
         Route::get('/admin/estimations/{id}', [\App\Http\Controllers\Api\AdminEstimationController::class, 'show']);
         Route::delete('/admin/estimations/{id}', [\App\Http\Controllers\Api\AdminEstimationController::class, 'destroy']);
         Route::patch('/admin/estimations/{id}/contact-status', [\App\Http\Controllers\Api\AdminEstimationController::class, 'updateContactStatus']);
+        Route::post('/admin/estimations/{id}/claim', [\App\Http\Controllers\Api\AdminEstimationController::class, 'claim']);
         Route::post('/admin/estimations/{id}/send-email', [\App\Http\Controllers\Api\AdminEstimationController::class, 'sendQuotationEmail']);
         Route::post('/admin/estimations/bulk-delete', [\App\Http\Controllers\Api\AdminEstimationController::class, 'bulkDelete']);
         Route::post('/admin/estimations/bulk-contact-status', [\App\Http\Controllers\Api\AdminEstimationController::class, 'bulkContactStatus']);
@@ -617,6 +618,7 @@ Route::prefix('v1')->group(function () {
         Route::get('/admin/crm/leads/{id}', [\App\Http\Controllers\CrmController::class, 'leadDetail']);
         Route::patch('/admin/crm/leads/{id}/status', [\App\Http\Controllers\CrmController::class, 'updateLeadStatus']);
         Route::patch('/admin/crm/leads/{id}/pic', [\App\Http\Controllers\CrmController::class, 'updateLeadPic']);
+        Route::post('/admin/crm/leads/{id}/claim', [\App\Http\Controllers\CrmController::class, 'claimLead']);
         Route::post('/admin/crm/leads/{id}/call', [\App\Http\Controllers\CrmController::class, 'recordCall']);
         Route::post('/admin/crm/leads/{id}/order', [\App\Http\Controllers\CrmController::class, 'recordOrder']);
         Route::get('/admin/crm/dashboards/digital', [\App\Http\Controllers\CrmController::class, 'digitalDashboard']);
