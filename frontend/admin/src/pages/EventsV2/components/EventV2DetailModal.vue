@@ -179,6 +179,42 @@ function triggerStatus(status: EventStatusV2) {
 }
 
 const newChecklistTitle = ref('')
+const checklistResultLinks = ref<Record<string, string>>({})
+
+async function loadChecklistResults() {
+  if (!props.event) return
+  try {
+    const res = await socmedApi.getRequests({ division: 'Event', per_page: 100 })
+    const rows: any[] = res?.data?.data ?? res?.data ?? []
+    const map: Record<string, string> = {}
+    for (const r of rows) {
+      if (r.result_link) {
+        if (r.id) map[String(r.id)] = r.result_link
+        if (r.title) map[r.title] = r.result_link
+      }
+    }
+    checklistResultLinks.value = map
+  } catch {
+    // ignore
+  }
+}
+
+function getChecklistResultLink(item: any): string {
+  if (!props.event) return ''
+  if (item.content_request_id && checklistResultLinks.value[String(item.content_request_id)]) {
+    return checklistResultLinks.value[String(item.content_request_id)]
+  }
+  const expectedTitle = `[Event] ${props.event.name} - ${item.activity}`
+  return checklistResultLinks.value[expectedTitle] || ''
+}
+
+watch(
+  () => [props.isOpen, props.event?.id],
+  ([open]) => {
+    if (open) void loadChecklistResults()
+  },
+  { immediate: true }
+)
 function addChecklistItem() {
   if (!props.event || !newChecklistTitle.value.trim()) return
   const activity = newChecklistTitle.value.trim()
@@ -543,6 +579,15 @@ function toggleChecklist(item: any) {
                 <div>
                   <p class="font-semibold" :class="{ 'line-through text-[#64748B]': item.status === 'Completed' }">{{ item.activity }}</p>
                   <p class="text-xs text-[#64748B]">{{ item.pic }} · {{ item.deadline }}</p>
+                  <a
+                    v-if="getChecklistResultLink(item)"
+                    :href="getChecklistResultLink(item)"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center gap-1 mt-1 text-xs font-medium text-blue-600 hover:underline"
+                  >
+                    Lihat Hasil Produksi ↗
+                  </a>
                 </div>
               </div>
               <CorpStatusBadge
