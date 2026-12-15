@@ -192,17 +192,20 @@ function addChecklistItem() {
   })
   newChecklistTitle.value = ''
   void eventsV2Api.updateChecklist(props.event.id, props.event.checklist).catch(() => {})
+  const today = new Date().toISOString().slice(0, 10)
+  const requestDeadline = deadline >= today ? deadline : today
   void socmedApi
     .createRequest({
       content_type: 'organik',
+      source: 'request_divisi',
       title: `[Event] ${props.event.name} - ${activity}`,
       division: 'Event',
       objective: props.event.goal || 'Awareness',
-      platform: 'Instagram',
+      platform: 'instagram',
       format: 'Feed',
       target_product: props.event.products?.[0] || '',
       priority: 'normal',
-      deadline_at: deadline,
+      deadline_at: requestDeadline,
       brief: `Kebutuhan event ${props.event.name} (${props.event.code}) di ${props.event.location} pada ${deadline}: ${activity}`,
       references: [],
     })
