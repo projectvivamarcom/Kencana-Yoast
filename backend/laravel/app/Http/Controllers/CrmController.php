@@ -206,7 +206,7 @@ class CrmController extends Controller
             ]);
         }
 
-        $lead = DB::table('crm_leads')->where('id', $id)->first();
+        $lead = $this->resolveCrmLeadForAction($id, $request->user()?->id);
         if (!$lead) {
             return response()->json(['error' => 'Lead tidak ditemukan'], 404);
         }
@@ -370,7 +370,7 @@ class CrmController extends Controller
             ]);
         }
 
-        $lead = DB::table('crm_leads')->where('id', $id)->first();
+        $lead = $this->resolveCrmLeadForAction($id, $request->user()?->id);
         if (!$lead) {
             return response()->json(['error' => 'Lead tidak ditemukan'], 404);
         }
@@ -405,6 +405,57 @@ class CrmController extends Controller
         ]);
     }
 
+    private function resolveCrmLeadForAction($id, $userId)
+    {
+        if (is_string($id) && str_starts_with($id, 'pnw-')) {
+            $pnwId = (int) substr($id, 4);
+            $pnw = DB::table('penawaran_leads')->where('id', $pnwId)->first();
+            if (!$pnw) {
+                return null;
+            }
+
+            $leadCode = 'PNW-' . str_pad((string) $pnwId, 6, '0', STR_PAD_LEFT);
+            $crmLead = DB::table('crm_leads')->where('lead_code', $leadCode)->first();
+            if ($crmLead) {
+                return $crmLead;
+            }
+
+            $sourceId = DB::table('crm_sources')->where('name', 'Penawaran')->value('id');
+            if (!$sourceId) {
+                $sourceId = DB::table('crm_sources')->insertGetId([
+                    'name' => 'Penawaran',
+                    'created_at' => now(),
+                    'updated_at' => now(),
+                ]);
+            }
+
+            $picId = $userId;
+            if (!empty($pnw->pic_name)) {
+                $foundPicId = DB::table('users')->where('name', $pnw->pic_name)->value('id');
+                if ($foundPicId) {
+                    $picId = $foundPicId;
+                }
+            }
+
+            $newId = DB::table('crm_leads')->insertGetId([
+                'lead_code' => $leadCode,
+                'name' => $pnw->name ?? 'Lead Penawaran',
+                'phone_normalized' => $pnw->phone ?? '',
+                'location' => $pnw->city ?? null,
+                'need' => $pnw->product ?? $pnw->custom_product ?? null,
+                'source_id' => $sourceId,
+                'pic_id' => $picId,
+                'status' => $pnw->status ?: 'Follow Up',
+                'created_at' => $pnw->created_at ?? now(),
+                'updated_at' => now(),
+            ]);
+
+            return DB::table('crm_leads')->where('id', $newId)->first();
+        }
+
+        return DB::table('crm_leads')->where('id', $id)->first();
+    }
+
     public function recordCall(Request $request, $id)
     {
         $validated = $request->validate([
@@ -413,7 +464,7 @@ class CrmController extends Controller
             'callDate' => 'nullable|date',
         ]);
 
-        $lead = DB::table('crm_leads')->where('id', $id)->first();
+        $lead = $this->resolveCrmLeadForAction($id, $request->user()?->id);
         if (!$lead) {
             return response()->json(['error' => 'Lead tidak ditemukan'], 404);
         }
@@ -485,7 +536,7 @@ class CrmController extends Controller
             ], 422);
         }
 
-        $lead = DB::table('crm_leads')->where('id', $id)->first();
+        $lead = $this->resolveCrmLeadForAction($id, $request->user()?->id);
         if (!$lead) {
             return response()->json(['error' => 'Lead tidak ditemukan'], 404);
         }
