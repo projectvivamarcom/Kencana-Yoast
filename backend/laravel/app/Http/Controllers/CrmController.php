@@ -554,6 +554,27 @@ class CrmController extends Controller
         $isFinished = $status === 'Selesai';
         $isInvalid = $status === 'Invalid';
 
+        if (is_string($id) && str_starts_with($id, 'pnw-')) {
+            $pnwId = (int) substr($id, 4);
+            $updated = DB::table('penawaran_leads')
+                ->where('id', $pnwId)
+                ->update([
+                    'status' => $isFinished ? 'Order' : $status,
+                    'updated_at' => now(),
+                ]);
+
+            if (!$updated) {
+                return response()->json(['error' => 'Lead tidak ditemukan'], 404);
+            }
+
+            return response()->json([
+                'id' => $id,
+                'status' => $isFinished ? 'Order' : $status,
+                'isFinished' => $isFinished,
+                'isInvalid' => $isInvalid,
+            ]);
+        }
+
         $updated = DB::table('crm_leads')
             ->where('id', $id)
             ->update([
