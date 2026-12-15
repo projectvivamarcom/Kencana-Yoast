@@ -88,6 +88,10 @@ class ProductionQueueController extends Controller
 
         if ($source === 'all' || $source === 'content_request') {
             ContentRequest::with(['creator:id,name,division', 'assignee:id,name'])
+                ->where(function ($q) {
+                    $q->where('division', 'Event')
+                      ->orWhere('title', 'like', '[Event]%');
+                })
                 ->get()
                 ->each(function (ContentRequest $r) use ($items, $status) {
                     $mappedStatus = self::CONTENT_STATUS_MAP[$r->status] ?? 'pending';
@@ -150,6 +154,10 @@ class ProductionQueueController extends Controller
 
         if ($source === 'all' || $source === 'content_request') {
             ContentRequest::with(['creator:id,name,division', 'assignee:id,name'])
+                ->where(function ($q) {
+                    $q->where('division', 'Event')
+                      ->orWhere('title', 'like', '[Event]%');
+                })
                 ->get()
                 ->each(function (ContentRequest $r) use ($items, $status) {
                     $mappedStatus = self::CONTENT_STATUS_MAP[$r->status] ?? 'pending';
