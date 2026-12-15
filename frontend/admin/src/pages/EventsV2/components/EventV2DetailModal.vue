@@ -179,6 +179,7 @@ function triggerStatus(status: EventStatusV2) {
 }
 
 const newChecklistTitle = ref('')
+const isSavingChecklist = ref(false)
 const checklistResultLinks = ref<Record<string, string>>({})
 
 async function loadChecklistResults() {
@@ -215,8 +216,9 @@ watch(
   },
   { immediate: true }
 )
-function addChecklistItem() {
-  if (!props.event || !newChecklistTitle.value.trim()) return
+async function addChecklistItem() {
+  if (!props.event || !newChecklistTitle.value.trim() || isSavingChecklist.value) return
+  isSavingChecklist.value = true
   const activity = newChecklistTitle.value.trim()
   const deadline = props.event.date || new Date().toISOString().slice(0, 10)
   props.event.checklist.push({
@@ -227,9 +229,16 @@ function addChecklistItem() {
     status: 'Not Started',
   })
   newChecklistTitle.value = ''
-  void eventsV2Api.updateChecklist(props.event.id, props.event.checklist).catch(() => {})
   const today = new Date().toISOString().slice(0, 10)
   const requestDeadline = deadline >= today ? deadline : today
+  try {
+    await eventsV2Api.updateChecklist(props.event.id, props.event.checklist)
+  } catch (err: any) {
+    console.error('Gagal menyimpan checklist:', err)
+    alert(err?.response?.data?.message || 'Gagal menyimpan checklist ke server.')
+  } finally {
+    isSavingChecklist.value = false
+  }
   void socmedApi
     .createRequest({
       content_type: 'organik',
