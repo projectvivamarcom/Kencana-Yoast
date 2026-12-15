@@ -17,13 +17,6 @@
           <Loader2 class="w-4 h-4 animate-spin text-blue-600" /> Memuat data...
         </span>
         <button
-          @click="showConfigModal = true"
-          class="px-3 py-1.5 text-xs font-medium rounded-lg border border-slate-300 bg-white text-slate-700 hover:bg-slate-100 flex items-center gap-1.5"
-        >
-          <Settings class="w-3.5 h-3.5" />
-          {{ gasUrl ? 'Sumber Data (GAS)' : 'Set URL GAS' }}
-        </button>
-        <button
           @click="exportCSV"
           class="px-3 py-1.5 text-xs font-medium rounded-lg border border-slate-300 bg-white text-slate-700 hover:bg-slate-100 flex items-center gap-1.5"
         >
@@ -38,22 +31,6 @@
       </div>
     </div>
 
-    <!-- Demo Banner if GAS URL not set -->
-    <div
-      v-if="!gasUrl"
-      class="bg-amber-50 border border-amber-200 text-amber-800 rounded-xl p-3 text-xs flex flex-wrap items-center justify-between gap-2 print:hidden"
-    >
-      <span>
-        <strong>Mode Demo:</strong> URL Web App Google Apps Script belum diatur. Menampilkan data contoh.
-      </span>
-      <button
-        @click="showConfigModal = true"
-        class="px-2.5 py-1 bg-amber-600 text-white rounded-md font-medium hover:bg-amber-700"
-      >
-        Hubungkan Google Sheet
-      </button>
-    </div>
-
     <!-- Error Banner -->
     <div v-if="errorMsg" class="bg-red-50 border border-red-200 text-red-700 rounded-xl p-3 text-xs">
       {{ errorMsg }}
@@ -65,25 +42,25 @@
       <div class="xl:col-span-3 space-y-5">
         <!-- 5 KPI Cards -->
         <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
-          <div class="rounded-xl p-4 text-white bg-gradient-to-br from-blue-900 to-blue-600 shadow-sm">
-            <div class="text-[11px] uppercase font-semibold opacity-85">Total Omset Sales</div>
-            <div class="text-lg font-bold mt-1.5 truncate">{{ formatRupiah(dashboardData.kpi.totalSales) }}</div>
+          <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80 border-l-4 border-l-blue-600">
+            <div class="text-[11px] uppercase font-semibold tracking-wider text-slate-400">Total Omset Sales</div>
+            <div class="text-lg font-bold text-slate-900 mt-1.5 truncate tabular-nums">{{ formatRupiah(dashboardData.kpi.totalSales) }}</div>
           </div>
-          <div class="rounded-xl p-4 text-white bg-gradient-to-br from-sky-700 to-cyan-500 shadow-sm">
-            <div class="text-[11px] uppercase font-semibold opacity-85">Total Leads</div>
-            <div class="text-lg font-bold mt-1.5">{{ dashboardData.kpi.totalLeads.toLocaleString('id-ID') }}</div>
+          <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80 border-l-4 border-l-cyan-500">
+            <div class="text-[11px] uppercase font-semibold tracking-wider text-slate-400">Total Leads</div>
+            <div class="text-lg font-bold text-slate-900 mt-1.5 tabular-nums">{{ dashboardData.kpi.totalLeads.toLocaleString('id-ID') }}</div>
           </div>
-          <div class="rounded-xl p-4 text-white bg-gradient-to-br from-teal-700 to-teal-500 shadow-sm">
-            <div class="text-[11px] uppercase font-semibold opacity-85">Leads Closing</div>
-            <div class="text-lg font-bold mt-1.5">{{ dashboardData.kpi.leadsClosing.toLocaleString('id-ID') }}</div>
+          <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80 border-l-4 border-l-emerald-500">
+            <div class="text-[11px] uppercase font-semibold tracking-wider text-slate-400">Leads Closing</div>
+            <div class="text-lg font-bold text-emerald-700 mt-1.5 tabular-nums">{{ dashboardData.kpi.leadsClosing.toLocaleString('id-ID') }}</div>
           </div>
-          <div class="rounded-xl p-4 text-white bg-gradient-to-br from-indigo-700 to-indigo-500 shadow-sm">
-            <div class="text-[11px] uppercase font-semibold opacity-85">Win Rate</div>
-            <div class="text-lg font-bold mt-1.5">{{ dashboardData.kpi.winRate }}%</div>
+          <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80 border-l-4 border-l-indigo-500">
+            <div class="text-[11px] uppercase font-semibold tracking-wider text-slate-400">Win Rate</div>
+            <div class="text-lg font-bold text-indigo-700 mt-1.5 tabular-nums">{{ dashboardData.kpi.winRate }}%</div>
           </div>
-          <div class="rounded-xl p-4 text-white bg-gradient-to-br from-slate-800 to-slate-600 shadow-sm col-span-2 sm:col-span-1">
-            <div class="text-[11px] uppercase font-semibold opacity-85">Total Transaksi</div>
-            <div class="text-lg font-bold mt-1.5">{{ dashboardData.kpi.totalTransactions.toLocaleString('id-ID') }}</div>
+          <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80 border-l-4 border-l-slate-600 col-span-2 sm:col-span-1">
+            <div class="text-[11px] uppercase font-semibold tracking-wider text-slate-400">Total Transaksi</div>
+            <div class="text-lg font-bold text-slate-900 mt-1.5 tabular-nums">{{ dashboardData.kpi.totalTransactions.toLocaleString('id-ID') }}</div>
           </div>
         </div>
 
@@ -515,48 +492,90 @@ async function loadData() {
     loading.value = true
     try {
       const [leadsRes, kpiRes] = await Promise.all([
-        crmFetch<{ leads: any[] }>('/leads?page=1&pageSize=100'),
+        crmFetch<{ leads: any[] }>('/leads?page=1&pageSize=500'),
         crmFetch<{ rows: any[] }>('/kpi'),
       ])
-      const demo = getDemoData()
-      if (leadsRes.ok && Array.isArray(leadsRes.data?.leads)) {
-        const rows = leadsRes.data.leads
-        const totalLeads = rows.length
-        const orderLeads = rows.filter((l: any) => l.status === 'Order' || l.orderCount > 0 || l.isFinished).length
-        const kpiRows = kpiRes.ok && Array.isArray(kpiRes.data?.rows) ? kpiRes.data.rows : []
-        const totalOmset = kpiRows.reduce((s: number, r: any) => s + Number(r.salesRealization || 0), 0)
-        const totalOrders = rows.reduce((s: number, l: any) => s + Number(l.orderCount || 0), 0)
+      const rows = leadsRes.ok && Array.isArray(leadsRes.data?.leads) ? leadsRes.data.leads : []
+      const kpiRows = kpiRes.ok && Array.isArray(kpiRes.data?.rows) ? kpiRes.data.rows : []
 
-        demo.kpi = {
-          ...demo.kpi,
-          totalLeads,
-          totalTransactions: totalOrders,
+      const filteredRows = rows.filter((l: any) => {
+        if (filters.owner && (l.pic?.name || '') !== filters.owner) return false
+        if (filters.prospekType && (l.source?.name || '') !== filters.prospekType) return false
+        if (filters.stage && (l.isFinished ? 'Selesai' : l.status) !== filters.stage) return false
+        return true
+      })
+
+      const totalLeads = filteredRows.length
+      const orderLeads = filteredRows.filter((l: any) => l.status === 'Order' || l.orderCount > 0 || l.isFinished).length
+      const totalOrders = filteredRows.reduce((s: number, l: any) => s + Number(l.orderCount || 0), 0)
+      const totalOmset = kpiRows.reduce((s: number, r: any) => s + Number(r.salesRealization || 0), 0)
+
+      const prospekMap: Record<string, number> = {}
+      const monthMap: Record<string, { omset: number; transactions: number }> = {}
+      const ownerSet = new Set<string>()
+      const sourceSet = new Set<string>()
+
+      for (const l of rows) {
+        if (l.pic?.name) ownerSet.add(l.pic.name)
+        if (l.source?.name) sourceSet.add(l.source.name)
+      }
+
+      for (const l of filteredRows) {
+        const src = l.source?.name || 'Lainnya'
+        prospekMap[src] = (prospekMap[src] || 0) + 1
+        const dt = l.createdAt || l.created_at
+        const label = dt
+          ? new Date(dt).toLocaleDateString('id-ID', { month: 'short', year: 'numeric' })
+          : 'Lainnya'
+        if (!monthMap[label]) monthMap[label] = { omset: 0, transactions: 0 }
+        monthMap[label].transactions += Number(l.orderCount || 0)
+      }
+
+      const monthLabels = Object.keys(monthMap)
+      const followUps = filteredRows
+        .filter((l: any) => (l.status || '') === 'Follow Up')
+        .slice(0, 20)
+        .map((l: any, idx: number) => ({
+          rowNumber: idx + 1,
+          prospekType: l.source?.name || '-',
+          eventType: '-',
+          name: l.name || '-',
+          contact: l.phoneNormalized || '-',
+          location: l.location || '-',
+          owner: l.pic?.name || '-',
+          status: l.status || 'Follow Up',
+          lastFollowUp: l.lastFollowUpAt ? String(l.lastFollowUpAt).slice(0, 10) : '-',
+          nextFollowUp: l.nextFollowUpAt ? String(l.nextFollowUpAt).slice(0, 10) : '-',
+          dueState: 'Jadwal',
+        }))
+
+      dashboardData.value = {
+        kpi: {
           totalSales: totalOmset,
+          totalTransactions: totalOrders,
+          totalLeads,
           leadsClosing: orderLeads,
           winRate: String(totalLeads > 0 ? Math.round((orderLeads / totalLeads) * 1000) / 10 : 0),
-        }
-        ;(demo as any).leads = rows.slice(0, 50).map((l: any) => ({
-          id: l.leadCode || String(l.id),
-          name: l.name,
-          phone: l.phoneNormalized || '-',
-          owner: l.pic?.name || '-',
-          prospekType: l.source?.name || '-',
-          stage: l.isFinished ? 'Selesai' : l.status,
-          omset: 0,
-          followUpDate: l.nextFollowUpAt ? String(l.nextFollowUpAt).slice(0, 10) : '-',
-          notes: l.need || '-',
-        }))
-        if (kpiRows.length) {
-          ;(demo as any).ownerPerformance = kpiRows.map((r: any) => ({
-            owner: r.picName,
-            leadsCount: totalLeads,
-            ordersCount: totalOrders,
-            omset: Number(r.salesRealization || 0),
-            target: Number(r.salesTarget || 150000000),
-          }))
-        }
+        },
+        pipeline: {
+          Order: orderLeads,
+          'Belum Order': Math.max(0, totalLeads - orderLeads),
+        },
+        prospekType: Object.keys(prospekMap).length ? prospekMap : { 'Belum ada data': 0 },
+        omsetBySales: {
+          labels: kpiRows.map((r: any) => r.picName),
+          values: kpiRows.map((r: any) => Number(r.salesRealization || 0)),
+          targets: kpiRows.map((r: any) => Number(r.salesTarget || 150000000)),
+        },
+        trend: {
+          labels: monthLabels.length ? monthLabels : ['-'],
+          omset: monthLabels.length ? monthLabels.map((m) => monthMap[m].omset) : [0],
+          transactions: monthLabels.length ? monthLabels.map((m) => monthMap[m].transactions) : [0],
+        },
+        followUps,
+        owners: Array.from(ownerSet),
+        prospekTypes: Array.from(sourceSet),
       }
-      dashboardData.value = demo
     } catch {
       dashboardData.value = getDemoData()
     } finally {
