@@ -86,6 +86,36 @@ class ProductionQueueController extends Controller
             ]));
         }
 
+        if ($source === 'all' || $source === 'content_request') {
+            ContentRequest::with(['creator:id,name,division', 'assignee:id,name'])
+                ->get()
+                ->each(function (ContentRequest $r) use ($items, $status) {
+                    $mappedStatus = self::CONTENT_STATUS_MAP[$r->status] ?? 'pending';
+                    if ($status !== 'all' && $mappedStatus !== $status) {
+                        return;
+                    }
+                    $items->push([
+                        'id' => $r->id,
+                        'request_code' => $r->code ?? ('REQ-' . $r->id),
+                        'source' => 'content_request',
+                        'source_label' => 'Request Konten',
+                        'type' => $r->format ?? $r->content_type,
+                        'type_label' => $r->format ?? $r->content_type,
+                        'division' => $r->division ?: ($r->creator?->division ?: 'Marketing'),
+                        'requester' => $r->creator?->name,
+                        'assignee' => $r->assignee?->name,
+                        'assigned_to' => $r->assigned_to,
+                        'created_at' => $r->created_at?->toIso8601String(),
+                        'deadline_at' => $r->deadline_at?->format('Y-m-d'),
+                        'description' => $r->title,
+                        'status' => $mappedStatus,
+                        'raw_status' => $r->status,
+                        'result_link' => $r->result_link,
+                        'priority' => $r->priority,
+                    ]);
+                });
+        }
+
         if ($source === 'all' || $source === 'purchase_request') {
             $q = PurchaseDesignRequest::with(['creator:id,name,division', 'assignee:id,name']);
             if ($status !== 'all') $q->where('status', $status);
@@ -116,6 +146,36 @@ class ProductionQueueController extends Controller
                 'result_link' => $r->result_link,
                 'priority' => $r->priority,
             ]));
+        }
+
+        if ($source === 'all' || $source === 'content_request') {
+            ContentRequest::with(['creator:id,name,division', 'assignee:id,name'])
+                ->get()
+                ->each(function (ContentRequest $r) use ($items, $status) {
+                    $mappedStatus = self::CONTENT_STATUS_MAP[$r->status] ?? 'pending';
+                    if ($status !== 'all' && $mappedStatus !== $status) {
+                        return;
+                    }
+                    $items->push([
+                        'id' => $r->id,
+                        'request_code' => $r->code ?? ('REQ-' . $r->id),
+                        'source' => 'content_request',
+                        'source_label' => 'Request Konten',
+                        'type' => $r->format ?? $r->content_type,
+                        'type_label' => $r->format ?? $r->content_type,
+                        'division' => $r->division ?: ($r->creator?->division ?: 'Marketing'),
+                        'requester' => $r->creator?->name,
+                        'assignee' => $r->assignee?->name,
+                        'assigned_to' => $r->assigned_to,
+                        'created_at' => $r->created_at?->toIso8601String(),
+                        'deadline_at' => $r->deadline_at?->format('Y-m-d'),
+                        'description' => $r->title,
+                        'status' => $mappedStatus,
+                        'raw_status' => $r->status,
+                        'result_link' => $r->result_link,
+                        'priority' => $r->priority,
+                    ]);
+                });
         }
 
         // Ringkasan per status (untuk kartu KPI)
