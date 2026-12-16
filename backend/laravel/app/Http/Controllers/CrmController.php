@@ -855,4 +855,48 @@ class CrmController extends Controller
 
         return response()->json(['logs' => []]);
     }
+
+    public function storeLead(Request $request)
+    {
+        $validated = $request->validate([
+            'name' => 'required|string|max:150',
+            'phone' => 'required|string|max:50',
+            'location' => 'nullable|string|max:150',
+            'sourceName' => 'nullable|string|max:100',
+            'status' => 'nullable|string|in:Follow Up,ORDER,NO ORDER,VISIT,WAITING,INVALID,BADDEBT',
+            'claimSelf' => 'nullable|boolean',
+        ]);
+
+        $phoneNorm = preg_replace('/\D+/', '', $validated['phone']) ?: $validated['phone'];
+        $sourceName = trim((string) ($validated['sourceName'] ?? 'Database Kencana')) ?: 'Database Kencana';
+
+        $source = DB::table('crm_sources')->where('name', $sourceName)->first();
+        $sourceId = $source ? (int) $source->id : (int) DB::table('crm_sources')->insertGetId([
+            'name' => $sourceName,
+            'created_at' => now(),
+            'updated_at' => now(),
+        ]);
+
+        $status = $validated['status'] ?? 'Follow Up';
+        $picId = !empty($validated['claimSelf']) ? $request->user()?->id : null;
+        $leadCode = 'LEAD-' . str_pad((string) ((DB::table('crm_leads')->max('id') ?? 0) + 1), 6, '0', STR_PAD_LEFT);
+
+        $id = DB::table('crm_leads')->insertGetId([
+            'lead_code' => $leadCode,
+            'name' => trim($validated['name']),
+            'phone_raw' => trim($validated['phone']),
+            'phone_normalized' => $phoneNorm,
+            'location' => trim((string) ($validated['location'] ?? '')) ?: null,
+            'source_id' => $sourceId,
+            'pic_id' => $picId,
+            'status' => $status,
+            'needs_completion' => false,
+            'is_finished' => strtoupper($status) === 'ORDER',
+            'is_invalid' => strtoupper($status) === 'INVALID',
+            'created_at' => now(),
+            'updated_at' => now(),
+        ]);
+
+        return response()->json(['ok' => true, 'id' => $id, 'leadCode' => $leadCode], 201);
+    }
 }

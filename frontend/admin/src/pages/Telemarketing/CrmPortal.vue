@@ -12,6 +12,12 @@
 
       <div class="flex flex-wrap items-center gap-2">
         <button
+          @click="openAddLeadModal"
+          class="px-3 py-1.5 text-xs font-medium rounded-lg bg-emerald-600 text-white hover:bg-emerald-700 flex items-center gap-1.5"
+        >
+          + Tambah Lead
+        </button>
+        <button
           @click="loadData"
           :disabled="loading"
           class="px-3 py-1.5 text-xs font-medium rounded-lg border border-slate-300 bg-white text-slate-700 hover:bg-slate-100 flex items-center gap-1.5 disabled:opacity-50"
@@ -776,6 +782,63 @@
     </template>
 
     <!-- MODAL CATAT CALL -->
+    <!-- Add Lead Modal -->
+    <div v-if="showAddLeadModal" class="fixed inset-0 z-50 bg-slate-900/40 flex items-center justify-center p-4">
+      <div class="bg-white rounded-xl shadow-xl border border-slate-200 w-full max-w-md p-5 space-y-4">
+        <div class="flex items-center justify-between">
+          <h3 class="text-sm font-bold text-slate-800">Tambah Lead Baru</h3>
+          <button @click="showAddLeadModal = false" class="text-xs text-slate-400 hover:text-slate-600">Tutup</button>
+        </div>
+        <div v-if="modalError" class="bg-red-50 border border-red-200 text-red-700 rounded-lg p-2.5 text-xs">
+          {{ modalError }}
+        </div>
+        <div class="space-y-3 text-xs">
+          <div>
+            <label class="block font-medium text-slate-700 mb-1">Nama Customer (Wajib)</label>
+            <input v-model="addLeadForm.name" type="text" placeholder="Contoh: Budi Santoso" class="w-full px-3 py-2 border border-slate-300 rounded-lg" />
+          </div>
+          <div>
+            <label class="block font-medium text-slate-700 mb-1">No. HP / WhatsApp (Wajib)</label>
+            <input v-model="addLeadForm.phone" type="text" placeholder="Contoh: 081234567890" class="w-full px-3 py-2 border border-slate-300 rounded-lg" />
+          </div>
+          <div>
+            <label class="block font-medium text-slate-700 mb-1">Lokasi / Kota</label>
+            <input v-model="addLeadForm.location" type="text" placeholder="Contoh: Surabaya" class="w-full px-3 py-2 border border-slate-300 rounded-lg" />
+          </div>
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label class="block font-medium text-slate-700 mb-1">Source</label>
+              <select v-model="addLeadForm.sourceName" class="w-full px-3 py-2 border border-slate-300 rounded-lg">
+                <option v-for="src in addLeadSourceOptions" :key="src" :value="src">{{ src }}</option>
+              </select>
+            </div>
+            <div>
+              <label class="block font-medium text-slate-700 mb-1">Status Awal</label>
+              <select v-model="addLeadForm.status" class="w-full px-3 py-2 border border-slate-300 rounded-lg">
+                <option v-for="opt in STATUS_OPTIONS" :key="opt" :value="opt">{{ opt }}</option>
+              </select>
+            </div>
+          </div>
+          <label class="inline-flex items-center gap-2 text-slate-700 cursor-pointer pt-1">
+            <input v-model="addLeadForm.claimSelf" type="checkbox" class="rounded border-slate-300" />
+            <span>Langsung klaim ke akun saya (PIC)</span>
+          </label>
+        </div>
+        <div class="flex justify-end gap-2">
+          <button @click="showAddLeadModal = false" class="px-3 py-1.5 text-xs rounded-lg border border-slate-300 text-slate-700">
+            Batal
+          </button>
+          <button
+            @click="submitNewLead"
+            :disabled="addingLead"
+            class="px-3.5 py-1.5 text-xs font-medium rounded-lg bg-emerald-600 text-white hover:bg-emerald-700 disabled:opacity-50"
+          >
+            {{ addingLead ? 'Menyimpan...' : 'Simpan Lead' }}
+          </button>
+        </div>
+      </div>
+    </div>
+
     <div v-if="callModalLead" class="fixed inset-0 z-50 bg-slate-900/40 flex items-center justify-center p-4">
       <div class="bg-white rounded-xl shadow-xl border border-slate-200 w-full max-w-md p-5 space-y-4">
         <div class="flex items-center justify-between">
@@ -1117,6 +1180,73 @@ function closeProductDropdownDelayed() {
   window.setTimeout(() => {
     showProductDropdown.value = false
   }, 150)
+}
+
+const addLeadSourceOptions = computed(() => {
+  const defaults = [
+    'Database Kencana',
+    'Digital Marketing',
+    'Event Marketing',
+    'Penawaran',
+    'Kalkulator',
+    'WhatsApp',
+    'Instagram',
+    'Facebook',
+    'TikTok',
+    'Website',
+    'Referensi',
+  ]
+  const fromLeads = (leadsData.value?.leads || []).map((l: any) => l.source?.name).filter(Boolean)
+  const fromQueue = [
+    ...(queueData.value?.terlambat || []),
+    ...(queueData.value?.hariIni || []),
+    ...(queueData.value?.terjadwal || []),
+  ]
+    .map((l: any) => l.source?.name)
+    .filter(Boolean)
+  return Array.from(new Set([...defaults, ...fromLeads, ...fromQueue]))
+})
+
+const showAddLeadModal = ref(false)
+const addingLead = ref(false)
+const addLeadForm = ref({
+  name: '',
+  phone: '',
+  location: '',
+  sourceName: 'Database Kencana',
+  status: 'Follow Up',
+  claimSelf: true,
+})
+function openAddLeadModal() {
+  modalError.value = ''
+  addLeadForm.value = {
+    name: '',
+    phone: '',
+    location: '',
+    sourceName: 'Database Kencana',
+    status: 'Follow Up',
+    claimSelf: true,
+  }
+  showAddLeadModal.value = true
+}
+async function submitNewLead() {
+  if (!addLeadForm.value.name.trim() || !addLeadForm.value.phone.trim()) {
+    modalError.value = 'Nama dan No. HP wajib diisi.'
+    return
+  }
+  addingLead.value = true
+  modalError.value = ''
+  const r = await crmFetch('/leads', {
+    method: 'POST',
+    body: JSON.stringify(addLeadForm.value),
+  })
+  addingLead.value = false
+  if (r.ok) {
+    showAddLeadModal.value = false
+    await loadData()
+  } else {
+    modalError.value = (r.data as any)?.error || (r.data as any)?.message || 'Gagal menambah lead'
+  }
 }
 
 const callForm = ref({ result: 'WAITING', note: '' })
