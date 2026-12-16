@@ -152,7 +152,7 @@ const socmedHomePath = computed(() => {
 const moduleOptions = computed(() => {
   const opts: Array<{ label: string; value: 'main' | 'socmed' | 'budget' | 'event' | 'nmcc' | 'telemarketing'; icon: string; path: string }> = []
   if (authStore.hasPermission('dashboard.view') && !authStore.isEventOnlyUser && !authStore.isSocmedOnlyUser && !authStore.isBudgetOnlyUser && authStore.role !== 'telemarketing') {
-    opts.push({ label: 'Website & Konten', value: 'main', icon: 'pi pi-globe', path: '/dashboard' })
+    opts.push({ label: 'Website & Artikel', value: 'main', icon: 'pi pi-globe', path: '/dashboard' })
   }
   if (authStore.hasAnySocmedPermission || authStore.isSocmedOnlyUser || authStore.isSuperAdmin || authStore.isAdmin) {
     opts.push({
