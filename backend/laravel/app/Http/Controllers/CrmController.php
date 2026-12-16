@@ -16,7 +16,8 @@ class CrmController extends Controller
 
         $leads = DB::table('crm_leads as l')
             ->leftJoin('crm_sources as s', 's.id', '=', 'l.source_id')
-            ->select('l.*', 's.name as source_name')
+            ->leftJoin('users as u', 'u.id', '=', 'l.pic_id')
+            ->select('l.*', 's.name as source_name', 'u.name as pic_name')
             ->where('l.needs_completion', false)
             ->where('l.is_finished', false)
             ->where('l.is_invalid', false)
@@ -24,7 +25,7 @@ class CrmController extends Controller
             ->get()
             ->map(function ($l) {
                 $l->source = $l->source_name ? ['name' => $l->source_name] : null;
-                $l->pic = $l->pic_id ? ['id' => $l->pic_id, 'name' => $l->pic_name ?: ('PIC #' . $l->pic_id)] : null;
+                $l->pic = $l->pic_id ? ['id' => $l->pic_id, 'name' => ($l->pic_name ?? null) ?: ('PIC #' . $l->pic_id)] : null;
                 $l->leadCode = $l->lead_code;
                 $l->phoneNormalized = $l->phone_normalized;
                 $l->orderCount = $l->order_count;
@@ -598,12 +599,12 @@ class CrmController extends Controller
     public function updateLeadStatus(Request $request, $id)
     {
         $validated = $request->validate([
-            'status' => 'required|string|in:Follow Up,Order,No Order,Visit,Waiting,Invalid,Tanya Harga,Selesai',
+            'status' => 'required|string|in:ORDER,NO ORDER,VISIT,WAITING,INVALID,BADDEBT,Follow Up,Order,No Order,Visit,Waiting,Invalid,Tanya Harga,Selesai',
         ]);
 
         $status = $validated['status'];
-        $isFinished = $status === 'Selesai';
-        $isInvalid = $status === 'Invalid';
+        $isFinished = $status === 'Selesai' || strtoupper($status) === 'ORDER';
+        $isInvalid = strtoupper($status) === 'INVALID';
 
         if (is_string($id) && str_starts_with($id, 'pnw-')) {
             $pnwId = (int) substr($id, 4);

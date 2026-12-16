@@ -160,7 +160,7 @@
                 <td class="p-2.5 text-slate-600">{{ l.source?.name || '-' }}</td>
                 <td class="p-2.5">
                   <select
-                    :value="l.isFinished ? 'Selesai' : l.status"
+                    :value="normalizeStatusForSelect(l)"
                     @change="updateLeadStatus(l, ($event.target as HTMLSelectElement).value)"
                     :disabled="updatingLeadId === l.id"
                     :class="['px-2 py-1 rounded-lg text-[11px] font-semibold border border-transparent cursor-pointer focus:outline-none focus:ring-2 focus:ring-blue-500 disabled:opacity-50', statusBadge(l.status, l.isFinished)]"
@@ -306,7 +306,7 @@
                 </td>
                 <td class="p-2.5">
                   <select
-                    :value="l.isFinished ? 'Selesai' : l.status"
+                    :value="normalizeStatusForSelect(l)"
                     @change="updateLeadStatus(l, ($event.target as HTMLSelectElement).value)"
                     :disabled="updatingLeadId === l.id"
                     :class="['px-2 py-1 rounded-lg text-[11px] font-semibold border border-transparent cursor-pointer focus:outline-none focus:ring-2 focus:ring-blue-500 disabled:opacity-50', statusBadge(l.status, l.isFinished)]"
@@ -753,13 +753,12 @@
           <div>
             <label class="block font-medium text-slate-700 mb-1">Hasil Call</label>
             <select v-model="callForm.result" class="w-full px-3 py-2 border border-slate-300 rounded-lg">
-              <option value="Follow Up">Follow Up</option>
-              <option value="Tanya Harga">Tanya Harga</option>
-              <option value="Visit">Visit</option>
-              <option value="Waiting">Waiting</option>
-              <option value="No Order">No Order</option>
-              <option value="Invalid">Invalid</option>
-              <option value="Order">Order</option>
+              <option value="ORDER">ORDER</option>
+              <option value="NO ORDER">NO ORDER</option>
+              <option value="VISIT">VISIT</option>
+              <option value="WAITING">WAITING</option>
+              <option value="INVALID">INVALID</option>
+              <option value="BADDEBT">BADDEBT</option>
             </select>
           </div>
           <div>
@@ -806,9 +805,31 @@
             <label class="block font-medium text-slate-700 mb-1">Omset (Rp)</label>
             <input v-model.number="orderForm.amount" type="number" min="1" placeholder="Contoh: 25000000" class="w-full px-3 py-2 border border-slate-300 rounded-lg" />
           </div>
-          <div>
+          <div class="relative">
             <label class="block font-medium text-slate-700 mb-1">Kebutuhan / Produk</label>
-            <input v-model="orderForm.need" type="text" placeholder="Contoh: Rangka Atap + Genteng Metal" class="w-full px-3 py-2 border border-slate-300 rounded-lg" />
+            <input
+              v-model="orderForm.need"
+              type="text"
+              @focus="showProductDropdown = true"
+              @input="showProductDropdown = true"
+              @blur="closeProductDropdownDelayed"
+              placeholder="Ketik untuk mencari produk Kencana..."
+              class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500"
+            />
+            <div
+              v-if="showProductDropdown && filteredKencanaProducts.length"
+              class="absolute z-50 left-0 right-0 mt-1 bg-white border border-slate-200 rounded-lg shadow-lg max-h-44 overflow-y-auto py-1"
+            >
+              <button
+                v-for="prod in filteredKencanaProducts"
+                :key="prod"
+                type="button"
+                @mousedown.prevent="selectKencanaProduct(prod)"
+                class="w-full text-left px-3 py-1.5 text-xs text-slate-700 hover:bg-blue-50 hover:text-blue-700 transition-colors"
+              >
+                {{ prod }}
+              </button>
+            </div>
           </div>
         </div>
         <div class="flex justify-end gap-2">
@@ -1002,10 +1023,70 @@ const kpiData = ref<any>(null)
 const leadSearch = ref('')
 const leadStatusFilter = ref('ALL')
 const updatingLeadId = ref<number | null>(null)
-const STATUS_OPTIONS = ['ORDER', 'NO ORDER', 'VISIT', 'WAITING', 'INVALID', 'BADDEBT']
+const STATUS_OPTIONS = ['Follow Up', 'ORDER', 'NO ORDER', 'VISIT', 'WAITING', 'INVALID', 'BADDEBT']
+
+function normalizeStatusForSelect(l: any): string {
+  if (l?.isFinished) return 'ORDER'
+  const raw = String(l?.status || '').trim()
+  if (!raw) return 'WAITING'
+  const match = STATUS_OPTIONS.find((opt) => opt.toLowerCase() === raw.toLowerCase())
+  return match || raw
+}
 
 const callModalLead = ref<any>(null)
-const callForm = ref({ result: 'Follow Up', note: '' })
+const KENCANA_PRODUCTS = [
+  'Rangka Atap Baja Ringan (Truss)',
+  'Canal C / C-Channel',
+  'Reng Baja Ringan',
+  'Genteng Metal',
+  'Genteng Metal Pasir (Stone Coated)',
+  'Atap Spandek / Galvalum',
+  'Atap Spandek Pasir',
+  'Bondek / Decking',
+  'Wiremesh',
+  'Hollow Plafon',
+  'Furing Plafon',
+  'Plafon PVC / Para-Para',
+  'Pagar BRC',
+  'Insulasi / Aluminium Foil',
+  'Nok / Bubungan',
+  'Talang Jurai',
+  'Sekrup & Aksesoris Baja Ringan',
+]
+const productOptions = ref<string[]>([...KENCANA_PRODUCTS])
+const showProductDropdown = ref(false)
+const filteredKencanaProducts = computed(() => {
+  const q = (orderForm.value.need || '').toLowerCase().trim()
+  if (!q) return productOptions.value
+  return productOptions.value.filter((p) => p.toLowerCase().includes(q))
+})
+async function loadAdminProducts() {
+  try {
+    const res = await fetch('/api/public/products?per_page=200')
+    if (!res.ok) return
+    const json = await res.json()
+    const items = Array.isArray(json?.data) ? json.data : Array.isArray(json) ? json : []
+    const names = items
+      .map((p: any) => String(p?.name || p?.title || '').trim())
+      .filter((n: string) => n.length > 0)
+    if (names.length) {
+      productOptions.value = Array.from(new Set([...names, ...KENCANA_PRODUCTS]))
+    }
+  } catch {
+    // keep fallback list
+  }
+}
+function selectKencanaProduct(prod: string) {
+  orderForm.value.need = prod
+  showProductDropdown.value = false
+}
+function closeProductDropdownDelayed() {
+  window.setTimeout(() => {
+    showProductDropdown.value = false
+  }, 150)
+}
+
+const callForm = ref({ result: 'WAITING', note: '' })
 const orderModalLead = ref<any>(null)
 const orderForm = ref({ spNumber: '', amount: 0, need: '' })
 const detailModalLead = ref<any>(null)
@@ -1127,7 +1208,7 @@ async function updateLeadStatus(lead: any, newStatus: string) {
 
 function openCallModal(lead: any) {
   callModalLead.value = lead
-  callForm.value = { result: 'Follow Up', note: '' }
+  callForm.value = { result: 'WAITING', note: '' }
 }
 
 async function submitCall() {
@@ -1355,6 +1436,9 @@ async function updateLeadPic(lead: any, picIdStr: string) {
   }
 }
 
-onMounted(loadData)
+onMounted(() => {
+  loadData()
+  loadAdminProducts()
+})
 watch(crmPath, loadData)
 </script>
