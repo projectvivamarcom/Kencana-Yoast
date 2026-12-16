@@ -617,17 +617,26 @@ class CrmController extends Controller
         ]);
 
         $status = $validated['status'];
-        $isFinished = $status === 'Selesai' || strtoupper($status) === 'ORDER';
-        $isInvalid = strtoupper($status) === 'INVALID';
+        $statusUpper = strtoupper($status);
+        $isFinished = $status === 'Selesai' || $statusUpper === 'ORDER';
+        $isInvalid = $statusUpper === 'INVALID';
+        $shouldScheduleFollowUp = in_array($statusUpper, ['FOLLOW UP', 'TANYA HARGA', 'INVALID'], true);
+        $today = now()->toDateString();
+        $nextFollowUp = now()->addMonthsNoOverflow(3)->toDateString();
 
         if (is_string($id) && str_starts_with($id, 'pnw-')) {
             $pnwId = (int) substr($id, 4);
+            $pnwUpdate = [
+                'status' => $isFinished ? 'Order' : $status,
+                'updated_at' => now(),
+            ];
+            if ($shouldScheduleFollowUp) {
+                $pnwUpdate['last_follow_up_at'] = $today;
+                $pnwUpdate['next_follow_up_at'] = $nextFollowUp;
+            }
             $updated = DB::table('penawaran_leads')
                 ->where('id', $pnwId)
-                ->update([
-                    'status' => $isFinished ? 'Order' : $status,
-                    'updated_at' => now(),
-                ]);
+                ->update($pnwUpdate);
 
             if (!$updated) {
                 return response()->json(['error' => 'Lead tidak ditemukan'], 404);
@@ -641,14 +650,20 @@ class CrmController extends Controller
             ]);
         }
 
+        $crmUpdate = [
+            'status' => $isFinished ? 'Order' : $status,
+            'is_finished' => $isFinished,
+            'is_invalid' => $isInvalid,
+            'updated_at' => now(),
+        ];
+        if ($shouldScheduleFollowUp) {
+            $crmUpdate['last_follow_up_at'] = $today;
+            $crmUpdate['next_follow_up_at'] = $nextFollowUp;
+        }
+
         $updated = DB::table('crm_leads')
             ->where('id', $id)
-            ->update([
-                'status' => $isFinished ? 'Order' : $status,
-                'is_finished' => $isFinished,
-                'is_invalid' => $isInvalid,
-                'updated_at' => now(),
-            ]);
+            ->update($crmUpdate);
 
         if (!$updated) {
             return response()->json(['error' => 'Lead tidak ditemukan'], 404);
@@ -958,5 +973,85 @@ class CrmController extends Controller
         }
 
         return response()->json(['ok' => true]);
+    }
+
+    /**
+     * Export leads to CSV (Excel-compatible UTF-8 BOM) with optional kota/lokasi, source, pic, status, search filters.
+     */
+    public function exportLeads(Request $request)
+    {
+        $response = $this->leads($request);
+        $payload = json_decode($response->getContent(), true);
+        $leads = $payload['leads'] ?? [];
+
+        $lokasi = trim((string) $request->query('lokasi', ''));
+        $source = trim((string) $request->query('source', ''));
+        $pic = trim((string) $request->query('pic', ''));
+        $status = trim((string) $request->query('status', ''));
+        $search = strtolower(trim((string) $request->query('search', '')));
+
+        $filtered = array_filter($leads, function ($l) use ($lokasi, $source, $pic, $status, $search) {
+            if ($lokasi !== '' && $lokasi !== 'ALL') {
+                if (strcasecmp(trim((string) ($l['location'] ?? '')), $lokasi) !== 0) {
+                    return false;
+                }
+            }
+            if ($source !== '' && $source !== 'ALL') {
+                if (($l['source']['name'] ?? '-') !== $source) {
+                    return false;
+                }
+            }
+            if ($pic !== '' && $pic !== 'ALL') {
+                if (($l['pic']['name'] ?? '-') !== $pic) {
+                    return false;
+                }
+            }
+            if ($status !== '' && $status !== 'ALL') {
+                $statusText = !empty($l['isFinished']) ? 'Selesai' : ($l['status'] ?? '');
+                if ($statusText !== $status) {
+                    return false;
+                }
+            }
+            if ($search !== '') {
+                $haystack = strtolower(
+                    ($l['leadCode'] ?? '') . ' ' .
+                    ($l['name'] ?? '') . ' ' .
+                    ($l['phoneNormalized'] ?? '') . ' ' .
+                    ($l['location'] ?? '') . ' ' .
+                    ($l['source']['name'] ?? '')
+                );
+                if (strpos($haystack, $search) === false) {
+                    return false;
+                }
+            }
+            return true;
+        });
+
+        $slug = $lokasi !== '' && $lokasi !== 'ALL'
+            ? preg_replace('/[^a-z0-9]+/i', '_', strtolower($lokasi))
+            : 'semua_kota';
+        $filename = 'leads_' . trim($slug, '_') . '_' . date('Y-m-d') . '.csv';
+
+        return response()->streamDownload(function () use ($filtered) {
+            $out = fopen('php://output', 'w');
+            fwrite($out, "\xEF\xBB\xBF");
+            fputcsv($out, ['Kode', 'Tanggal', 'Nama', 'No. HP', 'Lokasi / Kota', 'Source', 'PIC', 'Status', 'Total Order']);
+            foreach ($filtered as $l) {
+                fputcsv($out, [
+                    $l['leadCode'] ?? '',
+                    $l['createdAt'] ?? '',
+                    $l['name'] ?? '',
+                    $l['phoneNormalized'] ?? '',
+                    $l['location'] ?? '',
+                    $l['source']['name'] ?? '',
+                    $l['pic']['name'] ?? '',
+                    !empty($l['isFinished']) ? 'Selesai' : ($l['status'] ?? ''),
+                    $l['orderCount'] ?? 0,
+                ]);
+            }
+            fclose($out);
+        }, $filename, [
+            'Content-Type' => 'text/csv; charset=UTF-8',
+        ]);
     }
 }

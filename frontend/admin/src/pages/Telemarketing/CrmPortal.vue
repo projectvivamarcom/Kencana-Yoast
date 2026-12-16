@@ -190,12 +190,15 @@
                 <td class="p-2.5 text-slate-700">{{ l.phoneNormalized || '-' }}</td>
                 <td class="p-2.5 text-slate-600">{{ l.source?.name || '-' }}</td>
                 <td class="p-2.5">
-                  <span
+                  <button
                     v-if="l.pic?.name"
-                    :class="['inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold border whitespace-nowrap', picBadgeClass(l.pic.name)]"
+                    @click="unclaimLead(l)"
+                    :disabled="updatingLeadId === l.id"
+                    title="Klik untuk membatalkan ambil lead"
+                    :class="['inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold border whitespace-nowrap cursor-pointer hover:opacity-80 disabled:opacity-50', picBadgeClass(l.pic.name)]"
                   >
                     {{ l.pic.name }}
-                  </span>
+                  </button>
                   <button
                     v-else
                     @click="claimLead(l)"
@@ -227,14 +230,6 @@
                       class="p-1.5 rounded-md bg-blue-50 text-blue-700 hover:bg-blue-100"
                     >
                       <Phone class="w-4 h-4" />
-                    </button>
-                    <button
-                      @click="openOrderModal(l)"
-                      title="Order"
-                      aria-label="Order"
-                      class="p-1.5 rounded-md bg-green-50 text-green-700 hover:bg-green-100"
-                    >
-                      <ShoppingCart class="w-4 h-4" />
                     </button>
                     <button
                       @click="openDetailModal(l)"
@@ -302,6 +297,13 @@
               class="px-3 py-1.5 rounded-lg border border-slate-200 bg-white text-xs text-slate-700 w-52 focus:outline-none focus:ring-2 focus:ring-blue-500"
             />
             <select
+              v-model="leadLocationFilter"
+              class="px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-xs text-slate-700"
+            >
+              <option value="ALL">Semua Kota / Region</option>
+              <option v-for="loc in leadLocations" :key="loc" :value="loc">{{ loc }}</option>
+            </select>
+            <select
               v-model="leadSourceFilter"
               class="px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-xs text-slate-700"
             >
@@ -350,33 +352,20 @@
                 <td class="p-2.5 text-slate-600">{{ l.location || '-' }}</td>
                 <td class="p-2.5 text-slate-600">{{ l.source?.name || '-' }}</td>
                 <td class="p-2.5">
-                  <span
+                  <button
                     v-if="l.pic?.name"
-                    :class="['inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold border whitespace-nowrap', picBadgeClass(l.pic.name)]"
+                    @click="unclaimLead(l)"
+                    :disabled="updatingLeadId === l.id"
+                    title="Klik untuk membatalkan ambil lead"
+                    :class="['inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold border whitespace-nowrap cursor-pointer hover:opacity-80 disabled:opacity-50', picBadgeClass(l.pic.name)]"
                   >
                     {{ l.pic.name }}
-                  </span>
+                  </button>
                   <button
                     v-else
                     @click="claimLead(l)"
                     :disabled="updatingLeadId === l.id"
                     class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-amber-50 text-amber-700 border border-amber-200 hover:bg-amber-100 disabled:opacity-50 whitespace-nowrap"
-                  >
-                    {{ updatingLeadId === l.id ? 'Mengambil...' : 'Ambil Lead' }}
-                  </button>
-                </td>
-                <td class="p-2.5">
-                  <span
-                    v-if="l.pic?.name"
-                    :class="['inline-flex items-center px-3 py-1 rounded-full text-[11px] font-semibold border', picBadgeClass(l.pic.name)]"
-                  >
-                    {{ l.pic.name }}
-                  </span>
-                  <button
-                    v-else
-                    @click="claimLead(l)"
-                    :disabled="updatingLeadId === l.id"
-                    class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-amber-50 text-amber-700 border border-amber-200 hover:bg-amber-100 cursor-pointer disabled:opacity-50"
                   >
                     {{ updatingLeadId === l.id ? 'Mengambil...' : 'Ambil Lead' }}
                   </button>
@@ -403,14 +392,6 @@
                       class="p-1.5 rounded-md bg-blue-50 text-blue-700 hover:bg-blue-100"
                     >
                       <Phone class="w-4 h-4" />
-                    </button>
-                    <button
-                      @click="openOrderModal(l)"
-                      title="Order"
-                      aria-label="Order"
-                      class="p-1.5 rounded-md bg-green-50 text-green-700 hover:bg-green-100"
-                    >
-                      <ShoppingCart class="w-4 h-4" />
                     </button>
                     <button
                       @click="openDetailModal(l)"
@@ -997,7 +978,7 @@
         <div class="space-y-3 text-xs">
           <div>
             <label class="block font-medium text-slate-700 mb-1">Hasil Call</label>
-            <select v-model="callForm.result" class="w-full px-3 py-2 border border-slate-300 rounded-lg">
+            <select v-model="callForm.result" @change="onCallResultChange" class="w-full px-3 py-2 border border-slate-300 rounded-lg">
               <option v-for="opt in STATUS_OPTIONS" :key="opt" :value="opt">{{ opt }}</option>
             </select>
           </div>
@@ -1196,7 +1177,12 @@ const TABS = [
   { path: '/import', label: 'Import Excel', icon: Upload },
   { path: '/settings', label: 'Pengaturan', icon: Settings },
 ]
-const activeTab = ref((route.meta?.crmPath as string) || '/')
+const activeTab = ref(
+  (route.meta?.crmPath as string) || sessionStorage.getItem('crm_active_tab') || '/'
+)
+watch(activeTab, (val) => {
+  if (val) sessionStorage.setItem('crm_active_tab', val)
+})
 watch(
   () => route.meta?.crmPath,
   (val) => {
@@ -1240,7 +1226,18 @@ const pageSubtitle = computed(() => {
   }
 })
 
-const exportUrl = crmExportUrl()
+const exportUrl = computed(() => {
+  const base = crmExportUrl()
+  if (crmPath.value !== '/leads') return base
+  const params = new URLSearchParams()
+  if (leadLocationFilter.value !== 'ALL') params.set('lokasi', leadLocationFilter.value)
+  if (leadSourceFilter.value !== 'ALL') params.set('source', leadSourceFilter.value)
+  if (leadPicFilter.value !== 'ALL') params.set('pic', leadPicFilter.value)
+  if (leadStatusFilter.value !== 'ALL') params.set('status', leadStatusFilter.value)
+  if (leadSearch.value.trim()) params.set('search', leadSearch.value.trim())
+  const qs = params.toString()
+  return qs ? `${base}?${qs}` : base
+})
 function downloadTemplate(type: 'DM' | 'EVENT') {
   const headers =
     type === 'DM'
@@ -1531,8 +1528,18 @@ const avgKpiPoin = computed(() => {
   return (total / rows.length).toFixed(1)
 })
 
+const leadLocationFilter = ref('ALL')
 const leadSourceFilter = ref('ALL')
 const leadPicFilter = ref('ALL')
+
+const leadLocations = computed(() => {
+  const set = new Set<string>()
+  for (const l of leadsData.value?.leads || []) {
+    const loc = (l.location || '').trim()
+    if (loc && loc !== '-') set.add(loc)
+  }
+  return Array.from(set).sort((a, b) => a.localeCompare(b))
+})
 
 const leadSources = computed(() => {
   const set = new Set<string>()
@@ -1556,6 +1563,9 @@ const filteredLeads = computed(() => {
   return list.filter((l: any) => {
     const statusText = l.isFinished ? 'Selesai' : l.status
     if (leadStatusFilter.value !== 'ALL' && statusText !== leadStatusFilter.value) {
+      return false
+    }
+    if (leadLocationFilter.value !== 'ALL' && (l.location || '').trim() !== leadLocationFilter.value) {
       return false
     }
     if (leadSourceFilter.value !== 'ALL' && (l.source?.name || '-') !== leadSourceFilter.value) {
@@ -1636,6 +1646,13 @@ async function submitCall() {
   }
 }
 
+function onCallResultChange() {
+  if (callForm.value.result?.toUpperCase() === 'ORDER' && callModalLead.value) {
+    const lead = callModalLead.value
+    callModalLead.value = null
+    openOrderModal(lead)
+  }
+}
 function openOrderModal(lead: any) {
   orderModalLead.value = lead
   modalError.value = ''
@@ -1827,6 +1844,11 @@ async function claimLead(lead: any) {
     errorMsg.value = (r.data as any)?.error || 'Gagal mengambil lead'
     await loadData()
   }
+}
+
+async function unclaimLead(lead: any) {
+  if (!window.confirm(`Apakah Anda yakin tidak jadi mengambil lead "${lead.name}"?`)) return
+  await updateLeadPic(lead, '')
 }
 
 async function updateLeadPic(lead: any, picIdStr: string) {

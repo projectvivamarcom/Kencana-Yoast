@@ -624,6 +624,7 @@ Route::prefix('v1')->group(function () {
         Route::get('/admin/crm/region-customers/{id}/history', [\App\Http\Controllers\CrmRegionController::class, 'customerHistory']);
 
         Route::get('/admin/crm/leads', [\App\Http\Controllers\CrmController::class, 'leads']);
+        Route::get('/admin/crm/export', [\App\Http\Controllers\CrmController::class, 'exportLeads']);
         Route::post('/admin/crm/leads', [\App\Http\Controllers\CrmController::class, 'storeLead']);
         Route::put('/admin/crm/leads/{id}', [\App\Http\Controllers\CrmController::class, 'updateLead']);
         Route::delete('/admin/crm/leads/{id}', [\App\Http\Controllers\CrmController::class, 'deleteLead']);

@@ -19,17 +19,76 @@
         Belum ada data region. Jalankan <code>php artisan crm:import-region-customers &lt;file.xlsx&gt;</code> di server.
       </div>
 
-      <div v-else class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3">
+      <div v-else class="space-y-3">
+        <div class="flex flex-wrap items-center gap-2 bg-white rounded-xl px-4 py-2.5 border border-slate-100 shadow-sm">
+          <input
+            v-model="regionSearch"
+            type="search"
+            placeholder="Cari cabang / kota..."
+            class="px-3 py-1.5 rounded-lg border border-slate-200 bg-white text-xs text-slate-700 w-56 focus:outline-none focus:ring-2 focus:ring-blue-500"
+          />
+          <select
+            v-model="regionalFilter"
+            class="px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-xs text-slate-700"
+          >
+            <option value="ALL">Semua Regional</option>
+            <option v-for="reg in REGIONAL_OPTIONS" :key="reg.key" :value="reg.key">{{ reg.label }}</option>
+            <option value="OTHER">Kota Lainnya (dari Leads)</option>
+          </select>
+          <span class="text-xs text-slate-400 ml-auto">
+            Menampilkan {{ filteredRegions.length }} dari {{ regions.length }} cabang
+          </span>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2 bg-white rounded-xl px-4 py-2.5 border border-slate-100 shadow-sm">
+          <div class="flex items-center gap-2 text-xs text-slate-600">
+            <span class="font-medium">Pilih region untuk Export Excel (per sheet):</span>
+            <button
+              type="button"
+              class="px-2 py-1 rounded-md bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium"
+              @click="selectAllExportRegions"
+            >
+              Pilih Semua
+            </button>
+            <button
+              v-if="selectedExportRegionIds.length"
+              type="button"
+              class="px-2 py-1 rounded-md bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium"
+              @click="clearExportRegions"
+            >
+              Batal Pilih
+            </button>
+          </div>
+          <button
+            type="button"
+            :disabled="!selectedExportRegionIds.length || exportingMulti"
+            class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-emerald-600 text-white hover:bg-emerald-700 disabled:opacity-50"
+            @click="exportSelectedRegions"
+          >
+            {{ exportingMulti ? 'Mengekspor...' : `Export Excel (${selectedExportRegionIds.length} Region)` }}
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3">
         <div
-          v-for="r in regions"
+          v-for="r in filteredRegions"
           :key="r.id"
           class="bg-white rounded-xl p-4 shadow-sm border border-slate-100 space-y-3"
         >
           <div class="flex items-start justify-between gap-2">
-            <div>
-              <div class="text-sm font-bold text-slate-800">{{ r.name }}</div>
-              <div class="text-[11px] text-slate-500 mt-0.5">
-                {{ r.total }} customer · {{ r.called }} sudah di-call · {{ r.ordered }} order
+            <div class="flex items-start gap-2.5">
+              <input
+                type="checkbox"
+                :checked="selectedExportRegionIds.includes(r.id)"
+                class="mt-1 rounded border-slate-300 text-emerald-600 focus:ring-emerald-500 cursor-pointer"
+                title="Pilih untuk export Excel"
+                @change="toggleExportRegion(r.id)"
+              />
+              <div>
+                <div class="text-sm font-bold text-slate-800">{{ r.name }}</div>
+                <div class="text-[11px] text-slate-500 mt-0.5">
+                  {{ r.total }} customer · {{ r.called }} sudah di-call · {{ r.ordered }} order
+                </div>
               </div>
             </div>
             <button
@@ -66,6 +125,7 @@
               @click="addPic(r)"
             >+ Ambil</button>
           </div>
+        </div>
         </div>
       </div>
     </div>
@@ -135,7 +195,7 @@
                 <th class="p-2.5 w-10">No</th>
                 <th class="p-2.5">Customer ID</th>
                 <th class="p-2.5">Nama Customer</th>
-                <th class="p-2.5">Telepon</th>
+                <th class="p-2.5">Nomor Telepon</th>
                 <th class="p-2.5 w-36">Status Call</th>
                 <th class="p-2.5 min-w-[260px]">Keterangan</th>
                 <th class="p-2.5">Terakhir</th>
@@ -247,6 +307,34 @@ const myId = computed<number | null>(() => (authStore as any).user?.id ?? null)
 
 const errorMsg = ref('')
 const regions = ref<any[]>([])
+const regionSearch = ref('')
+const regionalFilter = ref('ALL')
+
+const REGIONAL_OPTIONS = [
+  { key: 'R1', label: 'Regional 1', branches: ['MASTRIP', 'SURABAYA', 'MOJOKERTO', 'SIDOARJO', 'TULUNGAGUNG', 'MALANG', 'KEDIRI', 'DENPASAR', 'SINGARAJA', 'BADUNG'] },
+  { key: 'R2', label: 'Regional 2', branches: ['TASIKMALAYA', 'CIREBON', 'PURWOKERTO', 'TEGAL', 'YOGYAKARTA', 'PEKALONGAN', 'KEBUMEN', 'CILACAP'] },
+  { key: 'R3', label: 'Regional 3', branches: ['JAKARTA', 'BOGOR', 'BEKASI', 'TANGERANG', 'BANDUNG', 'PURWAKARTA', 'PALEMBANG', 'LAMPUNG', 'PEKANBARU', 'JAMBI', 'PADANG'] },
+  { key: 'R5', label: 'Regional 5', branches: ['JEMBER', 'BANYUWANGI', 'PROBOLINGGO', 'LUMAJANG', 'SITUBONDO', 'SEMARANG', 'BIMA', 'LOMBOK', 'MAKASSAR'] },
+  { key: 'R6', label: 'Regional 6', branches: ['TEMANGGUNG', 'KARANGANYAR', 'PURWODADI', 'SOLO', 'KUDUS', 'PATI', 'MADIUN', 'TUBAN', 'GRESIK', 'NGANJUK', 'PONOROGO', 'JOMBANG'] },
+  { key: 'R7', label: 'Regional 7', branches: ['BANJARMASIN', 'BALIKPAPAN', 'SAMARINDA', 'PONTIANAK', 'PALU', 'KENDARI', 'MANADO'] },
+]
+
+const ALL_MAPPED_BRANCHES = new Set(REGIONAL_OPTIONS.flatMap((r) => r.branches))
+
+const filteredRegions = computed(() => {
+  const q = regionSearch.value.trim().toUpperCase()
+  const regObj = REGIONAL_OPTIONS.find((x) => x.key === regionalFilter.value)
+  return regions.value.filter((r) => {
+    const name = String(r.name || '').toUpperCase()
+    if (regionalFilter.value === 'OTHER') {
+      if (ALL_MAPPED_BRANCHES.has(name)) return false
+    } else if (regObj) {
+      if (!regObj.branches.includes(name)) return false
+    }
+    if (q && !name.includes(q)) return false
+    return true
+  })
+})
 const users = ref<{ id: number; name: string }[]>([])
 const statuses = ref<string[]>(['Follow Up', 'Tanya Harga', 'Order', 'Invalid'])
 const loadingRegions = ref(false)
@@ -370,21 +458,100 @@ async function removePic(region: any, userId: number) {
   else errorMsg.value = (r.data as any)?.error || 'Gagal melepas region'
 }
 
+import ExcelJS from 'exceljs'
+
+const selectedExportRegionIds = ref<number[]>([])
+const exportingMulti = ref(false)
+
+function toggleExportRegion(id: number) {
+  const idx = selectedExportRegionIds.value.indexOf(id)
+  if (idx >= 0) selectedExportRegionIds.value.splice(idx, 1)
+  else selectedExportRegionIds.value.push(id)
+}
+
+function selectAllExportRegions() {
+  selectedExportRegionIds.value = regions.value.map((r: any) => r.id)
+}
+
+function clearExportRegions() {
+  selectedExportRegionIds.value = []
+}
+
+function addRegionWorksheet(wb: ExcelJS.Workbook, regionName: string, rows: any[]) {
+  const safeName = regionName.replace(/[\\/*?:[\]]/g, '_').slice(0, 31) || 'Region'
+  const ws = wb.addWorksheet(safeName)
+  const headers = ['No', 'Customer ID', 'Nama Customer', 'Nomor Telepon', 'Keterangan']
+  const headerRow = ws.addRow(headers)
+  headerRow.font = { bold: true, color: { argb: 'FFFFFFFF' } }
+  headerRow.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FF1E3A8A' } }
+  headerRow.alignment = { vertical: 'middle', horizontal: 'left' }
+
+  let idx = 1
+  for (const c of rows) {
+    if ((c.name || '').trim() === 'Nama Customer') continue
+    ws.addRow([
+      c.rowNo || c.row_no || idx++,
+      c.customerCode ?? c.customer_code ?? '',
+      c.name ?? '',
+      c.phone ?? '',
+      c.note ?? '',
+    ])
+  }
+
+  ws.columns.forEach((col) => {
+    let maxLen = 12
+    col.eachCell?.({ includeEmpty: true }, (cell) => {
+      const len = String(cell.value ?? '').length
+      if (len + 3 > maxLen) maxLen = Math.min(len + 3, 45)
+    })
+    col.width = maxLen
+  })
+}
+
+async function downloadWorkbook(wb: ExcelJS.Workbook, filename: string) {
+  const buf = await wb.xlsx.writeBuffer()
+  const blob = new Blob([buf], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' })
+  const url = URL.createObjectURL(blob)
+  const a = document.createElement('a')
+  a.href = url
+  a.download = filename
+  a.click()
+  URL.revokeObjectURL(url)
+}
+
+async function exportSelectedRegions() {
+  if (!selectedExportRegionIds.value.length) return
+  exportingMulti.value = true
+  errorMsg.value = ''
+  try {
+    const wb = new ExcelJS.Workbook()
+    for (const id of selectedExportRegionIds.value) {
+      const region = regions.value.find((r: any) => r.id === id)
+      if (!region) continue
+      const r = await crmFetch<any>(`/regions/${id}/customers?perPage=5000`)
+      const rows = r.ok ? (r.data?.customers || []) : []
+      addRegionWorksheet(wb, region.name, rows)
+    }
+    const dateStr = new Date().toISOString().slice(0, 10)
+    await downloadWorkbook(wb, `EXPORT_REGION_${dateStr}.xlsx`)
+  } catch {
+    errorMsg.value = 'Gagal mengekspor region ke Excel'
+  } finally {
+    exportingMulti.value = false
+  }
+}
+
 async function exportRegion() {
   if (!activeRegion.value) return
   try {
-    const params: Record<string, string> = { status: statusFilter.value }
-    if (search.value.trim()) params.q = search.value.trim()
-    const res = await laravelClient.get(`/admin/crm/regions/${activeRegion.value.id}/export`, {
-      params,
-      responseType: 'blob',
-    })
-    const url = URL.createObjectURL(res.data)
-    const a = document.createElement('a')
-    a.href = url
-    a.download = `REGION_${activeRegion.value.name}.csv`
-    a.click()
-    URL.revokeObjectURL(url)
+    const params = new URLSearchParams({ status: statusFilter.value, perPage: '5000' })
+    if (search.value.trim()) params.set('q', search.value.trim())
+    const r = await crmFetch<any>(`/regions/${activeRegion.value.id}/customers?${params.toString()}`)
+    const rows = r.ok ? (r.data?.customers || []) : []
+    const wb = new ExcelJS.Workbook()
+    addRegionWorksheet(wb, activeRegion.value.name, rows)
+    const safeFile = activeRegion.value.name.replace(/[^A-Za-z0-9_-]+/g, '_')
+    await downloadWorkbook(wb, `REGION_${safeFile}.xlsx`)
   } catch {
     errorMsg.value = 'Gagal mengekspor region'
   }

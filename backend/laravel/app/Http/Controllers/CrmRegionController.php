@@ -2,8 +2,10 @@
 
 namespace App\Http\Controllers;
 
+use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Schema;
 
 /**
  * Lembar Region — daftar customer lama per cabang/region untuk di-call ulang.
@@ -45,8 +47,211 @@ class CrmRegionController extends Controller
         return $map;
     }
 
+    private function ensureSchemaAndSeed(): void
+    {
+        if (!Schema::hasTable('crm_regions')) {
+            Schema::create('crm_regions', function (Blueprint $table) {
+                $table->id();
+                $table->string('name', 100)->unique();
+                $table->unsignedInteger('sort_order')->default(0);
+                $table->timestamps();
+            });
+        }
+
+        if (!Schema::hasTable('crm_region_customers')) {
+            Schema::create('crm_region_customers', function (Blueprint $table) {
+                $table->id();
+                $table->unsignedBigInteger('region_id');
+                $table->unsignedInteger('row_no')->default(0);
+                $table->string('customer_code', 50)->nullable();
+                $table->string('name', 255);
+                $table->string('address', 500)->nullable();
+                $table->string('phone', 100)->nullable();
+                $table->string('call_status', 32)->nullable();
+                $table->text('note')->nullable();
+                $table->text('notes')->nullable();
+                $table->unsignedBigInteger('last_called_by')->nullable();
+                $table->string('last_called_by_name', 150)->nullable();
+                $table->timestamp('last_called_at')->nullable();
+                $table->date('next_follow_up_at')->nullable();
+                $table->timestamps();
+
+                $table->index(['region_id', 'call_status']);
+                $table->index('name');
+                $table->index('phone');
+            });
+        }
+
+        if (!Schema::hasColumn('crm_region_customers', 'row_no')) {
+            Schema::table('crm_region_customers', function (Blueprint $table) {
+                $table->unsignedInteger('row_no')->default(0)->after('region_id');
+            });
+        }
+
+        if (!Schema::hasColumn('crm_region_customers', 'customer_code')) {
+            Schema::table('crm_region_customers', function (Blueprint $table) {
+                $table->string('customer_code', 50)->nullable()->after('row_no');
+            });
+        }
+
+        if (!Schema::hasColumn('crm_region_customers', 'note')) {
+            Schema::table('crm_region_customers', function (Blueprint $table) {
+                $table->text('note')->nullable()->after('call_status');
+            });
+        }
+
+        if (!Schema::hasTable('crm_region_pics')) {
+            Schema::create('crm_region_pics', function (Blueprint $table) {
+                $table->id();
+                $table->unsignedBigInteger('region_id');
+                $table->unsignedBigInteger('user_id');
+                $table->string('user_name', 150);
+                $table->unsignedBigInteger('assigned_by')->nullable();
+                $table->timestamp('assigned_at')->nullable();
+                $table->timestamps();
+
+                $table->unique(['region_id', 'user_id']);
+                $table->index('user_id');
+            });
+        }
+
+        if (!Schema::hasTable('crm_region_customer_logs')) {
+            Schema::create('crm_region_customer_logs', function (Blueprint $table) {
+                $table->id();
+                $table->unsignedBigInteger('customer_id');
+                $table->unsignedBigInteger('region_id');
+                $table->unsignedBigInteger('pic_user_id')->nullable();
+                $table->string('pic_name', 150)->nullable();
+                $table->string('call_status', 32)->nullable();
+                $table->text('note')->nullable();
+                $table->text('notes')->nullable();
+                $table->date('next_follow_up_at')->nullable();
+                $table->timestamp('created_at')->useCurrent();
+
+                $table->index(['customer_id', 'created_at']);
+            });
+        }
+
+        if (DB::table('crm_regions')->count() === 0) {
+            $seedPath = database_path('data/region_customers_seed.json');
+            if (is_file($seedPath)) {
+                $data = json_decode((string) file_get_contents($seedPath), true);
+                if (is_array($data)) {
+                    DB::transaction(function () use ($data) {
+                        $now = now();
+                        $order = 1;
+                        foreach ($data as $regionName => $rows) {
+                            $regionId = DB::table('crm_regions')->insertGetId([
+                                'name' => $regionName,
+                                'sort_order' => $order++,
+                                'created_at' => $now,
+                                'updated_at' => $now,
+                            ]);
+                            $batch = [];
+                            foreach ($rows as $row) {
+                                $batch[] = [
+                                    'region_id' => $regionId,
+                                    'name' => mb_substr((string) ($row['name'] ?? ''), 0, 255),
+                                    'address' => mb_substr((string) ($row['address'] ?? ''), 0, 500),
+                                    'phone' => mb_substr((string) ($row['phone'] ?? ''), 0, 100),
+                                    'created_at' => $now,
+                                    'updated_at' => $now,
+                                ];
+                                if (count($batch) >= 500) {
+                                    DB::table('crm_region_customers')->insert($batch);
+                                    $batch = [];
+                                }
+                            }
+                            if (!empty($batch)) {
+                                DB::table('crm_region_customers')->insert($batch);
+                            }
+                        }
+                    });
+                }
+            }
+        }
+    }
+
+    private function syncLeadsToRegions(): void
+    {
+        try {
+            if (!Schema::hasTable('crm_leads')) {
+                return;
+            }
+            $leads = DB::table('crm_leads')
+                ->whereNotNull('location')
+                ->where('location', '!=', '')
+                ->where('location', '!=', '-')
+                ->get(['lead_code', 'name', 'phone_normalized', 'location', 'status']);
+
+            if ($leads->isEmpty()) {
+                return;
+            }
+
+            $existingRegions = DB::table('crm_regions')->pluck('id', 'name')->all();
+            $existingCodes = DB::table('crm_region_customers')
+                ->whereNotNull('customer_code')
+                ->pluck('customer_code')
+                ->flip()
+                ->all();
+
+            $now = now();
+            $maxOrder = (int) DB::table('crm_regions')->max('sort_order');
+            $toInsert = [];
+
+            foreach ($leads as $lead) {
+                $loc = trim((string) $lead->location);
+                if ($loc === '' || $loc === '-') {
+                    continue;
+                }
+                $regionName = mb_strtoupper($loc);
+                if (!isset($existingRegions[$regionName])) {
+                    $maxOrder++;
+                    $regionId = DB::table('crm_regions')->insertGetId([
+                        'name' => mb_substr($regionName, 0, 100),
+                        'sort_order' => $maxOrder,
+                        'created_at' => $now,
+                        'updated_at' => $now,
+                    ]);
+                    $existingRegions[$regionName] = $regionId;
+                } else {
+                    $regionId = $existingRegions[$regionName];
+                }
+
+                $code = (string) ($lead->lead_code ?? '');
+                if ($code !== '' && isset($existingCodes[$code])) {
+                    continue;
+                }
+                if ($code !== '') {
+                    $existingCodes[$code] = true;
+                }
+
+                $toInsert[] = [
+                    'region_id' => $regionId,
+                    'customer_code' => $code !== '' ? $code : null,
+                    'name' => mb_substr((string) ($lead->name ?? '-'), 0, 255),
+                    'address' => mb_substr($loc, 0, 500),
+                    'phone' => mb_substr((string) ($lead->phone_normalized ?? ''), 0, 100),
+                    'call_status' => $lead->status ?: null,
+                    'created_at' => $now,
+                    'updated_at' => $now,
+                ];
+            }
+
+            if (!empty($toInsert)) {
+                foreach (array_chunk($toInsert, 500) as $chunk) {
+                    DB::table('crm_region_customers')->insert($chunk);
+                }
+            }
+        } catch (\Throwable $e) {
+            // Keep regions endpoint resilient even if crm_leads schema differs
+        }
+    }
+
     public function regions()
     {
+        $this->ensureSchemaAndSeed();
+        $this->syncLeadsToRegions();
         $regions = DB::table('crm_regions as r')
             ->leftJoin('crm_region_customers as c', 'c.region_id', '=', 'r.id')
             ->groupBy('r.id', 'r.name', 'r.sort_order')
@@ -213,9 +418,16 @@ class CrmRegionController extends Controller
         }
 
         $userId = $validated['userId'] ?? $request->user()?->id;
+        $userName = DB::table('users')->where('id', $userId)->value('name') ?? $request->user()?->name ?? 'PIC';
         DB::table('crm_region_pics')->updateOrInsert(
-            ['region_id' => $regionId, 'user_id' => $userId],
-            ['created_at' => now(), 'updated_at' => now()]
+            ['region_id' => (int) $regionId, 'user_id' => (int) $userId],
+            [
+                'user_name' => $userName,
+                'assigned_by' => $request->user()?->id,
+                'assigned_at' => now(),
+                'created_at' => now(),
+                'updated_at' => now(),
+            ]
         );
 
         return response()->json(['ok' => true, 'pics' => $this->picsByRegion([(int) $regionId])[$regionId] ?? []]);
