@@ -139,6 +139,7 @@
                 <th class="p-2.5">Nama</th>
                 <th class="p-2.5">No. HP</th>
                 <th class="p-2.5">Source</th>
+                <th class="p-2.5">PIC</th>
                 <th class="p-2.5">Status</th>
                 <th class="p-2.5">Order</th>
                 <th class="p-2.5 text-right">Aksi</th>
@@ -146,7 +147,7 @@
             </thead>
             <tbody>
               <tr v-if="filteredQueueItems.length === 0">
-                <td colspan="8" class="text-center py-8 text-slate-400">Tidak ada lead yang sesuai filter.</td>
+                <td colspan="9" class="text-center py-8 text-slate-400">Tidak ada lead yang sesuai filter.</td>
               </tr>
               <tr v-for="l in filteredQueueItems" :key="l.id" class="border-b border-slate-100 hover:bg-slate-50">
                 <td class="p-2.5">
@@ -158,6 +159,22 @@
                 <td class="p-2.5 font-semibold text-slate-800">{{ l.name }}</td>
                 <td class="p-2.5 text-slate-700">{{ l.phoneNormalized || '-' }}</td>
                 <td class="p-2.5 text-slate-600">{{ l.source?.name || '-' }}</td>
+                <td class="p-2.5">
+                  <span
+                    v-if="l.pic?.name"
+                    :class="['inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold border whitespace-nowrap', picBadgeClass(l.pic.name)]"
+                  >
+                    {{ l.pic.name }}
+                  </span>
+                  <button
+                    v-else
+                    @click="claimLead(l)"
+                    :disabled="updatingLeadId === l.id"
+                    class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-amber-50 text-amber-700 border border-amber-200 hover:bg-amber-100 disabled:opacity-50 whitespace-nowrap"
+                  >
+                    {{ updatingLeadId === l.id ? 'Mengambil...' : 'Ambil Lead' }}
+                  </button>
+                </td>
                 <td class="p-2.5">
                   <select
                     :value="normalizeStatusForSelect(l)"
@@ -288,6 +305,22 @@
                 <td class="p-2.5 text-slate-700">{{ l.phoneNormalized || 'Perlu dilengkapi' }}</td>
                 <td class="p-2.5 text-slate-600">{{ l.location || '-' }}</td>
                 <td class="p-2.5 text-slate-600">{{ l.source?.name || '-' }}</td>
+                <td class="p-2.5">
+                  <span
+                    v-if="l.pic?.name"
+                    :class="['inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold border whitespace-nowrap', picBadgeClass(l.pic.name)]"
+                  >
+                    {{ l.pic.name }}
+                  </span>
+                  <button
+                    v-else
+                    @click="claimLead(l)"
+                    :disabled="updatingLeadId === l.id"
+                    class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-amber-50 text-amber-700 border border-amber-200 hover:bg-amber-100 disabled:opacity-50 whitespace-nowrap"
+                  >
+                    {{ updatingLeadId === l.id ? 'Mengambil...' : 'Ambil Lead' }}
+                  </button>
+                </td>
                 <td class="p-2.5">
                   <span
                     v-if="l.pic?.name"

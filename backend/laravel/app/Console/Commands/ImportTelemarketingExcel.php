@@ -108,7 +108,7 @@ class ImportTelemarketingExcel extends Command
                     'phone_normalized' => $phone ?: ('excel-' . Str::random(8)),
                     'location' => trim((string) ($row['lokasi'] ?? $row['kota'] ?? $row['area'] ?? '')) ?: null,
                     'source_id' => $sourceId,
-                    'pic_user_id' => $picId,
+                    'pic_id' => $picId,
                     'status' => $status,
                     'is_finished' => $status === 'ORDER',
                     'is_invalid' => $status === 'INVALID',
@@ -119,22 +119,21 @@ class ImportTelemarketingExcel extends Command
                     DB::table('crm_leads')->where('id', $existing->id)->update($leadData);
                     $leadId = $existing->id;
                 } else {
-                    $leadData['code'] = 'XLS-' . strtoupper(Str::random(6));
+                    $leadData['lead_code'] = 'XLS-' . strtoupper(Str::random(6));
                     $leadData['created_at'] = now();
                     $leadId = DB::table('crm_leads')->insertGetId($leadData);
                 }
 
                 if ($noSp !== '' || $omset > 0) {
                     $spCode = $noSp !== '' ? $noSp : ('SP-XLS-' . $leadId);
-                    $existsOrder = DB::table('crm_lead_orders')->where('no_sp', $spCode)->exists();
+                    $existsOrder = DB::table('crm_orders')->where('sp_number', $spCode)->exists();
                     if (!$existsOrder) {
-                        DB::table('crm_lead_orders')->insert([
+                        DB::table('crm_orders')->insert([
                             'lead_id' => $leadId,
-                            'pic_user_id' => $picId,
-                            'no_sp' => $spCode,
-                            'omset' => $omset,
-                            'product_note' => trim((string) ($row['kebutuhan'] ?? $row['produk'] ?? '')) ?: null,
-                            'ordered_at' => now(),
+                            'pic_id' => $picId ?? 1,
+                            'sp_number' => $spCode,
+                            'amount' => $omset,
+                            'order_date' => now(),
                             'created_at' => now(),
                             'updated_at' => now(),
                         ]);

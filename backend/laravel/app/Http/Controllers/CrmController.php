@@ -460,7 +460,7 @@ class CrmController extends Controller
     public function recordCall(Request $request, $id)
     {
         $validated = $request->validate([
-            'result' => 'required|string|in:Follow Up,Order,No Order,Visit,Waiting,Invalid,Tanya Harga',
+            'result' => 'required|string|in:ORDER,NO ORDER,VISIT,WAITING,INVALID,BADDEBT,Follow Up,Order,No Order,Visit,Waiting,Invalid,Tanya Harga',
             'note' => 'nullable|string|max:1000',
             'callDate' => 'nullable|date',
         ]);
@@ -488,7 +488,7 @@ class CrmController extends Controller
 
         $existingActivity = DB::table('crm_daily_call_activities')
             ->where('pic_id', $picId)
-            ->whereDate('activity_date', $callDate->toDateString())
+            ->whereDate('date', $callDate->toDateString())
             ->first();
 
         if ($existingActivity) {
@@ -498,7 +498,7 @@ class CrmController extends Controller
         } else {
             DB::table('crm_daily_call_activities')->insert([
                 'pic_id' => $picId,
-                'activity_date' => $callDate->toDateString(),
+                'date' => $callDate->toDateString(),
                 'call_count' => 1,
                 'created_at' => now(),
                 'updated_at' => now(),
