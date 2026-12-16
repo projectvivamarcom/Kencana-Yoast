@@ -2673,7 +2673,7 @@ async function parseSelectedImportSheet() {
       return
     }
 
-    const res = await crmFetch('/admin/crm/import/preview', {
+    const res = await crmFetch('/import/preview', {
       method: 'POST',
       body: JSON.stringify({ rows: mappedRows }),
     })
@@ -2719,7 +2719,7 @@ async function commitImport() {
   importError.value = ''
   importSuccess.value = ''
   try {
-    const res = await crmFetch('/admin/crm/import/commit', {
+    const res = await crmFetch('/import/commit', {
       method: 'POST',
       body: JSON.stringify({ rows: importPreviewData.value.valid }),
     })
