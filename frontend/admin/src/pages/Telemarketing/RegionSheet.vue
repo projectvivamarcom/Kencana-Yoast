@@ -3,6 +3,9 @@
     <div v-if="errorMsg" class="bg-red-50 border border-red-200 text-red-700 rounded-xl p-3 text-xs">
       {{ errorMsg }}
     </div>
+    <div v-if="importMessage" class="bg-emerald-50 border border-emerald-200 text-emerald-800 rounded-xl p-3 text-xs">
+      {{ importMessage }}
+    </div>
 
     <!-- Pilih region -->
     <div v-if="!activeRegion" class="space-y-3">
@@ -59,14 +62,31 @@
               Batal Pilih
             </button>
           </div>
-          <button
-            type="button"
-            :disabled="!selectedExportRegionIds.length || exportingMulti"
-            class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-emerald-600 text-white hover:bg-emerald-700 disabled:opacity-50"
-            @click="exportSelectedRegions"
-          >
-            {{ exportingMulti ? 'Mengekspor...' : `Export Excel (${selectedExportRegionIds.length} Region)` }}
-          </button>
+          <div class="flex items-center gap-2">
+            <input
+              ref="importInputRef"
+              type="file"
+              accept=".xlsx"
+              class="hidden"
+              @change="handleImportExcel"
+            />
+            <button
+              type="button"
+              :disabled="importingExcel"
+              class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-blue-600 text-white hover:bg-blue-700 disabled:opacity-50"
+              @click="importInputRef?.click()"
+            >
+              {{ importingExcel ? 'Mengimport...' : 'Import Excel (.xlsx)' }}
+            </button>
+            <button
+              type="button"
+              :disabled="!selectedExportRegionIds.length || exportingMulti"
+              class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-emerald-600 text-white hover:bg-emerald-700 disabled:opacity-50"
+              @click="exportSelectedRegions"
+            >
+              {{ exportingMulti ? 'Mengekspor...' : `Export Excel (${selectedExportRegionIds.length} Region)` }}
+            </button>
+          </div>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3">
@@ -459,6 +479,38 @@ async function removePic(region: any, userId: number) {
 }
 
 import ExcelJS from 'exceljs'
+
+const importInputRef = ref<HTMLInputElement | null>(null)
+const importingExcel = ref(false)
+const importMessage = ref('')
+
+async function handleImportExcel(e: Event) {
+  const input = e.target as HTMLInputElement
+  const file = input.files?.[0]
+  if (!file) return
+  importingExcel.value = true
+  errorMsg.value = ''
+  importMessage.value = ''
+  try {
+    const fd = new FormData()
+    fd.append('file', file)
+    const r = await crmFetch<any>('/regions/import', {
+      method: 'POST',
+      body: fd,
+    })
+    if (r.ok && r.data?.ok) {
+      importMessage.value = `Berhasil import ${r.data.inserted ?? 0} data dari ${r.data.regions ?? 0} sheet (${r.data.skipped ?? 0} duplikat dilewati).`
+      await loadRegions()
+    } else {
+      errorMsg.value = (r.data as any)?.error || 'Gagal mengimport file Excel'
+    }
+  } catch (err: any) {
+    errorMsg.value = err?.message || 'Gagal mengimport file Excel'
+  } finally {
+    importingExcel.value = false
+    input.value = ''
+  }
+}
 
 const selectedExportRegionIds = ref<number[]>([])
 const exportingMulti = ref(false)

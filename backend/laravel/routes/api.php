@@ -616,6 +616,7 @@ Route::prefix('v1')->group(function () {
         Route::get('/admin/crm/telemarketing/queue', [\App\Http\Controllers\CrmController::class, 'queue']);
         // CRM Lembar Region (customer lama per cabang)
         Route::get('/admin/crm/regions', [\App\Http\Controllers\CrmRegionController::class, 'regions']);
+        Route::post('/admin/crm/regions/import', [\App\Http\Controllers\CrmRegionController::class, 'importExcel']);
         Route::get('/admin/crm/regions/{regionId}/customers', [\App\Http\Controllers\CrmRegionController::class, 'customers']);
         Route::get('/admin/crm/regions/{regionId}/export', [\App\Http\Controllers\CrmRegionController::class, 'export']);
         Route::post('/admin/crm/regions/{regionId}/pics', [\App\Http\Controllers\CrmRegionController::class, 'addPic']);

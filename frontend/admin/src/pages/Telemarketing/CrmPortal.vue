@@ -26,15 +26,15 @@
           <RefreshCw v-else class="w-3.5 h-3.5" />
           {{ loading ? 'Memuat...' : 'Muat Ulang' }}
         </button>
-        <a
+        <button
           v-if="crmPath !== '/import' && crmPath !== '/regions'"
-          :href="exportUrl"
-          target="_blank"
+          type="button"
+          @click="exportCurrentPageExcel"
           class="px-3 py-1.5 text-xs font-medium rounded-lg bg-blue-700 text-white hover:bg-blue-800 flex items-center gap-1.5"
         >
           <Download class="w-3.5 h-3.5" />
           Ekspor Excel
-        </a>
+        </button>
       </div>
     </div>
 
@@ -254,6 +254,111 @@
           </table>
         </div>
       </div>
+
+      <div class="bg-white rounded-xl p-5 shadow-sm border border-slate-100 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-sm font-bold text-slate-800">Upload File Excel / CSV Leads</h2>
+            <p class="text-xs text-slate-500 mt-0.5">
+              Pilih file .xlsx, .xls, atau .csv untuk pratinjau dan simpan ke database CRM.
+            </p>
+          </div>
+          <label
+            class="px-3.5 py-2 text-xs font-medium rounded-lg bg-emerald-600 text-white hover:bg-emerald-700 inline-flex items-center gap-1.5 cursor-pointer"
+          >
+            <Upload class="w-3.5 h-3.5" />
+            Pilih File Excel / CSV
+            <input
+              type="file"
+              accept=".xlsx,.xls,.csv"
+              class="hidden"
+              @change="handleImportFile"
+            />
+          </label>
+        </div>
+
+        <div v-if="importFileName" class="flex flex-wrap items-center gap-3 p-3 rounded-lg bg-slate-50 border border-slate-200 text-xs">
+          <span class="font-medium text-slate-700">File: {{ importFileName }}</span>
+          <template v-if="importSheetNames.length > 1">
+            <span class="text-slate-400">|</span>
+            <label class="flex items-center gap-1.5 text-slate-600">
+              Sheet:
+              <select
+                v-model="importSelectedSheet"
+                @change="parseSelectedImportSheet"
+                class="px-2 py-1 rounded border border-slate-300 bg-white text-xs"
+              >
+                <option v-for="s in importSheetNames" :key="s" :value="s">{{ s }}</option>
+              </select>
+            </label>
+          </template>
+          <span v-if="importLoading" class="inline-flex items-center gap-1 text-blue-600">
+            <Loader2 class="w-3.5 h-3.5 animate-spin" />
+            Memproses...
+          </span>
+        </div>
+
+        <div v-if="importError" class="p-3 rounded-lg bg-red-50 border border-red-200 text-xs text-red-700">
+          {{ importError }}
+        </div>
+        <div v-if="importSuccess" class="p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-xs text-emerald-700">
+          {{ importSuccess }}
+        </div>
+
+        <div v-if="importPreviewData" class="space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap gap-2 text-xs">
+              <span class="px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 font-medium">
+                Total: {{ importPreviewData.summary.total }}
+              </span>
+              <span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-700 font-medium">
+                Valid: {{ importPreviewData.summary.valid }}
+              </span>
+              <span class="px-2.5 py-1 rounded-full bg-amber-100 text-amber-700 font-medium">
+                Duplikat: {{ importPreviewData.summary.duplicates }}
+              </span>
+              <span class="px-2.5 py-1 rounded-full bg-red-100 text-red-700 font-medium">
+                Tidak Valid: {{ importPreviewData.summary.invalid }}
+              </span>
+            </div>
+            <button
+              type="button"
+              @click="commitImport"
+              :disabled="importCommitting || importPreviewData.valid.length === 0"
+              class="px-4 py-2 text-xs font-medium rounded-lg bg-blue-700 text-white hover:bg-blue-800 disabled:opacity-50 inline-flex items-center gap-1.5"
+            >
+              <Loader2 v-if="importCommitting" class="w-3.5 h-3.5 animate-spin" />
+              {{ importCommitting ? 'Menyimpan...' : `Simpan ${importPreviewData.valid.length} Lead Valid ke Database` }}
+            </button>
+          </div>
+
+          <div v-if="importPreviewData.valid.length > 0" class="overflow-x-auto border border-slate-200 rounded-lg max-h-72 overflow-y-auto">
+            <table class="w-full text-xs text-left">
+              <thead class="bg-slate-50 text-slate-600 border-b border-slate-200 sticky top-0">
+                <tr>
+                  <th class="px-3 py-2">Baris</th>
+                  <th class="px-3 py-2">Nama</th>
+                  <th class="px-3 py-2">No. HP</th>
+                  <th class="px-3 py-2">Lokasi</th>
+                  <th class="px-3 py-2">Kebutuhan</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100">
+                <tr v-for="r in importPreviewData.valid.slice(0, 50)" :key="r.row" class="hover:bg-slate-50">
+                  <td class="px-3 py-1.5 text-slate-400">{{ r.row }}</td>
+                  <td class="px-3 py-1.5 font-medium text-slate-800">{{ r.name }}</td>
+                  <td class="px-3 py-1.5 text-slate-600">{{ r.phone }}</td>
+                  <td class="px-3 py-1.5 text-slate-600">{{ r.location || '-' }}</td>
+                  <td class="px-3 py-1.5 text-slate-600">{{ r.need || '-' }}</td>
+                </tr>
+              </tbody>
+            </table>
+            <div v-if="importPreviewData.valid.length > 50" class="px-3 py-2 text-[11px] text-slate-500 bg-slate-50 border-t border-slate-200">
+              Menampilkan 50 dari {{ importPreviewData.valid.length }} baris valid.
+            </div>
+          </div>
+        </div>
+      </div>
     </template>
 
     <!-- 2. DAFTAR LEAD CRM -->
@@ -416,6 +521,111 @@
           </table>
         </div>
       </div>
+
+      <div class="bg-white rounded-xl p-5 shadow-sm border border-slate-100 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-sm font-bold text-slate-800">Upload File Excel / CSV Leads</h2>
+            <p class="text-xs text-slate-500 mt-0.5">
+              Pilih file .xlsx, .xls, atau .csv untuk pratinjau dan simpan ke database CRM.
+            </p>
+          </div>
+          <label
+            class="px-3.5 py-2 text-xs font-medium rounded-lg bg-emerald-600 text-white hover:bg-emerald-700 inline-flex items-center gap-1.5 cursor-pointer"
+          >
+            <Upload class="w-3.5 h-3.5" />
+            Pilih File Excel / CSV
+            <input
+              type="file"
+              accept=".xlsx,.xls,.csv"
+              class="hidden"
+              @change="handleImportFile"
+            />
+          </label>
+        </div>
+
+        <div v-if="importFileName" class="flex flex-wrap items-center gap-3 p-3 rounded-lg bg-slate-50 border border-slate-200 text-xs">
+          <span class="font-medium text-slate-700">File: {{ importFileName }}</span>
+          <template v-if="importSheetNames.length > 1">
+            <span class="text-slate-400">|</span>
+            <label class="flex items-center gap-1.5 text-slate-600">
+              Sheet:
+              <select
+                v-model="importSelectedSheet"
+                @change="parseSelectedImportSheet"
+                class="px-2 py-1 rounded border border-slate-300 bg-white text-xs"
+              >
+                <option v-for="s in importSheetNames" :key="s" :value="s">{{ s }}</option>
+              </select>
+            </label>
+          </template>
+          <span v-if="importLoading" class="inline-flex items-center gap-1 text-blue-600">
+            <Loader2 class="w-3.5 h-3.5 animate-spin" />
+            Memproses...
+          </span>
+        </div>
+
+        <div v-if="importError" class="p-3 rounded-lg bg-red-50 border border-red-200 text-xs text-red-700">
+          {{ importError }}
+        </div>
+        <div v-if="importSuccess" class="p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-xs text-emerald-700">
+          {{ importSuccess }}
+        </div>
+
+        <div v-if="importPreviewData" class="space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap gap-2 text-xs">
+              <span class="px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 font-medium">
+                Total: {{ importPreviewData.summary.total }}
+              </span>
+              <span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-700 font-medium">
+                Valid: {{ importPreviewData.summary.valid }}
+              </span>
+              <span class="px-2.5 py-1 rounded-full bg-amber-100 text-amber-700 font-medium">
+                Duplikat: {{ importPreviewData.summary.duplicates }}
+              </span>
+              <span class="px-2.5 py-1 rounded-full bg-red-100 text-red-700 font-medium">
+                Tidak Valid: {{ importPreviewData.summary.invalid }}
+              </span>
+            </div>
+            <button
+              type="button"
+              @click="commitImport"
+              :disabled="importCommitting || importPreviewData.valid.length === 0"
+              class="px-4 py-2 text-xs font-medium rounded-lg bg-blue-700 text-white hover:bg-blue-800 disabled:opacity-50 inline-flex items-center gap-1.5"
+            >
+              <Loader2 v-if="importCommitting" class="w-3.5 h-3.5 animate-spin" />
+              {{ importCommitting ? 'Menyimpan...' : `Simpan ${importPreviewData.valid.length} Lead Valid ke Database` }}
+            </button>
+          </div>
+
+          <div v-if="importPreviewData.valid.length > 0" class="overflow-x-auto border border-slate-200 rounded-lg max-h-72 overflow-y-auto">
+            <table class="w-full text-xs text-left">
+              <thead class="bg-slate-50 text-slate-600 border-b border-slate-200 sticky top-0">
+                <tr>
+                  <th class="px-3 py-2">Baris</th>
+                  <th class="px-3 py-2">Nama</th>
+                  <th class="px-3 py-2">No. HP</th>
+                  <th class="px-3 py-2">Lokasi</th>
+                  <th class="px-3 py-2">Kebutuhan</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100">
+                <tr v-for="r in importPreviewData.valid.slice(0, 50)" :key="r.row" class="hover:bg-slate-50">
+                  <td class="px-3 py-1.5 text-slate-400">{{ r.row }}</td>
+                  <td class="px-3 py-1.5 font-medium text-slate-800">{{ r.name }}</td>
+                  <td class="px-3 py-1.5 text-slate-600">{{ r.phone }}</td>
+                  <td class="px-3 py-1.5 text-slate-600">{{ r.location || '-' }}</td>
+                  <td class="px-3 py-1.5 text-slate-600">{{ r.need || '-' }}</td>
+                </tr>
+              </tbody>
+            </table>
+            <div v-if="importPreviewData.valid.length > 50" class="px-3 py-2 text-[11px] text-slate-500 bg-slate-50 border-t border-slate-200">
+              Menampilkan 50 dari {{ importPreviewData.valid.length }} baris valid.
+            </div>
+          </div>
+        </div>
+      </div>
     </template>
 
     <!-- 3. DASHBOARD DIGITAL MARKETING -->
@@ -486,6 +696,111 @@
           </table>
         </div>
       </div>
+
+      <div class="bg-white rounded-xl p-5 shadow-sm border border-slate-100 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-sm font-bold text-slate-800">Upload File Excel / CSV Leads</h2>
+            <p class="text-xs text-slate-500 mt-0.5">
+              Pilih file .xlsx, .xls, atau .csv untuk pratinjau dan simpan ke database CRM.
+            </p>
+          </div>
+          <label
+            class="px-3.5 py-2 text-xs font-medium rounded-lg bg-emerald-600 text-white hover:bg-emerald-700 inline-flex items-center gap-1.5 cursor-pointer"
+          >
+            <Upload class="w-3.5 h-3.5" />
+            Pilih File Excel / CSV
+            <input
+              type="file"
+              accept=".xlsx,.xls,.csv"
+              class="hidden"
+              @change="handleImportFile"
+            />
+          </label>
+        </div>
+
+        <div v-if="importFileName" class="flex flex-wrap items-center gap-3 p-3 rounded-lg bg-slate-50 border border-slate-200 text-xs">
+          <span class="font-medium text-slate-700">File: {{ importFileName }}</span>
+          <template v-if="importSheetNames.length > 1">
+            <span class="text-slate-400">|</span>
+            <label class="flex items-center gap-1.5 text-slate-600">
+              Sheet:
+              <select
+                v-model="importSelectedSheet"
+                @change="parseSelectedImportSheet"
+                class="px-2 py-1 rounded border border-slate-300 bg-white text-xs"
+              >
+                <option v-for="s in importSheetNames" :key="s" :value="s">{{ s }}</option>
+              </select>
+            </label>
+          </template>
+          <span v-if="importLoading" class="inline-flex items-center gap-1 text-blue-600">
+            <Loader2 class="w-3.5 h-3.5 animate-spin" />
+            Memproses...
+          </span>
+        </div>
+
+        <div v-if="importError" class="p-3 rounded-lg bg-red-50 border border-red-200 text-xs text-red-700">
+          {{ importError }}
+        </div>
+        <div v-if="importSuccess" class="p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-xs text-emerald-700">
+          {{ importSuccess }}
+        </div>
+
+        <div v-if="importPreviewData" class="space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap gap-2 text-xs">
+              <span class="px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 font-medium">
+                Total: {{ importPreviewData.summary.total }}
+              </span>
+              <span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-700 font-medium">
+                Valid: {{ importPreviewData.summary.valid }}
+              </span>
+              <span class="px-2.5 py-1 rounded-full bg-amber-100 text-amber-700 font-medium">
+                Duplikat: {{ importPreviewData.summary.duplicates }}
+              </span>
+              <span class="px-2.5 py-1 rounded-full bg-red-100 text-red-700 font-medium">
+                Tidak Valid: {{ importPreviewData.summary.invalid }}
+              </span>
+            </div>
+            <button
+              type="button"
+              @click="commitImport"
+              :disabled="importCommitting || importPreviewData.valid.length === 0"
+              class="px-4 py-2 text-xs font-medium rounded-lg bg-blue-700 text-white hover:bg-blue-800 disabled:opacity-50 inline-flex items-center gap-1.5"
+            >
+              <Loader2 v-if="importCommitting" class="w-3.5 h-3.5 animate-spin" />
+              {{ importCommitting ? 'Menyimpan...' : `Simpan ${importPreviewData.valid.length} Lead Valid ke Database` }}
+            </button>
+          </div>
+
+          <div v-if="importPreviewData.valid.length > 0" class="overflow-x-auto border border-slate-200 rounded-lg max-h-72 overflow-y-auto">
+            <table class="w-full text-xs text-left">
+              <thead class="bg-slate-50 text-slate-600 border-b border-slate-200 sticky top-0">
+                <tr>
+                  <th class="px-3 py-2">Baris</th>
+                  <th class="px-3 py-2">Nama</th>
+                  <th class="px-3 py-2">No. HP</th>
+                  <th class="px-3 py-2">Lokasi</th>
+                  <th class="px-3 py-2">Kebutuhan</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100">
+                <tr v-for="r in importPreviewData.valid.slice(0, 50)" :key="r.row" class="hover:bg-slate-50">
+                  <td class="px-3 py-1.5 text-slate-400">{{ r.row }}</td>
+                  <td class="px-3 py-1.5 font-medium text-slate-800">{{ r.name }}</td>
+                  <td class="px-3 py-1.5 text-slate-600">{{ r.phone }}</td>
+                  <td class="px-3 py-1.5 text-slate-600">{{ r.location || '-' }}</td>
+                  <td class="px-3 py-1.5 text-slate-600">{{ r.need || '-' }}</td>
+                </tr>
+              </tbody>
+            </table>
+            <div v-if="importPreviewData.valid.length > 50" class="px-3 py-2 text-[11px] text-slate-500 bg-slate-50 border-t border-slate-200">
+              Menampilkan 50 dari {{ importPreviewData.valid.length }} baris valid.
+            </div>
+          </div>
+        </div>
+      </div>
     </template>
 
     <!-- 4. DASHBOARD EVENT -->
@@ -549,6 +864,111 @@
               </tr>
             </tbody>
           </table>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-xl p-5 shadow-sm border border-slate-100 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-sm font-bold text-slate-800">Upload File Excel / CSV Leads</h2>
+            <p class="text-xs text-slate-500 mt-0.5">
+              Pilih file .xlsx, .xls, atau .csv untuk pratinjau dan simpan ke database CRM.
+            </p>
+          </div>
+          <label
+            class="px-3.5 py-2 text-xs font-medium rounded-lg bg-emerald-600 text-white hover:bg-emerald-700 inline-flex items-center gap-1.5 cursor-pointer"
+          >
+            <Upload class="w-3.5 h-3.5" />
+            Pilih File Excel / CSV
+            <input
+              type="file"
+              accept=".xlsx,.xls,.csv"
+              class="hidden"
+              @change="handleImportFile"
+            />
+          </label>
+        </div>
+
+        <div v-if="importFileName" class="flex flex-wrap items-center gap-3 p-3 rounded-lg bg-slate-50 border border-slate-200 text-xs">
+          <span class="font-medium text-slate-700">File: {{ importFileName }}</span>
+          <template v-if="importSheetNames.length > 1">
+            <span class="text-slate-400">|</span>
+            <label class="flex items-center gap-1.5 text-slate-600">
+              Sheet:
+              <select
+                v-model="importSelectedSheet"
+                @change="parseSelectedImportSheet"
+                class="px-2 py-1 rounded border border-slate-300 bg-white text-xs"
+              >
+                <option v-for="s in importSheetNames" :key="s" :value="s">{{ s }}</option>
+              </select>
+            </label>
+          </template>
+          <span v-if="importLoading" class="inline-flex items-center gap-1 text-blue-600">
+            <Loader2 class="w-3.5 h-3.5 animate-spin" />
+            Memproses...
+          </span>
+        </div>
+
+        <div v-if="importError" class="p-3 rounded-lg bg-red-50 border border-red-200 text-xs text-red-700">
+          {{ importError }}
+        </div>
+        <div v-if="importSuccess" class="p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-xs text-emerald-700">
+          {{ importSuccess }}
+        </div>
+
+        <div v-if="importPreviewData" class="space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap gap-2 text-xs">
+              <span class="px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 font-medium">
+                Total: {{ importPreviewData.summary.total }}
+              </span>
+              <span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-700 font-medium">
+                Valid: {{ importPreviewData.summary.valid }}
+              </span>
+              <span class="px-2.5 py-1 rounded-full bg-amber-100 text-amber-700 font-medium">
+                Duplikat: {{ importPreviewData.summary.duplicates }}
+              </span>
+              <span class="px-2.5 py-1 rounded-full bg-red-100 text-red-700 font-medium">
+                Tidak Valid: {{ importPreviewData.summary.invalid }}
+              </span>
+            </div>
+            <button
+              type="button"
+              @click="commitImport"
+              :disabled="importCommitting || importPreviewData.valid.length === 0"
+              class="px-4 py-2 text-xs font-medium rounded-lg bg-blue-700 text-white hover:bg-blue-800 disabled:opacity-50 inline-flex items-center gap-1.5"
+            >
+              <Loader2 v-if="importCommitting" class="w-3.5 h-3.5 animate-spin" />
+              {{ importCommitting ? 'Menyimpan...' : `Simpan ${importPreviewData.valid.length} Lead Valid ke Database` }}
+            </button>
+          </div>
+
+          <div v-if="importPreviewData.valid.length > 0" class="overflow-x-auto border border-slate-200 rounded-lg max-h-72 overflow-y-auto">
+            <table class="w-full text-xs text-left">
+              <thead class="bg-slate-50 text-slate-600 border-b border-slate-200 sticky top-0">
+                <tr>
+                  <th class="px-3 py-2">Baris</th>
+                  <th class="px-3 py-2">Nama</th>
+                  <th class="px-3 py-2">No. HP</th>
+                  <th class="px-3 py-2">Lokasi</th>
+                  <th class="px-3 py-2">Kebutuhan</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100">
+                <tr v-for="r in importPreviewData.valid.slice(0, 50)" :key="r.row" class="hover:bg-slate-50">
+                  <td class="px-3 py-1.5 text-slate-400">{{ r.row }}</td>
+                  <td class="px-3 py-1.5 font-medium text-slate-800">{{ r.name }}</td>
+                  <td class="px-3 py-1.5 text-slate-600">{{ r.phone }}</td>
+                  <td class="px-3 py-1.5 text-slate-600">{{ r.location || '-' }}</td>
+                  <td class="px-3 py-1.5 text-slate-600">{{ r.need || '-' }}</td>
+                </tr>
+              </tbody>
+            </table>
+            <div v-if="importPreviewData.valid.length > 50" class="px-3 py-2 text-[11px] text-slate-500 bg-slate-50 border-t border-slate-200">
+              Menampilkan 50 dari {{ importPreviewData.valid.length }} baris valid.
+            </div>
+          </div>
         </div>
       </div>
     </template>
@@ -711,6 +1131,111 @@
           </div>
         </div>
       </div>
+
+      <div class="bg-white rounded-xl p-5 shadow-sm border border-slate-100 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-sm font-bold text-slate-800">Upload File Excel / CSV Leads</h2>
+            <p class="text-xs text-slate-500 mt-0.5">
+              Pilih file .xlsx, .xls, atau .csv untuk pratinjau dan simpan ke database CRM.
+            </p>
+          </div>
+          <label
+            class="px-3.5 py-2 text-xs font-medium rounded-lg bg-emerald-600 text-white hover:bg-emerald-700 inline-flex items-center gap-1.5 cursor-pointer"
+          >
+            <Upload class="w-3.5 h-3.5" />
+            Pilih File Excel / CSV
+            <input
+              type="file"
+              accept=".xlsx,.xls,.csv"
+              class="hidden"
+              @change="handleImportFile"
+            />
+          </label>
+        </div>
+
+        <div v-if="importFileName" class="flex flex-wrap items-center gap-3 p-3 rounded-lg bg-slate-50 border border-slate-200 text-xs">
+          <span class="font-medium text-slate-700">File: {{ importFileName }}</span>
+          <template v-if="importSheetNames.length > 1">
+            <span class="text-slate-400">|</span>
+            <label class="flex items-center gap-1.5 text-slate-600">
+              Sheet:
+              <select
+                v-model="importSelectedSheet"
+                @change="parseSelectedImportSheet"
+                class="px-2 py-1 rounded border border-slate-300 bg-white text-xs"
+              >
+                <option v-for="s in importSheetNames" :key="s" :value="s">{{ s }}</option>
+              </select>
+            </label>
+          </template>
+          <span v-if="importLoading" class="inline-flex items-center gap-1 text-blue-600">
+            <Loader2 class="w-3.5 h-3.5 animate-spin" />
+            Memproses...
+          </span>
+        </div>
+
+        <div v-if="importError" class="p-3 rounded-lg bg-red-50 border border-red-200 text-xs text-red-700">
+          {{ importError }}
+        </div>
+        <div v-if="importSuccess" class="p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-xs text-emerald-700">
+          {{ importSuccess }}
+        </div>
+
+        <div v-if="importPreviewData" class="space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap gap-2 text-xs">
+              <span class="px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 font-medium">
+                Total: {{ importPreviewData.summary.total }}
+              </span>
+              <span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-700 font-medium">
+                Valid: {{ importPreviewData.summary.valid }}
+              </span>
+              <span class="px-2.5 py-1 rounded-full bg-amber-100 text-amber-700 font-medium">
+                Duplikat: {{ importPreviewData.summary.duplicates }}
+              </span>
+              <span class="px-2.5 py-1 rounded-full bg-red-100 text-red-700 font-medium">
+                Tidak Valid: {{ importPreviewData.summary.invalid }}
+              </span>
+            </div>
+            <button
+              type="button"
+              @click="commitImport"
+              :disabled="importCommitting || importPreviewData.valid.length === 0"
+              class="px-4 py-2 text-xs font-medium rounded-lg bg-blue-700 text-white hover:bg-blue-800 disabled:opacity-50 inline-flex items-center gap-1.5"
+            >
+              <Loader2 v-if="importCommitting" class="w-3.5 h-3.5 animate-spin" />
+              {{ importCommitting ? 'Menyimpan...' : `Simpan ${importPreviewData.valid.length} Lead Valid ke Database` }}
+            </button>
+          </div>
+
+          <div v-if="importPreviewData.valid.length > 0" class="overflow-x-auto border border-slate-200 rounded-lg max-h-72 overflow-y-auto">
+            <table class="w-full text-xs text-left">
+              <thead class="bg-slate-50 text-slate-600 border-b border-slate-200 sticky top-0">
+                <tr>
+                  <th class="px-3 py-2">Baris</th>
+                  <th class="px-3 py-2">Nama</th>
+                  <th class="px-3 py-2">No. HP</th>
+                  <th class="px-3 py-2">Lokasi</th>
+                  <th class="px-3 py-2">Kebutuhan</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100">
+                <tr v-for="r in importPreviewData.valid.slice(0, 50)" :key="r.row" class="hover:bg-slate-50">
+                  <td class="px-3 py-1.5 text-slate-400">{{ r.row }}</td>
+                  <td class="px-3 py-1.5 font-medium text-slate-800">{{ r.name }}</td>
+                  <td class="px-3 py-1.5 text-slate-600">{{ r.phone }}</td>
+                  <td class="px-3 py-1.5 text-slate-600">{{ r.location || '-' }}</td>
+                  <td class="px-3 py-1.5 text-slate-600">{{ r.need || '-' }}</td>
+                </tr>
+              </tbody>
+            </table>
+            <div v-if="importPreviewData.valid.length > 50" class="px-3 py-2 text-[11px] text-slate-500 bg-slate-50 border-t border-slate-200">
+              Menampilkan 50 dari {{ importPreviewData.valid.length }} baris valid.
+            </div>
+          </div>
+        </div>
+      </div>
     </template>
 
     <!-- 6. IMPORT EXCEL -->
@@ -739,6 +1264,111 @@
             <Download class="w-3.5 h-3.5" />
             Unduh Template Event (.csv)
           </button>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-xl p-5 shadow-sm border border-slate-100 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-sm font-bold text-slate-800">Upload File Excel / CSV Leads</h2>
+            <p class="text-xs text-slate-500 mt-0.5">
+              Pilih file .xlsx, .xls, atau .csv untuk pratinjau dan simpan ke database CRM.
+            </p>
+          </div>
+          <label
+            class="px-3.5 py-2 text-xs font-medium rounded-lg bg-emerald-600 text-white hover:bg-emerald-700 inline-flex items-center gap-1.5 cursor-pointer"
+          >
+            <Upload class="w-3.5 h-3.5" />
+            Pilih File Excel / CSV
+            <input
+              type="file"
+              accept=".xlsx,.xls,.csv"
+              class="hidden"
+              @change="handleImportFile"
+            />
+          </label>
+        </div>
+
+        <div v-if="importFileName" class="flex flex-wrap items-center gap-3 p-3 rounded-lg bg-slate-50 border border-slate-200 text-xs">
+          <span class="font-medium text-slate-700">File: {{ importFileName }}</span>
+          <template v-if="importSheetNames.length > 1">
+            <span class="text-slate-400">|</span>
+            <label class="flex items-center gap-1.5 text-slate-600">
+              Sheet:
+              <select
+                v-model="importSelectedSheet"
+                @change="parseSelectedImportSheet"
+                class="px-2 py-1 rounded border border-slate-300 bg-white text-xs"
+              >
+                <option v-for="s in importSheetNames" :key="s" :value="s">{{ s }}</option>
+              </select>
+            </label>
+          </template>
+          <span v-if="importLoading" class="inline-flex items-center gap-1 text-blue-600">
+            <Loader2 class="w-3.5 h-3.5 animate-spin" />
+            Memproses...
+          </span>
+        </div>
+
+        <div v-if="importError" class="p-3 rounded-lg bg-red-50 border border-red-200 text-xs text-red-700">
+          {{ importError }}
+        </div>
+        <div v-if="importSuccess" class="p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-xs text-emerald-700">
+          {{ importSuccess }}
+        </div>
+
+        <div v-if="importPreviewData" class="space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap gap-2 text-xs">
+              <span class="px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 font-medium">
+                Total: {{ importPreviewData.summary.total }}
+              </span>
+              <span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-700 font-medium">
+                Valid: {{ importPreviewData.summary.valid }}
+              </span>
+              <span class="px-2.5 py-1 rounded-full bg-amber-100 text-amber-700 font-medium">
+                Duplikat: {{ importPreviewData.summary.duplicates }}
+              </span>
+              <span class="px-2.5 py-1 rounded-full bg-red-100 text-red-700 font-medium">
+                Tidak Valid: {{ importPreviewData.summary.invalid }}
+              </span>
+            </div>
+            <button
+              type="button"
+              @click="commitImport"
+              :disabled="importCommitting || importPreviewData.valid.length === 0"
+              class="px-4 py-2 text-xs font-medium rounded-lg bg-blue-700 text-white hover:bg-blue-800 disabled:opacity-50 inline-flex items-center gap-1.5"
+            >
+              <Loader2 v-if="importCommitting" class="w-3.5 h-3.5 animate-spin" />
+              {{ importCommitting ? 'Menyimpan...' : `Simpan ${importPreviewData.valid.length} Lead Valid ke Database` }}
+            </button>
+          </div>
+
+          <div v-if="importPreviewData.valid.length > 0" class="overflow-x-auto border border-slate-200 rounded-lg max-h-72 overflow-y-auto">
+            <table class="w-full text-xs text-left">
+              <thead class="bg-slate-50 text-slate-600 border-b border-slate-200 sticky top-0">
+                <tr>
+                  <th class="px-3 py-2">Baris</th>
+                  <th class="px-3 py-2">Nama</th>
+                  <th class="px-3 py-2">No. HP</th>
+                  <th class="px-3 py-2">Lokasi</th>
+                  <th class="px-3 py-2">Kebutuhan</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100">
+                <tr v-for="r in importPreviewData.valid.slice(0, 50)" :key="r.row" class="hover:bg-slate-50">
+                  <td class="px-3 py-1.5 text-slate-400">{{ r.row }}</td>
+                  <td class="px-3 py-1.5 font-medium text-slate-800">{{ r.name }}</td>
+                  <td class="px-3 py-1.5 text-slate-600">{{ r.phone }}</td>
+                  <td class="px-3 py-1.5 text-slate-600">{{ r.location || '-' }}</td>
+                  <td class="px-3 py-1.5 text-slate-600">{{ r.need || '-' }}</td>
+                </tr>
+              </tbody>
+            </table>
+            <div v-if="importPreviewData.valid.length > 50" class="px-3 py-2 text-[11px] text-slate-500 bg-slate-50 border-t border-slate-200">
+              Menampilkan 50 dari {{ importPreviewData.valid.length }} baris valid.
+            </div>
+          </div>
         </div>
       </div>
     </template>
@@ -809,6 +1439,111 @@
           <div>
             <label class="block font-medium text-slate-700 mb-1">Indeks Insentif (%)</label>
             <input v-model.number="settingsForm.incentive_index" type="number" step="0.01" class="w-full px-3 py-2 rounded-lg border border-slate-200" />
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-xl p-5 shadow-sm border border-slate-100 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-sm font-bold text-slate-800">Upload File Excel / CSV Leads</h2>
+            <p class="text-xs text-slate-500 mt-0.5">
+              Pilih file .xlsx, .xls, atau .csv untuk pratinjau dan simpan ke database CRM.
+            </p>
+          </div>
+          <label
+            class="px-3.5 py-2 text-xs font-medium rounded-lg bg-emerald-600 text-white hover:bg-emerald-700 inline-flex items-center gap-1.5 cursor-pointer"
+          >
+            <Upload class="w-3.5 h-3.5" />
+            Pilih File Excel / CSV
+            <input
+              type="file"
+              accept=".xlsx,.xls,.csv"
+              class="hidden"
+              @change="handleImportFile"
+            />
+          </label>
+        </div>
+
+        <div v-if="importFileName" class="flex flex-wrap items-center gap-3 p-3 rounded-lg bg-slate-50 border border-slate-200 text-xs">
+          <span class="font-medium text-slate-700">File: {{ importFileName }}</span>
+          <template v-if="importSheetNames.length > 1">
+            <span class="text-slate-400">|</span>
+            <label class="flex items-center gap-1.5 text-slate-600">
+              Sheet:
+              <select
+                v-model="importSelectedSheet"
+                @change="parseSelectedImportSheet"
+                class="px-2 py-1 rounded border border-slate-300 bg-white text-xs"
+              >
+                <option v-for="s in importSheetNames" :key="s" :value="s">{{ s }}</option>
+              </select>
+            </label>
+          </template>
+          <span v-if="importLoading" class="inline-flex items-center gap-1 text-blue-600">
+            <Loader2 class="w-3.5 h-3.5 animate-spin" />
+            Memproses...
+          </span>
+        </div>
+
+        <div v-if="importError" class="p-3 rounded-lg bg-red-50 border border-red-200 text-xs text-red-700">
+          {{ importError }}
+        </div>
+        <div v-if="importSuccess" class="p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-xs text-emerald-700">
+          {{ importSuccess }}
+        </div>
+
+        <div v-if="importPreviewData" class="space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap gap-2 text-xs">
+              <span class="px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 font-medium">
+                Total: {{ importPreviewData.summary.total }}
+              </span>
+              <span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-700 font-medium">
+                Valid: {{ importPreviewData.summary.valid }}
+              </span>
+              <span class="px-2.5 py-1 rounded-full bg-amber-100 text-amber-700 font-medium">
+                Duplikat: {{ importPreviewData.summary.duplicates }}
+              </span>
+              <span class="px-2.5 py-1 rounded-full bg-red-100 text-red-700 font-medium">
+                Tidak Valid: {{ importPreviewData.summary.invalid }}
+              </span>
+            </div>
+            <button
+              type="button"
+              @click="commitImport"
+              :disabled="importCommitting || importPreviewData.valid.length === 0"
+              class="px-4 py-2 text-xs font-medium rounded-lg bg-blue-700 text-white hover:bg-blue-800 disabled:opacity-50 inline-flex items-center gap-1.5"
+            >
+              <Loader2 v-if="importCommitting" class="w-3.5 h-3.5 animate-spin" />
+              {{ importCommitting ? 'Menyimpan...' : `Simpan ${importPreviewData.valid.length} Lead Valid ke Database` }}
+            </button>
+          </div>
+
+          <div v-if="importPreviewData.valid.length > 0" class="overflow-x-auto border border-slate-200 rounded-lg max-h-72 overflow-y-auto">
+            <table class="w-full text-xs text-left">
+              <thead class="bg-slate-50 text-slate-600 border-b border-slate-200 sticky top-0">
+                <tr>
+                  <th class="px-3 py-2">Baris</th>
+                  <th class="px-3 py-2">Nama</th>
+                  <th class="px-3 py-2">No. HP</th>
+                  <th class="px-3 py-2">Lokasi</th>
+                  <th class="px-3 py-2">Kebutuhan</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100">
+                <tr v-for="r in importPreviewData.valid.slice(0, 50)" :key="r.row" class="hover:bg-slate-50">
+                  <td class="px-3 py-1.5 text-slate-400">{{ r.row }}</td>
+                  <td class="px-3 py-1.5 font-medium text-slate-800">{{ r.name }}</td>
+                  <td class="px-3 py-1.5 text-slate-600">{{ r.phone }}</td>
+                  <td class="px-3 py-1.5 text-slate-600">{{ r.location || '-' }}</td>
+                  <td class="px-3 py-1.5 text-slate-600">{{ r.need || '-' }}</td>
+                </tr>
+              </tbody>
+            </table>
+            <div v-if="importPreviewData.valid.length > 50" class="px-3 py-2 text-[11px] text-slate-500 bg-slate-50 border-t border-slate-200">
+              Menampilkan 50 dari {{ importPreviewData.valid.length }} baris valid.
+            </div>
           </div>
         </div>
       </div>
@@ -1145,6 +1880,7 @@ import { computed, onMounted, ref, watch } from 'vue'
 import { useAuthStore } from '@/stores/authStore'
 import { useRoute } from 'vue-router'
 import { INDONESIA_CITIES } from '@/data/indonesiaCities'
+import ExcelJS from 'exceljs'
 import {
   Award,
   Calendar,
@@ -1165,6 +1901,7 @@ import {
 } from 'lucide-vue-next'
 import { crmExportUrl, crmFetch, crmTemplateUrl } from '@/services/crmApi'
 import RegionSheet from './RegionSheet.vue'
+import * as XLSX from 'xlsx'
 
 const route = useRoute()
 const TABS = [
@@ -1865,6 +2602,216 @@ async function updateLeadPic(lead: any, picIdStr: string) {
   } else {
     errorMsg.value = (r.data as any)?.error || 'Gagal memperbarui PIC lead'
   }
+}
+
+const importFileName = ref('')
+const importSheetNames = ref<string[]>([])
+const importSelectedSheet = ref('')
+const importWorkbook = ref<XLSX.WorkBook | null>(null)
+const importLoading = ref(false)
+const importCommitting = ref(false)
+const importError = ref('')
+const importSuccess = ref('')
+const importPreviewData = ref<{
+  summary: { total: number; valid: number; duplicates: number; invalid: number }
+  valid: Array<{ row: number; name: string; phone: string; location: string; need: string }>
+  duplicates: Array<{ row: number; name: string; phone: string; reason: string }>
+  invalid: Array<{ row: number; name: string; phone: string; reason: string }>
+} | null>(null)
+
+function pickField(row: Record<string, any>, candidates: string[]): string {
+  for (const key of Object.keys(row)) {
+    const norm = key.trim().toLowerCase().replace(/[\s._-]+/g, '')
+    if (candidates.includes(norm)) {
+      const val = row[key]
+      if (val !== undefined && val !== null && String(val).trim() !== '') {
+        return String(val).trim()
+      }
+    }
+  }
+  return ''
+}
+
+async function parseSelectedImportSheet() {
+  if (!importWorkbook.value || !importSelectedSheet.value) return
+  importLoading.value = true
+  importError.value = ''
+  importSuccess.value = ''
+  importPreviewData.value = null
+
+  try {
+    const sheet = importWorkbook.value.Sheets[importSelectedSheet.value]
+    const matrix = XLSX.utils.sheet_to_json<any[]>(sheet, { header: 1, defval: '' })
+    let headerRowIdx = 0
+    for (let i = 0; i < Math.min(matrix.length, 10); i++) {
+      const cells = (matrix[i] || []).map((c: any) =>
+        String(c ?? '').trim().toLowerCase().replace(/[\s._-]+/g, '')
+      )
+      if (
+        cells.some((c) => ['namacustomer', 'nama', 'name'].includes(c)) &&
+        cells.some((c) => ['contact', 'kontak', 'nohp', 'phone', 'telepon', 'nomortelepon', 'hp', 'wa'].includes(c))
+      ) {
+        headerRowIdx = i
+        break
+      }
+    }
+    const rawRows = XLSX.utils.sheet_to_json<Record<string, any>>(sheet, {
+      defval: '',
+      range: headerRowIdx,
+    })
+    const mappedRows = rawRows
+      .map((r) => ({
+        name: pickField(r, ['nama', 'name', 'namacustomer', 'customer', 'prospek', 'namalengkap']),
+        phone: pickField(r, ['contact', 'kontak', 'nohp', 'phone', 'telepon', 'nomortelepon', 'hp', 'wa', 'whatsapp', 'nowa', 'telp']),
+        location: pickField(r, ['lokasi', 'kota', 'location', 'city', 'kabupaten', 'daerah', 'alamat']),
+        need: pickField(r, ['kebutuhan', 'need', 'produk', 'keterangan', 'catatan', 'notes']),
+      }))
+      .filter((r) => r.name !== '' || r.phone !== '')
+
+    if (mappedRows.length === 0) {
+      importError.value = 'Tidak ada data yang terbaca pada sheet ini. Pastikan terdapat kolom Nama dan No HP / Telepon.'
+      return
+    }
+
+    const res = await crmFetch('/admin/crm/import/preview', {
+      method: 'POST',
+      body: JSON.stringify({ rows: mappedRows }),
+    })
+    if (!res.ok) {
+      importError.value = (res.data as any)?.error || 'Gagal memproses pratinjau import'
+      return
+    }
+    importPreviewData.value = res.data as any
+  } catch (err: any) {
+    importError.value = err?.message || 'Gagal membaca file Excel'
+  } finally {
+    importLoading.value = false
+  }
+}
+
+async function handleImportFile(e: Event) {
+  const input = e.target as HTMLInputElement
+  const file = input.files?.[0]
+  if (!file) return
+
+  importFileName.value = file.name
+  importError.value = ''
+  importSuccess.value = ''
+  importPreviewData.value = null
+
+  try {
+    const buf = await file.arrayBuffer()
+    const wb = XLSX.read(buf, { type: 'array' })
+    importWorkbook.value = wb
+    importSheetNames.value = wb.SheetNames
+    importSelectedSheet.value = wb.SheetNames[0] || ''
+    await parseSelectedImportSheet()
+  } catch (err: any) {
+    importError.value = err?.message || 'File tidak dapat dibaca sebagai Excel/CSV'
+  } finally {
+    input.value = ''
+  }
+}
+
+async function commitImport() {
+  if (!importPreviewData.value || importPreviewData.value.valid.length === 0) return
+  importCommitting.value = true
+  importError.value = ''
+  importSuccess.value = ''
+  try {
+    const res = await crmFetch('/admin/crm/import/commit', {
+      method: 'POST',
+      body: JSON.stringify({ rows: importPreviewData.value.valid }),
+    })
+    if (!res.ok) {
+      importError.value = (res.data as any)?.error || 'Gagal menyimpan data import'
+      return
+    }
+    const inserted = (res.data as any)?.inserted ?? importPreviewData.value.valid.length
+    importSuccess.value = `Berhasil mengimpor ${inserted} lead ke database.`
+    importPreviewData.value = null
+    await loadData()
+  } catch (err: any) {
+    importError.value = err?.message || 'Gagal menyimpan data import'
+  } finally {
+    importCommitting.value = false
+  }
+}
+
+async function exportCurrentPageExcel() {
+  const wb = new ExcelJS.Workbook()
+  const dateStr = new Date().toISOString().slice(0, 10)
+  let sheetName = 'Data CRM'
+  let fileName = `CRM_${dateStr}.xlsx`
+  let headers: string[] = []
+  let rows: any[][] = []
+
+  if (crmPath.value === '/queue') {
+    sheetName = 'Antrean Harian'
+    fileName = `ANTREAN_HARIAN_${dateStr}.xlsx`
+    headers = ['Kode', 'Nama', 'No. HP', 'Source', 'PIC', 'Status', 'Order', 'Jadwal Follow Up']
+    rows = filteredQueueItems.value.map((l: any) => [
+      l.leadCode || '',
+      l.name || '',
+      l.phoneRaw || '',
+      l.sourceName || '',
+      l.pic?.name || '-',
+      l.status || '',
+      `${l.orderCount || 0}x`,
+      l.nextFollowUpAt || '',
+    ])
+  } else if (crmPath.value === '/leads') {
+    sheetName = 'Daftar Lead'
+    fileName = `DAFTAR_LEAD_${dateStr}.xlsx`
+    headers = ['Kode', 'Tanggal', 'Nama', 'No. HP', 'Lokasi', 'Source', 'PIC', 'Status', 'Order']
+    rows = filteredLeads.value.map((l: any) => [
+      l.leadCode || '',
+      l.createdAt ? String(l.createdAt).slice(0, 10) : '',
+      l.name || '',
+      l.phoneRaw || '',
+      l.location || '',
+      l.sourceName || '',
+      l.pic?.name || '-',
+      l.status || '',
+      `${l.orderCount || 0}x`,
+    ])
+  } else {
+    sheetName = 'Ringkasan CRM'
+    fileName = `RINGKASAN_CRM_${dateStr}.xlsx`
+    headers = ['Kode', 'Nama', 'No. HP', 'Source', 'PIC', 'Status', 'Order']
+    rows = filteredLeads.value.map((l: any) => [
+      l.leadCode || '',
+      l.name || '',
+      l.phoneRaw || '',
+      l.sourceName || '',
+      l.pic?.name || '-',
+      l.status || '',
+      `${l.orderCount || 0}x`,
+    ])
+  }
+
+  const ws = wb.addWorksheet(sheetName)
+  const headerRow = ws.addRow(headers)
+  headerRow.font = { bold: true, color: { argb: 'FFFFFFFF' } }
+  headerRow.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FF1E3A8A' } }
+  for (const r of rows) ws.addRow(r)
+  ws.columns.forEach((col) => {
+    let maxLen = 12
+    col.eachCell?.({ includeEmpty: true }, (cell) => {
+      const len = String(cell.value ?? '').length
+      if (len + 3 > maxLen) maxLen = Math.min(len + 3, 45)
+    })
+    col.width = maxLen
+  })
+
+  const buf = await wb.xlsx.writeBuffer()
+  const blob = new Blob([buf], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' })
+  const url = URL.createObjectURL(blob)
+  const a = document.createElement('a')
+  a.href = url
+  a.download = fileName
+  a.click()
+  URL.revokeObjectURL(url)
 }
 
 onMounted(() => {

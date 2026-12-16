@@ -484,4 +484,153 @@ class CrmRegionController extends Controller
             'Content-Disposition' => "attachment; filename=\"{$filename}\"",
         ]);
     }
+
+    /**
+     * Import Excel (.xlsx) multi-sheet langsung ke tabel crm_regions & crm_region_customers.
+     */
+    public function importExcel(Request $request)
+    {
+        $this->ensureSchemaAndSeed();
+
+        if (!$request->hasFile('file')) {
+            return response()->json(['error' => 'File Excel (.xlsx) wajib dipilih.'], 422);
+        }
+
+        $file = $request->file('file');
+        $zip = new \ZipArchive();
+        if ($zip->open($file->getRealPath()) !== true) {
+            return response()->json(['error' => 'Gagal membuka file .xlsx. Pastikan formatnya valid.'], 422);
+        }
+
+        $strings = [];
+        if (($sharedXml = $zip->getFromName('xl/sharedStrings.xml')) !== false) {
+            $sxml = @simplexml_load_string($sharedXml);
+            if ($sxml && isset($sxml->si)) {
+                foreach ($sxml->si as $si) {
+                    $t = '';
+                    if (isset($si->t)) {
+                        $t = (string) $si->t;
+                    } elseif (isset($si->r)) {
+                        foreach ($si->r as $r) {
+                            $t .= (string) $r->t;
+                        }
+                    }
+                    $strings[] = $t;
+                }
+            }
+        }
+
+        $wbXml = @simplexml_load_string((string) $zip->getFromName('xl/workbook.xml'));
+        $relsXml = @simplexml_load_string((string) $zip->getFromName('xl/_rels/workbook.xml.rels'));
+        if (!$wbXml || !$relsXml) {
+            $zip->close();
+            return response()->json(['error' => 'Struktur workbook Excel tidak valid.'], 422);
+        }
+
+        $relMap = [];
+        foreach ($relsXml->Relationship as $rel) {
+            $relMap[(string) $rel['Id']] = (string) $rel['Target'];
+        }
+
+        $existingRegions = DB::table('crm_regions')->pluck('id', 'name')->all();
+        $maxOrder = (int) DB::table('crm_regions')->max('sort_order');
+        $now = now();
+        $inserted = 0;
+        $skipped = 0;
+        $regionCount = 0;
+
+        foreach ($wbXml->sheets->sheet as $sheet) {
+            $regionName = mb_strtoupper(trim((string) $sheet['name']));
+            if ($regionName === '') {
+                continue;
+            }
+            $rid = (string) $sheet->attributes('http://schemas.openxmlformats.org/officeDocument/2006/relationships')['id'];
+            if (!isset($relMap[$rid])) {
+                continue;
+            }
+            $target = 'xl/' . ltrim($relMap[$rid], '/');
+            $sheetXml = @simplexml_load_string((string) $zip->getFromName($target));
+            if (!$sheetXml || !isset($sheetXml->sheetData->row)) {
+                continue;
+            }
+
+            if (!isset($existingRegions[$regionName])) {
+                $maxOrder++;
+                $regionId = DB::table('crm_regions')->insertGetId([
+                    'name' => mb_substr($regionName, 0, 100),
+                    'sort_order' => $maxOrder,
+                    'created_at' => $now,
+                    'updated_at' => $now,
+                ]);
+                $existingRegions[$regionName] = $regionId;
+            } else {
+                $regionId = $existingRegions[$regionName];
+            }
+            $regionCount++;
+
+            $existingKeys = DB::table('crm_region_customers')
+                ->where('region_id', $regionId)
+                ->get(['name', 'phone'])
+                ->mapWithKeys(fn ($c) => [strtolower(trim($c->name) . '|' . trim((string) $c->phone)) => true])
+                ->all();
+
+            $batch = [];
+            $rowNo = 0;
+            $first = true;
+            foreach ($sheetXml->sheetData->row as $row) {
+                if ($first) {
+                    $first = false;
+                    continue;
+                }
+                $vals = ['', '', ''];
+                foreach ($row->c as $c) {
+                    $col = preg_replace('/[0-9]+/', '', (string) $c['r']);
+                    $idx = $col === 'A' ? 0 : ($col === 'B' ? 1 : ($col === 'C' ? 2 : -1));
+                    if ($idx < 0) continue;
+                    $v = isset($c->v) ? (string) $c->v : '';
+                    if ((string) $c['t'] === 's' && $v !== '') {
+                        $v = $strings[(int) $v] ?? '';
+                    }
+                    $vals[$idx] = trim($v);
+                }
+                if ($vals[0] === '' && $vals[1] === '' && $vals[2] === '') continue;
+                if (strcasecmp($vals[0], 'Nama Customer') === 0) continue;
+
+                $key = strtolower($vals[0] . '|' . $vals[2]);
+                if (isset($existingKeys[$key])) {
+                    $skipped++;
+                    continue;
+                }
+                $existingKeys[$key] = true;
+                $rowNo++;
+                $batch[] = [
+                    'region_id' => $regionId,
+                    'row_no' => $rowNo,
+                    'name' => mb_substr($vals[0], 0, 255),
+                    'address' => mb_substr($vals[1], 0, 500),
+                    'phone' => mb_substr($vals[2], 0, 100),
+                    'created_at' => $now,
+                    'updated_at' => $now,
+                ];
+                $inserted++;
+
+                if (count($batch) >= 500) {
+                    DB::table('crm_region_customers')->insert($batch);
+                    $batch = [];
+                }
+            }
+            if (!empty($batch)) {
+                DB::table('crm_region_customers')->insert($batch);
+            }
+        }
+
+        $zip->close();
+
+        return response()->json([
+            'ok' => true,
+            'regions' => $regionCount,
+            'inserted' => $inserted,
+            'skipped' => $skipped,
+        ]);
+    }
 }
