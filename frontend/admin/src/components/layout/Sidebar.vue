@@ -882,22 +882,10 @@ const productsOpen = ref(true)
                 <span v-if="!collapsed">HR Request Desain</span>
               </router-link>
             </li>
-            <li v-if="authStore.hasPermission('hr_request.view') || authStore.isHR">
-              <router-link to="/production/queue?source=hr_request" @click="emit('close')" :class="navCls(route.path === '/production/queue' && route.query.source === 'hr_request')" :title="collapsed ? 'Antrean Produksi HR' : ''" class="group">
-                <ListChecks :class="iconCls(route.path === '/production/queue' && route.query.source === 'hr_request')" />
-                <span v-if="!collapsed">Request Lintas Divisi</span>
-              </router-link>
-            </li>
             <li v-if="authStore.hasPermission('purchase_request.view') || authStore.isPurchase || authStore.isSuperAdmin || authStore.isAdmin">
               <router-link to="/purchase/requests" @click="emit('close')" :class="navCls(route.path === '/purchase/requests')" :title="collapsed ? 'Purchase Request Desain' : ''" class="group">
                 <FileText :class="iconCls(route.path === '/purchase/requests')" />
                 <span v-if="!collapsed">Purchase Request Desain</span>
-              </router-link>
-            </li>
-            <li v-if="authStore.hasPermission('purchase_request.view') || authStore.isPurchase">
-              <router-link to="/production/queue?source=purchase_request" @click="emit('close')" :class="navCls(route.path === '/production/queue' && route.query.source === 'purchase_request')" :title="collapsed ? 'Antrean Produksi Purchase' : ''" class="group">
-                <ListChecks :class="iconCls(route.path === '/production/queue' && route.query.source === 'purchase_request')" />
-                <span v-if="!collapsed">Request Lintas Divisi</span>
               </router-link>
             </li>
 

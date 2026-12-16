@@ -56,6 +56,27 @@
       </button>
     </div>
 
+    <!-- PIC Follow-up Notification Banner (3-Month Cycle) -->
+    <div
+      v-if="myDueFollowUps.length > 0"
+      class="bg-amber-50 border border-amber-200 text-amber-900 rounded-xl px-4 py-3 text-xs flex flex-wrap items-center justify-between gap-2"
+    >
+      <div class="flex items-center gap-2">
+        <span class="inline-flex items-center justify-center w-5 h-5 rounded-full bg-amber-500 text-white font-bold text-[11px]">!</span>
+        <span>
+          <strong>Pengingat Follow-Up (Siklus 3 Bulan):</strong> Anda memiliki
+          <strong>{{ myDueFollowUps.length }} lead</strong> yang perlu di-follow up hari ini / terlambat.
+        </span>
+      </div>
+      <button
+        v-if="crmPath !== '/'"
+        @click="crmPath = '/'"
+        class="px-3 py-1 rounded-lg bg-amber-600 text-white font-medium hover:bg-amber-700"
+      >
+        Lihat Antrean Harian
+      </button>
+    </div>
+
     <!-- Error Banner -->
     <div v-if="errorMsg" class="bg-red-50 border border-red-200 text-red-700 rounded-xl p-3 text-xs">
       {{ errorMsg }}
@@ -158,7 +179,7 @@
               <tr v-for="l in filteredQueueItems" :key="l.id" class="border-b border-slate-100 hover:bg-slate-50">
                 <td class="p-2.5">
                   <span :class="['px-2 py-0.5 rounded-full text-[11px] font-semibold whitespace-nowrap', l._bucketBadge]">
-                    {{ l._bucketLabel }}
+                    {{ l._bucketLabel }}<template v-if="l.next_follow_up_at"> · {{ formatShortDate(l.next_follow_up_at) }}</template>
                   </span>
                 </td>
                 <td class="p-2.5 font-mono text-[11px] text-slate-500">{{ l.leadCode }}</td>
@@ -213,6 +234,18 @@
                       class="px-2.5 py-1 rounded-md bg-slate-100 text-slate-700 hover:bg-slate-200 font-medium"
                     >
                       Detail
+                    </button>
+                    <button
+                      @click="openEditLeadModal(l)"
+                      class="px-2 py-1 text-[11px] font-medium rounded bg-amber-50 text-amber-700 hover:bg-amber-100"
+                    >
+                      Edit
+                    </button>
+                    <button
+                      @click="deleteLeadItem(l)"
+                      class="px-2 py-1 text-[11px] font-medium rounded bg-red-50 text-red-700 hover:bg-red-100"
+                    >
+                      Hapus
                     </button>
                   </div>
                 </td>
@@ -375,6 +408,18 @@
                       class="px-2.5 py-1 rounded-md bg-slate-100 text-slate-700 hover:bg-slate-200 font-medium"
                     >
                       Detail
+                    </button>
+                    <button
+                      @click="openEditLeadModal(l)"
+                      class="px-2 py-1 text-[11px] font-medium rounded bg-amber-50 text-amber-700 hover:bg-amber-100"
+                    >
+                      Edit
+                    </button>
+                    <button
+                      @click="deleteLeadItem(l)"
+                      class="px-2 py-1 text-[11px] font-medium rounded bg-red-50 text-red-700 hover:bg-red-100"
+                    >
+                      Hapus
                     </button>
                   </div>
                 </td>
@@ -782,6 +827,51 @@
     </template>
 
     <!-- MODAL CATAT CALL -->
+    <!-- Edit Lead Modal -->
+    <div v-if="editLeadTarget" class="fixed inset-0 z-50 bg-slate-900/40 flex items-center justify-center p-4">
+      <div class="bg-white rounded-xl shadow-xl border border-slate-200 w-full max-w-md p-5 space-y-4">
+        <div class="flex items-center justify-between">
+          <h3 class="text-sm font-bold text-slate-800">Edit Lead — {{ editLeadTarget.name }}</h3>
+          <button @click="editLeadTarget = null" class="text-xs text-slate-400 hover:text-slate-600">Tutup</button>
+        </div>
+        <div v-if="modalError" class="bg-red-50 border border-red-200 text-red-700 rounded-lg p-2.5 text-xs">
+          {{ modalError }}
+        </div>
+        <div class="space-y-3 text-xs">
+          <div>
+            <label class="block font-medium text-slate-700 mb-1">Nama Customer (Wajib)</label>
+            <input v-model="editLeadForm.name" type="text" class="w-full px-3 py-2 border border-slate-300 rounded-lg" />
+          </div>
+          <div>
+            <label class="block font-medium text-slate-700 mb-1">No. HP / WhatsApp (Wajib)</label>
+            <input v-model="editLeadForm.phone" type="text" class="w-full px-3 py-2 border border-slate-300 rounded-lg" />
+          </div>
+          <div>
+            <label class="block font-medium text-slate-700 mb-1">Lokasi / Kota</label>
+            <input v-model="editLeadForm.location" type="text" class="w-full px-3 py-2 border border-slate-300 rounded-lg" />
+          </div>
+          <div>
+            <label class="block font-medium text-slate-700 mb-1">Source</label>
+            <select v-model="editLeadForm.sourceName" class="w-full px-3 py-2 border border-slate-300 rounded-lg">
+              <option v-for="src in addLeadSourceOptions" :key="src" :value="src">{{ src }}</option>
+            </select>
+          </div>
+        </div>
+        <div class="flex justify-end gap-2">
+          <button @click="editLeadTarget = null" class="px-3 py-1.5 text-xs rounded-lg border border-slate-300 text-slate-700">
+            Batal
+          </button>
+          <button
+            @click="submitEditLead"
+            :disabled="addingLead"
+            class="px-3.5 py-1.5 text-xs font-medium rounded-lg bg-blue-700 text-white hover:bg-blue-800 disabled:opacity-50"
+          >
+            {{ addingLead ? 'Menyimpan...' : 'Simpan Perubahan' }}
+          </button>
+        </div>
+      </div>
+    </div>
+
     <!-- Add Lead Modal -->
     <div v-if="showAddLeadModal" class="fixed inset-0 z-50 bg-slate-900/40 flex items-center justify-center p-4">
       <div class="bg-white rounded-xl shadow-xl border border-slate-200 w-full max-w-md p-5 space-y-4">
@@ -810,7 +900,15 @@
               <label class="block font-medium text-slate-700 mb-1">Source</label>
               <select v-model="addLeadForm.sourceName" class="w-full px-3 py-2 border border-slate-300 rounded-lg">
                 <option v-for="src in addLeadSourceOptions" :key="src" :value="src">{{ src }}</option>
+                <option value="__CUSTOM__">+ Tambah Source Baru...</option>
               </select>
+              <input
+                v-if="addLeadForm.sourceName === '__CUSTOM__'"
+                v-model="customSourceName"
+                type="text"
+                placeholder="Ketik nama source baru..."
+                class="w-full mt-1.5 px-3 py-2 border border-slate-300 rounded-lg"
+              />
             </div>
             <div>
               <label class="block font-medium text-slate-700 mb-1">Status Awal</label>
@@ -1017,6 +1115,7 @@
 
 <script setup lang="ts">
 import { computed, onMounted, ref, watch } from 'vue'
+import { useAuthStore } from '@/stores/authStore'
 import { useRoute } from 'vue-router'
 import {
   Award,
@@ -1207,7 +1306,69 @@ const addLeadSourceOptions = computed(() => {
   return Array.from(new Set([...defaults, ...fromLeads, ...fromQueue]))
 })
 
+const authStore = useAuthStore()
+const myDueFollowUps = computed(() => {
+  const due = [...(queueData.value?.terlambat || []), ...(queueData.value?.hariIni || [])]
+  const myId = authStore.user?.id
+  const myName = (authStore.user?.name || '').toLowerCase().trim()
+  return due.filter((l: any) => {
+    if (myId && l.pic?.id === myId) return true
+    if (myName && (l.pic?.name || '').toLowerCase().trim() === myName) return true
+    return false
+  })
+})
+
+function formatShortDate(val: string) {
+  if (!val) return ''
+  const d = new Date(val)
+  if (isNaN(d.getTime())) return String(val).slice(0, 10)
+  return d.toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric' })
+}
+
+const editLeadTarget = ref<any>(null)
+const editLeadForm = ref({ name: '', phone: '', location: '', sourceName: 'Database Kencana' })
+function openEditLeadModal(l: any) {
+  modalError.value = ''
+  editLeadTarget.value = l
+  editLeadForm.value = {
+    name: l.name || '',
+    phone: l.phoneNormalized || l.phone_raw || '',
+    location: l.location || '',
+    sourceName: l.source?.name || 'Database Kencana',
+  }
+}
+async function submitEditLead() {
+  if (!editLeadTarget.value) return
+  if (!editLeadForm.value.name.trim() || !editLeadForm.value.phone.trim()) {
+    modalError.value = 'Nama dan No. HP wajib diisi.'
+    return
+  }
+  addingLead.value = true
+  modalError.value = ''
+  const r = await crmFetch(`/leads/${editLeadTarget.value.id}`, {
+    method: 'PUT',
+    body: JSON.stringify(editLeadForm.value),
+  })
+  addingLead.value = false
+  if (r.ok) {
+    editLeadTarget.value = null
+    await loadData()
+  } else {
+    modalError.value = (r.data as any)?.error || (r.data as any)?.message || 'Gagal mengubah lead'
+  }
+}
+async function deleteLeadItem(l: any) {
+  if (!window.confirm(`Hapus lead "${l.name}"?`)) return
+  const r = await crmFetch(`/leads/${l.id}`, { method: 'DELETE' })
+  if (r.ok) {
+    await loadData()
+  } else {
+    errorMsg.value = (r.data as any)?.error || 'Gagal menghapus lead'
+  }
+}
+
 const showAddLeadModal = ref(false)
+const customSourceName = ref('')
 const addingLead = ref(false)
 const addLeadForm = ref({
   name: '',
@@ -1219,6 +1380,7 @@ const addLeadForm = ref({
 })
 function openAddLeadModal() {
   modalError.value = ''
+  customSourceName.value = ''
   addLeadForm.value = {
     name: '',
     phone: '',
@@ -1234,11 +1396,19 @@ async function submitNewLead() {
     modalError.value = 'Nama dan No. HP wajib diisi.'
     return
   }
+  const finalSource =
+    addLeadForm.value.sourceName === '__CUSTOM__'
+      ? customSourceName.value.trim()
+      : addLeadForm.value.sourceName
+  if (!finalSource) {
+    modalError.value = 'Nama source baru wajib diisi.'
+    return
+  }
   addingLead.value = true
   modalError.value = ''
   const r = await crmFetch('/leads', {
     method: 'POST',
-    body: JSON.stringify(addLeadForm.value),
+    body: JSON.stringify({ ...addLeadForm.value, sourceName: finalSource }),
   })
   addingLead.value = false
   if (r.ok) {

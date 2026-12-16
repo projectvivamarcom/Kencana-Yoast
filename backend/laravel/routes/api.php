@@ -616,6 +616,8 @@ Route::prefix('v1')->group(function () {
         Route::get('/admin/crm/telemarketing/queue', [\App\Http\Controllers\CrmController::class, 'queue']);
         Route::get('/admin/crm/leads', [\App\Http\Controllers\CrmController::class, 'leads']);
         Route::post('/admin/crm/leads', [\App\Http\Controllers\CrmController::class, 'storeLead']);
+        Route::put('/admin/crm/leads/{id}', [\App\Http\Controllers\CrmController::class, 'updateLead']);
+        Route::delete('/admin/crm/leads/{id}', [\App\Http\Controllers\CrmController::class, 'deleteLead']);
         Route::get('/admin/crm/leads/{id}', [\App\Http\Controllers\CrmController::class, 'leadDetail']);
         Route::patch('/admin/crm/leads/{id}/status', [\App\Http\Controllers\CrmController::class, 'updateLeadStatus']);
         Route::patch('/admin/crm/leads/{id}/pic', [\App\Http\Controllers\CrmController::class, 'updateLeadPic']);

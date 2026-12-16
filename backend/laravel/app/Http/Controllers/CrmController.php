@@ -899,4 +899,50 @@ class CrmController extends Controller
 
         return response()->json(['ok' => true, 'id' => $id, 'leadCode' => $leadCode], 201);
     }
+
+    public function updateLead(Request $request, $id)
+    {
+        $validated = $request->validate([
+            'name' => 'required|string|max:150',
+            'phone' => 'required|string|max:50',
+            'location' => 'nullable|string|max:150',
+            'sourceName' => 'nullable|string|max:100',
+        ]);
+
+        $phoneNorm = preg_replace('/\D+/', '', $validated['phone']) ?: $validated['phone'];
+        $sourceName = trim((string) ($validated['sourceName'] ?? ''));
+        $updateData = [
+            'name' => trim($validated['name']),
+            'phone_raw' => trim($validated['phone']),
+            'phone_normalized' => $phoneNorm,
+            'location' => trim((string) ($validated['location'] ?? '')) ?: null,
+            'updated_at' => now(),
+        ];
+
+        if ($sourceName !== '') {
+            $source = DB::table('crm_sources')->where('name', $sourceName)->first();
+            $updateData['source_id'] = $source ? (int) $source->id : (int) DB::table('crm_sources')->insertGetId([
+                'name' => $sourceName,
+                'created_at' => now(),
+                'updated_at' => now(),
+            ]);
+        }
+
+        $updated = DB::table('crm_leads')->where('id', $id)->update($updateData);
+        if (!$updated) {
+            return response()->json(['error' => 'Lead tidak ditemukan'], 404);
+        }
+
+        return response()->json(['ok' => true]);
+    }
+
+    public function deleteLead($id)
+    {
+        $deleted = DB::table('crm_leads')->where('id', $id)->delete();
+        if (!$deleted) {
+            return response()->json(['error' => 'Lead tidak ditemukan'], 404);
+        }
+
+        return response()->json(['ok' => true]);
+    }
 }
