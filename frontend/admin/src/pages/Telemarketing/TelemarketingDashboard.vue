@@ -546,7 +546,7 @@ async function loadData() {
           status: l.status || 'Follow Up',
           lastFollowUp: l.lastFollowUpAt ? String(l.lastFollowUpAt).slice(0, 10) : '-',
           nextFollowUp: l.nextFollowUpAt ? String(l.nextFollowUpAt).slice(0, 10) : '-',
-          dueState: 'Jadwal',
+          dueState: 'Terjadwal' as const,
         }))
 
       dashboardData.value = {
