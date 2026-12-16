@@ -853,9 +853,31 @@
             <label class="block font-medium text-slate-700 mb-1">No. HP / WhatsApp (Wajib)</label>
             <input v-model="editLeadForm.phone" type="text" class="w-full px-3 py-2 border border-slate-300 rounded-lg" />
           </div>
-          <div>
+          <div class="relative">
             <label class="block font-medium text-slate-700 mb-1">Lokasi / Kota</label>
-            <input v-model="editLeadForm.location" type="text" class="w-full px-3 py-2 border border-slate-300 rounded-lg" />
+            <input
+              v-model="editLeadForm.location"
+              type="text"
+              placeholder="Ketik untuk mencari kota/kabupaten..."
+              autocomplete="off"
+              class="w-full px-3 py-2 border border-slate-300 rounded-lg"
+              @focus="showEditCityDropdown = true"
+              @input="showEditCityDropdown = true"
+              @blur="closeCityDropdownDelayed('edit')"
+            />
+            <ul
+              v-if="showEditCityDropdown && filterCities(editLeadForm.location).length"
+              class="absolute z-50 mt-1 w-full max-h-48 overflow-y-auto bg-white border border-slate-200 rounded-lg shadow-lg text-sm divide-y divide-slate-100"
+            >
+              <li
+                v-for="city in filterCities(editLeadForm.location)"
+                :key="city"
+                class="px-3 py-2 hover:bg-emerald-50 hover:text-emerald-700 cursor-pointer"
+                @mousedown.prevent="editLeadForm.location = city; showEditCityDropdown = false"
+              >
+                {{ city }}
+              </li>
+            </ul>
           </div>
           <div>
             <label class="block font-medium text-slate-700 mb-1">Source</label>
@@ -898,9 +920,31 @@
             <label class="block font-medium text-slate-700 mb-1">No. HP / WhatsApp (Wajib)</label>
             <input v-model="addLeadForm.phone" type="text" placeholder="Contoh: 081234567890" class="w-full px-3 py-2 border border-slate-300 rounded-lg" />
           </div>
-          <div>
+          <div class="relative">
             <label class="block font-medium text-slate-700 mb-1">Lokasi / Kota</label>
-            <input v-model="addLeadForm.location" type="text" placeholder="Contoh: Surabaya" class="w-full px-3 py-2 border border-slate-300 rounded-lg" />
+            <input
+              v-model="addLeadForm.location"
+              type="text"
+              placeholder="Ketik untuk mencari kota/kabupaten (contoh: Surabaya)..."
+              autocomplete="off"
+              class="w-full px-3 py-2 border border-slate-300 rounded-lg"
+              @focus="showAddCityDropdown = true"
+              @input="showAddCityDropdown = true"
+              @blur="closeCityDropdownDelayed('add')"
+            />
+            <ul
+              v-if="showAddCityDropdown && filterCities(addLeadForm.location).length"
+              class="absolute z-50 mt-1 w-full max-h-48 overflow-y-auto bg-white border border-slate-200 rounded-lg shadow-lg text-sm divide-y divide-slate-100"
+            >
+              <li
+                v-for="city in filterCities(addLeadForm.location)"
+                :key="city"
+                class="px-3 py-2 hover:bg-emerald-50 hover:text-emerald-700 cursor-pointer"
+                @mousedown.prevent="addLeadForm.location = city; showAddCityDropdown = false"
+              >
+                {{ city }}
+              </li>
+            </ul>
           </div>
           <div class="grid grid-cols-2 gap-2.5">
             <div>
@@ -1119,6 +1163,7 @@
 import { computed, onMounted, ref, watch } from 'vue'
 import { useAuthStore } from '@/stores/authStore'
 import { useRoute } from 'vue-router'
+import { INDONESIA_CITIES } from '@/data/indonesiaCities'
 import {
   Award,
   Calendar,
@@ -1297,6 +1342,20 @@ function selectKencanaProduct(prod: string) {
 function closeProductDropdownDelayed() {
   window.setTimeout(() => {
     showProductDropdown.value = false
+  }, 150)
+}
+
+const showAddCityDropdown = ref(false)
+const showEditCityDropdown = ref(false)
+function filterCities(query: string): string[] {
+  const q = (query || '').toLowerCase().trim()
+  if (!q) return INDONESIA_CITIES.slice(0, 50)
+  return INDONESIA_CITIES.filter((c) => c.toLowerCase().includes(q)).slice(0, 50)
+}
+function closeCityDropdownDelayed(target: 'add' | 'edit') {
+  window.setTimeout(() => {
+    if (target === 'add') showAddCityDropdown.value = false
+    else showEditCityDropdown.value = false
   }, 150)
 }
 
