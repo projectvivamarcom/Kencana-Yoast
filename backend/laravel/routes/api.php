@@ -614,6 +614,15 @@ Route::prefix('v1')->group(function () {
 
         // CRM Telemarketing, Digital Marketing & Event
         Route::get('/admin/crm/telemarketing/queue', [\App\Http\Controllers\CrmController::class, 'queue']);
+        // CRM Lembar Region (customer lama per cabang)
+        Route::get('/admin/crm/regions', [\App\Http\Controllers\CrmRegionController::class, 'regions']);
+        Route::get('/admin/crm/regions/{regionId}/customers', [\App\Http\Controllers\CrmRegionController::class, 'customers']);
+        Route::get('/admin/crm/regions/{regionId}/export', [\App\Http\Controllers\CrmRegionController::class, 'export']);
+        Route::post('/admin/crm/regions/{regionId}/pics', [\App\Http\Controllers\CrmRegionController::class, 'addPic']);
+        Route::delete('/admin/crm/regions/{regionId}/pics', [\App\Http\Controllers\CrmRegionController::class, 'removePic']);
+        Route::patch('/admin/crm/region-customers/{id}', [\App\Http\Controllers\CrmRegionController::class, 'updateCustomer']);
+        Route::get('/admin/crm/region-customers/{id}/history', [\App\Http\Controllers\CrmRegionController::class, 'customerHistory']);
+
         Route::get('/admin/crm/leads', [\App\Http\Controllers\CrmController::class, 'leads']);
         Route::post('/admin/crm/leads', [\App\Http\Controllers\CrmController::class, 'storeLead']);
         Route::put('/admin/crm/leads/{id}', [\App\Http\Controllers\CrmController::class, 'updateLead']);

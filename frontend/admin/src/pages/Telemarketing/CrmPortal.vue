@@ -27,7 +27,7 @@
           {{ loading ? 'Memuat...' : 'Muat Ulang' }}
         </button>
         <a
-          v-if="crmPath !== '/import'"
+          v-if="crmPath !== '/import' && crmPath !== '/regions'"
           :href="exportUrl"
           target="_blank"
           class="px-3 py-1.5 text-xs font-medium rounded-lg bg-blue-700 text-white hover:bg-blue-800 flex items-center gap-1.5"
@@ -82,9 +82,12 @@
       {{ errorMsg }}
     </div>
 
+    <!-- 0. LEMBAR REGION (customer lama per cabang, terpisah dari lead) -->
+    <RegionSheet v-if="crmPath === '/regions'" />
+
     <!-- Loading Skeleton -->
     <div
-      v-if="loading && !hasCurrentData"
+      v-else-if="loading && !hasCurrentData"
       class="bg-white rounded-xl p-8 shadow-sm border border-slate-100 text-center text-xs text-slate-400"
     >
       Memuat data CRM...
@@ -219,33 +222,35 @@
                   <div class="inline-flex items-center gap-1.5">
                     <button
                       @click="openCallModal(l)"
-                      class="px-2.5 py-1 rounded-md bg-blue-50 text-blue-700 hover:bg-blue-100 font-medium"
+                      title="Call"
+                      aria-label="Call"
+                      class="p-1.5 rounded-md bg-blue-50 text-blue-700 hover:bg-blue-100"
                     >
-                      Call
+                      <Phone class="w-4 h-4" />
                     </button>
                     <button
                       @click="openOrderModal(l)"
-                      class="px-2.5 py-1 rounded-md bg-green-50 text-green-700 hover:bg-green-100 font-medium"
+                      title="Order"
+                      aria-label="Order"
+                      class="p-1.5 rounded-md bg-green-50 text-green-700 hover:bg-green-100"
                     >
-                      Order
+                      <ShoppingCart class="w-4 h-4" />
                     </button>
                     <button
                       @click="openDetailModal(l)"
-                      class="px-2.5 py-1 rounded-md bg-slate-100 text-slate-700 hover:bg-slate-200 font-medium"
+                      title="Detail"
+                      aria-label="Detail"
+                      class="p-1.5 rounded-md bg-slate-100 text-slate-700 hover:bg-slate-200"
                     >
-                      Detail
-                    </button>
-                    <button
-                      @click="openEditLeadModal(l)"
-                      class="px-2 py-1 text-[11px] font-medium rounded bg-amber-50 text-amber-700 hover:bg-amber-100"
-                    >
-                      Edit
+                      <Eye class="w-4 h-4" />
                     </button>
                     <button
                       @click="deleteLeadItem(l)"
-                      class="px-2 py-1 text-[11px] font-medium rounded bg-red-50 text-red-700 hover:bg-red-100"
+                      title="Hapus"
+                      aria-label="Hapus"
+                      class="p-1.5 rounded-md bg-red-50 text-red-700 hover:bg-red-100"
                     >
-                      Hapus
+                      <Trash2 class="w-4 h-4" />
                     </button>
                   </div>
                 </td>
@@ -393,33 +398,35 @@
                   <div class="inline-flex items-center gap-1.5">
                     <button
                       @click="openCallModal(l)"
-                      class="px-2.5 py-1 rounded-md bg-blue-50 text-blue-700 hover:bg-blue-100 font-medium"
+                      title="Call"
+                      aria-label="Call"
+                      class="p-1.5 rounded-md bg-blue-50 text-blue-700 hover:bg-blue-100"
                     >
-                      Call
+                      <Phone class="w-4 h-4" />
                     </button>
                     <button
                       @click="openOrderModal(l)"
-                      class="px-2.5 py-1 rounded-md bg-green-50 text-green-700 hover:bg-green-100 font-medium"
+                      title="Order"
+                      aria-label="Order"
+                      class="p-1.5 rounded-md bg-green-50 text-green-700 hover:bg-green-100"
                     >
-                      Order
+                      <ShoppingCart class="w-4 h-4" />
                     </button>
                     <button
                       @click="openDetailModal(l)"
-                      class="px-2.5 py-1 rounded-md bg-slate-100 text-slate-700 hover:bg-slate-200 font-medium"
+                      title="Detail"
+                      aria-label="Detail"
+                      class="p-1.5 rounded-md bg-slate-100 text-slate-700 hover:bg-slate-200"
                     >
-                      Detail
-                    </button>
-                    <button
-                      @click="openEditLeadModal(l)"
-                      class="px-2 py-1 text-[11px] font-medium rounded bg-amber-50 text-amber-700 hover:bg-amber-100"
-                    >
-                      Edit
+                      <Eye class="w-4 h-4" />
                     </button>
                     <button
                       @click="deleteLeadItem(l)"
-                      class="px-2 py-1 text-[11px] font-medium rounded bg-red-50 text-red-700 hover:bg-red-100"
+                      title="Hapus"
+                      aria-label="Hapus"
+                      class="p-1.5 rounded-md bg-red-50 text-red-700 hover:bg-red-100"
                     >
-                      Hapus
+                      <Trash2 class="w-4 h-4" />
                     </button>
                   </div>
                 </td>
@@ -1116,21 +1123,28 @@ import {
   Award,
   Calendar,
   Download,
+  Eye,
   Loader2,
+  MapPin,
   Megaphone,
+  Phone,
   PhoneCall,
   RefreshCw,
+  ShoppingCart,
+  Trash2,
   Upload,
   Users,
   Settings,
   TrendingUp,
 } from 'lucide-vue-next'
 import { crmExportUrl, crmFetch, crmTemplateUrl } from '@/services/crmApi'
+import RegionSheet from './RegionSheet.vue'
 
 const route = useRoute()
 const TABS = [
   { path: '/', label: 'Antrean Harian', icon: PhoneCall },
   { path: '/leads', label: 'Daftar Lead', icon: Users },
+  { path: '/regions', label: 'Lembar Region', icon: MapPin },
   { path: '/dashboards/digital', label: 'Digital Marketing', icon: Megaphone },
   { path: '/dashboards/event', label: 'Event', icon: Calendar },
   { path: '/kpi', label: 'KPI & Insentif', icon: Award },
@@ -1286,29 +1300,25 @@ function closeProductDropdownDelayed() {
   }, 150)
 }
 
+// Disamakan dengan dropdown Sumber di sheet "DATABASE CALL & ORDER"
+const SOURCE_OPTIONS = [
+  'Instagram Ads',
+  'Organic Social Media',
+  'Event Offline',
+  'Customer Walk In',
+  'Launcher',
+  'Customer Umum',
+  'Tiktok DM',
+  'Tiktok Live',
+  'Facebook',
+  'Kalkulator Website',
+  'Chatbot',
+  'Google Ads',
+]
 const addLeadSourceOptions = computed(() => {
-  const defaults = [
-    'Database Kencana',
-    'Digital Marketing',
-    'Event Marketing',
-    'Penawaran',
-    'Kalkulator',
-    'WhatsApp',
-    'Instagram',
-    'Facebook',
-    'TikTok',
-    'Website',
-    'Referensi',
-  ]
-  const fromLeads = (leadsData.value?.leads || []).map((l: any) => l.source?.name).filter(Boolean)
-  const fromQueue = [
-    ...(queueData.value?.terlambat || []),
-    ...(queueData.value?.hariIni || []),
-    ...(queueData.value?.terjadwal || []),
-  ]
-    .map((l: any) => l.source?.name)
-    .filter(Boolean)
-  return Array.from(new Set([...defaults, ...fromLeads, ...fromQueue]))
+  // Saat edit, pertahankan source lama lead (mis. "Penawaran") agar pilihannya tidak hilang
+  const current = editLeadTarget.value?.source?.name
+  return current && !SOURCE_OPTIONS.includes(current) ? [...SOURCE_OPTIONS, current] : SOURCE_OPTIONS
 })
 
 const authStore = useAuthStore()
@@ -1331,7 +1341,7 @@ function formatShortDate(val: string) {
 }
 
 const editLeadTarget = ref<any>(null)
-const editLeadForm = ref({ name: '', phone: '', location: '', sourceName: 'Database Kencana' })
+const editLeadForm = ref({ name: '', phone: '', location: '', sourceName: 'Customer Umum' })
 function openEditLeadModal(l: any) {
   modalError.value = ''
   editLeadTarget.value = l
@@ -1339,7 +1349,7 @@ function openEditLeadModal(l: any) {
     name: l.name || '',
     phone: l.phoneNormalized || l.phone_raw || '',
     location: l.location || '',
-    sourceName: l.source?.name || 'Database Kencana',
+    sourceName: l.source?.name || 'Customer Umum',
   }
 }
 async function submitEditLead() {
@@ -1379,7 +1389,7 @@ const addLeadForm = ref({
   name: '',
   phone: '',
   location: '',
-  sourceName: 'Database Kencana',
+  sourceName: 'Customer Umum',
   status: 'Follow Up',
   claimSelf: true,
 })
@@ -1390,7 +1400,7 @@ function openAddLeadModal() {
     name: '',
     phone: '',
     location: '',
-    sourceName: 'Database Kencana',
+    sourceName: 'Customer Umum',
     status: 'Follow Up',
     claimSelf: true,
   }
