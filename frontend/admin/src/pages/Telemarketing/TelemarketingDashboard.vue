@@ -103,7 +103,7 @@
           <input type="date" v-model="filters.endDate" @change="loadData" class="w-full px-2.5 py-1.5 text-xs border border-slate-300 rounded-lg" />
         </div>
 
-        <div class="space-y-1">
+        <div v-if="!isTelemarketingOnly" class="space-y-1">
           <label class="text-xs font-semibold text-slate-500">Deal Owner / PIC</label>
           <select v-model="filters.owner" @change="loadData" class="w-full px-2.5 py-2 text-xs border border-slate-300 rounded-lg">
             <option value="ALL">Semua Sales (All)</option>
@@ -315,6 +315,7 @@
 <script setup lang="ts">
 import { ref, reactive, computed, onMounted, nextTick } from 'vue'
 import { crmFetch } from '@/services/crmApi'
+import { useAuthStore } from '@/stores/authStore'
 import Chart from 'chart.js/auto'
 import { PhoneCall, Loader2, Settings, Download, Printer } from 'lucide-vue-next'
 
@@ -349,6 +350,8 @@ const STORAGE_KEY = 'telemarketing_gas_url'
 const gasUrl = ref<string>(localStorage.getItem(STORAGE_KEY) || import.meta.env.VITE_TELEMARKETING_GAS_URL || '')
 const gasUrlInput = ref<string>(gasUrl.value)
 const showConfigModal = ref(false)
+const authStore = useAuthStore()
+const isTelemarketingOnly = computed(() => authStore.role === 'telemarketing')
 const loading = ref(false)
 const errorMsg = ref('')
 const toastMsg = ref('')
