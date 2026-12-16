@@ -93,6 +93,20 @@ class CrmController extends Controller
         $penawaranLeads = collect();
         if (\Illuminate\Support\Facades\Schema::hasTable('penawaran_leads')) {
             $pQuery = DB::table('penawaran_leads');
+
+            // Lead penawaran yang sudah diproses (Call/Order) otomatis dibuatkan baris di crm_leads
+            // dengan lead_code PNW-xxxxxx. Sembunyikan versi penawaran-nya agar tidak tampil ganda.
+            $convertedPnwIds = DB::table('crm_leads')
+                ->where('lead_code', 'like', 'PNW-%')
+                ->pluck('lead_code')
+                ->map(fn ($code) => (int) substr($code, 4))
+                ->filter()
+                ->values()
+                ->all();
+            if (!empty($convertedPnwIds)) {
+                $pQuery->whereNotIn('id', $convertedPnwIds);
+            }
+
             if ($q !== '') {
                 $pQuery->where(function ($sub) use ($q) {
                     $sub->where('name', 'ilike', "%{$q}%")
@@ -507,11 +521,11 @@ class CrmController extends Controller
 
         $updateData = [
             'status' => $validated['result'],
-            'is_invalid' => $validated['result'] === 'Invalid',
+            'is_invalid' => strtoupper($validated['result']) === 'INVALID',
             'updated_at' => now(),
         ];
 
-        if ($validated['result'] !== 'Order') {
+        if (strtoupper($validated['result']) !== 'ORDER') {
             $updateData['last_follow_up_at'] = $callDate->toDateString();
             $updateData['next_follow_up_at'] = $callDate->copy()->addMonthsNoOverflow(3)->toDateString();
         }
@@ -863,7 +877,7 @@ class CrmController extends Controller
             'phone' => 'required|string|max:50',
             'location' => 'nullable|string|max:150',
             'sourceName' => 'nullable|string|max:100',
-            'status' => 'nullable|string|in:Follow Up,ORDER,NO ORDER,VISIT,WAITING,INVALID,BADDEBT',
+            'status' => 'nullable|string|in:Follow Up,Tanya Harga,Order,Invalid,ORDER,NO ORDER,VISIT,WAITING,INVALID,BADDEBT',
             'claimSelf' => 'nullable|boolean',
         ]);
 

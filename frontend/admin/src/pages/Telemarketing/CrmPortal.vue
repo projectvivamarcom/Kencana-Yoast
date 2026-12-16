@@ -70,7 +70,7 @@
       </div>
       <button
         v-if="crmPath !== '/'"
-        @click="crmPath = '/'"
+        @click="activeTab = '/'"
         class="px-3 py-1 rounded-lg bg-amber-600 text-white font-medium hover:bg-amber-700"
       >
         Lihat Antrean Harian
@@ -947,12 +947,7 @@
           <div>
             <label class="block font-medium text-slate-700 mb-1">Hasil Call</label>
             <select v-model="callForm.result" class="w-full px-3 py-2 border border-slate-300 rounded-lg">
-              <option value="ORDER">ORDER</option>
-              <option value="NO ORDER">NO ORDER</option>
-              <option value="VISIT">VISIT</option>
-              <option value="WAITING">WAITING</option>
-              <option value="INVALID">INVALID</option>
-              <option value="BADDEBT">BADDEBT</option>
+              <option v-for="opt in STATUS_OPTIONS" :key="opt" :value="opt">{{ opt }}</option>
             </select>
           </div>
           <div>
@@ -1218,14 +1213,24 @@ const kpiData = ref<any>(null)
 const leadSearch = ref('')
 const leadStatusFilter = ref('ALL')
 const updatingLeadId = ref<number | null>(null)
-const STATUS_OPTIONS = ['Follow Up', 'ORDER', 'NO ORDER', 'VISIT', 'WAITING', 'INVALID', 'BADDEBT']
+// Disamakan dengan dropdown Status di sheet "DATABASE CALL & ORDER"
+const STATUS_OPTIONS = ['Follow Up', 'Tanya Harga', 'Order', 'Invalid']
+// Status lama (sebelum disamakan dengan sheet) dipetakan ke opsi terdekat
+const LEGACY_STATUS_MAP: Record<string, string> = {
+  'no order': 'Follow Up',
+  waiting: 'Follow Up',
+  visit: 'Follow Up',
+  baru: 'Follow Up',
+  baddebt: 'Invalid',
+  selesai: 'Order',
+}
 
 function normalizeStatusForSelect(l: any): string {
-  if (l?.isFinished) return 'ORDER'
+  if (l?.isFinished) return 'Order'
   const raw = String(l?.status || '').trim()
-  if (!raw) return 'WAITING'
+  if (!raw) return 'Follow Up'
   const match = STATUS_OPTIONS.find((opt) => opt.toLowerCase() === raw.toLowerCase())
-  return match || raw
+  return match || LEGACY_STATUS_MAP[raw.toLowerCase()] || raw
 }
 
 const callModalLead = ref<any>(null)
@@ -1419,7 +1424,7 @@ async function submitNewLead() {
   }
 }
 
-const callForm = ref({ result: 'WAITING', note: '' })
+const callForm = ref({ result: 'Follow Up', note: '' })
 const orderModalLead = ref<any>(null)
 const orderForm = ref({ spNumber: '', amount: 0, need: '' })
 const detailModalLead = ref<any>(null)
@@ -1511,6 +1516,8 @@ function statusBadge(status: string, isFinished?: boolean) {
     case 'FOLLOW UP':
     case 'WAITING':
       return 'bg-amber-100 text-amber-700'
+    case 'TANYA HARGA':
+      return 'bg-purple-100 text-purple-700'
     case 'VISIT':
     case 'VALID':
       return 'bg-blue-100 text-blue-700'
@@ -1541,7 +1548,7 @@ async function updateLeadStatus(lead: any, newStatus: string) {
 
 function openCallModal(lead: any) {
   callModalLead.value = lead
-  callForm.value = { result: 'WAITING', note: '' }
+  callForm.value = { result: 'Follow Up', note: '' }
 }
 
 async function submitCall() {
