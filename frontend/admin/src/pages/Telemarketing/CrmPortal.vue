@@ -651,20 +651,22 @@
           </p>
         </div>
         <div class="flex flex-wrap gap-2">
-          <a
-            :href="templateDmUrl"
+          <button
+            type="button"
+            @click="downloadTemplate('DM')"
             class="px-3.5 py-2 text-xs font-medium rounded-lg bg-blue-700 text-white hover:bg-blue-800 inline-flex items-center gap-1.5"
           >
             <Download class="w-3.5 h-3.5" />
-            Unduh Template DM (.xlsx)
-          </a>
-          <a
-            :href="templateEventUrl"
+            Unduh Template DM (.csv)
+          </button>
+          <button
+            type="button"
+            @click="downloadTemplate('EVENT')"
             class="px-3.5 py-2 text-xs font-medium rounded-lg border border-slate-300 bg-white text-slate-700 hover:bg-slate-100 inline-flex items-center gap-1.5"
           >
             <Download class="w-3.5 h-3.5" />
-            Unduh Template Event (.xlsx)
-          </a>
+            Unduh Template Event (.csv)
+          </button>
         </div>
       </div>
     </template>
@@ -969,8 +971,24 @@ const pageSubtitle = computed(() => {
 })
 
 const exportUrl = crmExportUrl()
-const templateDmUrl = crmTemplateUrl('DM')
-const templateEventUrl = crmTemplateUrl('EVENT')
+function downloadTemplate(type: 'DM' | 'EVENT') {
+  const headers =
+    type === 'DM'
+      ? ['Tanggal', 'Nama', 'No. HP', 'Lokasi', 'Sumber / Campaign', 'Kebutuhan']
+      : ['Tanggal', 'Nama', 'No. HP', 'Lokasi', 'Nama Event', 'Kebutuhan']
+  const sample =
+    type === 'DM'
+      ? ['2026-12-16', 'Contoh Customer', '081234567890', 'Surabaya', 'Instagram Ads', 'Rangka Atap']
+      : ['2026-12-16', 'Contoh Customer', '081234567890', 'Sidoarjo', 'Pameran Kencana', 'Genteng Metal']
+  const csv = [headers.join(','), sample.join(',')].join('\n')
+  const blob = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8;' })
+  const url = URL.createObjectURL(blob)
+  const a = document.createElement('a')
+  a.href = url
+  a.download = type === 'DM' ? 'Template_Import_DM.csv' : 'Template_Import_Event.csv'
+  a.click()
+  URL.revokeObjectURL(url)
+}
 
 const loading = ref(true)
 const errorMsg = ref('')
@@ -984,7 +1002,7 @@ const kpiData = ref<any>(null)
 const leadSearch = ref('')
 const leadStatusFilter = ref('ALL')
 const updatingLeadId = ref<number | null>(null)
-const STATUS_OPTIONS = ['Follow Up', 'Order', 'Valid', 'Invalid', 'Selesai']
+const STATUS_OPTIONS = ['ORDER', 'NO ORDER', 'VISIT', 'WAITING', 'INVALID', 'BADDEBT']
 
 const callModalLead = ref<any>(null)
 const callForm = ref({ result: 'Follow Up', note: '' })
@@ -1071,17 +1089,19 @@ const filteredLeads = computed(() => {
 
 function statusBadge(status: string, isFinished?: boolean) {
   if (isFinished) return 'bg-green-100 text-green-700'
-  switch (status) {
-    case 'Order':
+  switch ((status || '').toUpperCase()) {
+    case 'ORDER':
       return 'bg-green-100 text-green-700'
-    case 'Follow Up':
+    case 'NO ORDER':
+      return 'bg-slate-100 text-slate-700'
+    case 'FOLLOW UP':
+    case 'WAITING':
       return 'bg-amber-100 text-amber-700'
-    case 'Visit':
-    case 'Waiting':
+    case 'VISIT':
+    case 'VALID':
       return 'bg-blue-100 text-blue-700'
-    case 'Valid':
-      return 'bg-blue-100 text-blue-700'
-    case 'Invalid':
+    case 'INVALID':
+    case 'BADDEBT':
       return 'bg-red-100 text-red-700'
     default:
       return 'bg-slate-100 text-slate-700'

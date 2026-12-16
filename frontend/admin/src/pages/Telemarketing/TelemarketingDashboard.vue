@@ -162,6 +162,73 @@
       </div>
     </div>
 
+    <!-- Detail Performance Table (Breakdown Bulanan per Sumber per PIC) -->
+    <div class="bg-white rounded-xl p-4 md:p-5 shadow-sm border border-slate-100 space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h3 class="text-base font-bold text-blue-900">Detail Performance (Per Sumber &amp; PIC)</h3>
+          <p class="text-xs text-slate-500">
+            Rekap bulanan lead &amp; closing order per PIC berdasarkan 3 sumber: Database Kencana, Digital Marketing, dan Event Marketing.
+          </p>
+        </div>
+        <div class="flex items-center gap-2 print:hidden">
+          <select v-model="detailMonthFilter" class="px-2.5 py-1.5 text-xs border border-slate-300 rounded-lg">
+            <option value="ALL">Semua Bulan</option>
+            <option v-for="m in detailMonthOptions" :key="m" :value="m">{{ m }}</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="overflow-x-auto">
+        <table class="w-full text-xs text-left border-collapse min-w-[780px]">
+          <thead>
+            <tr class="bg-slate-50 text-slate-600 border-b border-slate-200">
+              <th class="p-2.5">Bulan</th>
+              <th class="p-2.5">PIC</th>
+              <th class="p-2.5 text-center">Database Kencana</th>
+              <th class="p-2.5 text-center">Digital Marketing</th>
+              <th class="p-2.5 text-center">Event Marketing</th>
+              <th class="p-2.5 text-center">Total Lead</th>
+              <th class="p-2.5 text-center">Total Order</th>
+              <th class="p-2.5 text-center">Konversi</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr v-if="!filteredDetailPerformance.length">
+              <td colspan="8" class="text-center py-6 text-slate-400">Belum ada data performance pada periode ini.</td>
+            </tr>
+            <tr
+              v-for="row in filteredDetailPerformance"
+              :key="row.key"
+              class="border-b border-slate-100 hover:bg-slate-50"
+            >
+              <td class="p-2.5 font-medium text-slate-700">{{ row.month }}</td>
+              <td class="p-2.5 font-semibold text-slate-900">{{ row.pic }}</td>
+              <td class="p-2.5 text-center tabular-nums">
+                <span class="font-semibold text-slate-800">{{ row.dbKencana.leads }}</span>
+                <span class="text-[11px] text-emerald-600 ml-1">({{ row.dbKencana.orders }} order)</span>
+              </td>
+              <td class="p-2.5 text-center tabular-nums">
+                <span class="font-semibold text-slate-800">{{ row.digital.leads }}</span>
+                <span class="text-[11px] text-emerald-600 ml-1">({{ row.digital.orders }} order)</span>
+              </td>
+              <td class="p-2.5 text-center tabular-nums">
+                <span class="font-semibold text-slate-800">{{ row.event.leads }}</span>
+                <span class="text-[11px] text-emerald-600 ml-1">({{ row.event.orders }} order)</span>
+              </td>
+              <td class="p-2.5 text-center font-bold text-slate-900 tabular-nums">{{ row.totalLeads }}</td>
+              <td class="p-2.5 text-center font-bold text-emerald-700 tabular-nums">{{ row.totalOrders }}</td>
+              <td class="p-2.5 text-center tabular-nums">
+                <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-blue-50 text-blue-700">
+                  {{ row.totalLeads > 0 ? ((row.totalOrders / row.totalLeads) * 100).toFixed(1) : '0.0' }}%
+                </span>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
     <!-- Follow-up Table Panel -->
     <div class="bg-white rounded-xl p-4 md:p-5 shadow-sm border border-slate-100 space-y-3">
       <div class="flex flex-wrap items-center justify-between gap-3">
@@ -402,6 +469,34 @@ let pipelineChart: Chart | null = null
 let prospekChart: Chart | null = null
 let salesOmsetChart: Chart | null = null
 
+const detailMonthFilter = ref('ALL')
+const detailPerformanceRows = ref<Array<{
+  key: string
+  month: string
+  pic: string
+  dbKencana: { leads: number; orders: number }
+  digital: { leads: number; orders: number }
+  event: { leads: number; orders: number }
+  totalLeads: number
+  totalOrders: number
+}>>([])
+
+const detailMonthOptions = computed(() => {
+  return Array.from(new Set(detailPerformanceRows.value.map(r => r.month)))
+})
+
+const filteredDetailPerformance = computed(() => {
+  if (detailMonthFilter.value === 'ALL') return detailPerformanceRows.value
+  return detailPerformanceRows.value.filter(r => r.month === detailMonthFilter.value)
+})
+
+function classifySourceBucket(sourceName: string): 'dbKencana' | 'digital' | 'event' {
+  const s = (sourceName || '').toLowerCase()
+  if (s.includes('event') || s.includes('pameran')) return 'event'
+  if (s.includes('digital') || s.includes('instagram') || s.includes('facebook') || s.includes('tiktok') || s.includes('ads') || s.includes('meta') || s.includes('google')) return 'digital'
+  return 'dbKencana'
+}
+
 const fuProspekOptions = computed(() => {
   const set = new Set(dashboardData.value.followUps.map(i => i.prospekType || 'Unspecified'))
   return Array.from(set).sort((a, b) => a.localeCompare(b, 'id'))
@@ -523,6 +618,17 @@ async function loadData() {
         if (l.source?.name) sourceSet.add(l.source.name)
       }
 
+      const detailMap: Record<string, {
+        key: string
+        month: string
+        pic: string
+        dbKencana: { leads: number; orders: number }
+        digital: { leads: number; orders: number }
+        event: { leads: number; orders: number }
+        totalLeads: number
+        totalOrders: number
+      }> = {}
+
       for (const l of filteredRows) {
         const src = l.source?.name || 'Lainnya'
         prospekMap[src] = (prospekMap[src] || 0) + 1
@@ -532,7 +638,29 @@ async function loadData() {
           : 'Lainnya'
         if (!monthMap[label]) monthMap[label] = { omset: 0, transactions: 0 }
         monthMap[label].transactions += Number(l.orderCount || 0)
+
+        const picName = l.pic?.name || 'Belum Diklaim'
+        const dKey = `${label}__${picName}`
+        if (!detailMap[dKey]) {
+          detailMap[dKey] = {
+            key: dKey,
+            month: label,
+            pic: picName,
+            dbKencana: { leads: 0, orders: 0 },
+            digital: { leads: 0, orders: 0 },
+            event: { leads: 0, orders: 0 },
+            totalLeads: 0,
+            totalOrders: 0,
+          }
+        }
+        const bucket = classifySourceBucket(src)
+        const orders = Number(l.orderCount || 0) > 0 ? Number(l.orderCount) : (l.status === 'Order' || l.isFinished ? 1 : 0)
+        detailMap[dKey][bucket].leads += 1
+        detailMap[dKey][bucket].orders += orders
+        detailMap[dKey].totalLeads += 1
+        detailMap[dKey].totalOrders += orders
       }
+      detailPerformanceRows.value = Object.values(detailMap)
 
       const monthLabels = Object.keys(monthMap)
       const followUps = filteredRows
