@@ -124,7 +124,7 @@
           <div class="flex items-center gap-2 flex-wrap">
             <h2 class="text-sm font-bold text-slate-800">Antrean Follow-Up</h2>
             <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-700">
-              {{ filteredQueueItems.length }} Lead
+              {{ filteredQueueItems.length === allQueueItems.length ? `Total: ${allQueueItems.length} Lead` : `${filteredQueueItems.length} dari ${allQueueItems.length} Lead` }}
             </span>
           </div>
           <div class="flex flex-wrap items-center gap-2 text-xs">
@@ -142,6 +142,13 @@
               <option value="terlambat">Terlambat ({{ queueData.terlambat.length }})</option>
               <option value="hariIni">Hari Ini ({{ queueData.hariIni.length }})</option>
               <option value="terjadwal">Terjadwal ({{ queueData.terjadwal.length }})</option>
+            </select>
+            <select
+              v-model="queueYearFilter"
+              class="px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-slate-700"
+            >
+              <option value="all">Semua Tahun</option>
+              <option v-for="yr in queueYears" :key="yr" :value="yr">{{ yr }}</option>
             </select>
             <select
               v-model="queueSourceFilter"
@@ -179,7 +186,7 @@
               <tr v-if="filteredQueueItems.length === 0">
                 <td colspan="9" class="text-center py-8 text-slate-400">Tidak ada lead yang sesuai filter.</td>
               </tr>
-              <tr v-for="l in filteredQueueItems" :key="l.id" class="border-b border-slate-100 hover:bg-slate-50">
+              <tr v-for="l in paginatedQueueItems" :key="l.id" class="border-b border-slate-100 hover:bg-slate-50">
                 <td class="p-2.5">
                   <span :class="['px-2 py-0.5 rounded-full text-[11px] font-semibold whitespace-nowrap', l._bucketBadge]">
                     {{ l._bucketLabel }}<template v-if="l.next_follow_up_at"> · {{ formatShortDate(l.next_follow_up_at) }}</template>
@@ -252,6 +259,52 @@
               </tr>
             </tbody>
           </table>
+        </div>
+
+        <div
+          v-if="filteredQueueItems.length > 0"
+          class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-100 text-xs text-slate-600"
+        >
+          <div class="flex items-center gap-2">
+            <span>
+              Menampilkan
+              <strong class="text-slate-800">{{ (queuePage - 1) * queuePageSize + 1 }}</strong>
+              –
+              <strong class="text-slate-800">{{ Math.min(queuePage * queuePageSize, filteredQueueItems.length) }}</strong>
+              dari
+              <strong class="text-slate-800">{{ filteredQueueItems.length }}</strong>
+              Lead
+            </span>
+            <select
+              v-model.number="queuePageSize"
+              class="px-2 py-1 rounded border border-slate-200 bg-white text-slate-700 text-xs"
+            >
+              <option :value="25">25 / hal</option>
+              <option :value="50">50 / hal</option>
+              <option :value="100">100 / hal</option>
+            </select>
+          </div>
+          <div class="flex items-center gap-2">
+            <button
+              type="button"
+              :disabled="queuePage <= 1"
+              @click="queuePage--"
+              class="px-3 py-1 rounded-lg border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed"
+            >
+              Sebelumnya
+            </button>
+            <span class="font-medium text-slate-700">
+              Hal {{ queuePage }} / {{ queueTotalPages }}
+            </span>
+            <button
+              type="button"
+              :disabled="queuePage >= queueTotalPages"
+              @click="queuePage++"
+              class="px-3 py-1 rounded-lg border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed"
+            >
+              Berikutnya
+            </button>
+          </div>
         </div>
       </div>
 
@@ -520,6 +573,52 @@
             </tbody>
           </table>
         </div>
+
+        <div
+          v-if="filteredQueueItems.length > 0"
+          class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-100 text-xs text-slate-600"
+        >
+          <div class="flex items-center gap-2">
+            <span>
+              Menampilkan
+              <strong class="text-slate-800">{{ (queuePage - 1) * queuePageSize + 1 }}</strong>
+              –
+              <strong class="text-slate-800">{{ Math.min(queuePage * queuePageSize, filteredQueueItems.length) }}</strong>
+              dari
+              <strong class="text-slate-800">{{ filteredQueueItems.length }}</strong>
+              Lead
+            </span>
+            <select
+              v-model.number="queuePageSize"
+              class="px-2 py-1 rounded border border-slate-200 bg-white text-slate-700 text-xs"
+            >
+              <option :value="25">25 / hal</option>
+              <option :value="50">50 / hal</option>
+              <option :value="100">100 / hal</option>
+            </select>
+          </div>
+          <div class="flex items-center gap-2">
+            <button
+              type="button"
+              :disabled="queuePage <= 1"
+              @click="queuePage--"
+              class="px-3 py-1 rounded-lg border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed"
+            >
+              Sebelumnya
+            </button>
+            <span class="font-medium text-slate-700">
+              Hal {{ queuePage }} / {{ queueTotalPages }}
+            </span>
+            <button
+              type="button"
+              :disabled="queuePage >= queueTotalPages"
+              @click="queuePage++"
+              class="px-3 py-1 rounded-lg border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed"
+            >
+              Berikutnya
+            </button>
+          </div>
+        </div>
       </div>
 
       <div class="bg-white rounded-xl p-5 shadow-sm border border-slate-100 space-y-4">
@@ -695,6 +794,52 @@
             </tbody>
           </table>
         </div>
+
+        <div
+          v-if="filteredQueueItems.length > 0"
+          class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-100 text-xs text-slate-600"
+        >
+          <div class="flex items-center gap-2">
+            <span>
+              Menampilkan
+              <strong class="text-slate-800">{{ (queuePage - 1) * queuePageSize + 1 }}</strong>
+              –
+              <strong class="text-slate-800">{{ Math.min(queuePage * queuePageSize, filteredQueueItems.length) }}</strong>
+              dari
+              <strong class="text-slate-800">{{ filteredQueueItems.length }}</strong>
+              Lead
+            </span>
+            <select
+              v-model.number="queuePageSize"
+              class="px-2 py-1 rounded border border-slate-200 bg-white text-slate-700 text-xs"
+            >
+              <option :value="25">25 / hal</option>
+              <option :value="50">50 / hal</option>
+              <option :value="100">100 / hal</option>
+            </select>
+          </div>
+          <div class="flex items-center gap-2">
+            <button
+              type="button"
+              :disabled="queuePage <= 1"
+              @click="queuePage--"
+              class="px-3 py-1 rounded-lg border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed"
+            >
+              Sebelumnya
+            </button>
+            <span class="font-medium text-slate-700">
+              Hal {{ queuePage }} / {{ queueTotalPages }}
+            </span>
+            <button
+              type="button"
+              :disabled="queuePage >= queueTotalPages"
+              @click="queuePage++"
+              class="px-3 py-1 rounded-lg border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed"
+            >
+              Berikutnya
+            </button>
+          </div>
+        </div>
       </div>
 
       <div class="bg-white rounded-xl p-5 shadow-sm border border-slate-100 space-y-4">
@@ -864,6 +1009,52 @@
               </tr>
             </tbody>
           </table>
+        </div>
+
+        <div
+          v-if="filteredQueueItems.length > 0"
+          class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-100 text-xs text-slate-600"
+        >
+          <div class="flex items-center gap-2">
+            <span>
+              Menampilkan
+              <strong class="text-slate-800">{{ (queuePage - 1) * queuePageSize + 1 }}</strong>
+              –
+              <strong class="text-slate-800">{{ Math.min(queuePage * queuePageSize, filteredQueueItems.length) }}</strong>
+              dari
+              <strong class="text-slate-800">{{ filteredQueueItems.length }}</strong>
+              Lead
+            </span>
+            <select
+              v-model.number="queuePageSize"
+              class="px-2 py-1 rounded border border-slate-200 bg-white text-slate-700 text-xs"
+            >
+              <option :value="25">25 / hal</option>
+              <option :value="50">50 / hal</option>
+              <option :value="100">100 / hal</option>
+            </select>
+          </div>
+          <div class="flex items-center gap-2">
+            <button
+              type="button"
+              :disabled="queuePage <= 1"
+              @click="queuePage--"
+              class="px-3 py-1 rounded-lg border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed"
+            >
+              Sebelumnya
+            </button>
+            <span class="font-medium text-slate-700">
+              Hal {{ queuePage }} / {{ queueTotalPages }}
+            </span>
+            <button
+              type="button"
+              :disabled="queuePage >= queueTotalPages"
+              @click="queuePage++"
+              class="px-3 py-1 rounded-lg border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed"
+            >
+              Berikutnya
+            </button>
+          </div>
         </div>
       </div>
 
@@ -2812,6 +3003,9 @@ async function saveSettings() {
 }
 
 const queueSearch = ref('')
+const queueYearFilter = ref('all')
+const queuePage = ref(1)
+const queuePageSize = ref(25)
 const queueBucketFilter = ref<'all' | 'terlambat' | 'hariIni' | 'terjadwal'>('all')
 const queueSourceFilter = ref('all')
 const queueStatusFilter = ref('all')
@@ -2848,10 +3042,24 @@ const queueSources = computed(() => {
   return Array.from(set).sort()
 })
 
+const queueYears = computed(() => {
+  const set = new Set<string>()
+  for (const item of allQueueItems.value) {
+    const raw = item.nextFollowUpAt || item.leadDate || item.createdAt || ''
+    const yr = String(raw).slice(0, 4)
+    if (/^\d{4}$/.test(yr)) set.add(yr)
+  }
+  return Array.from(set).sort((a, b) => b.localeCompare(a))
+})
+
 const filteredQueueItems = computed(() => {
   const q = queueSearch.value.trim().toLowerCase()
   return allQueueItems.value.filter((l: any) => {
     if (queueBucketFilter.value !== 'all' && l._bucket !== queueBucketFilter.value) return false
+    if (queueYearFilter.value !== 'all') {
+      const raw = l.nextFollowUpAt || l.leadDate || l.createdAt || ''
+      if (String(raw).slice(0, 4) !== queueYearFilter.value) return false
+    }
     if (queueSourceFilter.value !== 'all' && (l.source?.name || '-') !== queueSourceFilter.value) return false
     const st = l.isFinished ? 'Selesai' : l.status
     if (queueStatusFilter.value !== 'all' && st !== queueStatusFilter.value) return false
@@ -2861,6 +3069,17 @@ const filteredQueueItems = computed(() => {
     }
     return true
   })
+})
+
+const queueTotalPages = computed(() => Math.max(1, Math.ceil(filteredQueueItems.value.length / queuePageSize.value)))
+
+const paginatedQueueItems = computed(() => {
+  const start = (queuePage.value - 1) * queuePageSize.value
+  return filteredQueueItems.value.slice(start, start + queuePageSize.value)
+})
+
+watch([queueSearch, queueBucketFilter, queueYearFilter, queueSourceFilter, queueStatusFilter, queuePageSize], () => {
+  queuePage.value = 1
 })
 
 const PIC_BADGE_COLORS = [
