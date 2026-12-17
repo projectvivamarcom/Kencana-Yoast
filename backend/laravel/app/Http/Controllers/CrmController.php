@@ -959,7 +959,7 @@ class CrmController extends Controller
                 'location' => $row['location'] ?? null,
                 'need' => $row['need'] ?? null,
                 'source_id' => $sourceId,
-                'status' => 'Follow Up',
+                'status' => trim((string) ($row['status'] ?? '')) ?: 'Follow Up',
                 'entry_date' => now()->toDateString(),
                 'next_follow_up_at' => now()->toDateString(),
                 'order_count' => 0,
