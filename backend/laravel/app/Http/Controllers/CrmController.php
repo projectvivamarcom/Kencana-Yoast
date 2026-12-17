@@ -1005,10 +1005,11 @@ class CrmController extends Controller
             if ($normalized === '') {
                 continue;
             }
-            $exists = DB::table('crm_leads')->where('phone_normalized', $normalized)->exists();
-            if ($exists) {
-                continue;
-            }
+            $existingLead = DB::table('crm_leads')->where('phone_normalized', $normalized)->first();
+            $needVal = trim((string) ($row['need'] ?? $row['kebutuhan'] ?? ''));
+            $spNumber = trim((string) ($row['sp_number'] ?? $row['no_sp'] ?? $row['spNumber'] ?? ''));
+            $customerIdText = trim((string) ($row['customer_id_text'] ?? $row['id_customer'] ?? $row['customerIdText'] ?? ''));
+            $amount = (float) ($row['amount'] ?? $row['omset'] ?? 0);
 
             $sourceName = trim((string) ($row['source'] ?? $row['sourceName'] ?? $row['prospek_type'] ?? $row['customer_type'] ?? ''));
             $sourceId = null;
@@ -1063,26 +1064,66 @@ class CrmController extends Controller
             $entryDate = $parseDate($row['tanggal'] ?? '', now()->toDateString());
             $nextFollowUp = $parseDate($row['next_follow_up_at'] ?? '', $entryDate);
 
-            $maxId++;
-            DB::table('crm_leads')->insert([
-                'lead_code' => 'LEAD-' . str_pad((string) $maxId, 6, '0', STR_PAD_LEFT),
-                'phone_normalized' => $normalized,
-                'name' => $row['name'] ?? 'Tanpa Nama',
-                'location' => $row['location'] ?? null,
-                'need' => $row['need'] ?? null,
-                'source_id' => $sourceId,
-                'event_id' => $eventId,
-                'pic_id' => $picId,
-                'status' => $statusVal,
-                'entry_date' => $entryDate,
-                'next_follow_up_at' => $nextFollowUp,
-                'order_count' => $isFinished ? 1 : 0,
-                'is_finished' => $isFinished,
-                'is_invalid' => $isInvalid,
-                'created_at' => now(),
-                'updated_at' => now(),
-            ]);
-            $inserted++;
+            if ($existingLead) {
+                $updates = ['updated_at' => now()];
+                if ($needVal !== '' && empty($existingLead->need)) {
+                    $updates['need'] = $needVal;
+                }
+                if ($isFinished) {
+                    $updates['status'] = $statusVal;
+                    $updates['is_finished'] = true;
+                    $updates['is_invalid'] = false;
+                    $updates['order_count'] = max((int) $existingLead->order_count, 1);
+                }
+                DB::table('crm_leads')->where('id', $existingLead->id)->update($updates);
+                $leadId = (int) $existingLead->id;
+                $leadSourceId = $existingLead->source_id ?? $sourceId;
+                $leadEventId = $existingLead->event_id ?? $eventId;
+                $leadPicId = $existingLead->pic_id ?? $picId ?? $request->user()?->id ?? 1;
+            } else {
+                $maxId++;
+                $leadId = (int) DB::table('crm_leads')->insertGetId([
+                    'lead_code' => 'LEAD-' . str_pad((string) $maxId, 6, '0', STR_PAD_LEFT),
+                    'phone_normalized' => $normalized,
+                    'name' => $row['name'] ?? 'Tanpa Nama',
+                    'location' => $row['location'] ?? null,
+                    'need' => $needVal !== '' ? $needVal : null,
+                    'source_id' => $sourceId,
+                    'event_id' => $eventId,
+                    'pic_id' => $picId,
+                    'status' => $statusVal,
+                    'entry_date' => $entryDate,
+                    'next_follow_up_at' => $nextFollowUp,
+                    'order_count' => $isFinished ? 1 : 0,
+                    'is_finished' => $isFinished,
+                    'is_invalid' => $isInvalid,
+                    'created_at' => now(),
+                    'updated_at' => now(),
+                ]);
+                $leadSourceId = $sourceId;
+                $leadEventId = $eventId;
+                $leadPicId = $picId ?? $request->user()?->id ?? 1;
+                $inserted++;
+            }
+
+            if ($isFinished && ($spNumber !== '' || $amount > 0)) {
+                $spExists = $spNumber !== '' && DB::table('crm_orders')->where('sp_number', $spNumber)->exists();
+                if (!$spExists) {
+                    DB::table('crm_orders')->insert([
+                        'lead_id' => $leadId,
+                        'pic_id' => $leadPicId,
+                        'source_id' => $leadSourceId,
+                        'event_id' => $leadEventId,
+                        'sp_number' => $spNumber !== '' ? $spNumber : ('IMP-' . $leadId . '-' . substr(md5($entryDate . $amount), 0, 6)),
+                        'customer_id_text' => $customerIdText !== '' ? $customerIdText : null,
+                        'amount' => $amount,
+                        'need' => $needVal !== '' ? $needVal : null,
+                        'order_date' => $entryDate,
+                        'created_at' => now(),
+                        'updated_at' => now(),
+                    ]);
+                }
+            }
         }
 
         return response()->json(['ok' => true, 'inserted' => $inserted]);
