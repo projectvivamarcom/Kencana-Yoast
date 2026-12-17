@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import { ref, computed, watch, nextTick } from 'vue'
 import QRCode from 'qrcode'
+import { eventsV2Api } from '../../../services/eventsV2Api'
+import { socmedApi } from '../../../services/socmedApi'
 import {
   X,
   AlertTriangle,
@@ -177,16 +179,82 @@ function triggerStatus(status: EventStatusV2) {
 }
 
 const newChecklistTitle = ref('')
-function addChecklistItem() {
-  if (!props.event || !newChecklistTitle.value.trim()) return
+const isSavingChecklist = ref(false)
+const checklistResultLinks = ref<Record<string, string>>({})
+
+async function loadChecklistResults() {
+  if (!props.event) return
+  try {
+    const res = await socmedApi.getRequests({ division: 'Event', per_page: 100 })
+    const rows: any[] = res?.data?.data ?? res?.data ?? []
+    const map: Record<string, string> = {}
+    for (const r of rows) {
+      if (r.result_link) {
+        if (r.id) map[String(r.id)] = r.result_link
+        if (r.title) map[r.title] = r.result_link
+      }
+    }
+    checklistResultLinks.value = map
+  } catch {
+    // ignore
+  }
+}
+
+function getChecklistResultLink(item: any): string {
+  if (!props.event) return ''
+  if (item.content_request_id && checklistResultLinks.value[String(item.content_request_id)]) {
+    return checklistResultLinks.value[String(item.content_request_id)]
+  }
+  const expectedTitle = `[Event] ${props.event.name} - ${item.activity}`
+  return checklistResultLinks.value[expectedTitle] || ''
+}
+
+watch(
+  () => [props.isOpen, props.event?.id],
+  ([open]) => {
+    if (open) void loadChecklistResults()
+  },
+  { immediate: true }
+)
+async function addChecklistItem() {
+  if (!props.event || !newChecklistTitle.value.trim() || isSavingChecklist.value) return
+  isSavingChecklist.value = true
+  const activity = newChecklistTitle.value.trim()
+  const deadline = props.event.date || new Date().toISOString().slice(0, 10)
   props.event.checklist.push({
     id: `chk-${Date.now()}`,
-    activity: newChecklistTitle.value.trim(),
+    activity,
     pic: props.event.picName || 'PIC Event',
-    deadline: props.event.date || new Date().toISOString().slice(0, 10),
+    deadline,
     status: 'Not Started',
   })
   newChecklistTitle.value = ''
+  const today = new Date().toISOString().slice(0, 10)
+  const requestDeadline = deadline >= today ? deadline : today
+  try {
+    await eventsV2Api.updateChecklist(props.event.id, props.event.checklist)
+  } catch (err: any) {
+    console.error('Gagal menyimpan checklist:', err)
+    alert(err?.response?.data?.message || 'Gagal menyimpan checklist ke server.')
+  } finally {
+    isSavingChecklist.value = false
+  }
+  void socmedApi
+    .createRequest({
+      content_type: 'organik',
+      source: 'request_divisi',
+      title: `[Event] ${props.event.name} - ${activity}`,
+      division: 'Event',
+      objective: props.event.goal || 'Awareness',
+      platform: 'instagram',
+      format: 'Feed',
+      target_product: props.event.products?.[0] || '',
+      priority: 'normal',
+      deadline_at: requestDeadline,
+      brief: `Kebutuhan event ${props.event.name} (${props.event.code}) di ${props.event.location} pada ${deadline}: ${activity}`,
+      references: [],
+    })
+    .catch(() => {})
 }
 
 function toggleChecklist(item: any) {
@@ -198,6 +266,9 @@ function toggleChecklist(item: any) {
     } else if (!allDone && props.event.status === 'Ready') {
       props.event.status = 'Preparation'
     }
+  }
+  if (props.event) {
+    void eventsV2Api.updateChecklist(props.event.id, props.event.checklist).catch(() => {})
   }
 }
 </script>
@@ -517,6 +588,15 @@ function toggleChecklist(item: any) {
                 <div>
                   <p class="font-semibold" :class="{ 'line-through text-[#64748B]': item.status === 'Completed' }">{{ item.activity }}</p>
                   <p class="text-xs text-[#64748B]">{{ item.pic }} · {{ item.deadline }}</p>
+                  <a
+                    v-if="getChecklistResultLink(item)"
+                    :href="getChecklistResultLink(item)"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center gap-1 mt-1 text-xs font-medium text-blue-600 hover:underline"
+                  >
+                    Lihat Hasil Produksi ↗
+                  </a>
                 </div>
               </div>
               <CorpStatusBadge

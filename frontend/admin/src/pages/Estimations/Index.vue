@@ -564,6 +564,50 @@ const submitOrder = async () => {
   }
 }
 
+const PIC_BADGE_COLORS = [
+  'bg-blue-100 text-blue-800 border-blue-200 dark:bg-blue-900/30 dark:text-blue-300 dark:border-blue-800',
+  'bg-pink-100 text-pink-800 border-pink-200 dark:bg-pink-900/30 dark:text-pink-300 dark:border-pink-800',
+  'bg-purple-100 text-purple-800 border-purple-200 dark:bg-purple-900/30 dark:text-purple-300 dark:border-purple-800',
+  'bg-emerald-100 text-emerald-800 border-emerald-200 dark:bg-emerald-900/30 dark:text-emerald-300 dark:border-emerald-800',
+  'bg-cyan-100 text-cyan-800 border-cyan-200 dark:bg-cyan-900/30 dark:text-cyan-300 dark:border-cyan-800',
+  'bg-amber-100 text-amber-800 border-amber-200 dark:bg-amber-900/30 dark:text-amber-300 dark:border-amber-800',
+  'bg-teal-100 text-teal-800 border-teal-200 dark:bg-teal-900/30 dark:text-teal-300 dark:border-teal-800',
+  'bg-orange-100 text-orange-800 border-orange-200 dark:bg-orange-900/30 dark:text-orange-300 dark:border-orange-800',
+]
+
+const picBadgeClass = (name?: string | null) => {
+  if (!name) return PIC_BADGE_COLORS[0]
+  const lower = name.toLowerCase()
+  if (lower.includes('adel')) return PIC_BADGE_COLORS[0]
+  if (lower.includes('wawa')) return PIC_BADGE_COLORS[1]
+  if (lower.includes('acha')) return PIC_BADGE_COLORS[2]
+  let hash = 0
+  for (let i = 0; i < name.length; i++) {
+    hash = (hash * 31 + name.charCodeAt(i)) >>> 0
+  }
+  return PIC_BADGE_COLORS[hash % PIC_BADGE_COLORS.length]
+}
+
+const claimingId = ref<number | null>(null)
+
+const claimEstimation = async (item: EstimationLead) => {
+  claimingId.value = item.id
+  try {
+    const res = await laravelClient.post(`/admin/estimations/${item.id}/claim`)
+    if (res.data?.status === 'success' && res.data?.data) {
+      item.contacted_at = res.data.data.contacted_at
+      item.contacted_by = res.data.data.contacted_by
+      item.contacted_by_user = res.data.data.contacted_by_user
+      noticeMessage.value = 'Pekerjaan berhasil diambil.'
+    }
+  } catch (error: any) {
+    noticeMessage.value = error?.response?.data?.message || 'Gagal mengambil pekerjaan.'
+    fetchEstimations(currentPage.value)
+  } finally {
+    claimingId.value = null
+  }
+}
+
 // Change status directly on item
 const setItemStatus = async (item: EstimationLead, newStatus: string) => {
   try {
@@ -1467,9 +1511,25 @@ onUnmounted(() => {
                     </button>
                   </div>
 
-                  <div v-if="item.contacted_at" class="text-xs text-gray-400 dark:text-slate-500">
-                    <span>{{ formatDate(item.contacted_at) }}</span>
-                    <span v-if="item.contacted_by_user?.name" class="text-gray-500 dark:text-slate-400 font-medium"> ({{ item.contacted_by_user.name }})</span>
+                  <div class="mt-1 flex items-center gap-1.5 flex-wrap">
+                    <span
+                      v-if="item.contacted_by_user?.name"
+                      :class="['inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold border', picBadgeClass(item.contacted_by_user.name)]"
+                    >
+                      PIC: {{ item.contacted_by_user.name }}
+                    </span>
+                    <button
+                      v-else
+                      type="button"
+                      @click="claimEstimation(item)"
+                      :disabled="claimingId === item.id"
+                      class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-semibold bg-amber-50 text-amber-700 border border-amber-200 hover:bg-amber-100 cursor-pointer disabled:opacity-50"
+                    >
+                      {{ claimingId === item.id ? 'Mengambil...' : 'Ambil Pekerjaan' }}
+                    </button>
+                    <span v-if="item.contacted_at" class="text-[11px] text-gray-400 dark:text-slate-500">
+                      {{ formatDate(item.contacted_at) }}
+                    </span>
                   </div>
                 </div>
               </td>

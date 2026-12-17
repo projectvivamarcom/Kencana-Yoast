@@ -54,6 +54,7 @@ class Event extends Model
         'decision_stale_flag',
         'survey_token',
         'submitter_email',
+        'checklist',
     ];
 
     protected $appends = [
@@ -75,6 +76,7 @@ class Event extends Model
             'target_participants' => 'integer',
             'target_leads' => 'integer',
             'decision_stale_flag' => 'boolean',
+            'checklist' => 'array',
         ];
     }
 

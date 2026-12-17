@@ -471,7 +471,7 @@ async function loadRequests() {
       search: filters.search,
       page: filters.page,
     })
-    requests.value = res.data
+    requests.value = (res.data || []).filter((r: any) => r.division !== 'Event')
     pagination.value = {
       current_page: res.current_page,
       last_page: res.last_page,

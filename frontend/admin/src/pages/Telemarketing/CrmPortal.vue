@@ -12,6 +12,12 @@
 
       <div class="flex flex-wrap items-center gap-2">
         <button
+          @click="openAddLeadModal"
+          class="px-3 py-1.5 text-xs font-medium rounded-lg bg-emerald-600 text-white hover:bg-emerald-700 flex items-center gap-1.5"
+        >
+          + Tambah Lead
+        </button>
+        <button
           @click="loadData"
           :disabled="loading"
           class="px-3 py-1.5 text-xs font-medium rounded-lg border border-slate-300 bg-white text-slate-700 hover:bg-slate-100 flex items-center gap-1.5 disabled:opacity-50"
@@ -20,15 +26,15 @@
           <RefreshCw v-else class="w-3.5 h-3.5" />
           {{ loading ? 'Memuat...' : 'Muat Ulang' }}
         </button>
-        <a
-          v-if="crmPath !== '/import'"
-          :href="exportUrl"
-          target="_blank"
+        <button
+          v-if="crmPath !== '/import' && crmPath !== '/regions'"
+          type="button"
+          @click="exportCurrentPageExcel"
           class="px-3 py-1.5 text-xs font-medium rounded-lg bg-blue-700 text-white hover:bg-blue-800 flex items-center gap-1.5"
         >
           <Download class="w-3.5 h-3.5" />
           Ekspor Excel
-        </a>
+        </button>
       </div>
     </div>
 
@@ -50,14 +56,38 @@
       </button>
     </div>
 
+    <!-- PIC Follow-up Notification Banner (3-Month Cycle) -->
+    <div
+      v-if="myDueFollowUps.length > 0"
+      class="bg-amber-50 border border-amber-200 text-amber-900 rounded-xl px-4 py-3 text-xs flex flex-wrap items-center justify-between gap-2"
+    >
+      <div class="flex items-center gap-2">
+        <span class="inline-flex items-center justify-center w-5 h-5 rounded-full bg-amber-500 text-white font-bold text-[11px]">!</span>
+        <span>
+          <strong>Pengingat Follow-Up (Siklus 3 Bulan):</strong> Anda memiliki
+          <strong>{{ myDueFollowUps.length }} lead</strong> yang perlu di-follow up hari ini / terlambat.
+        </span>
+      </div>
+      <button
+        v-if="crmPath !== '/'"
+        @click="activeTab = '/'"
+        class="px-3 py-1 rounded-lg bg-amber-600 text-white font-medium hover:bg-amber-700"
+      >
+        Lihat Antrean Harian
+      </button>
+    </div>
+
     <!-- Error Banner -->
     <div v-if="errorMsg" class="bg-red-50 border border-red-200 text-red-700 rounded-xl p-3 text-xs">
       {{ errorMsg }}
     </div>
 
+    <!-- 0. LEMBAR REGION (customer lama per cabang, terpisah dari lead) -->
+    <RegionSheet v-if="crmPath === '/regions'" />
+
     <!-- Loading Skeleton -->
     <div
-      v-if="loading && !hasCurrentData"
+      v-else-if="loading && !hasCurrentData"
       class="bg-white rounded-xl p-8 shadow-sm border border-slate-100 text-center text-xs text-slate-400"
     >
       Memuat data CRM...
@@ -139,6 +169,7 @@
                 <th class="p-2.5">Nama</th>
                 <th class="p-2.5">No. HP</th>
                 <th class="p-2.5">Source</th>
+                <th class="p-2.5">PIC</th>
                 <th class="p-2.5">Status</th>
                 <th class="p-2.5">Order</th>
                 <th class="p-2.5 text-right">Aksi</th>
@@ -146,12 +177,12 @@
             </thead>
             <tbody>
               <tr v-if="filteredQueueItems.length === 0">
-                <td colspan="8" class="text-center py-8 text-slate-400">Tidak ada lead yang sesuai filter.</td>
+                <td colspan="9" class="text-center py-8 text-slate-400">Tidak ada lead yang sesuai filter.</td>
               </tr>
               <tr v-for="l in filteredQueueItems" :key="l.id" class="border-b border-slate-100 hover:bg-slate-50">
                 <td class="p-2.5">
                   <span :class="['px-2 py-0.5 rounded-full text-[11px] font-semibold whitespace-nowrap', l._bucketBadge]">
-                    {{ l._bucketLabel }}
+                    {{ l._bucketLabel }}<template v-if="l.next_follow_up_at"> · {{ formatShortDate(l.next_follow_up_at) }}</template>
                   </span>
                 </td>
                 <td class="p-2.5 font-mono text-[11px] text-slate-500">{{ l.leadCode }}</td>
@@ -159,8 +190,27 @@
                 <td class="p-2.5 text-slate-700">{{ l.phoneNormalized || '-' }}</td>
                 <td class="p-2.5 text-slate-600">{{ l.source?.name || '-' }}</td>
                 <td class="p-2.5">
+                  <button
+                    v-if="l.pic?.name"
+                    @click="unclaimLead(l)"
+                    :disabled="updatingLeadId === l.id"
+                    title="Klik untuk membatalkan ambil lead"
+                    :class="['inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold border whitespace-nowrap cursor-pointer hover:opacity-80 disabled:opacity-50', picBadgeClass(l.pic.name)]"
+                  >
+                    {{ l.pic.name }}
+                  </button>
+                  <button
+                    v-else
+                    @click="claimLead(l)"
+                    :disabled="updatingLeadId === l.id"
+                    class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-amber-50 text-amber-700 border border-amber-200 hover:bg-amber-100 disabled:opacity-50 whitespace-nowrap"
+                  >
+                    {{ updatingLeadId === l.id ? 'Mengambil...' : 'Ambil Lead' }}
+                  </button>
+                </td>
+                <td class="p-2.5">
                   <select
-                    :value="l.isFinished ? 'Selesai' : l.status"
+                    :value="normalizeStatusForSelect(l)"
                     @change="updateLeadStatus(l, ($event.target as HTMLSelectElement).value)"
                     :disabled="updatingLeadId === l.id"
                     :class="['px-2 py-1 rounded-lg text-[11px] font-semibold border border-transparent cursor-pointer focus:outline-none focus:ring-2 focus:ring-blue-500 disabled:opacity-50', statusBadge(l.status, l.isFinished)]"
@@ -175,27 +225,138 @@
                   <div class="inline-flex items-center gap-1.5">
                     <button
                       @click="openCallModal(l)"
-                      class="px-2.5 py-1 rounded-md bg-blue-50 text-blue-700 hover:bg-blue-100 font-medium"
+                      title="Call"
+                      aria-label="Call"
+                      class="p-1.5 rounded-md bg-blue-50 text-blue-700 hover:bg-blue-100"
                     >
-                      Call
-                    </button>
-                    <button
-                      @click="openOrderModal(l)"
-                      class="px-2.5 py-1 rounded-md bg-green-50 text-green-700 hover:bg-green-100 font-medium"
-                    >
-                      Order
+                      <Phone class="w-4 h-4" />
                     </button>
                     <button
                       @click="openDetailModal(l)"
-                      class="px-2.5 py-1 rounded-md bg-slate-100 text-slate-700 hover:bg-slate-200 font-medium"
+                      title="Detail"
+                      aria-label="Detail"
+                      class="p-1.5 rounded-md bg-slate-100 text-slate-700 hover:bg-slate-200"
                     >
-                      Detail
+                      <Eye class="w-4 h-4" />
+                    </button>
+                    <button
+                      @click="deleteLeadItem(l)"
+                      title="Hapus"
+                      aria-label="Hapus"
+                      class="p-1.5 rounded-md bg-red-50 text-red-700 hover:bg-red-100"
+                    >
+                      <Trash2 class="w-4 h-4" />
                     </button>
                   </div>
                 </td>
               </tr>
             </tbody>
           </table>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-xl p-5 shadow-sm border border-slate-100 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-sm font-bold text-slate-800">Upload File Excel / CSV Leads</h2>
+            <p class="text-xs text-slate-500 mt-0.5">
+              Pilih file .xlsx, .xls, atau .csv untuk pratinjau dan simpan ke database CRM.
+            </p>
+          </div>
+          <label
+            class="px-3.5 py-2 text-xs font-medium rounded-lg bg-emerald-600 text-white hover:bg-emerald-700 inline-flex items-center gap-1.5 cursor-pointer"
+          >
+            <Upload class="w-3.5 h-3.5" />
+            Pilih File Excel / CSV
+            <input
+              type="file"
+              accept=".xlsx,.xls,.csv"
+              class="hidden"
+              @change="handleImportFile"
+            />
+          </label>
+        </div>
+
+        <div v-if="importFileName" class="flex flex-wrap items-center gap-3 p-3 rounded-lg bg-slate-50 border border-slate-200 text-xs">
+          <span class="font-medium text-slate-700">File: {{ importFileName }}</span>
+          <template v-if="importSheetNames.length > 1">
+            <span class="text-slate-400">|</span>
+            <label class="flex items-center gap-1.5 text-slate-600">
+              Sheet:
+              <select
+                v-model="importSelectedSheet"
+                @change="parseSelectedImportSheet"
+                class="px-2 py-1 rounded border border-slate-300 bg-white text-xs"
+              >
+                <option v-for="s in importSheetNames" :key="s" :value="s">{{ s }}</option>
+              </select>
+            </label>
+          </template>
+          <span v-if="importLoading" class="inline-flex items-center gap-1 text-blue-600">
+            <Loader2 class="w-3.5 h-3.5 animate-spin" />
+            Memproses...
+          </span>
+        </div>
+
+        <div v-if="importError" class="p-3 rounded-lg bg-red-50 border border-red-200 text-xs text-red-700">
+          {{ importError }}
+        </div>
+        <div v-if="importSuccess" class="p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-xs text-emerald-700">
+          {{ importSuccess }}
+        </div>
+
+        <div v-if="importPreviewData" class="space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap gap-2 text-xs">
+              <span class="px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 font-medium">
+                Total: {{ importPreviewData.summary.total }}
+              </span>
+              <span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-700 font-medium">
+                Valid: {{ importPreviewData.summary.valid }}
+              </span>
+              <span class="px-2.5 py-1 rounded-full bg-amber-100 text-amber-700 font-medium">
+                Duplikat: {{ importPreviewData.summary.duplicates }}
+              </span>
+              <span class="px-2.5 py-1 rounded-full bg-red-100 text-red-700 font-medium">
+                Tidak Valid: {{ importPreviewData.summary.invalid }}
+              </span>
+            </div>
+            <button
+              type="button"
+              @click="commitImport"
+              :disabled="importCommitting || importPreviewData.valid.length === 0"
+              class="px-4 py-2 text-xs font-medium rounded-lg bg-blue-700 text-white hover:bg-blue-800 disabled:opacity-50 inline-flex items-center gap-1.5"
+            >
+              <Loader2 v-if="importCommitting" class="w-3.5 h-3.5 animate-spin" />
+              {{ importCommitting ? 'Menyimpan...' : `Simpan ${importPreviewData.valid.length} Lead Valid ke Database` }}
+            </button>
+          </div>
+
+          <div v-if="importPreviewData.valid.length > 0" class="overflow-x-auto border border-slate-200 rounded-lg max-h-72 overflow-y-auto">
+            <table class="w-full text-xs text-left">
+              <thead class="bg-slate-50 text-slate-600 border-b border-slate-200 sticky top-0">
+                <tr>
+                  <th class="px-3 py-2">Baris</th>
+                  <th class="px-3 py-2">Nama</th>
+                  <th class="px-3 py-2">No. HP</th>
+                  <th class="px-3 py-2">Lokasi</th>
+                  <th class="px-3 py-2">Kebutuhan</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100">
+                <tr v-for="r in importPreviewData.valid.slice(0, 50)" :key="r.row" class="hover:bg-slate-50">
+                  <td class="px-3 py-1.5 text-slate-400">{{ r.row }}</td>
+                  <td class="px-3 py-1.5 font-medium text-slate-800">{{ r.name }}</td>
+                  <td class="px-3 py-1.5 text-slate-600">{{ r.phone }}</td>
+                  <td class="px-3 py-1.5 text-slate-600">{{ r.location || '-' }}</td>
+                  <td class="px-3 py-1.5 text-slate-600">{{ r.need || '-' }}</td>
+                </tr>
+              </tbody>
+            </table>
+            <div v-if="importPreviewData.valid.length > 50" class="px-3 py-2 text-[11px] text-slate-500 bg-slate-50 border-t border-slate-200">
+              Menampilkan 50 dari {{ importPreviewData.valid.length }} baris valid.
+            </div>
+          </div>
         </div>
       </div>
     </template>
@@ -241,6 +402,13 @@
               class="px-3 py-1.5 rounded-lg border border-slate-200 bg-white text-xs text-slate-700 w-52 focus:outline-none focus:ring-2 focus:ring-blue-500"
             />
             <select
+              v-model="leadLocationFilter"
+              class="px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-xs text-slate-700"
+            >
+              <option value="ALL">Semua Kota / Region</option>
+              <option v-for="loc in leadLocations" :key="loc" :value="loc">{{ loc }}</option>
+            </select>
+            <select
               v-model="leadSourceFilter"
               class="px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-xs text-slate-700"
             >
@@ -266,6 +434,7 @@
             <thead>
               <tr class="bg-slate-50 text-slate-600 border-b border-slate-200">
                 <th class="p-2.5">Kode</th>
+                <th class="p-2.5">Tanggal</th>
                 <th class="p-2.5">Nama</th>
                 <th class="p-2.5">No. HP</th>
                 <th class="p-2.5">Lokasi</th>
@@ -278,30 +447,37 @@
             </thead>
             <tbody>
               <tr v-if="!filteredLeads.length">
-                <td colspan="9" class="text-center py-8 text-slate-400">Tidak ada data lead yang cocok.</td>
+                <td colspan="10" class="text-center py-8 text-slate-400">Tidak ada data lead yang cocok.</td>
               </tr>
               <tr v-for="l in filteredLeads" :key="l.id" class="border-b border-slate-100 hover:bg-slate-50">
                 <td class="p-2.5 font-mono text-[11px] text-slate-500">{{ l.leadCode }}</td>
+                <td class="p-2.5 text-slate-500 whitespace-nowrap">{{ (l.createdAt || l.created_at) ? new Date(l.createdAt || l.created_at).toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric' }) : '-' }}</td>
                 <td class="p-2.5 font-semibold text-slate-800">{{ l.name }}</td>
                 <td class="p-2.5 text-slate-700">{{ l.phoneNormalized || 'Perlu dilengkapi' }}</td>
                 <td class="p-2.5 text-slate-600">{{ l.location || '-' }}</td>
                 <td class="p-2.5 text-slate-600">{{ l.source?.name || '-' }}</td>
                 <td class="p-2.5">
-                  <select
-                    :value="l.pic?.id || ''"
-                    @change="updateLeadPic(l, ($event.target as HTMLSelectElement).value)"
-                    :disabled="updatingLeadId === l.id || l.isPenawaran"
-                    class="px-2 py-1 rounded-lg text-[11px] font-medium border border-slate-200 bg-white text-slate-700 cursor-pointer focus:outline-none focus:ring-2 focus:ring-blue-500 disabled:opacity-50"
+                  <button
+                    v-if="l.pic?.name"
+                    @click="unclaimLead(l)"
+                    :disabled="updatingLeadId === l.id"
+                    title="Klik untuk membatalkan ambil lead"
+                    :class="['inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold border whitespace-nowrap cursor-pointer hover:opacity-80 disabled:opacity-50', picBadgeClass(l.pic.name)]"
                   >
-                    <option value="">- Pilih PIC -</option>
-                    <option v-for="p in leadsData.pics || []" :key="p.id" :value="p.id">
-                      {{ p.name }}
-                    </option>
-                  </select>
+                    {{ l.pic.name }}
+                  </button>
+                  <button
+                    v-else
+                    @click="claimLead(l)"
+                    :disabled="updatingLeadId === l.id"
+                    class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-amber-50 text-amber-700 border border-amber-200 hover:bg-amber-100 disabled:opacity-50 whitespace-nowrap"
+                  >
+                    {{ updatingLeadId === l.id ? 'Mengambil...' : 'Ambil Lead' }}
+                  </button>
                 </td>
                 <td class="p-2.5">
                   <select
-                    :value="l.isFinished ? 'Selesai' : l.status"
+                    :value="normalizeStatusForSelect(l)"
                     @change="updateLeadStatus(l, ($event.target as HTMLSelectElement).value)"
                     :disabled="updatingLeadId === l.id"
                     :class="['px-2 py-1 rounded-lg text-[11px] font-semibold border border-transparent cursor-pointer focus:outline-none focus:ring-2 focus:ring-blue-500 disabled:opacity-50', statusBadge(l.status, l.isFinished)]"
@@ -316,27 +492,138 @@
                   <div class="inline-flex items-center gap-1.5">
                     <button
                       @click="openCallModal(l)"
-                      class="px-2.5 py-1 rounded-md bg-blue-50 text-blue-700 hover:bg-blue-100 font-medium"
+                      title="Call"
+                      aria-label="Call"
+                      class="p-1.5 rounded-md bg-blue-50 text-blue-700 hover:bg-blue-100"
                     >
-                      Call
-                    </button>
-                    <button
-                      @click="openOrderModal(l)"
-                      class="px-2.5 py-1 rounded-md bg-green-50 text-green-700 hover:bg-green-100 font-medium"
-                    >
-                      Order
+                      <Phone class="w-4 h-4" />
                     </button>
                     <button
                       @click="openDetailModal(l)"
-                      class="px-2.5 py-1 rounded-md bg-slate-100 text-slate-700 hover:bg-slate-200 font-medium"
+                      title="Detail"
+                      aria-label="Detail"
+                      class="p-1.5 rounded-md bg-slate-100 text-slate-700 hover:bg-slate-200"
                     >
-                      Detail
+                      <Eye class="w-4 h-4" />
+                    </button>
+                    <button
+                      @click="deleteLeadItem(l)"
+                      title="Hapus"
+                      aria-label="Hapus"
+                      class="p-1.5 rounded-md bg-red-50 text-red-700 hover:bg-red-100"
+                    >
+                      <Trash2 class="w-4 h-4" />
                     </button>
                   </div>
                 </td>
               </tr>
             </tbody>
           </table>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-xl p-5 shadow-sm border border-slate-100 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-sm font-bold text-slate-800">Upload File Excel / CSV Leads</h2>
+            <p class="text-xs text-slate-500 mt-0.5">
+              Pilih file .xlsx, .xls, atau .csv untuk pratinjau dan simpan ke database CRM.
+            </p>
+          </div>
+          <label
+            class="px-3.5 py-2 text-xs font-medium rounded-lg bg-emerald-600 text-white hover:bg-emerald-700 inline-flex items-center gap-1.5 cursor-pointer"
+          >
+            <Upload class="w-3.5 h-3.5" />
+            Pilih File Excel / CSV
+            <input
+              type="file"
+              accept=".xlsx,.xls,.csv"
+              class="hidden"
+              @change="handleImportFile"
+            />
+          </label>
+        </div>
+
+        <div v-if="importFileName" class="flex flex-wrap items-center gap-3 p-3 rounded-lg bg-slate-50 border border-slate-200 text-xs">
+          <span class="font-medium text-slate-700">File: {{ importFileName }}</span>
+          <template v-if="importSheetNames.length > 1">
+            <span class="text-slate-400">|</span>
+            <label class="flex items-center gap-1.5 text-slate-600">
+              Sheet:
+              <select
+                v-model="importSelectedSheet"
+                @change="parseSelectedImportSheet"
+                class="px-2 py-1 rounded border border-slate-300 bg-white text-xs"
+              >
+                <option v-for="s in importSheetNames" :key="s" :value="s">{{ s }}</option>
+              </select>
+            </label>
+          </template>
+          <span v-if="importLoading" class="inline-flex items-center gap-1 text-blue-600">
+            <Loader2 class="w-3.5 h-3.5 animate-spin" />
+            Memproses...
+          </span>
+        </div>
+
+        <div v-if="importError" class="p-3 rounded-lg bg-red-50 border border-red-200 text-xs text-red-700">
+          {{ importError }}
+        </div>
+        <div v-if="importSuccess" class="p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-xs text-emerald-700">
+          {{ importSuccess }}
+        </div>
+
+        <div v-if="importPreviewData" class="space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap gap-2 text-xs">
+              <span class="px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 font-medium">
+                Total: {{ importPreviewData.summary.total }}
+              </span>
+              <span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-700 font-medium">
+                Valid: {{ importPreviewData.summary.valid }}
+              </span>
+              <span class="px-2.5 py-1 rounded-full bg-amber-100 text-amber-700 font-medium">
+                Duplikat: {{ importPreviewData.summary.duplicates }}
+              </span>
+              <span class="px-2.5 py-1 rounded-full bg-red-100 text-red-700 font-medium">
+                Tidak Valid: {{ importPreviewData.summary.invalid }}
+              </span>
+            </div>
+            <button
+              type="button"
+              @click="commitImport"
+              :disabled="importCommitting || importPreviewData.valid.length === 0"
+              class="px-4 py-2 text-xs font-medium rounded-lg bg-blue-700 text-white hover:bg-blue-800 disabled:opacity-50 inline-flex items-center gap-1.5"
+            >
+              <Loader2 v-if="importCommitting" class="w-3.5 h-3.5 animate-spin" />
+              {{ importCommitting ? 'Menyimpan...' : `Simpan ${importPreviewData.valid.length} Lead Valid ke Database` }}
+            </button>
+          </div>
+
+          <div v-if="importPreviewData.valid.length > 0" class="overflow-x-auto border border-slate-200 rounded-lg max-h-72 overflow-y-auto">
+            <table class="w-full text-xs text-left">
+              <thead class="bg-slate-50 text-slate-600 border-b border-slate-200 sticky top-0">
+                <tr>
+                  <th class="px-3 py-2">Baris</th>
+                  <th class="px-3 py-2">Nama</th>
+                  <th class="px-3 py-2">No. HP</th>
+                  <th class="px-3 py-2">Lokasi</th>
+                  <th class="px-3 py-2">Kebutuhan</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100">
+                <tr v-for="r in importPreviewData.valid.slice(0, 50)" :key="r.row" class="hover:bg-slate-50">
+                  <td class="px-3 py-1.5 text-slate-400">{{ r.row }}</td>
+                  <td class="px-3 py-1.5 font-medium text-slate-800">{{ r.name }}</td>
+                  <td class="px-3 py-1.5 text-slate-600">{{ r.phone }}</td>
+                  <td class="px-3 py-1.5 text-slate-600">{{ r.location || '-' }}</td>
+                  <td class="px-3 py-1.5 text-slate-600">{{ r.need || '-' }}</td>
+                </tr>
+              </tbody>
+            </table>
+            <div v-if="importPreviewData.valid.length > 50" class="px-3 py-2 text-[11px] text-slate-500 bg-slate-50 border-t border-slate-200">
+              Menampilkan 50 dari {{ importPreviewData.valid.length }} baris valid.
+            </div>
+          </div>
         </div>
       </div>
     </template>
@@ -409,6 +696,111 @@
           </table>
         </div>
       </div>
+
+      <div class="bg-white rounded-xl p-5 shadow-sm border border-slate-100 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-sm font-bold text-slate-800">Upload File Excel / CSV Leads</h2>
+            <p class="text-xs text-slate-500 mt-0.5">
+              Pilih file .xlsx, .xls, atau .csv untuk pratinjau dan simpan ke database CRM.
+            </p>
+          </div>
+          <label
+            class="px-3.5 py-2 text-xs font-medium rounded-lg bg-emerald-600 text-white hover:bg-emerald-700 inline-flex items-center gap-1.5 cursor-pointer"
+          >
+            <Upload class="w-3.5 h-3.5" />
+            Pilih File Excel / CSV
+            <input
+              type="file"
+              accept=".xlsx,.xls,.csv"
+              class="hidden"
+              @change="handleImportFile"
+            />
+          </label>
+        </div>
+
+        <div v-if="importFileName" class="flex flex-wrap items-center gap-3 p-3 rounded-lg bg-slate-50 border border-slate-200 text-xs">
+          <span class="font-medium text-slate-700">File: {{ importFileName }}</span>
+          <template v-if="importSheetNames.length > 1">
+            <span class="text-slate-400">|</span>
+            <label class="flex items-center gap-1.5 text-slate-600">
+              Sheet:
+              <select
+                v-model="importSelectedSheet"
+                @change="parseSelectedImportSheet"
+                class="px-2 py-1 rounded border border-slate-300 bg-white text-xs"
+              >
+                <option v-for="s in importSheetNames" :key="s" :value="s">{{ s }}</option>
+              </select>
+            </label>
+          </template>
+          <span v-if="importLoading" class="inline-flex items-center gap-1 text-blue-600">
+            <Loader2 class="w-3.5 h-3.5 animate-spin" />
+            Memproses...
+          </span>
+        </div>
+
+        <div v-if="importError" class="p-3 rounded-lg bg-red-50 border border-red-200 text-xs text-red-700">
+          {{ importError }}
+        </div>
+        <div v-if="importSuccess" class="p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-xs text-emerald-700">
+          {{ importSuccess }}
+        </div>
+
+        <div v-if="importPreviewData" class="space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap gap-2 text-xs">
+              <span class="px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 font-medium">
+                Total: {{ importPreviewData.summary.total }}
+              </span>
+              <span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-700 font-medium">
+                Valid: {{ importPreviewData.summary.valid }}
+              </span>
+              <span class="px-2.5 py-1 rounded-full bg-amber-100 text-amber-700 font-medium">
+                Duplikat: {{ importPreviewData.summary.duplicates }}
+              </span>
+              <span class="px-2.5 py-1 rounded-full bg-red-100 text-red-700 font-medium">
+                Tidak Valid: {{ importPreviewData.summary.invalid }}
+              </span>
+            </div>
+            <button
+              type="button"
+              @click="commitImport"
+              :disabled="importCommitting || importPreviewData.valid.length === 0"
+              class="px-4 py-2 text-xs font-medium rounded-lg bg-blue-700 text-white hover:bg-blue-800 disabled:opacity-50 inline-flex items-center gap-1.5"
+            >
+              <Loader2 v-if="importCommitting" class="w-3.5 h-3.5 animate-spin" />
+              {{ importCommitting ? 'Menyimpan...' : `Simpan ${importPreviewData.valid.length} Lead Valid ke Database` }}
+            </button>
+          </div>
+
+          <div v-if="importPreviewData.valid.length > 0" class="overflow-x-auto border border-slate-200 rounded-lg max-h-72 overflow-y-auto">
+            <table class="w-full text-xs text-left">
+              <thead class="bg-slate-50 text-slate-600 border-b border-slate-200 sticky top-0">
+                <tr>
+                  <th class="px-3 py-2">Baris</th>
+                  <th class="px-3 py-2">Nama</th>
+                  <th class="px-3 py-2">No. HP</th>
+                  <th class="px-3 py-2">Lokasi</th>
+                  <th class="px-3 py-2">Kebutuhan</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100">
+                <tr v-for="r in importPreviewData.valid.slice(0, 50)" :key="r.row" class="hover:bg-slate-50">
+                  <td class="px-3 py-1.5 text-slate-400">{{ r.row }}</td>
+                  <td class="px-3 py-1.5 font-medium text-slate-800">{{ r.name }}</td>
+                  <td class="px-3 py-1.5 text-slate-600">{{ r.phone }}</td>
+                  <td class="px-3 py-1.5 text-slate-600">{{ r.location || '-' }}</td>
+                  <td class="px-3 py-1.5 text-slate-600">{{ r.need || '-' }}</td>
+                </tr>
+              </tbody>
+            </table>
+            <div v-if="importPreviewData.valid.length > 50" class="px-3 py-2 text-[11px] text-slate-500 bg-slate-50 border-t border-slate-200">
+              Menampilkan 50 dari {{ importPreviewData.valid.length }} baris valid.
+            </div>
+          </div>
+        </div>
+      </div>
     </template>
 
     <!-- 4. DASHBOARD EVENT -->
@@ -474,96 +866,419 @@
           </table>
         </div>
       </div>
+
+      <div class="bg-white rounded-xl p-5 shadow-sm border border-slate-100 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-sm font-bold text-slate-800">Upload File Excel / CSV Leads</h2>
+            <p class="text-xs text-slate-500 mt-0.5">
+              Pilih file .xlsx, .xls, atau .csv untuk pratinjau dan simpan ke database CRM.
+            </p>
+          </div>
+          <label
+            class="px-3.5 py-2 text-xs font-medium rounded-lg bg-emerald-600 text-white hover:bg-emerald-700 inline-flex items-center gap-1.5 cursor-pointer"
+          >
+            <Upload class="w-3.5 h-3.5" />
+            Pilih File Excel / CSV
+            <input
+              type="file"
+              accept=".xlsx,.xls,.csv"
+              class="hidden"
+              @change="handleImportFile"
+            />
+          </label>
+        </div>
+
+        <div v-if="importFileName" class="flex flex-wrap items-center gap-3 p-3 rounded-lg bg-slate-50 border border-slate-200 text-xs">
+          <span class="font-medium text-slate-700">File: {{ importFileName }}</span>
+          <template v-if="importSheetNames.length > 1">
+            <span class="text-slate-400">|</span>
+            <label class="flex items-center gap-1.5 text-slate-600">
+              Sheet:
+              <select
+                v-model="importSelectedSheet"
+                @change="parseSelectedImportSheet"
+                class="px-2 py-1 rounded border border-slate-300 bg-white text-xs"
+              >
+                <option v-for="s in importSheetNames" :key="s" :value="s">{{ s }}</option>
+              </select>
+            </label>
+          </template>
+          <span v-if="importLoading" class="inline-flex items-center gap-1 text-blue-600">
+            <Loader2 class="w-3.5 h-3.5 animate-spin" />
+            Memproses...
+          </span>
+        </div>
+
+        <div v-if="importError" class="p-3 rounded-lg bg-red-50 border border-red-200 text-xs text-red-700">
+          {{ importError }}
+        </div>
+        <div v-if="importSuccess" class="p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-xs text-emerald-700">
+          {{ importSuccess }}
+        </div>
+
+        <div v-if="importPreviewData" class="space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap gap-2 text-xs">
+              <span class="px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 font-medium">
+                Total: {{ importPreviewData.summary.total }}
+              </span>
+              <span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-700 font-medium">
+                Valid: {{ importPreviewData.summary.valid }}
+              </span>
+              <span class="px-2.5 py-1 rounded-full bg-amber-100 text-amber-700 font-medium">
+                Duplikat: {{ importPreviewData.summary.duplicates }}
+              </span>
+              <span class="px-2.5 py-1 rounded-full bg-red-100 text-red-700 font-medium">
+                Tidak Valid: {{ importPreviewData.summary.invalid }}
+              </span>
+            </div>
+            <button
+              type="button"
+              @click="commitImport"
+              :disabled="importCommitting || importPreviewData.valid.length === 0"
+              class="px-4 py-2 text-xs font-medium rounded-lg bg-blue-700 text-white hover:bg-blue-800 disabled:opacity-50 inline-flex items-center gap-1.5"
+            >
+              <Loader2 v-if="importCommitting" class="w-3.5 h-3.5 animate-spin" />
+              {{ importCommitting ? 'Menyimpan...' : `Simpan ${importPreviewData.valid.length} Lead Valid ke Database` }}
+            </button>
+          </div>
+
+          <div v-if="importPreviewData.valid.length > 0" class="overflow-x-auto border border-slate-200 rounded-lg max-h-72 overflow-y-auto">
+            <table class="w-full text-xs text-left">
+              <thead class="bg-slate-50 text-slate-600 border-b border-slate-200 sticky top-0">
+                <tr>
+                  <th class="px-3 py-2">Baris</th>
+                  <th class="px-3 py-2">Nama</th>
+                  <th class="px-3 py-2">No. HP</th>
+                  <th class="px-3 py-2">Lokasi</th>
+                  <th class="px-3 py-2">Kebutuhan</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100">
+                <tr v-for="r in importPreviewData.valid.slice(0, 50)" :key="r.row" class="hover:bg-slate-50">
+                  <td class="px-3 py-1.5 text-slate-400">{{ r.row }}</td>
+                  <td class="px-3 py-1.5 font-medium text-slate-800">{{ r.name }}</td>
+                  <td class="px-3 py-1.5 text-slate-600">{{ r.phone }}</td>
+                  <td class="px-3 py-1.5 text-slate-600">{{ r.location || '-' }}</td>
+                  <td class="px-3 py-1.5 text-slate-600">{{ r.need || '-' }}</td>
+                </tr>
+              </tbody>
+            </table>
+            <div v-if="importPreviewData.valid.length > 50" class="px-3 py-2 text-[11px] text-slate-500 bg-slate-50 border-t border-slate-200">
+              Menampilkan 50 dari {{ importPreviewData.valid.length }} baris valid.
+            </div>
+          </div>
+        </div>
+      </div>
     </template>
 
     <!-- 5. KPI & INSENTIF -->
     <template v-else-if="crmPath === '/kpi' && kpiData">
-      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-        <div class="bg-white rounded-xl p-3.5 shadow-sm border border-slate-100 border-l-4 border-l-blue-600">
-          <div class="text-[11px] font-semibold uppercase tracking-wide text-slate-500">Total Realisasi Sales</div>
-          <div class="text-xl font-bold text-slate-900 mt-1">
-            Rp {{ kpiData.rows.reduce((s: number, r: any) => s + Number(r.salesRealization || 0), 0).toLocaleString('id-ID') }}
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80 flex items-start justify-between">
+          <div>
+            <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Total Realisasi Sales</div>
+            <div class="text-xl font-bold text-slate-900 mt-1.5 tabular-nums">
+              Rp {{ activeKpiRows.reduce((s: number, r: any) => s + Number(r.salesRealization || 0), 0).toLocaleString('id-ID') }}
+            </div>
+            <div class="text-[11px] text-slate-500 mt-1">Target Rp 150.000.000 / PIC</div>
+          </div>
+          <div class="w-9 h-9 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center shrink-0">
+            <TrendingUp class="w-4 h-4" />
           </div>
         </div>
-        <div class="bg-white rounded-xl p-3.5 shadow-sm border border-slate-100 border-l-4 border-l-slate-600">
-          <div class="text-[11px] font-semibold uppercase tracking-wide text-slate-500">Total Call</div>
-          <div class="text-xl font-bold text-slate-900 mt-1">
-            {{ kpiData.rows.reduce((s: number, r: any) => s + Number(r.callRealization || 0), 0).toLocaleString('id-ID') }}
+
+        <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80 flex items-start justify-between">
+          <div>
+            <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Total Call</div>
+            <div class="text-xl font-bold text-slate-900 mt-1.5 tabular-nums">
+              {{ activeKpiRows.reduce((s: number, r: any) => s + Number(r.callRealization || 0), 0).toLocaleString('id-ID') }}
+            </div>
+            <div class="text-[11px] text-slate-500 mt-1">Target 2.500 call / PIC</div>
+          </div>
+          <div class="w-9 h-9 rounded-xl bg-slate-100 text-slate-600 flex items-center justify-center shrink-0">
+            <PhoneCall class="w-4 h-4" />
           </div>
         </div>
-        <div class="bg-white rounded-xl p-3.5 shadow-sm border border-slate-100 border-l-4 border-l-amber-500">
-          <div class="text-[11px] font-semibold uppercase tracking-wide text-slate-500">Rata-rata Poin</div>
-          <div class="text-xl font-bold text-amber-700 mt-1">{{ avgKpiPoin }}</div>
+
+        <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80 flex items-start justify-between">
+          <div>
+            <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Rata-rata Poin</div>
+            <div class="text-xl font-bold text-amber-600 mt-1.5 tabular-nums">{{ avgKpiPoin }}</div>
+            <div class="text-[11px] text-slate-500 mt-1">Minimal 85 poin untuk insentif</div>
+          </div>
+          <div class="w-9 h-9 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center shrink-0">
+            <Award class="w-4 h-4" />
+          </div>
         </div>
-        <div class="bg-white rounded-xl p-3.5 shadow-sm border border-slate-100 border-l-4 border-l-green-600">
-          <div class="text-[11px] font-semibold uppercase tracking-wide text-slate-500">Total Insentif</div>
-          <div class="text-xl font-bold text-green-700 mt-1">
-            Rp {{ kpiData.rows.reduce((s: number, r: any) => s + Number(r.incentiveAmount || 0), 0).toLocaleString('id-ID') }}
+
+        <div class="bg-white rounded-2xl p-4 shadow-sm border border-emerald-200/80 bg-gradient-to-br from-white to-emerald-50/40 flex items-start justify-between">
+          <div>
+            <div class="text-[11px] font-semibold uppercase tracking-wider text-emerald-700/80">Total Insentif</div>
+            <div class="text-xl font-bold text-emerald-700 mt-1.5 tabular-nums">
+              Rp {{ activeKpiRows.reduce((s: number, r: any) => s + Number(r.incentiveAmount || 0), 0).toLocaleString('id-ID') }}
+            </div>
+            <div class="text-[11px] text-emerald-600/80 mt-1">Estimasi pencairan periode ini</div>
+          </div>
+          <div class="w-9 h-9 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0">
+            <Award class="w-4 h-4" />
           </div>
         </div>
       </div>
 
-      <div class="bg-white rounded-xl p-4 md:p-5 shadow-sm border border-slate-100 space-y-3">
-        <div class="flex flex-wrap items-center justify-between gap-2">
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 overflow-hidden">
+        <div class="p-4 md:p-5 border-b border-slate-100 flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h2 class="text-sm font-bold text-slate-800">Rincian KPI &amp; Insentif per PIC</h2>
+            <h2 class="text-sm font-bold text-slate-800">KPI Telemarketing 2026</h2>
             <p class="text-xs text-slate-500 mt-0.5">
-              Target bulanan: <span class="font-semibold text-slate-700">Rp 150.000.000</span> &amp;
-              <span class="font-semibold text-slate-700">2.500 Call</span> (Bobot 50:50 • Syarat insentif: AR Sales &ge; 70% &amp; Poin &ge; 85)
+              Jabatan: <strong class="text-slate-700">Telemarketing</strong> • Masa Evaluasi Scheme KPI Per Semester • Indeks Insentif: <strong class="text-emerald-700">0.10%</strong>
             </p>
           </div>
-          <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-700">
-            {{ kpiData.rows.length }} PIC
+          <div class="flex flex-wrap items-center gap-2">
+            <select
+              v-if="kpiImportedMonths.length"
+              v-model="kpiSourceMode"
+              class="px-2.5 py-1.5 rounded-lg text-xs font-medium bg-slate-50 border border-slate-200 text-slate-700"
+            >
+              <option value="imported">Data Import Excel</option>
+              <option value="live">Live CRM</option>
+            </select>
+            <select
+              v-if="kpiSourceMode === 'imported' && kpiImportedMonths.length"
+              v-model="kpiMonthFilter"
+              class="px-2.5 py-1.5 rounded-lg text-xs font-medium bg-slate-50 border border-slate-200 text-slate-700"
+            >
+              <option value="ALL">Semua Bulan (2026)</option>
+              <option v-for="m in kpiImportedMonths" :key="m.month" :value="m.month">
+                {{ m.monthLabel }}
+              </option>
+            </select>
+            <input
+              ref="kpiFileInput"
+              type="file"
+              accept=".xlsx,.xls"
+              class="hidden"
+              @change="handleKpiExcelUpload"
+            />
+            <button
+              type="button"
+              :disabled="!activeKpiRows.length"
+              @click="exportKpiExcel"
+              class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-blue-600 hover:bg-blue-700 text-white transition-colors disabled:opacity-50"
+            >
+              <Download class="w-3.5 h-3.5" />
+              Ekspor Excel
+            </button>
+            <button
+              type="button"
+              :disabled="kpiImporting"
+              @click="kpiFileInput?.click()"
+              class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-600 hover:bg-emerald-700 text-white transition-colors disabled:opacity-50"
+            >
+              <Upload class="w-3.5 h-3.5" />
+              {{ kpiImporting ? 'Mengimpor...' : 'Import KPI Excel' }}
+            </button>
+            <span class="px-3 py-1 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-700 border border-slate-200">
+              {{ activeKpiRows.length }} PIC
+            </span>
+          </div>
+        </div>
+
+        <div class="px-4 md:px-5 py-3 bg-slate-50/70 border-b border-slate-100 flex flex-wrap items-center gap-2 text-[11px]">
+          <span class="font-semibold text-slate-600 mr-1">Ketentuan:</span>
+          <span class="px-2.5 py-0.5 rounded-md bg-white border border-slate-200 text-slate-700">
+            Syarat AR Sales min <strong>85%</strong> (di bawah <strong>70%</strong> insentif Rp 0)
+          </span>
+          <span class="px-2.5 py-0.5 rounded-md bg-white border border-slate-200 text-slate-700">
+            Maksimal Poin Pencapaian: <strong>100</strong>
+          </span>
+          <span class="px-2.5 py-0.5 rounded-md bg-white border border-slate-200 text-slate-700">
+            Bobot: <strong>50% Sales / 50% Call</strong>
           </span>
         </div>
-        <div class="overflow-x-auto">
-          <table class="w-full text-xs text-left border-collapse min-w-[820px]">
-            <thead>
-              <tr class="bg-slate-50 text-slate-600 border-b border-slate-200">
-                <th class="p-2.5">PIC</th>
-                <th class="p-2.5 text-right">Realisasi Sales</th>
-                <th class="p-2.5">AR Sales</th>
-                <th class="p-2.5 text-right">Realisasi Call</th>
-                <th class="p-2.5 text-right">AR Call</th>
-                <th class="p-2.5 text-right">Poin</th>
-                <th class="p-2.5">Status</th>
-                <th class="p-2.5 text-right">Insentif (Rp)</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr v-if="!kpiData.rows.length">
-                <td colspan="8" class="text-center py-8 text-slate-400">Belum ada data KPI.</td>
-              </tr>
-              <tr v-for="r in kpiData.rows" :key="r.picId" class="border-b border-slate-100 hover:bg-slate-50">
-                <td class="p-2.5 font-semibold text-slate-800">{{ r.picName }}</td>
-                <td class="p-2.5 text-right font-medium text-slate-800">Rp {{ Number(r.salesRealization).toLocaleString('id-ID') }}</td>
-                <td class="p-2.5">
-                  <div class="flex items-center gap-2">
-                    <div class="w-16 h-1.5 bg-slate-100 rounded-full overflow-hidden">
-                      <div class="h-full bg-blue-600 rounded-full" :style="{ width: `${Math.min(100, r.arSales)}%` }" />
-                    </div>
-                    <span class="font-medium text-slate-700">{{ r.arSales }}%</span>
-                  </div>
-                </td>
-                <td class="p-2.5 text-right text-slate-700">{{ r.callRealization }} / {{ r.callTarget }}</td>
-                <td class="p-2.5 text-right text-slate-700">{{ r.arCall }}%</td>
-                <td class="p-2.5 text-right font-bold text-slate-900">{{ r.poin }}</td>
-                <td class="p-2.5">
-                  <span
-                    :class="[
-                      'px-2 py-0.5 rounded-full text-[11px] font-semibold',
-                      Number(r.incentiveAmount) > 0 ? 'bg-emerald-100 text-emerald-700' : 'bg-slate-100 text-slate-600',
-                    ]"
-                  >
-                    {{ Number(r.incentiveAmount) > 0 ? 'Layak Insentif' : 'Belum Memenuhi' }}
-                  </span>
-                </td>
-                <td class="p-2.5 text-right font-semibold text-green-700">
-                  Rp {{ Number(r.incentiveAmount).toLocaleString('id-ID') }}
-                </td>
-              </tr>
-            </tbody>
-          </table>
+
+        <div v-if="!activeKpiRows.length" class="text-center py-10 text-xs text-slate-400">
+          Belum ada data KPI.
+        </div>
+
+        <div v-else class="p-4 md:p-5 space-y-4">
+          <div
+            v-for="r in activeKpiRows"
+            :key="r.picId || r.picName"
+            class="rounded-xl border border-slate-200 overflow-hidden bg-white"
+          >
+            <div class="px-4 py-3 bg-slate-900 text-white flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2.5">
+                <div class="w-7 h-7 rounded-full bg-white/15 text-white font-bold text-xs flex items-center justify-center">
+                  {{ (r.picName || '?').charAt(0).toUpperCase() }}
+                </div>
+                <div>
+                  <div class="text-xs font-bold">{{ r.picName }}</div>
+                  <div class="text-[10px] text-slate-300">Telemarketing</div>
+                </div>
+              </div>
+              <div class="flex items-center gap-2">
+                <span
+                  :class="[
+                    'px-2.5 py-0.5 rounded-full text-[11px] font-semibold',
+                    Number(r.incentiveAmount) > 0
+                      ? 'bg-emerald-500/20 text-emerald-200 border border-emerald-400/30'
+                      : 'bg-white/10 text-slate-200 border border-white/15',
+                  ]"
+                >
+                  {{ Number(r.incentiveAmount) > 0 ? 'Layak Insentif' : 'Belum Memenuhi' }}
+                </span>
+                <span class="text-xs font-bold text-emerald-300 tabular-nums">
+                  Insentif: Rp {{ Number(r.incentiveAmount).toLocaleString('id-ID') }}
+                </span>
+              </div>
+            </div>
+
+            <div class="overflow-x-auto">
+              <table class="w-full text-xs text-left border-collapse min-w-[680px]">
+                <thead>
+                  <tr class="bg-slate-50 text-slate-500 uppercase tracking-wider text-[10px] font-semibold border-b border-slate-200">
+                    <th class="px-4 py-2.5">Performance</th>
+                    <th class="px-4 py-2.5 text-right">Target</th>
+                    <th class="px-4 py-2.5 text-right">Realisasi</th>
+                    <th class="px-4 py-2.5 text-right">Target AchRasio (AR)</th>
+                    <th class="px-4 py-2.5 text-center">Bobot (%)</th>
+                    <th class="px-4 py-2.5 text-right">Poin</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                  <tr>
+                    <td class="px-4 py-3 font-medium text-slate-800">Total Sales Revenue (Rp)</td>
+                    <td class="px-4 py-3 text-right text-slate-500 tabular-nums">Rp {{ Number(r.salesTarget).toLocaleString('id-ID') }}</td>
+                    <td class="px-4 py-3 text-right font-semibold text-slate-900 tabular-nums">Rp {{ Number(r.salesRealization).toLocaleString('id-ID') }}</td>
+                    <td class="px-4 py-3 text-right font-semibold text-blue-700 tabular-nums">{{ r.arSales }}%</td>
+                    <td class="px-4 py-3 text-center text-slate-600 tabular-nums">50%</td>
+                    <td class="px-4 py-3 text-right font-bold text-slate-800 tabular-nums">{{ Math.round(r.arSales * 0.5) }}</td>
+                  </tr>
+                  <tr>
+                    <td class="px-4 py-3 font-medium text-slate-800">Aktif Call / Hari</td>
+                    <td class="px-4 py-3 text-right text-slate-500 tabular-nums">{{ Number(r.callTarget).toLocaleString('id-ID') }}</td>
+                    <td class="px-4 py-3 text-right font-semibold text-slate-900 tabular-nums">{{ Number(r.callRealization).toLocaleString('id-ID') }}</td>
+                    <td class="px-4 py-3 text-right font-semibold text-amber-700 tabular-nums">{{ r.arCall }}%</td>
+                    <td class="px-4 py-3 text-center text-slate-600 tabular-nums">50%</td>
+                    <td class="px-4 py-3 text-right font-bold text-slate-800 tabular-nums">{{ Math.round(r.arCall * 0.5) }}</td>
+                  </tr>
+                </tbody>
+                <tfoot>
+                  <tr class="bg-slate-50/90 border-t border-slate-200 font-bold text-slate-900">
+                    <td colspan="5" class="px-4 py-2.5 text-right uppercase text-[11px] tracking-wider text-slate-600">Jumlah Poin (Maks. 100)</td>
+                    <td class="px-4 py-2.5 text-right text-sm text-blue-700 tabular-nums">{{ r.poin }}</td>
+                  </tr>
+                </tfoot>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-xl p-5 shadow-sm border border-slate-100 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-sm font-bold text-slate-800">Upload File Excel / CSV Leads</h2>
+            <p class="text-xs text-slate-500 mt-0.5">
+              Pilih file .xlsx, .xls, atau .csv untuk pratinjau dan simpan ke database CRM.
+            </p>
+          </div>
+          <label
+            class="px-3.5 py-2 text-xs font-medium rounded-lg bg-emerald-600 text-white hover:bg-emerald-700 inline-flex items-center gap-1.5 cursor-pointer"
+          >
+            <Upload class="w-3.5 h-3.5" />
+            Pilih File Excel / CSV
+            <input
+              type="file"
+              accept=".xlsx,.xls,.csv"
+              class="hidden"
+              @change="handleImportFile"
+            />
+          </label>
+        </div>
+
+        <div v-if="importFileName" class="flex flex-wrap items-center gap-3 p-3 rounded-lg bg-slate-50 border border-slate-200 text-xs">
+          <span class="font-medium text-slate-700">File: {{ importFileName }}</span>
+          <template v-if="importSheetNames.length > 1">
+            <span class="text-slate-400">|</span>
+            <label class="flex items-center gap-1.5 text-slate-600">
+              Sheet:
+              <select
+                v-model="importSelectedSheet"
+                @change="parseSelectedImportSheet"
+                class="px-2 py-1 rounded border border-slate-300 bg-white text-xs"
+              >
+                <option v-for="s in importSheetNames" :key="s" :value="s">{{ s }}</option>
+              </select>
+            </label>
+          </template>
+          <span v-if="importLoading" class="inline-flex items-center gap-1 text-blue-600">
+            <Loader2 class="w-3.5 h-3.5 animate-spin" />
+            Memproses...
+          </span>
+        </div>
+
+        <div v-if="importError" class="p-3 rounded-lg bg-red-50 border border-red-200 text-xs text-red-700">
+          {{ importError }}
+        </div>
+        <div v-if="importSuccess" class="p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-xs text-emerald-700">
+          {{ importSuccess }}
+        </div>
+
+        <div v-if="importPreviewData" class="space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap gap-2 text-xs">
+              <span class="px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 font-medium">
+                Total: {{ importPreviewData.summary.total }}
+              </span>
+              <span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-700 font-medium">
+                Valid: {{ importPreviewData.summary.valid }}
+              </span>
+              <span class="px-2.5 py-1 rounded-full bg-amber-100 text-amber-700 font-medium">
+                Duplikat: {{ importPreviewData.summary.duplicates }}
+              </span>
+              <span class="px-2.5 py-1 rounded-full bg-red-100 text-red-700 font-medium">
+                Tidak Valid: {{ importPreviewData.summary.invalid }}
+              </span>
+            </div>
+            <button
+              type="button"
+              @click="commitImport"
+              :disabled="importCommitting || importPreviewData.valid.length === 0"
+              class="px-4 py-2 text-xs font-medium rounded-lg bg-blue-700 text-white hover:bg-blue-800 disabled:opacity-50 inline-flex items-center gap-1.5"
+            >
+              <Loader2 v-if="importCommitting" class="w-3.5 h-3.5 animate-spin" />
+              {{ importCommitting ? 'Menyimpan...' : `Simpan ${importPreviewData.valid.length} Lead Valid ke Database` }}
+            </button>
+          </div>
+
+          <div v-if="importPreviewData.valid.length > 0" class="overflow-x-auto border border-slate-200 rounded-lg max-h-72 overflow-y-auto">
+            <table class="w-full text-xs text-left">
+              <thead class="bg-slate-50 text-slate-600 border-b border-slate-200 sticky top-0">
+                <tr>
+                  <th class="px-3 py-2">Baris</th>
+                  <th class="px-3 py-2">Nama</th>
+                  <th class="px-3 py-2">No. HP</th>
+                  <th class="px-3 py-2">Lokasi</th>
+                  <th class="px-3 py-2">Kebutuhan</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100">
+                <tr v-for="r in importPreviewData.valid.slice(0, 50)" :key="r.row" class="hover:bg-slate-50">
+                  <td class="px-3 py-1.5 text-slate-400">{{ r.row }}</td>
+                  <td class="px-3 py-1.5 font-medium text-slate-800">{{ r.name }}</td>
+                  <td class="px-3 py-1.5 text-slate-600">{{ r.phone }}</td>
+                  <td class="px-3 py-1.5 text-slate-600">{{ r.location || '-' }}</td>
+                  <td class="px-3 py-1.5 text-slate-600">{{ r.need || '-' }}</td>
+                </tr>
+              </tbody>
+            </table>
+            <div v-if="importPreviewData.valid.length > 50" class="px-3 py-2 text-[11px] text-slate-500 bg-slate-50 border-t border-slate-200">
+              Menampilkan 50 dari {{ importPreviewData.valid.length }} baris valid.
+            </div>
+          </div>
         </div>
       </div>
     </template>
@@ -578,20 +1293,127 @@
           </p>
         </div>
         <div class="flex flex-wrap gap-2">
-          <a
-            :href="templateDmUrl"
+          <button
+            type="button"
+            @click="downloadTemplate('DM')"
             class="px-3.5 py-2 text-xs font-medium rounded-lg bg-blue-700 text-white hover:bg-blue-800 inline-flex items-center gap-1.5"
           >
             <Download class="w-3.5 h-3.5" />
-            Unduh Template DM (.xlsx)
-          </a>
-          <a
-            :href="templateEventUrl"
+            Unduh Template DM (.csv)
+          </button>
+          <button
+            type="button"
+            @click="downloadTemplate('EVENT')"
             class="px-3.5 py-2 text-xs font-medium rounded-lg border border-slate-300 bg-white text-slate-700 hover:bg-slate-100 inline-flex items-center gap-1.5"
           >
             <Download class="w-3.5 h-3.5" />
-            Unduh Template Event (.xlsx)
-          </a>
+            Unduh Template Event (.csv)
+          </button>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-xl p-5 shadow-sm border border-slate-100 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-sm font-bold text-slate-800">Upload File Excel / CSV Leads</h2>
+            <p class="text-xs text-slate-500 mt-0.5">
+              Pilih file .xlsx, .xls, atau .csv untuk pratinjau dan simpan ke database CRM.
+            </p>
+          </div>
+          <label
+            class="px-3.5 py-2 text-xs font-medium rounded-lg bg-emerald-600 text-white hover:bg-emerald-700 inline-flex items-center gap-1.5 cursor-pointer"
+          >
+            <Upload class="w-3.5 h-3.5" />
+            Pilih File Excel / CSV
+            <input
+              type="file"
+              accept=".xlsx,.xls,.csv"
+              class="hidden"
+              @change="handleImportFile"
+            />
+          </label>
+        </div>
+
+        <div v-if="importFileName" class="flex flex-wrap items-center gap-3 p-3 rounded-lg bg-slate-50 border border-slate-200 text-xs">
+          <span class="font-medium text-slate-700">File: {{ importFileName }}</span>
+          <template v-if="importSheetNames.length > 1">
+            <span class="text-slate-400">|</span>
+            <label class="flex items-center gap-1.5 text-slate-600">
+              Sheet:
+              <select
+                v-model="importSelectedSheet"
+                @change="parseSelectedImportSheet"
+                class="px-2 py-1 rounded border border-slate-300 bg-white text-xs"
+              >
+                <option v-for="s in importSheetNames" :key="s" :value="s">{{ s }}</option>
+              </select>
+            </label>
+          </template>
+          <span v-if="importLoading" class="inline-flex items-center gap-1 text-blue-600">
+            <Loader2 class="w-3.5 h-3.5 animate-spin" />
+            Memproses...
+          </span>
+        </div>
+
+        <div v-if="importError" class="p-3 rounded-lg bg-red-50 border border-red-200 text-xs text-red-700">
+          {{ importError }}
+        </div>
+        <div v-if="importSuccess" class="p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-xs text-emerald-700">
+          {{ importSuccess }}
+        </div>
+
+        <div v-if="importPreviewData" class="space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap gap-2 text-xs">
+              <span class="px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 font-medium">
+                Total: {{ importPreviewData.summary.total }}
+              </span>
+              <span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-700 font-medium">
+                Valid: {{ importPreviewData.summary.valid }}
+              </span>
+              <span class="px-2.5 py-1 rounded-full bg-amber-100 text-amber-700 font-medium">
+                Duplikat: {{ importPreviewData.summary.duplicates }}
+              </span>
+              <span class="px-2.5 py-1 rounded-full bg-red-100 text-red-700 font-medium">
+                Tidak Valid: {{ importPreviewData.summary.invalid }}
+              </span>
+            </div>
+            <button
+              type="button"
+              @click="commitImport"
+              :disabled="importCommitting || importPreviewData.valid.length === 0"
+              class="px-4 py-2 text-xs font-medium rounded-lg bg-blue-700 text-white hover:bg-blue-800 disabled:opacity-50 inline-flex items-center gap-1.5"
+            >
+              <Loader2 v-if="importCommitting" class="w-3.5 h-3.5 animate-spin" />
+              {{ importCommitting ? 'Menyimpan...' : `Simpan ${importPreviewData.valid.length} Lead Valid ke Database` }}
+            </button>
+          </div>
+
+          <div v-if="importPreviewData.valid.length > 0" class="overflow-x-auto border border-slate-200 rounded-lg max-h-72 overflow-y-auto">
+            <table class="w-full text-xs text-left">
+              <thead class="bg-slate-50 text-slate-600 border-b border-slate-200 sticky top-0">
+                <tr>
+                  <th class="px-3 py-2">Baris</th>
+                  <th class="px-3 py-2">Nama</th>
+                  <th class="px-3 py-2">No. HP</th>
+                  <th class="px-3 py-2">Lokasi</th>
+                  <th class="px-3 py-2">Kebutuhan</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100">
+                <tr v-for="r in importPreviewData.valid.slice(0, 50)" :key="r.row" class="hover:bg-slate-50">
+                  <td class="px-3 py-1.5 text-slate-400">{{ r.row }}</td>
+                  <td class="px-3 py-1.5 font-medium text-slate-800">{{ r.name }}</td>
+                  <td class="px-3 py-1.5 text-slate-600">{{ r.phone }}</td>
+                  <td class="px-3 py-1.5 text-slate-600">{{ r.location || '-' }}</td>
+                  <td class="px-3 py-1.5 text-slate-600">{{ r.need || '-' }}</td>
+                </tr>
+              </tbody>
+            </table>
+            <div v-if="importPreviewData.valid.length > 50" class="px-3 py-2 text-[11px] text-slate-500 bg-slate-50 border-t border-slate-200">
+              Menampilkan 50 dari {{ importPreviewData.valid.length }} baris valid.
+            </div>
+          </div>
         </div>
       </div>
     </template>
@@ -665,9 +1487,305 @@
           </div>
         </div>
       </div>
+
+      <div class="bg-white rounded-xl p-5 shadow-sm border border-slate-100 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-sm font-bold text-slate-800">Upload File Excel / CSV Leads</h2>
+            <p class="text-xs text-slate-500 mt-0.5">
+              Pilih file .xlsx, .xls, atau .csv untuk pratinjau dan simpan ke database CRM.
+            </p>
+          </div>
+          <label
+            class="px-3.5 py-2 text-xs font-medium rounded-lg bg-emerald-600 text-white hover:bg-emerald-700 inline-flex items-center gap-1.5 cursor-pointer"
+          >
+            <Upload class="w-3.5 h-3.5" />
+            Pilih File Excel / CSV
+            <input
+              type="file"
+              accept=".xlsx,.xls,.csv"
+              class="hidden"
+              @change="handleImportFile"
+            />
+          </label>
+        </div>
+
+        <div v-if="importFileName" class="flex flex-wrap items-center gap-3 p-3 rounded-lg bg-slate-50 border border-slate-200 text-xs">
+          <span class="font-medium text-slate-700">File: {{ importFileName }}</span>
+          <template v-if="importSheetNames.length > 1">
+            <span class="text-slate-400">|</span>
+            <label class="flex items-center gap-1.5 text-slate-600">
+              Sheet:
+              <select
+                v-model="importSelectedSheet"
+                @change="parseSelectedImportSheet"
+                class="px-2 py-1 rounded border border-slate-300 bg-white text-xs"
+              >
+                <option v-for="s in importSheetNames" :key="s" :value="s">{{ s }}</option>
+              </select>
+            </label>
+          </template>
+          <span v-if="importLoading" class="inline-flex items-center gap-1 text-blue-600">
+            <Loader2 class="w-3.5 h-3.5 animate-spin" />
+            Memproses...
+          </span>
+        </div>
+
+        <div v-if="importError" class="p-3 rounded-lg bg-red-50 border border-red-200 text-xs text-red-700">
+          {{ importError }}
+        </div>
+        <div v-if="importSuccess" class="p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-xs text-emerald-700">
+          {{ importSuccess }}
+        </div>
+
+        <div v-if="importPreviewData" class="space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap gap-2 text-xs">
+              <span class="px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 font-medium">
+                Total: {{ importPreviewData.summary.total }}
+              </span>
+              <span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-700 font-medium">
+                Valid: {{ importPreviewData.summary.valid }}
+              </span>
+              <span class="px-2.5 py-1 rounded-full bg-amber-100 text-amber-700 font-medium">
+                Duplikat: {{ importPreviewData.summary.duplicates }}
+              </span>
+              <span class="px-2.5 py-1 rounded-full bg-red-100 text-red-700 font-medium">
+                Tidak Valid: {{ importPreviewData.summary.invalid }}
+              </span>
+            </div>
+            <button
+              type="button"
+              @click="commitImport"
+              :disabled="importCommitting || importPreviewData.valid.length === 0"
+              class="px-4 py-2 text-xs font-medium rounded-lg bg-blue-700 text-white hover:bg-blue-800 disabled:opacity-50 inline-flex items-center gap-1.5"
+            >
+              <Loader2 v-if="importCommitting" class="w-3.5 h-3.5 animate-spin" />
+              {{ importCommitting ? 'Menyimpan...' : `Simpan ${importPreviewData.valid.length} Lead Valid ke Database` }}
+            </button>
+          </div>
+
+          <div v-if="importPreviewData.valid.length > 0" class="overflow-x-auto border border-slate-200 rounded-lg max-h-72 overflow-y-auto">
+            <table class="w-full text-xs text-left">
+              <thead class="bg-slate-50 text-slate-600 border-b border-slate-200 sticky top-0">
+                <tr>
+                  <th class="px-3 py-2">Baris</th>
+                  <th class="px-3 py-2">Nama</th>
+                  <th class="px-3 py-2">No. HP</th>
+                  <th class="px-3 py-2">Lokasi</th>
+                  <th class="px-3 py-2">Kebutuhan</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100">
+                <tr v-for="r in importPreviewData.valid.slice(0, 50)" :key="r.row" class="hover:bg-slate-50">
+                  <td class="px-3 py-1.5 text-slate-400">{{ r.row }}</td>
+                  <td class="px-3 py-1.5 font-medium text-slate-800">{{ r.name }}</td>
+                  <td class="px-3 py-1.5 text-slate-600">{{ r.phone }}</td>
+                  <td class="px-3 py-1.5 text-slate-600">{{ r.location || '-' }}</td>
+                  <td class="px-3 py-1.5 text-slate-600">{{ r.need || '-' }}</td>
+                </tr>
+              </tbody>
+            </table>
+            <div v-if="importPreviewData.valid.length > 50" class="px-3 py-2 text-[11px] text-slate-500 bg-slate-50 border-t border-slate-200">
+              Menampilkan 50 dari {{ importPreviewData.valid.length }} baris valid.
+            </div>
+          </div>
+        </div>
+      </div>
     </template>
 
     <!-- MODAL CATAT CALL -->
+    <!-- Edit Lead Modal -->
+    <div v-if="editLeadTarget" class="fixed inset-0 z-50 bg-slate-900/40 flex items-center justify-center p-4">
+      <div class="bg-white rounded-xl shadow-xl border border-slate-200 w-full max-w-md p-5 space-y-4">
+        <div class="flex items-center justify-between">
+          <h3 class="text-sm font-bold text-slate-800">Edit Lead — {{ editLeadTarget.name }}</h3>
+          <button @click="editLeadTarget = null" class="text-xs text-slate-400 hover:text-slate-600">Tutup</button>
+        </div>
+        <div v-if="modalError" class="bg-red-50 border border-red-200 text-red-700 rounded-lg p-2.5 text-xs">
+          {{ modalError }}
+        </div>
+        <div class="space-y-3 text-xs">
+          <div>
+            <label class="block font-medium text-slate-700 mb-1">Nama Customer (Wajib)</label>
+            <input v-model="editLeadForm.name" type="text" class="w-full px-3 py-2 border border-slate-300 rounded-lg" />
+          </div>
+          <div>
+            <label class="block font-medium text-slate-700 mb-1">No. HP / WhatsApp (Wajib)</label>
+            <input v-model="editLeadForm.phone" type="text" class="w-full px-3 py-2 border border-slate-300 rounded-lg" />
+          </div>
+          <div class="relative">
+            <label class="block font-medium text-slate-700 mb-1">Lokasi / Kota</label>
+            <input
+              v-model="editLeadForm.location"
+              type="text"
+              placeholder="Ketik untuk mencari kota/kabupaten..."
+              autocomplete="off"
+              class="w-full px-3 py-2 border border-slate-300 rounded-lg"
+              @focus="showEditCityDropdown = true"
+              @input="showEditCityDropdown = true"
+              @blur="closeCityDropdownDelayed('edit')"
+            />
+            <ul
+              v-if="showEditCityDropdown && filterCities(editLeadForm.location).length"
+              class="absolute z-50 mt-1 w-full max-h-48 overflow-y-auto bg-white border border-slate-200 rounded-lg shadow-lg text-sm divide-y divide-slate-100"
+            >
+              <li
+                v-for="city in filterCities(editLeadForm.location)"
+                :key="city"
+                class="px-3 py-2 hover:bg-emerald-50 hover:text-emerald-700 cursor-pointer"
+                @mousedown.prevent="editLeadForm.location = city; showEditCityDropdown = false"
+              >
+                {{ city }}
+              </li>
+            </ul>
+          </div>
+          <div>
+            <label class="block font-medium text-slate-700 mb-1">Source</label>
+            <select v-model="editLeadForm.sourceName" class="w-full px-3 py-2 border border-slate-300 rounded-lg">
+              <option v-for="src in addLeadSourceOptions" :key="src" :value="src">{{ src }}</option>
+            </select>
+          </div>
+        </div>
+        <div class="flex justify-end gap-2">
+          <button @click="editLeadTarget = null" class="px-3 py-1.5 text-xs rounded-lg border border-slate-300 text-slate-700">
+            Batal
+          </button>
+          <button
+            @click="submitEditLead"
+            :disabled="addingLead"
+            class="px-3.5 py-1.5 text-xs font-medium rounded-lg bg-blue-700 text-white hover:bg-blue-800 disabled:opacity-50"
+          >
+            {{ addingLead ? 'Menyimpan...' : 'Simpan Perubahan' }}
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Add Lead Modal -->
+    <div v-if="showAddLeadModal" class="fixed inset-0 z-50 bg-slate-900/40 flex items-center justify-center p-4">
+      <div class="bg-white rounded-xl shadow-xl border border-slate-200 w-full max-w-md p-5 space-y-4">
+        <div class="flex items-center justify-between">
+          <h3 class="text-sm font-bold text-slate-800">Tambah Lead Baru</h3>
+          <button @click="showAddLeadModal = false" class="text-xs text-slate-400 hover:text-slate-600">Tutup</button>
+        </div>
+        <div v-if="modalError" class="bg-red-50 border border-red-200 text-red-700 rounded-lg p-2.5 text-xs">
+          {{ modalError }}
+        </div>
+        <div class="space-y-3 text-xs">
+          <div>
+            <label class="block font-medium text-slate-700 mb-1">Nama Customer (Wajib)</label>
+            <input v-model="addLeadForm.name" type="text" placeholder="Contoh: Budi Santoso" class="w-full px-3 py-2 border border-slate-300 rounded-lg" />
+          </div>
+          <div>
+            <label class="block font-medium text-slate-700 mb-1">No. HP / WhatsApp (Wajib)</label>
+            <input v-model="addLeadForm.phone" type="text" placeholder="Contoh: 081234567890" class="w-full px-3 py-2 border border-slate-300 rounded-lg" />
+          </div>
+          <div class="relative">
+            <label class="block font-medium text-slate-700 mb-1">Lokasi / Kota</label>
+            <input
+              v-model="addLeadForm.location"
+              type="text"
+              placeholder="Ketik untuk mencari kota/kabupaten (contoh: Surabaya)..."
+              autocomplete="off"
+              class="w-full px-3 py-2 border border-slate-300 rounded-lg"
+              @focus="showAddCityDropdown = true"
+              @input="showAddCityDropdown = true"
+              @blur="closeCityDropdownDelayed('add')"
+            />
+            <ul
+              v-if="showAddCityDropdown && filterCities(addLeadForm.location).length"
+              class="absolute z-50 mt-1 w-full max-h-48 overflow-y-auto bg-white border border-slate-200 rounded-lg shadow-lg text-sm divide-y divide-slate-100"
+            >
+              <li
+                v-for="city in filterCities(addLeadForm.location)"
+                :key="city"
+                class="px-3 py-2 hover:bg-emerald-50 hover:text-emerald-700 cursor-pointer"
+                @mousedown.prevent="addLeadForm.location = city; showAddCityDropdown = false"
+              >
+                {{ city }}
+              </li>
+            </ul>
+          </div>
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label class="block font-medium text-slate-700 mb-1">Source</label>
+              <select v-model="addLeadForm.sourceName" class="w-full px-3 py-2 border border-slate-300 rounded-lg">
+                <option v-for="src in addLeadSourceOptions" :key="src" :value="src">{{ src }}</option>
+                <option value="__CUSTOM__">+ Tambah Source Baru...</option>
+              </select>
+              <input
+                v-if="addLeadForm.sourceName === '__CUSTOM__'"
+                v-model="customSourceName"
+                type="text"
+                placeholder="Ketik nama source baru..."
+                class="w-full mt-1.5 px-3 py-2 border border-slate-300 rounded-lg"
+              />
+            </div>
+            <div>
+              <label class="block font-medium text-slate-700 mb-1">Status Awal</label>
+              <select v-model="addLeadForm.status" class="w-full px-3 py-2 border border-slate-300 rounded-lg">
+                <option v-for="opt in STATUS_OPTIONS" :key="opt" :value="opt">{{ opt }}</option>
+              </select>
+            </div>
+          </div>
+          <label class="inline-flex items-center gap-2 text-slate-700 cursor-pointer pt-1">
+            <input v-model="addLeadForm.claimSelf" type="checkbox" class="rounded border-slate-300" />
+            <span>Langsung klaim ke akun saya (PIC)</span>
+          </label>
+        </div>
+        <div class="flex justify-end gap-2">
+          <button @click="showAddLeadModal = false" class="px-3 py-1.5 text-xs rounded-lg border border-slate-300 text-slate-700">
+            Batal
+          </button>
+          <button
+            @click="submitNewLead"
+            :disabled="addingLead"
+            class="px-3.5 py-1.5 text-xs font-medium rounded-lg bg-emerald-600 text-white hover:bg-emerald-700 disabled:opacity-50"
+          >
+            {{ addingLead ? 'Menyimpan...' : 'Simpan Lead' }}
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div v-if="confirmModal.open" class="fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-[1px] flex items-center justify-center p-4">
+      <div class="bg-white rounded-xl shadow-xl border border-slate-200 w-full max-w-sm p-5 space-y-4">
+        <div class="flex items-start gap-3">
+          <div class="w-9 h-9 rounded-full bg-amber-100 text-amber-600 flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01M10.29 3.86l-7.4 12.82A2 2 0 004.62 20h14.76a2 2 0 001.73-3.32l-7.4-12.82a2 2 0 00-3.42 0z" />
+            </svg>
+          </div>
+          <div class="space-y-1">
+            <h3 class="text-sm font-bold text-slate-800">{{ confirmModal.title }}</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">{{ confirmModal.message }}</p>
+          </div>
+        </div>
+        <div class="flex justify-end gap-2 pt-1">
+          <button
+            @click="closeConfirmModal"
+            :disabled="confirmModal.loading"
+            class="px-3.5 py-1.5 text-xs font-medium rounded-lg border border-slate-300 text-slate-700 hover:bg-slate-50 disabled:opacity-50"
+          >
+            Batal
+          </button>
+          <button
+            @click="executeConfirmModal"
+            :disabled="confirmModal.loading"
+            :class="[
+              'px-3.5 py-1.5 text-xs font-medium rounded-lg text-white disabled:opacity-50',
+              confirmModal.variant === 'danger'
+                ? 'bg-red-600 hover:bg-red-700'
+                : 'bg-amber-600 hover:bg-amber-700'
+            ]"
+          >
+            {{ confirmModal.loading ? 'Memproses...' : confirmModal.confirmText }}
+          </button>
+        </div>
+      </div>
+    </div>
+
     <div v-if="callModalLead" class="fixed inset-0 z-50 bg-slate-900/40 flex items-center justify-center p-4">
       <div class="bg-white rounded-xl shadow-xl border border-slate-200 w-full max-w-md p-5 space-y-4">
         <div class="flex items-center justify-between">
@@ -677,14 +1795,8 @@
         <div class="space-y-3 text-xs">
           <div>
             <label class="block font-medium text-slate-700 mb-1">Hasil Call</label>
-            <select v-model="callForm.result" class="w-full px-3 py-2 border border-slate-300 rounded-lg">
-              <option value="Follow Up">Follow Up</option>
-              <option value="Tanya Harga">Tanya Harga</option>
-              <option value="Visit">Visit</option>
-              <option value="Waiting">Waiting</option>
-              <option value="No Order">No Order</option>
-              <option value="Invalid">Invalid</option>
-              <option value="Order">Order</option>
+            <select v-model="callForm.result" @change="onCallResultChange" class="w-full px-3 py-2 border border-slate-300 rounded-lg">
+              <option v-for="opt in STATUS_OPTIONS" :key="opt" :value="opt">{{ opt }}</option>
             </select>
           </div>
           <div>
@@ -731,9 +1843,31 @@
             <label class="block font-medium text-slate-700 mb-1">Omset (Rp)</label>
             <input v-model.number="orderForm.amount" type="number" min="1" placeholder="Contoh: 25000000" class="w-full px-3 py-2 border border-slate-300 rounded-lg" />
           </div>
-          <div>
+          <div class="relative">
             <label class="block font-medium text-slate-700 mb-1">Kebutuhan / Produk</label>
-            <input v-model="orderForm.need" type="text" placeholder="Contoh: Rangka Atap + Genteng Metal" class="w-full px-3 py-2 border border-slate-300 rounded-lg" />
+            <input
+              v-model="orderForm.need"
+              type="text"
+              @focus="showProductDropdown = true"
+              @input="showProductDropdown = true"
+              @blur="closeProductDropdownDelayed"
+              placeholder="Ketik untuk mencari produk Kencana..."
+              class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500"
+            />
+            <div
+              v-if="showProductDropdown && filteredKencanaProducts.length"
+              class="absolute z-50 left-0 right-0 mt-1 bg-white border border-slate-200 rounded-lg shadow-lg max-h-44 overflow-y-auto py-1"
+            >
+              <button
+                v-for="prod in filteredKencanaProducts"
+                :key="prod"
+                type="button"
+                @mousedown.prevent="selectKencanaProduct(prod)"
+                class="w-full text-left px-3 py-1.5 text-xs text-slate-700 hover:bg-blue-50 hover:text-blue-700 transition-colors"
+              >
+                {{ prod }}
+              </button>
+            </div>
           </div>
         </div>
         <div class="flex justify-end gap-2">
@@ -764,6 +1898,32 @@
 
         <div v-if="detailLoading" class="text-center py-6 text-xs text-slate-400">Memuat riwayat...</div>
         <div v-else-if="detailData" class="space-y-4 text-xs">
+          <div v-if="detailData.isPenawaran || detailModalLead.isPenawaran" class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-2.5">
+            <h4 class="font-bold text-slate-700">Detail Form Penawaran</h4>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <div>
+                <span class="text-[11px] text-slate-400 block">Nama</span>
+                <span class="font-semibold text-slate-800">{{ detailData.lead?.name || detailModalLead.name || '-' }}</span>
+              </div>
+              <div>
+                <span class="text-[11px] text-slate-400 block">Nomor Telepon</span>
+                <span class="font-semibold text-slate-800">{{ detailData.lead?.phone || detailModalLead.phoneNormalized || '-' }}</span>
+              </div>
+              <div>
+                <span class="text-[11px] text-slate-400 block">E-mail</span>
+                <span class="font-semibold text-slate-800">{{ detailData.lead?.email || '-' }}</span>
+              </div>
+              <div>
+                <span class="text-[11px] text-slate-400 block">Kota</span>
+                <span class="font-semibold text-slate-800">{{ detailData.lead?.city || detailModalLead.location || '-' }}</span>
+              </div>
+              <div class="sm:col-span-2">
+                <span class="text-[11px] text-slate-400 block">Produk yang dibutuhkan</span>
+                <span class="font-semibold text-slate-800">{{ detailData.lead?.product || detailModalLead.need || '-' }}</span>
+              </div>
+            </div>
+          </div>
+
           <div>
             <h4 class="font-bold text-slate-700 mb-2">Riwayat Order ({{ detailData.orders.length }})</h4>
             <div v-if="!detailData.orders.length" class="text-slate-400">Belum ada order.</div>
@@ -799,32 +1959,49 @@
 
 <script setup lang="ts">
 import { computed, onMounted, ref, watch } from 'vue'
+import { useAuthStore } from '@/stores/authStore'
 import { useRoute } from 'vue-router'
+import { INDONESIA_CITIES } from '@/data/indonesiaCities'
+import ExcelJS from 'exceljs'
 import {
   Award,
   Calendar,
   Download,
+  Eye,
   Loader2,
+  MapPin,
   Megaphone,
+  Phone,
   PhoneCall,
   RefreshCw,
+  ShoppingCart,
+  Trash2,
   Upload,
   Users,
   Settings,
+  TrendingUp,
 } from 'lucide-vue-next'
 import { crmExportUrl, crmFetch, crmTemplateUrl } from '@/services/crmApi'
+import RegionSheet from './RegionSheet.vue'
+import * as XLSX from 'xlsx'
 
 const route = useRoute()
 const TABS = [
   { path: '/', label: 'Antrean Harian', icon: PhoneCall },
   { path: '/leads', label: 'Daftar Lead', icon: Users },
+  { path: '/regions', label: 'Lembar Region', icon: MapPin },
   { path: '/dashboards/digital', label: 'Digital Marketing', icon: Megaphone },
   { path: '/dashboards/event', label: 'Event', icon: Calendar },
   { path: '/kpi', label: 'KPI & Insentif', icon: Award },
   { path: '/import', label: 'Import Excel', icon: Upload },
   { path: '/settings', label: 'Pengaturan', icon: Settings },
 ]
-const activeTab = ref((route.meta?.crmPath as string) || '/')
+const activeTab = ref(
+  (route.meta?.crmPath as string) || sessionStorage.getItem('crm_active_tab') || '/'
+)
+watch(activeTab, (val) => {
+  if (val) sessionStorage.setItem('crm_active_tab', val)
+})
 watch(
   () => route.meta?.crmPath,
   (val) => {
@@ -868,9 +2045,36 @@ const pageSubtitle = computed(() => {
   }
 })
 
-const exportUrl = crmExportUrl()
-const templateDmUrl = crmTemplateUrl('DM')
-const templateEventUrl = crmTemplateUrl('EVENT')
+const exportUrl = computed(() => {
+  const base = crmExportUrl()
+  if (crmPath.value !== '/leads') return base
+  const params = new URLSearchParams()
+  if (leadLocationFilter.value !== 'ALL') params.set('lokasi', leadLocationFilter.value)
+  if (leadSourceFilter.value !== 'ALL') params.set('source', leadSourceFilter.value)
+  if (leadPicFilter.value !== 'ALL') params.set('pic', leadPicFilter.value)
+  if (leadStatusFilter.value !== 'ALL') params.set('status', leadStatusFilter.value)
+  if (leadSearch.value.trim()) params.set('search', leadSearch.value.trim())
+  const qs = params.toString()
+  return qs ? `${base}?${qs}` : base
+})
+function downloadTemplate(type: 'DM' | 'EVENT') {
+  const headers =
+    type === 'DM'
+      ? ['Tanggal', 'Nama', 'No. HP', 'Lokasi', 'Sumber / Campaign', 'Kebutuhan']
+      : ['Tanggal', 'Nama', 'No. HP', 'Lokasi', 'Nama Event', 'Kebutuhan']
+  const sample =
+    type === 'DM'
+      ? ['2026-12-16', 'Contoh Customer', '081234567890', 'Surabaya', 'Instagram Ads', 'Rangka Atap']
+      : ['2026-12-16', 'Contoh Customer', '081234567890', 'Sidoarjo', 'Pameran Kencana', 'Genteng Metal']
+  const csv = [headers.join(','), sample.join(',')].join('\n')
+  const blob = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8;' })
+  const url = URL.createObjectURL(blob)
+  const a = document.createElement('a')
+  a.href = url
+  a.download = type === 'DM' ? 'Template_Import_DM.csv' : 'Template_Import_Event.csv'
+  a.click()
+  URL.revokeObjectURL(url)
+}
 
 const loading = ref(true)
 const errorMsg = ref('')
@@ -884,9 +2088,288 @@ const kpiData = ref<any>(null)
 const leadSearch = ref('')
 const leadStatusFilter = ref('ALL')
 const updatingLeadId = ref<number | null>(null)
-const STATUS_OPTIONS = ['Follow Up', 'Order', 'No Order', 'Visit', 'Waiting', 'Tanya Harga', 'Invalid', 'Selesai']
+// Disamakan dengan dropdown Status di sheet "DATABASE CALL & ORDER"
+const STATUS_OPTIONS = ['Follow Up', 'Tanya Harga', 'Order', 'Invalid']
+// Status lama (sebelum disamakan dengan sheet) dipetakan ke opsi terdekat
+const LEGACY_STATUS_MAP: Record<string, string> = {
+  'no order': 'Follow Up',
+  waiting: 'Follow Up',
+  visit: 'Follow Up',
+  baru: 'Follow Up',
+  baddebt: 'Invalid',
+  selesai: 'Order',
+}
+
+function normalizeStatusForSelect(l: any): string {
+  if (l?.isFinished) return 'Order'
+  const raw = String(l?.status || '').trim()
+  if (!raw) return 'Follow Up'
+  const match = STATUS_OPTIONS.find((opt) => opt.toLowerCase() === raw.toLowerCase())
+  return match || LEGACY_STATUS_MAP[raw.toLowerCase()] || raw
+}
 
 const callModalLead = ref<any>(null)
+const KENCANA_PRODUCTS = [
+  'Rangka Atap Baja Ringan (Truss)',
+  'Canal C / C-Channel',
+  'Reng Baja Ringan',
+  'Genteng Metal',
+  'Genteng Metal Pasir (Stone Coated)',
+  'Atap Spandek / Galvalum',
+  'Atap Spandek Pasir',
+  'Bondek / Decking',
+  'Wiremesh',
+  'Hollow Plafon',
+  'Furing Plafon',
+  'Plafon PVC / Para-Para',
+  'Pagar BRC',
+  'Insulasi / Aluminium Foil',
+  'Nok / Bubungan',
+  'Talang Jurai',
+  'Sekrup & Aksesoris Baja Ringan',
+]
+const productOptions = ref<string[]>([...KENCANA_PRODUCTS])
+const showProductDropdown = ref(false)
+const filteredKencanaProducts = computed(() => {
+  const q = (orderForm.value.need || '').toLowerCase().trim()
+  if (!q) return productOptions.value
+  return productOptions.value.filter((p) => p.toLowerCase().includes(q))
+})
+async function loadAdminProducts() {
+  try {
+    const res = await fetch('/api/public/products?per_page=200')
+    if (!res.ok) return
+    const json = await res.json()
+    const items = Array.isArray(json?.data) ? json.data : Array.isArray(json) ? json : []
+    const names = items
+      .map((p: any) => String(p?.name || p?.title || '').trim())
+      .filter((n: string) => n.length > 0)
+    if (names.length) {
+      productOptions.value = Array.from(new Set([...names, ...KENCANA_PRODUCTS]))
+    }
+  } catch {
+    // keep fallback list
+  }
+}
+function selectKencanaProduct(prod: string) {
+  orderForm.value.need = prod
+  showProductDropdown.value = false
+}
+function closeProductDropdownDelayed() {
+  window.setTimeout(() => {
+    showProductDropdown.value = false
+  }, 150)
+}
+
+const showAddCityDropdown = ref(false)
+const showEditCityDropdown = ref(false)
+function filterCities(query: string): string[] {
+  const q = (query || '').toLowerCase().trim()
+  if (!q) return INDONESIA_CITIES.slice(0, 50)
+  return INDONESIA_CITIES.filter((c) => c.toLowerCase().includes(q)).slice(0, 50)
+}
+function closeCityDropdownDelayed(target: 'add' | 'edit') {
+  window.setTimeout(() => {
+    if (target === 'add') showAddCityDropdown.value = false
+    else showEditCityDropdown.value = false
+  }, 150)
+}
+
+// Disamakan dengan dropdown Sumber di sheet "DATABASE CALL & ORDER"
+const SOURCE_OPTIONS = [
+  'Instagram Ads',
+  'Organic Social Media',
+  'Event Offline',
+  'Customer Walk In',
+  'Launcher',
+  'Customer Umum',
+  'Tiktok DM',
+  'Tiktok Live',
+  'Facebook',
+  'Kalkulator Website',
+  'Chatbot',
+  'Google Ads',
+]
+const addLeadSourceOptions = computed(() => {
+  // Saat edit, pertahankan source lama lead (mis. "Penawaran") agar pilihannya tidak hilang
+  const current = editLeadTarget.value?.source?.name
+  return current && !SOURCE_OPTIONS.includes(current) ? [...SOURCE_OPTIONS, current] : SOURCE_OPTIONS
+})
+
+const authStore = useAuthStore()
+const myDueFollowUps = computed(() => {
+  const due = [...(queueData.value?.terlambat || []), ...(queueData.value?.hariIni || [])]
+  const myId = authStore.user?.id
+  const myName = (authStore.user?.name || '').toLowerCase().trim()
+  return due.filter((l: any) => {
+    if (myId && l.pic?.id === myId) return true
+    if (myName && (l.pic?.name || '').toLowerCase().trim() === myName) return true
+    return false
+  })
+})
+
+function formatShortDate(val: string) {
+  if (!val) return ''
+  const d = new Date(val)
+  if (isNaN(d.getTime())) return String(val).slice(0, 10)
+  return d.toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric' })
+}
+
+const editLeadTarget = ref<any>(null)
+const editLeadForm = ref({ name: '', phone: '', location: '', sourceName: 'Customer Umum' })
+function openEditLeadModal(l: any) {
+  modalError.value = ''
+  editLeadTarget.value = l
+  editLeadForm.value = {
+    name: l.name || '',
+    phone: l.phoneNormalized || l.phone_raw || '',
+    location: l.location || '',
+    sourceName: l.source?.name || 'Customer Umum',
+  }
+}
+async function submitEditLead() {
+  if (!editLeadTarget.value) return
+  if (!editLeadForm.value.name.trim() || !editLeadForm.value.phone.trim()) {
+    modalError.value = 'Nama dan No. HP wajib diisi.'
+    return
+  }
+  addingLead.value = true
+  modalError.value = ''
+  const r = await crmFetch(`/leads/${editLeadTarget.value.id}`, {
+    method: 'PUT',
+    body: JSON.stringify(editLeadForm.value),
+  })
+  addingLead.value = false
+  if (r.ok) {
+    editLeadTarget.value = null
+    await loadData()
+  } else {
+    modalError.value = (r.data as any)?.error || (r.data as any)?.message || 'Gagal mengubah lead'
+  }
+}
+const confirmModal = ref<{
+  open: boolean
+  title: string
+  message: string
+  confirmText: string
+  variant: 'warning' | 'danger'
+  loading: boolean
+  onConfirm: (() => Promise<void>) | null
+}>({
+  open: false,
+  title: '',
+  message: '',
+  confirmText: 'Ya, Lanjutkan',
+  variant: 'warning',
+  loading: false,
+  onConfirm: null,
+})
+
+function openConfirmModal(opts: {
+  title: string
+  message: string
+  confirmText?: string
+  variant?: 'warning' | 'danger'
+  onConfirm: () => Promise<void>
+}) {
+  confirmModal.value = {
+    open: true,
+    title: opts.title,
+    message: opts.message,
+    confirmText: opts.confirmText || 'Ya, Lanjutkan',
+    variant: opts.variant || 'warning',
+    loading: false,
+    onConfirm: opts.onConfirm,
+  }
+}
+
+function closeConfirmModal() {
+  if (confirmModal.value.loading) return
+  confirmModal.value.open = false
+  confirmModal.value.onConfirm = null
+}
+
+async function executeConfirmModal() {
+  if (!confirmModal.value.onConfirm || confirmModal.value.loading) return
+  confirmModal.value.loading = true
+  try {
+    await confirmModal.value.onConfirm()
+    confirmModal.value.open = false
+    confirmModal.value.onConfirm = null
+  } finally {
+    confirmModal.value.loading = false
+  }
+}
+
+function deleteLeadItem(l: any) {
+  openConfirmModal({
+    title: 'Hapus Lead',
+    message: `Apakah Anda yakin ingin menghapus lead "${l.name}"?`,
+    confirmText: 'Hapus',
+    variant: 'danger',
+    onConfirm: async () => {
+      const r = await crmFetch(`/leads/${l.id}`, { method: 'DELETE' })
+      if (r.ok) {
+        await loadData()
+      } else {
+        errorMsg.value = (r.data as any)?.error || 'Gagal menghapus lead'
+      }
+    },
+  })
+}
+
+const showAddLeadModal = ref(false)
+const customSourceName = ref('')
+const addingLead = ref(false)
+const addLeadForm = ref({
+  name: '',
+  phone: '',
+  location: '',
+  sourceName: 'Customer Umum',
+  status: 'Follow Up',
+  claimSelf: true,
+})
+function openAddLeadModal() {
+  modalError.value = ''
+  customSourceName.value = ''
+  addLeadForm.value = {
+    name: '',
+    phone: '',
+    location: '',
+    sourceName: 'Customer Umum',
+    status: 'Follow Up',
+    claimSelf: true,
+  }
+  showAddLeadModal.value = true
+}
+async function submitNewLead() {
+  if (!addLeadForm.value.name.trim() || !addLeadForm.value.phone.trim()) {
+    modalError.value = 'Nama dan No. HP wajib diisi.'
+    return
+  }
+  const finalSource =
+    addLeadForm.value.sourceName === '__CUSTOM__'
+      ? customSourceName.value.trim()
+      : addLeadForm.value.sourceName
+  if (!finalSource) {
+    modalError.value = 'Nama source baru wajib diisi.'
+    return
+  }
+  addingLead.value = true
+  modalError.value = ''
+  const r = await crmFetch('/leads', {
+    method: 'POST',
+    body: JSON.stringify({ ...addLeadForm.value, sourceName: finalSource }),
+  })
+  addingLead.value = false
+  if (r.ok) {
+    showAddLeadModal.value = false
+    await loadData()
+  } else {
+    modalError.value = (r.data as any)?.error || (r.data as any)?.message || 'Gagal menambah lead'
+  }
+}
+
 const callForm = ref({ result: 'Follow Up', note: '' })
 const orderModalLead = ref<any>(null)
 const orderForm = ref({ spNumber: '', amount: 0, need: '' })
@@ -918,15 +2401,199 @@ const maxDmOmset = computed(() => {
   return list.reduce((m: number, s: any) => Math.max(m, Number(s.omset || 0)), 0)
 })
 
+const kpiSourceMode = ref<'imported' | 'live'>('imported')
+const kpiMonthFilter = ref<number | 'ALL'>('ALL')
+const kpiImporting = ref(false)
+const kpiFileInput = ref<HTMLInputElement | null>(null)
+
+const kpiImportedMonths = computed(() => {
+  const list = kpiData.value?.importedRows || []
+  const map = new Map<number, string>()
+  for (const r of list) {
+    if (!map.has(r.month)) map.set(r.month, r.monthLabel)
+  }
+  return Array.from(map.entries())
+    .sort((a, b) => a[0] - b[0])
+    .map(([month, monthLabel]) => ({ month, monthLabel }))
+})
+
+const activeKpiRows = computed(() => {
+  const imported = kpiData.value?.importedRows || []
+  if (kpiSourceMode.value === 'imported' && imported.length) {
+    if (kpiMonthFilter.value !== 'ALL') {
+      return imported.filter((r: any) => Number(r.month) === Number(kpiMonthFilter.value))
+    }
+    const byPic = new Map<string, any>()
+    for (const r of imported) {
+      const key = r.picName
+      if (!byPic.has(key)) {
+        byPic.set(key, {
+          picId: key,
+          picName: key,
+          salesRealization: 0,
+          salesTarget: 150000000,
+          arSalesSum: 0,
+          callRealization: 0,
+          callTarget: 2500,
+          arCallSum: 0,
+          poinSum: 0,
+          incentiveAmount: 0,
+          count: 0,
+        })
+      }
+      const acc = byPic.get(key)
+      acc.salesRealization += Number(r.salesRealization || 0)
+      acc.arSalesSum += Number(r.arSales || 0)
+      acc.callRealization += Number(r.callRealization || 0)
+      acc.arCallSum += Number(r.arCall || 0)
+      acc.poinSum += Number(r.poin || 0)
+      acc.incentiveAmount += Number(r.incentiveAmount || 0)
+      acc.count += 1
+    }
+    return Array.from(byPic.values()).map((acc) => ({
+      picId: acc.picId,
+      picName: acc.picName,
+      salesRealization: acc.salesRealization,
+      salesTarget: acc.salesTarget * acc.count,
+      arSales: acc.count ? Number((acc.arSalesSum / acc.count).toFixed(1)) : 0,
+      callRealization: acc.callRealization,
+      callTarget: acc.callTarget * acc.count,
+      arCall: acc.count ? Number((acc.arCallSum / acc.count).toFixed(1)) : 0,
+      poin: acc.count ? Number((acc.poinSum / acc.count).toFixed(1)) : 0,
+      incentiveAmount: acc.incentiveAmount,
+    }))
+  }
+  return kpiData.value?.rows || []
+})
+
+function exportKpiExcel() {
+  const rows = activeKpiRows.value
+  if (!rows.length) return
+  const periodLabel =
+    kpiSourceMode.value === 'imported'
+      ? kpiMonthFilter.value === 'ALL'
+        ? 'Semua_Bulan_2026'
+        : (kpiImportedMonths.value.find((m) => m.month === Number(kpiMonthFilter.value))?.monthLabel || 'Bulan').replace(/\s+/g, '_')
+      : 'Live_CRM'
+
+  const sheetData = rows.map((r: any) => ({
+    'Nama PIC': r.picName,
+    'Target Sales (Rp)': Number(r.salesTarget || 0),
+    'Realisasi Sales (Rp)': Number(r.salesRealization || 0),
+    'AR Sales (%)': Number(r.arSales || 0),
+    'Target Call': Number(r.callTarget || 0),
+    'Realisasi Call': Number(r.callRealization || 0),
+    'AR Call (%)': Number(r.arCall || 0),
+    'Poin': Number(r.poin || 0),
+    'Insentif (Rp)': Number(r.incentiveAmount || 0),
+  }))
+
+  const ws = XLSX.utils.json_to_sheet(sheetData)
+  const wb = XLSX.utils.book_new()
+  XLSX.utils.book_append_sheet(wb, ws, 'KPI Telemarketing')
+  XLSX.writeFile(wb, `KPI_Telemarketing_${periodLabel}.xlsx`)
+}
+
+async function handleKpiExcelUpload(e: Event) {
+  const input = e.target as HTMLInputElement
+  const file = input.files?.[0]
+  if (!file) return
+  kpiImporting.value = true
+  try {
+    const buf = await file.arrayBuffer()
+    const wb = XLSX.read(buf, { type: 'array' })
+    const sheetName = wb.SheetNames.find(
+      (n) => n.trim().toUpperCase() === 'LAPORAN CAPAIAN TELEMARKETING'
+    )
+    if (!sheetName) {
+      errorMsg.value = 'Sheet "LAPORAN CAPAIAN TELEMARKETING" tidak ditemukan di file Excel.'
+      return
+    }
+    const ws = wb.Sheets[sheetName]
+    const aoa: any[][] = XLSX.utils.sheet_to_json(ws, { header: 1, defval: 0 })
+    const monthNames = [
+      'January', 'February', 'March', 'April', 'May', 'June',
+      'July', 'August', 'September', 'October', 'November', 'December',
+    ]
+    const blockRows = [3, 9, 15, 21]
+    const blockCols = [1, 6, 11]
+    const parsedRows: any[] = []
+
+    blockRows.forEach((rIdx, br) => {
+      blockCols.forEach((cIdx, bc) => {
+        const monthNum = br * 3 + bc + 1
+        const rawMonth = String(aoa[rIdx]?.[cIdx] || '').trim()
+        const monthLabel = rawMonth || `${monthNames[monthNum - 1]} 2026`
+        for (let p = 0; p < 3; p++) {
+          const row = aoa[rIdx + 2 + p] || []
+          const picName = String(row[0] || '').trim()
+          if (!picName) continue
+          const salesRealization = Number(row[cIdx] || 0) || 0
+          let arSales = Number(row[cIdx + 1] || 0) || 0
+          if (arSales > 0 && arSales <= 2) arSales = Number((arSales * 100).toFixed(2))
+          const callRealization = Math.round(Number(row[cIdx + 2] || 0) || 0)
+          let arCall = Number(row[cIdx + 3] || 0) || 0
+          if (arCall > 0 && arCall <= 2) arCall = Number((arCall * 100).toFixed(2))
+          const poin = Number(row[cIdx + 4] || 0) || 0
+          parsedRows.push({
+            month: monthNum,
+            monthLabel,
+            picName,
+            salesRealization,
+            arSales,
+            callRealization,
+            arCall,
+            poin,
+          })
+        }
+      })
+    })
+
+    if (!parsedRows.length) {
+      errorMsg.value = 'Tidak ada data KPI yang dapat dibaca dari sheet tersebut.'
+      return
+    }
+
+    const res = await crmFetch('/kpi/import', {
+      method: 'POST',
+      body: JSON.stringify({ year: 2026, rows: parsedRows }),
+    })
+    if (!res.ok) {
+      errorMsg.value = 'Gagal menyimpan data KPI ke server.'
+      return
+    }
+    errorMsg.value = ''
+    kpiSourceMode.value = 'imported'
+    const kpiRes = await crmFetch('/kpi')
+    if (kpiRes.ok) kpiData.value = kpiRes.data
+  } catch (err) {
+    console.error(err)
+    errorMsg.value = 'Gagal membaca file Excel KPI.'
+  } finally {
+    kpiImporting.value = false
+    input.value = ''
+  }
+}
+
 const avgKpiPoin = computed(() => {
-  const rows = kpiData.value?.rows || []
+  const rows = activeKpiRows.value
   if (!rows.length) return 0
   const total = rows.reduce((s: number, r: any) => s + Number(r.poin || 0), 0)
   return (total / rows.length).toFixed(1)
 })
 
+const leadLocationFilter = ref('ALL')
 const leadSourceFilter = ref('ALL')
 const leadPicFilter = ref('ALL')
+
+const leadLocations = computed(() => {
+  const set = new Set<string>()
+  for (const l of leadsData.value?.leads || []) {
+    const loc = (l.location || '').trim()
+    if (loc && loc !== '-') set.add(loc)
+  }
+  return Array.from(set).sort((a, b) => a.localeCompare(b))
+})
 
 const leadSources = computed(() => {
   const set = new Set<string>()
@@ -952,6 +2619,9 @@ const filteredLeads = computed(() => {
     if (leadStatusFilter.value !== 'ALL' && statusText !== leadStatusFilter.value) {
       return false
     }
+    if (leadLocationFilter.value !== 'ALL' && (l.location || '').trim() !== leadLocationFilter.value) {
+      return false
+    }
     if (leadSourceFilter.value !== 'ALL' && (l.source?.name || '-') !== leadSourceFilter.value) {
       return false
     }
@@ -971,15 +2641,21 @@ const filteredLeads = computed(() => {
 
 function statusBadge(status: string, isFinished?: boolean) {
   if (isFinished) return 'bg-green-100 text-green-700'
-  switch (status) {
-    case 'Order':
+  switch ((status || '').toUpperCase()) {
+    case 'ORDER':
       return 'bg-green-100 text-green-700'
-    case 'Follow Up':
+    case 'NO ORDER':
+      return 'bg-slate-100 text-slate-700'
+    case 'FOLLOW UP':
+    case 'WAITING':
       return 'bg-amber-100 text-amber-700'
-    case 'Visit':
-    case 'Waiting':
+    case 'TANYA HARGA':
+      return 'bg-purple-100 text-purple-700'
+    case 'VISIT':
+    case 'VALID':
       return 'bg-blue-100 text-blue-700'
-    case 'Invalid':
+    case 'INVALID':
+    case 'BADDEBT':
       return 'bg-red-100 text-red-700'
     default:
       return 'bg-slate-100 text-slate-700'
@@ -1024,6 +2700,13 @@ async function submitCall() {
   }
 }
 
+function onCallResultChange() {
+  if (callForm.value.result?.toUpperCase() === 'ORDER' && callModalLead.value) {
+    const lead = callModalLead.value
+    callModalLead.value = null
+    openOrderModal(lead)
+  }
+}
 function openOrderModal(lead: any) {
   orderModalLead.value = lead
   modalError.value = ''
@@ -1059,7 +2742,9 @@ async function openDetailModal(lead: any) {
 }
 
 async function loadData() {
-  loading.value = true
+  if (!hasCurrentData.value) {
+    loading.value = true
+  }
   errorMsg.value = ''
 
   const path = crmPath.value
@@ -1178,6 +2863,57 @@ const filteredQueueItems = computed(() => {
   })
 })
 
+const PIC_BADGE_COLORS = [
+  'bg-blue-100 text-blue-800 border-blue-200',
+  'bg-pink-100 text-pink-800 border-pink-200',
+  'bg-purple-100 text-purple-800 border-purple-200',
+  'bg-emerald-100 text-emerald-800 border-emerald-200',
+  'bg-cyan-100 text-cyan-800 border-cyan-200',
+  'bg-amber-100 text-amber-800 border-amber-200',
+  'bg-teal-100 text-teal-800 border-teal-200',
+  'bg-orange-100 text-orange-800 border-orange-200',
+]
+
+function picBadgeClass(name?: string | null) {
+  if (!name) return PIC_BADGE_COLORS[0]
+  const lower = name.toLowerCase()
+  if (lower.includes('adel')) return PIC_BADGE_COLORS[0]
+  if (lower.includes('wawa')) return PIC_BADGE_COLORS[1]
+  if (lower.includes('acha')) return PIC_BADGE_COLORS[2]
+  let hash = 0
+  for (let i = 0; i < name.length; i++) {
+    hash = (hash * 31 + name.charCodeAt(i)) >>> 0
+  }
+  return PIC_BADGE_COLORS[hash % PIC_BADGE_COLORS.length]
+}
+
+async function claimLead(lead: any) {
+  updatingLeadId.value = lead.id
+  errorMsg.value = ''
+  const r = await crmFetch(`/leads/${lead.id}/claim`, {
+    method: 'POST',
+  })
+  updatingLeadId.value = null
+  if (r.ok) {
+    lead.pic = (r.data as any)?.pic || null
+  } else {
+    errorMsg.value = (r.data as any)?.error || 'Gagal mengambil lead'
+    await loadData()
+  }
+}
+
+function unclaimLead(lead: any) {
+  openConfirmModal({
+    title: 'Batalkan Ambil Lead',
+    message: `Apakah Anda yakin tidak jadi mengambil lead "${lead.name}"?`,
+    confirmText: 'Ya, Batalkan',
+    variant: 'warning',
+    onConfirm: async () => {
+      await updateLeadPic(lead, '')
+    },
+  })
+}
+
 async function updateLeadPic(lead: any, picIdStr: string) {
   updatingLeadId.value = lead.id
   errorMsg.value = ''
@@ -1194,6 +2930,228 @@ async function updateLeadPic(lead: any, picIdStr: string) {
   }
 }
 
-onMounted(loadData)
+const importFileName = ref('')
+const importSheetNames = ref<string[]>([])
+const importSelectedSheet = ref('')
+const importWorkbook = ref<XLSX.WorkBook | null>(null)
+const importLoading = ref(false)
+const importCommitting = ref(false)
+const importError = ref('')
+const importSuccess = ref('')
+const importPreviewData = ref<{
+  summary: { total: number; valid: number; duplicates: number; invalid: number }
+  valid: Array<{ row: number; name: string; phone: string; location: string; need: string }>
+  duplicates: Array<{ row: number; name: string; phone: string; reason: string }>
+  invalid: Array<{ row: number; name: string; phone: string; reason: string }>
+} | null>(null)
+
+function pickField(row: Record<string, any>, candidates: string[]): string {
+  for (const key of Object.keys(row)) {
+    const norm = key.trim().toLowerCase().replace(/[\s._-]+/g, '')
+    if (candidates.includes(norm)) {
+      const val = row[key]
+      if (val !== undefined && val !== null && String(val).trim() !== '') {
+        return String(val).trim()
+      }
+    }
+  }
+  return ''
+}
+
+async function parseSelectedImportSheet() {
+  if (!importWorkbook.value || !importSelectedSheet.value) return
+  importLoading.value = true
+  importError.value = ''
+  importSuccess.value = ''
+  importPreviewData.value = null
+
+  try {
+    const sheet = importWorkbook.value.Sheets[importSelectedSheet.value]
+    const matrix = XLSX.utils.sheet_to_json<any[]>(sheet, { header: 1, defval: '' })
+    let headerRowIdx = 0
+    for (let i = 0; i < Math.min(matrix.length, 10); i++) {
+      const cells = (matrix[i] || []).map((c: any) =>
+        String(c ?? '').trim().toLowerCase().replace(/[\s._-]+/g, '')
+      )
+      if (
+        cells.some((c) => ['namacustomer', 'nama', 'name'].includes(c)) &&
+        cells.some((c) => ['contact', 'kontak', 'nohp', 'phone', 'telepon', 'nomortelepon', 'hp', 'wa'].includes(c))
+      ) {
+        headerRowIdx = i
+        break
+      }
+    }
+    const rawRows = XLSX.utils.sheet_to_json<Record<string, any>>(sheet, {
+      defval: '',
+      range: headerRowIdx,
+    })
+    const mappedRows = rawRows
+      .map((r) => ({
+        name: pickField(r, ['nama', 'name', 'namacustomer', 'customer', 'prospek', 'namalengkap']),
+        phone: pickField(r, ['contact', 'kontak', 'nohp', 'phone', 'telepon', 'nomortelepon', 'hp', 'wa', 'whatsapp', 'nowa', 'telp']),
+        location: pickField(r, ['lokasi', 'kota', 'location', 'city', 'kabupaten', 'daerah', 'alamat']),
+        need: pickField(r, ['kebutuhan', 'need', 'produk', 'keterangan', 'catatan', 'notes']),
+        customer_type: pickField(r, ['customertype', 'tipepelanggan', 'jeniscustomer', 'kategori']),
+        prospek_type: pickField(r, ['prospektype', 'tipeprospek', 'source', 'sumber', 'channel', 'media']),
+        tanggal: pickField(r, ['tanggal', 'date', 'tgl', 'entrydate', 'tanggalmasuk']),
+        bulan: pickField(r, ['bulan', 'month']),
+        sales: pickField(r, ['sales', 'pic', 'telemarketing', 'agent', 'cs']),
+        status: pickField(r, ['status', 'statuslead', 'stage']),
+        jenis_event: pickField(r, ['jenisevent', 'event', 'namaevent', 'acara']),
+        next_follow_up_at: pickField(r, ['jadwalfollowupberikutnya', 'jadwalfollowup', 'nextfollowup', 'followupberikutnya']),
+        omset: pickField(r, ['omset', 'nominal', 'nilai', 'revenue', 'amount']),
+      }))
+      .filter((r) => r.name !== '' || r.phone !== '')
+
+    if (mappedRows.length === 0) {
+      importError.value = 'Tidak ada data yang terbaca pada sheet ini. Pastikan terdapat kolom Nama dan No HP / Telepon.'
+      return
+    }
+
+    const res = await crmFetch('/import/preview', {
+      method: 'POST',
+      body: JSON.stringify({ rows: mappedRows }),
+    })
+    if (!res.ok) {
+      importError.value = (res.data as any)?.error || 'Gagal memproses pratinjau import'
+      return
+    }
+    importPreviewData.value = res.data as any
+  } catch (err: any) {
+    importError.value = err?.message || 'Gagal membaca file Excel'
+  } finally {
+    importLoading.value = false
+  }
+}
+
+async function handleImportFile(e: Event) {
+  const input = e.target as HTMLInputElement
+  const file = input.files?.[0]
+  if (!file) return
+
+  importFileName.value = file.name
+  importError.value = ''
+  importSuccess.value = ''
+  importPreviewData.value = null
+
+  try {
+    const buf = await file.arrayBuffer()
+    const wb = XLSX.read(buf, { type: 'array' })
+    importWorkbook.value = wb
+    importSheetNames.value = wb.SheetNames
+    importSelectedSheet.value = wb.SheetNames[0] || ''
+    await parseSelectedImportSheet()
+  } catch (err: any) {
+    importError.value = err?.message || 'File tidak dapat dibaca sebagai Excel/CSV'
+  } finally {
+    input.value = ''
+  }
+}
+
+async function commitImport() {
+  if (!importPreviewData.value || importPreviewData.value.valid.length === 0) return
+  importCommitting.value = true
+  importError.value = ''
+  importSuccess.value = ''
+  try {
+    const res = await crmFetch('/import/commit', {
+      method: 'POST',
+      body: JSON.stringify({ rows: importPreviewData.value.valid }),
+    })
+    if (!res.ok) {
+      importError.value = (res.data as any)?.error || 'Gagal menyimpan data import'
+      return
+    }
+    const inserted = (res.data as any)?.inserted ?? importPreviewData.value.valid.length
+    importSuccess.value = `Berhasil mengimpor ${inserted} lead ke database.`
+    importPreviewData.value = null
+    await loadData()
+  } catch (err: any) {
+    importError.value = err?.message || 'Gagal menyimpan data import'
+  } finally {
+    importCommitting.value = false
+  }
+}
+
+async function exportCurrentPageExcel() {
+  const wb = new ExcelJS.Workbook()
+  const dateStr = new Date().toISOString().slice(0, 10)
+  let sheetName = 'Data CRM'
+  let fileName = `CRM_${dateStr}.xlsx`
+  let headers: string[] = []
+  let rows: any[][] = []
+
+  if (crmPath.value === '/queue') {
+    sheetName = 'Antrean Harian'
+    fileName = `ANTREAN_HARIAN_${dateStr}.xlsx`
+    headers = ['Kode', 'Nama', 'No. HP', 'Source', 'PIC', 'Status', 'Order', 'Jadwal Follow Up']
+    rows = filteredQueueItems.value.map((l: any) => [
+      l.leadCode || '',
+      l.name || '',
+      l.phoneRaw || '',
+      l.sourceName || '',
+      l.pic?.name || '-',
+      l.status || '',
+      `${l.orderCount || 0}x`,
+      l.nextFollowUpAt || '',
+    ])
+  } else if (crmPath.value === '/leads') {
+    sheetName = 'Daftar Lead'
+    fileName = `DAFTAR_LEAD_${dateStr}.xlsx`
+    headers = ['Kode', 'Tanggal', 'Nama', 'No. HP', 'Lokasi', 'Source', 'PIC', 'Status', 'Order']
+    rows = filteredLeads.value.map((l: any) => [
+      l.leadCode || '',
+      l.createdAt ? String(l.createdAt).slice(0, 10) : '',
+      l.name || '',
+      l.phoneRaw || '',
+      l.location || '',
+      l.sourceName || '',
+      l.pic?.name || '-',
+      l.status || '',
+      `${l.orderCount || 0}x`,
+    ])
+  } else {
+    sheetName = 'Ringkasan CRM'
+    fileName = `RINGKASAN_CRM_${dateStr}.xlsx`
+    headers = ['Kode', 'Nama', 'No. HP', 'Source', 'PIC', 'Status', 'Order']
+    rows = filteredLeads.value.map((l: any) => [
+      l.leadCode || '',
+      l.name || '',
+      l.phoneRaw || '',
+      l.sourceName || '',
+      l.pic?.name || '-',
+      l.status || '',
+      `${l.orderCount || 0}x`,
+    ])
+  }
+
+  const ws = wb.addWorksheet(sheetName)
+  const headerRow = ws.addRow(headers)
+  headerRow.font = { bold: true, color: { argb: 'FFFFFFFF' } }
+  headerRow.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FF1E3A8A' } }
+  for (const r of rows) ws.addRow(r)
+  ws.columns.forEach((col) => {
+    let maxLen = 12
+    col.eachCell?.({ includeEmpty: true }, (cell) => {
+      const len = String(cell.value ?? '').length
+      if (len + 3 > maxLen) maxLen = Math.min(len + 3, 45)
+    })
+    col.width = maxLen
+  })
+
+  const buf = await wb.xlsx.writeBuffer()
+  const blob = new Blob([buf], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' })
+  const url = URL.createObjectURL(blob)
+  const a = document.createElement('a')
+  a.href = url
+  a.download = fileName
+  a.click()
+  URL.revokeObjectURL(url)
+}
+
+onMounted(() => {
+  loadData()
+  loadAdminProducts()
+})
 watch(crmPath, loadData)
 </script>

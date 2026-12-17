@@ -602,6 +602,7 @@ Route::prefix('v1')->group(function () {
         Route::get('/admin/estimations/{id}', [\App\Http\Controllers\Api\AdminEstimationController::class, 'show']);
         Route::delete('/admin/estimations/{id}', [\App\Http\Controllers\Api\AdminEstimationController::class, 'destroy']);
         Route::patch('/admin/estimations/{id}/contact-status', [\App\Http\Controllers\Api\AdminEstimationController::class, 'updateContactStatus']);
+        Route::post('/admin/estimations/{id}/claim', [\App\Http\Controllers\Api\AdminEstimationController::class, 'claim']);
         Route::post('/admin/estimations/{id}/send-email', [\App\Http\Controllers\Api\AdminEstimationController::class, 'sendQuotationEmail']);
         Route::post('/admin/estimations/bulk-delete', [\App\Http\Controllers\Api\AdminEstimationController::class, 'bulkDelete']);
         Route::post('/admin/estimations/bulk-contact-status', [\App\Http\Controllers\Api\AdminEstimationController::class, 'bulkContactStatus']);
@@ -613,15 +614,31 @@ Route::prefix('v1')->group(function () {
 
         // CRM Telemarketing, Digital Marketing & Event
         Route::get('/admin/crm/telemarketing/queue', [\App\Http\Controllers\CrmController::class, 'queue']);
+        // CRM Lembar Region (customer lama per cabang)
+        Route::get('/admin/crm/regions', [\App\Http\Controllers\CrmRegionController::class, 'regions']);
+        Route::post('/admin/crm/regions/import', [\App\Http\Controllers\CrmRegionController::class, 'importExcel']);
+        Route::get('/admin/crm/regions/{regionId}/customers', [\App\Http\Controllers\CrmRegionController::class, 'customers']);
+        Route::get('/admin/crm/regions/{regionId}/export', [\App\Http\Controllers\CrmRegionController::class, 'export']);
+        Route::post('/admin/crm/regions/{regionId}/pics', [\App\Http\Controllers\CrmRegionController::class, 'addPic']);
+        Route::delete('/admin/crm/regions/{regionId}/pics', [\App\Http\Controllers\CrmRegionController::class, 'removePic']);
+        Route::patch('/admin/crm/region-customers/{id}', [\App\Http\Controllers\CrmRegionController::class, 'updateCustomer']);
+        Route::get('/admin/crm/region-customers/{id}/history', [\App\Http\Controllers\CrmRegionController::class, 'customerHistory']);
+
         Route::get('/admin/crm/leads', [\App\Http\Controllers\CrmController::class, 'leads']);
+        Route::get('/admin/crm/export', [\App\Http\Controllers\CrmController::class, 'exportLeads']);
+        Route::post('/admin/crm/leads', [\App\Http\Controllers\CrmController::class, 'storeLead']);
+        Route::put('/admin/crm/leads/{id}', [\App\Http\Controllers\CrmController::class, 'updateLead']);
+        Route::delete('/admin/crm/leads/{id}', [\App\Http\Controllers\CrmController::class, 'deleteLead']);
         Route::get('/admin/crm/leads/{id}', [\App\Http\Controllers\CrmController::class, 'leadDetail']);
         Route::patch('/admin/crm/leads/{id}/status', [\App\Http\Controllers\CrmController::class, 'updateLeadStatus']);
         Route::patch('/admin/crm/leads/{id}/pic', [\App\Http\Controllers\CrmController::class, 'updateLeadPic']);
+        Route::post('/admin/crm/leads/{id}/claim', [\App\Http\Controllers\CrmController::class, 'claimLead']);
         Route::post('/admin/crm/leads/{id}/call', [\App\Http\Controllers\CrmController::class, 'recordCall']);
         Route::post('/admin/crm/leads/{id}/order', [\App\Http\Controllers\CrmController::class, 'recordOrder']);
         Route::get('/admin/crm/dashboards/digital', [\App\Http\Controllers\CrmController::class, 'digitalDashboard']);
         Route::get('/admin/crm/dashboards/event', [\App\Http\Controllers\CrmController::class, 'eventDashboard']);
         Route::get('/admin/crm/kpi', [\App\Http\Controllers\CrmController::class, 'kpi']);
+        Route::post('/admin/crm/kpi/import', [\App\Http\Controllers\CrmController::class, 'importKpi']);
         Route::get('/admin/crm/settings', [\App\Http\Controllers\CrmController::class, 'getSettings']);
         Route::put('/admin/crm/settings', [\App\Http\Controllers\CrmController::class, 'updateSettings']);
         Route::post('/admin/crm/import/preview', [\App\Http\Controllers\CrmController::class, 'importPreview']);
@@ -877,6 +894,7 @@ Route::prefix('v1')->group(function () {
         Route::post('/', [\App\Http\Controllers\Api\EventController::class, 'store']);
         Route::get('/{id}', [\App\Http\Controllers\Api\EventController::class, 'show'])->whereNumber('id');
         Route::post('/{id}', [\App\Http\Controllers\Api\EventController::class, 'update'])->whereNumber('id');
+        Route::put('/{id}/checklist', [\App\Http\Controllers\Api\EventController::class, 'updateChecklist'])->whereNumber('id');
         Route::delete('/{id}', [\App\Http\Controllers\Api\EventController::class, 'destroy'])->whereNumber('id');
 
         // Stage 2: Post-event Report
@@ -1109,6 +1127,16 @@ Route::prefix('v1')->group(function () {
     Route::get('/public/budget/dashboard', [\App\Http\Controllers\Api\BudgetMarketingController::class, 'dashboard']);
     Route::get('/public/budget/programs/{programId}/detail', [\App\Http\Controllers\Api\BudgetMarketingController::class, 'programDetail']);
     Route::get('/admin/budget/programs/{programId}/detail', [\App\Http\Controllers\Api\BudgetMarketingController::class, 'programDetail']);
+
+    // Department Budget Ledger (Digital Marketing & Media NMCC)
+    Route::prefix('admin/department-budget/{department}')->middleware(['auth:sanctum'])->group(function () {
+        Route::get('/dashboard', [\App\Http\Controllers\Api\DepartmentBudgetLedgerController::class, 'dashboard']);
+        Route::post('/topup', [\App\Http\Controllers\Api\DepartmentBudgetLedgerController::class, 'topUp']);
+        Route::post('/expense', [\App\Http\Controllers\Api\DepartmentBudgetLedgerController::class, 'expense']);
+        Route::post('/transactions/{id}/reverse', [\App\Http\Controllers\Api\DepartmentBudgetLedgerController::class, 'reverse']);
+        Route::get('/transactions', [\App\Http\Controllers\Api\DepartmentBudgetLedgerController::class, 'transactions']);
+        Route::get('/transactions/export', [\App\Http\Controllers\Api\DepartmentBudgetLedgerController::class, 'export']);
+    });
 
     Route::prefix('admin/budget')->middleware(['auth:sanctum'])->group(function () {
         // 2. Master Categories (Divisi & Sub Divisi)

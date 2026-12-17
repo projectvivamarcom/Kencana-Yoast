@@ -347,11 +347,10 @@ onMounted(() => {
     <div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 shadow-xs overflow-hidden">
       <div class="p-4 border-b border-slate-100 dark:border-slate-800 flex flex-col md:flex-row md:items-center justify-between gap-3 text-xs">
         <div class="flex flex-wrap items-center gap-2">
-          <select v-model="filters.source" @change="fetchQueue(1)" class="px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 font-semibold">
+          <select v-if="!authStore.isPurchase && !authStore.isHR" v-model="filters.source" @change="fetchQueue(1)" class="px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 font-semibold">
             <option value="all">Semua Sumber</option>
             <option value="hr_request">HR Request</option>
             <option value="purchase_request">Purchase Request</option>
-            <option value="content_request">Request Konten</option>
           </select>
           <select v-model="filters.status" @change="fetchQueue(1)" class="px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 font-semibold">
             <option value="all">Semua Status</option>
@@ -492,6 +491,33 @@ onMounted(() => {
               <div><span class="text-slate-400">Alasan Pengajuan:</span> {{ detail.details?.reason }}</div>
               <div v-if="detail.details?.photo_path"><a :href="detail.details.photo_path" target="_blank" class="text-[#C8102E] underline">Lihat / Unduh Foto</a></div>
             </template>
+          </div>
+          <div v-else-if="detail && activeRow.source === 'purchase_request'" class="space-y-2 p-3.5 rounded-lg bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700">
+            <template v-if="detail.request_type === 'spanduk_toko'">
+              <div><span class="text-slate-400">Nama Toko:</span> <strong>{{ detail.details?.nama_toko }}</strong></div>
+              <div><span class="text-slate-400">Ukuran &amp; Jumlah:</span> {{ detail.details?.ukuran }} ({{ detail.details?.jumlah }} pcs)</div>
+              <div><span class="text-slate-400">No. Telepon Toko:</span> {{ detail.details?.no_telepon_toko }}</div>
+              <div><span class="text-slate-400">Alamat Toko:</span> {{ detail.details?.alamat_toko }}</div>
+            </template>
+            <template v-else-if="detail.request_type === 'kartu_nama'">
+              <div><span class="text-slate-400">Nama Lengkap:</span> <strong>{{ detail.details?.nama_lengkap }}</strong></div>
+              <div><span class="text-slate-400">Jabatan:</span> {{ detail.details?.jabatan }}</div>
+              <div><span class="text-slate-400">Jumlah Box:</span> {{ detail.details?.jumlah_box }} box</div>
+              <div><span class="text-slate-400">Email Cabang:</span> {{ detail.details?.email_cabang }}</div>
+              <div><span class="text-slate-400">Nomor Telepon:</span> {{ detail.details?.nomor_telepon }}</div>
+            </template>
+            <template v-else-if="detail.request_type === 'karangan_bunga'">
+              <div><span class="text-slate-400">Ukuran:</span> <strong>{{ detail.details?.ukuran }}</strong></div>
+              <div>
+                <span class="text-slate-400 block mb-1">Kalimat Karangan Bunga:</span>
+                <pre class="whitespace-pre-wrap font-sans p-2.5 rounded bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">{{ detail.details?.kalimat }}</pre>
+              </div>
+            </template>
+            <template v-else>
+              <div><span class="text-slate-400">Judul:</span> <strong>{{ detail.title }}</strong></div>
+              <pre class="whitespace-pre-wrap font-sans p-2.5 rounded bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">{{ detail.description }}</pre>
+            </template>
+            <div v-if="detail.reference_link"><span class="text-slate-400">Referensi:</span> <a :href="detail.reference_link" target="_blank" class="text-[#C8102E] underline">Buka Referensi</a></div>
           </div>
           <div v-else-if="detail" class="space-y-2">
             <div><span class="text-slate-400">Judul:</span> <strong>{{ detail.title }}</strong></div>

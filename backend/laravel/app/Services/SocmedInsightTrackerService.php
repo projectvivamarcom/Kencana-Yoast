@@ -133,31 +133,7 @@ class SocmedInsightTrackerService
             }
         }
 
-        // 3. Fallback Adapter Berkelanjutan: Simulasikan kurva pertumbuhan organik yang natural
-        $baseViews = ($last && $last->views > 0) ? $last->views : rand(500, 1500);
-        $growthFactor = ($last && $last->views > 0) ? rand(105, 125) / 100 : 1; // Tumbuh 5% - 25% per interval
-        $views = round($baseViews * $growthFactor);
-        $reach = round($views * 0.88);
-        $likes = round($views * (rand(55, 85) / 1000));
-        $comments = round($views * (rand(8, 20) / 1000));
-        $shares = round($views * (rand(12, 30) / 1000));
-        $saves = round($views * (rand(15, 35) / 1000));
-        $watchTime = $views * rand(8, 15);
-
-        return [
-            'views' => $views,
-            'reach' => $reach,
-            'likes' => $likes,
-            'comments' => $comments,
-            'shares' => $shares,
-            'saves' => $saves,
-            'watch_time' => $watchTime,
-            'extra' => [
-                'followers_views' => round($views * 0.45),
-                'non_followers_views' => round($views * 0.55),
-                'skip_rate' => rand(15, 25),
-                'api_status' => 'adapter_connected',
-            ],
-        ];
+        // Fallback simulasi dimatikan: jangan simpan angka palsu jika API resmi gagal
+        throw new \RuntimeException("Gagal mengambil data insight {$platform} dari API resmi (token tidak valid, ID media tidak ditemukan, atau akses API diblokir).");
     }
 }

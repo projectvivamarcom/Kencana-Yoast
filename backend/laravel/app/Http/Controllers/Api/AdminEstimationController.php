@@ -689,6 +689,39 @@ class AdminEstimationController extends Controller
         }
     }
 
+    public function claim(Request $request, $id)
+    {
+        $user = $request->user();
+        if (!$user) {
+            return response()->json(['status' => 'error', 'message' => 'Unauthorized'], 401);
+        }
+
+        $estimation = EstimationHistory::find($id);
+        if (!$estimation) {
+            return response()->json(['status' => 'error', 'message' => 'Data kalkulator tidak ditemukan'], 404);
+        }
+
+        if (!empty($estimation->contacted_by)) {
+            return response()->json(['status' => 'error', 'message' => 'Pekerjaan ini sudah diambil PIC lain.'], 409);
+        }
+
+        $affected = EstimationHistory::where('id', $id)
+            ->whereNull('contacted_by')
+            ->update([
+                'contacted_by' => $user->id,
+                'contacted_at' => now(),
+            ]);
+
+        if (!$affected) {
+            return response()->json(['status' => 'error', 'message' => 'Pekerjaan ini sudah diambil PIC lain.'], 409);
+        }
+
+        return response()->json([
+            'status' => 'success',
+            'data' => $estimation->fresh(['user', 'contactedByUser']),
+        ]);
+    }
+
     /**
      * Remove the specified estimation record from storage.
      */

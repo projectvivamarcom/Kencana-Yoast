@@ -7,6 +7,7 @@ use App\Models\EstimationHistory;
 use App\Models\Subscriber;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Facades\Log;
 
@@ -102,6 +103,44 @@ class MemberEstimationController extends Controller
             } catch (\Throwable $e) {
                 Log::warning("Gagal auto-subscribe kalkulator lead: " . $e->getMessage());
             }
+        }
+
+        // Auto-sync into CRM Leads with source 'Kalkulator Website'
+        try {
+            $inputs = $validated['inputs'] ?? [];
+            $clientName = trim((string) ($inputs['client_name'] ?? $request->user()->name ?? ''));
+            $clientPhone = trim((string) ($inputs['client_phone'] ?? $request->user()->phone ?? ''));
+            if ($clientName !== '' && $clientPhone !== '') {
+                $phoneNorm = preg_replace('/\D+/', '', $clientPhone) ?: $clientPhone;
+                $existingLead = DB::table('crm_leads')->where('phone_normalized', $phoneNorm)->first();
+                if (!$existingLead) {
+                    $sourceName = 'Kalkulator Website';
+                    $source = DB::table('crm_sources')->where('name', $sourceName)->first();
+                    $sourceId = $source ? (int) $source->id : (int) DB::table('crm_sources')->insertGetId([
+                        'name' => $sourceName,
+                        'created_at' => now(),
+                        'updated_at' => now(),
+                    ]);
+                    $leadCode = 'LEAD-' . str_pad((string) ((DB::table('crm_leads')->max('id') ?? 0) + 1), 6, '0', STR_PAD_LEFT);
+                    DB::table('crm_leads')->insert([
+                        'lead_code' => $leadCode,
+                        'name' => mb_substr($clientName, 0, 150),
+                        'phone_raw' => mb_substr($clientPhone, 0, 50),
+                        'phone_normalized' => $phoneNorm,
+                        'location' => null,
+                        'source_id' => $sourceId,
+                        'pic_id' => null,
+                        'status' => 'Follow Up',
+                        'needs_completion' => false,
+                        'is_finished' => false,
+                        'is_invalid' => false,
+                        'created_at' => now(),
+                        'updated_at' => now(),
+                    ]);
+                }
+            }
+        } catch (\Throwable $e) {
+            Log::warning("Gagal auto-sync kalkulator ke CRM leads: " . $e->getMessage());
         }
 
         return response()->json([

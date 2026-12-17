@@ -17,13 +17,6 @@
           <Loader2 class="w-4 h-4 animate-spin text-blue-600" /> Memuat data...
         </span>
         <button
-          @click="showConfigModal = true"
-          class="px-3 py-1.5 text-xs font-medium rounded-lg border border-slate-300 bg-white text-slate-700 hover:bg-slate-100 flex items-center gap-1.5"
-        >
-          <Settings class="w-3.5 h-3.5" />
-          {{ gasUrl ? 'Sumber Data (GAS)' : 'Set URL GAS' }}
-        </button>
-        <button
           @click="exportCSV"
           class="px-3 py-1.5 text-xs font-medium rounded-lg border border-slate-300 bg-white text-slate-700 hover:bg-slate-100 flex items-center gap-1.5"
         >
@@ -38,22 +31,6 @@
       </div>
     </div>
 
-    <!-- Demo Banner if GAS URL not set -->
-    <div
-      v-if="!gasUrl"
-      class="bg-amber-50 border border-amber-200 text-amber-800 rounded-xl p-3 text-xs flex flex-wrap items-center justify-between gap-2 print:hidden"
-    >
-      <span>
-        <strong>Mode Demo:</strong> URL Web App Google Apps Script belum diatur. Menampilkan data contoh.
-      </span>
-      <button
-        @click="showConfigModal = true"
-        class="px-2.5 py-1 bg-amber-600 text-white rounded-md font-medium hover:bg-amber-700"
-      >
-        Hubungkan Google Sheet
-      </button>
-    </div>
-
     <!-- Error Banner -->
     <div v-if="errorMsg" class="bg-red-50 border border-red-200 text-red-700 rounded-xl p-3 text-xs">
       {{ errorMsg }}
@@ -65,25 +42,25 @@
       <div class="xl:col-span-3 space-y-5">
         <!-- 5 KPI Cards -->
         <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
-          <div class="rounded-xl p-4 text-white bg-gradient-to-br from-blue-900 to-blue-600 shadow-sm">
-            <div class="text-[11px] uppercase font-semibold opacity-85">Total Omset Sales</div>
-            <div class="text-lg font-bold mt-1.5 truncate">{{ formatRupiah(dashboardData.kpi.totalSales) }}</div>
+          <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80 border-l-4 border-l-blue-600">
+            <div class="text-[11px] uppercase font-semibold tracking-wider text-slate-400">Total Omset Sales</div>
+            <div class="text-lg font-bold text-slate-900 mt-1.5 truncate tabular-nums">{{ formatRupiah(dashboardData.kpi.totalSales) }}</div>
           </div>
-          <div class="rounded-xl p-4 text-white bg-gradient-to-br from-sky-700 to-cyan-500 shadow-sm">
-            <div class="text-[11px] uppercase font-semibold opacity-85">Total Leads</div>
-            <div class="text-lg font-bold mt-1.5">{{ dashboardData.kpi.totalLeads.toLocaleString('id-ID') }}</div>
+          <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80 border-l-4 border-l-cyan-500">
+            <div class="text-[11px] uppercase font-semibold tracking-wider text-slate-400">Total Leads</div>
+            <div class="text-lg font-bold text-slate-900 mt-1.5 tabular-nums">{{ dashboardData.kpi.totalLeads.toLocaleString('id-ID') }}</div>
           </div>
-          <div class="rounded-xl p-4 text-white bg-gradient-to-br from-teal-700 to-teal-500 shadow-sm">
-            <div class="text-[11px] uppercase font-semibold opacity-85">Leads Closing</div>
-            <div class="text-lg font-bold mt-1.5">{{ dashboardData.kpi.leadsClosing.toLocaleString('id-ID') }}</div>
+          <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80 border-l-4 border-l-emerald-500">
+            <div class="text-[11px] uppercase font-semibold tracking-wider text-slate-400">Leads Closing</div>
+            <div class="text-lg font-bold text-emerald-700 mt-1.5 tabular-nums">{{ dashboardData.kpi.leadsClosing.toLocaleString('id-ID') }}</div>
           </div>
-          <div class="rounded-xl p-4 text-white bg-gradient-to-br from-indigo-700 to-indigo-500 shadow-sm">
-            <div class="text-[11px] uppercase font-semibold opacity-85">Win Rate</div>
-            <div class="text-lg font-bold mt-1.5">{{ dashboardData.kpi.winRate }}%</div>
+          <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80 border-l-4 border-l-indigo-500">
+            <div class="text-[11px] uppercase font-semibold tracking-wider text-slate-400">Win Rate</div>
+            <div class="text-lg font-bold text-indigo-700 mt-1.5 tabular-nums">{{ dashboardData.kpi.winRate }}%</div>
           </div>
-          <div class="rounded-xl p-4 text-white bg-gradient-to-br from-slate-800 to-slate-600 shadow-sm col-span-2 sm:col-span-1">
-            <div class="text-[11px] uppercase font-semibold opacity-85">Total Transaksi</div>
-            <div class="text-lg font-bold mt-1.5">{{ dashboardData.kpi.totalTransactions.toLocaleString('id-ID') }}</div>
+          <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80 border-l-4 border-l-slate-600 col-span-2 sm:col-span-1">
+            <div class="text-[11px] uppercase font-semibold tracking-wider text-slate-400">Total Transaksi</div>
+            <div class="text-lg font-bold text-slate-900 mt-1.5 tabular-nums">{{ dashboardData.kpi.totalTransactions.toLocaleString('id-ID') }}</div>
           </div>
         </div>
 
@@ -113,6 +90,14 @@
         <h3 class="text-sm font-bold text-blue-900 border-b border-slate-100 pb-2">Filter Data</h3>
 
         <div class="space-y-1">
+          <label class="text-xs font-semibold text-slate-500">Tahun</label>
+          <select v-model="filters.year" @change="loadData" class="w-full px-2.5 py-2 text-xs border border-slate-300 rounded-lg">
+            <option value="ALL">Semua Tahun</option>
+            <option v-for="y in yearOptions" :key="y" :value="String(y)">{{ y }}</option>
+          </select>
+        </div>
+
+        <div class="space-y-1">
           <label class="text-xs font-semibold text-slate-500">Dasar Tanggal</label>
           <select v-model="filters.dateBasis" @change="loadData" class="w-full px-2.5 py-2 text-xs border border-slate-300 rounded-lg">
             <option value="lead">Tanggal Lead</option>
@@ -126,7 +111,7 @@
           <input type="date" v-model="filters.endDate" @change="loadData" class="w-full px-2.5 py-1.5 text-xs border border-slate-300 rounded-lg" />
         </div>
 
-        <div class="space-y-1">
+        <div v-if="!isTelemarketingOnly" class="space-y-1">
           <label class="text-xs font-semibold text-slate-500">Deal Owner / PIC</label>
           <select v-model="filters.owner" @change="loadData" class="w-full px-2.5 py-2 text-xs border border-slate-300 rounded-lg">
             <option value="ALL">Semua Sales (All)</option>
@@ -182,6 +167,73 @@
             </div>
           </div>
         </div>
+      </div>
+    </div>
+
+    <!-- Detail Performance Table (Breakdown Bulanan per Sumber per PIC) -->
+    <div class="bg-white rounded-xl p-4 md:p-5 shadow-sm border border-slate-100 space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h3 class="text-base font-bold text-blue-900">Detail Performance (Per Sumber &amp; PIC)</h3>
+          <p class="text-xs text-slate-500">
+            Rekap bulanan lead &amp; closing order per PIC berdasarkan 3 sumber: Database Kencana, Digital Marketing, dan Event Marketing.
+          </p>
+        </div>
+        <div class="flex items-center gap-2 print:hidden">
+          <select v-model="detailMonthFilter" class="px-2.5 py-1.5 text-xs border border-slate-300 rounded-lg">
+            <option value="ALL">Semua Bulan</option>
+            <option v-for="m in detailMonthOptions" :key="m" :value="m">{{ m }}</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="overflow-x-auto">
+        <table class="w-full text-xs text-left border-collapse min-w-[780px]">
+          <thead>
+            <tr class="bg-slate-50 text-slate-600 border-b border-slate-200">
+              <th class="p-2.5">Bulan</th>
+              <th class="p-2.5">PIC</th>
+              <th class="p-2.5 text-center">Database Kencana</th>
+              <th class="p-2.5 text-center">Digital Marketing</th>
+              <th class="p-2.5 text-center">Event Marketing</th>
+              <th class="p-2.5 text-center">Total Lead</th>
+              <th class="p-2.5 text-center">Total Order</th>
+              <th class="p-2.5 text-center">Konversi</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr v-if="!filteredDetailPerformance.length">
+              <td colspan="8" class="text-center py-6 text-slate-400">Belum ada data performance pada periode ini.</td>
+            </tr>
+            <tr
+              v-for="row in filteredDetailPerformance"
+              :key="row.key"
+              class="border-b border-slate-100 hover:bg-slate-50"
+            >
+              <td class="p-2.5 font-medium text-slate-700">{{ row.month }}</td>
+              <td class="p-2.5 font-semibold text-slate-900">{{ row.pic }}</td>
+              <td class="p-2.5 text-center tabular-nums">
+                <span class="font-semibold text-slate-800">{{ row.dbKencana.leads }}</span>
+                <span class="text-[11px] text-emerald-600 ml-1">({{ row.dbKencana.orders }} order)</span>
+              </td>
+              <td class="p-2.5 text-center tabular-nums">
+                <span class="font-semibold text-slate-800">{{ row.digital.leads }}</span>
+                <span class="text-[11px] text-emerald-600 ml-1">({{ row.digital.orders }} order)</span>
+              </td>
+              <td class="p-2.5 text-center tabular-nums">
+                <span class="font-semibold text-slate-800">{{ row.event.leads }}</span>
+                <span class="text-[11px] text-emerald-600 ml-1">({{ row.event.orders }} order)</span>
+              </td>
+              <td class="p-2.5 text-center font-bold text-slate-900 tabular-nums">{{ row.totalLeads }}</td>
+              <td class="p-2.5 text-center font-bold text-emerald-700 tabular-nums">{{ row.totalOrders }}</td>
+              <td class="p-2.5 text-center tabular-nums">
+                <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-blue-50 text-blue-700">
+                  {{ row.totalLeads > 0 ? ((row.totalOrders / row.totalLeads) * 100).toFixed(1) : '0.0' }}%
+                </span>
+              </td>
+            </tr>
+          </tbody>
+        </table>
       </div>
     </div>
 
@@ -338,6 +390,7 @@
 <script setup lang="ts">
 import { ref, reactive, computed, onMounted, nextTick } from 'vue'
 import { crmFetch } from '@/services/crmApi'
+import { useAuthStore } from '@/stores/authStore'
 import Chart from 'chart.js/auto'
 import { PhoneCall, Loader2, Settings, Download, Printer } from 'lucide-vue-next'
 
@@ -372,11 +425,17 @@ const STORAGE_KEY = 'telemarketing_gas_url'
 const gasUrl = ref<string>(localStorage.getItem(STORAGE_KEY) || import.meta.env.VITE_TELEMARKETING_GAS_URL || '')
 const gasUrlInput = ref<string>(gasUrl.value)
 const showConfigModal = ref(false)
+const authStore = useAuthStore()
+const isTelemarketingOnly = computed(() => authStore.role === 'telemarketing')
 const loading = ref(false)
 const errorMsg = ref('')
 const toastMsg = ref('')
 
+const currentYear = new Date().getFullYear()
+const yearOptions = [currentYear + 1, currentYear, currentYear - 1, currentYear - 2]
+
 const filters = reactive({
+  year: String(currentYear),
   dateBasis: 'lead',
   startDate: '',
   endDate: '',
@@ -421,6 +480,34 @@ let transactionChart: Chart | null = null
 let pipelineChart: Chart | null = null
 let prospekChart: Chart | null = null
 let salesOmsetChart: Chart | null = null
+
+const detailMonthFilter = ref('ALL')
+const detailPerformanceRows = ref<Array<{
+  key: string
+  month: string
+  pic: string
+  dbKencana: { leads: number; orders: number }
+  digital: { leads: number; orders: number }
+  event: { leads: number; orders: number }
+  totalLeads: number
+  totalOrders: number
+}>>([])
+
+const detailMonthOptions = computed(() => {
+  return Array.from(new Set(detailPerformanceRows.value.map(r => r.month)))
+})
+
+const filteredDetailPerformance = computed(() => {
+  if (detailMonthFilter.value === 'ALL') return detailPerformanceRows.value
+  return detailPerformanceRows.value.filter(r => r.month === detailMonthFilter.value)
+})
+
+function classifySourceBucket(sourceName: string): 'dbKencana' | 'digital' | 'event' {
+  const s = (sourceName || '').toLowerCase()
+  if (s.includes('event') || s.includes('pameran')) return 'event'
+  if (s.includes('digital') || s.includes('instagram') || s.includes('facebook') || s.includes('tiktok') || s.includes('ads') || s.includes('meta') || s.includes('google')) return 'digital'
+  return 'dbKencana'
+}
 
 const fuProspekOptions = computed(() => {
   const set = new Set(dashboardData.value.followUps.map(i => i.prospekType || 'Unspecified'))
@@ -514,49 +601,132 @@ async function loadData() {
   if (!gasUrl.value) {
     loading.value = true
     try {
+      const kpiYearParam = filters.year !== 'ALL' ? `?year=${encodeURIComponent(filters.year)}` : ''
       const [leadsRes, kpiRes] = await Promise.all([
-        crmFetch<{ leads: any[] }>('/leads?page=1&pageSize=100'),
-        crmFetch<{ rows: any[] }>('/kpi'),
+        crmFetch<{ leads: any[] }>('/leads?page=1&pageSize=500'),
+        crmFetch<{ rows: any[]; importedRows?: any[] }>(`/kpi${kpiYearParam}`),
       ])
-      const demo = getDemoData()
-      if (leadsRes.ok && Array.isArray(leadsRes.data?.leads)) {
-        const rows = leadsRes.data.leads
-        const totalLeads = rows.length
-        const orderLeads = rows.filter((l: any) => l.status === 'Order' || l.orderCount > 0 || l.isFinished).length
-        const kpiRows = kpiRes.ok && Array.isArray(kpiRes.data?.rows) ? kpiRes.data.rows : []
-        const totalOmset = kpiRows.reduce((s: number, r: any) => s + Number(r.salesRealization || 0), 0)
-        const totalOrders = rows.reduce((s: number, l: any) => s + Number(l.orderCount || 0), 0)
+      const rows = leadsRes.ok && Array.isArray(leadsRes.data?.leads) ? leadsRes.data.leads : []
+      const kpiRows = kpiRes.ok && Array.isArray(kpiRes.data?.rows) ? kpiRes.data.rows : []
+      const importedKpiRows = kpiRes.ok && Array.isArray(kpiRes.data?.importedRows) ? kpiRes.data.importedRows : []
 
-        demo.kpi = {
-          ...demo.kpi,
-          totalLeads,
-          totalTransactions: totalOrders,
+      const filteredRows = rows.filter((l: any) => {
+        const entryDate = String(l.entryDate || l.createdAt || '').slice(0, 10)
+        if (filters.year !== 'ALL' && entryDate && !entryDate.startsWith(filters.year)) return false
+        if (filters.startDate && entryDate && entryDate < filters.startDate) return false
+        if (filters.endDate && entryDate && entryDate > filters.endDate) return false
+        if (filters.owner !== 'ALL' && (l.pic?.name || '') !== filters.owner) return false
+        if (filters.prospekType !== 'ALL' && (l.source?.name || '') !== filters.prospekType) return false
+        if (filters.stage !== 'ALL' && (l.isFinished ? 'Selesai' : l.status) !== filters.stage) return false
+        return true
+      })
+
+      const totalLeads = filteredRows.length
+      const orderLeads = filteredRows.filter((l: any) => l.status === 'Order' || l.orderCount > 0 || l.isFinished).length
+      const totalOrders = filteredRows.reduce((s: number, l: any) => s + Number(l.orderCount || 0), 0)
+      const liveOmset = kpiRows.reduce((s: number, r: any) => s + Number(r.salesRealization || 0), 0)
+      const importedOmset = importedKpiRows.reduce((s: number, r: any) => s + Number(r.salesRealization || 0), 0)
+      const totalOmset = liveOmset > 0 ? liveOmset : importedOmset
+
+      const prospekMap: Record<string, number> = {}
+      const monthMap: Record<string, { omset: number; transactions: number }> = {}
+      const ownerSet = new Set<string>()
+      const sourceSet = new Set<string>()
+
+      for (const l of rows) {
+        if (l.pic?.name) ownerSet.add(l.pic.name)
+        if (l.source?.name) sourceSet.add(l.source.name)
+      }
+
+      const detailMap: Record<string, {
+        key: string
+        month: string
+        pic: string
+        dbKencana: { leads: number; orders: number }
+        digital: { leads: number; orders: number }
+        event: { leads: number; orders: number }
+        totalLeads: number
+        totalOrders: number
+      }> = {}
+
+      for (const l of filteredRows) {
+        const src = l.source?.name || 'Lainnya'
+        prospekMap[src] = (prospekMap[src] || 0) + 1
+        const dt = l.createdAt || l.created_at
+        const label = dt
+          ? new Date(dt).toLocaleDateString('id-ID', { month: 'short', year: 'numeric' })
+          : 'Lainnya'
+        if (!monthMap[label]) monthMap[label] = { omset: 0, transactions: 0 }
+        monthMap[label].transactions += Number(l.orderCount || 0)
+
+        const picName = l.pic?.name || 'Belum Diklaim'
+        const dKey = `${label}__${picName}`
+        if (!detailMap[dKey]) {
+          detailMap[dKey] = {
+            key: dKey,
+            month: label,
+            pic: picName,
+            dbKencana: { leads: 0, orders: 0 },
+            digital: { leads: 0, orders: 0 },
+            event: { leads: 0, orders: 0 },
+            totalLeads: 0,
+            totalOrders: 0,
+          }
+        }
+        const bucket = classifySourceBucket(src)
+        const orders = Number(l.orderCount || 0) > 0 ? Number(l.orderCount) : (l.status === 'Order' || l.isFinished ? 1 : 0)
+        detailMap[dKey][bucket].leads += 1
+        detailMap[dKey][bucket].orders += orders
+        detailMap[dKey].totalLeads += 1
+        detailMap[dKey].totalOrders += orders
+      }
+      detailPerformanceRows.value = Object.values(detailMap)
+
+      const monthLabels = Object.keys(monthMap)
+      const followUps = filteredRows
+        .filter((l: any) => (l.status || '') === 'Follow Up')
+        .slice(0, 20)
+        .map((l: any, idx: number) => ({
+          rowNumber: idx + 1,
+          prospekType: l.source?.name || '-',
+          eventType: '-',
+          name: l.name || '-',
+          contact: l.phoneNormalized || '-',
+          location: l.location || '-',
+          owner: l.pic?.name || '-',
+          status: l.status || 'Follow Up',
+          lastFollowUp: l.lastFollowUpAt ? String(l.lastFollowUpAt).slice(0, 10) : '-',
+          nextFollowUp: l.nextFollowUpAt ? String(l.nextFollowUpAt).slice(0, 10) : '-',
+          dueState: 'Terjadwal' as const,
+        }))
+
+      dashboardData.value = {
+        kpi: {
           totalSales: totalOmset,
+          totalTransactions: totalOrders,
+          totalLeads,
           leadsClosing: orderLeads,
           winRate: String(totalLeads > 0 ? Math.round((orderLeads / totalLeads) * 1000) / 10 : 0),
-        }
-        ;(demo as any).leads = rows.slice(0, 50).map((l: any) => ({
-          id: l.leadCode || String(l.id),
-          name: l.name,
-          phone: l.phoneNormalized || '-',
-          owner: l.pic?.name || '-',
-          prospekType: l.source?.name || '-',
-          stage: l.isFinished ? 'Selesai' : l.status,
-          omset: 0,
-          followUpDate: l.nextFollowUpAt ? String(l.nextFollowUpAt).slice(0, 10) : '-',
-          notes: l.need || '-',
-        }))
-        if (kpiRows.length) {
-          ;(demo as any).ownerPerformance = kpiRows.map((r: any) => ({
-            owner: r.picName,
-            leadsCount: totalLeads,
-            ordersCount: totalOrders,
-            omset: Number(r.salesRealization || 0),
-            target: Number(r.salesTarget || 150000000),
-          }))
-        }
+        },
+        pipeline: {
+          Order: orderLeads,
+          'Belum Order': Math.max(0, totalLeads - orderLeads),
+        },
+        prospekType: Object.keys(prospekMap).length ? prospekMap : { 'Belum ada data': 0 },
+        omsetBySales: {
+          labels: kpiRows.map((r: any) => r.picName),
+          values: kpiRows.map((r: any) => Number(r.salesRealization || 0)),
+          targets: kpiRows.map((r: any) => Number(r.salesTarget || 150000000)),
+        },
+        trend: {
+          labels: monthLabels.length ? monthLabels : ['-'],
+          omset: monthLabels.length ? monthLabels.map((m) => monthMap[m].omset) : [0],
+          transactions: monthLabels.length ? monthLabels.map((m) => monthMap[m].transactions) : [0],
+        },
+        followUps,
+        owners: Array.from(ownerSet),
+        prospekTypes: Array.from(sourceSet),
       }
-      dashboardData.value = demo
     } catch {
       dashboardData.value = getDemoData()
     } finally {

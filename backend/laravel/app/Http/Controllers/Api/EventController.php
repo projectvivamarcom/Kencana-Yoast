@@ -612,4 +612,30 @@ class EventController extends Controller
             fclose($handle);
         }, 200, $headers);
     }
+
+    /**
+     * Update event preparation checklist.
+     */
+    public function updateChecklist(Request $request, int $id): JsonResponse
+    {
+        $event = Event::findOrFail($id);
+
+        $validated = $request->validate([
+            'checklist' => ['required', 'array'],
+            'checklist.*.id' => ['required', 'string', 'max:100'],
+            'checklist.*.activity' => ['required', 'string', 'max:255'],
+            'checklist.*.pic' => ['nullable', 'string', 'max:100'],
+            'checklist.*.deadline' => ['nullable', 'string', 'max:32'],
+            'checklist.*.status' => ['required', 'string', 'max:50'],
+        ]);
+
+        $event->update([
+            'checklist' => $validated['checklist'],
+        ]);
+
+        return response()->json([
+            'message' => 'Checklist berhasil disimpan.',
+            'data' => $event->checklist ?? [],
+        ]);
+    }
 }
