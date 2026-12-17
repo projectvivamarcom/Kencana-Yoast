@@ -1013,9 +1013,9 @@ class CrmController extends Controller
                 continue;
             }
             $existingLead = DB::table('crm_leads')->where('phone_normalized', $normalized)->first();
-            $needVal = trim((string) ($row['need'] ?? $row['kebutuhan'] ?? ''));
-            $spNumber = trim((string) ($row['sp_number'] ?? $row['no_sp'] ?? $row['spNumber'] ?? ''));
-            $customerIdText = trim((string) ($row['customer_id_text'] ?? $row['id_customer'] ?? $row['customerIdText'] ?? ''));
+            $needVal = mb_substr(trim((string) ($row['need'] ?? $row['kebutuhan'] ?? '')), 0, 255);
+            $spNumber = mb_substr(trim((string) ($row['sp_number'] ?? $row['no_sp'] ?? $row['spNumber'] ?? '')), 0, 100);
+            $customerIdText = mb_substr(trim((string) ($row['customer_id_text'] ?? $row['id_customer'] ?? $row['customerIdText'] ?? '')), 0, 100);
             $amount = (float) ($row['amount'] ?? $row['omset'] ?? 0);
 
             $sourceName = trim((string) ($row['source'] ?? $row['sourceName'] ?? $row['prospek_type'] ?? $row['customer_type'] ?? ''));
@@ -1092,8 +1092,8 @@ class CrmController extends Controller
                 $leadId = (int) DB::table('crm_leads')->insertGetId([
                     'lead_code' => 'LEAD-' . str_pad((string) $maxId, 6, '0', STR_PAD_LEFT),
                     'phone_normalized' => $normalized,
-                    'name' => $row['name'] ?? 'Tanpa Nama',
-                    'location' => $row['location'] ?? null,
+                    'name' => mb_substr((string) ($row['name'] ?? 'Tanpa Nama'), 0, 150),
+                    'location' => !empty($row['location']) ? mb_substr((string) $row['location'], 0, 150) : null,
                     'need' => $needVal !== '' ? $needVal : null,
                     'source_id' => $sourceId,
                     'event_id' => $eventId,
@@ -1160,6 +1160,7 @@ class CrmController extends Controller
             'phone' => 'required|string|max:50',
             'location' => 'nullable|string|max:150',
             'sourceName' => 'nullable|string|max:100',
+            'customerIdText' => 'nullable|string|max:100',
             'status' => 'nullable|string|in:Follow Up,Tanya Harga,Order,Invalid,ORDER,NO ORDER,VISIT,WAITING,INVALID,BADDEBT',
             'claimSelf' => 'nullable|boolean',
         ]);
@@ -1204,6 +1205,7 @@ class CrmController extends Controller
             'phone' => 'required|string|max:50',
             'location' => 'nullable|string|max:150',
             'sourceName' => 'nullable|string|max:100',
+            'customerIdText' => 'nullable|string|max:100',
         ]);
 
         $phoneNorm = preg_replace('/\D+/', '', $validated['phone']) ?: $validated['phone'];

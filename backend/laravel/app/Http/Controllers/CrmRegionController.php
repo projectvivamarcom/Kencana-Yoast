@@ -328,6 +328,40 @@ class CrmRegionController extends Controller
         ];
     }
 
+    public function storeRegion(Request $request)
+    {
+        $this->ensureSchemaAndSeed();
+
+        $validated = $request->validate([
+            'name' => ['required', 'string', 'max:150'],
+        ]);
+
+        $name = trim($validated['name']);
+        $exists = DB::table('crm_regions')
+            ->whereRaw('LOWER(name) = ?', [strtolower($name)])
+            ->exists();
+
+        if ($exists) {
+            return response()->json(['error' => 'Region/cabang sudah ada.'], 422);
+        }
+
+        $maxOrder = (int) DB::table('crm_regions')->max('sort_order');
+        $id = DB::table('crm_regions')->insertGetId([
+            'name' => $name,
+            'sort_order' => $maxOrder + 1,
+            'created_at' => now(),
+            'updated_at' => now(),
+        ]);
+
+        return response()->json([
+            'ok' => true,
+            'region' => [
+                'id' => $id,
+                'name' => $name,
+            ],
+        ], 201);
+    }
+
     public function customers(Request $request, $regionId)
     {
         $region = DB::table('crm_regions')->where('id', $regionId)->first();
