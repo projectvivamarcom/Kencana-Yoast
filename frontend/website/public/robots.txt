@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://kencanaindonesia.co.id/sitemap.xml
+Sitemap: https://kencanaindonesia.co.id/sitemap_index.xml
