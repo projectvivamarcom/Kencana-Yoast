@@ -898,6 +898,15 @@ class CrmController extends Controller
                 'phone' => $normalized,
                 'location' => trim((string) ($row['location'] ?? $row['kota'] ?? '')),
                 'need' => trim((string) ($row['need'] ?? $row['kebutuhan'] ?? '')),
+                'customer_type' => trim((string) ($row['customer_type'] ?? '')),
+                'prospek_type' => trim((string) ($row['prospek_type'] ?? $row['source'] ?? '')),
+                'tanggal' => trim((string) ($row['tanggal'] ?? '')),
+                'bulan' => trim((string) ($row['bulan'] ?? '')),
+                'sales' => trim((string) ($row['sales'] ?? '')),
+                'status' => trim((string) ($row['status'] ?? '')),
+                'jenis_event' => trim((string) ($row['jenis_event'] ?? '')),
+                'next_follow_up_at' => trim((string) ($row['next_follow_up_at'] ?? '')),
+                'omset' => trim((string) ($row['omset'] ?? '')),
             ];
         }
 
@@ -924,6 +933,37 @@ class CrmController extends Controller
         $inserted = 0;
         $maxId = (int) DB::table('crm_leads')->max('id');
         $sourceCache = [];
+        $eventCache = [];
+        $userCache = [];
+
+        $parseDate = static function ($raw, string $fallback): string {
+            $val = trim((string) $raw);
+            if ($val === '') {
+                return $fallback;
+            }
+            if (is_numeric($val)) {
+                $num = (float) $val;
+                if ($num > 20000 && $num < 80000) {
+                    $unix = (int) round(($num - 25569) * 86400);
+                    return gmdate('Y-m-d', $unix);
+                }
+            }
+            $indoMonths = [
+                'januari' => 'January', 'februari' => 'February', 'maret' => 'March',
+                'april' => 'April', 'mei' => 'May', 'juni' => 'June',
+                'juli' => 'July', 'agustus' => 'August', 'september' => 'September',
+                'oktober' => 'October', 'november' => 'November', 'desember' => 'December',
+            ];
+            $lower = strtolower($val);
+            foreach ($indoMonths as $id => $en) {
+                if (str_contains($lower, $id)) {
+                    $lower = str_replace($id, $en, $lower);
+                    break;
+                }
+            }
+            $ts = strtotime($lower);
+            return $ts !== false ? date('Y-m-d', $ts) : $fallback;
+        };
 
         foreach ($rows as $row) {
             $normalized = $this->normalizePhone($row['phone'] ?? '');
@@ -951,6 +991,43 @@ class CrmController extends Controller
                 $sourceId = $sourceCache[$sourceName];
             }
 
+            $eventName = trim((string) ($row['jenis_event'] ?? ''));
+            $eventId = null;
+            if ($eventName !== '') {
+                if (!isset($eventCache[$eventName])) {
+                    $existingEvent = DB::table('crm_events')->where('name', $eventName)->first();
+                    $eventCache[$eventName] = $existingEvent
+                        ? (int) $existingEvent->id
+                        : (int) DB::table('crm_events')->insertGetId([
+                            'name' => $eventName,
+                            'created_at' => now(),
+                            'updated_at' => now(),
+                        ]);
+                }
+                $eventId = $eventCache[$eventName];
+            }
+
+            $salesName = trim((string) ($row['sales'] ?? ''));
+            $picId = null;
+            if ($salesName !== '') {
+                $salesKey = strtolower($salesName);
+                if (!array_key_exists($salesKey, $userCache)) {
+                    $user = DB::table('users')
+                        ->whereRaw('LOWER(name) LIKE ?', ['%' . $salesKey . '%'])
+                        ->first();
+                    $userCache[$salesKey] = $user ? (int) $user->id : null;
+                }
+                $picId = $userCache[$salesKey];
+            }
+
+            $statusVal = trim((string) ($row['status'] ?? '')) ?: 'Follow Up';
+            $statusLower = strtolower($statusVal);
+            $isInvalid = str_contains($statusLower, 'invalid');
+            $isFinished = !$isInvalid && (str_contains($statusLower, 'order') || str_contains($statusLower, 'selesai'));
+
+            $entryDate = $parseDate($row['tanggal'] ?? '', now()->toDateString());
+            $nextFollowUp = $parseDate($row['next_follow_up_at'] ?? '', $entryDate);
+
             $maxId++;
             DB::table('crm_leads')->insert([
                 'lead_code' => 'LEAD-' . str_pad((string) $maxId, 6, '0', STR_PAD_LEFT),
@@ -959,12 +1036,14 @@ class CrmController extends Controller
                 'location' => $row['location'] ?? null,
                 'need' => $row['need'] ?? null,
                 'source_id' => $sourceId,
-                'status' => trim((string) ($row['status'] ?? '')) ?: 'Follow Up',
-                'entry_date' => now()->toDateString(),
-                'next_follow_up_at' => now()->toDateString(),
-                'order_count' => 0,
-                'is_finished' => false,
-                'is_invalid' => false,
+                'event_id' => $eventId,
+                'pic_id' => $picId,
+                'status' => $statusVal,
+                'entry_date' => $entryDate,
+                'next_follow_up_at' => $nextFollowUp,
+                'order_count' => $isFinished ? 1 : 0,
+                'is_finished' => $isFinished,
+                'is_invalid' => $isInvalid,
                 'created_at' => now(),
                 'updated_at' => now(),
             ]);

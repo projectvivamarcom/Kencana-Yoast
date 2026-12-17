@@ -2991,6 +2991,15 @@ async function parseSelectedImportSheet() {
         phone: pickField(r, ['contact', 'kontak', 'nohp', 'phone', 'telepon', 'nomortelepon', 'hp', 'wa', 'whatsapp', 'nowa', 'telp']),
         location: pickField(r, ['lokasi', 'kota', 'location', 'city', 'kabupaten', 'daerah', 'alamat']),
         need: pickField(r, ['kebutuhan', 'need', 'produk', 'keterangan', 'catatan', 'notes']),
+        customer_type: pickField(r, ['customertype', 'tipepelanggan', 'jeniscustomer', 'kategori']),
+        prospek_type: pickField(r, ['prospektype', 'tipeprospek', 'source', 'sumber', 'channel', 'media']),
+        tanggal: pickField(r, ['tanggal', 'date', 'tgl', 'entrydate', 'tanggalmasuk']),
+        bulan: pickField(r, ['bulan', 'month']),
+        sales: pickField(r, ['sales', 'pic', 'telemarketing', 'agent', 'cs']),
+        status: pickField(r, ['status', 'statuslead', 'stage']),
+        jenis_event: pickField(r, ['jenisevent', 'event', 'namaevent', 'acara']),
+        next_follow_up_at: pickField(r, ['jadwalfollowupberikutnya', 'jadwalfollowup', 'nextfollowup', 'followupberikutnya']),
+        omset: pickField(r, ['omset', 'nominal', 'nilai', 'revenue', 'amount']),
       }))
       .filter((r) => r.name !== '' || r.phone !== '')
 
