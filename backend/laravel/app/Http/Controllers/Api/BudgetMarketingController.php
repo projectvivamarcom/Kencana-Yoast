@@ -335,15 +335,18 @@ class BudgetMarketingController extends Controller
         $validated = $request->validate([
             'tax_rule_id' => ['required', 'exists:budget_tax_rules,id'],
             'nominal' => ['required', 'numeric', 'min:0'],
+            'extra_cost' => ['nullable', 'numeric', 'min:0'],
         ]);
 
         $rule = BudgetTaxRule::findOrFail($validated['tax_rule_id']);
-        $result = $this->service->calculateTax($rule, (float)$validated['nominal']);
+        $extraCost = (float)($validated['extra_cost'] ?? 0);
+        $result = $this->service->calculateTax($rule, (float)$validated['nominal'], $extraCost);
 
         return response()->json([
             'status' => 'success',
             'data' => array_merge($result, [
                 'nominal_awal' => (float)$validated['nominal'],
+                'extra_cost' => $extraCost,
                 'rule_name' => $rule->name,
                 'is_ppn_included' => $rule->is_ppn_included,
             ]),
@@ -710,6 +713,8 @@ class BudgetMarketingController extends Controller
             'activity_end_date' => ['nullable', 'date'],
             'due_date' => ['required', 'date'],
             'initial_amount' => ['required', 'numeric', 'min:0'],
+            'extra_cost' => ['nullable', 'numeric', 'min:0'],
+            'extra_cost_note' => ['nullable', 'string', 'max:255'],
             'dpp' => ['nullable', 'numeric', 'min:0'],
             'ppn' => ['nullable', 'numeric', 'min:0'],
             'pph' => ['nullable', 'numeric', 'min:0'],
@@ -738,17 +743,25 @@ class BudgetMarketingController extends Controller
         }
 
         $nominal = (float)$validated['initial_amount'];
-        $dpp = $nominal;
+        $extraCost = (float)($validated['extra_cost'] ?? 0);
+        if ($extraCost > $nominal + 0.0001) {
+            return response()->json([
+                'status' => 'error',
+                'message' => 'Biaya tambahan tidak boleh lebih besar dari total nominal disetujui.',
+            ], 422);
+        }
+        $baseNominal = max(0, $nominal - $extraCost);
+        $dpp = $baseNominal;
         $ppn = 0;
         $pph = 0;
         $billAmount = $nominal;
 
-        // Jika DPP dikirim manual, gunakan nilai manual; jika tidak, hitung otomatis dari Rumus Pajak
+        // Jika DPP dikirim manual, gunakan nilai manual; jika tidak, hitung otomatis dari Rumus Pajak (hanya dari nominal pokok)
         if (isset($validated['dpp']) && $validated['dpp'] !== null && $validated['dpp'] !== '') {
             $dpp = (float)$validated['dpp'];
             $ppn = (float)($validated['ppn'] ?? 0);
             $pph = (float)($validated['pph'] ?? 0);
-            $billAmount = round($dpp + $ppn - $pph, 2);
+            $billAmount = round($dpp + $ppn - $pph + $extraCost, 2);
             if ($billAmount < 0) {
                 return response()->json([
                     'status' => 'error',
@@ -758,7 +771,7 @@ class BudgetMarketingController extends Controller
         } elseif (!empty($validated['tax_rule_id'])) {
             $rule = BudgetTaxRule::find($validated['tax_rule_id']);
             if ($rule) {
-                $calc = $this->service->calculateTax($rule, $nominal);
+                $calc = $this->service->calculateTax($rule, $baseNominal, $extraCost);
                 $dpp = $calc['dpp'];
                 $ppn = $calc['ppn'];
                 $pph = $calc['pph'];
@@ -767,7 +780,10 @@ class BudgetMarketingController extends Controller
         }
 
         $invCarbon = Carbon::parse($validated['invoice_date']);
-        $quarter = 'Q' . (int)ceil($invCarbon->month / 3) . ' ' . $invCarbon->year;
+        $quarter = $this->service->generateQuarterLabel(
+            $validated['invoice_date'],
+            $validated['activity_end_date'] ?? null
+        );
 
         $budgetId = $validated['budget_id'] ?? null;
         if (!$budgetId) {
@@ -809,6 +825,8 @@ class BudgetMarketingController extends Controller
             'activity_end_date' => $validated['activity_end_date'] ?? null,
             'due_date' => $validated['due_date'],
             'initial_amount' => $nominal,
+            'extra_cost' => $extraCost,
+            'extra_cost_note' => $validated['extra_cost_note'] ?? null,
             'dpp' => $dpp,
             'ppn' => $ppn,
             'pph' => $pph,
@@ -861,6 +879,8 @@ class BudgetMarketingController extends Controller
             'activity_end_date' => ['nullable', 'date'],
             'due_date' => ['sometimes', 'date'],
             'initial_amount' => ['sometimes', 'numeric', 'min:0'],
+            'extra_cost' => ['nullable', 'numeric', 'min:0'],
+            'extra_cost_note' => ['nullable', 'string', 'max:255'],
             'dpp' => ['nullable', 'numeric', 'min:0'],
             'ppn' => ['nullable', 'numeric', 'min:0'],
             'pph' => ['nullable', 'numeric', 'min:0'],
@@ -893,9 +913,17 @@ class BudgetMarketingController extends Controller
         }
 
         $nominal = isset($validated['initial_amount']) ? (float)$validated['initial_amount'] : (float)$invoice->initial_amount;
+        $extraCost = array_key_exists('extra_cost', $validated) ? (float)($validated['extra_cost'] ?? 0) : (float)($invoice->extra_cost ?? 0);
+        if ($extraCost > $nominal + 0.0001) {
+            return response()->json([
+                'status' => 'error',
+                'message' => 'Biaya tambahan tidak boleh lebih besar dari total nominal disetujui.',
+            ], 422);
+        }
+        $baseNominal = max(0, $nominal - $extraCost);
         $ruleId = array_key_exists('tax_rule_id', $validated) ? $validated['tax_rule_id'] : $invoice->tax_rule_id;
 
-        $dpp = $nominal;
+        $dpp = $baseNominal;
         $ppn = 0;
         $pph = 0;
         $billAmount = $nominal;
@@ -904,7 +932,7 @@ class BudgetMarketingController extends Controller
             $dpp = (float)$validated['dpp'];
             $ppn = (float)($validated['ppn'] ?? 0);
             $pph = (float)($validated['pph'] ?? 0);
-            $billAmount = round($dpp + $ppn - $pph, 2);
+            $billAmount = round($dpp + $ppn - $pph + $extraCost, 2);
             if ($billAmount < 0) {
                 return response()->json([
                     'status' => 'error',
@@ -914,7 +942,7 @@ class BudgetMarketingController extends Controller
         } elseif ($ruleId) {
             $rule = BudgetTaxRule::find($ruleId);
             if ($rule) {
-                $calc = $this->service->calculateTax($rule, $nominal);
+                $calc = $this->service->calculateTax($rule, $baseNominal, $extraCost);
                 $dpp = $calc['dpp'];
                 $ppn = $calc['ppn'];
                 $pph = $calc['pph'];
@@ -922,9 +950,12 @@ class BudgetMarketingController extends Controller
             }
         }
 
-        if (isset($validated['invoice_date'])) {
-            $invCarbon = Carbon::parse($validated['invoice_date']);
-            $validated['quarter'] = 'Q' . (int)ceil($invCarbon->month / 3) . ' ' . $invCarbon->year;
+        $startDate = $validated['invoice_date'] ?? ($invoice->invoice_date ? $invoice->invoice_date->format('Y-m-d') : null);
+        $endDate = array_key_exists('activity_end_date', $validated)
+            ? $validated['activity_end_date']
+            : ($invoice->activity_end_date ? $invoice->activity_end_date->format('Y-m-d') : null);
+        if ($startDate) {
+            $validated['quarter'] = $this->service->generateQuarterLabel($startDate, $endDate);
         }
 
         // Validasi: Edit invoice tidak boleh menyebabkan total pembayaran sebelumnya melebihi tagihan baru

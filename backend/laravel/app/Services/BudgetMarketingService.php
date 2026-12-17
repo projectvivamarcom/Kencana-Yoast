@@ -17,29 +17,30 @@ class BudgetMarketingService
 {
     /**
      * Hitung Pajak (DPP, PPN, PPH, dan Net Tagihan yang Harus Dibayar)
+     * Catatan: Biaya tambahan ($extraCost) tidak dikenakan pajak.
      */
-    public function calculateTax(BudgetTaxRule $rule, float $nominal): array
+    public function calculateTax(BudgetTaxRule $rule, float $nominal, float $extraCost = 0.0): array
     {
         $f = (float)($rule->dpp_factor ?: 1.0);
         $ppnRate = (float)($rule->ppn_rate / 100);
         $pphRate = (float)($rule->pph_rate / 100);
 
         if ($rule->is_ppn_included) {
-            // Nominal Awal sudah termasuk PPN
+            // Nominal Pokok sudah termasuk PPN
             $base = $nominal / (1 + ($ppnRate * $f));
             $dpp = round($base * $f, 2);
             $ppn = round($dpp * $ppnRate, 2);
             $pph = round($base * $pphRate, 2);
-            // Vendor dibayar: Nominal Awal dikurangi potongan PPh
-            $billAmount = round($nominal - $pph, 2);
+            // Vendor dibayar: (DPP + PPN - PPh) + Biaya Tambahan
+            $billAmount = round(($dpp + $ppn) - $pph + $extraCost, 2);
         } else {
-            // Nominal Awal belum termasuk PPN
+            // Nominal Pokok belum termasuk PPN
             $base = $nominal;
             $dpp = round($base * $f, 2);
             $ppn = round($dpp * $ppnRate, 2);
             $pph = round($base * $pphRate, 2);
-            // Vendor dibayar: (DPP + PPN) dikurangi potongan PPh
-            $billAmount = round(($dpp + $ppn) - $pph, 2);
+            // Vendor dibayar: (DPP + PPN - PPh) + Biaya Tambahan
+            $billAmount = round(($dpp + $ppn) - $pph + $extraCost, 2);
         }
 
         return [
@@ -47,8 +48,66 @@ class BudgetMarketingService
             'dpp' => $dpp,
             'ppn' => $ppn,
             'pph' => $pph,
+            'extra_cost' => round($extraCost, 2),
+            'approved_amount' => round($nominal + $extraCost, 2),
             'bill_amount' => $billAmount,
         ];
+    }
+
+    /**
+     * Bagi periode pelaksanaan (tanggal awal - tanggal akhir) secara proporsional per hari ke tiap bulan.
+     * Hasil: ['YYYY-M' => proportion] (M = 1..12).
+     */
+    public function splitPeriodByMonth(string $startDate, ?string $endDate = null): array
+    {
+        $start = Carbon::parse(substr($startDate, 0, 10))->startOfDay();
+        $end = $endDate ? Carbon::parse(substr($endDate, 0, 10))->startOfDay() : $start->copy();
+        if ($end->lt($start)) {
+            $end = $start->copy();
+        }
+
+        $totalDays = $start->diffInDays($end) + 1;
+        if ($totalDays <= 0 || $totalDays > 4000) {
+            return [];
+        }
+
+        $out = [];
+        $cursor = $start->copy();
+        while ($cursor->lte($end)) {
+            $monthEnd = $cursor->copy()->endOfMonth()->startOfDay();
+            $segEnd = $end->lt($monthEnd) ? $end : $monthEnd;
+            $daysInSeg = $cursor->diffInDays($segEnd) + 1;
+            $key = $cursor->format('Y') . '-' . (int)$cursor->format('n');
+            $out[$key] = ($out[$key] ?? 0.0) + ($daysInSeg / $totalDays);
+            $cursor = $segEnd->copy()->addDay();
+        }
+
+        return $out;
+    }
+
+    /**
+     * Generate label kuartal otomatis: 'Q1 2026', 'Q1-Q2 2026', atau 'Q4 2026 - Q1 2027'.
+     */
+    public function generateQuarterLabel(string $startDate, ?string $endDate = null): string
+    {
+        $s = Carbon::parse(substr($startDate, 0, 10));
+        $e = $endDate ? Carbon::parse(substr($endDate, 0, 10)) : $s->copy();
+        if ($e->lt($s)) {
+            $e = $s->copy();
+        }
+
+        $y1 = (int)$s->format('Y');
+        $q1 = (int)ceil((int)$s->format('n') / 3);
+        $y2 = (int)$e->format('Y');
+        $q2 = (int)ceil((int)$e->format('n') / 3);
+
+        if ($y1 === $y2 && $q1 === $q2) {
+            return "Q{$q1} {$y1}";
+        }
+        if ($y1 === $y2) {
+            return "Q{$q1}-Q{$q2} {$y1}";
+        }
+        return "Q{$q1} {$y1} - Q{$q2} {$y2}";
     }
 
     /**
@@ -148,17 +207,29 @@ class BudgetMarketingService
                 $totalRealization += (float)$p->amount;
             }
         } else {
-            // Basis Invoice (Default Akrual): tanggal invoice & nominal awal
+            // Basis Invoice (Default Akrual): tanggal awal - tanggal akhir dibagi proporsional per hari
+            $yearStart = "{$year}-01-01";
+            $yearEnd = "{$year}-12-31";
             $invoicesQuery = BudgetInvoice::whereIn('budget_id', $budgetIds)
-                ->whereYear('invoice_date', $year);
+                ->whereDate('invoice_date', '<=', $yearEnd)
+                ->whereRaw('COALESCE(activity_end_date, invoice_date) >= ?', [$yearStart]);
 
             $invoices = $invoicesQuery->get();
             foreach ($invoices as $inv) {
-                $m = (int)Carbon::parse($inv->invoice_date)->format('n');
-                if ($m >= 1 && $m <= 12) {
-                    $monthlyActuals[$m] += (float)$inv->initial_amount;
+                $startStr = $inv->invoice_date ? $inv->invoice_date->format('Y-m-d') : $yearStart;
+                $endStr = $inv->activity_end_date ? $inv->activity_end_date->format('Y-m-d') : $startStr;
+                $splits = $this->splitPeriodByMonth($startStr, $endStr);
+                foreach ($splits as $ym => $prop) {
+                    [$yPart, $mPart] = explode('-', $ym);
+                    if ((int)$yPart === $year) {
+                        $m = (int)$mPart;
+                        $amt = (float)$inv->initial_amount * $prop;
+                        if ($m >= 1 && $m <= 12) {
+                            $monthlyActuals[$m] += $amt;
+                        }
+                        $totalRealization += $amt;
+                    }
                 }
-                $totalRealization += (float)$inv->initial_amount;
             }
         }
 
@@ -400,9 +471,13 @@ class BudgetMarketingService
 
         $items = $invoices->map(function (BudgetInvoice $inv) {
             $dibayar = (float)$inv->payments->sum('amount');
+            $startStr = $inv->invoice_date ? $inv->invoice_date->format('Y-m-d') : '';
+            $endStr = $inv->activity_end_date ? $inv->activity_end_date->format('Y-m-d') : $startStr;
             return [
                 'kegiatan' => $inv->activity_name ?: $inv->vendor_name,
-                'tanggal' => $inv->invoice_date ? $inv->invoice_date->format('Y-m-d') : '',
+                'tanggal' => $startStr,
+                'akhir' => $endStr,
+                'q' => $inv->quarter ?: ($startStr ? $this->generateQuarterLabel($startStr, $endStr) : '-'),
                 'cabang' => $inv->branch ?? '',
                 'lokasi' => $inv->execution_location ?? '',
                 'benefit' => $inv->benefit_notes ?? '',

@@ -100,6 +100,8 @@ export interface BudgetInvoice {
   activity_end_date?: string | null
   due_date: string
   initial_amount: number
+  extra_cost?: number
+  extra_cost_note?: string | null
   dpp: number
   ppn: number
   pph: number
