@@ -2,11 +2,16 @@ import { laravelClient } from './http/laravelClient'
 
 export async function crmFetch<T = unknown>(
   path: string,
-  options?: { method?: string; body?: string }
+  options?: { method?: string; body?: string | FormData }
 ): Promise<{ ok: boolean; status: number; data: T }> {
   try {
     const method = (options?.method || 'GET').toUpperCase()
-    const payload = options?.body ? JSON.parse(options.body) : undefined
+    const payload =
+      options?.body instanceof FormData
+        ? options.body
+        : options?.body
+          ? JSON.parse(options.body)
+          : undefined
     const url = `/admin/crm${path}`
     const response =
       method === 'POST'
