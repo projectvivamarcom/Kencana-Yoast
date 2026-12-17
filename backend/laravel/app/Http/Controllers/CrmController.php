@@ -389,8 +389,16 @@ class CrmController extends Controller
             ->where('year', (int) ($request->query('year', 2026)));
 
         if ($user && !$canViewAll && !empty($user->name)) {
-            $needle = '%' . strtolower(trim((string) $user->name)) . '%';
-            $importedBuilder->whereRaw('LOWER(pic_name) LIKE ?', [$needle]);
+            $uname = strtolower(trim((string) $user->name));
+            $aliases = [$uname];
+            if ($uname === 'wawa') {
+                $aliases[] = 'salwa';
+            }
+            $importedBuilder->where(function ($q) use ($aliases) {
+                foreach ($aliases as $alias) {
+                    $q->orWhereRaw('LOWER(pic_name) LIKE ?', ['%' . $alias . '%']);
+                }
+            });
         }
 
         $importedQuery = $importedBuilder
