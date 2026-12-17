@@ -365,7 +365,95 @@ class CrmController extends Controller
             ];
         })->values();
 
-        return response()->json(['rows' => $rows]);
+        $importedQuery = DB::table('crm_kpi_imports')
+            ->where('year', (int) ($request->query('year', 2026)))
+            ->orderBy('month')
+            ->orderBy('pic_name')
+            ->get()
+            ->map(function ($item) {
+                return [
+                    'id' => $item->id,
+                    'year' => (int) $item->year,
+                    'month' => (int) $item->month,
+                    'monthLabel' => $item->month_label,
+                    'picName' => $item->pic_name,
+                    'salesRealization' => (float) $item->sales_realization,
+                    'salesTarget' => 150000000,
+                    'arSales' => (float) $item->ar_sales,
+                    'callRealization' => (int) $item->call_realization,
+                    'callTarget' => 2500,
+                    'arCall' => (float) $item->ar_call,
+                    'poin' => (float) $item->poin,
+                    'incentiveAmount' => (float) $item->incentive_amount,
+                ];
+            })
+            ->values();
+
+        return response()->json([
+            'rows' => $rows,
+            'importedRows' => $importedQuery,
+        ]);
+    }
+
+    public function importKpi(Request $request)
+    {
+        $validated = $request->validate([
+            'year' => ['nullable', 'integer', 'min:2020', 'max:2100'],
+            'rows' => ['required', 'array', 'min:1'],
+            'rows.*.month' => ['required', 'integer', 'min:1', 'max:12'],
+            'rows.*.monthLabel' => ['required', 'string', 'max:50'],
+            'rows.*.picName' => ['required', 'string', 'max:120'],
+            'rows.*.salesRealization' => ['required', 'numeric', 'min:0'],
+            'rows.*.arSales' => ['required', 'numeric', 'min:0'],
+            'rows.*.callRealization' => ['required', 'integer', 'min:0'],
+            'rows.*.arCall' => ['required', 'numeric', 'min:0'],
+            'rows.*.poin' => ['required', 'numeric', 'min:0'],
+        ]);
+
+        $year = (int) ($validated['year'] ?? 2026);
+        $userId = $request->user()?->id;
+        $now = now();
+        $zeroBelow = 70;
+        $minAr = 85;
+        $incentiveIndex = 0.10;
+        $count = 0;
+
+        foreach ($validated['rows'] as $row) {
+            $salesRealization = (float) $row['salesRealization'];
+            $arSales = round((float) $row['arSales'], 2);
+            $poin = round((float) $row['poin'], 2);
+
+            $incentiveAmount = 0;
+            if ($arSales >= $zeroBelow && $poin >= $minAr) {
+                $incentiveAmount = round($salesRealization * ($incentiveIndex / 100));
+            }
+
+            DB::table('crm_kpi_imports')->updateOrInsert(
+                [
+                    'year' => $year,
+                    'month' => (int) $row['month'],
+                    'pic_name' => trim($row['picName']),
+                ],
+                [
+                    'month_label' => trim($row['monthLabel']),
+                    'sales_realization' => $salesRealization,
+                    'ar_sales' => $arSales,
+                    'call_realization' => (int) $row['callRealization'],
+                    'ar_call' => round((float) $row['arCall'], 2),
+                    'poin' => $poin,
+                    'incentive_amount' => $incentiveAmount,
+                    'imported_by' => $userId,
+                    'updated_at' => $now,
+                    'created_at' => $now,
+                ]
+            );
+            $count++;
+        }
+
+        return response()->json([
+            'ok' => true,
+            'importedCount' => $count,
+        ]);
     }
 
     public function leadDetail($id)
@@ -835,6 +923,7 @@ class CrmController extends Controller
 
         $inserted = 0;
         $maxId = (int) DB::table('crm_leads')->max('id');
+        $sourceCache = [];
 
         foreach ($rows as $row) {
             $normalized = $this->normalizePhone($row['phone'] ?? '');
@@ -846,6 +935,22 @@ class CrmController extends Controller
                 continue;
             }
 
+            $sourceName = trim((string) ($row['source'] ?? $row['sourceName'] ?? $row['prospek_type'] ?? $row['customer_type'] ?? ''));
+            $sourceId = null;
+            if ($sourceName !== '') {
+                if (!isset($sourceCache[$sourceName])) {
+                    $existingSource = DB::table('crm_sources')->where('name', $sourceName)->first();
+                    $sourceCache[$sourceName] = $existingSource
+                        ? (int) $existingSource->id
+                        : (int) DB::table('crm_sources')->insertGetId([
+                            'name' => $sourceName,
+                            'created_at' => now(),
+                            'updated_at' => now(),
+                        ]);
+                }
+                $sourceId = $sourceCache[$sourceName];
+            }
+
             $maxId++;
             DB::table('crm_leads')->insert([
                 'lead_code' => 'LEAD-' . str_pad((string) $maxId, 6, '0', STR_PAD_LEFT),
@@ -853,6 +958,7 @@ class CrmController extends Controller
                 'name' => $row['name'] ?? 'Tanpa Nama',
                 'location' => $row['location'] ?? null,
                 'need' => $row['need'] ?? null,
+                'source_id' => $sourceId,
                 'status' => 'Follow Up',
                 'entry_date' => now()->toDateString(),
                 'next_follow_up_at' => now()->toDateString(),

@@ -980,7 +980,7 @@
           <div>
             <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Total Realisasi Sales</div>
             <div class="text-xl font-bold text-slate-900 mt-1.5 tabular-nums">
-              Rp {{ kpiData.rows.reduce((s: number, r: any) => s + Number(r.salesRealization || 0), 0).toLocaleString('id-ID') }}
+              Rp {{ activeKpiRows.reduce((s: number, r: any) => s + Number(r.salesRealization || 0), 0).toLocaleString('id-ID') }}
             </div>
             <div class="text-[11px] text-slate-500 mt-1">Target Rp 150.000.000 / PIC</div>
           </div>
@@ -993,7 +993,7 @@
           <div>
             <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Total Call</div>
             <div class="text-xl font-bold text-slate-900 mt-1.5 tabular-nums">
-              {{ kpiData.rows.reduce((s: number, r: any) => s + Number(r.callRealization || 0), 0).toLocaleString('id-ID') }}
+              {{ activeKpiRows.reduce((s: number, r: any) => s + Number(r.callRealization || 0), 0).toLocaleString('id-ID') }}
             </div>
             <div class="text-[11px] text-slate-500 mt-1">Target 2.500 call / PIC</div>
           </div>
@@ -1017,7 +1017,7 @@
           <div>
             <div class="text-[11px] font-semibold uppercase tracking-wider text-emerald-700/80">Total Insentif</div>
             <div class="text-xl font-bold text-emerald-700 mt-1.5 tabular-nums">
-              Rp {{ kpiData.rows.reduce((s: number, r: any) => s + Number(r.incentiveAmount || 0), 0).toLocaleString('id-ID') }}
+              Rp {{ activeKpiRows.reduce((s: number, r: any) => s + Number(r.incentiveAmount || 0), 0).toLocaleString('id-ID') }}
             </div>
             <div class="text-[11px] text-emerald-600/80 mt-1">Estimasi pencairan periode ini</div>
           </div>
@@ -1035,9 +1035,54 @@
               Jabatan: <strong class="text-slate-700">Telemarketing</strong> • Masa Evaluasi Scheme KPI Per Semester • Indeks Insentif: <strong class="text-emerald-700">0.10%</strong>
             </p>
           </div>
-          <span class="px-3 py-1 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-700 border border-slate-200">
-            {{ kpiData.rows.length }} PIC
-          </span>
+          <div class="flex flex-wrap items-center gap-2">
+            <select
+              v-if="kpiImportedMonths.length"
+              v-model="kpiSourceMode"
+              class="px-2.5 py-1.5 rounded-lg text-xs font-medium bg-slate-50 border border-slate-200 text-slate-700"
+            >
+              <option value="imported">Data Import Excel</option>
+              <option value="live">Live CRM</option>
+            </select>
+            <select
+              v-if="kpiSourceMode === 'imported' && kpiImportedMonths.length"
+              v-model="kpiMonthFilter"
+              class="px-2.5 py-1.5 rounded-lg text-xs font-medium bg-slate-50 border border-slate-200 text-slate-700"
+            >
+              <option value="ALL">Semua Bulan (2026)</option>
+              <option v-for="m in kpiImportedMonths" :key="m.month" :value="m.month">
+                {{ m.monthLabel }}
+              </option>
+            </select>
+            <input
+              ref="kpiFileInput"
+              type="file"
+              accept=".xlsx,.xls"
+              class="hidden"
+              @change="handleKpiExcelUpload"
+            />
+            <button
+              type="button"
+              :disabled="!activeKpiRows.length"
+              @click="exportKpiExcel"
+              class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-blue-600 hover:bg-blue-700 text-white transition-colors disabled:opacity-50"
+            >
+              <Download class="w-3.5 h-3.5" />
+              Ekspor Excel
+            </button>
+            <button
+              type="button"
+              :disabled="kpiImporting"
+              @click="kpiFileInput?.click()"
+              class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-600 hover:bg-emerald-700 text-white transition-colors disabled:opacity-50"
+            >
+              <Upload class="w-3.5 h-3.5" />
+              {{ kpiImporting ? 'Mengimpor...' : 'Import KPI Excel' }}
+            </button>
+            <span class="px-3 py-1 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-700 border border-slate-200">
+              {{ activeKpiRows.length }} PIC
+            </span>
+          </div>
         </div>
 
         <div class="px-4 md:px-5 py-3 bg-slate-50/70 border-b border-slate-100 flex flex-wrap items-center gap-2 text-[11px]">
@@ -1053,14 +1098,14 @@
           </span>
         </div>
 
-        <div v-if="!kpiData.rows.length" class="text-center py-10 text-xs text-slate-400">
+        <div v-if="!activeKpiRows.length" class="text-center py-10 text-xs text-slate-400">
           Belum ada data KPI.
         </div>
 
         <div v-else class="p-4 md:p-5 space-y-4">
           <div
-            v-for="r in kpiData.rows"
-            :key="r.picId"
+            v-for="r in activeKpiRows"
+            :key="r.picId || r.picName"
             class="rounded-xl border border-slate-200 overflow-hidden bg-white"
           >
             <div class="px-4 py-3 bg-slate-900 text-white flex flex-wrap items-center justify-between gap-2">
@@ -2356,8 +2401,182 @@ const maxDmOmset = computed(() => {
   return list.reduce((m: number, s: any) => Math.max(m, Number(s.omset || 0)), 0)
 })
 
+const kpiSourceMode = ref<'imported' | 'live'>('imported')
+const kpiMonthFilter = ref<number | 'ALL'>('ALL')
+const kpiImporting = ref(false)
+const kpiFileInput = ref<HTMLInputElement | null>(null)
+
+const kpiImportedMonths = computed(() => {
+  const list = kpiData.value?.importedRows || []
+  const map = new Map<number, string>()
+  for (const r of list) {
+    if (!map.has(r.month)) map.set(r.month, r.monthLabel)
+  }
+  return Array.from(map.entries())
+    .sort((a, b) => a[0] - b[0])
+    .map(([month, monthLabel]) => ({ month, monthLabel }))
+})
+
+const activeKpiRows = computed(() => {
+  const imported = kpiData.value?.importedRows || []
+  if (kpiSourceMode.value === 'imported' && imported.length) {
+    if (kpiMonthFilter.value !== 'ALL') {
+      return imported.filter((r: any) => Number(r.month) === Number(kpiMonthFilter.value))
+    }
+    const byPic = new Map<string, any>()
+    for (const r of imported) {
+      const key = r.picName
+      if (!byPic.has(key)) {
+        byPic.set(key, {
+          picId: key,
+          picName: key,
+          salesRealization: 0,
+          salesTarget: 150000000,
+          arSalesSum: 0,
+          callRealization: 0,
+          callTarget: 2500,
+          arCallSum: 0,
+          poinSum: 0,
+          incentiveAmount: 0,
+          count: 0,
+        })
+      }
+      const acc = byPic.get(key)
+      acc.salesRealization += Number(r.salesRealization || 0)
+      acc.arSalesSum += Number(r.arSales || 0)
+      acc.callRealization += Number(r.callRealization || 0)
+      acc.arCallSum += Number(r.arCall || 0)
+      acc.poinSum += Number(r.poin || 0)
+      acc.incentiveAmount += Number(r.incentiveAmount || 0)
+      acc.count += 1
+    }
+    return Array.from(byPic.values()).map((acc) => ({
+      picId: acc.picId,
+      picName: acc.picName,
+      salesRealization: acc.salesRealization,
+      salesTarget: acc.salesTarget * acc.count,
+      arSales: acc.count ? Number((acc.arSalesSum / acc.count).toFixed(1)) : 0,
+      callRealization: acc.callRealization,
+      callTarget: acc.callTarget * acc.count,
+      arCall: acc.count ? Number((acc.arCallSum / acc.count).toFixed(1)) : 0,
+      poin: acc.count ? Number((acc.poinSum / acc.count).toFixed(1)) : 0,
+      incentiveAmount: acc.incentiveAmount,
+    }))
+  }
+  return kpiData.value?.rows || []
+})
+
+function exportKpiExcel() {
+  const rows = activeKpiRows.value
+  if (!rows.length) return
+  const periodLabel =
+    kpiSourceMode.value === 'imported'
+      ? kpiMonthFilter.value === 'ALL'
+        ? 'Semua_Bulan_2026'
+        : (kpiImportedMonths.value.find((m) => m.month === Number(kpiMonthFilter.value))?.monthLabel || 'Bulan').replace(/\s+/g, '_')
+      : 'Live_CRM'
+
+  const sheetData = rows.map((r: any) => ({
+    'Nama PIC': r.picName,
+    'Target Sales (Rp)': Number(r.salesTarget || 0),
+    'Realisasi Sales (Rp)': Number(r.salesRealization || 0),
+    'AR Sales (%)': Number(r.arSales || 0),
+    'Target Call': Number(r.callTarget || 0),
+    'Realisasi Call': Number(r.callRealization || 0),
+    'AR Call (%)': Number(r.arCall || 0),
+    'Poin': Number(r.poin || 0),
+    'Insentif (Rp)': Number(r.incentiveAmount || 0),
+  }))
+
+  const ws = XLSX.utils.json_to_sheet(sheetData)
+  const wb = XLSX.utils.book_new()
+  XLSX.utils.book_append_sheet(wb, ws, 'KPI Telemarketing')
+  XLSX.writeFile(wb, `KPI_Telemarketing_${periodLabel}.xlsx`)
+}
+
+async function handleKpiExcelUpload(e: Event) {
+  const input = e.target as HTMLInputElement
+  const file = input.files?.[0]
+  if (!file) return
+  kpiImporting.value = true
+  try {
+    const buf = await file.arrayBuffer()
+    const wb = XLSX.read(buf, { type: 'array' })
+    const sheetName = wb.SheetNames.find(
+      (n) => n.trim().toUpperCase() === 'LAPORAN CAPAIAN TELEMARKETING'
+    )
+    if (!sheetName) {
+      errorMsg.value = 'Sheet "LAPORAN CAPAIAN TELEMARKETING" tidak ditemukan di file Excel.'
+      return
+    }
+    const ws = wb.Sheets[sheetName]
+    const aoa: any[][] = XLSX.utils.sheet_to_json(ws, { header: 1, defval: 0 })
+    const monthNames = [
+      'January', 'February', 'March', 'April', 'May', 'June',
+      'July', 'August', 'September', 'October', 'November', 'December',
+    ]
+    const blockRows = [3, 9, 15, 21]
+    const blockCols = [1, 6, 11]
+    const parsedRows: any[] = []
+
+    blockRows.forEach((rIdx, br) => {
+      blockCols.forEach((cIdx, bc) => {
+        const monthNum = br * 3 + bc + 1
+        const rawMonth = String(aoa[rIdx]?.[cIdx] || '').trim()
+        const monthLabel = rawMonth || `${monthNames[monthNum - 1]} 2026`
+        for (let p = 0; p < 3; p++) {
+          const row = aoa[rIdx + 2 + p] || []
+          const picName = String(row[0] || '').trim()
+          if (!picName) continue
+          const salesRealization = Number(row[cIdx] || 0) || 0
+          let arSales = Number(row[cIdx + 1] || 0) || 0
+          if (arSales > 0 && arSales <= 2) arSales = Number((arSales * 100).toFixed(2))
+          const callRealization = Math.round(Number(row[cIdx + 2] || 0) || 0)
+          let arCall = Number(row[cIdx + 3] || 0) || 0
+          if (arCall > 0 && arCall <= 2) arCall = Number((arCall * 100).toFixed(2))
+          const poin = Number(row[cIdx + 4] || 0) || 0
+          parsedRows.push({
+            month: monthNum,
+            monthLabel,
+            picName,
+            salesRealization,
+            arSales,
+            callRealization,
+            arCall,
+            poin,
+          })
+        }
+      })
+    })
+
+    if (!parsedRows.length) {
+      errorMsg.value = 'Tidak ada data KPI yang dapat dibaca dari sheet tersebut.'
+      return
+    }
+
+    const res = await crmFetch('/kpi/import', {
+      method: 'POST',
+      body: JSON.stringify({ year: 2026, rows: parsedRows }),
+    })
+    if (!res.ok) {
+      errorMsg.value = 'Gagal menyimpan data KPI ke server.'
+      return
+    }
+    errorMsg.value = ''
+    kpiSourceMode.value = 'imported'
+    const kpiRes = await crmFetch('/kpi')
+    if (kpiRes.ok) kpiData.value = kpiRes.data
+  } catch (err) {
+    console.error(err)
+    errorMsg.value = 'Gagal membaca file Excel KPI.'
+  } finally {
+    kpiImporting.value = false
+    input.value = ''
+  }
+}
+
 const avgKpiPoin = computed(() => {
-  const rows = kpiData.value?.rows || []
+  const rows = activeKpiRows.value
   if (!rows.length) return 0
   const total = rows.reduce((s: number, r: any) => s + Number(r.poin || 0), 0)
   return (total / rows.length).toFixed(1)
@@ -2523,7 +2742,9 @@ async function openDetailModal(lead: any) {
 }
 
 async function loadData() {
-  loading.value = true
+  if (!hasCurrentData.value) {
+    loading.value = true
+  }
   errorMsg.value = ''
 
   const path = crmPath.value
