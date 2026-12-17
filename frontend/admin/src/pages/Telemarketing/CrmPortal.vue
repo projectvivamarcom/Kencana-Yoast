@@ -1483,7 +1483,7 @@
           </div>
           <div>
             <label class="block font-medium text-slate-700 mb-1">Indeks Insentif (%)</label>
-            <input v-model.number="settingsForm.incentive_index" type="number" step="0.01" class="w-full px-3 py-2 rounded-lg border border-slate-200" />
+            <input v-model.number="settingsForm.incentive_index" @blur="settingsForm.incentive_index = Math.round((Number(settingsForm.incentive_index) || 0) * 100) / 100" type="number" step="0.01" class="w-full px-3 py-2 rounded-lg border border-slate-200" />
           </div>
         </div>
       </div>
@@ -2137,7 +2137,7 @@ const filteredKencanaProducts = computed(() => {
 })
 async function loadAdminProducts() {
   try {
-    const res = await fetch('/api/public/products?per_page=200')
+    const res = await fetch('/api-laravel/api/v1/public/products?per_page=200')
     if (!res.ok) return
     const json = await res.json()
     const items = Array.isArray(json?.data) ? json.data : Array.isArray(json) ? json : []

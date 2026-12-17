@@ -178,7 +178,7 @@ function openEditModal(item: any) {
     target_area: item.target_area,
     target_audience: item.target_audience,
     creative_concept: item.creative_concept,
-    channels: item.channels,
+    channels: Array.isArray(item.channels) ? item.channels.join(', ') : (item.channels || ''),
     goal: item.goal,
     proposed_budget: item.proposed_budget,
     approved_budget: item.approved_budget,
@@ -196,10 +196,19 @@ function openEditModal(item: any) {
 async function saveProgram() {
   saving.value = true
   try {
+    const rawChannels = formData.value.channels
+    const channelsArray = Array.isArray(rawChannels)
+      ? rawChannels
+      : String(rawChannels || '')
+          .split(',')
+          .map((s) => s.trim())
+          .filter(Boolean)
+    const payload = { ...formData.value, channels: channelsArray }
+
     if (isEditing.value && formData.value.id) {
-      await nmccService.updateHijacking(formData.value.id, formData.value)
+      await nmccService.updateHijacking(formData.value.id, payload)
     } else {
-      await nmccService.createHijacking(formData.value)
+      await nmccService.createHijacking(payload)
     }
     showFormModal.value = false
     await fetchPrograms(currentPage.value)
