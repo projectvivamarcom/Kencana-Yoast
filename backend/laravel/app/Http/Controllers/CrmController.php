@@ -365,8 +365,15 @@ class CrmController extends Controller
             ];
         })->values();
 
-        $importedQuery = DB::table('crm_kpi_imports')
-            ->where('year', (int) ($request->query('year', 2026)))
+        $importedBuilder = DB::table('crm_kpi_imports')
+            ->where('year', (int) ($request->query('year', 2026)));
+
+        if ($user && !$canViewAll && !empty($user->name)) {
+            $needle = '%' . strtolower(trim((string) $user->name)) . '%';
+            $importedBuilder->whereRaw('LOWER(pic_name) LIKE ?', [$needle]);
+        }
+
+        $importedQuery = $importedBuilder
             ->orderBy('month')
             ->orderBy('pic_name')
             ->get()

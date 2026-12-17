@@ -90,6 +90,14 @@
         <h3 class="text-sm font-bold text-blue-900 border-b border-slate-100 pb-2">Filter Data</h3>
 
         <div class="space-y-1">
+          <label class="text-xs font-semibold text-slate-500">Tahun</label>
+          <select v-model="filters.year" @change="loadData" class="w-full px-2.5 py-2 text-xs border border-slate-300 rounded-lg">
+            <option value="ALL">Semua Tahun</option>
+            <option v-for="y in yearOptions" :key="y" :value="String(y)">{{ y }}</option>
+          </select>
+        </div>
+
+        <div class="space-y-1">
           <label class="text-xs font-semibold text-slate-500">Dasar Tanggal</label>
           <select v-model="filters.dateBasis" @change="loadData" class="w-full px-2.5 py-2 text-xs border border-slate-300 rounded-lg">
             <option value="lead">Tanggal Lead</option>
@@ -423,7 +431,11 @@ const loading = ref(false)
 const errorMsg = ref('')
 const toastMsg = ref('')
 
+const currentYear = new Date().getFullYear()
+const yearOptions = [currentYear + 1, currentYear, currentYear - 1, currentYear - 2]
+
 const filters = reactive({
+  year: String(currentYear),
   dateBasis: 'lead',
   startDate: '',
   endDate: '',
@@ -589,24 +601,32 @@ async function loadData() {
   if (!gasUrl.value) {
     loading.value = true
     try {
+      const kpiYearParam = filters.year !== 'ALL' ? `?year=${encodeURIComponent(filters.year)}` : ''
       const [leadsRes, kpiRes] = await Promise.all([
         crmFetch<{ leads: any[] }>('/leads?page=1&pageSize=500'),
-        crmFetch<{ rows: any[] }>('/kpi'),
+        crmFetch<{ rows: any[]; importedRows?: any[] }>(`/kpi${kpiYearParam}`),
       ])
       const rows = leadsRes.ok && Array.isArray(leadsRes.data?.leads) ? leadsRes.data.leads : []
       const kpiRows = kpiRes.ok && Array.isArray(kpiRes.data?.rows) ? kpiRes.data.rows : []
+      const importedKpiRows = kpiRes.ok && Array.isArray(kpiRes.data?.importedRows) ? kpiRes.data.importedRows : []
 
       const filteredRows = rows.filter((l: any) => {
-        if (filters.owner && (l.pic?.name || '') !== filters.owner) return false
-        if (filters.prospekType && (l.source?.name || '') !== filters.prospekType) return false
-        if (filters.stage && (l.isFinished ? 'Selesai' : l.status) !== filters.stage) return false
+        const entryDate = String(l.entryDate || l.createdAt || '').slice(0, 10)
+        if (filters.year !== 'ALL' && entryDate && !entryDate.startsWith(filters.year)) return false
+        if (filters.startDate && entryDate && entryDate < filters.startDate) return false
+        if (filters.endDate && entryDate && entryDate > filters.endDate) return false
+        if (filters.owner !== 'ALL' && (l.pic?.name || '') !== filters.owner) return false
+        if (filters.prospekType !== 'ALL' && (l.source?.name || '') !== filters.prospekType) return false
+        if (filters.stage !== 'ALL' && (l.isFinished ? 'Selesai' : l.status) !== filters.stage) return false
         return true
       })
 
       const totalLeads = filteredRows.length
       const orderLeads = filteredRows.filter((l: any) => l.status === 'Order' || l.orderCount > 0 || l.isFinished).length
       const totalOrders = filteredRows.reduce((s: number, l: any) => s + Number(l.orderCount || 0), 0)
-      const totalOmset = kpiRows.reduce((s: number, r: any) => s + Number(r.salesRealization || 0), 0)
+      const liveOmset = kpiRows.reduce((s: number, r: any) => s + Number(r.salesRealization || 0), 0)
+      const importedOmset = importedKpiRows.reduce((s: number, r: any) => s + Number(r.salesRealization || 0), 0)
+      const totalOmset = liveOmset > 0 ? liveOmset : importedOmset
 
       const prospekMap: Record<string, number> = {}
       const monthMap: Record<string, { omset: number; transactions: number }> = {}
