@@ -2715,10 +2715,11 @@ async function handleKpiExcelUpload(e: Event) {
         const monthNum = br * 3 + bc + 1
         const rawMonth = String(aoa[rIdx]?.[cIdx] || '').trim()
         const monthLabel = rawMonth || `${monthNames[monthNum - 1]} 2026`
-        for (let p = 0; p < 3; p++) {
-          const row = aoa[rIdx + 2 + p] || []
+        const nextBlockRow = blockRows[br + 1] ?? aoa.length
+        for (let r = rIdx + 2; r < nextBlockRow; r++) {
+          const row = aoa[r] || []
           const picName = String(row[0] || '').trim()
-          if (!picName) continue
+          if (!picName || picName === '0' || /^(total|jumlah|grand\s*total)/i.test(picName)) continue
           const salesRealization = Number(row[cIdx] || 0) || 0
           let arSales = Number(row[cIdx + 1] || 0) || 0
           if (arSales > 0 && arSales <= 2) arSales = Number((arSales * 100).toFixed(2))
