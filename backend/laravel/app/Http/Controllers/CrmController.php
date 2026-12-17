@@ -165,6 +165,28 @@ class CrmController extends Controller
         ]);
 
         $picId = $validated['pic_id'] ?? null;
+        $pic = $picId ? DB::table('users')->select('id', 'name')->where('id', $picId)->first() : null;
+
+        if (is_string($id) && str_starts_with($id, 'pnw-')) {
+            $pnwId = (int) substr($id, 4);
+            $lead = DB::table('penawaran_leads')->where('id', $pnwId)->first();
+            if (!$lead) {
+                return response()->json(['error' => 'Lead tidak ditemukan'], 404);
+            }
+
+            DB::table('penawaran_leads')
+                ->where('id', $pnwId)
+                ->update([
+                    'pic_name' => $pic ? $pic->name : null,
+                    'updated_at' => now(),
+                ]);
+
+            return response()->json([
+                'id' => $id,
+                'pic' => $pic ? ['id' => $pic->id, 'name' => $pic->name] : null,
+            ]);
+        }
+
         $updated = DB::table('crm_leads')
             ->where('id', $id)
             ->update([
@@ -175,8 +197,6 @@ class CrmController extends Controller
         if (!$updated) {
             return response()->json(['error' => 'Lead tidak ditemukan'], 404);
         }
-
-        $pic = $picId ? DB::table('users')->select('id', 'name')->where('id', $picId)->first() : null;
 
         return response()->json([
             'id' => (int) $id,
