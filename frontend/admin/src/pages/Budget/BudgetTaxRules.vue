@@ -35,8 +35,8 @@ const form = ref({
   name: '',
   is_ppn_included: false,
   dpp_factor: 1.0,
-  ppn_rate: 0.11,
-  pph_rate: 0.02,
+  ppn_rate: 11,
+  pph_rate: 2,
   status: 'Aktif' as 'Aktif' | 'Nonaktif',
   description: ''
 })
@@ -111,8 +111,8 @@ function openModal(rule?: BudgetTaxRule) {
       name: '',
       is_ppn_included: false,
       dpp_factor: 1.0,
-      ppn_rate: 0.11,
-      pph_rate: 0.02,
+      ppn_rate: 11,
+      pph_rate: 2,
       status: 'Aktif',
       description: ''
     }
@@ -339,10 +339,10 @@ function formatPercent(val: number): string {
                   </td>
                   <td class="py-3 px-4 text-right font-mono text-xs">{{ Number(rule.dpp_factor).toFixed(2) }}</td>
                   <td class="py-3 px-4 text-right font-semibold text-emerald-600 dark:text-emerald-400 text-xs">
-                    {{ formatPercent(Number(rule.ppn_rate)) }}
+                    {{ Number(rule.ppn_rate) }}%
                   </td>
                   <td class="py-3 px-4 text-right font-semibold text-amber-600 dark:text-amber-400 text-xs">
-                    {{ formatPercent(Number(rule.pph_rate)) }}
+                    {{ Number(rule.pph_rate) }}%
                   </td>
                   <td class="py-3 px-4 text-center">
                     <span
