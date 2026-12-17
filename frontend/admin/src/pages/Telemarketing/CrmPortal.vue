@@ -1704,6 +1704,43 @@
       </div>
     </div>
 
+    <div v-if="confirmModal.open" class="fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-[1px] flex items-center justify-center p-4">
+      <div class="bg-white rounded-xl shadow-xl border border-slate-200 w-full max-w-sm p-5 space-y-4">
+        <div class="flex items-start gap-3">
+          <div class="w-9 h-9 rounded-full bg-amber-100 text-amber-600 flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01M10.29 3.86l-7.4 12.82A2 2 0 004.62 20h14.76a2 2 0 001.73-3.32l-7.4-12.82a2 2 0 00-3.42 0z" />
+            </svg>
+          </div>
+          <div class="space-y-1">
+            <h3 class="text-sm font-bold text-slate-800">{{ confirmModal.title }}</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">{{ confirmModal.message }}</p>
+          </div>
+        </div>
+        <div class="flex justify-end gap-2 pt-1">
+          <button
+            @click="closeConfirmModal"
+            :disabled="confirmModal.loading"
+            class="px-3.5 py-1.5 text-xs font-medium rounded-lg border border-slate-300 text-slate-700 hover:bg-slate-50 disabled:opacity-50"
+          >
+            Batal
+          </button>
+          <button
+            @click="executeConfirmModal"
+            :disabled="confirmModal.loading"
+            :class="[
+              'px-3.5 py-1.5 text-xs font-medium rounded-lg text-white disabled:opacity-50',
+              confirmModal.variant === 'danger'
+                ? 'bg-red-600 hover:bg-red-700'
+                : 'bg-amber-600 hover:bg-amber-700'
+            ]"
+          >
+            {{ confirmModal.loading ? 'Memproses...' : confirmModal.confirmText }}
+          </button>
+        </div>
+      </div>
+    </div>
+
     <div v-if="callModalLead" class="fixed inset-0 z-50 bg-slate-900/40 flex items-center justify-center p-4">
       <div class="bg-white rounded-xl shadow-xl border border-slate-200 w-full max-w-md p-5 space-y-4">
         <div class="flex items-center justify-between">
@@ -2165,14 +2202,75 @@ async function submitEditLead() {
     modalError.value = (r.data as any)?.error || (r.data as any)?.message || 'Gagal mengubah lead'
   }
 }
-async function deleteLeadItem(l: any) {
-  if (!window.confirm(`Hapus lead "${l.name}"?`)) return
-  const r = await crmFetch(`/leads/${l.id}`, { method: 'DELETE' })
-  if (r.ok) {
-    await loadData()
-  } else {
-    errorMsg.value = (r.data as any)?.error || 'Gagal menghapus lead'
+const confirmModal = ref<{
+  open: boolean
+  title: string
+  message: string
+  confirmText: string
+  variant: 'warning' | 'danger'
+  loading: boolean
+  onConfirm: (() => Promise<void>) | null
+}>({
+  open: false,
+  title: '',
+  message: '',
+  confirmText: 'Ya, Lanjutkan',
+  variant: 'warning',
+  loading: false,
+  onConfirm: null,
+})
+
+function openConfirmModal(opts: {
+  title: string
+  message: string
+  confirmText?: string
+  variant?: 'warning' | 'danger'
+  onConfirm: () => Promise<void>
+}) {
+  confirmModal.value = {
+    open: true,
+    title: opts.title,
+    message: opts.message,
+    confirmText: opts.confirmText || 'Ya, Lanjutkan',
+    variant: opts.variant || 'warning',
+    loading: false,
+    onConfirm: opts.onConfirm,
   }
+}
+
+function closeConfirmModal() {
+  if (confirmModal.value.loading) return
+  confirmModal.value.open = false
+  confirmModal.value.onConfirm = null
+}
+
+async function executeConfirmModal() {
+  if (!confirmModal.value.onConfirm || confirmModal.value.loading) return
+  confirmModal.value.loading = true
+  try {
+    await confirmModal.value.onConfirm()
+    confirmModal.value.open = false
+    confirmModal.value.onConfirm = null
+  } finally {
+    confirmModal.value.loading = false
+  }
+}
+
+function deleteLeadItem(l: any) {
+  openConfirmModal({
+    title: 'Hapus Lead',
+    message: `Apakah Anda yakin ingin menghapus lead "${l.name}"?`,
+    confirmText: 'Hapus',
+    variant: 'danger',
+    onConfirm: async () => {
+      const r = await crmFetch(`/leads/${l.id}`, { method: 'DELETE' })
+      if (r.ok) {
+        await loadData()
+      } else {
+        errorMsg.value = (r.data as any)?.error || 'Gagal menghapus lead'
+      }
+    },
+  })
 }
 
 const showAddLeadModal = ref(false)
@@ -2583,9 +2681,16 @@ async function claimLead(lead: any) {
   }
 }
 
-async function unclaimLead(lead: any) {
-  if (!window.confirm(`Apakah Anda yakin tidak jadi mengambil lead "${lead.name}"?`)) return
-  await updateLeadPic(lead, '')
+function unclaimLead(lead: any) {
+  openConfirmModal({
+    title: 'Batalkan Ambil Lead',
+    message: `Apakah Anda yakin tidak jadi mengambil lead "${lead.name}"?`,
+    confirmText: 'Ya, Batalkan',
+    variant: 'warning',
+    onConfirm: async () => {
+      await updateLeadPic(lead, '')
+    },
+  })
 }
 
 async function updateLeadPic(lead: any, picIdStr: string) {
