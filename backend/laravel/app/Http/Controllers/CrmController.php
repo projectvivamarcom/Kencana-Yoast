@@ -916,7 +916,12 @@ class CrmController extends Controller
                 continue;
             }
 
-            if (isset($existingPhones[$normalized]) || isset($seenInBatch[$normalized])) {
+            $statusStr = trim((string) ($row['status'] ?? ''));
+            $statusLower = strtolower($statusStr);
+            $isOrderRow = str_contains($statusLower, 'order') || str_contains($statusLower, 'selesai');
+            $needStr = trim((string) ($row['need'] ?? $row['kebutuhan'] ?? ''));
+
+            if ((isset($existingPhones[$normalized]) || isset($seenInBatch[$normalized])) && !$isOrderRow && $needStr === '') {
                 $duplicates[] = [
                     'row' => $idx + 1,
                     'name' => $name ?: '-',
@@ -941,7 +946,9 @@ class CrmController extends Controller
                 'status' => trim((string) ($row['status'] ?? '')),
                 'jenis_event' => trim((string) ($row['jenis_event'] ?? '')),
                 'next_follow_up_at' => trim((string) ($row['next_follow_up_at'] ?? '')),
-                'omset' => trim((string) ($row['omset'] ?? '')),
+                'omset' => trim((string) ($row['omset'] ?? $row['amount'] ?? '')),
+                'sp_number' => trim((string) ($row['sp_number'] ?? $row['no_sp'] ?? $row['spNumber'] ?? '')),
+                'customer_id_text' => trim((string) ($row['customer_id_text'] ?? $row['id_customer'] ?? $row['customerIdText'] ?? '')),
             ];
         }
 
