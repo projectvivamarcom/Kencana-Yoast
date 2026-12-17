@@ -132,6 +132,12 @@ class CrmRegionController extends Controller
             });
         }
 
+        if (Schema::hasTable('crm_region_customers') && !Schema::hasColumn('crm_region_customers', 'address')) {
+            Schema::table('crm_region_customers', function (Blueprint $table) {
+                $table->string('address', 500)->nullable()->after('name');
+            });
+        }
+
         if (DB::table('crm_regions')->count() === 0) {
             $seedPath = database_path('data/region_customers_seed.json');
             if (is_file($seedPath)) {
