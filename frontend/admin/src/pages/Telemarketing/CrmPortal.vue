@@ -399,6 +399,7 @@
                   <th class="px-3 py-2">Nama</th>
                   <th class="px-3 py-2">No. HP</th>
                   <th class="px-3 py-2">Lokasi</th>
+                  <th class="px-3 py-2">Source</th>
                   <th class="px-3 py-2">Kebutuhan</th>
                 </tr>
               </thead>
@@ -408,6 +409,7 @@
                   <td class="px-3 py-1.5 font-medium text-slate-800">{{ r.name }}</td>
                   <td class="px-3 py-1.5 text-slate-600">{{ r.phone }}</td>
                   <td class="px-3 py-1.5 text-slate-600">{{ r.location || '-' }}</td>
+                  <td class="px-3 py-1.5 text-slate-600">{{ r.source || '-' }}</td>
                   <td class="px-3 py-1.5 text-slate-600">{{ r.need || '-' }}</td>
                 </tr>
               </tbody>
@@ -718,6 +720,7 @@
                   <th class="px-3 py-2">Nama</th>
                   <th class="px-3 py-2">No. HP</th>
                   <th class="px-3 py-2">Lokasi</th>
+                  <th class="px-3 py-2">Source</th>
                   <th class="px-3 py-2">Kebutuhan</th>
                 </tr>
               </thead>
@@ -727,6 +730,7 @@
                   <td class="px-3 py-1.5 font-medium text-slate-800">{{ r.name }}</td>
                   <td class="px-3 py-1.5 text-slate-600">{{ r.phone }}</td>
                   <td class="px-3 py-1.5 text-slate-600">{{ r.location || '-' }}</td>
+                  <td class="px-3 py-1.5 text-slate-600">{{ r.source || '-' }}</td>
                   <td class="px-3 py-1.5 text-slate-600">{{ r.need || '-' }}</td>
                 </tr>
               </tbody>
@@ -939,6 +943,7 @@
                   <th class="px-3 py-2">Nama</th>
                   <th class="px-3 py-2">No. HP</th>
                   <th class="px-3 py-2">Lokasi</th>
+                  <th class="px-3 py-2">Source</th>
                   <th class="px-3 py-2">Kebutuhan</th>
                 </tr>
               </thead>
@@ -948,6 +953,7 @@
                   <td class="px-3 py-1.5 font-medium text-slate-800">{{ r.name }}</td>
                   <td class="px-3 py-1.5 text-slate-600">{{ r.phone }}</td>
                   <td class="px-3 py-1.5 text-slate-600">{{ r.location || '-' }}</td>
+                  <td class="px-3 py-1.5 text-slate-600">{{ r.source || '-' }}</td>
                   <td class="px-3 py-1.5 text-slate-600">{{ r.need || '-' }}</td>
                 </tr>
               </tbody>
@@ -1155,6 +1161,7 @@
                   <th class="px-3 py-2">Nama</th>
                   <th class="px-3 py-2">No. HP</th>
                   <th class="px-3 py-2">Lokasi</th>
+                  <th class="px-3 py-2">Source</th>
                   <th class="px-3 py-2">Kebutuhan</th>
                 </tr>
               </thead>
@@ -1164,6 +1171,7 @@
                   <td class="px-3 py-1.5 font-medium text-slate-800">{{ r.name }}</td>
                   <td class="px-3 py-1.5 text-slate-600">{{ r.phone }}</td>
                   <td class="px-3 py-1.5 text-slate-600">{{ r.location || '-' }}</td>
+                  <td class="px-3 py-1.5 text-slate-600">{{ r.source || '-' }}</td>
                   <td class="px-3 py-1.5 text-slate-600">{{ r.need || '-' }}</td>
                 </tr>
               </tbody>
@@ -1465,6 +1473,7 @@
                   <th class="px-3 py-2">Nama</th>
                   <th class="px-3 py-2">No. HP</th>
                   <th class="px-3 py-2">Lokasi</th>
+                  <th class="px-3 py-2">Source</th>
                   <th class="px-3 py-2">Kebutuhan</th>
                 </tr>
               </thead>
@@ -1474,6 +1483,7 @@
                   <td class="px-3 py-1.5 font-medium text-slate-800">{{ r.name }}</td>
                   <td class="px-3 py-1.5 text-slate-600">{{ r.phone }}</td>
                   <td class="px-3 py-1.5 text-slate-600">{{ r.location || '-' }}</td>
+                  <td class="px-3 py-1.5 text-slate-600">{{ r.source || '-' }}</td>
                   <td class="px-3 py-1.5 text-slate-600">{{ r.need || '-' }}</td>
                 </tr>
               </tbody>
@@ -1600,6 +1610,7 @@
                   <th class="px-3 py-2">Nama</th>
                   <th class="px-3 py-2">No. HP</th>
                   <th class="px-3 py-2">Lokasi</th>
+                  <th class="px-3 py-2">Source</th>
                   <th class="px-3 py-2">Kebutuhan</th>
                 </tr>
               </thead>
@@ -1609,6 +1620,7 @@
                   <td class="px-3 py-1.5 font-medium text-slate-800">{{ r.name }}</td>
                   <td class="px-3 py-1.5 text-slate-600">{{ r.phone }}</td>
                   <td class="px-3 py-1.5 text-slate-600">{{ r.location || '-' }}</td>
+                  <td class="px-3 py-1.5 text-slate-600">{{ r.source || '-' }}</td>
                   <td class="px-3 py-1.5 text-slate-600">{{ r.need || '-' }}</td>
                 </tr>
               </tbody>
@@ -1776,6 +1788,7 @@
                   <th class="px-3 py-2">Nama</th>
                   <th class="px-3 py-2">No. HP</th>
                   <th class="px-3 py-2">Lokasi</th>
+                  <th class="px-3 py-2">Source</th>
                   <th class="px-3 py-2">Kebutuhan</th>
                 </tr>
               </thead>
@@ -1785,6 +1798,7 @@
                   <td class="px-3 py-1.5 font-medium text-slate-800">{{ r.name }}</td>
                   <td class="px-3 py-1.5 text-slate-600">{{ r.phone }}</td>
                   <td class="px-3 py-1.5 text-slate-600">{{ r.location || '-' }}</td>
+                  <td class="px-3 py-1.5 text-slate-600">{{ r.source || '-' }}</td>
                   <td class="px-3 py-1.5 text-slate-600">{{ r.need || '-' }}</td>
                 </tr>
               </tbody>
@@ -3105,7 +3119,7 @@ const allQueueItems = computed(() => {
 })
 
 const queueSources = computed(() => {
-  const set = new Set<string>()
+  const set = new Set<string>(SHEET_SOURCES)
   for (const item of allQueueItems.value) {
     if (item.source?.name) set.add(item.source.name)
   }
@@ -3235,7 +3249,7 @@ const importError = ref('')
 const importSuccess = ref('')
 const importPreviewData = ref<{
   summary: { total: number; valid: number; duplicates: number; invalid: number }
-  valid: Array<{ row: number; name: string; phone: string; location: string; need: string }>
+  valid: Array<{ row: number; name: string; phone: string; location: string; need: string; source?: string }>
   duplicates: Array<{ row: number; name: string; phone: string; reason: string }>
   invalid: Array<{ row: number; name: string; phone: string; reason: string }>
 } | null>(null)
