@@ -196,7 +196,11 @@
                 <td class="p-2.5 font-mono text-[11px] text-slate-500">{{ l.leadCode }}</td>
                 <td class="p-2.5 font-semibold text-slate-800">{{ l.name }}</td>
                 <td class="p-2.5 text-slate-700">{{ l.phoneNormalized || '-' }}</td>
-                <td class="p-2.5 text-slate-600 max-w-[200px] truncate" :title="l.need || ''">{{ l.need || '-' }}</td>
+                <td
+                  class="p-2.5 text-slate-600 max-w-[200px] truncate cursor-pointer hover:text-blue-600 hover:underline"
+                  :title="l.need ? `${l.need} (Klik untuk lihat detail)` : ''"
+                  @click="l.need && openDetailModal(l)"
+                >{{ l.need || '-' }}</td>
                 <td class="p-2.5 text-slate-600">{{ l.source?.name || '-' }}</td>
                 <td class="p-2.5">
                   <button
@@ -511,7 +515,11 @@
                 <td class="p-2.5 font-semibold text-slate-800">{{ l.name }}</td>
                 <td class="p-2.5 text-slate-700">{{ l.phoneNormalized || 'Perlu dilengkapi' }}</td>
                 <td class="p-2.5 text-slate-600">{{ l.location || '-' }}</td>
-                <td class="p-2.5 text-slate-600 max-w-[200px] truncate" :title="l.need || ''">{{ l.need || '-' }}</td>
+                <td
+                  class="p-2.5 text-slate-600 max-w-[200px] truncate cursor-pointer hover:text-blue-600 hover:underline"
+                  :title="l.need ? `${l.need} (Klik untuk lihat detail)` : ''"
+                  @click="l.need && openDetailModal(l)"
+                >{{ l.need || '-' }}</td>
                 <td class="p-2.5 text-slate-600">{{ l.source?.name || '-' }}</td>
                 <td class="p-2.5">
                   <button
@@ -2409,9 +2417,10 @@ const SOURCE_OPTIONS = [
   'Google Ads',
 ]
 const addLeadSourceOptions = computed(() => {
+  const base = Array.from(new Set([...SOURCE_OPTIONS, 'Launcher', 'Customer Umum', 'Customer Walk In', 'Google Ads']))
   // Saat edit, pertahankan source lama lead (mis. "Penawaran") agar pilihannya tidak hilang
   const current = editLeadTarget.value?.source?.name
-  return current && !SOURCE_OPTIONS.includes(current) ? [...SOURCE_OPTIONS, current] : SOURCE_OPTIONS
+  return current && !base.includes(current) ? [...base, current] : base
 })
 
 const authStore = useAuthStore()
@@ -2817,7 +2826,7 @@ const leadLocations = computed(() => {
 })
 
 const leadSources = computed(() => {
-  const set = new Set<string>()
+  const set = new Set<string>(['Launcher', 'Database Kencana', 'Penawaran', 'Digital Marketing', 'Event'])
   for (const l of leadsData.value?.leads || []) {
     if (l.source?.name) set.add(l.source.name)
   }
@@ -2978,7 +2987,7 @@ async function loadData() {
     if (r.ok) queueData.value = r.data
     else errorMsg.value = (r.data as any)?.error || 'Gagal memuat antrean'
   } else if (path === '/leads') {
-    const r = await crmFetch('/leads?page=1&pageSize=25')
+    const r = await crmFetch('/leads?page=1&pageSize=5000')
     if (r.ok) leadsData.value = r.data
     else errorMsg.value = (r.data as any)?.error || 'Gagal memuat daftar lead'
   } else if (path === '/dashboards/digital') {
