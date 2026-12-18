@@ -41,6 +41,7 @@ import EventsV2Execution from '../pages/EventsV2/EventsV2Execution.vue'
 import EventsV2Leads from '../pages/EventsV2/EventsV2Leads.vue'
 import EventsV2Evaluation from '../pages/EventsV2/EventsV2Evaluation.vue'
 import EventsV2Reports from '../pages/EventsV2/EventsV2Reports.vue'
+import EventsV2ContentRequests from '../pages/EventsV2/EventsV2ContentRequests.vue'
 import SocmedOverview from '../pages/Socmed/SocmedOverview.vue'
 import SocmedPlanning from '../pages/Socmed/SocmedPlanning.vue'
 import SocmedRequests from '../pages/Socmed/SocmedRequests.vue'
@@ -346,6 +347,12 @@ const routes = [
     name: 'EventsV2Reports',
     component: EventsV2Reports,
     meta: { requiresAuth: true, permission: 'events.view', title: 'Reports & Export Event ‹ Kencana Admin' }
+  },
+  {
+    path: '/events-v2/content-requests',
+    name: 'EventsV2ContentRequests',
+    component: EventsV2ContentRequests,
+    meta: { requiresAuth: true, permission: 'events.view', title: 'Request Konten Event ‹ Kencana Admin' }
   },
   {
     path: '/categories',
