@@ -1924,6 +1924,15 @@
               </li>
             </ul>
           </div>
+          <div>
+            <label class="block font-medium text-slate-700 mb-1">Kebutuhan</label>
+            <textarea
+              v-model="addLeadForm.need"
+              rows="2"
+              placeholder="Contoh: Kanal C 0.75mm, Reng, Spandek..."
+              class="w-full px-3 py-2 border border-slate-300 rounded-lg"
+            ></textarea>
+          </div>
           <div class="grid grid-cols-2 gap-2.5">
             <div>
               <label class="block font-medium text-slate-700 mb-1">Source</label>
@@ -2593,6 +2602,7 @@ const addLeadForm = ref({
   name: '',
   phone: '',
   location: '',
+  need: '',
   sourceName: 'Customer Umum',
   status: 'Follow Up',
   customerIdText: '',
@@ -2605,10 +2615,11 @@ function openAddLeadModal() {
     name: '',
     phone: '',
     location: '',
+    need: '',
     sourceName: 'Customer Umum',
     status: 'Follow Up',
     customerIdText: '',
-  claimSelf: true,
+    claimSelf: true,
   }
   showAddLeadModal.value = true
 }
