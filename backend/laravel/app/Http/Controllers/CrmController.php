@@ -128,6 +128,8 @@ class CrmController extends Controller
                         'source' => ['name' => 'Penawaran'],
                         'pic' => $p->pic_name ? ['name' => $p->pic_name] : null,
                         'status' => $p->status ?? 'Baru',
+                        'entryDate' => !empty($p->created_at) ? substr((string) $p->created_at, 0, 10) : null,
+                        'createdAt' => $p->created_at ?? null,
                         'orderCount' => ($p->status ?? '') === 'Order' ? 1 : 0,
                         'isFinished' => false,
                         'isPenawaran' => true,
