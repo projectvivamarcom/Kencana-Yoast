@@ -497,7 +497,7 @@ onMounted(() => {
             />
           </template>
 
-          <Column field="title" header="Project" style="min-width: 220px">
+          <Column field="title" header="Project" style="min-width: 180px">
             <template #body="{ data }">
               <div class="font-semibold text-slate-800">{{ data.title }}</div>
               <div
@@ -509,29 +509,13 @@ onMounted(() => {
             </template>
           </Column>
 
-          <Column field="format" header="Tipe Project" style="min-width: 150px">
+          <Column field="format" header="Tipe Project" style="min-width: 120px">
             <template #body="{ data }">
               <Tag :value="data.format || 'Billboard'" severity="secondary" />
             </template>
           </Column>
 
-          <Column header="PIC (From)" style="min-width: 140px">
-            <template #body="{ data }">
-              <span class="text-slate-700">
-                {{ parseMetaFromBrief(data.brief, 'PIC \\(From\\)') !== '-' ? parseMetaFromBrief(data.brief, 'PIC \\(From\\)') : (data.creator?.name || '-') }}
-              </span>
-            </template>
-          </Column>
-
-          <Column header="Owner (To)" style="min-width: 150px">
-            <template #body="{ data }">
-              <span class="text-slate-700">
-                {{ data.assignee?.name || parseMetaFromBrief(data.brief, 'Owner \\(To\\)') }}
-              </span>
-            </template>
-          </Column>
-
-          <Column field="status" header="Status" style="min-width: 130px">
+          <Column field="status" header="Status" style="min-width: 115px">
             <template #body="{ data }">
               <Tag :value="getStatusLabel(data.status)" :severity="getStatusSeverity(data.status)" />
             </template>
