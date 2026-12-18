@@ -48,7 +48,7 @@ const showCreateModal = ref(false)
 const showDetailModal = ref(false)
 const selectedRequest = ref<any>(null)
 
-const tipeProjectOptions = [
+const defaultTipeProjectOptions = [
   'Event',
   'Story/Feed desain',
   'Konten sosmed',
@@ -71,6 +71,33 @@ const tipeProjectOptions = [
   'Signage Pameran',
   'Barcode Link',
 ]
+const customTipeProjects = ref<string[]>([])
+const tipeProjectOptions = computed(() =>
+  Array.from(new Set([...defaultTipeProjectOptions, ...customTipeProjects.value]))
+)
+
+async function fetchProjectTypes() {
+  try {
+    const map = await socmedApi.getFormats()
+    if (map && Array.isArray(map.project_type)) {
+      customTipeProjects.value = map.project_type
+    }
+  } catch {
+    // ignore
+  }
+}
+
+async function ensureProjectTypeSaved(name: string) {
+  const clean = name.trim()
+  if (!clean) return
+  if (tipeProjectOptions.value.some((t) => t.toLowerCase() === clean.toLowerCase())) return
+  try {
+    await socmedApi.storeFormat({ platform: 'project_type', name: clean })
+    customTipeProjects.value.push(clean)
+  } catch {
+    // ignore if already exists
+  }
+}
 
 const kebutuhanCetakOptions = [
   { label: 'Non Cetak', value: 'Non Cetak' },
@@ -174,6 +201,7 @@ async function submitRequest() {
 
   submitting.value = true
   try {
+    await ensureProjectTypeSaved(form.tipe_project)
     const validRefs = form.references.map((r) => r.trim()).filter((r) => r.length > 0)
     const picFrom = authStore.user?.name || '-'
     const composedBrief = [
@@ -298,6 +326,7 @@ const kpi = computed(() => {
 
 onMounted(() => {
   fetchRequests()
+  fetchProjectTypes()
 })
 </script>
 
