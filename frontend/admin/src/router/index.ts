@@ -69,6 +69,7 @@ import BudgetReports from '../pages/Budget/BudgetReports.vue'
 import NmccDashboard from '../pages/NMCC/NmccDashboard.vue'
 import NmccAreaMapping from '../pages/NMCC/NmccAreaMapping.vue'
 import OohList from '../pages/NMCC/OOH/OohList.vue'
+import NmccBillboardRequests from '../pages/NMCC/NmccBillboardRequests.vue'
 import TvList from '../pages/NMCC/TV/TvList.vue'
 import RadioList from '../pages/NMCC/Radio/RadioList.vue'
 import PortalList from '../pages/NMCC/Portal/PortalList.vue'
@@ -583,6 +584,12 @@ const routes = [
     name: 'NmccOoh',
     component: OohList,
     meta: { requiresAuth: true, permission: 'nmcc.ooh.view', title: 'OOH & Billboard Monitoring ‹ Kencana Admin' }
+  },
+  {
+    path: '/nmcc/billboard-requests',
+    name: 'NmccBillboardRequests',
+    component: NmccBillboardRequests,
+    meta: { requiresAuth: true, permission: 'nmcc.ooh.view', title: 'Request Desain Billboard ‹ Kencana Admin' }
   },
   {
     path: '/nmcc/tv',

@@ -615,6 +615,12 @@ const productsOpen = ref(true)
             </router-link>
           </li>
           <li>
+            <router-link to="/nmcc/billboard-requests" @click="emit('close')" :class="navCls(route.path.startsWith('/nmcc/billboard-requests'))" :title="collapsed ? 'Request Billboard' : ''" class="group">
+              <FileCheck2 :class="iconCls(route.path.startsWith('/nmcc/billboard-requests'))" />
+              <span v-if="!collapsed">Request Billboard</span>
+            </router-link>
+          </li>
+          <li>
             <router-link to="/nmcc/pnt" @click="emit('close')" :class="navCls(route.path.startsWith('/nmcc/pnt'))" :title="collapsed ? 'Papan Nama Toko (PNT)' : ''" class="group">
               <Store :class="iconCls(route.path.startsWith('/nmcc/pnt'))" />
               <span v-if="!collapsed">Papan Nama Toko</span>

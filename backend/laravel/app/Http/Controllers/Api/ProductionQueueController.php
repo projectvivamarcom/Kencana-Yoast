@@ -89,7 +89,7 @@ class ProductionQueueController extends Controller
         if ($source === 'all' || $source === 'content_request') {
             ContentRequest::with(['creator:id,name,division', 'assignee:id,name'])
                 ->where(function ($q) {
-                    $q->where('division', 'Event')
+                    $q->whereIn('division', ['Event', 'Billboard'])
                       ->orWhere('title', 'like', '[Event]%');
                 })
                 ->get()
@@ -98,11 +98,19 @@ class ProductionQueueController extends Controller
                     if ($status !== 'all' && $mappedStatus !== $status) {
                         return;
                     }
+                    $sourceLabel = 'Request Konten';
+                    if ($r->division === 'Event' || str_starts_with((string) $r->title, '[Event]')) {
+                        $sourceLabel = 'Event';
+                    } elseif ($r->division === 'Billboard') {
+                        $sourceLabel = 'Billboard';
+                    }
                     $items->push([
+                        'key' => 'content_request-' . $r->id,
                         'id' => $r->id,
+                        'code' => $r->code ?? ('REQ-' . $r->id),
                         'request_code' => $r->code ?? ('REQ-' . $r->id),
                         'source' => 'content_request',
-                        'source_label' => ($r->division === 'Event' || str_starts_with((string) $r->title, '[Event]')) ? 'Event' : 'Request Konten',
+                        'source_label' => $sourceLabel,
                         'type' => $r->format ?? $r->content_type,
                         'type_label' => $r->format ?? $r->content_type,
                         'division' => $r->division ?: ($r->creator?->division ?: 'Marketing'),
