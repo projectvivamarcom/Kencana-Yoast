@@ -293,6 +293,30 @@ watch(() => route.query.source, (s) => {
   fetchQueue(1)
 })
 
+function parseEventBriefMeta(brief?: string) {
+  if (!brief) return { tipe: '', cetak: '', size: '', picFrom: '', ownerTo: '' }
+  const get = (k: string) => {
+    const m = brief.match(new RegExp(`\\[${k}\\]:\\s*(.+)`, 'i'))
+    return m && m[1] ? m[1].trim() : ''
+  }
+  return {
+    tipe: get('Tipe Project'),
+    cetak: get('Kebutuhan Cetak'),
+    size: get('Size'),
+    picFrom: get('PIC \\(From\\)'),
+    ownerTo: get('Owner \\(To\\)'),
+  }
+}
+
+function stripEventBriefMeta(brief?: string) {
+  if (!brief) return ''
+  return brief
+    .split('\n')
+    .filter((line) => !/^\[(Tipe Project|Kebutuhan Cetak|Size|PIC \(From\)|Owner \(To\))\]:/i.test(line.trim()))
+    .join('\n')
+    .trim()
+}
+
 onMounted(() => {
   if (typeof route.query.source === 'string' && route.query.source) {
     filters.source = route.query.source
@@ -519,10 +543,45 @@ onMounted(() => {
             </template>
             <div v-if="detail.reference_link"><span class="text-slate-400">Referensi:</span> <a :href="detail.reference_link" target="_blank" class="text-[#C8102E] underline">Buka Referensi</a></div>
           </div>
-          <div v-else-if="detail" class="space-y-2">
-            <div><span class="text-slate-400">Judul:</span> <strong>{{ detail.title }}</strong></div>
-            <div><span class="text-slate-400">Objective:</span> {{ detail.objective }}</div>
-            <pre class="whitespace-pre-wrap font-sans p-3 rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">{{ detail.brief }}</pre>
+          <div v-else-if="detail" class="space-y-3">
+            <div class="grid grid-cols-2 gap-3 p-3.5 rounded-lg bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700">
+              <div>
+                <span class="text-slate-400 block text-xs">Nama Project</span>
+                <strong>{{ detail.title }}</strong>
+              </div>
+              <div>
+                <span class="text-slate-400 block text-xs">Tipe Project</span>
+                <strong>{{ parseEventBriefMeta(detail.brief).tipe || detail.format || '-' }}</strong>
+              </div>
+              <div>
+                <span class="text-slate-400 block text-xs">Kebutuhan Cetak</span>
+                <strong>{{ parseEventBriefMeta(detail.brief).cetak || '-' }}</strong>
+              </div>
+              <div>
+                <span class="text-slate-400 block text-xs">Size / Ukuran</span>
+                <strong>{{ parseEventBriefMeta(detail.brief).size || '-' }}</strong>
+              </div>
+              <div v-if="parseEventBriefMeta(detail.brief).picFrom">
+                <span class="text-slate-400 block text-xs">PIC (From)</span>
+                <strong>{{ parseEventBriefMeta(detail.brief).picFrom }}</strong>
+              </div>
+              <div v-if="parseEventBriefMeta(detail.brief).ownerTo">
+                <span class="text-slate-400 block text-xs">Owner (To)</span>
+                <strong>{{ parseEventBriefMeta(detail.brief).ownerTo }}</strong>
+              </div>
+            </div>
+            <div>
+              <span class="text-slate-400 block text-xs mb-1">Brief</span>
+              <pre class="whitespace-pre-wrap font-sans p-3 rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">{{ stripEventBriefMeta(detail.brief) || '-' }}</pre>
+            </div>
+            <div v-if="detail.references?.length">
+              <span class="text-slate-400 block text-xs mb-1">References</span>
+              <ul class="space-y-1">
+                <li v-for="refItem in detail.references" :key="refItem.id">
+                  <a :href="refItem.url" target="_blank" class="text-[#C8102E] underline text-xs break-all">{{ refItem.url }}</a>
+                </li>
+              </ul>
+            </div>
           </div>
 
           <!-- Aksi Produksi -->
