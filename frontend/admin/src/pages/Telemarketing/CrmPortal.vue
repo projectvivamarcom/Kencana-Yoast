@@ -2139,6 +2139,11 @@
             </div>
           </div>
 
+          <div v-if="detailData.lead?.need" class="p-3 rounded-lg bg-slate-50 border border-slate-200">
+            <h4 class="font-bold text-slate-700 mb-1">Kebutuhan</h4>
+            <p class="text-slate-700 whitespace-pre-wrap leading-relaxed">{{ detailData.lead.need }}</p>
+          </div>
+
           <div>
             <h4 class="font-bold text-slate-700 mb-2">Riwayat Order ({{ detailData.orders.length }})</h4>
             <div v-if="!detailData.orders.length" class="text-slate-400">Belum ada order.</div>
