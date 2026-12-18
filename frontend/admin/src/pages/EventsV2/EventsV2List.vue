@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref, computed, watch, onMounted } from 'vue'
-import { Plus, Search, QrCode, AlertTriangle, Eye, FileSpreadsheet } from 'lucide-vue-next'
+import { Plus, Search, QrCode, AlertTriangle, Eye, FileSpreadsheet, Pencil, Trash2 } from 'lucide-vue-next'
 import { useAuthStore } from '../../stores/authStore'
 import { eventsV2Api } from '../../services/eventsV2Api'
 import {
@@ -143,6 +143,57 @@ function openDetail(evt: EventV2) {
   showDetailModal.value = true
 }
 
+const showEditModal = ref(false)
+const editSubmitting = ref(false)
+const editForm = ref({
+  id: 0,
+  title: '',
+  event_date: '',
+  location: '',
+  budget_proposed: 0,
+})
+
+function openEdit(evt: EventV2) {
+  editForm.value = {
+    id: evt.id,
+    title: evt.name || '',
+    event_date: evt.date || '',
+    location: evt.location || '',
+    budget_proposed: sumBudgetProposed(evt.budgets) || 0,
+  }
+  showEditModal.value = true
+}
+
+async function submitEdit() {
+  if (editSubmitting.value) return
+  if (!editForm.value.title.trim()) return
+  editSubmitting.value = true
+  try {
+    const fd = new FormData()
+    fd.append('title', editForm.value.title.trim())
+    if (editForm.value.event_date) fd.append('event_date', editForm.value.event_date)
+    if (editForm.value.location) fd.append('location', editForm.value.location)
+    fd.append('budget_proposed', String(editForm.value.budget_proposed || 0))
+    await eventsV2Api.updateEvent(editForm.value.id, fd)
+    showEditModal.value = false
+    await loadEvents()
+  } catch (err: any) {
+    alert(err?.response?.data?.message || 'Gagal memperbarui event.')
+  } finally {
+    editSubmitting.value = false
+  }
+}
+
+async function handleDelete(evt: EventV2) {
+  if (!window.confirm(`Hapus event "${evt.name}"?`)) return
+  try {
+    await eventsV2Api.deleteEvent(evt.id)
+    await loadEvents()
+  } catch (err: any) {
+    alert(err?.response?.data?.message || 'Gagal menghapus event.')
+  }
+}
+
 function exportCsvPreview() {
   const rows = [
     ['Kode', 'Nama Event', 'Jenis', 'Format', 'Area', 'Staff', 'Cabang', 'Tier KPI', 'Tanggal', 'Status', 'Diajukan', 'QR Survey'],
@@ -276,9 +327,17 @@ function exportCsvPreview() {
               </td>
               <td class="px-4 py-3"><EventV2StatusBadge :status="evt.status" /></td>
               <td class="px-4 py-3 text-center">
-                <button @click.stop="openDetail(evt)" class="corp-btn-secondary py-1 px-2.5 text-xs">
-                  <Eye class="w-3 h-3" /> Detail
-                </button>
+                <div class="inline-flex items-center gap-1">
+                  <button @click.stop="openDetail(evt)" class="corp-btn-secondary py-1 px-2 text-xs" title="Detail">
+                    <Eye class="w-3 h-3" /> Detail
+                  </button>
+                  <button @click.stop="openEdit(evt)" class="corp-btn-secondary py-1 px-2 text-xs text-blue-600 hover:bg-blue-50" title="Edit">
+                    <Pencil class="w-3 h-3" />
+                  </button>
+                  <button @click.stop="handleDelete(evt)" class="corp-btn-secondary py-1 px-2 text-xs text-red-600 hover:bg-red-50" title="Hapus">
+                    <Trash2 class="w-3 h-3" />
+                  </button>
+                </div>
               </td>
             </tr>
           </tbody>
@@ -299,5 +358,39 @@ function exportCsvPreview() {
       @close="showCreateModal = false"
       @created="(id) => { loadEvents().then(() => { const found = apiEvents.find(e => String(e.id) === String(id)); if (found) openDetail(found) }) }"
     />
+
+    <!-- Edit Event Modal -->
+    <div v-if="showEditModal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4">
+      <div class="bg-white rounded-xl shadow-xl w-full max-w-md p-5 space-y-4">
+        <div class="flex items-center justify-between">
+          <h3 class="text-sm font-bold text-slate-800">Edit Event</h3>
+          <button @click="showEditModal = false" class="text-xs text-slate-400 hover:text-slate-600">Tutup</button>
+        </div>
+        <div class="space-y-3 text-xs">
+          <div>
+            <label class="block font-medium text-slate-700 mb-1">Nama Event</label>
+            <input v-model="editForm.title" type="text" class="w-full px-3 py-2 border border-slate-300 rounded-lg" />
+          </div>
+          <div>
+            <label class="block font-medium text-slate-700 mb-1">Tanggal Event</label>
+            <input v-model="editForm.event_date" type="date" class="w-full px-3 py-2 border border-slate-300 rounded-lg" />
+          </div>
+          <div>
+            <label class="block font-medium text-slate-700 mb-1">Lokasi</label>
+            <input v-model="editForm.location" type="text" class="w-full px-3 py-2 border border-slate-300 rounded-lg" />
+          </div>
+          <div>
+            <label class="block font-medium text-slate-700 mb-1">Budget Proposed (Rp)</label>
+            <input v-model.number="editForm.budget_proposed" type="number" min="0" class="w-full px-3 py-2 border border-slate-300 rounded-lg" />
+          </div>
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button @click="showEditModal = false" class="corp-btn-secondary py-1.5 px-3 text-xs">Batal</button>
+          <button @click="submitEdit" :disabled="editSubmitting" class="corp-btn-primary py-1.5 px-3 text-xs">
+            {{ editSubmitting ? 'Menyimpan...' : 'Simpan Perubahan' }}
+          </button>
+        </div>
+      </div>
+    </div>
   </div>
 </template>

@@ -104,6 +104,18 @@ export const eventsV2Api = {
     return res.data
   },
 
+  async updateEvent(id: number | string, formData: FormData) {
+    const res = await api.post(`/admin/events/${id}`, formData, {
+      headers: { 'Content-Type': 'multipart/form-data' },
+    })
+    return res.data
+  },
+
+  async deleteEvent(id: number | string) {
+    const res = await api.delete(`/admin/events/${id}`)
+    return res.data
+  },
+
   async getBudgetDashboard(params: { fiscal_year: number; staff_code?: string }) {
     const res = await api.get('/admin/events/budget-ledger/dashboard', { params })
     return res.data as {
