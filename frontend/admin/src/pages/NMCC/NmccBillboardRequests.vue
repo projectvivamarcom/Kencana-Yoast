@@ -20,6 +20,7 @@ import {
   FileText,
   Send,
   Eye,
+  Pencil,
   Trash2,
   Link as LinkIcon,
 } from 'lucide-vue-next'
@@ -43,6 +44,7 @@ const printFilter = ref('all')
 const showCreateModal = ref(false)
 const showDetailModal = ref(false)
 const selectedRequest = ref<any>(null)
+const editingId = ref<number | string | null>(null)
 
 const defaultTipeProjectOptions = [
   'Billboard',
@@ -122,6 +124,7 @@ const form = reactive({
 })
 
 function resetForm() {
+  editingId.value = null
   form.title = ''
   form.keterangan_project = 'Design'
   form.tipe_project = 'Billboard'
@@ -131,6 +134,55 @@ function resetForm() {
   form.deadline_at = todayStr
   form.brief = ''
   form.references = ['']
+}
+
+function openCreateModal() {
+  resetForm()
+  showCreateModal.value = true
+}
+
+function openEditModal(item: any) {
+  editingId.value = item.id
+  form.title = item.title || ''
+  const ket = parseMetaFromBrief(item.brief, 'Keterangan Project')
+  form.keterangan_project = ket !== '-' ? ket : ''
+  form.tipe_project = parseMetaFromBrief(item.brief, 'Tipe Project') !== '-'
+    ? parseMetaFromBrief(item.brief, 'Tipe Project')
+    : (item.format || 'Billboard')
+  const cetak = parseMetaFromBrief(item.brief, 'Kebutuhan Cetak')
+  form.kebutuhan_cetak = cetak !== '-' ? cetak : 'Cetak'
+  const sz = parseMetaFromBrief(item.brief, 'Size')
+  form.size = sz !== '-' ? sz : ''
+  form.priority = item.priority || 'normal'
+  form.deadline_at = item.deadline_at ? String(item.deadline_at).split('T')[0] : todayStr
+  form.brief = (item.brief || '')
+    .split('\n')
+    .filter((line: string) => !/^\[(Keterangan Project|Tipe Project|Kebutuhan Cetak|Size|PIC \(From\)|Owner \(To\))\]:/i.test(line.trim()))
+    .join('\n')
+    .trim()
+  form.references = item.references?.length ? item.references.map((r: any) => r.url) : ['']
+  showCreateModal.value = true
+}
+
+async function deleteRequest(item: any) {
+  if (!window.confirm(`Hapus request "${item.title}"?`)) return
+  try {
+    await socmedApi.deleteRequest(item.id)
+    toast.add({
+      severity: 'success',
+      summary: 'Berhasil Dihapus',
+      detail: 'Request desain Billboard berhasil dihapus.',
+      life: 3000,
+    })
+    await fetchRequests()
+  } catch (err: any) {
+    toast.add({
+      severity: 'error',
+      summary: 'Gagal Menghapus',
+      detail: err?.response?.data?.message || 'Tidak dapat menghapus request.',
+      life: 4000,
+    })
+  }
 }
 
 function addReferenceField() {
@@ -197,7 +249,7 @@ async function submitRequest() {
       .filter((line) => line !== null)
       .join('\n')
 
-    await socmedApi.createRequest({
+    const payload = {
       content_type: 'organik',
       source: 'request_divisi',
       division: 'Billboard',
@@ -209,12 +261,20 @@ async function submitRequest() {
       deadline_at: form.deadline_at,
       priority: form.priority,
       references: validRefs,
-    })
+    }
+
+    if (editingId.value) {
+      await socmedApi.updateRequest(editingId.value, payload)
+    } else {
+      await socmedApi.createRequest(payload)
+    }
 
     toast.add({
       severity: 'success',
-      summary: 'Request Terkirim',
-      detail: 'Request desain Billboard berhasil dibuat dan tersambung ke Request Lintas Divisi.',
+      summary: editingId.value ? 'Request Diperbarui' : 'Request Terkirim',
+      detail: editingId.value
+        ? 'Perubahan request desain Billboard berhasil disimpan.'
+        : 'Request desain Billboard berhasil dibuat dan tersambung ke Request Lintas Divisi.',
       life: 4000,
     })
     showCreateModal.value = false
@@ -333,7 +393,7 @@ onMounted(() => {
           <Button
             label="Buat Request Billboard"
             size="small"
-            @click="showCreateModal = true"
+            @click="openCreateModal"
           >
             <template #icon>
               <Plus class="w-4 h-4 mr-1.5" />
@@ -514,20 +574,46 @@ onMounted(() => {
             </template>
           </Column>
 
-          <Column header="Aksi" style="width: 90px" alignFrozen="right" frozen>
+          <Column header="Aksi" style="width: 130px" alignFrozen="right" frozen>
             <template #body="{ data }">
-              <Button
-                severity="secondary"
-                text
-                rounded
-                size="small"
-                title="Lihat Detail"
-                @click="openDetail(data)"
-              >
-                <template #icon>
-                  <Eye class="w-4 h-4" />
-                </template>
-              </Button>
+              <div class="flex items-center gap-1">
+                <Button
+                  severity="secondary"
+                  text
+                  rounded
+                  size="small"
+                  title="Lihat Detail"
+                  @click="openDetail(data)"
+                >
+                  <template #icon>
+                    <Eye class="w-4 h-4" />
+                  </template>
+                </Button>
+                <Button
+                  severity="info"
+                  text
+                  rounded
+                  size="small"
+                  title="Edit"
+                  @click="openEditModal(data)"
+                >
+                  <template #icon>
+                    <Pencil class="w-4 h-4" />
+                  </template>
+                </Button>
+                <Button
+                  severity="danger"
+                  text
+                  rounded
+                  size="small"
+                  title="Hapus"
+                  @click="deleteRequest(data)"
+                >
+                  <template #icon>
+                    <Trash2 class="w-4 h-4" />
+                  </template>
+                </Button>
+              </div>
             </template>
           </Column>
         </DataTable>
@@ -538,7 +624,7 @@ onMounted(() => {
     <Dialog
       v-model:visible="showCreateModal"
       modal
-      header="Buat Request Desain Billboard"
+      :header="editingId ? 'Edit Request Desain Billboard' : 'Buat Request Desain Billboard'"
       :style="{ width: '680px', maxWidth: '95vw' }"
     >
       <div class="space-y-4 pt-2">
@@ -654,9 +740,13 @@ onMounted(() => {
     <Dialog
       v-model:visible="showDetailModal"
       modal
-      :header="selectedRequest?.title || 'Detail Request Billboard'"
       :style="{ width: '640px', maxWidth: '95vw' }"
     >
+      <template #header>
+        <span class="font-semibold text-base text-slate-800 pr-6 leading-snug break-words">
+          {{ selectedRequest?.title || 'Detail Request Billboard' }}
+        </span>
+      </template>
       <div v-if="selectedRequest" class="space-y-4 text-sm">
         <div class="flex flex-wrap items-center gap-2">
           <Tag :value="getStatusLabel(selectedRequest.status)" :severity="getStatusSeverity(selectedRequest.status)" />
