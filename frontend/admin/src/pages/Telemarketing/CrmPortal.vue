@@ -2134,14 +2134,25 @@
           <div>
             <h4 class="font-bold text-slate-700 mb-2">Riwayat Order ({{ detailData.orders.length }})</h4>
             <div v-if="!detailData.orders.length" class="text-slate-400">Belum ada order.</div>
-            <div v-else class="space-y-1.5">
-              <div v-for="o in detailData.orders" :key="o.id" class="p-2.5 rounded-lg bg-slate-50 border border-slate-100 flex justify-between">
-                <div>
-                  <span class="font-semibold text-slate-800">{{ o.sp_number }}</span>
-                  <span class="text-slate-500 ml-2">{{ o.need || '-' }}</span>
-                </div>
-                <span class="font-bold text-green-700">Rp {{ Number(o.amount).toLocaleString('id-ID') }}</span>
-              </div>
+            <div v-else class="overflow-x-auto rounded-lg border border-slate-200">
+              <table class="w-full text-xs text-left">
+                <thead class="bg-slate-50 text-slate-600 border-b border-slate-200">
+                  <tr>
+                    <th class="px-3 py-2">Tanggal</th>
+                    <th class="px-3 py-2">No. SP</th>
+                    <th class="px-3 py-2">Apa yang Dibeli</th>
+                    <th class="px-3 py-2 text-right">Omset</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                  <tr v-for="o in detailData.orders" :key="o.id" class="hover:bg-slate-50">
+                    <td class="px-3 py-2 text-slate-500 whitespace-nowrap">{{ o.order_date || '-' }}</td>
+                    <td class="px-3 py-2 font-mono font-semibold text-slate-800 whitespace-nowrap">{{ o.sp_number || '-' }}</td>
+                    <td class="px-3 py-2 text-slate-700">{{ o.need || '-' }}</td>
+                    <td class="px-3 py-2 text-right font-bold text-green-700 whitespace-nowrap">Rp {{ Number(o.amount || 0).toLocaleString('id-ID') }}</td>
+                  </tr>
+                </tbody>
+              </table>
             </div>
           </div>
 
@@ -2825,9 +2836,13 @@ const filteredLeads = computed(() => {
   const list = leadsData.value?.leads || []
   const q = leadSearch.value.trim().toLowerCase()
   return list.filter((l: any) => {
-    const statusText = l.isFinished ? 'Selesai' : l.status
-    if (leadStatusFilter.value !== 'ALL' && statusText !== leadStatusFilter.value) {
-      return false
+    const statusText = l.status || (l.isFinished ? 'Selesai' : '')
+    if (leadStatusFilter.value !== 'ALL') {
+      if (leadStatusFilter.value === 'Order') {
+        if (statusText !== 'Order' && !l.isFinished && !(l.orderCount > 0)) return false
+      } else if (statusText !== leadStatusFilter.value) {
+        return false
+      }
     }
     if (leadLocationFilter.value !== 'ALL' && (l.location || '').trim() !== leadLocationFilter.value) {
       return false
@@ -3080,8 +3095,14 @@ const filteredQueueItems = computed(() => {
       if (String(raw).slice(0, 4) !== queueYearFilter.value) return false
     }
     if (queueSourceFilter.value !== 'all' && (l.source?.name || '-') !== queueSourceFilter.value) return false
-    const st = l.isFinished ? 'Selesai' : l.status
-    if (queueStatusFilter.value !== 'all' && st !== queueStatusFilter.value) return false
+    const st = l.status || (l.isFinished ? 'Selesai' : '')
+    if (queueStatusFilter.value !== 'all') {
+      if (queueStatusFilter.value === 'Order') {
+        if (st !== 'Order' && !l.isFinished && !(l.orderCount > 0)) return false
+      } else if (st !== queueStatusFilter.value) {
+        return false
+      }
+    }
     if (q) {
       const hay = `${l.leadCode || ''} ${l.name || ''} ${l.phoneNormalized || ''}`.toLowerCase()
       if (!hay.includes(q)) return false
