@@ -2421,11 +2421,33 @@ const SOURCE_OPTIONS = [
   'Chatbot',
   'Google Ads',
 ]
+const SHEET_SOURCES = [
+  'Chatbot',
+  'Customer Umum',
+  'Customer Walk In',
+  'Database Kencana',
+  'Digital Marketing',
+  'Event Marketing',
+  'Event Offline',
+  'Facebook Ads',
+  'Google Ads',
+  'Instagram Ads',
+  'Kalkulator Website',
+  'Launcher',
+  'Organic Social Media',
+  'Penawaran',
+  'Tiktok DM',
+  'Tiktok Live',
+  'Website',
+]
 const addLeadSourceOptions = computed(() => {
-  const base = Array.from(new Set([...SOURCE_OPTIONS, 'Launcher', 'Customer Umum', 'Customer Walk In', 'Google Ads']))
-  // Saat edit, pertahankan source lama lead (mis. "Penawaran") agar pilihannya tidak hilang
+  const set = new Set<string>([...SOURCE_OPTIONS, ...SHEET_SOURCES])
+  for (const l of leadsData.value?.leads || []) {
+    if (l.source?.name) set.add(l.source.name)
+  }
   const current = editLeadTarget.value?.source?.name
-  return current && !base.includes(current) ? [...base, current] : base
+  if (current) set.add(current)
+  return Array.from(set).sort((a, b) => a.localeCompare(b))
 })
 
 const authStore = useAuthStore()
@@ -2831,11 +2853,11 @@ const leadLocations = computed(() => {
 })
 
 const leadSources = computed(() => {
-  const set = new Set<string>(['Launcher', 'Database Kencana', 'Penawaran', 'Digital Marketing', 'Event'])
+  const set = new Set<string>(SHEET_SOURCES)
   for (const l of leadsData.value?.leads || []) {
     if (l.source?.name) set.add(l.source.name)
   }
-  return Array.from(set).sort()
+  return Array.from(set).sort((a, b) => a.localeCompare(b))
 })
 
 const leadPics = computed(() => {
