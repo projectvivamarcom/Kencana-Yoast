@@ -175,6 +175,7 @@
                 <th class="p-2.5">Kode</th>
                 <th class="p-2.5">Nama</th>
                 <th class="p-2.5">No. HP</th>
+                <th class="p-2.5">Kebutuhan</th>
                 <th class="p-2.5">Source</th>
                 <th class="p-2.5">PIC</th>
                 <th class="p-2.5">Status</th>
@@ -184,7 +185,7 @@
             </thead>
             <tbody>
               <tr v-if="filteredQueueItems.length === 0">
-                <td colspan="9" class="text-center py-8 text-slate-400">Tidak ada lead yang sesuai filter.</td>
+                <td colspan="10" class="text-center py-8 text-slate-400">Tidak ada lead yang sesuai filter.</td>
               </tr>
               <tr v-for="l in paginatedQueueItems" :key="l.id" class="border-b border-slate-100 hover:bg-slate-50">
                 <td class="p-2.5">
@@ -195,6 +196,7 @@
                 <td class="p-2.5 font-mono text-[11px] text-slate-500">{{ l.leadCode }}</td>
                 <td class="p-2.5 font-semibold text-slate-800">{{ l.name }}</td>
                 <td class="p-2.5 text-slate-700">{{ l.phoneNormalized || '-' }}</td>
+                <td class="p-2.5 text-slate-600 max-w-[200px] truncate" :title="l.need || ''">{{ l.need || '-' }}</td>
                 <td class="p-2.5 text-slate-600">{{ l.source?.name || '-' }}</td>
                 <td class="p-2.5">
                   <button
@@ -491,6 +493,7 @@
                 <th class="p-2.5">Nama</th>
                 <th class="p-2.5">No. HP</th>
                 <th class="p-2.5">Lokasi</th>
+                <th class="p-2.5">Kebutuhan</th>
                 <th class="p-2.5">Source</th>
                 <th class="p-2.5">PIC</th>
                 <th class="p-2.5">Status</th>
@@ -500,7 +503,7 @@
             </thead>
             <tbody>
               <tr v-if="!filteredLeads.length">
-                <td colspan="10" class="text-center py-8 text-slate-400">Tidak ada data lead yang cocok.</td>
+                <td colspan="11" class="text-center py-8 text-slate-400">Tidak ada data lead yang cocok.</td>
               </tr>
               <tr v-for="l in filteredLeads" :key="l.id" class="border-b border-slate-100 hover:bg-slate-50">
                 <td class="p-2.5 font-mono text-[11px] text-slate-500">{{ l.leadCode }}</td>
@@ -508,6 +511,7 @@
                 <td class="p-2.5 font-semibold text-slate-800">{{ l.name }}</td>
                 <td class="p-2.5 text-slate-700">{{ l.phoneNormalized || 'Perlu dilengkapi' }}</td>
                 <td class="p-2.5 text-slate-600">{{ l.location || '-' }}</td>
+                <td class="p-2.5 text-slate-600 max-w-[200px] truncate" :title="l.need || ''">{{ l.need || '-' }}</td>
                 <td class="p-2.5 text-slate-600">{{ l.source?.name || '-' }}</td>
                 <td class="p-2.5">
                   <button
