@@ -491,7 +491,7 @@ class CrmController extends Controller
         ]);
     }
 
-    public function leadDetail($id)
+    public function leadDetail(Request $request, $id)
     {
         if (is_string($id) && str_starts_with($id, 'pnw-')) {
             $pnwId = (int) substr($id, 4);
@@ -1114,14 +1114,17 @@ class CrmController extends Controller
             }
 
             if ($isFinished && ($spNumber !== '' || $amount > 0)) {
-                $spExists = $spNumber !== '' && DB::table('crm_orders')->where('sp_number', $spNumber)->exists();
+                $finalSpNumber = $spNumber !== ''
+                    ? $spNumber
+                    : ('IMP-' . $leadId . '-' . substr(md5($entryDate . $amount), 0, 6));
+                $spExists = DB::table('crm_orders')->where('sp_number', $finalSpNumber)->exists();
                 if (!$spExists) {
                     DB::table('crm_orders')->insert([
                         'lead_id' => $leadId,
                         'pic_id' => $leadPicId,
                         'source_id' => $leadSourceId,
                         'event_id' => $leadEventId,
-                        'sp_number' => $spNumber !== '' ? $spNumber : ('IMP-' . $leadId . '-' . substr(md5($entryDate . $amount), 0, 6)),
+                        'sp_number' => $finalSpNumber,
                         'customer_id_text' => $customerIdText !== '' ? $customerIdText : null,
                         'amount' => $amount,
                         'need' => $needVal !== '' ? $needVal : null,
