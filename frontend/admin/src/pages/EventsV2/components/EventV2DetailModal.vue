@@ -179,25 +179,47 @@ function triggerStatus(status: EventStatusV2) {
 }
 
 const newChecklistTitle = ref('')
+const newChecklistCetak = ref<'Non Cetak' | 'Cetak'>('Non Cetak')
+const newChecklistSize = ref('')
 const isSavingChecklist = ref(false)
 const checklistResultLinks = ref<Record<string, string>>({})
+const checklistRequestStatuses = ref<Record<string, string>>({})
 
 async function loadChecklistResults() {
   if (!props.event) return
   try {
     const res = await socmedApi.getRequests({ division: 'Event', per_page: 100 })
     const rows: any[] = res?.data?.data ?? res?.data ?? []
-    const map: Record<string, string> = {}
+    const linkMap: Record<string, string> = {}
+    const statusMap: Record<string, string> = {}
     for (const r of rows) {
       if (r.result_link) {
-        if (r.id) map[String(r.id)] = r.result_link
-        if (r.title) map[r.title] = r.result_link
+        if (r.id) linkMap[String(r.id)] = r.result_link
+        if (r.title) linkMap[r.title] = r.result_link
+      }
+      if (r.status) {
+        if (r.id) statusMap[String(r.id)] = r.status
+        if (r.title) statusMap[r.title] = r.status
       }
     }
-    checklistResultLinks.value = map
+    checklistResultLinks.value = linkMap
+    checklistRequestStatuses.value = statusMap
   } catch {
     // ignore
   }
+}
+
+function getChecklistItemStatus(item: any): string {
+  if (item.status === 'Completed') return 'Completed'
+  if (!props.event) return item.status
+  const keyById = item.content_request_id ? String(item.content_request_id) : ''
+  const expectedTitle = `${props.event.name} - ${item.activity}`
+  const legacyTitle = `[Event] ${props.event.name} - ${item.activity}`
+  const dmStatus =
+    (keyById && checklistRequestStatuses.value[keyById]) ||
+    checklistRequestStatuses.value[expectedTitle] ||
+    checklistRequestStatuses.value[legacyTitle]
+  return dmStatus || item.status
 }
 
 function getChecklistResultLink(item: any): string {
@@ -205,8 +227,9 @@ function getChecklistResultLink(item: any): string {
   if (item.content_request_id && checklistResultLinks.value[String(item.content_request_id)]) {
     return checklistResultLinks.value[String(item.content_request_id)]
   }
-  const expectedTitle = `[Event] ${props.event.name} - ${item.activity}`
-  return checklistResultLinks.value[expectedTitle] || ''
+  const expectedTitle = `${props.event.name} - ${item.activity}`
+  const legacyTitle = `[Event] ${props.event.name} - ${item.activity}`
+  return checklistResultLinks.value[expectedTitle] || checklistResultLinks.value[legacyTitle] || ''
 }
 
 watch(
@@ -220,6 +243,8 @@ async function addChecklistItem() {
   if (!props.event || !newChecklistTitle.value.trim() || isSavingChecklist.value) return
   isSavingChecklist.value = true
   const activity = newChecklistTitle.value.trim()
+  const cetak = newChecklistCetak.value
+  const size = newChecklistSize.value.trim()
   const deadline = props.event.date || new Date().toISOString().slice(0, 10)
   props.event.checklist.push({
     id: `chk-${Date.now()}`,
@@ -229,6 +254,8 @@ async function addChecklistItem() {
     status: 'Not Started',
   })
   newChecklistTitle.value = ''
+  newChecklistCetak.value = 'Non Cetak'
+  newChecklistSize.value = ''
   const today = new Date().toISOString().slice(0, 10)
   const requestDeadline = deadline >= today ? deadline : today
   try {
@@ -239,11 +266,16 @@ async function addChecklistItem() {
   } finally {
     isSavingChecklist.value = false
   }
+  const briefLines = [
+    `[Kebutuhan Cetak]: ${cetak}`,
+    size ? `[Size]: ${size}` : null,
+    `Kebutuhan event ${props.event.name} (${props.event.code}) di ${props.event.location} pada ${deadline}: ${activity}`,
+  ].filter(Boolean)
   void socmedApi
     .createRequest({
       content_type: 'organik',
       source: 'request_divisi',
-      title: `[Event] ${props.event.name} - ${activity}`,
+      title: `${props.event.name} - ${activity}`,
       division: 'Event',
       objective: props.event.goal || 'Awareness',
       platform: 'instagram',
@@ -251,7 +283,7 @@ async function addChecklistItem() {
       target_product: props.event.products?.[0] || '',
       priority: 'normal',
       deadline_at: requestDeadline,
-      brief: `Kebutuhan event ${props.event.name} (${props.event.code}) di ${props.event.location} pada ${deadline}: ${activity}`,
+      brief: briefLines.join('\n'),
       references: [],
     })
     .catch(() => {})
@@ -564,13 +596,27 @@ function toggleChecklist(item: any) {
             <CorpStatusBadge :label="`${checklistDone} / ${checklistTotal} Selesai`" variant="navy" />
           </div>
 
-          <div class="flex items-center gap-2">
+          <div class="flex flex-wrap items-center gap-2">
             <input
               v-model="newChecklistTitle"
               type="text"
-              placeholder="Tambah item checklist persiapan (mis. Konfirmasi venue)..."
+              placeholder="Tambah item checklist persiapan (mis. Spanduk 3x1m)..."
               @keyup.enter="addChecklistItem"
-              class="flex-1 px-3 py-1.5 text-xs rounded-lg border border-[#E0E5EB] bg-white dark:bg-slate-900 dark:border-slate-700"
+              class="flex-1 min-w-[200px] px-3 py-1.5 text-xs rounded-lg border border-[#E0E5EB] bg-white dark:bg-slate-900 dark:border-slate-700"
+            />
+            <select
+              v-model="newChecklistCetak"
+              class="px-2.5 py-1.5 text-xs rounded-lg border border-[#E0E5EB] bg-white dark:bg-slate-900 dark:border-slate-700"
+            >
+              <option value="Non Cetak">Non Cetak</option>
+              <option value="Cetak">Cetak</option>
+            </select>
+            <input
+              v-model="newChecklistSize"
+              type="text"
+              placeholder="Size / Ukuran (opsional)"
+              @keyup.enter="addChecklistItem"
+              class="w-36 px-2.5 py-1.5 text-xs rounded-lg border border-[#E0E5EB] bg-white dark:bg-slate-900 dark:border-slate-700"
             />
             <button type="button" @click="addChecklistItem" class="corp-btn-primary text-xs py-1.5 px-3">
               + Tambah
@@ -600,8 +646,8 @@ function toggleChecklist(item: any) {
                 </div>
               </div>
               <CorpStatusBadge
-                :label="item.status"
-                :variant="item.status === 'Completed' ? 'success' : item.status === 'Delayed' ? 'danger' : item.status === 'In Progress' ? 'navy' : 'neutral'"
+                :label="getChecklistItemStatus(item)"
+                :variant="getChecklistItemStatus(item) === 'Completed' ? 'success' : getChecklistItemStatus(item) === 'Delayed' || getChecklistItemStatus(item) === 'Rejected' ? 'danger' : getChecklistItemStatus(item) === 'In Progress' || getChecklistItemStatus(item) === 'Revision' ? 'navy' : 'neutral'"
               />
             </div>
           </div>

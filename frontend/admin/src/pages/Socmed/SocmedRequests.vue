@@ -417,8 +417,12 @@ async function loadRequests(pageNumber?: number) {
       per_page: filters.per_page,
     })
 
+    const isExcludedDivision = (r: any) => {
+      const div = String(r.division || '').trim().toLowerCase()
+      return div === 'event' || div.includes('billboard') || div.includes('media')
+    }
     if (res && res.data && Array.isArray(res.data)) {
-      requests.value = res.data
+      requests.value = res.data.filter((r: any) => !isExcludedDivision(r))
       pagination.current_page = res.current_page || filters.page
       pagination.last_page = res.last_page || 1
       pagination.total = res.total ?? res.data.length
@@ -426,7 +430,7 @@ async function loadRequests(pageNumber?: number) {
       pagination.from = res.from ?? ((filters.page - 1) * filters.per_page + (res.data.length > 0 ? 1 : 0))
       pagination.to = res.to ?? (pagination.from + res.data.length - 1)
     } else if (Array.isArray(res)) {
-      requests.value = res
+      requests.value = res.filter((r: any) => !isExcludedDivision(r))
       pagination.current_page = 1
       pagination.last_page = 1
       pagination.total = res.length

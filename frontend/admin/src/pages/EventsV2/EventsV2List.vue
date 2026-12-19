@@ -16,6 +16,7 @@ import CorpPagination from '../../components/corporate/CorpPagination.vue'
 import EventV2StatusBadge from './components/EventV2StatusBadge.vue'
 import EventV2DetailModal from './components/EventV2DetailModal.vue'
 import EventV2CreateModal from './components/EventV2CreateModal.vue'
+import ConfirmDeleteModal from '../../components/common/ConfirmDeleteModal.vue'
 
 const authStore = useAuthStore()
 
@@ -184,13 +185,30 @@ async function submitEdit() {
   }
 }
 
-async function handleDelete(evt: EventV2) {
-  if (!window.confirm(`Hapus event "${evt.name}"?`)) return
+const deleteTarget = ref<EventV2 | null>(null)
+const deleteSubmitting = ref(false)
+
+function handleDelete(evt: EventV2) {
+  deleteTarget.value = evt
+}
+
+function cancelDelete() {
+  if (deleteSubmitting.value) return
+  deleteTarget.value = null
+}
+
+async function confirmDelete() {
+  const evt = deleteTarget.value
+  if (!evt || deleteSubmitting.value) return
+  deleteSubmitting.value = true
   try {
     await eventsV2Api.deleteEvent(evt.id)
+    deleteTarget.value = null
     await loadEvents()
   } catch (err: any) {
     alert(err?.response?.data?.message || 'Gagal menghapus event.')
+  } finally {
+    deleteSubmitting.value = false
   }
 }
 
@@ -392,5 +410,15 @@ function exportCsvPreview() {
         </div>
       </div>
     </div>
+
+    <ConfirmDeleteModal
+      :is-open="!!deleteTarget"
+      title="Hapus Event"
+      message="Apakah Anda yakin ingin menghapus event ini? Data yang sudah dihapus tidak dapat dikembalikan."
+      :item-name="deleteTarget ? `${deleteTarget.code} — ${deleteTarget.name}` : ''"
+      :confirm-label="deleteSubmitting ? 'Menghapus...' : 'Hapus Event'"
+      @confirm="confirmDelete"
+      @cancel="cancelDelete"
+    />
   </div>
 </template>

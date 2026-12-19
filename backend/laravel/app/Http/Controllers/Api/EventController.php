@@ -125,6 +125,7 @@ class EventController extends Controller
                     'slug' => $event->slug,
                     'survey_token' => $event->survey_token,
                     'survey_url' => $event->survey_url,
+                    'checklist' => $event->checklist ?? [],
                 ];
             });
 
@@ -354,6 +355,17 @@ class EventController extends Controller
         $canIntroduceProduct = strtolower(str_replace(' ', '_', $validated['can_introduce_product'] ?? 'belum_diketahui'));
         $themeProduct = !empty($validated['theme_product']) ? $validated['theme_product'] : $validated['name'];
 
+        $rawChecklist = $request->input('checklist');
+        $checklist = [];
+        if (is_string($rawChecklist)) {
+            $decoded = json_decode($rawChecklist, true);
+            if (is_array($decoded)) {
+                $checklist = $decoded;
+            }
+        } elseif (is_array($rawChecklist)) {
+            $checklist = $rawChecklist;
+        }
+
         $event = Event::create([
             'code' => $code,
             'name' => $validated['name'],
@@ -386,6 +398,7 @@ class EventController extends Controller
             'verification_status' => VerificationStatus::BELUM_DIPERIKSA,
             'survey_token' => Str::random(40),
             'submitter_email' => $user?->email ?? 'admin@kencana.id',
+            'checklist' => $checklist,
         ]);
 
         return response()->json([

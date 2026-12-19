@@ -1,8 +1,9 @@
 <script setup lang="ts">
 import { ref, computed, onMounted } from 'vue'
-import { X, Info, Upload, AlertCircle } from 'lucide-vue-next'
+import { X, Info, Upload, AlertCircle, Plus, Trash2 } from 'lucide-vue-next'
 import { BRANCHES_V2, TIER_KPI_TARGETS, formatRupiahId } from '../../../data/eventsV2Mock'
 import { eventsV2Api } from '../../../services/eventsV2Api'
+import { socmedApi } from '../../../services/socmedApi'
 
 defineProps<{
   isOpen: boolean
@@ -39,24 +40,82 @@ const proposalCost = ref<number | ''>('')
 const benefit = ref('')
 const proposalFile = ref<File | null>(null)
 const supportingFile = ref<File | null>(null)
+interface ContentNeedItem {
+  name: string
+  kebutuhan_cetak: 'Non Cetak' | 'Cetak'
+  size: string
+}
+
+const contentNeeds = ref<ContentNeedItem[]>([])
+const newContentNeed = ref('')
+const newContentCetak = ref<'Non Cetak' | 'Cetak'>('Non Cetak')
+const newContentSize = ref('')
+
+const CONTENT_NEED_PRESETS = ['Poster / Flyer', 'Video Reels / Teaser', 'Banner / Backdrop', 'Copywriting & Caption']
+
+function addContentNeed(value?: string) {
+  const itemName = (value ?? newContentNeed.value).trim()
+  if (!itemName) return
+  if (!contentNeeds.value.some((n) => n.name === itemName)) {
+    contentNeeds.value.push({
+      name: itemName,
+      kebutuhan_cetak: value ? 'Non Cetak' : newContentCetak.value,
+      size: value ? '' : newContentSize.value.trim(),
+    })
+  }
+  if (!value) {
+    newContentNeed.value = ''
+    newContentCetak.value = 'Non Cetak'
+    newContentSize.value = ''
+  }
+}
+
+function removeContentNeed(index: number) {
+  contentNeeds.value.splice(index, 1)
+}
 
 const submitting = ref(false)
 const errorMsg = ref('')
 
-const selectedBranch = computed(() => BRANCHES_V2.find((b) => b.no === branchNo.value) || BRANCHES_V2[0])
+const selectedBranch = computed(() => {
+  if (apiBranches.value.length > 0) {
+    const apiMatch = apiBranches.value.find((b) => b.id === branchNo.value)
+    if (apiMatch) {
+      const mockMatch = BRANCHES_V2.find(
+        (m) => apiMatch.name.toUpperCase().includes(m.name.toUpperCase()) || m.name.toUpperCase().includes(apiMatch.name.toUpperCase())
+      )
+      return {
+        no: apiMatch.id,
+        name: apiMatch.name,
+        area: mockMatch?.area ?? 'Indonesia Barat',
+        tier: mockMatch?.tier ?? ('B' as const),
+      }
+    }
+  }
+  return BRANCHES_V2.find((b) => b.no === branchNo.value) || BRANCHES_V2[0]
+})
 const targetKpi = computed(() => TIER_KPI_TARGETS[selectedBranch.value.tier])
 
 const resolvedBranchId = computed(() => {
+  if (apiBranches.value.length > 0) {
+    const exactId = apiBranches.value.find((b) => b.id === branchNo.value)
+    if (exactId) return exactId.id
+  }
   const match = apiBranches.value.find(
-    (b) => b.name.toUpperCase() === selectedBranch.value.name.toUpperCase()
+    (b) =>
+      b.name.toUpperCase() === selectedBranch.value.name.toUpperCase() ||
+      b.name.toUpperCase().includes(selectedBranch.value.name.toUpperCase())
   )
-  return match?.id ?? apiBranches.value[0]?.id ?? 1
+  return match?.id ?? branchNo.value ?? 1
 })
 
 onMounted(async () => {
   try {
     const res = await eventsV2Api.getBranches()
     apiBranches.value = res?.data ?? res ?? []
+    if (apiBranches.value.length > 0 && !apiBranches.value.some((b) => b.id === branchNo.value)) {
+      branchNo.value = apiBranches.value[0].id
+    }
   } catch {
     // Will fallback to branchNo if branches endpoint is unavailable
   }
@@ -130,8 +189,49 @@ async function submitForm() {
       fd.append('supporting_doc', supportingFile.value)
     }
 
+    const checklistItems = contentNeeds.value.map((need, idx) => ({
+      id: `chk-${Date.now()}-${idx}`,
+      activity: need.name,
+      pic: 'Digital Marketing',
+      deadline: startDate.value,
+      status: 'Not Started',
+    }))
+    if (checklistItems.length > 0) {
+      fd.append('checklist', JSON.stringify(checklistItems))
+    }
+
     const res = await eventsV2Api.createEvent(fd)
     const createdId = res?.data?.id ?? res?.id ?? 0
+
+    if (createdId && contentNeeds.value.length > 0) {
+      const today = new Date().toISOString().slice(0, 10)
+      const requestDeadline = startDate.value >= today ? startDate.value : today
+
+      for (const need of contentNeeds.value) {
+        const briefLines = [
+          `[Kebutuhan Cetak]: ${need.kebutuhan_cetak}`,
+          need.size ? `[Size]: ${need.size}` : null,
+          `Kebutuhan event ${name.value.trim()} di ${location.value.trim()} pada ${startDate.value}: ${need.name}`,
+        ].filter(Boolean)
+        void socmedApi
+          .createRequest({
+            content_type: 'organik',
+            source: 'request_divisi',
+            title: `${name.value.trim()} - ${need.name}`,
+            division: 'Event',
+            objective: goal.value || 'Awareness',
+            platform: 'instagram',
+            format: 'Feed',
+            target_product: productsInput.value.trim(),
+            priority: 'normal',
+            deadline_at: requestDeadline,
+            brief: briefLines.join('\n'),
+            references: [],
+          })
+          .catch(() => {})
+      }
+    }
+
     emit('created', createdId)
     emit('close')
   } catch (err: any) {
@@ -184,9 +284,16 @@ async function submitForm() {
           <div>
             <label class="block text-xs font-semibold text-gray-700 mb-1">3. Cabang & Area *</label>
             <select v-model="branchNo" class="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm">
-              <option v-for="b in BRANCHES_V2" :key="b.no" :value="b.no">
-                {{ b.name }}
-              </option>
+              <template v-if="apiBranches.length > 0">
+                <option v-for="b in apiBranches" :key="b.id" :value="b.id">
+                  {{ b.name }}
+                </option>
+              </template>
+              <template v-else>
+                <option v-for="b in BRANCHES_V2" :key="b.no" :value="b.no">
+                  {{ b.name }}
+                </option>
+              </template>
             </select>
           </div>
 
@@ -261,6 +368,62 @@ async function submitForm() {
               <span class="truncate">{{ supportingFile ? supportingFile.name : 'Pilih dokumen pendukung...' }}</span>
               <input type="file" accept=".pdf,.doc,.docx,.jpg,.png" class="hidden" @change="onSupportingChange" />
             </label>
+          </div>
+
+          <div class="md:col-span-2">
+            <label class="block text-xs font-semibold text-gray-700 mb-1">13. Kebutuhan Konten / Digital Marketing (Opsional)</label>
+            <p class="text-[11px] text-gray-500 mb-2">Daftar kebutuhan ini akan otomatis masuk ke Request Konten Digital Marketing dan muncul di tab Checklist event.</p>
+            <div class="flex flex-wrap gap-1.5 mb-2">
+              <button
+                v-for="preset in CONTENT_NEED_PRESETS"
+                :key="preset"
+                type="button"
+                @click="addContentNeed(preset)"
+                class="px-2.5 py-1 rounded-full text-[11px] font-medium border border-gray-200 bg-gray-50 text-gray-700 hover:bg-gray-100"
+              >
+                + {{ preset }}
+              </button>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <input
+                v-model="newContentNeed"
+                type="text"
+                placeholder="Ketik kebutuhan konten (mis. Spanduk 3x1m, Undangan Digital)..."
+                @keyup.enter.prevent="addContentNeed()"
+                class="flex-1 min-w-[200px] rounded-lg border border-gray-300 px-3 py-2 text-xs"
+              />
+              <select v-model="newContentCetak" class="rounded-lg border border-gray-300 px-2.5 py-2 text-xs bg-white">
+                <option value="Non Cetak">Non Cetak</option>
+                <option value="Cetak">Cetak</option>
+              </select>
+              <input
+                v-model="newContentSize"
+                type="text"
+                placeholder="Size / Ukuran (opsional)"
+                @keyup.enter.prevent="addContentNeed()"
+                class="w-36 rounded-lg border border-gray-300 px-2.5 py-2 text-xs"
+              />
+              <button
+                type="button"
+                @click="addContentNeed()"
+                class="inline-flex items-center gap-1 px-3 py-2 rounded-lg text-xs font-semibold bg-gray-800 text-white hover:bg-gray-900"
+              >
+                <Plus class="w-3.5 h-3.5" />
+                Tambah
+              </button>
+            </div>
+            <ul v-if="contentNeeds.length > 0" class="mt-2 divide-y divide-gray-200 rounded-lg border border-gray-200 bg-gray-50">
+              <li v-for="(need, idx) in contentNeeds" :key="need.name" class="flex items-center justify-between px-3 py-1.5 text-xs text-gray-700">
+                <span>
+                  <span class="font-medium">{{ need.name }}</span>
+                  <span class="text-gray-500"> · {{ need.kebutuhan_cetak }}</span>
+                  <span v-if="need.size" class="text-gray-500"> · {{ need.size }}</span>
+                </span>
+                <button type="button" @click="removeContentNeed(idx)" class="text-red-500 hover:text-red-700 p-0.5" title="Hapus">
+                  <Trash2 class="w-3.5 h-3.5" />
+                </button>
+              </li>
+            </ul>
           </div>
         </div>
 
