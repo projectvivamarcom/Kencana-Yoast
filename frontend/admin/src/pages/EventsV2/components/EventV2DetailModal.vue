@@ -215,10 +215,12 @@ function getChecklistItemStatus(item: any): string {
   const keyById = item.content_request_id ? String(item.content_request_id) : ''
   const expectedTitle = `${props.event.name} - ${item.activity}`
   const legacyTitle = `[Event] ${props.event.name} - ${item.activity}`
+  const groupedPrefix = `${props.event.name} (`
   const dmStatus =
     (keyById && checklistRequestStatuses.value[keyById]) ||
     checklistRequestStatuses.value[expectedTitle] ||
-    checklistRequestStatuses.value[legacyTitle]
+    checklistRequestStatuses.value[legacyTitle] ||
+    Object.entries(checklistRequestStatuses.value).find(([k]) => k.startsWith(groupedPrefix))?.[1]
   return dmStatus || item.status
 }
 
@@ -229,7 +231,13 @@ function getChecklistResultLink(item: any): string {
   }
   const expectedTitle = `${props.event.name} - ${item.activity}`
   const legacyTitle = `[Event] ${props.event.name} - ${item.activity}`
-  return checklistResultLinks.value[expectedTitle] || checklistResultLinks.value[legacyTitle] || ''
+  const groupedPrefix = `${props.event.name} (`
+  return (
+    checklistResultLinks.value[expectedTitle] ||
+    checklistResultLinks.value[legacyTitle] ||
+    Object.entries(checklistResultLinks.value).find(([k]) => k.startsWith(groupedPrefix))?.[1] ||
+    ''
+  )
 }
 
 watch(

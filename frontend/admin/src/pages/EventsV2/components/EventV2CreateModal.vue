@@ -213,30 +213,38 @@ async function submitForm() {
     if (createdId && contentNeeds.value.length > 0) {
       const today = new Date().toISOString().slice(0, 10)
       const requestDeadline = startDate.value >= today ? startDate.value : today
+      const needsList = contentNeeds.value
+        .map((need, idx) => {
+          const meta = [need.kebutuhan_cetak, need.size].filter(Boolean).join(' - ')
+          return `${idx + 1}. ${need.name} (${meta})`
+        })
+        .join('\n')
 
-      for (const need of contentNeeds.value) {
-        const briefLines = [
-          `[Kebutuhan Cetak]: ${need.kebutuhan_cetak}`,
-          need.size ? `[Size]: ${need.size}` : null,
-          `Kebutuhan event ${name.value.trim()} di ${location.value.trim()} pada ${startDate.value}: ${need.name}`,
-        ].filter(Boolean)
-        void socmedApi
-          .createRequest({
-            content_type: 'organik',
-            source: 'request_divisi',
-            title: `${name.value.trim()} - ${need.name}`,
-            division: 'Event',
-            objective: goal.value || 'Awareness',
-            platform: 'instagram',
-            format: 'Feed',
-            target_product: productsInput.value.trim(),
-            priority: 'normal',
-            deadline_at: requestDeadline,
-            brief: briefLines.join('\n'),
-            references: [],
-          })
-          .catch(() => {})
-      }
+      const hasCetak = contentNeeds.value.some((n) => n.kebutuhan_cetak === 'Cetak')
+      const sizes = contentNeeds.value.map((n) => n.size).filter(Boolean).join(', ')
+      const briefLines = [
+        `[Kebutuhan Cetak]: ${hasCetak ? 'Cetak' : 'Non Cetak'}`,
+        sizes ? `[Size]: ${sizes}` : null,
+        `Event: ${name.value.trim()} (${location.value.trim()}, ${startDate.value})`,
+        `Daftar Kebutuhan:\n${needsList}`,
+      ].filter(Boolean)
+
+      void socmedApi
+        .createRequest({
+          content_type: 'organik',
+          source: 'request_divisi',
+          title: `${name.value.trim()} (${contentNeeds.value.length} Kebutuhan)`,
+          division: 'Event',
+          objective: goal.value || 'Awareness',
+          platform: 'instagram',
+          format: 'Feed',
+          target_product: productsInput.value.trim(),
+          priority: 'normal',
+          deadline_at: requestDeadline,
+          brief: briefLines.join('\n'),
+          references: [],
+        })
+        .catch(() => {})
     }
 
     emit('created', createdId)
