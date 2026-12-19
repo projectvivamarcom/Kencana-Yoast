@@ -16,7 +16,7 @@ import type { MenuItem } from 'primevue/menuitem'
 import { useAuthStore } from '../../stores/authStore'
 import { socmedApi } from '../../services/socmedApi'
 import eventService from '../../services/eventService'
-import api from '../../services/api'
+import { laravelApi } from '../../services/api'
 import ThemeToggle from '../common/ThemeToggle.vue'
 
 defineProps<{
@@ -139,8 +139,8 @@ async function fetchNotifications() {
   }
   if (canViewTelemarketing.value) {
     promises.push(
-      api.get('/admin/penawaran-leads', { params: { per_page: 10 } })
-        .then(res => {
+      laravelApi.get('/admin/penawaran-leads', { params: { per_page: 10 } })
+        .then((res: any) => {
           const rows = res?.data?.data?.data ?? res?.data?.data ?? res?.data ?? []
           const readIds = getReadLeadIds()
           telemarketingNotifications.value = (Array.isArray(rows) ? rows : []).map((lead: any) => ({
