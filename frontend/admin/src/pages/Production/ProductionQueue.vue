@@ -317,7 +317,32 @@ function stripEventBriefMeta(brief?: string) {
     .trim()
 }
 
+const productionTeam = ref<Array<{ id: number; name: string }>>([])
+
+async function loadProductionTeam() {
+  try {
+    const list = await socmedApi.getProductionTeam()
+    productionTeam.value = Array.isArray(list) ? list : []
+  } catch {
+    productionTeam.value = []
+  }
+}
+
+async function assignPic(row: any, picIdStr: string) {
+  const picId = picIdStr ? Number(picIdStr) : null
+  try {
+    await socmedApi.assignRequestPic(row.id, picId)
+    const found = productionTeam.value.find((p) => p.id === picId)
+    row.assignee = found ? found.name : null
+    row.assigned_to = picId
+    feedback.value = { type: 'success', text: found ? `PIC ${row.code} diubah ke ${found.name}.` : `PIC ${row.code} dikosongkan.` }
+  } catch (err: any) {
+    feedback.value = { type: 'error', text: err?.response?.data?.message || 'Gagal mengubah PIC.' }
+  }
+}
+
 onMounted(() => {
+  void loadProductionTeam()
   if (typeof route.query.source === 'string' && route.query.source) {
     filters.source = route.query.source
   }
@@ -436,8 +461,16 @@ onMounted(() => {
               <td class="px-4 py-3 text-slate-500">{{ new Date(r.created_at).toLocaleDateString('id-ID') }}</td>
               <td class="px-4 py-3 max-w-xs truncate" :title="r.description">{{ r.description }}</td>
               <td class="px-4 py-3">
-                <span v-if="r.assignee" class="font-medium text-slate-800 dark:text-slate-200">{{ r.assignee }}</span>
-                <span v-else class="text-slate-400 italic">Belum diambil</span>
+                <select
+                  :value="r.assigned_to ?? (productionTeam.find((p) => p.name === r.assignee)?.id || '')"
+                  @change="assignPic(r, ($event.target as HTMLSelectElement).value)"
+                  class="px-2 py-1 text-xs rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200"
+                >
+                  <option value="">-- Pilih PIC --</option>
+                  <option v-for="pic in productionTeam" :key="pic.id" :value="pic.id">
+                    {{ pic.name }}
+                  </option>
+                </select>
               </td>
               <td class="px-4 py-3">
                 <span :class="['px-2 py-0.5 rounded-full text-[11px] font-semibold', statusBadge(r.status)]">
