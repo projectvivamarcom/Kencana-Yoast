@@ -164,6 +164,13 @@
               <option value="all">Semua Status</option>
               <option v-for="opt in STATUS_OPTIONS" :key="opt" :value="opt">{{ opt }}</option>
             </select>
+            <select
+              v-model="queuePicFilter"
+              class="px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-slate-700"
+            >
+              <option value="all">Semua PIC</option>
+              <option v-for="pic in queuePics" :key="pic" :value="pic">{{ pic }}</option>
+            </select>
           </div>
         </div>
 
@@ -3104,6 +3111,20 @@ const queuePageSize = ref(25)
 const queueBucketFilter = ref<'all' | 'terlambat' | 'hariIni' | 'terjadwal'>('all')
 const queueSourceFilter = ref('all')
 const queueStatusFilter = ref('all')
+const queuePicFilter = ref('all')
+
+const getLeadPicName = (l: any): string => {
+  return l.telemarketer?.name || (typeof l.pic === 'object' ? l.pic?.name : l.pic) || '-'
+}
+
+const queuePics = computed(() => {
+  const set = new Set<string>()
+  for (const l of allQueueItems.value) {
+    const pic = getLeadPicName(l)
+    if (pic && pic !== '-') set.add(pic)
+  }
+  return Array.from(set).sort()
+})
 
 const allQueueItems = computed(() => {
   if (!queueData.value) return []
@@ -3156,6 +3177,7 @@ const filteredQueueItems = computed(() => {
       if (String(raw).slice(0, 4) !== queueYearFilter.value) return false
     }
     if (queueSourceFilter.value !== 'all' && (l.source?.name || '-') !== queueSourceFilter.value) return false
+    if (queuePicFilter.value !== 'all' && getLeadPicName(l) !== queuePicFilter.value) return false
     const st = l.status || (l.isFinished ? 'Selesai' : '')
     if (queueStatusFilter.value !== 'all') {
       if (queueStatusFilter.value === 'Order') {
@@ -3179,7 +3201,7 @@ const paginatedQueueItems = computed(() => {
   return filteredQueueItems.value.slice(start, start + queuePageSize.value)
 })
 
-watch([queueSearch, queueBucketFilter, queueYearFilter, queueSourceFilter, queueStatusFilter, queuePageSize], () => {
+watch([queueSearch, queueBucketFilter, queueYearFilter, queueSourceFilter, queueStatusFilter, queuePicFilter, queuePageSize], () => {
   queuePage.value = 1
 })
 

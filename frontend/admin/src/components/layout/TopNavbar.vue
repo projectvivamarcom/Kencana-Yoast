@@ -16,6 +16,7 @@ import type { MenuItem } from 'primevue/menuitem'
 import { useAuthStore } from '../../stores/authStore'
 import { socmedApi } from '../../services/socmedApi'
 import eventService from '../../services/eventService'
+import api from '../../services/api'
 import ThemeToggle from '../common/ThemeToggle.vue'
 
 defineProps<{
@@ -47,8 +48,29 @@ const notifPopoverRef = ref()
 
 const socmedNotifications = ref<any[]>([])
 const eventNotifications = ref<any[]>([])
+const telemarketingNotifications = ref<any[]>([])
 const loadingNotifications = ref(false)
-const activeNotifTab = ref<'all' | 'socmed' | 'event'>('all')
+const activeNotifTab = ref<'all' | 'socmed' | 'event' | 'telemarketing'>('all')
+
+const TELEMARKETING_READ_KEY = 'telemarketing_read_lead_ids'
+function getReadLeadIds(): number[] {
+  try {
+    const raw = localStorage.getItem(TELEMARKETING_READ_KEY)
+    const parsed = raw ? JSON.parse(raw) : []
+    return Array.isArray(parsed) ? parsed : []
+  } catch {
+    return []
+  }
+}
+function saveReadLeadIds(ids: number[]) {
+  try {
+    localStorage.setItem(TELEMARKETING_READ_KEY, JSON.stringify(ids.slice(-100)))
+  } catch {}
+}
+
+const canViewTelemarketing = computed(() => {
+  return authStore.isSuperAdmin || authStore.isAdmin || authStore.hasRole(['telemarketing']) || authStore.hasPermission('telemarketing.view')
+})
 
 const canViewEvent = computed(() => {
   if (authStore.isSocmedOnlyUser) return false
@@ -62,26 +84,31 @@ const canViewSocmed = computed(() => {
 
 const unreadSocmedCount = computed(() => socmedNotifications.value.filter(n => !n.is_read).length)
 const unreadEventCount = computed(() => eventNotifications.value.filter(n => !n.is_read).length)
+const unreadTelemarketingCount = computed(() => telemarketingNotifications.value.filter(n => !n.is_read).length)
 
 const totalUnreadCount = computed(() => {
   let count = 0
   if (canViewSocmed.value) count += unreadSocmedCount.value
   if (canViewEvent.value) count += unreadEventCount.value
+  if (canViewTelemarketing.value) count += unreadTelemarketingCount.value
   return count
 })
 
 const currentTabUnreadCount = computed(() => {
   if (activeNotifTab.value === 'socmed') return unreadSocmedCount.value
   if (activeNotifTab.value === 'event') return unreadEventCount.value
+  if (activeNotifTab.value === 'telemarketing') return unreadTelemarketingCount.value
   return totalUnreadCount.value
 })
 
 const displayedNotifications = computed(() => {
   if (activeNotifTab.value === 'socmed') return socmedNotifications.value
   if (activeNotifTab.value === 'event') return eventNotifications.value
+  if (activeNotifTab.value === 'telemarketing') return telemarketingNotifications.value
   const list = []
   if (canViewSocmed.value) list.push(...socmedNotifications.value)
   if (canViewEvent.value) list.push(...eventNotifications.value)
+  if (canViewTelemarketing.value) list.push(...telemarketingNotifications.value)
   return list.sort((a, b) => new Date(b.created_at).getTime() - new Date(a.created_at).getTime())
 })
 
@@ -110,6 +137,25 @@ async function fetchNotifications() {
         .catch(() => {})
     )
   }
+  if (canViewTelemarketing.value) {
+    promises.push(
+      api.get('/admin/penawaran-leads', { params: { per_page: 10 } })
+        .then(res => {
+          const rows = res?.data?.data?.data ?? res?.data?.data ?? res?.data ?? []
+          const readIds = getReadLeadIds()
+          telemarketingNotifications.value = (Array.isArray(rows) ? rows : []).map((lead: any) => ({
+            id: lead.id,
+            title: `Lead Baru: ${lead.nama || lead.name || 'Customer'}`,
+            message: `${lead.no_hp || lead.phone || '-'} · ${lead.sumber || lead.source || 'Website'}`,
+            is_read: readIds.includes(lead.id),
+            module: 'telemarketing',
+            action_url: '/telemarketing',
+            created_at: lead.created_at || new Date().toISOString(),
+          }))
+        })
+        .catch(() => {})
+    )
+  }
 
   await Promise.allSettled(promises)
   loadingNotifications.value = false
@@ -123,6 +169,10 @@ async function markAllNotifications() {
     } else if (activeNotifTab.value === 'event') {
       await eventService.markAllNotificationsRead()
       eventNotifications.value.forEach(n => n.is_read = true)
+    } else if (activeNotifTab.value === 'telemarketing') {
+      const ids = Array.from(new Set([...getReadLeadIds(), ...telemarketingNotifications.value.map(n => n.id)]))
+      saveReadLeadIds(ids)
+      telemarketingNotifications.value.forEach(n => n.is_read = true)
     } else {
       const calls: Promise<any>[] = []
       if (canViewSocmed.value) {
@@ -134,6 +184,11 @@ async function markAllNotifications() {
         calls.push(eventService.markAllNotificationsRead().then(() => {
           eventNotifications.value.forEach(n => n.is_read = true)
         }))
+      }
+      if (canViewTelemarketing.value) {
+        const ids = Array.from(new Set([...getReadLeadIds(), ...telemarketingNotifications.value.map(n => n.id)]))
+        saveReadLeadIds(ids)
+        telemarketingNotifications.value.forEach(n => n.is_read = true)
       }
       await Promise.allSettled(calls)
     }
@@ -147,6 +202,9 @@ async function handleNotificationClick(n: any) {
     try {
       if (n.module === 'event') {
         await eventService.markNotificationRead(n.id)
+      } else if (n.module === 'telemarketing') {
+        const ids = Array.from(new Set([...getReadLeadIds(), n.id]))
+        saveReadLeadIds(ids)
       } else {
         await socmedApi.markNotificationRead(n.id)
       }
