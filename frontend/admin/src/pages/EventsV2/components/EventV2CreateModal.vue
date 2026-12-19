@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { ref, computed, onMounted } from 'vue'
+import Select from 'primevue/select'
 import { X, Info, Upload, AlertCircle, Plus, Trash2 } from 'lucide-vue-next'
 import { BRANCHES_V2, TIER_KPI_TARGETS, formatRupiahId } from '../../../data/eventsV2Mock'
 import { eventsV2Api } from '../../../services/eventsV2Api'
@@ -76,6 +77,12 @@ function removeContentNeed(index: number) {
 
 const submitting = ref(false)
 const errorMsg = ref('')
+
+const branchOptions = computed(() =>
+  apiBranches.value.length > 0
+    ? apiBranches.value.map((b) => ({ id: b.id, name: b.name }))
+    : BRANCHES_V2.map((b) => ({ id: b.no, name: b.name }))
+)
 
 const selectedBranch = computed(() => {
   if (apiBranches.value.length > 0) {
@@ -283,18 +290,16 @@ async function submitForm() {
 
           <div>
             <label class="block text-xs font-semibold text-gray-700 mb-1">3. Cabang & Area *</label>
-            <select v-model="branchNo" class="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm">
-              <template v-if="apiBranches.length > 0">
-                <option v-for="b in apiBranches" :key="b.id" :value="b.id">
-                  {{ b.name }}
-                </option>
-              </template>
-              <template v-else>
-                <option v-for="b in BRANCHES_V2" :key="b.no" :value="b.no">
-                  {{ b.name }}
-                </option>
-              </template>
-            </select>
+            <Select
+              v-model="branchNo"
+              :options="branchOptions"
+              optionLabel="name"
+              optionValue="id"
+              filter
+              filterPlaceholder="Cari cabang..."
+              placeholder="Pilih Cabang & Area"
+              class="w-full text-sm"
+            />
           </div>
 
           <div>

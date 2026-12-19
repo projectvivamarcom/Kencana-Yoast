@@ -407,7 +407,6 @@ onMounted(() => {
             <tr>
               <th class="px-4 py-3">ID Request</th>
               <th class="px-4 py-3">Sumber</th>
-              <th class="px-4 py-3">Jenis Request</th>
               <th class="px-4 py-3">Divisi</th>
               <th class="px-4 py-3">Nama Pengaju</th>
               <th class="px-4 py-3">Tanggal</th>
@@ -420,10 +419,10 @@ onMounted(() => {
           </thead>
           <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
             <tr v-if="loading">
-              <td colspan="11" class="px-4 py-8 text-center text-slate-400">Memuat antrean produksi...</td>
+              <td colspan="10" class="px-4 py-8 text-center text-slate-400">Memuat antrean produksi...</td>
             </tr>
             <tr v-else-if="rows.length === 0">
-              <td colspan="11" class="px-4 py-8 text-center text-slate-400">Tidak ada pekerjaan pada filter ini.</td>
+              <td colspan="10" class="px-4 py-8 text-center text-slate-400">Tidak ada pekerjaan pada filter ini.</td>
             </tr>
             <tr v-else v-for="r in rows" :key="r.key" class="hover:bg-slate-50/70 dark:hover:bg-slate-800/40">
               <td class="px-4 py-3 font-mono font-semibold">{{ r.code }}</td>
@@ -432,7 +431,6 @@ onMounted(() => {
                   {{ r.source_label }}
                 </span>
               </td>
-              <td class="px-4 py-3 font-medium">{{ r.type_label }}</td>
               <td class="px-4 py-3 text-slate-600 dark:text-slate-300">{{ r.division }}</td>
               <td class="px-4 py-3">{{ r.requester || '-' }}</td>
               <td class="px-4 py-3 text-slate-500">{{ new Date(r.created_at).toLocaleDateString('id-ID') }}</td>
