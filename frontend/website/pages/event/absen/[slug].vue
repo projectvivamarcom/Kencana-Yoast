@@ -25,6 +25,19 @@ const submitError = ref('')
 const checkedIn = ref(false)
 const successMessage = ref('')
 
+const formattedEventDate = computed(() => {
+  const raw = eventInfo.value?.event_date
+  if (!raw) return ''
+  const date = new Date(raw)
+  if (Number.isNaN(date.getTime())) return raw
+  return new Intl.DateTimeFormat('id-ID', {
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+    timeZone: 'Asia/Jakarta',
+  }).format(date)
+})
+
 onMounted(async () => {
   loadingEvent.value = true
   try {
@@ -78,8 +91,8 @@ async function handleJoin() {
             Absensi Event Kencana
           </span>
           <h1 class="text-xl font-bold text-slate-900">{{ eventInfo.name }}</h1>
-          <p v-if="eventInfo.event_date || eventInfo.location" class="text-xs text-slate-500">
-            {{ [eventInfo.event_date, eventInfo.location].filter(Boolean).join(' • ') }}
+          <p v-if="formattedEventDate || eventInfo.location" class="text-xs text-slate-500">
+            {{ [formattedEventDate, eventInfo.location].filter(Boolean).join(' • ') }}
           </p>
         </div>
 
