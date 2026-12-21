@@ -349,31 +349,107 @@
             </tbody>
           </table>
         </div>
+      </div>
 
-        <!-- Pagination -->
-        <div v-if="filteredLeads.length > LEAD_PAGE_SIZE" class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100 text-xs text-slate-500">
+      <!-- Tabel Lead Digital Marketing -->
+      <div class="bg-white rounded-xl p-4 md:p-5 shadow-sm border border-slate-100 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 class="text-sm font-bold text-slate-800">Daftar Lead Digital Marketing</h2>
+          <span class="text-xs text-slate-500">{{ dmLeads.length }} Lead</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs text-left border-collapse min-w-[820px]">
+            <thead>
+              <tr class="bg-slate-50 text-slate-600 border-b border-slate-200">
+                <th class="p-2.5">Lead</th>
+                <th class="p-2.5">Tanggal</th>
+                <th class="p-2.5">No. HP</th>
+                <th class="p-2.5">Lokasi</th>
+                <th class="p-2.5">Kebutuhan</th>
+                <th class="p-2.5">Source</th>
+                <th class="p-2.5">PIC</th>
+                <th class="p-2.5">Status</th>
+                <th class="p-2.5 text-right">Aksi</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr v-if="!paginatedDmLeads.length">
+                <td colspan="9" class="text-center py-8 text-slate-400">Belum ada data lead Digital Marketing.</td>
+              </tr>
+              <tr v-for="l in paginatedDmLeads" :key="l.id" class="border-b border-slate-100 hover:bg-slate-50">
+                <td class="p-2.5">
+                  <div class="font-semibold text-slate-800">{{ l.name }}</div>
+                  <div class="font-mono text-[10px] text-slate-400 mt-0.5">{{ l.leadCode }}</div>
+                </td>
+                <td class="p-2.5 text-slate-500 whitespace-nowrap">
+                  {{ (l.createdAt || l.created_at) ? new Date(l.createdAt || l.created_at).toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric' }) : '-' }}
+                </td>
+                <td class="p-2.5 text-slate-700">
+                  <span v-if="l.phoneNormalized">{{ l.phoneNormalized }}</span>
+                  <span v-else class="inline-block px-2 py-0.5 rounded bg-amber-50 text-amber-700 border border-amber-200 text-[11px] font-medium whitespace-nowrap">Perlu dilengkapi</span>
+                </td>
+                <td class="p-2.5 text-slate-600 max-w-[160px] truncate" :title="l.location || ''">{{ l.location || '-' }}</td>
+                <td
+                  class="p-2.5 text-slate-600 max-w-[200px] truncate cursor-pointer hover:text-blue-600 hover:underline"
+                  :title="l.need ? `${l.need} (Klik untuk lihat detail)` : ''"
+                  @click="l.need && openDetailModal(l)"
+                >{{ l.need || '-' }}</td>
+                <td class="p-2.5 text-slate-600">{{ l.source?.name || '-' }}</td>
+                <td class="p-2.5">
+                  <span v-if="l.pic?.name" :class="['inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold border whitespace-nowrap', picBadgeClass(l.pic.name)]">
+                    {{ l.pic.name }}
+                  </span>
+                  <button
+                    v-else
+                    @click="claimLead(l)"
+                    :disabled="updatingLeadId === l.id"
+                    class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-blue-50 text-blue-700 border border-blue-200 hover:bg-blue-600 hover:text-white transition-colors disabled:opacity-50 whitespace-nowrap"
+                  >
+                    {{ updatingLeadId === l.id ? 'Mengambil...' : 'Ambil Lead' }}
+                  </button>
+                </td>
+                <td class="p-2.5">
+                  <span :class="['px-2 py-0.5 rounded-full text-[11px] font-semibold whitespace-nowrap', statusBadge(l.status, l.isFinished)]">
+                    {{ normalizeStatusForSelect(l) }}
+                  </span>
+                </td>
+                <td class="p-2.5 text-right whitespace-nowrap">
+                  <button
+                    @click="openDetailModal(l)"
+                    class="px-2 py-1 rounded-lg border border-slate-200 text-slate-600 hover:bg-slate-100 text-[11px]"
+                  >
+                    Detail
+                  </button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div v-if="dmLeads.length > LEAD_PAGE_SIZE" class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100 text-xs text-slate-500">
           <div>
-            Halaman <span class="font-semibold text-slate-700">{{ leadPage }}</span> dari
-            <span class="font-semibold text-slate-700">{{ leadTotalPages }}</span>
-            ({{ (leadPage - 1) * LEAD_PAGE_SIZE + 1 }}–{{ Math.min(leadPage * LEAD_PAGE_SIZE, filteredLeads.length) }} dari {{ filteredLeads.length }})
+            Halaman <span class="font-semibold text-slate-700">{{ dmPage }}</span> dari
+            <span class="font-semibold text-slate-700">{{ dmTotalPages }}</span>
+            ({{ (dmPage - 1) * LEAD_PAGE_SIZE + 1 }}–{{ Math.min(dmPage * LEAD_PAGE_SIZE, dmLeads.length) }} dari {{ dmLeads.length }})
           </div>
           <div class="flex items-center gap-1.5">
             <button
-              @click="leadPage = Math.max(1, leadPage - 1)"
-              :disabled="leadPage <= 1"
+              @click="dmPage = Math.max(1, dmPage - 1)"
+              :disabled="dmPage <= 1"
               class="px-2.5 py-1 rounded-lg border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 disabled:opacity-40"
             >
               Sebelumnya
             </button>
             <button
-              @click="leadPage = Math.min(leadTotalPages, leadPage + 1)"
-              :disabled="leadPage >= leadTotalPages"
+              @click="dmPage = Math.min(dmTotalPages, dmPage + 1)"
+              :disabled="dmPage >= dmTotalPages"
               class="px-2.5 py-1 rounded-lg border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 disabled:opacity-40"
             >
               Berikutnya
             </button>
           </div>
         </div>
+      </div>
 
         <div
           v-if="filteredQueueItems.length > 0"
@@ -729,31 +805,107 @@
             </tbody>
           </table>
         </div>
+      </div>
 
-        <!-- Pagination -->
-        <div v-if="filteredLeads.length > LEAD_PAGE_SIZE" class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100 text-xs text-slate-500">
+      <!-- Tabel Lead Digital Marketing -->
+      <div class="bg-white rounded-xl p-4 md:p-5 shadow-sm border border-slate-100 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 class="text-sm font-bold text-slate-800">Daftar Lead Digital Marketing</h2>
+          <span class="text-xs text-slate-500">{{ dmLeads.length }} Lead</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs text-left border-collapse min-w-[820px]">
+            <thead>
+              <tr class="bg-slate-50 text-slate-600 border-b border-slate-200">
+                <th class="p-2.5">Lead</th>
+                <th class="p-2.5">Tanggal</th>
+                <th class="p-2.5">No. HP</th>
+                <th class="p-2.5">Lokasi</th>
+                <th class="p-2.5">Kebutuhan</th>
+                <th class="p-2.5">Source</th>
+                <th class="p-2.5">PIC</th>
+                <th class="p-2.5">Status</th>
+                <th class="p-2.5 text-right">Aksi</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr v-if="!paginatedDmLeads.length">
+                <td colspan="9" class="text-center py-8 text-slate-400">Belum ada data lead Digital Marketing.</td>
+              </tr>
+              <tr v-for="l in paginatedDmLeads" :key="l.id" class="border-b border-slate-100 hover:bg-slate-50">
+                <td class="p-2.5">
+                  <div class="font-semibold text-slate-800">{{ l.name }}</div>
+                  <div class="font-mono text-[10px] text-slate-400 mt-0.5">{{ l.leadCode }}</div>
+                </td>
+                <td class="p-2.5 text-slate-500 whitespace-nowrap">
+                  {{ (l.createdAt || l.created_at) ? new Date(l.createdAt || l.created_at).toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric' }) : '-' }}
+                </td>
+                <td class="p-2.5 text-slate-700">
+                  <span v-if="l.phoneNormalized">{{ l.phoneNormalized }}</span>
+                  <span v-else class="inline-block px-2 py-0.5 rounded bg-amber-50 text-amber-700 border border-amber-200 text-[11px] font-medium whitespace-nowrap">Perlu dilengkapi</span>
+                </td>
+                <td class="p-2.5 text-slate-600 max-w-[160px] truncate" :title="l.location || ''">{{ l.location || '-' }}</td>
+                <td
+                  class="p-2.5 text-slate-600 max-w-[200px] truncate cursor-pointer hover:text-blue-600 hover:underline"
+                  :title="l.need ? `${l.need} (Klik untuk lihat detail)` : ''"
+                  @click="l.need && openDetailModal(l)"
+                >{{ l.need || '-' }}</td>
+                <td class="p-2.5 text-slate-600">{{ l.source?.name || '-' }}</td>
+                <td class="p-2.5">
+                  <span v-if="l.pic?.name" :class="['inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold border whitespace-nowrap', picBadgeClass(l.pic.name)]">
+                    {{ l.pic.name }}
+                  </span>
+                  <button
+                    v-else
+                    @click="claimLead(l)"
+                    :disabled="updatingLeadId === l.id"
+                    class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-blue-50 text-blue-700 border border-blue-200 hover:bg-blue-600 hover:text-white transition-colors disabled:opacity-50 whitespace-nowrap"
+                  >
+                    {{ updatingLeadId === l.id ? 'Mengambil...' : 'Ambil Lead' }}
+                  </button>
+                </td>
+                <td class="p-2.5">
+                  <span :class="['px-2 py-0.5 rounded-full text-[11px] font-semibold whitespace-nowrap', statusBadge(l.status, l.isFinished)]">
+                    {{ normalizeStatusForSelect(l) }}
+                  </span>
+                </td>
+                <td class="p-2.5 text-right whitespace-nowrap">
+                  <button
+                    @click="openDetailModal(l)"
+                    class="px-2 py-1 rounded-lg border border-slate-200 text-slate-600 hover:bg-slate-100 text-[11px]"
+                  >
+                    Detail
+                  </button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div v-if="dmLeads.length > LEAD_PAGE_SIZE" class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100 text-xs text-slate-500">
           <div>
-            Halaman <span class="font-semibold text-slate-700">{{ leadPage }}</span> dari
-            <span class="font-semibold text-slate-700">{{ leadTotalPages }}</span>
-            ({{ (leadPage - 1) * LEAD_PAGE_SIZE + 1 }}–{{ Math.min(leadPage * LEAD_PAGE_SIZE, filteredLeads.length) }} dari {{ filteredLeads.length }})
+            Halaman <span class="font-semibold text-slate-700">{{ dmPage }}</span> dari
+            <span class="font-semibold text-slate-700">{{ dmTotalPages }}</span>
+            ({{ (dmPage - 1) * LEAD_PAGE_SIZE + 1 }}–{{ Math.min(dmPage * LEAD_PAGE_SIZE, dmLeads.length) }} dari {{ dmLeads.length }})
           </div>
           <div class="flex items-center gap-1.5">
             <button
-              @click="leadPage = Math.max(1, leadPage - 1)"
-              :disabled="leadPage <= 1"
+              @click="dmPage = Math.max(1, dmPage - 1)"
+              :disabled="dmPage <= 1"
               class="px-2.5 py-1 rounded-lg border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 disabled:opacity-40"
             >
               Sebelumnya
             </button>
             <button
-              @click="leadPage = Math.min(leadTotalPages, leadPage + 1)"
-              :disabled="leadPage >= leadTotalPages"
+              @click="dmPage = Math.min(dmTotalPages, dmPage + 1)"
+              :disabled="dmPage >= dmTotalPages"
               class="px-2.5 py-1 rounded-lg border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 disabled:opacity-40"
             >
               Berikutnya
             </button>
           </div>
         </div>
+      </div>
 
         <div
           v-if="filteredQueueItems.length > 0"
@@ -977,31 +1129,107 @@
             </tbody>
           </table>
         </div>
+      </div>
 
-        <!-- Pagination -->
-        <div v-if="filteredLeads.length > LEAD_PAGE_SIZE" class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100 text-xs text-slate-500">
+      <!-- Tabel Lead Digital Marketing -->
+      <div class="bg-white rounded-xl p-4 md:p-5 shadow-sm border border-slate-100 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 class="text-sm font-bold text-slate-800">Daftar Lead Digital Marketing</h2>
+          <span class="text-xs text-slate-500">{{ dmLeads.length }} Lead</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs text-left border-collapse min-w-[820px]">
+            <thead>
+              <tr class="bg-slate-50 text-slate-600 border-b border-slate-200">
+                <th class="p-2.5">Lead</th>
+                <th class="p-2.5">Tanggal</th>
+                <th class="p-2.5">No. HP</th>
+                <th class="p-2.5">Lokasi</th>
+                <th class="p-2.5">Kebutuhan</th>
+                <th class="p-2.5">Source</th>
+                <th class="p-2.5">PIC</th>
+                <th class="p-2.5">Status</th>
+                <th class="p-2.5 text-right">Aksi</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr v-if="!paginatedDmLeads.length">
+                <td colspan="9" class="text-center py-8 text-slate-400">Belum ada data lead Digital Marketing.</td>
+              </tr>
+              <tr v-for="l in paginatedDmLeads" :key="l.id" class="border-b border-slate-100 hover:bg-slate-50">
+                <td class="p-2.5">
+                  <div class="font-semibold text-slate-800">{{ l.name }}</div>
+                  <div class="font-mono text-[10px] text-slate-400 mt-0.5">{{ l.leadCode }}</div>
+                </td>
+                <td class="p-2.5 text-slate-500 whitespace-nowrap">
+                  {{ (l.createdAt || l.created_at) ? new Date(l.createdAt || l.created_at).toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric' }) : '-' }}
+                </td>
+                <td class="p-2.5 text-slate-700">
+                  <span v-if="l.phoneNormalized">{{ l.phoneNormalized }}</span>
+                  <span v-else class="inline-block px-2 py-0.5 rounded bg-amber-50 text-amber-700 border border-amber-200 text-[11px] font-medium whitespace-nowrap">Perlu dilengkapi</span>
+                </td>
+                <td class="p-2.5 text-slate-600 max-w-[160px] truncate" :title="l.location || ''">{{ l.location || '-' }}</td>
+                <td
+                  class="p-2.5 text-slate-600 max-w-[200px] truncate cursor-pointer hover:text-blue-600 hover:underline"
+                  :title="l.need ? `${l.need} (Klik untuk lihat detail)` : ''"
+                  @click="l.need && openDetailModal(l)"
+                >{{ l.need || '-' }}</td>
+                <td class="p-2.5 text-slate-600">{{ l.source?.name || '-' }}</td>
+                <td class="p-2.5">
+                  <span v-if="l.pic?.name" :class="['inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold border whitespace-nowrap', picBadgeClass(l.pic.name)]">
+                    {{ l.pic.name }}
+                  </span>
+                  <button
+                    v-else
+                    @click="claimLead(l)"
+                    :disabled="updatingLeadId === l.id"
+                    class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-blue-50 text-blue-700 border border-blue-200 hover:bg-blue-600 hover:text-white transition-colors disabled:opacity-50 whitespace-nowrap"
+                  >
+                    {{ updatingLeadId === l.id ? 'Mengambil...' : 'Ambil Lead' }}
+                  </button>
+                </td>
+                <td class="p-2.5">
+                  <span :class="['px-2 py-0.5 rounded-full text-[11px] font-semibold whitespace-nowrap', statusBadge(l.status, l.isFinished)]">
+                    {{ normalizeStatusForSelect(l) }}
+                  </span>
+                </td>
+                <td class="p-2.5 text-right whitespace-nowrap">
+                  <button
+                    @click="openDetailModal(l)"
+                    class="px-2 py-1 rounded-lg border border-slate-200 text-slate-600 hover:bg-slate-100 text-[11px]"
+                  >
+                    Detail
+                  </button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div v-if="dmLeads.length > LEAD_PAGE_SIZE" class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100 text-xs text-slate-500">
           <div>
-            Halaman <span class="font-semibold text-slate-700">{{ leadPage }}</span> dari
-            <span class="font-semibold text-slate-700">{{ leadTotalPages }}</span>
-            ({{ (leadPage - 1) * LEAD_PAGE_SIZE + 1 }}–{{ Math.min(leadPage * LEAD_PAGE_SIZE, filteredLeads.length) }} dari {{ filteredLeads.length }})
+            Halaman <span class="font-semibold text-slate-700">{{ dmPage }}</span> dari
+            <span class="font-semibold text-slate-700">{{ dmTotalPages }}</span>
+            ({{ (dmPage - 1) * LEAD_PAGE_SIZE + 1 }}–{{ Math.min(dmPage * LEAD_PAGE_SIZE, dmLeads.length) }} dari {{ dmLeads.length }})
           </div>
           <div class="flex items-center gap-1.5">
             <button
-              @click="leadPage = Math.max(1, leadPage - 1)"
-              :disabled="leadPage <= 1"
+              @click="dmPage = Math.max(1, dmPage - 1)"
+              :disabled="dmPage <= 1"
               class="px-2.5 py-1 rounded-lg border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 disabled:opacity-40"
             >
               Sebelumnya
             </button>
             <button
-              @click="leadPage = Math.min(leadTotalPages, leadPage + 1)"
-              :disabled="leadPage >= leadTotalPages"
+              @click="dmPage = Math.min(dmTotalPages, dmPage + 1)"
+              :disabled="dmPage >= dmTotalPages"
               class="px-2.5 py-1 rounded-lg border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 disabled:opacity-40"
             >
               Berikutnya
             </button>
           </div>
         </div>
+      </div>
 
         <div
           v-if="filteredQueueItems.length > 0"
@@ -1220,31 +1448,107 @@
             </tbody>
           </table>
         </div>
+      </div>
 
-        <!-- Pagination -->
-        <div v-if="filteredLeads.length > LEAD_PAGE_SIZE" class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100 text-xs text-slate-500">
+      <!-- Tabel Lead Digital Marketing -->
+      <div class="bg-white rounded-xl p-4 md:p-5 shadow-sm border border-slate-100 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 class="text-sm font-bold text-slate-800">Daftar Lead Digital Marketing</h2>
+          <span class="text-xs text-slate-500">{{ dmLeads.length }} Lead</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs text-left border-collapse min-w-[820px]">
+            <thead>
+              <tr class="bg-slate-50 text-slate-600 border-b border-slate-200">
+                <th class="p-2.5">Lead</th>
+                <th class="p-2.5">Tanggal</th>
+                <th class="p-2.5">No. HP</th>
+                <th class="p-2.5">Lokasi</th>
+                <th class="p-2.5">Kebutuhan</th>
+                <th class="p-2.5">Source</th>
+                <th class="p-2.5">PIC</th>
+                <th class="p-2.5">Status</th>
+                <th class="p-2.5 text-right">Aksi</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr v-if="!paginatedDmLeads.length">
+                <td colspan="9" class="text-center py-8 text-slate-400">Belum ada data lead Digital Marketing.</td>
+              </tr>
+              <tr v-for="l in paginatedDmLeads" :key="l.id" class="border-b border-slate-100 hover:bg-slate-50">
+                <td class="p-2.5">
+                  <div class="font-semibold text-slate-800">{{ l.name }}</div>
+                  <div class="font-mono text-[10px] text-slate-400 mt-0.5">{{ l.leadCode }}</div>
+                </td>
+                <td class="p-2.5 text-slate-500 whitespace-nowrap">
+                  {{ (l.createdAt || l.created_at) ? new Date(l.createdAt || l.created_at).toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric' }) : '-' }}
+                </td>
+                <td class="p-2.5 text-slate-700">
+                  <span v-if="l.phoneNormalized">{{ l.phoneNormalized }}</span>
+                  <span v-else class="inline-block px-2 py-0.5 rounded bg-amber-50 text-amber-700 border border-amber-200 text-[11px] font-medium whitespace-nowrap">Perlu dilengkapi</span>
+                </td>
+                <td class="p-2.5 text-slate-600 max-w-[160px] truncate" :title="l.location || ''">{{ l.location || '-' }}</td>
+                <td
+                  class="p-2.5 text-slate-600 max-w-[200px] truncate cursor-pointer hover:text-blue-600 hover:underline"
+                  :title="l.need ? `${l.need} (Klik untuk lihat detail)` : ''"
+                  @click="l.need && openDetailModal(l)"
+                >{{ l.need || '-' }}</td>
+                <td class="p-2.5 text-slate-600">{{ l.source?.name || '-' }}</td>
+                <td class="p-2.5">
+                  <span v-if="l.pic?.name" :class="['inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold border whitespace-nowrap', picBadgeClass(l.pic.name)]">
+                    {{ l.pic.name }}
+                  </span>
+                  <button
+                    v-else
+                    @click="claimLead(l)"
+                    :disabled="updatingLeadId === l.id"
+                    class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-blue-50 text-blue-700 border border-blue-200 hover:bg-blue-600 hover:text-white transition-colors disabled:opacity-50 whitespace-nowrap"
+                  >
+                    {{ updatingLeadId === l.id ? 'Mengambil...' : 'Ambil Lead' }}
+                  </button>
+                </td>
+                <td class="p-2.5">
+                  <span :class="['px-2 py-0.5 rounded-full text-[11px] font-semibold whitespace-nowrap', statusBadge(l.status, l.isFinished)]">
+                    {{ normalizeStatusForSelect(l) }}
+                  </span>
+                </td>
+                <td class="p-2.5 text-right whitespace-nowrap">
+                  <button
+                    @click="openDetailModal(l)"
+                    class="px-2 py-1 rounded-lg border border-slate-200 text-slate-600 hover:bg-slate-100 text-[11px]"
+                  >
+                    Detail
+                  </button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div v-if="dmLeads.length > LEAD_PAGE_SIZE" class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100 text-xs text-slate-500">
           <div>
-            Halaman <span class="font-semibold text-slate-700">{{ leadPage }}</span> dari
-            <span class="font-semibold text-slate-700">{{ leadTotalPages }}</span>
-            ({{ (leadPage - 1) * LEAD_PAGE_SIZE + 1 }}–{{ Math.min(leadPage * LEAD_PAGE_SIZE, filteredLeads.length) }} dari {{ filteredLeads.length }})
+            Halaman <span class="font-semibold text-slate-700">{{ dmPage }}</span> dari
+            <span class="font-semibold text-slate-700">{{ dmTotalPages }}</span>
+            ({{ (dmPage - 1) * LEAD_PAGE_SIZE + 1 }}–{{ Math.min(dmPage * LEAD_PAGE_SIZE, dmLeads.length) }} dari {{ dmLeads.length }})
           </div>
           <div class="flex items-center gap-1.5">
             <button
-              @click="leadPage = Math.max(1, leadPage - 1)"
-              :disabled="leadPage <= 1"
+              @click="dmPage = Math.max(1, dmPage - 1)"
+              :disabled="dmPage <= 1"
               class="px-2.5 py-1 rounded-lg border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 disabled:opacity-40"
             >
               Sebelumnya
             </button>
             <button
-              @click="leadPage = Math.min(leadTotalPages, leadPage + 1)"
-              :disabled="leadPage >= leadTotalPages"
+              @click="dmPage = Math.min(dmTotalPages, dmPage + 1)"
+              :disabled="dmPage >= dmTotalPages"
               class="px-2.5 py-1 rounded-lg border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 disabled:opacity-40"
             >
               Berikutnya
             </button>
           </div>
         </div>
+      </div>
 
         <div
           v-if="filteredQueueItems.length > 0"
@@ -3094,6 +3398,28 @@ const avgKpiPoin = computed(() => {
 const leadLocationFilter = ref('ALL')
 const leadSourceFilter = ref('ALL')
 const leadPicFilter = ref('ALL')
+
+const DM_SOURCE_NAMES = new Set([
+  'Digital Marketing',
+  'Facebook',
+  'Facebook Ads',
+  'Instagram',
+  'Instagram Ads',
+  'Google Ads',
+  'Website',
+  'Organic',
+  'Sosmed',
+])
+const dmPage = ref(1)
+const dmLeads = computed(() => {
+  const list = leadsData.value?.leads || []
+  return list.filter((l: any) => DM_SOURCE_NAMES.has(l.source?.name || ''))
+})
+const dmTotalPages = computed(() => Math.max(1, Math.ceil(dmLeads.value.length / LEAD_PAGE_SIZE)))
+const paginatedDmLeads = computed(() => {
+  const start = (dmPage.value - 1) * LEAD_PAGE_SIZE
+  return dmLeads.value.slice(start, start + LEAD_PAGE_SIZE)
+})
 
 const leadTotalPages = computed(() => Math.max(1, Math.ceil(filteredLeads.value.length / LEAD_PAGE_SIZE)))
 
