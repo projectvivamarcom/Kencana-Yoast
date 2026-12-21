@@ -17,7 +17,6 @@ const loadError = ref('')
 const form = reactive({
   name: '',
   phone: '',
-  email: '',
   company: '',
 })
 
@@ -47,8 +46,7 @@ async function handleJoin() {
       method: 'POST',
       body: {
         name: form.name.trim(),
-        phone: form.phone.trim() || null,
-        email: form.email.trim() || null,
+        phone: form.phone.trim(),
         company: form.company.trim() || null,
       },
     })
@@ -116,16 +114,6 @@ async function handleJoin() {
               type="tel"
               required
               placeholder="08xxxxxxxxxx"
-              class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-red-500"
-            />
-          </div>
-
-          <div>
-            <label class="block text-xs font-semibold text-slate-700 mb-1">Email</label>
-            <input
-              v-model="form.email"
-              type="email"
-              placeholder="nama@email.com"
               class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-red-500"
             />
           </div>
