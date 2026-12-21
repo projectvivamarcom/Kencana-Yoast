@@ -172,9 +172,10 @@ async function loadSummary() {
   error.value = ''
   try {
     const res = await crmFetch('/integrations/meta-leads')
-    config.value = res.config || {}
-    stats.value = res.stats || {}
-    logs.value = res.logs || []
+    const payload = (res?.data || {}) as Record<string, any>
+    config.value = payload.config || {}
+    stats.value = payload.stats || {}
+    logs.value = payload.logs || []
   } catch (e: any) {
     error.value = e?.message || 'Gagal memuat status integrasi Meta Lead Ads.'
   } finally {
