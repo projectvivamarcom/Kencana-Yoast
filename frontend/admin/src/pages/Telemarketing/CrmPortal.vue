@@ -39,21 +39,40 @@
     </div>
 
     <!-- Navigation Tabs -->
-    <div class="bg-white rounded-xl p-1.5 shadow-sm border border-slate-100 flex flex-wrap gap-1">
-      <button
-        v-for="tab in TABS"
-        :key="tab.path"
-        @click="activeTab = tab.path"
-        :class="[
-          'px-3.5 py-2 rounded-lg text-xs font-medium flex items-center gap-1.5 transition-colors',
-          activeTab === tab.path
-            ? 'bg-blue-700 text-white shadow-sm'
-            : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900',
-        ]"
-      >
-        <component :is="tab.icon" class="w-3.5 h-3.5" />
-        {{ tab.label }}
-      </button>
+    <div class="bg-white rounded-xl p-1.5 shadow-sm border border-slate-100 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex flex-wrap items-center gap-1">
+        <button
+          v-for="tab in MAIN_TABS"
+          :key="tab.path"
+          @click="activeTab = tab.path"
+          :class="[
+            'px-3.5 py-2 rounded-lg text-xs font-medium flex items-center gap-1.5 transition-colors',
+            activeTab === tab.path
+              ? 'bg-blue-700 text-white shadow-sm'
+              : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900',
+          ]"
+        >
+          <component :is="tab.icon" class="w-3.5 h-3.5" />
+          {{ tab.label }}
+        </button>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-1 border-t sm:border-t-0 sm:border-l border-slate-200 pt-1.5 sm:pt-0 sm:pl-2">
+        <button
+          v-for="tab in UTILITY_TABS"
+          :key="tab.path"
+          @click="activeTab = tab.path"
+          :class="[
+            'px-3 py-2 rounded-lg text-xs font-medium flex items-center gap-1.5 transition-colors',
+            activeTab === tab.path
+              ? 'bg-slate-800 text-white shadow-sm'
+              : 'text-slate-500 hover:bg-slate-100 hover:text-slate-800',
+          ]"
+        >
+          <component :is="tab.icon" class="w-3.5 h-3.5" />
+          {{ tab.label }}
+        </button>
+      </div>
     </div>
 
     <!-- PIC Follow-up Notification Banner (3-Month Cycle) -->
@@ -121,18 +140,18 @@
 
       <div class="bg-white rounded-xl p-4 md:p-5 shadow-sm border border-slate-100 space-y-4">
         <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
-          <div class="flex items-center gap-2 flex-wrap">
-            <h2 class="text-sm font-bold text-slate-800">Antrean Follow-Up</h2>
-            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-700">
+          <div class="flex items-center gap-2 shrink-0">
+            <h2 class="text-sm font-bold text-slate-800 whitespace-nowrap">Antrean Follow-Up</h2>
+            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-700 whitespace-nowrap">
               {{ filteredQueueItems.length === allQueueItems.length ? `Total: ${allQueueItems.length} Lead` : `${filteredQueueItems.length} dari ${allQueueItems.length} Lead` }}
             </span>
           </div>
-          <div class="flex flex-wrap items-center gap-2 text-xs">
+          <div class="flex flex-wrap items-center gap-1.5 text-xs">
             <input
               v-model="queueSearch"
               type="text"
               placeholder="Cari nama / HP / kode..."
-              class="px-3 py-1.5 rounded-lg border border-slate-200 bg-white text-slate-700 w-48 focus:outline-none focus:ring-2 focus:ring-blue-500"
+              class="px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-slate-700 w-40 focus:outline-none focus:ring-2 focus:ring-blue-500"
             />
             <select
               v-model="queueBucketFilter"
@@ -155,7 +174,9 @@
               class="px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-slate-700"
             >
               <option value="all">Semua Source</option>
-              <option v-for="src in queueSources" :key="src" :value="src">{{ src }}</option>
+              <optgroup v-for="grp in groupedLeadSources" :key="grp.label" :label="grp.label">
+                <option v-for="src in grp.items" :key="src" :value="src">{{ src }}</option>
+              </optgroup>
             </select>
             <select
               v-model="queueStatusFilter"
@@ -179,8 +200,7 @@
             <thead>
               <tr class="bg-slate-50 text-slate-600 border-b border-slate-200">
                 <th class="p-2.5">Jadwal</th>
-                <th class="p-2.5">Kode</th>
-                <th class="p-2.5">Nama</th>
+                <th class="p-2.5">Lead</th>
                 <th class="p-2.5">No. HP</th>
                 <th class="p-2.5">Kebutuhan</th>
                 <th class="p-2.5">Source</th>
@@ -192,7 +212,7 @@
             </thead>
             <tbody>
               <tr v-if="filteredQueueItems.length === 0">
-                <td colspan="10" class="text-center py-8 text-slate-400">Tidak ada lead yang sesuai filter.</td>
+                <td colspan="9" class="text-center py-8 text-slate-400">Tidak ada lead yang sesuai filter.</td>
               </tr>
               <tr v-for="l in paginatedQueueItems" :key="l.id" class="border-b border-slate-100 hover:bg-slate-50">
                 <td class="p-2.5">
@@ -200,8 +220,10 @@
                     {{ l._bucketLabel }}<template v-if="l.next_follow_up_at"> · {{ formatShortDate(l.next_follow_up_at) }}</template>
                   </span>
                 </td>
-                <td class="p-2.5 font-mono text-[11px] text-slate-500">{{ l.leadCode }}</td>
-                <td class="p-2.5 font-semibold text-slate-800">{{ l.name }}</td>
+                <td class="p-2.5">
+                  <div class="font-semibold text-slate-800">{{ l.name }}</div>
+                  <div class="font-mono text-[10px] text-slate-400 mt-0.5">{{ l.leadCode }}</div>
+                </td>
                 <td class="p-2.5 text-slate-700">{{ l.phoneNormalized || '-' }}</td>
                 <td
                   class="p-2.5 text-slate-600 max-w-[200px] truncate cursor-pointer hover:text-blue-600 hover:underline"
@@ -223,7 +245,7 @@
                     v-else
                     @click="claimLead(l)"
                     :disabled="updatingLeadId === l.id"
-                    class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-amber-50 text-amber-700 border border-amber-200 hover:bg-amber-100 disabled:opacity-50 whitespace-nowrap"
+                    class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-blue-50 text-blue-700 border border-blue-200 hover:bg-blue-600 hover:text-white transition-colors disabled:opacity-50 whitespace-nowrap"
                   >
                     {{ updatingLeadId === l.id ? 'Mengambil...' : 'Ambil Lead' }}
                   </button>
@@ -272,6 +294,31 @@
               </tr>
             </tbody>
           </table>
+        </div>
+
+        <!-- Pagination -->
+        <div v-if="filteredLeads.length > LEAD_PAGE_SIZE" class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100 text-xs text-slate-500">
+          <div>
+            Halaman <span class="font-semibold text-slate-700">{{ leadPage }}</span> dari
+            <span class="font-semibold text-slate-700">{{ leadTotalPages }}</span>
+            ({{ (leadPage - 1) * LEAD_PAGE_SIZE + 1 }}–{{ Math.min(leadPage * LEAD_PAGE_SIZE, filteredLeads.length) }} dari {{ filteredLeads.length }})
+          </div>
+          <div class="flex items-center gap-1.5">
+            <button
+              @click="leadPage = Math.max(1, leadPage - 1)"
+              :disabled="leadPage <= 1"
+              class="px-2.5 py-1 rounded-lg border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 disabled:opacity-40"
+            >
+              Sebelumnya
+            </button>
+            <button
+              @click="leadPage = Math.min(leadTotalPages, leadPage + 1)"
+              :disabled="leadPage >= leadTotalPages"
+              class="px-2.5 py-1 rounded-lg border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 disabled:opacity-40"
+            >
+              Berikutnya
+            </button>
+          </div>
         </div>
 
         <div
@@ -457,6 +504,34 @@
       </div>
 
       <div class="bg-white rounded-xl p-4 md:p-5 shadow-sm border border-slate-100 space-y-3">
+        <!-- Timeless Underline Quick Views -->
+        <div class="flex flex-wrap items-center gap-5 border-b border-slate-200 -mx-4 md:-mx-5 px-4 md:px-5">
+          <button
+            v-for="view in [
+              { key: 'ALL', label: 'Semua', count: leadViewCounts.all },
+              { key: 'UNCLAIMED', label: 'Belum Diambil', count: leadViewCounts.unclaimed },
+              { key: 'READY', label: 'Siap Dihubungi', count: leadViewCounts.ready },
+              { key: 'INCOMPLETE', label: 'Perlu Dilengkapi', count: leadViewCounts.incomplete },
+            ]"
+            :key="view.key"
+            @click="leadQuickView = view.key as any"
+            :class="[
+              'pb-2.5 text-xs font-medium border-b-2 transition-colors flex items-center gap-1.5 -mb-px',
+              leadQuickView === view.key
+                ? 'border-blue-700 text-blue-700'
+                : 'border-transparent text-slate-500 hover:text-slate-800',
+            ]"
+          >
+            <span>{{ view.label }}</span>
+            <span
+              :class="[
+                'text-[10px] px-1.5 py-0.5 rounded-full font-semibold',
+                leadQuickView === view.key ? 'bg-blue-50 text-blue-700' : 'bg-slate-100 text-slate-500',
+              ]"
+            >{{ view.count }}</span>
+          </button>
+        </div>
+
         <div class="flex flex-wrap items-center justify-between gap-3">
           <div class="text-xs text-slate-500">
             Menampilkan <span class="font-semibold text-slate-700">{{ filteredLeads.length }}</span> dari
@@ -481,7 +556,9 @@
               class="px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-xs text-slate-700"
             >
               <option value="ALL">Semua Source</option>
-              <option v-for="src in leadSources" :key="src" :value="src">{{ src }}</option>
+              <optgroup v-for="grp in groupedLeadSources" :key="grp.label" :label="grp.label">
+                <option v-for="src in grp.items" :key="src" :value="src">{{ src }}</option>
+              </optgroup>
             </select>
             <select
               v-model="leadPicFilter"
@@ -501,9 +578,8 @@
           <table class="w-full text-xs text-left border-collapse min-w-[960px]">
             <thead>
               <tr class="bg-slate-50 text-slate-600 border-b border-slate-200">
-                <th class="p-2.5">Kode</th>
+                <th class="p-2.5">Lead</th>
                 <th class="p-2.5">Tanggal</th>
-                <th class="p-2.5">Nama</th>
                 <th class="p-2.5">No. HP</th>
                 <th class="p-2.5">Lokasi</th>
                 <th class="p-2.5">Kebutuhan</th>
@@ -516,14 +592,19 @@
             </thead>
             <tbody>
               <tr v-if="!filteredLeads.length">
-                <td colspan="11" class="text-center py-8 text-slate-400">Tidak ada data lead yang cocok.</td>
+                <td colspan="10" class="text-center py-8 text-slate-400">Tidak ada data lead yang cocok.</td>
               </tr>
-              <tr v-for="l in filteredLeads" :key="l.id" class="border-b border-slate-100 hover:bg-slate-50">
-                <td class="p-2.5 font-mono text-[11px] text-slate-500">{{ l.leadCode }}</td>
+              <tr v-for="l in paginatedLeads" :key="l.id" class="border-b border-slate-100 hover:bg-slate-50">
+                <td class="p-2.5">
+                  <div class="font-semibold text-slate-800">{{ l.name }}</div>
+                  <div class="font-mono text-[10px] text-slate-400 mt-0.5">{{ l.leadCode }}</div>
+                </td>
                 <td class="p-2.5 text-slate-500 whitespace-nowrap">{{ (l.createdAt || l.created_at) ? new Date(l.createdAt || l.created_at).toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric' }) : '-' }}</td>
-                <td class="p-2.5 font-semibold text-slate-800">{{ l.name }}</td>
-                <td class="p-2.5 text-slate-700">{{ l.phoneNormalized || 'Perlu dilengkapi' }}</td>
-                <td class="p-2.5 text-slate-600">{{ l.location || '-' }}</td>
+                <td class="p-2.5 text-slate-700">
+                  <span v-if="l.phoneNormalized">{{ l.phoneNormalized }}</span>
+                  <span v-else class="inline-block px-2 py-0.5 rounded bg-amber-50 text-amber-700 border border-amber-200 text-[11px] font-medium whitespace-nowrap">Perlu dilengkapi</span>
+                </td>
+                <td class="p-2.5 text-slate-600 max-w-[160px] truncate" :title="l.location || ''">{{ l.location || '-' }}</td>
                 <td
                   class="p-2.5 text-slate-600 max-w-[200px] truncate cursor-pointer hover:text-blue-600 hover:underline"
                   :title="l.need ? `${l.need} (Klik untuk lihat detail)` : ''"
@@ -544,7 +625,7 @@
                     v-else
                     @click="claimLead(l)"
                     :disabled="updatingLeadId === l.id"
-                    class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-amber-50 text-amber-700 border border-amber-200 hover:bg-amber-100 disabled:opacity-50 whitespace-nowrap"
+                    class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-blue-50 text-blue-700 border border-blue-200 hover:bg-blue-600 hover:text-white transition-colors disabled:opacity-50 whitespace-nowrap"
                   >
                     {{ updatingLeadId === l.id ? 'Mengambil...' : 'Ambil Lead' }}
                   </button>
@@ -593,6 +674,31 @@
               </tr>
             </tbody>
           </table>
+        </div>
+
+        <!-- Pagination -->
+        <div v-if="filteredLeads.length > LEAD_PAGE_SIZE" class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100 text-xs text-slate-500">
+          <div>
+            Halaman <span class="font-semibold text-slate-700">{{ leadPage }}</span> dari
+            <span class="font-semibold text-slate-700">{{ leadTotalPages }}</span>
+            ({{ (leadPage - 1) * LEAD_PAGE_SIZE + 1 }}–{{ Math.min(leadPage * LEAD_PAGE_SIZE, filteredLeads.length) }} dari {{ filteredLeads.length }})
+          </div>
+          <div class="flex items-center gap-1.5">
+            <button
+              @click="leadPage = Math.max(1, leadPage - 1)"
+              :disabled="leadPage <= 1"
+              class="px-2.5 py-1 rounded-lg border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 disabled:opacity-40"
+            >
+              Sebelumnya
+            </button>
+            <button
+              @click="leadPage = Math.min(leadTotalPages, leadPage + 1)"
+              :disabled="leadPage >= leadTotalPages"
+              class="px-2.5 py-1 rounded-lg border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 disabled:opacity-40"
+            >
+              Berikutnya
+            </button>
+          </div>
         </div>
 
         <div
@@ -818,6 +924,31 @@
           </table>
         </div>
 
+        <!-- Pagination -->
+        <div v-if="filteredLeads.length > LEAD_PAGE_SIZE" class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100 text-xs text-slate-500">
+          <div>
+            Halaman <span class="font-semibold text-slate-700">{{ leadPage }}</span> dari
+            <span class="font-semibold text-slate-700">{{ leadTotalPages }}</span>
+            ({{ (leadPage - 1) * LEAD_PAGE_SIZE + 1 }}–{{ Math.min(leadPage * LEAD_PAGE_SIZE, filteredLeads.length) }} dari {{ filteredLeads.length }})
+          </div>
+          <div class="flex items-center gap-1.5">
+            <button
+              @click="leadPage = Math.max(1, leadPage - 1)"
+              :disabled="leadPage <= 1"
+              class="px-2.5 py-1 rounded-lg border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 disabled:opacity-40"
+            >
+              Sebelumnya
+            </button>
+            <button
+              @click="leadPage = Math.min(leadTotalPages, leadPage + 1)"
+              :disabled="leadPage >= leadTotalPages"
+              class="px-2.5 py-1 rounded-lg border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 disabled:opacity-40"
+            >
+              Berikutnya
+            </button>
+          </div>
+        </div>
+
         <div
           v-if="filteredQueueItems.length > 0"
           class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-100 text-xs text-slate-600"
@@ -1034,6 +1165,31 @@
               </tr>
             </tbody>
           </table>
+        </div>
+
+        <!-- Pagination -->
+        <div v-if="filteredLeads.length > LEAD_PAGE_SIZE" class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100 text-xs text-slate-500">
+          <div>
+            Halaman <span class="font-semibold text-slate-700">{{ leadPage }}</span> dari
+            <span class="font-semibold text-slate-700">{{ leadTotalPages }}</span>
+            ({{ (leadPage - 1) * LEAD_PAGE_SIZE + 1 }}–{{ Math.min(leadPage * LEAD_PAGE_SIZE, filteredLeads.length) }} dari {{ filteredLeads.length }})
+          </div>
+          <div class="flex items-center gap-1.5">
+            <button
+              @click="leadPage = Math.max(1, leadPage - 1)"
+              :disabled="leadPage <= 1"
+              class="px-2.5 py-1 rounded-lg border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 disabled:opacity-40"
+            >
+              Sebelumnya
+            </button>
+            <button
+              @click="leadPage = Math.min(leadTotalPages, leadPage + 1)"
+              :disabled="leadPage >= leadTotalPages"
+              class="px-2.5 py-1 rounded-lg border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 disabled:opacity-40"
+            >
+              Berikutnya
+            </button>
+          </div>
         </div>
 
         <div
@@ -2252,13 +2408,15 @@ import MetaLeadIntegrationPanel from './MetaLeadIntegrationPanel.vue'
 import * as XLSX from 'xlsx'
 
 const route = useRoute()
-const TABS = [
+const MAIN_TABS = [
   { path: '/', label: 'Antrean Harian', icon: PhoneCall },
   { path: '/leads', label: 'Daftar Lead', icon: Users },
   { path: '/regions', label: 'Lembar Region', icon: MapPin },
   { path: '/dashboards/digital', label: 'Digital Marketing', icon: Megaphone },
   { path: '/dashboards/event', label: 'Event', icon: Calendar },
   { path: '/kpi', label: 'KPI & Insentif', icon: Award },
+]
+const UTILITY_TABS = [
   { path: '/import', label: 'Import Excel', icon: Upload },
   { path: '/integrations', label: 'Lead Integration', icon: Megaphone },
   { path: '/settings', label: 'Pengaturan', icon: Settings },
@@ -2276,7 +2434,7 @@ watch(
   }
 )
 const crmPath = computed(() => activeTab.value)
-const pageTitle = computed(() => 'Dashboard Telemarketing & CRM')
+const pageTitle = computed(() => 'Manajemen Leads & CRM')
 
 const pageIcon = computed(() => {
   switch (crmPath.value) {
@@ -2883,6 +3041,13 @@ const leadLocationFilter = ref('ALL')
 const leadSourceFilter = ref('ALL')
 const leadPicFilter = ref('ALL')
 
+const leadTotalPages = computed(() => Math.max(1, Math.ceil(filteredLeads.value.length / LEAD_PAGE_SIZE)))
+
+const paginatedLeads = computed(() => {
+  const start = (leadPage.value - 1) * LEAD_PAGE_SIZE
+  return filteredLeads.value.slice(start, start + LEAD_PAGE_SIZE)
+})
+
 const leadLocations = computed(() => {
   const set = new Set<string>()
   for (const l of leadsData.value?.leads || []) {
@@ -2900,6 +3065,33 @@ const leadSources = computed(() => {
   return Array.from(set).sort((a, b) => a.localeCompare(b))
 })
 
+const groupedLeadSources = computed(() => {
+  const groups: Record<string, string[]> = {
+    'Ads & Digital': [],
+    'Social Media': [],
+    'Website & Tools': [],
+    'Event & Offline': [],
+    'Lainnya': [],
+  }
+  for (const src of leadSources.value) {
+    const s = src.toLowerCase()
+    if (s.includes('ads') || s.includes('digital')) {
+      groups['Ads & Digital'].push(src)
+    } else if (s.includes('tiktok') || s.includes('instagram') || s.includes('facebook') || s.includes('social')) {
+      groups['Social Media'].push(src)
+    } else if (s.includes('website') || s.includes('chatbot') || s.includes('kalkulator') || s.includes('launcher') || s.includes('penawaran')) {
+      groups['Website & Tools'].push(src)
+    } else if (s.includes('event') || s.includes('walk in') || s.includes('database') || s.includes('customer')) {
+      groups['Event & Offline'].push(src)
+    } else {
+      groups['Lainnya'].push(src)
+    }
+  }
+  return Object.entries(groups)
+    .filter(([, items]) => items.length > 0)
+    .map(([label, items]) => ({ label, items }))
+})
+
 const leadPics = computed(() => {
   const set = new Set<string>()
   for (const l of leadsData.value?.leads || []) {
@@ -2908,10 +3100,34 @@ const leadPics = computed(() => {
   return Array.from(set).sort()
 })
 
+const leadQuickView = ref<'ALL' | 'UNCLAIMED' | 'READY' | 'INCOMPLETE'>('ALL')
+const leadPage = ref(1)
+const LEAD_PAGE_SIZE = 25
+
+watch([leadQuickView, leadSearch, leadLocationFilter, leadSourceFilter, leadPicFilter, leadStatusFilter], () => {
+  leadPage.value = 1
+})
+
+const leadViewCounts = computed(() => {
+  const list = leadsData.value?.leads || []
+  let unclaimed = 0
+  let ready = 0
+  let incomplete = 0
+  for (const l of list) {
+    if (!l.pic?.name) unclaimed++
+    if (l.phoneNormalized) ready++
+    else incomplete++
+  }
+  return { all: list.length, unclaimed, ready, incomplete }
+})
+
 const filteredLeads = computed(() => {
   const list = leadsData.value?.leads || []
   const q = leadSearch.value.trim().toLowerCase()
   return list.filter((l: any) => {
+    if (leadQuickView.value === 'UNCLAIMED' && l.pic?.name) return false
+    if (leadQuickView.value === 'READY' && !l.phoneNormalized) return false
+    if (leadQuickView.value === 'INCOMPLETE' && l.phoneNormalized) return false
     const statusText = l.status || (l.isFinished ? 'Selesai' : '')
     if (leadStatusFilter.value !== 'ALL') {
       if (leadStatusFilter.value === 'Order') {
