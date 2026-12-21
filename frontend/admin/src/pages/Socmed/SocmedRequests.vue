@@ -594,7 +594,7 @@ async function openDetail(item: any) {
 
 function isOverdue(item: any) {
   if (!item?.deadline_at) return false
-  if (['ready_to_post', 'sudah_diposting', 'tracking_selesai', 'dibatalkan'].includes(item.status)) return false
+  if (['selesai', 'completed', 'ready_to_post', 'sudah_diposting', 'tracking_selesai', 'dibatalkan'].includes(String(item.status || '').toLowerCase())) return false
   return new Date(item.deadline_at) < new Date()
 }
 

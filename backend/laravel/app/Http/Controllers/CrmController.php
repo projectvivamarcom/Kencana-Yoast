@@ -1242,6 +1242,15 @@ class CrmController extends Controller
 
     public function deleteLead($id)
     {
+        if (is_string($id) && str_starts_with($id, 'pnw-')) {
+            $pnwId = (int) substr($id, 4);
+            $deleted = DB::table('penawaran_leads')->where('id', $pnwId)->delete();
+            if (!$deleted) {
+                return response()->json(['error' => 'Lead tidak ditemukan'], 404);
+            }
+            return response()->json(['ok' => true]);
+        }
+
         $deleted = DB::table('crm_leads')->where('id', $id)->delete();
         if (!$deleted) {
             return response()->json(['error' => 'Lead tidak ditemukan'], 404);
