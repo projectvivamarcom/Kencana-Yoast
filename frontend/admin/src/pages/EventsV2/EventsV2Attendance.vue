@@ -529,16 +529,6 @@ onMounted(() => {
                     Check-in
                   </button>
                   <button
-                    v-else
-                    type="button"
-                    class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md border border-slate-300 text-slate-700 text-xs font-medium hover:bg-slate-100"
-                    :disabled="submitting"
-                    @click="handleUndoCheckIn(p)"
-                  >
-                    <RotateCcw class="w-3 h-3" />
-                    Batal
-                  </button>
-                  <button
                     type="button"
                     class="p-1.5 rounded-md text-red-600 hover:bg-red-50"
                     :disabled="submitting"
