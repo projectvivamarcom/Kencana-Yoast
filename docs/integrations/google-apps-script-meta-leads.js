@@ -84,16 +84,22 @@ function mapRowByHeaders_(headers, row, pageId) {
     return '';
   };
 
+  var platformRaw = getVal(['platform']).toLowerCase();
+  var sourceName = platformRaw === 'ig' ? 'Instagram' : (platformRaw === 'fb' ? 'Facebook' : 'Digital Marketing');
+  var needRaw = getVal(['produk_baja_ringan_apa_yang_anda_cari?', 'kebutuhan', 'need', 'produk', 'company_name', 'perusahaan']);
+  var needClean = needRaw ? needRaw.replace(/_/g, ' ').trim() : null;
+
   return {
     leadgen_id: getVal(['id', 'lead_id', 'leadgen_id']) || null,
     page_id: pageId,
     form_id: getVal(['form_id']) || null,
     ad_id: getVal(['ad_id']) || null,
-    full_name: getVal(['full_name', 'nama', 'name']) || 'Meta Lead',
+    full_name: getVal(['full_name', 'first_name', 'nama', 'name']) || 'Meta Lead',
     phone_number: getVal(['phone_number', 'phone', 'no_hp', 'whatsapp']) || null,
     email: getVal(['email']) || null,
-    city: getVal(['city', 'kota']) || null,
-    company_name: getVal(['company_name', 'perusahaan']) || null,
+    city: (getVal(['city', 'kota']) || '').substring(0, 120) || null,
+    company_name: needClean,
+    source_name: sourceName,
     created_time: getVal(['created_time', 'tanggal']) || null
   };
 }

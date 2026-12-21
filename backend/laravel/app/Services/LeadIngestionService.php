@@ -53,6 +53,7 @@ class LeadIngestionService
         $email = $this->cleanString($data['email'] ?? null);
         $city = $this->cleanString($data['city'] ?? null);
         $need = $this->cleanString($data['need'] ?? null);
+        $sourceName = $this->cleanString($data['source_name'] ?? null);
         $notes = $this->cleanString($data['notes'] ?? null);
 
         $externalCreatedAt = $this->parseTimestamp($data['external_created_at'] ?? null);
@@ -79,6 +80,7 @@ class LeadIngestionService
                 $email,
                 $city,
                 $need,
+                $sourceName,
                 $notes,
                 $externalCreatedAt,
                 $externalHash,
@@ -136,7 +138,7 @@ class LeadIngestionService
                 }
 
                 // 4. Resolve Digital Marketing source_id
-                $sourceId = $this->resolveDigitalMarketingSourceId();
+                $sourceId = $this->resolveDigitalMarketingSourceId($sourceName);
                 $nextId = (int) (DB::table('crm_leads')->max('id') ?? 0) + 1;
                 $leadCode = 'LEAD-' . str_pad((string) $nextId, 6, '0', STR_PAD_LEFT);
                 $now = now();
@@ -248,15 +250,19 @@ class LeadIngestionService
         return true;
     }
 
-    private function resolveDigitalMarketingSourceId(): int
+    private function resolveDigitalMarketingSourceId(?string $sourceName = null): int
     {
-        $source = DB::table('crm_sources')->where('name', self::DEFAULT_SOURCE_NAME)->first();
+        $targetName = $sourceName !== null && $sourceName !== ''
+            ? mb_substr($sourceName, 0, 100)
+            : self::DEFAULT_SOURCE_NAME;
+
+        $source = DB::table('crm_sources')->where('name', $targetName)->first();
         if ($source) {
             return (int) $source->id;
         }
 
         return (int) DB::table('crm_sources')->insertGetId([
-            'name' => self::DEFAULT_SOURCE_NAME,
+            'name' => $targetName,
             'category' => 'DIGITAL_MARKETING',
             'is_active' => true,
             'created_at' => now(),

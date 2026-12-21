@@ -272,7 +272,7 @@ class CrmController extends Controller
     public function digitalDashboard()
     {
         $sources = DB::table('crm_sources')
-            ->whereIn('name', ['Digital Marketing', 'Website', 'Organic', 'Sosmed'])
+            ->whereIn('name', ['Digital Marketing', 'Facebook', 'Instagram', 'Google Ads', 'Website', 'Organic', 'Sosmed'])
             ->get();
 
         $bySource = $sources->map(function ($src) {
@@ -285,7 +285,30 @@ class CrmController extends Controller
                 'totalOrders' => (clone $orders)->count(),
                 'omset' => (float) (clone $orders)->sum('amount'),
             ];
-        });
+        })->values();
+
+        if (Schema::hasTable('penawaran_leads')) {
+            $penawaranCount = DB::table('penawaran_leads')->count();
+            if ($penawaranCount > 0) {
+                $existingGoogleAds = $bySource->firstWhere('sourceName', 'Google Ads');
+                if ($existingGoogleAds) {
+                    $bySource = $bySource->map(function ($item) use ($penawaranCount) {
+                        if ($item['sourceName'] === 'Google Ads') {
+                            $item['totalLeads'] += $penawaranCount;
+                        }
+                        return $item;
+                    });
+                } else {
+                    $bySource->push([
+                        'sourceId' => 'google-ads-penawaran',
+                        'sourceName' => 'Google Ads',
+                        'totalLeads' => $penawaranCount,
+                        'totalOrders' => 0,
+                        'omset' => 0.0,
+                    ]);
+                }
+            }
+        }
 
         return response()->json(['bySource' => $bySource]);
     }
