@@ -139,6 +139,34 @@
       </div>
 
       <div class="bg-white rounded-xl p-4 md:p-5 shadow-sm border border-slate-100 space-y-4">
+        <!-- Timeless Underline Schedule Tabs -->
+        <div class="flex flex-wrap items-center gap-5 border-b border-slate-200 -mx-4 md:-mx-5 px-4 md:px-5">
+          <button
+            v-for="tab in [
+              { key: 'all', label: 'Semua', count: allQueueItems.length },
+              { key: 'terlambat', label: 'Terlambat', count: queueData.terlambat.length },
+              { key: 'hariIni', label: 'Hari Ini', count: queueData.hariIni.length },
+              { key: 'terjadwal', label: 'Sudah Dijadwalkan', count: queueData.terjadwal.length },
+            ]"
+            :key="tab.key"
+            @click="queueBucketFilter = tab.key"
+            :class="[
+              'pb-2.5 text-xs font-medium border-b-2 transition-colors flex items-center gap-1.5 -mb-px',
+              queueBucketFilter === tab.key
+                ? 'border-blue-700 text-blue-700'
+                : 'border-transparent text-slate-500 hover:text-slate-800',
+            ]"
+          >
+            <span>{{ tab.label }}</span>
+            <span
+              :class="[
+                'text-[10px] px-1.5 py-0.5 rounded-full font-semibold',
+                queueBucketFilter === tab.key ? 'bg-blue-50 text-blue-700' : 'bg-slate-100 text-slate-500',
+              ]"
+            >{{ tab.count }}</span>
+          </button>
+        </div>
+
         <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
           <div class="flex items-center gap-2 shrink-0">
             <h2 class="text-sm font-bold text-slate-800 whitespace-nowrap">Antrean Follow-Up</h2>
