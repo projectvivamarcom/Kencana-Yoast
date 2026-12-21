@@ -41,7 +41,7 @@ onMounted(async () => {
 })
 
 async function handleJoin() {
-  if (!form.name.trim()) return
+  if (!form.name.trim() || !form.phone.trim()) return
   submitting.value = true
   submitError.value = ''
   try {
@@ -112,10 +112,11 @@ async function handleJoin() {
           </div>
 
           <div>
-            <label class="block text-xs font-semibold text-slate-700 mb-1">No. HP / WhatsApp</label>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">No. HP / WhatsApp *</label>
             <input
               v-model="form.phone"
               type="tel"
+              required
               placeholder="08xxxxxxxxxx"
               class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-red-500"
             />
@@ -144,7 +145,7 @@ async function handleJoin() {
           <button
             type="submit"
             class="w-full py-3 rounded-xl bg-red-600 text-white font-semibold text-sm hover:bg-red-700 disabled:opacity-50 transition"
-            :disabled="submitting || !form.name.trim()"
+            :disabled="submitting || !form.name.trim() || !form.phone.trim()"
           >
             {{ submitting ? 'Memproses...' : 'Join / Hadir Sekarang' }}
           </button>
