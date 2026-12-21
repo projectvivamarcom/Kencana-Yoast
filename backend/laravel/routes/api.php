@@ -1384,7 +1384,11 @@ Route::prefix('v1')->group(function () {
 // Google Sheets Fallback Lead Import (Bearer Token protected)
 Route::post('/leads/import-sheet', [\App\Http\Controllers\GoogleSheetsLeadImportController::class, 'import'])
     ->middleware('throttle:60,1');
+Route::post('/v1/leads/import-sheet', [\App\Http\Controllers\GoogleSheetsLeadImportController::class, 'import'])
+    ->middleware('throttle:60,1');
 
-// Meta Lead Ads Webhook (also exposed under /api for hosts that only proxy /api/* to Laravel)
+// Meta Lead Ads Webhook (exposed under /api/v1 for hosts that only proxy /api/v1/* to Laravel)
 Route::get('/webhooks/meta-leads', [\App\Http\Controllers\MetaLeadWebhookController::class, 'verify']);
 Route::post('/webhooks/meta-leads', [\App\Http\Controllers\MetaLeadWebhookController::class, 'handle']);
+Route::get('/v1/webhooks/meta-leads', [\App\Http\Controllers\MetaLeadWebhookController::class, 'verify']);
+Route::post('/v1/webhooks/meta-leads', [\App\Http\Controllers\MetaLeadWebhookController::class, 'handle']);
