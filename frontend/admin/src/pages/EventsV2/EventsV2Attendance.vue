@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { ref, computed, onMounted, watch } from 'vue'
+import ExcelJS from 'exceljs'
 import { QrCode, UserPlus, Download, CheckCircle2, RotateCcw, Trash2, Search } from 'lucide-vue-next'
 import { laravelClient } from '../../services/http/laravelClient'
 import CorpPageHeader from '../../components/corporate/CorpPageHeader.vue'
@@ -221,19 +222,99 @@ async function handleDeleteParticipant(participant: Participant) {
 async function handleExportCsv() {
   if (!selectedEventId.value) return
   try {
-    const res = await laravelClient.get(`/admin/events/${selectedEventId.value}/participants/export`, {
-      responseType: 'blob',
+    const workbook = new ExcelJS.Workbook()
+    const sheet = workbook.addWorksheet('Absensi Event')
+
+    const eventName =
+      events.value.find((e) => e.id === selectedEventId.value)?.name || `Event #${selectedEventId.value}`
+
+    sheet.mergeCells('A1:H1')
+    const titleCell = sheet.getCell('A1')
+    titleCell.value = `Rekap Absensi Event: ${eventName}`
+    titleCell.font = { name: 'Calibri', size: 13, bold: true }
+
+    sheet.mergeCells('A2:H2')
+    const dateCell = sheet.getCell('A2')
+    dateCell.value = `Diekspor pada: ${new Date().toLocaleString('id-ID')}`
+    dateCell.font = { name: 'Calibri', size: 10, italic: true, color: { argb: 'FF64748B' } }
+
+    sheet.addRow([])
+
+    const headers = ['No', 'Nama', 'No. HP', 'Perusahaan/Instansi', 'QR Token', 'Status', 'Waktu Check-in', 'Catatan']
+    const headerRow = sheet.addRow(headers)
+    headerRow.height = 24
+    headerRow.eachCell((cell) => {
+      cell.font = { name: 'Calibri', size: 11, bold: true, color: { argb: 'FFFFFFFF' } }
+      cell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FF1E293B' } }
+      cell.alignment = { vertical: 'middle', horizontal: 'left' }
+      cell.border = {
+        top: { style: 'thin', color: { argb: 'FFCBD5E1' } },
+        left: { style: 'thin', color: { argb: 'FFCBD5E1' } },
+        bottom: { style: 'thin', color: { argb: 'FFCBD5E1' } },
+        right: { style: 'thin', color: { argb: 'FFCBD5E1' } },
+      }
     })
-    const url = window.URL.createObjectURL(new Blob([res.data]))
+    headerRow.getCell(1).alignment = { vertical: 'middle', horizontal: 'center' }
+    headerRow.getCell(6).alignment = { vertical: 'middle', horizontal: 'center' }
+    headerRow.getCell(7).alignment = { vertical: 'middle', horizontal: 'center' }
+
+    participants.value.forEach((p, idx) => {
+      const checkedIn = p.checked_in_at
+        ? new Date(p.checked_in_at).toLocaleString('id-ID')
+        : '-'
+      const row = sheet.addRow([
+        idx + 1,
+        p.name,
+        p.phone || '-',
+        p.company || '-',
+        p.qr_token,
+        p.checked_in_at ? 'Hadir' : 'Belum Hadir',
+        checkedIn,
+        p.notes || '-',
+      ])
+      row.height = 20
+      row.eachCell((cell, colNumber) => {
+        cell.font = { name: 'Calibri', size: 11 }
+        cell.alignment = {
+          vertical: 'middle',
+          horizontal: colNumber === 1 || colNumber === 6 || colNumber === 7 ? 'center' : 'left',
+        }
+        cell.border = {
+          top: { style: 'thin', color: { argb: 'FFCBD5E1' } },
+          left: { style: 'thin', color: { argb: 'FFCBD5E1' } },
+          bottom: { style: 'thin', color: { argb: 'FFCBD5E1' } },
+          right: { style: 'thin', color: { argb: 'FFCBD5E1' } },
+        }
+      })
+      row.getCell(3).numFmt = '@'
+      row.getCell(5).numFmt = '@'
+    })
+
+    sheet.columns = [
+      { width: 6 },
+      { width: 26 },
+      { width: 18 },
+      { width: 26 },
+      { width: 38 },
+      { width: 14 },
+      { width: 22 },
+      { width: 28 },
+    ]
+
+    const buffer = await workbook.xlsx.writeBuffer()
+    const blob = new Blob([buffer], {
+      type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+    })
+    const url = window.URL.createObjectURL(blob)
     const link = document.createElement('a')
     link.href = url
-    link.setAttribute('download', `absensi-event-${selectedEventId.value}.xls`)
+    link.setAttribute('download', `absensi-event-${selectedEventId.value}.xlsx`)
     document.body.appendChild(link)
     link.click()
     link.remove()
     window.URL.revokeObjectURL(url)
   } catch (err: any) {
-    showFeedback('error', 'Gagal mengunduh file CSV.')
+    showFeedback('error', 'Gagal mengunduh file Excel.')
   }
 }
 
@@ -261,7 +342,7 @@ onMounted(() => {
             @click="handleExportCsv"
           >
             <Download class="w-4 h-4" />
-            Export CSV
+            Export Excel
           </button>
           <button
             type="button"
