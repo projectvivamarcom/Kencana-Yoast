@@ -273,7 +273,7 @@ class CrmController extends Controller
     public function digitalDashboard()
     {
         $sources = DB::table('crm_sources')
-            ->whereIn('name', ['Digital Marketing', 'Facebook', 'Instagram', 'Google Ads', 'Website', 'Organic', 'Sosmed'])
+            ->whereIn('name', ['Digital Marketing', 'Facebook', 'Facebook Ads', 'Instagram', 'Instagram Ads', 'Google Ads', 'Website', 'Organic', 'Sosmed'])
             ->get();
 
         $bySource = $sources->map(function ($src) {

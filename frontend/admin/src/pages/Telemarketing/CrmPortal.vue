@@ -1,5 +1,31 @@
 <template>
   <div class="p-4 md:p-6 space-y-5 bg-slate-50 min-h-screen">
+    <!-- New Lead Toast Notification -->
+    <div
+      v-if="newLeadToast"
+      class="fixed bottom-5 right-5 z-50 bg-slate-900 text-white rounded-xl shadow-lg border border-slate-700 px-4 py-3 flex items-center gap-3 max-w-sm animate-bounce"
+      style="animation-iteration-count: 2;"
+    >
+      <div class="w-2.5 h-2.5 rounded-full bg-emerald-400 shrink-0 animate-pulse"></div>
+      <div class="text-xs flex-1 min-w-0">
+        <div class="font-bold text-emerald-300">Lead Baru Masuk! ({{ newLeadToast.count }})</div>
+        <div class="text-slate-200 truncate mt-0.5">{{ newLeadToast.name }} · {{ newLeadToast.source }}</div>
+      </div>
+      <button
+        @click="activeTab = '/leads'; newLeadToast = null"
+        class="px-2.5 py-1 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-[11px] font-semibold shrink-0"
+      >
+        Lihat
+      </button>
+      <button
+        @click="newLeadToast = null"
+        class="text-slate-400 hover:text-white text-xs px-1"
+        title="Tutup"
+      >
+        ✕
+      </button>
+    </div>
+
     <!-- Header -->
     <div class="flex flex-wrap items-center justify-between gap-3">
       <div>
@@ -2407,7 +2433,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed, onMounted, ref, watch } from 'vue'
+import { computed, onMounted, onUnmounted, ref, watch } from 'vue'
 import { useAuthStore } from '@/stores/authStore'
 import { useRoute } from 'vue-router'
 import { INDONESIA_CITIES } from '@/data/indonesiaCities'
@@ -3743,9 +3769,45 @@ async function exportCurrentPageExcel() {
   URL.revokeObjectURL(url)
 }
 
+const newLeadToast = ref<{ count: number; name: string; source: string } | null>(null)
+let knownLeadIds = new Set<string>()
+let leadPollTimer: ReturnType<typeof setInterval> | null = null
+
+async function pollNewLeads() {
+  try {
+    const r = await crmFetch('/leads')
+    const list: any[] = (r.data as any)?.leads || []
+    if (!list.length) return
+    if (knownLeadIds.size === 0) {
+      knownLeadIds = new Set(list.map((l) => String(l.id)))
+      return
+    }
+    const incoming = list.filter((l) => !knownLeadIds.has(String(l.id)))
+    if (incoming.length > 0) {
+      for (const l of incoming) knownLeadIds.add(String(l.id))
+      const latest = incoming[0]
+      newLeadToast.value = {
+        count: incoming.length,
+        name: latest.name || 'Lead Baru',
+        source: latest.source?.name || 'Website / CRM',
+      }
+      if (crmPath.value === '/leads' || crmPath.value === '/') {
+        loadData()
+      }
+    }
+  } catch {
+    // ignore silent poll errors
+  }
+}
+
 onMounted(() => {
   loadData()
   loadAdminProducts()
+  pollNewLeads()
+  leadPollTimer = setInterval(pollNewLeads, 30000)
+})
+onUnmounted(() => {
+  if (leadPollTimer) clearInterval(leadPollTimer)
 })
 watch(crmPath, loadData)
 </script>
