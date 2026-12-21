@@ -1,7 +1,5 @@
 <script setup lang="ts">
 const route = useRoute()
-const config = useRuntimeConfig()
-const apiBase = (config.public?.apiBase as string) || '/api'
 const slug = computed(() => String(route.params.slug || ''))
 
 interface EventInfo {
@@ -31,7 +29,7 @@ const successMessage = ref('')
 onMounted(async () => {
   loadingEvent.value = true
   try {
-    const res: any = await $fetch(`${apiBase}/public/events/absen/${slug.value}`)
+    const res: any = await $fetch(`/api/v1/public/events/absen/${slug.value}`)
     eventInfo.value = res?.data || null
   } catch (err: any) {
     loadError.value = err?.data?.message || 'Event tidak ditemukan atau sudah tidak aktif.'
@@ -45,7 +43,7 @@ async function handleJoin() {
   submitting.value = true
   submitError.value = ''
   try {
-    const res: any = await $fetch(`${apiBase}/public/events/absen/${slug.value}`, {
+    const res: any = await $fetch(`/api/v1/public/events/absen/${slug.value}`, {
       method: 'POST',
       body: {
         name: form.name.trim(),
