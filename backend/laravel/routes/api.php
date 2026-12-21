@@ -904,6 +904,15 @@ Route::prefix('v1')->group(function () {
         // Stage 3: H+90 Sales Update
         Route::post('/{id}/sales', [\App\Http\Controllers\Api\EventSalesUpdateController::class, 'storeOrUpdate']);
 
+        // Attendance / Participants
+        Route::get('/{id}/participants', [\App\Http\Controllers\Api\EventParticipantController::class, 'index'])->whereNumber('id');
+        Route::post('/{id}/participants', [\App\Http\Controllers\Api\EventParticipantController::class, 'store'])->whereNumber('id');
+        Route::post('/{id}/participants/bulk', [\App\Http\Controllers\Api\EventParticipantController::class, 'bulkStore'])->whereNumber('id');
+        Route::post('/{id}/check-in', [\App\Http\Controllers\Api\EventParticipantController::class, 'checkIn'])->whereNumber('id');
+        Route::post('/{id}/participants/{participantId}/undo-check-in', [\App\Http\Controllers\Api\EventParticipantController::class, 'undoCheckIn'])->whereNumber(['id', 'participantId']);
+        Route::delete('/{id}/participants/{participantId}', [\App\Http\Controllers\Api\EventParticipantController::class, 'destroy'])->whereNumber(['id', 'participantId']);
+        Route::get('/{id}/participants/export', [\App\Http\Controllers\Api\EventParticipantController::class, 'export'])->whereNumber('id');
+
         // Marketing Verification
         Route::post('/{id}/verify', [\App\Http\Controllers\Api\EventVerificationController::class, 'verify']);
 
@@ -960,6 +969,11 @@ Route::prefix('v1')->group(function () {
     Route::prefix('public/events/survei')->group(function () {
         Route::get('/{token}', [\App\Http\Controllers\Api\PublicEventSurveyController::class, 'show']);
         Route::post('/{token}', [\App\Http\Controllers\Api\PublicEventSurveyController::class, 'store'])->middleware('throttle:30,1');
+    });
+
+    Route::prefix('public/events/absen')->group(function () {
+        Route::get('/{identifier}', [\App\Http\Controllers\Api\EventParticipantController::class, 'publicShow']);
+        Route::post('/{identifier}', [\App\Http\Controllers\Api\EventParticipantController::class, 'publicCheckIn'])->middleware('throttle:30,1');
     });
 
     // ==========================================

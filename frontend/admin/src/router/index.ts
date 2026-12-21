@@ -38,6 +38,7 @@ import DigitalMarketingBudget from '../pages/Socmed/DigitalMarketingBudget.vue'
 import NmccBudgetLedger from '../pages/NMCC/Budget/NmccBudgetLedger.vue'
 import EventsV2Tracker from '../pages/EventsV2/EventsV2Tracker.vue'
 import EventsV2Execution from '../pages/EventsV2/EventsV2Execution.vue'
+import EventsV2Attendance from '../pages/EventsV2/EventsV2Attendance.vue'
 import EventsV2Leads from '../pages/EventsV2/EventsV2Leads.vue'
 import EventsV2Evaluation from '../pages/EventsV2/EventsV2Evaluation.vue'
 import EventsV2Reports from '../pages/EventsV2/EventsV2Reports.vue'
@@ -330,6 +331,12 @@ const routes = [
     name: 'EventsV2Execution',
     component: EventsV2Execution,
     meta: { requiresAuth: true, permission: 'events.view', title: 'Event Execution & QR ‹ Kencana Admin' }
+  },
+  {
+    path: '/events-v2/attendance',
+    name: 'EventsV2Attendance',
+    component: EventsV2Attendance,
+    meta: { requiresAuth: true, permission: 'events.view', title: 'Absensi & Check-in Event ‹ Kencana Admin' }
   },
   {
     path: '/events-v2/leads',

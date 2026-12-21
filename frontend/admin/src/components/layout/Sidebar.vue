@@ -544,6 +544,12 @@ const productsOpen = ref(true)
               <span v-if="!collapsed">Eksekusi</span>
             </router-link>
           </li>
+          <li>
+            <router-link to="/events-v2/attendance" @click="emit('close')" :class="navCls(route.path === '/events-v2/attendance')" :title="collapsed ? 'Absensi & Check-in Event' : ''" class="group">
+              <QrCode :class="iconCls(route.path === '/events-v2/attendance')" />
+              <span v-if="!collapsed">Absensi</span>
+            </router-link>
+          </li>
           <li v-if="authStore.hasPermission('events.sales_update') || authStore.hasPermission('events.manage') || authStore.hasRole(['super_admin', 'admin', 'event_pic', 'event_marketing'])">
             <router-link to="/events-v2/leads" @click="emit('close')" :class="navCls(route.path === '/events-v2/leads')" :title="collapsed ? 'Lead & Sales Follow-up' : ''" class="group">
               <TrendingUp :class="iconCls(route.path === '/events-v2/leads')" />
