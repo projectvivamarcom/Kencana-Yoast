@@ -645,6 +645,8 @@ Route::prefix('v1')->group(function () {
         Route::post('/admin/crm/import/preview', [\App\Http\Controllers\CrmController::class, 'importPreview']);
         Route::post('/admin/crm/import/commit', [\App\Http\Controllers\CrmController::class, 'importCommit']);
         Route::get('/admin/crm/audit-logs', [\App\Http\Controllers\CrmController::class, 'auditLogs']);
+        Route::get('/admin/crm/integrations/meta-leads', [\App\Http\Controllers\MetaLeadIntegrationController::class, 'summary']);
+        Route::post('/admin/crm/integrations/meta-leads/retry/{logId}', [\App\Http\Controllers\MetaLeadIntegrationController::class, 'retry']);
     });
 
     // ==========================================
@@ -1378,3 +1380,7 @@ Route::prefix('v1')->group(function () {
 });
 
 
+
+// Google Sheets Fallback Lead Import (Bearer Token protected)
+Route::post('/leads/import-sheet', [\App\Http\Controllers\GoogleSheetsLeadImportController::class, 'import'])
+    ->middleware('throttle:60,1');

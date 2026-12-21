@@ -20,10 +20,11 @@ return Application::configure(basePath: dirname(__DIR__))
             'permission'    => CheckPermission::class,
             'swagger.access' => SwaggerAccess::class,
         ]);
-        // Exempt all API routes from CSRF checks (Stateless Token-based Sanctum API)
+        // Exempt all API routes and Meta Lead Ads webhook from CSRF checks
         $middleware->validateCsrfTokens(except: [
             'api/*',
             'api/v1/*',
+            'webhooks/meta-leads',
         ]);
         // Support token in query parameter for direct browser downloads
         $middleware->prependToGroup('api', AttachBearerFromQuery::class);

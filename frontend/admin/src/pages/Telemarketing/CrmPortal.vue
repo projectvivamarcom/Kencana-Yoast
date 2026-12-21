@@ -1640,6 +1640,10 @@
       </div>
     </template>
 
+    <template v-else-if="crmPath === '/integrations'">
+      <MetaLeadIntegrationPanel />
+    </template>
+
     <template v-else-if="crmPath === '/settings'">
       <div class="bg-white rounded-xl p-5 shadow-sm border border-slate-100 space-y-4">
         <div class="flex items-center justify-between">
@@ -2244,6 +2248,7 @@ import {
 } from 'lucide-vue-next'
 import { crmExportUrl, crmFetch, crmTemplateUrl } from '@/services/crmApi'
 import RegionSheet from './RegionSheet.vue'
+import MetaLeadIntegrationPanel from './MetaLeadIntegrationPanel.vue'
 import * as XLSX from 'xlsx'
 
 const route = useRoute()
@@ -2255,6 +2260,7 @@ const TABS = [
   { path: '/dashboards/event', label: 'Event', icon: Calendar },
   { path: '/kpi', label: 'KPI & Insentif', icon: Award },
   { path: '/import', label: 'Import Excel', icon: Upload },
+  { path: '/integrations', label: 'Lead Integration', icon: Megaphone },
   { path: '/settings', label: 'Pengaturan', icon: Settings },
 ]
 const activeTab = ref(
@@ -2301,6 +2307,8 @@ const pageSubtitle = computed(() => {
       return 'Perhitungan AR Sales, AR Call, poin KPI, dan estimasi insentif telemarketing'
     case '/import':
       return 'Unduh template dan kelola impor data prospek dari file Excel'
+    case '/integrations':
+      return 'Monitoring sinkronisasi Meta Lead Ads Webhook, Google Sheets fallback, dan log integrasi'
     default:
       return 'Antrean follow-up harian berdasarkan jadwal terlambat, hari ini, dan terjadwal'
   }

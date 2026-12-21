@@ -1,10 +1,14 @@
 <?php
 
+use App\Http\Controllers\MetaLeadWebhookController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
     return view('welcome');
 });
+
+Route::get('/webhooks/meta-leads', [MetaLeadWebhookController::class, 'verify']);
+Route::post('/webhooks/meta-leads', [MetaLeadWebhookController::class, 'handle']);
 
 // Fallback direct storage file server for cross-device portability (Windows/Linux/Mac)
 Route::get('/storage/{path}', function ($path) {

@@ -39,4 +39,21 @@ return [
         'token' => env('FIGMA_ACCESS_TOKEN'),
     ],
 
+    'meta_leads' => [
+        'webhook_enabled' => (bool) env('META_WEBHOOK_ENABLED', false),
+        'app_id' => env('META_APP_ID', '1139240732149247'),
+        'app_secret' => env('META_APP_SECRET'),
+        'business_id' => env('META_BUSINESS_ID', '142514360718780'),
+        'page_id' => env('META_PAGE_ID', '101008674974838'),
+        'page_access_token' => env('META_PAGE_ACCESS_TOKEN'),
+        'verify_token' => env('META_WEBHOOK_VERIFY_TOKEN'),
+        'graph_api_version' => env('META_GRAPH_API_VERSION', 'v21.0'),
+        'graph_api_timeout' => (int) env('META_GRAPH_API_TIMEOUT', 15),
+    ],
+
+    'leads_sheet_import' => [
+        'enabled' => (bool) env('LEADS_SHEET_IMPORT_ENABLED', false),
+        'api_key' => env('LEADS_SHEET_IMPORT_API_KEY'),
+    ],
+
 ];
