@@ -208,29 +208,51 @@ class EventParticipantController extends Controller
             ->orderBy('name')
             ->get();
 
-        $filename = 'absensi-' . ($event->slug ?: $event->id) . '-' . now()->format('Ymd-His') . '.csv';
+        $filename = 'absensi-' . ($event->slug ?: $event->id) . '-' . now()->format('Ymd-His') . '.xls';
 
-        return response()->streamDownload(function () use ($participants) {
-            $handle = fopen('php://output', 'w');
-            fputcsv($handle, ['ID', 'Nama', 'Email', 'No. HP', 'Perusahaan/Instansi', 'QR Token', 'Status', 'Waktu Check-in', 'Catatan']);
+        return response()->streamDownload(function () use ($event, $participants) {
+            echo "\xEF\xBB\xBF";
+            echo '<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" xmlns="http://www.w3.org/TR/REC-html40">';
+            echo '<head><meta charset="UTF-8"><style>';
+            echo 'table { border-collapse: collapse; font-family: Calibri, Arial, sans-serif; font-size: 11pt; }';
+            echo 'th, td { border: 1px solid #cbd5e1; padding: 6px 10px; text-align: left; vertical-align: middle; }';
+            echo 'th { background-color: #1e293b; color: #ffffff; font-weight: bold; }';
+            echo '.title { font-size: 13pt; font-weight: bold; border: none; padding: 4px 0; }';
+            echo '.center { text-align: center; }';
+            echo '.text { mso-number-format:"\@"; }';
+            echo '</style></head><body>';
+            echo '<table>';
+            echo '<tr><td colspan="8" class="title">Rekap Absensi Event: ' . e($event->name ?? ('Event #' . $event->id)) . '</td></tr>';
+            echo '<tr><td colspan="8" style="border:none; padding-bottom:8px;">Diekspor pada: ' . now()->format('d/m/Y H:i') . '</td></tr>';
+            echo '<thead><tr>';
+            echo '<th style="width:45px;" class="center">No</th>';
+            echo '<th style="width:200px;">Nama</th>';
+            echo '<th style="width:140px;">No. HP</th>';
+            echo '<th style="width:200px;">Perusahaan/Instansi</th>';
+            echo '<th style="width:260px;">QR Token</th>';
+            echo '<th style="width:110px;" class="center">Status</th>';
+            echo '<th style="width:160px;" class="center">Waktu Check-in</th>';
+            echo '<th style="width:220px;">Catatan</th>';
+            echo '</tr></thead><tbody>';
 
-            foreach ($participants as $p) {
-                fputcsv($handle, [
-                    $p->id,
-                    $p->name,
-                    $p->email ?? '',
-                    $p->phone ?? '',
-                    $p->company ?? '',
-                    $p->qr_token,
-                    $p->checked_in_at ? 'Hadir' : 'Belum Hadir',
-                    $p->checked_in_at ? $p->checked_in_at->format('Y-m-d H:i:s') : '',
-                    $p->notes ?? '',
-                ]);
+            foreach ($participants as $index => $p) {
+                $status = $p->checked_in_at ? 'Hadir' : 'Belum Hadir';
+                $checkedIn = $p->checked_in_at ? $p->checked_in_at->format('d/m/Y H:i:s') : '-';
+                echo '<tr>';
+                echo '<td class="center">' . ($index + 1) . '</td>';
+                echo '<td>' . e($p->name) . '</td>';
+                echo '<td class="text">' . e($p->phone ?: '-') . '</td>';
+                echo '<td>' . e($p->company ?: '-') . '</td>';
+                echo '<td class="text">' . e($p->qr_token) . '</td>';
+                echo '<td class="center">' . $status . '</td>';
+                echo '<td class="center">' . $checkedIn . '</td>';
+                echo '<td>' . e($p->notes ?: '-') . '</td>';
+                echo '</tr>';
             }
 
-            fclose($handle);
+            echo '</tbody></table></body></html>';
         }, $filename, [
-            'Content-Type' => 'text/csv; charset=UTF-8',
+            'Content-Type' => 'application/vnd.ms-excel; charset=UTF-8',
         ]);
     }
 

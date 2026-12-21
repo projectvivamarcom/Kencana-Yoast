@@ -227,7 +227,7 @@ async function handleExportCsv() {
     const url = window.URL.createObjectURL(new Blob([res.data]))
     const link = document.createElement('a')
     link.href = url
-    link.setAttribute('download', `absensi-event-${selectedEventId.value}.csv`)
+    link.setAttribute('download', `absensi-event-${selectedEventId.value}.xls`)
     document.body.appendChild(link)
     link.click()
     link.remove()
