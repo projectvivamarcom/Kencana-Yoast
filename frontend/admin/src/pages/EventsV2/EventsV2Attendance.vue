@@ -415,8 +415,9 @@ onMounted(() => {
             <tr v-for="p in filteredParticipants" :key="p.id" class="hover:bg-slate-50">
               <td class="px-4 py-3 font-medium text-slate-900">{{ p.name }}</td>
               <td class="px-4 py-3 text-slate-600">
-                <div>{{ p.email || '-' }}</div>
-                <div class="text-xs text-slate-400">{{ p.phone || '-' }}</div>
+                <div v-if="p.email">{{ p.email }}</div>
+                <div v-if="p.phone" :class="p.email ? 'text-xs text-slate-400' : ''">{{ p.phone }}</div>
+                <div v-if="!p.email && !p.phone">-</div>
               </td>
               <td class="px-4 py-3 text-slate-600">{{ p.company || '-' }}</td>
               <td class="px-4 py-3 font-mono text-xs text-slate-500">{{ p.qr_token }}</td>
