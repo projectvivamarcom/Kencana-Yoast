@@ -149,7 +149,7 @@
               { key: 'terjadwal', label: 'Sudah Dijadwalkan', count: queueData.terjadwal.length },
             ]"
             :key="tab.key"
-            @click="queueBucketFilter = tab.key"
+            @click="queueBucketFilter = tab.key as any"
             :class="[
               'pb-2.5 text-xs font-medium border-b-2 transition-colors flex items-center gap-1.5 -mb-px',
               queueBucketFilter === tab.key
