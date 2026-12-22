@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
+use App\Jobs\ProcessSubscriberCampaignJob;
 use App\Models\Subscriber;
 use App\Models\SubscriberCampaign;
 use App\Services\FigmaNewsletterImportService;
@@ -173,14 +174,13 @@ class SubscriberCampaignController extends Controller
             ], 201);
         }
 
-        // If send immediately, execute right away
+        // If send immediately, dispatch to background queue so the HTTP request returns right away
         if ($sendImmediately) {
-            $this->campaignService->processCampaign($campaign);
-            $campaign->refresh();
+            ProcessSubscriberCampaignJob::dispatch($campaign->id);
 
             return response()->json([
                 'status' => 'success',
-                'message' => "Email broadcast berhasil diproses dan dikirim ke {$campaign->total_sent} pelanggan.",
+                'message' => "Email broadcast sedang diproses di latar belakang untuk {$recipientCount} pelanggan.",
                 'data' => $campaign
             ], 201);
         }
@@ -228,12 +228,11 @@ class SubscriberCampaignController extends Controller
             ], 400);
         }
 
-        $this->campaignService->processCampaign($campaign);
-        $campaign->refresh();
+        ProcessSubscriberCampaignJob::dispatch($campaign->id);
 
         return response()->json([
             'status' => 'success',
-            'message' => "Kampanye berhasil diproses sekarang. Berhasil terkirim: {$campaign->total_sent}.",
+            'message' => 'Kampanye sedang diproses di latar belakang.',
             'data' => $campaign
         ]);
     }
