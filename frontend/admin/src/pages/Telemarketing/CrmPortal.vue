@@ -65,7 +65,7 @@
     </div>
 
     <!-- Navigation Tabs -->
-    <div class="bg-white rounded-xl p-1.5 shadow-sm border border-slate-100 flex flex-wrap items-center justify-between gap-2">
+    <div class="bg-white rounded-xl p-1.5 shadow-sm border border-slate-100 flex flex-wrap items-center gap-2">
       <div class="flex flex-wrap items-center gap-1">
         <button
           v-for="tab in MAIN_TABS"
@@ -2566,7 +2566,16 @@ const dmData = ref<any>(null)
 const eventData = ref<any>(null)
 const kpiData = ref<any>(null)
 
-const leadSearch = ref('')
+const leadSearch = ref(typeof route.query.search === 'string' ? route.query.search : '')
+watch(
+  () => route.query.search,
+  (val) => {
+    if (typeof val === 'string' && val) {
+      leadSearch.value = val
+      activeTab.value = '/leads'
+    }
+  }
+)
 const leadStatusFilter = ref('ALL')
 const updatingLeadId = ref<number | null>(null)
 // Disamakan dengan dropdown Status di sheet "DATABASE CALL & ORDER"

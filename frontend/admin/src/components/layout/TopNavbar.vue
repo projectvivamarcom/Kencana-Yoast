@@ -143,15 +143,20 @@ async function fetchNotifications() {
         .then((res: any) => {
           const rows = res?.data?.data?.data ?? res?.data?.data ?? res?.data ?? []
           const readIds = getReadLeadIds()
-          telemarketingNotifications.value = (Array.isArray(rows) ? rows : []).map((lead: any) => ({
-            id: lead.id,
-            title: `Lead Baru: ${lead.nama || lead.name || 'Customer'}`,
-            message: `${lead.no_hp || lead.phone || '-'} · ${lead.sumber || lead.source || 'Website'}`,
-            is_read: readIds.includes(lead.id),
-            module: 'telemarketing',
-            action_url: '/telemarketing',
-            created_at: lead.created_at || new Date().toISOString(),
-          }))
+          telemarketingNotifications.value = (Array.isArray(rows) ? rows : []).map((lead: any) => {
+            const searchKey = lead.no_hp || lead.phone || lead.nama || lead.name || ''
+            return {
+              id: lead.id,
+              title: `Lead Baru: ${lead.nama || lead.name || 'Customer'}`,
+              message: `${lead.no_hp || lead.phone || '-'} · ${lead.sumber || lead.source || 'Website'}`,
+              is_read: readIds.includes(lead.id),
+              module: 'telemarketing',
+              action_url: searchKey
+                ? `/telemarketing/crm-leads?search=${encodeURIComponent(searchKey)}`
+                : '/telemarketing/crm-leads',
+              created_at: lead.created_at || new Date().toISOString(),
+            }
+          })
         })
         .catch(() => {})
     )
