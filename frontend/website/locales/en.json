@@ -78,10 +78,10 @@
     "supporting": "Supporting Products"
   },
   "footer": {
-    "newsletter_title": "Get the Best Offer Updates by Subscribing Below!",
+    "newsletter_title": "Subscribe to Our Newsletter for the Latest KENCANA News & Promos!",
     "newsletter_placeholder": "Email@gmail.com",
-    "newsletter_btn": "Send",
-    "newsletter_thanks": "✓ Thank you for subscribing to Kencana offers!",
+    "newsletter_btn": "Subscribe",
+    "newsletter_thanks": "✓ Thank you for subscribing to the KENCANA newsletter!",
     "head_office": "Head Office",
     "company_name": "PT Kencana Maju Bersama",
     "address": "Jl.Bubutan No.127-135 Surabaya",
@@ -94,6 +94,7 @@
     "products_col": "Products",
     "project_portfolio": "Project Portfolio",
     "cost_estimation": "Cost Estimation",
+    "get_quote": "Get a Quote",
     "other": "Others",
     "faqs": "FAQs",
     "branch_network": "Branch Network",

@@ -217,6 +217,7 @@ const subscribe = async () => {
                 <ul class="space-y-1.5 sm:space-y-2 text-white/95">
                   <li><NuxtLink to="/proyek-kencana" class="hover:underline">{{ t('footer.project_portfolio') }}</NuxtLink></li>
                   <li><NuxtLink to="/kalkulator-kencana" class="hover:underline">{{ t('footer.cost_estimation') }}</NuxtLink></li>
+                  <li><NuxtLink to="/penawaran" class="hover:underline">{{ t('footer.get_quote') }}</NuxtLink></li>
                 </ul>
               </div>
 

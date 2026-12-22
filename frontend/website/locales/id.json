@@ -78,10 +78,10 @@
     "supporting": "Produk Pendukung"
   },
   "footer": {
-    "newsletter_title": "Dapatkan Update Penawaran Terbaik dengan Berlangganan dibawah ini!",
+    "newsletter_title": "Langganan Newsletter untuk Info & Promo Terbaru KENCANA!",
     "newsletter_placeholder": "Email@gmail.com",
-    "newsletter_btn": "Kirim",
-    "newsletter_thanks": "✓ Terima kasih telah berlangganan penawaran Kencana!",
+    "newsletter_btn": "Langganan",
+    "newsletter_thanks": "✓ Terima kasih telah berlangganan newsletter KENCANA!",
     "head_office": "Kantor Pusat",
     "company_name": "PT Kencana Maju Bersama",
     "address": "Jl.Bubutan No.127-135 Surabaya",
@@ -94,6 +94,7 @@
     "products_col": "Produk",
     "project_portfolio": "Portofolio Proyek",
     "cost_estimation": "Estimasi Biaya",
+    "get_quote": "Dapatkan Penawaran",
     "other": "Lainnya",
     "faqs": "FAQs",
     "branch_network": "Jaringan Cabang",
