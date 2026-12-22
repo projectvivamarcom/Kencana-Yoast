@@ -345,6 +345,7 @@ class SubscriberCampaignController extends Controller
             'image_blocks.*.columns.*.url' => ['nullable', 'url', 'max:500'],
             'image_blocks.*.columns.*.alt' => ['nullable', 'string', 'max:150'],
             'image_blocks.*.columns.*.width_pct' => ['nullable', 'numeric', 'min:0.5', 'max:100'],
+            'image_blocks.*.columns.*.bg_color' => ['nullable', 'string', 'regex:/^#[0-9a-fA-F]{6}$/'],
             'sender_name' => ['nullable', 'string', 'max:100'],
             'sender_email' => ['nullable', 'email', 'max:100'],
         ];
@@ -421,6 +422,7 @@ class SubscriberCampaignController extends Controller
                         'url' => trim((string) ($col['url'] ?? '')) ?: null,
                         'alt' => trim((string) ($col['alt'] ?? '')) ?: null,
                         'width_pct' => isset($col['width_pct']) ? (float) $col['width_pct'] : null,
+                        'bg_color' => (isset($col['bg_color']) && preg_match('/^#[0-9a-fA-F]{6}$/', (string) $col['bg_color'])) ? strtolower((string) $col['bg_color']) : null,
                     ];
                     if (count($cols) >= 10) {
                         break;

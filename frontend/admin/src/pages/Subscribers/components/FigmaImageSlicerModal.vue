@@ -856,7 +856,7 @@ const canvasSliceToBlob = (
   sh: number,
   destW: number,
   destH: number
-): Promise<Blob> => {
+): Promise<{ blob: Blob; bgColor: string | null }> => {
   return new Promise((resolve, reject) => {
     const canvas = document.createElement('canvas')
     canvas.width = Math.max(1, destW)
@@ -867,9 +867,29 @@ const canvasSliceToBlob = (
       return
     }
     ctx.drawImage(sourceImg, sx, sy, sw, sh, 0, 0, canvas.width, canvas.height)
+
+    // Sample the bottom edge color so the email cell can be filled with it. Sliced columns in 1 row
+    // can end up a fraction of a pixel shorter than their neighbours after scaling/rounding, which
+    // otherwise exposes the white/gray background as a thin horizontal line.
+    let bgColor: string | null = null
+    try {
+      const row = ctx.getImageData(0, canvas.height - 1, canvas.width, 1).data
+      let r = 0, g = 0, bl = 0, n = 0
+      for (let p = 0; p < row.length; p += 4) {
+        if (row[p + 3] < 128) continue
+        r += row[p]; g += row[p + 1]; bl += row[p + 2]; n++
+      }
+      if (n > 0) {
+        const hex = (v: number) => Math.round(v / n).toString(16).padStart(2, '0')
+        bgColor = `#${hex(r)}${hex(g)}${hex(bl)}`
+      }
+    } catch {
+      bgColor = null
+    }
+
     canvas.toBlob(
       (b) => {
-        if (b) resolve(b)
+        if (b) resolve({ blob: b, bgColor })
         else reject(new Error('Gagal memproses potongan gambar'))
       },
       'image/png',
@@ -956,7 +976,7 @@ const cropAndUpload = async () => {
       }
     }
 
-    const uploadedGrid: { image: string; url: string; alt: string; width_pct: number }[][] = plan.map(() => [])
+    const uploadedGrid: { image: string; url: string; alt: string; width_pct: number; bg_color: string | null }[][] = plan.map(() => [])
     let completed = 0
     const total = jobs.length
 
@@ -970,14 +990,15 @@ const cropAndUpload = async () => {
         chunk.map(async (job) => {
           const destW = Math.max(2, Math.round(job.sw * scaleFactor))
           const destH = Math.max(2, Math.round(job.sh * scaleFactor))
-          const blob = await canvasSliceToBlob(imgEl, job.sx, job.sy, job.sw, job.sh, destW, destH)
+          const { blob, bgColor } = await canvasSliceToBlob(imgEl, job.sx, job.sy, job.sw, job.sh, destW, destH)
           const file = new File([blob], `slice-${job.bandIdx + 1}-${job.segIdx + 1}.png`, { type: 'image/png' })
           const res = await subscriberCampaignService.uploadImage(file)
           uploadedGrid[job.bandIdx][job.segIdx] = {
             image: res.relative_url || res.url,
             url: job.url || '',
             alt: job.alt,
-            width_pct: job.widthPct
+            width_pct: job.widthPct,
+            bg_color: bgColor
           }
           completed++
           progressLabel.value = `Mengunggah ${completed}/${total}...`
@@ -998,7 +1019,8 @@ const cropAndUpload = async () => {
           image: c.image,
           url: c.url,
           alt: c.alt,
-          width_pct: c.width_pct
+          width_pct: c.width_pct,
+          bg_color: c.bg_color
         }))
       }
     })

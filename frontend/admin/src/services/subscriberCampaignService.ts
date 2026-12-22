@@ -28,6 +28,7 @@ export interface EmailImageBlock {
     alt?: string | null
     detected_text?: string | null
     width_pct?: number | null
+    bg_color?: string | null
   }[]
 }
 

@@ -420,6 +420,7 @@ const populateFromCampaign = (camp: SubscriberCampaign) => {
                 url: col.url || '',
                 alt: col.alt || '',
                 width_pct: col.width_pct ?? null,
+                bg_color: col.bg_color || null,
                 detected_text: col.detected_text || ''
               }))
             }
@@ -946,7 +947,8 @@ const buildContentPayload = () => ({
                     image: col.image.trim(),
                     url: col.url?.trim() || undefined,
                     alt: col.alt?.trim() || undefined,
-                    width_pct: col.width_pct ?? undefined
+                    width_pct: col.width_pct ?? undefined,
+                    bg_color: col.bg_color || undefined
                   }))
               }
             : {
@@ -2248,7 +2250,7 @@ const submitCampaign = async () => {
                       <div
                         v-for="(col, cIdx) in block.columns"
                         :key="cIdx"
-                        :style="{ width: col.width_pct ? `${col.width_pct}%` : `${100 / block.columns.length}%` }"
+                        :style="{ width: col.width_pct ? `${col.width_pct}%` : `${100 / block.columns.length}%`, backgroundColor: col.bg_color || undefined }"
                       >
                         <a v-if="col.url" :href="col.url" target="_blank" class="block">
                           <img :src="col.image" :alt="col.alt || `Kolom ${cIdx + 1}`" class="w-full h-auto block" />

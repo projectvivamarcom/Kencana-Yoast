@@ -68,6 +68,7 @@
               'url' => trim((string) ($col['url'] ?? '')) ?: null,
               'alt' => trim((string) ($col['alt'] ?? '')),
               'width_pct' => !empty($col['width_pct']) ? (float) $col['width_pct'] : null,
+              'bg_color' => (!empty($col['bg_color']) && preg_match('/^#[0-9a-fA-F]{6}$/', (string) $col['bg_color'])) ? $col['bg_color'] : null,
             ];
           }
         }
@@ -156,7 +157,7 @@
                 <table role="presentation" width="100%" border="0" cellspacing="0" cellpadding="0" style="border-collapse: collapse;">
                   <tr>
                     @foreach($block['columns'] as $col)
-                    <td width="{{ ($col['width_pct'] ?? $defaultColWidth) . '%' }}" valign="top" style="padding: 0; line-height: 0; font-size: 0; vertical-align: top;">
+                    <td width="{{ ($col['width_pct'] ?? $defaultColWidth) . '%' }}" valign="top" @if(!empty($col['bg_color'])) bgcolor="{{ $col['bg_color'] }}" @endif style="padding: 0; line-height: 0; font-size: 0; vertical-align: top;{{ !empty($col['bg_color']) ? ' background-color: ' . $col['bg_color'] . ';' : '' }}">
                       @if($col['url'])
                         <a href="{{ $col['url'] }}" target="_blank" rel="noopener noreferrer" style="display: block; text-decoration: none; border: 0; font-size: 0; line-height: 0;">
                           <img src="{{ $col['image'] }}" alt="{{ $col['alt'] }}" style="display: block; width: 100%; height: auto; border: 0;" />

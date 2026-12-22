@@ -316,6 +316,7 @@ const populateFromCampaign = (camp: SubscriberCampaign) => {
                 url: col.url || '',
                 alt: col.alt || '',
                 width_pct: col.width_pct ?? null,
+                bg_color: col.bg_color || null,
                 detected_text: col.detected_text || ''
               }))
             }
@@ -781,7 +782,8 @@ const buildContentPayload = () => ({
                     image: col.image.trim(),
                     url: col.url?.trim() || undefined,
                     alt: col.alt?.trim() || undefined,
-                    width_pct: col.width_pct ?? undefined
+                    width_pct: col.width_pct ?? undefined,
+                    bg_color: col.bg_color || undefined
                   }))
               }
             : {
@@ -1655,7 +1657,7 @@ const saveAsWelcomeEmail = async () => {
                 <template v-else>
                   <div v-for="(block, idx) in validImageBlocks" :key="idx" class="leading-[0] text-[0px]">
                     <div v-if="block.columns && block.columns.length > 0" class="flex items-stretch w-full leading-[0] text-[0px]">
-                      <div v-for="(col, cIdx) in block.columns" :key="cIdx" class="leading-[0] text-[0px]" :style="{ width: col.width_pct ? `${col.width_pct}%` : `${100 / block.columns.length}%` }">
+                      <div v-for="(col, cIdx) in block.columns" :key="cIdx" class="leading-[0] text-[0px]" :style="{ width: col.width_pct ? `${col.width_pct}%` : `${100 / block.columns.length}%`, backgroundColor: col.bg_color || undefined }">
                         <a v-if="col.url" :href="col.url" target="_blank" class="block leading-[0]"><img :src="col.image" class="w-full h-auto block align-top" /></a>
                         <img v-else :src="col.image" class="w-full h-auto block align-top" />
                       </div>
