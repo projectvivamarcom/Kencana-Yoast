@@ -543,7 +543,7 @@ function addRegionWorksheet(wb: ExcelJS.Workbook, regionName: string, rows: any[
     if ((c.name || '').trim() === 'Nama Customer') continue
     ws.addRow([
       c.rowNo || c.row_no || idx++,
-      c.customerCode ?? c.customer_code ?? '',
+      c.customerCode || c.customer_code || c.leadCode || c.lead_code || '',
       c.name ?? '',
       c.phone ?? '',
       c.note ?? '',
