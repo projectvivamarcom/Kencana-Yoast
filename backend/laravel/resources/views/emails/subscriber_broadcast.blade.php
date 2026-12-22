@@ -114,7 +114,7 @@
     h4 { margin: 14px 0 6px 0; font-size: 14px; color: #1e293b; font-weight: 700; }
     blockquote { border-left: 4px solid {{ $headerColor }}; padding: 10px 14px; margin: 16px 0; color: #475569; font-style: italic; background-color: #f8fafc; border-radius: 0 8px 8px 0; }
     a { color: {{ $headerColor }}; text-decoration: underline; font-weight: 600; }
-    img { max-width: 100%; height: auto; }
+    img { max-width: 100%; height: auto; pointer-events: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
     strong, b { font-weight: 700; color: #0f172a; }
     table { border-collapse: collapse; }
     @media only screen and (max-width: 620px) {
@@ -160,10 +160,10 @@
                     <td width="{{ ($col['width_pct'] ?? $defaultColWidth) . '%' }}" valign="top" @if(!empty($col['bg_color'])) bgcolor="{{ $col['bg_color'] }}" @endif style="padding: 0; line-height: 0; font-size: 0; vertical-align: top;{{ !empty($col['bg_color']) ? ' background-color: ' . $col['bg_color'] . ';' : '' }}">
                       @if($col['url'])
                         <a href="{{ $col['url'] }}" target="_blank" rel="noopener noreferrer" style="display: block; text-decoration: none; border: 0; font-size: 0; line-height: 0;">
-                          <img src="{{ $col['image'] }}" alt="{{ $col['alt'] }}" style="display: block; width: 100%; height: auto; border: 0;" />
+                          <img src="{{ $col['image'] }}" alt="{{ $col['alt'] }}" style="display: block; width: 100%; height: auto; border: 0; pointer-events: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;" />
                         </a>
                       @else
-                        <img src="{{ $col['image'] }}" alt="{{ $col['alt'] }}" style="display: block; width: 100%; height: auto; border: 0;" />
+                        <img src="{{ $col['image'] }}" alt="{{ $col['alt'] }}" style="display: block; width: 100%; height: auto; border: 0; pointer-events: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;" />
                       @endif
                     </td>
                     @endforeach
@@ -171,10 +171,10 @@
                 </table>
               @elseif($block['url'])
                 <a href="{{ $block['url'] }}" target="_blank" rel="noopener noreferrer" style="display: block; text-decoration: none; border: 0;">
-                  <img src="{{ $block['image'] }}" alt="{{ $block['alt'] }}" width="600" style="display: block; width: 100%; max-width: 600px; height: auto; border: 0;" />
+                  <img src="{{ $block['image'] }}" alt="{{ $block['alt'] }}" width="600" style="display: block; width: 100%; max-width: 600px; height: auto; border: 0; pointer-events: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;" />
                 </a>
               @else
-                <img src="{{ $block['image'] }}" alt="{{ $block['alt'] }}" width="600" style="display: block; width: 100%; max-width: 600px; height: auto; border: 0;" />
+                <img src="{{ $block['image'] }}" alt="{{ $block['alt'] }}" width="600" style="display: block; width: 100%; max-width: 600px; height: auto; border: 0; pointer-events: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;" />
               @endif
             </td>
           </tr>
