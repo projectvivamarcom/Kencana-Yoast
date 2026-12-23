@@ -1,4 +1,6 @@
 # Kencana Indonesia — Full Website & Enterprise System
+=======
+# Kencana Indonesia — Master Technical  Guidebook
 
 Dokumentasi teknis ekosistem sistem digital **PT Kencana Maju Bersama**, mencakup website publik, admin CMS, REST API backend, dan SEO engine.
 
