@@ -892,8 +892,8 @@ Terima kasih.`
       <div data-reveal="fade-up" class="bg-white rounded-2xl sm:rounded-3xl shadow-xl border border-slate-200/80 p-5 sm:p-8 space-y-8">
 
         <!-- Info & Disclaimer Bar -->
-        <div class="bg-red-50 border border-red-100 rounded-xl p-4 flex items-center space-x-2.5 text-xs sm:text-sm text-slate-700">
-          <Info class="w-4 h-4 text-kencana-red shrink-0" />
+        <div class="bg-amber-50 border border-amber-300 border-l-4 border-l-amber-500 rounded-xl p-4 flex items-center gap-3 text-xs sm:text-sm text-amber-950 font-medium shadow-xs">
+          <Info class="w-5 h-5 text-amber-600 shrink-0" />
           <span>{{ locale === 'en' ? 'This calculator provides on-site real material requirement estimates. For certified truss structural analysis, consult for free with the Kencana MaxiCAD engineering team.' : 'Kalkulator ini memberikan estimasi jumlah kebutuhan material riil di lapangan. Untuk analisis struktur kuda-kuda bersertifikat, konsultasikan gratis ke tim MaxiCAD Kencana.' }}</span>
         </div>
 
