@@ -29,9 +29,7 @@ class BudgetMarketingController extends Controller
         $this->service = $service;
     }
 
-    // ==========================================
     // 1. DASHBOARD MONITORING BUDGET
-    // ==========================================
     public function dashboard(Request $request): JsonResponse
     {
         $year = (int)$request->input('year', date('Y'));
@@ -57,9 +55,7 @@ class BudgetMarketingController extends Controller
         ]);
     }
 
-    // ==========================================
     // 2. MASTER DATA: DIVISI & SUB DIVISI
-    // ==========================================
     public function listCategories(Request $request): JsonResponse
     {
         $query = BudgetCategory::withCount('programs')->orderBy('category_id')->orderBy('subcategory_id');
@@ -151,9 +147,7 @@ class BudgetMarketingController extends Controller
         ]);
     }
 
-    // ==========================================
     // 3. MASTER DATA: PROGRAM KERJA
-    // ==========================================
     public function listPrograms(Request $request): JsonResponse
     {
         $query = BudgetProgram::with('subcategory')->latest('id');
@@ -248,9 +242,7 @@ class BudgetMarketingController extends Controller
         ]);
     }
 
-    // ==========================================
     // 4. MASTER RUMUS PAJAK
-    // ==========================================
     public function listTaxRules(Request $request): JsonResponse
     {
         $query = BudgetTaxRule::withCount('invoices')->orderBy('rule_id');
@@ -353,9 +345,7 @@ class BudgetMarketingController extends Controller
         ]);
     }
 
-    // ==========================================
     // 5. BUDGET TAHUNAN & DISTRIBUSI 12 BULAN
-    // ==========================================
     public function listAnnualBudgets(Request $request): JsonResponse
     {
         $year = (int)$request->input('year', date('Y'));
@@ -530,9 +520,7 @@ class BudgetMarketingController extends Controller
         ]);
     }
 
-    // ==========================================
     // 6. PENGAJUAN KEGIATAN (REQUESTS)
-    // ==========================================
     public function listRequests(Request $request): JsonResponse
     {
         $query = BudgetRequest::with(['budget.program.subcategory', 'creator', 'approver'])->latest('id');
@@ -662,9 +650,7 @@ class BudgetMarketingController extends Controller
         ]);
     }
 
-    // ==========================================
     // 7. INVOICE VENDOR & UPLOAD DOKUMEN
-    // ==========================================
     public function listInvoices(Request $request): JsonResponse
     {
         $query = BudgetInvoice::with(['budget.program.subcategory', 'taxRule', 'request', 'payments'])->latest('id');
@@ -1008,9 +994,7 @@ class BudgetMarketingController extends Controller
         ]);
     }
 
-    // ==========================================
     // 8. PEMBAYARAN INVOICE & BUKTI POTONG
-    // ==========================================
     public function listPayments(Request $request): JsonResponse
     {
         $query = BudgetPayment::with(['invoice.budget.program.subcategory', 'creator'])->latest('payment_date');
@@ -1286,9 +1270,7 @@ class BudgetMarketingController extends Controller
         ]);
     }
 
-    // ==========================================
     // 7B. OUTSTANDING INVOICE
-    // ==========================================
     public function listOutstandingInvoices(Request $request): JsonResponse
     {
         $query = BudgetInvoice::with(['budget.program.subcategory', 'taxRule', 'payments'])->latest('invoice_date');
@@ -1336,9 +1318,7 @@ class BudgetMarketingController extends Controller
         ]);
     }
 
-    // ==========================================
     // 9. LAPORAN & REKAP EXPORT
-    // ==========================================
     public function getReportSummary(Request $request): JsonResponse
     {
         $year = (int)$request->input('year', date('Y'));
@@ -1403,9 +1383,7 @@ class BudgetMarketingController extends Controller
         ]);
     }
 
-    // ==========================================
     // 10. BILLBOARD & PERPANJANGAN KONTRAK
-    // ==========================================
     public function listBillboards(Request $request): JsonResponse
     {
         $query = BudgetBillboard::with('program.subcategory')->orderBy('end_date');

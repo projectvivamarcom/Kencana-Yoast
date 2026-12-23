@@ -36,9 +36,7 @@ const loading = ref(true)
 const pillars = ref<any[]>([])
 const accounts = ref<any[]>([])
 
-// ==========================================
 // SEARCH & FILTER: ACCOUNTS
-// ==========================================
 const accountSearch = ref('')
 const accountPlatformFilter = ref('all')
 
@@ -57,9 +55,7 @@ const filteredAccounts = computed(() => {
   })
 })
 
-// ==========================================
 // SEARCH, FILTER & PAGINATION: CONTENT PILLARS
-// ==========================================
 const pillarSearch = ref('')
 const pillarAccountFilter = ref<string>('all')
 const pillarStatusFilter = ref('all')
@@ -169,9 +165,7 @@ async function loadData() {
   }
 }
 
-// ==========================================
 // ACCOUNT METHODS
-// ==========================================
 function openCreateModal() {
   isEditing.value = false
   showToken.value = false
@@ -288,9 +282,7 @@ async function deleteAccount(acc: any) {
   }
 }
 
-// ==========================================
 // PILLAR METHODS (CRUD)
-// ==========================================
 function openCreatePillar() {
   isEditingPillar.value = false
   pillarForm.id = null
@@ -381,9 +373,7 @@ function getPlatformBadgeClass(platform: string) {
   }
 }
 
-// ==========================================
 // PRODUCTION TEAM (PIC) STATE & METHODS
-// ==========================================
 const productionTeam = ref<any[]>([])
 const teamSearch = ref('')
 const showTeamModal = ref(false)

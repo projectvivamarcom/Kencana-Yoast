@@ -17,9 +17,7 @@ use Illuminate\Support\Str;
 class NmccTvRadioController extends Controller
 {
     use NmccAccessControl;
-    // ==========================================
     // TV MONITORING
-    // ==========================================
 
     public function tvIndex(Request $request): JsonResponse
     {
@@ -239,9 +237,7 @@ class NmccTvRadioController extends Controller
         ], 201);
     }
 
-    // ==========================================
     // RADIO MONITORING
-    // ==========================================
 
     public function radioIndex(Request $request): JsonResponse
     {

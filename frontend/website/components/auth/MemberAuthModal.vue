@@ -353,9 +353,7 @@ onUnmounted(() => {
               <div class="flex-1">{{ successMessage }}</div>
             </div>
 
-            <!-- ============================================== -->
             <!-- 1. LOGIN FORM -->
-            <!-- ============================================== -->
             <form v-if="activeTab === 'login'" @submit.prevent="handleLoginSubmit" class="space-y-4">
               <!-- Username or Email -->
               <div>
@@ -453,9 +451,7 @@ onUnmounted(() => {
               </div>
             </form>
 
-            <!-- ============================================== -->
             <!-- 2. REGISTER FORM -->
-            <!-- ============================================== -->
             <form v-else-if="activeTab === 'register'" @submit.prevent="handleRegisterSubmit" class="space-y-3.5">
               <!-- Nama Lengkap -->
               <div>
@@ -618,9 +614,7 @@ onUnmounted(() => {
               </div>
             </form>
 
-            <!-- ============================================== -->
             <!-- 3. FORGOT PASSWORD FORM -->
-            <!-- ============================================== -->
             <form v-else-if="activeTab === 'forgot-password'" @submit.prevent="handleForgotPasswordSubmit" class="space-y-4">
               <div v-if="!isForgotSubmitted">
                 <label class="block text-xs font-bold text-slate-700 tracking-wider mb-1.5">

@@ -238,9 +238,7 @@ export function calculateFuringEstimates(
   const fieldname6 = jarakHanger;
   const fieldname7 = beratPlafon;
 
-  // ======================================================
   // FURING CALCULATOR - PART 1
-  // ======================================================
   const fieldname32 = fieldname3 / 10; // panjangFuringCm
   const fieldname33 = Math.ceil(fieldname2 / fieldname4 + 1); // jumlahBatangFuring (baris/batang)
   const fieldname34 = fieldname32 * fieldname33; // totalPanjangFuringCm
@@ -263,9 +261,7 @@ export function calculateFuringEstimates(
 
   const fieldname31 = fieldname30; // fieldname31 is identical to fieldname30
 
-  // ======================================================
   // FURING CALCULATOR - PART 2
-  // ======================================================
   const fieldname40 = 550;
   const fieldname41 = 550;
   const fieldname42 = 200000;
@@ -342,9 +338,7 @@ export function calculateFuringEstimates(
   }
   const fieldname46 = fieldname46_val.toFixed(7);
 
-  // ======================================================
   // FURING CALCULATOR - PART 3
-  // ======================================================
   const fieldname48 = (Number(fieldname46) + (fieldname7 * fieldname4 / 1000)).toFixed(4);
   const fieldname49 = (Number(fieldname48) * 0.009807).toFixed(12);
 
@@ -363,9 +357,7 @@ export function calculateFuringEstimates(
   const fieldname60 = fieldname4 / 1000;
   const fieldname61 = (fieldname7 * fieldname60).toFixed(3);
 
-  // ======================================================
   // FURING CALCULATOR - PART 4
-  // ======================================================
   let fieldname27 = "0.0000";
   if (fieldname49 && fieldname6 && fieldname42 && fieldname45) {
     fieldname27 = (

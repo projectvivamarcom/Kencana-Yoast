@@ -24,9 +24,7 @@ use Illuminate\Validation\Rule;
 
 class SocmedEndorsementController extends Controller
 {
-    // ==========================================
     // 1. MASTER KOL PROFILES
-    // ==========================================
 
     public function listKols(Request $request): JsonResponse
     {
@@ -156,9 +154,7 @@ class SocmedEndorsementController extends Controller
         ]);
     }
 
-    // ==========================================
     // 2. ENDORSEMENT PLANS & DELIVERABLES
-    // ==========================================
 
     public function listPlans(Request $request): JsonResponse
     {
@@ -351,9 +347,7 @@ class SocmedEndorsementController extends Controller
         ]);
     }
 
-    // ==========================================
     // 3. SCREENING KOL & SCORING ENGINE
-    // ==========================================
 
     public function screenKol(Request $request, $id): JsonResponse
     {
@@ -459,9 +453,7 @@ class SocmedEndorsementController extends Controller
         ]);
     }
 
-    // ==========================================
     // 4. SOW & MOU MANAGEMENT
-    // ==========================================
 
     public function generateContract(Request $request, $id): JsonResponse
     {
@@ -687,9 +679,7 @@ class SocmedEndorsementController extends Controller
         ]);
     }
 
-    // ==========================================
     // 7. KOL MEETING SCHEDULER
-    // ==========================================
 
     public function listMeetings(Request $request): JsonResponse
     {
@@ -819,9 +809,7 @@ class SocmedEndorsementController extends Controller
         ]);
     }
 
-    // ==========================================
     // 5. PEMBAYARAN & TERMIN
-    // ==========================================
 
     public function recordPayment(Request $request, $id): JsonResponse
     {
@@ -866,9 +854,7 @@ class SocmedEndorsementController extends Controller
         ], 201);
     }
 
-    // ==========================================
     // 6. INSIGHT POSTING PAID & IMPACT EVALUATION
-    // ==========================================
 
     public function storePostInsight(Request $request, $id): JsonResponse
     {

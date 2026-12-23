@@ -228,9 +228,7 @@ export const userService = {
     return res.data
   },
 
-  // =====================
   // PIC Cabang
-  // =====================
 
   async getPicList(params?: { search?: string; branch_id?: number; page?: number }): Promise<{
     status: string

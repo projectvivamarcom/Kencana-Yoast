@@ -510,9 +510,7 @@ const metaTrendChart = computed(() => {
       <Skeleton v-for="i in 4" :key="i" height="5rem" />
     </div>
 
-    <!-- =================================================================== -->
     <!-- TAB 1: AUDIENS ACCEPT & COOKIE CONSENT                              -->
-    <!-- =================================================================== -->
     <div v-else-if="activeTab === 'audience' && overview" class="space-y-5">
       <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
         <Card>
@@ -690,9 +688,7 @@ const metaTrendChart = computed(() => {
       </div>
     </div>
 
-    <!-- =================================================================== -->
     <!-- TAB 2: GOOGLE ANALYTICS 4 (GA4)                                     -->
-    <!-- =================================================================== -->
     <div v-else-if="activeTab === 'ga4' && overview" class="space-y-5">
       <Message v-if="!overview.ga4?.is_live" severity="warn" :closable="false">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
@@ -862,9 +858,7 @@ const metaTrendChart = computed(() => {
       </div>
     </div>
 
-    <!-- =================================================================== -->
     <!-- TAB 3: GOOGLE SEARCH CONSOLE (GSC)                                  -->
-    <!-- =================================================================== -->
     <div v-else-if="activeTab === 'gsc' && overview" class="space-y-5">
       <Message v-if="!overview.gsc.is_live" severity="info" :closable="false">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
@@ -1014,9 +1008,7 @@ const metaTrendChart = computed(() => {
       </Card>
     </div>
 
-    <!-- =================================================================== -->
     <!-- TAB 4: META PIXEL & META ADS                                        -->
-    <!-- =================================================================== -->
     <div v-else-if="activeTab === 'meta' && overview" class="space-y-5">
       <!-- Part A: Live Internal Meta Pixel Funnel -->
       <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
@@ -1144,9 +1136,7 @@ const metaTrendChart = computed(() => {
       </Card>
     </div>
 
-    <!-- =================================================================== -->
     <!-- TAB 5: PENGATURAN INTEGRASI API                                     -->
-    <!-- =================================================================== -->
     <div v-else-if="activeTab === 'settings'" class="space-y-5">
       <Message v-if="settingsSavedMsg" severity="success" closable @close="settingsSavedMsg = null">{{ settingsSavedMsg }}</Message>
       <Message v-if="settingsErrorMsg" severity="error" closable @close="settingsErrorMsg = null">{{ settingsErrorMsg }}</Message>

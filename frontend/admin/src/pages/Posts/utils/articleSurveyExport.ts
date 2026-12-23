@@ -136,9 +136,7 @@ export async function exportArticleSurveyToExcel({
     minute: '2-digit'
   })
 
-  // =========================================================================
   // SHEET 1: Jawaban Responden (Detail Lengkap)
-  // =========================================================================
   const ws = workbook.addWorksheet('Jawaban Responden', {
     properties: { tabColor: { argb: COLOR_RED_BRAND } },
     views: [{ showGridLines: true, state: 'frozen', ySplit: 4 }]
@@ -217,9 +215,7 @@ export async function exportArticleSurveyToExcel({
     }
   })
 
-  // =========================================================================
   // SHEET 2: Ringkasan Statistik
-  // =========================================================================
   const summaryWs = workbook.addWorksheet('Ringkasan Statistik', {
     properties: { tabColor: { argb: COLOR_DARK_HEADER } },
     views: [{ showGridLines: true }]

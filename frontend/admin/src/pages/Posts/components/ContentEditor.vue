@@ -267,9 +267,7 @@ const visualEditorRef = ref<HTMLDivElement | null>(null)
 const textareaRef = ref<HTMLTextAreaElement | null>(null)
 const isVisualFocused = ref(false)
 
-// ==========================================
 // IMAGE SELECTION & RESIZING STATE
-// ==========================================
 const selectedImage = ref<HTMLImageElement | null>(null)
 const overlayBox = ref<{ top: number; left: number; width: number; height: number } | null>(null)
 const currentWidthPct = ref<number | null>(null)
@@ -448,9 +446,7 @@ const startResize = (e: MouseEvent, handle: string) => {
   window.addEventListener('mouseup', onMouseUp)
 }
 
-// ==========================================
 // WORDPRESS LINK MANAGEMENT (INLINE + MODAL)
-// ==========================================
 const inlineLinkMode = ref<'input' | 'preview' | null>(null)
 const inlineLinkPos = ref<{ top: number; left: number } | null>(null)
 const inlineLinkArrowPos = ref<number>(24)
@@ -1210,9 +1206,7 @@ const applyModalLink = () => {
   emitCleanContent()
 }
 
-// ==========================================
 // GENERAL CLICK & SYNC LISTENERS
-// ==========================================
 const onVisualClick = (e: MouseEvent) => {
   const target = e.target as HTMLElement
   const commentMark = target?.closest('mark[data-review-comment-id]') as HTMLElement | null
@@ -1629,9 +1623,7 @@ const insertTextInCode = (before: string, after: string = '', defaultText: strin
   }, 10)
 }
 
-// ==========================================
 // TOOLBAR ACTIONS (ROW 1 & ROW 2)
-// ==========================================
 
 // Format Block (Paragraph, H1-H6, Pre)
 const handleFormatBlock = (tag: string) => {
@@ -2116,9 +2108,7 @@ const addFormModal = () => {
   }
 }
 
-// ==========================================
 // GOOGLE DOCS-STYLE REVIEW COMMENT MARKERS
-// ==========================================
 const syncActiveReviewMarkerClass = (activeId: string | null | undefined) => {
   if (!visualEditorRef.value) return
   visualEditorRef.value.querySelectorAll('mark[data-review-comment-id]').forEach((m) => {
@@ -2374,9 +2364,7 @@ const cleanHtmlFormatting = () => {
     <!-- Content Editor Container (no overflow-hidden so sticky toolbar works while scrolling) -->
     <div class="bg-white dark:bg-slate-900 border border-wp-border dark:border-slate-800 rounded shadow-xs">
       
-      <!-- ==================================================== -->
       <!-- STICKY EDITOR TOOLBAR (FREEZE SAAT SCROLL HALAMAN)   -->
-      <!-- ==================================================== -->
       <div class="wp-editor-toolbar sticky top-16 z-30 bg-gray-50/95 dark:bg-slate-800/95 backdrop-blur-xs border-b border-wp-border dark:border-slate-800 divide-y divide-gray-200 dark:divide-slate-700 select-none rounded-t shadow-xs">
         
         <!-- ROW 0: Add Media, Review Comment & Quick Locale Indicator -->
@@ -2929,9 +2917,7 @@ const cleanHtmlFormatting = () => {
           class="wp-visual-editor w-full p-4 min-h-[380px] max-h-[650px] overflow-y-auto focus:outline-none text-gray-800 dark:text-slate-100 text-base leading-normal tracking-normal bg-white dark:bg-slate-900"
         ></div>
 
-        <!-- ==================================================== -->
         <!-- 1. WORDPRESS INLINE LINK INPUT POPUP (User Screenshot) -->
-        <!-- ==================================================== -->
         <div
           v-if="inlineLinkMode === 'input' && inlineLinkPos && mode === 'visual'"
           class="wp-inline-link-popup absolute z-30 bg-white border border-[#ccd0d4] rounded shadow-md p-2.5 flex flex-col gap-1.5 animate-in fade-in zoom-in-95 duration-100 dark:bg-slate-900"
@@ -2986,9 +2972,7 @@ const cleanHtmlFormatting = () => {
           </div>
         </div>
 
-        <!-- ==================================================== -->
         <!-- 2. WORDPRESS INLINE LINK PILL PREVIEW (User Image 3) -->
-        <!-- ==================================================== -->
         <div
           v-if="inlineLinkMode === 'preview' && inlineLinkPos && mode === 'visual'"
           class="wp-inline-link-popup absolute z-30 bg-white border border-[#ccd0d4] rounded shadow-md px-3 py-1.5 flex items-center space-x-2 text-xs select-none animate-in fade-in zoom-in-95 duration-100 dark:bg-slate-900"
@@ -3036,9 +3020,7 @@ const cleanHtmlFormatting = () => {
           </button>
         </div>
 
-        <!-- ==================================================== -->
         <!-- 3. INTERACTIVE IMAGE RESIZER & TOOLBAR OVERLAY      -->
-        <!-- ==================================================== -->
         <div
           v-if="overlayBox && mode === 'visual'"
           class="absolute pointer-events-none z-20"
@@ -3184,9 +3166,7 @@ const cleanHtmlFormatting = () => {
       </div>
     </div>
 
-    <!-- ==================================================== -->
     <!-- 4. FULL INSERT/EDIT LINK MODAL (User Image 2)        -->
-    <!-- ==================================================== -->
     <div 
       v-if="showLinkModal" 
       class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-xs select-none"
@@ -3296,9 +3276,7 @@ const cleanHtmlFormatting = () => {
       </div>
     </div>
 
-    <!-- ==================================================== -->
     <!-- 5. KEYBOARD SHORTCUTS / HELP MODAL (?)               -->
-    <!-- ==================================================== -->
     <div
       v-if="showHelpModal"
       class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-xs select-none"

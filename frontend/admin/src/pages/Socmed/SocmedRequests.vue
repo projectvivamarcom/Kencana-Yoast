@@ -969,9 +969,7 @@ onMounted(() => {
       </div>
     </div>
 
-    <!-- ============================================================= -->
     <!-- 1. TAMPILAN TABEL (PRIMARY VIEW DENGAN STATUS DROPDOWN) -->
-    <!-- ============================================================= -->
     <div class="bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 rounded-lg shadow-xs overflow-hidden">
       <!-- Card Header -->
       <div class="p-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
@@ -1150,9 +1148,7 @@ onMounted(() => {
                 </div>
               </td>
 
-              <!-- ============================================================= -->
               <!-- STATUS WORKFLOW SEBAGAI DROPDOWN INTERAKTIF -->
-              <!-- ============================================================= -->
               <td class="px-4 py-3.5 text-center whitespace-nowrap">
                 <!-- Badge Statis untuk Pemohon Divisi -->
                 <span
@@ -1260,9 +1256,7 @@ onMounted(() => {
       </div>
     </div>
 
-    <!-- ============================================================= -->
     <!-- 2. PAGINATION BAR (JELAS, LENGKAP & MUDAH DIKLIK) -->
-    <!-- ============================================================= -->
     <div
       v-if="pagination.total > 0"
       class="bg-white dark:bg-slate-900 px-5 py-3.5 rounded-lg border border-slate-200/80 dark:border-slate-800 shadow-2xs flex flex-col sm:flex-row items-center justify-between gap-3 text-xs"
@@ -1331,9 +1325,7 @@ onMounted(() => {
       </div>
     </div>
 
-    <!-- ============================================================= -->
     <!-- MODAL BUAT REQUEST KONTEN BARU (LINTAS DIVISI) -->
-    <!-- ============================================================= -->
     <div
       v-if="showCreateModal"
       class="fixed inset-0 z-50 overflow-y-auto bg-black/60 backdrop-blur-xs flex items-center justify-center p-4 sm:p-6"
@@ -1578,9 +1570,7 @@ onMounted(() => {
       </div>
     </div>
 
-    <!-- ============================================================= -->
     <!-- 4. MODAL STATUS CHANGE & REVISION NOTE -->
-    <!-- ============================================================= -->
     <div v-if="showStatusModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs">
       <div class="bg-white dark:bg-slate-900 w-full max-w-md rounded-lg border border-slate-200 dark:border-slate-800 shadow-xl p-6 space-y-4">
         <h2 class="text-sm font-semibold text-slate-900 dark:text-white">
@@ -1619,9 +1609,7 @@ onMounted(() => {
       </div>
     </div>
 
-    <!-- ============================================================= -->
     <!-- 5. MODAL UPLOAD HASIL PRODUKSI -->
-    <!-- ============================================================= -->
     <div v-if="showUploadModal" class="fixed inset-0 z-60 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs">
       <div class="bg-white dark:bg-slate-900 w-full max-w-lg rounded-lg border border-slate-200 dark:border-slate-800 shadow-xl p-6 space-y-4">
         <h2 class="text-sm font-semibold text-slate-900 dark:text-white flex items-center space-x-2">
@@ -1822,9 +1810,7 @@ onMounted(() => {
       </div>
     </div>
 
-    <!-- ============================================================= -->
     <!-- 6. DETAIL DRAWER LENGKAP ("KLIK DETAIL") -->
-    <!-- ============================================================= -->
     <div
       v-if="showDetailDrawer && selectedRequest"
       class="fixed inset-0 z-50 flex justify-end bg-black/50 backdrop-blur-2xs transition-opacity"

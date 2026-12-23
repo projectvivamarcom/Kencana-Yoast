@@ -21,9 +21,7 @@ class NmccBudgetContractController extends Controller
     public function __construct(private readonly NmccSpendSalesService $spendSalesService)
     {
     }
-    // ==========================================
     // BUDGET MANAGEMENT (BRD v1.2 Section 4.5)
-    // ==========================================
 
     public function budgetOverview(Request $request): JsonResponse
     {
@@ -150,9 +148,7 @@ class NmccBudgetContractController extends Controller
         ]);
     }
 
-    // ==========================================
     // PERIOD LOCKING (BRD v1.2 Section 4.5.3)
-    // ==========================================
 
     public function getPeriodLocks(Request $request): JsonResponse
     {
@@ -259,9 +255,7 @@ class NmccBudgetContractController extends Controller
         ]);
     }
 
-    // ==========================================
     // CONTRACTS MANAGEMENT
-    // ==========================================
 
     public function contractIndex(Request $request): JsonResponse
     {

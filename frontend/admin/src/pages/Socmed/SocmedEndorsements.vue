@@ -70,9 +70,7 @@ const planAccountFilter = ref('all')
 
 const currentMonth = ref(new Date().toISOString().substring(0, 7))
 
-// ==========================================
 // EXECUTIVE BUDGET TRACKER
-// ==========================================
 const monthlyBudgetLimit = ref(50000000)
 
 const totalBudgetContracted = computed(() => {
@@ -122,9 +120,7 @@ function addToGoogleCalendar(m: any) {
   window.open(gcalUrl, '_blank')
 }
 
-// ==========================================
 // WHATSAPP TEMPLATE GENERATOR
-// ==========================================
 function cleanPhoneNumber(phone?: string) {
   if (!phone) return ''
   let cleaned = phone.replace(/[^0-9]/g, '')
@@ -205,9 +201,7 @@ Mohon dikonfirmasi jika draft sudah sesuai. Terima kasih atas kerjasamanya! 🙏
   window.open(url, '_blank')
 }
 
-// ==========================================
 // PAYMENT VOUCHER & BUKTI POTONG PPh 2.5%
-// ==========================================
 const showPaymentVoucherModal = ref(false)
 const voucherTarget = ref<any>(null)
 
@@ -260,9 +254,7 @@ Pembayaran telah kami proses ke rekening kakak. Terima kasih atas kerjasamanya! 
   window.open(url, '_blank')
 }
 
-// ==========================================
 // UTM LINK GENERATOR (WEBSITE & KALKULATOR)
-// ==========================================
 const showUtmModal = ref(false)
 const utmTarget = ref<any>(null)
 const utmBaseUrl = ref('https://kencana.id/kalkulator-kencana')
@@ -306,9 +298,7 @@ Link ini mengarahkan audiens langsung ke Kalkulator Kencana & katalog resmi prod
   window.open(url, '_blank')
 }
 
-// ==========================================
 // 1. ENDORSEMENT PLANS STATE
-// ==========================================
 const showCreatePlanModal = ref(false)
 const createPlanSubmitting = ref(false)
 const planForm = reactive({
@@ -415,9 +405,7 @@ const impactComputedMetrics = computed(() => {
   return { cpv, cpe, totalEngagement, er, badgeText, badgeColor }
 })
 
-// ==========================================
 // 2. KOL MEETINGS SCHEDULER STATE
-// ==========================================
 const meetings = ref<any[]>([])
 const loadingMeetings = ref(false)
 const meetingFilterStatus = ref('all')
@@ -451,9 +439,7 @@ const momActionItems = ref('')
 const momStatus = ref('completed')
 const momSubmitting = ref(false)
 
-// ==========================================
 // 3. SOW & MOU CONTRACT BUILDER STATE
-// ==========================================
 const contracts = ref<any[]>([])
 const loadingContracts = ref(false)
 const contractDocTypeFilter = ref('all')
@@ -714,9 +700,7 @@ const uploadSignedTarget = ref<any>(null)
 const signedFile = ref<File | null>(null)
 const uploadSignedSubmitting = ref(false)
 
-// ==========================================
 // DATA LOADERS
-// ==========================================
 async function loadData() {
   loading.value = true
   try {
@@ -774,9 +758,7 @@ watch(activeTab, (tab) => {
   if (tab === 'contracts') loadContracts()
 })
 
-// ==========================================
 // 1. ENDORSEMENT PLANS ACTIONS
-// ==========================================
 function openCreatePlan() {
   showCreatePlanModal.value = true
 }
@@ -915,9 +897,7 @@ async function submitImpact() {
   }
 }
 
-// ==========================================
 // 2. KOL MEETING ACTIONS
-// ==========================================
 function openCreateMeeting(kolId?: any, planId?: any) {
   isEditingMeeting.value = false
   meetingForm.id = null
@@ -1035,9 +1015,7 @@ const filteredMeetings = computed(() => {
   })
 })
 
-// ==========================================
 // 3. SOW & MOU CONTRACT BUILDER & TEMPLATE ACTIONS
-// ==========================================
 function getSOWDefaultTemplate(kolName = 'KOL', kolUsername = 'sarn_nab') {
   return {
     title: 'Scope of Work',
@@ -2200,9 +2178,7 @@ const filteredContracts = computed(() => {
   })
 })
 
-// ==========================================
 // SEARCH, FILTER & PAGINATION: TAB 1 (PLANS)
-// ==========================================
 const planSearch = ref('')
 const planStatusFilter = ref('all')
 const planCurrentPage = ref(1)
@@ -2245,9 +2221,7 @@ watch([planSearch, planStatusFilter, planAccountFilter, currentMonth], () => {
   planCurrentPage.value = 1
 })
 
-// ==========================================
 // PAGINATION: TAB 2 (MEETINGS)
-// ==========================================
 const meetingCurrentPage = ref(1)
 const meetingPerPage = ref(8)
 
@@ -2264,9 +2238,7 @@ watch([meetingSearch, meetingFilterStatus, meetingFilterKol], () => {
   meetingCurrentPage.value = 1
 })
 
-// ==========================================
 // PAGINATION: TAB 3 (CONTRACTS)
-// ==========================================
 const contractCurrentPage = ref(1)
 const contractPerPage = ref(10)
 
@@ -2419,9 +2391,7 @@ onUnmounted(() => {
       </button>
     </div>
 
-    <!-- ======================================================== -->
     <!-- TAB 1: RENCANA ENDORSEMENT -->
-    <!-- ======================================================== -->
     <div v-if="activeTab === 'plans'" class="space-y-6">
       <!-- Executive Budget Tracker Widget -->
       <div class="bg-white dark:bg-slate-900 rounded-lg border border-slate-200/80 dark:border-slate-800 p-5 shadow-xs space-y-4">
@@ -2784,9 +2754,7 @@ onUnmounted(() => {
       </div>
     </div>
 
-    <!-- ======================================================== -->
     <!-- TAB 2: JADWAL MEETING SELEBGRAM / KOL -->
-    <!-- ======================================================== -->
     <div v-if="activeTab === 'meetings'" class="space-y-6">
       <!-- Filter Bar -->
       <div class="bg-white dark:bg-slate-900 p-4 rounded-lg border border-slate-200/80 dark:border-slate-800 shadow-xs flex flex-col md:flex-row items-center justify-between gap-3 text-xs">
@@ -3016,9 +2984,7 @@ onUnmounted(() => {
       </div>
     </div>
 
-    <!-- ======================================================== -->
     <!-- TAB 3: PEMBUAT SOW & MOU (CONTRACT BUILDER) -->
-    <!-- ======================================================== -->
     <div v-if="activeTab === 'contracts'" class="space-y-6">
       <!-- Filter Bar -->
       <div class="bg-white dark:bg-slate-900 p-4 rounded-lg border border-slate-200/80 dark:border-slate-800 shadow-xs flex flex-col md:flex-row items-center justify-between gap-3 text-xs">
@@ -3260,9 +3226,7 @@ onUnmounted(() => {
       </div>
     </div>
 
-    <!-- ======================================================== -->
     <!-- MODAL: ATUR JADWAL MEETING BARU / EDIT -->
-    <!-- ======================================================== -->
     <div v-if="showMeetingModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs">
       <div class="bg-white dark:bg-slate-900 w-full max-w-xl rounded-lg border border-slate-200 dark:border-slate-800 shadow-xl overflow-hidden flex flex-col max-h-[90vh]">
         <div class="p-5 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
@@ -3401,9 +3365,7 @@ onUnmounted(() => {
       </div>
     </div>
 
-    <!-- ======================================================== -->
     <!-- MODAL: ISI NOTULEN / MOM HASIL MEETING -->
-    <!-- ======================================================== -->
     <div v-if="showMoMModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs">
       <div class="bg-white dark:bg-slate-900 w-full max-w-lg rounded-lg border border-slate-200 dark:border-slate-800 shadow-xl p-6 space-y-4 text-xs">
         <div class="flex items-center justify-between pb-2 border-b">
@@ -3461,9 +3423,7 @@ onUnmounted(() => {
       </div>
     </div>
 
-    <!-- ======================================================== -->
     <!-- MODAL: INTERACTIVE SOW / MOU CONTRACT BUILDER -->
-    <!-- ======================================================== -->
     <div v-if="showContractBuilderModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs">
       <div class="bg-white dark:bg-slate-900 w-full max-w-4xl rounded-lg border border-slate-200 dark:border-slate-800 shadow-xl overflow-hidden flex flex-col max-h-[92vh]">
         <!-- Modal Header -->
@@ -3759,18 +3719,14 @@ onUnmounted(() => {
       </div>
     </div>
 
-    <!-- ======================================================== -->
     <!-- MODAL: DOKUMEN RESMI SOW & MOU (GOOGLE DOCS WORKSPACE)   -->
-    <!-- ======================================================== -->
     <Teleport to="body">
       <div
         v-if="showContractPreviewModal"
         class="contract-preview-modal-overlay fixed inset-0 z-50 flex flex-col bg-[#F9FBFD] text-slate-900 print:static print:p-0 print:bg-white print:z-auto print:block"
       >
         <div class="contract-preview-modal-container w-full h-full flex flex-col overflow-hidden bg-[#F9FBFD] print:h-auto print:max-w-none print:shadow-none print:rounded-none print:overflow-visible print:bg-white print:block">
-          <!-- ============================================== -->
           <!-- GOOGLE DOCS STYLE TOP HEADER BAR               -->
-          <!-- ============================================== -->
           <header class="print:hidden bg-white border-b border-slate-200/90 px-4 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-3 shrink-0 dark:bg-slate-900 dark:border-slate-700/80">
             <!-- Left: Docs Icon, Document Title, Doc Number & Inline Metadata -->
             <div class="flex items-center gap-3 min-w-0">
@@ -3881,9 +3837,7 @@ onUnmounted(() => {
             </div>
           </header>
 
-          <!-- ============================================== -->
           <!-- GOOGLE DOCS PILL UTILITY TOOLBAR               -->
-          <!-- ============================================== -->
           <div class="print:hidden px-4 sm:px-6 py-2 bg-[#F9FBFD] border-b border-slate-200/70 shrink-0 dark:border-slate-700/80">
             <div class="max-w-[1160px] mx-auto bg-[#EDF2FA] border border-slate-200/80 rounded-full px-3 py-1 flex flex-wrap items-center justify-between gap-2 dark:border-slate-700/80">
               <div class="flex items-center gap-1.5 flex-wrap">
@@ -4007,9 +3961,7 @@ onUnmounted(() => {
             <button @click="previewSaveSuccess = false" class="text-emerald-700 hover:text-emerald-900 font-semibold px-1 dark:text-emerald-300">&times;</button>
           </div>
 
-          <!-- ============================================== -->
           <!-- MAIN WORKSPACE: OUTLINE + A4 PAPER CANVAS      -->
-          <!-- ============================================== -->
           <div class="flex-1 min-h-0 flex overflow-hidden bg-[#F9FBFD] print:block print:h-auto print:overflow-visible print:bg-white">
             <!-- Left Document Outline Sidebar (Google Docs Style) -->
             <aside
@@ -4056,9 +4008,7 @@ onUnmounted(() => {
                 :style="[docCssVars, { zoom: docZoom / 100 }]"
               >
 
-                <!-- ============================================== -->
                 <!-- TEMPLATE 1: SOW (SCOPE OF WORK - 2 PAGES)      -->
-                <!-- ============================================== -->
                 <div v-if="previewContract?.doc_type === 'SOW'" class="space-y-7 w-full max-w-[794px] print:space-y-0 print:max-w-none print:w-full">
                   <!-- SOW SHEET 1 -->
                   <div class="contract-page-sheet bg-white text-slate-900 w-full min-h-[1123px] shadow-[0_1px_3px_rgba(60,64,67,0.14),0_6px_16px_rgba(60,64,67,0.06)] border border-slate-200/80 font-sans relative flex flex-col justify-between print:shadow-none print:border-none print:m-0 print:p-0 print:break-after-page dark:bg-slate-900 dark:border-slate-700/80 dark:text-white">
@@ -4318,9 +4268,7 @@ onUnmounted(() => {
                   </div>
                 </div>
 
-                <!-- ============================================== -->
                 <!-- TEMPLATE 2: MOU (PERJANJIAN KERJASAMA - 4 PAGES) -->
-                <!-- ============================================== -->
                 <div v-else class="space-y-7 w-full max-w-[794px] print:space-y-0 print:max-w-none print:w-full">
                   <!-- MOU SHEET 1 -->
                   <div class="contract-page-sheet bg-white text-slate-900 w-full min-h-[1123px] shadow-[0_1px_3px_rgba(60,64,67,0.14),0_6px_16px_rgba(60,64,67,0.06)] border border-slate-200/80 font-sans relative flex flex-col justify-between print:shadow-none print:border-none print:m-0 print:p-0 print:break-after-page dark:bg-slate-900 dark:border-slate-700/80 dark:text-white">
@@ -5033,9 +4981,7 @@ onUnmounted(() => {
       </div>
     </Teleport>
 
-    <!-- ======================================================== -->
     <!-- MODAL: UPLOAD SIGNED DOCUMENT FILE -->
-    <!-- ======================================================== -->
     <div v-if="showUploadSignedModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs">
       <div class="bg-white dark:bg-slate-900 w-full max-w-md rounded-lg border border-slate-200 dark:border-slate-800 shadow-xl p-6 space-y-4 text-xs">
         <div class="flex items-center justify-between pb-2 border-b">
@@ -5074,9 +5020,7 @@ onUnmounted(() => {
       </div>
     </div>
 
-    <!-- ======================================================== -->
     <!-- MODAL: FORM RENCANA ENDORSEMENT BARU -->
-    <!-- ======================================================== -->
     <div v-if="showCreatePlanModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs">
       <div class="bg-white dark:bg-slate-900 w-full max-w-2xl rounded-lg border border-slate-200 dark:border-slate-800 shadow-xl overflow-hidden flex flex-col max-h-[90vh]">
         <div class="p-5 border-b border-slate-100 flex items-center justify-between dark:border-slate-800">
@@ -5179,9 +5123,7 @@ onUnmounted(() => {
       </div>
     </div>
 
-    <!-- ======================================================== -->
     <!-- MODAL: SCREENING KOL -->
-    <!-- ======================================================== -->
     <div v-if="showScreenModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs">
       <div class="bg-white dark:bg-slate-900 w-full max-w-lg rounded-lg border shadow-xl p-6 space-y-4 text-xs">
         <h2 class="text-sm font-semibold text-slate-900 flex items-center space-x-2 dark:text-white" title="Menghitung ER aktual, estimasi CPE vs benchmark Rp 3.200, dan skor kelayakan (0-100)">
@@ -5237,9 +5179,7 @@ onUnmounted(() => {
       </div>
     </div>
 
-    <!-- ======================================================== -->
     <!-- MODAL: CATAT PEMBAYARAN -->
-    <!-- ======================================================== -->
     <div v-if="showPaymentModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs">
       <div class="bg-white dark:bg-slate-900 w-full max-w-md rounded-lg border shadow-xl p-6 space-y-4 text-xs">
         <h2 class="text-sm font-semibold text-slate-900 flex items-center space-x-2 dark:text-white">
@@ -5286,9 +5226,7 @@ onUnmounted(() => {
       </div>
     </div>
 
-    <!-- ======================================================== -->
     <!-- MODAL: POST INSIGHT -->
-    <!-- ======================================================== -->
     <div v-if="showInsightModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs">
       <div class="bg-white dark:bg-slate-900 w-full max-w-lg rounded-lg border shadow-xl p-6 space-y-4 text-xs">
         <h2 class="text-sm font-semibold text-slate-900 flex items-center space-x-2 dark:text-white">
@@ -5340,9 +5278,7 @@ onUnmounted(() => {
       </div>
     </div>
 
-    <!-- ======================================================== -->
     <!-- MODAL: EVALUASI IMPACT & KALKULATOR ROI -->
-    <!-- ======================================================== -->
     <div v-if="showImpactModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs">
       <div class="bg-white dark:bg-slate-900 w-full max-w-xl rounded-lg border shadow-xl p-6 space-y-4 text-xs max-h-[90vh] overflow-y-auto">
         <div class="flex items-center justify-between pb-2 border-b border-slate-100 dark:border-slate-800">
@@ -5471,9 +5407,7 @@ onUnmounted(() => {
       </div>
     </div>
 
-    <!-- ======================================================== -->
     <!-- MODAL: PAYMENT VOUCHER & BUKTI POTONG PPh 2.5% -->
-    <!-- ======================================================== -->
     <Teleport to="body">
       <div v-if="showPaymentVoucherModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs overflow-y-auto">
         <div class="bg-white text-slate-900 w-full max-w-2xl rounded-lg shadow-2xl p-6 sm:p-8 space-y-5 text-xs my-8 border border-slate-200 dark:bg-slate-900 dark:border-slate-700/80 dark:text-white">
@@ -5618,9 +5552,7 @@ onUnmounted(() => {
       </div>
     </Teleport>
 
-    <!-- ======================================================== -->
     <!-- MODAL: UTM LINK GENERATOR (WEBSITE & KALKULATOR) -->
-    <!-- ======================================================== -->
     <Teleport to="body">
       <div v-if="showUtmModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs">
         <div class="bg-white dark:bg-slate-900 w-full max-w-lg rounded-lg border shadow-xl p-6 space-y-4 text-xs">

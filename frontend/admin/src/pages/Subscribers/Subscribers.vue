@@ -41,14 +41,10 @@ import CampaignDetailModal from './components/CampaignDetailModal.vue'
 const route = useRoute()
 const router = useRouter()
 
-// ==========================================
 // 1. Top View Tabs: Subscribers vs Campaigns
-// ==========================================
 const currentMainTab = ref<'subscribers' | 'campaigns'>('subscribers')
 
-// ==========================================
 // 2. Subscribers State
-// ==========================================
 const subscribers = ref<SubscriberItem[]>([])
 const stats = ref<SubscriberStats>({
   total: 0,
@@ -78,9 +74,7 @@ const isDeleting = ref(false)
 const isBulkDeleteModalOpen = ref(false)
 const isBulkDeleting = ref(false)
 
-// ==========================================
 // 3. Campaigns & Scheduling State
-// ==========================================
 const campaigns = ref<SubscriberCampaign[]>([])
 const campaignStats = ref<CampaignStats>({
   total_campaigns: 0,
@@ -131,9 +125,7 @@ const copyEmail = async (sub: SubscriberItem) => {
   }
 }
 
-// ==========================================
 // 4. Fetch Subscribers
-// ==========================================
 const fetchSubscribers = async () => {
   isLoading.value = true
   try {
@@ -178,9 +170,7 @@ watch(selectedStatus, () => {
   fetchSubscribers()
 })
 
-// ==========================================
 // 5. Fetch Campaigns & Schedules
-// ==========================================
 const fetchCampaigns = async (silent = false) => {
   if (!silent) isCampaignsLoading.value = true
   try {
@@ -338,9 +328,7 @@ const exportSubscribers = async () => {
   }
 }
 
-// ==========================================
 // 6. Campaign Actions
-// ==========================================
 const openBroadcastModal = (targetSubs?: SubscriberItem[]) => {
   const query =
     targetSubs && targetSubs.length > 0
@@ -587,9 +575,7 @@ onUnmounted(() => {
       </button>
     </div>
 
-    <!-- ========================================== -->
     <!-- VIEW 1: DAFTAR PELANGGAN NEWSLETTER       -->
-    <!-- ========================================== -->
     <div v-show="currentMainTab === 'subscribers'" class="space-y-6">
       
       <!-- Stats Cards Grid -->
@@ -890,9 +876,7 @@ onUnmounted(() => {
       </div>
     </div>
 
-    <!-- ==================================================== -->
     <!-- VIEW 2: RIWAYAT & JADWAL EMAIL BROADCAST (CAMPAIGNS) -->
-    <!-- ==================================================== -->
     <div v-show="currentMainTab === 'campaigns'" class="space-y-6">
       
       <!-- Campaign Stats Cards Grid -->
@@ -1190,9 +1174,7 @@ onUnmounted(() => {
       </div>
     </div>
 
-    <!-- ========================================== -->
     <!-- MODALS                                     -->
-    <!-- ========================================== -->
 
     <!-- 1. Campaign Detail Modal -->
     <CampaignDetailModal

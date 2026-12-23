@@ -20,9 +20,7 @@ class NmccPrHijackingController extends Controller
     use NmccAccessControl;
     use NmccPdpProtection;
 
-    // ==========================================
     // PR MANAGEMENT: MEDIA CONTACTS (BRD v1.2 PDP)
-    // ==========================================
 
     public function contactsIndex(Request $request): JsonResponse
     {
@@ -163,9 +161,7 @@ class NmccPrHijackingController extends Controller
         ]);
     }
 
-    // ==========================================
     // PR MANAGEMENT: PITCHING (Non-Paid Media - BRD v1.2)
-    // ==========================================
 
     public function pitchesIndex(Request $request): JsonResponse
     {
@@ -287,10 +283,8 @@ class NmccPrHijackingController extends Controller
         ]);
     }
 
-    // ==========================================
     // HIJACKING & TACTICAL ACTIVATION (BRD v1.2)
     // External Approval: Direksi / Finance via Memo Fisik/Scan
-    // ==========================================
 
     public function hijackIndex(Request $request): JsonResponse
     {

@@ -649,9 +649,7 @@ Route::prefix('v1')->group(function () {
         Route::post('/admin/crm/integrations/meta-leads/retry/{logId}', [\App\Http\Controllers\MetaLeadIntegrationController::class, 'retry']);
     });
 
-    // ==========================================
     // Member Area API Endpoints
-    // ==========================================
     Route::prefix('member')->group(function () {
         // Public member routes (Rate-limited against brute force and bot spam)
         Route::post('/register', [\App\Http\Controllers\Api\MemberAuthController::class, 'register'])->middleware('throttle:10,1');
@@ -727,9 +725,7 @@ Route::prefix('v1')->group(function () {
         });
     });
 
-    // ==========================================
     // Admin Career Endpoints
-    // ==========================================
     Route::middleware('auth:sanctum')->prefix('admin/careers')->group(function () {
         Route::get('/stats', [\App\Http\Controllers\Api\AdminCareerController::class, 'dashboardStats']);
 
@@ -765,9 +761,7 @@ Route::prefix('v1')->group(function () {
     Route::post('/public/jobs/{slugOrId}/view', [\App\Http\Controllers\Api\AdminCareerController::class, 'publicIncrementView']);
     Route::get('/public/job-specifications', [\App\Http\Controllers\Api\AdminCareerController::class, 'getSpecifications']);
 
-    // ==========================================
     // Admin Branch Network Endpoints
-    // ==========================================
     Route::middleware('auth:sanctum')->get('/branches', [\App\Http\Controllers\Api\AdminBranchController::class, 'index']);
 
     Route::middleware('auth:sanctum')->prefix('admin/branches')->group(function () {
@@ -786,9 +780,7 @@ Route::prefix('v1')->group(function () {
     Route::get('/public/branches', [\App\Http\Controllers\Api\AdminBranchController::class, 'publicIndex']);
     Route::get('/public/branches/{id}', [\App\Http\Controllers\Api\AdminBranchController::class, 'publicShow']);
 
-    // ==========================================
     // Admin Product Categories Endpoints
-    // ==========================================
     Route::middleware('auth:sanctum')->prefix('admin/product-categories')->group(function () {
         Route::get('/', [\App\Http\Controllers\Api\AdminProductController::class, 'indexCategories']);
         Route::post('/', [\App\Http\Controllers\Api\AdminProductController::class, 'storeCategory']);
@@ -797,9 +789,7 @@ Route::prefix('v1')->group(function () {
         Route::delete('/{id}', [\App\Http\Controllers\Api\AdminProductController::class, 'destroyCategory']);
     });
 
-    // ==========================================
     // Admin Products Endpoints
-    // ==========================================
     Route::middleware('auth:sanctum')->prefix('admin/products')->group(function () {
         Route::get('/', [\App\Http\Controllers\Api\AdminProductController::class, 'index']);
         Route::post('/', [\App\Http\Controllers\Api\AdminProductController::class, 'store']);
@@ -809,9 +799,7 @@ Route::prefix('v1')->group(function () {
         Route::patch('/{id}/toggle-status', [\App\Http\Controllers\Api\AdminProductController::class, 'toggleStatus']);
     });
 
-    // ==========================================
     // Admin User & Role Management Endpoints
-    // ==========================================
     Route::middleware('auth:sanctum')->prefix('admin/users')->group(function () {
         Route::get('/stats', [\App\Http\Controllers\Api\AdminUserController::class, 'stats']);
         Route::get('/permissions', [\App\Http\Controllers\Api\AdminUserController::class, 'permissions']);
@@ -830,18 +818,14 @@ Route::prefix('v1')->group(function () {
         Route::delete('/{id}', [\App\Http\Controllers\Api\AdminUserController::class, 'destroy']);
     });
 
-    // ==========================================
     // Admin MiCan Chat Tracking Endpoints
-    // ==========================================
     Route::middleware('auth:sanctum')->prefix('admin/mican-chats')->group(function () {
         Route::get('/', [\App\Http\Controllers\Api\MicanChatController::class, 'adminIndex']);
         Route::get('/{id}', [\App\Http\Controllers\Api\MicanChatController::class, 'adminShow']);
         Route::delete('/{id}', [\App\Http\Controllers\Api\MicanChatController::class, 'adminDestroy']);
     });
 
-    // ==========================================
     // Admin Newsletter Subscribers Endpoints
-    // ==========================================
     Route::middleware('auth:sanctum')->prefix('admin/subscribers')->group(function () {
         Route::get('/export', [\App\Http\Controllers\Api\SubscriberController::class, 'export']);
         Route::get('/', [\App\Http\Controllers\Api\SubscriberController::class, 'index']);
@@ -871,9 +855,7 @@ Route::prefix('v1')->group(function () {
     Route::get('/public/products', [\App\Http\Controllers\Api\AdminProductController::class, 'publicIndex']);
     Route::get('/public/products/{slug}', [\App\Http\Controllers\Api\AdminProductController::class, 'publicShow']);
 
-    // ==========================================
     // Event Marketing Management & Evaluation
-    // ==========================================
     Route::middleware('auth:sanctum')->prefix('admin/events')->group(function () {
         // Dashboard
         Route::get('/dashboard', [\App\Http\Controllers\Api\EventDashboardController::class, 'index']);
@@ -978,9 +960,7 @@ Route::prefix('v1')->group(function () {
         Route::post('/{identifier}', [\App\Http\Controllers\Api\EventParticipantController::class, 'publicCheckIn'])->middleware('throttle:30,1');
     });
 
-    // ==========================================
     // Social Media Marketing & Analytics
-    // ==========================================
     Route::middleware('auth:sanctum')->prefix('admin/socmed')->group(function () {
         // Overview & Quota
         Route::get('/overview', [\App\Http\Controllers\Api\SocmedOverviewController::class, 'stats']);
@@ -1088,10 +1068,8 @@ Route::prefix('v1')->group(function () {
         });
     });
 
-    // ================================================================
     // HR REQUEST (Design Loker / Design ID Card) & ANTREAN PRODUKSI
     // Permission dicek di controller (hr_request.* / production.manage)
-    // ================================================================
     Route::middleware('auth:sanctum')->prefix('admin/hr-requests')->group(function () {
         $c = \App\Http\Controllers\Api\HrRequestController::class;
         Route::get('/options/branches', [$c, 'branchOptions']);
@@ -1136,9 +1114,7 @@ Route::prefix('v1')->group(function () {
         Route::post('/{id}/notes', [$p, 'addNote'])->whereNumber('id');
     });
 
-    // ================================================================
     // BUDGET MARKETING MANAGEMENT ROUTES
-    // ================================================================
     // 1. Dashboard Monitoring (Public Executive Aggregate & Admin View)
     Route::get('/admin/budget/dashboard', [\App\Http\Controllers\Api\BudgetMarketingController::class, 'dashboard']);
     Route::get('/public/budget/dashboard', [\App\Http\Controllers\Api\BudgetMarketingController::class, 'dashboard']);
@@ -1220,9 +1196,7 @@ Route::prefix('v1')->group(function () {
         Route::delete('/billboards/{id}', [\App\Http\Controllers\Api\BudgetMarketingController::class, 'deleteBillboard']);
     });
 
-    // =========================================================================
     // Kencana National Media Control Center (NMCC) API Routes
-    // =========================================================================
     Route::prefix('nmcc')->middleware('auth:sanctum')->group(function () {
         // Master Jaringan Cabang (Tersinkronisasi Realtime)
         Route::get('/branches', [\App\Http\Controllers\Api\AdminBranchController::class, 'index']);

@@ -18,9 +18,7 @@ class NmccMasterController extends Controller
     use NmccAccessControl;
     use NmccPdpProtection;
 
-    // ==========================================
     // MASTER TOKO TUNGGAL (Single ID PNT & Shop Sign - BRD v1.3 Bagian 4.7)
-    // ==========================================
 
     public function storesIndex(Request $request): JsonResponse
     {
@@ -207,9 +205,7 @@ class NmccMasterController extends Controller
         ]);
     }
 
-    // ==========================================
     // MULTI-BRANCH COST ALLOCATION (BRD v1.3 Bagian 4.5)
-    // ==========================================
 
     public function getAllocations(Request $request): JsonResponse
     {
@@ -289,9 +285,7 @@ class NmccMasterController extends Controller
         ]);
     }
 
-    // ==========================================
     // MASTER REFERENCE OPTIONS (Media Types, Statuses, Kemendagri Regions - Bagian 4.1 & 4.7)
-    // ==========================================
 
     public function masterOptions(): JsonResponse
     {

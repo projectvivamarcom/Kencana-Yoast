@@ -806,9 +806,7 @@ onUnmounted(() => {
       </div>
     </div>
 
-    <!-- ======================================================== -->
     <!-- SECTION 1: INTERACTIVE SEBARAN MAP                       -->
-    <!-- ======================================================== -->
     <div class="bg-white dark:bg-slate-900 rounded-lg border border-slate-200/90 dark:border-slate-800 shadow-xs overflow-hidden">
       <!-- Map Header & Controls -->
       <div class="px-5 py-3.5 border-b border-slate-200 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-850 flex flex-wrap items-center justify-between gap-3">
@@ -873,9 +871,7 @@ onUnmounted(() => {
       </div>
     </div>
 
-    <!-- ======================================================== -->
     <!-- SECTION 2: DATA TABLE VIEW                               -->
-    <!-- ======================================================== -->
     <div class="bg-white dark:bg-slate-900 rounded-lg border border-slate-200/90 dark:border-slate-800 shadow-xs overflow-hidden">
       <!-- Table Header Bar -->
       <div class="px-5 py-3.5 border-b border-slate-200 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-850 flex items-center justify-between">

@@ -21,9 +21,7 @@ use Illuminate\Validation\Rule;
 
 class SocmedSupportController extends Controller
 {
-    // ==========================================
     // 1. BANK IDE KONTEN (TIPS & TRIK)
-    // ==========================================
 
     public function listIdeas(Request $request): JsonResponse
     {
@@ -194,9 +192,7 @@ class SocmedSupportController extends Controller
         ]);
     }
 
-    // ==========================================
     // 2. CATATAN BULANAN (TO-DO, TIMETABLE, COLLAB)
-    // ==========================================
 
     public function listMonthlyNotes(Request $request): JsonResponse
     {
@@ -255,9 +251,7 @@ class SocmedSupportController extends Controller
         ]);
     }
 
-    // ==========================================
     // 3. MASTER PILLARS & ACCOUNTS
-    // ==========================================
 
     public function listPillars(Request $request): JsonResponse
     {
@@ -561,9 +555,7 @@ class SocmedSupportController extends Controller
         }
     }
 
-    // ==========================================
     // 4. IN-APP NOTIFICATIONS
-    // ==========================================
 
     public function listNotifications(Request $request): JsonResponse
     {
@@ -601,9 +593,7 @@ class SocmedSupportController extends Controller
         return response()->json(['status' => 'success']);
     }
 
-    // ==========================================
     // 5. KALENDER KONTEN (BULANAN / MINGGUAN)
-    // ==========================================
 
     public function getCalendarEvents(Request $request): JsonResponse
     {
@@ -729,9 +719,7 @@ class SocmedSupportController extends Controller
         ]);
     }
 
-    // ==========================================
     // 6. FORMAT KONTEN (DEFAULT + CUSTOM)
-    // ==========================================
 
     private const DEFAULT_CONTENT_FORMATS = [
         'instagram' => ['Reels', 'Motion', 'Feed Design', 'Feed Mix', 'Carousel', 'Stories', 'Collab Post'],

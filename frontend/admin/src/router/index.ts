@@ -406,9 +406,7 @@ const routes = [
     component: Settings,
     meta: { requiresAuth: true, permission: 'settings.view', title: 'Pengaturan Sistem ‹ Kencana Admin' }
   },
-  // ==========================================
   // Social Media Marketing & Analytics Routes
-  // ==========================================
   {
     path: '/socmed/overview',
     name: 'SocmedOverview',

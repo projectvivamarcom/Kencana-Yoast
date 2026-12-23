@@ -107,9 +107,7 @@ const pillars = computed(() => [
 <template>
   <div class="w-full font-sans">
 
-    <!-- ===================================================== -->
     <!-- 2. KELEBIHAN PRODUK -->
-    <!-- ===================================================== -->
     <section class="bg-white py-8 sm:py-10 lg:py-12 border-b border-slate-100">
       <div class="mx-auto max-w-[1160px] px-4 sm:px-8 lg:px-10">
 

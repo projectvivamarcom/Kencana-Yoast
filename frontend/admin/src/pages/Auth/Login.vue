@@ -20,9 +20,7 @@ const {
 <template>
   <div data-theme-ignore class="min-h-screen min-h-[100dvh] w-full bg-slate-100 text-slate-800 antialiased font-sans relative flex flex-col justify-center select-none overflow-x-hidden">
 
-    <!-- ============================================================ -->
-    <!-- Architectural Steel Truss Background (Fixed & Non-Distorting)-->
-    <!-- ============================================================ -->
+    <!-- Architectural Steel Truss Background -->
     <div class="fixed inset-0 w-full h-full z-0 overflow-hidden pointer-events-none">
       <img 
         src="/assets/img/kencana-steel-truss.jpg" 
@@ -33,14 +31,10 @@ const {
       <div class="absolute inset-0 bg-white/85 sm:bg-white/80 lg:bg-transparent lg:bg-gradient-to-r lg:from-white/95 lg:via-white/75 lg:to-slate-100/50 backdrop-blur-[2px] lg:backdrop-blur-none"></div>
     </div>
 
-    <!-- ============================================================ -->
-    <!-- Main Content Container                                       -->
-    <!-- ============================================================ -->
+    <!-- Main Content Container -->
     <main class="relative z-10 w-full min-h-screen min-h-[100dvh] flex flex-col lg:flex-row items-center justify-center lg:justify-between px-4 sm:px-8 lg:px-16 xl:px-24 py-6 sm:py-10 lg:py-12 max-w-[1600px] mx-auto">
       
-      <!-- ========================================================== -->
-      <!-- Left Section: Corporate Identity (Shown on Desktop >= lg)  -->
-      <!-- ========================================================== -->
+      <!-- Left Section: Corporate Identity -->
       <section aria-label="Informasi Perusahaan" class="hidden lg:flex w-full lg:w-[50%] xl:w-[48%] flex-col justify-center pb-8 lg:pb-0 shrink-0">
         
         <!-- Corporate Eyebrow -->
@@ -84,9 +78,7 @@ const {
 
       </section>
 
-      <!-- ========================================================== -->
       <!-- Right Section: Clean Executive Login Card (Responsive)     -->
-      <!-- ========================================================== -->
       <section aria-label="Form Login Admin" class="w-full lg:w-[46%] xl:w-[42%] flex flex-col items-center lg:items-end justify-center my-auto">
         
         <!-- Corporate Card -->

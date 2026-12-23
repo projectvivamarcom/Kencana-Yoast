@@ -1,16 +1,13 @@
-# Kencana Indonesia — Master Technical Handover Guidebook
+# Kencana Indonesia — Full Website & Enterprise System
 
-Versi Dokumen: 2.1.0  
-Terakhir Diperbarui: 23 Desember 2026  
-Status: Active Development & Production Maintenance  
+Dokumentasi teknis ekosistem sistem digital **PT Kencana Maju Bersama**, mencakup website publik, admin CMS, REST API backend, dan SEO engine.
 
 ---
 
 ## Update Log
 
-- **23 Des 2026**: Menghapus file temporary Vite (`vite.config.js.timestamp-*.mjs`) di `frontend/admin` dan memverifikasi `npm run build` (`vue-tsc -b && vite build`) berjalan sukses tanpa error.
-- **23 Des 2026**: Menambahkan `frontend/admin/.env.example` untuk standarisasi environment variable Admin CMS; merapikan struktur dan format `README.md` agar lebih mudah dibaca.
-- **23 Des 2026**: Penyusunan awal Master Technical Handover Guidebook berdasarkan audit menyeluruh seluruh codebase.
+- **23 Des 2026**: Membersihkan 308 baris komentar dekoratif (`<!-- ==== -->` / `// ====`) di 30 file pada `frontend/admin`, `frontend/website`, `backend/laravel`, dan `services/seo-engine`, serta memverifikasi `npm run build` di `frontend/admin` sukses tanpa error.
+- **23 Des 2026**: Menambahkan `frontend/admin/.env.example` dan menghapus file temporary Vite (`vite.config.js.timestamp-*.mjs`).
 
 ---
 
@@ -22,33 +19,22 @@ Status: Active Development & Production Maintenance
 4. [Project Structure](#4-project-structure)
 5. [Getting Started](#5-getting-started)
 6. [Environment Variables](#6-environment-variables)
-7. [Feature & Module Documentation](#7-feature--module-documentation)
-8. [Database Documentation](#8-database-documentation)
-9. [API Documentation](#9-api-documentation)
-10. [Authentication, Roles & Permissions](#10-authentication-roles--permissions)
-11. [Third-Party Integrations](#11-third-party-integrations)
-12. [Developer Guide](#12-developer-guide)
-13. [Git Workflow](#13-git-workflow)
-14. [Deployment & Production Guide](#14-deployment--production-guide)
-15. [Troubleshooting Guide](#15-troubleshooting-guide)
-16. [QA & Regression Testing](#16-qa--regression-testing)
-17. [Security & Maintenance](#17-security--maintenance)
-18. [Current Status & Backlog](#18-current-status--backlog)
-19. [Access Handover Checklist](#19-access-handover-checklist)
-20. [Onboarding Roadmap (7 Hari)](#20-onboarding-roadmap-7-hari)
-21. [Final Handover Checklist](#21-final-handover-checklist)
+7. [Modules & Features](#7-modules--features)
+8. [Database & API](#8-database--api)
+9. [Authentication & Integrations](#9-authentication--integrations)
+10. [Deployment & Troubleshooting](#10-deployment--troubleshooting)
 
 ---
 
 ## 1. Project Overview
 
-Repositori **Kencana-Yoast** adalah ekosistem sistem digital milik **PT Kencana Maju Bersama** yang menggabungkan website publik, admin CMS internal, REST API backend, dan SEO engine dalam satu monorepo:
+Repositori **Kencana-Yoast** menggabungkan seluruh layanan digital PT Kencana Maju Bersama dalam satu monorepo:
 
-- `frontend/website`: Website korporat & katalog produk baja ringan SNI berbasis Nuxt 3.
+- `frontend/website`: Website korporat, katalog produk baja ringan SNI, kalkulator material, portal karir, dan chatbot MiCan berbasis Nuxt 3.
 - `frontend/admin`: Dashboard internal multi-role (CMS, SEO Analyzer, CRM, Events, Budget, Socmed, NMCC) berbasis Vue 3 + PrimeVue.
 - `backend/laravel`: Main REST API berbasis Laravel 11 + Sanctum + RBAC.
 - `services/seo-engine`: Microservice analisis SEO & readability berbasis FastAPI (Python).
-- `crm-admin`: Aplikasi terpisah berbasis Next.js 16 + Prisma (tidak terhubung ke `docker-compose.yml` utama maupun CI/CD; `NEEDS CONFIRMATION`).
+- `crm-admin`: Aplikasi terpisah berbasis Next.js 16 + Prisma (tidak terhubung ke `docker-compose.yml` utama maupun CI/CD).
 
 ---
 
@@ -83,29 +69,6 @@ flowchart LR
     API -->|"Webhooks & OAuth"| Ext["Meta, GA4, GSheets, Figma, IG"]
 ```
 
-```mermaid
-sequenceDiagram
-    participant C as Client (Admin / Website)
-    participant L as Laravel API (/api/v1)
-    participant M as CheckPermission Middleware
-    participant DB as Database
-
-    C->>L: POST /api/v1/auth/login (email, password)
-    L->>DB: Verify User & Password
-    DB-->>L: User + Roles + Permissions
-    L-->>C: 200 OK { token, user, permissions }
-
-    C->>L: GET /api/v1/articles (Bearer token)
-    L->>M: auth:sanctum + permission:articles.view
-    M->>DB: Check user->hasPermission()
-    alt Authorized
-        M-->>L: Allow
-        L-->>C: 200 OK
-    else Unauthorized
-        M-->>C: 401 / 403 JSON
-    end
-```
-
 ---
 
 ## 4. Project Structure
@@ -124,12 +87,6 @@ Kencana-Yoast/
 ├── docs/                          # Dokumentasi arsitektur, QA reports, integrasi GAS/Meta
 └── run_all.bat / run_all.ps1      # Script menjalankan service lokal sekaligus
 ```
-
-Urutan belajar yang disarankan untuk developer baru:
-1. `backend/laravel/routes/api.php` & `database/migrations/`
-2. `frontend/admin/src/router/index.ts` & `src/stores/authStore.ts`
-3. `frontend/website/nuxt.config.ts` & `pages/index.vue`
-4. `services/seo-engine/main.py`
 
 ---
 
@@ -189,7 +146,7 @@ Setup manual per service:
 Jangan pernah menaruh credential asli ke dalam Git. Gunakan placeholder.
 
 <details>
-<summary>Klik untuk melihat tabel Environment Variables</summary>
+<summary>Klik untuk melihat daftar Environment Variables</summary>
 
 Backend Laravel (`backend/laravel/.env`):
 - `APP_KEY`, `APP_ENV`, `APP_DEBUG`, `APP_URL`: Konfigurasi dasar aplikasi (`APP_DEBUG=false` di production).
@@ -219,7 +176,7 @@ SEO Engine (`services/seo-engine`):
 
 ---
 
-## 7. Feature & Module Documentation
+## 7. Modules & Features
 
 | Modul | Fungsi Utama | Lokasi Frontend | Lokasi Backend |
 | :--- | :--- | :--- | :--- |
@@ -237,155 +194,28 @@ SEO Engine (`services/seo-engine`):
 
 ---
 
-## 8. Database Documentation
+## 8. Database & API
 
-- Dikelola melalui 107 file migrasi di `backend/laravel/database/migrations/` dan `database/schema.sql`.
-- Seeder utama di `backend/laravel/database/seeders/DatabaseSeeder.php`.
-
-```mermaid
-erDiagram
-    USERS ||--o{ USER_ROLES : has
-    ROLES ||--o{ USER_ROLES : assigned_to
-    ROLES ||--o{ ROLE_PERMISSIONS : grants
-    PERMISSIONS ||--o{ ROLE_PERMISSIONS : belongs_to
-    PRODUCT_CATEGORIES ||--o{ PRODUCTS : contains
-    ARTICLES ||--o{ ARTICLE_REVIEW_COMMENTS : has
-    CAREERS ||--o{ CAREER_APPLICATIONS : receives
-    EVENTS ||--o{ EVENT_PARTICIPANTS : registers
-    EVENTS ||--o{ EVENT_REPORTS : produces
-    SUBSCRIBER_CAMPAIGNS ||--o{ SUBSCRIBER_CAMPAIGN_LOGS : logs
-```
-
-Backup & Restore PostgreSQL (Docker):
-```bash
-docker exec -t <postgres_container> pg_dump -U kencana_user kencana_db > backup.sql
-cat backup.sql | docker exec -i <postgres_container> psql -U kencana_user -d kencana_db
-```
-
----
-
-## 9. API Documentation
-
-- Base URL Local: `http://127.0.0.1:8080/api/v1` (Laravel) & `http://127.0.0.1:8000` (SEO Engine).
-- Base URL Production: `NEEDS CONFIRMATION`.
+- Database: Dikelola melalui 107 file migrasi di `backend/laravel/database/migrations/` dan `database/schema.sql`, dengan seeder utama di `DatabaseSeeder.php`.
+- Base URL Local API: `http://127.0.0.1:8080/api/v1` (Laravel) & `http://127.0.0.1:8000` (SEO Engine).
 - Swagger UI: `http://127.0.0.1:8000/docs` (SEO Engine), serta `l5-swagger` / `dedoc/scramble` di Laravel (dilindungi `SwaggerAccess.php`).
-- Autentikasi: Bearer Token via Laravel Sanctum (`Authorization: Bearer <token>`).
 
 ---
 
-## 10. Authentication, Roles & Permissions
+## 9. Authentication & Integrations
 
-- Admin CMS menyimpan token di `localStorage` (`kencana_auth_token`, `kencana_auth_user`) melalui `useAuthStore` (`frontend/admin/src/stores/authStore.ts`).
-- Backend menggunakan middleware `CheckPermission` (`permission:<name>`). Role `super_admin` otomatis melewati semua pengecekan permission.
-- Frontend `router.beforeEach` (`frontend/admin/src/router/index.ts`) memeriksa `meta.permission` dan menerapkan role-specific locks (HR, Purchase, Production, NMCC-only, Budget-only, Socmed-only, Event-only).
-
----
-
-## 11. Third-Party Integrations
-
-- Meta Lead Ads & Graph API: `MetaLeadWebhookController.php`, `MetaAdsService.php`
-- Instagram Graph API: `InstagramGraphService.php`, `SocmedInsightTrackerService.php`
-- Google Analytics 4 & GSC: `GoogleAnalyticsService.php`, `GoogleSearchConsoleService.php`
-- Google Sheets Lead Import: `GoogleSheetsLeadImportController.php`, `docs/integrations/google-apps-script-meta-leads.js`
-- Figma Newsletter Import: `FigmaNewsletterImportService.php`
-- LLM (Gemini/Groq/Ollama) & Qdrant: `frontend/website/server/api/chat.post.ts`
+- Autentikasi: Laravel Sanctum (`Authorization: Bearer <token>`) dengan token disimpan di `localStorage` (`useAuthStore`).
+- RBAC: Middleware `CheckPermission` (`permission:<name>`) di backend dan `router.beforeEach` di frontend (`super_admin` otomatis melewati semua pengecekan permission).
+- Integrasi Eksternal: Meta Lead Ads & Graph API, Instagram Graph API, Google Analytics 4 & GSC, Google Sheets Lead Import, Figma Newsletter Import, serta LLM (Gemini/Groq/Ollama) + Qdrant untuk MiCan.
 
 ---
 
-## 12. Developer Guide
-
-- Laravel: Ikuti PSR-12, pisahkan business logic ke `app/Services/`, validasi input di controller/FormRequest.
-- Frontend: Gunakan Vue 3 `<script setup lang="ts">`, Pinia untuk state global, dan composables `use*` untuk logic reusable.
-- Menambah modul baru: Buat migration & model -> Controller & route di `routes/api.php` -> Service API di `frontend/admin/src/services/` -> Halaman Vue & route di `frontend/admin/src/router/index.ts`.
-
----
-
-## 13. Git Workflow
-
-- `main`: Branch production (terhubung ke CI/CD `deploy.yml`).
-- `dev`: Branch integrasi pengembangan.
-- Dilarang `git push --force` atau commit langsung fitur yang belum teruji ke `main`. Gunakan feature branch dari `dev` lalu buat Pull Request.
-
----
-
-## 14. Deployment & Production Guide
+## 10. Deployment & Troubleshooting
 
 - CI/CD: `.github/workflows/deploy.yml` mem-build `frontend/website` dan `frontend/admin` di Node 20, lalu deploy ke Niagahoster via SSH.
-- Workaround cPanel: `nuxt.config.ts` mengatur `nitro.rollupConfig.output` agar folder output tidak diawali `_`.
-- Scheduler Laravel: Pastikan cron server menjalankan `php artisan schedule:run` setiap menit untuk `subscribers:process-campaigns`, `socmed:track-insights`, `socmed:send-reminders`, dan `events:send-reminders`.
-- Jika jalan di local tapi error di production: Cek `.env`, pastikan `php artisan storage:link` sudah dijalankan, dan bersihkan cache (`php artisan config:clear && php artisan cache:clear`).
-
----
-
-## 15. Troubleshooting Guide
-
-| Problem | Possible Cause | Solution |
-| :--- | :--- | :--- |
-| HTTP 401 | Token Sanctum expired/hilang | Login ulang di `/login` |
-| HTTP 403 | User tidak punya permission | Assign permission via menu Users atau `RolePermissionSeeder` |
-| CORS Error di Local | Proxy Vite/Nuxt tidak dipakai | Gunakan `/api-laravel` (Admin) atau `/api/v1` (Website) |
-| Gambar `/storage/` 404 | Symlink storage belum dibuat | Jalankan `php artisan storage:link` |
-| SEO Engine Refused | Service FastAPI belum jalan | Jalankan `uvicorn main:app --port 8000` |
-| Email Campaign Macet | Scheduler/Queue tidak berjalan | Jalankan `php artisan schedule:work` & `queue:work` |
-
----
-
-## 16. QA & Regression Testing
-
-Referensi QA existing: `docs/qa/QA_MASTER_CHECKLIST.md` dan `docs/qa/QA_REGRESSION_REPORT.md`.
-
-Checklist sebelum & sesudah deployment:
-- [ ] Login & Logout Admin CMS (`super_admin` dan role terbatas).
-- [ ] CRUD Artikel + SEO Analyzer berjalan tanpa error.
-- [ ] Website publik, katalog produk, kalkulator, dan MiCan merespons normal.
-- [ ] Form Penawaran / Leads masuk ke CRM.
-- [ ] Tidak ada error `500` di `storage/logs/laravel.log`.
-
----
-
-## 17. Security & Maintenance
-
-- Jangan commit `.env`, `service-account.json`, atau SSH key ke Git.
-- Lakukan backup database sebelum menjalankan migrasi di production.
-- Pantau `backend/laravel/storage/logs/laravel.log` dan jalankan `composer audit` / `npm audit` secara berkala.
-
----
-
-## 18. Current Status & Backlog
-
-- Completed: Website Nuxt 3, Admin CMS Vue 3, Backend Laravel 11 + Sanctum/RBAC, SEO Engine FastAPI, serta seluruh modul bisnis utama.
-- Technical Debt:
-  - `postStore.ts` masih memiliki data sampel hardcoded sebagai state awal.
-  - `frontend/admin/` memiliki duplikasi file `vite.config.ts` & `vite.config.js`.
-  - `crm-admin/` (Next.js) terpisah dari `docker-compose.yml` dan CI/CD utama (`NEEDS CONFIRMATION`).
-  - `backend/laravel` belum terintegrasi langsung ke `docker-compose.yml` root.
-
----
-
-## 19. Access Handover Checklist
-
-- [ ] Repository GitHub & GitHub Actions Secrets (`NEEDS CONFIRMATION`)
-- [ ] Hosting / cPanel / SSH Niagahoster (`NEEDS CONFIRMATION`)
-- [ ] Database Production & Domain/DNS (`NEEDS CONFIRMATION`)
-- [ ] Akun Super Admin Dashboard (`NEEDS CONFIRMATION`)
-- [ ] Google Analytics 4, GSC, GTM, Meta Business Suite, API Keys AI & Qdrant
-
----
-
-## 20. Onboarding Roadmap (7 Hari)
-
-- Day 1: Setup lokal semua service & pahami struktur monorepo.
-- Day 2: Pelajari `database/migrations/`, seeder, dan arsitektur sistem.
-- Day 3: Eksplorasi `frontend/website` (pages, composables, MiCan).
-- Day 4: Pelajari `backend/laravel` (`routes/api.php`, middleware, services).
-- Day 5: Uji coba semua modul di `frontend/admin` dengan berbagai role.
-- Day 6: Pelajari `docs/qa/`, cara baca log, dan debugging proxy.
-- Day 7: Pahami `.github/workflows/deploy.yml` dan alur PR ke `dev`.
-
----
-
-## 21. Final Handover Checklist
-
-- [ ] Seluruh akses pada Section 19 telah diserahkan dan diverifikasi.
-- [ ] Developer baru berhasil menjalankan seluruh sistem di laptop masing-masing.
-- [ ] Developer baru memahami alur Git (`dev` -> `main`) dan prosedur rollback.
+- Scheduler Laravel: Jalankan `php artisan schedule:run` setiap menit di server untuk memproses `subscribers:process-campaigns`, `socmed:track-insights`, `socmed:send-reminders`, dan `events:send-reminders`.
+- Troubleshooting Umum:
+  - `HTTP 401/403`: Login ulang atau cek permission user di `RolePermissionSeeder` / menu Users.
+  - `CORS Error` di local: Gunakan proxy `/api-laravel` (Admin) atau `/api/v1` (Website).
+  - Gambar `/storage/` 404: Jalankan `php artisan storage:link`.
+  - SEO Engine refused: Pastikan `uvicorn main:app --port 8000` berjalan.

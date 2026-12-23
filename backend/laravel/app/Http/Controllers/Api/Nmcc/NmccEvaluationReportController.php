@@ -35,9 +35,7 @@ class NmccEvaluationReportController extends Controller
     {
     }
 
-    // ==========================================
     // MASTER: VENDORS & CAMPAIGNS
-    // ==========================================
 
     public function vendorsIndex(Request $request): JsonResponse
     {
@@ -313,9 +311,7 @@ class NmccEvaluationReportController extends Controller
         ]);
     }
 
-    // ==========================================
     // KPI TARGETS & EVALUATIONS
-    // ==========================================
 
     public function kpiIndex(Request $request): JsonResponse
     {
@@ -439,9 +435,7 @@ class NmccEvaluationReportController extends Controller
         ], 201);
     }
 
-    // ==========================================
     // FASE P1: 2x2 GROWTH MATRIX & PROGRAM IMPACT SCORECARD (BRD v1.3 Bagian 4.11)
-    // ==========================================
 
     public function getBranchGrowthMatrix(Request $request): JsonResponse
     {
@@ -659,10 +653,8 @@ class NmccEvaluationReportController extends Controller
         ]);
     }
 
-    // ==========================================
     // OUTPUT REPORTS (BRD v1.3 Bagian 5.5: 9 P0 + 7 P1)
     // Protected by UU No. 27/2022 PDP Compliance
-    // ==========================================
 
     public function getReport(Request $request, string $reportType): JsonResponse
     {

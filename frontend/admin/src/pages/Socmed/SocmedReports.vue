@@ -262,9 +262,7 @@ onMounted(() => {
       </button>
     </div>
 
-    <!-- ======================================================== -->
     <!-- VIEW 1: EXECUTIVE BRIEFING REPORT (OPTIMIZED FOR PDF & MANAGEMENT) -->
-    <!-- ======================================================== -->
     <div
       v-if="activeTab === 'executive'"
       id="executive-report-paper"
@@ -493,9 +491,7 @@ onMounted(() => {
       </div>
     </div>
 
-    <!-- ======================================================== -->
     <!-- VIEW 2: TABULAR DATA DETAIL (SPREADSHEET VIEW) -->
-    <!-- ======================================================== -->
     <div v-else class="space-y-6">
       <!-- Published Posts Insight Table -->
       <div class="bg-white dark:bg-slate-900 p-6 rounded-lg border border-slate-200/80 dark:border-slate-800 shadow-2xs space-y-3">

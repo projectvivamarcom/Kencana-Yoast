@@ -1721,9 +1721,7 @@ const copyToClipboard = async (msg: ChatMessage) => {
         @click="handleChatClick"
         class="flex-1 overflow-y-auto bg-slate-50/40 custom-scrollbar p-4 space-y-4"
       >
-        <!-- ============================================ -->
         <!-- 1. VIEW MODE: WELCOME SCREEN (Mockup 2)      -->
-        <!-- ============================================ -->
         <div v-if="viewMode === 'welcome'" class="space-y-4 animate-fade-in">
           <!-- HERO CARD -->
           <div class="relative overflow-hidden rounded-2xl bg-gradient-to-br from-rose-50/90 via-red-50/40 to-white border border-rose-100/70 p-4 shadow-sm">
@@ -1787,9 +1785,7 @@ const copyToClipboard = async (msg: ChatMessage) => {
           </div>
         </div>
 
-        <!-- ============================================ -->
         <!-- 2. VIEW MODE: CONVERSATION SCREEN (Mockup 3) -->
-        <!-- ============================================ -->
         <div v-else class="space-y-4">
           <!-- Render Setiap Pesan -->
           <div

@@ -1662,9 +1662,7 @@ onUnmounted(() => {
       </div>
     </div>
 
-    <!-- ============================================================== -->
     <!-- DETAIL ESTIMATION MODAL -->
-    <!-- ============================================================== -->
     <div 
       v-if="isDetailModalOpen && selectedEstimation" 
       class="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto"
@@ -1964,9 +1962,7 @@ onUnmounted(() => {
       </div>
     </div>
 
-    <!-- ============================================================== -->
     <!-- POP-UP MODAL INPUT ORDER (NOMOR SP & ANGKA) -->
-    <!-- ============================================================== -->
     <div 
       v-if="isOrderModalOpen && orderModalItem" 
       class="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto"

@@ -146,9 +146,7 @@ const formatCurrency = (val?: number | null) => {
   return new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', maximumFractionDigits: 0 }).format(val)
 }
 
-// ==============================================
 // Estimation Completion & Halo KENCANA WhatsApp Helpers
-// ==============================================
 const completingItemId = ref<number | null>(null)
 const isCompleting = ref(false)
 const completeError = ref<string | null>(null)
@@ -331,9 +329,7 @@ const continueWhatsAppChat = (item: EstimationRecord) => {
               <p class="text-xs">{{ locale === 'en' ? 'Loading your account data...' : 'Memuat data akun Anda...' }}</p>
             </div>
 
-            <!-- ============================================== -->
             <!-- 1. ESTIMATIONS LIST -->
-            <!-- ============================================== -->
             <div v-else-if="activeTab === 'estimations'" class="space-y-3">
               <div v-if="estimations.length === 0" class="text-center py-16 bg-slate-50 rounded-2xl border border-dashed border-slate-200 p-6 space-y-3">
                 <Calculator class="w-10 h-10 text-slate-300 mx-auto" />
@@ -474,9 +470,7 @@ const continueWhatsAppChat = (item: EstimationRecord) => {
               </div>
             </div>
 
-            <!-- ============================================== -->
             <!-- 2. CAREER APPLICATIONS LIST -->
-            <!-- ============================================== -->
             <div v-else-if="activeTab === 'applications'" class="space-y-3">
               <!-- Quick links to dedicated career pages -->
               <div class="grid grid-cols-2 gap-2 mb-1">
@@ -558,9 +552,7 @@ const continueWhatsAppChat = (item: EstimationRecord) => {
               </div>
             </div>
 
-            <!-- ============================================== -->
             <!-- 3. PROFILE FORM -->
-            <!-- ============================================== -->
             <div v-else-if="activeTab === 'profile'" class="space-y-4">
               <form @submit.prevent="handleProfileSubmit" class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm space-y-4">
                 <h4 class="text-sm font-bold text-slate-900 border-b border-slate-100 pb-2">{{ t('member.profile_title') }}</h4>

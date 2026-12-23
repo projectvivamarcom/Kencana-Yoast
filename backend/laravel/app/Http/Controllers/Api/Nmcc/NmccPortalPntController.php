@@ -23,9 +23,7 @@ class NmccPortalPntController extends Controller
     use NmccAccessControl;
     use NmccPdpProtection;
 
-    // ==========================================
     // PORTAL / PR ONLINE (Paid Media - BRD v1.2)
-    // ==========================================
 
     public function portalIndex(Request $request): JsonResponse
     {
@@ -280,9 +278,7 @@ class NmccPortalPntController extends Controller
         ]);
     }
 
-    // ==========================================
     // PNT (PAPAN NAMA TOKO) - BRD v1.2
-    // ==========================================
 
     public function pntIndex(Request $request): JsonResponse
     {
@@ -691,9 +687,7 @@ class NmccPortalPntController extends Controller
         ]);
     }
 
-    // ==========================================
     // STORE COMPLAINTS (Pencatatan Komplain Toko)
-    // ==========================================
 
     public function pntComplaintsIndex(Request $request): JsonResponse
     {

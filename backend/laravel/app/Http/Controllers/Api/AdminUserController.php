@@ -535,9 +535,7 @@ class AdminUserController extends Controller
         ]);
     }
 
-    // ==========================================
     // PIC (Person In Charge) Management
-    // ==========================================
 
     /**
      * List all users with role event_pic, with search & branch_id filter.
