@@ -514,7 +514,7 @@ class ContentRequestController extends Controller
         if ($recipientIds->isNotEmpty()) {
             $statusLabels = [
                 'proses' => 'Sedang Diproses',
-                'selesai' => 'Selesai Diproduksi',
+                'selesai' => 'Ready to Review',
                 'revisi' => 'Perlu Revisi',
                 'ready_to_post' => 'Ready to Post',
                 'sudah_diposting' => 'Sudah Diposting',

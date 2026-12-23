@@ -747,7 +747,7 @@ function getStatusBadge(status: string) {
   switch (status) {
     case 'request_baru': return { text: 'Request Baru', color: 'bg-blue-50 text-blue-700 border-blue-200' }
     case 'proses': return { text: 'Proses', color: 'bg-amber-50 text-amber-700 border-amber-200' }
-    case 'selesai': return { text: 'Selesai', color: 'bg-teal-50 text-teal-700 border-teal-200' }
+    case 'selesai': return { text: 'Ready to Review', color: 'bg-teal-50 text-teal-700 border-teal-200' }
     case 'revisi': return { text: 'Revisi', color: 'bg-rose-50 text-rose-700 border-rose-200' }
     case 'ready_to_post': return { text: 'Ready to Post', color: 'bg-emerald-50 text-emerald-700 border-emerald-200' }
     case 'sudah_diposting': return { text: 'Sudah Diposting', color: 'bg-purple-50 text-purple-700 border-purple-200' }
@@ -985,7 +985,7 @@ onUnmounted(() => {
           <option value="all">Semua Status</option>
           <option value="request_baru">Request Baru</option>
           <option value="proses">Proses Produksi</option>
-          <option value="selesai">Selesai</option>
+          <option value="selesai">Ready to Review</option>
           <option value="revisi">Perlu Revisi</option>
           <option value="ready_to_post">Ready to Post</option>
           <option value="sudah_diposting">Sudah Diposting</option>
@@ -1373,7 +1373,7 @@ onUnmounted(() => {
               >
                 <option value="request_baru">Request Baru</option>
                 <option value="proses">Proses Produksi</option>
-                <option value="selesai">Selesai</option>
+                <option value="selesai">Ready to Review</option>
                 <option value="revisi">Perlu Revisi</option>
                 <option value="ready_to_post">Ready to Post</option>
                 <option value="sudah_diposting">Sudah Diposting</option>

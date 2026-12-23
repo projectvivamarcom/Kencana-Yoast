@@ -234,7 +234,7 @@ function getStatusText(status: string) {
   switch (status) {
     case 'request_baru': return 'Request Baru'
     case 'proses': return 'Proses'
-    case 'selesai': return 'Selesai'
+    case 'selesai': return 'Ready to Review'
     case 'revisi': return 'Revisi'
     case 'ready_to_post': return 'Ready to Post'
     case 'sudah_diposting': return 'Sudah Diposting'

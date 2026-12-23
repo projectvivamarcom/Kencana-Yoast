@@ -67,7 +67,7 @@ const newPicForm = reactive({
 const statusOptions = [
   { value: 'request_baru', label: 'Request Baru' },
   { value: 'proses', label: 'Proses Produksi' },
-  { value: 'selesai', label: 'Selesai' },
+  { value: 'selesai', label: 'Ready to Review' },
   { value: 'revisi', label: 'Perlu Revisi...' },
   { value: 'ready_to_post', label: 'Ready to Post' },
   { value: 'sudah_diposting', label: 'Sudah Diposting' },
@@ -642,7 +642,7 @@ function getStatusBadge(status: string) {
   switch (status) {
     case 'request_baru': return { text: 'Request Baru', color: 'bg-blue-50 dark:bg-blue-950/40 text-blue-700 dark:text-blue-300 border-blue-200 dark:border-blue-800' }
     case 'proses': return { text: 'Proses Produksi', color: 'bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-300 border-amber-200 dark:border-amber-800' }
-    case 'selesai': return { text: 'Selesai', color: 'bg-teal-50 dark:bg-teal-950/40 text-teal-700 dark:text-teal-300 border-teal-200 dark:border-teal-800' }
+    case 'selesai': return { text: 'Ready to Review', color: 'bg-teal-50 dark:bg-teal-950/40 text-teal-700 dark:text-teal-300 border-teal-200 dark:border-teal-800' }
     case 'revisi': return { text: 'Perlu Revisi', color: 'bg-rose-50 dark:bg-rose-950/40 text-rose-700 dark:text-rose-300 border-rose-200 dark:border-rose-800' }
     case 'ready_to_post': return { text: 'Ready to Post', color: 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800' }
     case 'sudah_diposting': return { text: 'Sudah Diposting', color: 'bg-purple-50 dark:bg-purple-950/40 text-purple-700 dark:text-purple-300 border-purple-200 dark:border-purple-800' }
@@ -947,7 +947,7 @@ onMounted(() => {
           <option value="all">Semua Status</option>
           <option value="request_baru">Request Baru</option>
           <option value="proses">Sedang Diproses</option>
-          <option value="selesai">Selesai Produksi</option>
+          <option value="selesai">Ready to Review</option>
           <option value="revisi">Perlu Revisi</option>
           <option value="ready_to_post">Ready to Post</option>
           <option value="sudah_diposting">Sudah Diposting</option>

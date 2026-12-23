@@ -1,8 +1,8 @@
 <script setup lang="ts">
-import { ref, reactive, onMounted, watch } from 'vue'
+import { ref, reactive, computed, onMounted, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import {
-  Search, Eye, ExternalLink, Play, CheckCircle2, AlertCircle, X, MessageSquarePlus, Link2, Pencil, Trash2
+  Search, Eye, ExternalLink, Play, CheckCircle2, AlertCircle, X, MessageSquarePlus, Link2, Pencil, Trash2, ChevronDown, ChevronRight
 } from 'lucide-vue-next'
 import CorpPageHeader from '../../components/corporate/CorpPageHeader.vue'
 import CorpPagination from '../../components/corporate/CorpPagination.vue'
@@ -34,6 +34,50 @@ interface QueueRow {
 const route = useRoute()
 const authStore = useAuthStore()
 const rows = ref<QueueRow[]>([])
+const expandedGroups = ref<Record<string, boolean>>({})
+
+interface QueueGroup {
+  key: string
+  isGroup: boolean
+  eventName?: string
+  items: QueueRow[]
+}
+
+function extractEventName(row: QueueRow): string | null {
+  if (row.source !== 'content_request') return null
+  if (row.source_label !== 'Event' && row.division !== 'Event' && !row.description?.startsWith('[Event]')) return null
+  const match = row.description?.match(/^(?:\[Event\]\s*)?(.+?)\s*-\s*(.+)$/)
+  if (match) return match[1].trim()
+  return row.description?.replace(/^\[Event\]\s*/, '').trim() || 'Event'
+}
+
+const groupedRows = computed<QueueGroup[]>(() => {
+  const result: QueueGroup[] = []
+  const eventGroups = new Map<string, QueueGroup>()
+
+  for (const r of rows.value) {
+    const eventName = extractEventName(r)
+    if (eventName) {
+      const groupKey = `event:${eventName}`
+      let group = eventGroups.get(groupKey)
+      if (!group) {
+        group = { key: groupKey, isGroup: false, eventName, items: [] }
+        eventGroups.set(groupKey, group)
+        result.push(group)
+      }
+      group.items.push(r)
+      group.isGroup = group.items.length > 1
+    } else {
+      result.push({ key: r.key, isGroup: false, items: [r] })
+    }
+  }
+
+  return result
+})
+
+function toggleGroup(key: string) {
+  expandedGroups.value[key] = !expandedGroups.value[key]
+}
 const summary = ref<Record<string, number>>({})
 const loading = ref(false)
 const pagination = reactive({ current_page: 1, last_page: 1, total: 0, per_page: 15 })
@@ -449,54 +493,110 @@ onMounted(() => {
             <tr v-else-if="rows.length === 0">
               <td colspan="10" class="px-4 py-8 text-center text-slate-400">Tidak ada pekerjaan pada filter ini.</td>
             </tr>
-            <tr v-else v-for="r in rows" :key="r.key" class="hover:bg-slate-50/70 dark:hover:bg-slate-800/40">
-              <td class="px-4 py-3 font-mono font-semibold">{{ r.code }}</td>
-              <td class="px-4 py-3">
-                <span :class="['px-2 py-0.5 rounded-md text-[11px] font-semibold', r.source === 'hr_request' ? 'bg-purple-100 text-purple-800 dark:bg-purple-950/50 dark:text-purple-300' : 'bg-blue-100 text-blue-800 dark:bg-blue-950/50 dark:text-blue-300']">
-                  {{ r.source_label }}
-                </span>
-              </td>
-              <td class="px-4 py-3 text-slate-600 dark:text-slate-300">{{ r.division }}</td>
-              <td class="px-4 py-3">{{ r.requester || '-' }}</td>
-              <td class="px-4 py-3 text-slate-500">{{ new Date(r.created_at).toLocaleDateString('id-ID') }}</td>
-              <td class="px-4 py-3 max-w-xs truncate" :title="r.description">{{ r.description }}</td>
-              <td class="px-4 py-3">
-                <select
-                  :value="r.assigned_to ?? (productionTeam.find((p) => p.name === r.assignee)?.id || '')"
-                  @change="assignPic(r, ($event.target as HTMLSelectElement).value)"
-                  class="px-2 py-1 text-xs rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200"
+            <template v-else v-for="group in groupedRows" :key="group.key">
+              <!-- Parent Group Row (Event dengan > 1 request) -->
+              <tr
+                v-if="group.isGroup"
+                @click="toggleGroup(group.key)"
+                class="cursor-pointer bg-slate-50/60 dark:bg-slate-800/30 hover:bg-slate-100/80 dark:hover:bg-slate-800/60 font-medium"
+              >
+                <td class="px-4 py-3 font-mono font-semibold">
+                  <div class="inline-flex items-center gap-1.5">
+                    <ChevronDown v-if="expandedGroups[group.key]" class="w-4 h-4 text-slate-500 shrink-0" />
+                    <ChevronRight v-else class="w-4 h-4 text-slate-500 shrink-0" />
+                    <span>{{ group.items.length }} Request</span>
+                  </div>
+                </td>
+                <td class="px-4 py-3">
+                  <span class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-blue-100 text-blue-800 dark:bg-blue-950/50 dark:text-blue-300">
+                    Event
+                  </span>
+                </td>
+                <td class="px-4 py-3 text-slate-600 dark:text-slate-300">{{ group.items[0]?.division }}</td>
+                <td class="px-4 py-3">{{ group.items[0]?.requester || '-' }}</td>
+                <td class="px-4 py-3 text-slate-500">{{ new Date(group.items[0]?.created_at).toLocaleDateString('id-ID') }}</td>
+                <td class="px-4 py-3 max-w-xs truncate font-semibold text-slate-800 dark:text-slate-100" :title="group.eventName">
+                  [Event] {{ group.eventName }}
+                </td>
+                <td class="px-4 py-3 text-slate-400">-</td>
+                <td class="px-4 py-3">
+                  <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-slate-200/80 text-slate-700 dark:bg-slate-700 dark:text-slate-200">
+                    {{ group.items.filter((i) => i.status === 'completed').length }}/{{ group.items.length }} Selesai
+                  </span>
+                </td>
+                <td class="px-4 py-3 text-slate-400">-</td>
+                <td class="px-4 py-3 text-right">
+                  <button
+                    type="button"
+                    @click.stop="toggleGroup(group.key)"
+                    class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md border border-slate-200 dark:border-slate-700 hover:bg-white dark:hover:bg-slate-800 font-semibold text-slate-700 dark:text-slate-200"
+                  >
+                    {{ expandedGroups[group.key] ? 'Tutup' : 'Lihat Detail' }}
+                  </button>
+                </td>
+              </tr>
+
+              <!-- Child Rows (jika group dibuka) atau Single Row -->
+              <template v-if="!group.isGroup || expandedGroups[group.key]">
+                <tr
+                  v-for="r in group.items"
+                  :key="r.key"
+                  :class="[
+                    'hover:bg-slate-50/70 dark:hover:bg-slate-800/40',
+                    group.isGroup ? 'bg-slate-50/30 dark:bg-slate-900/40' : ''
+                  ]"
                 >
-                  <option value="">-- Pilih PIC --</option>
-                  <option v-for="pic in productionTeam" :key="pic.id" :value="pic.id">
-                    {{ pic.name }}
-                  </option>
-                </select>
-              </td>
-              <td class="px-4 py-3">
-                <span :class="['px-2 py-0.5 rounded-full text-[11px] font-semibold', statusBadge(r.status)]">
-                  {{ STATUS_LABELS[r.status] || r.status }}
-                </span>
-              </td>
-              <td class="px-4 py-3">
-                <a v-if="r.result_link" :href="r.result_link" target="_blank" rel="noopener" class="inline-flex items-center gap-1 text-[#C8102E] font-semibold hover:underline">
-                  Hasil <ExternalLink class="w-3 h-3" />
-                </a>
-                <span v-else class="text-slate-400">-</span>
-              </td>
-              <td class="px-4 py-3 text-right">
-                <div class="inline-flex items-center gap-1">
-                  <button @click="openDetail(r)" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 font-semibold">
-                    <Eye class="w-3.5 h-3.5" /> Kelola
-                  </button>
-                  <button @click="openEdit(r)" title="Edit" class="p-1.5 rounded-md border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300">
-                    <Pencil class="w-3.5 h-3.5" />
-                  </button>
-                  <button @click="deleteRow(r)" title="Hapus" class="p-1.5 rounded-md border border-slate-200 dark:border-slate-700 hover:bg-rose-50 dark:hover:bg-rose-950/30 text-rose-600">
-                    <Trash2 class="w-3.5 h-3.5" />
-                  </button>
-                </div>
-              </td>
-            </tr>
+                  <td :class="['px-4 py-3 font-mono font-semibold', group.isGroup ? 'pl-9' : '']">
+                    <span v-if="group.isGroup" class="text-slate-400 mr-1.5">↳</span>{{ r.code }}
+                  </td>
+                  <td class="px-4 py-3">
+                    <span :class="['px-2 py-0.5 rounded-md text-[11px] font-semibold', r.source === 'hr_request' ? 'bg-purple-100 text-purple-800 dark:bg-purple-950/50 dark:text-purple-300' : 'bg-blue-100 text-blue-800 dark:bg-blue-950/50 dark:text-blue-300']">
+                      {{ r.source_label }}
+                    </span>
+                  </td>
+                  <td class="px-4 py-3 text-slate-600 dark:text-slate-300">{{ r.division }}</td>
+                  <td class="px-4 py-3">{{ r.requester || '-' }}</td>
+                  <td class="px-4 py-3 text-slate-500">{{ new Date(r.created_at).toLocaleDateString('id-ID') }}</td>
+                  <td class="px-4 py-3 max-w-xs truncate" :title="r.description">{{ r.description }}</td>
+                  <td class="px-4 py-3">
+                    <select
+                      :value="r.assigned_to ?? (productionTeam.find((p) => p.name === r.assignee)?.id || '')"
+                      @change="assignPic(r, ($event.target as HTMLSelectElement).value)"
+                      class="px-2 py-1 text-xs rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200"
+                    >
+                      <option value="">-- Pilih PIC --</option>
+                      <option v-for="pic in productionTeam" :key="pic.id" :value="pic.id">
+                        {{ pic.name }}
+                      </option>
+                    </select>
+                  </td>
+                  <td class="px-4 py-3">
+                    <span :class="['px-2 py-0.5 rounded-full text-[11px] font-semibold', statusBadge(r.status)]">
+                      {{ STATUS_LABELS[r.status] || r.status }}
+                    </span>
+                  </td>
+                  <td class="px-4 py-3">
+                    <a v-if="r.result_link" :href="r.result_link" target="_blank" rel="noopener" class="inline-flex items-center gap-1 text-[#C8102E] font-semibold hover:underline">
+                      Hasil <ExternalLink class="w-3 h-3" />
+                    </a>
+                    <span v-else class="text-slate-400">-</span>
+                  </td>
+                  <td class="px-4 py-3 text-right">
+                    <div class="inline-flex items-center gap-1">
+                      <button @click="openDetail(r)" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 font-semibold">
+                        <Eye class="w-3.5 h-3.5" /> Kelola
+                      </button>
+                      <button @click="openEdit(r)" title="Edit" class="p-1.5 rounded-md border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300">
+                        <Pencil class="w-3.5 h-3.5" />
+                      </button>
+                      <button @click="deleteRow(r)" title="Hapus" class="p-1.5 rounded-md border border-slate-200 dark:border-slate-700 hover:bg-rose-50 dark:hover:bg-rose-950/30 text-rose-600">
+                        <Trash2 class="w-3.5 h-3.5" />
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+              </template>
+            </template>
           </tbody>
         </table>
       </div>
