@@ -458,13 +458,13 @@ class CrmRegionController extends Controller
         }
 
         $userId = $validated['userId'] ?? $request->user()?->id;
-        $userName = DB::table('users')->where('id', $userId)->value('name') ?? $request->user()?->name ?? 'PIC';
+        if (!$userId) {
+            return response()->json(['error' => 'User tidak ditemukan'], 401);
+        }
+
         DB::table('crm_region_pics')->updateOrInsert(
             ['region_id' => (int) $regionId, 'user_id' => (int) $userId],
             [
-                'user_name' => $userName,
-                'assigned_by' => $request->user()?->id,
-                'assigned_at' => now(),
                 'created_at' => now(),
                 'updated_at' => now(),
             ]
