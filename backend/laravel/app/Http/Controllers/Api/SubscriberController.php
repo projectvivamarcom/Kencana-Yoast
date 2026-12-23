@@ -71,18 +71,7 @@ class SubscriberController extends Controller
 
                 $subscriber->update($updateData);
 
-                dispatch(function () use ($subscriber) {
-                    try {
-                        $welcomeCampaign = SubscriberCampaign::where('status', 'welcome_template')->latest()->first();
-                        if ($welcomeCampaign) {
-                            Mail::to($subscriber->email)->send(new SubscriberBroadcastMail($welcomeCampaign, $subscriber));
-                        } else {
-                            Mail::to($subscriber->email)->send(new SubscriberWelcomeMail($subscriber));
-                        }
-                    } catch (\Throwable $e) {
-                        // Jangan gagalkan proses subscribe jika SMTP bermasalah
-                    }
-                })->afterResponse();
+                $this->dispatchWelcomeEmail($subscriber);
 
                 return response()->json([
                     'status' => 'success',
@@ -104,19 +93,33 @@ class SubscriberController extends Controller
             'user_agent' => $request->userAgent(),
         ]);
 
-        dispatch(function () use ($subscriber) {
-            try {
-                Mail::to($subscriber->email)->send(new SubscriberWelcomeMail($subscriber));
-            } catch (\Throwable $e) {
-                // Jangan gagalkan proses subscribe jika SMTP bermasalah
-            }
-        })->afterResponse();
+        $this->dispatchWelcomeEmail($subscriber);
 
         return response()->json([
             'status' => 'success',
             'message' => 'Terima kasih! Email Anda berhasil didaftarkan untuk menerima newsletter penawaran terbaik Kencana.',
             'data' => $subscriber
         ], 201);
+    }
+
+    /**
+     * Dispatch welcome email using the configured welcome_template campaign if available,
+     * falling back to the default SubscriberWelcomeMail.
+     */
+    protected function dispatchWelcomeEmail(Subscriber $subscriber): void
+    {
+        dispatch(function () use ($subscriber) {
+            try {
+                $welcomeCampaign = SubscriberCampaign::where('status', 'welcome_template')->latest()->first();
+                if ($welcomeCampaign) {
+                    Mail::to($subscriber->email)->send(new SubscriberBroadcastMail($welcomeCampaign, $subscriber->email));
+                } else {
+                    Mail::to($subscriber->email)->send(new SubscriberWelcomeMail($subscriber));
+                }
+            } catch (\Throwable $e) {
+                // Jangan gagalkan proses subscribe jika SMTP bermasalah
+            }
+        })->afterResponse();
     }
 
     /**
