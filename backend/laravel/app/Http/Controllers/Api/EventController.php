@@ -347,7 +347,10 @@ class EventController extends Controller
             $typePrefix = $eventType === 'gathering_internal' ? 'GATH' : 'JOIN';
             $datePart = date('ymd', strtotime($startDate));
             $count = Event::where('branch_id', $validated['branch_id'])->count() + 1;
-            $code = sprintf('%s-%s-%s-%02d', $branchCode, $typePrefix, $datePart, $count);
+            do {
+                $code = sprintf('%s-%s-%s-%02d', $branchCode, $typePrefix, $datePart, $count);
+                $count++;
+            } while (Event::where('code', $code)->exists());
         }
 
         $goal = strtolower($validated['goal']);
