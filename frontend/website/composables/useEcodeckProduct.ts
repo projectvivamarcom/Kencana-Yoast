@@ -79,7 +79,7 @@ export const useEcodeckProduct = () => {
       description: isEn.value
         ? 'Ecodeck valley geometry is engineered to reduce wasted wet concrete volume without compromising structural load capacity. Laying directly on beams eliminates dense timber propping.'
         : 'Bentuk lembah gelombang Ecodeck dirancang khusus untuk mengurangi volume semen cor yang terbuang tanpa mengurangi kekuatan kapasitas beban lantai. Pemasangan langsung di atas balok meniadakan kebutuhan tiang bekisting kayu yang banyak.',
-      image: '/assets/struktural/showcase-ecodeck-plat-zinium.webp',
+      image: '/assets/struktural/showcase-ecodeck-plat-zinium.png',
       imageAlt: isEn.value ? 'Ecodeck 1000 Kencana Profile Sheet' : 'Profil Lembar Ecodeck 1000 Kencana',
       fit: 'cover'
     },

@@ -26,6 +26,7 @@ interface QueueRow {
   created_at: string
   deadline_at: string | null
   description: string
+  brief?: string | null
   status: 'pending' | 'in_progress' | 'revision' | 'completed' | 'rejected'
   raw_status: string
   result_link: string | null
@@ -77,6 +78,18 @@ const groupedRows = computed<QueueGroup[]>(() => {
 
 function toggleGroup(key: string) {
   expandedGroups.value[key] = !expandedGroups.value[key]
+}
+
+function parseBriefNeeds(brief?: string | null): string[] {
+  if (!brief) return []
+  const idx = brief.indexOf('Daftar Kebutuhan:')
+  if (idx === -1) return []
+  const after = brief.slice(idx + 'Daftar Kebutuhan:'.length).trim()
+  if (!after) return []
+  return after
+    .split(/\r?\n/)
+    .map((line) => line.replace(/^[-•*\d.)\s]+/, '').trim())
+    .filter(Boolean)
 }
 const summary = ref<Record<string, number>>({})
 const loading = ref(false)
@@ -538,16 +551,28 @@ onMounted(() => {
 
               <!-- Child Rows (jika group dibuka) atau Single Row -->
               <template v-if="!group.isGroup || expandedGroups[group.key]">
+                <template v-for="r in group.items" :key="r.key">
                 <tr
-                  v-for="r in group.items"
-                  :key="r.key"
                   :class="[
                     'hover:bg-slate-50/70 dark:hover:bg-slate-800/40',
                     group.isGroup ? 'bg-slate-50/30 dark:bg-slate-900/40' : ''
                   ]"
                 >
                   <td :class="['px-4 py-3 font-mono font-semibold', group.isGroup ? 'pl-9' : '']">
-                    <span v-if="group.isGroup" class="text-slate-400 mr-1.5">↳</span>{{ r.code }}
+                    <div class="inline-flex items-center gap-1.5">
+                      <button
+                        v-if="!group.isGroup && parseBriefNeeds(r.brief).length > 1"
+                        type="button"
+                        @click.stop="toggleGroup(r.key)"
+                        class="p-0.5 rounded hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-500"
+                        title="Lihat daftar kebutuhan"
+                      >
+                        <ChevronDown v-if="expandedGroups[r.key]" class="w-4 h-4" />
+                        <ChevronRight v-else class="w-4 h-4" />
+                      </button>
+                      <span v-if="group.isGroup" class="text-slate-400 mr-1">↳</span>
+                      <span>{{ r.code }}</span>
+                    </div>
                   </td>
                   <td class="px-4 py-3">
                     <span :class="['px-2 py-0.5 rounded-md text-[11px] font-semibold', r.source === 'hr_request' ? 'bg-purple-100 text-purple-800 dark:bg-purple-950/50 dark:text-purple-300' : 'bg-blue-100 text-blue-800 dark:bg-blue-950/50 dark:text-blue-300']">
@@ -595,6 +620,26 @@ onMounted(() => {
                     </div>
                   </td>
                 </tr>
+                <tr v-if="!group.isGroup && parseBriefNeeds(r.brief).length > 1 && expandedGroups[r.key]" class="bg-slate-50/70 dark:bg-slate-800/30">
+                  <td colspan="10" class="px-8 py-3">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-2">
+                      <div
+                        v-for="(need, idx) in parseBriefNeeds(r.brief)"
+                        :key="idx"
+                        class="flex items-center justify-between gap-3 px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs"
+                      >
+                        <div class="flex items-center gap-2 min-w-0">
+                          <span class="w-2 h-2 rounded-full bg-slate-400 shrink-0"></span>
+                          <span class="truncate text-slate-700 dark:text-slate-200 font-medium" :title="need">{{ need }}</span>
+                        </div>
+                        <span :class="['px-2 py-0.5 rounded-full text-[10px] font-semibold shrink-0', statusBadge(r.status)]">
+                          {{ STATUS_LABELS[r.status] || r.status }}
+                        </span>
+                      </div>
+                    </div>
+                  </td>
+                </tr>
+                </template>
               </template>
             </template>
           </tbody>

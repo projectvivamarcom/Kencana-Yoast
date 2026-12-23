@@ -120,6 +120,7 @@ class ProductionQueueController extends Controller
                         'created_at' => $r->created_at?->toIso8601String(),
                         'deadline_at' => $r->deadline_at?->format('Y-m-d'),
                         'description' => $r->title,
+                        'brief' => $r->brief,
                         'status' => $mappedStatus,
                         'raw_status' => $r->status,
                         'result_link' => $r->result_link,
