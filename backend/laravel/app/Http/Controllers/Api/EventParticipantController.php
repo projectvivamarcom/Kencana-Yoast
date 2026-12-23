@@ -362,7 +362,7 @@ class EventParticipantController extends Controller
                 'event_id' => $crmEventId,
                 'status' => 'Follow Up',
                 'entry_date' => now()->toDateString(),
-                'next_follow_up_at' => now()->toDateString(),
+                'next_follow_up_at' => null,
                 'order_count' => 0,
                 'is_finished' => false,
                 'is_invalid' => false,

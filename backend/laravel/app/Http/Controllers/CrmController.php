@@ -76,6 +76,15 @@ class CrmController extends Controller
             });
         }
 
+        $dateFrom = trim((string) $request->query('date_from', ''));
+        $dateTo = trim((string) $request->query('date_to', ''));
+        if ($dateFrom !== '') {
+            $query->whereRaw('COALESCE(l.entry_date, DATE(l.created_at)) >= ?', [$dateFrom]);
+        }
+        if ($dateTo !== '') {
+            $query->whereRaw('COALESCE(l.entry_date, DATE(l.created_at)) <= ?', [$dateTo]);
+        }
+
         $total = (clone $query)->count();
         $leads = $query->orderBy('l.created_at', 'desc')
             ->offset(($page - 1) * $pageSize)

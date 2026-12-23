@@ -246,6 +246,18 @@
               <option value="all">Semua PIC</option>
               <option v-for="pic in queuePics" :key="pic" :value="pic">{{ pic }}</option>
             </select>
+            <input
+              v-model="queueDateFrom"
+              type="date"
+              title="Dari tanggal"
+              class="px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-slate-700"
+            />
+            <input
+              v-model="queueDateTo"
+              type="date"
+              title="Sampai tanggal"
+              class="px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-slate-700"
+            />
           </div>
         </div>
 
@@ -334,6 +346,14 @@
                       class="p-1.5 rounded-md bg-slate-100 text-slate-700 hover:bg-slate-200"
                     >
                       <Eye class="w-4 h-4" />
+                    </button>
+                    <button
+                      @click="openEditLeadModal(l)"
+                      title="Edit Lead"
+                      aria-label="Edit Lead"
+                      class="p-1.5 rounded-md bg-amber-50 text-amber-700 hover:bg-amber-100"
+                    >
+                      <Pencil class="w-4 h-4" />
                     </button>
                     <button
                       @click="deleteLeadItem(l)"
@@ -625,6 +645,18 @@
               <option value="ALL">Semua Status</option>
               <option v-for="opt in STATUS_OPTIONS" :key="opt" :value="opt">{{ opt }}</option>
             </select>
+            <input
+              v-model="leadDateFrom"
+              type="date"
+              title="Dari tanggal"
+              class="px-2.5 py-1.5 text-xs border border-slate-300 rounded-lg bg-white text-slate-700"
+            />
+            <input
+              v-model="leadDateTo"
+              type="date"
+              title="Sampai tanggal"
+              class="px-2.5 py-1.5 text-xs border border-slate-300 rounded-lg bg-white text-slate-700"
+            />
           </div>
         </div>
 
@@ -714,6 +746,14 @@
                       class="p-1.5 rounded-md bg-slate-100 text-slate-700 hover:bg-slate-200"
                     >
                       <Eye class="w-4 h-4" />
+                    </button>
+                    <button
+                      @click="openEditLeadModal(l)"
+                      title="Edit Lead"
+                      aria-label="Edit Lead"
+                      class="p-1.5 rounded-md bg-amber-50 text-amber-700 hover:bg-amber-100"
+                    >
+                      <Pencil class="w-4 h-4" />
                     </button>
                     <button
                       @click="deleteLeadItem(l)"
@@ -2446,6 +2486,7 @@ import {
   Loader2,
   MapPin,
   Megaphone,
+  Pencil,
   Phone,
   PhoneCall,
   RefreshCw,
@@ -2534,6 +2575,8 @@ const exportUrl = computed(() => {
   if (leadSourceFilter.value !== 'ALL') params.set('source', leadSourceFilter.value)
   if (leadPicFilter.value !== 'ALL') params.set('pic', leadPicFilter.value)
   if (leadStatusFilter.value !== 'ALL') params.set('status', leadStatusFilter.value)
+  if (leadDateFrom.value) params.set('date_from', leadDateFrom.value)
+  if (leadDateTo.value) params.set('date_to', leadDateTo.value)
   if (leadSearch.value.trim()) params.set('search', leadSearch.value.trim())
   const qs = params.toString()
   return qs ? `${base}?${qs}` : base
@@ -2577,6 +2620,8 @@ watch(
   }
 )
 const leadStatusFilter = ref('ALL')
+const leadDateFrom = ref('')
+const leadDateTo = ref('')
 const updatingLeadId = ref<number | null>(null)
 // Disamakan dengan dropdown Status di sheet "DATABASE CALL & ORDER"
 const STATUS_OPTIONS = ['Follow Up', 'Tanya Harga', 'Order', 'Invalid']
@@ -3167,7 +3212,7 @@ const leadQuickView = ref<'ALL' | 'UNCLAIMED' | 'READY' | 'INCOMPLETE'>('ALL')
 const leadPage = ref(1)
 const LEAD_PAGE_SIZE = 25
 
-watch([leadQuickView, leadSearch, leadLocationFilter, leadSourceFilter, leadPicFilter, leadStatusFilter], () => {
+watch([leadQuickView, leadSearch, leadLocationFilter, leadSourceFilter, leadPicFilter, leadStatusFilter, leadDateFrom, leadDateTo], () => {
   leadPage.value = 1
 })
 
@@ -3398,6 +3443,8 @@ const queuePageSize = ref(25)
 const queueBucketFilter = ref<'all' | 'terlambat' | 'hariIni' | 'terjadwal'>('all')
 const queueSourceFilter = ref('all')
 const queueStatusFilter = ref('all')
+const queueDateFrom = ref('')
+const queueDateTo = ref('')
 const queuePicFilter = ref('all')
 
 const getLeadPicName = (l: any): string => {
@@ -3473,6 +3520,11 @@ const filteredQueueItems = computed(() => {
         return false
       }
     }
+    if (queueDateFrom.value || queueDateTo.value) {
+      const itemDate = String(l.next_follow_up_at || l.nextFollowUpAt || l.entry_date || l.created_at || '').slice(0, 10)
+      if (queueDateFrom.value && (!itemDate || itemDate < queueDateFrom.value)) return false
+      if (queueDateTo.value && (!itemDate || itemDate > queueDateTo.value)) return false
+    }
     if (q) {
       const hay = `${l.leadCode || ''} ${l.name || ''} ${l.phoneNormalized || ''}`.toLowerCase()
       if (!hay.includes(q)) return false
@@ -3488,7 +3540,7 @@ const paginatedQueueItems = computed(() => {
   return filteredQueueItems.value.slice(start, start + queuePageSize.value)
 })
 
-watch([queueSearch, queueBucketFilter, queueYearFilter, queueSourceFilter, queueStatusFilter, queuePicFilter, queuePageSize], () => {
+watch([queueSearch, queueBucketFilter, queueYearFilter, queueSourceFilter, queueStatusFilter, queuePicFilter, queueDateFrom, queueDateTo, queuePageSize], () => {
   queuePage.value = 1
 })
 
