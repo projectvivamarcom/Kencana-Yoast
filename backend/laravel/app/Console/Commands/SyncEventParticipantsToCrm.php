@@ -54,22 +54,13 @@ class SyncEventParticipantsToCrm extends Command
             }
             $crmEventId = $eventCache[$eventName];
 
-            $existingLead = DB::table('crm_leads')->where('phone_normalized', $normalized)->first();
+            $existingLead = DB::table('crm_leads')
+                ->where('phone_normalized', $normalized)
+                ->where('event_id', $crmEventId)
+                ->where('name', mb_substr((string) $participant->name, 0, 150))
+                ->first();
             if ($existingLead) {
-                $updates = [];
-                if (empty($existingLead->event_id)) {
-                    $updates['event_id'] = $crmEventId;
-                }
-                if (empty($existingLead->source_id)) {
-                    $updates['source_id'] = $crmSourceId;
-                }
-                if (!empty($updates)) {
-                    $updates['updated_at'] = now();
-                    DB::table('crm_leads')->where('id', $existingLead->id)->update($updates);
-                    $updated++;
-                } else {
-                    $skipped++;
-                }
+                $skipped++;
                 continue;
             }
 

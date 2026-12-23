@@ -342,16 +342,12 @@ class EventParticipantController extends Controller
                     'updated_at' => now(),
                 ]);
 
-            $existingLead = $db::table('crm_leads')->where('phone_normalized', $normalized)->first();
+            $existingLead = $db::table('crm_leads')
+                ->where('phone_normalized', $normalized)
+                ->where('event_id', $crmEventId)
+                ->where('name', mb_substr((string) $participant->name, 0, 150))
+                ->first();
             if ($existingLead) {
-                $updates = ['updated_at' => now()];
-                if (empty($existingLead->event_id)) {
-                    $updates['event_id'] = $crmEventId;
-                }
-                if (empty($existingLead->source_id)) {
-                    $updates['source_id'] = $crmSourceId;
-                }
-                $db::table('crm_leads')->where('id', $existingLead->id)->update($updates);
                 return;
             }
 
