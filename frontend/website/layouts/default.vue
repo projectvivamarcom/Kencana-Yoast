@@ -65,7 +65,9 @@ const isOverlayPage = computed(() => {
     </main>
     <Footer />
     <!-- MiCan Virtual Assistant Floating Chatbot -->
-    <ChatbotWidget />
+    <ClientOnly>
+      <ChatbotWidget />
+    </ClientOnly>
 
     <!-- Member Area Global Components -->
     <ClientOnly>

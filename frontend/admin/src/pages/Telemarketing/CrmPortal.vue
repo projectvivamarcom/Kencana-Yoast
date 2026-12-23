@@ -2627,7 +2627,7 @@ const filteredKencanaProducts = computed(() => {
 })
 async function loadAdminProducts() {
   try {
-    const res = await fetch('/api-laravel/api/v1/public/products?per_page=200')
+    const res = await fetch('/api/v1/public/products?per_page=200')
     if (!res.ok) return
     const json = await res.json()
     const items = Array.isArray(json?.data) ? json.data : Array.isArray(json) ? json : []

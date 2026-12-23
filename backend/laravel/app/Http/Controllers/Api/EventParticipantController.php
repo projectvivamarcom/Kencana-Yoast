@@ -298,10 +298,83 @@ class EventParticipantController extends Controller
             'checked_in_at' => now(),
         ]);
 
+        $this->syncParticipantToCrmLead($event, $participant);
+
         return response()->json([
             'status' => 'success',
             'message' => "Selamat datang, {$participant->name}! Kehadiran Anda telah tercatat.",
             'data' => $participant,
         ], 201);
+    }
+
+    /**
+     * Sinkronkan peserta absensi event ke tabel crm_leads & crm_events
+     * agar langsung masuk antrean telemarketing dan dashboard Event.
+     */
+    private function syncParticipantToCrmLead(Event $event, EventParticipant $participant): void
+    {
+        try {
+            $db = \Illuminate\Support\Facades\DB::class;
+            $normalized = preg_replace('/\D+/', '', (string) $participant->phone);
+            if ($normalized === '') {
+                return;
+            }
+            if (str_starts_with($normalized, '0')) {
+                $normalized = '62' . substr($normalized, 1);
+            }
+
+            $eventName = trim((string) ($event->title ?? $event->name ?? ('Event #' . $event->id)));
+            $crmEvent = $db::table('crm_events')->where('name', $eventName)->first();
+            $crmEventId = $crmEvent
+                ? (int) $crmEvent->id
+                : (int) $db::table('crm_events')->insertGetId([
+                    'name' => $eventName,
+                    'created_at' => now(),
+                    'updated_at' => now(),
+                ]);
+
+            $crmSource = $db::table('crm_sources')->where('name', 'Event')->first();
+            $crmSourceId = $crmSource
+                ? (int) $crmSource->id
+                : (int) $db::table('crm_sources')->insertGetId([
+                    'name' => 'Event',
+                    'created_at' => now(),
+                    'updated_at' => now(),
+                ]);
+
+            $existingLead = $db::table('crm_leads')->where('phone_normalized', $normalized)->first();
+            if ($existingLead) {
+                $updates = ['updated_at' => now()];
+                if (empty($existingLead->event_id)) {
+                    $updates['event_id'] = $crmEventId;
+                }
+                if (empty($existingLead->source_id)) {
+                    $updates['source_id'] = $crmSourceId;
+                }
+                $db::table('crm_leads')->where('id', $existingLead->id)->update($updates);
+                return;
+            }
+
+            $nextId = ((int) $db::table('crm_leads')->max('id')) + 1;
+            $db::table('crm_leads')->insert([
+                'lead_code' => 'LEAD-' . str_pad((string) $nextId, 6, '0', STR_PAD_LEFT),
+                'phone_normalized' => $normalized,
+                'name' => mb_substr((string) $participant->name, 0, 150),
+                'location' => !empty($participant->company) ? mb_substr((string) $participant->company, 0, 150) : null,
+                'need' => !empty($participant->notes) ? $participant->notes : ('Absensi Event: ' . $eventName),
+                'source_id' => $crmSourceId,
+                'event_id' => $crmEventId,
+                'status' => 'Follow Up',
+                'entry_date' => now()->toDateString(),
+                'next_follow_up_at' => now()->toDateString(),
+                'order_count' => 0,
+                'is_finished' => false,
+                'is_invalid' => false,
+                'created_at' => now(),
+                'updated_at' => now(),
+            ]);
+        } catch (\Throwable $e) {
+            \Illuminate\Support\Facades\Log::warning('Failed syncing event participant to CRM lead: ' . $e->getMessage());
+        }
     }
 }
