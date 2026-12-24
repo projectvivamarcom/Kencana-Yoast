@@ -118,10 +118,10 @@ Copy-Item -LiteralPath $keySrc -Destination $tmpKey -Force
 
 $sshArgs = @('-i', $tmpKey, '-p', $cfg['SSH_PORT'], '-c', 'aes256-gcm@openssh.com',
              '-o', 'StrictHostKeyChecking=no', '-o', 'UserKnownHostsFile=NUL', '-o', 'LogLevel=ERROR',
-             '-o', 'ServerAliveInterval=15', '-o', 'ServerAliveCountMax=4')
+             '-o', 'ConnectTimeout=15', '-o', 'ServerAliveInterval=15', '-o', 'ServerAliveCountMax=4')
 $scpArgs = @('-i', $tmpKey, '-P', $cfg['SSH_PORT'], '-c', 'aes256-gcm@openssh.com',
              '-o', 'StrictHostKeyChecking=no', '-o', 'UserKnownHostsFile=NUL', '-o', 'LogLevel=ERROR',
-             '-o', 'ServerAliveInterval=15', '-o', 'ServerAliveCountMax=4')
+             '-o', 'ConnectTimeout=15', '-o', 'ServerAliveInterval=15', '-o', 'ServerAliveCountMax=4')
 
 function Say([string]$msg) {
   # Baris "N/10 Nama tahap" -> perbarui progress bar, judul window, dan status.json

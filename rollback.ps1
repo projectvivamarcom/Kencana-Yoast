@@ -70,7 +70,8 @@ Copy-Item -LiteralPath $keySrc -Destination $tmpKey -Force
 & icacls $tmpKey /inheritance:r /grant:r "$($env:USERNAME):(R)" | Out-Null
 
 $sshArgs = @('-i', $tmpKey, '-p', $cfg['SSH_PORT'], '-c', 'aes256-gcm@openssh.com',
-             '-o', 'StrictHostKeyChecking=no', '-o', 'UserKnownHostsFile=NUL', '-o', 'LogLevel=ERROR')
+             '-o', 'StrictHostKeyChecking=no', '-o', 'UserKnownHostsFile=NUL', '-o', 'LogLevel=ERROR',
+             '-o', 'ConnectTimeout=15', '-o', 'ServerAliveInterval=15', '-o', 'ServerAliveCountMax=4')
 
 function Invoke-Rsh([string]$Command) {
   & ssh @sshArgs $Target $Command
@@ -125,10 +126,10 @@ if ($List) {
 }
 
 # -- 4. Tentukan release tujuan ---------------------------------------------
-$target = ''
+$relTarget = ''
 if ($To) {
   if ($releases -notcontains $To) { throw "Release '$To' tidak ada di daftar di atas. Jalankan -List untuk melihatnya." }
-  $target = $To
+  $relTarget = $To
 } else {
   $idx = [array]::IndexOf($releases, $active)
   if ($idx -lt 0) { throw "Release aktif tidak diketahui (symlink ~/nuxt-web/.output belum ada?). Pakai -To <timestamp> dari daftar." }
@@ -136,18 +137,18 @@ if ($To) {
   if ($newIdx -ge $releases.Count) {
     throw "Tidak bisa mundur $Back langkah: tidak ada release lebih lama (yang tersimpan hanya $($releases.Count))."
   }
-  $target = $releases[$newIdx]
+  $relTarget = $releases[$newIdx]
 }
-if ($target -eq $active) { throw "Release tujuan sama dengan yang aktif sekarang ($active)." }
+if ($relTarget -eq $active) { throw "Release tujuan sama dengan yang aktif sekarang ($active)." }
 
-Write-Host "`n== Rollback: $active  ->  $target ==" -ForegroundColor Cyan
+Write-Host "`n== Rollback: $active  ->  $relTarget ==" -ForegroundColor Cyan
 
 # -- 5. Pindahkan symlink + restart Passenger -------------------------------
-Invoke-Rsh "ln -sfn $HomeDir/releases/$target $HomeDir/nuxt-web/.output && touch $HomeDir/nuxt-web/tmp/restart.txt && echo SYMLINK_OK"
+Invoke-Rsh "ln -sfn $HomeDir/releases/$relTarget $HomeDir/nuxt-web/.output && touch $HomeDir/nuxt-web/tmp/restart.txt && echo SYMLINK_OK"
 
 $afterRaw = (& ssh @sshArgs $Target "readlink -f $HomeDir/nuxt-web/.output 2>/dev/null")
 $after = ("$afterRaw".Trim().TrimEnd('/') -split '/')[-1]
-if ($after -ne $target) { throw "Verifikasi gagal: symlink sekarang menunjuk ke '$after', bukan '$target'." }
+if ($after -ne $relTarget) { throw "Verifikasi gagal: symlink sekarang menunjuk ke '$after', bukan '$relTarget'." }
 Write-Host "  Symlink aktif sekarang: $after" -ForegroundColor Green
 
 # -- 6. Purge cache Cloudflare (opsional) -----------------------------------
