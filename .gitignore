@@ -55,3 +55,6 @@ frontend/website/assets/katalog/
 
 # Log deploy lokal (dibuat oleh deploy-local.ps1)
 logs/
+
+# File NUL sisa ssh lama
+NUL

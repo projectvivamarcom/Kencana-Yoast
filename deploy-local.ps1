@@ -116,11 +116,12 @@ $tmpKey = Join-Path $env:TEMP ("kencana_deploy_key_{0}.pem" -f (Get-Date -Format
 Copy-Item -LiteralPath $keySrc -Destination $tmpKey -Force
 & icacls $tmpKey /inheritance:r /grant:r "$($env:USERNAME):(R)" | Out-Null
 
+$knownHosts = Join-Path $env:TEMP 'kencana_known_hosts'
 $sshArgs = @('-i', $tmpKey, '-p', $cfg['SSH_PORT'], '-c', 'aes256-gcm@openssh.com',
-             '-o', 'StrictHostKeyChecking=no', '-o', 'UserKnownHostsFile=NUL', '-o', 'LogLevel=ERROR',
+             '-o', 'StrictHostKeyChecking=no', '-o', "UserKnownHostsFile=$knownHosts", '-o', 'LogLevel=ERROR',
              '-o', 'ConnectTimeout=15', '-o', 'ServerAliveInterval=15', '-o', 'ServerAliveCountMax=4')
 $scpArgs = @('-i', $tmpKey, '-P', $cfg['SSH_PORT'], '-c', 'aes256-gcm@openssh.com',
-             '-o', 'StrictHostKeyChecking=no', '-o', 'UserKnownHostsFile=NUL', '-o', 'LogLevel=ERROR',
+             '-o', 'StrictHostKeyChecking=no', '-o', "UserKnownHostsFile=$knownHosts", '-o', 'LogLevel=ERROR',
              '-o', 'ConnectTimeout=15', '-o', 'ServerAliveInterval=15', '-o', 'ServerAliveCountMax=4')
 
 function Say([string]$msg) {
