@@ -1145,11 +1145,11 @@ onUnmounted(() => {
                     <Trash2 class="w-3.5 h-3.5" />
                   </button>
 
-                  <!-- Tandai Sudah Diposting (Hanya jika Ready to Post) -->
+                  <!-- Tandai Sudah Diposting / Input Link Tracking Insight -->
                   <button
-                    v-if="item.status === 'ready_to_post' && (authStore.hasPermission('socmed.manage') || authStore.isSuperAdmin || authStore.isSocialMediaAnalyst)"
+                    v-if="(item.status === 'ready_to_post' || item.status === 'sudah_diposting') && (authStore.hasPermission('socmed.manage') || authStore.isSuperAdmin || authStore.isSocialMediaAnalyst)"
                     @click="openPostModal(item)"
-                    title="Tandai Sudah Diposting (Mulai Tracking 7 Hari)"
+                    title="Input Link Postingan / Mulai Tracking 7 Hari"
                     class="p-1.5 rounded-lg bg-emerald-50 text-emerald-600 hover:bg-emerald-100 border border-emerald-200 transition-colors dark:bg-emerald-950/40 dark:hover:bg-emerald-950/60 dark:border-emerald-900/60"
                   >
                     <Send class="w-3.5 h-3.5" />

@@ -117,10 +117,10 @@ class ContentPostController extends Controller
     {
         $contentRequest = ContentRequest::findOrFail($requestId);
 
-        if ($contentRequest->status !== 'ready_to_post') {
+        if (!in_array($contentRequest->status, ['ready_to_post', 'sudah_diposting'])) {
             return response()->json([
                 'status' => 'error',
-                'message' => 'Hanya konten berstatus "Ready to Post" yang dapat ditandai sudah diposting.',
+                'message' => 'Hanya konten berstatus "Ready to Post" atau "Sudah Diposting" yang dapat diisi link postingannya.',
             ], 422);
         }
 
