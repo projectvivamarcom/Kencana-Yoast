@@ -39,6 +39,11 @@ param(
   # Folder static yang ikut di-upload, mis: -StaticFolders assets,images
   # (opsional, karena totalnya ±837 MB: assets 487 MB, images 299 MB, docs 47 MB, models 4 MB)
   [string[]]$StaticFolders = @(),
+  # Daftar file static yang baru/berubah (path relatif repo, 1 per baris), diisi otomatis
+  # oleh auto-deploy.ps1. Contoh isi: frontend/website/public/images/foo.jpg
+  # File yang masih ada di lokal -> di-upload lewat scp; yang sudah tidak ada -> dihapus
+  # di server. Ini pengganti rsync Actions tanpa perlu install rsync di Windows.
+  [string]$StaticFilesFile = '',
   [switch]$NoPopup,   # jangan tampilkan popup "selesai / gagal" di akhir
   [switch]$NoOpen,    # jangan buka halaman status (latest-status.html) otomatis
   [switch]$Force      # tetap deploy walau commit ini sudah sukses di-deploy PC lain
@@ -242,8 +247,9 @@ function Send-Dir([string]$LocalDir, [string]$RemoteDir, [switch]$Clean, [switch
 function Send-File([string]$LocalFile, [string]$RemotePath) {
   if (-not (Test-Path -LiteralPath $LocalFile)) { throw "File lokal tidak ada: $LocalFile" }
   $backoff = @(5, 15, 30)
+  $remoteSpec = "${Target}:`"$RemotePath`""
   for ($try = 1; $try -le 4; $try++) {
-    & scp @scpArgs $LocalFile "${Target}:${RemotePath}"
+    & scp @scpArgs $LocalFile $remoteSpec
     if ($LASTEXITCODE -eq 0) { return }
     if ($try -lt 4) {
       Write-Host "   (!) scp gagal (exit $LASTEXITCODE) - tunggu $($backoff[$try-1]) detik lalu coba lagi ($try/4)..." -ForegroundColor Yellow
@@ -610,8 +616,49 @@ $rootFiles = Get-ChildItem -LiteralPath $pub -File | Where-Object {
 }
 foreach ($f in $rootFiles) { Send-File $f.FullName "$HomeDir/public_html/$($f.Name)" }
 
+# Upload HANYA file static yang berubah (pengganti rsync Actions): file yang masih ada di
+# lokal dikirim satu per satu lewat scp; file yang sudah dihapus di lokal dihapus di server.
+if ($StaticFilesFile -and (Test-Path -LiteralPath $StaticFilesFile)) {
+  $allowedStatic = @('assets', 'images', 'fonts', 'models', 'docs')
+  $pubRoot = 'frontend/website/public/'
+  $uploads = @(); $deletes = @(); $dirs = @()
+  foreach ($rawLine in Get-Content -LiteralPath $StaticFilesFile) {
+    $rel = "$rawLine".Trim().Replace('\', '/')
+    if ($rel -eq '' -or -not $rel.StartsWith($pubRoot)) { continue }
+    $rest = $rel.Substring($pubRoot.Length)
+    $parts = $rest.Split('/')
+    if ($parts.Count -lt 2 -or ($allowedStatic -notcontains $parts[0])) { continue }
+    $localFile = Join-Path $PSScriptRoot $rel
+    $remoteFile = "$HomeDir/public_html/$rest"
+    $remoteDir = "$HomeDir/public_html/" + ($parts[0..($parts.Count - 2)] -join '/')
+    if (Test-Path -LiteralPath $localFile -PathType Leaf) {
+      $uploads += [pscustomobject]@{ Local = $localFile; Remote = $remoteFile }
+      $dirs += $remoteDir
+    } else {
+      $deletes += $remoteFile
+    }
+  }
+  $dirs = @($dirs | Select-Object -Unique)
+  if ($dirs.Count -gt 0) {
+    $mkdirCmd = ($dirs | ForEach-Object { "mkdir -p '" + $_.Replace("'", "'\''") + "'" }) -join '; '
+    Invoke-Rsh $mkdirCmd
+  }
+  if ($uploads.Count -gt 0) {
+    Say "8a/10 Upload $($uploads.Count) file static yang berubah"
+    foreach ($u in $uploads) { Send-File $u.Local $u.Remote }
+  }
+  if ($deletes.Count -gt 0) {
+    Say "8a/10 Hapus $($deletes.Count) file static yang sudah dihapus di lokal"
+    $rmCmd = ($deletes | ForEach-Object { "rm -f '" + $_.Replace("'", "'\''") + "'" }) -join '; '
+    Invoke-Rsh $rmCmd
+  }
+  if ($uploads.Count -eq 0 -and $deletes.Count -eq 0) {
+    Write-Host "⏭  Tidak ada file static berubah untuk di-upload" -ForegroundColor DarkGray
+  }
+}
+
 # Folder static besar (assets 487 MB, images 299 MB, docs 47 MB, models 4 MB) hanya di-upload
-# kalau diminta lewat -StaticFolders, karena tanpa rsync upload-nya selalu full.
+# penuh kalau diminta lewat -StaticFolders, karena tanpa rsync upload-nya selalu full.
 if ($StaticFolders.Count -gt 0) {
   foreach ($folder in $StaticFolders) {
     $local = Join-Path $pub $folder
@@ -622,8 +669,9 @@ if ($StaticFolders.Count -gt 0) {
     Send-Dir $local "$HomeDir/public_html/$folder" -NoCompress
   }
 } else {
-  Write-Host "⏭  Static folder (assets/images/fonts/models/docs) dilewati." -ForegroundColor Yellow
-  Write-Host "     Kalau ada gambar/aset yang berubah: -StaticFolders assets,images" -ForegroundColor DarkGray
+  Write-Host "⏭  Upload penuh folder static (assets/images/fonts/models/docs) tidak diminta (-StaticFolders)." -ForegroundColor Yellow
+  Write-Host "     File static yang berubah sudah di-upload otomatis (lihat 8a/10 di atas bila ada)." -ForegroundColor DarkGray
+  Write-Host "     Perlu upload penuh satu folder (mis. banyak file baru sekaligus): -StaticFolders assets,images" -ForegroundColor DarkGray
 }
 
 # ── 9. Atomic switch (hanya kalau website di-build) + permission + migrate ──

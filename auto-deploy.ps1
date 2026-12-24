@@ -44,7 +44,9 @@ function Invoke-Deploy([string]$Sha, [string]$Last) {
   # Putuskan app mana yang perlu di-build/upload berdasarkan file yang berubah.
   $files = @()
   if ($Last) {
-    $files = @(& git diff --name-only "$Last..$Sha" 2>$null)
+    # --no-renames: rename dihitung sebagai hapus file lama + tambah file baru,
+    # supaya file lama yang namanya berubah ikut terhapus di server.
+    $files = @(& git -c core.quotepath=false diff --name-only --no-renames "$Last..$Sha" 2>$null)
   } else {
     $files = @('frontend/website/force', 'frontend/admin/force', 'backend/laravel/force')
   }
@@ -57,13 +59,23 @@ function Invoke-Deploy([string]$Sha, [string]$Last) {
     return 'SKIP'
   }
 
+  # File static (gambar/aset) yang berubah di commit ini -> di-upload per file oleh deploy-local
+  $staticFileList = ''
+  $staticChanged = @($files | Where-Object { $_ -match '^frontend/website/public/(assets|images|fonts|models|docs)/' })
+  if ($Last -and $staticChanged.Count -gt 0) {
+    $staticFileList = Join-Path $env:TEMP ("kencana_static_{0}.txt" -f [guid]::NewGuid().ToString('N'))
+    Set-Content -LiteralPath $staticFileList -Value $staticChanged -Encoding UTF8
+  }
+
   $scriptArgs = @('-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', $deployScript, '-NoOpen', '-NoPopup')
   if (-not $needWeb)   { $scriptArgs += '-SkipWebsite' }
   if (-not $needAdmin) { $scriptArgs += '-SkipAdmin' }
   if (-not $needBackend) { $scriptArgs += '-SkipBackend' }
+  if ($staticFileList) { $scriptArgs += @('-StaticFilesFile', $staticFileList) }
 
-  Say ("Mulai deploy {0} (website={1} admin={2} backend={3}) ..." -f $Sha.Substring(0,8), $needWeb, $needAdmin, $needBackend) 'Cyan'
+  Say ("Mulai deploy {0} (website={1} admin={2} backend={3} file-static={4}) ..." -f $Sha.Substring(0,8), $needWeb, $needAdmin, $needBackend, $staticChanged.Count) 'Cyan'
   & powershell.exe @scriptArgs
+  if ($staticFileList) { Remove-Item -LiteralPath $staticFileList -Force -ErrorAction SilentlyContinue }
   if ($LASTEXITCODE -eq 0) {
     $state = ''
     try { $state = [string](Get-Content -LiteralPath $statusFile -Raw -Encoding UTF8 | ConvertFrom-Json).state } catch { }

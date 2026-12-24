@@ -215,6 +215,17 @@ Alur kerja jadi sama seperti Actions: commit -> push ke `main` -> deploy jalan o
 sampai berhasil. Kalau gagal, commit yang sama tidak diulang otomatis; perbaiki lalu
 commit/push baru. Kalau working tree kotor, auto-deploy menunggu.
 
+### Gambar/aset static ikut ter-deploy otomatis
+
+File baru/berubah di `frontend/website/public/{assets,images,fonts,models,docs}/` yang ikut
+commit+pushed otomatis dikirim ke hosting saat deploy (per file lewat `scp`, bukan upload
+penuh folder). File yang dihapus di lokal ikut dihapus di server. Ini pengganti `rsync`
+Actions tanpa perlu install rsync di Windows.
+
+- Folder static besar (`assets` 491 MB, `images` 304 MB, dst.) tetap tidak di-upload penuh
+  kecuali diminta manual: `powershell -ExecutionPolicy Bypass -File .\deploy-local.ps1 -StaticFolders assets,images`.
+- `public/katalog` tidak termasuk upload otomatis (sama seperti workflow Actions lama).
+
 ### Kalau dua PC (kamu + partner) sama-sama deploy
 
 Setiap deploy yang selesai dicatat di server (file `~/.kencana-deploy-history.jsonl`)
