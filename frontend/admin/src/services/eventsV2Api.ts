@@ -124,6 +124,7 @@ export const eventsV2Api = {
       monthly_cashflow: MonthlyCashflowItem[]
       comparison: BudgetAccountItem[]
       allowed_staff_codes: string[]
+      is_super_admin?: boolean
     }
   },
 
