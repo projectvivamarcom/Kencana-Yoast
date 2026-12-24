@@ -28,6 +28,7 @@ import { formatRupiahId } from '../../data/eventsV2Mock'
 const fiscalYear = ref<number>(new Date().getFullYear())
 const staffFilter = ref<string>('')
 const allowedStaffCodes = ref<string[]>(['staff_event_1', 'staff_event_2'])
+const isSuperAdmin = ref(false)
 
 const summary = ref<BudgetAccountSummary>({
   fiscal_year: fiscalYear.value,
@@ -69,7 +70,7 @@ const editForm = ref({
 })
 
 const topUpForm = ref({
-  staff_code: 'staff_event_1',
+  staff_code: 'national',
   amount: 0,
   transaction_date: new Date().toISOString().slice(0, 10),
   description: '',
@@ -117,8 +118,8 @@ async function loadAll() {
     comparison.value = dash.comparison || []
     monthlyCashflow.value = dash.monthly_cashflow || []
     allowedStaffCodes.value = dash.allowed_staff_codes || ['staff_event_1', 'staff_event_2']
+    isSuperAdmin.value = Boolean(dash.is_super_admin)
     if (allowedStaffCodes.value.length === 1) {
-      topUpForm.value.staff_code = allowedStaffCodes.value[0]
       expenseForm.value.staff_code = allowedStaffCodes.value[0]
     }
     transactions.value = trxRes?.data ?? []
@@ -288,7 +289,7 @@ function exportCsv() {
           <option value="staff_event_2">Staff Event 2 (Timur)</option>
         </select>
 
-        <button @click="modalError = ''; showTopUpModal = true" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-emerald-600 text-white text-xs font-semibold hover:bg-emerald-700">
+        <button v-if="isSuperAdmin" @click="modalError = ''; showTopUpModal = true" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-emerald-600 text-white text-xs font-semibold hover:bg-emerald-700">
           <Plus class="w-4 h-4" /> Tambah Anggaran
         </button>
 

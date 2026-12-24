@@ -15,6 +15,10 @@ use Symfony\Component\HttpFoundation\StreamedResponse;
 class EventBudgetLedgerController extends Controller
 {
     private const STAFF_MAP = [
+        'national' => [
+            'area' => 'Nasional',
+            'staff_name' => 'Budget Nasional',
+        ],
         'staff_event_1' => [
             'area' => 'Indonesia Barat',
             'staff_name' => 'Staff Event 1 (Barat)',
@@ -25,25 +29,31 @@ class EventBudgetLedgerController extends Controller
         ],
     ];
 
+    private function isSuperAdmin(Request $request): bool
+    {
+        $user = $request->user();
+        return $user ? $user->hasRole('super_admin') : false;
+    }
+
     /**
      * Resolve allowed staff_code scope based on authenticated user's role/area.
      * Staff Event 1 -> ['staff_event_1'], Staff Event 2 -> ['staff_event_2'],
-     * Manager Marketing / Direktur / Super Admin / Management -> both.
+     * Super Admin -> both.
      */
     private function resolveAllowedStaffCodes(Request $request): array
     {
         $user = $request->user();
-        if (!$user) {
+        if (!$user || $user->hasRole('super_admin')) {
             return ['staff_event_1', 'staff_event_2'];
         }
 
-        $roleName = strtolower((string) ($user->role?->name ?? $user->role_name ?? ''));
+        $roleName = strtolower((string) ($user->getRoleName() ?? ''));
         $userName = strtolower((string) ($user->name ?? ''));
 
-        if (str_contains($roleName, 'staff event 1') || str_contains($userName, 'staff event 1')) {
+        if (str_contains($roleName, 'staff event 1') || str_contains($roleName, 'staff_event_1') || str_contains($userName, 'staff event 1')) {
             return ['staff_event_1'];
         }
-        if (str_contains($roleName, 'staff event 2') || str_contains($userName, 'staff event 2')) {
+        if (str_contains($roleName, 'staff event 2') || str_contains($roleName, 'staff_event_2') || str_contains($userName, 'staff event 2')) {
             return ['staff_event_2'];
         }
 
@@ -102,6 +112,9 @@ class EventBudgetLedgerController extends Controller
         $comparison = [];
         if (count($allowedStaff) > 1) {
             foreach (self::STAFF_MAP as $code => $meta) {
+                if ($code === 'national') {
+                    continue;
+                }
                 $acc = EventBudgetAccount::where('fiscal_year', $fiscalYear)
                     ->where('staff_code', $code)
                     ->first();
@@ -117,30 +130,37 @@ class EventBudgetLedgerController extends Controller
             }
         }
 
+        $nationalAccount = EventBudgetAccount::where('fiscal_year', $fiscalYear)
+            ->where('staff_code', 'national')
+            ->first();
+
         return response()->json([
             'summary' => $summary,
+            'national_account' => $nationalAccount,
             'accounts' => $accounts,
             'monthly_cashflow' => $monthlyCashflow,
             'comparison' => $comparison,
             'allowed_staff_codes' => $allowedStaff,
+            'is_super_admin' => $this->isSuperAdmin($request),
         ]);
     }
 
     public function topUp(Request $request): JsonResponse
     {
+        if (!$this->isSuperAdmin($request)) {
+            return response()->json(['message' => 'Hanya Super Admin yang dapat menginput budget nasional.'], 403);
+        }
+
         $validated = $request->validate([
             'fiscal_year' => 'required|integer|min:2024|max:2100',
-            'staff_code' => 'required|in:staff_event_1,staff_event_2',
+            'staff_code' => 'nullable|in:national,staff_event_1,staff_event_2',
             'amount' => 'required|numeric|min:1',
             'transaction_date' => 'required|date',
             'description' => 'required|string|max:1000',
             'category' => 'nullable|string|max:100',
             'idempotency_key' => 'nullable|string|max:100',
         ]);
-
-        if (!$this->canManageStaffCode($request, $validated['staff_code'])) {
-            return response()->json(['message' => 'Anda tidak memiliki izin mengelola anggaran area ini.'], 403);
-        }
+        $validated['staff_code'] = $validated['staff_code'] ?? 'national';
 
         if (!empty($validated['idempotency_key'])) {
             $existing = EventBudgetTransaction::where('idempotency_key', $validated['idempotency_key'])->first();
