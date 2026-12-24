@@ -165,7 +165,17 @@ const moduleOptions = computed(() => {
   if (!authStore.isSocmedOnlyUser && (authStore.hasPermission('budget.view') || authStore.hasAnyBudgetPermission || authStore.isBudgetOnlyUser || authStore.isSuperAdmin)) {
     opts.push({ label: 'Budget Marketing', value: 'budget', icon: 'pi pi-wallet', path: '/budget/dashboard' })
   }
-  if (!authStore.isSocmedOnlyUser && (authStore.hasPermission('events.view') || authStore.isEventOnlyUser || authStore.isSuperAdmin)) {
+  const hasEventAccess =
+    authStore.hasPermission('events.view') ||
+    authStore.hasPermission('events.create') ||
+    authStore.hasPermission('events.report') ||
+    authStore.hasPermission('events.sales_update') ||
+    authStore.hasPermission('events.verify') ||
+    authStore.hasPermission('events.decision') ||
+    authStore.hasPermission('events.manage') ||
+    authStore.isEventOnlyUser ||
+    authStore.isSuperAdmin
+  if (!authStore.isSocmedOnlyUser && hasEventAccess) {
     opts.push({
       label: 'Event Marketing',
       value: 'event',
@@ -173,8 +183,22 @@ const moduleOptions = computed(() => {
       path: authStore.isEventPic ? '/events' : '/events/dashboard'
     })
   }
-  if (!authStore.isSocmedOnlyUser && (authStore.hasPermission('nmcc.dashboard.view') || authStore.isNmccMarketing || authStore.isNmccManagement || authStore.isNmccSuperAdmin || authStore.isSuperAdmin)) {
-    opts.push({ label: 'Media NMCC', value: 'nmcc', icon: 'pi pi-megaphone', path: '/nmcc/dashboard' })
+  const hasNmccAccess =
+    authStore.hasPermission('nmcc.dashboard.view') ||
+    authStore.hasPermission('nmcc.branch.dashboard.view') ||
+    authStore.hasPermission('nmcc.branch.pnt.submit') ||
+    authStore.hasPermission('nmcc.branch.event.view') ||
+    authStore.isNmccMarketing ||
+    authStore.isNmccManagement ||
+    authStore.isNmccSuperAdmin ||
+    authStore.isSuperAdmin
+  if (!authStore.isSocmedOnlyUser && hasNmccAccess) {
+    const nmccPath = authStore.hasPermission('nmcc.dashboard.view')
+      ? '/nmcc/dashboard'
+      : authStore.hasPermission('nmcc.branch.pnt.submit')
+        ? '/nmcc/branch/pnt'
+        : '/nmcc/branch/events'
+    opts.push({ label: 'Media NMCC', value: 'nmcc', icon: 'pi pi-megaphone', path: nmccPath })
   }
   if (authStore.hasPermission('estimations.view') || authStore.hasRole(['super_admin', 'admin', 'telemarketing'])) {
     opts.push({ label: 'Telemarketing', value: 'telemarketing', icon: 'pi pi-phone', path: '/telemarketing' })
@@ -503,7 +527,7 @@ const productsOpen = ref(true)
       </div>
 
       <!-- ══ EVENT MARKETING MENU ══════════════════════════════════════════ -->
-      <div v-else-if="activeModule === 'event' && (!authStore.isSocmedOnlyUser && (authStore.hasPermission('events.view') || authStore.hasRole(['super_admin', 'admin', 'event_pic', 'event_marketing', 'event_direksi'])))">
+      <div v-else-if="activeModule === 'event' && (!authStore.isSocmedOnlyUser && (authStore.hasPermission('events.view') || authStore.hasPermission('events.create') || authStore.hasPermission('events.report') || authStore.hasPermission('events.sales_update') || authStore.hasPermission('events.verify') || authStore.hasPermission('events.decision') || authStore.hasPermission('events.manage') || authStore.hasRole(['super_admin', 'admin', 'event_pic', 'event_marketing', 'event_direksi'])))">
         <ul class="space-y-0.5">
           <li v-if="!collapsed">
             <p class="nav-group-label mt-1">Event Marketing</p>
@@ -578,7 +602,7 @@ const productsOpen = ref(true)
       </div>
 
       <!-- ══ MEDIA CONTROL CENTER (NMCC) MENU (BRD v1.3 P0 vs P1) ═══════════════════════════════ -->
-      <div v-else-if="activeModule === 'nmcc' && (!authStore.isSocmedOnlyUser && (authStore.hasPermission('nmcc.dashboard.view') || authStore.isNmccMarketing || authStore.isNmccManagement || authStore.isNmccSuperAdmin || authStore.isSuperAdmin))">
+      <div v-else-if="activeModule === 'nmcc' && (!authStore.isSocmedOnlyUser && (authStore.hasPermission('nmcc.dashboard.view') || authStore.hasPermission('nmcc.branch.dashboard.view') || authStore.hasPermission('nmcc.branch.pnt.submit') || authStore.hasPermission('nmcc.branch.event.view') || authStore.isNmccMarketing || authStore.isNmccManagement || authStore.isNmccSuperAdmin || authStore.isSuperAdmin))">
         <ul class="space-y-0.5">
 
           <!-- Group: Overview & Peta (P0) -->

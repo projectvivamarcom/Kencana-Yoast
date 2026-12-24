@@ -725,6 +725,18 @@ router.beforeEach(async (to, from, next) => {
   }
 
   // Helper for role-aware home path
+  const hasAnyEventModulePerm = () =>
+    authStore.hasPermission('events.view') ||
+    authStore.hasPermission('events.create') ||
+    authStore.hasPermission('events.report') ||
+    authStore.hasPermission('events.sales_update') ||
+    authStore.hasPermission('events.manage')
+  const hasAnyNmccModulePerm = () =>
+    authStore.hasPermission('nmcc.dashboard.view') ||
+    authStore.hasPermission('nmcc.branch.dashboard.view') ||
+    authStore.hasPermission('nmcc.branch.pnt.submit') ||
+    authStore.hasPermission('nmcc.branch.event.view')
+
   const getHomePath = () => {
     if (authStore.isNmccMarketing || authStore.isNmccOnlyUser) return '/nmcc/dashboard'
     if (authStore.isBudgetAdmin || authStore.isBranding || authStore.isBudgetOnlyUser) return '/budget/dashboard'
@@ -732,6 +744,14 @@ router.beforeEach(async (to, from, next) => {
     if (authStore.isSocialMediaAnalyst) return '/socmed/overview'
     if (authStore.isEventPic) return '/events'
     if (authStore.isEventStaff || authStore.isEventDireksi || authStore.isEventOnlyUser) return '/events-v2/dashboard'
+    if (!authStore.hasPermission('dashboard.view')) {
+      if (authStore.hasPermission('nmcc.dashboard.view')) return '/nmcc/dashboard'
+      if (authStore.hasPermission('nmcc.branch.dashboard.view') || authStore.hasPermission('nmcc.branch.pnt.submit')) return '/nmcc/branch/pnt'
+      if (authStore.hasPermission('nmcc.branch.event.view')) return '/nmcc/branch/events'
+      if (hasAnyEventModulePerm()) return '/events-v2/dashboard'
+      if (authStore.hasPermission('budget.view') || authStore.hasAnyBudgetPermission) return '/budget/dashboard'
+      if (authStore.hasPermission('socmed.view')) return '/socmed/overview'
+    }
     return '/dashboard'
   }
 
@@ -783,7 +803,7 @@ router.beforeEach(async (to, from, next) => {
     if (authStore.isBudgetOnlyUser) {
       return next('/budget/dashboard')
     }
-    if (authStore.isSocmedOnlyUser || authStore.isEventOnlyUser || (!authStore.hasPermission('dashboard.view') && (authStore.hasPermission('events.view') || authStore.hasPermission('socmed.view') || authStore.hasPermission('nmcc.dashboard.view') || authStore.hasPermission('budget.view') || authStore.hasAnyBudgetPermission))) {
+    if (authStore.isSocmedOnlyUser || authStore.isEventOnlyUser || (!authStore.hasPermission('dashboard.view') && (hasAnyEventModulePerm() || authStore.hasPermission('socmed.view') || hasAnyNmccModulePerm() || authStore.hasPermission('budget.view') || authStore.hasAnyBudgetPermission))) {
       return next(getHomePath())
     }
   }
@@ -791,7 +811,7 @@ router.beforeEach(async (to, from, next) => {
   // 4. Permission checks -> redirect to /unauthorized (403 Forbidden page) if unauthorized
   if (to.meta.permission && typeof to.meta.permission === 'string') {
     if (!authStore.hasPermission(to.meta.permission)) {
-      if (to.meta.permission === 'dashboard.view' && (authStore.hasPermission('events.view') || authStore.hasPermission('budget.view') || authStore.hasAnyBudgetPermission)) {
+      if (to.meta.permission === 'dashboard.view' && (hasAnyEventModulePerm() || hasAnyNmccModulePerm() || authStore.hasPermission('budget.view') || authStore.hasAnyBudgetPermission || authStore.hasPermission('socmed.view'))) {
         return next(getHomePath())
       }
       return next({
