@@ -155,6 +155,20 @@ function Invoke-Rsh([string]$Command) {
   }
 }
 
+# Lock di server (atomik lewat mkdir) supaya dua deploy - dari PC maupun GitHub Actions -
+# tidak berjalan bersamaan. Lock yang umurnya >30 menit dianggap ditinggal lalu diambil alih.
+function Get-RemoteLock {
+  $cmd = 'L=' + $HomeDir + '/.kencana-deploy.lock; if mkdir "$L" 2>/dev/null; then echo GOT; ' +
+         'elif [ -d "$L" ] && [ $(( $(date +%s) - $(stat -c %Y "$L" 2>/dev/null || echo 0) )) -gt 1800 ]; then ' +
+         'rm -rf "$L"; mkdir "$L" 2>/dev/null && echo GOT_STALE || echo BUSY; else echo BUSY; fi'
+  $r = & ssh @sshArgs $Target $cmd 2>$null
+  return "$r".Trim()
+}
+
+function Release-RemoteLock {
+  try { & ssh @sshArgs $Target ('rm -rf ' + $HomeDir + '/.kencana-deploy.lock 2>/dev/null; echo REL') 2>$null | Out-Null } catch { }
+}
+
 # Upload 1 folder: tar (Windows) → scp → extract di server. Tanpa rsync, jadi selalu full upload.
 # -NoCompress dipakai untuk media (jpg/png/webp) yang sudah terkompresi → hemat waktu CPU.
 function Send-Dir([string]$LocalDir, [string]$RemoteDir, [switch]$Clean, [switch]$NoCompress) {
@@ -220,6 +234,27 @@ $script:StartTime  = Get-Date
 $statusFile = Join-Path $logDir 'status.json'
 $latestHtml = Join-Path $logDir 'latest-status.html'
 
+# ── Sinkron dengan origin dulu: commit partner yang baru masuk ikut ter-deploy ──
+$originNote = 'tidak diketahui'
+try {
+  $null = & git fetch origin 2>$null
+  $behindRaw = "$(& git rev-list --count HEAD..origin/main 2>$null)".Trim()
+  $behind = 0
+  if ($behindRaw -match '^\d+$') { $behind = [int]$behindRaw }
+  if ($behind -gt 0) {
+    $dirtyNow = (& git status --porcelain 2>$null)
+    if (-not $dirtyNow) {
+      Write-Host "  (i) origin/main punya $behind commit baru -> auto git pull --rebase..." -ForegroundColor Yellow
+      & git pull --rebase origin main 2>&1 | ForEach-Object { Write-Host "      $_" -ForegroundColor DarkGray }
+      $originNote = "auto-sync +$behind commit dari origin"
+    } else {
+      $originNote = "origin +$behind commit BELUM ikut (working tree kotor, tidak auto-pull)"
+    }
+  } else {
+    $originNote = 'sinkron dengan origin/main'
+  }
+} catch { $originNote = 'cek origin gagal (lanjut deploy apa adanya)' }
+
 # ── Info commit yang sedang di-deploy (tampil di halaman status, log, & popup) ──
 $gitBranch = ''; $gitShort = ''; $gitFull = ''; $gitSubject = ''; $gitDirty = ''
 try {
@@ -262,6 +297,7 @@ function Get-StatusHtml([string]$State, [string]$Message) {
   $lines += "<tr><td class=`"k`">Release</td><td><code>$Timestamp</code></td></tr>"
   $lines += "<tr><td class=`"k`">Commit</td><td><code>$gitShort</code> &nbsp;$gitSubject</td></tr>"
   $lines += "<tr><td class=`"k`">Branch</td><td><code>$gitBranch</code> &nbsp;($gitDirty)</td></tr>"
+  $lines += "<tr><td class=`"k`">Origin</td><td>$originNote</td></tr>"
   $lines += "<tr><td class=`"k`">Mulai</td><td>$($script:StartTime.ToString('yyyy-MM-dd HH:mm:ss'))</td></tr>"
   $lines += "<tr><td class=`"k`">File log</td><td><code>$logFile</code></td></tr>"
   $lines += '</table></div>'
@@ -284,6 +320,7 @@ function Write-DeployStatus([string]$State, [string]$Message) {
       commitSubject = $gitSubject
       branch      = $gitBranch
       workingTree = $gitDirty
+      origin      = $originNote
       startedAt   = $script:StartTime.ToString('yyyy-MM-dd HH:mm:ss')
       updatedAt   = (Get-Date).ToString('yyyy-MM-dd HH:mm:ss')
       durationSec = [int]((Get-Date) - $script:StartTime).TotalSeconds
@@ -336,16 +373,28 @@ trap {
   } else {
     Write-Host "`n❌ DEPLOY GAGAL: $errMsg" -ForegroundColor Red
   }
+  if ($remoteLock) { Release-RemoteLock }
   if ($lockFile) { Remove-Item -LiteralPath $lockFile -Force -ErrorAction SilentlyContinue }
   if ($transcriptOn) { try { Stop-Transcript | Out-Null } catch { } }
   exit 1
 }
+
+# ── Ambil lock di server: kalau ada deploy lain (PC atau GitHub Actions) yang sedang jalan -> berhenti
+$remoteLock = $false
+$lockRes = Get-RemoteLock
+if ($lockRes -like '*BUSY*') {
+  Write-Host "`n❌ Deploy lain sedang berjalan di server (lock ~/.kencana-deploy.lock). Tunggu sampai selesai, lalu coba lagi." -ForegroundColor Red
+  if ($transcriptOn) { try { Stop-Transcript | Out-Null } catch { } }
+  exit 1
+}
+$remoteLock = $true
 
 Write-Host "▶ Deploy Kencana LOKAL (0 menit GitHub Actions, tanpa WSL)" -ForegroundColor Cyan
 Write-Host "  Target : $Target (port $($cfg['SSH_PORT']))" -ForegroundColor DarkGray
 Write-Host "  Log    : $logFile" -ForegroundColor DarkGray
 Write-Host "  Status : $statusFile  (juga: latest-status.html)" -ForegroundColor DarkGray
 Write-Host "  Commit : $gitShort  $gitSubject  [$gitBranch | working tree: $gitDirty]" -ForegroundColor DarkGray
+Write-Host "  Origin : $originNote" -ForegroundColor DarkGray
 try { $Host.UI.RawUI.WindowTitle = 'Deploy Kencana - mulai...' } catch { }
 Write-DeployStatus 'RUNNING' 'Mulai deploy'
 # Buka halaman status di browser: auto-refresh 3 detik selama jalan, lalu berhenti di state final
@@ -512,6 +561,18 @@ if ($cfg['CLOUDFLARE_ZONE_ID'] -and $cfg['CLOUDFLARE_API_TOKEN']) {
   Write-Host "`n⏭  Lewati purge Cloudflare (CLOUDFLARE_ZONE_ID / CLOUDFLARE_API_TOKEN kosong)" -ForegroundColor Yellow
 }
 
+# ── Cek lagi: ada commit baru masuk ke origin/main SELAMA deploy berjalan? ──
+try {
+  $null = & git fetch origin 2>$null
+  $nbRaw = "$(& git rev-list --count HEAD..origin/main 2>$null)".Trim()
+  if ($nbRaw -match '^\d+$' -and [int]$nbRaw -gt 0) {
+    $originNote = "PERHATIAN: +$nbRaw commit baru di origin/main masuk SELAMA deploy - jalankan deploy lagi"
+    Write-Host "`n   (!) $originNote" -ForegroundColor Yellow
+  }
+} catch { }
+
+Release-RemoteLock
+
 # Salinan key di %TEMP%: ACL-nya read-only -> /reset dulu, lalu hapus (dicoba beberapa kali
 # karena proses ssh bisa masih memegang file itu sesaat setelah selesai)
 Remove-TempKey $tmpKey
@@ -525,6 +586,7 @@ Write-Host "   Cek: https://kencanaindonesia.co.id  |  https://kencanaindonesia.
 Write-Host "   Log: $logFile" -ForegroundColor Green
 Write-Host "   Status: $statusFile  |  $latestHtml" -ForegroundColor Green
 Write-Host "   Commit: $gitShort  $gitSubject  [$gitBranch | working tree: $gitDirty]" -ForegroundColor Green
+Write-Host "   Origin: $originNote" -ForegroundColor Green
 Write-Host "   Rollback kalau perlu: powershell -ExecutionPolicy Bypass -File .\rollback.ps1" -ForegroundColor DarkGray
 Write-Host "   Catatan: kalau script berhenti karena error, salinan key ada di %TEMP%\kencana_deploy_key_*.pem" -ForegroundColor DarkGray
 Write-Host "            (ACL-nya dibatasi ke user ini) dan otomatis dibersihkan di awal run berikutnya." -ForegroundColor DarkGray

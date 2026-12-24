@@ -126,6 +126,21 @@ jobs:
         with:
           ssh-private-key: ${{ secrets.SSH_PRIVATE_KEY }}
 
+      # ── Lock deploy di server (sama dengan yang dipakai deploy-local.ps1) ──
+      # Mencegah dua deploy berjalan bersamaan: dari GitHub Actions dan dari PC.
+      - name: 🔒 Ambil lock deploy di server
+        id: lock
+        if: github.event_name == 'workflow_dispatch' || steps.changes.outputs.website == 'true' || steps.changes.outputs.admin == 'true' || steps.changes.outputs.backend == 'true'
+        run: |
+          RES=$(ssh -o StrictHostKeyChecking=no -p ${{ secrets.SSH_PORT }} -c aes256-gcm@openssh.com ${{ secrets.SSH_USERNAME }}@${{ secrets.SSH_HOST }} \
+            "L=\$HOME/.kencana-deploy.lock; if mkdir \"\$L\" 2>/dev/null; then echo GOT; elif [ -d \"\$L\" ] && [ \$(( \$(date +%s) - \$(stat -c %Y \"\$L\" 2>/dev/null || echo 0) )) -gt 1800 ]; then rm -rf \"\$L\"; mkdir \"\$L\" 2>/dev/null && echo GOT_STALE || echo BUSY; else echo BUSY; fi" \
+            | tail -1)
+          echo "lock: $RES"
+          if [ "$RES" = "BUSY" ]; then
+            echo "❌ Deploy lain sedang berjalan di server (lock ~/.kencana-deploy.lock). Coba lagi beberapa menit lagi."
+            exit 1
+          fi
+
       - name: 🔵 Siapkan folder staging release (zero-downtime)
         if: github.event_name == 'workflow_dispatch' || steps.changes.outputs.website == 'true' || steps.changes.outputs.admin == 'true' || steps.changes.outputs.backend == 'true'
         run: |
@@ -371,3 +386,10 @@ jobs:
           rm -rf frontend/website/.nuxt frontend/website/.output frontend/admin/dist 2>/dev/null || true
           npm cache verify >/dev/null 2>&1 || true
           echo "Sisa disk setelah bersih-bersih: $(df -h / | awk 'NR==2{print $4}')"
+
+      # ── Lepas lock deploy (hanya kalau tadi berhasil diambil) ──
+      - name: 🔓 Lepas lock deploy
+        if: always() && steps.lock.outcome == 'success'
+        run: |
+          ssh -o StrictHostKeyChecking=no -p ${{ secrets.SSH_PORT }} -c aes256-gcm@openssh.com ${{ secrets.SSH_USERNAME }}@${{ secrets.SSH_HOST }} \
+            "rm -rf \$HOME/.kencana-deploy.lock 2>/dev/null; echo 'lock dilepas'" || true
