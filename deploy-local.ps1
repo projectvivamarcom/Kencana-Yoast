@@ -335,13 +335,18 @@ if (-not $UploadOnly) {
 }
 
 # ── 3. Upload ke server ──────────────────────────────────────────────────────
-Say "1/10 Siapkan folder release di server"
-$mkdirCmd = ("mkdir -p {0}/releases/{1}/server {0}/releases/{1}/public/_nuxt {0}/nuxt-web/tmp " +
-             "{0}/public_html/_nuxt {0}/public_html/admin {0}/public_html/laravel-api " +
+Say "1/10 Siapkan folder di server"
+# Folder release (server + _nuxt) hanya dibuat kalau website benar-benar di-build.
+# Kalau tidak, folder release kosong bisa menggeser jatah 5 release untuk rollback.
+$releasePart = ''
+if (-not $SkipWebsite) {
+  $releasePart = ("{0}/releases/{1}/server {0}/releases/{1}/public/_nuxt " -f $HomeDir, $Timestamp)
+}
+$basePart = ("{0}/nuxt-web/tmp {0}/public_html/_nuxt {0}/public_html/admin {0}/public_html/laravel-api " +
              "{0}/public_html/assets {0}/public_html/images {0}/public_html/fonts " +
              "{0}/public_html/models {0}/public_html/docs {0}/laravel/storage/api-docs " +
-             "{0}/laravel/resources {0}/laravel/public/uploads") -f $HomeDir, $Timestamp
-Invoke-Rsh $mkdirCmd
+             "{0}/laravel/resources {0}/laravel/public/uploads") -f $HomeDir
+Invoke-Rsh ("mkdir -p " + $releasePart + $basePart)
 
 if (-not $SkipWebsite) {
   Say "2/10 Upload Nuxt server -> folder staging"
