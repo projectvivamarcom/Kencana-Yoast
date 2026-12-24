@@ -152,6 +152,20 @@ export const eventsV2Api = {
     return res.data
   },
 
+  async updateTransaction(
+    id: number,
+    payload: {
+      amount: number
+      transaction_date: string
+      category: string
+      description: string
+      event_id?: number | null
+    }
+  ) {
+    const res = await api.put(`/admin/events/budget-ledger/transactions/${id}`, payload)
+    return res.data
+  },
+
   async getTransactions(params: Record<string, any>) {
     const res = await api.get('/admin/events/budget-ledger/transactions', { params })
     return res.data

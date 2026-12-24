@@ -476,4 +476,91 @@ class DepartmentBudgetLedgerController extends Controller
             'Content-Type' => 'text/csv; charset=UTF-8',
         ]);
     }
+
+    public function updateTransaction(Request $request, string $department, int $id): JsonResponse
+    {
+        $dept = $this->normalizeDepartment($department);
+        $trx = \App\Models\DepartmentBudgetTransaction::where('department', $dept)->findOrFail($id);
+
+        if ($trx->is_reversed || $trx->category === 'REVERSAL') {
+            return response()->json(['message' => 'Transaksi yang sudah dibatalkan atau merupakan reversal tidak dapat diubah.'], 422);
+        }
+
+        $validated = $request->validate([
+            'amount' => 'required|numeric|min:1',
+            'transaction_date' => 'required|date',
+            'category' => 'required|string|max:100',
+            'description' => 'required|string|max:1000',
+            'reference_no' => 'nullable|string|max:120',
+        ]);
+
+        $result = DB::transaction(function () use ($trx, $validated) {
+            $account = \App\Models\DepartmentBudgetAccount::where('id', $trx->account_id)
+                ->lockForUpdate()
+                ->firstOrFail();
+
+            $trx->amount = (float) $validated['amount'];
+            $trx->transaction_date = $validated['transaction_date'];
+            $trx->category = $validated['category'];
+            $trx->description = $validated['description'];
+            $trx->reference_no = $validated['reference_no'] ?? null;
+            $trx->save();
+
+            $allTrx = \App\Models\DepartmentBudgetTransaction::where('account_id', $account->id)
+                ->orderBy('transaction_date', 'asc')
+                ->orderBy('id', 'asc')
+                ->get();
+
+            $runningBalance = (float) $account->initial_balance;
+            $totalIn = 0.0;
+            $totalOut = 0.0;
+
+            foreach ($allTrx as $item) {
+                $amt = (float) $item->amount;
+                $before = $runningBalance;
+
+                if ($item->type === 'OUT') {
+                    $runningBalance -= $amt;
+                    if (!$item->is_reversed) {
+                        $totalOut += $amt;
+                    }
+                } else {
+                    $runningBalance += $amt;
+                    if ($item->category === 'REVERSAL') {
+                        $totalOut -= $amt;
+                    } elseif (!$item->is_reversed) {
+                        $totalIn += $amt;
+                    }
+                }
+
+                $item->balance_before = $before;
+                $item->balance_after = $runningBalance;
+                $item->save();
+            }
+
+            if ($runningBalance < 0) {
+                DB::rollBack();
+                return ['error' => true];
+            }
+
+            $account->total_in = $totalIn;
+            $account->total_out = max(0, $totalOut);
+            $account->current_balance = $runningBalance;
+            $account->save();
+
+            return ['error' => false, 'account' => $account, 'transaction' => $trx->fresh()];
+        });
+
+        if ($result['error']) {
+            return response()->json([
+                'message' => 'Perubahan nominal menyebabkan saldo anggaran menjadi negatif.',
+            ], 422);
+        }
+
+        return response()->json([
+            'message' => 'Transaksi anggaran berhasil diperbarui.',
+            'account' => $result['account'],
+            'transaction' => $result['transaction'],
+        ]);
+    }
 }

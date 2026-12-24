@@ -199,13 +199,20 @@
                 {{ formatRp(trx.balance_after) }}
               </td>
               <td class="px-4 py-3 text-center">
-                <button
-                  v-if="!trx.is_reversed && trx.category !== 'REVERSAL'"
-                  @click="openReverse(trx)"
-                  class="inline-flex items-center gap-1 px-2.5 py-1 text-[11px] font-semibold text-red-600 hover:bg-red-50 rounded-lg"
-                >
-                  <RotateCcw class="w-3 h-3" /> Reversal
-                </button>
+                <div v-if="!trx.is_reversed && trx.category !== 'REVERSAL'" class="inline-flex items-center justify-center gap-1">
+                  <button
+                    @click="openEdit(trx)"
+                    class="inline-flex items-center gap-1 px-2.5 py-1 text-[11px] font-semibold text-blue-600 hover:bg-blue-50 rounded-lg"
+                  >
+                    <Pencil class="w-3 h-3" /> Edit
+                  </button>
+                  <button
+                    @click="openReverse(trx)"
+                    class="inline-flex items-center gap-1 px-2.5 py-1 text-[11px] font-semibold text-red-600 hover:bg-red-50 rounded-lg"
+                  >
+                    <RotateCcw class="w-3 h-3" /> Reversal
+                  </button>
+                </div>
                 <span v-else class="text-[11px] text-gray-400">-</span>
               </td>
             </tr>
@@ -295,6 +302,44 @@
         </div>
       </div>
     </div>
+    <!-- Modal Edit Transaksi -->
+    <div v-if="showEdit && editingTrx" class="fixed inset-0 z-50 bg-black/40 flex items-center justify-center p-4">
+      <div class="bg-white rounded-2xl max-w-md w-full p-6 space-y-4 shadow-xl">
+        <div class="flex items-center justify-between">
+          <h3 class="text-base font-bold text-gray-900">Edit Transaksi ({{ editingTrx.transaction_code }})</h3>
+          <button @click="showEdit = false" class="text-gray-400 hover:text-gray-600 text-lg">&times;</button>
+        </div>
+        <div v-if="editError" class="p-3 rounded-lg bg-red-50 text-xs text-red-700">{{ editError }}</div>
+        <div class="space-y-3">
+          <div>
+            <label class="block text-xs font-semibold text-gray-600 mb-1">Tanggal Transaksi</label>
+            <input v-model="editForm.transaction_date" type="date" class="w-full px-3 py-2 border border-gray-200 rounded-xl text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-gray-600 mb-1">Kategori</label>
+            <input v-model="editForm.category" type="text" class="w-full px-3 py-2 border border-gray-200 rounded-xl text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-gray-600 mb-1">Nominal (Rp)</label>
+            <input v-model.number="editForm.amount" type="number" min="1" class="w-full px-3 py-2 border border-gray-200 rounded-xl text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-gray-600 mb-1">No. Referensi (Opsional)</label>
+            <input v-model="editForm.reference_no" type="text" class="w-full px-3 py-2 border border-gray-200 rounded-xl text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-gray-600 mb-1">Keterangan</label>
+            <textarea v-model="editForm.description" rows="2" class="w-full px-3 py-2 border border-gray-200 rounded-xl text-sm"></textarea>
+          </div>
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button @click="showEdit = false" class="px-4 py-2 text-xs font-semibold text-gray-600 hover:bg-gray-100 rounded-xl">Batal</button>
+          <button @click="submitEdit" :disabled="editSubmitting" class="px-4 py-2 text-xs font-semibold text-white bg-blue-600 hover:bg-blue-700 rounded-xl disabled:opacity-50">
+            {{ editSubmitting ? 'Menyimpan...' : 'Simpan Perubahan' }}
+          </button>
+        </div>
+      </div>
+    </div>
   </div>
 </template>
 
@@ -312,6 +357,7 @@ import {
   Download,
   Search,
   RotateCcw,
+  Pencil,
 } from 'lucide-vue-next'
 
 const props = defineProps<{
@@ -343,6 +389,17 @@ const transactions = ref<any[]>([])
 const pagination = ref({ current_page: 1, last_page: 1, total: 0 })
 
 const modalMode = ref<'topup' | 'expense' | null>(null)
+const showEdit = ref(false)
+const editSubmitting = ref(false)
+const editError = ref('')
+const editingTrx = ref<any>(null)
+const editForm = ref({
+  transaction_date: '',
+  category: '',
+  amount: 0,
+  reference_no: '',
+  description: '',
+})
 const form = ref({
   sub_pos_code: '',
   amount: 0,
@@ -494,6 +551,49 @@ async function openReverse(trx: any) {
     await fetchAll()
   } catch (err: any) {
     window.alert(err?.response?.data?.message || 'Gagal membatalkan transaksi.')
+  }
+}
+
+function openEdit(trx: any) {
+  editingTrx.value = trx
+  editForm.value = {
+    transaction_date: String(trx.transaction_date).slice(0, 10),
+    category: trx.category || '',
+    amount: Number(trx.amount),
+    reference_no: trx.reference_no || '',
+    description: trx.description || '',
+  }
+  editError.value = ''
+  showEdit.value = true
+}
+
+async function submitEdit() {
+  if (!editingTrx.value) return
+  if (!editForm.value.amount || editForm.value.amount <= 0) {
+    editError.value = 'Nominal harus lebih dari 0.'
+    return
+  }
+  if (!editForm.value.description.trim()) {
+    editError.value = 'Keterangan wajib diisi.'
+    return
+  }
+  editSubmitting.value = true
+  editError.value = ''
+  try {
+    await api.put(`${baseUrl.value}/transactions/${editingTrx.value.id}`, {
+      transaction_date: editForm.value.transaction_date,
+      category: editForm.value.category,
+      amount: Number(editForm.value.amount),
+      reference_no: editForm.value.reference_no || null,
+      description: editForm.value.description.trim(),
+    })
+    showEdit.value = false
+    editingTrx.value = null
+    await fetchAll()
+  } catch (err: any) {
+    editError.value = err?.response?.data?.message || 'Gagal memperbarui transaksi.'
+  } finally {
+    editSubmitting.value = false
   }
 }
 

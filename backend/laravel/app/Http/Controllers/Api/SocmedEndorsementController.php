@@ -741,10 +741,27 @@ class SocmedEndorsementController extends Controller
         $validated['created_by'] = $request->user()?->id;
         $validated['status'] = $validated['status'] ?? 'scheduled';
 
+        $kol = KolProfile::find($validated['kol_id']);
+
+        // Auto-create Google Calendar event & Google Meet link if configured
+        if ($validated['platform_type'] === 'online') {
+            $gcal = app(\App\Services\GoogleCalendarService::class)->createMeetingEvent([
+                'title' => $validated['title'],
+                'scheduled_at' => $validated['meeting_date'],
+                'duration_minutes' => $validated['duration_minutes'],
+                'description' => trim(implode("\n", array_filter([
+                    $kol ? "KOL: {$kol->name} (@{$kol->username})" : null,
+                    $validated['notes'] ?? null,
+                ]))),
+            ]);
+            if (!empty($gcal['meet_link']) && empty($validated['location_or_link'])) {
+                $validated['location_or_link'] = $gcal['meet_link'];
+            }
+        }
+
         $meeting = KolMeeting::create($validated);
 
         // Buat notifikasi in-app
-        $kol = KolProfile::find($validated['kol_id']);
         SocmedNotification::create([
             'user_id' => $request->user()?->id,
             'title' => 'Jadwal Meeting KOL Baru',

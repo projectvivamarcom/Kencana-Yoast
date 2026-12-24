@@ -456,4 +456,105 @@ class EventBudgetLedgerController extends Controller
 
         return $query;
     }
+
+    public function updateTransaction(Request $request, int $id): JsonResponse
+    {
+        $trx = EventBudgetTransaction::findOrFail($id);
+
+        if (!$this->canManageStaffCode($request, $trx->staff_code)) {
+            return response()->json(['message' => 'Anda tidak memiliki izin mengubah transaksi area ini.'], 403);
+        }
+
+        if ($trx->is_reversed || $trx->type === 'REVERSAL') {
+            return response()->json(['message' => 'Transaksi yang sudah di-reverse atau merupakan reversal tidak dapat diubah.'], 422);
+        }
+
+        $rules = [
+            'amount' => 'required|numeric|min:1',
+            'transaction_date' => 'required|date',
+            'category' => 'required|string|max:100',
+            'description' => 'required|string|max:1000',
+        ];
+        if ($trx->type === 'OUT') {
+            $rules['event_id'] = 'required|exists:events,id';
+        }
+
+        $validated = $request->validate($rules);
+
+        $result = DB::transaction(function () use ($trx, $validated) {
+            $account = EventBudgetAccount::where('id', $trx->account_id)
+                ->lockForUpdate()
+                ->firstOrFail();
+
+            $trx->amount = (float) $validated['amount'];
+            $trx->transaction_date = $validated['transaction_date'];
+            $trx->category = $validated['category'];
+            $trx->description = $validated['description'];
+
+            if ($trx->type === 'OUT' && isset($validated['event_id'])) {
+                $event = Event::with('branch')->findOrFail($validated['event_id']);
+                $trx->event_id = $event->id;
+                $trx->branch_name = $event->branch?->name ?? $event->area ?? '-';
+            }
+
+            $trx->save();
+
+            // Recalculate account totals and running balances chronologically
+            $allTrx = EventBudgetTransaction::where('account_id', $account->id)
+                ->orderBy('transaction_date', 'asc')
+                ->orderBy('id', 'asc')
+                ->get();
+
+            $runningBalance = (float) $account->initial_balance;
+            $totalIn = 0.0;
+            $totalOut = 0.0;
+
+            foreach ($allTrx as $item) {
+                $amt = (float) $item->amount;
+                $before = $runningBalance;
+
+                if ($item->type === 'OUT') {
+                    $runningBalance -= $amt;
+                    if (!$item->is_reversed) {
+                        $totalOut += $amt;
+                    }
+                } else {
+                    $runningBalance += $amt;
+                    if ($item->type === 'IN' && !$item->is_reversed) {
+                        $totalIn += $amt;
+                    } elseif ($item->type === 'REVERSAL') {
+                        $totalOut -= $amt;
+                    }
+                }
+
+                $item->balance_before = $before;
+                $item->balance_after = $runningBalance;
+                $item->save();
+            }
+
+            if ($runningBalance < 0) {
+                DB::rollBack();
+                return ['error' => true];
+            }
+
+            $account->total_in = $totalIn;
+            $account->total_out = max(0, $totalOut);
+            $account->current_balance = $runningBalance;
+            $account->save();
+
+            return ['error' => false, 'account' => $account, 'transaction' => $trx->fresh()->load('event:id,code,name')];
+        });
+
+        if ($result['error']) {
+            return response()->json([
+                'message' => 'Perubahan nominal menyebabkan saldo anggaran menjadi negatif.',
+            ], 422);
+        }
+
+        return response()->json([
+            'message' => 'Transaksi anggaran berhasil diperbarui.',
+            'account' => $result['account'],
+            'transaction' => $result['transaction'],
+        ]);
+    }
 }

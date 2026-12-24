@@ -65,6 +65,86 @@ let printRestoreTimer: any = null
 const loading = ref(true)
 const plans = ref<any[]>([])
 const kols = ref<any[]>([])
+const showQuickAddKol = ref(false)
+const savingQuickKol = ref(false)
+const quickKolError = ref('')
+const quickKolForm = reactive({
+  name: '',
+  username: '',
+  platform: 'instagram',
+  category: 'Arsitektur & Konstruksi',
+  account_id: '',
+  contact: '',
+  rating: 5,
+  payment_account: '',
+  notes: '',
+})
+
+function openGoogleCalendarFromForm() {
+  const title = meetingForm.title?.trim() || 'Meeting KOL Endorsement'
+  const startDt = meetingForm.meeting_date ? new Date(meetingForm.meeting_date) : new Date()
+  const durationMin = Math.max(15, Number(meetingForm.duration_minutes) || 45)
+  const endDt = new Date(startDt.getTime() + durationMin * 60000)
+
+  const fmt = (d: Date) => d.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}Z$/, 'Z')
+  const details = [
+    (meetingForm as any).notes || '',
+    meetingForm.location_or_link ? `Link/Lokasi: ${meetingForm.location_or_link}` : '',
+  ]
+    .filter(Boolean)
+    .join('\n\n')
+
+  const params = new URLSearchParams({
+    action: 'TEMPLATE',
+    text: title,
+    dates: `${fmt(startDt)}/${fmt(endDt)}`,
+    details,
+    location: meetingForm.location_or_link || '',
+  })
+
+  window.open(`https://calendar.google.com/calendar/render?${params.toString()}`, '_blank')
+}
+
+async function saveQuickKol() {
+  if (!quickKolForm.name.trim() || !quickKolForm.username.trim()) {
+    quickKolError.value = 'Nama dan username KOL wajib diisi.'
+    return
+  }
+  savingQuickKol.value = true
+  quickKolError.value = ''
+  try {
+    const res = await socmedApi.createKol({
+      name: quickKolForm.name.trim(),
+      username: quickKolForm.username.trim().replace(/^@/, ''),
+      platform: quickKolForm.platform,
+      category: quickKolForm.category.trim() || undefined,
+      account_id: quickKolForm.account_id ? Number(quickKolForm.account_id) : null,
+      contact: quickKolForm.contact.trim() || undefined,
+      rating: quickKolForm.rating || 5,
+      payment_account: quickKolForm.payment_account.trim() || undefined,
+      notes: quickKolForm.notes.trim() || undefined,
+    })
+    const created = res?.data ?? res
+    if (created?.id) {
+      kols.value.unshift(created)
+      planForm.kol_id = created.id
+    }
+    quickKolForm.name = ''
+    quickKolForm.username = ''
+    quickKolForm.platform = 'instagram'
+    quickKolForm.category = 'Arsitektur & Konstruksi'
+    quickKolForm.account_id = ''
+    quickKolForm.contact = ''
+    quickKolForm.rating = 5
+    quickKolForm.payment_account = ''
+    quickKolForm.notes = ''
+    showQuickAddKol.value = false
+  } catch (err: any) {
+    quickKolError.value = err?.response?.data?.message || 'Gagal menambahkan KOL.'
+  } finally {
+    savingQuickKol.value = false
+  }
+}
 const accounts = ref<any[]>([])
 const planAccountFilter = ref('all')
 
@@ -3305,9 +3385,18 @@ onUnmounted(() => {
 
           <!-- Link / Alamat Lokasi -->
           <div>
-            <label class="block font-semibold mb-1">
-              {{ meetingForm.platform_type === 'online' ? 'Link Google Meet / Zoom *' : 'Alamat Lokasi Pertemuan *' }}
-            </label>
+            <div class="flex items-center justify-between mb-1">
+              <label class="block font-semibold">
+                {{ meetingForm.platform_type === 'online' ? 'Link Google Meet / Zoom *' : 'Alamat Lokasi Pertemuan *' }}
+              </label>
+              <button
+                type="button"
+                @click="openGoogleCalendarFromForm"
+                class="text-[11px] font-semibold text-blue-600 hover:text-blue-700"
+              >
+                + Buka di Google Calendar
+              </button>
+            </div>
             <input
               v-model="meetingForm.location_or_link"
               type="text"
@@ -5031,7 +5120,16 @@ onUnmounted(() => {
         <div class="p-6 overflow-y-auto space-y-4 text-xs">
           <div class="grid grid-cols-2 gap-3">
             <div>
-              <label class="block font-semibold mb-1">KOL *</label>
+              <div class="flex items-center justify-between mb-1">
+                <label class="block font-semibold">KOL *</label>
+                <button
+                  type="button"
+                  @click="showQuickAddKol = true; quickKolError = ''"
+                  class="text-[11px] font-semibold text-red-600 hover:text-red-700"
+                >
+                  + Tambah KOL
+                </button>
+              </div>
               <select v-model="planForm.kol_id" class="w-full bg-slate-50 p-2.5 rounded-lg border text-xs dark:bg-slate-800/60 text-slate-800 dark:text-slate-100">
                 <option v-for="k in kols" :key="k.id" :value="k.id">
                   {{ k.name }} (@{{ k.username }}) — {{ k.platform }}
@@ -5120,6 +5218,83 @@ onUnmounted(() => {
             {{ createPlanSubmitting ? 'Menyimpan...' : 'Simpan Rencana' }}
           </button>
         </div>
+      </div>
+    </div>
+
+    <!-- MODAL TAMBAH KOL (QUICK ADD DARI BUAT RENCANA) -->
+    <div v-if="showQuickAddKol" class="fixed inset-0 z-[60] flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs">
+      <div class="bg-white dark:bg-slate-900 w-full max-w-md rounded-lg border border-slate-200 dark:border-slate-800 shadow-xl p-6 space-y-4 text-xs">
+        <div class="flex items-center justify-between pb-2 border-b">
+          <h2 class="text-sm font-semibold text-slate-900 dark:text-white">Tambah KOL</h2>
+          <button type="button" @click="showQuickAddKol = false"><X class="w-4 h-4 text-slate-400" /></button>
+        </div>
+
+        <div v-if="quickKolError" class="p-2.5 rounded-lg bg-red-50 text-red-700 text-xs">{{ quickKolError }}</div>
+
+        <form @submit.prevent="saveQuickKol" class="space-y-3">
+          <div>
+            <label class="block text-slate-700 font-semibold mb-1 dark:text-slate-300">Nama / Channel *</label>
+            <input v-model="quickKolForm.name" type="text" placeholder="Mis. Mitrabangun Arsitektur" required class="w-full bg-slate-50 p-2 rounded-lg border text-xs dark:bg-slate-800/60 text-slate-800 dark:text-slate-100" />
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-slate-700 font-semibold mb-1 dark:text-slate-300">Username *</label>
+              <input v-model="quickKolForm.username" type="text" placeholder="mitrabangun" required class="w-full bg-slate-50 p-2 rounded-lg border text-xs dark:bg-slate-800/60 text-slate-800 dark:text-slate-100" />
+            </div>
+            <div>
+              <label class="block text-slate-700 font-semibold mb-1 dark:text-slate-300">Platform</label>
+              <select v-model="quickKolForm.platform" class="w-full bg-slate-50 p-2 rounded-lg border text-xs dark:bg-slate-800/60 text-slate-800 dark:text-slate-100">
+                <option value="instagram">Instagram</option>
+                <option value="tiktok">TikTok</option>
+                <option value="youtube">YouTube</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-slate-700 font-semibold mb-1 dark:text-slate-300">Kategori</label>
+            <input v-model="quickKolForm.category" type="text" placeholder="Arsitektur & Konstruksi" class="w-full bg-slate-50 p-2 rounded-lg border text-xs dark:bg-slate-800/60 text-slate-800 dark:text-slate-100" />
+          </div>
+
+          <div>
+            <label class="block text-slate-700 font-semibold mb-1 dark:text-slate-300">Akun Target</label>
+            <select v-model="quickKolForm.account_id" class="w-full bg-slate-50 p-2 rounded-lg border text-xs dark:bg-slate-800/60 text-slate-800 dark:text-slate-100">
+              <option value="">Umum / Multi-Akun</option>
+              <option v-for="acc in accounts" :key="acc.id" :value="acc.id">
+                {{ acc.account_name }} ({{ acc.account_handle }}) &bull; {{ acc.platform }}
+              </option>
+            </select>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-slate-700 font-semibold mb-1 dark:text-slate-300">WhatsApp</label>
+              <input v-model="quickKolForm.contact" type="text" placeholder="08123456789" class="w-full bg-slate-50 p-2 rounded-lg border text-xs dark:bg-slate-800/60 text-slate-800 dark:text-slate-100" />
+            </div>
+            <div>
+              <label class="block text-slate-700 font-semibold mb-1 dark:text-slate-300">Rating</label>
+              <input v-model.number="quickKolForm.rating" type="number" step="0.1" min="1" max="5" class="w-full bg-slate-50 p-2 rounded-lg border text-xs dark:bg-slate-800/60 text-slate-800 dark:text-slate-100" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-slate-700 font-semibold mb-1 dark:text-slate-300">Rekening</label>
+            <input v-model="quickKolForm.payment_account" type="text" placeholder="BCA 12345678 a.n Mitrabangun" class="w-full bg-slate-50 p-2 rounded-lg border text-xs dark:bg-slate-800/60 text-slate-800 dark:text-slate-100" />
+          </div>
+
+          <div>
+            <label class="block text-slate-700 font-semibold mb-1 dark:text-slate-300">Catatan</label>
+            <textarea v-model="quickKolForm.notes" rows="2" placeholder="Karakter konten, rate, syarat kerja sama..." class="w-full bg-slate-50 p-2 rounded-lg border text-xs dark:bg-slate-800/60 text-slate-800 dark:text-slate-100"></textarea>
+          </div>
+
+          <div class="flex justify-end space-x-2 pt-2 border-t">
+            <button type="button" @click="showQuickAddKol = false" class="px-4 py-2 border rounded-lg text-slate-600 font-semibold dark:text-slate-300">Batal</button>
+            <button type="submit" :disabled="savingQuickKol" class="px-4 py-2 bg-[#C8102E] hover:bg-red-700 text-white rounded-lg font-semibold disabled:opacity-50">
+              {{ savingQuickKol ? 'Menyimpan...' : 'Simpan' }}
+            </button>
+          </div>
+        </form>
       </div>
     </div>
 
