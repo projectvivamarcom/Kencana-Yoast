@@ -200,3 +200,17 @@ Setelah runner muncul **Idle** di Settings → Actions → Runners, deploy 0 men
    (require PR review) + Code Owners untuk `.github/workflows/**`.
 4. `deploy_key`, `.env.deploy.local`, dan `laravel-production.env` **tidak boleh di-commit**
    (semuanya sudah ada di `.gitignore`).
+
+---
+
+## Jalur B+ — Auto-deploy saat commit (pengganti Actions)
+
+Klik 2x **`AUTO-DEPLOY.bat`**. Biarkan jendelanya terbuka. Setiap 15 detik script
+(`auto-deploy.ps1`) mengecek `origin/main`; kalau ada commit baru yang belum ter-deploy,
+deploy lokal jalan sendiri (hanya app yang filenya berubah), dan
+`logs\deploy\latest-status.html` terus auto-refresh: kuning `SEDANG JALAN` -> hijau
+`DEPLOY SELESAI` / merah `DEPLOY GAGAL`.
+
+Alur kerja jadi sama seperti Actions: commit -> push ke `main` -> deploy jalan otomatis
+sampai berhasil. Kalau gagal, commit yang sama tidak diulang otomatis; perbaiki lalu
+commit/push baru. Kalau working tree kotor, auto-deploy menunggu.

@@ -283,7 +283,8 @@ function Get-StatusHtml([string]$State, [string]$Message) {
   $lines = @()
   $lines += '<!DOCTYPE html>'
   $lines += '<html lang="id"><head><meta charset="utf-8"><title>Status Deploy Kencana</title>'
-  if ($State -eq 'RUNNING') { $lines += '<meta http-equiv="refresh" content="3">' }
+  # Selalu auto-refresh supaya tab yang dibiarkan terbuka ikut menampilkan deploy berikutnya
+  $lines += '<meta http-equiv="refresh" content="3">'
   $lines += '<style>body{font-family:Segoe UI,Arial,sans-serif;margin:0;background:#f1f5f9}'
   $lines += ".banner{background:$color;color:#fff;padding:26px 32px;font-size:30px;font-weight:700}"
   $lines += '.box{background:#fff;margin:22px 32px;padding:18px 24px;border-radius:10px;box-shadow:0 1px 3px rgba(0,0,0,.15)}'
