@@ -1,0 +1,273 @@
+﻿<#
+.SYNOPSIS
+  Deploy darurat Kencana dari PC lokal ke Niagahoster — TANPA GitHub Actions (0 menit kuota),
+  TANPA WSL/Ubuntu: murni pakai ssh, scp, dan tar bawaan Windows.
+
+.DESCRIPTION
+  Fallback kalau kuota Actions habis (2.000 menit/bulan) atau runner GitHub bermasalah.
+  Build dijalankan di Windows, upload pakai tar + scp, lalu langkah di server (symlink atomic,
+  migrate, purge Cloudflare) dijalankan lewat ssh — mengikuti alur .github/workflows/deploy.yml.
+
+  Kredensial dibaca dari .env.deploy.local (tidak di-commit). Salin dari .env.deploy.example.
+
+.EXAMPLE
+  powershell -ExecutionPolicy Bypass -File .\deploy-local.ps1
+  powershell -ExecutionPolicy Bypass -File .\deploy-local.ps1 -SkipWebsite
+  powershell -ExecutionPolicy Bypass -File .\deploy-local.ps1 -UploadOnly
+  powershell -ExecutionPolicy Bypass -File .\deploy-local.ps1 -StaticFolders assets,images
+
+  Static media (public\assets, images, docs, models) TIDAK ikut di-upload kecuali disebut
+  di -StaticFolders, karena totalnya ±837 MB dan tanpa rsync upload-nya selalu full.
+
+.NOTES
+  Kalau muncul "running scripts is disabled on this system", jalankan seperti contoh di atas
+  (pakai -ExecutionPolicy Bypass) atau izinkan sekali: Set-ExecutionPolicy -Scope CurrentUser RemoteSigned
+
+  PENTING saat mengedit file ini: simpan sebagai UTF-8 DENGAN BOM. PowerShell 5.1 membaca file
+  .ps1 tanpa BOM sebagai ANSI, sehingga karakter seperti emoji/panah bisa terbaca sebagai tanda kutip
+  dan bikin script gagal di-parse.
+#>
+[CmdletBinding()]
+param(
+  [switch]$SkipWebsite,
+  [switch]$SkipAdmin,
+  [switch]$SkipBackend,
+  [switch]$UploadOnly,
+  # Folder static yang ikut di-upload, mis: -StaticFolders assets,images
+  # (opsional, karena totalnya ±837 MB: assets 487 MB, images 299 MB, docs 47 MB, models 4 MB)
+  [string[]]$StaticFolders = @()
+)
+
+$ErrorActionPreference = 'Stop'
+Set-Location -LiteralPath $PSScriptRoot
+
+# ── 1. Baca .env.deploy.local ────────────────────────────────────────────────
+$envFile = Join-Path $PSScriptRoot '.env.deploy.local'
+if (-not (Test-Path -LiteralPath $envFile)) {
+  throw ".env.deploy.local tidak ditemukan. Salin dari .env.deploy.example lalu isi kredensialnya."
+}
+$cfg = @{}
+foreach ($line in Get-Content -LiteralPath $envFile) {
+  $trim = $line.Trim()
+  if ($trim -eq '' -or $trim.StartsWith('#')) { continue }
+  $i = $trim.IndexOf('=')
+  if ($i -lt 1) { continue }
+  $cfg[$trim.Substring(0, $i).Trim()] = $trim.Substring($i + 1).Trim()
+}
+foreach ($required in 'SSH_HOST', 'SSH_PORT', 'SSH_USERNAME', 'SSH_KEY_PATH') {
+  if (-not $cfg.ContainsKey($required) -or [string]::IsNullOrWhiteSpace($cfg[$required])) {
+    throw "Variabel $required belum diisi di .env.deploy.local"
+  }
+}
+
+$Target    = "$($cfg['SSH_USERNAME'])@$($cfg['SSH_HOST'])"
+$HomeDir   = "/home/$($cfg['SSH_USERNAME'])"
+$Timestamp = Get-Date -Format 'yyyyMMddHHmmss'
+
+# Private key disalin ke %TEMP% lalu ACL-nya dibatasi — OpenSSH Windows menolak key
+# yang izinnya terlalu longgar ("Permissions are too open").
+$keySrc = $cfg['SSH_KEY_PATH']
+if (-not (Test-Path -LiteralPath $keySrc)) { throw "SSH key tidak ditemukan: $keySrc" }
+
+# Bersihkan sisa salinan key dari run sebelumnya yang gagal di tengah jalan.
+# File itu ACL-nya sudah dibatasi ke read-only, jadi /reset dulu supaya bisa dihapus.
+Get-ChildItem -Path $env:TEMP -Filter 'kencana_deploy_key*' -File -ErrorAction SilentlyContinue | ForEach-Object {
+  & icacls $_.FullName /reset *> $null
+  Remove-Item -LiteralPath $_.FullName -Force -ErrorAction SilentlyContinue
+}
+
+# Nama unik tiap run → tidak pernah bentrok dengan sisa run sebelumnya.
+$tmpKey = Join-Path $env:TEMP ("kencana_deploy_key_{0}.pem" -f (Get-Date -Format 'yyyyMMddHHmmssfff'))
+Copy-Item -LiteralPath $keySrc -Destination $tmpKey -Force
+& icacls $tmpKey /inheritance:r /grant:r "$($env:USERNAME):(R)" | Out-Null
+
+$sshArgs = @('-i', $tmpKey, '-p', $cfg['SSH_PORT'], '-c', 'aes256-gcm@openssh.com',
+             '-o', 'StrictHostKeyChecking=no', '-o', 'UserKnownHostsFile=NUL', '-o', 'LogLevel=ERROR')
+$scpArgs = @('-i', $tmpKey, '-P', $cfg['SSH_PORT'], '-c', 'aes256-gcm@openssh.com',
+             '-o', 'StrictHostKeyChecking=no', '-o', 'UserKnownHostsFile=NUL', '-o', 'LogLevel=ERROR')
+
+function Say([string]$msg) { Write-Host "`n▶ $msg" -ForegroundColor Cyan }
+
+function Invoke-Rsh([string]$Command) {
+  & ssh @sshArgs $Target $Command
+  if ($LASTEXITCODE -ne 0) { throw "Perintah SSH gagal (exit $LASTEXITCODE): $Command" }
+}
+
+# Upload 1 folder: tar (Windows) → scp → extract di server. Tanpa rsync, jadi selalu full upload.
+# -NoCompress dipakai untuk media (jpg/png/webp) yang sudah terkompresi → hemat waktu CPU.
+function Send-Dir([string]$LocalDir, [string]$RemoteDir, [switch]$Clean, [switch]$NoCompress) {
+  if (-not (Test-Path -LiteralPath $LocalDir)) { throw "Folder lokal tidak ada: $LocalDir" }
+  $packFlag = '-czf'; $unpackFlag = '-xzf'; $ext = 'tgz'
+  if ($NoCompress) { $packFlag = '-cf'; $unpackFlag = '-xf'; $ext = 'tar' }
+  $name = "kencana_$([guid]::NewGuid().ToString('N')).$ext"
+  $tmp  = Join-Path $env:TEMP $name
+  & tar $packFlag $tmp -C $LocalDir .
+  if ($LASTEXITCODE -ne 0) { throw "tar gagal: $LocalDir" }
+  & scp @scpArgs $tmp "${Target}:/tmp/$name"
+  if ($LASTEXITCODE -ne 0) { throw "scp gagal: $name" }
+  $pre = ''
+  if ($Clean) { $pre = "rm -rf '$RemoteDir'/* 2>/dev/null || true; " }
+  Invoke-Rsh "mkdir -p '$RemoteDir' && ${pre}tar $unpackFlag /tmp/$name -C '$RemoteDir' && rm -f /tmp/$name"
+  Remove-Item -LiteralPath $tmp -Force -ErrorAction SilentlyContinue
+}
+
+function Send-File([string]$LocalFile, [string]$RemotePath) {
+  if (-not (Test-Path -LiteralPath $LocalFile)) { throw "File lokal tidak ada: $LocalFile" }
+  & scp @scpArgs $LocalFile "${Target}:${RemotePath}"
+  if ($LASTEXITCODE -ne 0) { throw "scp gagal: $LocalFile" }
+}
+
+Write-Host "▶ Deploy Kencana LOKAL (0 menit GitHub Actions, tanpa WSL)" -ForegroundColor Cyan
+Write-Host "  Target : $Target (port $($cfg['SSH_PORT']))" -ForegroundColor DarkGray
+
+# ── 2. Build di Windows ──────────────────────────────────────────────────────
+if (-not $UploadOnly) {
+  # Env build Nuxt & Admin → sama seperti di .github/workflows/deploy.yml
+  $env:NODE_ENV = 'production'
+  $env:NUXT_PUBLIC_API_BASE = ''
+  foreach ($k in 'AI_PROVIDER', 'GEMINI_API_KEY', 'GEMINI_MODEL', 'GROQ_API_KEY', 'GROQ_MODEL',
+                 'QDRANT_URL', 'QDRANT_API_KEY', 'QDRANT_COLLECTION',
+                 'VITE_API_BASE_URL', 'VITE_LARAVEL_API_BASE_URL') {
+    if ($cfg.ContainsKey($k)) { Set-Item -Path "Env:$k" -Value $cfg[$k] }
+  }
+
+  if (-not $SkipWebsite) {
+    Say "[build 1/2] Build Nuxt website"
+    Push-Location -LiteralPath 'frontend\website'
+    try {
+      npm ci --prefer-offline --no-audit --no-fund
+      if ($LASTEXITCODE -ne 0) { throw "npm ci (website) gagal" }
+      npm run build
+      if ($LASTEXITCODE -ne 0) { throw "npm run build (website) gagal" }
+    } finally { Pop-Location }
+  } else { Write-Host "`n⏭  Website dilewati (-SkipWebsite)" -ForegroundColor Yellow }
+
+  if (-not $SkipAdmin) {
+    Say "[build 2/2] Build Admin Portal"
+    Push-Location -LiteralPath 'frontend\admin'
+    try {
+      npm ci --prefer-offline --no-audit --no-fund
+      if ($LASTEXITCODE -ne 0) { throw "npm ci (admin) gagal" }
+      npm run build
+      if ($LASTEXITCODE -ne 0) { throw "npm run build (admin) gagal" }
+    } finally { Pop-Location }
+  } else { Write-Host "`n⏭  Admin dilewati (-SkipAdmin)" -ForegroundColor Yellow }
+} else {
+  Write-Host "`n⏭  -UploadOnly: build dilewati (memakai hasil build yang sudah ada)" -ForegroundColor Yellow
+}
+
+# ── 3. Upload ke server ──────────────────────────────────────────────────────
+Say "1/10 Siapkan folder release di server"
+$mkdirCmd = ("mkdir -p {0}/releases/{1}/server {0}/releases/{1}/public/_nuxt {0}/nuxt-web/tmp " +
+             "{0}/public_html/_nuxt {0}/public_html/admin {0}/public_html/laravel-api " +
+             "{0}/public_html/assets {0}/public_html/images {0}/public_html/fonts " +
+             "{0}/public_html/models {0}/public_html/docs {0}/laravel/storage/api-docs " +
+             "{0}/laravel/resources {0}/laravel/public/uploads") -f $HomeDir, $Timestamp
+Invoke-Rsh $mkdirCmd
+
+if (-not $SkipWebsite) {
+  Say "2/10 Upload Nuxt server -> folder staging"
+  Send-Dir 'frontend\website\.output\server' "$HomeDir/releases/$Timestamp/server"
+  Say "3/10 Upload aset _nuxt -> staging + public_html"
+  Send-Dir 'frontend\website\.output\public\_nuxt' "$HomeDir/releases/$Timestamp/public/_nuxt"
+  Send-Dir 'frontend\website\.output\public\_nuxt' "$HomeDir/public_html/_nuxt"
+} else { Write-Host "⏭  Upload website dilewati" -ForegroundColor Yellow }
+
+if (-not $SkipAdmin) {
+  Say "4/10 Deploy Admin Portal -> public_html/admin"
+  Send-Dir 'frontend\admin\dist' "$HomeDir/public_html/admin" -Clean
+} else { Write-Host "⏭  Upload admin dilewati" -ForegroundColor Yellow }
+
+Say "5/10 Deploy bridges + .htaccess"
+Send-Dir  'deploy_bridge\laravel-api'        "$HomeDir/public_html/laravel-api"
+Send-Dir  'deploy_bridge\admin'              "$HomeDir/public_html/admin"
+Send-File 'deploy_bridge\uploads-bridge.php' "$HomeDir/public_html/uploads-bridge.php"
+Send-File 'deploy_bridge\.htaccess'          "$HomeDir/public_html/.htaccess"
+
+if (-not $SkipBackend) {
+  Say "6/10 Deploy Backend Laravel (app, routes, database, config, resources)"
+  Send-Dir  'backend\laravel\app'              "$HomeDir/laravel/app"
+  Send-Dir  'backend\laravel\routes'           "$HomeDir/laravel/routes"
+  Send-Dir  'backend\laravel\database'         "$HomeDir/laravel/database"
+  Send-Dir  'backend\laravel\config'           "$HomeDir/laravel/config"
+  Send-Dir  'backend\laravel\resources'        "$HomeDir/laravel/resources"
+  Send-File 'backend\laravel\composer.json'    "$HomeDir/laravel/composer.json"
+  Send-File 'backend\laravel\composer.lock'    "$HomeDir/laravel/composer.lock"
+  Send-Dir  'backend\laravel\storage\api-docs' "$HomeDir/laravel/storage/api-docs"
+
+  Say "7/10 Composer install di server"
+  Invoke-Rsh "cd $HomeDir/laravel && composer install --no-dev --optimize-autoloader --no-interaction --prefer-dist 2>&1 | tail -20 && echo Composer-install-selesai"
+} else { Write-Host "⏭  Backend dilewati (-SkipBackend)" -ForegroundColor Yellow }
+
+Say "8/10 Upload file root (favicon, robots.txt, site.webmanifest)"
+$pub = 'frontend\website\public'
+$rootFiles = Get-ChildItem -LiteralPath $pub -File | Where-Object {
+  $_.Name -like 'favicon*' -or $_.Name -eq 'apple-touch-icon.png' -or
+  $_.Name -eq 'site.webmanifest' -or $_.Name -eq 'robots.txt' -or $_.Name -like 'google*.html'
+}
+foreach ($f in $rootFiles) { Send-File $f.FullName "$HomeDir/public_html/$($f.Name)" }
+
+# Folder static besar (assets 487 MB, images 299 MB, docs 47 MB, models 4 MB) hanya di-upload
+# kalau diminta lewat -StaticFolders, karena tanpa rsync upload-nya selalu full.
+if ($StaticFolders.Count -gt 0) {
+  foreach ($folder in $StaticFolders) {
+    $local = Join-Path $pub $folder
+    if (-not (Test-Path -LiteralPath $local)) {
+      throw "Folder static tidak dikenal: $folder (pilihan: assets, images, fonts, models, docs)"
+    }
+    Say "8b/10 Upload static folder: $folder (tanpa kompresi, bisa lama)"
+    Send-Dir $local "$HomeDir/public_html/$folder" -NoCompress
+  }
+} else {
+  Write-Host "⏭  Static folder (assets/images/fonts/models/docs) dilewati." -ForegroundColor Yellow
+  Write-Host "     Kalau ada gambar/aset yang berubah: -StaticFolders assets,images" -ForegroundColor DarkGray
+}
+
+# ── 9. Atomic switch (hanya kalau website di-build) + permission + migrate ──
+Say "9/10 Atomic switch + permission + migrate"
+if (-not $SkipWebsite) {
+  $rel = "$HomeDir/releases/$Timestamp"
+  $switchCmd = "RELEASE_DIR=$rel; OUTPUT_LINK=$HomeDir/nuxt-web/.output; " +
+               'find $RELEASE_DIR -type d -exec chmod 755 {} + 2>/dev/null || true; ' +
+               'find $RELEASE_DIR -type f -exec chmod 644 {} + 2>/dev/null || true; ' +
+               'ln -sfn $RELEASE_DIR $OUTPUT_LINK && echo Symlink-switched-atomic; ' +
+               "touch $HomeDir/nuxt-web/tmp/restart.txt 2>/dev/null || true"
+  Invoke-Rsh $switchCmd
+}
+
+$permCmd = "for d in _nuxt admin laravel-api assets images fonts models docs; do " +
+           "find $HomeDir/public_html/`$d -type d -exec chmod 755 {} + 2>/dev/null || true; " +
+           "find $HomeDir/public_html/`$d -type f -exec chmod 644 {} + 2>/dev/null || true; done; " +
+           "find $HomeDir/laravel/resources -type d -exec chmod 755 {} + 2>/dev/null || true; " +
+           "find $HomeDir/laravel/resources -type f -exec chmod 644 {} + 2>/dev/null || true; " +
+           "ln -sfn $HomeDir/laravel/public/uploads $HomeDir/public_html/uploads; " +
+           "ln -sfn $HomeDir/laravel/storage/app/public $HomeDir/public_html/storage; " +
+           "php $HomeDir/laravel/artisan migrate --force 2>/dev/null || true; " +
+           "php $HomeDir/laravel/artisan db:seed --class=RolePermissionSeeder --force 2>/dev/null || true; " +
+           "php $HomeDir/laravel/artisan optimize:clear 2>/dev/null || true; " +
+           "ls -dt $HomeDir/releases/* | tail -n +6 | xargs rm -rf 2>/dev/null || true; " +
+           "echo Permission-migrate-prune-selesai"
+Invoke-Rsh $permCmd
+
+# ── 10. Purge Cloudflare ─────────────────────────────────────────────────────
+if ($cfg['CLOUDFLARE_ZONE_ID'] -and $cfg['CLOUDFLARE_API_TOKEN']) {
+  Say "10/10 Purge cache Cloudflare"
+  $uri = "https://api.cloudflare.com/client/v4/zones/$($cfg['CLOUDFLARE_ZONE_ID'])/purge_cache"
+  try {
+    $resp = Invoke-WebRequest -Uri $uri -Method Post -UseBasicParsing -ContentType 'application/json' `
+      -Headers @{ Authorization = "Bearer $($cfg['CLOUDFLARE_API_TOKEN'])" } `
+      -Body '{"purge_everything":true}'
+    Write-Host "   Cloudflare HTTP $($resp.StatusCode) - cache dibersihkan ✅"
+  } catch {
+    Write-Host "   ⚠️ Gagal purge Cloudflare: $($_.Exception.Message)" -ForegroundColor Yellow
+  }
+} else {
+  Write-Host "`n⏭  Lewati purge Cloudflare (CLOUDFLARE_ZONE_ID / CLOUDFLARE_API_TOKEN kosong)" -ForegroundColor Yellow
+}
+
+Remove-Item -LiteralPath $tmpKey -Force -ErrorAction SilentlyContinue
+
+Say "🎉 Deploy lokal selesai (release $Timestamp)"
+Write-Host "   Cek: https://kencanaindonesia.co.id  |  https://kencanaindonesia.co.id/admin" -ForegroundColor Green
+Write-Host "   Catatan: kalau script berhenti karena error, salinan key ada di %TEMP%\kencana_deploy_key_*.pem" -ForegroundColor DarkGray
+Write-Host "            (ACL-nya dibatasi ke user ini) dan otomatis dibersihkan di awal run berikutnya." -ForegroundColor DarkGray

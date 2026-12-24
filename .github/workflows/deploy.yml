@@ -3,7 +3,29 @@ name: 🚀 Deploy Kencana ke Niagahoster
 on:
   push:
     branches: [main]
+    # Push yang isinya cuma dokumentasi/scratch tidak perlu memicu build + deploy
+    paths-ignore:
+      - '**.md'
+      - 'docs/**'
+      - 'scratch/**'
+      - 'strix_runs/**'
   workflow_dispatch:
+    inputs:
+      runner:
+        description: 'Mesin build: github-hosted (runner GitHub, memakai kuota 2.000 menit/bulan) atau self-hosted (kalau runner sudah terpasang di PC/VM → 0 menit)'
+        type: choice
+        required: true
+        default: github-hosted
+        options:
+          - github-hosted
+          - self-hosted
+
+# Satu deploy per branch pada satu waktu.
+# Push baru saat deploy masih jalan → run lama dibatalkan (anti-antrean di self-hosted runner
+# dan mencegah dua deploy berjalan bersamaan).
+concurrency:
+  group: deploy-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   # ─────────────────────────────────────────
@@ -11,23 +33,60 @@ jobs:
   # ─────────────────────────────────────────
   build-and-deploy:
     name: Build & Deploy ke Hosting
-    runs-on: ubuntu-latest
+    # Default: runner GitHub (ubuntu-latest). Kalau nanti ada self-hosted runner terpasang,
+    # Actions → Run workflow → pilih "self-hosted" untuk deploy 0 menit.
+    runs-on: ${{ (inputs.runner == 'self-hosted') && fromJSON('["self-hosted","linux"]') || 'ubuntu-latest' }}
+    # Batas aman supaya job yang hang tidak menggantung antrean runner (berlaku juga di github-hosted)
+    timeout-minutes: 45
 
     steps:
       - name: Checkout kode
         uses: actions/checkout@v4
 
+      # ─────────────────────────────────────────
+      # Hemat menit Actions: hanya build app yang foldernya berubah.
+      #   push biasa    → build seperlunya saja (Nuxt / Admin / Backend)
+      #   workflow_dispatch (manual) → selalu build semuanya
+      # ─────────────────────────────────────────
+      - name: 🔍 Deteksi folder yang berubah
+        id: changes
+        uses: dorny/paths-filter@v3
+        with:
+          filters: |
+            website:
+              - 'frontend/website/**'
+            admin:
+              - 'frontend/admin/**'
+            backend:
+              - 'backend/laravel/**'
+              - 'deploy_bridge/**'
+
       - name: Setup Node.js 20
         uses: actions/setup-node@v4
         with:
           node-version: '20'
+          # Cache npm dipakai kalau job jalan di github-hosted (runner baru tiap kali).
+          # Di self-hosted, cache ~/.npm sudah persisten di disk mesin → npm ci otomatis cepat.
+          cache: 'npm'
+          cache-dependency-path: |
+            frontend/website/package-lock.json
+            frontend/admin/package-lock.json
 
-      # ── Build Nuxt 3 Website ──
+      - name: ℹ️ Info mesin build
+        run: |
+          echo "Runner    : ${{ runner.name }}"
+          echo "Platform  : ${{ runner.os }} / ${{ runner.arch }}"
+          echo "Node/npm  : $(node -v) / npm $(npm -v)"
+          echo "Sisa disk : $(df -h / | awk 'NR==2{print $4}')"
+
+      # ── Build Nuxt 3 Website (hanya jika frontend/website berubah) ──
       - name: Install dependencies Nuxt
+        if: github.event_name == 'workflow_dispatch' || steps.changes.outputs.website == 'true'
         working-directory: frontend/website
-        run: npm ci
+        run: npm ci --prefer-offline --no-audit --no-fund
 
       - name: Build Nuxt untuk production
+        if: github.event_name == 'workflow_dispatch' || steps.changes.outputs.website == 'true'
         working-directory: frontend/website
         env:
           NODE_ENV: production
@@ -42,12 +101,14 @@ jobs:
           NUXT_PUBLIC_API_BASE: ''
         run: npm run build
 
-      # ── Build Vue 3 Admin Portal ──
+      # ── Build Vue 3 Admin Portal (hanya jika frontend/admin berubah) ──
       - name: Install dependencies Admin
+        if: github.event_name == 'workflow_dispatch' || steps.changes.outputs.admin == 'true'
         working-directory: frontend/admin
-        run: npm ci
+        run: npm ci --prefer-offline --no-audit --no-fund
 
       - name: Build Admin untuk production
+        if: github.event_name == 'workflow_dispatch' || steps.changes.outputs.admin == 'true'
         working-directory: frontend/admin
         env:
           NODE_ENV: production
@@ -56,12 +117,17 @@ jobs:
         run: npm run build
 
       # ── Deploy ke Niagahoster via SSH ──
+      # Semua langkah SSH memakai kondisi "ada yang berubah" supaya push yang tidak
+      # menyentuh website/admin/backend tidak membuat folder release kosong di server
+      # (folder kosong bisa menggeser 5 release asli yang dipakai untuk rollback).
       - name: Setup SSH Agent
+        if: github.event_name == 'workflow_dispatch' || steps.changes.outputs.website == 'true' || steps.changes.outputs.admin == 'true' || steps.changes.outputs.backend == 'true'
         uses: webfactory/ssh-agent@v0.9.0
         with:
           ssh-private-key: ${{ secrets.SSH_PRIVATE_KEY }}
 
       - name: 🔵 Siapkan folder staging release (zero-downtime)
+        if: github.event_name == 'workflow_dispatch' || steps.changes.outputs.website == 'true' || steps.changes.outputs.admin == 'true' || steps.changes.outputs.backend == 'true'
         run: |
           TIMESTAMP=$(date +%Y%m%d%H%M%S)
           echo "TIMESTAMP=$TIMESTAMP" >> $GITHUB_ENV
@@ -82,6 +148,7 @@ jobs:
                       /home/${{ secrets.SSH_USERNAME }}/laravel/public/uploads"
 
       - name: 🚀 Upload Nuxt Server ke folder staging (tidak ganggu pengunjung)
+        if: github.event_name == 'workflow_dispatch' || steps.changes.outputs.website == 'true'
         run: |
           rsync -avz \
             -e "ssh -o StrictHostKeyChecking=no -p ${{ secrets.SSH_PORT }} -c aes256-gcm@openssh.com" \
@@ -89,6 +156,7 @@ jobs:
             ${{ secrets.SSH_USERNAME }}@${{ secrets.SSH_HOST }}:/home/${{ secrets.SSH_USERNAME }}/releases/${{ env.TIMESTAMP }}/server/
 
       - name: 🚀 Upload Nuxt Assets ke folder staging + public_html
+        if: github.event_name == 'workflow_dispatch' || steps.changes.outputs.website == 'true'
         run: |
           # Upload ke staging release (akan diaktifkan atomically nanti)
           rsync -avz \
@@ -103,6 +171,7 @@ jobs:
             ${{ secrets.SSH_USERNAME }}@${{ secrets.SSH_HOST }}:/home/${{ secrets.SSH_USERNAME }}/public_html/_nuxt/
 
       - name: Deploy Admin Portal ke public_html/admin
+        if: github.event_name == 'workflow_dispatch' || steps.changes.outputs.admin == 'true'
         run: |
           rsync -avz --delete \
             -e "ssh -o StrictHostKeyChecking=no -p ${{ secrets.SSH_PORT }} -c aes256-gcm@openssh.com" \
@@ -110,6 +179,7 @@ jobs:
             ${{ secrets.SSH_USERNAME }}@${{ secrets.SSH_HOST }}:/home/${{ secrets.SSH_USERNAME }}/public_html/admin/
 
       - name: Deploy Bridges dan .htaccess
+        if: github.event_name == 'workflow_dispatch' || steps.changes.outputs.backend == 'true'
         run: |
           rsync -avz \
             -e "ssh -o StrictHostKeyChecking=no -p ${{ secrets.SSH_PORT }} -c aes256-gcm@openssh.com" \
@@ -132,6 +202,7 @@ jobs:
             ${{ secrets.SSH_USERNAME }}@${{ secrets.SSH_HOST }}:/home/${{ secrets.SSH_USERNAME }}/public_html/.htaccess
 
       - name: Deploy Backend Laravel App Updates
+        if: github.event_name == 'workflow_dispatch' || steps.changes.outputs.backend == 'true'
         run: |
           rsync -avz \
             -e "ssh -o StrictHostKeyChecking=no -p ${{ secrets.SSH_PORT }} -c aes256-gcm@openssh.com" \
@@ -172,6 +243,7 @@ jobs:
             ${{ secrets.SSH_USERNAME }}@${{ secrets.SSH_HOST }}:/home/${{ secrets.SSH_USERNAME }}/laravel/storage/api-docs/
 
       - name: 📦 Install/Update Composer Dependencies di Server
+        if: github.event_name == 'workflow_dispatch' || steps.changes.outputs.backend == 'true'
         run: |
           ssh -o StrictHostKeyChecking=no -p ${{ secrets.SSH_PORT }} -c aes256-gcm@openssh.com ${{ secrets.SSH_USERNAME }}@${{ secrets.SSH_HOST }} \
             "cd /home/${{ secrets.SSH_USERNAME }}/laravel && \
@@ -179,6 +251,7 @@ jobs:
              echo '✅ Composer install selesai'"
 
       - name: Deploy Static Media Assets (Assets, Images, Fonts, Root Favicons)
+        if: github.event_name == 'workflow_dispatch' || steps.changes.outputs.website == 'true'
         run: |
           rsync -avz \
             -e "ssh -o StrictHostKeyChecking=no -p ${{ secrets.SSH_PORT }} -c aes256-gcm@openssh.com" \
@@ -214,20 +287,24 @@ jobs:
             ./frontend/website/public/docs/ \
             ${{ secrets.SSH_USERNAME }}@${{ secrets.SSH_HOST }}:/home/${{ secrets.SSH_USERNAME }}/public_html/docs/
 
-      - name: ⚡ Atomic Switch & Fix Permissions (zero-downtime restart)
+      # ── Symlink release Nuxt hanya dipindah kalau website benar-benar di-build ──
+      # (kalau release dir kosong karena build website dilewati, situs bisa rusak)
+      - name: ⚡ Atomic Switch Nuxt (zero-downtime restart)
+        if: github.event_name == 'workflow_dispatch' || steps.changes.outputs.website == 'true'
         run: |
           ssh -o StrictHostKeyChecking=no -p ${{ secrets.SSH_PORT }} -c aes256-gcm@openssh.com ${{ secrets.SSH_USERNAME }}@${{ secrets.SSH_HOST }} \
             "RELEASE_DIR=/home/${{ secrets.SSH_USERNAME }}/releases/${{ env.TIMESTAMP }}; \
              OUTPUT_LINK=/home/${{ secrets.SSH_USERNAME }}/nuxt-web/.output; \
-             \
              find \$RELEASE_DIR -type d -exec chmod 755 {} + 2>/dev/null || true; \
              find \$RELEASE_DIR -type f -exec chmod 644 {} + 2>/dev/null || true; \
-             \
-             ln -sfn \$RELEASE_DIR \$OUTPUT_LINK && \
-             echo '🔄 Symlink switched atomically → website tidak pernah down' && \
-             touch /home/${{ secrets.SSH_USERNAME }}/nuxt-web/tmp/restart.txt 2>/dev/null || true; \
-             \
-             find /home/${{ secrets.SSH_USERNAME }}/public_html/_nuxt -type d -exec chmod 755 {} + 2>/dev/null || true; \
+             ln -sfn \$RELEASE_DIR \$OUTPUT_LINK && echo '🔄 Symlink switched atomically → website tidak pernah down'; \
+             touch /home/${{ secrets.SSH_USERNAME }}/nuxt-web/tmp/restart.txt 2>/dev/null || true"
+
+      - name: 🧷 Rapikan permission + migrate + prune release lama
+        if: github.event_name == 'workflow_dispatch' || steps.changes.outputs.website == 'true' || steps.changes.outputs.admin == 'true' || steps.changes.outputs.backend == 'true'
+        run: |
+          ssh -o StrictHostKeyChecking=no -p ${{ secrets.SSH_PORT }} -c aes256-gcm@openssh.com ${{ secrets.SSH_USERNAME }}@${{ secrets.SSH_HOST }} \
+            "find /home/${{ secrets.SSH_USERNAME }}/public_html/_nuxt -type d -exec chmod 755 {} + 2>/dev/null || true; \
              find /home/${{ secrets.SSH_USERNAME }}/public_html/_nuxt -type f -exec chmod 644 {} + 2>/dev/null || true; \
              find /home/${{ secrets.SSH_USERNAME }}/public_html/admin -type d -exec chmod 755 {} + 2>/dev/null || true; \
              find /home/${{ secrets.SSH_USERNAME }}/public_html/admin -type f -exec chmod 644 {} + 2>/dev/null || true; \
@@ -251,10 +328,10 @@ jobs:
               php /home/${{ secrets.SSH_USERNAME }}/laravel/artisan db:seed --class=RolePermissionSeeder --force 2>/dev/null || true; \
               php /home/${{ secrets.SSH_USERNAME }}/laravel/artisan optimize:clear 2>/dev/null || true; \
              ls -dt /home/${{ secrets.SSH_USERNAME }}/releases/* | tail -n +6 | xargs rm -rf 2>/dev/null || true; \
-             echo '✅ All files deployed, symlink swapped atomically, 5 releases kept for rollback!'"
+             echo '✅ Selesai: file ter-deploy, permission dirapikan, migrate jalan, 5 release terakhir disimpan untuk rollback!'"
 
       - name: 🧹 Purge Cloudflare Cache Otomatis
-        if: success()
+        if: "success() && (github.event_name == 'workflow_dispatch' || steps.changes.outputs.website == 'true' || steps.changes.outputs.admin == 'true' || steps.changes.outputs.backend == 'true')"
         env:
           CF_ZONE: ${{ secrets.CLOUDFLARE_ZONE_ID }}
           CF_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
@@ -283,3 +360,14 @@ jobs:
 
       - name: Notifikasi Selesai
         run: echo "🚀 Deploy Kencana Indonesia berhasil dipublikasikan!"
+
+      # ─────────────────────────────────────────
+      # Self-hosted runner memakai disk PC sendiri, jadi sisa build dibersihkan
+      # tiap run supaya drive tidak menuh (workspace juga sudah di-clean oleh checkout).
+      # ─────────────────────────────────────────
+      - name: 🧹 Bersihkan sisa build (hemat disk)
+        if: always()
+        run: |
+          rm -rf frontend/website/.nuxt frontend/website/.output frontend/admin/dist 2>/dev/null || true
+          npm cache verify >/dev/null 2>&1 || true
+          echo "Sisa disk setelah bersih-bersih: $(df -h / | awk 'NR==2{print $4}')"
