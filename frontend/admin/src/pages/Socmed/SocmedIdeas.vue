@@ -371,9 +371,10 @@ onMounted(() => {
         <table class="w-full text-left text-xs text-slate-700 dark:text-slate-300">
           <thead class="bg-slate-50 dark:bg-slate-800/60 text-xs uppercase font-semibold text-slate-500 dark:text-slate-400 border-b border-slate-200 dark:border-slate-800 tracking-wider">
             <tr>
-              <th class="px-4 py-3.5 w-5/12">Ide Konten</th>
+              <th class="px-4 py-3.5 w-4/12">Ide Konten</th>
               <th class="px-4 py-3.5 w-2/12">Akun & Pilar</th>
               <th class="px-4 py-3.5 w-2/12">Referensi</th>
+              <th class="px-4 py-3.5 w-1/12">Diinput Oleh</th>
               <th class="px-4 py-3.5 w-1/12">Status</th>
               <th class="px-4 py-3.5 text-right w-2/12">Aksi</th>
             </tr>
@@ -425,6 +426,13 @@ onMounted(() => {
                 </div>
                 <span v-else class="text-xs text-slate-400">
                   -
+                </span>
+              </td>
+
+              <!-- Diinput Oleh -->
+              <td class="px-4 py-3.5 align-top whitespace-nowrap">
+                <span class="text-xs font-medium text-slate-700 dark:text-slate-200">
+                  {{ idea.creator?.name || '-' }}
                 </span>
               </td>
 
