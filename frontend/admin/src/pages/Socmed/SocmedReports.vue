@@ -18,9 +18,11 @@ import {
   Bookmark,
   Award,
   Sparkles,
-  PieChart as PieChartIcon
+  PieChart as PieChartIcon,
+  Wallet
 } from 'lucide-vue-next'
 import { socmedApi } from '../../services/socmedApi'
+import { laravelApi as api } from '../../services/api'
 import * as XLSX from 'xlsx'
 import PageHeader from '../../components/common/PageHeader.vue'
 
@@ -47,6 +49,8 @@ const requests = ref<any[]>([])
 const posts = ref<any[]>([])
 const endorsements = ref<any[]>([])
 const accountAnalytics = ref<any>(null)
+const budgetDashboard = ref<any>(null)
+const budgetTransactions = ref<any[]>([])
 
 async function loadAccounts() {
   try {
@@ -75,6 +79,19 @@ const printDate = computed(() => {
   })
 })
 
+const monthlyBudgetTransactions = computed(() => {
+  return budgetTransactions.value.filter((t: any) => {
+    const txDate = t.transaction_date || t.created_at || ''
+    return txDate.startsWith(currentMonth.value)
+  })
+})
+
+const monthlyBudgetSpent = computed(() => {
+  return monthlyBudgetTransactions.value
+    .filter((t: any) => t.type === 'expense' || t.type === 'realization' || t.type === 'debit')
+    .reduce((sum: number, t: any) => sum + Number(t.amount || 0), 0)
+})
+
 async function loadReportData() {
   loading.value = true
   try {
@@ -85,18 +102,24 @@ async function loadReportData() {
     const endParams: any = { month: currentMonth.value }
     if (isFiltered) endParams.account_id = selectedAccountId.value
 
-    const [ovRes, reqRes, postRes, endRes, accRes] = await Promise.all([
+    const fiscalYear = parseInt(currentMonth.value.split('-')[0], 10) || new Date().getFullYear()
+
+    const [ovRes, reqRes, postRes, endRes, accRes, budgetDashRes, budgetTxRes] = await Promise.all([
       socmedApi.getOverview(currentMonth.value, isFiltered ? selectedAccountId.value : undefined),
       socmedApi.getRequests(reqPostParams),
       socmedApi.getPosts(reqPostParams),
       socmedApi.getEndorsements(endParams),
-      socmedApi.getAccountAnalytics('instagram', isFiltered ? selectedAccountId.value : undefined).catch(() => null)
+      socmedApi.getAccountAnalytics('instagram', isFiltered ? selectedAccountId.value : undefined).catch(() => null),
+      api.get('/admin/department-budget/digital_marketing/dashboard', { params: { fiscal_year: fiscalYear } }).catch(() => ({ data: null })),
+      api.get('/admin/department-budget/digital_marketing/transactions', { params: { fiscal_year: fiscalYear, per_page: 100 } }).catch(() => ({ data: { data: [] } }))
     ])
     overview.value = ovRes
     requests.value = reqRes.data || []
     posts.value = postRes.data || []
     endorsements.value = endRes.data || []
     accountAnalytics.value = accRes
+    budgetDashboard.value = budgetDashRes.data || null
+    budgetTransactions.value = budgetTxRes.data?.data || []
   } catch (e) {
     console.error('Failed to load report data:', e)
   } finally {
@@ -159,6 +182,18 @@ function exportExcel() {
   const ws3 = XLSX.utils.json_to_sheet(endData)
   XLSX.utils.book_append_sheet(wb, ws3, 'Endorsement KOL')
 
+  // Sheet 4: Budget & Iklan Digital Marketing
+  const budgetData = (budgetDashboard.value?.comparison || []).map((b: any) => ({
+    'Sub-Pos': b.label,
+    'Kode': b.code,
+    'Anggaran Tahunan (Rp)': b.budget || 0,
+    'Realisasi YTD (Rp)': b.realization || 0,
+    'Sisa Saldo (Rp)': b.remaining || 0,
+    'Serapan (%)': b.percentage || 0,
+  }))
+  const ws4 = XLSX.utils.json_to_sheet(budgetData)
+  XLSX.utils.book_append_sheet(wb, ws4, 'Budget & Iklan')
+
   const selectedAcc = accounts.value.find(a => a.id === selectedAccountId.value)
   const accSlug = selectedAcc ? `_${selectedAcc.account_handle.replace('@', '')}` : '_SemuaAkun'
   XLSX.writeFile(wb, `Laporan_Sosmed_Kencana${accSlug}_${currentMonth.value}.xlsx`)
@@ -189,8 +224,8 @@ onMounted(() => {
   <div class="space-y-6 max-w-7xl mx-auto pb-12">
     <!-- Top Page Header -->
     <PageHeader
-      title="Laporan Sosmed &amp; KOL"
-      subtitle="Rekapitulasi pencapaian kuota pillar, efektivitas konten, performa influencer, dan evaluasi strategis Direksi &amp; Manajemen"
+      title="Laporan Digital Marketing"
+      subtitle="Rekapitulasi menyeluruh aktivitas Digital Marketing: performa konten &amp; akun, KOL/endorsement, realisasi budget, iklan (ads), dan evaluasi strategis"
     >
       <template #actions>
         <button
@@ -280,10 +315,10 @@ onMounted(() => {
             />
           </div>
           <h2 class="text-lg font-semibold text-slate-900 uppercase tracking-wide mt-1">
-            LAPORAN EKSEKUTIF KINERJA SOSIAL MEDIA &amp; INFLUENCER
+            LAPORAN EKSEKUTIF AKTIVITAS &amp; KINERJA DIGITAL MARKETING
           </h2>
           <p class="text-xs text-slate-600 font-medium">
-            PT KENCANA MAJU BERSAMA &bull; DIVISI MARKETING &amp; KOMUNIKASI PUBLIK
+            PT KENCANA MAJU BERSAMA &bull; DIVISI MARKETING (KONTEN, AKUN, KOL, BUDGET &amp; IKLAN)
           </p>
         </div>
 
@@ -447,11 +482,71 @@ onMounted(() => {
         </div>
       </div>
 
-      <!-- ④ Evaluasi Strategis & Action Plan -->
+      <!-- ④ Overview Anggaran & Aktivitas Iklan (Budget & Ads) -->
+      <div class="pt-2">
+        <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-800 mb-2.5 flex items-center space-x-1.5">
+          <Wallet class="w-3.5 h-3.5 text-emerald-600" />
+          <span>V. Overview Anggaran &amp; Aktivitas Iklan (Budget &amp; Ads)</span>
+        </h3>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-3">
+          <div class="p-3 rounded-lg border border-slate-200 bg-slate-50/70">
+            <span class="text-[11px] text-slate-500 uppercase font-semibold block mb-0.5">Pagu Anggaran Tahunan</span>
+            <span class="text-sm font-semibold text-slate-900 block truncate">{{ formatCurrency(budgetDashboard?.summary?.total_budget) }}</span>
+          </div>
+          <div class="p-3 rounded-lg border border-slate-200 bg-slate-50/70">
+            <span class="text-[11px] text-slate-500 uppercase font-semibold block mb-0.5">Realisasi YTD</span>
+            <span class="text-sm font-semibold text-rose-600 block truncate">{{ formatCurrency(budgetDashboard?.summary?.total_realization) }}</span>
+          </div>
+          <div class="p-3 rounded-lg border border-slate-200 bg-slate-50/70">
+            <span class="text-[11px] text-slate-500 uppercase font-semibold block mb-0.5">Realisasi Bulan Ini</span>
+            <span class="text-sm font-semibold text-slate-900 block truncate">{{ formatCurrency(monthlyBudgetSpent) }}</span>
+          </div>
+          <div class="p-3 rounded-lg border border-slate-200 bg-slate-50/70">
+            <span class="text-[11px] text-slate-500 uppercase font-semibold block mb-0.5">Sisa Saldo Anggaran</span>
+            <span class="text-sm font-semibold text-emerald-600 block truncate">{{ formatCurrency(budgetDashboard?.summary?.total_remaining) }}</span>
+          </div>
+        </div>
+
+        <div v-if="budgetDashboard?.comparison?.length" class="border border-slate-200 rounded-lg overflow-hidden">
+          <table class="w-full text-left text-xs">
+            <thead class="bg-slate-100/80 font-semibold border-b border-slate-200 text-slate-700">
+              <tr>
+                <th class="p-2.5">Pos Anggaran / Aktivitas</th>
+                <th class="p-2.5 text-right">Anggaran (Rp)</th>
+                <th class="p-2.5 text-right">Realisasi YTD (Rp)</th>
+                <th class="p-2.5 text-right">Sisa Saldo (Rp)</th>
+                <th class="p-2.5 text-right">Serapan</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100">
+              <tr v-for="b in budgetDashboard.comparison" :key="b.code">
+                <td class="p-2.5 font-semibold text-slate-900">{{ b.label }}</td>
+                <td class="p-2.5 text-right text-slate-700">{{ formatCurrency(b.budget) }}</td>
+                <td class="p-2.5 text-right font-semibold text-slate-900">{{ formatCurrency(b.realization) }}</td>
+                <td class="p-2.5 text-right text-emerald-700 font-medium">{{ formatCurrency(b.remaining) }}</td>
+                <td class="p-2.5 text-right">
+                  <span
+                    class="px-2 py-0.5 rounded text-xs font-semibold"
+                    :class="b.percentage >= 90 ? 'bg-amber-100 text-amber-800' : 'bg-slate-100 text-slate-700'"
+                  >
+                    {{ b.percentage }}%
+                  </span>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div v-else class="p-3 rounded-lg border border-slate-200 bg-slate-50/50 text-xs text-slate-500 italic">
+          Data realisasi anggaran &amp; iklan belum tersedia untuk tahun ini.
+        </div>
+      </div>
+
+      <!-- ⑤ Evaluasi Strategis & Action Plan -->
       <div class="pt-2">
         <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-800 mb-2 flex items-center space-x-1.5">
           <TrendingUp class="w-3.5 h-3.5 text-rose-600" />
-          <span>V. Catatan Evaluasi Strategis &amp; Action Plan Bulan Berikutnya</span>
+          <span>VI. Catatan Evaluasi Strategis &amp; Action Plan Bulan Berikutnya</span>
         </h3>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -471,10 +566,10 @@ onMounted(() => {
         </div>
       </div>
 
-      <!-- ⑤ Lembar Pengesahan Resmi (Signatures) -->
+      <!-- ⑥ Lembar Pengesahan Resmi (Signatures) -->
       <div class="pt-6 border-t border-slate-200 grid grid-cols-2 gap-8 text-center text-xs print:break-inside-avoid">
         <div class="space-y-14">
-          <p class="font-semibold text-slate-600">Disiapkan Oleh,<br><span class="font-semibold text-slate-900">Social Media Analyst</span></p>
+          <p class="font-semibold text-slate-600">Disiapkan Oleh,<br><span class="font-semibold text-slate-900">SPV Digital Marketing</span></p>
           <div>
             <div class="w-48 mx-auto border-b border-slate-800"></div>
             <p class="text-xs text-slate-500 mt-1">Divisi Marketing Kencana</p>
@@ -482,7 +577,7 @@ onMounted(() => {
         </div>
 
         <div class="space-y-14">
-          <p class="font-semibold text-slate-600">Ditinjau &amp; Disetujui Oleh,<br><span class="font-semibold text-slate-900">Head of Marketing / Direksi</span></p>
+          <p class="font-semibold text-slate-600">Ditinjau &amp; Disetujui Oleh,<br><span class="font-semibold text-slate-900">Asst. Manager Marketing</span></p>
           <div>
             <div class="w-48 mx-auto border-b border-slate-800"></div>
             <p class="text-xs text-slate-500 mt-1">PT Kencana Maju Bersama</p>
