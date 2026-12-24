@@ -79,7 +79,7 @@ export const useEcodeckNtProduct = () => {
       description: isEn.value
         ? 'Tight interlocking joint seams lock sheets together, preventing cement slurry leakage (bleeding) and producing a neat, smooth, and solid floor slab bottom surface.'
         : 'Sistem interlocking antar sambungan lembaran saling mengunci rapat, mencegah kebocoran air semen (bleeding) dan menghasilkan permukaan bawah plat dak lantai beton yang rapi, mulus, dan kokoh.',
-      image: '/assets/struktural/showcase-ecodeck-nt-praktis.webp',
+      image: '/assets/struktural/showcase-ecodeck-nt-praktis.png',
       imageAlt: isEn.value ? 'Fast Installation Ecodeck NT Floordeck Kencana' : 'Pemasangan Praktis Ecodeck NT Floordeck Kencana',
       fit: 'cover'
     },

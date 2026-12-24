@@ -88,7 +88,7 @@ export const useGentengCakraProduct = () => {
       description: isEn.value
         ? 'Features multiple symmetrical waves that enhance sheet rigidity to accommodate heavy tropical rain and prevent water overflow.'
         : 'Memiliki banyak gelombang simetris yang memperkuat kekakuan lembaran genteng dalam menampung debit curah hujan deras tropis dan mencegah terjadinya luapan air.',
-      image: '/assets/roofing-walling/genteng/genteng-cakra-showcase-card1.webp',
+      image: '/assets/roofing-walling/genteng/genteng-cakra-showcase-card1.png',
       imageAlt: isEn.value ? 'Cakra Metal Tile Wave Profile Detail Kencana' : 'Detail Profil Gelombang Genteng Cakra Kencana',
       fit: 'cover'
     },
@@ -99,7 +99,7 @@ export const useGentengCakraProduct = () => {
       description: isEn.value
         ? 'Equipped with precision interlocking capillary grooves on side joints, ensuring zero water infiltration even under strong winds.'
         : 'Dilengkapi alur kapiler interlocking presisi tinggi pada bagian sambungan samping, memastikan tidak ada celah air merembes bahkan saat diterpa angin kencang.',
-      image: '/assets/roofing-walling/genteng/genteng-cakra-showcase-card2.webp',
+      image: '/assets/roofing-walling/genteng/genteng-cakra-showcase-card2.jpg',
       imageAlt: isEn.value ? 'Cakra Metal Tile Overlap Seam Kencana' : 'Sambungan Overlap Genteng Cakra Kencana',
       fit: 'cover'
     },
@@ -110,9 +110,10 @@ export const useGentengCakraProduct = () => {
       description: isEn.value
         ? 'Crafted from high-strength Zinium-coated steel that withstands extreme weather without overburdening building roof structures.'
         : 'Dibuat dengan bahan dasar baja lapis Zinium berkekuatan tinggi yang tahan terhadap cuaca ekstrem serta tidak membebani struktur konstruksi atap bangunan.',
-      image: '/assets/roofing-walling/genteng/genteng-cakra-showcase-card3.webp',
+      image: '/assets/roofing-walling/genteng/genteng-cakra-showcase-card3.png',
       imageAlt: isEn.value ? 'Cakra Metal Tile Optimal Flow Rate Kencana' : 'Daya Alir Genteng Cakra Kencana',
-      fit: 'cover'
+      fit: 'cover',
+      position: 'scale-125 object-right'
     }
   ])
 
