@@ -209,7 +209,8 @@ function Add-ServerHistory([string]$State, [string]$Message) {
       message    = $Message
     }
     $json = $row | ConvertTo-Json -Compress
-    $b64 = [Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes($json))
+    # + newline: tiap baris riwayat harus berdiri sendiri (format JSONL)
+    $b64 = [Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes($json + "`n"))
     $cmd = "printf '%s' '$b64' | base64 -d >> '$historyFile'; " +
            "tail -n 100 '$historyFile' > '$historyFile.tmp' 2>/dev/null && mv -f '$historyFile.tmp' '$historyFile'; echo OK"
     & ssh @sshArgs $Target $cmd 2>$null | Out-Null
