@@ -296,7 +296,11 @@ if (-not $UploadOnly) {
   foreach ($k in 'AI_PROVIDER', 'GEMINI_API_KEY', 'GEMINI_MODEL', 'GROQ_API_KEY', 'GROQ_MODEL',
                  'QDRANT_URL', 'QDRANT_API_KEY', 'QDRANT_COLLECTION',
                  'VITE_API_BASE_URL', 'VITE_LARAVEL_API_BASE_URL') {
-    if ($cfg.ContainsKey($k)) { Set-Item -Path "Env:$k" -Value $cfg[$k] }
+    # Hanya set kalau ADA ISINYA. Nilai kosong tidak boleh menimpa env asli dari
+    # frontend/website/.env (Nuxt membaca file itu sendiri; process env menang atas .env).
+    if ($cfg.ContainsKey($k) -and -not [string]::IsNullOrWhiteSpace($cfg[$k])) {
+      Set-Item -Path "Env:$k" -Value $cfg[$k]
+    }
   }
 
   if (-not $SkipWebsite) {
