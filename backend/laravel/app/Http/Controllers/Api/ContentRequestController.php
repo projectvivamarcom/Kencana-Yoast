@@ -33,7 +33,7 @@ class ContentRequestController extends Controller
         $user = $request->user();
         $isRequester = $this->isRestrictedRequester($user);
 
-        $query = ContentRequest::with(['pillar', 'creator', 'assignee', 'account', 'references', 'post.latestSnapshot']);
+        $query = ContentRequest::with(['pillar', 'creator', 'assignee', 'delegate', 'account', 'references', 'post.latestSnapshot']);
 
         // Isolasi ketat per akun untuk Content Requester: hanya melihat request miliknya sendiri
         if ($isRequester) {
@@ -67,9 +67,12 @@ class ContentRequestController extends Controller
                       ->whereNotIn('status', ['ready_to_post', 'sudah_diposting', 'tracking_selesai', 'dibatalkan']);
             }
 
-            // Filter: Tugas Saya (khusus PIC produksi / internal)
+            // Filter: Tugas Saya (khusus PIC produksi / internal, termasuk yang didelegasikan ke saya)
             if ($request->boolean('assigned_to_me') && $user) {
-                $query->where('assigned_to', $user->id);
+                $query->where(function ($q) use ($user) {
+                    $q->where('assigned_to', $user->id)
+                      ->orWhere('delegated_to', $user->id);
+                });
             }
         }
 
@@ -305,6 +308,9 @@ class ContentRequestController extends Controller
             'pillar',
             'creator',
             'assignee',
+            'delegate',
+            'delegations.fromUser:id,name',
+            'delegations.toUser:id,name',
             'account',
             'references',
             'statusLogs.user',
@@ -910,7 +916,62 @@ class ContentRequestController extends Controller
         return response()->json([
             'status' => 'success',
             'message' => $newPicId ? 'PIC berhasil ditugaskan.' : 'Penugasan PIC berhasil dikosongkan.',
-            'data' => $contentRequest->fresh(['pillar', 'assignee', 'creator']),
+            'data' => $contentRequest->fresh(['pillar', 'assignee', 'delegate', 'creator']),
+        ]);
+    }
+
+    /**
+     * Delegate a Content Request to another PIC while keeping the main assignee intact
+     */
+    public function delegatePic(Request $request, $id): JsonResponse
+    {
+        if ($this->isRestrictedRequester($request->user())) {
+            return response()->json([
+                'status' => 'error',
+                'message' => 'Aksi delegasi PIC tidak diizinkan untuk akun pemohon.',
+            ], 403);
+        }
+
+        $contentRequest = ContentRequest::findOrFail($id);
+
+        $validated = $request->validate([
+            'delegated_to' => ['nullable'],
+            'reason' => ['nullable', 'string', 'max:255'],
+        ]);
+
+        $newDelegateId = !empty($validated['delegated_to']) ? (int)$validated['delegated_to'] : null;
+        if ($newDelegateId && !User::where('id', $newDelegateId)->exists()) {
+            return response()->json([
+                'status' => 'error',
+                'message' => 'User PIC delegasi yang dipilih tidak valid atau sudah tidak aktif.',
+            ], 422);
+        }
+
+        $contentRequest->delegated_to = $newDelegateId;
+        $contentRequest->save();
+
+        \App\Models\ContentRequestDelegation::create([
+            'content_request_id' => $contentRequest->id,
+            'from_user_id' => $request->user()->id,
+            'to_user_id' => $newDelegateId,
+            'reason' => $validated['reason'] ?? null,
+        ]);
+
+        if ($newDelegateId) {
+            $reasonText = !empty($validated['reason']) ? " ({$validated['reason']})" : '';
+            SocmedNotification::create([
+                'user_id' => $newDelegateId,
+                'title' => 'Tugas Konten Didelegasikan',
+                'message' => "{$request->user()->name} mendelegasikan tugas konten: {$contentRequest->title}{$reasonText}",
+                'type' => 'info',
+                'link' => "/socmed/requests",
+            ]);
+        }
+
+        return response()->json([
+            'status' => 'success',
+            'message' => $newDelegateId ? 'Tugas berhasil didelegasikan.' : 'Delegasi tugas dibatalkan.',
+            'data' => $contentRequest->fresh(['pillar', 'assignee', 'delegate', 'delegations.fromUser:id,name', 'delegations.toUser:id,name', 'creator']),
         ]);
     }
 }

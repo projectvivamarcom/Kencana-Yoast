@@ -975,6 +975,7 @@ Route::prefix('v1')->group(function () {
         Route::get('/requests/{id}', [\App\Http\Controllers\Api\ContentRequestController::class, 'show']);
         Route::put('/requests/{id}', [\App\Http\Controllers\Api\ContentRequestController::class, 'update']);
         Route::post('/requests/{id}/assign', [\App\Http\Controllers\Api\ContentRequestController::class, 'assignPic']);
+        Route::post('/requests/{id}/delegate', [\App\Http\Controllers\Api\ContentRequestController::class, 'delegatePic']);
         Route::post('/requests/{id}/status', [\App\Http\Controllers\Api\ContentRequestController::class, 'updateStatus']);
         Route::post('/requests/{id}/upload-result', [\App\Http\Controllers\Api\ContentRequestController::class, 'uploadResult']);
         Route::get('/requests/{id}/download-result', [\App\Http\Controllers\Api\ContentRequestController::class, 'downloadResult']);

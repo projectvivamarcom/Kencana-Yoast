@@ -91,6 +91,14 @@ export const socmedApi = {
     return res.data
   },
 
+  async delegateRequestPic(requestId: number | string, payload: { delegated_to: number | string | null; reason?: string }) {
+    const res = await laravelClient.post(`/admin/socmed/requests/${requestId}/delegate`, {
+      delegated_to: payload.delegated_to || null,
+      reason: payload.reason || null
+    })
+    return res.data
+  },
+
   // 3. Posts & 7-Day Tracking
   async getPosts(params: any = {}) {
     const res = await laravelClient.get('/admin/socmed/posts', { params })
