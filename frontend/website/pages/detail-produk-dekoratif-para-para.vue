@@ -182,7 +182,7 @@ useHead({
     <section class="w-full bg-[#C90000] overflow-hidden leading-none block">
       <img
         src="/assets/img/prefoot.webp"
-        :alt="isEn ? 'Building the Nation with KENCANA' : 'Membangun Negeri Bersama KENCANA'"
+        :alt="isEn ? 'Building the Nation with KENCANA' : 'Membangun NegeriBersama KENCANA'"
         class="w-full h-auto object-cover block"
         loading="lazy"
       />
