@@ -15,10 +15,13 @@ class DepartmentBudgetLedgerController extends Controller
 {
     public const SUB_POS_MAP = [
         'digital_marketing' => [
-            'ads' => 'Paid Ads (Meta / Google / TikTok)',
-            'socmed' => 'Social Media & KOL',
-            'seo' => 'SEO & Content',
-            'other_dm' => 'Lainnya (Digital Marketing)',
+            'collaboration' => 'Collaboration (Endorsement)',
+            'social_media_ads' => 'Social Media Ads',
+            'google_ads' => 'Google Ads',
+            'hadiah_kuis' => 'Hadiah Kuis',
+            'produksi_konten' => 'Produksi Konten/Iklan Digital',
+            'subscription' => 'Subscription',
+            'workshop' => 'Workshop Digital Marketing',
         ],
         'media_nmcc' => [
             'tv' => 'TV',
@@ -39,10 +42,59 @@ class DepartmentBudgetLedgerController extends Controller
         return $department;
     }
 
+    private function getSubPosMap(string $department): array
+    {
+        $rows = DB::table('department_budget_sub_posts')
+            ->where('department', $department)
+            ->where('is_active', true)
+            ->orderBy('id')
+            ->pluck('label', 'key')
+            ->toArray();
+
+        return !empty($rows) ? $rows : self::SUB_POS_MAP[$department];
+    }
+
+    public function storeSubPost(Request $request, string $department): JsonResponse
+    {
+        $dept = $this->resolveDepartment($department);
+        $validated = $request->validate([
+            'label' => ['required', 'string', 'max:120'],
+        ]);
+
+        $label = trim($validated['label']);
+        $baseKey = Str::slug($label, '_') ?: 'sub_pos';
+        $baseKey = substr($baseKey, 0, 55);
+        $key = $baseKey;
+        $counter = 2;
+
+        while (DB::table('department_budget_sub_posts')->where('department', $dept)->where('key', $key)->exists()) {
+            $key = $baseKey . '_' . $counter;
+            $counter++;
+        }
+
+        DB::table('department_budget_sub_posts')->insert([
+            'department' => $dept,
+            'key' => $key,
+            'label' => $label,
+            'is_active' => true,
+            'created_at' => now(),
+            'updated_at' => now(),
+        ]);
+
+        return response()->json([
+            'status' => 'success',
+            'message' => "Sub-pos \"{$label}\" berhasil ditambahkan.",
+            'data' => [
+                'key' => $key,
+                'label' => $label,
+            ],
+        ], 201);
+    }
+
     public function dashboard(Request $request, string $department): JsonResponse
     {
         $dept = $this->resolveDepartment($department);
-        $subPosMap = self::SUB_POS_MAP[$dept];
+        $subPosMap = $this->getSubPosMap($dept);
         $fiscalYear = (int) $request->input('fiscal_year', date('Y'));
         $subPosFilter = $request->input('sub_pos_code');
 
@@ -118,7 +170,7 @@ class DepartmentBudgetLedgerController extends Controller
     public function topUp(Request $request, string $department): JsonResponse
     {
         $dept = $this->resolveDepartment($department);
-        $subPosMap = self::SUB_POS_MAP[$dept];
+        $subPosMap = $this->getSubPosMap($dept);
 
         $validated = $request->validate([
             'fiscal_year' => 'required|integer|min:2020|max:2100',
@@ -198,7 +250,7 @@ class DepartmentBudgetLedgerController extends Controller
     public function expense(Request $request, string $department): JsonResponse
     {
         $dept = $this->resolveDepartment($department);
-        $subPosMap = self::SUB_POS_MAP[$dept];
+        $subPosMap = $this->getSubPosMap($dept);
 
         $validated = $request->validate([
             'fiscal_year' => 'required|integer|min:2020|max:2100',
@@ -334,7 +386,7 @@ class DepartmentBudgetLedgerController extends Controller
     public function transactions(Request $request, string $department): JsonResponse
     {
         $dept = $this->resolveDepartment($department);
-        $subPosMap = self::SUB_POS_MAP[$dept];
+        $subPosMap = $this->getSubPosMap($dept);
 
         $query = DepartmentBudgetTransaction::with(['creator:id,name'])
             ->where('department', $dept);
@@ -371,7 +423,7 @@ class DepartmentBudgetLedgerController extends Controller
     public function export(Request $request, string $department): StreamedResponse
     {
         $dept = $this->resolveDepartment($department);
-        $subPosMap = self::SUB_POS_MAP[$dept];
+        $subPosMap = $this->getSubPosMap($dept);
 
         $query = DepartmentBudgetTransaction::with(['creator:id,name'])
             ->where('department', $dept);

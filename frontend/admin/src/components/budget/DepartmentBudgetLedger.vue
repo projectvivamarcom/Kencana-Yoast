@@ -19,6 +19,10 @@
           <option v-for="opt in subPosOptions" :key="opt.code" :value="opt.code">{{ opt.name }}</option>
         </select>
 
+        <button @click="openSubPosModal" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-slate-800 text-white text-xs font-semibold hover:bg-slate-900">
+          <Plus class="w-4 h-4" /> Tambah Sub-Pos
+        </button>
+
         <button @click="openTopUp" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-emerald-600 text-white text-xs font-semibold hover:bg-emerald-700">
           <Plus class="w-4 h-4" /> Tambah Anggaran
         </button>
@@ -218,6 +222,35 @@
       </div>
     </div>
 
+    <!-- Modal Tambah Sub-Pos -->
+    <div v-if="showSubPosModal" class="fixed inset-0 z-50 bg-black/40 flex items-center justify-center p-4">
+      <div class="bg-white rounded-2xl w-full max-w-md shadow-xl overflow-hidden">
+        <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
+          <h3 class="text-base font-bold text-slate-900">Tambah Sub-Pos Anggaran</h3>
+          <button @click="showSubPosModal = false" class="text-slate-400 hover:text-slate-600"><X class="w-4 h-4" /></button>
+        </div>
+        <div class="p-5 space-y-4">
+          <div v-if="subPosError" class="p-2.5 rounded-lg bg-red-50 border border-red-200 text-xs text-red-700">{{ subPosError }}</div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Nama Sub-Pos</label>
+            <input
+              v-model="newSubPosLabel"
+              type="text"
+              placeholder="Contoh: TikTok Ads"
+              @keyup.enter="submitSubPos"
+              class="w-full px-3 py-2 rounded-lg border border-slate-200 text-sm focus:outline-none focus:border-slate-400"
+            />
+          </div>
+          <div class="flex justify-end gap-2 pt-2">
+            <button @click="showSubPosModal = false" class="px-4 py-2 rounded-lg bg-slate-100 text-slate-700 text-xs font-semibold hover:bg-slate-200">Batal</button>
+            <button @click="submitSubPos" :disabled="subPosSubmitting" class="px-4 py-2 rounded-lg bg-slate-800 text-white text-xs font-semibold hover:bg-slate-900 disabled:opacity-50">
+              {{ subPosSubmitting ? 'Menyimpan...' : 'Simpan' }}
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
     <!-- Modal Top-Up / Expense -->
     <div v-if="modalMode" class="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
       <div class="bg-white rounded-2xl w-full max-w-md p-6 shadow-xl space-y-4">
@@ -324,6 +357,35 @@ const maxCashflow = computed(() => {
 })
 
 const baseUrl = computed(() => `/admin/department-budget/${props.department}`)
+
+const showSubPosModal = ref(false)
+const newSubPosLabel = ref('')
+const subPosSubmitting = ref(false)
+const subPosError = ref('')
+
+function openSubPosModal() {
+  newSubPosLabel.value = ''
+  subPosError.value = ''
+  showSubPosModal.value = true
+}
+
+async function submitSubPos() {
+  if (!newSubPosLabel.value.trim()) {
+    subPosError.value = 'Nama sub-pos wajib diisi.'
+    return
+  }
+  subPosSubmitting.value = true
+  subPosError.value = ''
+  try {
+    await api.post(`${baseUrl.value}/sub-posts`, { label: newSubPosLabel.value.trim() })
+    showSubPosModal.value = false
+    await fetchDashboard()
+  } catch (err: any) {
+    subPosError.value = err?.response?.data?.message || 'Gagal menambahkan sub-pos.'
+  } finally {
+    subPosSubmitting.value = false
+  }
+}
 
 function formatRp(val: number) {
   return 'Rp ' + Number(val || 0).toLocaleString('id-ID')

@@ -1124,6 +1124,7 @@ Route::prefix('v1')->group(function () {
     // Department Budget Ledger (Digital Marketing & Media NMCC)
     Route::prefix('admin/department-budget/{department}')->middleware(['auth:sanctum'])->group(function () {
         Route::get('/dashboard', [\App\Http\Controllers\Api\DepartmentBudgetLedgerController::class, 'dashboard']);
+        Route::post('/sub-posts', [\App\Http\Controllers\Api\DepartmentBudgetLedgerController::class, 'storeSubPost']);
         Route::post('/topup', [\App\Http\Controllers\Api\DepartmentBudgetLedgerController::class, 'topUp']);
         Route::post('/expense', [\App\Http\Controllers\Api\DepartmentBudgetLedgerController::class, 'expense']);
         Route::post('/transactions/{id}/reverse', [\App\Http\Controllers\Api\DepartmentBudgetLedgerController::class, 'reverse']);
