@@ -40,7 +40,8 @@ param(
   # (opsional, karena totalnya ±837 MB: assets 487 MB, images 299 MB, docs 47 MB, models 4 MB)
   [string[]]$StaticFolders = @(),
   [switch]$NoPopup,   # jangan tampilkan popup "selesai / gagal" di akhir
-  [switch]$NoOpen     # jangan buka halaman status (latest-status.html) otomatis
+  [switch]$NoOpen,    # jangan buka halaman status (latest-status.html) otomatis
+  [switch]$Force      # tetap deploy walau commit ini sudah sukses di-deploy PC lain
 )
 
 $ErrorActionPreference = 'Stop'
@@ -170,6 +171,47 @@ function Release-RemoteLock {
   try { & ssh @sshArgs $Target ('rm -rf ' + $HomeDir + '/.kencana-deploy.lock 2>/dev/null; echo REL') 2>$null | Out-Null } catch { }
 }
 
+# ── Riwayat deploy bersama di server (dipakai semua PC) ─────────────────────
+# Satu baris JSON per deploy: waktu, state, PC, user, commit, release.
+# Dipakai untuk: (1) tabel riwayat di halaman status, (2) lewati deploy kalau
+# commit yang sama sudah sukses di-deploy PC lain.
+$historyFile = $HomeDir + '/.kencana-deploy-history.jsonl'
+
+function Get-ServerHistory {
+  try {
+    $raw = & ssh @sshArgs $Target ('tail -n 20 ' + $historyFile + ' 2>/dev/null')
+    $list = @()
+    foreach ($ln in @($raw)) {
+      $t = "$ln".Trim()
+      if ($t -eq '') { continue }
+      try { $list += ($t | ConvertFrom-Json) } catch { }
+    }
+    return $list
+  } catch { return @() }
+}
+
+function Add-ServerHistory([string]$State, [string]$Message) {
+  try {
+    $row = [ordered]@{
+      time       = (Get-Date).ToString('yyyy-MM-dd HH:mm:ss')
+      state      = $State
+      pc         = "$env:COMPUTERNAME"
+      user       = "$env:USERNAME"
+      commit     = $gitShort
+      commitFull = $gitFull
+      subject    = $gitSubject
+      release    = $Timestamp
+      message    = $Message
+    }
+    $json = $row | ConvertTo-Json -Compress
+    $b64 = [Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes($json))
+    $cmd = "printf '%s' '$b64' | base64 -d >> '$historyFile'; " +
+           "tail -n 100 '$historyFile' > '$historyFile.tmp' 2>/dev/null && mv -f '$historyFile.tmp' '$historyFile'; echo OK"
+    & ssh @sshArgs $Target $cmd 2>$null | Out-Null
+    $script:History = @(Get-ServerHistory)
+  } catch { }
+}
+
 # Upload 1 folder: tar (Windows) → scp → extract di server. Tanpa rsync, jadi selalu full upload.
 # -NoCompress dipakai untuk media (jpg/png/webp) yang sudah terkompresi → hemat waktu CPU.
 function Send-Dir([string]$LocalDir, [string]$RemoteDir, [switch]$Clean, [switch]$NoCompress) {
@@ -232,6 +274,7 @@ function Remove-TempKey([string]$Path) {
 $script:StepNo     = 0
 $script:TotalSteps = 10
 $script:StartTime  = Get-Date
+$script:History    = @()   # riwayat deploy bersama di server
 $statusFile = Join-Path $logDir 'status.json'
 $latestHtml = Join-Path $logDir 'latest-status.html'
 
@@ -270,12 +313,22 @@ try {
   if ($porcelain) { $gitDirty = 'ADA perubahan belum di-commit' } else { $gitDirty = 'bersih' }
 } catch { }
 
+# Muat riwayat deploy bersama dari server (kalau gagal/kosong, halaman tetap jalan)
+$script:History = @(Get-ServerHistory)
+
 # Susun halaman HTML status. Saat RUNNING diberi auto-refresh 3 detik (jadi tampilan live
 # di browser); saat SUCCESS/FAILED tanpa auto-refresh (tab yang sudah terbuka jadi final).
+function ConvertTo-HtmlText([string]$Text) {
+  if ($null -eq $Text) { return '' }
+  return ([string]$Text).Replace('&', '&amp;').Replace('<', '&lt;').Replace('>', '&gt;').Replace('"', '&quot;')
+}
+
 function Get-StatusHtml([string]$State, [string]$Message) {
   $color = '#eab308'; $head = 'SEDANG JALAN'
   if ($State -eq 'SUCCESS') { $color = '#16a34a'; $head = 'DEPLOY SELESAI' }
   if ($State -eq 'FAILED')  { $color = '#dc2626'; $head = 'DEPLOY GAGAL' }
+  if ($State -eq 'SKIPPED') { $color = '#2563eb'; $head = 'SUDAH DI-DEPLOY PARTNER' }
+  if ($State -eq 'WAITING') { $color = '#f59e0b'; $head = 'MENUNGGU DEPLOY LAIN' }
   $dur = [int]((Get-Date) - $script:StartTime).TotalSeconds
   $pct = [int](($script:StepNo / [double]$script:TotalSteps) * 100)
   if ($pct -lt 0) { $pct = 0 }
@@ -298,14 +351,35 @@ function Get-StatusHtml([string]$State, [string]$Message) {
   $lines += "<div style=`"color:#334155`">Tahap $($script:StepNo) / $($script:TotalSteps) &nbsp;-&nbsp; $pct% &nbsp;-&nbsp; $dur detik</div>"
   $lines += '<div class="bar"><div></div></div>'
   $lines += '<table>'
-  $lines += "<tr><td class=`"k`">Pesan</td><td>$Message</td></tr>"
+  $lines += "<tr><td class=`"k`">Pesan</td><td>$(ConvertTo-HtmlText $Message)</td></tr>"
   $lines += "<tr><td class=`"k`">Release</td><td><code>$Timestamp</code></td></tr>"
-  $lines += "<tr><td class=`"k`">Commit</td><td><code>$gitShort</code> &nbsp;$gitSubject</td></tr>"
+  $lines += "<tr><td class=`"k`">Commit</td><td><code>$gitShort</code> &nbsp;$(ConvertTo-HtmlText $gitSubject)</td></tr>"
   $lines += "<tr><td class=`"k`">Branch</td><td><code>$gitBranch</code> &nbsp;($gitDirty)</td></tr>"
-  $lines += "<tr><td class=`"k`">Origin</td><td>$originNote</td></tr>"
+  $lines += "<tr><td class=`"k`">Origin</td><td>$(ConvertTo-HtmlText $originNote)</td></tr>"
+  $lines += "<tr><td class=`"k`">PC</td><td><code>$env:COMPUTERNAME</code> ($env:USERNAME)</td></tr>"
   $lines += "<tr><td class=`"k`">Mulai</td><td>$($script:StartTime.ToString('yyyy-MM-dd HH:mm:ss'))</td></tr>"
   $lines += "<tr><td class=`"k`">File log</td><td><code>$logFile</code></td></tr>"
   $lines += '</table></div>'
+  # Riwayat deploy bersama (semua PC yang deploy ke server ini), terbaru di atas
+  $histRows = @($script:History)
+  if ($histRows.Count -gt 0) {
+    $lines += '<div class="box"><b>Riwayat deploy (semua PC)</b>'
+    $lines += '<table style="margin-top:8px">'
+    $lines += '<tr><td class="k"><b>Waktu</b></td><td class="k"><b>PC</b></td><td class="k"><b>Hasil</b></td><td class="k"><b>Commit</b></td><td class="k"><b>Release</b></td></tr>'
+    [array]::Reverse($histRows)
+    $shown = 0
+    foreach ($h in $histRows) {
+      if ($shown -ge 10) { break }
+      $shown++
+      $hc = '#64748b'; $hs = [string]$h.state
+      if ($h.state -eq 'SUCCESS') { $hc = '#16a34a'; $hs = 'SELESAI' }
+      if ($h.state -eq 'FAILED')  { $hc = '#dc2626'; $hs = 'GAGAL' }
+      $pcLabel = [string]$h.pc
+      if ($h.pc -eq $env:COMPUTERNAME) { $pcLabel = "$pcLabel (PC ini)" }
+      $lines += "<tr><td>$(ConvertTo-HtmlText ([string]$h.time))</td><td>$(ConvertTo-HtmlText $pcLabel)</td><td style=`"color:$hc;font-weight:700`">$hs</td><td><code>$(ConvertTo-HtmlText ([string]$h.commit))</code> $(ConvertTo-HtmlText ([string]$h.subject))</td><td><code>$(ConvertTo-HtmlText ([string]$h.release))</code></td></tr>"
+    }
+    $lines += '</table></div>'
+  }
   $lines += '<div class="box">Website: <a href="https://kencanaindonesia.co.id">kencanaindonesia.co.id</a> &nbsp;|&nbsp; Admin: <a href="https://kencanaindonesia.co.id/admin">/admin</a></div>'
   $lines += '</body></html>'
   return $lines
@@ -371,6 +445,7 @@ trap {
 
   if ($helpersReady) {
     try { Write-Progress -Activity 'Deploy Kencana ke Niagahoster' -Completed } catch { }
+    try { if ($sshArgs -and (Get-Command Add-ServerHistory -ErrorAction SilentlyContinue)) { Add-ServerHistory 'FAILED' $errMsg } } catch { }
     Write-DeployStatus 'FAILED' $errMsg
     Write-Host "`n❌ DEPLOY GAGAL: $errMsg" -ForegroundColor Red
     Write-Host "   Tahap terakhir: $($script:StepNo)/$($script:TotalSteps) | Log: $logFile" -ForegroundColor Yellow
@@ -384,13 +459,40 @@ trap {
   exit 1
 }
 
+# ── Cek riwayat bersama: commit ini sudah sukses di-deploy PC lain? -> lewati ──
+if (-not $Force -and $gitFull) {
+  $partnerRow = $null
+  try {
+    $partnerRow = @($script:History | Where-Object {
+      $_.state -eq 'SUCCESS' -and [string]$_.commitFull -eq $gitFull -and $_.pc -and ([string]$_.pc -ne $env:COMPUTERNAME)
+    }) | Select-Object -Last 1
+  } catch { }
+  if ($partnerRow) {
+    $skipMsg = "Commit $gitShort sudah di-deploy partner (PC $($partnerRow.pc), $($partnerRow.time), release $($partnerRow.release)). Deploy di PC ini dilewati."
+    Write-Host "`n⏭  $skipMsg" -ForegroundColor Green
+    Write-DeployStatus 'SKIPPED' $skipMsg
+    if (-not $NoPopup) {
+      try {
+        Add-Type -AssemblyName System.Windows.Forms
+        [System.Windows.Forms.MessageBox]::Show("SUDAH DI-DEPLOY PARTNER`n`n$skipMsg", 'Deploy Kencana', 'OK', 'Information') | Out-Null
+      } catch { }
+    }
+    Remove-Item -LiteralPath $lockFile -Force -ErrorAction SilentlyContinue
+    if ($transcriptOn) { try { Stop-Transcript | Out-Null } catch { } }
+    exit 0
+  }
+}
+
 # ── Ambil lock di server: kalau ada deploy lain (PC atau GitHub Actions) yang sedang jalan -> berhenti
 $remoteLock = $false
 $lockRes = Get-RemoteLock
 if ($lockRes -like '*BUSY*') {
-  Write-Host "`n❌ Deploy lain sedang berjalan di server (lock ~/.kencana-deploy.lock). Tunggu sampai selesai, lalu coba lagi." -ForegroundColor Red
+  $waitMsg = 'Deploy lain sedang berjalan di server (PC partner?) - tunggu sampai selesai, lalu deploy dicek lagi.'
+  Write-Host "`n⏳ $waitMsg" -ForegroundColor Yellow
+  Write-DeployStatus 'WAITING' $waitMsg
+  Remove-Item -LiteralPath $lockFile -Force -ErrorAction SilentlyContinue
   if ($transcriptOn) { try { Stop-Transcript | Out-Null } catch { } }
-  exit 1
+  exit 2
 }
 $remoteLock = $true
 
@@ -575,6 +677,9 @@ try {
     Write-Host "`n   (!) $originNote" -ForegroundColor Yellow
   }
 } catch { }
+
+# Catat hasil sukses ke riwayat bersama di server (sebelum lock & key dilepas)
+Add-ServerHistory 'SUCCESS' "Deploy selesai - release $Timestamp"
 
 Release-RemoteLock
 

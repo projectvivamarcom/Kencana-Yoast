@@ -27,7 +27,7 @@ function Get-LastDeployed {
   try {
     if (Test-Path -LiteralPath $statusFile) {
       $s = Get-Content -LiteralPath $statusFile -Raw -Encoding UTF8 | ConvertFrom-Json
-      if ($s.state -eq 'SUCCESS' -and $s.commitFull) { return [string]$s.commitFull }
+      if (($s.state -eq 'SUCCESS' -or $s.state -eq 'SKIPPED') -and $s.commitFull) { return [string]$s.commitFull }
     }
   } catch { }
   return ''
@@ -65,8 +65,18 @@ function Invoke-Deploy([string]$Sha, [string]$Last) {
   Say ("Mulai deploy {0} (website={1} admin={2} backend={3}) ..." -f $Sha.Substring(0,8), $needWeb, $needAdmin, $needBackend) 'Cyan'
   & powershell.exe @scriptArgs
   if ($LASTEXITCODE -eq 0) {
-    Say 'Deploy SELESAI.' 'Green'
+    $state = ''
+    try { $state = [string](Get-Content -LiteralPath $statusFile -Raw -Encoding UTF8 | ConvertFrom-Json).state } catch { }
+    if ($state -eq 'SKIPPED') {
+      Say 'Commit ini sudah di-deploy partner - dilewati.' 'Green'
+    } else {
+      Say 'Deploy SELESAI.' 'Green'
+    }
     return 'OK'
+  }
+  if ($LASTEXITCODE -eq 2) {
+    Say 'Deploy lain sedang berjalan di server (PC partner?) - dicek lagi nanti.' 'Yellow'
+    return 'WAIT'
   }
   Say "Deploy GAGAL (exit $LASTEXITCODE). Lihat halaman status / log di logs\deploy." 'Red'
   return 'FAIL'
@@ -108,6 +118,7 @@ while ($true) {
           $res = Invoke-Deploy $originSha $last
           if ($res -eq 'OK') { $failedSha = ''; $skippedSha = '' }
           elseif ($res -eq 'SKIP') { $skippedSha = $originSha }
+          elseif ($res -eq 'WAIT') { }
           else { $failedSha = $originSha }
         } else {
           Say "Lokal tidak bisa fast-forward ke origin/main (mungkin ada commit lokal belum di-push). Push dulu, nanti dicoba lagi." 'Yellow'

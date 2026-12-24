@@ -214,3 +214,17 @@ deploy lokal jalan sendiri (hanya app yang filenya berubah), dan
 Alur kerja jadi sama seperti Actions: commit -> push ke `main` -> deploy jalan otomatis
 sampai berhasil. Kalau gagal, commit yang sama tidak diulang otomatis; perbaiki lalu
 commit/push baru. Kalau working tree kotor, auto-deploy menunggu.
+
+### Kalau dua PC (kamu + partner) sama-sama deploy
+
+Setiap deploy yang selesai dicatat di server (file `~/.kencana-deploy-history.jsonl`)
+berisi waktu, PC, commit, dan hasil. Halaman `latest-status.html` menampilkan status
+terakhir plus tabel **Riwayat deploy (semua PC)**, jadi deploy kamu dan partner
+kelihatan semua.
+
+- **Commit yang sama sudah di-deploy partner** -> deploy di PC ini dilewati
+  (banner biru `SUDAH DI-DEPLOY PARTNER`, exit 0). Untuk tetap deploy paksa:
+  tambahkan `-Force`.
+- **Partner sedang deploy saat kamu mulai** -> PC ini menunggu (banner oranye
+  `MENUNGGU DEPLOY LAIN`, exit 2). Auto-deploy mengecek lagi beberapa detik kemudian:
+  kalau commit-nya sama, dilewati; kalau berbeda, PC ini deploy setelah lock server lepas.
