@@ -244,14 +244,24 @@ function Show-DeployResult([string]$State, [string]$Message) {
   try { [console]::Beep(880, 180); [console]::Beep(660, 220) } catch { }
 }
 
-# Kalau ada error/throw di mana pun, tampilkan sebagai GAGAL (bukan cuma teks merah)
+# Kalau ada error/throw di mana pun, tampilkan sebagai GAGAL (bukan cuma teks merah).
+# PENTING: trap bisa terpicu SEBELUM fungsi-fungsi di bawah terdefinisi (mis. .env belum ada),
+# jadi semua pemanggilan helper harus dijaga - kalau tidak, error aslinya tertutup.
 trap {
-  try { Write-Progress -Activity 'Deploy Kencana ke Niagahoster' -Completed } catch { }
+  $errMsg = 'Error tidak diketahui'
+  try { if ($_.Exception -and $_.Exception.Message) { $errMsg = $_.Exception.Message } } catch { }
+  $helpersReady = [bool](Get-Command Write-DeployStatus -ErrorAction SilentlyContinue)
   try { $Host.UI.RawUI.WindowTitle = 'Deploy GAGAL' } catch { }
-  Write-DeployStatus 'FAILED' $_.Exception.Message
-  Write-Host "`n❌ DEPLOY GAGAL: $($_.Exception.Message)" -ForegroundColor Red
-  Write-Host "   Tahap terakhir: $($script:StepNo)/$($script:TotalSteps) | Log: $logFile" -ForegroundColor Yellow
-  Show-DeployResult 'FAILED' $_.Exception.Message
+
+  if ($helpersReady) {
+    try { Write-Progress -Activity 'Deploy Kencana ke Niagahoster' -Completed } catch { }
+    Write-DeployStatus 'FAILED' $errMsg
+    Write-Host "`n❌ DEPLOY GAGAL: $errMsg" -ForegroundColor Red
+    Write-Host "   Tahap terakhir: $($script:StepNo)/$($script:TotalSteps) | Log: $logFile" -ForegroundColor Yellow
+    Show-DeployResult 'FAILED' $errMsg
+  } else {
+    Write-Host "`n❌ DEPLOY GAGAL: $errMsg" -ForegroundColor Red
+  }
   if ($transcriptOn) { try { Stop-Transcript | Out-Null } catch { } }
   exit 1
 }
