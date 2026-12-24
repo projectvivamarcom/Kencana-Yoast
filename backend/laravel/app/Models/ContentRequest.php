@@ -30,6 +30,7 @@ class ContentRequest extends Model
         'status',
         'created_by',
         'assigned_to',
+        'delegated_to',
         'result_link',
         'result_file_path',
         'caption',
@@ -61,6 +62,16 @@ class ContentRequest extends Model
     public function assignee(): BelongsTo
     {
         return $this->belongsTo(User::class, 'assigned_to');
+    }
+
+    public function delegate(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'delegated_to');
+    }
+
+    public function delegations(): \Illuminate\Database\Eloquent\Relations\HasMany
+    {
+        return $this->hasMany(ContentRequestDelegation::class)->latest('id');
     }
 
     public function references(): HasMany

@@ -342,6 +342,40 @@ async function handlePicChange(item: any, event: Event) {
   }
 }
 
+const delegateForm = reactive({
+  delegated_to: '' as string | number,
+  reason: '',
+  submitting: false,
+  error: '',
+})
+
+async function submitDelegation() {
+  if (!selectedRequest.value) return
+  delegateForm.submitting = true
+  delegateForm.error = ''
+  try {
+    const res = await socmedApi.delegateRequestPic(selectedRequest.value.id, {
+      delegated_to: delegateForm.delegated_to ? Number(delegateForm.delegated_to) : null,
+      reason: delegateForm.reason.trim(),
+    })
+    if (res?.data) {
+      selectedRequest.value.delegated_to = res.data.delegated_to
+      selectedRequest.value.delegate = res.data.delegate
+      selectedRequest.value.delegations = res.data.delegations || []
+      const row = requests.value.find((r: any) => r.id === selectedRequest.value.id)
+      if (row) {
+        row.delegated_to = res.data.delegated_to
+        row.delegate = res.data.delegate
+      }
+    }
+    delegateForm.reason = ''
+  } catch (err: any) {
+    delegateForm.error = err?.response?.data?.message || 'Gagal mendelegasikan tugas.'
+  } finally {
+    delegateForm.submitting = false
+  }
+}
+
 function openTeamModal() {
   teamError.value = null
   teamSuccess.value = null
@@ -1137,6 +1171,9 @@ onMounted(() => {
                         {{ member.name }} ({{ member.active_tasks_count ?? 0 }} aktif)
                       </option>
                     </select>
+                    <div v-if="item.delegate" class="mt-0.5 text-[10px] font-semibold text-amber-700 dark:text-amber-300">
+                      Delegasi: {{ item.delegate.name }}
+                    </div>
                   </div>
                 </div>
               </td>
@@ -1944,6 +1981,9 @@ onMounted(() => {
                   {{ member.name }}
                 </option>
               </select>
+              <div v-if="selectedRequest.delegate" class="mt-1 text-[11px] font-semibold text-amber-700 dark:text-amber-300">
+                Didelegasikan ke: {{ selectedRequest.delegate.name }}
+              </div>
             </div>
 
             <div class="p-3 bg-slate-50/70 dark:bg-slate-800/40 rounded-lg border border-slate-100 dark:border-slate-800">
@@ -1960,6 +2000,51 @@ onMounted(() => {
               <div class="text-xs uppercase font-semibold text-slate-400 mb-0.5">Produk</div>
               <div class="font-semibold text-slate-800 dark:text-slate-200 truncate" :title="selectedRequest.target_product">
                 {{ selectedRequest.target_product || '-' }}
+              </div>
+            </div>
+          </div>
+
+          <!-- Delegasi Tugas & Riwayat Delegasi -->
+          <div v-if="!authStore.isContentRequester" class="p-3.5 rounded-lg border border-amber-200/80 dark:border-amber-900/50 bg-amber-50/50 dark:bg-amber-950/20 space-y-2.5 text-xs">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="font-semibold text-amber-900 dark:text-amber-200">
+                Delegasi Pelaksana (PIC Utama tetap {{ selectedRequest.assignee?.name || 'Belum Ditugaskan' }})
+              </span>
+              <span v-if="selectedRequest.delegate" class="px-2 py-0.5 rounded-full bg-amber-100 dark:bg-amber-900/60 text-amber-800 dark:text-amber-200 font-semibold">
+                Aktif: {{ selectedRequest.delegate.name }}
+              </span>
+            </div>
+            <div v-if="delegateForm.error" class="text-rose-600 font-medium">{{ delegateForm.error }}</div>
+            <div class="flex flex-wrap items-center gap-2">
+              <select
+                v-model="delegateForm.delegated_to"
+                class="bg-white dark:bg-slate-800 px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-xs text-slate-800 dark:text-slate-200"
+              >
+                <option value="">— Tidak Didelegasikan —</option>
+                <option v-for="member in productionTeam" :key="member.id" :value="member.id">{{ member.name }}</option>
+              </select>
+              <input
+                v-model="delegateForm.reason"
+                type="text"
+                placeholder="Alasan (misal: Cuti)"
+                class="flex-1 min-w-[160px] bg-white dark:bg-slate-800 px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-xs text-slate-800 dark:text-slate-200"
+              />
+              <button
+                type="button"
+                @click="submitDelegation"
+                :disabled="delegateForm.submitting"
+                class="px-3 py-1.5 rounded-lg bg-amber-600 hover:bg-amber-700 text-white font-semibold text-xs transition cursor-pointer disabled:opacity-50"
+              >
+                {{ delegateForm.submitting ? 'Menyimpan...' : 'Simpan Delegasi' }}
+              </button>
+            </div>
+            <div v-if="selectedRequest.delegations?.length" class="pt-2 border-t border-amber-200/70 dark:border-amber-900/40 space-y-1">
+              <div class="text-[11px] font-semibold text-amber-800 dark:text-amber-300 uppercase tracking-wider">Riwayat Delegasi</div>
+              <div v-for="d in selectedRequest.delegations" :key="d.id" class="text-[11px] text-slate-700 dark:text-slate-300">
+                <span class="font-semibold">{{ d.from_user?.name || 'User' }}</span>
+                → <span class="font-semibold">{{ d.to_user?.name || 'Dibatalkan' }}</span>
+                <span v-if="d.reason" class="text-slate-500 dark:text-slate-400"> ({{ d.reason }})</span>
+                <span class="text-slate-400 ml-1">• {{ formatDate(d.created_at) }}</span>
               </div>
             </div>
 
