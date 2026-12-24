@@ -84,6 +84,20 @@ try {
   Write-Host "(!) Transcript tidak aktif ($($_.Exception.Message)) - deploy tetap jalan tanpa log." -ForegroundColor Yellow
 }
 
+# Cegah dua deploy berjalan bersamaan: kalau ada run lain yang masih hidup, berhenti.
+# (Dua run bersamaan akan saling menimpa status.json dan saling menghapus temp key.)
+$lockFile = Join-Path $logDir 'deploy.lock'
+if (Test-Path -LiteralPath $lockFile) {
+  $lockPid = 0
+  try { $lockPid = [int]((Get-Content -LiteralPath $lockFile -Raw).Trim()) } catch { }
+  if ($lockPid -gt 0 -and (Get-Process -Id $lockPid -ErrorAction SilentlyContinue)) {
+    Write-Host "`n❌ Deploy lain sedang berjalan (PID $lockPid). Tunggu sampai selesai, lalu jalankan lagi." -ForegroundColor Red
+    if ($transcriptOn) { try { Stop-Transcript | Out-Null } catch { } }
+    exit 1
+  }
+}
+Set-Content -LiteralPath $lockFile -Value $PID -Encoding ASCII
+
 # Private key disalin ke %TEMP% lalu ACL-nya dibatasi — OpenSSH Windows menolak key
 # yang izinnya terlalu longgar ("Permissions are too open").
 $keySrc = $cfg['SSH_KEY_PATH']
@@ -91,7 +105,8 @@ if (-not (Test-Path -LiteralPath $keySrc)) { throw "SSH key tidak ditemukan: $ke
 
 # Bersihkan sisa salinan key dari run sebelumnya yang gagal di tengah jalan.
 # File itu ACL-nya sudah dibatasi ke read-only, jadi /reset dulu supaya bisa dihapus.
-Get-ChildItem -Path $env:TEMP -Filter 'kencana_deploy_key*' -File -ErrorAction SilentlyContinue | ForEach-Object {
+Get-ChildItem -Path $env:TEMP -Filter 'kencana_deploy_key*' -File -ErrorAction SilentlyContinue |
+  Where-Object { $_.LastWriteTime -lt (Get-Date).AddMinutes(-30) } | ForEach-Object {
   & icacls $_.FullName /reset *> $null
   Remove-Item -LiteralPath $_.FullName -Force -ErrorAction SilentlyContinue
 }
@@ -102,9 +117,11 @@ Copy-Item -LiteralPath $keySrc -Destination $tmpKey -Force
 & icacls $tmpKey /inheritance:r /grant:r "$($env:USERNAME):(R)" | Out-Null
 
 $sshArgs = @('-i', $tmpKey, '-p', $cfg['SSH_PORT'], '-c', 'aes256-gcm@openssh.com',
-             '-o', 'StrictHostKeyChecking=no', '-o', 'UserKnownHostsFile=NUL', '-o', 'LogLevel=ERROR')
+             '-o', 'StrictHostKeyChecking=no', '-o', 'UserKnownHostsFile=NUL', '-o', 'LogLevel=ERROR',
+             '-o', 'ServerAliveInterval=15', '-o', 'ServerAliveCountMax=4')
 $scpArgs = @('-i', $tmpKey, '-P', $cfg['SSH_PORT'], '-c', 'aes256-gcm@openssh.com',
-             '-o', 'StrictHostKeyChecking=no', '-o', 'UserKnownHostsFile=NUL', '-o', 'LogLevel=ERROR')
+             '-o', 'StrictHostKeyChecking=no', '-o', 'UserKnownHostsFile=NUL', '-o', 'LogLevel=ERROR',
+             '-o', 'ServerAliveInterval=15', '-o', 'ServerAliveCountMax=4')
 
 function Say([string]$msg) {
   # Baris "N/10 Nama tahap" -> perbarui progress bar, judul window, dan status.json
@@ -124,8 +141,16 @@ function Say([string]$msg) {
 }
 
 function Invoke-Rsh([string]$Command) {
-  & ssh @sshArgs $Target $Command
-  if ($LASTEXITCODE -ne 0) { throw "Perintah SSH gagal (exit $LASTEXITCODE): $Command" }
+  # Exit 255 = masalah koneksi SSH (bukan perintahnya) -> layak dicoba ulang.
+  for ($attempt = 1; $attempt -le 3; $attempt++) {
+    & ssh @sshArgs $Target $Command
+    if ($LASTEXITCODE -eq 0) { return }
+    if ($LASTEXITCODE -ne 255 -or $attempt -eq 3) {
+      throw "Perintah SSH gagal (exit $LASTEXITCODE): $Command"
+    }
+    Write-Host "   (!) Koneksi SSH terputus (exit 255) - coba lagi ($attempt/3)..." -ForegroundColor Yellow
+    Start-Sleep -Seconds 3
+  }
 }
 
 # Upload 1 folder: tar (Windows) → scp → extract di server. Tanpa rsync, jadi selalu full upload.
@@ -138,8 +163,14 @@ function Send-Dir([string]$LocalDir, [string]$RemoteDir, [switch]$Clean, [switch
   $tmp  = Join-Path $env:TEMP $name
   & tar $packFlag $tmp -C $LocalDir .
   if ($LASTEXITCODE -ne 0) { throw "tar gagal: $LocalDir" }
-  & scp @scpArgs $tmp "${Target}:/tmp/$name"
-  if ($LASTEXITCODE -ne 0) { throw "scp gagal: $name" }
+  $scpOk = $false
+  for ($try = 1; $try -le 3; $try++) {
+    & scp @scpArgs $tmp "${Target}:/tmp/$name"
+    if ($LASTEXITCODE -eq 0) { $scpOk = $true; break }
+    Write-Host "   (!) scp gagal (exit $LASTEXITCODE) - coba lagi ($try/3)..." -ForegroundColor Yellow
+    Start-Sleep -Seconds 3
+  }
+  if (-not $scpOk) { throw "scp gagal: $name" }
   $pre = ''
   if ($Clean) { $pre = "rm -rf '$RemoteDir'/* 2>/dev/null || true; " }
   Invoke-Rsh "mkdir -p '$RemoteDir' && ${pre}tar $unpackFlag /tmp/$name -C '$RemoteDir' && rm -f /tmp/$name"
@@ -148,8 +179,13 @@ function Send-Dir([string]$LocalDir, [string]$RemoteDir, [switch]$Clean, [switch
 
 function Send-File([string]$LocalFile, [string]$RemotePath) {
   if (-not (Test-Path -LiteralPath $LocalFile)) { throw "File lokal tidak ada: $LocalFile" }
-  & scp @scpArgs $LocalFile "${Target}:${RemotePath}"
-  if ($LASTEXITCODE -ne 0) { throw "scp gagal: $LocalFile" }
+  for ($try = 1; $try -le 3; $try++) {
+    & scp @scpArgs $LocalFile "${Target}:${RemotePath}"
+    if ($LASTEXITCODE -eq 0) { return }
+    Write-Host "   (!) scp gagal (exit $LASTEXITCODE) - coba lagi ($try/3)..." -ForegroundColor Yellow
+    Start-Sleep -Seconds 3
+  }
+  throw "scp gagal: $LocalFile"
 }
 
 # Hapus salinan private key di %TEMP%. ACL-nya read-only -> perlu /reset, dan proses ssh
@@ -274,6 +310,7 @@ trap {
   } else {
     Write-Host "`n❌ DEPLOY GAGAL: $errMsg" -ForegroundColor Red
   }
+  if ($lockFile) { Remove-Item -LiteralPath $lockFile -Force -ErrorAction SilentlyContinue }
   if ($transcriptOn) { try { Stop-Transcript | Out-Null } catch { } }
   exit 1
 }
@@ -451,6 +488,7 @@ if ($cfg['CLOUDFLARE_ZONE_ID'] -and $cfg['CLOUDFLARE_API_TOKEN']) {
 # Salinan key di %TEMP%: ACL-nya read-only -> /reset dulu, lalu hapus (dicoba beberapa kali
 # karena proses ssh bisa masih memegang file itu sesaat setelah selesai)
 Remove-TempKey $tmpKey
+Remove-Item -LiteralPath $lockFile -Force -ErrorAction SilentlyContinue
 
 try { Write-Progress -Activity 'Deploy Kencana ke Niagahoster' -Completed } catch { }
 try { $Host.UI.RawUI.WindowTitle = "Deploy SELESAI - release $Timestamp" } catch { }

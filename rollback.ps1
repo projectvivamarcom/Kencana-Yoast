@@ -60,7 +60,8 @@ $HomeDir = "/home/$($cfg['SSH_USERNAME'])"
 # -- 2. Salinan private key di %TEMP% (ACL dibatasi; OpenSSH Windows menolak izin longgar) --
 $keySrc = $cfg['SSH_KEY_PATH']
 if (-not (Test-Path -LiteralPath $keySrc)) { throw "SSH key tidak ditemukan: $keySrc" }
-Get-ChildItem -Path $env:TEMP -Filter 'kencana_deploy_key*' -File -ErrorAction SilentlyContinue | ForEach-Object {
+Get-ChildItem -Path $env:TEMP -Filter 'kencana_deploy_key*' -File -ErrorAction SilentlyContinue |
+  Where-Object { $_.LastWriteTime -lt (Get-Date).AddMinutes(-30) } | ForEach-Object {
   & icacls $_.FullName /reset *> $null
   Remove-Item -LiteralPath $_.FullName -Force -ErrorAction SilentlyContinue
 }
