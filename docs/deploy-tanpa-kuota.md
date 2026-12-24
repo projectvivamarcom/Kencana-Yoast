@@ -74,6 +74,28 @@ Catatan penting:
 
 ---
 
+### Tampilan status deploy (khusus jalur B)
+
+`deploy-local.ps1` menampilkan progres di beberapa tempat sekaligus:
+
+| Tampilan | Di mana |
+|---|---|
+| Progress bar + judul window (`Deploy 3/10 - ...`) | jendela PowerShell, selama jalan |
+| `logs\deploy\status.json` | ditulis tiap tahap (bisa dibaca script lain) |
+| `logs\deploy\latest-status.html` | terbuka otomatis di browser saat selesai/gagal |
+| Popup Windows "DEPLOY SELESAI" / "DEPLOY GAGAL" + bunyi beep | layar, saat selesai/gagal |
+
+Cek status kapan saja tanpa melihat jendela deploy-nya:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\deploy-status.ps1            # sekali lihat
+powershell -ExecutionPolicy Bypass -File .\deploy-status.ps1 -Watch     # refresh tiap 2 detik
+powershell -ExecutionPolicy Bypass -File .\deploy-status.ps1 -Open      # buka halaman HTML
+powershell -ExecutionPolicy Bypass -File .\deploy-status.ps1 -Json      # status.json mentah
+```
+
+Popup / auto-open browser bisa dimatikan: `deploy-local.ps1 -NoPopup -NoOpen`.
+
 ### Log & rollback (khusus jalur B)
 
 - Setiap run `deploy-local.ps1` otomatis menulis log ke `logs\deploy\deploy-<timestamp>.log`

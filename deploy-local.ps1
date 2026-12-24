@@ -38,7 +38,9 @@ param(
   [switch]$UploadOnly,
   # Folder static yang ikut di-upload, mis: -StaticFolders assets,images
   # (opsional, karena totalnya ±837 MB: assets 487 MB, images 299 MB, docs 47 MB, models 4 MB)
-  [string[]]$StaticFolders = @()
+  [string[]]$StaticFolders = @(),
+  [switch]$NoPopup,   # jangan tampilkan popup "selesai / gagal" di akhir
+  [switch]$NoOpen     # jangan buka halaman status (latest-status.html) otomatis
 )
 
 $ErrorActionPreference = 'Stop'
@@ -104,7 +106,22 @@ $sshArgs = @('-i', $tmpKey, '-p', $cfg['SSH_PORT'], '-c', 'aes256-gcm@openssh.co
 $scpArgs = @('-i', $tmpKey, '-P', $cfg['SSH_PORT'], '-c', 'aes256-gcm@openssh.com',
              '-o', 'StrictHostKeyChecking=no', '-o', 'UserKnownHostsFile=NUL', '-o', 'LogLevel=ERROR')
 
-function Say([string]$msg) { Write-Host "`n▶ $msg" -ForegroundColor Cyan }
+function Say([string]$msg) {
+  # Baris "N/10 Nama tahap" -> perbarui progress bar, judul window, dan status.json
+  if ($msg -match '^(\d+)b?/(\d+)\s+(.*)$') {
+    $script:StepNo     = [int]$Matches[1]
+    $script:TotalSteps = [int]$Matches[2]
+    $stepName = $Matches[3]
+    $pct = [int](($script:StepNo / [double]$script:TotalSteps) * 100)
+    try { $Host.UI.RawUI.WindowTitle = "Deploy $($script:StepNo)/$($script:TotalSteps) - $stepName" } catch { }
+    try {
+      Write-Progress -Activity 'Deploy Kencana ke Niagahoster' `
+                     -Status "Tahap $($script:StepNo)/$($script:TotalSteps): $stepName" -PercentComplete $pct
+    } catch { }
+    Write-DeployStatus 'RUNNING' $stepName
+  }
+  Write-Host "`n▶ $msg" -ForegroundColor Cyan
+}
 
 function Invoke-Rsh([string]$Command) {
   & ssh @sshArgs $Target $Command
@@ -135,9 +152,93 @@ function Send-File([string]$LocalFile, [string]$RemotePath) {
   if ($LASTEXITCODE -ne 0) { throw "scp gagal: $LocalFile" }
 }
 
+# ── Status & tampilan progres ────────────────────────────────────────────────
+# Tiga tampilan yang dibuat otomatis:
+#   1. progress bar + judul window PowerShell (selama jalan)
+#   2. logs\deploy\status.json   -> bisa dibaca script lain / dipantau
+#   3. logs\deploy\latest-status.html -> dibuka di browser saat selesai/gagal
+#   4. popup Windows "DEPLOY SELESAI" / "DEPLOY GAGAL"
+$script:StepNo     = 0
+$script:TotalSteps = 10
+$script:StartTime  = Get-Date
+$statusFile = Join-Path $logDir 'status.json'
+$latestHtml = Join-Path $logDir 'latest-status.html'
+
+function Write-DeployStatus([string]$State, [string]$Message) {
+  try {
+    $data = [ordered]@{
+      state       = $State
+      message     = $Message
+      step        = $script:StepNo
+      totalSteps  = $script:TotalSteps
+      percent     = [int](($script:StepNo / [double]$script:TotalSteps) * 100)
+      release     = $Timestamp
+      startedAt   = $script:StartTime.ToString('yyyy-MM-dd HH:mm:ss')
+      updatedAt   = (Get-Date).ToString('yyyy-MM-dd HH:mm:ss')
+      durationSec = [int]((Get-Date) - $script:StartTime).TotalSeconds
+      logFile     = $logFile
+    }
+    ($data | ConvertTo-Json) | Set-Content -LiteralPath $statusFile -Encoding UTF8
+  } catch { }
+}
+
+function Show-DeployResult([string]$State, [string]$Message) {
+  $ok   = ($State -eq 'SUCCESS')
+  $dur  = [int]((Get-Date) - $script:StartTime).TotalSeconds
+  $head = 'DEPLOY GAGAL'
+  $color = '#dc2626'
+  if ($ok) { $head = 'DEPLOY SELESAI'; $color = '#16a34a' }
+
+  $lines = @(
+    '<!DOCTYPE html>',
+    '<html lang="id"><head><meta charset="utf-8"><title>Status Deploy Kencana</title>',
+    '<style>body{font-family:Segoe UI,Arial,sans-serif;margin:0;background:#f1f5f9}',
+    ".banner{background:$color;color:#fff;padding:26px 32px;font-size:30px;font-weight:700}",
+    '.box{background:#fff;margin:22px 32px;padding:18px 24px;border-radius:10px;box-shadow:0 1px 3px rgba(0,0,0,.15)}',
+    'td{padding:6px 14px 6px 0;vertical-align:top}.k{color:#64748b}code{background:#f1f5f9;padding:2px 6px;border-radius:4px}',
+    '</style></head><body>',
+    "<div class=`"banner`">$head</div>",
+    '<div class="box"><table>',
+    "<tr><td class=`"k`">Pesan</td><td>$Message</td></tr>",
+    "<tr><td class=`"k`">Release</td><td><code>$Timestamp</code></td></tr>",
+    "<tr><td class=`"k`">Mulai</td><td>$($script:StartTime.ToString('yyyy-MM-dd HH:mm:ss'))</td></tr>",
+    "<tr><td class=`"k`">Durasi</td><td>$dur detik</td></tr>",
+    "<tr><td class=`"k`">Tahap terakhir</td><td>$($script:StepNo) / $($script:TotalSteps)</td></tr>",
+    "<tr><td class=`"k`">File log</td><td><code>$logFile</code></td></tr>",
+    '</table></div>',
+    '<div class="box">Website: <a href="https://kencanaindonesia.co.id">kencanaindonesia.co.id</a> &nbsp;|&nbsp; Admin: <a href="https://kencanaindonesia.co.id/admin">/admin</a></div>',
+    '</body></html>'
+  )
+  try { Set-Content -LiteralPath $latestHtml -Value $lines -Encoding UTF8 } catch { }
+  if (-not $NoOpen) { try { Start-Process $latestHtml } catch { } }
+  if (-not $NoPopup) {
+    try {
+      Add-Type -AssemblyName System.Windows.Forms
+      $icon = 'Information'; if (-not $ok) { $icon = 'Error' }
+      [System.Windows.Forms.MessageBox]::Show("$head`n`n$Message`n`nLog: $logFile", 'Deploy Kencana', 'OK', $icon) | Out-Null
+    } catch { }
+  }
+  try { [console]::Beep(880, 180); [console]::Beep(660, 220) } catch { }
+}
+
+# Kalau ada error/throw di mana pun, tampilkan sebagai GAGAL (bukan cuma teks merah)
+trap {
+  try { Write-Progress -Activity 'Deploy Kencana ke Niagahoster' -Completed } catch { }
+  try { $Host.UI.RawUI.WindowTitle = 'Deploy GAGAL' } catch { }
+  Write-DeployStatus 'FAILED' $_.Exception.Message
+  Write-Host "`n❌ DEPLOY GAGAL: $($_.Exception.Message)" -ForegroundColor Red
+  Write-Host "   Tahap terakhir: $($script:StepNo)/$($script:TotalSteps) | Log: $logFile" -ForegroundColor Yellow
+  Show-DeployResult 'FAILED' $_.Exception.Message
+  if ($transcriptOn) { try { Stop-Transcript | Out-Null } catch { } }
+  exit 1
+}
+
 Write-Host "▶ Deploy Kencana LOKAL (0 menit GitHub Actions, tanpa WSL)" -ForegroundColor Cyan
 Write-Host "  Target : $Target (port $($cfg['SSH_PORT']))" -ForegroundColor DarkGray
 Write-Host "  Log    : $logFile" -ForegroundColor DarkGray
+Write-Host "  Status : $statusFile  (juga: latest-status.html)" -ForegroundColor DarkGray
+try { $Host.UI.RawUI.WindowTitle = 'Deploy Kencana - mulai...' } catch { }
+Write-DeployStatus 'RUNNING' 'Mulai deploy'
 
 # ── 2. Build di Windows ──────────────────────────────────────────────────────
 if (-not $UploadOnly) {
@@ -286,11 +387,18 @@ if ($cfg['CLOUDFLARE_ZONE_ID'] -and $cfg['CLOUDFLARE_API_TOKEN']) {
 
 Remove-Item -LiteralPath $tmpKey -Force -ErrorAction SilentlyContinue
 
+try { Write-Progress -Activity 'Deploy Kencana ke Niagahoster' -Completed } catch { }
+try { $Host.UI.RawUI.WindowTitle = "Deploy SELESAI - release $Timestamp" } catch { }
+
 Say "🎉 Deploy lokal selesai (release $Timestamp)"
 Write-Host "   Cek: https://kencanaindonesia.co.id  |  https://kencanaindonesia.co.id/admin" -ForegroundColor Green
 Write-Host "   Log: $logFile" -ForegroundColor Green
+Write-Host "   Status: $statusFile  |  $latestHtml" -ForegroundColor Green
 Write-Host "   Rollback kalau perlu: powershell -ExecutionPolicy Bypass -File .\rollback.ps1" -ForegroundColor DarkGray
 Write-Host "   Catatan: kalau script berhenti karena error, salinan key ada di %TEMP%\kencana_deploy_key_*.pem" -ForegroundColor DarkGray
 Write-Host "            (ACL-nya dibatasi ke user ini) dan otomatis dibersihkan di awal run berikutnya." -ForegroundColor DarkGray
+
+Write-DeployStatus 'SUCCESS' "Deploy selesai - release $Timestamp"
+Show-DeployResult 'SUCCESS' "Deploy selesai - release $Timestamp"
 
 if ($transcriptOn) { try { Stop-Transcript | Out-Null } catch { } }
