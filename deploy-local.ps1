@@ -212,6 +212,17 @@ $script:StartTime  = Get-Date
 $statusFile = Join-Path $logDir 'status.json'
 $latestHtml = Join-Path $logDir 'latest-status.html'
 
+# ── Info commit yang sedang di-deploy (tampil di halaman status, log, & popup) ──
+$gitBranch = ''; $gitShort = ''; $gitFull = ''; $gitSubject = ''; $gitDirty = ''
+try {
+  $gitBranch  = "$(& git rev-parse --abbrev-ref HEAD 2>$null)".Trim()
+  $gitShort   = "$(& git rev-parse --short HEAD 2>$null)".Trim()
+  $gitFull    = "$(& git rev-parse HEAD 2>$null)".Trim()
+  $gitSubject = "$(& git log -1 --pretty=%s 2>$null)".Trim()
+  $porcelain  = (& git status --porcelain 2>$null)
+  if ($porcelain) { $gitDirty = 'ADA perubahan belum di-commit' } else { $gitDirty = 'bersih' }
+} catch { }
+
 # Susun halaman HTML status. Saat RUNNING diberi auto-refresh 3 detik (jadi tampilan live
 # di browser); saat SUCCESS/FAILED tanpa auto-refresh (tab yang sudah terbuka jadi final).
 function Get-StatusHtml([string]$State, [string]$Message) {
@@ -241,6 +252,8 @@ function Get-StatusHtml([string]$State, [string]$Message) {
   $lines += '<table>'
   $lines += "<tr><td class=`"k`">Pesan</td><td>$Message</td></tr>"
   $lines += "<tr><td class=`"k`">Release</td><td><code>$Timestamp</code></td></tr>"
+  $lines += "<tr><td class=`"k`">Commit</td><td><code>$gitShort</code> &nbsp;$gitSubject</td></tr>"
+  $lines += "<tr><td class=`"k`">Branch</td><td><code>$gitBranch</code> &nbsp;($gitDirty)</td></tr>"
   $lines += "<tr><td class=`"k`">Mulai</td><td>$($script:StartTime.ToString('yyyy-MM-dd HH:mm:ss'))</td></tr>"
   $lines += "<tr><td class=`"k`">File log</td><td><code>$logFile</code></td></tr>"
   $lines += '</table></div>'
@@ -258,6 +271,11 @@ function Write-DeployStatus([string]$State, [string]$Message) {
       totalSteps  = $script:TotalSteps
       percent     = [int](($script:StepNo / [double]$script:TotalSteps) * 100)
       release     = $Timestamp
+      commit      = $gitShort
+      commitFull  = $gitFull
+      commitSubject = $gitSubject
+      branch      = $gitBranch
+      workingTree = $gitDirty
       startedAt   = $script:StartTime.ToString('yyyy-MM-dd HH:mm:ss')
       updatedAt   = (Get-Date).ToString('yyyy-MM-dd HH:mm:ss')
       durationSec = [int]((Get-Date) - $script:StartTime).TotalSeconds
@@ -286,7 +304,7 @@ function Show-DeployResult([string]$State, [string]$Message) {
     try {
       Add-Type -AssemblyName System.Windows.Forms
       $icon = 'Information'; if (-not $ok) { $icon = 'Error' }
-      [System.Windows.Forms.MessageBox]::Show("$head`n`n$Message`n`nLog: $logFile", 'Deploy Kencana', 'OK', $icon) | Out-Null
+      [System.Windows.Forms.MessageBox]::Show("$head`n`n$Message`nCommit: $gitShort - $gitSubject`nBranch: $gitBranch (working tree: $gitDirty)`n`nLog: $logFile", 'Deploy Kencana', 'OK', $icon) | Out-Null
     } catch { }
   }
   try { [console]::Beep(880, 180); [console]::Beep(660, 220) } catch { }
@@ -319,6 +337,7 @@ Write-Host "▶ Deploy Kencana LOKAL (0 menit GitHub Actions, tanpa WSL)" -Foreg
 Write-Host "  Target : $Target (port $($cfg['SSH_PORT']))" -ForegroundColor DarkGray
 Write-Host "  Log    : $logFile" -ForegroundColor DarkGray
 Write-Host "  Status : $statusFile  (juga: latest-status.html)" -ForegroundColor DarkGray
+Write-Host "  Commit : $gitShort  $gitSubject  [$gitBranch | working tree: $gitDirty]" -ForegroundColor DarkGray
 try { $Host.UI.RawUI.WindowTitle = 'Deploy Kencana - mulai...' } catch { }
 Write-DeployStatus 'RUNNING' 'Mulai deploy'
 # Buka halaman status di browser: auto-refresh 3 detik selama jalan, lalu berhenti di state final
@@ -497,6 +516,7 @@ Say "🎉 Deploy lokal selesai (release $Timestamp)"
 Write-Host "   Cek: https://kencanaindonesia.co.id  |  https://kencanaindonesia.co.id/admin" -ForegroundColor Green
 Write-Host "   Log: $logFile" -ForegroundColor Green
 Write-Host "   Status: $statusFile  |  $latestHtml" -ForegroundColor Green
+Write-Host "   Commit: $gitShort  $gitSubject  [$gitBranch | working tree: $gitDirty]" -ForegroundColor Green
 Write-Host "   Rollback kalau perlu: powershell -ExecutionPolicy Bypass -File .\rollback.ps1" -ForegroundColor DarkGray
 Write-Host "   Catatan: kalau script berhenti karena error, salinan key ada di %TEMP%\kencana_deploy_key_*.pem" -ForegroundColor DarkGray
 Write-Host "            (ACL-nya dibatasi ke user ini) dan otomatis dibersihkan di awal run berikutnya." -ForegroundColor DarkGray
