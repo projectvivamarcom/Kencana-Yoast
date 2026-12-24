@@ -152,6 +152,18 @@ function Send-File([string]$LocalFile, [string]$RemotePath) {
   if ($LASTEXITCODE -ne 0) { throw "scp gagal: $LocalFile" }
 }
 
+# Hapus salinan private key di %TEMP%. ACL-nya read-only -> perlu /reset, dan proses ssh
+# kadang masih memegang file sesaat -> dicoba beberapa kali.
+function Remove-TempKey([string]$Path) {
+  for ($i = 0; $i -lt 6; $i++) {
+    try {
+      if (Test-Path -LiteralPath $Path) { & icacls $Path /reset *> $null }
+      Remove-Item -LiteralPath $Path -Force -ErrorAction Stop
+      return
+    } catch { Start-Sleep -Milliseconds 300 }
+  }
+}
+
 # ── Status & tampilan progres ────────────────────────────────────────────────
 # Tiga tampilan yang dibuat otomatis:
 #   1. progress bar + judul window PowerShell (selama jalan)
@@ -427,7 +439,9 @@ if ($cfg['CLOUDFLARE_ZONE_ID'] -and $cfg['CLOUDFLARE_API_TOKEN']) {
   Write-Host "`n⏭  Lewati purge Cloudflare (CLOUDFLARE_ZONE_ID / CLOUDFLARE_API_TOKEN kosong)" -ForegroundColor Yellow
 }
 
-Remove-Item -LiteralPath $tmpKey -Force -ErrorAction SilentlyContinue
+# Salinan key di %TEMP%: ACL-nya read-only -> /reset dulu, lalu hapus (dicoba beberapa kali
+# karena proses ssh bisa masih memegang file itu sesaat setelah selesai)
+Remove-TempKey $tmpKey
 
 try { Write-Progress -Activity 'Deploy Kencana ke Niagahoster' -Completed } catch { }
 try { $Host.UI.RawUI.WindowTitle = "Deploy SELESAI - release $Timestamp" } catch { }

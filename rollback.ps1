@@ -76,6 +76,18 @@ function Invoke-Rsh([string]$Command) {
   if ($LASTEXITCODE -ne 0) { throw "Perintah SSH gagal (exit $LASTEXITCODE): $Command" }
 }
 
+# Hapus salinan private key di %TEMP%. ACL-nya read-only -> perlu /reset, dan proses ssh
+# kadang masih memegang file sesaat -> dicoba beberapa kali.
+function Remove-TempKey([string]$Path) {
+  for ($i = 0; $i -lt 6; $i++) {
+    try {
+      if (Test-Path -LiteralPath $Path) { & icacls $Path /reset *> $null }
+      Remove-Item -LiteralPath $Path -Force -ErrorAction Stop
+      return
+    } catch { Start-Sleep -Milliseconds 300 }
+  }
+}
+
 # -- 3. Daftar release + release yang aktif sekarang -------------------------
 Write-Host "== Release website di server ==" -ForegroundColor Cyan
 $rawList = & ssh @sshArgs $Target "ls -dt $HomeDir/releases/*/ 2>/dev/null | head -20"
@@ -106,7 +118,7 @@ if ($active) { $activeLabel = $active }
 Write-Host "`n  Aktif sekarang: $activeLabel" -ForegroundColor DarkGray
 
 if ($List) {
-  Remove-Item -LiteralPath $tmpKey -Force -ErrorAction SilentlyContinue
+  Remove-TempKey $tmpKey
   Write-Host "`n(-List: tidak ada yang diubah)" -ForegroundColor Yellow
   exit 0
 }
@@ -154,7 +166,8 @@ if ($NoPurge) {
   Write-Host "  Purge Cloudflare dilewati (CLOUDFLARE_ZONE_ID/CLOUDFLARE_API_TOKEN kosong)" -ForegroundColor Yellow
 }
 
-Remove-Item -LiteralPath $tmpKey -Force -ErrorAction SilentlyContinue
+# Salinan key di %TEMP%: ACL-nya read-only -> /reset dulu, lalu hapus (dicoba beberapa kali)
+Remove-TempKey $tmpKey
 
 Write-Host "`nRollback selesai. Cek https://kencanaindonesia.co.id dengan Ctrl+Shift+R (hard reload)." -ForegroundColor Green
 Write-Host "Mau balik ke versi sebelumnya lagi: jalankan  .\rollback.ps1 -To $active" -ForegroundColor DarkGray
