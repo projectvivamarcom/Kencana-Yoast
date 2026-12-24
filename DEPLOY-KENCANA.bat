@@ -31,7 +31,7 @@ echo.
 echo   Isi 3 baris ini sesuai hPanel Niagahoster -^> SSH Access:
 echo       SSH_HOST=46.17.173.77
 echo       SSH_PORT=65002
-echo       SSH_USERNAME=uu1319885
+echo       SSH_USERNAME=u1319885
 echo   (SSH_KEY_PATH sudah menunjuk ke deploy_key, biasanya tidak perlu diubah)
 echo.
 echo   Simpan (Ctrl+S), tutup Notepad, lalu klik 2x lagi DEPLOY-KENCANA.bat
