@@ -245,7 +245,10 @@ try {
     $dirtyNow = (& git status --porcelain 2>$null)
     if (-not $dirtyNow) {
       Write-Host "  (i) origin/main punya $behind commit baru -> auto git pull --rebase..." -ForegroundColor Yellow
+      # git menulis progres ke stderr; dengan ErrorActionPreference=Stop itu dianggap error
+      $eap = $ErrorActionPreference; $ErrorActionPreference = 'Continue'
       & git pull --rebase origin main 2>&1 | ForEach-Object { Write-Host "      $_" -ForegroundColor DarkGray }
+      $ErrorActionPreference = $eap
       $originNote = "auto-sync +$behind commit dari origin"
     } else {
       $originNote = "origin +$behind commit BELUM ikut (working tree kotor, tidak auto-pull)"
