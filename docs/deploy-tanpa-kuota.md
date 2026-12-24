@@ -74,6 +74,27 @@ Catatan penting:
 
 ---
 
+### Log & rollback (khusus jalur B)
+
+- Setiap run `deploy-local.ps1` otomatis menulis log ke `logs\deploy\deploy-<timestamp>.log`
+  (20 log terakhir disimpan, yang lama dihapus otomatis; `logs/` sudah masuk `.gitignore`).
+  Kalau script gagal di tengah, log tetap tersimpan.
+- Rollback website Nuxt ke release sebelumnya — 5 release terakhir disimpan di server:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\rollback.ps1 -List      # lihat daftar release + yang aktif
+powershell -ExecutionPolicy Bypass -File .\rollback.ps1             # mundur 1 release
+powershell -ExecutionPolicy Bypass -File .\rollback.ps1 -Back 2     # mundur 2 release
+powershell -ExecutionPolicy Bypass -File .\rollback.ps1 -To 20261224120000
+powershell -ExecutionPolicy Bypass -File .\rollback.ps1 -NoPurge    # tanpa purge Cloudflare
+```
+
+  ⚠️ Rollback hanya untuk **website Nuxt** (symlink `~/nuxt-web/.output` + restart Passenger).
+  Admin (`public_html/admin`) dan Laravel ditimpa langsung → untuk dua itu rollback = checkout
+  commit lama lalu deploy ulang.
+
+---
+
 ## Jalur C — Self-hosted runner di VM gratis 24/7 (tanpa naruh apa pun di PC)
 
 Kalau nanti mau **0 menit tanpa batas dan tetap auto-deploy** tapi PC tidak mau dibebani:

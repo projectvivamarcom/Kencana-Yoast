@@ -23,6 +23,9 @@
   Kalau muncul "running scripts is disabled on this system", jalankan seperti contoh di atas
   (pakai -ExecutionPolicy Bypass) atau izinkan sekali: Set-ExecutionPolicy -Scope CurrentUser RemoteSigned
 
+  Log: setiap run otomatis disimpan ke  logs\deploy\deploy-<timestamp>.log  (20 log terakhir disimpan,
+  yang lebih lama dihapus otomatis). Kalau script gagal di tengah jalan, log tetap tersimpan.
+
   PENTING saat mengedit file ini: simpan sebagai UTF-8 DENGAN BOM. PowerShell 5.1 membaca file
   .ps1 tanpa BOM sebagai ANSI, sehingga karakter seperti emoji/panah bisa terbaca sebagai tanda kutip
   dan bikin script gagal di-parse.
@@ -63,6 +66,21 @@ foreach ($required in 'SSH_HOST', 'SSH_PORT', 'SSH_USERNAME', 'SSH_KEY_PATH') {
 $Target    = "$($cfg['SSH_USERNAME'])@$($cfg['SSH_HOST'])"
 $HomeDir   = "/home/$($cfg['SSH_USERNAME'])"
 $Timestamp = Get-Date -Format 'yyyyMMddHHmmss'
+
+# ── Log otomatis: seluruh output run disimpan ke logs\deploy\deploy-<timestamp>.log ──
+$logDir = Join-Path $PSScriptRoot 'logs\deploy'
+if (-not (Test-Path -LiteralPath $logDir)) { New-Item -ItemType Directory -Path $logDir -Force | Out-Null }
+Get-ChildItem -LiteralPath $logDir -Filter 'deploy-*.log' -File -ErrorAction SilentlyContinue |
+  Sort-Object LastWriteTime -Descending | Select-Object -Skip 20 |
+  ForEach-Object { Remove-Item -LiteralPath $_.FullName -Force -ErrorAction SilentlyContinue }
+$logFile = Join-Path $logDir ("deploy-{0}.log" -f $Timestamp)
+$transcriptOn = $false
+try {
+  Start-Transcript -LiteralPath $logFile -Force | Out-Null
+  $transcriptOn = $true
+} catch {
+  Write-Host "(!) Transcript tidak aktif ($($_.Exception.Message)) - deploy tetap jalan tanpa log." -ForegroundColor Yellow
+}
 
 # Private key disalin ke %TEMP% lalu ACL-nya dibatasi — OpenSSH Windows menolak key
 # yang izinnya terlalu longgar ("Permissions are too open").
@@ -119,6 +137,7 @@ function Send-File([string]$LocalFile, [string]$RemotePath) {
 
 Write-Host "▶ Deploy Kencana LOKAL (0 menit GitHub Actions, tanpa WSL)" -ForegroundColor Cyan
 Write-Host "  Target : $Target (port $($cfg['SSH_PORT']))" -ForegroundColor DarkGray
+Write-Host "  Log    : $logFile" -ForegroundColor DarkGray
 
 # ── 2. Build di Windows ──────────────────────────────────────────────────────
 if (-not $UploadOnly) {
@@ -269,5 +288,9 @@ Remove-Item -LiteralPath $tmpKey -Force -ErrorAction SilentlyContinue
 
 Say "🎉 Deploy lokal selesai (release $Timestamp)"
 Write-Host "   Cek: https://kencanaindonesia.co.id  |  https://kencanaindonesia.co.id/admin" -ForegroundColor Green
+Write-Host "   Log: $logFile" -ForegroundColor Green
+Write-Host "   Rollback kalau perlu: powershell -ExecutionPolicy Bypass -File .\rollback.ps1" -ForegroundColor DarkGray
 Write-Host "   Catatan: kalau script berhenti karena error, salinan key ada di %TEMP%\kencana_deploy_key_*.pem" -ForegroundColor DarkGray
 Write-Host "            (ACL-nya dibatasi ke user ini) dan otomatis dibersihkan di awal run berikutnya." -ForegroundColor DarkGray
+
+if ($transcriptOn) { try { Stop-Transcript | Out-Null } catch { } }
