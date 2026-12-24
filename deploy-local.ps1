@@ -267,8 +267,9 @@ if (-not $NoOpen) { try { Start-Process $latestHtml } catch { } }
 
 # ── 2. Build di Windows ──────────────────────────────────────────────────────
 if (-not $UploadOnly) {
-  # Env build Nuxt & Admin → sama seperti di .github/workflows/deploy.yml
-  $env:NODE_ENV = 'production'
+  # Env build Nuxt & Admin -> sama seperti di .github/workflows/deploy.yml
+  # CATATAN: NODE_ENV=production TIDAK boleh diset saat `npm ci`, karena npm akan melewati
+  # devDependencies (vue-tsc, vite, tailwind, dll) dan build Admin gagal.
   $env:NUXT_PUBLIC_API_BASE = ''
   foreach ($k in 'AI_PROVIDER', 'GEMINI_API_KEY', 'GEMINI_MODEL', 'GROQ_API_KEY', 'GROQ_MODEL',
                  'QDRANT_URL', 'QDRANT_API_KEY', 'QDRANT_COLLECTION',
@@ -281,8 +282,10 @@ if (-not $UploadOnly) {
     Say "[build 1/2] Build Nuxt website"
     Push-Location -LiteralPath 'frontend\website'
     try {
+      $env:NODE_ENV = 'development'        # npm ci: devDependencies harus ikut terpasang
       npm ci --prefer-offline --no-audit --no-fund
       if ($LASTEXITCODE -ne 0) { throw "npm ci (website) gagal" }
+      $env:NODE_ENV = 'production'         # build: pakai mode production
       npm run build
       if ($LASTEXITCODE -ne 0) { throw "npm run build (website) gagal" }
     } finally { Pop-Location }
@@ -293,8 +296,10 @@ if (-not $UploadOnly) {
     Say "[build 2/2] Build Admin Portal"
     Push-Location -LiteralPath 'frontend\admin'
     try {
+      $env:NODE_ENV = 'development'        # npm ci: devDependencies harus ikut terpasang
       npm ci --prefer-offline --no-audit --no-fund
       if ($LASTEXITCODE -ne 0) { throw "npm ci (admin) gagal" }
+      $env:NODE_ENV = 'production'         # build: pakai mode production
       npm run build
       if ($LASTEXITCODE -ne 0) { throw "npm run build (admin) gagal" }
     } finally { Pop-Location }
