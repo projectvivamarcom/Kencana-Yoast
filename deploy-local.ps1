@@ -164,6 +164,43 @@ $script:StartTime  = Get-Date
 $statusFile = Join-Path $logDir 'status.json'
 $latestHtml = Join-Path $logDir 'latest-status.html'
 
+# Susun halaman HTML status. Saat RUNNING diberi auto-refresh 3 detik (jadi tampilan live
+# di browser); saat SUCCESS/FAILED tanpa auto-refresh (tab yang sudah terbuka jadi final).
+function Get-StatusHtml([string]$State, [string]$Message) {
+  $color = '#eab308'; $head = 'SEDANG JALAN'
+  if ($State -eq 'SUCCESS') { $color = '#16a34a'; $head = 'DEPLOY SELESAI' }
+  if ($State -eq 'FAILED')  { $color = '#dc2626'; $head = 'DEPLOY GAGAL' }
+  $dur = [int]((Get-Date) - $script:StartTime).TotalSeconds
+  $pct = [int](($script:StepNo / [double]$script:TotalSteps) * 100)
+  if ($pct -lt 0) { $pct = 0 }
+  if ($pct -gt 100) { $pct = 100 }
+
+  $lines = @()
+  $lines += '<!DOCTYPE html>'
+  $lines += '<html lang="id"><head><meta charset="utf-8"><title>Status Deploy Kencana</title>'
+  if ($State -eq 'RUNNING') { $lines += '<meta http-equiv="refresh" content="3">' }
+  $lines += '<style>body{font-family:Segoe UI,Arial,sans-serif;margin:0;background:#f1f5f9}'
+  $lines += ".banner{background:$color;color:#fff;padding:26px 32px;font-size:30px;font-weight:700}"
+  $lines += '.box{background:#fff;margin:22px 32px;padding:18px 24px;border-radius:10px;box-shadow:0 1px 3px rgba(0,0,0,.15)}'
+  $lines += '.bar{background:#e2e8f0;border-radius:999px;height:16px;overflow:hidden;margin:8px 0 16px}'
+  $lines += ".bar>div{background:$color;height:16px;width:$pct%}"
+  $lines += 'td{padding:6px 14px 6px 0;vertical-align:top}.k{color:#64748b}code{background:#f1f5f9;padding:2px 6px;border-radius:4px}'
+  $lines += '</style></head><body>'
+  $lines += "<div class=`"banner`">$head</div>"
+  $lines += '<div class="box">'
+  $lines += "<div style=`"color:#334155`">Tahap $($script:StepNo) / $($script:TotalSteps) &nbsp;-&nbsp; $pct% &nbsp;-&nbsp; $dur detik</div>"
+  $lines += '<div class="bar"><div></div></div>'
+  $lines += '<table>'
+  $lines += "<tr><td class=`"k`">Pesan</td><td>$Message</td></tr>"
+  $lines += "<tr><td class=`"k`">Release</td><td><code>$Timestamp</code></td></tr>"
+  $lines += "<tr><td class=`"k`">Mulai</td><td>$($script:StartTime.ToString('yyyy-MM-dd HH:mm:ss'))</td></tr>"
+  $lines += "<tr><td class=`"k`">File log</td><td><code>$logFile</code></td></tr>"
+  $lines += '</table></div>'
+  $lines += '<div class="box">Website: <a href="https://kencanaindonesia.co.id">kencanaindonesia.co.id</a> &nbsp;|&nbsp; Admin: <a href="https://kencanaindonesia.co.id/admin">/admin</a></div>'
+  $lines += '</body></html>'
+  return $lines
+}
+
 function Write-DeployStatus([string]$State, [string]$Message) {
   try {
     $data = [ordered]@{
@@ -179,38 +216,24 @@ function Write-DeployStatus([string]$State, [string]$Message) {
       logFile     = $logFile
     }
     ($data | ConvertTo-Json) | Set-Content -LiteralPath $statusFile -Encoding UTF8
+    (Get-StatusHtml $State $Message) | Set-Content -LiteralPath $latestHtml -Encoding UTF8
   } catch { }
+}
+
+# Fase panjang (build) yang tidak punya nomor tahap - tetap tampil di halaman status
+function Set-Phase([string]$Name) {
+  try { $Host.UI.RawUI.WindowTitle = "Deploy - $Name" } catch { }
+  try { Write-Progress -Activity 'Deploy Kencana ke Niagahoster' -Status $Name } catch { }
+  Write-DeployStatus 'RUNNING' $Name
 }
 
 function Show-DeployResult([string]$State, [string]$Message) {
   $ok   = ($State -eq 'SUCCESS')
-  $dur  = [int]((Get-Date) - $script:StartTime).TotalSeconds
   $head = 'DEPLOY GAGAL'
-  $color = '#dc2626'
-  if ($ok) { $head = 'DEPLOY SELESAI'; $color = '#16a34a' }
+  if ($ok) { $head = 'DEPLOY SELESAI' }
 
-  $lines = @(
-    '<!DOCTYPE html>',
-    '<html lang="id"><head><meta charset="utf-8"><title>Status Deploy Kencana</title>',
-    '<style>body{font-family:Segoe UI,Arial,sans-serif;margin:0;background:#f1f5f9}',
-    ".banner{background:$color;color:#fff;padding:26px 32px;font-size:30px;font-weight:700}",
-    '.box{background:#fff;margin:22px 32px;padding:18px 24px;border-radius:10px;box-shadow:0 1px 3px rgba(0,0,0,.15)}',
-    'td{padding:6px 14px 6px 0;vertical-align:top}.k{color:#64748b}code{background:#f1f5f9;padding:2px 6px;border-radius:4px}',
-    '</style></head><body>',
-    "<div class=`"banner`">$head</div>",
-    '<div class="box"><table>',
-    "<tr><td class=`"k`">Pesan</td><td>$Message</td></tr>",
-    "<tr><td class=`"k`">Release</td><td><code>$Timestamp</code></td></tr>",
-    "<tr><td class=`"k`">Mulai</td><td>$($script:StartTime.ToString('yyyy-MM-dd HH:mm:ss'))</td></tr>",
-    "<tr><td class=`"k`">Durasi</td><td>$dur detik</td></tr>",
-    "<tr><td class=`"k`">Tahap terakhir</td><td>$($script:StepNo) / $($script:TotalSteps)</td></tr>",
-    "<tr><td class=`"k`">File log</td><td><code>$logFile</code></td></tr>",
-    '</table></div>',
-    '<div class="box">Website: <a href="https://kencanaindonesia.co.id">kencanaindonesia.co.id</a> &nbsp;|&nbsp; Admin: <a href="https://kencanaindonesia.co.id/admin">/admin</a></div>',
-    '</body></html>'
-  )
-  try { Set-Content -LiteralPath $latestHtml -Value $lines -Encoding UTF8 } catch { }
-  if (-not $NoOpen) { try { Start-Process $latestHtml } catch { } }
+  # Tulis halaman final (tanpa auto-refresh) - tab browser yang sudah terbuka ikut menampilkannya
+  try { (Get-StatusHtml $State $Message) | Set-Content -LiteralPath $latestHtml -Encoding UTF8 } catch { }
   if (-not $NoPopup) {
     try {
       Add-Type -AssemblyName System.Windows.Forms
@@ -239,6 +262,8 @@ Write-Host "  Log    : $logFile" -ForegroundColor DarkGray
 Write-Host "  Status : $statusFile  (juga: latest-status.html)" -ForegroundColor DarkGray
 try { $Host.UI.RawUI.WindowTitle = 'Deploy Kencana - mulai...' } catch { }
 Write-DeployStatus 'RUNNING' 'Mulai deploy'
+# Buka halaman status di browser: auto-refresh 3 detik selama jalan, lalu berhenti di state final
+if (-not $NoOpen) { try { Start-Process $latestHtml } catch { } }
 
 # ── 2. Build di Windows ──────────────────────────────────────────────────────
 if (-not $UploadOnly) {
@@ -252,6 +277,7 @@ if (-not $UploadOnly) {
   }
 
   if (-not $SkipWebsite) {
+    Set-Phase 'Build Nuxt website (npm ci + nuxt build - bisa 3-5 menit)'
     Say "[build 1/2] Build Nuxt website"
     Push-Location -LiteralPath 'frontend\website'
     try {
@@ -263,6 +289,7 @@ if (-not $UploadOnly) {
   } else { Write-Host "`n⏭  Website dilewati (-SkipWebsite)" -ForegroundColor Yellow }
 
   if (-not $SkipAdmin) {
+    Set-Phase 'Build Admin Portal (vue-tsc + vite - bisa 1-3 menit)'
     Say "[build 2/2] Build Admin Portal"
     Push-Location -LiteralPath 'frontend\admin'
     try {

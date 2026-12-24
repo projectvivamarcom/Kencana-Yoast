@@ -43,6 +43,16 @@ Commit dokumentasi bisa ditandai `[skip ci]` di commit message supaya tidak memi
 
 Semua tool yang dipakai sudah ada di Windows: `ssh`, `scp`, `tar` (System32).
 
+**Sekali klik:** klik 2× file **`DEPLOY-KENCANA.bat`** di folder repo (atau shortcut
+**"Deploy Kencana"** di Desktop). Yang terjadi otomatis:
+
+1. jendela cmd terbuka dan menjalankan `deploy-local.ps1` (progress bar di situ),
+2. **halaman status di browser terbuka sendiri** dan auto-refresh tiap 3 detik selama
+   deploy jalan — banner kuning `SEDANG JALAN`, lalu berubah hijau `DEPLOY SELESAI`
+   atau merah `DEPLOY GAGAL` saat selesai,
+3. popup Windows + bunyi beep sebagai tanda selesai,
+4. jendela tidak langsung menutup (`pause`), jadi pesan error bisa dibaca.
+
 ```powershell
 # sekali saja:
 Copy-Item .env.deploy.example .env.deploy.local     # isi SSH_HOST/PORT/USERNAME/KEY + Cloudflare + API keys
