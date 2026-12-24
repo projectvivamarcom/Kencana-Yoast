@@ -80,6 +80,7 @@ const filters = reactive({
   pillar_id: 'all',
   source: 'all',
   division: 'all',
+  assigned_to: 'all',
   status: 'all',
   overdue_only: false,
   unassigned_only: false,
@@ -90,14 +91,15 @@ const filters = reactive({
   per_page: 15,
 })
 
-const quickTab = ref<'all' | 'unassigned' | 'mine' | 'division' | 'has_result' | 'in_progress'>('all')
+const quickTab = ref<'all' | 'unassigned' | 'mine' | 'has_result' | 'in_progress'>('all')
 
 function selectQuickTab(tab: typeof quickTab.value) {
   quickTab.value = tab
   filters.unassigned_only = tab === 'unassigned'
   filters.assigned_to_me = tab === 'mine'
   filters.has_result = tab === 'has_result'
-  filters.source = tab === 'division' ? 'request_divisi' : 'all'
+  filters.source = 'all'
+  filters.assigned_to = 'all'
   filters.status = tab === 'in_progress' ? 'proses' : 'all'
   filters.page = 1
   loadRequests()
@@ -407,6 +409,7 @@ async function loadRequests(pageNumber?: number) {
       pillar_id: filters.pillar_id,
       source: !authStore.isContentRequester && filters.source !== 'all' ? filters.source : undefined,
       division: !authStore.isContentRequester && filters.division !== 'all' ? filters.division : undefined,
+      assigned_to: !authStore.isContentRequester && filters.assigned_to !== 'all' ? filters.assigned_to : undefined,
       status: filters.status,
       overdue_only: filters.overdue_only,
       unassigned_only: !authStore.isContentRequester && filters.unassigned_only ? 1 : undefined,
@@ -871,14 +874,6 @@ onMounted(() => {
           </button>
           <button
             type="button"
-            @click="selectQuickTab('division')"
-            :class="quickTab === 'division' ? 'bg-[#C8102E] text-white' : 'bg-rose-50 dark:bg-rose-950/30 text-rose-700 dark:text-rose-300 border border-rose-200/70 hover:bg-rose-100'"
-            class="px-3 py-1.5 rounded-lg font-semibold transition cursor-pointer"
-          >
-            Request Divisi
-          </button>
-          <button
-            type="button"
             @click="selectQuickTab('has_result')"
             :class="quickTab === 'has_result' ? 'bg-teal-600 text-white' : 'bg-teal-50 dark:bg-teal-950/30 text-teal-700 dark:text-teal-300 border border-teal-200/70 hover:bg-teal-100'"
             class="px-3 py-1.5 rounded-lg font-semibold transition cursor-pointer flex items-center gap-1.5"
@@ -912,6 +907,17 @@ onMounted(() => {
         >
           <option value="all">Semua Divisi</option>
           <option v-for="d in divisionList" :key="d" :value="d">{{ d }}</option>
+        </select>
+
+        <!-- PIC Filter -->
+        <select
+          v-if="!authStore.isContentRequester"
+          v-model="filters.assigned_to"
+          @change="onFilterChange"
+          class="bg-slate-50 dark:bg-slate-800 text-xs px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 font-medium"
+        >
+          <option value="all">Semua PIC</option>
+          <option v-for="pic in productionTeam" :key="pic.id" :value="pic.id">{{ pic.name }}</option>
         </select>
 
         <!-- Platform Filter -->

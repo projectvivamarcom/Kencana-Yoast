@@ -532,12 +532,6 @@ const productsOpen = ref(true)
               <span v-if="!collapsed">Budget</span>
             </router-link>
           </li>
-          <li v-if="authStore.hasPermission('events.create') || authStore.hasPermission('events.manage') || authStore.hasRole(['super_admin', 'admin', 'event_pic', 'event_marketing'])">
-            <router-link to="/events-v2/tracker" @click="emit('close')" :class="navCls(route.path === '/events-v2/tracker')" :title="collapsed ? 'Operational Tracker' : ''" class="group">
-              <ListChecks :class="iconCls(route.path === '/events-v2/tracker')" />
-              <span v-if="!collapsed">Tracker</span>
-            </router-link>
-          </li>
           <li v-if="authStore.hasPermission('events.report') || authStore.hasPermission('events.manage') || authStore.hasRole(['super_admin', 'admin', 'event_pic', 'event_marketing'])">
             <router-link to="/events-v2/execution" @click="emit('close')" :class="navCls(route.path === '/events-v2/execution')" :title="collapsed ? 'Event Execution & QR' : ''" class="group">
               <ClipboardCheck :class="iconCls(route.path === '/events-v2/execution')" />
