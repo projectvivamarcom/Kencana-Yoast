@@ -141,15 +141,17 @@ function Say([string]$msg) {
 }
 
 function Invoke-Rsh([string]$Command) {
-  # Exit 255 = masalah koneksi SSH (bukan perintahnya) -> layak dicoba ulang.
-  for ($attempt = 1; $attempt -le 3; $attempt++) {
+  # Exit 255 = masalah koneksi SSH (bukan perintahnya) -> dicoba ulang dengan jeda makin panjang.
+  $backoff = @(5, 15, 30)
+  for ($attempt = 1; $attempt -le 4; $attempt++) {
     & ssh @sshArgs $Target $Command
     if ($LASTEXITCODE -eq 0) { return }
-    if ($LASTEXITCODE -ne 255 -or $attempt -eq 3) {
+    if ($LASTEXITCODE -ne 255 -or $attempt -eq 4) {
       throw "Perintah SSH gagal (exit $LASTEXITCODE): $Command"
     }
-    Write-Host "   (!) Koneksi SSH terputus (exit 255) - coba lagi ($attempt/3)..." -ForegroundColor Yellow
-    Start-Sleep -Seconds 3
+    $wait = $backoff[$attempt - 1]
+    Write-Host "   (!) Koneksi SSH terputus (exit 255) - tunggu $wait detik lalu coba lagi ($attempt/4)..." -ForegroundColor Yellow
+    Start-Sleep -Seconds $wait
   }
 }
 
@@ -164,11 +166,14 @@ function Send-Dir([string]$LocalDir, [string]$RemoteDir, [switch]$Clean, [switch
   & tar $packFlag $tmp -C $LocalDir .
   if ($LASTEXITCODE -ne 0) { throw "tar gagal: $LocalDir" }
   $scpOk = $false
-  for ($try = 1; $try -le 3; $try++) {
+  $scpBackoff = @(5, 15, 30)
+  for ($try = 1; $try -le 4; $try++) {
     & scp @scpArgs $tmp "${Target}:/tmp/$name"
     if ($LASTEXITCODE -eq 0) { $scpOk = $true; break }
-    Write-Host "   (!) scp gagal (exit $LASTEXITCODE) - coba lagi ($try/3)..." -ForegroundColor Yellow
-    Start-Sleep -Seconds 3
+    if ($try -lt 4) {
+      Write-Host "   (!) scp gagal (exit $LASTEXITCODE) - tunggu $($scpBackoff[$try-1]) detik lalu coba lagi ($try/4)..." -ForegroundColor Yellow
+      Start-Sleep -Seconds $scpBackoff[$try-1]
+    }
   }
   if (-not $scpOk) { throw "scp gagal: $name" }
   $pre = ''
@@ -179,11 +184,14 @@ function Send-Dir([string]$LocalDir, [string]$RemoteDir, [switch]$Clean, [switch
 
 function Send-File([string]$LocalFile, [string]$RemotePath) {
   if (-not (Test-Path -LiteralPath $LocalFile)) { throw "File lokal tidak ada: $LocalFile" }
-  for ($try = 1; $try -le 3; $try++) {
+  $backoff = @(5, 15, 30)
+  for ($try = 1; $try -le 4; $try++) {
     & scp @scpArgs $LocalFile "${Target}:${RemotePath}"
     if ($LASTEXITCODE -eq 0) { return }
-    Write-Host "   (!) scp gagal (exit $LASTEXITCODE) - coba lagi ($try/3)..." -ForegroundColor Yellow
-    Start-Sleep -Seconds 3
+    if ($try -lt 4) {
+      Write-Host "   (!) scp gagal (exit $LASTEXITCODE) - tunggu $($backoff[$try-1]) detik lalu coba lagi ($try/4)..." -ForegroundColor Yellow
+      Start-Sleep -Seconds $backoff[$try-1]
+    }
   }
   throw "scp gagal: $LocalFile"
 }
