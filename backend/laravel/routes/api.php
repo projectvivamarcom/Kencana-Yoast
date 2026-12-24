@@ -866,6 +866,7 @@ Route::prefix('v1')->group(function () {
             Route::post('/topup', [\App\Http\Controllers\Api\EventBudgetLedgerController::class, 'topUp']);
             Route::post('/expense', [\App\Http\Controllers\Api\EventBudgetLedgerController::class, 'expense']);
             Route::post('/transactions/{id}/reverse', [\App\Http\Controllers\Api\EventBudgetLedgerController::class, 'reverse']);
+            Route::put('/transactions/{id}', [\App\Http\Controllers\Api\EventBudgetLedgerController::class, 'updateTransaction']);
             Route::get('/transactions', [\App\Http\Controllers\Api\EventBudgetLedgerController::class, 'transactions']);
             Route::get('/transactions/export', [\App\Http\Controllers\Api\EventBudgetLedgerController::class, 'export']);
         });
@@ -1128,6 +1129,7 @@ Route::prefix('v1')->group(function () {
         Route::post('/topup', [\App\Http\Controllers\Api\DepartmentBudgetLedgerController::class, 'topUp']);
         Route::post('/expense', [\App\Http\Controllers\Api\DepartmentBudgetLedgerController::class, 'expense']);
         Route::post('/transactions/{id}/reverse', [\App\Http\Controllers\Api\DepartmentBudgetLedgerController::class, 'reverse']);
+        Route::put('/transactions/{id}', [\App\Http\Controllers\Api\DepartmentBudgetLedgerController::class, 'updateTransaction']);
         Route::get('/transactions', [\App\Http\Controllers\Api\DepartmentBudgetLedgerController::class, 'transactions']);
         Route::get('/transactions/export', [\App\Http\Controllers\Api\DepartmentBudgetLedgerController::class, 'export']);
     });

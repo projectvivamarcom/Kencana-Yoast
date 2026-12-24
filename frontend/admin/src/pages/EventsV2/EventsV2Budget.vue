@@ -12,6 +12,7 @@ import {
   Search,
   RotateCcw,
   RefreshCw,
+  Pencil,
   AlertCircle,
 } from 'lucide-vue-next'
 import {
@@ -54,8 +55,18 @@ const searchQuery = ref('')
 // Modals
 const showTopUpModal = ref(false)
 const showExpenseModal = ref(false)
+const showEditModal = ref(false)
 const submitting = ref(false)
 const modalError = ref('')
+
+const editingTrx = ref<BudgetTransactionItem | null>(null)
+const editForm = ref({
+  transaction_date: '',
+  amount: 0,
+  category: '',
+  description: '',
+  event_id: '' as string | number,
+})
 
 const topUpForm = ref({
   staff_code: 'staff_event_1',
@@ -191,6 +202,53 @@ async function handleReverse(trx: BudgetTransactionItem) {
     await loadAll()
   } catch (err: any) {
     alert(err?.response?.data?.message || 'Gagal melakukan reversal transaksi.')
+  }
+}
+
+function openEditModal(trx: BudgetTransactionItem) {
+  editingTrx.value = trx
+  editForm.value = {
+    transaction_date: String(trx.transaction_date).slice(0, 10),
+    amount: Number(trx.amount),
+    category: trx.category || '',
+    description: trx.description || '',
+    event_id: trx.event_id ?? '',
+  }
+  modalError.value = ''
+  showEditModal.value = true
+}
+
+async function submitEdit() {
+  if (!editingTrx.value) return
+  if (!editForm.value.amount || editForm.value.amount <= 0) {
+    modalError.value = 'Nominal harus lebih dari 0.'
+    return
+  }
+  if (!editForm.value.description.trim()) {
+    modalError.value = 'Keterangan wajib diisi.'
+    return
+  }
+  if (editingTrx.value.type === 'OUT' && !editForm.value.event_id) {
+    modalError.value = 'Event terkait wajib dipilih.'
+    return
+  }
+  submitting.value = true
+  modalError.value = ''
+  try {
+    await eventsV2Api.updateTransaction(editingTrx.value.id, {
+      transaction_date: editForm.value.transaction_date,
+      amount: Number(editForm.value.amount),
+      category: editForm.value.category,
+      description: editForm.value.description.trim(),
+      event_id: editingTrx.value.type === 'OUT' ? Number(editForm.value.event_id) : undefined,
+    })
+    showEditModal.value = false
+    editingTrx.value = null
+    await loadAll()
+  } catch (err: any) {
+    modalError.value = err?.response?.data?.message || 'Gagal memperbarui transaksi.'
+  } finally {
+    submitting.value = false
   }
 }
 
@@ -418,15 +476,25 @@ function exportCsv() {
               <td class="px-4 py-3 text-right font-bold text-gray-900">{{ formatRupiahId(Number(trx.balance_after)) }}</td>
               <td class="px-4 py-3">{{ trx.created_by_name }}</td>
               <td class="px-4 py-3 text-center">
-                <button
-                  v-if="trx.type === 'OUT' && !trx.is_reversed"
-                  @click="handleReverse(trx)"
-                  title="Batalkan / Reversal"
-                  class="inline-flex items-center gap-1 px-2 py-1 rounded border border-gray-200 text-[11px] text-gray-600 hover:bg-gray-100"
-                >
-                  <RotateCcw class="w-3 h-3" /> Reverse
-                </button>
-                <span v-else-if="trx.is_reversed" class="text-[11px] text-gray-400 italic">Reversed</span>
+                <div class="inline-flex items-center justify-center gap-1.5">
+                  <button
+                    v-if="trx.type !== 'REVERSAL' && !trx.is_reversed"
+                    @click="openEditModal(trx)"
+                    title="Edit Transaksi"
+                    class="inline-flex items-center gap-1 px-2 py-1 rounded border border-blue-200 text-[11px] text-blue-600 hover:bg-blue-50"
+                  >
+                    <Pencil class="w-3 h-3" /> Edit
+                  </button>
+                  <button
+                    v-if="trx.type === 'OUT' && !trx.is_reversed"
+                    @click="handleReverse(trx)"
+                    title="Batalkan / Reversal"
+                    class="inline-flex items-center gap-1 px-2 py-1 rounded border border-gray-200 text-[11px] text-gray-600 hover:bg-gray-100"
+                  >
+                    <RotateCcw class="w-3 h-3" /> Reverse
+                  </button>
+                  <span v-else-if="trx.is_reversed" class="text-[11px] text-gray-400 italic">Reversed</span>
+                </div>
               </td>
             </tr>
           </tbody>
@@ -514,6 +582,49 @@ function exportCsv() {
           <button @click="showExpenseModal = false" class="px-4 py-2 text-xs text-gray-600">Batal</button>
           <button @click="submitExpense" :disabled="submitting" class="px-4 py-2 rounded-lg bg-red-600 text-white text-xs font-semibold hover:bg-red-700">
             {{ submitting ? 'Menyimpan...' : 'Catat Pengeluaran' }}
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal Edit Transaksi Budget -->
+    <div v-if="showEditModal && editingTrx" class="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
+      <div class="bg-white rounded-2xl max-w-md w-full p-5 space-y-4 shadow-xl">
+        <h3 class="text-base font-bold text-gray-900">
+          Edit Transaksi ({{ editingTrx.transaction_code }})
+        </h3>
+        <div v-if="modalError" class="p-2.5 rounded-lg bg-red-50 text-xs text-red-700 flex items-center gap-2">
+          <AlertCircle class="w-4 h-4 shrink-0" /> {{ modalError }}
+        </div>
+        <div class="space-y-3 text-xs">
+          <div>
+            <label class="block font-semibold mb-1">Tanggal Transaksi</label>
+            <input v-model="editForm.transaction_date" type="date" class="w-full rounded-lg border border-gray-300 px-3 py-2" />
+          </div>
+          <div v-if="editingTrx.type === 'OUT'">
+            <label class="block font-semibold mb-1">Event Terkait</label>
+            <select v-model="editForm.event_id" class="w-full rounded-lg border border-gray-300 px-3 py-2">
+              <option value="">-- Pilih Event --</option>
+              <option v-for="ev in eventsList" :key="ev.id" :value="ev.id">{{ ev.code }} — {{ ev.name }}</option>
+            </select>
+          </div>
+          <div>
+            <label class="block font-semibold mb-1">Kategori</label>
+            <input v-model="editForm.category" type="text" class="w-full rounded-lg border border-gray-300 px-3 py-2" />
+          </div>
+          <div>
+            <label class="block font-semibold mb-1">Nominal (Rp)</label>
+            <input v-model.number="editForm.amount" type="number" min="1" class="w-full rounded-lg border border-gray-300 px-3 py-2" />
+          </div>
+          <div>
+            <label class="block font-semibold mb-1">Keterangan</label>
+            <textarea v-model="editForm.description" rows="2" class="w-full rounded-lg border border-gray-300 px-3 py-2"></textarea>
+          </div>
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button @click="showEditModal = false" class="px-4 py-2 text-xs text-gray-600">Batal</button>
+          <button @click="submitEdit" :disabled="submitting" class="px-4 py-2 rounded-lg bg-blue-600 text-white text-xs font-semibold hover:bg-blue-700 disabled:opacity-50">
+            {{ submitting ? 'Menyimpan...' : 'Simpan Perubahan' }}
           </button>
         </div>
       </div>
