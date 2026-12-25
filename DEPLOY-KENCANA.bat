@@ -11,14 +11,37 @@ echo ============================================================
 echo.
 
 powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0deploy-local.ps1" %*
+set "DEPLOY_RC=%ERRORLEVEL%"
+
+if not "%DEPLOY_RC%"=="0" goto :deployfail
 
 echo.
 echo ============================================================
-echo   Selesai. Jendela ini boleh ditutup.
+echo   Deploy selesai. Masuk mode AUTO-DEPLOY.
+echo   Setiap 15 detik cek origin/main. Kalau ada commit baru,
+echo   deploy jalan sendiri tanpa perlu klik file ini lagi.
+echo   Biarkan jendela ini terbuka. Ctrl+C untuk berhenti.
+echo ============================================================
+echo.
+powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0auto-deploy.ps1" -NoOpen
+
+echo.
+echo ============================================================
+echo   Auto-deploy berhenti. Jendela ini boleh ditutup.
 echo   Tekan tombol apa saja untuk menutup...
 echo ============================================================
 pause >nul
 exit /b 0
+
+:deployfail
+echo.
+echo ============================================================
+echo   Deploy GAGAL (kode %DEPLOY_RC%). Auto-deploy TIDAK dijalankan.
+echo   Perbaiki error lalu klik 2x DEPLOY-KENCANA.bat lagi.
+echo   Tekan tombol apa saja untuk menutup...
+echo ============================================================
+pause >nul
+exit /b %DEPLOY_RC%
 
 :noenv
 echo ============================================================

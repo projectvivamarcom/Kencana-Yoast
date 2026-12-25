@@ -51,7 +51,11 @@ Semua tool yang dipakai sudah ada di Windows: `ssh`, `scp`, `tar` (System32).
    deploy jalan — banner kuning `SEDANG JALAN`, lalu berubah hijau `DEPLOY SELESAI`
    atau merah `DEPLOY GAGAL` saat selesai,
 3. popup Windows + bunyi beep sebagai tanda selesai,
-4. jendela tidak langsung menutup (`pause`), jadi pesan error bisa dibaca.
+4. setelah deploy **berhasil**, jendela otomatis lanjut ke mode **auto-deploy**
+   (`auto-deploy.ps1`): tiap 15 detik mengecek `origin/main`, dan kalau ada commit
+   baru deploy jalan sendiri tanpa klik `DEPLOY-KENCANA.bat` lagi. Biarkan jendela
+   terbuka; Ctrl+C untuk berhenti. Kalau deploy gagal, auto-deploy tidak jalan dan
+   jendela berhenti (`pause`) supaya pesan error bisa dibaca.
 
 ```powershell
 # sekali saja:

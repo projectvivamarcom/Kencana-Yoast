@@ -59,6 +59,9 @@ $HomeDir = "/home/$($cfg['SSH_USERNAME'])"
 
 # -- 2. Salinan private key di %TEMP% (ACL dibatasi; OpenSSH Windows menolak izin longgar) --
 $keySrc = $cfg['SSH_KEY_PATH']
+# Path relatif (mis. "deploy_key") dicari di folder repo ini, supaya lokasi folder di
+# tiap PC boleh berbeda.
+if (-not [System.IO.Path]::IsPathRooted($keySrc)) { $keySrc = Join-Path $PSScriptRoot $keySrc }
 if (-not (Test-Path -LiteralPath $keySrc)) { throw "SSH key tidak ditemukan: $keySrc" }
 Get-ChildItem -Path $env:TEMP -Filter 'kencana_deploy_key*' -File -ErrorAction SilentlyContinue |
   Where-Object { $_.LastWriteTime -lt (Get-Date).AddMinutes(-30) } | ForEach-Object {

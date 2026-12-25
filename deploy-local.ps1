@@ -107,6 +107,9 @@ Set-Content -LiteralPath $lockFile -Value $PID -Encoding ASCII
 # Private key disalin ke %TEMP% lalu ACL-nya dibatasi — OpenSSH Windows menolak key
 # yang izinnya terlalu longgar ("Permissions are too open").
 $keySrc = $cfg['SSH_KEY_PATH']
+# Path relatif (mis. "deploy_key") dicari di folder repo ini, supaya lokasi folder di
+# tiap PC boleh berbeda.
+if (-not [System.IO.Path]::IsPathRooted($keySrc)) { $keySrc = Join-Path $PSScriptRoot $keySrc }
 if (-not (Test-Path -LiteralPath $keySrc)) { throw "SSH key tidak ditemukan: $keySrc" }
 
 # Bersihkan sisa salinan key dari run sebelumnya yang gagal di tengah jalan.
