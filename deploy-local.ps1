@@ -229,7 +229,9 @@ function Send-Dir([string]$LocalDir, [string]$RemoteDir, [switch]$Clean, [switch
   if ($NoCompress) { $packFlag = '-cf'; $unpackFlag = '-xf'; $ext = 'tar' }
   $name = "kencana_$([guid]::NewGuid().ToString('N')).$ext"
   $tmp  = Join-Path $env:TEMP $name
-  & tar $packFlag $tmp -C $LocalDir .
+  # Pakai tar.exe bawaan Windows, bukan tar GNU dari Git Bash (GNU tar salah baca path C:\)
+  $tarExe = Join-Path $env:SystemRoot 'System32\tar.exe'
+  & $tarExe $packFlag $tmp -C $LocalDir .
   if ($LASTEXITCODE -ne 0) { throw "tar gagal: $LocalDir" }
   $scpOk = $false
   $scpBackoff = @(5, 15, 30)
