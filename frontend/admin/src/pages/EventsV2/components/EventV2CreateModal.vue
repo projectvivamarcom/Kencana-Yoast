@@ -307,6 +307,10 @@ async function submitForm() {
               filterPlaceholder="Cari cabang..."
               placeholder="Pilih Cabang & Area"
               class="w-full text-sm"
+              :pt="{
+                overlay: { class: 'max-w-[calc(100vw-3rem)] sm:max-w-[340px]' },
+                optionLabel: { class: 'whitespace-normal break-words text-xs' },
+              }"
             />
           </div>
 

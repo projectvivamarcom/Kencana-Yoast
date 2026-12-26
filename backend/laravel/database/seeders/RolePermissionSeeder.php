@@ -183,6 +183,16 @@ class RolePermissionSeeder extends Seeder
             ['label' => 'Direksi', 'description' => 'Meninjau dashboard evaluasi dan memberikan keputusan akhir event']
         );
 
+        $staffEvent1Role = Role::updateOrCreate(
+            ['name' => 'staff_event_1'],
+            ['label' => 'Staff Event 1 (Barat)', 'description' => 'Mengajukan dan mengelola event area Indonesia Barat']
+        );
+
+        $staffEvent2Role = Role::updateOrCreate(
+            ['name' => 'staff_event_2'],
+            ['label' => 'Staff Event 2 (Timur)', 'description' => 'Mengajukan dan mengelola event area Indonesia Timur']
+        );
+
         // 3. Assign Default Permissions to Roles (syncWithoutDetaching agar permission tambahan via UI tidak tertimpa)
 
         // Super Admin gets all permissions
@@ -227,6 +237,20 @@ class RolePermissionSeeder extends Seeder
             ->pluck('id')
             ->toArray();
         $hrRole->permissions()->syncWithoutDetaching($hrPermissions);
+
+        // Staff Event 1 (Barat) & Staff Event 2 (Timur)
+        $staffEventPermissions = collect($createdPermissions)
+            ->filter(fn($perm, $name) => in_array($name, [
+                'events.view',
+                'events.create',
+                'events.report',
+                'events.sales_update',
+                'events.manage',
+            ]))
+            ->pluck('id')
+            ->toArray();
+        $staffEvent1Role->permissions()->sync($staffEventPermissions);
+        $staffEvent2Role->permissions()->sync($staffEventPermissions);
 
         // Telemarketing gets dashboard and estimations.*
         $telemarketingPermissions = collect($createdPermissions)

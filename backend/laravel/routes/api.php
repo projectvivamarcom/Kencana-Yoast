@@ -869,6 +869,7 @@ Route::prefix('v1')->group(function () {
         Route::prefix('budget-ledger')->group(function () {
             Route::get('/dashboard', [\App\Http\Controllers\Api\EventBudgetLedgerController::class, 'dashboard']);
             Route::post('/topup', [\App\Http\Controllers\Api\EventBudgetLedgerController::class, 'topUp']);
+            Route::post('/adjust-balance', [\App\Http\Controllers\Api\EventBudgetLedgerController::class, 'adjustBalance']);
             Route::post('/expense', [\App\Http\Controllers\Api\EventBudgetLedgerController::class, 'expense']);
             Route::post('/transactions/{id}/reverse', [\App\Http\Controllers\Api\EventBudgetLedgerController::class, 'reverse']);
             Route::put('/transactions/{id}', [\App\Http\Controllers\Api\EventBudgetLedgerController::class, 'updateTransaction']);
@@ -893,6 +894,7 @@ Route::prefix('v1')->group(function () {
 
         // Stage 3: H+90 Sales Update
         Route::post('/{id}/sales', [\App\Http\Controllers\Api\EventSalesUpdateController::class, 'storeOrUpdate']);
+        Route::patch('/{id}/approved-budget', [\App\Http\Controllers\Api\EventController::class, 'updateApprovedBudget']);
 
         // Attendance / Participants
         Route::get('/{id}/participants', [\App\Http\Controllers\Api\EventParticipantController::class, 'index'])->whereNumber('id');
@@ -970,6 +972,18 @@ Route::prefix('v1')->group(function () {
     Route::middleware('auth:sanctum')->prefix('admin/socmed')->group(function () {
         // Overview & Quota
         Route::get('/overview', [\App\Http\Controllers\Api\SocmedOverviewController::class, 'stats']);
+
+        // Kelola Tim (KPI & Notulen)
+        Route::get('/team/kpi-metrics', [\App\Http\Controllers\Api\SocmedTeamController::class, 'teamMetrics']);
+        Route::get('/team/kpis', [\App\Http\Controllers\Api\SocmedTeamController::class, 'indexKpis']);
+        Route::post('/team/kpis', [\App\Http\Controllers\Api\SocmedTeamController::class, 'storeKpi']);
+        Route::put('/team/kpis/{id}', [\App\Http\Controllers\Api\SocmedTeamController::class, 'updateKpi']);
+        Route::delete('/team/kpis/{id}', [\App\Http\Controllers\Api\SocmedTeamController::class, 'destroyKpi']);
+
+        Route::get('/team/notes', [\App\Http\Controllers\Api\SocmedTeamController::class, 'indexNotes']);
+        Route::post('/team/notes', [\App\Http\Controllers\Api\SocmedTeamController::class, 'storeNote']);
+        Route::put('/team/notes/{id}', [\App\Http\Controllers\Api\SocmedTeamController::class, 'updateNote']);
+        Route::delete('/team/notes/{id}', [\App\Http\Controllers\Api\SocmedTeamController::class, 'destroyNote']);
 
         // Content Requests (Planning & Workflow)
         Route::get('/production-team', [\App\Http\Controllers\Api\ContentRequestController::class, 'listProductionTeam']);

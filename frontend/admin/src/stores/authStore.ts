@@ -46,8 +46,8 @@ export const useAuthStore = defineStore('auth', () => {
   const isPurchase = computed<boolean>(() => role.value === 'purchase')
   const isTelemarketing = computed<boolean>(() => role.value === 'telemarketing')
   const isEventPic = computed<boolean>(() => role.value === 'event_pic')
-  const isEventStaff = computed<boolean>(() => role.value === 'event_marketing')
-  const isEventMarketing = computed<boolean>(() => role.value === 'event_marketing' || isSuperAdmin.value)
+  const isEventStaff = computed<boolean>(() => ['event_marketing', 'staff_event_1', 'staff_event_2'].includes(role.value ?? ''))
+  const isEventMarketing = computed<boolean>(() => ['event_marketing', 'staff_event_1', 'staff_event_2'].includes(role.value ?? '') || isSuperAdmin.value)
   const isEventDireksi = computed<boolean>(() => role.value === 'event_direksi')
   const isEventOnlyUser = computed<boolean>(() => {
     return (isEventPic.value || isEventStaff.value || isEventDireksi.value) && !isSuperAdmin.value && !isAdmin.value

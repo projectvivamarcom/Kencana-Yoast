@@ -15,7 +15,7 @@ Chart.register(BarController, BarElement, CategoryScale, LinearScale, Tooltip, L
 
 const { isDark } = useTheme()
 
-const props = defineProps<{
+const props = withDefaults(defineProps<{
   baratData: {
     events: number
     participants: number
@@ -28,7 +28,12 @@ const props = defineProps<{
     leads: number
     orders30d: number
   }
-}>()
+  baratCount?: number
+  timurCount?: number
+}>(), {
+  baratCount: 30,
+  timurCount: 29,
+})
 
 const canvasRef = ref<HTMLCanvasElement | null>(null)
 let chartInstance: Chart | null = null
@@ -47,7 +52,7 @@ function renderChart() {
       labels: ['Event Aktif', 'Peserta Hadir', 'Total Leads', 'SP 30 Hari'],
       datasets: [
         {
-          label: 'Barat (30 Cabang)',
+          label: `Barat (${props.baratCount} Cabang)`,
           data: [
             props.baratData.events,
             props.baratData.participants,
@@ -60,7 +65,7 @@ function renderChart() {
           categoryPercentage: 0.65,
         },
         {
-          label: 'Timur (29 Cabang)',
+          label: `Timur (${props.timurCount} Cabang)`,
           data: [
             props.timurData.events,
             props.timurData.participants,

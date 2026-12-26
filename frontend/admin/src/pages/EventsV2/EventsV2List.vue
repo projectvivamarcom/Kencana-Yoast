@@ -37,6 +37,8 @@ function mapApiToEventV2(item: any): EventV2 {
     effectiveKpiTier: (['A', 'B', 'C'].includes(item.effective_kpi_tier) ? item.effective_kpi_tier : 'B'),
     date: item.event_date ? String(item.event_date).slice(0, 10) : '-',
     status: ((() => {
+      const v2Statuses = ['Draft', 'Submitted', 'Review', 'Approved', 'Revision Required', 'Rejected', 'Preparation', 'Ready', 'In Progress', 'Completed', 'Evaluation', 'Closed', 'Cancelled']
+      if (item.director_decision && v2Statuses.includes(item.director_decision)) return item.director_decision
       const s = String(item.verification_status || item.status || '').toLowerCase()
       if (s === 'approved' || s === 'terverifikasi') return 'Approved'
       if (s === 'rejected' || s === 'cancelled' || s === 'ditolak') return 'Cancelled'
@@ -54,7 +56,7 @@ function mapApiToEventV2(item: any): EventV2 {
     budgets: Array.isArray(item.budgets) && item.budgets.length > 0
       ? item.budgets
       : Number(item.proposal_cost || 0) > 0
-        ? [{ category: 'venue', label: 'Pengajuan Anggaran', proposed: Number(item.proposal_cost), approved: 0, actual: 0 }]
+        ? [{ category: 'venue', label: 'Pengajuan Anggaran', proposed: Number(item.proposal_cost), approved: Number(item.team_budget || 0), actual: 0 }]
         : [],
     checklist: item.checklist || [],
     execution: item.execution || {

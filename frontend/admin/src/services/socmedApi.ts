@@ -2,8 +2,8 @@ import { laravelClient } from './http/laravelClient'
 
 export const socmedApi = {
   // 1. Overview & Quota
-  async getOverview(month?: string, account_id?: number | string) {
-    const res = await laravelClient.get('/admin/socmed/overview', { params: { month, account_id } })
+  async getOverview(month?: string, account_id?: number | string, top_platform?: string) {
+    const res = await laravelClient.get('/admin/socmed/overview', { params: { month, account_id, top_platform } })
     return res.data.data
   },
 
@@ -300,6 +300,52 @@ export const socmedApi = {
 
   async deleteIdea(id: number | string) {
     const res = await laravelClient.delete(`/admin/socmed/ideas/${id}`)
+    return res.data
+  },
+
+  // 7. Kelola Tim (KPI & Notulen)
+  async getTeamKpiMetrics(period_month?: string) {
+    const res = await laravelClient.get('/admin/socmed/team/kpi-metrics', { params: { period_month } })
+    return res.data.data
+  },
+
+  async getTeamKpis(period_month?: string) {
+    const res = await laravelClient.get('/admin/socmed/team/kpis', { params: { period_month } })
+    return res.data.data
+  },
+
+  async createTeamKpi(payload: any) {
+    const res = await laravelClient.post('/admin/socmed/team/kpis', payload)
+    return res.data.data
+  },
+
+  async updateTeamKpi(id: number | string, payload: any) {
+    const res = await laravelClient.put(`/admin/socmed/team/kpis/${id}`, payload)
+    return res.data.data
+  },
+
+  async deleteTeamKpi(id: number | string) {
+    const res = await laravelClient.delete(`/admin/socmed/team/kpis/${id}`)
+    return res.data
+  },
+
+  async getTeamNotes(search?: string) {
+    const res = await laravelClient.get('/admin/socmed/team/notes', { params: { search } })
+    return res.data.data
+  },
+
+  async createTeamNote(payload: any) {
+    const res = await laravelClient.post('/admin/socmed/team/notes', payload)
+    return res.data.data
+  },
+
+  async updateTeamNote(id: number | string, payload: any) {
+    const res = await laravelClient.put(`/admin/socmed/team/notes/${id}`, payload)
+    return res.data.data
+  },
+
+  async deleteTeamNote(id: number | string) {
+    const res = await laravelClient.delete(`/admin/socmed/team/notes/${id}`)
     return res.data
   },
 

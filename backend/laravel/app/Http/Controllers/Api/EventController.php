@@ -12,6 +12,7 @@ use App\Models\Event;
 use App\Services\Evaluation\EventEvaluator;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
@@ -27,10 +28,17 @@ class EventController extends Controller
         $user = $request->user();
         $query = Event::with(['branch', 'picUser', 'report', 'salesUpdate']);
 
-        // Scope to user's branch if PIC
-        if ($user && $user->hasRole('event_pic') && $user->branch_id) {
-            $query->where('branch_id', $user->branch_id);
-        } elseif ($request->filled('branch_id')) {
+        // Scope to user's branch if PIC, or staff area (Barat/Timur)
+        if ($user && !$user->hasRole('super_admin')) {
+            if ($user->hasRole('staff_event_1')) {
+                $query->where('pic_staff_code', 'staff_event_1');
+            } elseif ($user->hasRole('staff_event_2')) {
+                $query->where('pic_staff_code', 'staff_event_2');
+            } elseif ($user->hasRole('event_pic') && $user->branch_id) {
+                $query->where('branch_id', $user->branch_id);
+            }
+        }
+        if ($request->filled('branch_id')) {
             $query->where('branch_id', $request->input('branch_id'));
         }
 
@@ -632,6 +640,36 @@ class EventController extends Controller
     /**
      * Update event preparation checklist.
      */
+    public function updateApprovedBudget(Request $request, int $id): JsonResponse
+    {
+        if (!$request->user() || !$request->user()->hasRole('super_admin')) {
+            return response()->json(['message' => 'Hanya Super Admin yang dapat mengubah budget disetujui.'], 403);
+        }
+
+        $validated = $request->validate([
+            'team_budget' => ['required', 'numeric', 'min:0'],
+        ]);
+
+        $event = Event::with('branch')->findOrFail($id);
+
+        try {
+            DB::transaction(function () use ($event, $validated, $request) {
+                $event->update(['team_budget' => $validated['team_budget']]);
+                \App\Services\EventBudgetSync::sync($event->fresh('branch'), $request->user());
+            });
+        } catch (\DomainException $e) {
+            return response()->json(['message' => $e->getMessage()], 422);
+        }
+
+        $event->refresh();
+
+        return response()->json([
+            'status' => 'success',
+            'message' => 'Budget disetujui berhasil disimpan.',
+            'team_budget' => (float) $event->team_budget,
+        ]);
+    }
+
     public function updateChecklist(Request $request, int $id): JsonResponse
     {
         $event = Event::findOrFail($id);

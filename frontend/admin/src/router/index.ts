@@ -450,10 +450,14 @@ const routes = [
     meta: { requiresAuth: true, title: 'Analytics Akun Digital Marketing ‹ Kencana Admin' }
   },
   {
+    path: '/socmed/team',
+    name: 'SocmedTeam',
+    component: () => import('../pages/Socmed/SocmedTeam.vue'),
+    meta: { requiresAuth: true, title: 'Kelola Tim ‹ Kencana Admin' }
+  },
+  {
     path: '/socmed/ideas',
-    name: 'SocmedIdeas',
-    component: SocmedIdeas,
-    meta: { requiresAuth: true, title: 'Bank Ide Konten ‹ Kencana Admin' }
+    redirect: '/socmed/team'
   },
   {
     path: '/socmed/endorsements',
@@ -788,7 +792,7 @@ router.beforeEach(async (to, from, next) => {
   // serta kalender (/socmed/calendar) dan bank ide (/socmed/ideas) jika memiliki izin socmed.calendar / socmed.manage
   if (authStore.isAuthenticated && (authStore.isProductionTeam || authStore.isContentRequester) && !to.meta.guestOnly) {
     const canAccessCalendar = to.path === '/socmed/calendar' && authStore.hasPermission('socmed.calendar')
-    const canAccessIdeas = to.path === '/socmed/ideas' && (authStore.hasPermission('socmed.calendar') || authStore.hasPermission('socmed.manage'))
+    const canAccessIdeas = (to.path === '/socmed/ideas' || to.path === '/socmed/team') && (authStore.hasPermission('socmed.calendar') || authStore.hasPermission('socmed.manage'))
     const canAccessProdQueue = to.path === '/production/queue' && authStore.isProductionTeam
     if (to.path !== '/socmed/requests' && !canAccessCalendar && !canAccessIdeas && !canAccessProdQueue) {
       return next('/socmed/requests')

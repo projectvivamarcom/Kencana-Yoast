@@ -24,6 +24,7 @@ class SocmedOverviewController extends Controller
     {
         $currentMonth = $request->input('month', Carbon::now()->format('Y-m'));
         $accountId = $request->input('account_id');
+        $topPlatform = $request->input('top_platform', 'all');
 
         $availableAccounts = PlatformAccount::where('is_active', true)
             ->select('id', 'platform', 'account_name', 'account_handle', 'avatar_url')
@@ -142,16 +143,17 @@ class SocmedOverviewController extends Controller
                 'changed_at' => $log->changed_at->toIso8601String(),
             ]);
 
-        // 7. Upcoming Deadlines
+        // 7. Deadline Terdekat (Terlambat & On Progress, campur semua PIC dan platform)
         $upcomingDeadlines = ContentRequest::whereNotIn('status', ['ready_to_post', 'sudah_diposting', 'tracking_selesai', 'dibatalkan'])
-            ->with(['pillar', 'assignee'])
+            ->with(['pillar', 'assignee', 'account:id,platform,account_name,account_handle'])
             ->orderBy('deadline_at', 'asc')
-            ->take(5)
+            ->take(15)
             ->get()
             ->map(fn($req) => [
                 'id' => $req->id,
                 'title' => $req->title,
                 'platform' => $req->platform,
+                'account_name' => $req->account?->account_handle ?: ($req->account?->account_name ?? '-'),
                 'pillar' => $req->pillar?->name ?? '-',
                 'pillar_color' => $req->pillar?->color ?? '#E30613',
                 'assignee' => $req->assignee?->name ?? 'Belum Ditugaskan',
@@ -161,11 +163,18 @@ class SocmedOverviewController extends Controller
                 'priority' => $req->priority,
             ]);
 
-        // 8. Top 3 Konten Terbaik Bulan Ini (Highlight Content)
-        $topPosts = ContentPost::with(['request.pillar', 'latestSnapshot'])
-            ->get()
+        // 8. Top Konten Terbaik Per Bulan & Per Platform (Disortir berdasarkan views)
+        $topPostsQuery = ContentPost::with(['request.pillar', 'latestSnapshot'])
+            ->whereYear('posted_at', $monthDate->year)
+            ->whereMonth('posted_at', $monthDate->month);
+
+        if ($topPlatform && $topPlatform !== 'all') {
+            $topPostsQuery->where('platform', strtolower($topPlatform));
+        }
+
+        $topPosts = $topPostsQuery->get()
             ->sortByDesc(fn($p) => $p->latestSnapshot?->views ?? 0)
-            ->take(3)
+            ->take(10)
             ->values()
             ->map(function ($p, $index) {
                 $snap = $p->latestSnapshot;
@@ -195,47 +204,36 @@ class SocmedOverviewController extends Controller
                 ];
             });
 
-        // 9. Perbandingan Share Platform (Instagram vs TikTok vs YouTube)
-        $platforms = ['instagram', 'tiktok', 'youtube'];
-        $platformColors = [
-            'instagram' => '#E1306C',
-            'tiktok' => '#0F172A',
-            'youtube' => '#FF0000',
-        ];
-        $platformNames = [
-            'instagram' => 'Instagram',
-            'tiktok' => 'TikTok',
-            'youtube' => 'YouTube',
-        ];
+        // 9. Trend Unggah Konten Per Akun (Grafik per akun untuk bulan terpilih)
+        $uploadTrendMonth = Carbon::createFromFormat('Y-m', $currentMonth)->startOfMonth();
+        $uploadDaysInMonth = $uploadTrendMonth->daysInMonth;
+        $uploadLabels = [];
+        for ($d = 1; $d <= $uploadDaysInMonth; $d++) {
+            $uploadLabels[] = (string) $d;
+        }
 
-        $platformDistribution = [];
-        $grandTotalViews = 0;
+        $monthlyPostsByAccount = ContentPost::whereYear('posted_at', $uploadTrendMonth->year)
+            ->whereMonth('posted_at', $uploadTrendMonth->month)
+            ->get()
+            ->groupBy('account_id');
 
-        foreach ($platforms as $plat) {
-            $platPosts = ContentPost::where('platform', $plat)->with('latestSnapshot')->get();
-            $pCount = $platPosts->count();
-            $pViews = $platPosts->sum(fn($p) => $p->latestSnapshot?->views ?? 0);
-            $pLikes = $platPosts->sum(fn($p) => $p->latestSnapshot?->likes ?? 0);
-            $pComments = $platPosts->sum(fn($p) => $p->latestSnapshot?->comments ?? 0);
-
-            $grandTotalViews += $pViews;
-
-            $platformDistribution[] = [
-                'platform' => $plat,
-                'name' => $platformNames[$plat],
-                'color' => $platformColors[$plat],
-                'posts_count' => $pCount,
-                'views' => $pViews,
-                'likes' => $pLikes,
-                'comments' => $pComments,
-                'percentage' => 0,
+        $accountPalette = ['#C8102E', '#2563EB', '#10B981', '#F59E0B', '#8B5CF6', '#EC4899', '#06B6D4', '#64748B'];
+        $uploadTrendAccounts = $availableAccounts->values()->map(function ($acc, $idx) use ($monthlyPostsByAccount, $uploadDaysInMonth, $accountPalette) {
+            $posts = $monthlyPostsByAccount->get($acc->id, collect());
+            $dailyCounts = [];
+            for ($d = 1; $d <= $uploadDaysInMonth; $d++) {
+                $dailyCounts[] = $posts->filter(fn($p) => $p->posted_at && Carbon::parse($p->posted_at)->day === $d)->count();
+            }
+            return [
+                'id' => $acc->id,
+                'account_name' => $acc->account_name,
+                'account_handle' => $acc->account_handle,
+                'platform' => strtolower($acc->platform),
+                'color' => $accountPalette[$idx % count($accountPalette)],
+                'total_uploads' => $posts->count(),
+                'data' => $dailyCounts,
             ];
-        }
-
-        foreach ($platformDistribution as &$pd) {
-            $pd['percentage'] = $grandTotalViews > 0 ? round(($pd['views'] / $grandTotalViews) * 100, 1) : 0;
-        }
-        unset($pd);
+        });
 
         // 10. Grafik Garis Tren Views Harian (Bulan Ini vs Bulan Lalu)
         $monthDate = Carbon::createFromFormat('Y-m', $currentMonth)->startOfMonth();
@@ -255,6 +253,7 @@ class SocmedOverviewController extends Controller
 
         $runningCum = 0;
         $prevRunningCum = 0;
+        $grandTotalViews = $totalViews;
         $baselineLastMonth = round($grandTotalViews * 0.82);
 
         // Ambil sampel per 2-3 hari agar grafik terbaca proporsional dan tidak padat
@@ -305,7 +304,12 @@ class SocmedOverviewController extends Controller
                 'recent_logs' => $recentLogs,
                 'upcoming_deadlines' => $upcomingDeadlines,
                 'top_content' => $topPosts,
-                'platform_distribution' => $platformDistribution,
+                'top_platform' => $topPlatform,
+                'upload_trend' => [
+                    'labels' => $uploadLabels,
+                    'month_name' => $uploadTrendMonth->translatedFormat('F Y'),
+                    'accounts' => $uploadTrendAccounts,
+                ],
                 'views_trend' => [
                     'labels' => $trendLabels,
                     'current_month' => $currentMonthViews,

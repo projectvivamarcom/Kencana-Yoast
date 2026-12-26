@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { ref, computed } from 'vue'
+import { ref, computed, onMounted } from 'vue'
+import { eventsV2Api } from '../../services/eventsV2Api'
 import { useRouter } from 'vue-router'
 import Card from 'primevue/card'
 import Button from 'primevue/button'
@@ -134,6 +135,33 @@ function buildAreaChartMetrics(area: EventArea) {
 const baratChartMetrics = computed(() => buildAreaChartMetrics('Indonesia Barat'))
 const timurChartMetrics = computed(() => buildAreaChartMetrics('Indonesia Timur'))
 
+const TIMUR_CITIES = new Set([
+  'Badung', 'Balikpapan', 'Banjarmasin', 'Bima', 'Denpasar',
+  'Kendari', 'Lombok', 'Makassar', 'Manado', 'Palu',
+  'Pontianak', 'Samarinda', 'Singaraja',
+])
+const liveBranches = ref<Array<{ id: number; name: string; city?: string }>>([])
+
+onMounted(async () => {
+  try {
+    const res: any = await eventsV2Api.getBranches()
+    const list = res?.data?.data ?? res?.data ?? res ?? []
+    if (Array.isArray(list)) liveBranches.value = list
+  } catch {
+    // fallback to static counts if API fails
+  }
+})
+
+const liveBaratCount = computed(() =>
+  liveBranches.value.length ? liveBranches.value.filter((b) => !TIMUR_CITIES.has(b.city || '')).length : 30
+)
+const liveTimurCount = computed(() =>
+  liveBranches.value.length ? liveBranches.value.filter((b) => TIMUR_CITIES.has(b.city || '')).length : 29
+)
+const liveTotalBranches = computed(() =>
+  liveBranches.value.length ? liveBranches.value.length : BRANCHES_V2.length
+)
+
 const areaSummaryRows = computed(() =>
   ANNUAL_STAFF_TARGETS_2027.map((t) => {
     const evts = periodEvents.value.filter((e) => e.area === t.area && e.status !== 'Cancelled' && e.status !== 'Rejected')
@@ -142,6 +170,7 @@ const areaSummaryRows = computed(() =>
     const actualCost = executed.reduce((s, e) => s + sumBudgetActual(e.budgets), 0)
     return {
       ...t,
+      branchesCount: t.area === 'Indonesia Barat' ? liveBaratCount.value : liveTimurCount.value,
       scheduled: evts.length,
       executed: executed.length,
       participants: executed.reduce((s, e) => s + e.execution.actualParticipants, 0),
@@ -376,7 +405,12 @@ function resetDrilldown() {
       <template #content>
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
           <div class="lg:col-span-7">
-            <AreaComparisonChart :barat-data="baratChartMetrics" :timur-data="timurChartMetrics" />
+            <AreaComparisonChart
+              :barat-data="baratChartMetrics"
+              :timur-data="timurChartMetrics"
+              :barat-count="liveBaratCount"
+              :timur-count="liveTimurCount"
+            />
           </div>
 
           <div class="lg:col-span-5 space-y-3">
@@ -619,7 +653,7 @@ function resetDrilldown() {
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div class="flex items-center gap-1.5 text-xs flex-wrap">
             <Button
-              :label="`Nasional (${BRANCHES_V2.length})`"
+              :label="`Nasional (${liveTotalBranches})`"
               size="small"
               text
               :severity="!drillArea ? 'primary' : 'secondary'"

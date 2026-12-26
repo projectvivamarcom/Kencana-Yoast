@@ -56,6 +56,12 @@ const searchQuery = ref('')
 // Modals
 const showTopUpModal = ref(false)
 const showExpenseModal = ref(false)
+const showAdjustBalanceModal = ref(false)
+const adjustBalanceForm = ref({
+  new_balance: 0,
+  reason: 'Penyesuaian Saldo oleh Super Admin',
+  is_initial: false,
+})
 const showEditModal = ref(false)
 const submitting = ref(false)
 const modalError = ref('')
@@ -133,6 +139,29 @@ async function loadAll() {
 
 onMounted(loadAll)
 watch([fiscalYear, staffFilter, trxTypeFilter, trxEventFilter, dateFrom, dateTo], loadAll)
+
+async function submitAdjustBalance() {
+  modalError.value = ''
+  if (adjustBalanceForm.value.new_balance < 0) {
+    modalError.value = 'Saldo baru tidak boleh negatif.'
+    return
+  }
+  submitting.value = true
+  try {
+    await eventsV2Api.adjustBudgetBalance({
+      fiscal_year: fiscalYear.value,
+      new_balance: Number(adjustBalanceForm.value.new_balance),
+      reason: adjustBalanceForm.value.reason.trim() || undefined,
+      is_initial: adjustBalanceForm.value.is_initial,
+    })
+    showAdjustBalanceModal.value = false
+    await loadAll()
+  } catch (err: any) {
+    modalError.value = err?.response?.data?.message || 'Gagal menyesuaikan saldo.'
+  } finally {
+    submitting.value = false
+  }
+}
 
 async function submitTopUp() {
   modalError.value = ''
@@ -309,7 +338,16 @@ function exportCsv() {
       <div class="rounded-2xl bg-gradient-to-br from-slate-900 to-slate-800 text-white p-4 shadow-md">
         <div class="flex items-center justify-between text-xs text-slate-300">
           <span>Saldo Tersedia</span>
-          <Wallet class="w-4 h-4 text-emerald-400" />
+          <div class="flex items-center gap-2">
+            <button
+              v-if="isSuperAdmin"
+              @click="modalError = ''; adjustBalanceForm.new_balance = summary.current_balance; showAdjustBalanceModal = true"
+              class="px-2 py-0.5 rounded bg-white/10 hover:bg-white/20 text-[11px] font-medium text-white"
+            >
+              Edit
+            </button>
+            <Wallet class="w-4 h-4 text-emerald-400" />
+          </div>
         </div>
         <div class="text-lg font-bold mt-2">{{ formatRupiahId(summary.current_balance) }}</div>
         <div class="text-[11px] text-slate-400 mt-1">Tahun Anggaran {{ fiscalYear }}</div>
@@ -334,7 +372,16 @@ function exportCsv() {
       <div class="rounded-2xl bg-white border border-gray-200 p-4">
         <div class="flex items-center justify-between text-xs text-gray-500">
           <span>Saldo Awal Tahun</span>
-          <Landmark class="w-4 h-4 text-blue-600" />
+          <div class="flex items-center gap-2">
+            <button
+              v-if="isSuperAdmin"
+              @click="modalError = ''; adjustBalanceForm.is_initial = true; adjustBalanceForm.new_balance = summary.initial_balance; adjustBalanceForm.reason = 'Set Saldo Awal Tahun oleh Super Admin'; showAdjustBalanceModal = true"
+              class="px-2 py-0.5 rounded bg-gray-100 hover:bg-gray-200 text-[11px] font-medium text-gray-700"
+            >
+              Edit
+            </button>
+            <Landmark class="w-4 h-4 text-blue-600" />
+          </div>
         </div>
         <div class="text-lg font-bold text-gray-900 mt-2">{{ formatRupiahId(summary.initial_balance) }}</div>
       </div>
@@ -503,6 +550,34 @@ function exportCsv() {
       </div>
     </div>
 
+    <!-- Modal Edit Saldo (Super Admin) -->
+    <div v-if="showAdjustBalanceModal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
+      <div class="bg-white rounded-2xl max-w-md w-full p-5 space-y-4 shadow-xl">
+        <h3 class="text-base font-bold text-gray-900">
+          {{ adjustBalanceForm.is_initial ? `Edit Saldo Awal Tahun (${fiscalYear})` : `Edit Saldo Tersedia (${fiscalYear})` }}
+        </h3>
+        <div v-if="modalError" class="p-2.5 rounded-lg bg-red-50 text-xs text-red-700 flex items-center gap-2">
+          <AlertCircle class="w-4 h-4 shrink-0" /> {{ modalError }}
+        </div>
+        <div class="space-y-3 text-xs">
+          <div>
+            <label class="block font-semibold mb-1">Saldo Baru (Rp)</label>
+            <input v-model.number="adjustBalanceForm.new_balance" type="number" min="0" class="w-full rounded-lg border border-gray-300 px-3 py-2" />
+          </div>
+          <div>
+            <label class="block font-semibold mb-1">Keterangan Penyesuaian</label>
+            <textarea v-model="adjustBalanceForm.reason" rows="2" class="w-full rounded-lg border border-gray-300 px-3 py-2" />
+          </div>
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button @click="showAdjustBalanceModal = false" class="px-4 py-2 rounded-lg border border-gray-300 text-xs font-semibold">Batal</button>
+          <button @click="submitAdjustBalance" :disabled="submitting" class="px-4 py-2 rounded-lg bg-slate-900 text-white text-xs font-semibold hover:bg-slate-800 disabled:opacity-50">
+            {{ submitting ? 'Menyimpan...' : 'Simpan Saldo' }}
+          </button>
+        </div>
+      </div>
+    </div>
+
     <!-- Modal Tambah Anggaran (Uang Masuk) -->
     <div v-if="showTopUpModal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
       <div class="bg-white rounded-2xl max-w-md w-full p-5 space-y-4 shadow-xl">
@@ -514,6 +589,7 @@ function exportCsv() {
           <div>
             <label class="block font-semibold mb-1">Staff Event</label>
             <select v-model="topUpForm.staff_code" class="w-full rounded-lg border border-gray-300 px-3 py-2">
+              <option value="national">Budget Nasional</option>
               <option v-if="allowedStaffCodes.includes('staff_event_1')" value="staff_event_1">Staff Event 1 (Barat)</option>
               <option v-if="allowedStaffCodes.includes('staff_event_2')" value="staff_event_2">Staff Event 2 (Timur)</option>
             </select>

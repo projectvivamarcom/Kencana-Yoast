@@ -2,7 +2,9 @@
 import { ref, computed, watch, nextTick } from 'vue'
 import QRCode from 'qrcode'
 import { eventsV2Api } from '../../../services/eventsV2Api'
+import { laravelClient as api } from '../../../services/http/laravelClient'
 import { socmedApi } from '../../../services/socmedApi'
+import { useAuthStore } from '../../../stores/authStore'
 import {
   X,
   AlertTriangle,
@@ -42,6 +44,8 @@ import {
 import { useEventsV2Store } from '../../../composables/useEventsV2Store'
 import EventV2StatusBadge from './EventV2StatusBadge.vue'
 import CorpStatusBadge from '../../../components/corporate/CorpStatusBadge.vue'
+
+const authStore = useAuthStore()
 
 const props = defineProps<{
   event: EventV2 | null
@@ -165,15 +169,49 @@ async function downloadQr() {
   document.body.removeChild(link)
 }
 
-function triggerStatus(status: EventStatusV2) {
+const modalError = ref('')
+const modalSuccess = ref('')
+const savingBudget = ref(false)
+async function saveApprovedBudget() {
+  if (!props.event || !authStore.isSuperAdmin) return
+  modalError.value = ''
+  modalSuccess.value = ''
+  savingBudget.value = true
+  try {
+    await api.patch(`/admin/events/${props.event.id}/approved-budget`, {
+      team_budget: totalApproved.value,
+    })
+    const isApprovedStage = ['Approved', 'Preparation', 'Ready', 'In Progress', 'Completed', 'Evaluation', 'Closed'].includes(props.event.status)
+    modalSuccess.value = isApprovedStage
+      ? 'Budget disetujui tersimpan. Saldo Budget Nasional ikut disesuaikan.'
+      : 'Budget disetujui tersimpan. Saldo nasional terpotong saat event di-Approve.'
+  } catch (err: any) {
+    modalError.value = err?.response?.data?.message || 'Gagal menyimpan budget disetujui.'
+  } finally {
+    savingBudget.value = false
+  }
+}
+
+async function triggerStatus(status: EventStatusV2) {
   if (!props.event) return
+  modalError.value = ''
   if ((status === 'Rejected' || status === 'Cancelled') && !actionNote.value.trim()) {
     showNoteInput.value = true
-    alert(`Isi alasan singkat untuk status ${status}.`)
+    modalError.value = `Isi alasan singkat untuk status ${status}.`
     return
   }
-  store.changeStatus(Number(props.event.id), status, actionNote.value.trim())
+  const result = await store.changeStatus(Number(props.event.id), status, actionNote.value.trim())
+  if (!result.ok) {
+    modalError.value = result.message || 'Gagal mengubah status.'
+    return
+  }
   props.event.status = status
+  if (result.teamBudget !== undefined && props.event.budgets.length === 1) {
+    props.event.budgets[0].approved = result.teamBudget
+  }
+  if (status === 'Approved') {
+    modalSuccess.value = 'Event disetujui. Saldo Budget Nasional sudah terpotong sesuai nominal yang disetujui.'
+  }
   actionNote.value = ''
   showNoteInput.value = false
 }
@@ -360,6 +398,24 @@ function toggleChecklist(item: any) {
 
       <!-- Body -->
       <div class="flex-1 overflow-y-auto p-5 space-y-4 text-xs">
+        <div v-if="modalError" class="flex items-center justify-between gap-2 p-3 rounded-lg border border-red-200 bg-red-50 text-xs text-red-700 dark:border-red-900/60 dark:bg-red-950/40 dark:text-red-300">
+          <div class="flex items-center gap-2">
+            <AlertTriangle class="w-4 h-4 shrink-0" />
+            <span>{{ modalError }}</span>
+          </div>
+          <button @click="modalError = ''" class="p-0.5 rounded hover:bg-red-100 dark:hover:bg-red-900/40">
+            <X class="w-3.5 h-3.5" />
+          </button>
+        </div>
+        <div v-if="modalSuccess" class="flex items-center justify-between gap-2 p-3 rounded-lg border border-emerald-200 bg-emerald-50 text-xs text-emerald-700 dark:border-emerald-900/60 dark:bg-emerald-950/40 dark:text-emerald-300">
+          <div class="flex items-center gap-2">
+            <CheckCircle2 class="w-4 h-4 shrink-0" />
+            <span>{{ modalSuccess }}</span>
+          </div>
+          <button @click="modalSuccess = ''" class="p-0.5 rounded hover:bg-emerald-100 dark:hover:bg-emerald-900/40">
+            <X class="w-3.5 h-3.5" />
+          </button>
+        </div>
         <!-- TAB 1: RINGKASAN VISUAL -->
         <div v-if="activeTab === 'overview'" class="space-y-4">
           <!-- Alert Banner if conflict -->
@@ -471,17 +527,17 @@ function toggleChecklist(item: any) {
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div class="flex flex-wrap gap-2">
                 <button v-if="event.status === 'Draft' || event.status === 'Revision Required'" @click="triggerStatus('Submitted')" class="corp-btn-navy">Kirim</button>
-                <button v-if="event.status === 'Submitted'" @click="triggerStatus('Review')" class="corp-btn-navy">Review</button>
-                <button v-if="event.status === 'Review'" @click="triggerStatus('Approved')" class="corp-btn-primary">Approve</button>
-                <button v-if="event.status === 'Review'" @click="triggerStatus('Revision Required')" class="corp-btn-secondary">Revisi</button>
-                <button v-if="event.status === 'Review'" @click="triggerStatus('Rejected')" class="corp-btn-secondary text-red-600 border-red-200 dark:border-red-900/60">Tolak</button>
+                <button v-if="authStore.isSuperAdmin && event.status === 'Submitted'" @click="triggerStatus('Review')" class="corp-btn-navy">Review</button>
+                <button v-if="authStore.isSuperAdmin && event.status === 'Review'" @click="triggerStatus('Approved')" class="corp-btn-primary">Approve</button>
+                <button v-if="authStore.isSuperAdmin && event.status === 'Review'" @click="triggerStatus('Revision Required')" class="corp-btn-secondary">Revisi</button>
+                <button v-if="authStore.isSuperAdmin && event.status === 'Review'" @click="triggerStatus('Rejected')" class="corp-btn-secondary text-red-600 border-red-200 dark:border-red-900/60">Tolak</button>
                 <button v-if="event.status === 'Approved'" @click="triggerStatus('Preparation')" class="corp-btn-navy">Persiapan</button>
                 <button v-if="event.status === 'Ready' || event.status === 'Preparation'" @click="triggerStatus('In Progress')" class="corp-btn-navy">Mulai</button>
                 <button v-if="event.status === 'In Progress'" @click="triggerStatus('Completed')" class="corp-btn-navy">Selesai</button>
                 <button v-if="event.status === 'Completed'" @click="triggerStatus('Evaluation')" class="corp-btn-navy">Evaluasi</button>
                 <button v-if="event.status === 'Evaluation'" @click="triggerStatus('Closed')" class="corp-btn-primary">Tutup</button>
                 <button
-                  v-if="!['Completed', 'Evaluation'].includes(event.status)"
+                  v-if="authStore.isSuperAdmin && !['Completed', 'Evaluation'].includes(event.status)"
                   @click="triggerStatus('Cancelled')"
                   class="corp-btn-secondary text-red-600 border-red-200 dark:border-red-900/60"
                 >
@@ -572,6 +628,8 @@ function toggleChecklist(item: any) {
                       v-model.number="b.approved"
                       type="number"
                       min="0"
+                      :disabled="!authStore.isSuperAdmin"
+                      @change="saveApprovedBudget"
                       class="w-32 px-2 py-1 text-right text-xs rounded border border-[#E0E5EB] bg-white dark:bg-slate-900 dark:border-slate-700 tabular-nums"
                     />
                   </td>
@@ -589,6 +647,15 @@ function toggleChecklist(item: any) {
                 </tr>
               </tbody>
             </table>
+          </div>
+          <div v-if="authStore.isSuperAdmin" class="flex justify-end">
+            <button
+              @click="saveApprovedBudget"
+              :disabled="savingBudget"
+              class="corp-btn-primary text-xs"
+            >
+              {{ savingBudget ? 'Menyimpan...' : 'Simpan Budget Disetujui' }}
+            </button>
           </div>
         </div>
 

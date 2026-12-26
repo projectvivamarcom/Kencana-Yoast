@@ -14,11 +14,6 @@
           <option :value="2027">Tahun 2027</option>
         </select>
 
-        <select v-model="subPosFilter" class="rounded-lg border border-gray-200 bg-white px-3 py-2 text-xs font-semibold">
-          <option value="">Semua Sub-Pos</option>
-          <option v-for="opt in subPosOptions" :key="opt.code" :value="opt.code">{{ opt.name }}</option>
-        </select>
-
         <button @click="openSubPosModal" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-slate-800 text-white text-xs font-semibold hover:bg-slate-900">
           <Plus class="w-4 h-4" /> Tambah Sub-Pos
         </button>
@@ -40,13 +35,35 @@
 
     <!-- ATM Dashboard Summary Cards -->
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
-      <div class="rounded-2xl bg-gradient-to-br from-slate-900 to-slate-800 text-white p-4 shadow-md">
+      <div class="relative rounded-2xl bg-gradient-to-br from-slate-900 to-slate-800 text-white p-4 shadow-md cursor-pointer select-none" @click="showBalanceDropdown = !showBalanceDropdown">
         <div class="flex items-center justify-between text-xs text-slate-300">
           <span>Saldo Tersedia</span>
-          <Wallet class="w-4 h-4 text-emerald-400" />
+          <div class="flex items-center gap-1.5">
+            <Wallet class="w-4 h-4 text-emerald-400" />
+            <span class="text-[10px] text-slate-400">{{ showBalanceDropdown ? '▲' : '▼' }}</span>
+          </div>
         </div>
         <div class="text-lg font-bold mt-2">{{ formatRp(summary.current_balance) }}</div>
-        <div class="text-[11px] text-slate-400 mt-1">Tahun Anggaran {{ fiscalYear }}</div>
+        <div class="text-[11px] text-slate-400 mt-1">Tahun Anggaran {{ fiscalYear }} &bull; Klik untuk rincian</div>
+
+        <div
+          v-if="showBalanceDropdown"
+          @click.stop
+          class="absolute left-0 right-0 top-full mt-2 z-30 rounded-xl bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 border border-slate-200 dark:border-slate-700 shadow-xl p-3 space-y-2 max-h-64 overflow-y-auto"
+        >
+          <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400 pb-1 border-b border-slate-100 dark:border-slate-800">
+            Saldo Per Sub-Pos
+          </div>
+          <div v-if="comparison.length === 0" class="text-xs text-slate-400 py-2 text-center">Belum ada sub-pos</div>
+          <div
+            v-for="item in comparison"
+            :key="item.sub_pos_code"
+            class="flex items-center justify-between gap-2 text-xs py-1 border-b border-slate-50 dark:border-slate-800/60 last:border-0"
+          >
+            <span class="font-medium truncate">{{ item.sub_pos_name }}</span>
+            <span class="font-mono font-semibold text-emerald-600 dark:text-emerald-400 shrink-0">{{ formatRp(item.balance) }}</span>
+          </div>
+        </div>
       </div>
 
       <div class="rounded-2xl bg-white border border-gray-200 p-4">
@@ -79,6 +96,25 @@
           <Receipt class="w-4 h-4 text-gray-600" />
         </div>
         <div class="text-lg font-bold text-gray-900 mt-2">{{ summary.transaction_count }}</div>
+      </div>
+    </div>
+
+    <!-- Kotak-Kotak Sub-Pos -->
+    <div v-if="comparison.length > 0" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+      <div
+        v-for="item in comparison"
+        :key="item.sub_pos_code"
+        class="rounded-2xl bg-white dark:bg-slate-900 border border-gray-200 dark:border-slate-800 p-4 flex flex-col justify-between gap-2"
+      >
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-xs font-bold text-gray-800 dark:text-slate-100 truncate">{{ item.sub_pos_name }}</span>
+          <span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-500">{{ item.sub_pos_code }}</span>
+        </div>
+        <div class="text-base font-bold text-slate-900 dark:text-white">{{ formatRp(item.balance) }}</div>
+        <div class="flex items-center justify-between text-[11px] text-gray-500 dark:text-slate-400 pt-1 border-t border-gray-100 dark:border-slate-800">
+          <span class="text-emerald-600">Masuk: {{ formatRp(item.total_in) }}</span>
+          <span class="text-red-600">Keluar: {{ formatRp(item.total_out) }}</span>
+        </div>
       </div>
     </div>
 
@@ -368,6 +404,7 @@ const props = defineProps<{
 
 const fiscalYear = ref<number>(new Date().getFullYear())
 const subPosFilter = ref<string>('')
+const showBalanceDropdown = ref(false)
 const typeFilter = ref<string>('')
 const search = ref<string>('')
 const loading = ref(false)

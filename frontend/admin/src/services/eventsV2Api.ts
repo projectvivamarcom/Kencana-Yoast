@@ -22,6 +22,7 @@ export interface EventV2ApiItem {
   target_participants: number
   target_leads: number
   proposal_cost: number | string
+  team_budget?: number | string | null
   benefit?: string | null
   proposal_doc_path?: string | null
   supporting_doc_path?: string | null
@@ -128,6 +129,16 @@ export const eventsV2Api = {
     }
   },
 
+  async adjustBudgetBalance(payload: {
+    fiscal_year: number
+    new_balance: number
+    reason?: string
+    is_initial?: boolean
+  }) {
+    const { data } = await api.post('/admin/events/budget-ledger/adjust-balance', payload)
+    return data
+  },
+
   async topUpBudget(payload: {
     fiscal_year: number
     staff_code: string
@@ -180,7 +191,7 @@ export const eventsV2Api = {
     return `/api/admin/events/budget-ledger/transactions/export?${qs.toString()}`
   },
 
-  async verifyEvent(id: number, status: 'approved' | 'rejected' | 'pending', note?: string) {
+  async verifyEvent(id: number, status: string, note?: string) {
     const res = await api.post(`/admin/events/${id}/verify`, {
       verification_status: status,
       notes: note,

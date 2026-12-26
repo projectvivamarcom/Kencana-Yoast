@@ -41,8 +41,15 @@ function mapApiEventToV2(item: EventV2ApiItem): EventV2 {
     rejected: 'Cancelled',
     completed: 'Completed',
   }
+  const v2Statuses = new Set([
+    'Draft', 'Submitted', 'Review', 'Approved', 'Revision Required',
+    'Rejected', 'Preparation', 'Ready', 'In Progress', 'Completed',
+    'Evaluation', 'Closed', 'Cancelled',
+  ])
   const status: EventStatusV2 =
-    statusMap[(item.verification_status || '').toLowerCase()] || 'Submitted'
+    (item.director_decision && v2Statuses.has(item.director_decision) ? (item.director_decision as EventStatusV2) : null) ||
+    statusMap[(item.verification_status || '').toLowerCase()] ||
+    'Submitted'
 
   return {
     id: item.id,
@@ -74,7 +81,7 @@ function mapApiEventToV2(item: EventV2ApiItem): EventV2 {
         category: 'venue',
         label: 'Pengajuan Anggaran',
         proposed: Number(item.proposal_cost || 0),
-        approved: status === 'Approved' || status === 'Completed' ? Number(item.proposal_cost || 0) : 0,
+        approved: Number(item.team_budget || 0),
         actual: 0,
       },
     ],
@@ -159,22 +166,32 @@ export function useEventsV2Store() {
     )
   })
 
-  function changeStatus(
+  async function changeStatus(
     eventId: number,
     newStatus: EventStatusV2,
     note: string,
     actorOverride?: string
-  ) {
+  ): Promise<{ ok: boolean; message?: string; teamBudget?: number }> {
     const evt = allEvents.value.find((e) => e.id === eventId)
-    if (!evt) return
+    if (!evt) return { ok: false, message: 'Event tidak ditemukan.' }
     const oldStatus = evt.status
-    evt.status = newStatus
 
-    // If approved, copy proposed budgets into approved if still 0
-    if (newStatus === 'Approved') {
-      evt.budgets.forEach((b) => {
-        if (!b.approved) b.approved = b.proposed
-      })
+    // Simpan ke server lebih dulu. Server juga yang memotong / mengembalikan Budget Nasional.
+    let teamBudget: number | undefined
+    try {
+      const res: any = await eventsV2Api.verifyEvent(eventId, newStatus, note)
+      const tb = res?.data?.team_budget
+      if (tb !== undefined && tb !== null) teamBudget = Number(tb)
+    } catch (err: any) {
+      return {
+        ok: false,
+        message: err?.response?.data?.message || 'Gagal menyimpan perubahan status.',
+      }
+    }
+
+    evt.status = newStatus
+    if (teamBudget !== undefined && evt.budgets.length === 1) {
+      evt.budgets[0].approved = teamBudget
     }
 
     evt.auditTrail.push({
@@ -187,10 +204,7 @@ export function useEventsV2Store() {
       note: note || `Perubahan status ke ${newStatus}`,
     })
 
-    if (newStatus === 'Approved' || newStatus === 'Cancelled') {
-      const apiStatus = newStatus === 'Approved' ? 'approved' : 'rejected'
-      void eventsV2Api.verifyEvent(eventId, apiStatus, note).catch(() => {})
-    }
+    return { ok: true, teamBudget }
   }
 
   function toggleChecklistItem(eventId: number, itemId: string) {

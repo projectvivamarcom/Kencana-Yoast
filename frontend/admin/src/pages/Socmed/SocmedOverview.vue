@@ -24,6 +24,14 @@ const { isDark } = useTheme()
 const loading = ref(true)
 const selectedMonth = ref(new Date().toISOString().substring(0, 7))
 const selectedAccountId = ref<string | number>('all')
+const selectedTopPlatform = ref<string>('all')
+
+const topPlatformOptions = [
+  { label: 'Semua Platform', value: 'all' },
+  { label: 'Instagram', value: 'instagram' },
+  { label: 'TikTok', value: 'tiktok' },
+  { label: 'YouTube', value: 'youtube' }
+]
 
 const isProductionTeam = computed(() => authStore.isProductionTeam)
 
@@ -48,7 +56,11 @@ const stats = ref<any>({
   recent_logs: [],
   upcoming_deadlines: [],
   top_content: [],
-  platform_distribution: [],
+  upload_trend: {
+    labels: [],
+    month_name: '',
+    accounts: []
+  },
   views_trend: {
     labels: [],
     current_month: [],
@@ -65,11 +77,6 @@ const accountOptions = computed(() => {
     value: acc.id
   }))
   return [...base, ...list]
-})
-
-const grandTotalPlatformViews = computed(() => {
-  if (!stats.value.platform_distribution?.length) return 0
-  return stats.value.platform_distribution.reduce((acc: number, item: any) => acc + (item.views || 0), 0)
 })
 
 const trendChartData = computed(() => {
@@ -144,57 +151,58 @@ const trendChartOptions = computed(() => {
   }
 })
 
-const platformPalette = computed(() =>
-  isDark.value
-    ? ['#e2e8f0', '#ef4444', '#38bdf8', '#f59e0b', '#64748b']
-    : ['#1E293B', '#C8102E', '#64748B', '#94A3B8', '#CBD5E1']
-)
-
-const platformChartData = computed(() => {
-  const dist = stats.value.platform_distribution
-  if (!dist?.length) return null
-  const palette = platformPalette.value
-  return {
-    labels: dist.map((p: any) => p.name),
-    datasets: [
-      {
-        data: dist.map((p: any) => p.views),
-        backgroundColor: dist.map((_: any, idx: number) => palette[idx % palette.length]),
-        borderColor: isDark.value ? '#0f172a' : '#ffffff',
-        borderWidth: 2,
-        hoverOffset: 4
-      }
-    ]
-  }
-})
-
-const platformChartOptions = computed(() => {
+const uploadTrendChartOptions = computed(() => {
   const dark = isDark.value
   return {
     responsive: true,
     maintainAspectRatio: false,
-    cutout: '72%',
     plugins: {
       legend: { display: false },
       tooltip: {
         backgroundColor: dark ? '#1e293b' : '#0f172a',
-        borderColor: dark ? '#334155' : 'transparent',
-        borderWidth: dark ? 1 : 0,
         titleColor: '#f8fafc',
         bodyColor: '#e2e8f0',
-        padding: 10,
+        padding: 8,
         cornerRadius: 6
+      }
+    },
+    scales: {
+      x: {
+        grid: { display: false },
+        ticks: { color: dark ? '#94a3b8' : '#64748b', font: { size: 10 }, maxTicksLimit: 10 }
+      },
+      y: {
+        beginAtZero: true,
+        grid: { color: dark ? 'rgba(148, 163, 184, 0.12)' : '#f1f5f9' },
+        ticks: { color: dark ? '#94a3b8' : '#64748b', font: { size: 10 }, stepSize: 1, precision: 0 }
       }
     }
   }
 })
+
+function getUploadTrendChartData(acc: any) {
+  const labels = stats.value.upload_trend?.labels || []
+  return {
+    labels,
+    datasets: [
+      {
+        label: 'Jumlah Unggahan',
+        data: acc.data || [],
+        backgroundColor: acc.color || '#C8102E',
+        borderRadius: 4,
+        barPercentage: 0.7
+      }
+    ]
+  }
+}
 
 async function loadData() {
   loading.value = true
   try {
     const res = await socmedApi.getOverview(
       selectedMonth.value,
-      selectedAccountId.value !== 'all' ? String(selectedAccountId.value) : undefined
+      selectedAccountId.value !== 'all' ? String(selectedAccountId.value) : undefined,
+      selectedTopPlatform.value
     )
     stats.value = res
   } catch (error) {
@@ -345,16 +353,17 @@ onUnmounted(() => {
         </div>
       </template>
       <template #content>
-        <div class="divide-y divide-slate-100 dark:divide-slate-800">
+        <div class="divide-y divide-slate-100 dark:divide-slate-800 max-h-80 overflow-y-auto pr-1">
           <div
-            v-for="item in stats.upcoming_deadlines.slice(0, 3)"
+            v-for="item in stats.upcoming_deadlines"
             :key="item.id"
             class="py-3 first:pt-0 last:pb-0 flex flex-col sm:flex-row sm:items-center justify-between gap-2"
           >
             <div class="min-w-0">
               <div class="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
-                <span class="font-medium uppercase">{{ item.platform }} &bull; {{ item.pillar }}</span>
+                <span class="font-medium uppercase">{{ item.platform }} &bull; {{ item.account_name }} &bull; {{ item.pillar }}</span>
                 <Tag v-if="item.is_overdue" value="Terlambat" severity="danger" class="!text-xs !py-0" />
+                <Tag v-else value="On Progress" severity="info" class="!text-xs !py-0" />
               </div>
               <div class="text-xs font-medium text-slate-900 dark:text-white truncate mt-0.5">{{ item.title }}</div>
               <div class="text-xs text-slate-400 mt-0.5">
@@ -467,9 +476,9 @@ onUnmounted(() => {
       </Card>
     </div>
 
-    <!-- Grafik Tren Views & Pangsa Platform -->
-    <div v-if="!isProductionTeam" class="grid grid-cols-1 lg:grid-cols-3 gap-5">
-      <Card class="lg:col-span-2 h-full">
+    <!-- Grafik Tren Views Kumulatif -->
+    <div v-if="!isProductionTeam">
+      <Card class="h-full">
         <template #title>
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div class="text-sm font-semibold text-slate-900 dark:text-white" title="Perbandingan akumulasi penayangan bulan ini vs bulan lalu">
@@ -496,61 +505,68 @@ onUnmounted(() => {
           </div>
         </template>
       </Card>
+    </div>
 
-      <Card class="h-full">
-        <template #title>
-          <div class="text-sm font-semibold text-slate-900 dark:text-white" title="Distribusi views per saluran sosmed">Pangsa Platform</div>
-        </template>
-        <template #content>
-          <div class="h-44 relative flex items-center justify-center">
-            <Chart v-if="platformChartData" type="doughnut" :data="platformChartData" :options="platformChartOptions" />
-            <div class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none text-center">
-              <span class="text-xs uppercase font-semibold text-slate-400">Total Views</span>
-              <span class="text-sm font-semibold text-slate-900 dark:text-white tabular-nums">
-                {{ formatNumber(grandTotalPlatformViews) }}
-              </span>
-            </div>
-          </div>
-
-          <div class="mt-4 divide-y divide-slate-100 dark:divide-slate-800 text-xs">
-            <div
-              v-for="(p, idx) in stats.platform_distribution"
-              :key="p.platform"
-              class="py-2 flex items-center justify-between"
-            >
-              <div class="flex items-center gap-2">
-                <span class="w-2.5 h-2.5 rounded-full" :style="{ backgroundColor: platformPalette[idx % platformPalette.length] }"></span>
-                <span class="font-medium text-slate-700 dark:text-slate-300">{{ p.name }}</span>
+    <!-- Trend Unggah Konten Per Akun -->
+    <div v-if="!isProductionTeam && stats.upload_trend?.accounts?.length > 0" class="space-y-3">
+      <div class="flex items-center justify-between">
+        <h3 class="text-sm font-semibold text-slate-900 dark:text-white">
+          Trend Unggah Konten Per Akun ({{ stats.upload_trend.month_name }})
+        </h3>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <Card v-for="acc in stats.upload_trend.accounts" :key="acc.id" class="h-full">
+          <template #title>
+            <div class="flex items-center justify-between gap-2">
+              <div class="min-w-0">
+                <div class="text-xs font-semibold text-slate-900 dark:text-white truncate">
+                  {{ acc.account_handle || acc.account_name }}
+                </div>
+                <div class="text-[11px] font-normal text-slate-500 dark:text-slate-400 uppercase">
+                  {{ acc.platform }}
+                </div>
               </div>
-              <div class="tabular-nums text-slate-500 dark:text-slate-400">
-                <span class="font-medium text-slate-900 dark:text-white">{{ formatNumber(p.views) }}</span>
-                <span class="ml-1">({{ p.percentage }}%)</span>
-              </div>
+              <Tag :value="`${acc.total_uploads} post`" severity="secondary" class="!text-xs shrink-0" />
             </div>
-          </div>
-        </template>
-      </Card>
+          </template>
+          <template #content>
+            <div class="h-40">
+              <Chart type="bar" :data="getUploadTrendChartData(acc)" :options="uploadTrendChartOptions" />
+            </div>
+          </template>
+        </Card>
+      </div>
     </div>
 
     <!-- Top Konten DataTable -->
-    <Card v-if="!isProductionTeam && stats.top_content?.length > 0">
+    <Card v-if="!isProductionTeam">
       <template #title>
-        <div class="flex items-center justify-between gap-2">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div class="text-sm font-semibold text-slate-900 dark:text-white" title="Peringkat konten dengan penayangan dan rasio interaksi tertinggi bulan ini">
-            Top Konten
+            Top Konten ({{ stats.views_trend?.current_month_name || selectedMonth }})
           </div>
-          <Button
-            label="Semua Insight"
-            icon="pi pi-arrow-right"
-            iconPos="right"
-            size="small"
-            text
-            @click="router.push('/socmed/insights')"
-          />
+          <div class="flex items-center gap-2">
+            <Select
+              v-model="selectedTopPlatform"
+              :options="topPlatformOptions"
+              optionLabel="label"
+              optionValue="value"
+              class="w-40 !text-xs"
+              @change="loadData"
+            />
+            <Button
+              label="Semua Insight"
+              icon="pi pi-arrow-right"
+              iconPos="right"
+              size="small"
+              text
+              @click="router.push('/socmed/insights')"
+            />
+          </div>
         </div>
       </template>
       <template #content>
-        <DataTable :value="stats.top_content" size="small" stripedRows class="text-xs">
+        <DataTable v-if="stats.top_content?.length > 0" :value="stats.top_content" size="small" stripedRows class="text-xs">
           <Column header="Rank" style="width: 4rem">
             <template #body="{ data }">
               <Tag :value="`#${data.rank}`" :severity="data.rank === 1 ? 'warn' : 'secondary'" class="!text-xs" />
@@ -604,6 +620,9 @@ onUnmounted(() => {
             </template>
           </Column>
         </DataTable>
+        <div v-else class="py-8 text-center text-xs text-slate-400">
+          Belum ada konten yang tayang pada bulan dan platform terpilih.
+        </div>
       </template>
     </Card>
 

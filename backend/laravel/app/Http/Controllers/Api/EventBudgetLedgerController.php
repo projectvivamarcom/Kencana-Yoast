@@ -62,6 +62,9 @@ class EventBudgetLedgerController extends Controller
 
     private function canManageStaffCode(Request $request, string $staffCode): bool
     {
+        if ($this->isSuperAdmin($request)) {
+            return true;
+        }
         return in_array($staffCode, $this->resolveAllowedStaffCodes($request), true);
     }
 
@@ -111,6 +114,15 @@ class EventBudgetLedgerController extends Controller
         // Comparison for national roles (both staff_event_1 and staff_event_2)
         $comparison = [];
         if (count($allowedStaff) > 1) {
+            $nationalEventOutByStaff = EventBudgetTransaction::where('fiscal_year', $fiscalYear)
+                ->where('staff_code', 'national')
+                ->where('is_reversed', false)
+                ->whereNotNull('event_id')
+                ->with('event:id,pic_staff_code')
+                ->get()
+                ->groupBy(fn ($trx) => $trx->event?->pic_staff_code ?? '')
+                ->map(fn ($items) => (float) $items->sum(fn ($t) => $t->type === 'OUT' ? (float) $t->amount : -(float) $t->amount));
+
             foreach (self::STAFF_MAP as $code => $meta) {
                 if ($code === 'national') {
                     continue;
@@ -118,13 +130,14 @@ class EventBudgetLedgerController extends Controller
                 $acc = EventBudgetAccount::where('fiscal_year', $fiscalYear)
                     ->where('staff_code', $code)
                     ->first();
+                $nationalOut = (float) ($nationalEventOutByStaff->get($code, 0));
                 $comparison[] = [
                     'staff_code' => $code,
                     'staff_name' => $meta['staff_name'],
                     'area' => $meta['area'],
                     'initial_balance' => (float) ($acc->initial_balance ?? 0),
                     'total_in' => (float) ($acc->total_in ?? 0),
-                    'total_out' => (float) ($acc->total_out ?? 0),
+                    'total_out' => (float) ($acc->total_out ?? 0) + $nationalOut,
                     'current_balance' => (float) ($acc->current_balance ?? 0),
                 ];
             }
@@ -133,6 +146,13 @@ class EventBudgetLedgerController extends Controller
         $nationalAccount = EventBudgetAccount::where('fiscal_year', $fiscalYear)
             ->where('staff_code', 'national')
             ->first();
+
+        if ($nationalAccount && !$staffCodeFilter) {
+            $summary['initial_balance'] = (float) $nationalAccount->initial_balance;
+            $summary['total_in'] = (float) $nationalAccount->total_in;
+            $summary['total_out'] = (float) $nationalAccount->total_out;
+            $summary['current_balance'] = (float) $nationalAccount->current_balance;
+        }
 
         return response()->json([
             'summary' => $summary,
@@ -200,6 +220,7 @@ class EventBudgetLedgerController extends Controller
             $before = (float) $account->current_balance;
             $after = $before + $amount;
 
+            $account->initial_balance = (float) $account->initial_balance + $amount;
             $account->total_in = (float) $account->total_in + $amount;
             $account->current_balance = $after;
             $account->save();
@@ -237,7 +258,7 @@ class EventBudgetLedgerController extends Controller
     {
         $validated = $request->validate([
             'fiscal_year' => 'required|integer|min:2024|max:2100',
-            'staff_code' => 'required|in:staff_event_1,staff_event_2',
+            'staff_code' => 'required|in:national,staff_event_1,staff_event_2',
             'event_id' => 'required|exists:events,id',
             'amount' => 'required|numeric|min:1',
             'transaction_date' => 'required|date',
@@ -573,6 +594,96 @@ class EventBudgetLedgerController extends Controller
 
         return response()->json([
             'message' => 'Transaksi anggaran berhasil diperbarui.',
+            'account' => $result['account'],
+            'transaction' => $result['transaction'],
+        ]);
+    }
+
+    public function adjustBalance(Request $request): JsonResponse
+    {
+        if (!$this->isSuperAdmin($request)) {
+            return response()->json(['message' => 'Hanya Super Admin yang dapat mengubah saldo anggaran.'], 403);
+        }
+
+        $validated = $request->validate([
+            'fiscal_year' => 'required|integer|min:2024|max:2100',
+            'new_balance' => 'required|numeric|min:0',
+            'reason' => 'nullable|string|max:500',
+            'is_initial' => 'nullable|boolean',
+        ]);
+
+        $user = $request->user();
+        $fiscalYear = (int) $validated['fiscal_year'];
+        $newBalance = (float) $validated['new_balance'];
+        $isInitial = (bool) ($validated['is_initial'] ?? false);
+        $reason = trim((string) ($validated['reason'] ?? '')) ?: ($isInitial ? 'Set Saldo Awal Tahun oleh Super Admin' : 'Penyesuaian Saldo oleh Super Admin');
+
+        $result = DB::transaction(function () use ($fiscalYear, $newBalance, $isInitial, $reason, $user) {
+            $account = EventBudgetAccount::where('fiscal_year', $fiscalYear)
+                ->where('staff_code', 'national')
+                ->lockForUpdate()
+                ->first();
+
+            if (!$account) {
+                $account = EventBudgetAccount::create([
+                    'fiscal_year' => $fiscalYear,
+                    'area' => 'Nasional',
+                    'staff_code' => 'national',
+                    'staff_name' => 'Budget Nasional',
+                    'initial_balance' => 0,
+                    'total_in' => 0,
+                    'total_out' => 0,
+                    'current_balance' => 0,
+                    'created_by' => $user?->id,
+                ]);
+            }
+
+            if ($isInitial) {
+                $account->initial_balance = $newBalance;
+                $account->current_balance = $newBalance + (float) $account->total_in - (float) $account->total_out;
+                $account->save();
+                return ['account' => $account, 'transaction' => null];
+            }
+
+            $oldBalance = (float) $account->current_balance;
+            $diff = $newBalance - $oldBalance;
+
+            if (abs($diff) < 0.01) {
+                return ['account' => $account, 'transaction' => null];
+            }
+
+            $type = $diff > 0 ? 'IN' : 'OUT';
+            $amount = abs($diff);
+
+            if ($type === 'IN') {
+                $account->total_in = (float) $account->total_in + $amount;
+            } else {
+                $account->total_out = (float) $account->total_out + $amount;
+            }
+            $account->current_balance = $newBalance;
+            $account->save();
+
+            $trx = EventBudgetTransaction::create([
+                'account_id' => $account->id,
+                'fiscal_year' => $fiscalYear,
+                'staff_code' => 'national',
+                'transaction_code' => 'ADJ-' . $fiscalYear . '-' . strtoupper(Str::random(6)),
+                'transaction_date' => now()->toDateString(),
+                'type' => $type,
+                'amount' => $amount,
+                'balance_before' => $oldBalance,
+                'balance_after' => $newBalance,
+                'description' => $reason,
+                'category' => 'Penyesuaian Saldo',
+                'created_by' => $user?->id,
+                'created_by_name' => $user?->name ?? 'Super Admin',
+            ]);
+
+            return ['account' => $account, 'transaction' => $trx];
+        });
+
+        return response()->json([
+            'message' => 'Saldo anggaran berhasil disesuaikan.',
             'account' => $result['account'],
             'transaction' => $result['transaction'],
         ]);

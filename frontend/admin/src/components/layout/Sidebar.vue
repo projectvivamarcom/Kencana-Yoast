@@ -342,9 +342,9 @@ const productsOpen = ref(true)
             </router-link>
           </li>
           <li v-if="authStore.hasPermission('socmed.analytics') || authStore.isSuperAdmin || authStore.isAdmin || authStore.isSocialMediaAnalyst">
-            <router-link to="/socmed/budget" @click="emit('close')" :class="navCls(route.path === '/socmed/budget')" :title="collapsed ? 'Saldo Anggaran' : ''" class="group">
+            <router-link to="/socmed/budget" @click="emit('close')" :class="navCls(route.path === '/socmed/budget')" :title="collapsed ? 'Budget' : ''" class="group">
               <Wallet :class="iconCls(route.path === '/socmed/budget')" />
-              <span v-if="!collapsed">Saldo Anggaran</span>
+              <span v-if="!collapsed">Budget</span>
             </router-link>
           </li>
 
@@ -376,9 +376,9 @@ const productsOpen = ref(true)
           </li>
 
           <li v-if="authStore.hasPermission('socmed.calendar') || authStore.hasPermission('socmed.manage') || authStore.isSuperAdmin || authStore.isAdmin || authStore.isSocialMediaAnalyst">
-            <router-link to="/socmed/ideas" @click="emit('close')" :class="navCls(route.path === '/socmed/ideas')" :title="collapsed ? 'Bank Ide' : ''" class="group">
-              <Lightbulb :class="iconCls(route.path === '/socmed/ideas')" />
-              <span v-if="!collapsed">Bank Ide</span>
+            <router-link to="/socmed/team" @click="emit('close')" :class="navCls(route.path === '/socmed/team' || route.path === '/socmed/ideas')" :title="collapsed ? 'Kelola Tim' : ''" class="group">
+              <Users :class="iconCls(route.path === '/socmed/team' || route.path === '/socmed/ideas')" />
+              <span v-if="!collapsed">Kelola Tim</span>
             </router-link>
           </li>
 
