@@ -302,7 +302,7 @@ async function handleSendEmail() {
         </button>
       </div>
 
-      <!-- Body Container -->
+      <!--Body Container-->
       <div id="send-email-body" class="p-6 overflow-y-auto flex-1 space-y-4 text-xs">
         <div v-if="errorMessage" class="p-3 bg-red-50 border border-red-200 rounded-lg text-red-700 font-medium dark:bg-red-950/40 dark:border-red-900/60 dark:text-red-300">
           {{ errorMessage }}
@@ -366,7 +366,6 @@ async function handleSendEmail() {
               class="w-full px-3 py-2 border border-gray-300 dark:border-slate-700 rounded-lg text-xs font-semibold outline-none focus:ring-2 focus:ring-red-500 bg-white dark:bg-slate-800 text-gray-900 dark:text-slate-100"
             />
           </div>
-
           <!-- Message Body Editor -->
           <div>
             <label class="block font-semibold text-gray-700 dark:text-slate-300 mb-1.5">Isi Pesan</label>

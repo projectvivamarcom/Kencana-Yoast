@@ -465,6 +465,7 @@ trap {
   } else {
     Write-Host "`n❌ DEPLOY GAGAL: $errMsg" -ForegroundColor Red
   }
+  try { if (Get-Command Restart-DevServers -ErrorAction SilentlyContinue) { Restart-DevServers } } catch { }
   if ($remoteLock) { Release-RemoteLock }
   if ($lockFile) { Remove-Item -LiteralPath $lockFile -Force -ErrorAction SilentlyContinue }
   if ($transcriptOn) { try { Stop-Transcript | Out-Null } catch { } }
@@ -519,8 +520,73 @@ Write-DeployStatus 'RUNNING' 'Mulai deploy'
 # Buka halaman status di browser: auto-refresh 3 detik selama jalan, lalu berhenti di state final
 if (-not $NoOpen) { try { Start-Process $latestHtml } catch { } }
 
+# ── Dev server lokal (Nuxt/Vite) memegang esbuild.exe -> npm ci gagal EPERM.
+# Hentikan dulu dev server yang mengunci esbuild, lalu nyalakan lagi setelah deploy.
+$script:StoppedDev = @()
+function Get-ListeningPid([int]$Port) {
+  try {
+    $c = Get-NetTCPConnection -LocalPort $Port -State Listen -ErrorAction SilentlyContinue | Select-Object -First 1
+    if ($c -and $c.OwningProcess -gt 0) { return [int]$c.OwningProcess }
+  } catch { }
+  return 0
+}
+function Stop-DevServers {
+  $targets = @()
+  $frontendDir = Join-Path $PSScriptRoot 'frontend'
+  $frontendPat = [regex]::Escape($frontendDir) + '\\(website|admin)'
+  $we = Get-ListeningPid 3000
+  if ($we -gt 0) { $targets += [pscustomobject]@{ Name = 'website'; Pid = $we } }
+  $ad = Get-ListeningPid 5173
+  if ($ad -gt 0) { $targets += [pscustomobject]@{ Name = 'admin'; Pid = $ad } }
+  try {
+    $nodes = Get-CimInstance Win32_Process -Filter "Name='node.exe'" -ErrorAction SilentlyContinue |
+      Where-Object { $_.CommandLine -and $_.CommandLine -match $frontendPat }
+    foreach ($n in $nodes) {
+      $npid = [int]$n.ProcessId
+      if ($targets | Where-Object { $_.Pid -eq $npid }) { continue }
+      $nm = 'website'
+      if ($n.CommandLine -match '(?i)frontend\\+admin') { $nm = 'admin' }
+      $targets += [pscustomobject]@{ Name = $nm; Pid = $npid }
+    }
+  } catch { }
+  if ($targets.Count -eq 0) { return }
+  $seen = @{}; $uniq = @()
+  foreach ($t in $targets) {
+    if ($seen.ContainsKey($t.Pid)) { continue }
+    $seen[$t.Pid] = $true
+    $uniq += $t
+  }
+  $targets = $uniq
+  $eap = $ErrorActionPreference; $ErrorActionPreference = 'Continue'
+  try {
+    foreach ($t in $targets) {
+      if (-not ($script:StoppedDev | Where-Object { $_.Name -eq $t.Name -and $_.Pid -eq $t.Pid })) { $script:StoppedDev += $t }
+      if (-not (Get-Process -Id $t.Pid -ErrorAction SilentlyContinue)) { continue }
+      Write-Host "   (i) Hentikan dev server $($t.Name) (PID $($t.Pid)) supaya esbuild.exe tidak terkunci..." -ForegroundColor Yellow
+      & taskkill /T /F /PID $t.Pid *> $null
+    }
+  } finally { $ErrorActionPreference = $eap }
+  Start-Sleep -Seconds 2
+}
+function Restart-DevServers {
+  if ($script:StoppedDev.Count -eq 0) { return }
+  $names = @($script:StoppedDev | ForEach-Object { $_.Name } | Select-Object -Unique)
+  $script:StoppedDev = @()
+  foreach ($nm in $names) {
+    $dir = Join-Path $PSScriptRoot ("frontend\" + $nm)
+    if (-not (Test-Path -LiteralPath $dir)) { continue }
+    $cmd = "Set-Location -LiteralPath '$dir'; `$env:NODE_ENV='development'; npm run dev"
+    if ($nm -eq 'website') { $cmd += ' -- --host 0.0.0.0 --port 3000' }
+    try {
+      Start-Process -FilePath 'powershell.exe' -ArgumentList '-NoProfile', '-Command', $cmd -WorkingDirectory $dir -WindowStyle Minimized | Out-Null
+      Write-Host "   (i) Dev server $nm dinyalakan lagi." -ForegroundColor DarkGray
+    } catch { }
+  }
+}
+
 # ── 2. Build di Windows ──────────────────────────────────────────────────────
 if (-not $UploadOnly) {
+  Stop-DevServers
   # Env build Nuxt & Admin -> sama seperti di .github/workflows/deploy.yml
   # CATATAN: NODE_ENV=production TIDAK boleh diset saat `npm ci`, karena npm akan melewati
   # devDependencies (vue-tsc, vite, tailwind, dll) dan build Admin gagal.
@@ -541,8 +607,16 @@ if (-not $UploadOnly) {
     Push-Location -LiteralPath 'frontend\website'
     try {
       $env:NODE_ENV = 'development'        # npm ci: devDependencies harus ikut terpasang
-      npm ci --prefer-offline --no-audit --no-fund
-      if ($LASTEXITCODE -ne 0) { throw "npm ci (website) gagal" }
+      $ciOk = $false
+      for ($try = 1; $try -le 2; $try++) {
+        npm ci --prefer-offline --no-audit --no-fund
+        if ($LASTEXITCODE -eq 0) { $ciOk = $true; break }
+        if ($try -lt 2) {
+          Write-Host "   (!) npm ci website gagal (exit $LASTEXITCODE) - coba lagi setelah 3 detik..." -ForegroundColor Yellow
+          Start-Sleep -Seconds 3
+        }
+      }
+      if (-not $ciOk) { throw "npm ci (website) gagal" }
       $env:NODE_ENV = 'production'         # build: pakai mode production
       npm run build
       if ($LASTEXITCODE -ne 0) { throw "npm run build (website) gagal" }
@@ -555,8 +629,16 @@ if (-not $UploadOnly) {
     Push-Location -LiteralPath 'frontend\admin'
     try {
       $env:NODE_ENV = 'development'        # npm ci: devDependencies harus ikut terpasang
-      npm ci --prefer-offline --no-audit --no-fund
-      if ($LASTEXITCODE -ne 0) { throw "npm ci (admin) gagal" }
+      $ciOk = $false
+      for ($try = 1; $try -le 2; $try++) {
+        npm ci --prefer-offline --no-audit --no-fund
+        if ($LASTEXITCODE -eq 0) { $ciOk = $true; break }
+        if ($try -lt 2) {
+          Write-Host "   (!) npm ci admin gagal (exit $LASTEXITCODE) - coba lagi setelah 3 detik..." -ForegroundColor Yellow
+          Start-Sleep -Seconds 3
+        }
+      }
+      if (-not $ciOk) { throw "npm ci (admin) gagal" }
       $env:NODE_ENV = 'production'         # build: pakai mode production
       npm run build
       if ($LASTEXITCODE -ne 0) { throw "npm run build (admin) gagal" }
@@ -735,6 +817,7 @@ try {
 # Catat hasil sukses ke riwayat bersama di server (sebelum lock & key dilepas)
 Add-ServerHistory 'SUCCESS' "Deploy selesai - release $Timestamp"
 
+Restart-DevServers
 Release-RemoteLock
 
 # Salinan key di %TEMP%: ACL-nya read-only -> /reset dulu, lalu hapus (dicoba beberapa kali
