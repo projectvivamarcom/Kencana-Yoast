@@ -156,8 +156,19 @@ const uploadTrendChartOptions = computed(() => {
   return {
     responsive: true,
     maintainAspectRatio: false,
+    interaction: { mode: 'index' as const, intersect: false },
     plugins: {
-      legend: { display: false },
+      legend: {
+        display: true,
+        position: 'bottom' as const,
+        labels: {
+          color: dark ? '#cbd5e1' : '#334155',
+          boxWidth: 10,
+          boxHeight: 10,
+          usePointStyle: true,
+          font: { size: 11 }
+        }
+      },
       tooltip: {
         backgroundColor: dark ? '#1e293b' : '#0f172a',
         titleColor: '#f8fafc',
@@ -169,7 +180,7 @@ const uploadTrendChartOptions = computed(() => {
     scales: {
       x: {
         grid: { display: false },
-        ticks: { color: dark ? '#94a3b8' : '#64748b', font: { size: 10 }, maxTicksLimit: 10 }
+        ticks: { color: dark ? '#94a3b8' : '#64748b', font: { size: 10 }, maxTicksLimit: 15 }
       },
       y: {
         beginAtZero: true,
@@ -180,21 +191,24 @@ const uploadTrendChartOptions = computed(() => {
   }
 })
 
-function getUploadTrendChartData(acc: any) {
-  const labels = stats.value.upload_trend?.labels || []
+const uploadTrendChartData = computed(() => {
+  const ut = stats.value.upload_trend
+  if (!ut?.labels?.length || !ut?.accounts?.length) return null
   return {
-    labels,
-    datasets: [
-      {
-        label: 'Jumlah Unggahan',
-        data: acc.data || [],
-        backgroundColor: acc.color || '#C8102E',
-        borderRadius: 4,
-        barPercentage: 0.7
-      }
-    ]
+    labels: ut.labels,
+    datasets: ut.accounts.map((acc: any) => ({
+      label: `${acc.account_handle || acc.account_name} (${acc.total_uploads} post)`,
+      data: acc.data || [],
+      borderColor: acc.color || '#C8102E',
+      backgroundColor: acc.color || '#C8102E',
+      borderWidth: 2,
+      tension: 0.3,
+      fill: false,
+      pointRadius: 2.5,
+      pointHoverRadius: 5
+    }))
   }
-}
+})
 
 async function loadData() {
   loading.value = true
@@ -507,36 +521,19 @@ onUnmounted(() => {
       </Card>
     </div>
 
-    <!-- Trend Unggah Konten Per Akun -->
-    <div v-if="!isProductionTeam && stats.upload_trend?.accounts?.length > 0" class="space-y-3">
-      <div class="flex items-center justify-between">
-        <h3 class="text-sm font-semibold text-slate-900 dark:text-white">
+    <!-- Trend Unggah Konten Per Akun (1 Grafik Garis Multi-Akun) -->
+    <Card v-if="!isProductionTeam && uploadTrendChartData">
+      <template #title>
+        <div class="text-sm font-semibold text-slate-900 dark:text-white">
           Trend Unggah Konten Per Akun ({{ stats.upload_trend.month_name }})
-        </h3>
-      </div>
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-        <Card v-for="acc in stats.upload_trend.accounts" :key="acc.id" class="h-full">
-          <template #title>
-            <div class="flex items-center justify-between gap-2">
-              <div class="min-w-0">
-                <div class="text-xs font-semibold text-slate-900 dark:text-white truncate">
-                  {{ acc.account_handle || acc.account_name }}
-                </div>
-                <div class="text-[11px] font-normal text-slate-500 dark:text-slate-400 uppercase">
-                  {{ acc.platform }}
-                </div>
-              </div>
-              <Tag :value="`${acc.total_uploads} post`" severity="secondary" class="!text-xs shrink-0" />
-            </div>
-          </template>
-          <template #content>
-            <div class="h-40">
-              <Chart type="bar" :data="getUploadTrendChartData(acc)" :options="uploadTrendChartOptions" />
-            </div>
-          </template>
-        </Card>
-      </div>
-    </div>
+        </div>
+      </template>
+      <template #content>
+        <div class="h-72">
+          <Chart type="line" :data="uploadTrendChartData" :options="uploadTrendChartOptions" />
+        </div>
+      </template>
+    </Card>
 
     <!-- Top Konten DataTable -->
     <Card v-if="!isProductionTeam">
