@@ -122,7 +122,7 @@ useHead({
       @open-technical-drawing="openTechnicalDrawing"
     />
 
-    <!-- 4. Sticky Red Navigation Pill Bar -->
+    <!-- 4. Sticky Red Navigation Pill Bar-->
     <ProductStickyNav
       :sections="navSections"
       v-model:active-section="activeNavSection"
