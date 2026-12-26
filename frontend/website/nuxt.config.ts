@@ -17,15 +17,7 @@ export default defineNuxtConfig({
   ],
 
   routeRules: {
-    '/**': {
-      headers: {
-        'Cache-Control': 'no-cache, no-store, must-revalidate',
-        'Pragma': 'no-cache',
-        'Expires': '0',
-        'Cloudflare-CDN-Cache-Control': 'no-cache, no-store, must-revalidate',
-        'CDN-Cache-Control': 'no-cache, no-store, must-revalidate'
-      }
-    },
+    // Header cache semua halaman diatur di server/middleware/cache-control.ts
     '/_nuxt/**': {
       headers: {
         'Cache-Control': 'public, max-age=31536000, immutable'

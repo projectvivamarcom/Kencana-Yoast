@@ -9,11 +9,16 @@ export default defineEventHandler((event) => {
     return
   }
 
-  // 2. Halaman Website & Dokumen HTML dinamis:
-  // Paksa Cloudflare CDN dan browser untuk selalu meminta versi terbaru (tidak di-cache)
-  setResponseHeader(event, 'Cache-Control', 'no-cache, no-store, must-revalidate')
-  setResponseHeader(event, 'Pragma', 'no-cache')
-  setResponseHeader(event, 'Expires', '0')
-  setResponseHeader(event, 'Cloudflare-CDN-Cache-Control', 'no-cache, no-store, must-revalidate')
-  setResponseHeader(event, 'CDN-Cache-Control', 'no-cache, no-store, must-revalidate')
+  // 2. Respons API selalu harus segar (jangan pernah disimpan)
+  if (url.startsWith('/api/')) {
+    setResponseHeader(event, 'Cache-Control', 'no-store')
+    return
+  }
+
+  // 3. Halaman HTML boleh disimpan, tetapi wajib divalidasi ulang sebelum dipakai.
+  //    "no-store" lama membuat crawler dan cache CDN tidak pernah menyimpan halaman.
+  //    Route /sitemap.xml menimpa header ini dengan cache 30 menit miliknya sendiri.
+  setResponseHeader(event, 'Cache-Control', 'public, max-age=0, must-revalidate')
+  setResponseHeader(event, 'Cloudflare-CDN-Cache-Control', 'no-cache')
+  setResponseHeader(event, 'CDN-Cache-Control', 'no-cache')
 })

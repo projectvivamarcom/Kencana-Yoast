@@ -43,6 +43,7 @@ Route::prefix('v1')->group(function () {
             ->select([
                 'id', 'slug', 'title', 'title_en', 'excerpt', 'excerpt_en', 'category', 'author',
                 'image', 'read_time', 'published_at', 'created_at',
+                'updated_at', 'robots_index', 'robots_follow',
                 'seo_title', 'seo_title_en', 'meta_description', 'meta_description_en', 'og_image'
             ])
             ->where(function ($q) {
@@ -63,13 +64,17 @@ Route::prefix('v1')->group(function () {
             'sni-bmt-tct' => 'cara-mengukur-ketebalan-baja-ringan-yang-benar',
         ];
         $targetSlug = $aliases[$slug] ?? $slug;
+        // Hanya cocokkan slug secara persis. Pencarian LIKE bisa menampilkan artikel lain
+        // untuk slug yang salah, dan itu membuat Google melihat halaman duplikat.
         $article = \App\Models\Article::where('slug', $targetSlug)
             ->orWhere('slug', $slug)
             ->orWhere('canonical_url', $slug)
             ->orWhere('canonical_url', '/' . $slug)
+            ->orWhere('canonical_url', '/' . $slug . '/')
             ->orWhere('canonical_url', '/articles/' . $slug)
+            ->orWhere('canonical_url', '/articles/' . $slug . '/')
             ->orWhere('canonical_url', '/berita/' . $slug)
-            ->orWhere('canonical_url', 'LIKE', '%' . $slug)
+            ->orWhere('canonical_url', '/berita/' . $slug . '/')
             ->firstOrFail();
         $article->makeHidden(['views']);
         $article->content = \App\Models\Article::stripReviewMarkers($article->content);

@@ -5,6 +5,21 @@ import { useI18n } from '~/composables/useI18n'
 import { useHeroScroll } from '~/composables/useHeroScroll'
 import articlesContentEn from '~/locales/articles_content_en.json'
 
+const SITE_URL = 'https://kencanaindonesia.co.id'
+
+const absoluteUrl = (value: unknown): string => {
+  const raw = String(value || '').trim()
+  if (!raw) return ''
+  if (/^https?:\/\//i.test(raw)) return raw
+  return `${SITE_URL}${raw.startsWith('/') ? '' : '/'}${raw}`
+}
+
+const toIsoDateTime = (value: unknown): string | undefined => {
+  if (!value) return undefined
+  const date = new Date(String(value))
+  return Number.isNaN(date.getTime()) ? undefined : date.toISOString()
+}
+
 const { t, locale } = useI18n()
 useHeroScroll('#article-detail-content')
 
@@ -156,6 +171,12 @@ if (
     statusMessage: locale.value === 'en' ? 'Article Not Found' : 'Artikel Tidak Ditemukan',
     fatal: true
   })
+}
+
+// Satu artikel = satu URL resmi. Slug lama atau variasi diarahkan permanen (301) ke slug kanonik.
+// Tujuannya agar Google tidak melihat dua halaman dengan isi yang sama.
+if (slugParam && dynamicArticleDetail.value?.slug && dynamicArticleDetail.value.slug !== slugParam) {
+  await navigateTo(`/berita/${dynamicArticleDetail.value.slug}`, { redirectCode: 301, replace: true })
 }
 
 const isFeaturedSlug = computed(() => {
@@ -648,9 +669,22 @@ watch(() => route.params.slug, (newSlug) => {
   }
 })
 
+const canonicalHref = computed(() => {
+  const art = currentArticle.value as any
+  const slug = String(art?.slug || slugParam || '').trim()
+  return slug ? `${SITE_URL}/berita/${encodeURIComponent(slug)}` : SITE_URL
+})
+
 useHead({
   title: computed(() => {
     const art = currentArticle.value as any
+    const seoTitle = String(art?.seo?.title || '').trim()
+    if (seoTitle) {
+      // Judul SEO dari panel post dipakai apa adanya bila sudah memuat nama brand.
+      if (/kencana/i.test(seoTitle)) return seoTitle
+      const suffix = locale.value === 'en' ? 'Kencana Lightweight Steel Expert' : 'Kencana Ahlinya Baja Ringan'
+      return `${seoTitle} - ${suffix}`
+    }
     const base = art?.title || (locale.value === 'en' ? 'News & Articles' : 'Berita & Artikel')
     const suffix = locale.value === 'en' ? 'Kencana Lightweight Steel Expert' : 'Kencana Ahlinya Baja Ringan'
     return `${base} - ${suffix}`
@@ -661,6 +695,8 @@ useHead({
     { property: 'og:description', content: computed(() => (currentArticle.value as any)?.seo?.og_description || currentArticle.value.excerpt) },
     { property: 'og:image', content: computed(() => (currentArticle.value as any)?.seo?.og_image || currentArticle.value.image) },
     { property: 'og:type', content: 'article' },
+    { property: 'og:url', content: canonicalHref },
+    { property: 'og:site_name', content: 'KENCANA Indonesia' },
     { name: 'twitter:card', content: 'summary_large_image' },
     { name: 'twitter:title', content: computed(() => (currentArticle.value as any)?.seo?.twitter_title || (currentArticle.value as any)?.seo?.title || currentArticle.value.title) },
     { name: 'twitter:description', content: computed(() => (currentArticle.value as any)?.seo?.twitter_description || (currentArticle.value as any)?.seo?.description || currentArticle.value.excerpt) },
@@ -680,50 +716,48 @@ useHead({
       })
     }
   ],
-  link: computed(() => []),
+  link: computed(() => [
+    { rel: 'canonical', href: canonicalHref.value }
+  ]),
   script: [
     {
       type: 'application/ld+json',
       innerHTML: computed(() => {
         const art = currentArticle.value as any
         const schemaType = art?.seo?.schema_article_type || 'Article'
-        let rawCanonical = art?.seo?.canonical || art?.canonicalUrl || ''
-        if (rawCanonical.startsWith('http://') || rawCanonical.startsWith('https://')) {
-          rawCanonical = rawCanonical.replace(/^https?:\/\/[^/]+/i, '')
-          if (!rawCanonical.startsWith('/articles/') && rawCanonical) {
-            rawCanonical = `/articles${rawCanonical.startsWith('/') ? '' : '/'}${rawCanonical}`
-          }
-        }
-        const canonicalUrl = rawCanonical || `/articles/${art?.slug || route.params.slug}`
-        const imageUrl = art?.seo?.og_image || art?.image || ''
+        const canonicalUrl = canonicalHref.value
+        const imageUrl = absoluteUrl(art?.seo?.og_image || art?.image)
+        const publishedIso = toIsoDateTime(art?.published_at || art?.rawDate || art?.date)
+        const modifiedIso = toIsoDateTime(art?.updated_at || art?.published_at || art?.rawDate || art?.date)
 
-        const schema = {
+        const schema: Record<string, any> = {
           '@context': 'https://schema.org',
           '@type': schemaType,
           'mainEntityOfPage': {
             '@type': 'WebPage',
             '@id': canonicalUrl
           },
-          'headline': art?.seo?.title || art?.title,
+          'url': canonicalUrl,
+          'headline': String(art?.seo?.title || art?.title || '').slice(0, 110),
           'description': art?.seo?.description || art?.excerpt,
           'image': imageUrl ? [imageUrl] : [],
-          'datePublished': art?.published_at || art?.date || '2026-08-18',
-          'dateModified': art?.updated_at || art?.published_at || art?.date || '2026-08-18',
           'author': {
             '@type': 'Organization',
             'name': art?.author || 'Redaksi Kencana',
-            'url': '/'
+            'url': `${SITE_URL}/`
           },
           'publisher': {
             '@type': 'Organization',
             'name': 'PT Kencana Maju Bersama',
-            'url': '/',
+            'url': `${SITE_URL}/`,
             'logo': {
               '@type': 'ImageObject',
-              'url': '/assets/img/Logo-Kencana-Ahlinya-Baja-Ringan.webp'
+              'url': `${SITE_URL}/assets/img/Logo-Kencana-Ahlinya-Baja-Ringan.webp`
             }
           }
         }
+        if (publishedIso) schema.datePublished = publishedIso
+        if (modifiedIso) schema.dateModified = modifiedIso
         return JSON.stringify(schema)
       })
     }
